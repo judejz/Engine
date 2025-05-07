@@ -59,5 +59,5 @@ private:
     virtual std::unique_ptr<DecodeValue> EncodeInner(const NapiRawValue& data) const override;
     virtual std::unique_ptr<NapiRawValue> DecodeInner(const DecodeValue& data) const override;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

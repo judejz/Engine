@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef NATIVE_RDB_ABSRDBPREDICATES_H
 #define NATIVE_RDB_ABSRDBPREDICATES_H
 
@@ -33,7 +32,7 @@ public:
      *
      * @param tableName Indicates the table name of the database.
      */
-    API_EXPORT explicit AbsRdbPredicates(const std::string &tableName);
+    API_EXPORT explicit AbsRdbPredicates(const std::string& tableName);
 
     /**
      * @brief Constructor.
@@ -42,7 +41,7 @@ public:
      *
      * @param tableName Indicates the table name of the database.
      */
-    API_EXPORT explicit AbsRdbPredicates(const std::vector<std::string> &tables);
+    API_EXPORT explicit AbsRdbPredicates(const std::vector<std::string>& tables);
 
     /**
      * @brief Destructor.
@@ -57,8 +56,7 @@ public:
     /**
      * @brief Obtains the parameters of the current AbsRdbPredicates object.
      */
-    [[deprecated("Use GetStatement() instead.")]]
-    API_EXPORT std::string ToString() const;
+    [[deprecated("Use GetStatement() instead.")]] API_EXPORT std::string ToString() const;
 
     /**
      * @brief Obtains the table name.
@@ -74,7 +72,7 @@ public:
      *
      * @return Returns the self.
      */
-    API_EXPORT AbsRdbPredicates *InDevices(std::vector<std::string>& devices);
+    API_EXPORT AbsRdbPredicates* InDevices(std::vector<std::string>& devices);
 
     /**
      * @brief Specify all remote devices which connect to local device when syncing distributed database.
@@ -83,7 +81,7 @@ public:
      *
      * @return Returns the self.
      */
-    API_EXPORT AbsRdbPredicates *InAllDevices();
+    API_EXPORT AbsRdbPredicates* InAllDevices();
 
     /**
      * @brief Restricts the value of the field to be equal to the specified value to the remote AbsRdbPredicates.
@@ -95,7 +93,7 @@ public:
      *
      * @return Returns the self.
      */
-    API_EXPORT AbsRdbPredicates* EqualTo(const std::string &field, const ValueObject &value) override;
+    API_EXPORT AbsRdbPredicates* EqualTo(const std::string& field, const ValueObject& value) override;
 
     /**
      * @brief Restricts the value of the field to be not equal to the specified value to the remote AbsRdbPredicates.
@@ -107,7 +105,7 @@ public:
      *
      * @return Returns the self.
      */
-    API_EXPORT AbsRdbPredicates* NotEqualTo(const std::string &field, const ValueObject &value) override;
+    API_EXPORT AbsRdbPredicates* NotEqualTo(const std::string& field, const ValueObject& value) override;
 
     /**
      * @brief Adds an and condition to the remote AbsRdbPredicates.
@@ -128,119 +126,119 @@ public:
      *
      * This method is similar to left bracket of the SQL statement.
      */
-    API_EXPORT AbsPredicates *BeginWrap() override;
+    API_EXPORT AbsPredicates* BeginWrap() override;
 
     /**
      * @brief Adds an right bracket condition to the remote AbsRdbPredicates.
      *
      * This method is similar to right bracket of the SQL statement.
      */
-    API_EXPORT virtual AbsPredicates *EndWrap() override;
+    API_EXPORT virtual AbsPredicates* EndWrap() override;
 
     /**
      * @brief Adds an In condition to the remote AbsRdbPredicates.
      *
      * This method is similar to In of the SQL statement.
      */
-    API_EXPORT virtual AbsPredicates *In(const std::string &field, const std::vector<ValueObject> &values) override;
+    API_EXPORT virtual AbsPredicates* In(const std::string& field, const std::vector<ValueObject>& values) override;
 
     /**
      * @brief Adds an In condition to the remote AbsRdbPredicates.
      *
      * This method is similar to In of the SQL statement.
      */
-    API_EXPORT virtual AbsPredicates *In(const std::string &field, const std::vector<std::string> &values) override;
+    API_EXPORT virtual AbsPredicates* In(const std::string& field, const std::vector<std::string>& values) override;
 
     /**
      * @brief Adds an Contains condition to the remote AbsRdbPredicates.
      *
      * This method indicates that the expected field contains value.
      */
-    API_EXPORT AbsRdbPredicates *Contains(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* Contains(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an Not Contains condition to the remote AbsRdbPredicates.
      *
      * This method indicates that the expected field not contains value.
      */
-    API_EXPORT AbsRdbPredicates *NotContains(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* NotContains(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an BeginsWith condition to the remote AbsRdbPredicates.
      *
      * This method indicates that the expected field begin with value.
      */
-    API_EXPORT AbsRdbPredicates *BeginsWith(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* BeginsWith(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an EndsWith condition to the remote AbsRdbPredicates.
      *
      * This method indicates that the expected field end with value.
      */
-    API_EXPORT AbsRdbPredicates *EndsWith(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* EndsWith(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an IsNull condition to the remote AbsRdbPredicates.
      *
      * This method indicates that the expected field is null.
      */
-    API_EXPORT AbsRdbPredicates *IsNull(const std::string &field) override;
+    API_EXPORT AbsRdbPredicates* IsNull(const std::string& field) override;
 
     /**
      * @brief Adds an IsNotNull condition to the remote AbsRdbPredicates.
      *
      * This method indicates that the expected field is not null.
      */
-    API_EXPORT AbsRdbPredicates *IsNotNull(const std::string &field) override;
+    API_EXPORT AbsRdbPredicates* IsNotNull(const std::string& field) override;
 
     /**
      * @brief Adds an Like condition to the remote AbsRdbPredicates.
      *
      * This method is similar to Like of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *Like(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* Like(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an Like condition to the remote AbsRdbPredicates.
      *
      * This method is similar to Like of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *NotLike(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* NotLike(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an Glob condition to the remote AbsRdbPredicates.
      *
      * This method is similar to glob of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *Glob(const std::string &field, const std::string &value) override;
+    API_EXPORT AbsRdbPredicates* Glob(const std::string& field, const std::string& value) override;
 
     /**
      * @brief Adds an Distinct condition to the remote AbsRdbPredicates.
      *
      * This method is similar to distinct of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *Distinct() override;
+    API_EXPORT AbsRdbPredicates* Distinct() override;
 
     /**
      * @brief Adds an IndexedBy condition to the remote AbsRdbPredicates.
      *
      * This method is similar to indexed by of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *IndexedBy(const std::string &indexName) override;
+    API_EXPORT AbsRdbPredicates* IndexedBy(const std::string& indexName) override;
 
     /**
      * @brief Adds an NotIn condition to the remote AbsRdbPredicates.
      *
      * This method is similar to not in of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *NotIn(const std::string &field, const std::vector<std::string> &values) override;
+    API_EXPORT AbsRdbPredicates* NotIn(const std::string& field, const std::vector<std::string>& values) override;
 
     /**
      * @brief Adds an NotIn condition to the remote AbsRdbPredicates.
      *
      * This method is similar to not in of the SQL statement.
      */
-    API_EXPORT AbsRdbPredicates *NotIn(const std::string &field, const std::vector<ValueObject> &values) override;
+    API_EXPORT AbsRdbPredicates* NotIn(const std::string& field, const std::vector<ValueObject>& values) override;
 
     /**
      * @brief Restricts the ascending order of the return list. When there are several orders,
@@ -248,7 +246,7 @@ public:
      *
      * @param field Indicates the column name for sorting the return list.
      */
-    API_EXPORT AbsRdbPredicates* OrderByAsc(const std::string &field) override;
+    API_EXPORT AbsRdbPredicates* OrderByAsc(const std::string& field) override;
 
     /**
      * @brief Restricts the descending order of the return list. When there are several orders,
@@ -256,12 +254,12 @@ public:
      *
      * @param field Indicates the column name for sorting the return list.
      */
-    API_EXPORT AbsRdbPredicates* OrderByDesc(const std::string &field) override;
+    API_EXPORT AbsRdbPredicates* OrderByDesc(const std::string& field) override;
 
     /**
      * @brief Get predicates of remote device.
      */
-    API_EXPORT const DistributedRdb::PredicatesMemo & GetDistributedPredicates() const;
+    API_EXPORT const DistributedRdb::PredicatesMemo& GetDistributedPredicates() const;
 
     /**
      * @brief Initialize relevant parameters of the union table.
@@ -277,7 +275,7 @@ public:
      * @brief Sets the join types in the predicates. The value can be {@code INNER JOIN}, {@code LEFT OUTER JOIN},
      * and {@code CROSS JOIN}.
      */
-    API_EXPORT virtual void SetJoinTypes(const std::vector<std::string> &joinTypes);
+    API_EXPORT virtual void SetJoinTypes(const std::vector<std::string>& joinTypes);
 
     /**
      * @brief Obtains the database table names of the joins in the predicates.
@@ -287,7 +285,7 @@ public:
     /**
      * @brief Sets the database table names of the joins in the predicates.
      */
-    API_EXPORT virtual void SetJoinTableNames(const std::vector<std::string> &joinTableNames);
+    API_EXPORT virtual void SetJoinTableNames(const std::vector<std::string>& joinTableNames);
 
     /**
      * @brief Obtains the join conditions in the predicates.
@@ -297,7 +295,7 @@ public:
     /**
      * @brief Sets the join conditions required in the predicates.
      */
-    API_EXPORT virtual void SetJoinConditions(const std::vector<std::string> &joinConditions);
+    API_EXPORT virtual void SetJoinConditions(const std::vector<std::string>& joinConditions);
 
     /**
      * @brief Obtains the join clause in the predicates.
@@ -314,7 +312,7 @@ public:
      */
     API_EXPORT virtual void SetJoinCount(int joinCount);
 
-    static constexpr const char *LOCK_STATUS = "#_status";
+    static constexpr const char* LOCK_STATUS = "#_status";
     static constexpr int LOCKED = 2;
     static constexpr int LOCK_CHANGED = 3;
 

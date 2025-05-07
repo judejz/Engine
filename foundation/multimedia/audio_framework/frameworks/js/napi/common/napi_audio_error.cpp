@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-napi_status NapiAudioError::ThrowError(napi_env env, const char *napiMessage, int32_t napiCode)
+napi_status NapiAudioError::ThrowError(napi_env env, const char* napiMessage, int32_t napiCode)
 {
     napi_value message = nullptr;
     napi_value code = nullptr;
@@ -36,7 +36,7 @@ void NapiAudioError::ThrowError(napi_env env, int32_t code)
     napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
 }
 
-void NapiAudioError::ThrowError(napi_env env, int32_t code, const std::string &errMessage)
+void NapiAudioError::ThrowError(napi_env env, int32_t code, const std::string& errMessage)
 {
     std::string messageValue;
     if (code == NAPI_ERR_INVALID_PARAM || code == NAPI_ERR_INPUT_INVALID) {
@@ -53,13 +53,13 @@ napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode)
     return nullptr;
 }
 
-napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode, const std::string &errMessage)
+napi_value NapiAudioError::ThrowErrorAndReturn(napi_env env, int32_t errCode, const std::string& errMessage)
 {
     ThrowError(env, errCode, errMessage);
     return nullptr;
 }
 
-std::string NapiAudioError::GetMessageByCode(int32_t &code)
+std::string NapiAudioError::GetMessageByCode(int32_t& code)
 {
     std::string errMessage;
     switch (code) {

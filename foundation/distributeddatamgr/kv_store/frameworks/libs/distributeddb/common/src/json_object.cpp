@@ -25,15 +25,15 @@
 namespace DistributedDB {
 #ifndef OMIT_JSON
 namespace {
-    const uint32_t MAX_NEST_DEPTH = 100;
+const uint32_t MAX_NEST_DEPTH = 100;
 #ifdef JSONCPP_USE_BUILDER
-    const int JSON_VALUE_PRECISION = 16;
-    const std::string JSON_CONFIG_INDENTATION = "indentation";
-    const std::string JSON_CONFIG_COLLECT_COMMENTS = "collectComments";
-    const std::string JSON_CONFIG_PRECISION = "precision";
-    const std::string JSON_CONFIG_REJECT_DUP_KEYS = "rejectDupKeys";
+const int JSON_VALUE_PRECISION = 16;
+const std::string JSON_CONFIG_INDENTATION = "indentation";
+const std::string JSON_CONFIG_COLLECT_COMMENTS = "collectComments";
+const std::string JSON_CONFIG_PRECISION = "precision";
+const std::string JSON_CONFIG_REJECT_DUP_KEYS = "rejectDupKeys";
 #endif
-}
+} // namespace
 uint32_t JsonObject::maxNestDepth_ = MAX_NEST_DEPTH;
 
 uint32_t JsonObject::SetMaxNestDepth(uint32_t nestDepth)
@@ -44,14 +44,14 @@ uint32_t JsonObject::SetMaxNestDepth(uint32_t nestDepth)
     return preValue;
 }
 
-uint32_t JsonObject::CalculateNestDepth(const std::string &inString, int &errCode)
+uint32_t JsonObject::CalculateNestDepth(const std::string& inString, int& errCode)
 {
-    auto begin = reinterpret_cast<const uint8_t *>(inString.c_str());
+    auto begin = reinterpret_cast<const uint8_t*>(inString.c_str());
     auto end = begin + inString.size();
     return CalculateNestDepth(begin, end, errCode);
 }
 
-uint32_t JsonObject::CalculateNestDepth(const uint8_t *dataBegin, const uint8_t *dataEnd, int &errCode)
+uint32_t JsonObject::CalculateNestDepth(const uint8_t* dataBegin, const uint8_t* dataEnd, int& errCode)
 {
     if (dataBegin == nullptr || dataEnd == nullptr || dataBegin >= dataEnd) {
         errCode = -E_INVALID_ARGS;
@@ -89,13 +89,13 @@ uint32_t JsonObject::CalculateNestDepth(const uint8_t *dataBegin, const uint8_t 
     return maxDepth;
 }
 
-JsonObject::JsonObject(const JsonObject &other)
+JsonObject::JsonObject(const JsonObject& other)
 {
     isValid_ = other.isValid_;
     value_ = other.value_;
 }
 
-JsonObject& JsonObject::operator=(const JsonObject &other)
+JsonObject& JsonObject::operator=(const JsonObject& other)
 {
     if (&other != this) {
         isValid_ = other.isValid_;
@@ -104,11 +104,9 @@ JsonObject& JsonObject::operator=(const JsonObject &other)
     return *this;
 }
 
-JsonObject::JsonObject(const Json::Value &value) : isValid_(true), value_(value)
-{
-}
+JsonObject::JsonObject(const Json::Value& value) : isValid_(true), value_(value) {}
 
-int JsonObject::Parse(const std::string &inString)
+int JsonObject::Parse(const std::string& inString)
 {
     // The jsoncpp lib parser in strict mode will still regard root type jsonarray as valid, but we require jsonobject
     if (isValid_) {
@@ -130,8 +128,8 @@ int JsonObject::Parse(const std::string &inString)
     builder[JSON_CONFIG_REJECT_DUP_KEYS] = false;
     std::unique_ptr<Json::CharReader> const jsonReader(builder.newCharReader());
 
-    auto begin = reinterpret_cast<const std::string::value_type *>(inString.c_str());
-    auto end = reinterpret_cast<const std::string::value_type *>(inString.c_str() + inString.length());
+    auto begin = reinterpret_cast<const std::string::value_type*>(inString.c_str());
+    auto end = reinterpret_cast<const std::string::value_type*>(inString.c_str() + inString.length());
     if (!jsonReader->parse(begin, end, &value_, &errs)) {
         value_ = Json::Value();
         LOGE("[Json][Parse] Parse string to JsonValue fail, reason=%s.", errs.c_str());
@@ -155,7 +153,7 @@ int JsonObject::Parse(const std::string &inString)
     return E_OK;
 }
 
-int JsonObject::Parse(const std::vector<uint8_t> &inData)
+int JsonObject::Parse(const std::vector<uint8_t>& inData)
 {
     if (inData.empty()) {
         return -E_INVALID_ARGS;
@@ -163,7 +161,7 @@ int JsonObject::Parse(const std::vector<uint8_t> &inData)
     return Parse(inData.data(), inData.data() + inData.size());
 }
 
-int JsonObject::Parse(const uint8_t *dataBegin, const uint8_t *dataEnd)
+int JsonObject::Parse(const uint8_t* dataBegin, const uint8_t* dataEnd)
 {
     if (isValid_) {
         LOGE("[Json][Parse] Already Valid.");
@@ -198,8 +196,8 @@ int JsonObject::Parse(const uint8_t *dataBegin, const uint8_t *dataEnd)
     }
 #else
     Json::Reader reader(Json::Features::strictMode());
-    auto begin = reinterpret_cast<const std::string::value_type *>(dataBegin);
-    auto end = reinterpret_cast<const std::string::value_type *>(dataEnd);
+    auto begin = reinterpret_cast<const std::string::value_type*>(dataBegin);
+    auto end = reinterpret_cast<const std::string::value_type*>(dataEnd);
     // The endDoc parameter of reader::parse refer to the byte after the string itself
     if (!reader.parse(begin, end, value_, false)) {
         value_ = Json::Value();
@@ -247,7 +245,7 @@ std::string JsonObject::ToString() const
 #endif
 }
 
-bool JsonObject::IsFieldPathExist(const FieldPath &inPath) const
+bool JsonObject::IsFieldPathExist(const FieldPath& inPath) const
 {
     if (!isValid_) {
         LOGE("[Json][isExisted] Not Valid Yet.");
@@ -258,28 +256,28 @@ bool JsonObject::IsFieldPathExist(const FieldPath &inPath) const
     return (errCode == E_OK);
 }
 
-int JsonObject::GetFieldTypeByFieldPath(const FieldPath &inPath, FieldType &outType) const
+int JsonObject::GetFieldTypeByFieldPath(const FieldPath& inPath, FieldType& outType) const
 {
     if (!isValid_) {
         LOGE("[Json][GetType] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
     return GetFieldTypeByJsonValue(valueNode, outType);
 }
 
-int JsonObject::GetFieldValueByFieldPath(const FieldPath &inPath, FieldValue &outValue) const
+int JsonObject::GetFieldValueByFieldPath(const FieldPath& inPath, FieldValue& outValue) const
 {
     if (!isValid_) {
         LOGE("[Json][GetValue] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -310,14 +308,14 @@ int JsonObject::GetFieldValueByFieldPath(const FieldPath &inPath, FieldValue &ou
     return E_OK;
 }
 
-int JsonObject::GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &outSubPath) const
+int JsonObject::GetSubFieldPath(const FieldPath& inPath, std::set<FieldPath>& outSubPath) const
 {
     if (!isValid_) {
         LOGE("[Json][GetSubPath] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -326,7 +324,7 @@ int JsonObject::GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &ou
     }
     // Note: the subFields JsonCpp returnout will be different from each other
     std::vector<std::string> subFields = valueNode.getMemberNames();
-    for (const auto &eachSubField : subFields) {
+    for (const auto& eachSubField : subFields) {
         FieldPath eachSubPath = inPath;
         eachSubPath.emplace_back(eachSubField);
         outSubPath.insert(eachSubPath);
@@ -334,9 +332,9 @@ int JsonObject::GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &ou
     return E_OK;
 }
 
-int JsonObject::GetSubFieldPath(const std::set<FieldPath> &inPath, std::set<FieldPath> &outSubPath) const
+int JsonObject::GetSubFieldPath(const std::set<FieldPath>& inPath, std::set<FieldPath>& outSubPath) const
 {
-    for (const auto &eachPath : inPath) {
+    for (const auto& eachPath : inPath) {
         int errCode = GetSubFieldPath(eachPath, outSubPath);
         if (errCode != E_OK) {
             return errCode;
@@ -345,14 +343,14 @@ int JsonObject::GetSubFieldPath(const std::set<FieldPath> &inPath, std::set<Fiel
     return E_OK;
 }
 
-int JsonObject::GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldPath, FieldType> &outSubPathType) const
+int JsonObject::GetSubFieldPathAndType(const FieldPath& inPath, std::map<FieldPath, FieldType>& outSubPathType) const
 {
     if (!isValid_) {
         LOGE("[Json][GetSubPathType] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -361,7 +359,7 @@ int JsonObject::GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldPa
     }
     // Note: the subFields JsonCpp returnout will be different from each other
     std::vector<std::string> subFields = valueNode.getMemberNames();
-    for (const auto &eachSubField : subFields) {
+    for (const auto& eachSubField : subFields) {
         FieldPath eachSubPath = inPath;
         eachSubPath.push_back(eachSubField);
         FieldType eachSubType;
@@ -374,10 +372,10 @@ int JsonObject::GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldPa
     return E_OK;
 }
 
-int JsonObject::GetSubFieldPathAndType(const std::set<FieldPath> &inPath,
-    std::map<FieldPath, FieldType> &outSubPathType) const
+int JsonObject::GetSubFieldPathAndType(
+    const std::set<FieldPath>& inPath, std::map<FieldPath, FieldType>& outSubPathType) const
 {
-    for (const auto &eachPath : inPath) {
+    for (const auto& eachPath : inPath) {
         int errCode = GetSubFieldPathAndType(eachPath, outSubPathType);
         if (errCode != E_OK) {
             return errCode;
@@ -386,14 +384,14 @@ int JsonObject::GetSubFieldPathAndType(const std::set<FieldPath> &inPath,
     return E_OK;
 }
 
-int JsonObject::GetArraySize(const FieldPath &inPath, uint32_t &outSize) const
+int JsonObject::GetArraySize(const FieldPath& inPath, uint32_t& outSize) const
 {
     if (!isValid_) {
         LOGE("[Json][GetArraySize] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -404,15 +402,15 @@ int JsonObject::GetArraySize(const FieldPath &inPath, uint32_t &outSize) const
     return E_OK;
 }
 
-int JsonObject::GetArrayContentOfStringOrStringArray(const FieldPath &inPath,
-    std::vector<std::vector<std::string>> &outContent) const
+int JsonObject::GetArrayContentOfStringOrStringArray(
+    const FieldPath& inPath, std::vector<std::vector<std::string>>& outContent) const
 {
     if (!isValid_) {
         LOGE("[Json][GetArrayContent] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         LOGW("[Json][GetArrayContent] Get JsonValue Fail=%d.", errCode);
         return errCode;
@@ -422,9 +420,9 @@ int JsonObject::GetArrayContentOfStringOrStringArray(const FieldPath &inPath,
         return -E_NOT_SUPPORT;
     }
     for (uint32_t index = 0; index < valueNode.size(); index++) {
-        const Json::Value &eachArrayItem = valueNode[index];
+        const Json::Value& eachArrayItem = valueNode[index];
         if (eachArrayItem.isString()) {
-            outContent.emplace_back(std::vector<std::string>({eachArrayItem.asString()}));
+            outContent.emplace_back(std::vector<std::string>({ eachArrayItem.asString() }));
             continue;
         }
         if (eachArrayItem.isArray()) {
@@ -446,8 +444,8 @@ int JsonObject::GetArrayContentOfStringOrStringArray(const FieldPath &inPath,
 }
 
 namespace {
-bool InsertFieldCheckParameter(const FieldPath &inPath, FieldType inType, const FieldValue &inValue,
-    uint32_t maxNestDepth)
+bool InsertFieldCheckParameter(
+    const FieldPath& inPath, FieldType inType, const FieldValue& inValue, uint32_t maxNestDepth)
 {
     if (inPath.empty() || inPath.size() > maxNestDepth || inType == FieldType::LEAF_FIELD_ARRAY ||
         inType == FieldType::INTERNAL_FIELD_OBJECT) {
@@ -457,7 +455,7 @@ bool InsertFieldCheckParameter(const FieldPath &inPath, FieldType inType, const 
     return !(inType == FieldType::LEAF_FIELD_DOUBLE && !std::isfinite(inValue.doubleValue));
 }
 
-void LeafJsonNodeAppendValue(Json::Value &leafNode, FieldType inType, const FieldValue &inValue)
+void LeafJsonNodeAppendValue(Json::Value& leafNode, FieldType inType, const FieldValue& inValue)
 {
     if (inType == FieldType::LEAF_FIELD_STRING) {
         leafNode.append(Json::Value(inValue.stringValue));
@@ -465,7 +463,7 @@ void LeafJsonNodeAppendValue(Json::Value &leafNode, FieldType inType, const Fiel
 }
 
 // Function design for InsertField call on an null-type Json::Value
-void LeafJsonNodeAssignValue(Json::Value &leafNode, FieldType inType, const FieldValue &inValue)
+void LeafJsonNodeAssignValue(Json::Value& leafNode, FieldType inType, const FieldValue& inValue)
 {
     switch (inType) {
         case FieldType::LEAF_FIELD_BOOL:
@@ -494,10 +492,10 @@ void LeafJsonNodeAssignValue(Json::Value &leafNode, FieldType inType, const Fiel
             return;
     }
 }
-}
+} // namespace
 
 // move the nearest to the leaf of inPath, if not exist, will create it, else it should be an array object.
-int JsonObject::MoveToPath(const FieldPath &inPath, Json::Value *&exact, Json::Value *&nearest)
+int JsonObject::MoveToPath(const FieldPath& inPath, Json::Value*& exact, Json::Value*& nearest)
 {
     uint32_t nearDepth = 0;
     int errCode = LocateJsonValueByFieldPath(inPath, exact, nearest, nearDepth);
@@ -520,7 +518,7 @@ int JsonObject::MoveToPath(const FieldPath &inPath, Json::Value *&exact, Json::V
     return E_OK;
 }
 
-int JsonObject::InsertField(const FieldPath &inPath, const JsonObject &inValue, bool isAppend)
+int JsonObject::InsertField(const FieldPath& inPath, const JsonObject& inValue, bool isAppend)
 {
     if (inPath.empty() || inPath.size() > maxNestDepth_ || !inValue.IsValid()) {
         return -E_INVALID_ARGS;
@@ -529,8 +527,8 @@ int JsonObject::InsertField(const FieldPath &inPath, const JsonObject &inValue, 
         value_ = Json::Value(Json::ValueType::objectValue);
         isValid_ = true;
     }
-    Json::Value *exact = nullptr;
-    Json::Value *nearest = nullptr;
+    Json::Value* exact = nullptr;
+    Json::Value* nearest = nullptr;
     int errCode = MoveToPath(inPath, exact, nearest);
     if (errCode != E_OK) {
         return errCode;
@@ -544,7 +542,7 @@ int JsonObject::InsertField(const FieldPath &inPath, const JsonObject &inValue, 
     return E_OK;
 }
 
-int JsonObject::InsertField(const FieldPath &inPath, FieldType inType, const FieldValue &inValue, bool isAppend)
+int JsonObject::InsertField(const FieldPath& inPath, FieldType inType, const FieldValue& inValue, bool isAppend)
 {
     if (!InsertFieldCheckParameter(inPath, inType, inValue, maxNestDepth_)) {
         return -E_INVALID_ARGS;
@@ -554,8 +552,8 @@ int JsonObject::InsertField(const FieldPath &inPath, FieldType inType, const Fie
         value_ = Json::Value(Json::ValueType::objectValue);
         isValid_ = true;
     }
-    Json::Value *exact = nullptr;
-    Json::Value *nearest = nullptr;
+    Json::Value* exact = nullptr;
+    Json::Value* nearest = nullptr;
     int errCode = MoveToPath(inPath, exact, nearest);
     if (errCode != E_OK) {
         return errCode;
@@ -569,7 +567,7 @@ int JsonObject::InsertField(const FieldPath &inPath, FieldType inType, const Fie
     return E_OK;
 }
 
-int JsonObject::DeleteField(const FieldPath &inPath)
+int JsonObject::DeleteField(const FieldPath& inPath)
 {
     if (!isValid_) {
         LOGE("[Json][DeleteField] Not Valid Yet.");
@@ -578,8 +576,8 @@ int JsonObject::DeleteField(const FieldPath &inPath)
     if (inPath.empty()) {
         return -E_INVALID_ARGS;
     }
-    Json::Value *exact = nullptr;
-    Json::Value *nearest = nullptr;
+    Json::Value* exact = nullptr;
+    Json::Value* nearest = nullptr;
     uint32_t nearDepth = 0;
     int errCode = LocateJsonValueByFieldPath(inPath, exact, nearest, nearDepth);
     if (errCode != E_OK) { // Path not exist
@@ -594,15 +592,15 @@ int JsonObject::DeleteField(const FieldPath &inPath)
     return E_OK;
 }
 
-int JsonObject::GetStringArrayContentByJsonValue(const Json::Value &value,
-    std::vector<std::string> &outStringArray) const
+int JsonObject::GetStringArrayContentByJsonValue(
+    const Json::Value& value, std::vector<std::string>& outStringArray) const
 {
     if (value.type() != Json::ValueType::arrayValue) {
         LOGE("[Json][GetStringArrayByValue] Not an array.");
         return -E_NOT_SUPPORT;
     }
     for (uint32_t index = 0; index < value.size(); index++) {
-        const Json::Value &eachArrayItem = value[index];
+        const Json::Value& eachArrayItem = value[index];
         if (!eachArrayItem.isString()) {
             LOGE("[Json][GetStringArrayByValue] Index=%u in Array is not string.", index);
             outStringArray.clear();
@@ -613,7 +611,7 @@ int JsonObject::GetStringArrayContentByJsonValue(const Json::Value &value,
     return E_OK;
 }
 
-int JsonObject::GetFieldTypeByJsonValue(const Json::Value &value, FieldType &outType) const
+int JsonObject::GetFieldTypeByJsonValue(const Json::Value& value, FieldType& outType) const
 {
     Json::ValueType valueType = value.type();
     switch (valueType) {
@@ -670,15 +668,15 @@ int JsonObject::GetFieldTypeByJsonValue(const Json::Value &value, FieldType &out
     return E_OK;
 }
 
-const Json::Value &JsonObject::GetJsonValueByFieldPath(const FieldPath &inPath, int &errCode) const
+const Json::Value& JsonObject::GetJsonValueByFieldPath(const FieldPath& inPath, int& errCode) const
 {
     // Root path always exist
     if (inPath.empty()) {
         errCode = E_OK;
         return value_;
     }
-    const Json::Value *valueNode = &value_;
-    for (const auto &eachPathSegment : inPath) {
+    const Json::Value* valueNode = &value_;
+    for (const auto& eachPathSegment : inPath) {
         if ((valueNode->type() != Json::ValueType::objectValue) || (!valueNode->isMember(eachPathSegment))) {
             // Current JsonValue is not an object, or no such member field
             errCode = -E_INVALID_PATH;
@@ -690,8 +688,8 @@ const Json::Value &JsonObject::GetJsonValueByFieldPath(const FieldPath &inPath, 
     return *valueNode;
 }
 
-int JsonObject::LocateJsonValueByFieldPath(const FieldPath &inPath, Json::Value *&exact,
-    Json::Value *&nearest, uint32_t &nearDepth)
+int JsonObject::LocateJsonValueByFieldPath(
+    const FieldPath& inPath, Json::Value*& exact, Json::Value*& nearest, uint32_t& nearDepth)
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -702,7 +700,7 @@ int JsonObject::LocateJsonValueByFieldPath(const FieldPath &inPath, Json::Value 
     if (inPath.empty()) {
         return E_OK;
     }
-    for (const auto &eachPathSegment : inPath) {
+    for (const auto& eachPathSegment : inPath) {
         nearest = exact; // Let "nearest" trace "exact" before "exact" go deeper
         if (nearest != &value_) {
             nearDepth++; // For each "nearest" trace up "exact", increase nearDepth to indicate where it is.
@@ -721,14 +719,14 @@ int JsonObject::LocateJsonValueByFieldPath(const FieldPath &inPath, Json::Value 
     return E_OK;
 }
 
-int JsonObject::GetObjectArrayByFieldPath(const FieldPath &inPath, std::vector<JsonObject> &outArray) const
+int JsonObject::GetObjectArrayByFieldPath(const FieldPath& inPath, std::vector<JsonObject>& outArray) const
 {
     if (!isValid_) {
         LOGE("[Json][GetValue] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         LOGE("[Json][GetValue] Get json value failed. %d", errCode);
         return errCode;
@@ -744,14 +742,14 @@ int JsonObject::GetObjectArrayByFieldPath(const FieldPath &inPath, std::vector<J
     return E_OK;
 }
 
-int JsonObject::GetObjectByFieldPath(const FieldPath &inPath, JsonObject &outObj) const
+int JsonObject::GetObjectByFieldPath(const FieldPath& inPath, JsonObject& outObj) const
 {
     if (!isValid_) {
         LOGE("[Json][GetValue] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         LOGE("[Json][GetValue] Get json value failed. %d", errCode);
         return errCode;
@@ -765,14 +763,14 @@ int JsonObject::GetObjectByFieldPath(const FieldPath &inPath, JsonObject &outObj
     return E_OK;
 }
 
-int JsonObject::GetStringArrayByFieldPath(const FieldPath &inPath, std::vector<std::string> &outArray) const
+int JsonObject::GetStringArrayByFieldPath(const FieldPath& inPath, std::vector<std::string>& outArray) const
 {
     if (!isValid_) {
         LOGE("[Json][GetValue] Not Valid Yet.");
         return -E_NOT_PERMIT;
     }
     int errCode = E_OK;
-    const Json::Value &valueNode = GetJsonValueByFieldPath(inPath, errCode);
+    const Json::Value& valueNode = GetJsonValueByFieldPath(inPath, errCode);
     if (errCode != E_OK) {
         LOGE("[Json][GetValue] Get json value failed. %d", errCode);
         return errCode;
@@ -781,21 +779,21 @@ int JsonObject::GetStringArrayByFieldPath(const FieldPath &inPath, std::vector<s
     return GetStringArrayContentByJsonValue(valueNode, outArray);
 }
 
-#else // OMIT_JSON
+#else  // OMIT_JSON
 uint32_t JsonObject::SetMaxNestDepth(uint32_t nestDepth)
 {
     (void)nestDepth;
     return 0;
 }
 
-uint32_t JsonObject::CalculateNestDepth(const std::string &inString, int &errCode)
+uint32_t JsonObject::CalculateNestDepth(const std::string& inString, int& errCode)
 {
     (void)inString;
     (void)errCode;
     return 0;
 }
 
-uint32_t JsonObject::CalculateNestDepth(const uint8_t *dataBegin, const uint8_t *dataEnd, int &errCode)
+uint32_t JsonObject::CalculateNestDepth(const uint8_t* dataBegin, const uint8_t* dataEnd, int& errCode)
 {
     (void)dataBegin;
     (void)dataEnd;
@@ -803,25 +801,25 @@ uint32_t JsonObject::CalculateNestDepth(const uint8_t *dataBegin, const uint8_t 
     return 0;
 }
 
-JsonObject::JsonObject(const JsonObject &other) = default;
+JsonObject::JsonObject(const JsonObject& other) = default;
 
-JsonObject& JsonObject::operator=(const JsonObject &other) = default;
+JsonObject& JsonObject::operator=(const JsonObject& other) = default;
 
-int JsonObject::Parse(const std::string &inString)
+int JsonObject::Parse(const std::string& inString)
 {
     (void)inString;
     LOGW("[Json][Parse] Json Omit From Compile.");
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::Parse(const std::vector<uint8_t> &inData)
+int JsonObject::Parse(const std::vector<uint8_t>& inData)
 {
     (void)inData;
     LOGW("[Json][Parse] Json Omit From Compile.");
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::Parse(const uint8_t *dataBegin, const uint8_t *dataEnd)
+int JsonObject::Parse(const uint8_t* dataBegin, const uint8_t* dataEnd)
 {
     (void)dataBegin;
     (void)dataEnd;
@@ -839,71 +837,71 @@ std::string JsonObject::ToString() const
     return std::string();
 }
 
-bool JsonObject::IsFieldPathExist(const FieldPath &inPath) const
+bool JsonObject::IsFieldPathExist(const FieldPath& inPath) const
 {
     (void)inPath;
     return false;
 }
 
-int JsonObject::GetFieldTypeByFieldPath(const FieldPath &inPath, FieldType &outType) const
+int JsonObject::GetFieldTypeByFieldPath(const FieldPath& inPath, FieldType& outType) const
 {
     (void)inPath;
     (void)outType;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetFieldValueByFieldPath(const FieldPath &inPath, FieldValue &outValue) const
+int JsonObject::GetFieldValueByFieldPath(const FieldPath& inPath, FieldValue& outValue) const
 {
     (void)inPath;
     (void)outValue;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &outSubPath) const
+int JsonObject::GetSubFieldPath(const FieldPath& inPath, std::set<FieldPath>& outSubPath) const
 {
     (void)inPath;
     (void)outSubPath;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetSubFieldPath(const std::set<FieldPath> &inPath, std::set<FieldPath> &outSubPath) const
+int JsonObject::GetSubFieldPath(const std::set<FieldPath>& inPath, std::set<FieldPath>& outSubPath) const
 {
     (void)inPath;
     (void)outSubPath;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldPath, FieldType> &outSubPathType) const
+int JsonObject::GetSubFieldPathAndType(const FieldPath& inPath, std::map<FieldPath, FieldType>& outSubPathType) const
 {
     (void)inPath;
     (void)outSubPathType;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetSubFieldPathAndType(const std::set<FieldPath> &inPath,
-    std::map<FieldPath, FieldType> &outSubPathType) const
+int JsonObject::GetSubFieldPathAndType(
+    const std::set<FieldPath>& inPath, std::map<FieldPath, FieldType>& outSubPathType) const
 {
     (void)inPath;
     (void)outSubPathType;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetArraySize(const FieldPath &inPath, uint32_t &outSize) const
+int JsonObject::GetArraySize(const FieldPath& inPath, uint32_t& outSize) const
 {
     (void)inPath;
     (void)outSize;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetArrayContentOfStringOrStringArray(const FieldPath &inPath,
-    std::vector<std::vector<std::string>> &outContent) const
+int JsonObject::GetArrayContentOfStringOrStringArray(
+    const FieldPath& inPath, std::vector<std::vector<std::string>>& outContent) const
 {
     (void)inPath;
     (void)outContent;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::InsertField(const FieldPath &inPath, FieldType inType, const FieldValue &inValue)
+int JsonObject::InsertField(const FieldPath& inPath, FieldType inType, const FieldValue& inValue)
 {
     (void)inPath;
     (void)inType;
@@ -911,7 +909,7 @@ int JsonObject::InsertField(const FieldPath &inPath, FieldType inType, const Fie
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::InsertField(const FieldPath &inPath, const JsonObject &inValue, bool isAppend = false)
+int JsonObject::InsertField(const FieldPath& inPath, const JsonObject& inValue, bool isAppend = false)
 {
     (void)inPath;
     (void)inValue;
@@ -919,13 +917,13 @@ int JsonObject::InsertField(const FieldPath &inPath, const JsonObject &inValue, 
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::DeleteField(const FieldPath &inPath)
+int JsonObject::DeleteField(const FieldPath& inPath)
 {
     (void)inPath;
     return -E_NOT_PERMIT;
 }
 
-int JsonObject::GetArrayValueByFieldPath(const FieldPath &inPath, JsonObject &outArray) const
+int JsonObject::GetArrayValueByFieldPath(const FieldPath& inPath, JsonObject& outArray) const
 {
     (void)inPath;
     (void)outArray;

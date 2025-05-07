@@ -53,20 +53,11 @@ public:
         ALL = 100
     };
 
-    enum AudioRingMode {
-        RINGER_MODE_SILENT = 0,
-        RINGER_MODE_VIBRATE,
-        RINGER_MODE_NORMAL
-    };
+    enum AudioRingMode { RINGER_MODE_SILENT = 0, RINGER_MODE_VIBRATE, RINGER_MODE_NORMAL };
 
-    enum InterruptMode {
-        SHARE_MODE = 0,
-        INDEPENDENT_MODE = 1
-    };
+    enum InterruptMode { SHARE_MODE = 0, INDEPENDENT_MODE = 1 };
 
-    enum FocusType {
-        FOCUS_TYPE_RECORDING
-    };
+    enum FocusType { FOCUS_TYPE_RECORDING };
 
     enum CapturerType {
         TYPE_INVALID = -1,
@@ -112,11 +103,11 @@ public:
     static bool IsLegalInputArgumentSpatializationSceneType(int32_t spatializationSceneType);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_status InitAudioEnum(napi_env env, napi_value exports);
     static napi_status InitAudioExternEnum(napi_env env, napi_value exports);
     static napi_value Construct(napi_env env, napi_callback_info info);
-    static NapiAudioEnum* SetValue(napi_env env, napi_callback_info info, napi_value *args, napi_value &result);
+    static NapiAudioEnum* SetValue(napi_env env, napi_callback_info info, napi_value* args, napi_value& result);
     static NapiAudioEnum* GetValue(napi_env env, napi_callback_info info);
     static napi_value GetAudioSampleFormat(napi_env env, napi_callback_info info);
     static napi_value SetAudioSampleFormat(napi_env env, napi_callback_info info);
@@ -135,10 +126,9 @@ private:
     static napi_value GetDeviceType(napi_env env, napi_callback_info info);
     static napi_value SetDeviceType(napi_env env, napi_callback_info info);
 
-    static napi_value CreateEnumObject(const napi_env &env, const std::map<std::string, int32_t> &map,
-        napi_ref &ref);
-    static napi_value CreateEnumInt64Object(const napi_env &env, const std::map<std::string, uint64_t> &map,
-        napi_ref &ref);
+    static napi_value CreateEnumObject(const napi_env& env, const std::map<std::string, int32_t>& map, napi_ref& ref);
+    static napi_value CreateEnumInt64Object(
+        const napi_env& env, const std::map<std::string, uint64_t>& map, napi_ref& ref);
     static napi_value CreateLocalNetworkIdObject(napi_env env);
     static napi_value CreateDefaultVolumeGroupIdObject(napi_env env);
     static napi_value CreateDefaultInterruptIdObject(napi_env env);

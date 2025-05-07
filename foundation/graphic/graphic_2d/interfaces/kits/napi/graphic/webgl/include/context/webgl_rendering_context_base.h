@@ -28,7 +28,7 @@ extern "C" {
 
 namespace OHOS {
 namespace Rosen {
-class WebGLRenderingContextBase  {
+class WebGLRenderingContextBase {
 public:
     static const GLenum DEPTH_BUFFER_BIT = 0x00000100;
     static const GLenum STENCIL_BUFFER_BIT = 0x00000400;
@@ -448,7 +448,7 @@ public:
     static napi_value GetVertexAttrib(napi_env env, napi_callback_info info);
     static napi_value GetDrawingBufferWidth(napi_env env, napi_callback_info info);
     static napi_value GetDrawingBufferHeight(napi_env env, napi_callback_info info);
-    static void GetRenderingContextBasePropertyDesc(std::vector<napi_property_descriptor> &props);
+    static void GetRenderingContextBasePropertyDesc(std::vector<napi_property_descriptor>& props);
     static void SetError(napi_env env, napi_value thisVar, GLenum error, std::string func, int32_t line);
 };
 } // namespace Rosen

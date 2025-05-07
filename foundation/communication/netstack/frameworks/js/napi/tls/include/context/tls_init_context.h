@@ -28,16 +28,16 @@ namespace OHOS::NetStack::TlsSocket {
 class TLSInitContext final : public BaseContext {
 public:
     TLSInitContext() = delete;
-    explicit TLSInitContext(napi_env env, EventManager *manager);
+    explicit TLSInitContext(napi_env env, EventManager* manager);
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
 public:
-    EventManager *extManager_ = nullptr;
+    EventManager* extManager_ = nullptr;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::TlsSocket
 #endif // TLS_INIT_CONTEXT_H

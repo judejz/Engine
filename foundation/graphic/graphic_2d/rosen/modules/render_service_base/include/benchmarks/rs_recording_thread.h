@@ -44,16 +44,16 @@ public:
         HIGH_SPPED_RECORDING,
     };
 
-    RSRecordingThread(RenderContext* context) : renderContext_(context){};
+    RSRecordingThread(RenderContext* context) : renderContext_(context) {};
     ~RSRecordingThread();
 
     static RSRecordingThread& Instance(RenderContext* context);
     void Start();
     bool IsIdle();
-    void PostTask(const std::function<void()> & task);
+    void PostTask(const std::function<void()>& task);
     bool CheckAndRecording();
     void FinishRecordingOneFrame();
-    void RecordingToFile(const std::shared_ptr<Drawing::DrawCmdList> & drawCmdList);
+    void RecordingToFile(const std::shared_ptr<Drawing::DrawCmdList>& drawCmdList);
     [[nodiscard]] int GetCurDumpFrame() const
     {
         return curDumpFrame_;
@@ -70,7 +70,7 @@ private:
     std::shared_ptr<Drawing::GPUContext> CreateShareGrContext();
 
     const static size_t RECORDING_PARCEL_CAPCITY = 234 * 1000 * 1024;
-    RenderContext *renderContext_ = nullptr;
+    RenderContext* renderContext_ = nullptr;
 #ifdef RS_ENABLE_GL
     EGLContext eglShareContext_ = EGL_NO_CONTEXT;
 #endif

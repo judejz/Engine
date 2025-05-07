@@ -30,7 +30,7 @@
 #endif
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "AudioRecorderNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "AudioRecorderNapi" };
 }
 
 namespace OHOS {
@@ -42,14 +42,10 @@ constexpr int32_t DEFAULT_AUDIO_SAMPLE_RATE = 48000;
 constexpr int32_t DEFAULT_NUMBER_OF_CHANNELS = 2;
 
 AudioRecorderNapi::AudioRecorderProperties::AudioRecorderProperties()
-    : sourceType(AUDIO_SOURCE_DEFAULT),
-      outputFormatType(FORMAT_DEFAULT),
-      audioCodecFormat(AUDIO_DEFAULT),
-      encodeBitRate(DEFAULT_AUDIO_ENCODER_BIT_RATE),
-      audioSampleRate(DEFAULT_AUDIO_SAMPLE_RATE),
+    : sourceType(AUDIO_SOURCE_DEFAULT), outputFormatType(FORMAT_DEFAULT), audioCodecFormat(AUDIO_DEFAULT),
+      encodeBitRate(DEFAULT_AUDIO_ENCODER_BIT_RATE), audioSampleRate(DEFAULT_AUDIO_SAMPLE_RATE),
       numberOfChannels(DEFAULT_NUMBER_OF_CHANNELS)
-{
-}
+{}
 
 AudioRecorderNapi::AudioRecorderProperties::~AudioRecorderProperties() = default;
 
@@ -73,16 +69,11 @@ AudioRecorderNapi::~AudioRecorderNapi()
 
 napi_value AudioRecorderNapi::Init(napi_env env, napi_value exports)
 {
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("prepare", Prepare),
-        DECLARE_NAPI_FUNCTION("start", Start),
-        DECLARE_NAPI_FUNCTION("pause", Pause),
-        DECLARE_NAPI_FUNCTION("resume", Resume),
-        DECLARE_NAPI_FUNCTION("stop", Stop),
-        DECLARE_NAPI_FUNCTION("reset", Reset),
-        DECLARE_NAPI_FUNCTION("release", Release),
-        DECLARE_NAPI_FUNCTION("on", On)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("prepare", Prepare),
+        DECLARE_NAPI_FUNCTION("start", Start), DECLARE_NAPI_FUNCTION("pause", Pause),
+        DECLARE_NAPI_FUNCTION("resume", Resume), DECLARE_NAPI_FUNCTION("stop", Stop),
+        DECLARE_NAPI_FUNCTION("reset", Reset), DECLARE_NAPI_FUNCTION("release", Release),
+        DECLARE_NAPI_FUNCTION("on", On) };
     napi_property_descriptor staticProperty[] = {
         DECLARE_NAPI_STATIC_FUNCTION("createAudioRecorder", CreateAudioRecorder),
     };
@@ -117,7 +108,7 @@ napi_value AudioRecorderNapi::Constructor(napi_env env, napi_callback_info info)
         return result;
     }
 
-    AudioRecorderNapi *recorderNapi = new(std::nothrow) AudioRecorderNapi();
+    AudioRecorderNapi* recorderNapi = new (std::nothrow) AudioRecorderNapi();
     CHECK_AND_RETURN_RET_LOG(recorderNapi != nullptr, nullptr, "No memory");
 
     recorderNapi->env_ = env;
@@ -134,8 +125,8 @@ napi_value AudioRecorderNapi::Constructor(napi_env env, napi_callback_info info)
         (void)recorderNapi->recorderImpl_->SetRecorderCallback(recorderNapi->callbackNapi_);
     }
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(recorderNapi),
-        AudioRecorderNapi::Destructor, nullptr, nullptr);
+    status =
+        napi_wrap(env, jsThis, reinterpret_cast<void*>(recorderNapi), AudioRecorderNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         napi_get_undefined(env, &result);
         delete recorderNapi;
@@ -147,12 +138,12 @@ napi_value AudioRecorderNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void AudioRecorderNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void AudioRecorderNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        delete reinterpret_cast<AudioRecorderNapi *>(nativeObject);
+        delete reinterpret_cast<AudioRecorderNapi*>(nativeObject);
     }
     MEDIA_LOGD("Destructor success");
 }
@@ -201,8 +192,9 @@ napi_value AudioRecorderNapi::CreateAudioRecorderAsync(napi_env env, napi_callba
     asyncCtx->JsResult = std::make_unique<MediaJsResultInstance>(constructor_);
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "CreateAudioRecorderAsync", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     MEDIA_LOGD("CreateAudioRecorderAsync Out");
@@ -215,7 +207,7 @@ napi_value AudioRecorderNapi::Prepare(napi_env env, napi_callback_info info)
     napi_value undefinedResult = nullptr;
     napi_get_undefined(env, &undefinedResult);
     napi_value jsThis = nullptr;
-    napi_value args[1] = {nullptr};
+    napi_value args[1] = { nullptr };
 
     size_t argCount = 1;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
@@ -228,15 +220,15 @@ napi_value AudioRecorderNapi::Prepare(napi_env env, napi_callback_info info)
     if (!SystemPermission()) {
         asyncCtx->SignError(MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder no system app");
     }
- 
+
     if (!MediaPermission::CheckMicPermission()) {
         asyncCtx->SignError(MSERR_EXT_API9_NO_PERMISSION, "CreateVideoRecorder no MicPermission");
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_valuetype valueType = napi_undefined;
     if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_object) {
@@ -271,7 +263,7 @@ napi_value AudioRecorderNapi::Prepare(napi_env env, napi_callback_info info)
     return undefinedResult;
 }
 
-bool AudioRecorderNapi::GetAudioEncAndFileFormat(napi_env env, napi_value args, AudioRecorderProperties &properties)
+bool AudioRecorderNapi::GetAudioEncAndFileFormat(napi_env env, napi_value args, AudioRecorderProperties& properties)
 {
     bool ret = false;
     properties.outputFormatType = FORMAT_MPEG_4;
@@ -323,7 +315,7 @@ bool AudioRecorderNapi::GetAudioEncAndFileFormat(napi_env env, napi_value args, 
     return true;
 }
 
-int32_t AudioRecorderNapi::GetAudioProperties(napi_env env, napi_value args, AudioRecorderProperties &properties)
+int32_t AudioRecorderNapi::GetAudioProperties(napi_env env, napi_value args, AudioRecorderProperties& properties)
 {
     properties.sourceType = AUDIO_MIC;
 
@@ -345,7 +337,7 @@ int32_t AudioRecorderNapi::GetAudioProperties(napi_env env, napi_value args, Aud
     return MSERR_OK;
 }
 
-int32_t AudioRecorderNapi::GetAudioUriPath(napi_env env, napi_value args, std::string &uriPath)
+int32_t AudioRecorderNapi::GetAudioUriPath(napi_env env, napi_value args, std::string& uriPath)
 {
     bool exist = false;
     napi_status status = napi_has_named_property(env, args, "uri", &exist);
@@ -355,7 +347,7 @@ int32_t AudioRecorderNapi::GetAudioUriPath(napi_env env, napi_value args, std::s
     status = napi_get_named_property(env, args, "uri", &configItem);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, MSERR_INVALID_OPERATION, "can not get uri property");
 
-    char buffer[PATH_MAX] = {0};
+    char buffer[PATH_MAX] = { 0 };
     size_t bytesToCopy = 0;
     status = napi_get_value_string_latin1(env, configItem, buffer, PATH_MAX - 1, &bytesToCopy);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, MSERR_INVALID_OPERATION, "can not get uri content");
@@ -364,7 +356,7 @@ int32_t AudioRecorderNapi::GetAudioUriPath(napi_env env, napi_value args, std::s
     return MSERR_OK;
 }
 
-int32_t AudioRecorderNapi::OnPrepare(const std::string &uriPath, const AudioRecorderProperties &properties)
+int32_t AudioRecorderNapi::OnPrepare(const std::string& uriPath, const AudioRecorderProperties& properties)
 {
     CHECK_AND_RETURN_RET_LOG(recorderImpl_ != nullptr, MSERR_INVALID_OPERATION, "No memory");
     int32_t sourceId = -1;
@@ -412,10 +404,10 @@ napi_value AudioRecorderNapi::Start(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(recorderNapi->recorderImpl_ != nullptr, undefinedResult, "No memory");
     CHECK_AND_RETURN_RET_LOG(recorderNapi->taskQue_ != nullptr, undefinedResult, "No TaskQue");
@@ -449,10 +441,10 @@ napi_value AudioRecorderNapi::Pause(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(recorderNapi->recorderImpl_ != nullptr, undefinedResult, "No memory");
     CHECK_AND_RETURN_RET_LOG(recorderNapi->taskQue_ != nullptr, undefinedResult, "No TaskQue");
@@ -482,10 +474,10 @@ napi_value AudioRecorderNapi::Resume(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(recorderNapi->recorderImpl_ != nullptr, undefinedResult, "No memory");
     CHECK_AND_RETURN_RET_LOG(recorderNapi->taskQue_ != nullptr, undefinedResult, "No TaskQue");
@@ -518,10 +510,10 @@ napi_value AudioRecorderNapi::Stop(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(recorderNapi->recorderImpl_ != nullptr, undefinedResult, "No memory");
     CHECK_AND_RETURN_RET_LOG(recorderNapi->taskQue_ != nullptr, undefinedResult, "No TaskQue");
@@ -551,10 +543,10 @@ napi_value AudioRecorderNapi::Reset(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(recorderNapi->recorderImpl_ != nullptr, undefinedResult, "No memory");
     CHECK_AND_RETURN_RET_LOG(recorderNapi->taskQue_ != nullptr, undefinedResult, "No TaskQue");
@@ -584,10 +576,10 @@ napi_value AudioRecorderNapi::Release(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(recorderNapi->recorderImpl_ != nullptr, undefinedResult, "No memory");
     CHECK_AND_RETURN_RET_LOG(recorderNapi->taskQue_ != nullptr, undefinedResult, "No TaskQue");
@@ -620,10 +612,10 @@ napi_value AudioRecorderNapi::On(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, undefinedResult,
-        "Failed to retrieve instance");
+    AudioRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && recorderNapi != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
     napi_valuetype valueType1 = napi_undefined;
@@ -645,7 +637,7 @@ napi_value AudioRecorderNapi::On(napi_env env, napi_callback_info info)
     return undefinedResult;
 }
 
-int32_t AudioRecorderNapi::CheckValidPath(const std::string &filePath, std::string &realPath)
+int32_t AudioRecorderNapi::CheckValidPath(const std::string& filePath, std::string& realPath)
 {
     if (!PathToRealPath(filePath, realPath)) {
         MEDIA_LOGE("Configured output filePath invalid, ignore !");
@@ -663,7 +655,7 @@ int32_t AudioRecorderNapi::CheckValidPath(const std::string &filePath, std::stri
     return MSERR_OK;
 }
 
-int32_t AudioRecorderNapi::SetUri(const std::string &uriPath)
+int32_t AudioRecorderNapi::SetUri(const std::string& uriPath)
 {
     CHECK_AND_RETURN_RET_LOG(recorderImpl_ != nullptr, MSERR_INVALID_OPERATION, "No memory");
     const std::string fdHead = "fd://";
@@ -690,7 +682,7 @@ void AudioRecorderNapi::ErrorCallback(MediaServiceExtErrCode errCode)
     }
 }
 
-void AudioRecorderNapi::StateCallback(const std::string &callbackName)
+void AudioRecorderNapi::StateCallback(const std::string& callbackName)
 {
     if (callbackNapi_ != nullptr) {
         std::shared_ptr<RecorderCallbackNapi> napiCb = std::static_pointer_cast<RecorderCallbackNapi>(callbackNapi_);
@@ -698,7 +690,7 @@ void AudioRecorderNapi::StateCallback(const std::string &callbackName)
     }
 }
 
-void AudioRecorderNapi::SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void AudioRecorderNapi::SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     refMap_[callbackName] = ref;
     if (callbackNapi_ != nullptr) {

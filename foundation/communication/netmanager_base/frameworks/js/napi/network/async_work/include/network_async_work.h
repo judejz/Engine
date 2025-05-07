@@ -29,17 +29,17 @@ public:
 
     ~NetworkAsyncWork() = delete;
 
-    static void ExecGetType(napi_env env, void *data);
+    static void ExecGetType(napi_env env, void* data);
 
-    static void GetTypeCallback(napi_env env, napi_status status, void *data);
+    static void GetTypeCallback(napi_env env, napi_status status, void* data);
 
-    static void ExecSubscribe(napi_env env, void *data);
+    static void ExecSubscribe(napi_env env, void* data);
 
-    static void SubscribeCallback(napi_env env, napi_status status, void *data);
+    static void SubscribeCallback(napi_env env, napi_status status, void* data);
 
-    static void ExecUnsubscribe(napi_env env, void *data);
+    static void ExecUnsubscribe(napi_env env, void* data);
 
-    static void UnsubscribeCallback(napi_env env, napi_status status, void *data);
+    static void UnsubscribeCallback(napi_env env, napi_status status, void* data);
 };
 } // namespace OHOS::NetManagerStandard
 

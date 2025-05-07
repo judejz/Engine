@@ -55,7 +55,7 @@ bool RSIRenderServiceConnectionIpcInterFaceCodeAccessVerifierFuzztest001(const u
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<uint32_t>();
 
@@ -78,7 +78,7 @@ bool RSIRenderServiceConnectionIpcInterFaceCodeAccessVerifierFuzztest002(const u
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     RSIRenderServiceConnectionInterfaceCodeAccessVerifier verifier;
     uint32_t code = static_cast<CodeUnderlyingType>(

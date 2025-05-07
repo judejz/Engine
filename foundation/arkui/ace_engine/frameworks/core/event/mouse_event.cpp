@@ -49,8 +49,8 @@ void HoverEventTarget::HandleAccessibilityHoverEvent(bool isHovered, const Touch
     hoverInfo.SetSourceTool(event.sourceTool);
     hoverInfo.SetPressedKeyCodes(event.pressedKeyCodes_);
     NG::PointF lastLocalPoint(event.x, event.y);
-    NG::NGGestureRecognizer::Transform(lastLocalPoint, GetAttachedNode(), false,
-        isPostEventResult_, event.postEventNodeId);
+    NG::NGGestureRecognizer::Transform(
+        lastLocalPoint, GetAttachedNode(), false, isPostEventResult_, event.postEventNodeId);
     auto localX = static_cast<float>(lastLocalPoint.GetX());
     auto localY = static_cast<float>(lastLocalPoint.GetY());
     hoverInfo.SetLocalLocation(Offset(localX, localY));

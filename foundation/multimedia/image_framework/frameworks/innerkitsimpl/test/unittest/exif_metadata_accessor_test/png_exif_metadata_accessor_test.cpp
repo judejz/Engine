@@ -46,16 +46,16 @@ static const std::string IMAGE_OUTPUT_ITXT_NOCOMPRESS_PNG_PATH =
 static const std::string IMAGE_OUTPUT_ITXT_WITHCOMPRESS_PNG_PATH =
     "/data/local/tmp/image/test_out_chunk_itxt_withcompress.png";
 static const auto TIFF_IFH_LENGTH = 8;
-}
+} // namespace
 class PngExifMetadataAccessorTest : public testing::Test {
 public:
     PngExifMetadataAccessorTest() {}
     ~PngExifMetadataAccessorTest() {}
-    std::string GetProperty(const std::shared_ptr<ExifMetadata> &metadata, const std::string &prop);
+    std::string GetProperty(const std::shared_ptr<ExifMetadata>& metadata, const std::string& prop);
 };
 
-std::string PngExifMetadataAccessorTest::GetProperty(const std::shared_ptr<ExifMetadata> &metadata,
-    const std::string &prop)
+std::string PngExifMetadataAccessorTest::GetProperty(
+    const std::shared_ptr<ExifMetadata>& metadata, const std::string& prop)
 {
     std::string value;
     metadata->GetValue(prop, value);
@@ -821,7 +821,6 @@ HWTEST_F(PngExifMetadataAccessorTest, Write007, TestSize.Level3)
     ASSERT_TRUE(exifMetadata->SetValue("ShutterSpeedValue", "13/1"));
     ASSERT_TRUE(exifMetadata->SetValue("Software", "MNA-AL00 4.0.0.120(C00E116R3P7)"));
     ASSERT_TRUE(exifMetadata->SetValue("SourceExposureTimesOfCompositeImage", "xxxw"));
-
 
     ASSERT_EQ(imageAccessor.Write(), 0);
 

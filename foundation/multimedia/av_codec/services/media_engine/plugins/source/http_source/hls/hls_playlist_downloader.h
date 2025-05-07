@@ -51,21 +51,23 @@ public:
     std::shared_ptr<M3U8MasterPlaylist> GetMaster();
     std::shared_ptr<M3U8VariantStream> GetCurrentVariant();
     std::shared_ptr<M3U8VariantStream> GetNewVariant();
+
 private:
     void UpdateMasterInfo(bool isPreParse);
+
 private:
     std::string url_ {};
-    PlayListChangeCallback* callback_ {nullptr};
+    PlayListChangeCallback* callback_ { nullptr };
     std::shared_ptr<M3U8MasterPlaylist> master_;
     std::shared_ptr<M3U8VariantStream> currentVariant_;
     std::shared_ptr<M3U8VariantStream> newVariant_;
     std::string mimeType_;
-    std::atomic<bool> isParseFinished_ {false};
-    std::atomic<bool> isNotifyPlayListFinished_ {false};
-    std::atomic<bool> isLiveUpdateTaskStarted_ {false};
+    std::atomic<bool> isParseFinished_ { false };
+    std::atomic<bool> isNotifyPlayListFinished_ { false };
+    std::atomic<bool> isLiveUpdateTaskStarted_ { false };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

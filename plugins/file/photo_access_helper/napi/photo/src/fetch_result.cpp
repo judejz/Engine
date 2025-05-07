@@ -32,7 +32,7 @@ namespace OHOS {
 namespace Media {
 using ResultTypeMap = unordered_map<string, ResultSetDataType>;
 
-static const ResultTypeMap &GetResultTypeMap()
+static const ResultTypeMap& GetResultTypeMap()
 {
     static const ResultTypeMap RESULT_TYPE_MAP = {
         { MEDIA_DATA_DB_ID, TYPE_INT32 },
@@ -73,19 +73,19 @@ static const ResultTypeMap &GetResultTypeMap()
         { PhotoColumn::PHOTO_ALL_EXIF, TYPE_STRING },
         { PhotoColumn::PHOTO_USER_COMMENT, TYPE_STRING },
         { PHOTO_INDEX, TYPE_INT32 },
-        { MEDIA_DATA_DB_COUNT, TYPE_INT32},
-        { PhotoColumn::PHOTO_DATE_YEAR, TYPE_STRING},
-        { PhotoColumn::PHOTO_DATE_MONTH, TYPE_STRING},
-        { PhotoColumn::PHOTO_DATE_DAY, TYPE_STRING},
-        { PhotoColumn::PHOTO_SHOOTING_MODE, TYPE_STRING},
-        { PhotoColumn::PHOTO_SHOOTING_MODE_TAG, TYPE_STRING},
+        { MEDIA_DATA_DB_COUNT, TYPE_INT32 },
+        { PhotoColumn::PHOTO_DATE_YEAR, TYPE_STRING },
+        { PhotoColumn::PHOTO_DATE_MONTH, TYPE_STRING },
+        { PhotoColumn::PHOTO_DATE_DAY, TYPE_STRING },
+        { PhotoColumn::PHOTO_SHOOTING_MODE, TYPE_STRING },
+        { PhotoColumn::PHOTO_SHOOTING_MODE_TAG, TYPE_STRING },
         { PhotoColumn::PHOTO_LAST_VISIT_TIME, TYPE_INT64 },
     };
     return RESULT_TYPE_MAP;
 }
 
-template <class T>
-FetchResult<T>::FetchResult(const shared_ptr<ResultSet> &resultset)
+template<class T>
+FetchResult<T>::FetchResult(const shared_ptr<ResultSet>& resultset)
 {
     resultset_ = resultset;
     networkId_ = "";
@@ -101,19 +101,18 @@ FetchResult<T>::FetchResult(const shared_ptr<ResultSet> &resultset)
     GetCount();
 }
 
-template <class T>
+template<class T>
 // empty constructor napi
 FetchResult<T>::FetchResult() : resultNapiType_(ResultNapiType::TYPE_NAPI_MAX), resultset_(nullptr)
-{
-}
+{}
 
-template <class T>
+template<class T>
 FetchResult<T>::~FetchResult()
 {
     resultset_.reset();
 }
 
-template <class T>
+template<class T>
 void FetchResult<T>::Close()
 {
     if (resultset_ != nullptr) {
@@ -122,7 +121,7 @@ void FetchResult<T>::Close()
     }
 }
 
-template <class T>
+template<class T>
 int32_t FetchResult<T>::GetCount()
 {
     int32_t count = 0;
@@ -132,8 +131,8 @@ int32_t FetchResult<T>::GetCount()
     return count < 0 ? 0 : count;
 }
 
-template <class T>
-void FetchResult<T>::SetInfo(unique_ptr<FetchResult<T>> &fetch)
+template<class T>
+void FetchResult<T>::SetInfo(unique_ptr<FetchResult<T>>& fetch)
 {
     networkId_ = fetch->networkId_;
     resultNapiType_ = fetch->resultNapiType_;
@@ -141,8 +140,8 @@ void FetchResult<T>::SetInfo(unique_ptr<FetchResult<T>> &fetch)
     locationOnly_ = fetch->locationOnly_;
 }
 
-template <class T>
-void FetchResult<T>::SetNetworkId(const string &networkId)
+template<class T>
+void FetchResult<T>::SetNetworkId(const string& networkId)
 {
     networkId_ = networkId;
 }
@@ -184,7 +183,7 @@ ResultNapiType FetchResult<T>::GetResultNapiType()
 }
 
 template<class T>
-shared_ptr<ResultSet> &FetchResult<T>::GetDataShareResultSet()
+shared_ptr<ResultSet>& FetchResult<T>::GetDataShareResultSet()
 {
     return resultset_;
 }
@@ -207,7 +206,7 @@ bool FetchResult<T>::GetLocationOnly()
     return locationOnly_;
 }
 
-template <class T>
+template<class T>
 unique_ptr<T> FetchResult<T>::GetObjectAtPosition(int32_t index)
 {
     if (resultset_ == nullptr) {
@@ -228,7 +227,7 @@ unique_ptr<T> FetchResult<T>::GetObjectAtPosition(int32_t index)
     return GetObject();
 }
 
-template <class T>
+template<class T>
 unique_ptr<T> FetchResult<T>::GetFirstObject()
 {
     if ((resultset_ == nullptr) || (resultset_->GoToFirstRow() != 0)) {
@@ -239,7 +238,7 @@ unique_ptr<T> FetchResult<T>::GetFirstObject()
     return GetObject();
 }
 
-template <class T>
+template<class T>
 unique_ptr<T> FetchResult<T>::GetNextObject()
 {
     if ((resultset_ == nullptr) || (resultset_->GoToNextRow() != 0)) {
@@ -250,7 +249,7 @@ unique_ptr<T> FetchResult<T>::GetNextObject()
     return GetObject();
 }
 
-template <class T>
+template<class T>
 unique_ptr<T> FetchResult<T>::GetLastObject()
 {
     if ((resultset_ == nullptr) || (resultset_->GoToLastRow() != 0)) {
@@ -261,7 +260,7 @@ unique_ptr<T> FetchResult<T>::GetLastObject()
     return GetObject();
 }
 
-template <class T>
+template<class T>
 bool FetchResult<T>::IsAtLastRow()
 {
     if (resultset_ == nullptr) {
@@ -285,9 +284,9 @@ variant<int32_t, int64_t, string, double> ReturnDefaultOnError(ResultSetDataType
     }
 }
 
-template <class T>
-variant<int32_t, int64_t, string, double> FetchResult<T>::GetRowValFromColumn(string columnName,
-    ResultSetDataType dataType, shared_ptr<NativeRdb::ResultSet> &resultSet)
+template<class T>
+variant<int32_t, int64_t, string, double> FetchResult<T>::GetRowValFromColumn(
+    string columnName, ResultSetDataType dataType, shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     if ((resultset_ == nullptr) && (resultSet == nullptr)) {
         return ReturnDefaultOnError(dataType);
@@ -307,9 +306,9 @@ variant<int32_t, int64_t, string, double> FetchResult<T>::GetRowValFromColumn(st
     return GetValByIndex(index, dataType, resultSet);
 }
 
-template <class T>
-variant<int32_t, int64_t, string, double> FetchResult<T>::GetValByIndex(int32_t index, ResultSetDataType dataType,
-    shared_ptr<NativeRdb::ResultSet> &resultSet)
+template<class T>
+variant<int32_t, int64_t, string, double> FetchResult<T>::GetValByIndex(
+    int32_t index, ResultSetDataType dataType, shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     if ((resultset_ == nullptr) && (resultSet == nullptr)) {
         return ReturnDefaultOnError(dataType);
@@ -362,7 +361,7 @@ variant<int32_t, int64_t, string, double> FetchResult<T>::GetValByIndex(int32_t 
 }
 
 template<class T>
-void FetchResult<T>::SetAssetUri(FileAsset *fileAsset)
+void FetchResult<T>::SetAssetUri(FileAsset* fileAsset)
 {
     string uri;
     if (resultNapiType_ == ResultNapiType::TYPE_USERFILE_MGR ||
@@ -374,7 +373,7 @@ void FetchResult<T>::SetAssetUri(FileAsset *fileAsset)
 #endif
     }
     fileAsset->SetUri(move(uri));
-    auto &map = fileAsset->GetMemberMap();
+    auto& map = fileAsset->GetMemberMap();
     if (map.find(MEDIA_DATA_DB_MEDIA_TYPE) != map.end()) {
         auto mediaType = get<int32_t>(map.at(MEDIA_DATA_DB_MEDIA_TYPE));
         if (mediaType == 3) {
@@ -384,7 +383,7 @@ void FetchResult<T>::SetAssetUri(FileAsset *fileAsset)
 }
 
 template<class T>
-void FetchResult<T>::SetFileAsset(FileAsset *fileAsset, shared_ptr<NativeRdb::ResultSet> &resultSet)
+void FetchResult<T>::SetFileAsset(FileAsset* fileAsset, shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     if ((resultset_ == nullptr) && (resultSet == nullptr)) {
         LOGE("SetFileAsset fail, result is nullptr");
@@ -397,8 +396,8 @@ void FetchResult<T>::SetFileAsset(FileAsset *fileAsset, shared_ptr<NativeRdb::Re
         resultset_->GetAllColumnNames(columnNames);
     }
     int32_t index = -1;
-    auto &map = fileAsset->GetMemberMap();
-    for (const auto &name : columnNames) {
+    auto& map = fileAsset->GetMemberMap();
+    for (const auto& name : columnNames) {
         index++;
         if (GetResultTypeMap().count(name) == 0) {
             continue;
@@ -406,8 +405,8 @@ void FetchResult<T>::SetFileAsset(FileAsset *fileAsset, shared_ptr<NativeRdb::Re
         auto memberType = GetResultTypeMap().at(name);
         fileAsset->SetResultTypeMap(name, memberType);
         if (name == MEDIA_DATA_DB_RELATIVE_PATH) {
-            map.emplace(move(name), MediaFileUtils::RemoveDocsFromRelativePath(
-                get<string>(GetValByIndex(index, memberType, resultSet))));
+            map.emplace(move(name),
+                MediaFileUtils::RemoveDocsFromRelativePath(get<string>(GetValByIndex(index, memberType, resultSet))));
         } else {
             map.emplace(move(name), move(GetValByIndex(index, memberType, resultSet)));
         }
@@ -427,26 +426,26 @@ void FetchResult<T>::SetFileAsset(FileAsset *fileAsset, shared_ptr<NativeRdb::Re
 }
 
 template<class T>
-void FetchResult<T>::GetObjectFromResultSet(FileAsset *asset, shared_ptr<NativeRdb::ResultSet> &resultSet)
+void FetchResult<T>::GetObjectFromResultSet(FileAsset* asset, shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     SetFileAsset(asset, resultSet);
 }
 
 template<class T>
-void FetchResult<T>::GetObjectFromResultSet(PhotoAlbum *asset, shared_ptr<NativeRdb::ResultSet> &resultSet)
+void FetchResult<T>::GetObjectFromResultSet(PhotoAlbum* asset, shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     SetPhotoAlbum(asset, resultSet);
 }
 
 template<class T>
-unique_ptr<T> FetchResult<T>::GetObject(shared_ptr<NativeRdb::ResultSet> &resultSet)
+unique_ptr<T> FetchResult<T>::GetObject(shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     unique_ptr<T> asset = make_unique<T>();
     GetObjectFromResultSet(asset.get(), resultSet);
     return asset;
 }
 
-template <class T>
+template<class T>
 unique_ptr<T> FetchResult<T>::GetObject()
 {
     shared_ptr<NativeRdb::ResultSet> resultSet = nullptr;
@@ -454,19 +453,19 @@ unique_ptr<T> FetchResult<T>::GetObject()
 }
 
 template<class T>
-void FetchResult<T>::SetPhotoAlbum(PhotoAlbum* photoAlbumData, shared_ptr<NativeRdb::ResultSet> &resultSet)
+void FetchResult<T>::SetPhotoAlbum(PhotoAlbum* photoAlbumData, shared_ptr<NativeRdb::ResultSet>& resultSet)
 {
     int32_t albumId = get<int32_t>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_ID, TYPE_INT32, resultSet));
     photoAlbumData->SetAlbumId(albumId);
     photoAlbumData->SetPhotoAlbumType(PhotoAlbumType::USER);
     photoAlbumData->SetPhotoAlbumSubType(PhotoAlbumSubType::USER_GENERIC);
-    photoAlbumData->SetAlbumLocalIdentifier(get<string>(
-        GetRowValFromColumn(PhotoAlbumColumns::ALBUM_LOCAL_IDENTIFIER, TYPE_STRING, resultSet)));
-    photoAlbumData->SetAlbumName(get<string>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_NAME, TYPE_STRING,
-        resultSet)));
+    photoAlbumData->SetAlbumLocalIdentifier(
+        get<string>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_LOCAL_IDENTIFIER, TYPE_STRING, resultSet)));
+    photoAlbumData->SetAlbumName(
+        get<string>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_NAME, TYPE_STRING, resultSet)));
 
-    photoAlbumData->SetDateModified(get<int64_t>(GetRowValFromColumn(
-        PhotoAlbumColumns::ALBUM_DATE_MODIFIED, TYPE_INT64, resultSet)));
+    photoAlbumData->SetDateModified(
+        get<int64_t>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_DATE_MODIFIED, TYPE_INT64, resultSet)));
     photoAlbumData->SetResultNapiType(resultNapiType_);
     photoAlbumData->SetHiddenOnly(hiddenOnly_);
 
@@ -477,13 +476,11 @@ void FetchResult<T>::SetPhotoAlbum(PhotoAlbum* photoAlbumData, shared_ptr<Native
         albumUriPrefix =
             hiddenOnly_ ? PhotoAlbumColumns::HIDDEN_ALBUM_URI_PREFIX : PhotoAlbumColumns::ANALYSIS_ALBUM_URI_PREFIX;
     } else {
-        albumUriPrefix =
-            hiddenOnly_ ? PhotoAlbumColumns::HIDDEN_ALBUM_URI_PREFIX : PhotoAlbumColumns::ALBUM_URI_PREFIX;
+        albumUriPrefix = hiddenOnly_ ? PhotoAlbumColumns::HIDDEN_ALBUM_URI_PREFIX : PhotoAlbumColumns::ALBUM_URI_PREFIX;
     }
     photoAlbumData->SetAlbumUri(albumUriPrefix + to_string(albumId));
     photoAlbumData->SetCount(get<int32_t>(GetRowValFromColumn(countColumn, TYPE_INT32, resultSet)));
-    photoAlbumData->SetCoverUri(get<string>(GetRowValFromColumn(coverColumn, TYPE_STRING,
-        resultSet)));
+    photoAlbumData->SetCoverUri(get<string>(GetRowValFromColumn(coverColumn, TYPE_STRING, resultSet)));
 
     // Albums of hidden types (except hidden album itself) don't support image count and video count,
     // return -1 instead
@@ -493,26 +490,30 @@ void FetchResult<T>::SetPhotoAlbum(PhotoAlbum* photoAlbumData, shared_ptr<Native
     int32_t videoCount = (mediaTypeSum - count) / 2;
     int32_t imageCount = count - videoCount;
 #else
-    int32_t imageCount = hiddenOnly_ ? -1 :
-        get<int32_t>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_IMAGE_COUNT, TYPE_INT32, resultSet));
-    int32_t videoCount = hiddenOnly_ ? -1 :
-        get<int32_t>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_VIDEO_COUNT, TYPE_INT32, resultSet));
+    int32_t imageCount =
+        hiddenOnly_ ? -1
+                    : get<int32_t>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_IMAGE_COUNT, TYPE_INT32, resultSet));
+    int32_t videoCount =
+        hiddenOnly_ ? -1
+                    : get<int32_t>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_VIDEO_COUNT, TYPE_INT32, resultSet));
 #endif
     photoAlbumData->SetImageCount(imageCount);
     photoAlbumData->SetVideoCount(videoCount);
 
     // location album support latitude and longitude
-    double latitude = locationOnly_ ? get<double>(GetRowValFromColumn(
-        PhotoAlbumColumns::ALBUM_LATITUDE, TYPE_DOUBLE, resultSet)) : 0.0;
-        
-    double longitude = locationOnly_ ? get<double>(GetRowValFromColumn(
-        PhotoAlbumColumns::ALBUM_LONGITUDE, TYPE_DOUBLE, resultSet)) : 0.0;
-        
+    double latitude = locationOnly_
+                          ? get<double>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_LATITUDE, TYPE_DOUBLE, resultSet))
+                          : 0.0;
+
+    double longitude =
+        locationOnly_ ? get<double>(GetRowValFromColumn(PhotoAlbumColumns::ALBUM_LONGITUDE, TYPE_DOUBLE, resultSet))
+                      : 0.0;
+
     photoAlbumData->SetLatitude(latitude);
     photoAlbumData->SetLongitude(longitude);
 }
 
 template class FetchResult<FileAsset>;
 template class FetchResult<PhotoAlbum>;
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

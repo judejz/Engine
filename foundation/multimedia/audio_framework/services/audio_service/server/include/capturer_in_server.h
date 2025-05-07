@@ -24,24 +24,25 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class CapturerInServer : public IStatusCallback, public IReadCallback,
-    public std::enable_shared_from_this<CapturerInServer> {
+class CapturerInServer : public IStatusCallback,
+                         public IReadCallback,
+                         public std::enable_shared_from_this<CapturerInServer> {
 public:
     CapturerInServer(AudioProcessConfig processConfig, std::weak_ptr<IStreamListener> streamListener);
     virtual ~CapturerInServer();
     void OnStatusUpdate(IOperation operation) override;
     int32_t OnReadData(size_t length) override;
 
-    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer);
-    int32_t GetSessionId(uint32_t &sessionId);
+    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer);
+    int32_t GetSessionId(uint32_t& sessionId);
     int32_t Start();
     int32_t Pause();
     int32_t Flush();
     int32_t Stop();
     int32_t Release();
 
-    int32_t GetAudioTime(uint64_t &framePos, uint64_t &timestamp);
-    int32_t GetLatency(uint64_t &latency);
+    int32_t GetAudioTime(uint64_t& framePos, uint64_t& timestamp);
+    int32_t GetLatency(uint64_t& latency);
 
     int32_t Init();
 
@@ -53,8 +54,8 @@ public:
     int32_t DrainAudioBuffer();
 
     // for inner-cap.
-    int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config);
-    int32_t UpdatePlaybackCaptureConfigInLegacy(const AudioPlaybackCaptureConfig &config);
+    int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config);
+    int32_t UpdatePlaybackCaptureConfigInLegacy(const AudioPlaybackCaptureConfig& config);
 
 private:
     int32_t InitCacheBuffer(size_t targetSize);
@@ -75,7 +76,7 @@ private:
     size_t spanSizeInFrame_ = 0;
     size_t byteSizePerFrame_ = 0;
     size_t spanSizeInBytes_ = 0;
-    bool isBufferConfiged_  = false;
+    bool isBufferConfiged_ = false;
     std::atomic<bool> isInited_ = false;
     std::shared_ptr<OHAudioBuffer> audioServerBuffer_ = nullptr;
     int32_t needStart = 0;
@@ -85,8 +86,8 @@ private:
     uint32_t overFlowLogFlag_ = 0;
     std::unique_ptr<AudioRingCache> ringCache_ = nullptr;
     size_t cacheSizeInBytes_ = 0;
-    std::unique_ptr<uint8_t []> dischargeBuffer_ = nullptr;
-    FILE *dumpS2C_ = nullptr; // server to client dump file
+    std::unique_ptr<uint8_t[]> dischargeBuffer_ = nullptr;
+    FILE* dumpS2C_ = nullptr; // server to client dump file
     std::string dumpFileName_ = "";
 };
 } // namespace AudioStandard

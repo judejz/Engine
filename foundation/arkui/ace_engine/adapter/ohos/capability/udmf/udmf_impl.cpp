@@ -190,8 +190,7 @@ void UdmfClientImpl::AddLinkRecord(
     udData->GetUnifiedData()->AddRecord(record);
 }
 
-void UdmfClientImpl::GetLinkRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::string& url, std::string& description)
+void UdmfClientImpl::GetLinkRecord(const RefPtr<UnifiedData>& unifiedData, std::string& url, std::string& description)
 {
     auto udData = AceType::DynamicCast<UnifiedDataImpl>(unifiedData);
     CHECK_NULL_VOID(udData);
@@ -239,13 +238,11 @@ void UdmfClientImpl::GetHtmlRecord(
     }
 }
 
-void UdmfClientImpl::AddPixelMapRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data,
-    PixelMapRecordDetails& details)
+void UdmfClientImpl::AddPixelMapRecord(
+    const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data, PixelMapRecordDetails& details)
 {
     auto record = std::make_shared<UDMF::SystemDefinedPixelMap>(data);
-    UDMF::UDDetails uDetails = {
-        { "width", details.width },
-        { "height", details.height },
+    UDMF::UDDetails uDetails = { { "width", details.width }, { "height", details.height },
         { "pixel-format", static_cast<int32_t>(details.pixelFormat) },
         { "alpha-type", static_cast<int32_t>(details.alphaType) } };
     record->SetDetails(uDetails);
@@ -313,8 +310,8 @@ bool UdmfClientImpl::GetFileUriRecord(const RefPtr<UnifiedData>& unifiedData, st
 
     for (auto record : records) {
         UDMF::UDType type = record->GetType();
-        if (type == UDMF::UDType::IMAGE || type == UDMF::UDType::AUDIO ||
-            type == UDMF::UDType::VIDEO || type == UDMF::UDType::FILE) {
+        if (type == UDMF::UDType::IMAGE || type == UDMF::UDType::AUDIO || type == UDMF::UDType::VIDEO ||
+            type == UDMF::UDType::FILE) {
             UDMF::File* file = reinterpret_cast<UDMF::File*>(record.get());
             if (file) {
                 uri.emplace_back(file->GetUri());
@@ -369,8 +366,7 @@ std::pair<int32_t, std::string> UdmfClientImpl::GetErrorInfo(int32_t errorCode)
     }
 }
 
-void UdmfClientImpl::AddSpanStringRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
+void UdmfClientImpl::AddSpanStringRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
 {
     auto udData = AceType::DynamicCast<UnifiedDataImpl>(unifiedData);
     CHECK_NULL_VOID(udData);
@@ -386,7 +382,7 @@ std::vector<uint8_t> UdmfClientImpl::GetSpanStringRecord(const RefPtr<UnifiedDat
     CHECK_NULL_RETURN(udData, arr);
     CHECK_NULL_RETURN(udData->GetUnifiedData(), arr);
     auto records = udData->GetUnifiedData()->GetRecords();
-    for (auto record: records) {
+    for (auto record : records) {
         UDMF::UDType type = record->GetType();
         if (type == UDMF::UDType::APPLICATION_DEFINED_RECORD) {
             UDMF::ApplicationDefinedRecord* app = reinterpret_cast<UDMF::ApplicationDefinedRecord*>(record.get());

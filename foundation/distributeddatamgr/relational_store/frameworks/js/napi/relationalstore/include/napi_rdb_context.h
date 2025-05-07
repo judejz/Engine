@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -33,7 +33,7 @@ struct RdbStoreContext : public RdbStoreContextBase {
     std::vector<std::string> tablesNames;
     std::string whereClause;
     std::string sql;
-    RdbPredicatesProxy *predicatesProxy;
+    RdbPredicatesProxy* predicatesProxy;
     std::vector<std::string> columns;
     ValuesBucket valuesBucket;
     std::vector<ValuesBucket> valuesBuckets;
@@ -67,11 +67,8 @@ struct RdbStoreContext : public RdbStoreContextBase {
         : predicatesProxy(nullptr), int64Output(0), intOutput(0), enumArg(-1),
           distributedType(DistributedRdb::DistributedTableType::DISTRIBUTED_DEVICE),
           syncMode(DistributedRdb::SyncMode::PUSH), conflictResolution(ConflictResolution::ON_CONFLICT_NONE)
-    {
-    }
-    virtual ~RdbStoreContext()
-    {
-    }
+    {}
+    virtual ~RdbStoreContext() {}
 };
 } // namespace RelationalStoreJsKit
 } // namespace OHOS

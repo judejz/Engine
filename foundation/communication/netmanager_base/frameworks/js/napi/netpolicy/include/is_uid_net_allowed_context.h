@@ -29,9 +29,9 @@ namespace NetManagerStandard {
 class IsUidNetAllowedContext final : public BaseContext {
 public:
     IsUidNetAllowedContext() = delete;
-    explicit IsUidNetAllowedContext(napi_env env, EventManager *manager);
+    explicit IsUidNetAllowedContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     int32_t uid_ = 0;
@@ -41,7 +41,7 @@ public:
     bool isUidNet_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -30,6 +30,6 @@ private:
     ColorParser() = default;
     ~ColorParser() = default;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_ROSEN_COLOR_PARSER_H

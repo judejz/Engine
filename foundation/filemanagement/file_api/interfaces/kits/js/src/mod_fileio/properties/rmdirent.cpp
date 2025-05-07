@@ -34,7 +34,7 @@ using namespace std;
 static tuple<bool, unique_ptr<char[]>> ParseJsPath(napi_env env, napi_value pathFromJs)
 {
     auto [succ, path, ignore] = NVal(env, pathFromJs).ToUTF8StringPath();
-    return {succ, move(path)};
+    return { succ, move(path) };
 }
 
 static UniError rmdirent(napi_env env, string path)
@@ -117,9 +117,7 @@ napi_value Rmdirent::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto cbExec = [path = string(path.get())](napi_env env) -> UniError {
-        return rmdirent(env, path);
-    };
+    auto cbExec = [path = string(path.get())](napi_env env) -> UniError { return rmdirent(env, path); };
     auto cbCompl = [](napi_env env, UniError err) -> NVal {
         if (err) {
             return { env, err.GetNapiErr(env) };

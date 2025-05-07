@@ -25,10 +25,10 @@
 #include "netstack_log.h"
 
 namespace OHOS::NetStack::Ssl {
-static constexpr const char *NET_SSL_MODULE_NAME = "net.networkSecurity";
+static constexpr const char* NET_SSL_MODULE_NAME = "net.networkSecurity";
 
 #ifdef MAC_PLATFORM
-static constexpr const char *VERIFY_ASYNC_WORK_NAME = "ExecVerify";
+static constexpr const char* VERIFY_ASYNC_WORK_NAME = "ExecVerify";
 #endif
 
 struct AsyncCallbackInfo {
@@ -47,9 +47,9 @@ napi_value NetSslModuleExports::InitNetSslModule(napi_env env, napi_value export
 
 void NetSslModuleExports::InitSslProperties(napi_env env, napi_value exports)
 {
-    std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_FUNCTION("certVerification", VerifyCertification),
-        DECLARE_NAPI_FUNCTION("certVerificationSync", VerifyCertificationSync)};
+    std::initializer_list<napi_property_descriptor> properties = { DECLARE_NAPI_FUNCTION(
+                                                                       "certVerification", VerifyCertification),
+        DECLARE_NAPI_FUNCTION("certVerificationSync", VerifyCertificationSync) };
     NapiUtils::DefineProperties(env, exports, properties);
 
     InitCertType(env, exports);
@@ -57,9 +57,9 @@ void NetSslModuleExports::InitSslProperties(napi_env env, napi_value exports)
 
 void NetSslModuleExports::InitCertType(napi_env env, napi_value exports)
 {
-    std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_STATIC_PROPERTY("CERT_TYPE_PEM", NapiUtils::CreateUint32(env, CERT_TYPE_PEM)),
-        DECLARE_NAPI_STATIC_PROPERTY("CERT_TYPE_DER", NapiUtils::CreateUint32(env, CERT_TYPE_DER))};
+    std::initializer_list<napi_property_descriptor> properties = { DECLARE_NAPI_STATIC_PROPERTY("CERT_TYPE_PEM",
+                                                                       NapiUtils::CreateUint32(env, CERT_TYPE_PEM)),
+        DECLARE_NAPI_STATIC_PROPERTY("CERT_TYPE_DER", NapiUtils::CreateUint32(env, CERT_TYPE_DER)) };
 
     napi_value certType = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, certType, properties);
@@ -70,7 +70,7 @@ napi_value NetSslModuleExports::VerifyCertification(napi_env env, napi_callback_
 {
     return ModuleTemplate::InterfaceWithOutAsyncWork<CertContext>(
         env, info,
-        [](napi_env, napi_value, CertContext *context) -> bool {
+        [](napi_env, napi_value, CertContext* context) -> bool {
             SslExec::AsyncRunVerify(context);
             return context->IsExecOK();
         },
@@ -81,9 +81,9 @@ napi_value NetSslModuleExports::VerifyCertificationSync(napi_env env, napi_callb
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
-    EventManager *manager = nullptr;
+    EventManager* manager = nullptr;
     auto context = std::make_unique<CertContext>(env, manager);
     context->ParseParams(params, paramsCount);
     if (context->GetErrorCode() != PARSE_ERROR_CODE) {
@@ -111,7 +111,7 @@ static napi_module g_sslModule = {
     .nm_register_func = NetSslModuleExports::InitNetSslModule,
     .nm_modname = NET_SSL_MODULE_NAME,
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 
 extern "C" __attribute__((constructor)) void RegisterSslModule(void)

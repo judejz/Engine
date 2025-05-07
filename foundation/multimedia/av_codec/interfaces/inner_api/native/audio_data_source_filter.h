@@ -29,8 +29,7 @@ class AudioDataSourceFilter : public Filter, public std::enable_shared_from_this
 public:
     explicit AudioDataSourceFilter(std::string name, FilterType type);
     ~AudioDataSourceFilter() override;
-    void Init(const std::shared_ptr<EventReceiver>& receiver,
-        const std::shared_ptr<FilterCallback>& callback) override;
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
     Status DoPrepare() override;
     Status DoStart() override;
     Status DoPause() override;
@@ -54,19 +53,20 @@ public:
     Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
     void OnUnlinkedResult(const std::shared_ptr<Meta>& meta);
     void OnUpdatedResult(const std::shared_ptr<Meta>& meta);
+
 private:
     void ReadLoop();
-    std::shared_ptr<Task> taskPtr_{ nullptr };
+    std::shared_ptr<Task> taskPtr_ { nullptr };
     sptr<AVBufferQueueProducer> outputBufferQueue_;
-    std::shared_ptr<IAudioDataSource> audioDataSource_{ nullptr };
+    std::shared_ptr<IAudioDataSource> audioDataSource_ { nullptr };
 
     std::shared_ptr<EventReceiver> receiver_;
     std::shared_ptr<FilterCallback> callback_;
 
     std::shared_ptr<Filter> nextFilter_;
-    std::atomic<bool> eos_{ false };
+    std::atomic<bool> eos_ { false };
 
-    Mutex captureMutex_{};
+    Mutex captureMutex_ {};
 };
 } // namespace Pipeline
 } // namespace Media

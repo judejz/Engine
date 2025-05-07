@@ -22,12 +22,12 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-bool NetPolicyExec::ExecSetPolicyByUid(SetPolicyByUidContext *context)
+bool NetPolicyExec::ExecSetPolicyByUid(SetPolicyByUidContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().SetPolicyByUid(context->uid_, context->policy_);
     if (result != NETMANAGER_SUCCESS) {
         NETMANAGER_BASE_LOGE("ExecSetPolicyByUid error, uid = %{public}s, policy = %{public}d, result = %{public}d",
-                             std::to_string(context->uid_).c_str(), context->policy_, result);
+            std::to_string(context->uid_).c_str(), context->policy_, result);
         context->SetErrorCode(result);
         return false;
     }
@@ -35,7 +35,7 @@ bool NetPolicyExec::ExecSetPolicyByUid(SetPolicyByUidContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecGetPolicyByUid(GetPolicyByUidContext *context)
+bool NetPolicyExec::ExecGetPolicyByUid(GetPolicyByUidContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().GetPolicyByUid(context->uid_, context->policy_);
     if (result != NETMANAGER_SUCCESS) {
@@ -46,7 +46,7 @@ bool NetPolicyExec::ExecGetPolicyByUid(GetPolicyByUidContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecGetUidsByPolicy(GetUidsByPolicyContext *context)
+bool NetPolicyExec::ExecGetUidsByPolicy(GetUidsByPolicyContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().GetUidsByPolicy(context->policy_, context->uidTogether_);
     if (result != NETMANAGER_SUCCESS) {
@@ -57,12 +57,12 @@ bool NetPolicyExec::ExecGetUidsByPolicy(GetUidsByPolicyContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecSetBackgroundPolicy(SetBackgroundPolicyContext *context)
+bool NetPolicyExec::ExecSetBackgroundPolicy(SetBackgroundPolicyContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().SetBackgroundPolicy(context->isAllowed_);
     if (result != NETMANAGER_SUCCESS) {
-        NETMANAGER_BASE_LOGE("ExecSetBackgroundPolicy error, isAllowed = %{public}d, result = %{public}d",
-                             context->isAllowed_, result);
+        NETMANAGER_BASE_LOGE(
+            "ExecSetBackgroundPolicy error, isAllowed = %{public}d, result = %{public}d", context->isAllowed_, result);
         context->SetErrorCode(result);
         return false;
     }
@@ -70,7 +70,7 @@ bool NetPolicyExec::ExecSetBackgroundPolicy(SetBackgroundPolicyContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecGetBackgroundPolicy(GetBackgroundPolicyContext *context)
+bool NetPolicyExec::ExecGetBackgroundPolicy(GetBackgroundPolicyContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().GetBackgroundPolicy(context->backgroundPolicy_);
     if (result != NETMANAGER_SUCCESS) {
@@ -81,7 +81,7 @@ bool NetPolicyExec::ExecGetBackgroundPolicy(GetBackgroundPolicyContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecGetNetQuotaPolicies(GetNetQuotaPoliciesContext *context)
+bool NetPolicyExec::ExecGetNetQuotaPolicies(GetNetQuotaPoliciesContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().GetNetQuotaPolicies(context->quotaPolicys_);
     if (result != NETMANAGER_SUCCESS) {
@@ -93,12 +93,12 @@ bool NetPolicyExec::ExecGetNetQuotaPolicies(GetNetQuotaPoliciesContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecSetNetQuotaPolicies(SetNetQuotaPoliciesContext *context)
+bool NetPolicyExec::ExecSetNetQuotaPolicies(SetNetQuotaPoliciesContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().SetNetQuotaPolicies(context->quotaPolicys_);
     if (result != NETMANAGER_SUCCESS) {
         NETMANAGER_BASE_LOGE("ExecSetNetQuotaPolicies error, result = %{public}d, arr size = %{public}zu", result,
-                             context->quotaPolicys_.size());
+            context->quotaPolicys_.size());
         context->SetErrorCode(result);
         return false;
     }
@@ -106,7 +106,7 @@ bool NetPolicyExec::ExecSetNetQuotaPolicies(SetNetQuotaPoliciesContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecRestoreAllPolicies(RestoreAllPoliciesContext *context)
+bool NetPolicyExec::ExecRestoreAllPolicies(RestoreAllPoliciesContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().ResetPolicies(context->iccid_);
     if (result != NETMANAGER_SUCCESS) {
@@ -118,7 +118,7 @@ bool NetPolicyExec::ExecRestoreAllPolicies(RestoreAllPoliciesContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecIsUidNetAllowed(IsUidNetAllowedContext *context)
+bool NetPolicyExec::ExecIsUidNetAllowed(IsUidNetAllowedContext* context)
 {
     int32_t result = NETMANAGER_SUCCESS;
     if (context->isBoolean_) {
@@ -136,7 +136,7 @@ bool NetPolicyExec::ExecIsUidNetAllowed(IsUidNetAllowedContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecSetDeviceIdleTrustlist(SetDeviceIdleTrustlistContext *context)
+bool NetPolicyExec::ExecSetDeviceIdleTrustlist(SetDeviceIdleTrustlistContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().SetDeviceIdleTrustlist(context->uids_, context->isAllow_);
     if (result != NETMANAGER_SUCCESS) {
@@ -147,12 +147,12 @@ bool NetPolicyExec::ExecSetDeviceIdleTrustlist(SetDeviceIdleTrustlistContext *co
     return true;
 }
 
-bool NetPolicyExec::ExecGetDeviceIdleTrustlist(GetDeviceIdleTrustlistContext *context)
+bool NetPolicyExec::ExecGetDeviceIdleTrustlist(GetDeviceIdleTrustlistContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().GetDeviceIdleTrustlist(context->uids_);
     if (result != NETMANAGER_SUCCESS) {
         NETMANAGER_BASE_LOGE("ExecGetDeviceIdleTrustlist error: result = %{public}d, arr size = %{public}zu", result,
-                             context->uids_.size());
+            context->uids_.size());
         context->SetErrorCode(result);
         return false;
     }
@@ -160,12 +160,12 @@ bool NetPolicyExec::ExecGetDeviceIdleTrustlist(GetDeviceIdleTrustlistContext *co
     return true;
 }
 
-bool NetPolicyExec::ExecSetPowerSaveTrustlist(SetPowerSaveTrustlistContext *context)
+bool NetPolicyExec::ExecSetPowerSaveTrustlist(SetPowerSaveTrustlistContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().SetPowerSaveTrustlist(context->uids_, context->isAllow_);
     if (result != NETMANAGER_SUCCESS) {
         NETMANAGER_BASE_LOGE("ExecSetPowerSaveTrustlist error: result = %{public}d, arr size = %{public}zu", result,
-                             context->uids_.size());
+            context->uids_.size());
         context->SetErrorCode(result);
         return false;
     }
@@ -173,12 +173,12 @@ bool NetPolicyExec::ExecSetPowerSaveTrustlist(SetPowerSaveTrustlistContext *cont
     return true;
 }
 
-bool NetPolicyExec::ExecGetPowerSaveTrustlist(GetPowerSaveTrustlistContext *context)
+bool NetPolicyExec::ExecGetPowerSaveTrustlist(GetPowerSaveTrustlistContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().GetPowerSaveTrustlist(context->uids_);
     if (result != NETMANAGER_SUCCESS) {
         NETMANAGER_BASE_LOGE("ExecGetPowerSaveTrustlist error: result = %{public}d, arr size = %{public}zu", result,
-                             context->uids_.size());
+            context->uids_.size());
         context->SetErrorCode(result);
         return false;
     }
@@ -186,7 +186,7 @@ bool NetPolicyExec::ExecGetPowerSaveTrustlist(GetPowerSaveTrustlistContext *cont
     return true;
 }
 
-bool NetPolicyExec::ExecGetBackgroundPolicyByUid(GetBackgroundPolicyByUidContext *context)
+bool NetPolicyExec::ExecGetBackgroundPolicyByUid(GetBackgroundPolicyByUidContext* context)
 {
     int32_t result =
         NetPolicyClient::GetInstance().GetBackgroundPolicyByUid(context->uid_, context->backgroundPolicyOfUid_);
@@ -199,7 +199,7 @@ bool NetPolicyExec::ExecGetBackgroundPolicyByUid(GetBackgroundPolicyByUidContext
     return true;
 }
 
-bool NetPolicyExec::ExecResetPolicies(ResetPoliciesContext *context)
+bool NetPolicyExec::ExecResetPolicies(ResetPoliciesContext* context)
 {
     int32_t result = NetPolicyClient::GetInstance().ResetPolicies(context->iccid_);
     if (result != NETMANAGER_SUCCESS) {
@@ -211,7 +211,7 @@ bool NetPolicyExec::ExecResetPolicies(ResetPoliciesContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecUpdateRemindPolicy(UpdateRemindPolicyContext *context)
+bool NetPolicyExec::ExecUpdateRemindPolicy(UpdateRemindPolicyContext* context)
 {
     int32_t result =
         NetPolicyClient::GetInstance().UpdateRemindPolicy(context->netType_, context->iccid_, context->remindType_);
@@ -224,10 +224,10 @@ bool NetPolicyExec::ExecUpdateRemindPolicy(UpdateRemindPolicyContext *context)
     return true;
 }
 
-bool NetPolicyExec::ExecSetNetworkAccessPolicy(SetNetworkAccessPolicyContext *context)
+bool NetPolicyExec::ExecSetNetworkAccessPolicy(SetNetworkAccessPolicyContext* context)
 {
-    int32_t errorCode = NetPolicyClient::GetInstance().SetNetworkAccessPolicy(context->uid_, context->policy_,
-                                                                              context->isReconfirmFlag_);
+    int32_t errorCode = NetPolicyClient::GetInstance().SetNetworkAccessPolicy(
+        context->uid_, context->policy_, context->isReconfirmFlag_);
     if (errorCode != NETMANAGER_SUCCESS) {
         NETMANAGER_BASE_LOGE("exec SetNetworkAccessPolicy failed errorCode: %{public}d", errorCode);
         context->SetErrorCode(errorCode);
@@ -236,7 +236,7 @@ bool NetPolicyExec::ExecSetNetworkAccessPolicy(SetNetworkAccessPolicyContext *co
     return true;
 }
 
-bool NetPolicyExec::ExecGetNetworkAccessPolicy(GetNetworkAccessPolicyContext *context)
+bool NetPolicyExec::ExecGetNetworkAccessPolicy(GetNetworkAccessPolicyContext* context)
 {
     int32_t errorCode =
         NetPolicyClient::GetInstance().GetNetworkAccessPolicy(context->policy_parmeter_, context->policy_save_);
@@ -248,60 +248,60 @@ bool NetPolicyExec::ExecGetNetworkAccessPolicy(GetNetworkAccessPolicyContext *co
     return true;
 }
 
-napi_value NetPolicyExec::SetPolicyByUidCallback(SetPolicyByUidContext *context)
+napi_value NetPolicyExec::SetPolicyByUidCallback(SetPolicyByUidContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::GetPolicyByUidCallback(GetPolicyByUidContext *context)
+napi_value NetPolicyExec::GetPolicyByUidCallback(GetPolicyByUidContext* context)
 {
     return NapiUtils::CreateInt32(context->GetEnv(), context->policy_);
 }
 
-napi_value NetPolicyExec::GetUidsByPolicyCallback(GetUidsByPolicyContext *context)
+napi_value NetPolicyExec::GetUidsByPolicyCallback(GetUidsByPolicyContext* context)
 {
     napi_value uids = NapiUtils::CreateArray(context->GetEnv(), context->uidTogether_.size());
     uint32_t index = 0;
-    for (const auto &uid : context->uidTogether_) {
+    for (const auto& uid : context->uidTogether_) {
         napi_value element = NapiUtils::CreateInt32(context->GetEnv(), uid);
         NapiUtils::SetArrayElement(context->GetEnv(), uids, index++, element);
     }
     return uids;
 }
 
-napi_value NetPolicyExec::SetBackgroundPolicyCallback(SetBackgroundPolicyContext *context)
+napi_value NetPolicyExec::SetBackgroundPolicyCallback(SetBackgroundPolicyContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::GetBackgroundPolicyCallback(GetBackgroundPolicyContext *context)
+napi_value NetPolicyExec::GetBackgroundPolicyCallback(GetBackgroundPolicyContext* context)
 {
     return NapiUtils::GetBoolean(context->GetEnv(), context->backgroundPolicy_);
 }
 
-napi_value NetPolicyExec::GetNetQuotaPoliciesCallback(GetNetQuotaPoliciesContext *context)
+napi_value NetPolicyExec::GetNetQuotaPoliciesCallback(GetNetQuotaPoliciesContext* context)
 {
     napi_value callbackValue = NapiUtils::CreateArray(context->GetEnv(), context->quotaPolicys_.size());
     uint32_t index = 0;
-    for (const auto &quotaPolicy : context->quotaPolicys_) {
+    for (const auto& quotaPolicy : context->quotaPolicys_) {
         napi_value element = NetPolicyExec::CreateNetQuotaPolicy(context->GetEnv(), quotaPolicy);
         NapiUtils::SetArrayElement(context->GetEnv(), callbackValue, index++, element);
     }
     return callbackValue;
 }
 
-void NetPolicyExec::FillNetWorkMatchRule(napi_env env, napi_value elementObject, const NetQuotaPolicy &netQuotaPolicy)
+void NetPolicyExec::FillNetWorkMatchRule(napi_env env, napi_value elementObject, const NetQuotaPolicy& netQuotaPolicy)
 {
-    napi_value netWorkMatchRule =  NapiUtils::CreateObject(env);
+    napi_value netWorkMatchRule = NapiUtils::CreateObject(env);
     NapiUtils::SetInt32Property(env, netWorkMatchRule, "netType", netQuotaPolicy.networkmatchrule.netType);
     NapiUtils::SetStringPropertyUtf8(env, netWorkMatchRule, "simId", netQuotaPolicy.networkmatchrule.simId);
     NapiUtils::SetStringPropertyUtf8(env, netWorkMatchRule, "identity", netQuotaPolicy.networkmatchrule.ident);
     NapiUtils::SetNamedProperty(env, elementObject, "networkMatchRule", netWorkMatchRule);
 }
 
-void NetPolicyExec::FillQuotaPolicy(napi_env env, napi_value elementObject, const NetQuotaPolicy &netQuotaPolicy)
+void NetPolicyExec::FillQuotaPolicy(napi_env env, napi_value elementObject, const NetQuotaPolicy& netQuotaPolicy)
 {
-    napi_value quotaPolicy =  NapiUtils::CreateObject(env);
+    napi_value quotaPolicy = NapiUtils::CreateObject(env);
     NapiUtils::SetStringPropertyUtf8(env, quotaPolicy, "periodDuration", netQuotaPolicy.quotapolicy.periodDuration);
     NapiUtils::SetInt64Property(env, quotaPolicy, "warningBytes", netQuotaPolicy.quotapolicy.warningBytes);
     NapiUtils::SetInt64Property(env, quotaPolicy, "limitBytes", netQuotaPolicy.quotapolicy.limitBytes);
@@ -312,7 +312,7 @@ void NetPolicyExec::FillQuotaPolicy(napi_env env, napi_value elementObject, cons
     NapiUtils::SetNamedProperty(env, elementObject, "quotaPolicy", quotaPolicy);
 }
 
-napi_value NetPolicyExec::CreateNetQuotaPolicy(napi_env env, const NetQuotaPolicy &item)
+napi_value NetPolicyExec::CreateNetQuotaPolicy(napi_env env, const NetQuotaPolicy& item)
 {
     napi_value elementObject = NapiUtils::CreateObject(env);
     FillNetWorkMatchRule(env, elementObject, item);
@@ -320,85 +320,85 @@ napi_value NetPolicyExec::CreateNetQuotaPolicy(napi_env env, const NetQuotaPolic
     return elementObject;
 }
 
-napi_value NetPolicyExec::SetNetQuotaPoliciesCallback(SetNetQuotaPoliciesContext *context)
+napi_value NetPolicyExec::SetNetQuotaPoliciesCallback(SetNetQuotaPoliciesContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::RestoreAllPoliciesCallback(RestoreAllPoliciesContext *context)
+napi_value NetPolicyExec::RestoreAllPoliciesCallback(RestoreAllPoliciesContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::IsUidNetAllowedCallback(IsUidNetAllowedContext *context)
+napi_value NetPolicyExec::IsUidNetAllowedCallback(IsUidNetAllowedContext* context)
 {
     return NapiUtils::GetBoolean(context->GetEnv(), context->isUidNet_);
 }
 
-napi_value NetPolicyExec::SetDeviceIdleTrustlistCallback(SetDeviceIdleTrustlistContext *context)
+napi_value NetPolicyExec::SetDeviceIdleTrustlistCallback(SetDeviceIdleTrustlistContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::GetDeviceIdleTrustlistCallback(GetDeviceIdleTrustlistContext *context)
+napi_value NetPolicyExec::GetDeviceIdleTrustlistCallback(GetDeviceIdleTrustlistContext* context)
 {
     napi_value list = NapiUtils::CreateArray(context->GetEnv(), context->uids_.size());
     uint32_t index = 0;
-    for (const auto &uid : context->uids_) {
+    for (const auto& uid : context->uids_) {
         napi_value element = NapiUtils::CreateUint32(context->GetEnv(), uid);
         NapiUtils::SetArrayElement(context->GetEnv(), list, index++, element);
     }
     return list;
 }
 
-napi_value NetPolicyExec::SetPowerSaveTrustlistCallback(SetPowerSaveTrustlistContext *context)
+napi_value NetPolicyExec::SetPowerSaveTrustlistCallback(SetPowerSaveTrustlistContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::GetPowerSaveTrustlistCallback(GetPowerSaveTrustlistContext *context)
+napi_value NetPolicyExec::GetPowerSaveTrustlistCallback(GetPowerSaveTrustlistContext* context)
 {
     napi_value list = NapiUtils::CreateArray(context->GetEnv(), context->uids_.size());
     uint32_t index = 0;
-    for (const auto &uid : context->uids_) {
+    for (const auto& uid : context->uids_) {
         napi_value element = NapiUtils::CreateUint32(context->GetEnv(), uid);
         NapiUtils::SetArrayElement(context->GetEnv(), list, index++, element);
     }
     return list;
 }
 
-napi_value NetPolicyExec::GetBackgroundPolicyByUidCallback(GetBackgroundPolicyByUidContext *context)
+napi_value NetPolicyExec::GetBackgroundPolicyByUidCallback(GetBackgroundPolicyByUidContext* context)
 {
     return NapiUtils::CreateInt32(context->GetEnv(), static_cast<int32_t>(context->backgroundPolicyOfUid_));
 }
 
-napi_value NetPolicyExec::ResetPoliciesCallback(ResetPoliciesContext *context)
+napi_value NetPolicyExec::ResetPoliciesCallback(ResetPoliciesContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::UpdateRemindPolicyCallback(UpdateRemindPolicyContext *context)
+napi_value NetPolicyExec::UpdateRemindPolicyCallback(UpdateRemindPolicyContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::SetNetworkAccessPolicyCallback(SetNetworkAccessPolicyContext *context)
+napi_value NetPolicyExec::SetNetworkAccessPolicyCallback(SetNetworkAccessPolicyContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value NetPolicyExec::GetNetworkAccessPolicyCallback(GetNetworkAccessPolicyContext *context)
+napi_value NetPolicyExec::GetNetworkAccessPolicyCallback(GetNetworkAccessPolicyContext* context)
 {
     if (context->policy_parmeter_.flag) {
         napi_value obj = NapiUtils::CreateObject(context->GetEnv());
         NapiUtils::SetBooleanProperty(context->GetEnv(), obj, "allowWiFi", context->policy_save_.policy.wifiAllow);
-        NapiUtils::SetBooleanProperty(context->GetEnv(), obj, "allowCellular",
-                                      context->policy_save_.policy.cellularAllow);
+        NapiUtils::SetBooleanProperty(
+            context->GetEnv(), obj, "allowCellular", context->policy_save_.policy.cellularAllow);
         return obj;
     }
 
     napi_value result = NapiUtils::CreateObject(context->GetEnv());
-    for (const auto &item : context->policy_save_.uid_policies) {
+    for (const auto& item : context->policy_save_.uid_policies) {
         napi_value obj = NapiUtils::CreateObject(context->GetEnv());
         NapiUtils::SetBooleanProperty(context->GetEnv(), obj, "allowWiFi", item.second.wifiAllow);
         NapiUtils::SetBooleanProperty(context->GetEnv(), obj, "allowCellular", item.second.cellularAllow);

@@ -46,7 +46,7 @@ void NameTableParser::Dump() const
         std::string recordinfo(strOffset + offset, len);
         auto nameId = nameTable.nameRecord[i].nameId.Get();
         LOGSO_FUNC_LINE(INFO) << "nameId:" << nameId << ", recordinfo:" << std::uppercase << std::hex << std::setw(len)
-            << recordinfo;
+                              << recordinfo;
     }
 }
 } // namespace TextEngine

@@ -43,7 +43,7 @@ public:
 #endif
     static napi_value Constructor(napi_env env, napi_callback_info info);
     static napi_value GetFD(napi_env env, napi_callback_info info);
-    
+
     FileNExporter(napi_env env, napi_value exports);
     ~FileNExporter() override;
 };

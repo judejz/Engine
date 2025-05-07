@@ -34,7 +34,7 @@ using namespace Security::AccessToken;
 namespace OHOS {
 namespace Media {
 namespace {
-    constexpr int32_t FLIE_CREATE_FLAGS = 0777;
+constexpr int32_t FLIE_CREATE_FLAGS = 0777;
 }
 void ScreenCaptureUnitTestCallback::OnError(int32_t errorCode)
 {
@@ -53,12 +53,12 @@ void ScreenCaptureUnitTestCallback::OnAudioBufferAvailable(bool isReady, AudioCa
     std::shared_ptr<AudioBuffer> audioBuffer = nullptr;
     if (screenCapture_->AcquireAudioBuffer(audioBuffer, type) == MSERR_OK) {
         if (audioBuffer == nullptr || audioBuffer->buffer == nullptr) {
-            cout << "AcquireAudioBuffer failed, audio buffer empty, PLEASE CHECK IF IT IS OK!!!" <<
-                "audioBuffer:" << (audioBuffer == nullptr) << endl;
+            cout << "AcquireAudioBuffer failed, audio buffer empty, PLEASE CHECK IF IT IS OK!!!"
+                 << "audioBuffer:" << (audioBuffer == nullptr) << endl;
             return;
         }
-        cout << "AcquireAudioBuffer, audioBufferLen:" << audioBuffer->length <<
-            ", timestampe:" << audioBuffer->timestamp << ", audioSourceType:" << audioBuffer->sourcetype << endl;
+        cout << "AcquireAudioBuffer, audioBufferLen:" << audioBuffer->length
+             << ", timestampe:" << audioBuffer->timestamp << ", audioSourceType:" << audioBuffer->sourcetype << endl;
         DumpAudioBuffer(audioBuffer);
     }
     if (!screenCapture_->IsStateChangeCallBackEnabled()) {
@@ -85,7 +85,7 @@ void ScreenCaptureUnitTestCallback::DumpAudioBuffer(std::shared_ptr<AudioBuffer>
             return;
         }
         if (fwrite(audioBuffer->buffer, 1, audioBuffer->length, aFile_) != static_cast<size_t>(audioBuffer->length)) {
-            cout << "DumpAudioBuffer error occurred in fwrite:" << strerror(errno) <<endl;
+            cout << "DumpAudioBuffer error occurred in fwrite:" << strerror(errno) << endl;
         }
         return;
     }
@@ -123,10 +123,9 @@ void ScreenCaptureUnitTestCallback::OnVideoBufferAvailable(bool isReady)
         return;
     }
     int32_t length = surfacebuffer->GetSize();
-    cout << "AcquireVideoBuffer, videoBufferLen: " << surfacebuffer->GetSize() <<
-        ",  videoBufferWidth:" << surfacebuffer->GetWidth() <<
-        ",  videoBufferHeight:" << surfacebuffer->GetHeight() <<
-        ",  timestamp:" << timestamp << ", size:"<< length << endl;
+    cout << "AcquireVideoBuffer, videoBufferLen: " << surfacebuffer->GetSize()
+         << ",  videoBufferWidth:" << surfacebuffer->GetWidth() << ",  videoBufferHeight:" << surfacebuffer->GetHeight()
+         << ",  timestamp:" << timestamp << ", size:" << length << endl;
     DumpVideoBuffer(surfacebuffer, timestamp);
     if (!screenCapture_->IsStateChangeCallBackEnabled()) {
         if (vFlag_ == 1) {
@@ -143,8 +142,8 @@ void ScreenCaptureUnitTestCallback::OnVideoBufferAvailable(bool isReady)
 void ScreenCaptureUnitTestCallback::DumpVideoBuffer(sptr<OHOS::SurfaceBuffer> surfacebuffer, int64_t timestamp)
 {
     if ((surfacebuffer == nullptr) || (surfacebuffer->GetVirAddr() == nullptr)) {
-        cout << "DumpVideoBuffer surfacebuffer or surfacebuffer->GetVirAddr() is nullptr:" <<
-            (surfacebuffer == nullptr) << endl;
+        cout << "DumpVideoBuffer surfacebuffer or surfacebuffer->GetVirAddr() is nullptr:" << (surfacebuffer == nullptr)
+             << endl;
         return;
     }
     if (!screenCapture_->IsStateChangeCallBackEnabled()) {
@@ -153,15 +152,15 @@ void ScreenCaptureUnitTestCallback::DumpVideoBuffer(sptr<OHOS::SurfaceBuffer> su
             return;
         }
         if (fwrite(surfacebuffer->GetVirAddr(), 1, surfacebuffer->GetSize(), vFile_) != surfacebuffer->GetSize()) {
-            cout << "DumpVideoBuffer error occurred in fwrite:" << strerror(errno) <<endl;
+            cout << "DumpVideoBuffer error occurred in fwrite:" << strerror(errno) << endl;
         }
         return;
     }
-    DumpBuffer(videoFile_, reinterpret_cast<uint8_t *>(surfacebuffer->GetVirAddr()), surfacebuffer->GetSize(),
-        timestamp, AVScreenCaptureBufferType::SCREEN_CAPTURE_BUFFERTYPE_VIDEO);
+    DumpBuffer(videoFile_, reinterpret_cast<uint8_t*>(surfacebuffer->GetVirAddr()), surfacebuffer->GetSize(), timestamp,
+        AVScreenCaptureBufferType::SCREEN_CAPTURE_BUFFERTYPE_VIDEO);
 }
 
-void ScreenCaptureUnitTestCallback::OnError(int32_t errorCode, void *userData)
+void ScreenCaptureUnitTestCallback::OnError(int32_t errorCode, void* userData)
 {
     ASSERT_TRUE(screenCapture_->IsErrorCallBackEnabled());
     cout << "Error received, errorCode:" << errorCode << ", userData:" << userData << endl;
@@ -174,8 +173,8 @@ void ScreenCaptureUnitTestCallback::OnStateChange(AVScreenCaptureStateCode state
     cout << "OnStateChange received, stateCode:" << stateCode << endl;
 }
 
-void ScreenCaptureUnitTestCallback::OnBufferAvailable(std::shared_ptr<AVBuffer> buffer,
-    AVScreenCaptureBufferType bufferType, int64_t timestamp)
+void ScreenCaptureUnitTestCallback::OnBufferAvailable(
+    std::shared_ptr<AVBuffer> buffer, AVScreenCaptureBufferType bufferType, int64_t timestamp)
 {
     ASSERT_TRUE(screenCapture_->IsDataCallBackEnabled());
     MEDIA_LOGD("ScreenCaptureUnitTestCallback::OnBufferAvailable bufferType:%{public}d, timestamp:%{public}" PRId64,
@@ -189,9 +188,11 @@ void ScreenCaptureUnitTestCallback::OnBufferAvailable(std::shared_ptr<AVBuffer> 
             sptr<OHOS::SurfaceBuffer> surfaceBuffer = buffer->memory_->GetSurfaceBuffer();
             if (surfaceBuffer == nullptr || surfaceBuffer->GetVirAddr() == nullptr) {
                 MEDIA_LOGW("OnBufferAvailable videoBuffer received is nullptr, PLEASE CHECK IF IT IS OK!!!"
-                    "bufferType:%{public}d, timestamp:%{public}" PRId64, bufferType, timestamp);
-                cout << "OnBufferAvailable videoBuffer received is nullptr, PLEASE CHECK IF IT IS OK!!!" <<
-                    "bufferType:" << bufferType << ", timestamp:" << timestamp << (surfaceBuffer == nullptr) <<endl;
+                           "bufferType:%{public}d, timestamp:%{public}" PRId64,
+                    bufferType, timestamp);
+                cout << "OnBufferAvailable videoBuffer received is nullptr, PLEASE CHECK IF IT IS OK!!!"
+                     << "bufferType:" << bufferType << ", timestamp:" << timestamp << (surfaceBuffer == nullptr)
+                     << endl;
                 return;
             }
             ProcessVideoBuffer(surfaceBuffer, timestamp);
@@ -199,36 +200,37 @@ void ScreenCaptureUnitTestCallback::OnBufferAvailable(std::shared_ptr<AVBuffer> 
         }
         case AVScreenCaptureBufferType::SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER: // fall-through
         case AVScreenCaptureBufferType::SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC: {
-            uint8_t *auduioBuffer = buffer->memory_->GetAddr();
+            uint8_t* auduioBuffer = buffer->memory_->GetAddr();
             if (auduioBuffer == nullptr) {
                 MEDIA_LOGW("OnBufferAvailable audioBuffer received is nullptr, PLEASE CHECK IF IT IS OK!!!"
-                    "bufferType:%{public}d, timestamp:%{public}" PRId64, bufferType, timestamp);
-                cout << "OnBufferAvailable audioBuffer received is nullptr, PLEASE CHECK IF IT IS OK!!!" <<
-                    "bufferType:" << bufferType << ", timestamp:" << timestamp << endl;
+                           "bufferType:%{public}d, timestamp:%{public}" PRId64,
+                    bufferType, timestamp);
+                cout << "OnBufferAvailable audioBuffer received is nullptr, PLEASE CHECK IF IT IS OK!!!"
+                     << "bufferType:" << bufferType << ", timestamp:" << timestamp << endl;
                 return;
             }
             ProcessAudioBuffer(auduioBuffer, buffer->memory_->GetSize(), timestamp, bufferType);
             break;
         }
         default:
-            cout << "OnBufferAvailable received invalid bufferType:" << bufferType <<
-                ", timestamp:" << timestamp << endl;
+            cout << "OnBufferAvailable received invalid bufferType:" << bufferType << ", timestamp:" << timestamp
+                 << endl;
             break;
     }
 }
 
-void ScreenCaptureUnitTestCallback::DumpBuffer(FILE *file, uint8_t *buffer, int32_t size, int64_t timestamp,
-    AVScreenCaptureBufferType bufferType)
+void ScreenCaptureUnitTestCallback::DumpBuffer(
+    FILE* file, uint8_t* buffer, int32_t size, int64_t timestamp, AVScreenCaptureBufferType bufferType)
 {
     cout << "DumpBuffer, bufferLen:" << size << ", bufferType:" << bufferType << ", timestamp:" << timestamp << endl;
     if ((file == nullptr) || (buffer == nullptr)) {
-        cout << "DumpBuffer failed, file:" << (file == nullptr) << ", buffer:" << (buffer == nullptr) <<
-            ", bufferLen:" << size << ", bufferType:" << bufferType << ", timestamp:" << timestamp << endl;
+        cout << "DumpBuffer failed, file:" << (file == nullptr) << ", buffer:" << (buffer == nullptr)
+             << ", bufferLen:" << size << ", bufferType:" << bufferType << ", timestamp:" << timestamp << endl;
         return;
     }
     if (fwrite(buffer, 1, size, file) != static_cast<size_t>(size)) {
-        cout << "error occurred in fwrite:" << strerror(errno) << ", bufferType:" << bufferType <<
-            ", timestamp:" << timestamp << endl;
+        cout << "error occurred in fwrite:" << strerror(errno) << ", bufferType:" << bufferType
+             << ", timestamp:" << timestamp << endl;
     }
 }
 
@@ -250,7 +252,7 @@ void ScreenCaptureUnitTestCallback::CheckDataCallbackVideo(int32_t flag)
 void ScreenCaptureUnitTestCallback::ProcessVideoBuffer(sptr<OHOS::SurfaceBuffer> surfacebuffer, int64_t timestamp)
 {
     int32_t size = surfacebuffer->GetSize();
-    DumpBuffer(videoFile_, reinterpret_cast<uint8_t *>(surfacebuffer->GetVirAddr()), size, timestamp);
+    DumpBuffer(videoFile_, reinterpret_cast<uint8_t*>(surfacebuffer->GetVirAddr()), size, timestamp);
     CheckDataCallbackVideo(videoFlag_);
 }
 
@@ -266,8 +268,8 @@ void ScreenCaptureUnitTestCallback::CheckDataCallbackAudio(AudioCaptureSourceTyp
     }
 }
 
-void ScreenCaptureUnitTestCallback::ProcessAudioBuffer(uint8_t *buffer, int32_t size, int64_t timestamp,
-    AVScreenCaptureBufferType bufferType)
+void ScreenCaptureUnitTestCallback::ProcessAudioBuffer(
+    uint8_t* buffer, int32_t size, int64_t timestamp, AVScreenCaptureBufferType bufferType)
 {
     if (bufferType == AVScreenCaptureBufferType::SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
         DumpBuffer(innerAudioFile_, buffer, size, timestamp, bufferType);
@@ -282,7 +284,7 @@ void ScreenCaptureUnitTestCallback::ProcessAudioBuffer(uint8_t *buffer, int32_t 
     cout << "ProcessAudioBuffer invalid bufferType:" << bufferType << endl;
 }
 
-void ScreenCaptureUnitTestCallback::InitCaptureTrackInfo(FILE *file, int32_t flag, AVScreenCaptureBufferType bufferType)
+void ScreenCaptureUnitTestCallback::InitCaptureTrackInfo(FILE* file, int32_t flag, AVScreenCaptureBufferType bufferType)
 {
     if (bufferType == AVScreenCaptureBufferType::SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
         videoFile_ = file;
@@ -308,7 +310,7 @@ void ScreenCaptureUnitTest::SetAccessTokenPermission()
     permission.push_back("ohos.permission.WRITE_MEDIA");
     uint64_t tokenId = 0;
 
-    auto perms = std::make_unique<const char* []>(permission.size());
+    auto perms = std::make_unique<const char*[]>(permission.size());
     for (size_t i = 0; i < permission.size(); i++) {
         perms[i] = permission[i].c_str();
     }
@@ -340,49 +342,35 @@ void ScreenCaptureUnitTest::SetAccessTokenPermission()
 
 void ScreenCaptureUnitTest::SetHapPermission()
 {
-    HapInfoParams info = {
-        .userID = 100, // 100 UserID
+    HapInfoParams info = { .userID = 100, // 100 UserID
         .bundleName = "com.ohos.test.screencapturetdd",
         .instIndex = 0, // 0 index
         .appIDDesc = "com.ohos.test.screencapturetdd",
-        .isSystemApp = true
-    };
+        .isSystemApp = true };
 
-    HapPolicyParams policy = {
-        .apl = APL_SYSTEM_BASIC,
+    HapPolicyParams policy = { .apl = APL_SYSTEM_BASIC,
         .domain = "test.domain.screencapturetdd",
-        .permList = { },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.MICROPHONE",
+        .permList = {},
+        .permStateList = { { .permissionName = "ohos.permission.MICROPHONE",
+                               .isGeneral = true,
+                               .resDeviceID = { "local" },
+                               .grantStatus = { PermissionState::PERMISSION_GRANTED },
+                               .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.READ_MEDIA",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.READ_MEDIA",
+                .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.WRITE_MEDIA",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.WRITE_MEDIA",
+                .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.KEEP_BACKGROUND_RUNNING",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.KEEP_BACKGROUND_RUNNING",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+                .grantFlags = { 1 } } } };
     AccessTokenIDEx tokenIdEx = { 0 };
     tokenIdEx = AccessTokenKit::AllocHapToken(info, policy);
     int ret = SetSelfTokenID(tokenIdEx.tokenIDEx);
@@ -398,8 +386,8 @@ void ScreenCaptureUnitTest::SetUpTestCase(void)
 
 void ScreenCaptureUnitTest::TearDownTestCase(void)
 {
-    AccessTokenID tokenId = AccessTokenKit::GetHapTokenID(100,
-        "com.ohos.test.screencapturetdd", 0); // 100 UserId 0 Index
+    AccessTokenID tokenId =
+        AccessTokenKit::GetHapTokenID(100, "com.ohos.test.screencapturetdd", 0); // 100 UserId 0 Index
     AccessTokenKit::DeleteToken(tokenId);
 }
 
@@ -422,103 +410,64 @@ void ScreenCaptureUnitTest::TearDown(void)
     CloseFile();
 }
 
-int32_t ScreenCaptureUnitTest::SetConfig(AVScreenCaptureConfig &config)
+int32_t ScreenCaptureUnitTest::SetConfig(AVScreenCaptureConfig& config)
 {
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+    AudioCaptureInfo miccapinfo = { .audioSampleRate = 16000, .audioChannels = 2, .audioSource = SOURCE_DEFAULT };
 
     VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    VideoEncInfo videoEncInfo = {
-        .videoCodec = VideoCodecFormat::H264,
-        .videoBitrate = 2000000,
-        .videoFrameRate = 30
-    };
+    VideoEncInfo videoEncInfo = { .videoCodec = VideoCodecFormat::H264, .videoBitrate = 2000000, .videoFrameRate = 30 };
 
     AudioInfo audioinfo = {
         .micCapInfo = miccapinfo,
     };
 
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo,
-        .videoEncInfo = videoEncInfo
-    };
+    VideoInfo videoinfo = { .videoCapInfo = videocapinfo, .videoEncInfo = videoEncInfo };
 
     config = {
-        .captureMode = CAPTURE_HOME_SCREEN,
-        .dataType = ORIGINAL_STREAM,
-        .audioInfo = audioinfo,
-        .videoInfo = videoinfo
+        .captureMode = CAPTURE_HOME_SCREEN, .dataType = ORIGINAL_STREAM, .audioInfo = audioinfo, .videoInfo = videoinfo
     };
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureUnitTest::SetConfigFile(AVScreenCaptureConfig &config, RecorderInfo &recorderInfo)
+int32_t ScreenCaptureUnitTest::SetConfigFile(AVScreenCaptureConfig& config, RecorderInfo& recorderInfo)
 {
-    AudioEncInfo audioEncInfo = {
-        .audioBitrate = 48000,
-        .audioCodecformat = AudioCodecFormat::AAC_LC
-    };
+    AudioEncInfo audioEncInfo = { .audioBitrate = 48000, .audioCodecformat = AudioCodecFormat::AAC_LC };
 
     VideoCaptureInfo videoCapInfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1080,
-        .videoSource = VideoSourceType::VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1080, .videoSource = VideoSourceType::VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    VideoEncInfo videoEncInfo = {
-        .videoCodec = VideoCodecFormat::H264,
-        .videoBitrate = 2000000,
-        .videoFrameRate = 30
-    };
+    VideoEncInfo videoEncInfo = { .videoCodec = VideoCodecFormat::H264, .videoBitrate = 2000000, .videoFrameRate = 30 };
 
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
 
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
 
-    AudioInfo audioInfo = {
-        .micCapInfo = micCapInfo,
-        .innerCapInfo = innerCapInfo,
-        .audioEncInfo = audioEncInfo
-    };
+    AudioInfo audioInfo = { .micCapInfo = micCapInfo, .innerCapInfo = innerCapInfo, .audioEncInfo = audioEncInfo };
 
-    VideoInfo videoInfo = {
-        .videoCapInfo = videoCapInfo,
-        .videoEncInfo = videoEncInfo
-    };
+    VideoInfo videoInfo = { .videoCapInfo = videoCapInfo, .videoEncInfo = videoEncInfo };
 
-    config = {
-        .captureMode = CaptureMode::CAPTURE_HOME_SCREEN,
+    config = { .captureMode = CaptureMode::CAPTURE_HOME_SCREEN,
         .dataType = DataType::CAPTURE_FILE,
         .audioInfo = audioInfo,
         .videoInfo = videoInfo,
-        .recorderInfo = recorderInfo
-    };
+        .recorderInfo = recorderInfo };
     return MSERR_OK;
 }
 
-void ScreenCaptureUnitTest::OpenFile(std::string name, bool isInnerAudioEnabled, bool isMicAudioEnabled,
-    bool isVideoEnabled)
+void ScreenCaptureUnitTest::OpenFile(
+    std::string name, bool isInnerAudioEnabled, bool isMicAudioEnabled, bool isVideoEnabled)
 {
     if (isInnerAudioEnabled) {
         std::string nameFormt = SCREEN_CAPTURE_ROOT_DIR + "%s_inner.pcm";
-        if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(),
-            name.c_str()) >= 0) {
+        if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(), name.c_str()) >= 0) {
             innerAudioFile_ = fopen(fileName, "w+");
             if (innerAudioFile_ == nullptr) {
                 cout << "micAudioFile_ open failed, " << strerror(errno) << endl;
@@ -530,8 +479,7 @@ void ScreenCaptureUnitTest::OpenFile(std::string name, bool isInnerAudioEnabled,
     }
     if (isMicAudioEnabled) {
         std::string nameFormt = SCREEN_CAPTURE_ROOT_DIR + "%s_mic.pcm";
-        if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(),
-            name.c_str()) >= 0) {
+        if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(), name.c_str()) >= 0) {
             micAudioFile_ = fopen(fileName, "w+");
             if (micAudioFile_ == nullptr) {
                 cout << "micAudioFile_ open failed, " << strerror(errno) << endl;
@@ -543,8 +491,7 @@ void ScreenCaptureUnitTest::OpenFile(std::string name, bool isInnerAudioEnabled,
     }
     if (isVideoEnabled) {
         std::string nameFormt = SCREEN_CAPTURE_ROOT_DIR + "%s.yuv";
-        if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(),
-            name.c_str()) >= 0) {
+        if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(), name.c_str()) >= 0) {
             videoFile_ = fopen(fileName, "w+");
             if (videoFile_ == nullptr) {
                 cout << "videoFile_ open failed, " << strerror(errno) << endl;
@@ -556,7 +503,7 @@ void ScreenCaptureUnitTest::OpenFile(std::string name, bool isInnerAudioEnabled,
     }
 }
 
-int32_t ScreenCaptureUnitTest::SetRecorderInfo(std::string name, RecorderInfo &recorderInfo)
+int32_t ScreenCaptureUnitTest::SetRecorderInfo(std::string name, RecorderInfo& recorderInfo)
 {
     OpenFileFd(name);
     recorderInfo.url = "fd://" + to_string(outputFd_);
@@ -574,8 +521,7 @@ void ScreenCaptureUnitTest::OpenFile(std::string name)
 {
     CloseFile();
     std::string nameFormt = SCREEN_CAPTURE_ROOT_DIR + "%s.pcm";
-    if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(),
-        name.c_str()) >= 0) {
+    if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(), name.c_str()) >= 0) {
         aFile = fopen(fileName, "w+");
         if (aFile == nullptr) {
             cout << "aFile audio open failed, " << strerror(errno) << endl;
@@ -585,8 +531,7 @@ void ScreenCaptureUnitTest::OpenFile(std::string name)
         return;
     }
     nameFormt = SCREEN_CAPTURE_ROOT_DIR + "%s.yuv";
-    if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(),
-        name.c_str()) >= 0) {
+    if (snprintf_s(fileName, sizeof(fileName), sizeof(fileName) - 1, nameFormt.c_str(), name.c_str()) >= 0) {
         vFile = fopen(fileName, "w+");
         if (vFile == nullptr) {
             cout << "vFile video open failed, " << strerror(errno) << endl;
@@ -640,9 +585,10 @@ void ScreenCaptureUnitTest::AudioLoop(void)
                 cout << "AcquireAudioBuffer failed, audio buffer is nullptr" << endl;
                 continue;
             }
-            cout << "index audio:" << index_audio_frame++ << ", AcquireAudioBuffer, audioBufferLen:" <<
-                audioBuffer->length << ", timestampe:" << audioBuffer->timestamp << ", audioSourceType:" <<
-                audioBuffer->sourcetype << endl;
+            cout << "index audio:" << index_audio_frame++
+                 << ", AcquireAudioBuffer, audioBufferLen:" << audioBuffer->length
+                 << ", timestampe:" << audioBuffer->timestamp << ", audioSourceType:" << audioBuffer->sourcetype
+                 << endl;
             screenCapture_->ReleaseAudioBuffer(type);
         } else {
             cout << "AcquireAudioBuffer failed" << endl;
@@ -666,9 +612,10 @@ void ScreenCaptureUnitTest::AudioLoopWithoutRelease(void)
                 cout << "AcquireAudioBuffer failed, audio buffer is nullptr" << endl;
                 continue;
             }
-            cout << "index audio:" << index_audio_frame++ << ", AcquireAudioBuffer, audioBufferLen:" <<
-                audioBuffer->length << ", timestampe:" << audioBuffer->timestamp << ", audioSourceType:" <<
-                audioBuffer->sourcetype << endl;
+            cout << "index audio:" << index_audio_frame++
+                 << ", AcquireAudioBuffer, audioBufferLen:" << audioBuffer->length
+                 << ", timestampe:" << audioBuffer->timestamp << ", audioSourceType:" << audioBuffer->sourcetype
+                 << endl;
         } else {
             cout << "AcquireAudioBuffer failed" << endl;
         }
@@ -684,10 +631,8 @@ void ScreenCapBufferDemoConsumerListener::OnBufferAvailable()
     OHOS::sptr<OHOS::SurfaceBuffer> buffer = nullptr;
     consumer_->AcquireBuffer(buffer, flushFence, timestamp, damage);
     if (buffer != nullptr) {
-        cout << "AcquireBuffer, videoBufferLen: " << buffer->GetSize() <<
-        ",  videoBufferWidth: " << buffer->GetWidth() <<
-        ",  videoBufferHeight: " << buffer->GetHeight() <<
-        ",  timestamp: " << timestamp << endl;
+        cout << "AcquireBuffer, videoBufferLen: " << buffer->GetSize() << ",  videoBufferWidth: " << buffer->GetWidth()
+             << ",  videoBufferHeight: " << buffer->GetHeight() << ",  timestamp: " << timestamp << endl;
     } else {
         cout << "buffer empty" << endl;
     }
@@ -1071,8 +1016,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_cb_07, TestSize.
         new ScreenCaptureMonitorListenerMock("scm1");
     sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> screenCaptureMonitorListener2 =
         new ScreenCaptureMonitorListenerMock("scm2");
-    EXPECT_EQ(0,
-        static_cast<ScreenCaptureMonitorListenerMock *>(screenCaptureMonitorListener1.GetRefPtr())->stateFlag_);
+    EXPECT_EQ(0, static_cast<ScreenCaptureMonitorListenerMock*>(screenCaptureMonitorListener1.GetRefPtr())->stateFlag_);
     ScreenCaptureMonitor::GetInstance()->RegisterScreenCaptureMonitorListener(screenCaptureMonitorListener1);
     ScreenCaptureMonitor::GetInstance()->RegisterScreenCaptureMonitorListener(screenCaptureMonitorListener2);
     screenCapture_->SetMicrophoneEnabled(true); // Enable Mic
@@ -1081,12 +1025,12 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_cb_07, TestSize.
     sleep(RECORDER_TIME);
     EXPECT_NE(-1, ScreenCaptureMonitor::GetInstance()->IsScreenCaptureWorking());
     EXPECT_EQ(1, // 1 start
-        static_cast<ScreenCaptureMonitorListenerMock *>(screenCaptureMonitorListener1.GetRefPtr())->stateFlag_);
+        static_cast<ScreenCaptureMonitorListenerMock*>(screenCaptureMonitorListener1.GetRefPtr())->stateFlag_);
     EXPECT_EQ(AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STARTED, screenCaptureCb_->GetScreenCaptureState());
     EXPECT_EQ(MSERR_OK, screenCapture_->StopScreenCapture());
     EXPECT_EQ(MSERR_OK, screenCapture_->Release());
     EXPECT_EQ(2, // 1 finish
-        static_cast<ScreenCaptureMonitorListenerMock *>(screenCaptureMonitorListener1.GetRefPtr())->stateFlag_);
+        static_cast<ScreenCaptureMonitorListenerMock*>(screenCaptureMonitorListener1.GetRefPtr())->stateFlag_);
     ScreenCaptureMonitor::GetInstance()->UnregisterScreenCaptureMonitorListener(screenCaptureMonitorListener1);
     ScreenCaptureMonitor::GetInstance()->UnregisterScreenCaptureMonitorListener(screenCaptureMonitorListener2);
     EXPECT_EQ(-1, ScreenCaptureMonitor::GetInstance()->IsScreenCaptureWorking());

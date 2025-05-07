@@ -31,20 +31,20 @@
 #define LOG_TAG "ImagePackerNapi"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-    constexpr int32_t INVALID_FD = -1;
-    constexpr int32_t SIZE_256 = 256;
-    constexpr int32_t SIZE_512 = 512;
-    constexpr int32_t SIZE_1024 = 1024;
-    constexpr int32_t SIZE_1440 = 1440;
-    constexpr int32_t SIZE_1920 = 1920;
-    constexpr int64_t FILE_SIZE_300K = 300 * 1024;
-    constexpr int64_t FILE_SIZE_1M = 1 * 1024 * 1024;
-    constexpr int64_t FILE_SIZE_4M = 4 * 1024 * 1024;
-    constexpr int64_t FILE_SIZE_10M = 10 * 1024 * 1024;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+constexpr int32_t INVALID_FD = -1;
+constexpr int32_t SIZE_256 = 256;
+constexpr int32_t SIZE_512 = 512;
+constexpr int32_t SIZE_1024 = 1024;
+constexpr int32_t SIZE_1440 = 1440;
+constexpr int32_t SIZE_1920 = 1920;
+constexpr int64_t FILE_SIZE_300K = 300 * 1024;
+constexpr int64_t FILE_SIZE_1M = 1 * 1024 * 1024;
+constexpr int64_t FILE_SIZE_4M = 4 * 1024 * 1024;
+constexpr int64_t FILE_SIZE_10M = 10 * 1024 * 1024;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -58,8 +58,8 @@ struct ImageEnum {
     std::string strVal;
 };
 static std::vector<struct ImageEnum> sPackingDynamicRangeMap = {
-    {"AUTO", 0, ""},
-    {"SDR", 1, ""},
+    { "AUTO", 0, "" },
+    { "SDR", 1, "" },
 };
 
 const int ARGS_THREE = 3;
@@ -88,7 +88,7 @@ struct ImagePackerAsyncContext {
     napi_async_work work;
     napi_deferred deferred;
     napi_ref callbackRef = nullptr;
-    ImagePackerNapi *constructor_;
+    ImagePackerNapi* constructor_;
     bool status = false;
     std::shared_ptr<ImageSource> rImageSource;
     PackOption packOption;
@@ -108,15 +108,14 @@ struct PackingOption {
     uint8_t quality = 100;
 };
 
-ImagePackerNapi::ImagePackerNapi():env_(nullptr)
-{}
+ImagePackerNapi::ImagePackerNapi() : env_(nullptr) {}
 
 ImagePackerNapi::~ImagePackerNapi()
 {
     release();
 }
 
-static bool IsImagePackerErrorOccur(ImagePackerAsyncContext *ctx)
+static bool IsImagePackerErrorOccur(ImagePackerAsyncContext* ctx)
 {
     if (ctx == nullptr) {
         return true;
@@ -127,7 +126,7 @@ static bool IsImagePackerErrorOccur(ImagePackerAsyncContext *ctx)
     return !ctx->error.msg.empty();
 }
 
-static void ImagePackerErrorToNapiError(napi_env env, ImagePackerAsyncContext *ctx, napi_value &out)
+static void ImagePackerErrorToNapiError(napi_env env, ImagePackerAsyncContext* ctx, napi_value& out)
 {
     if (ctx == nullptr || ctx->status == SUCCESS) {
         napi_get_undefined(env, &out);
@@ -161,12 +160,12 @@ static void ImagePackerErrorToNapiError(napi_env env, ImagePackerAsyncContext *c
     }
 }
 
-static void CommonCallbackRoutine(napi_env env, ImagePackerAsyncContext* &connect, const napi_value &valueParam)
+static void CommonCallbackRoutine(napi_env env, ImagePackerAsyncContext*& connect, const napi_value& valueParam)
 {
     if (connect == nullptr) {
         return;
     }
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -207,8 +206,7 @@ static void BuildMsgOnError(ImagePackerAsyncContext* ctx, bool assertion, const 
     ctx->error.msg = msg;
 }
 
-static void BuildMsgOnError(ImagePackerAsyncContext* ctx, bool assertion,
-    const std::string msg, int32_t errorCode)
+static void BuildMsgOnError(ImagePackerAsyncContext* ctx, bool assertion, const std::string msg, int32_t errorCode)
 {
     if (ctx == nullptr || assertion) {
         return;
@@ -236,7 +234,7 @@ static int64_t getDefaultBufferSize(int32_t width, int32_t height)
     return DEFAULT_BUFFER_SIZE;
 }
 
-static int64_t getDefaultBufferSize(ImagePackerAsyncContext *context)
+static int64_t getDefaultBufferSize(ImagePackerAsyncContext* context)
 {
     if (context == nullptr) {
         return DEFAULT_BUFFER_SIZE;
@@ -270,8 +268,7 @@ STATIC_EXEC_FUNC(Packing)
         BuildMsgOnError(context, context->resultBuffer == nullptr, "ImagePacker buffer alloc error");
         return;
     }
-    context->rImagePacker->StartPacking(context->resultBuffer.get(),
-        context->resultBufferSize, context->packOption);
+    context->rImagePacker->StartPacking(context->resultBuffer.get(), context->resultBufferSize, context->packOption);
     if (context->packType == TYPE_IMAGE_SOURCE) {
         IMAGE_LOGI("ImagePacker set image source");
         if (context->rImageSource == nullptr) {
@@ -313,8 +310,7 @@ STATIC_COMPLETE_FUNC(Packing)
     napi_get_undefined(env, &result);
     auto context = static_cast<ImagePackerAsyncContext*>(data);
 
-    if (!ImageNapiUtils::CreateArrayBuffer(env, context->resultBuffer.get(),
-                                           context->packedSize, &result)) {
+    if (!ImageNapiUtils::CreateArrayBuffer(env, context->resultBuffer.get(), context->packedSize, &result)) {
         context->status = ERROR;
         IMAGE_LOGE("napi_create_arraybuffer failed!");
         napi_get_undefined(env, &result);
@@ -326,8 +322,8 @@ STATIC_COMPLETE_FUNC(Packing)
     CommonCallbackRoutine(env, context, result);
 }
 
-static napi_value CreateEnumTypeObject(napi_env env,
-    napi_valuetype type, napi_ref* ref, std::vector<struct ImageEnum> imageEnumMap)
+static napi_value CreateEnumTypeObject(
+    napi_env env, napi_valuetype type, napi_ref* ref, std::vector<struct ImageEnum> imageEnumMap)
 {
     napi_value result = nullptr;
     napi_status status;
@@ -338,8 +334,7 @@ static napi_value CreateEnumTypeObject(napi_env env,
         for (auto imgEnum : imageEnumMap) {
             napi_value enumNapiValue = nullptr;
             if (type == napi_string) {
-                status = napi_create_string_utf8(env, imgEnum.strVal.c_str(),
-                    NAPI_AUTO_LENGTH, &enumNapiValue);
+                status = napi_create_string_utf8(env, imgEnum.strVal.c_str(), NAPI_AUTO_LENGTH, &enumNapiValue);
             } else if (type == napi_number) {
                 status = napi_create_int32(env, imgEnum.numVal, &enumNapiValue);
             } else {
@@ -385,28 +380,17 @@ napi_value ImagePackerNapi::Init(napi_env env, napi_value exports)
 
     napi_value constructor = nullptr;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_class(env, CLASS_NAME_IMAGEPACKER.c_str(), NAPI_AUTO_LENGTH, Constructor,
-        nullptr, IMG_ARRAY_SIZE(props), props, &constructor)), nullptr,
-        IMAGE_LOGE("define class fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_class(env, CLASS_NAME_IMAGEPACKER.c_str(), NAPI_AUTO_LENGTH, Constructor,
+                             nullptr, IMG_ARRAY_SIZE(props), props, &constructor)),
+        nullptr, IMAGE_LOGE("define class fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_create_reference(env, constructor, 1, &sConstructor_)),
-        nullptr,
-        IMAGE_LOGE("create reference fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_create_reference(env, constructor, 1, &sConstructor_)), nullptr,
+        IMAGE_LOGE("create reference fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_set_named_property(env, exports, CLASS_NAME_IMAGEPACKER.c_str(), constructor)),
-        nullptr,
-        IMAGE_LOGE("set named property fail")
-    );
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_properties(env, exports, IMG_ARRAY_SIZE(static_prop), static_prop)),
-        nullptr,
-        IMAGE_LOGE("define properties fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_set_named_property(env, exports, CLASS_NAME_IMAGEPACKER.c_str(), constructor)),
+        nullptr, IMAGE_LOGE("set named property fail"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_properties(env, exports, IMG_ARRAY_SIZE(static_prop), static_prop)),
+        nullptr, IMAGE_LOGE("define properties fail"));
 
     IMAGE_LOGD("Init success");
     return exports;
@@ -427,8 +411,8 @@ napi_value ImagePackerNapi::Constructor(napi_env env, napi_callback_info info)
             pImgPackerNapi->env_ = env;
             pImgPackerNapi->nativeImgPck = sImgPck_;
             sImgPck_ = nullptr;
-            status = napi_wrap(env, thisVar, reinterpret_cast<void *>(pImgPackerNapi.get()),
-                               ImagePackerNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(env, thisVar, reinterpret_cast<void*>(pImgPackerNapi.get()), ImagePackerNapi::Destructor,
+                nullptr, nullptr);
             if (status == napi_ok) {
                 pImgPackerNapi.release();
                 return thisVar;
@@ -462,9 +446,7 @@ napi_value ImagePackerNapi::CreateImagePacker(napi_env env, napi_callback_info i
     return result;
 }
 
-void ImagePackerNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
-{
-}
+void ImagePackerNapi::Destructor(napi_env env, void* nativeObject, void* finalize) {}
 
 static EncodeDynamicRange parseDynamicRange(napi_env env, napi_value root)
 {
@@ -487,7 +469,7 @@ static bool parseNeedsPackProperties(napi_env env, napi_value root)
     return tmpNeedsPackProperties;
 }
 
-static int64_t parseBufferSize(napi_env env, napi_value root, ImagePackerAsyncContext *context = nullptr)
+static int64_t parseBufferSize(napi_env env, napi_value root, ImagePackerAsyncContext* context = nullptr)
 {
     napi_value tempValue = nullptr;
     int64_t defaultSize = getDefaultBufferSize(context);
@@ -602,10 +584,9 @@ static bool parsePackOptions(napi_env env, napi_value root, PackOption* opts)
     napi_is_array(env, tmpValue, &isFormatArray);
     auto formatType = ImageNapiUtils::getType(env, tmpValue);
 
-    IMAGE_LOGD("parsePackOptions format type %{public}d, is array %{public}d",
-        formatType, isFormatArray);
+    IMAGE_LOGD("parsePackOptions format type %{public}d, is array %{public}d", formatType, isFormatArray);
 
-    char buffer[SIZE] = {0};
+    char buffer[SIZE] = { 0 };
     size_t res = 0;
     if (napi_string == formatType) {
         if (napi_get_value_string_utf8(env, tmpValue, buffer, SIZE, &res) != napi_ok) {
@@ -693,8 +674,7 @@ static std::shared_ptr<ImageSource> GetImageSourceFromNapi(napi_env env, napi_va
     return imageSourceNapi.release()->nativeImgSrc;
 }
 
-static void ParserPackingArguments(napi_env env,
-    napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
+static void ParserPackingArguments(napi_env env, napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
 {
     int32_t refCount = 1;
     if (argc < PARAM1 || argc > PARAM3) {
@@ -709,8 +689,7 @@ static void ParserPackingArguments(napi_env env,
         BuildMsgOnError(context, context->rPixelMap != nullptr, "PixelMap mismatch");
     }
     if (argc > PARAM1 && ImageNapiUtils::getType(env, argv[PARAM1]) == napi_object) {
-        BuildMsgOnError(context,
-            parsePackOptions(env, argv[PARAM1], &(context->packOption)), "PackOptions mismatch");
+        BuildMsgOnError(context, parsePackOptions(env, argv[PARAM1], &(context->packOption)), "PackOptions mismatch");
         context->resultBufferSize = parseBufferSize(env, argv[PARAM1], context);
     }
     if (argc > PARAM2 && ImageNapiUtils::getType(env, argv[PARAM2]) == napi_function) {
@@ -724,7 +703,7 @@ napi_value ImagePackerNapi::Packing(napi_env env, napi_callback_info info)
     napi_status status;
     napi_value result = nullptr;
     size_t argc = ARGS_THREE;
-    napi_value argv[ARGS_THREE] = {0};
+    napi_value argv[ARGS_THREE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_undefined(env, &result);
@@ -745,15 +724,15 @@ napi_value ImagePackerNapi::Packing(napi_env env, napi_callback_info info)
     ImageNapiUtils::HicheckerReport();
 
     if (IsImagePackerErrorOccur(asyncContext.get())) {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "PackingError",
-            [](napi_env env, void *data) {}, PackingErrorComplete, asyncContext, asyncContext->work);
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "PackingError", [](napi_env env, void* data) {}, PackingErrorComplete, asyncContext,
+            asyncContext->work);
     } else {
-        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "Packing",
-            PackingExec, PackingComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
+        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "Packing", PackingExec, PackingComplete, asyncContext,
+            asyncContext->work, napi_qos_user_initiated);
     }
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -773,17 +752,15 @@ napi_value ImagePackerNapi::GetSupportedFormats(napi_env env, napi_callback_info
     std::unique_ptr<ImagePackerAsyncContext> context = std::make_unique<ImagePackerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&context->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
     std::set<std::string> formats;
     uint32_t ret = context->constructor_->nativeImgPck->GetSupportedFormats(formats);
 
-    IMG_NAPI_CHECK_RET_D((ret == SUCCESS),
-        nullptr, IMAGE_LOGE("fail to get supported formats"));
+    IMG_NAPI_CHECK_RET_D((ret == SUCCESS), nullptr, IMAGE_LOGE("fail to get supported formats"));
 
     napi_create_array(env, &result);
     size_t i = 0;
-    for (const std::string& formatStr: formats) {
+    for (const std::string& formatStr : formats) {
         napi_value format = nullptr;
         napi_create_string_latin1(env, formatStr.c_str(), formatStr.length(), &format);
         napi_set_element(env, result, i, format);
@@ -792,7 +769,7 @@ napi_value ImagePackerNapi::GetSupportedFormats(napi_env env, napi_callback_info
     return result;
 }
 
-static void ReleaseComplete(napi_env env, napi_status status, void *data)
+static void ReleaseComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -814,7 +791,7 @@ napi_value ImagePackerNapi::Release(napi_env env, napi_callback_info info)
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
 
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
@@ -824,8 +801,7 @@ napi_value ImagePackerNapi::Release(napi_env env, napi_callback_info info)
     std::unique_ptr<ImagePackerAsyncContext> context = std::make_unique<ImagePackerAsyncContext>();
     status = napi_remove_wrap(env, thisVar, reinterpret_cast<void**>(&context->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_), result,
-        IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_), result, IMAGE_LOGE("fail to unwrap context"));
     IMAGE_LOGD("Release argCount is [%{public}zu]", argCount);
     if (argCount == 1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_function) {
         napi_create_reference(env, argValue[NUM_0], refCount, &context->callbackRef);
@@ -835,34 +811,30 @@ napi_value ImagePackerNapi::Release(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(context->deferred), &result);
     }
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "Release",
-        [](napi_env env, void *data) {}, ReleaseComplete, context, context->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "Release", [](napi_env env, void* data) {}, ReleaseComplete, context, context->work);
     return result;
 }
 
-static void ParserPackToFileMultiFramesArguments(napi_env env,
-    napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
+static void ParserPackToFileMultiFramesArguments(
+    napi_env env, napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
 {
     if (argc != PARAM3) {
-        BuildMsgOnError(context, (argc != PARAM3),
-            "Arguments Count error", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, (argc != PARAM3), "Arguments Count error", ERR_IMAGE_INVALID_PARAMETER);
     }
     context->rPixelMaps = PixelMapNapi::GetPixelMaps(env, argv[PARAM0]);
-    BuildMsgOnError(context, context->rPixelMaps != nullptr,
-        "PixelMap mismatch", ERR_IMAGE_INVALID_PARAMETER);
+    BuildMsgOnError(context, context->rPixelMaps != nullptr, "PixelMap mismatch", ERR_IMAGE_INVALID_PARAMETER);
     if (argc > PARAM1 && ImageNapiUtils::getType(env, argv[PARAM1]) == napi_number) {
-        BuildMsgOnError(context, (napi_get_value_int32(env, argv[PARAM1], &(context->fd)) == napi_ok &&
-            context->fd > INVALID_FD), "fd mismatch", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context,
+            (napi_get_value_int32(env, argv[PARAM1], &(context->fd)) == napi_ok && context->fd > INVALID_FD),
+            "fd mismatch", ERR_IMAGE_INVALID_PARAMETER);
     }
     if (argc > PARAM2 && ImageNapiUtils::getType(env, argv[PARAM2]) == napi_object) {
-        BuildMsgOnError(context,
-            parsePackOptions(env, argv[PARAM2], &(context->packOption)),
+        BuildMsgOnError(context, parsePackOptions(env, argv[PARAM2], &(context->packOption)), "PackOptions mismatch",
+            ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, parsePackOptionOfLoop(env, argv[PARAM2], &(context->packOption)),
             "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
-        BuildMsgOnError(context,
-            parsePackOptionOfLoop(env, argv[PARAM2], &(context->packOption)),
-            "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
-        BuildMsgOnError(context,
-            parsePackOptionOfdisposalTypes(env, argv[PARAM2], &(context->packOption)),
+        BuildMsgOnError(context, parsePackOptionOfdisposalTypes(env, argv[PARAM2], &(context->packOption)),
             "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
     }
 }
@@ -872,8 +844,7 @@ STATIC_EXEC_FUNC(PackToFileMultiFrames)
     int64_t packedSize = 0;
     auto context = static_cast<ImagePackerAsyncContext*>(data);
     if (context->fd <= INVALID_FD) {
-        BuildMsgOnError(context, context->fd <= INVALID_FD,
-        "ImagePacker invalid fd", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, context->fd <= INVALID_FD, "ImagePacker invalid fd", ERR_IMAGE_INVALID_PARAMETER);
         return;
     }
 
@@ -885,11 +856,10 @@ STATIC_EXEC_FUNC(PackToFileMultiFrames)
     }
     IMAGE_LOGD("ImagePacker set pixelmap");
     if (context->rPixelMaps == nullptr) {
-        BuildMsgOnError(context, context->rPixelMaps == nullptr,
-            "Pixelmap is nullptr", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, context->rPixelMaps == nullptr, "Pixelmap is nullptr", ERR_IMAGE_INVALID_PARAMETER);
         return;
     }
-    for (auto &pixelMap : *context->rPixelMaps.get()) {
+    for (auto& pixelMap : *context->rPixelMaps.get()) {
         context->rImagePacker->AddImage(*(pixelMap.get()));
     }
     auto packRes = context->rImagePacker->FinalizePacking(packedSize);
@@ -918,7 +888,7 @@ napi_value ImagePackerNapi::PackToFileMultiFrames(napi_env env, napi_callback_in
     napi_status status;
     napi_value result = nullptr;
     size_t argc = ARGS_FOUR;
-    napi_value argv[ARGS_FOUR] = {0};
+    napi_value argv[ARGS_FOUR] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_undefined(env, &result);
@@ -939,39 +909,33 @@ napi_value ImagePackerNapi::PackToFileMultiFrames(napi_env env, napi_callback_in
     ImageNapiUtils::HicheckerReport();
 
     if (IsImagePackerErrorOccur(asyncContext.get())) {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "PackingError",
-            [](napi_env env, void *data) {}, PackingErrorComplete, asyncContext, asyncContext->work);
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "PackingError", [](napi_env env, void* data) {}, PackingErrorComplete, asyncContext,
+            asyncContext->work);
     } else {
-        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "PackToFileMultiFrames",
-            PackToFileMultiFramesExec, PackToFileMultiFramesComplete,
-            asyncContext, asyncContext->work, napi_qos_user_initiated);
+        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "PackToFileMultiFrames", PackToFileMultiFramesExec,
+            PackToFileMultiFramesComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
     }
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
-static void ParserPackingMultiFramesArguments(napi_env env,
-    napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
+static void ParserPackingMultiFramesArguments(
+    napi_env env, napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
 {
     if (argc != PARAM2) {
-        BuildMsgOnError(context, (argc != PARAM2),
-            "Arguments Count error", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, (argc != PARAM2), "Arguments Count error", ERR_IMAGE_INVALID_PARAMETER);
     }
     context->rPixelMaps = PixelMapNapi::GetPixelMaps(env, argv[PARAM0]);
-    BuildMsgOnError(context, context->rPixelMaps != nullptr,
-        "PixelMap mismatch", ERR_IMAGE_INVALID_PARAMETER);
+    BuildMsgOnError(context, context->rPixelMaps != nullptr, "PixelMap mismatch", ERR_IMAGE_INVALID_PARAMETER);
     if (argc > PARAM1 && ImageNapiUtils::getType(env, argv[PARAM1]) == napi_object) {
-        BuildMsgOnError(context,
-            parsePackOptions(env, argv[PARAM1], &(context->packOption)),
-            "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
-        BuildMsgOnError(context,
-            parsePackOptionOfLoop(env, argv[PARAM1], &(context->packOption)),
+        BuildMsgOnError(context, parsePackOptions(env, argv[PARAM1], &(context->packOption)), "PackOptions mismatch",
+            ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, parsePackOptionOfLoop(env, argv[PARAM1], &(context->packOption)),
             "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
         context->resultBufferSize = parseBufferSize(env, argv[PARAM1]);
-        BuildMsgOnError(context,
-            parsePackOptionOfdisposalTypes(env, argv[PARAM1], &(context->packOption)),
+        BuildMsgOnError(context, parsePackOptionOfdisposalTypes(env, argv[PARAM1], &(context->packOption)),
             "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
     }
 }
@@ -981,21 +945,19 @@ STATIC_EXEC_FUNC(PackingMultiFrames)
     int64_t packedSize = 0;
     auto context = static_cast<ImagePackerAsyncContext*>(data);
     IMAGE_LOGD("ImagePacker BufferSize %{public}" PRId64, context->resultBufferSize);
-    context->resultBuffer = std::make_unique<uint8_t[]>(
-        (context->resultBufferSize <= 0)?DEFAULT_BUFFER_SIZE:context->resultBufferSize);
+    context->resultBuffer =
+        std::make_unique<uint8_t[]>((context->resultBufferSize <= 0) ? DEFAULT_BUFFER_SIZE : context->resultBufferSize);
     if (context->resultBuffer == nullptr) {
         BuildMsgOnError(context, context->resultBuffer == nullptr, "ImagePacker buffer alloc error");
         return;
     }
-    context->rImagePacker->StartPacking(context->resultBuffer.get(),
-        context->resultBufferSize, context->packOption);
+    context->rImagePacker->StartPacking(context->resultBuffer.get(), context->resultBufferSize, context->packOption);
     IMAGE_LOGD("ImagePacker set pixelmap");
     if (context->rPixelMaps == nullptr) {
-        BuildMsgOnError(context, context->rPixelMaps == nullptr,
-            "Pixelmap is nullptr", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, context->rPixelMaps == nullptr, "Pixelmap is nullptr", ERR_IMAGE_INVALID_PARAMETER);
         return;
     }
-    for (auto &pixelMap : *context->rPixelMaps.get()) {
+    for (auto& pixelMap : *context->rPixelMaps.get()) {
         context->rImagePacker->AddImage(*(pixelMap.get()));
     }
     context->rImagePacker->FinalizePacking(packedSize);
@@ -1015,8 +977,7 @@ STATIC_COMPLETE_FUNC(PackingMultiFrames)
     napi_get_undefined(env, &result);
     auto context = static_cast<ImagePackerAsyncContext*>(data);
 
-    if (!ImageNapiUtils::CreateArrayBuffer(env, context->resultBuffer.get(),
-                                           context->packedSize, &result)) {
+    if (!ImageNapiUtils::CreateArrayBuffer(env, context->resultBuffer.get(), context->packedSize, &result)) {
         context->status = ERROR;
         IMAGE_LOGE("napi_create_arraybuffer failed!");
         napi_get_undefined(env, &result);
@@ -1034,7 +995,7 @@ napi_value ImagePackerNapi::PackingMultiFrames(napi_env env, napi_callback_info 
     napi_status status;
     napi_value result = nullptr;
     size_t argc = ARGS_FOUR;
-    napi_value argv[ARGS_FOUR] = {0};
+    napi_value argv[ARGS_FOUR] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_undefined(env, &result);
@@ -1055,45 +1016,41 @@ napi_value ImagePackerNapi::PackingMultiFrames(napi_env env, napi_callback_info 
     ImageNapiUtils::HicheckerReport();
 
     if (IsImagePackerErrorOccur(asyncContext.get())) {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "PackingError",
-            [](napi_env env, void *data) {}, PackingErrorComplete, asyncContext, asyncContext->work);
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "PackingError", [](napi_env env, void* data) {}, PackingErrorComplete, asyncContext,
+            asyncContext->work);
     } else {
-        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "PackingMultiFrames",
-            PackingMultiFramesExec, PackingMultiFramesComplete,
-            asyncContext, asyncContext->work, napi_qos_user_initiated);
+        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "PackingMultiFrames", PackingMultiFramesExec,
+            PackingMultiFramesComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
     }
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
-static void ParserPackToFileArguments(napi_env env,
-    napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
+static void ParserPackToFileArguments(napi_env env, napi_value* argv, size_t argc, ImagePackerAsyncContext* context)
 {
     int32_t refCount = 1;
     if (argc < PARAM1 || argc > PARAM4) {
-        BuildMsgOnError(context, (argc < PARAM1 || argc > PARAM4),
-            "Arguments Count error", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(
+            context, (argc < PARAM1 || argc > PARAM4), "Arguments Count error", ERR_IMAGE_INVALID_PARAMETER);
     }
     context->packType = ParserPackingArgumentType(env, argv[PARAM0]);
     if (context->packType == TYPE_IMAGE_SOURCE) {
         context->rImageSource = GetImageSourceFromNapi(env, argv[PARAM0]);
-        BuildMsgOnError(context, context->rImageSource != nullptr,
-            "ImageSource mismatch", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, context->rImageSource != nullptr, "ImageSource mismatch", ERR_IMAGE_INVALID_PARAMETER);
     } else {
         context->rPixelMap = PixelMapNapi::GetPixelMap(env, argv[PARAM0]);
-        BuildMsgOnError(context, context->rPixelMap != nullptr,
-            "PixelMap mismatch", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, context->rPixelMap != nullptr, "PixelMap mismatch", ERR_IMAGE_INVALID_PARAMETER);
     }
     if (argc > PARAM1 && ImageNapiUtils::getType(env, argv[PARAM1]) == napi_number) {
-        BuildMsgOnError(context, (napi_get_value_int32(env, argv[PARAM1], &(context->fd)) == napi_ok &&
-            context->fd > INVALID_FD), "fd mismatch", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context,
+            (napi_get_value_int32(env, argv[PARAM1], &(context->fd)) == napi_ok && context->fd > INVALID_FD),
+            "fd mismatch", ERR_IMAGE_INVALID_PARAMETER);
     }
     if (argc > PARAM2 && ImageNapiUtils::getType(env, argv[PARAM2]) == napi_object) {
-        BuildMsgOnError(context,
-            parsePackOptions(env, argv[PARAM2], &(context->packOption)),
-            "PackOptions mismatch", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, parsePackOptions(env, argv[PARAM2], &(context->packOption)), "PackOptions mismatch",
+            ERR_IMAGE_INVALID_PARAMETER);
     }
     if (argc > PARAM3 && ImageNapiUtils::getType(env, argv[PARAM3]) == napi_function) {
         napi_create_reference(env, argv[PARAM3], refCount, &(context->callbackRef));
@@ -1105,8 +1062,7 @@ STATIC_EXEC_FUNC(PackToFile)
     int64_t packedSize = 0;
     auto context = static_cast<ImagePackerAsyncContext*>(data);
     if (context->fd <= INVALID_FD) {
-        BuildMsgOnError(context, context->fd <= INVALID_FD,
-        "ImagePacker invalid fd", ERR_IMAGE_INVALID_PARAMETER);
+        BuildMsgOnError(context, context->fd <= INVALID_FD, "ImagePacker invalid fd", ERR_IMAGE_INVALID_PARAMETER);
         return;
     }
 
@@ -1119,16 +1075,16 @@ STATIC_EXEC_FUNC(PackToFile)
     if (context->packType == TYPE_IMAGE_SOURCE) {
         IMAGE_LOGD("ImagePacker set image source");
         if (context->rImageSource == nullptr) {
-            BuildMsgOnError(context, context->rImageSource == nullptr,
-                "ImageSource is nullptr", ERR_IMAGE_INVALID_PARAMETER);
+            BuildMsgOnError(
+                context, context->rImageSource == nullptr, "ImageSource is nullptr", ERR_IMAGE_INVALID_PARAMETER);
             return;
         }
         context->rImagePacker->AddImage(*(context->rImageSource));
     } else {
         IMAGE_LOGD("ImagePacker set pixelmap");
         if (context->rPixelMap == nullptr) {
-            BuildMsgOnError(context, context->rImageSource == nullptr,
-                "Pixelmap is nullptr", ERR_IMAGE_INVALID_PARAMETER);
+            BuildMsgOnError(
+                context, context->rImageSource == nullptr, "Pixelmap is nullptr", ERR_IMAGE_INVALID_PARAMETER);
             return;
         }
         context->rImagePacker->AddImage(*(context->rPixelMap));
@@ -1159,7 +1115,7 @@ napi_value ImagePackerNapi::PackToFile(napi_env env, napi_callback_info info)
     napi_status status;
     napi_value result = nullptr;
     size_t argc = ARGS_FOUR;
-    napi_value argv[ARGS_FOUR] = {0};
+    napi_value argv[ARGS_FOUR] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_get_undefined(env, &result);
@@ -1180,15 +1136,15 @@ napi_value ImagePackerNapi::PackToFile(napi_env env, napi_callback_info info)
     ImageNapiUtils::HicheckerReport();
 
     if (IsImagePackerErrorOccur(asyncContext.get())) {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "PackingError",
-            [](napi_env env, void *data) {}, PackingErrorComplete, asyncContext, asyncContext->work);
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "PackingError", [](napi_env env, void* data) {}, PackingErrorComplete, asyncContext,
+            asyncContext->work);
     } else {
-        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "PackToFile",
-            PackToFileExec, PackToFileComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
+        IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "PackToFile", PackToFileExec, PackToFileComplete,
+            asyncContext, asyncContext->work, napi_qos_user_initiated);
     }
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 void ImagePackerNapi::release()
@@ -1205,5 +1161,5 @@ std::shared_ptr<ImagePacker> ImagePackerNapi::GetNative(ImagePackerNapi* napi)
     }
     return nullptr;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -36,8 +36,8 @@ private:
     Skia(Skia&&) = delete;
     Skia& operator=(Skia&&) = delete;
 };
-} // VideoProcessingEngine
-} // Media
-} // OHOS
+} // namespace VideoProcessingEngine
+} // namespace Media
+} // namespace OHOS
 
 #endif // SKIA_IMPL_H

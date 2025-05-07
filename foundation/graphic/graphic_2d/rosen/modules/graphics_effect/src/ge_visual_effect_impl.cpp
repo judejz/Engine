@@ -28,38 +28,32 @@ std::map<const std::string, std::function<void(GEVisualEffectImpl*)>> GEVisualEf
         [](GEVisualEffectImpl* impl) {
             impl->SetFilterType(GEVisualEffectImpl::FilterType::KAWASE_BLUR);
             impl->MakeKawaseParams();
-        }
-    },
+        } },
     { GE_FILTER_GREY,
         [](GEVisualEffectImpl* impl) {
             impl->SetFilterType(GEVisualEffectImpl::FilterType::GREY);
             impl->MakeGreyParams();
-        }
-    },
+        } },
     { GE_FILTER_AI_BAR,
         [](GEVisualEffectImpl* impl) {
             impl->SetFilterType(GEVisualEffectImpl::FilterType::AIBAR);
             impl->MakeAIBarParams();
-        }
-    },
+        } },
     { GE_FILTER_LINEAR_GRADIENT_BLUR,
         [](GEVisualEffectImpl* impl) {
             impl->SetFilterType(GEVisualEffectImpl::FilterType::LINEAR_GRADIENT_BLUR);
             impl->MakeLinearGradientBlurParams();
-        }
-    },
+        } },
     { GE_FILTER_MAGNIFIER,
         [](GEVisualEffectImpl* impl) {
             impl->SetFilterType(GEVisualEffectImpl::FilterType::MAGNIFIER);
             impl->MakeMagnifierParams();
-        }
-    },
+        } },
     { GE_FILTER_WATER_RIPPLE,
         [](GEVisualEffectImpl* impl) {
             impl->SetFilterType(GEVisualEffectImpl::FilterType::WATER_RIPPLE);
             impl->MakeWaterRippleParams();
-        }
-    }
+        } }
 };
 
 GEVisualEffectImpl::GEVisualEffectImpl(const std::string& name)
@@ -232,14 +226,10 @@ void GEVisualEffectImpl::SetAIBarParams(const std::string& tag, float param)
     }
 
     static std::unordered_map<std::string, std::function<void(GEVisualEffectImpl*, float)>> actions = {
-        { GE_FILTER_AI_BAR_LOW,
-            [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarLow        = p; } },
-        { GE_FILTER_AI_BAR_HIGH,
-            [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarHigh       = p; } },
-        { GE_FILTER_AI_BAR_THRESHOLD,
-            [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarThreshold  = p; } },
-        { GE_FILTER_AI_BAR_OPACITY,
-            [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarOpacity    = p; } },
+        { GE_FILTER_AI_BAR_LOW, [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarLow = p; } },
+        { GE_FILTER_AI_BAR_HIGH, [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarHigh = p; } },
+        { GE_FILTER_AI_BAR_THRESHOLD, [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarThreshold = p; } },
+        { GE_FILTER_AI_BAR_OPACITY, [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarOpacity = p; } },
         { GE_FILTER_AI_BAR_SATURATION,
             [](GEVisualEffectImpl* obj, float p) { obj->aiBarParams_->aiBarSaturation = p; } }
     };
@@ -277,13 +267,13 @@ void GEVisualEffectImpl::SetLinearGradientBlurParams(const std::string& tag, flo
         { GE_FILTER_LINEAR_GRADIENT_BLUR_RADIUS,
             [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->blurRadius = p; } },
         { GE_FILTER_LINEAR_GRADIENT_BLUR_GEO_WIDTH,
-            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->geoWidth   = p; } },
+            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->geoWidth = p; } },
         { GE_FILTER_LINEAR_GRADIENT_BLUR_GEO_HEIGHT,
-            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->geoHeight  = p; } },
+            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->geoHeight = p; } },
         { GE_FILTER_LINEAR_GRADIENT_BLUR_TRAN_X,
-            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->tranX      = p; } },
+            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->tranX = p; } },
         { GE_FILTER_LINEAR_GRADIENT_BLUR_TRAN_Y,
-            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->tranY      = p; } }
+            [](GEVisualEffectImpl* obj, float p) { obj->linearGradientBlurParams_->tranY = p; } }
     };
 
     auto it = actions.find(tag);
@@ -299,12 +289,9 @@ void GEVisualEffectImpl::SetMagnifierParamsFloat(const std::string& tag, float p
     }
 
     static std::unordered_map<std::string, std::function<void(GEVisualEffectImpl*, float)>> actions = {
-        { GE_FILTER_MAGNIFIER_FACTOR,
-            [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->factor = p; } },
-        { GE_FILTER_MAGNIFIER_WIDTH,
-            [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->width = p; } },
-        { GE_FILTER_MAGNIFIER_HEIGHT,
-            [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->height = p; } },
+        { GE_FILTER_MAGNIFIER_FACTOR, [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->factor = p; } },
+        { GE_FILTER_MAGNIFIER_WIDTH, [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->width = p; } },
+        { GE_FILTER_MAGNIFIER_HEIGHT, [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->height = p; } },
         { GE_FILTER_MAGNIFIER_CORNER_RADIUS,
             [](GEVisualEffectImpl* obj, float p) { obj->magnifierParams_->cornerRadius = p; } },
         { GE_FILTER_MAGNIFIER_BORDER_WIDTH,
@@ -353,9 +340,9 @@ void GEVisualEffectImpl::SetWaterRippleParams(const std::string& tag, float para
     if (waterRippleParams_ == nullptr) {
         return;
     }
- 
+
     static std::unordered_map<std::string, std::function<void(GEVisualEffectImpl*, float)>> actions = {
-        
+
         { GE_FILTER_WATER_RIPPLE_PROGRESS,
             [](GEVisualEffectImpl* obj, float p) { obj->waterRippleParams_->progress = p; } },
         { GE_FILTER_WATER_RIPPLE_RIPPLE_CENTER_X,
@@ -363,7 +350,7 @@ void GEVisualEffectImpl::SetWaterRippleParams(const std::string& tag, float para
         { GE_FILTER_WATER_RIPPLE_RIPPLE_CENTER_Y,
             [](GEVisualEffectImpl* obj, float p) { obj->waterRippleParams_->rippleCenterY = p; } },
     };
- 
+
     auto it = actions.find(tag);
     if (it != actions.end()) {
         it->second(this, param);

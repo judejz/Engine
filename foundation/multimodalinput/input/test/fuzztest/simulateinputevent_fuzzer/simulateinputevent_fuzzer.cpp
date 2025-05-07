@@ -27,7 +27,7 @@
 namespace OHOS {
 namespace MMI {
 template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t objectNum = sizeof(object);
     if (objectNum > size) {
@@ -40,7 +40,7 @@ size_t GetObject(T &object, const uint8_t *data, size_t size)
     return objectNum;
 }
 
-bool SimulateInjectEvent(const uint8_t* data, const size_t size, size_t &startPos)
+bool SimulateInjectEvent(const uint8_t* data, const size_t size, size_t& startPos)
 {
     auto injectDownEvent = KeyEvent::Create();
     CHKPF(injectDownEvent);
@@ -77,7 +77,7 @@ bool SimulateInjectEvent(const uint8_t* data, const size_t size, size_t &startPo
     return true;
 }
 
-bool SimulatePointerEvent(const uint8_t* data, const size_t size, size_t &startPos)
+bool SimulatePointerEvent(const uint8_t* data, const size_t size, size_t& startPos)
 {
     auto pointerDownEvent = PointerEvent::Create();
     CHKPF(pointerDownEvent);
@@ -130,8 +130,8 @@ bool SimulateInputEventFuzzTest(const uint8_t* data, const size_t size)
     }
     return false;
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

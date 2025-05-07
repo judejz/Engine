@@ -44,28 +44,28 @@ struct LocalSocketManager : public SocketBaseManager {
     {
         return isSockClosed.load(std::memory_order_relaxed);
     }
-}__attribute__((packed));
+} __attribute__((packed));
 
 class LocalSocketBaseContext : public BaseContext {
 public:
     DISALLOW_COPY_AND_MOVE(LocalSocketBaseContext);
     virtual ~LocalSocketBaseContext() {}
-    LocalSocketBaseContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+    LocalSocketBaseContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
     [[nodiscard]] virtual int GetSocketFd() const;
     virtual void SetSocketFd(int sock);
     [[nodiscard]] int32_t GetErrorCode() const override;
     [[nodiscard]] std::string GetErrorMessage() const override;
 
 protected:
-    bool CheckParamsWithOptions(napi_value *params, size_t paramsCount);
-    bool CheckParamsWithoutOptions(napi_value *params, size_t paramsCount);
+    bool CheckParamsWithOptions(napi_value* params, size_t paramsCount);
+    bool CheckParamsWithoutOptions(napi_value* params, size_t paramsCount);
 };
 
 class LocalSocketBindContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketBindContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    const std::string &GetSocketPath() const;
+    LocalSocketBindContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    const std::string& GetSocketPath() const;
 
 private:
     std::string socketPath_;
@@ -73,8 +73,8 @@ private:
 
 class LocalSocketGetLocalAddressContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketGetLocalAddressContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketGetLocalAddressContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
     void SetSocketPath(const std::string socketPath);
     std::string GetSocketPath();
 
@@ -84,9 +84,9 @@ private:
 
 class LocalSocketConnectContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketConnectContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    const std::string &GetSocketPath() const;
+    LocalSocketConnectContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    const std::string& GetSocketPath() const;
     int GetTimeoutMs() const;
 
 private:
@@ -96,9 +96,9 @@ private:
 
 class LocalSocketSendContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketSendContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    LocalSocketOptions &GetOptionsRef();
+    LocalSocketSendContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    LocalSocketOptions& GetOptionsRef();
 
 private:
     bool GetData(napi_value sendOptions);
@@ -107,15 +107,15 @@ private:
 
 class LocalSocketCloseContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketCloseContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketCloseContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 };
 
 class LocalSocketGetStateContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketGetStateContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    SocketStateBase &GetStateRef();
+    LocalSocketGetStateContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    SocketStateBase& GetStateRef();
 
 private:
     SocketStateBase state_;
@@ -123,15 +123,15 @@ private:
 
 class LocalSocketGetSocketFdContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketGetSocketFdContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketGetSocketFdContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 };
 
 class LocalSocketSetExtraOptionsContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketSetExtraOptionsContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    LocalExtraOptions &GetOptionsRef();
+    LocalSocketSetExtraOptionsContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    LocalExtraOptions& GetOptionsRef();
 
 private:
     LocalExtraOptions options_;
@@ -139,9 +139,9 @@ private:
 
 class LocalSocketGetExtraOptionsContext final : public LocalSocketBaseContext {
 public:
-    LocalSocketGetExtraOptionsContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    LocalExtraOptions &GetOptionsRef();
+    LocalSocketGetExtraOptionsContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    LocalExtraOptions& GetOptionsRef();
 
 private:
     LocalExtraOptions options_;

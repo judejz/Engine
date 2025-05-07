@@ -38,8 +38,8 @@ void SetWindowInputEventConsumerFuzzTest(const uint8_t* data, size_t /* size */)
     std::shared_ptr<InputEventConsumerTest> consumer = std::make_shared<InputEventConsumerTest>();
     InputManager::GetInstance()->SetWindowInputEventConsumer(consumer);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -48,4 +48,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::SetWindowInputEventConsumerFuzzTest(data, size);
     return 0;
 }
-

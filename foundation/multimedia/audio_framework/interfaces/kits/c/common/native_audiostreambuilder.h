@@ -100,8 +100,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelCount(OH_AudioStreamBuilde
  * @param format Sample data format.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetSampleFormat(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_SampleFormat format);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetSampleFormat(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_SampleFormat format);
 
 /*
  * Set the encoding type of the stream client
@@ -112,8 +112,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetSampleFormat(OH_AudioStreamBuilde
  * @param encodingType Encoding type for the stream client, {@link #AUDIOSTREAM_ENCODING_PCM}
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetEncodingType(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_EncodingType encodingType);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetEncodingType(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_EncodingType encodingType);
 
 /*
  * Set the latency mode of the stream client
@@ -124,8 +124,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetEncodingType(OH_AudioStreamBuilde
  * @param latencyMode Latency mode for the stream client.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetLatencyMode(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_LatencyMode latencyMode);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetLatencyMode(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_LatencyMode latencyMode);
 
 /**
  * @brief Set the channel layout to the stream client
@@ -136,8 +136,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetLatencyMode(OH_AudioStreamBuilder
  * @param channelLayout is the layout of the speaker.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelLayout(OH_AudioStreamBuilder* builder,
-    OH_AudioChannelLayout channelLayout);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelLayout(
+    OH_AudioStreamBuilder* builder, OH_AudioChannelLayout channelLayout);
 
 /*
  * Set the renderer information of the stream client
@@ -148,8 +148,7 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelLayout(OH_AudioStreamBuild
  * @param usage Set the stream usage for the renderer client.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInfo(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_Usage usage);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInfo(OH_AudioStreamBuilder* builder, OH_AudioStream_Usage usage);
 
 /*
  * Set the capturer information of the stream client
@@ -160,8 +159,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInfo(OH_AudioStreamBuilde
  * @param sourceType Set the source type for the capturer client.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerInfo(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_SourceType sourceType);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerInfo(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_SourceType sourceType);
 
 /*
  * Set the callbacks for the renderer client
@@ -173,8 +172,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerInfo(OH_AudioStreamBuilde
  * @param userData Pointer to an application data structure that will be passed to the callback functions.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererCallback(OH_AudioStreamBuilder* builder,
-    OH_AudioRenderer_Callbacks callbacks, void* userData);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_Callbacks callbacks, void* userData);
 
 /**
  * @brief Set the callback when the output device of an audio renderer changed.
@@ -185,9 +184,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererCallback(OH_AudioStreamBu
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  * @since 11
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererOutputDeviceChangeCallback(OH_AudioStreamBuilder* builder,
-    OH_AudioRenderer_OutputDeviceChangeCallback callback, void* userData);
-
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererOutputDeviceChangeCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_OutputDeviceChangeCallback callback, void* userData);
 
 /*
  * Set the callbacks for the capturer client
@@ -199,8 +197,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererOutputDeviceChangeCallbac
  * @param userData Pointer to an application data structure that will be passed to the callback functions.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerCallback(OH_AudioStreamBuilder* builder,
-    OH_AudioCapturer_Callbacks callbacks, void* userData);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioCapturer_Callbacks callbacks, void* userData);
 
 /*
  * Create the audio renderer client.
@@ -211,8 +209,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerCallback(OH_AudioStreamBu
  * @param audioRenderer Pointer to a viriable to receive the stream client.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_GenerateRenderer(OH_AudioStreamBuilder* builder,
-    OH_AudioRenderer** audioRenderer);
+OH_AudioStream_Result OH_AudioStreamBuilder_GenerateRenderer(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer** audioRenderer);
 /*
  * Create the audio capturer client.
  *
@@ -222,11 +220,10 @@ OH_AudioStream_Result OH_AudioStreamBuilder_GenerateRenderer(OH_AudioStreamBuild
  * @param audioCapturer Pointer to a viriable to receive the stream client.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(OH_AudioStreamBuilder* builder,
-    OH_AudioCapturer** audioCapturer);
+OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(
+    OH_AudioStreamBuilder* builder, OH_AudioCapturer** audioCapturer);
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetFrameSizeInCallback(OH_AudioStreamBuilder* builder,
-    int32_t frameSize);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetFrameSizeInCallback(OH_AudioStreamBuilder* builder, int32_t frameSize);
 
 /*
  * Set stream privacy type for plabck capture.
@@ -238,8 +235,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetFrameSizeInCallback(OH_AudioStrea
  *     {@link #AUDIO_STREAM_PRIVACY_TYPE_PRIVATE}.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererPrivacy(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_PrivacyType privacy);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererPrivacy(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_PrivacyType privacy);
 
 /*
  * Set the interrupt mode of the stream client
@@ -250,8 +247,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererPrivacy(OH_AudioStreamBui
  * @param mode The audio interrupt mode
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInterruptMode(OH_AudioStreamBuilder* builder,
-    OH_AudioInterrupt_Mode mode);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInterruptMode(
+    OH_AudioStreamBuilder* builder, OH_AudioInterrupt_Mode mode);
 
 /**
  * @brief Set the callback of writing metadata to the renderer client
@@ -263,8 +260,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInterruptMode(OH_AudioStr
  * @param userData Pointer to an application data structure that will be passed to the callback functions.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(OH_AudioStreamBuilder* builder,
-    OH_AudioRenderer_WriteDataWithMetadataCallback callback, void* userData);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_WriteDataWithMetadataCallback callback, void* userData);
 
 /**
  * @brief Set the callback of writing data to renderer client.
@@ -280,8 +277,8 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(OH_
  *     {@link AUDIOSTREAM_ERROR_INVALID_PARAM} Parameter is invalid, e.g. builder is nullptr, e.t.c.
  * @since 12
  */
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererWriteDataCallback(OH_AudioStreamBuilder* builder,
-    OH_AudioRenderer_OnWriteDataCallback callback, void* userData);
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererWriteDataCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_OnWriteDataCallback callback, void* userData);
 #ifdef __cplusplus
 }
 #endif

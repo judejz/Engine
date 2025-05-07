@@ -70,6 +70,7 @@ public:
         return bufferSize_;
     }
     const uint8_t* bufferData_ { nullptr };
+
 private:
     uint32_t bufferId_ { 0 };
     GLenum target_ { 0 };

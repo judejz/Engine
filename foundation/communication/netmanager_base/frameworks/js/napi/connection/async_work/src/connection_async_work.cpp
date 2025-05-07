@@ -28,274 +28,274 @@
 #include "deletecustomdnsrules_context.h"
 
 namespace OHOS::NetManagerStandard {
-void ConnectionAsyncWork::ExecGetAddressesByName(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetAddressesByName(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetAddressByNameContext, ConnectionExec::ExecGetAddressByName>(env, data);
 }
 
-void ConnectionAsyncWork::GetAddressesByNameCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetAddressesByNameCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetAddressByNameContext, ConnectionExec::GetAddressByNameCallback>(env, status,
-                                                                                                        data);
+    BaseAsyncWork::AsyncWorkCallback<GetAddressByNameContext, ConnectionExec::GetAddressByNameCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecHasDefaultNet(napi_env env, void *data)
+void ConnectionAsyncWork::ExecHasDefaultNet(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<HasDefaultNetContext, ConnectionExec::ExecHasDefaultNet>(env, data);
 }
 
-void ConnectionAsyncWork::HasDefaultNetCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::HasDefaultNetCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<HasDefaultNetContext, ConnectionExec::HasDefaultNetCallback>(env, status, data);
 }
 
-void ConnectionAsyncWork::ExecIsDefaultNetMetered(napi_env env, void *data)
+void ConnectionAsyncWork::ExecIsDefaultNetMetered(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<IsDefaultNetMeteredContext, ConnectionExec::ExecIsDefaultNetMetered>(env, data);
 }
 
-void ConnectionAsyncWork::IsDefaultNetMeteredCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::IsDefaultNetMeteredCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<IsDefaultNetMeteredContext, ConnectionExec::IsDefaultNetMeteredCallback>(
         env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetNetCapabilities(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetNetCapabilities(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetNetCapabilitiesContext, ConnectionExec::ExecGetNetCapabilities>(env, data);
 }
 
-void ConnectionAsyncWork::GetNetCapabilitiesCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetNetCapabilitiesCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetNetCapabilitiesContext, ConnectionExec::GetNetCapabilitiesCallback>(env, status,
-                                                                                                            data);
+    BaseAsyncWork::AsyncWorkCallback<GetNetCapabilitiesContext, ConnectionExec::GetNetCapabilitiesCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetConnectionProperties(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetConnectionProperties(napi_env env, void* data)
 {
-    BaseAsyncWork::ExecAsyncWork<GetConnectionPropertiesContext, ConnectionExec::ExecGetConnectionProperties>(env,
-                                                                                                              data);
+    BaseAsyncWork::ExecAsyncWork<GetConnectionPropertiesContext, ConnectionExec::ExecGetConnectionProperties>(
+        env, data);
 }
 
-void ConnectionAsyncWork::GetConnectionPropertiesCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetConnectionPropertiesCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<GetConnectionPropertiesContext, ConnectionExec::GetConnectionPropertiesCallback>(
         env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetDefaultNet(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetDefaultNet(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetDefaultNetContext, ConnectionExec::ExecGetDefaultNet>(env, data);
 }
 
-void ConnectionAsyncWork::GetDefaultNetCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetDefaultNetCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<GetDefaultNetContext, ConnectionExec::GetDefaultNetCallback>(env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetAllNets(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetAllNets(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetAllNetsContext, ConnectionExec::ExecGetAllNets>(env, data);
 }
 
-void ConnectionAsyncWork::GetAllNetsCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetAllNetsCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<GetAllNetsContext, ConnectionExec::GetAllNetsCallback>(env, status, data);
 }
 
-void ConnectionAsyncWork::ExecEnableAirplaneMode(napi_env env, void *data)
+void ConnectionAsyncWork::ExecEnableAirplaneMode(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<EnableAirplaneModeContext, ConnectionExec::ExecEnableAirplaneMode>(env, data);
 }
 
-void ConnectionAsyncWork::EnableAirplaneModeCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::EnableAirplaneModeCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<EnableAirplaneModeContext, ConnectionExec::EnableAirplaneModeCallback>(env, status,
-                                                                                                            data);
+    BaseAsyncWork::AsyncWorkCallback<EnableAirplaneModeContext, ConnectionExec::EnableAirplaneModeCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecDisableAirplaneMode(napi_env env, void *data)
+void ConnectionAsyncWork::ExecDisableAirplaneMode(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<DisableAirplaneModeContext, ConnectionExec::ExecDisableAirplaneMode>(env, data);
 }
 
-void ConnectionAsyncWork::DisableAirplaneModeCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::DisableAirplaneModeCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<DisableAirplaneModeContext, ConnectionExec::DisableAirplaneModeCallback>(
         env, status, data);
 }
 
-void ConnectionAsyncWork::ExecReportNetConnected(napi_env env, void *data)
+void ConnectionAsyncWork::ExecReportNetConnected(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<ReportNetConnectedContext, ConnectionExec::ExecReportNetConnected>(env, data);
 }
 
-void ConnectionAsyncWork::ReportNetConnectedCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::ReportNetConnectedCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<ReportNetConnectedContext, ConnectionExec::ReportNetConnectedCallback>(env, status,
-                                                                                                            data);
+    BaseAsyncWork::AsyncWorkCallback<ReportNetConnectedContext, ConnectionExec::ReportNetConnectedCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecReportNetDisconnected(napi_env env, void *data)
+void ConnectionAsyncWork::ExecReportNetDisconnected(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<ReportNetDisconnectedContext, ConnectionExec::ExecReportNetDisconnected>(env, data);
 }
 
-void ConnectionAsyncWork::ReportNetDisconnectedCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::ReportNetDisconnectedCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<ReportNetDisconnectedContext, ConnectionExec::ReportNetDisconnectedCallback>(
         env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetDefaultHttpProxy(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetDefaultHttpProxy(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetHttpProxyContext, ConnectionExec::ExecGetDefaultHttpProxy>(env, data);
 }
 
-void ConnectionAsyncWork::GetDefaultHttpProxyCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetDefaultHttpProxyCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetHttpProxyContext, ConnectionExec::GetDefaultHttpProxyCallback>(env, status,
-                                                                                                       data);
+    BaseAsyncWork::AsyncWorkCallback<GetHttpProxyContext, ConnectionExec::GetDefaultHttpProxyCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetGlobalHttpProxy(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetGlobalHttpProxy(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetHttpProxyContext, ConnectionExec::ExecGetGlobalHttpProxy>(env, data);
 }
 
-void ConnectionAsyncWork::GetGlobalHttpProxyCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetGlobalHttpProxyCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetHttpProxyContext, ConnectionExec::GetGlobalHttpProxyCallback>(env, status,
-                                                                                                      data);
+    BaseAsyncWork::AsyncWorkCallback<GetHttpProxyContext, ConnectionExec::GetGlobalHttpProxyCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecSetGlobalHttpProxy(napi_env env, void *data)
+void ConnectionAsyncWork::ExecSetGlobalHttpProxy(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<SetGlobalHttpProxyContext, ConnectionExec::ExecSetGlobalHttpProxy>(env, data);
 }
 
-void ConnectionAsyncWork::SetGlobalHttpProxyCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::SetGlobalHttpProxyCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<SetGlobalHttpProxyContext, ConnectionExec::SetGlobalHttpProxyCallback>(env, status,
-                                                                                                            data);
+    BaseAsyncWork::AsyncWorkCallback<SetGlobalHttpProxyContext, ConnectionExec::SetGlobalHttpProxyCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecGetAppNet(napi_env env, void *data)
+void ConnectionAsyncWork::ExecGetAppNet(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetAppNetContext, ConnectionExec::ExecGetAppNet>(env, data);
 }
 
-void ConnectionAsyncWork::GetAppNetCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::GetAppNetCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<GetAppNetContext, ConnectionExec::GetAppNetCallback>(env, status, data);
 }
 
-void ConnectionAsyncWork::ExecSetAppNet(napi_env env, void *data)
+void ConnectionAsyncWork::ExecSetAppNet(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<SetAppNetContext, ConnectionExec::ExecSetAppNet>(env, data);
 }
 
-void ConnectionAsyncWork::SetAppNetCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::SetAppNetCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<SetAppNetContext, ConnectionExec::SetAppNetCallback>(env, status, data);
 }
 
-void ConnectionAsyncWork::ExecSetCustomDNSRule(napi_env env, void *data)
+void ConnectionAsyncWork::ExecSetCustomDNSRule(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<SetCustomDNSRuleContext, ConnectionExec::ExecSetCustomDNSRule>(env, data);
 }
 
-void ConnectionAsyncWork::SetCustomDNSRuleCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::SetCustomDNSRuleCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<SetCustomDNSRuleContext, ConnectionExec::SetCustomDNSRuleCallback>(env, status,
-                                                                                                        data);
+    BaseAsyncWork::AsyncWorkCallback<SetCustomDNSRuleContext, ConnectionExec::SetCustomDNSRuleCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecDeleteCustomDNSRule(napi_env env, void *data)
+void ConnectionAsyncWork::ExecDeleteCustomDNSRule(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<DeleteCustomDNSRuleContext, ConnectionExec::ExecDeleteCustomDNSRule>(env, data);
 }
 
-void ConnectionAsyncWork::DeleteCustomDNSRuleCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::DeleteCustomDNSRuleCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRuleContext, ConnectionExec::DeleteCustomDNSRuleCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRuleContext, ConnectionExec::DeleteCustomDNSRuleCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecDeleteCustomDNSRules(napi_env env, void *data)
+void ConnectionAsyncWork::ExecDeleteCustomDNSRules(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<DeleteCustomDNSRulesContext, ConnectionExec::ExecDeleteCustomDNSRules>(env, data);
 }
 
-void ConnectionAsyncWork::DeleteCustomDNSRulesCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::DeleteCustomDNSRulesCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRulesContext, ConnectionExec::DeleteCustomDNSRulesCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<DeleteCustomDNSRulesContext, ConnectionExec::DeleteCustomDNSRulesCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::ExecFactoryResetNetwork(napi_env env, void *data)
+void ConnectionAsyncWork::ExecFactoryResetNetwork(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<FactoryResetNetworkContext, ConnectionExec::ExecFactoryResetNetwork>(env, data);
 }
 
-void ConnectionAsyncWork::FactoryResetNetworkCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::FactoryResetNetworkCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<FactoryResetNetworkContext, ConnectionExec::FactoryResetNetworkCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<FactoryResetNetworkContext, ConnectionExec::FactoryResetNetworkCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName(napi_env env, void *data)
+void ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName(napi_env env, void* data)
 {
-    BaseAsyncWork::ExecAsyncWork<GetAddressByNameContext, ConnectionExec::NetHandleExec::ExecGetAddressesByName>(env,
-                                                                                                                 data);
+    BaseAsyncWork::ExecAsyncWork<GetAddressByNameContext, ConnectionExec::NetHandleExec::ExecGetAddressesByName>(
+        env, data);
 }
 
-void ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<GetAddressByNameContext,
-                                     ConnectionExec::NetHandleExec::GetAddressesByNameCallback>(env, status, data);
+        ConnectionExec::NetHandleExec::GetAddressesByNameCallback>(env, status, data);
 }
 
-void ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressByName(napi_env env, void *data)
+void ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressByName(napi_env env, void* data)
 {
-    BaseAsyncWork::ExecAsyncWork<GetAddressByNameContext, ConnectionExec::NetHandleExec::ExecGetAddressByName>(env,
-                                                                                                               data);
+    BaseAsyncWork::ExecAsyncWork<GetAddressByNameContext, ConnectionExec::NetHandleExec::ExecGetAddressByName>(
+        env, data);
 }
 
-void ConnectionAsyncWork::NetHandleAsyncWork::GetAddressByNameCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::NetHandleAsyncWork::GetAddressByNameCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<GetAddressByNameContext, ConnectionExec::NetHandleExec::GetAddressByNameCallback>(
         env, status, data);
 }
 
-void ConnectionAsyncWork::NetHandleAsyncWork::ExecBindSocket(napi_env env, void *data)
+void ConnectionAsyncWork::NetHandleAsyncWork::ExecBindSocket(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<BindSocketContext, ConnectionExec::NetHandleExec::ExecBindSocket>(env, data);
 }
 
-void ConnectionAsyncWork::NetHandleAsyncWork::BindSocketCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::NetHandleAsyncWork::BindSocketCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<BindSocketContext, ConnectionExec::NetHandleExec::BindSocketCallback>(env, status,
-                                                                                                           data);
+    BaseAsyncWork::AsyncWorkCallback<BindSocketContext, ConnectionExec::NetHandleExec::BindSocketCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::NetConnectionAsyncWork::ExecRegister(napi_env env, void *data)
+void ConnectionAsyncWork::NetConnectionAsyncWork::ExecRegister(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<RegisterContext, ConnectionExec::NetConnectionExec::ExecRegister>(env, data);
 }
 
-void ConnectionAsyncWork::NetConnectionAsyncWork::RegisterCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::NetConnectionAsyncWork::RegisterCallback(napi_env env, napi_status status, void* data)
 {
-    BaseAsyncWork::AsyncWorkCallback<RegisterContext, ConnectionExec::NetConnectionExec::RegisterCallback>(env, status,
-                                                                                                           data);
+    BaseAsyncWork::AsyncWorkCallback<RegisterContext, ConnectionExec::NetConnectionExec::RegisterCallback>(
+        env, status, data);
 }
 
-void ConnectionAsyncWork::NetConnectionAsyncWork::ExecUnregister(napi_env env, void *data)
+void ConnectionAsyncWork::NetConnectionAsyncWork::ExecUnregister(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<UnregisterContext, ConnectionExec::NetConnectionExec::ExecUnregister>(env, data);
 }
 
-void ConnectionAsyncWork::NetConnectionAsyncWork::UnregisterCallback(napi_env env, napi_status status, void *data)
+void ConnectionAsyncWork::NetConnectionAsyncWork::UnregisterCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<UnregisterContext, ConnectionExec::NetConnectionExec::UnregisterCallback>(
         env, status, data);

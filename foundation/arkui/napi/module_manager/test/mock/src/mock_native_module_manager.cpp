@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "mock_native_module_manager.h"
 
 #include <gtest/gtest.h>
@@ -21,16 +20,16 @@
 namespace {
 bool g_mockCheckModuleLoadable = false;
 LIBHANDLE g_mockLoadModuleLibrary = nullptr;
-NativeModule *g_mockFindNativeModuleByDisk = nullptr;
-NativeModule *g_mockFindNativeModuleByCache = nullptr;
-}
+NativeModule* g_mockFindNativeModuleByDisk = nullptr;
+NativeModule* g_mockFindNativeModuleByCache = nullptr;
+} // namespace
 
-void MockFindNativeModuleByDisk(NativeModule *module)
+void MockFindNativeModuleByDisk(NativeModule* module)
 {
     g_mockFindNativeModuleByDisk = module;
 }
 
-void MockFindNativeModuleByCache(NativeModule *module)
+void MockFindNativeModuleByCache(NativeModule* module)
 {
     g_mockFindNativeModuleByCache = module;
 }
@@ -62,15 +61,15 @@ NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName
     return g_mockFindNativeModuleByDisk;
 }
 
-LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string &moduleKey, const char* path,
-    const char* pathKey, const bool isAppModule, std::string& errInfo, uint32_t& errReason)
+LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey, const char* path, const char* pathKey,
+    const bool isAppModule, std::string& errInfo, uint32_t& errReason)
 {
     GTEST_LOG_(INFO) << g_mockLoadModuleLibrary;
     return g_mockLoadModuleLibrary;
 }
 
-bool ModuleLoadChecker::CheckModuleLoadable(const char* moduleName,
-    std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
+bool ModuleLoadChecker::CheckModuleLoadable(
+    const char* moduleName, std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
 {
     apiAllowListChecker = nullptr;
     GTEST_LOG_(INFO) << g_mockCheckModuleLoadable;
@@ -78,9 +77,8 @@ bool ModuleLoadChecker::CheckModuleLoadable(const char* moduleName,
 }
 
 NativeModule* NativeModuleManager::FindNativeModuleByCache(const char* moduleName,
-                                                           char nativeModulePath[][NAPI_PATH_MAX],
-                                                           NativeModule*& cacheNativeModule,
-                                                           NativeModuleHeadTailStruct& cacheHeadTailStruct)
+    char nativeModulePath[][NAPI_PATH_MAX], NativeModule*& cacheNativeModule,
+    NativeModuleHeadTailStruct& cacheHeadTailStruct)
 {
     GTEST_LOG_(INFO) << g_mockFindNativeModuleByCache;
     return g_mockFindNativeModuleByCache;

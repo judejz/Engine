@@ -28,15 +28,15 @@ public:
     Blob();
     ~Blob();
 
-    Blob(Blob &&);
-    Blob(const Blob &) = delete;
-    Blob &operator=(Blob &&) noexcept;
-    Blob &operator=(const Blob &) = delete;
+    Blob(Blob&&);
+    Blob(const Blob&) = delete;
+    Blob& operator=(Blob&&) noexcept;
+    Blob& operator=(const Blob&) = delete;
 
     const uint8_t* GetData() const;
     uint32_t GetSize() const;
 
-    int WriteBlob(const uint8_t *ptrArray, const uint32_t &size);
+    int WriteBlob(const uint8_t* ptrArray, const uint32_t& size);
     std::vector<uint8_t> ToVector() const;
 
 private:
@@ -50,30 +50,30 @@ public:
     ~DataValue();
 
     // copy constructor
-    DataValue(const DataValue &dataValue);
-    DataValue &operator=(const DataValue &dataValue);
+    DataValue(const DataValue& dataValue);
+    DataValue& operator=(const DataValue& dataValue);
     // move constructor
-    DataValue(DataValue &&dataValue) noexcept;
-    DataValue &operator=(DataValue &&dataValue) noexcept;
-    DataValue &operator=(int64_t intVal);
-    DataValue &operator=(double doubleVal);
-    DataValue &operator=(const Blob &blob);
-    DataValue &operator=(const std::string &string);
-    int Set(Blob *&blob);
+    DataValue(DataValue&& dataValue) noexcept;
+    DataValue& operator=(DataValue&& dataValue) noexcept;
+    DataValue& operator=(int64_t intVal);
+    DataValue& operator=(double doubleVal);
+    DataValue& operator=(const Blob& blob);
+    DataValue& operator=(const std::string& string);
+    int Set(Blob*& blob);
 
     // equals
-    bool operator==(const DataValue &dataValue) const;
-    bool operator!=(const DataValue &dataValue) const;
+    bool operator==(const DataValue& dataValue) const;
+    bool operator!=(const DataValue& dataValue) const;
 
     StorageType GetType() const;
-    int GetInt64(int64_t &outVal) const;
-    int GetDouble(double &outVal) const;
-    int GetBlob(Blob *&outVal) const;
-    int SetBlob(const Blob &val);
-    int GetBlob(Blob &outVal) const;
-    int SetText(const std::string &val);
-    int SetText(const uint8_t *val, uint32_t length);
-    int GetText(std::string &outVal) const;
+    int GetInt64(int64_t& outVal) const;
+    int GetDouble(double& outVal) const;
+    int GetBlob(Blob*& outVal) const;
+    int SetBlob(const Blob& val);
+    int GetBlob(Blob& outVal) const;
+    int SetText(const std::string& val);
+    int SetText(const uint8_t* val, uint32_t length);
+    int GetText(std::string& outVal) const;
     void ResetValue();
     std::string ToString() const;
 
@@ -84,7 +84,7 @@ private:
         Blob* blobPtr;
         double dValue;
         int64_t iValue;
-    } value_{};
+    } value_ {};
 };
-}
+} // namespace DistributedDB
 #endif // DISTRIBUTED_DB_DATA_VALUE_H

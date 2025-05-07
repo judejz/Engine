@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSIHgmConfigChangeCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSIHgmConfigChangeCallbackInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSIHgmConfigChangeCallbackInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSIHgmConfigChangeCallbackInterfaceCodeAccessVerifier();

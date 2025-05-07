@@ -42,7 +42,7 @@ public:
      */
     MockAVSharedMemory(int32_t size, int flag)
     {
-        base_ = (uint8_t *)malloc(size);
+        base_ = (uint8_t*)malloc(size);
         capacity_ = size;
         flags_ = flag;
     }
@@ -51,7 +51,7 @@ public:
      * @brief Get the memory's virtual address
      * @return the memory's virtual address if the memory is valid, otherwise nullptr.
      */
-    virtual uint8_t *GetBase() const override
+    virtual uint8_t* GetBase() const override
     {
         return base_;
     }
@@ -75,7 +75,7 @@ public:
     }
 
 private:
-    uint8_t *base_;
+    uint8_t* base_;
     int32_t capacity_;
     uint32_t flags_;
 };

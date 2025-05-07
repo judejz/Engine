@@ -51,7 +51,7 @@ private:
         uint64_t time;
         int32_t intValue;
         uint32_t userSize;
-        uint8_t *buffer = nullptr;
+        uint8_t* buffer = nullptr;
         size_t bytesRead;
         size_t bufferSize;
         uint32_t audioStreamId;
@@ -64,8 +64,8 @@ private:
         uint32_t overflowCount;
     };
 
-    static napi_status InitAudioCapturer(napi_env env, napi_value &constructor);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static napi_status InitAudioCapturer(napi_env env, napi_value& constructor);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value CreateAudioCapturerWrapper(napi_env env, const AudioCapturerOptions capturerOptions);
     static napi_value CreateAudioCapturer(napi_env env, napi_callback_info info);
@@ -92,42 +92,40 @@ private:
     static napi_value GetState(napi_env env, napi_callback_info info);
     static napi_value GetOverflowCount(napi_env env, napi_callback_info info);
     static napi_value GetOverflowCountSync(napi_env env, napi_callback_info info);
-    static napi_value RegisterCallback(napi_env env, napi_value jsThis,
-        napi_value *argv, const std::string &cbName);
-    static napi_value RegisterCapturerCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioCapturer *napiCapturer);
-    static napi_value RegisterPositionCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioCapturer *napiCapturer);
-    static napi_value RegisterPeriodPositionCallback(napi_env env, napi_value *argv, const std::string &cbName,
-        NapiAudioCapturer *napiCapturer);
-    static void RegisterAudioCapturerDeviceChangeCallback(napi_env env, napi_value *argv,
-        NapiAudioCapturer *napiCapturer);
-    static void RegisterAudioCapturerInfoChangeCallback(napi_env env, napi_value *argv,
-        NapiAudioCapturer *napiCapturer);
-    static void RegisterCapturerReadDataCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioCapturer *napiCapturer);
-    static napi_value UnregisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *argv,
-        const std::string &cbName);
-    static void UnregisterCapturerCallback(napi_env env, const std::string &cbName,
-        NapiAudioCapturer *napiCapturer);
-    static void UnregisterAudioCapturerDeviceChangeCallback(napi_env env, size_t argc,
-        napi_value *argv, NapiAudioCapturer *napiCapturer);
-    static void UnregisterAudioCapturerInfoChangeCallback(napi_env env, size_t argc,
-        napi_value *argv, NapiAudioCapturer *napiCapturer);
-    static void UnregisterCapturerReadDataCallback(napi_env env, size_t argc, napi_value *argv,
-        NapiAudioCapturer *napiCapturer);
+    static napi_value RegisterCallback(napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName);
+    static napi_value RegisterCapturerCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer);
+    static napi_value RegisterPositionCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer);
+    static napi_value RegisterPeriodPositionCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer);
+    static void RegisterAudioCapturerDeviceChangeCallback(
+        napi_env env, napi_value* argv, NapiAudioCapturer* napiCapturer);
+    static void RegisterAudioCapturerInfoChangeCallback(
+        napi_env env, napi_value* argv, NapiAudioCapturer* napiCapturer);
+    static void RegisterCapturerReadDataCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer);
+    static napi_value UnregisterCallback(
+        napi_env env, napi_value jsThis, size_t argc, napi_value* argv, const std::string& cbName);
+    static void UnregisterCapturerCallback(napi_env env, const std::string& cbName, NapiAudioCapturer* napiCapturer);
+    static void UnregisterAudioCapturerDeviceChangeCallback(
+        napi_env env, size_t argc, napi_value* argv, NapiAudioCapturer* napiCapturer);
+    static void UnregisterAudioCapturerInfoChangeCallback(
+        napi_env env, size_t argc, napi_value* argv, NapiAudioCapturer* napiCapturer);
+    static void UnregisterCapturerReadDataCallback(
+        napi_env env, size_t argc, napi_value* argv, NapiAudioCapturer* napiCapturer);
 
     /* common interface in NapiAudioCapturer */
     static bool CheckContextStatus(std::shared_ptr<AudioCapturerAsyncContext> context);
-    static bool CheckAudioCapturerStatus(NapiAudioCapturer *napi, std::shared_ptr<AudioCapturerAsyncContext> context);
-    static NapiAudioCapturer* GetParamWithSync(const napi_env &env, napi_callback_info info,
-        size_t &argc, napi_value *args);
+    static bool CheckAudioCapturerStatus(NapiAudioCapturer* napi, std::shared_ptr<AudioCapturerAsyncContext> context);
+    static NapiAudioCapturer* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
     static unique_ptr<NapiAudioCapturer> CreateAudioCapturerNativeObject(napi_env env);
     static napi_status ReadFromNative(shared_ptr<AudioCapturerAsyncContext> context);
-    static std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> GetDeviceChangeNapiCallback(napi_value argv,
-        NapiAudioCapturer *napiCapturer);
+    static std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> GetDeviceChangeNapiCallback(
+        napi_value argv, NapiAudioCapturer* napiCapturer);
     static std::shared_ptr<NapiAudioCapturerInfoChangeCallback> GetCapturerInfoChangeNapiCallback(
-        napi_value argv, NapiAudioCapturer *napiCapturer);
+        napi_value argv, NapiAudioCapturer* napiCapturer);
 
     static std::unique_ptr<AudioCapturerOptions> sCapturerOptions_;
     static std::mutex createMutex_;

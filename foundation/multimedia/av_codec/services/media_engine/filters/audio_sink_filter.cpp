@@ -32,8 +32,8 @@ namespace Media {
 namespace Pipeline {
 using namespace Plugins;
 
-static AutoRegisterFilter<AudioSinkFilter> g_registerAudioSinkFilter("builtin.player.audiosink",
-    FilterType::FILTERTYPE_ASINK, [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<AudioSinkFilter> g_registerAudioSinkFilter(
+    "builtin.player.audiosink", FilterType::FILTERTYPE_ASINK, [](const std::string& name, const FilterType type) {
         return std::make_shared<AudioSinkFilter>(name, FilterType::FILTERTYPE_ASINK);
     });
 
@@ -66,8 +66,8 @@ AudioSinkFilter::~AudioSinkFilter()
     MEDIA_LOG_D("dtor called");
 }
 
-void AudioSinkFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-                           const std::shared_ptr<FilterCallback> &callback)
+void AudioSinkFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     Filter::Init(receiver, callback);
     eventReceiver_ = receiver;
@@ -110,7 +110,7 @@ Status AudioSinkFilter::DoStart()
     forceUpdateTimeAnchorNextTime_ = true;
     auto err = audioSink_->Start();
     if (err != Status::OK) {
-        eventReceiver_->OnEvent({"audio_sink_filter", EventType::EVENT_ERROR, MSERR_AUD_RENDER_FAILED});
+        eventReceiver_->OnEvent({ "audio_sink_filter", EventType::EVENT_ERROR, MSERR_AUD_RENDER_FAILED });
         return err;
     }
     state_ = FilterState::RUNNING;
@@ -217,8 +217,8 @@ void AudioSinkFilter::GetParameter(std::shared_ptr<Meta>& meta)
     audioSink_->GetParameter(meta);
 }
 
-Status AudioSinkFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
-    const std::shared_ptr<FilterLinkCallback>& callback)
+Status AudioSinkFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     Plugins::AudioRenderInfo audioRenderInfo;
     int32_t interruptMode;
@@ -276,7 +276,7 @@ Status AudioSinkFilter::SetAudioEffectMode(int32_t effectMode)
     return res;
 }
 
-Status AudioSinkFilter::GetAudioEffectMode(int32_t &effectMode)
+Status AudioSinkFilter::GetAudioEffectMode(int32_t& effectMode)
 {
     MEDIA_LOG_I("GetAudioEffectMode in");
     FALSE_RETURN_V(audioSink_ != nullptr, Status::ERROR_INVALID_STATE);
@@ -298,8 +298,8 @@ Status AudioSinkFilter::ChangeTrack(std::shared_ptr<Meta>& meta)
     return audioSink_->ChangeTrack(meta, eventReceiver_);
 }
 
-Status AudioSinkFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
-    const std::shared_ptr<FilterLinkCallback>& callback)
+Status AudioSinkFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     return Filter::OnUpdated(inType, meta, callback);
 }

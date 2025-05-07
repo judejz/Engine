@@ -32,10 +32,9 @@ NetFactoryResetCallbackTest::NetFactoryResetCallbackTest() {}
 
 NetFactoryResetCallbackTest::~NetFactoryResetCallbackTest() {}
 
-
 int32_t NetFactoryResetCallbackTest::OnNetFactoryReset()
 {
-    std::cout << "NetFactoryResetCallbackTest::OnNetFactoryReset"<< std::endl;
+    std::cout << "NetFactoryResetCallbackTest::OnNetFactoryReset" << std::endl;
     return 0;
 }
 

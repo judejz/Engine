@@ -87,9 +87,9 @@ struct AddrInfo {
 };
 
 struct ParamWrapper {
-    char *host;
-    char *serv;
-    struct addrinfo *hint;
+    char* host;
+    char* serv;
+    struct addrinfo* hint;
 };
 
 typedef int32_t (*FuncNetDnsqueryHook)(int32_t, int32_t, int32_t);

@@ -26,7 +26,7 @@ public:
     static napi_value Read(napi_env env, napi_callback_info info);
     static napi_value Write(napi_env env, napi_callback_info info);
 };
-}  // namespace ModuleFileIO
-}  // namespace FileManagement
-}  // namespace OHOS
-#endif  // INTERFACES_KITS_JS_SRC_MOD_FS_PROPERTIES_CREATE_STREAMRW_H
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS
+#endif // INTERFACES_KITS_JS_SRC_MOD_FS_PROPERTIES_CREATE_STREAMRW_H

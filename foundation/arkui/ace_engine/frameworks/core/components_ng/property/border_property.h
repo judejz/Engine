@@ -329,9 +329,7 @@ struct BorderWidthPropertyT<float> {
         str.append("[").append(leftDimen.has_value() ? std::to_string(leftDimen.value()) : "NA");
         str.append(",").append(rightDimen.has_value() ? std::to_string(rightDimen.value()) : "NA");
         str.append(",").append(topDimen.has_value() ? std::to_string(topDimen.value()) : "NA");
-        str.append(",")
-            .append(bottomDimen.has_value() ? std::to_string(bottomDimen.value()) : "NA")
-            .append("]");
+        str.append(",").append(bottomDimen.has_value() ? std::to_string(bottomDimen.value()) : "NA").append("]");
         return str;
     }
 };

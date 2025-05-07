@@ -275,8 +275,8 @@ bool StatNExporterV9::Export()
     string className = GetClassName();
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className, StatNExporterV9::Constructor,
-        std::move(props));
+    tie(succ, classValue) =
+        NClass::DefineClass(exports_.env_, className, StatNExporterV9::Constructor, std::move(props));
     if (!succ) {
         UniError(EIO, true).ThrowErr(exports_.env_);
         return false;

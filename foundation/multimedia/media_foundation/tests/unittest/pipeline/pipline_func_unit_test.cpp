@@ -55,7 +55,7 @@ void PiplineUnitTest::TearDown(void)
  */
 HWTEST_F(PiplineUnitTest, Pipeline_Test_AddHeadFilters_0100, TestSize.Level1)
 {
-    EXPECT_EQ(pipeline_->AddHeadFilters({filterOne_, filterTwo_}), Status::OK);
+    EXPECT_EQ(pipeline_->AddHeadFilters({ filterOne_, filterTwo_ }), Status::OK);
 }
 
 /**
@@ -65,13 +65,13 @@ HWTEST_F(PiplineUnitTest, Pipeline_Test_AddHeadFilters_0100, TestSize.Level1)
  */
 HWTEST_F(PiplineUnitTest, Pipeline_Test_LinkFilters_0100, TestSize.Level1)
 {
-    EXPECT_EQ(pipeline_->AddHeadFilters({filterOne_}), Status::OK);
-    EXPECT_EQ(pipeline_->LinkFilters(filterOne_, {filterTwo_},
-        Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
-    EXPECT_EQ(pipeline_->UpdateFilters(filterOne_, {filterTwo_},
-        Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
-    EXPECT_EQ(pipeline_->UnLinkFilters(filterOne_, {filterTwo_},
-        Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
+    EXPECT_EQ(pipeline_->AddHeadFilters({ filterOne_ }), Status::OK);
+    EXPECT_EQ(
+        pipeline_->LinkFilters(filterOne_, { filterTwo_ }, Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
+    EXPECT_EQ(pipeline_->UpdateFilters(filterOne_, { filterTwo_ }, Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO),
+        Status::OK);
+    EXPECT_EQ(pipeline_->UnLinkFilters(filterOne_, { filterTwo_ }, Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO),
+        Status::OK);
 }
 
 /**
@@ -81,13 +81,13 @@ HWTEST_F(PiplineUnitTest, Pipeline_Test_LinkFilters_0100, TestSize.Level1)
  */
 HWTEST_F(PiplineUnitTest, Pipeline_Test_pipline_0100, TestSize.Level1)
 {
-    EXPECT_EQ(pipeline_->AddHeadFilters({filterOne_}), Status::OK);
-    EXPECT_EQ(pipeline_->LinkFilters(filterOne_, {filterTwo_},
-        Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
-    EXPECT_EQ(pipeline_->UpdateFilters(filterOne_, {filterTwo_},
-        Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
-    EXPECT_EQ(pipeline_->UnLinkFilters(filterOne_, {filterTwo_},
-        Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
+    EXPECT_EQ(pipeline_->AddHeadFilters({ filterOne_ }), Status::OK);
+    EXPECT_EQ(
+        pipeline_->LinkFilters(filterOne_, { filterTwo_ }, Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO), Status::OK);
+    EXPECT_EQ(pipeline_->UpdateFilters(filterOne_, { filterTwo_ }, Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO),
+        Status::OK);
+    EXPECT_EQ(pipeline_->UnLinkFilters(filterOne_, { filterTwo_ }, Pipeline::StreamType::STREAMTYPE_ENCODED_AUDIO),
+        Status::OK);
     EXPECT_EQ(pipeline_->Prepare(), Status::OK);
     EXPECT_EQ(pipeline_->Start(), Status::OK);
     EXPECT_EQ(pipeline_->Pause(), Status::OK);
@@ -99,10 +99,10 @@ HWTEST_F(PiplineUnitTest, Pipeline_Test_pipline_0100, TestSize.Level1)
 }
 
 /**
-* @tc.name: Pipeline_PrepareFrame_001
-* @tc.number: Pipeline_PrepareFrame_001
-* @tc.type: FUNC
-*/
+ * @tc.name: Pipeline_PrepareFrame_001
+ * @tc.number: Pipeline_PrepareFrame_001
+ * @tc.type: FUNC
+ */
 HWTEST_F(PiplineUnitTest, Pipeline_PrepareFrame_001, TestSize.Level1)
 {
     EXPECT_EQ(pipeline_->PrepareFrame(true), Status::OK);

@@ -26,10 +26,10 @@ namespace OHOS {
 namespace NativeRdb {
 struct API_EXPORT RowEntity {
 public:
-    API_EXPORT void Put(const std::string &name, int32_t index, ValueObject &&value);
-    API_EXPORT ValueObject Get(const std::string &name) const;
+    API_EXPORT void Put(const std::string& name, int32_t index, ValueObject&& value);
+    API_EXPORT ValueObject Get(const std::string& name) const;
     API_EXPORT ValueObject Get(int index) const;
-    API_EXPORT const std::map<std::string, ValueObject> &Get() const;
+    API_EXPORT const std::map<std::string, ValueObject>& Get() const;
     API_EXPORT std::map<std::string, ValueObject> Steal();
     API_EXPORT void Clear(int32_t size);
 
@@ -49,24 +49,24 @@ public:
      */
     virtual ~ResultSet() {}
 
-    virtual int GetAsset(int32_t col, ValueObject::Asset &value) = 0;
-    virtual int GetAssets(int32_t col, ValueObject::Assets &value) = 0;
-    virtual int GetFloat32Array(int32_t index, ValueObject::FloatVector &vecs)
+    virtual int GetAsset(int32_t col, ValueObject::Asset& value) = 0;
+    virtual int GetAssets(int32_t col, ValueObject::Assets& value) = 0;
+    virtual int GetFloat32Array(int32_t index, ValueObject::FloatVector& vecs)
     {
         return E_NOT_SUPPORT;
     }
-    virtual int Get(int32_t col, ValueObject &value) = 0;
+    virtual int Get(int32_t col, ValueObject& value) = 0;
     /**
      * @brief Gets the entire row of data for the current row from the result set.
      */
-    virtual int GetRow(RowEntity &rowEntity) = 0;
+    virtual int GetRow(RowEntity& rowEntity) = 0;
 
     /**
      * @brief Get the size of blob or text.
      *
      * @param columnIndex Indicates the zero-based index of the target column.
      */
-    API_EXPORT virtual int GetSize(int columnIndex, size_t &size) = 0;
+    API_EXPORT virtual int GetSize(int columnIndex, size_t& size) = 0;
 };
 
 } // namespace NativeRdb

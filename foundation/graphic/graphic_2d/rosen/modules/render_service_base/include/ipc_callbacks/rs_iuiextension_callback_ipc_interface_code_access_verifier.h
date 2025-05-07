@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSIUIExtensionCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSIUIExtensionCallbackInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSIUIExtensionCallbackInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSIUIExtensionCallbackInterfaceCodeAccessVerifier();

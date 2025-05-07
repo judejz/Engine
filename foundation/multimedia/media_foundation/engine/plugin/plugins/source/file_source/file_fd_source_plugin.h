@@ -35,18 +35,19 @@ public:
     Status GetSize(uint64_t& size) override;
     Seekable GetSeekable() override;
     Status SeekToPos(int64_t offset) override;
+
 private:
     Status ParseUriInfo(const std::string& uri);
 
-    int32_t fd_ {-1};
-    int64_t offset_ {0};
-    uint64_t size_ {0};
+    int32_t fd_ { -1 };
+    int64_t offset_ { 0 };
+    uint64_t size_ { 0 };
 
-    uint64_t fileSize_ {0};
-    Seekable seekable_ {Seekable::SEEKABLE};
-    uint64_t position_ {0};
+    uint64_t fileSize_ { 0 };
+    Seekable seekable_ { Seekable::SEEKABLE };
+    uint64_t position_ { 0 };
 };
-} // namespace FileSource
+} // namespace FileFdSource
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

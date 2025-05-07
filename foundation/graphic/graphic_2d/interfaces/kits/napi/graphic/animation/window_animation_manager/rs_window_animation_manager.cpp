@@ -43,12 +43,12 @@ napi_value RSWindowAnimationManager::Init(napi_env env, napi_value exportObj)
     }
     auto windowAnimationManager = std::make_unique<RSWindowAnimationManager>();
     napi_wrap(env, exportObj, windowAnimationManager.release(), RSWindowAnimationManager::Finalizer, nullptr, nullptr);
-    const char *moduleName = "RSWindowAnimationManager";
+    const char* moduleName = "RSWindowAnimationManager";
     BindNativeFunction(env, exportObj, "setController", moduleName, RSWindowAnimationManager::SetController);
     BindNativeFunction(env, exportObj, "minimizeWindowWithAnimation", moduleName,
         RSWindowAnimationManager::MinimizeWindowWithAnimation);
-    BindNativeFunction(env, exportObj, "getWindowAnimationTargets", moduleName,
-        RSWindowAnimationManager::GetWindowAnimationTargets);
+    BindNativeFunction(
+        env, exportObj, "getWindowAnimationTargets", moduleName, RSWindowAnimationManager::GetWindowAnimationTargets);
     return nullptr;
 }
 
@@ -162,24 +162,23 @@ napi_value RSWindowAnimationManager::OnMinimizeWindowWithAnimation(napi_env env,
     napi_value object = argv[0];
     int32_t errCode = GetWindowId(env, argc, object, windowId);
     WALOGD("Window animation target windowId is:%{public}u!", windowId);
-    NapiAsyncTask::CompleteCallback complete =
-        [windowId, errCode](napi_env env, NapiAsyncTask& task, int32_t status) {
-            if (errCode != ERR_OK) {
-                task.Reject(env, CreateJsError(env, errCode, "Invalid params."));
-                return;
-            }
-            std::vector<uint32_t> windowIds = {windowId};
-            sptr<RSIWindowAnimationFinishedCallback> finishedCallback;
-            SingletonContainer::Get<WindowAdapter>().MinimizeWindowsByLauncher(windowIds, true, finishedCallback);
-            if (finishedCallback == nullptr) {
-                WALOGE("Window animation finished callback is null!");
-                task.Reject(env, CreateJsError(env, errCode, "Animation finished callback is null!"));
-                return;
-            }
+    NapiAsyncTask::CompleteCallback complete = [windowId, errCode](napi_env env, NapiAsyncTask& task, int32_t status) {
+        if (errCode != ERR_OK) {
+            task.Reject(env, CreateJsError(env, errCode, "Invalid params."));
+            return;
+        }
+        std::vector<uint32_t> windowIds = { windowId };
+        sptr<RSIWindowAnimationFinishedCallback> finishedCallback;
+        SingletonContainer::Get<WindowAdapter>().MinimizeWindowsByLauncher(windowIds, true, finishedCallback);
+        if (finishedCallback == nullptr) {
+            WALOGE("Window animation finished callback is null!");
+            task.Reject(env, CreateJsError(env, errCode, "Animation finished callback is null!"));
+            return;
+        }
 
-            WALOGD("Resolve minimize window with animation!");
-            task.Resolve(env, RSWindowAnimationUtils::CreateJsWindowAnimationFinishedCallback(env, finishedCallback));
-        };
+        WALOGD("Resolve minimize window with animation!");
+        task.Resolve(env, RSWindowAnimationUtils::CreateJsWindowAnimationFinishedCallback(env, finishedCallback));
+    };
 
     napi_value lastParam = nullptr;
     if (argc > 1) {
@@ -190,8 +189,8 @@ napi_value RSWindowAnimationManager::OnMinimizeWindowWithAnimation(napi_env env,
         }
     }
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("RSWindowAnimationManager::OnMinimizeWindowWithAnimation",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("RSWindowAnimationManager::OnMinimizeWindowWithAnimation", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -243,21 +242,21 @@ napi_value RSWindowAnimationManager::OnGetWindowAnimationTargets(napi_env env, n
     std::vector<uint32_t> missionIds;
     napi_value array = argv[0];
     int32_t errCode = GetMissionIds(env, argc, array, missionIds);
-    NapiAsyncTask::CompleteCallback complete =
-        [missionIds, errCode](napi_env env, NapiAsyncTask& task, int32_t status) {
-            WALOGE("RSWindowAnimationManager::OnGetWindowAnimationTargets");
-            if (errCode != ERR_OK) {
-                task.Reject(env, CreateJsError(env, errCode, "Invalid params."));
-                return;
-            }
-            std::vector<sptr<RSWindowAnimationTarget>> targets;
-            if (!missionIds.empty()) {
-                SingletonContainer::Get<WindowAdapter>().GetWindowAnimationTargets(missionIds, targets);
-            }
+    NapiAsyncTask::CompleteCallback complete = [missionIds, errCode](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
+        WALOGE("RSWindowAnimationManager::OnGetWindowAnimationTargets");
+        if (errCode != ERR_OK) {
+            task.Reject(env, CreateJsError(env, errCode, "Invalid params."));
+            return;
+        }
+        std::vector<sptr<RSWindowAnimationTarget>> targets;
+        if (!missionIds.empty()) {
+            SingletonContainer::Get<WindowAdapter>().GetWindowAnimationTargets(missionIds, targets);
+        }
 
-            WALOGD("Resolve get window animation targets!");
-            task.Resolve(env, RSWindowAnimationUtils::CreateJsWindowAnimationTargetArray(env, targets));
-        };
+        WALOGD("Resolve get window animation targets!");
+        task.Resolve(env, RSWindowAnimationUtils::CreateJsWindowAnimationTargetArray(env, targets));
+    };
 
     napi_value lastParam = nullptr;
     if (argc > 1) {
@@ -268,8 +267,8 @@ napi_value RSWindowAnimationManager::OnGetWindowAnimationTargets(napi_env env, n
         }
     }
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("RSWindowAnimationManager::OnGetWindowAnimationTargets",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("RSWindowAnimationManager::OnGetWindowAnimationTargets", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 } // namespace Rosen

@@ -21,39 +21,44 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-constexpr const char *ASSET_STR = "asset";
-constexpr const char *ASSETS_STR = "assets";
-constexpr const char *ROW_ID = "rowid";
+constexpr const char* ASSET_STR = "asset";
+constexpr const char* ASSETS_STR = "assets";
+constexpr const char* ROW_ID = "rowid";
 
-const std::string &FieldInfo::GetFieldName() const
+const std::string& FieldInfo::GetFieldName() const
 {
     return fieldName_;
 }
 
-void FieldInfo::SetFieldName(const std::string &fileName)
+void FieldInfo::SetFieldName(const std::string& fileName)
 {
     fieldName_ = fileName;
 }
 
-const std::string &FieldInfo::GetDataType() const
+const std::string& FieldInfo::GetDataType() const
 {
     return dataType_;
 }
 
 namespace {
-inline uint32_t AffinityPatternHex(const std::string &ss)
+inline uint32_t AffinityPatternHex(const std::string& ss)
 {
     uint32_t res = 0;
-    for (const auto &c : ss) {
+    for (const auto& c : ss) {
         res = (res << 8) + c; // 8: shift length
     }
     return res;
 }
 
 static uint32_t affinityTable[] = {
-    AffinityPatternHex("char"), AffinityPatternHex("clob"), AffinityPatternHex("text"),
-    AffinityPatternHex("blob"), AffinityPatternHex("real"), AffinityPatternHex("floa"),
-    AffinityPatternHex("doub"), AffinityPatternHex("int"),
+    AffinityPatternHex("char"),
+    AffinityPatternHex("clob"),
+    AffinityPatternHex("text"),
+    AffinityPatternHex("blob"),
+    AffinityPatternHex("real"),
+    AffinityPatternHex("floa"),
+    AffinityPatternHex("doub"),
+    AffinityPatternHex("int"),
 };
 
 enum AffinityPattern : uint32_t {
@@ -66,9 +71,9 @@ enum AffinityPattern : uint32_t {
     AFFINITY_DOUB,
     AFFINITY_INT,
 };
-}
+} // namespace
 
-static StorageType AffinityType(const std::string &dataType)
+static StorageType AffinityType(const std::string& dataType)
 {
     StorageType type = StorageType::STORAGE_TYPE_NULL;
     uint32_t hex = 0;
@@ -80,8 +85,8 @@ static StorageType AffinityType(const std::string &dataType)
             type = StorageType::STORAGE_TYPE_TEXT;
         } else if (hex == affinityTable[AFFINITY_TEXT]) {
             type = StorageType::STORAGE_TYPE_TEXT;
-        } else if (hex == affinityTable[AFFINITY_BLOB] && (type == StorageType::STORAGE_TYPE_NULL ||
-            type == StorageType::STORAGE_TYPE_REAL)) {
+        } else if (hex == affinityTable[AFFINITY_BLOB] &&
+                   (type == StorageType::STORAGE_TYPE_NULL || type == StorageType::STORAGE_TYPE_REAL)) {
             type = StorageType::STORAGE_TYPE_BLOB;
         } else if (hex == affinityTable[AFFINITY_REAL] && type == StorageType::STORAGE_TYPE_NULL) {
             type = StorageType::STORAGE_TYPE_REAL;
@@ -96,7 +101,7 @@ static StorageType AffinityType(const std::string &dataType)
     return type;
 }
 
-void FieldInfo::SetDataType(const std::string &dataType)
+void FieldInfo::SetDataType(const std::string& dataType)
 {
     dataType_ = dataType;
     std::transform(dataType_.begin(), dataType_.end(), dataType_.begin(), ::tolower);
@@ -124,12 +129,12 @@ bool FieldInfo::HasDefaultValue() const
     return hasDefaultValue_;
 }
 
-const std::string &FieldInfo::GetDefaultValue() const
+const std::string& FieldInfo::GetDefaultValue() const
 {
     return defaultValue_;
 }
 
-void FieldInfo::SetDefaultValue(const std::string &value)
+void FieldInfo::SetDefaultValue(const std::string& value)
 {
     hasDefaultValue_ = true;
     defaultValue_ = value;
@@ -170,7 +175,7 @@ std::string FieldInfo::ToAttributeString() const
     return attrStr;
 }
 
-int FieldInfo::CompareWithField(const FieldInfo &inField, bool isLite) const
+int FieldInfo::CompareWithField(const FieldInfo& inField, bool isLite) const
 {
     if (!DBCommon::CaseInsensitiveCompare(fieldName_, inField.GetFieldName()) || isNotNull_ != inField.IsNotNull()) {
         return false;
@@ -187,9 +192,9 @@ int FieldInfo::CompareWithField(const FieldInfo &inField, bool isLite) const
     if (hasDefaultValue_ && inField.HasDefaultValue()) {
         // lite schema only uses NULL as default value
         return (isLite && DBCommon::CaseInsensitiveCompare(defaultValue_, "NULL")) ||
-            (DBCommon::CaseInsensitiveCompare(defaultValue_, "NULL") &&
-            DBCommon::CaseInsensitiveCompare(inField.GetDefaultValue(), "NULL")) ||
-            (defaultValue_ == inField.GetDefaultValue());
+               (DBCommon::CaseInsensitiveCompare(defaultValue_, "NULL") &&
+                   DBCommon::CaseInsensitiveCompare(inField.GetDefaultValue(), "NULL")) ||
+               (defaultValue_ == inField.GetDefaultValue());
     }
     return hasDefaultValue_ == inField.HasDefaultValue();
 }
@@ -214,22 +219,22 @@ void FieldInfo::SetCollateType(CollateType collateType)
     collateType_ = collateType;
 }
 
-const std::string &TableInfo::GetTableName() const
+const std::string& TableInfo::GetTableName() const
 {
     return tableName_;
 }
 
-void TableInfo::SetTableName(const std::string &tableName)
+void TableInfo::SetTableName(const std::string& tableName)
 {
     tableName_ = tableName;
 }
 
-const std::string &TableInfo::GetOriginTableName() const
+const std::string& TableInfo::GetOriginTableName() const
 {
     return originTableName_;
 }
 
-void TableInfo::SetOriginTableName(const std::string &originTableName)
+void TableInfo::SetOriginTableName(const std::string& originTableName)
 {
     originTableName_ = originTableName;
 }
@@ -264,15 +269,15 @@ TableSyncType TableInfo::GetTableSyncType() const
     return tableSyncType_;
 }
 
-const std::string &TableInfo::GetCreateTableSql() const
+const std::string& TableInfo::GetCreateTableSql() const
 {
     return sql_;
 }
 
-void TableInfo::SetCreateTableSql(const std::string &sql)
+void TableInfo::SetCreateTableSql(const std::string& sql)
 {
     sql_ = sql;
-    for (auto &c : sql_) {
+    for (auto& c : sql_) {
         c = static_cast<char>(std::toupper(c));
     }
     if (DBCommon::HasConstraint(DBCommon::TrimSpace(sql_), "AUTOINCREMENT", " ", " ,)")) {
@@ -280,12 +285,12 @@ void TableInfo::SetCreateTableSql(const std::string &sql)
     }
 }
 
-const FieldInfoMap &TableInfo::GetFields() const
+const FieldInfoMap& TableInfo::GetFields() const
 {
     return fields_;
 }
 
-const std::vector<FieldInfo> &TableInfo::GetFieldInfos() const
+const std::vector<FieldInfo>& TableInfo::GetFieldInfos() const
 {
     if (!fieldInfos_.empty() && fieldInfos_.size() == fields_.size()) {
         return fieldInfos_;
@@ -295,7 +300,7 @@ const std::vector<FieldInfo> &TableInfo::GetFieldInfos() const
         LOGE("GetField error, alloc memory failed.");
         return fieldInfos_;
     }
-    for (const auto &entry : fields_) {
+    for (const auto& entry : fields_) {
         if (static_cast<size_t>(entry.second.GetColumnId()) >= fieldInfos_.size()) {
             LOGE("Cid is over field size.");
             fieldInfos_.clear();
@@ -319,33 +324,33 @@ bool TableInfo::IsValid() const
     return !tableName_.empty();
 }
 
-void TableInfo::AddField(const FieldInfo &field)
+void TableInfo::AddField(const FieldInfo& field)
 {
     fields_[field.GetFieldName()] = field;
 }
 
-const IndexInfoMap &TableInfo::GetIndexDefine() const
+const IndexInfoMap& TableInfo::GetIndexDefine() const
 {
     return indexDefines_;
 }
 
-const std::vector<CompositeFields> &TableInfo::GetUniqueDefine() const
+const std::vector<CompositeFields>& TableInfo::GetUniqueDefine() const
 {
     return uniqueDefines_;
 }
 
-void TableInfo::AddIndexDefine(const std::string &indexName, const CompositeFields &indexDefine)
+void TableInfo::AddIndexDefine(const std::string& indexName, const CompositeFields& indexDefine)
 {
     indexDefines_[indexName] = indexDefine;
 }
 
-void TableInfo::SetUniqueDefine(const std::vector<CompositeFields> &uniqueDefine)
+void TableInfo::SetUniqueDefine(const std::vector<CompositeFields>& uniqueDefine)
 {
     uniqueDefines_ = uniqueDefine;
     std::sort(uniqueDefines_.begin(), uniqueDefines_.end());
 }
 
-const std::map<int, FieldName> &TableInfo::GetPrimaryKey() const
+const std::map<int, FieldName>& TableInfo::GetPrimaryKey() const
 {
     return primaryKey_;
 }
@@ -358,18 +363,18 @@ CompositeFields TableInfo::GetIdentifyKey() const
         }
     }
     CompositeFields key;
-    for (const auto &it : primaryKey_) {
+    for (const auto& it : primaryKey_) {
         key.emplace_back(it.second);
     }
     return key;
 }
 
-void TableInfo::SetPrimaryKey(const std::map<int, FieldName> &key)
+void TableInfo::SetPrimaryKey(const std::map<int, FieldName>& key)
 {
     primaryKey_ = key;
 }
 
-void TableInfo::SetPrimaryKey(const FieldName &fieldName, int keyIndex)
+void TableInfo::SetPrimaryKey(const FieldName& fieldName, int keyIndex)
 {
     if (keyIndex <= 0) {
         LOGW("Set primary key index %d less than or equal to 0", keyIndex);
@@ -379,7 +384,7 @@ void TableInfo::SetPrimaryKey(const FieldName &fieldName, int keyIndex)
     primaryKey_[keyIndex - 1] = fieldName;
 }
 
-void TableInfo::AddFieldDefineString(std::string &attrStr) const
+void TableInfo::AddFieldDefineString(std::string& attrStr) const
 {
     if (fields_.empty()) {
         return;
@@ -394,7 +399,7 @@ void TableInfo::AddFieldDefineString(std::string &attrStr) const
     attrStr += "},";
 }
 
-void TableInfo::AddIndexDefineString(std::string &attrStr) const
+void TableInfo::AddIndexDefineString(std::string& attrStr) const
 {
     if (indexDefines_.empty()) {
         return;
@@ -416,16 +421,16 @@ void TableInfo::AddIndexDefineString(std::string &attrStr) const
     attrStr += "}";
 }
 
-void TableInfo::AddUniqueDefineString(std::string &attrStr) const
+void TableInfo::AddUniqueDefineString(std::string& attrStr) const
 {
     if (uniqueDefines_.empty()) {
         return;
     }
 
     attrStr += R"("UNIQUE":[)";
-    for (const auto &unique : uniqueDefines_) {
+    for (const auto& unique : uniqueDefines_) {
         attrStr += "[";
-        for (const auto &it : unique) {
+        for (const auto& it : unique) {
             attrStr += "\"" + it + "\",";
         }
         attrStr.pop_back();
@@ -435,7 +440,7 @@ void TableInfo::AddUniqueDefineString(std::string &attrStr) const
     attrStr += "],";
 }
 
-int TableInfo::CompareWithTable(const TableInfo &inTableInfo, const std::string &schemaVersion) const
+int TableInfo::CompareWithTable(const TableInfo& inTableInfo, const std::string& schemaVersion) const
 {
     if (!DBCommon::CaseInsensitiveCompare(tableName_, inTableInfo.GetTableName())) {
         LOGW("[Relational][Compare] Table name is not same");
@@ -471,8 +476,8 @@ int TableInfo::CompareWithTable(const TableInfo &inTableInfo, const std::string 
     return (fieldCompareResult == -E_RELATIONAL_TABLE_EQUAL) ? indexCompareResult : fieldCompareResult;
 }
 
-int TableInfo::CompareWithPrimaryKey(const std::map<int, FieldName> &local,
-    const std::map<int, FieldName> &remote) const
+int TableInfo::CompareWithPrimaryKey(
+    const std::map<int, FieldName>& local, const std::map<int, FieldName>& remote) const
 {
     if (local.size() != remote.size()) {
         return -E_RELATIONAL_TABLE_INCOMPATIBLE;
@@ -488,19 +493,19 @@ int TableInfo::CompareWithPrimaryKey(const std::map<int, FieldName> &local,
     return -E_RELATIONAL_TABLE_EQUAL;
 }
 
-int TableInfo::CompareWithTableFields(const FieldInfoMap &inTableFields, bool isLite) const
+int TableInfo::CompareWithTableFields(const FieldInfoMap& inTableFields, bool isLite) const
 {
     auto itLocal = fields_.begin();
     auto itInTable = inTableFields.begin();
     int errCode = -E_RELATIONAL_TABLE_EQUAL;
     while (itLocal != fields_.end() && itInTable != inTableFields.end()) {
         if (DBCommon::CaseInsensitiveCompare(itLocal->first, itInTable->first)) { // Same field
-            if (!itLocal->second.CompareWithField(itInTable->second, isLite)) { // Compare field
-                LOGW("[Relational][Compare] Table field is incompatible"); // not compatible
+            if (!itLocal->second.CompareWithField(itInTable->second, isLite)) {   // Compare field
+                LOGW("[Relational][Compare] Table field is incompatible");        // not compatible
                 return -E_RELATIONAL_TABLE_INCOMPATIBLE;
             }
             itLocal++; // Compare next field
-        } else { // Assume local table fields is a subset of in table
+        } else {       // Assume local table fields is a subset of in table
             if (itInTable->second.IsNotNull() && !itInTable->second.HasDefaultValue()) { // Upgrade field not compatible
                 LOGW("[Relational][Compare] Table upgrade field should allowed to be empty or have default value.");
                 return -E_RELATIONAL_TABLE_INCOMPATIBLE;
@@ -529,7 +534,7 @@ int TableInfo::CompareWithTableFields(const FieldInfoMap &inTableFields, bool is
     return -E_RELATIONAL_TABLE_COMPATIBLE_UPGRADE;
 }
 
-int TableInfo::CompareCompositeFields(const CompositeFields &local, const CompositeFields &remote) const
+int TableInfo::CompareCompositeFields(const CompositeFields& local, const CompositeFields& remote) const
 {
     if (local.size() != remote.size()) {
         return -E_RELATIONAL_TABLE_INCOMPATIBLE;
@@ -544,7 +549,7 @@ int TableInfo::CompareCompositeFields(const CompositeFields &local, const Compos
     return -E_RELATIONAL_TABLE_EQUAL;
 }
 
-int TableInfo::CompareWithTableUnique(const std::vector<CompositeFields> &inTableUnique) const
+int TableInfo::CompareWithTableUnique(const std::vector<CompositeFields>& inTableUnique) const
 {
     if (uniqueDefines_.size() != inTableUnique.size()) {
         return -E_RELATIONAL_TABLE_INCOMPATIBLE;
@@ -562,7 +567,7 @@ int TableInfo::CompareWithTableUnique(const std::vector<CompositeFields> &inTabl
     return -E_RELATIONAL_TABLE_EQUAL;
 }
 
-int TableInfo::CompareWithTableIndex(const IndexInfoMap &inTableIndex) const
+int TableInfo::CompareWithTableIndex(const IndexInfoMap& inTableIndex) const
 {
     // Index comparison results do not affect synchronization decisions
     auto itLocal = indexDefines_.begin();
@@ -575,14 +580,13 @@ int TableInfo::CompareWithTableIndex(const IndexInfoMap &inTableIndex) const
         itLocal++;
         itInTable++;
     }
-    return (itLocal == indexDefines_.end() && itInTable == inTableIndex.end()) ? -E_RELATIONAL_TABLE_EQUAL :
-        -E_RELATIONAL_TABLE_COMPATIBLE;
+    return (itLocal == indexDefines_.end() && itInTable == inTableIndex.end()) ? -E_RELATIONAL_TABLE_EQUAL
+                                                                               : -E_RELATIONAL_TABLE_COMPATIBLE;
 }
 
-
 namespace {
-void Difference(const FieldInfoMap &first, const FieldInfoMap &second, FieldInfoMap &orphanFst, FieldInfoMap &orphanSnd,
-    FieldInfoMap &bothAppear)
+void Difference(const FieldInfoMap& first, const FieldInfoMap& second, FieldInfoMap& orphanFst, FieldInfoMap& orphanSnd,
+    FieldInfoMap& bothAppear)
 {
     auto itFirst = first.begin();
     auto itSecond = second.begin();
@@ -610,9 +614,9 @@ void Difference(const FieldInfoMap &first, const FieldInfoMap &second, FieldInfo
         orphanSnd.insert(*itSecond++);
     }
 }
-}
+} // namespace
 
-int TableInfo::CompareWithLiteTableFields(const FieldInfoMap &liteTableFields) const
+int TableInfo::CompareWithLiteTableFields(const FieldInfoMap& liteTableFields) const
 {
     FieldInfoMap orphanLocal;
     FieldInfoMap orphanLite;
@@ -624,21 +628,21 @@ int TableInfo::CompareWithLiteTableFields(const FieldInfoMap &liteTableFields) c
         return -E_RELATIONAL_TABLE_INCOMPATIBLE;
     }
 
-    for (const auto &it : bothAppear) {
+    for (const auto& it : bothAppear) {
         if (!it.second.CompareWithField(liteTableFields.at(it.first), true)) {
             LOGE("[Relational][Compare] field is incompatible");
             return -E_RELATIONAL_TABLE_INCOMPATIBLE;
         }
     }
 
-    for (const auto &it : orphanLocal) {
+    for (const auto& it : orphanLocal) {
         if (it.second.IsNotNull() && !it.second.HasDefaultValue()) {
             LOGE("[Relational][Compare] field is upgrade incompatible");
             return -E_RELATIONAL_TABLE_INCOMPATIBLE;
         }
     }
 
-    for (const auto &it : orphanLite) {
+    for (const auto& it : orphanLite) {
         if (it.second.IsNotNull() && !it.second.HasDefaultValue()) {
             LOGE("[Relational][Compare] field is upgrade incompatible");
             return -E_RELATIONAL_TABLE_INCOMPATIBLE;
@@ -648,7 +652,7 @@ int TableInfo::CompareWithLiteTableFields(const FieldInfoMap &liteTableFields) c
     return E_OK;
 }
 
-int TableInfo::CompareWithLiteSchemaTable(const TableInfo &liteTableInfo) const
+int TableInfo::CompareWithLiteSchemaTable(const TableInfo& liteTableInfo) const
 {
     if (!liteTableInfo.GetPrimaryKey().empty() && (primaryKey_.at(0) != ROW_ID) &&
         !CompareWithPrimaryKey(primaryKey_, liteTableInfo.GetPrimaryKey())) {
@@ -667,7 +671,7 @@ int TableInfo::CompareWithLiteSchemaTable(const TableInfo &liteTableInfo) const
     return CompareWithLiteTableFields(liteTableInfo.GetFields());
 }
 
-std::string TableInfo::ToTableInfoString(const std::string &schemaVersion) const
+std::string TableInfo::ToTableInfoString(const std::string& schemaVersion) const
 {
     std::string attrStr;
     attrStr += "{";
@@ -692,7 +696,7 @@ std::string TableInfo::ToTableInfoString(const std::string &schemaVersion) const
     } else {
         if (!primaryKey_.empty()) {
             std::string primaryKey;
-            for (const auto &item : primaryKey_) {
+            for (const auto& item : primaryKey_) {
                 primaryKey += "\"" + item.second + "\",";
             }
             primaryKey.pop_back(); // remove the last comma
@@ -708,12 +712,12 @@ std::string TableInfo::ToTableInfoString(const std::string &schemaVersion) const
 std::map<FieldPath, SchemaAttribute> TableInfo::GetSchemaDefine() const
 {
     std::map<FieldPath, SchemaAttribute> schemaDefine;
-    for (const auto &[fieldName, fieldInfo] : GetFields()) {
+    for (const auto& [fieldName, fieldInfo] : GetFields()) {
         FieldValue defaultValue;
         defaultValue.stringValue = fieldInfo.GetDefaultValue();
         schemaDefine[std::vector { DBCommon::ToLowerCase(fieldName) }] = SchemaAttribute {
-            .type = FieldType::LEAF_FIELD_NULL,     // For relational schema, the json field type is unimportant.
-            .isIndexable = true,                    // For relational schema, all field is indexable.
+            .type = FieldType::LEAF_FIELD_NULL, // For relational schema, the json field type is unimportant.
+            .isIndexable = true,                // For relational schema, all field is indexable.
             .hasNotNullConstraint = fieldInfo.IsNotNull(),
             .hasDefaultValue = fieldInfo.HasDefaultValue(),
             .defaultValue = defaultValue,
@@ -738,7 +742,7 @@ bool TableInfo::Empty() const
     return tableName_.empty() || fields_.empty();
 }
 
-void TableInfo::SetTrackerTable(const TrackerTable &table)
+void TableInfo::SetTrackerTable(const TrackerTable& table)
 {
     trackerTable_ = table;
 }
@@ -752,7 +756,7 @@ int TableInfo::CheckTrackerTable()
     if (trackerTable_.GetTrackerColNames().empty()) {
         return E_OK;
     }
-    for (const auto &colName: trackerTable_.GetTrackerColNames()) {
+    for (const auto& colName : trackerTable_.GetTrackerColNames()) {
         if (colName.empty()) {
             LOGE("tracker col cannot be empty.");
             return -E_INVALID_ARGS;
@@ -778,22 +782,22 @@ int TableInfo::CheckTrackerTable()
     return E_OK;
 }
 
-const TrackerTable &TableInfo::GetTrackerTable() const
+const TrackerTable& TableInfo::GetTrackerTable() const
 {
     return trackerTable_;
 }
 
-void TableInfo::AddTableReferenceProperty(const TableReferenceProperty &tableRefProperty)
+void TableInfo::AddTableReferenceProperty(const TableReferenceProperty& tableRefProperty)
 {
     sourceTableReferenced_.push_back(tableRefProperty);
 }
 
-void TableInfo::SetSourceTableReference(const std::vector<TableReferenceProperty> &tableReference)
+void TableInfo::SetSourceTableReference(const std::vector<TableReferenceProperty>& tableReference)
 {
     sourceTableReferenced_ = tableReference;
 }
 
-const std::vector<TableReferenceProperty> &TableInfo::GetTableReference() const
+const std::vector<TableReferenceProperty>& TableInfo::GetTableReference() const
 {
     return sourceTableReferenced_;
 }
@@ -805,4 +809,4 @@ bool TableInfo::IsNoPkTable() const
     }
     return false;
 }
-} // namespace DistributeDB
+} // namespace DistributedDB

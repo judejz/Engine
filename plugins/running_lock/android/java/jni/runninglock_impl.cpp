@@ -23,24 +23,24 @@
 
 namespace {
 constexpr int WAIT_TIME = 2000;
-}  // namespace
+} // namespace
 
 namespace OHOS::Plugin {
-std::shared_ptr<RunningLock> RunningLock::Create(const std::string &name, RunningLockType type)
+std::shared_ptr<RunningLock> RunningLock::Create(const std::string& name, RunningLockType type)
 {
     return std::make_shared<RunningLockImpl>(name, type);
 }
 
-void RunningLockImpl::Init(RunningLockAsyncCallbackInfo *ptr)
+void RunningLockImpl::Init(RunningLockAsyncCallbackInfo* ptr)
 {
     std::string name = name_;
     RunningLockType type = type_;
-    LOGI("RunningLockImpl::Init name[%s], type[%d] ptr->env[%p] ptr->callbackRef[%p]",
-        name_.c_str(), type_, ptr->env, ptr->callbackRef);
+    LOGI("RunningLockImpl::Init name[%s], type[%d] ptr->env[%p] ptr->callbackRef[%p]", name_.c_str(), type_, ptr->env,
+        ptr->callbackRef);
     PluginUtilsInner::RunTaskOnPlatform([name, type, ptr]() { RunningLockJni::Init(name, type, ptr); });
 }
 
-RunningLockImpl::RunningLockImpl(const std::string &name, RunningLockType type)
+RunningLockImpl::RunningLockImpl(const std::string& name, RunningLockType type)
 {
     name_ = name;
     type_ = type;
@@ -67,4 +67,4 @@ void RunningLockImpl::UnLock()
     LOGI("RunningLockImpl UnLock called");
     PluginUtilsInner::RunTaskOnPlatform([]() { RunningLockJni::UnLock(); });
 }
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin

@@ -39,7 +39,7 @@ void DealInfoFromKernelTest002()
 {
     uint16_t clearThing = 0;
     uint32_t table = 0;
-    struct nlmsghdr hdr = {0};
+    struct nlmsghdr hdr = { 0 };
     DealInfoFromKernel(&hdr, clearThing, table);
 }
 } // namespace
@@ -51,9 +51,7 @@ public:
     void TearDown();
 };
 
-void NetlinkSocketTest::SetUpTestCase()
-{
-}
+void NetlinkSocketTest::SetUpTestCase() {}
 
 void NetlinkSocketTest::TearDownTestCase() {}
 

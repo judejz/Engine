@@ -22,10 +22,11 @@
 
 namespace OHOS::NetManagerStandard {
 
-GetNetworkAccessPolicyContext::GetNetworkAccessPolicyContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+GetNetworkAccessPolicyContext::GetNetworkAccessPolicyContext(napi_env env, EventManager* manager)
+    : BaseContext(env, manager)
+{}
 
-void GetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetNetworkAccessPolicyContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(GetEnv(), params, paramsCount)) {
         NETMANAGER_BASE_LOGE("check params type failed");
@@ -45,7 +46,7 @@ void GetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t param
     SetParseOK(true);
 }
 
-bool GetNetworkAccessPolicyContext::CheckParamsType(napi_env env, napi_value *params, size_t paramsCount)
+bool GetNetworkAccessPolicyContext::CheckParamsType(napi_env env, napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         return true;

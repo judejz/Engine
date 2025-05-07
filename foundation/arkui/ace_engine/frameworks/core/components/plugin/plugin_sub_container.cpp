@@ -304,8 +304,7 @@ void PluginSubContainer::RunPlugin(const std::string& path, const std::string& m
     frontend_->RunPage(source, data);
 }
 
-void PluginSubContainer::SetPluginComponentTheme(
-    const std::string& path, const RefPtr<AssetManager>& assetManager)
+void PluginSubContainer::SetPluginComponentTheme(const std::string& path, const RefPtr<AssetManager>& assetManager)
 {
     ResourceInfo pluginResourceInfo;
     ResourceConfiguration resConfig;

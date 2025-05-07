@@ -44,8 +44,8 @@ napi_value Fdatasync::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> fdatasync_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> fdatasync_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!fdatasync_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -78,8 +78,8 @@ napi_value Fdatasync::Async(napi_env env, napi_callback_info info)
     }
 
     auto cbExec = [fd = fd]() -> NError {
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> fdatasync_req = {
-            new uv_fs_t, CommonFunc::fs_req_cleanup };
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> fdatasync_req = { new uv_fs_t,
+            CommonFunc::fs_req_cleanup };
         if (!fdatasync_req) {
             HILOGE("Failed to request heap memory.");
             return NError(ENOMEM);
@@ -95,9 +95,9 @@ napi_value Fdatasync::Async(napi_env env, napi_callback_info info)
 
     auto cbComplCallback = [](napi_env env, NError err) -> NVal {
         if (err) {
-            return {env, err.GetNapiErr(env)};
+            return { env, err.GetNapiErr(env) };
         }
-        return {NVal::CreateUndefined(env)};
+        return { NVal::CreateUndefined(env) };
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
@@ -108,4 +108,4 @@ napi_value Fdatasync::Async(napi_env env, napi_callback_info info)
         return NAsyncWorkCallback(env, thisVar, cb).Schedule(PROCEDURE_FDATASYNC_NAME, cbExec, cbComplCallback).val_;
     }
 }
-} // OHOS::FileManagement::ModuleFileIO
+} // namespace OHOS::FileManagement::ModuleFileIO

@@ -125,7 +125,7 @@ std::string GetTypeName<BigInt>()
     return "BigInt";
 }
 
-PreferencesImpl::PreferencesImpl(const Options &options) : PreferencesBase(options)
+PreferencesImpl::PreferencesImpl(const Options& options) : PreferencesBase(options)
 {
     loaded_.store(false);
     currentMemoryStateGeneration_ = 0;
@@ -133,9 +133,7 @@ PreferencesImpl::PreferencesImpl(const Options &options) : PreferencesBase(optio
     queue_ = std::make_shared<SafeBlockQueue<uint64_t>>(1);
 }
 
-PreferencesImpl::~PreferencesImpl()
-{
-}
+PreferencesImpl::~PreferencesImpl() {}
 
 int PreferencesImpl::Init()
 {
@@ -185,7 +183,7 @@ void PreferencesImpl::AwaitLoadFile()
     }
 }
 
-PreferencesValue PreferencesImpl::Get(const std::string &key, const PreferencesValue &defValue)
+PreferencesValue PreferencesImpl::Get(const std::string& key, const PreferencesValue& defValue)
 {
     if (CheckKey(key) != E_OK) {
         return defValue;
@@ -207,7 +205,7 @@ std::map<std::string, PreferencesValue> PreferencesImpl::GetAll()
 }
 
 template<typename T>
-static void Convert2PrefValue(const Element &element, T &value)
+static void Convert2PrefValue(const Element& element, T& value)
 {
     if constexpr (std::is_same<T, bool>::value) {
         value = (element.value_.compare("true") == 0) ? true : false;
@@ -223,18 +221,18 @@ static void Convert2PrefValue(const Element &element, T &value)
 }
 
 template<typename T>
-static void Convert2PrefValue(const Element &element, std::vector<T> &values)
+static void Convert2PrefValue(const Element& element, std::vector<T>& values)
 {
-    for (const auto &child : element.children_) {
+    for (const auto& child : element.children_) {
         T value;
         Convert2PrefValue(child, value);
         values.push_back(value);
     }
 }
 
-static void Convert2PrefValue(const Element &element, BigInt &value)
+static void Convert2PrefValue(const Element& element, BigInt& value)
 {
-    for (const auto &child : element.children_) {
+    for (const auto& child : element.children_) {
         uint64_t val;
         Convert2PrefValue(child, val);
         value.words_.push_back(val);
@@ -247,26 +245,26 @@ static void Convert2PrefValue(const Element &element, BigInt &value)
 }
 
 template<typename T>
-bool GetPrefValue(const Element &element, T &value)
+bool GetPrefValue(const Element& element, T& value)
 {
     LOG_WARN("unknown element type. the key is %{public}s", Anonymous::ToBeAnonymous(element.key_).c_str());
     return false;
 }
 
-static void Convert2PrefValue(const Element &element, std::vector<uint8_t> &value)
+static void Convert2PrefValue(const Element& element, std::vector<uint8_t>& value)
 {
     if (!Base64Helper::Decode(element.value_, value)) {
         value.clear();
     }
 }
 
-static void Convert2PrefValue(const Element &element, Object &value)
+static void Convert2PrefValue(const Element& element, Object& value)
 {
     value.valueStr = element.value_;
 }
 
 template<typename T, typename First, typename... Types>
-bool GetPrefValue(const Element &element, T &value)
+bool GetPrefValue(const Element& element, T& value)
 {
     if (element.tag_ == GetTypeName<First>()) {
         First val;
@@ -278,12 +276,12 @@ bool GetPrefValue(const Element &element, T &value)
 }
 
 template<typename... Types>
-bool Convert2PrefValue(const Element &element, std::variant<Types...> &value)
+bool Convert2PrefValue(const Element& element, std::variant<Types...>& value)
 {
     return GetPrefValue<decltype(value), Types...>(element, value);
 }
 
-void ReadXmlElement(const Element &element, std::map<std::string, PreferencesValue> &prefMap)
+void ReadXmlElement(const Element& element, std::map<std::string, PreferencesValue>& prefMap)
 {
     PreferencesValue value(static_cast<int64_t>(0));
     if (Convert2PrefValue(element, value.value_)) {
@@ -294,13 +292,13 @@ void ReadXmlElement(const Element &element, std::map<std::string, PreferencesVal
 bool PreferencesImpl::ReadSettingXml(std::shared_ptr<PreferencesImpl> pref)
 {
     std::vector<Element> settings;
-    if (!PreferencesXmlUtils::ReadSettingXml(pref->options_.filePath, pref->options_.bundleName,
-        pref->options_.dataGroupId, settings)) {
+    if (!PreferencesXmlUtils::ReadSettingXml(
+            pref->options_.filePath, pref->options_.bundleName, pref->options_.dataGroupId, settings)) {
         return false;
     }
 
     std::map<std::string, PreferencesValue> values;
-    for (const auto &element : settings) {
+    for (const auto& element : settings) {
         ReadXmlElement(element, values);
     }
     pref->valuesCache_ = std::move(values);
@@ -308,7 +306,7 @@ bool PreferencesImpl::ReadSettingXml(std::shared_ptr<PreferencesImpl> pref)
 }
 
 template<typename T>
-void Convert2Element(Element &elem, const T &value)
+void Convert2Element(Element& elem, const T& value)
 {
     elem.tag_ = GetTypeName<T>();
     if constexpr (std::is_same<T, bool>::value) {
@@ -323,32 +321,32 @@ void Convert2Element(Element &elem, const T &value)
 }
 
 template<typename T>
-void Convert2Element(Element &elem, const std::vector<T> &value)
+void Convert2Element(Element& elem, const std::vector<T>& value)
 {
     elem.tag_ = GetTypeName<std::vector<T>>();
-    for (const T &val : value) {
+    for (const T& val : value) {
         Element element;
         Convert2Element(element, val);
         elem.children_.push_back(element);
     }
 }
 
-void Convert2Element(Element &elem, const std::vector<uint8_t> &value)
+void Convert2Element(Element& elem, const std::vector<uint8_t>& value)
 {
     elem.tag_ = GetTypeName<std::vector<uint8_t>>();
     elem.value_ = Base64Helper::Encode(value);
 }
 
-void Convert2Element(Element &elem, const Object &value)
+void Convert2Element(Element& elem, const Object& value)
 {
     elem.tag_ = GetTypeName<Object>();
     elem.value_ = value.valueStr;
 }
 
-void Convert2Element(Element &elem, const BigInt &value)
+void Convert2Element(Element& elem, const BigInt& value)
 {
     elem.tag_ = GetTypeName<BigInt>();
-    for (const auto &val : value.words_) {
+    for (const auto& val : value.words_) {
         Element element;
         Convert2Element(element, val);
         elem.children_.push_back(element);
@@ -359,32 +357,35 @@ void Convert2Element(Element &elem, const BigInt &value)
     elem.children_.push_back(symbolElement);
 }
 
-template<typename T> void GetElement(Element &elem, const T &value)
+template<typename T>
+void GetElement(Element& elem, const T& value)
 {
     LOG_WARN("unknown element type. the key is %{public}s", Anonymous::ToBeAnonymous(elem.key_).c_str());
 }
 
-template<typename T, typename First, typename... Types> void GetElement(Element &elem, const T &value)
+template<typename T, typename First, typename... Types>
+void GetElement(Element& elem, const T& value)
 {
-    auto *val = std::get_if<First>(&value);
+    auto* val = std::get_if<First>(&value);
     if (val != nullptr) {
         return Convert2Element(elem, *val);
     }
     return GetElement<T, Types...>(elem, value);
 }
 
-template<typename... Types> void Convert2Element(Element &elem, const std::variant<Types...> &value)
+template<typename... Types>
+void Convert2Element(Element& elem, const std::variant<Types...>& value)
 {
     return GetElement<decltype(value), Types...>(elem, value);
 }
 
-void WriteXmlElement(Element &elem, const PreferencesValue &value)
+void WriteXmlElement(Element& elem, const PreferencesValue& value)
 {
     Convert2Element(elem, value.value_);
 }
 
 bool PreferencesImpl::WriteSettingXml(
-    const Options &options, const std::map<std::string, PreferencesValue> &writeToDiskMap)
+    const Options& options, const std::map<std::string, PreferencesValue>& writeToDiskMap)
 {
     std::vector<Element> settings;
     for (auto it = writeToDiskMap.begin(); it != writeToDiskMap.end(); it++) {
@@ -398,8 +399,7 @@ bool PreferencesImpl::WriteSettingXml(
     return PreferencesXmlUtils::WriteSettingXml(options.filePath, options.bundleName, options.dataGroupId, settings);
 }
 
-
-bool PreferencesImpl::HasKey(const std::string &key)
+bool PreferencesImpl::HasKey(const std::string& key)
 {
     if (CheckKey(key) != E_OK) {
         return false;
@@ -409,7 +409,7 @@ bool PreferencesImpl::HasKey(const std::string &key)
     return valuesCache_.Contains(key);
 }
 
-int PreferencesImpl::Put(const std::string &key, const PreferencesValue &value)
+int PreferencesImpl::Put(const std::string& key, const PreferencesValue& value)
 {
     int errCode = CheckKey(key);
     if (errCode != E_OK) {
@@ -421,7 +421,7 @@ int PreferencesImpl::Put(const std::string &key, const PreferencesValue &value)
     }
     AwaitLoadFile();
 
-    valuesCache_.Compute(key, [this, &value](auto &key, PreferencesValue &val) {
+    valuesCache_.Compute(key, [this, &value](auto& key, PreferencesValue& val) {
         if (val == value) {
             return true;
         }
@@ -432,7 +432,7 @@ int PreferencesImpl::Put(const std::string &key, const PreferencesValue &value)
     return E_OK;
 }
 
-int PreferencesImpl::Delete(const std::string &key)
+int PreferencesImpl::Delete(const std::string& key)
 {
     int errCode = CheckKey(key);
     if (errCode != E_OK) {
@@ -440,7 +440,7 @@ int PreferencesImpl::Delete(const std::string &key)
     }
     AwaitLoadFile();
 
-    valuesCache_.EraseIf(key, [this](auto &key, PreferencesValue &val) {
+    valuesCache_.EraseIf(key, [this](auto& key, PreferencesValue& val) {
         modifiedKeys_.push_back(key);
         return true;
     });
@@ -450,7 +450,7 @@ int PreferencesImpl::Delete(const std::string &key)
 int PreferencesImpl::Clear()
 {
     AwaitLoadFile();
-    valuesCache_.EraseIf([this](auto &key, PreferencesValue &val) {
+    valuesCache_.EraseIf([this](auto& key, PreferencesValue& val) {
         modifiedKeys_.push_back(key);
         return true;
     });
@@ -462,12 +462,12 @@ int PreferencesImpl::WriteToDiskFile(std::shared_ptr<PreferencesImpl> pref)
     std::list<std::string> keysModified;
     std::map<std::string, PreferencesValue> writeToDiskMap;
     pref->valuesCache_.DoActionWhenClone(
-        [pref, &writeToDiskMap, &keysModified](const std::map<std::string, PreferencesValue> &map) {
-        if (!pref->modifiedKeys_.empty()) {
-            keysModified = std::move(pref->modifiedKeys_);
-        }
-        writeToDiskMap = std::move(map);
-    });
+        [pref, &writeToDiskMap, &keysModified](const std::map<std::string, PreferencesValue>& map) {
+            if (!pref->modifiedKeys_.empty()) {
+                keysModified = std::move(pref->modifiedKeys_);
+            }
+            writeToDiskMap = std::move(map);
+        });
 
     // Cache has not changed, Not need to write persistent files.
     if (keysModified.empty()) {
@@ -490,7 +490,7 @@ void PreferencesImpl::Flush()
             auto realQueue = queue.lock();
             auto realThis = self.lock();
             if (realQueue == nullptr || realThis == nullptr) {
-                return ;
+                return;
             }
             uint64_t value = 0;
             std::lock_guard<std::mutex> lock(realThis->mutex_);
@@ -520,15 +520,15 @@ int PreferencesImpl::FlushSync()
     return E_OK;
 }
 
-void PreferencesImpl::NotifyPreferencesObserver(const std::list<std::string> &keysModified,
-    const std::map<std::string, PreferencesValue> &writeToDiskMap)
+void PreferencesImpl::NotifyPreferencesObserver(
+    const std::list<std::string>& keysModified, const std::map<std::string, PreferencesValue>& writeToDiskMap)
 {
     if (keysModified.empty()) {
         return;
     }
     LOG_DEBUG("notify observer size:%{public}zu", dataObserversMap_.size());
     std::shared_lock<std::shared_mutex> autoLock(obseverMetux_);
-    for (const auto &[weakPrt, keys] : dataObserversMap_) {
+    for (const auto& [weakPrt, keys] : dataObserversMap_) {
         std::map<std::string, PreferencesValue> records;
         for (auto key = keysModified.begin(); key != keysModified.end(); ++key) {
             auto itKey = keys.find(*key);
@@ -540,7 +540,7 @@ void PreferencesImpl::NotifyPreferencesObserver(const std::list<std::string> &ke
             if (dataIt != writeToDiskMap.end()) {
                 value = dataIt->second;
             }
-            records.insert({*key, value});
+            records.insert({ *key, value });
         }
         if (records.empty()) {
             continue;
@@ -563,8 +563,8 @@ void PreferencesImpl::NotifyPreferencesObserver(const std::list<std::string> &ke
         if (dataObsMgrClient == nullptr) {
             continue;
         }
-        LOG_INFO("The %{public}s is changed, the observer needs to be triggered.",
-            Anonymous::ToBeAnonymous(*key).c_str());
+        LOG_INFO(
+            "The %{public}s is changed, the observer needs to be triggered.", Anonymous::ToBeAnonymous(*key).c_str());
         dataObsMgrClient->NotifyChange(MakeUri(*key));
     }
 }

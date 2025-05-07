@@ -26,13 +26,13 @@ SingleVerDataMessageSchedule::~SingleVerDataMessageSchedule()
     ClearMsg();
 }
 
-void SingleVerDataMessageSchedule::Initialize(const std::string &label, const std::string &deviceId)
+void SingleVerDataMessageSchedule::Initialize(const std::string& label, const std::string& deviceId)
 {
     label_ = label;
     deviceId_ = deviceId;
 }
 
-void SingleVerDataMessageSchedule::PutMsg(Message *inMsg)
+void SingleVerDataMessageSchedule::PutMsg(Message* inMsg)
 {
     if (inMsg == nullptr) {
         return;
@@ -48,8 +48,8 @@ bool SingleVerDataMessageSchedule::IsNeedReloadQueue()
     return isNeedReload_;
 }
 
-Message *SingleVerDataMessageSchedule::MoveNextMsg(SingleVerSyncTaskContext *context, bool &isNeedHandle,
-    bool &isNeedContinue)
+Message* SingleVerDataMessageSchedule::MoveNextMsg(
+    SingleVerSyncTaskContext* context, bool& isNeedHandle, bool& isNeedContinue)
 {
     {
         std::lock_guard<std::mutex> lock(workingLock_);
@@ -66,7 +66,7 @@ Message *SingleVerDataMessageSchedule::MoveNextMsg(SingleVerSyncTaskContext *con
     }
     ResetTimer(context);
     UpdateMsgMap();
-    Message *msg = GetMsgFromMap(isNeedHandle);
+    Message* msg = GetMsgFromMap(isNeedHandle);
     isNeedContinue = true;
     if (msg == nullptr) {
         StopTimer();
@@ -77,8 +77,8 @@ Message *SingleVerDataMessageSchedule::MoveNextMsg(SingleVerSyncTaskContext *con
     return msg;
 }
 
-void SingleVerDataMessageSchedule::ScheduleInfoHandle(bool isNeedHandleStatus, bool isNeedClearMap,
-    const Message *inMsg)
+void SingleVerDataMessageSchedule::ScheduleInfoHandle(
+    bool isNeedHandleStatus, bool isNeedClearMap, const Message* inMsg)
 {
     if (isNeedHandleStatus) {
         uint64_t curPacketId = 0;
@@ -112,7 +112,7 @@ void SingleVerDataMessageSchedule::ClearMsg()
 
 void SingleVerDataMessageSchedule::UpdateMsgMap()
 {
-    std::queue<Message *> msgTmpQueue;
+    std::queue<Message*> msgTmpQueue;
     {
         std::lock_guard<std::mutex> lock(queueLock_);
         while (!msgQueue_.empty()) {
@@ -124,12 +124,12 @@ void SingleVerDataMessageSchedule::UpdateMsgMap()
     UpdateMsgMapInner(msgTmpQueue);
 }
 
-void SingleVerDataMessageSchedule::UpdateMsgMapInner(std::queue<Message *> &msgTmpQueue)
+void SingleVerDataMessageSchedule::UpdateMsgMapInner(std::queue<Message*>& msgTmpQueue)
 {
     // update msg map
     std::lock_guard<std::mutex> lock(lock_);
     while (!msgTmpQueue.empty()) {
-        Message *msg = msgTmpQueue.front();
+        Message* msg = msgTmpQueue.front();
         msgTmpQueue.pop();
         // insert new msg into map and delete old msg
         int errCode = UpdateMsgMapIfNeed(msg);
@@ -139,13 +139,13 @@ void SingleVerDataMessageSchedule::UpdateMsgMapInner(std::queue<Message *> &msgT
     }
 }
 
-Message *SingleVerDataMessageSchedule::GetMsgFromMap(bool &isNeedHandle)
+Message* SingleVerDataMessageSchedule::GetMsgFromMap(bool& isNeedHandle)
 {
     isNeedHandle = true;
     std::lock_guard<std::mutex> lock(lock_);
     while (!messageMap_.empty()) {
         auto iter = messageMap_.begin();
-        Message *msg = iter->second;
+        Message* msg = iter->second;
         messageMap_.erase(iter);
         uint64_t packetId = 0;
         if (GetPacketId(msg, packetId) != E_OK) {
@@ -182,12 +182,12 @@ Message *SingleVerDataMessageSchedule::GetMsgFromMap(bool &isNeedHandle)
     return nullptr;
 }
 
-Message *SingleVerDataMessageSchedule::GetLastMsgFromQueue()
+Message* SingleVerDataMessageSchedule::GetLastMsgFromQueue()
 {
     std::lock_guard<std::mutex> lock(queueLock_);
     isNeedReload_ = false;
     while (!msgQueue_.empty()) {
-        Message *msg = msgQueue_.front();
+        Message* msg = msgQueue_.front();
         msgQueue_.pop();
         if (msgQueue_.empty()) { // means last msg
             return msg;
@@ -206,7 +206,7 @@ void SingleVerDataMessageSchedule::ClearMsgMap()
 void SingleVerDataMessageSchedule::ClearMsgMapWithNoLock()
 {
     LOGD("[DataMsgSchedule] begin to ClearMsgMapWithNoLock");
-    for (auto &iter : messageMap_) {
+    for (auto& iter : messageMap_) {
         delete iter.second;
         iter.second = nullptr;
     }
@@ -217,27 +217,27 @@ void SingleVerDataMessageSchedule::ClearMsgQueue()
 {
     std::lock_guard<std::mutex> lock(queueLock_);
     while (!msgQueue_.empty()) {
-        Message *msg = msgQueue_.front();
+        Message* msg = msgQueue_.front();
         msgQueue_.pop();
         delete msg;
     }
 }
 
-void SingleVerDataMessageSchedule::StartTimer(SingleVerSyncTaskContext *context)
+void SingleVerDataMessageSchedule::StartTimer(SingleVerSyncTaskContext* context)
 {
     std::lock_guard<std::mutex> lock(lock_);
     TimerId timerId = 0;
     RefObject::IncObjRef(context);
     TimerAction timeOutCallback = [this](TimerId timerId) { return TimeOut(timerId); };
-    int errCode = RuntimeContext::GetInstance()->SetTimer(IDLE_TIME_OUT, timeOutCallback,
+    int errCode = RuntimeContext::GetInstance()->SetTimer(
+        IDLE_TIME_OUT, timeOutCallback,
         [context]() {
-            int errCode = RuntimeContext::GetInstance()->ScheduleTask([context]() {
-                RefObject::DecObjRef(context);
-            });
+            int errCode = RuntimeContext::GetInstance()->ScheduleTask([context]() { RefObject::DecObjRef(context); });
             if (errCode != E_OK) {
                 LOGE("[DataMsgSchedule] timer finalizer ScheduleTask,errCode=%d", errCode);
             }
-        }, timerId);
+        },
+        timerId);
     if (errCode != E_OK) {
         RefObject::DecObjRef(context);
         LOGE("[DataMsgSchedule] timer ScheduleTask, errCode=%d", errCode);
@@ -262,7 +262,7 @@ void SingleVerDataMessageSchedule::StopTimer()
     RuntimeContext::GetInstance()->RemoveTimer(timerId);
 }
 
-void SingleVerDataMessageSchedule::ResetTimer(SingleVerSyncTaskContext *context)
+void SingleVerDataMessageSchedule::ResetTimer(SingleVerSyncTaskContext* context)
 {
     StopTimer();
     StartTimer(context);
@@ -293,7 +293,7 @@ int SingleVerDataMessageSchedule::TimeOut(TimerId timerId)
     return E_OK;
 }
 
-int SingleVerDataMessageSchedule::UpdateMsgMapIfNeed(Message *msg)
+int SingleVerDataMessageSchedule::UpdateMsgMapIfNeed(Message* msg)
 {
     if (msg == nullptr) {
         return -E_INVALID_ARGS;
@@ -318,11 +318,11 @@ int SingleVerDataMessageSchedule::UpdateMsgMapIfNeed(Message *msg)
         expectedSequenceId_ = 1;
     }
     if (messageMap_.count(sequenceId) > 0) {
-        const auto *cachePacket = messageMap_[sequenceId]->GetObject<DataRequestPacket>();
+        const auto* cachePacket = messageMap_[sequenceId]->GetObject<DataRequestPacket>();
         if (cachePacket != nullptr) {
             uint64_t cachePacketId;
-            if ((GetPacketId(messageMap_[sequenceId], cachePacketId) == E_OK) &&
-                (packetId != 0) && (packetId < cachePacketId)) {
+            if ((GetPacketId(messageMap_[sequenceId], cachePacketId) == E_OK) && (packetId != 0) &&
+                (packetId < cachePacketId)) {
                 LOGD("[DataMsgSchedule] drop msg packetId=%" PRIu64 ", cachePacketId=%" PRIu64 ", label=%s, dev=%s",
                     packetId, cachePacketId, label_.c_str(), STR_MASK(deviceId_));
                 return -E_INVALID_ARGS;
@@ -337,13 +337,13 @@ int SingleVerDataMessageSchedule::UpdateMsgMapIfNeed(Message *msg)
     return E_OK;
 }
 
-int SingleVerDataMessageSchedule::GetPacketId(const Message *msg, uint64_t &packetId)
+int SingleVerDataMessageSchedule::GetPacketId(const Message* msg, uint64_t& packetId)
 {
-    const DataRequestPacket *packet = msg->GetObject<DataRequestPacket>();
+    const DataRequestPacket* packet = msg->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
     packetId = packet->GetPacketId();
     return E_OK;
 }
-}
+} // namespace DistributedDB

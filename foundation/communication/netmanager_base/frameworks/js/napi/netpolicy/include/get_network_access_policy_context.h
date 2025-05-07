@@ -28,15 +28,16 @@ namespace NetManagerStandard {
 class GetNetworkAccessPolicyContext final : public BaseContext {
 public:
     GetNetworkAccessPolicyContext() = delete;
-    GetNetworkAccessPolicyContext(napi_env env, EventManager *manager);
+    GetNetworkAccessPolicyContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     AccessPolicyParameter policy_parmeter_;
-    AccessPolicySave policy_save_{{false, false}};
+    AccessPolicySave policy_save_ { { false, false } };
+
 private:
-    bool CheckParamsType(napi_env env, napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_env env, napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

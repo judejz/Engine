@@ -59,65 +59,65 @@
 #include "udp_extra_context.h"
 #include "udp_send_context.h"
 
-static constexpr const char *SOCKET_MODULE_NAME = "net.socket";
+static constexpr const char* SOCKET_MODULE_NAME = "net.socket";
 
-static const char *UDP_BIND_NAME = "UdpBind";
-static const char *UDP_SEND_NAME = "UdpSend";
-static const char *UDP_CLOSE_NAME = "UdpClose";
-static const char *UDP_GET_STATE = "UdpGetState";
-static const char *UDP_GET_LOCAL_ADDRESS = "UdpGetLocalAddress";
-static const char *UDP_SET_EXTRA_OPTIONS_NAME = "UdpSetExtraOptions";
-static constexpr const char *UDP_GET_SOCKET_FD = "UdpGetSocketFd";
+static const char* UDP_BIND_NAME = "UdpBind";
+static const char* UDP_SEND_NAME = "UdpSend";
+static const char* UDP_CLOSE_NAME = "UdpClose";
+static const char* UDP_GET_STATE = "UdpGetState";
+static const char* UDP_GET_LOCAL_ADDRESS = "UdpGetLocalAddress";
+static const char* UDP_SET_EXTRA_OPTIONS_NAME = "UdpSetExtraOptions";
+static constexpr const char* UDP_GET_SOCKET_FD = "UdpGetSocketFd";
 
-static constexpr const char *UDP_ADD_MEMBERSHIP = "UdpAddMembership";
-static constexpr const char *UDP_DROP_MEMBERSHIP = "UdpDropMembership";
-static constexpr const char *UDP_SET_MULTICAST_TTL = "UdpSetMulticastTTL";
-static constexpr const char *UDP_GET_MULTICAST_TTL = "UdpGetMulticastTTL";
-static constexpr const char *UDP_SET_LOOPBACK_MODE = "UdpSetLoopbackMode";
-static constexpr const char *UDP_GET_LOOPBACK_MODE = "UdpGetLoopbackMode";
+static constexpr const char* UDP_ADD_MEMBERSHIP = "UdpAddMembership";
+static constexpr const char* UDP_DROP_MEMBERSHIP = "UdpDropMembership";
+static constexpr const char* UDP_SET_MULTICAST_TTL = "UdpSetMulticastTTL";
+static constexpr const char* UDP_GET_MULTICAST_TTL = "UdpGetMulticastTTL";
+static constexpr const char* UDP_SET_LOOPBACK_MODE = "UdpSetLoopbackMode";
+static constexpr const char* UDP_GET_LOOPBACK_MODE = "UdpGetLoopbackMode";
 
-static constexpr const char *LOCAL_SOCKET_BIND = "LocalSocketBind";
-static constexpr const char *LOCAL_SOCKET_CONNECT = "LocalSocketConnect";
-static constexpr const char *LOCAL_SOCKET_SEND = "LocalSocketSend";
-static constexpr const char *LOCAL_SOCKET_CLOSE = "LocalSocketClose";
-static constexpr const char *LOCAL_SOCKET_GET_STATE = "LocalSocketGetState";
-static constexpr const char *LOCAL_SOCKET_GET_LOCAL_ADDRESS = "LocalSocketGetState";
-static constexpr const char *LOCAL_SOCKET_GET_SOCKET_FD = "LocalSocketGetSocketFd";
-static constexpr const char *LOCAL_SOCKET_SET_EXTRA_OPTIONS = "LocalSocketSetExtraOptions";
-static constexpr const char *LOCAL_SOCKET_GET_EXTRA_OPTIONS = "LocalSocketGetExtraOptions";
+static constexpr const char* LOCAL_SOCKET_BIND = "LocalSocketBind";
+static constexpr const char* LOCAL_SOCKET_CONNECT = "LocalSocketConnect";
+static constexpr const char* LOCAL_SOCKET_SEND = "LocalSocketSend";
+static constexpr const char* LOCAL_SOCKET_CLOSE = "LocalSocketClose";
+static constexpr const char* LOCAL_SOCKET_GET_STATE = "LocalSocketGetState";
+static constexpr const char* LOCAL_SOCKET_GET_LOCAL_ADDRESS = "LocalSocketGetState";
+static constexpr const char* LOCAL_SOCKET_GET_SOCKET_FD = "LocalSocketGetSocketFd";
+static constexpr const char* LOCAL_SOCKET_SET_EXTRA_OPTIONS = "LocalSocketSetExtraOptions";
+static constexpr const char* LOCAL_SOCKET_GET_EXTRA_OPTIONS = "LocalSocketGetExtraOptions";
 
-static constexpr const char *LOCAL_SOCKET_SERVER_LISTEN = "LocalSocketServerListen";
-static constexpr const char *LOCAL_SOCKET_SERVER_END = "LocalSocketServerEnd";
-static constexpr const char *LOCAL_SOCKET_SERVER_GET_STATE = "LocalSocketServerGetState";
-static constexpr const char *LOCAL_SOCKET_SERVER_GET_LOCAL_ADDRESS = "LocalSocketServerGetState";
-static constexpr const char *LOCAL_SOCKET_SERVER_SET_EXTRA_OPTIONS = "LocalSocketServerSetExtraOptions";
-static constexpr const char *LOCAL_SOCKET_SERVER_GET_EXTRA_OPTIONS = "LocalSocketServerGetExtraOptions";
+static constexpr const char* LOCAL_SOCKET_SERVER_LISTEN = "LocalSocketServerListen";
+static constexpr const char* LOCAL_SOCKET_SERVER_END = "LocalSocketServerEnd";
+static constexpr const char* LOCAL_SOCKET_SERVER_GET_STATE = "LocalSocketServerGetState";
+static constexpr const char* LOCAL_SOCKET_SERVER_GET_LOCAL_ADDRESS = "LocalSocketServerGetState";
+static constexpr const char* LOCAL_SOCKET_SERVER_SET_EXTRA_OPTIONS = "LocalSocketServerSetExtraOptions";
+static constexpr const char* LOCAL_SOCKET_SERVER_GET_EXTRA_OPTIONS = "LocalSocketServerGetExtraOptions";
 
-static constexpr const char *LOCAL_SOCKET_CONNECTION_SEND = "LocalSocketConnectionSend";
-static constexpr const char *LOCAL_SOCKET_CONNECTION_GET_LOCAL_ADDRESS = "LocalSocketConnectionGetLocalAddress";
-static constexpr const char *LOCAL_SOCKET_CONNECTION_CLOSE = "LocalSocketConnectionClose";
+static constexpr const char* LOCAL_SOCKET_CONNECTION_SEND = "LocalSocketConnectionSend";
+static constexpr const char* LOCAL_SOCKET_CONNECTION_GET_LOCAL_ADDRESS = "LocalSocketConnectionGetLocalAddress";
+static constexpr const char* LOCAL_SOCKET_CONNECTION_CLOSE = "LocalSocketConnectionClose";
 
-static const char *TCP_BIND_NAME = "TcpBind";
-static const char *TCP_CONNECT_NAME = "TcpConnect";
-static const char *TCP_SEND_NAME = "TcpSend";
-static const char *TCP_CLOSE_NAME = "TcpClose";
-static const char *TCP_GET_STATE = "TcpGetState";
-static const char *TCP_GET_REMOTE_ADDRESS = "TcpGetRemoteAddress";
-static const char *TCP_GET_LOCAL_ADDRESS = "TcpGetLocalAddress";
-static const char *TCP_SET_EXTRA_OPTIONS_NAME = "TcpSetExtraOptions";
-static constexpr const char *TCP_GET_SOCKET_FD = "TcpGetSocketFd";
+static const char* TCP_BIND_NAME = "TcpBind";
+static const char* TCP_CONNECT_NAME = "TcpConnect";
+static const char* TCP_SEND_NAME = "TcpSend";
+static const char* TCP_CLOSE_NAME = "TcpClose";
+static const char* TCP_GET_STATE = "TcpGetState";
+static const char* TCP_GET_REMOTE_ADDRESS = "TcpGetRemoteAddress";
+static const char* TCP_GET_LOCAL_ADDRESS = "TcpGetLocalAddress";
+static const char* TCP_SET_EXTRA_OPTIONS_NAME = "TcpSetExtraOptions";
+static constexpr const char* TCP_GET_SOCKET_FD = "TcpGetSocketFd";
 
-static constexpr const char *TCP_SERVER_LISTEN_NAME = "TcpServerListen";
-static constexpr const char *TCP_SERVER_GET_STATE = "TcpServerGetState";
-static constexpr const char *TCP_SERVER_GET_LOCAL_ADDRESS = "TcpServerGetLocalAddress";
-static constexpr const char *TCP_SERVER_SET_EXTRA_OPTIONS_NAME = "TcpServerSetExtraOptions";
+static constexpr const char* TCP_SERVER_LISTEN_NAME = "TcpServerListen";
+static constexpr const char* TCP_SERVER_GET_STATE = "TcpServerGetState";
+static constexpr const char* TCP_SERVER_GET_LOCAL_ADDRESS = "TcpServerGetLocalAddress";
+static constexpr const char* TCP_SERVER_SET_EXTRA_OPTIONS_NAME = "TcpServerSetExtraOptions";
 
-static constexpr const char *TCP_CONNECTION_SEND_NAME = "TcpConnectionSend";
-static constexpr const char *TCP_CONNECTION_CLOSE_NAME = "TcpConnectionClose";
-static constexpr const char *TCP_CONNECTION_GET_REMOTE_ADDRESS = "TcpConnectionGetRemoteAddress";
-static constexpr const char *TCP_CONNECTION_GET_LOCAL_ADDRESS = "TcpConnectionGetLocalAddress";
+static constexpr const char* TCP_CONNECTION_SEND_NAME = "TcpConnectionSend";
+static constexpr const char* TCP_CONNECTION_CLOSE_NAME = "TcpConnectionClose";
+static constexpr const char* TCP_CONNECTION_GET_REMOTE_ADDRESS = "TcpConnectionGetRemoteAddress";
+static constexpr const char* TCP_CONNECTION_GET_LOCAL_ADDRESS = "TcpConnectionGetLocalAddress";
 
-static constexpr const char *KEY_SOCKET_FD = "socketFd";
+static constexpr const char* KEY_SOCKET_FD = "socketFd";
 
 static constexpr int PARAM_COUNT_TWO = 2;
 
@@ -125,10 +125,10 @@ static constexpr int PARAM_COUNT_TWO = 2;
     ModuleTemplate::Interface<Context>(env, info, name, work, SocketAsyncWork::executor, SocketAsyncWork::callback)
 
 namespace OHOS::NetStack::Socket {
-void Finalize(napi_env, void *data, void *)
+void Finalize(napi_env, void* data, void*)
 {
     NETSTACK_LOGI("socket handle is finalized");
-    auto manager = static_cast<EventManager *>(data);
+    auto manager = static_cast<EventManager*>(data);
     if (manager != nullptr) {
         int sock = static_cast<int>(reinterpret_cast<uint64_t>(manager->GetData()));
         if (sock != 0) {
@@ -139,11 +139,11 @@ void Finalize(napi_env, void *data, void *)
     }
 }
 
-void FinalizeLocalsocketServer(napi_env, void *data, void *)
+void FinalizeLocalsocketServer(napi_env, void* data, void*)
 {
-    EventManager *manager = reinterpret_cast<EventManager *>(data);
+    EventManager* manager = reinterpret_cast<EventManager*>(data);
     if (manager != nullptr) {
-        if (auto serverMgr = reinterpret_cast<LocalSocketServerManager *>(manager->GetData()); serverMgr != nullptr) {
+        if (auto serverMgr = reinterpret_cast<LocalSocketServerManager*>(manager->GetData()); serverMgr != nullptr) {
             NETSTACK_LOGI("localsocket server handle is finalized, fd: %{public}d", serverMgr->sockfd_);
 #if !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM)
             serverMgr->SetServerDestructStatus(true);
@@ -166,11 +166,11 @@ void FinalizeLocalsocketServer(napi_env, void *data, void *)
     }
 }
 
-void FinalizeLocalSocket(napi_env, void *data, void *)
+void FinalizeLocalSocket(napi_env, void* data, void*)
 {
-    auto manager = static_cast<EventManager *>(data);
+    auto manager = static_cast<EventManager*>(data);
     if (manager != nullptr) {
-        if (auto pMgr = reinterpret_cast<LocalSocketManager *>(manager->GetData()); pMgr != nullptr) {
+        if (auto pMgr = reinterpret_cast<LocalSocketManager*>(manager->GetData()); pMgr != nullptr) {
             NETSTACK_LOGI("localsocket handle is finalized, fd: %{public}d", pMgr->sockfd_);
             if (pMgr->sockfd_ > 0) {
                 close(pMgr->sockfd_);
@@ -182,7 +182,7 @@ void FinalizeLocalSocket(napi_env, void *data, void *)
     }
 }
 
-static bool SetSocket(napi_env env, napi_value thisVal, BaseContext *context, int sock)
+static bool SetSocket(napi_env env, napi_value thisVal, BaseContext* context, int sock)
 {
     if (sock < 0) {
         napi_value error = NapiUtils::CreateObject(env);
@@ -194,17 +194,17 @@ static bool SetSocket(napi_env env, napi_value thisVal, BaseContext *context, in
         return false;
     }
 
-    EventManager *manager = nullptr;
-    if (napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager)) != napi_ok || manager == nullptr) {
+    EventManager* manager = nullptr;
+    if (napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager)) != napi_ok || manager == nullptr) {
         return false;
     }
 
-    manager->SetData(reinterpret_cast<void *>(sock));
+    manager->SetData(reinterpret_cast<void*>(sock));
     NapiUtils::SetInt32Property(env, thisVal, KEY_SOCKET_FD, sock);
     return true;
 }
 
-static bool MakeTcpClientBindSocket(napi_env env, napi_value thisVal, BindContext *context)
+static bool MakeTcpClientBindSocket(napi_env env, napi_value thisVal, BindContext* context)
 {
     if (!context->IsParseOK()) {
         context->SetErrorCode(PARSE_ERROR_CODE);
@@ -227,7 +227,7 @@ static bool MakeTcpClientBindSocket(napi_env env, napi_value thisVal, BindContex
     return true;
 }
 
-static bool MakeTcpClientConnectSocket(napi_env env, napi_value thisVal, ConnectContext *context)
+static bool MakeTcpClientConnectSocket(napi_env env, napi_value thisVal, ConnectContext* context)
 {
     if (!context->IsParseOK()) {
         context->SetErrorCode(PARSE_ERROR_CODE);
@@ -240,8 +240,7 @@ static bool MakeTcpClientConnectSocket(napi_env env, napi_value thisVal, Connect
     NETSTACK_LOGD("connect ip family is %{public}d", context->options.address.GetSaFamily());
 
     auto manager = context->GetManager();
-    if (manager != nullptr &&
-        manager->GetData() != nullptr &&
+    if (manager != nullptr && manager->GetData() != nullptr &&
         static_cast<int>(reinterpret_cast<uint64_t>(manager->GetData())) != -1) {
         NETSTACK_LOGD("tcp bind has been called");
         return true;
@@ -254,7 +253,7 @@ static bool MakeTcpClientConnectSocket(napi_env env, napi_value thisVal, Connect
     return true;
 }
 
-static bool MakeTcpServerSocket(napi_env env, napi_value thisVal, TcpServerListenContext *context)
+static bool MakeTcpServerSocket(napi_env env, napi_value thisVal, TcpServerListenContext* context)
 {
     if (!context->IsParseOK()) {
         context->SetErrorCode(PARSE_ERROR_CODE);
@@ -269,7 +268,7 @@ static bool MakeTcpServerSocket(napi_env env, napi_value thisVal, TcpServerListe
         return false;
     }
     int reuse = 1; // 1 means enable reuseaddr feature
-    if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<void *>(&reuse), sizeof(reuse)) < 0) {
+    if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<void*>(&reuse), sizeof(reuse)) < 0) {
         NETSTACK_LOGE("failed to set tcp server listen socket reuseaddr on, sockfd: %{public}d", sock);
     }
     if (!SetSocket(env, thisVal, context, sock)) {
@@ -279,7 +278,7 @@ static bool MakeTcpServerSocket(napi_env env, napi_value thisVal, TcpServerListe
     return true;
 }
 
-static bool MakeUdpSocket(napi_env env, napi_value thisVal, BindContext *context)
+static bool MakeUdpSocket(napi_env env, napi_value thisVal, BindContext* context)
 {
     if (!context->IsParseOK()) {
         context->SetErrorCode(PARSE_ERROR_CODE);
@@ -297,7 +296,7 @@ static bool MakeUdpSocket(napi_env env, napi_value thisVal, BindContext *context
     return true;
 }
 
-static bool MakeMulticastUdpSocket(napi_env env, napi_value thisVal, MulticastMembershipContext *context)
+static bool MakeMulticastUdpSocket(napi_env env, napi_value thisVal, MulticastMembershipContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -319,7 +318,7 @@ static bool MakeMulticastUdpSocket(napi_env env, napi_value thisVal, MulticastMe
     return true;
 }
 
-static bool SetSocketManager(napi_env env, napi_value thisVal, BaseContext *context, SocketBaseManager *mgr)
+static bool SetSocketManager(napi_env env, napi_value thisVal, BaseContext* context, SocketBaseManager* mgr)
 {
     if (mgr->sockfd_ <= 0) {
         NETSTACK_LOGE("SetSocketManager sockfd < 0");
@@ -331,17 +330,17 @@ static bool SetSocketManager(napi_env env, napi_value thisVal, BaseContext *cont
         context->Emit(EVENT_ERROR, std::make_pair(NapiUtils::GetUndefined(env), error));
         return false;
     }
-    EventManager *manager = nullptr;
-    if (napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager)) != napi_ok || manager == nullptr) {
+    EventManager* manager = nullptr;
+    if (napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager)) != napi_ok || manager == nullptr) {
         NETSTACK_LOGE("SetSocketManager unwrap err");
         return false;
     }
-    manager->SetData(reinterpret_cast<void *>(mgr));
+    manager->SetData(reinterpret_cast<void*>(mgr));
     NapiUtils::SetInt32Property(env, thisVal, KEY_SOCKET_FD, mgr->sockfd_);
     return true;
 }
 
-static bool MakeLocalSocketBind(napi_env env, napi_value thisVal, LocalSocketBindContext *context)
+static bool MakeLocalSocketBind(napi_env env, napi_value thisVal, LocalSocketBindContext* context)
 {
     if (context == nullptr) {
         return false;
@@ -365,7 +364,7 @@ static bool MakeLocalSocketBind(napi_env env, napi_value thisVal, LocalSocketBin
     return true;
 }
 
-static bool MakeLocalSocketConnect(napi_env env, napi_value thisVal, LocalSocketConnectContext *context)
+static bool MakeLocalSocketConnect(napi_env env, napi_value thisVal, LocalSocketConnectContext* context)
 {
     if (context == nullptr) {
         return false;
@@ -389,7 +388,7 @@ static bool MakeLocalSocketConnect(napi_env env, napi_value thisVal, LocalSocket
     return true;
 }
 
-static bool MakeLocalServerSocket(napi_env env, napi_value thisVal, LocalSocketServerListenContext *context)
+static bool MakeLocalServerSocket(napi_env env, napi_value thisVal, LocalSocketServerListenContext* context)
 {
     if (context == nullptr) {
         return false;
@@ -597,7 +596,7 @@ napi_value SocketModuleExports::UDPSocket::Send(napi_env env, napi_callback_info
 {
     return ModuleTemplate::InterfaceWithOutAsyncWork<UdpSendContext>(
         env, info,
-        [](napi_env, napi_value, UdpSendContext *context) -> bool {
+        [](napi_env, napi_value, UdpSendContext* context) -> bool {
             SocketAsyncWork::ExecUdpSend(context->GetEnv(), context);
             return true;
         },
@@ -616,14 +615,14 @@ napi_value SocketModuleExports::UDPSocket::GetState(napi_env env, napi_callback_
 
 napi_value SocketModuleExports::UDPSocket::GetLocalAddress(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(GetLocalAddressContext, ExecGetLocalAddress, GetLocalAddressCallback, nullptr,
-                            UDP_GET_LOCAL_ADDRESS);
+    return SOCKET_INTERFACE(
+        GetLocalAddressContext, ExecGetLocalAddress, GetLocalAddressCallback, nullptr, UDP_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::UDPSocket::SetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(UdpSetExtraOptionsContext, ExecUdpSetExtraOptions, UdpSetExtraOptionsCallback, nullptr,
-                            UDP_SET_EXTRA_OPTIONS_NAME);
+        UDP_SET_EXTRA_OPTIONS_NAME);
 }
 
 napi_value SocketModuleExports::UDPSocket::GetSocketFd(napi_env env, napi_callback_info info)
@@ -633,55 +632,55 @@ napi_value SocketModuleExports::UDPSocket::GetSocketFd(napi_env env, napi_callba
 
 napi_value SocketModuleExports::UDPSocket::On(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::On(env, info, {EVENT_MESSAGE, EVENT_LISTENING, EVENT_ERROR, EVENT_CLOSE}, false);
+    return ModuleTemplate::On(env, info, { EVENT_MESSAGE, EVENT_LISTENING, EVENT_ERROR, EVENT_CLOSE }, false);
 }
 
 napi_value SocketModuleExports::UDPSocket::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_LISTENING, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_LISTENING, EVENT_ERROR, EVENT_CLOSE });
 }
 
 /* udp multicast */
 napi_value SocketModuleExports::MulticastSocket::AddMembership(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(MulticastMembershipContext, ExecUdpAddMembership, UdpAddMembershipCallback,
-                            MakeMulticastUdpSocket, UDP_ADD_MEMBERSHIP);
+        MakeMulticastUdpSocket, UDP_ADD_MEMBERSHIP);
 }
 
 napi_value SocketModuleExports::MulticastSocket::DropMembership(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(MulticastMembershipContext, ExecUdpDropMembership, UdpDropMembershipCallback, nullptr,
-                            UDP_DROP_MEMBERSHIP);
+    return SOCKET_INTERFACE(
+        MulticastMembershipContext, ExecUdpDropMembership, UdpDropMembershipCallback, nullptr, UDP_DROP_MEMBERSHIP);
 }
 
 napi_value SocketModuleExports::MulticastSocket::GetLocalAddress(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(GetLocalAddressContext, ExecGetLocalAddress, GetLocalAddressCallback, nullptr,
-                            UDP_GET_LOCAL_ADDRESS);
+    return SOCKET_INTERFACE(
+        GetLocalAddressContext, ExecGetLocalAddress, GetLocalAddressCallback, nullptr, UDP_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::MulticastSocket::SetMulticastTTL(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(MulticastSetTTLContext, ExecSetMulticastTTL, UdpSetMulticastTTLCallback, nullptr,
-                            UDP_SET_MULTICAST_TTL);
+    return SOCKET_INTERFACE(
+        MulticastSetTTLContext, ExecSetMulticastTTL, UdpSetMulticastTTLCallback, nullptr, UDP_SET_MULTICAST_TTL);
 }
 
 napi_value SocketModuleExports::MulticastSocket::GetMulticastTTL(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(MulticastGetTTLContext, ExecGetMulticastTTL, UdpGetMulticastTTLCallback, nullptr,
-                            UDP_GET_MULTICAST_TTL);
+    return SOCKET_INTERFACE(
+        MulticastGetTTLContext, ExecGetMulticastTTL, UdpGetMulticastTTLCallback, nullptr, UDP_GET_MULTICAST_TTL);
 }
 
 napi_value SocketModuleExports::MulticastSocket::SetLoopbackMode(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(MulticastSetLoopbackContext, ExecSetLoopbackMode, UdpSetLoopbackModeCallback, nullptr,
-                            UDP_SET_LOOPBACK_MODE);
+    return SOCKET_INTERFACE(
+        MulticastSetLoopbackContext, ExecSetLoopbackMode, UdpSetLoopbackModeCallback, nullptr, UDP_SET_LOOPBACK_MODE);
 }
 
 napi_value SocketModuleExports::MulticastSocket::GetLoopbackMode(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(MulticastGetLoopbackContext, ExecGetLoopbackMode, UdpGetLoopbackModeCallback, nullptr,
-                            UDP_GET_LOOPBACK_MODE);
+    return SOCKET_INTERFACE(
+        MulticastGetLoopbackContext, ExecGetLoopbackMode, UdpGetLoopbackModeCallback, nullptr, UDP_GET_LOOPBACK_MODE);
 }
 
 /* tcp async works */
@@ -699,7 +698,7 @@ napi_value SocketModuleExports::TCPSocket::Send(napi_env env, napi_callback_info
 {
     return ModuleTemplate::InterfaceWithOutAsyncWork<TcpSendContext>(
         env, info,
-        [](napi_env, napi_value, TcpSendContext *context) -> bool {
+        [](napi_env, napi_value, TcpSendContext* context) -> bool {
             SocketAsyncWork::ExecTcpSend(context->GetEnv(), context);
             return true;
         },
@@ -713,14 +712,14 @@ napi_value SocketModuleExports::TCPSocket::Close(napi_env env, napi_callback_inf
 
 napi_value SocketModuleExports::TCPSocket::GetRemoteAddress(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(GetRemoteAddressContext, ExecGetRemoteAddress, GetRemoteAddressCallback, nullptr,
-                            TCP_GET_REMOTE_ADDRESS);
+    return SOCKET_INTERFACE(
+        GetRemoteAddressContext, ExecGetRemoteAddress, GetRemoteAddressCallback, nullptr, TCP_GET_REMOTE_ADDRESS);
 }
 
 napi_value SocketModuleExports::TCPSocket::GetLocalAddress(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(GetLocalAddressContext, ExecGetLocalAddress, GetLocalAddressCallback, nullptr,
-                            TCP_GET_LOCAL_ADDRESS);
+    return SOCKET_INTERFACE(
+        GetLocalAddressContext, ExecGetLocalAddress, GetLocalAddressCallback, nullptr, TCP_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::TCPSocket::GetState(napi_env env, napi_callback_info info)
@@ -731,7 +730,7 @@ napi_value SocketModuleExports::TCPSocket::GetState(napi_env env, napi_callback_
 napi_value SocketModuleExports::TCPSocket::SetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(TcpSetExtraOptionsContext, ExecTcpSetExtraOptions, TcpSetExtraOptionsCallback, nullptr,
-                            TCP_SET_EXTRA_OPTIONS_NAME);
+        TCP_SET_EXTRA_OPTIONS_NAME);
 }
 
 napi_value SocketModuleExports::TCPSocket::GetSocketFd(napi_env env, napi_callback_info info)
@@ -741,12 +740,12 @@ napi_value SocketModuleExports::TCPSocket::GetSocketFd(napi_env env, napi_callba
 
 napi_value SocketModuleExports::TCPSocket::On(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::On(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE}, false);
+    return ModuleTemplate::On(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE }, false);
 }
 
 napi_value SocketModuleExports::TCPSocket::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE });
 }
 
 /* tcp connection async works */
@@ -754,7 +753,7 @@ napi_value SocketModuleExports::TCPConnection::Send(napi_env env, napi_callback_
 {
     return SOCKET_INTERFACE(
         TcpServerSendContext, ExecTcpConnectionSend, TcpConnectionSendCallback,
-        [](napi_env theEnv, napi_value thisVal, TcpServerSendContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, TcpServerSendContext* context) -> bool {
             context->clientId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID);
             return true;
         },
@@ -765,7 +764,7 @@ napi_value SocketModuleExports::TCPConnection::Close(napi_env env, napi_callback
 {
     return SOCKET_INTERFACE(
         TcpServerCloseContext, ExecTcpConnectionClose, TcpConnectionCloseCallback,
-        [](napi_env theEnv, napi_value thisVal, TcpServerCloseContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, TcpServerCloseContext* context) -> bool {
             context->clientId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID);
             return true;
         },
@@ -776,7 +775,7 @@ napi_value SocketModuleExports::TCPConnection::GetRemoteAddress(napi_env env, na
 {
     return SOCKET_INTERFACE(
         TcpServerGetRemoteAddressContext, ExecTcpConnectionGetRemoteAddress, TcpConnectionGetRemoteAddressCallback,
-        [](napi_env theEnv, napi_value thisVal, TcpServerGetRemoteAddressContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, TcpServerGetRemoteAddressContext* context) -> bool {
             context->clientId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID);
             return true;
         },
@@ -787,7 +786,7 @@ napi_value SocketModuleExports::TCPConnection::GetLocalAddress(napi_env env, nap
 {
     return SOCKET_INTERFACE(
         TcpConnectionGetLocalAddressContext, ExecTcpConnectionGetLocalAddress, TcpConnectionGetLocalAddressCallback,
-        [](napi_env theEnv, napi_value thisVal, TcpServerGetLocalAddressContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, TcpServerGetLocalAddressContext* context) -> bool {
             context->clientId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID);
             return true;
         },
@@ -796,69 +795,69 @@ napi_value SocketModuleExports::TCPConnection::GetLocalAddress(napi_env env, nap
 
 napi_value SocketModuleExports::TCPConnection::On(napi_env env, napi_callback_info info)
 {
-    napi_value ret = ModuleTemplate::On(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE}, false);
+    napi_value ret = ModuleTemplate::On(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE }, false);
     SocketExec::NotifyRegisterEvent();
     return ret;
 }
 
 napi_value SocketModuleExports::TCPConnection::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE });
 }
 
 /* tcp server async works */
 napi_value SocketModuleExports::TCPServerSocket::Listen(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(TcpServerListenContext, ExecTcpServerListen, ListenCallback, MakeTcpServerSocket,
-                            TCP_SERVER_LISTEN_NAME);
+    return SOCKET_INTERFACE(
+        TcpServerListenContext, ExecTcpServerListen, ListenCallback, MakeTcpServerSocket, TCP_SERVER_LISTEN_NAME);
 }
 
 napi_value SocketModuleExports::TCPServerSocket::GetState(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(TcpServerGetStateContext, ExecTcpServerGetState, TcpServerGetStateCallback, nullptr,
-                            TCP_SERVER_GET_STATE);
+    return SOCKET_INTERFACE(
+        TcpServerGetStateContext, ExecTcpServerGetState, TcpServerGetStateCallback, nullptr, TCP_SERVER_GET_STATE);
 }
 
 napi_value SocketModuleExports::TCPServerSocket::GetLocalAddress(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(TcpServerGetLocalAddressContext, ExecTcpServerGetLocalAddress,
-                            TcpServerGetLocalAddressCallback, nullptr, TCP_SERVER_GET_LOCAL_ADDRESS);
+        TcpServerGetLocalAddressCallback, nullptr, TCP_SERVER_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::TCPServerSocket::SetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(TcpServerSetExtraOptionsContext, ExecTcpServerSetExtraOptions,
-                            TcpServerSetExtraOptionsCallback, nullptr, TCP_SERVER_SET_EXTRA_OPTIONS_NAME);
+        TcpServerSetExtraOptionsCallback, nullptr, TCP_SERVER_SET_EXTRA_OPTIONS_NAME);
 }
 
 napi_value SocketModuleExports::TCPServerSocket::On(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::On(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE}, false);
+    return ModuleTemplate::On(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE }, false);
 }
 
 napi_value SocketModuleExports::TCPServerSocket::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE });
 }
 
 /* local socket */
 napi_value SocketModuleExports::LocalSocket::Bind(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(LocalSocketBindContext, ExecLocalSocketBind, LocalSocketBindCallback, MakeLocalSocketBind,
-                            LOCAL_SOCKET_BIND);
+    return SOCKET_INTERFACE(
+        LocalSocketBindContext, ExecLocalSocketBind, LocalSocketBindCallback, MakeLocalSocketBind, LOCAL_SOCKET_BIND);
 }
 
 napi_value SocketModuleExports::LocalSocket::Connect(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketConnectContext, ExecLocalSocketConnect, LocalSocketConnectCallback,
-                            MakeLocalSocketConnect, LOCAL_SOCKET_CONNECT);
+        MakeLocalSocketConnect, LOCAL_SOCKET_CONNECT);
 }
 
 napi_value SocketModuleExports::LocalSocket::Send(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceWithOutAsyncWork<LocalSocketSendContext>(
         env, info,
-        [](napi_env, napi_value, LocalSocketSendContext *context) -> bool {
+        [](napi_env, napi_value, LocalSocketSendContext* context) -> bool {
             SocketAsyncWork::ExecLocalSocketSend(context->GetEnv(), context);
             return true;
         },
@@ -867,95 +866,95 @@ napi_value SocketModuleExports::LocalSocket::Send(napi_env env, napi_callback_in
 
 napi_value SocketModuleExports::LocalSocket::Close(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(LocalSocketCloseContext, ExecLocalSocketClose, LocalSocketCloseCallback, nullptr,
-                            LOCAL_SOCKET_CLOSE);
+    return SOCKET_INTERFACE(
+        LocalSocketCloseContext, ExecLocalSocketClose, LocalSocketCloseCallback, nullptr, LOCAL_SOCKET_CLOSE);
 }
 
 napi_value SocketModuleExports::LocalSocket::GetState(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketGetStateContext, ExecLocalSocketGetState, LocalSocketGetStateCallback, nullptr,
-                            LOCAL_SOCKET_GET_STATE);
+        LOCAL_SOCKET_GET_STATE);
 }
 
 napi_value SocketModuleExports::LocalSocket::GetLocalAddress(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketGetLocalAddressContext, ExecLocalSocketGetLocalAddress,
-                            LocalSocketGetLocalAddressCallback, nullptr, LOCAL_SOCKET_GET_LOCAL_ADDRESS);
+        LocalSocketGetLocalAddressCallback, nullptr, LOCAL_SOCKET_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::LocalSocket::GetSocketFd(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketGetSocketFdContext, ExecLocalSocketGetSocketFd, LocalSocketGetSocketFdCallback,
-                            nullptr, LOCAL_SOCKET_GET_SOCKET_FD);
+        nullptr, LOCAL_SOCKET_GET_SOCKET_FD);
 }
 
 napi_value SocketModuleExports::LocalSocket::SetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketSetExtraOptionsContext, ExecLocalSocketSetExtraOptions,
-                            LocalSocketSetExtraOptionsCallback, nullptr, LOCAL_SOCKET_SET_EXTRA_OPTIONS);
+        LocalSocketSetExtraOptionsCallback, nullptr, LOCAL_SOCKET_SET_EXTRA_OPTIONS);
 }
 
 napi_value SocketModuleExports::LocalSocket::GetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketGetExtraOptionsContext, ExecLocalSocketGetExtraOptions,
-                            LocalSocketGetExtraOptionsCallback, nullptr, LOCAL_SOCKET_GET_EXTRA_OPTIONS);
+        LocalSocketGetExtraOptionsCallback, nullptr, LOCAL_SOCKET_GET_EXTRA_OPTIONS);
 }
 
 napi_value SocketModuleExports::LocalSocket::On(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::On(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE}, false);
+    return ModuleTemplate::On(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE }, false);
 }
 
 napi_value SocketModuleExports::LocalSocket::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE });
 }
 
 /* local socket server */
 napi_value SocketModuleExports::LocalSocketServer::Listen(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketServerListenContext, ExecLocalSocketServerListen,
-                            LocalSocketServerListenCallback, MakeLocalServerSocket, LOCAL_SOCKET_SERVER_LISTEN);
+        LocalSocketServerListenCallback, MakeLocalServerSocket, LOCAL_SOCKET_SERVER_LISTEN);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::Close(napi_env env, napi_callback_info info)
 {
-    return SOCKET_INTERFACE(LocalSocketServerEndContext, ExecLocalSocketServerEnd,
-                            LocalSocketServerEndCallback, nullptr, LOCAL_SOCKET_SERVER_END);
+    return SOCKET_INTERFACE(LocalSocketServerEndContext, ExecLocalSocketServerEnd, LocalSocketServerEndCallback,
+        nullptr, LOCAL_SOCKET_SERVER_END);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::GetState(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketServerGetStateContext, ExecLocalSocketServerGetState,
-                            LocalSocketServerGetStateCallback, nullptr, LOCAL_SOCKET_SERVER_GET_STATE);
+        LocalSocketServerGetStateCallback, nullptr, LOCAL_SOCKET_SERVER_GET_STATE);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::GetLocalAddress(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketServerGetLocalAddressContext, ExecLocalSocketServerGetLocalAddress,
-                            LocalSocketServerGetLocalAddressCallback, nullptr, LOCAL_SOCKET_SERVER_GET_LOCAL_ADDRESS);
+        LocalSocketServerGetLocalAddressCallback, nullptr, LOCAL_SOCKET_SERVER_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::SetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketServerSetExtraOptionsContext, ExecLocalSocketServerSetExtraOptions,
-                            LocalSocketServerSetExtraOptionsCallback, nullptr, LOCAL_SOCKET_SERVER_SET_EXTRA_OPTIONS);
+        LocalSocketServerSetExtraOptionsCallback, nullptr, LOCAL_SOCKET_SERVER_SET_EXTRA_OPTIONS);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::GetExtraOptions(napi_env env, napi_callback_info info)
 {
     return SOCKET_INTERFACE(LocalSocketServerGetExtraOptionsContext, ExecLocalSocketServerGetExtraOptions,
-                            LocalSocketServerGetExtraOptionsCallback, nullptr, LOCAL_SOCKET_SERVER_GET_EXTRA_OPTIONS);
+        LocalSocketServerGetExtraOptionsCallback, nullptr, LOCAL_SOCKET_SERVER_GET_EXTRA_OPTIONS);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::On(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::On(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE}, false);
+    return ModuleTemplate::On(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE }, false);
 }
 
 napi_value SocketModuleExports::LocalSocketServer::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE });
 }
 
 /* localsocket connection */
@@ -963,7 +962,7 @@ napi_value SocketModuleExports::LocalSocketConnection::Send(napi_env env, napi_c
 {
     return SOCKET_INTERFACE(
         LocalSocketServerSendContext, ExecLocalSocketConnectionSend, LocalSocketConnectionSendCallback,
-        [](napi_env theEnv, napi_value thisVal, LocalSocketServerSendContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, LocalSocketServerSendContext* context) -> bool {
             context->SetClientId(NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID));
             return true;
         },
@@ -974,7 +973,7 @@ napi_value SocketModuleExports::LocalSocketConnection::Close(napi_env env, napi_
 {
     return SOCKET_INTERFACE(
         LocalSocketServerCloseContext, ExecLocalSocketConnectionClose, LocalSocketConnectionCloseCallback,
-        [](napi_env theEnv, napi_value thisVal, LocalSocketServerCloseContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, LocalSocketServerCloseContext* context) -> bool {
             context->SetClientId(NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID));
             return true;
         },
@@ -986,17 +985,18 @@ napi_value SocketModuleExports::LocalSocketConnection::GetLocalAddress(napi_env 
     return SOCKET_INTERFACE(
         LocalSocketServerGetLocalAddressContext, ExecLocalSocketConnectionGetLocalAddress,
         LocalSocketConnectionGetLocalAddressCallback,
-        [](napi_env theEnv, napi_value thisVal, LocalSocketServerGetLocalAddressContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, LocalSocketServerGetLocalAddressContext* context) -> bool {
             context->SetClientId(NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_CLIENT_ID));
             return true;
-        }, LOCAL_SOCKET_CONNECTION_GET_LOCAL_ADDRESS);
+        },
+        LOCAL_SOCKET_CONNECTION_GET_LOCAL_ADDRESS);
 }
 
 napi_value SocketModuleExports::LocalSocketConnection::On(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != PARAM_COUNT_TWO || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -1005,20 +1005,20 @@ napi_value SocketModuleExports::LocalSocketConnection::On(napi_env env, napi_cal
         napi_throw_error(env, std::to_string(PARSE_ERROR_CODE).c_str(), PARSE_ERROR_MSG);
         return NapiUtils::GetUndefined(env);
     }
-    std::initializer_list<std::string> events = {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE};
+    std::initializer_list<std::string> events = { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE };
     std::string event = NapiUtils::GetStringFromValueUtf8(env, params[0]);
     if (std::find(events.begin(), events.end(), event) == events.end()) {
         return NapiUtils::GetUndefined(env);
     }
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager == nullptr) {
         NETSTACK_LOGE("failed to unwrap");
         return NapiUtils::GetUndefined(env);
     }
     manager->AddListener(env, event, params[PARAM_COUNT_TWO - 1], false, false);
     if (event == EVENT_MESSAGE) {
-        if (auto mgr = reinterpret_cast<LocalSocketExec::LocalSocketConnectionData *>(manager->GetData());
+        if (auto mgr = reinterpret_cast<LocalSocketExec::LocalSocketConnectionData*>(manager->GetData());
             mgr != nullptr) {
             mgr->serverManager_->NotifyRegisterEvent();
         }
@@ -1028,7 +1028,7 @@ napi_value SocketModuleExports::LocalSocketConnection::On(napi_env env, napi_cal
 
 napi_value SocketModuleExports::LocalSocketConnection::Off(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Off(env, info, {EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE});
+    return ModuleTemplate::Off(env, info, { EVENT_MESSAGE, EVENT_CONNECT, EVENT_ERROR, EVENT_CLOSE });
 }
 
 static napi_module g_socketModule = {
@@ -1038,7 +1038,7 @@ static napi_module g_socketModule = {
     .nm_register_func = SocketModuleExports::InitSocketModule,
     .nm_modname = SOCKET_MODULE_NAME,
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 /*
  * Module register function

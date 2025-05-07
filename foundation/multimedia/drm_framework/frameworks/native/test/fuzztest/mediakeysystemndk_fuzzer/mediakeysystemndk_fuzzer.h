@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef DRM_MEDIAKEYSYSTEMNDK_FUZZER_H
 #define DRM_MEDIAKEYSYSTEMNDK_FUZZER_H
 
@@ -32,25 +31,25 @@ private:
 public:
     MediaKeySystemNdkFuzzer();
     ~MediaKeySystemNdkFuzzer();
-    bool FuzzTestMediaKeySystemConfigurationNdk(uint8_t *rawData, size_t size);
-    bool FuzzTestMediaKeySystemGetNdk(uint8_t *rawData, size_t size);
-    bool FuzzTestMediaKeySystemDeviceCertificateNdk(uint8_t *rawData, size_t size);
-    bool FuzzTestMediaKeySystemCertificateOperationNdk(uint8_t *rawData, size_t size);
-    bool FuzzTestMediaKeySystemLicenseOperationNdk(uint8_t *rawData, size_t size);
+    bool FuzzTestMediaKeySystemConfigurationNdk(uint8_t* rawData, size_t size);
+    bool FuzzTestMediaKeySystemGetNdk(uint8_t* rawData, size_t size);
+    bool FuzzTestMediaKeySystemDeviceCertificateNdk(uint8_t* rawData, size_t size);
+    bool FuzzTestMediaKeySystemCertificateOperationNdk(uint8_t* rawData, size_t size);
+    bool FuzzTestMediaKeySystemLicenseOperationNdk(uint8_t* rawData, size_t size);
     void GetUuid();
     void Init();
     void Deinitialize();
     void IsWisePlay();
     void GenerateDeviceCertificate();
     void GenerateLicense();
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     std::string uuid;
     std::string mimeType;
     DRM_ContentProtectionLevel ContentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
 };
 } // namespace DrmStandard
-bool FuzzMediaKeySystemNdk(uint8_t *data, size_t size);
-} // namesapce OHOS
+bool FuzzMediaKeySystemNdk(uint8_t* data, size_t size);
+} // namespace OHOS
 
 #endif // DRM_MEDIAKEYSYSTEMNDK_FUZZER_H

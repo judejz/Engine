@@ -27,7 +27,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 #define DTEST_LOG std::cout << __func__ << ":" << __LINE__ << ":"
-constexpr const char *ETH_IFACE_NAME = "lo";
+constexpr const char* ETH_IFACE_NAME = "lo";
 constexpr int32_t TEST_UID = 1010;
 class MockNetPolicyServiceStubTest : public NetPolicyServiceStub {
 public:
@@ -38,57 +38,57 @@ public:
         return 0;
     }
 
-    int32_t GetPolicyByUid(uint32_t uid, uint32_t &policy) override
+    int32_t GetPolicyByUid(uint32_t uid, uint32_t& policy) override
     {
         return 0;
     }
 
-    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids) override
+    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids) override
     {
         return 0;
     }
 
-    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed) override
+    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed) override
     {
         return 0;
     }
 
-    int32_t IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed) override
+    int32_t IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed) override
     {
         return 0;
     }
 
-    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) override
+    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) override
+    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies) override
+    int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies) override
     {
         return 0;
     }
 
-    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies) override
+    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies) override
     {
         return 0;
     }
 
-    int32_t UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType) override
+    int32_t UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType) override
     {
         return 0;
     }
 
-    int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) override
+    int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) override
     {
         return 0;
     }
 
-    int32_t GetDeviceIdleTrustlist(std::vector<uint32_t> &uids) override
+    int32_t GetDeviceIdleTrustlist(std::vector<uint32_t>& uids) override
     {
         return 0;
     }
@@ -98,7 +98,7 @@ public:
         return 0;
     }
 
-    int32_t ResetPolicies(const std::string &simId) override
+    int32_t ResetPolicies(const std::string& simId) override
     {
         return 0;
     }
@@ -108,22 +108,22 @@ public:
         return 0;
     }
 
-    int32_t GetBackgroundPolicy(bool &backgroundPolicy) override
+    int32_t GetBackgroundPolicy(bool& backgroundPolicy) override
     {
         return 0;
     }
 
-    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid) override
+    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid) override
     {
         return 0;
     }
 
-    int32_t GetPowerSaveTrustlist(std::vector<uint32_t> &uids) override
+    int32_t GetPowerSaveTrustlist(std::vector<uint32_t>& uids) override
     {
         return 0;
     }
 
-    int32_t SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) override
+    int32_t SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) override
     {
         return 0;
     }
@@ -158,7 +158,7 @@ public:
         return 0;
     }
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override
     {
         bool byPassPolicyPermission = false;
         if (!data.ReadBool(byPassPolicyPermission)) {
@@ -174,9 +174,9 @@ public:
         if (itFunc != memberFuncMap_.end()) {
             auto requestFunc = itFunc->second;
             if (requestFunc != nullptr) {
-                auto task = ffrtQueue_.submit_h([this, &data, &reply, &requestFunc, &result]() {
-                    result = (this->*requestFunc)(data, reply);
-                }, ffrt::task_attr().name("FfrtOnRemoteRequest"));
+                auto task = ffrtQueue_.submit_h(
+                    [this, &data, &reply, &requestFunc, &result]() { result = (this->*requestFunc)(data, reply); },
+                    ffrt::task_attr().name("FfrtOnRemoteRequest"));
                 ffrtQueue_.wait(task);
                 return result;
             }
@@ -185,7 +185,7 @@ public:
         return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
     }
 
-    int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override
+    int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status) override
     {
         return 0;
     }
@@ -264,8 +264,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnRemoteRequestTest003, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
     int32_t result = NETMANAGER_ERROR;
@@ -286,8 +286,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnSetPolicyByUidTest001, TestSize.Level1)
     data.WriteUint32(0);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -303,8 +303,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnGetPolicyByUidTest001, TestSize.Level1)
     data.WriteUint32(TEST_UID);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_POLICY_BY_UID),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_POLICY_BY_UID), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -320,8 +320,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnGetUidsByPolicyTest001, TestSize.Level1)
     data.WriteUint32(TEST_UID);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_UIDS_BY_POLICY),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_UIDS_BY_POLICY), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -377,8 +377,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnSetNetQuotaPoliciesTest001, TestSize.Level1
     NetQuotaPolicy::Marshalling(data, quotaPolicies);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NET_QUOTA_POLICIES),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NET_QUOTA_POLICIES), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -393,8 +393,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnGetNetQuotaPoliciesTest001, TestSize.Level1
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NET_QUOTA_POLICIES),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NET_QUOTA_POLICIES), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -410,8 +410,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnResetPoliciesTest001, TestSize.Level1)
     data.WriteString("subscriberId");
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_RESET_POLICIES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_RESET_POLICIES), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -427,8 +427,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnSetBackgroundPolicyTest001, TestSize.Level1
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_BACKGROUND_POLICY),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_BACKGROUND_POLICY), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -443,8 +443,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnGetBackgroundPolicyTest001, TestSize.Level1
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_BACKGROUND_POLICY),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_BACKGROUND_POLICY), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -479,8 +479,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnSnoozePolicyTest001, TestSize.Level1)
     data.WriteInt32(0);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UPDATE_REMIND_POLICY),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UPDATE_REMIND_POLICY), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -499,8 +499,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnSetDeviceIdleTrustlistTest003, TestSize.Lev
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_IDLE_TRUSTLIST),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_IDLE_TRUSTLIST), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -515,8 +515,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnGetDeviceIdleTrustlistTest001, TestSize.Lev
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_IDLE_TRUSTLIST),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_IDLE_TRUSTLIST), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -532,8 +532,8 @@ HWTEST_F(NetPolicyServiceStubTest, OnSetDeviceIdlePolicyTest001, TestSize.Level1
     data.WriteBool(true);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_DEVICE_IDLE_POLICY),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_DEVICE_IDLE_POLICY), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

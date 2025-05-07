@@ -26,14 +26,14 @@ namespace NetManagerStandard {
 class GetSockfdRxBytesContext final : public BaseContext {
 public:
     GetSockfdRxBytesContext() = delete;
-    explicit GetSockfdRxBytesContext(napi_env env, EventManager *manager);
-    void ParseParams(napi_value *params, size_t paramsCount);
+    explicit GetSockfdRxBytesContext(napi_env env, EventManager* manager);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
     int32_t sockfd_ = 0;
     uint64_t bytes64_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using GetSockfdTxBytesContext = GetSockfdRxBytesContext;

@@ -38,7 +38,8 @@ public:
     virtual ~DeviceChangedReceiver() = default;
     __attribute__((no_sanitize("cfi")))
 
-    void OnReceiveEvent(const EventFwk::CommonEventData &eventData)
+    void
+    OnReceiveEvent(const EventFwk::CommonEventData& eventData)
     {
         CALL_DEBUG_ENTER;
         std::string action = eventData.GetWant().GetAction();
@@ -71,15 +72,15 @@ void DeviceEventMonitor::InitCommonEventSubscriber()
         std::make_shared<DeviceChangedReceiver>(commonEventSubscribeInfo));
 }
 
-void DeviceEventMonitor::SetCallState(const EventFwk::CommonEventData &eventData, int32_t callState)
+void DeviceEventMonitor::SetCallState(const EventFwk::CommonEventData& eventData, int32_t callState)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> lock(stateMutex_);
     callState = eventData.GetWant().GetIntParam("state", -1);
     MMI_HILOGI("state %{public}d", callState);
     if (hasHandleRingMute_ && callState_ == CALL_STATUS_INCOMING &&
-        (callState == CALL_STATUS_ACTIVE || callState == CALL_STATUS_DISCONNECTED
-        || callState == CALL_STATUS_DISCONNECTING)) {
+        (callState == CALL_STATUS_ACTIVE || callState == CALL_STATUS_DISCONNECTED ||
+            callState == CALL_STATUS_DISCONNECTING)) {
         int32_t ret = AudioStandard::AudioSystemManager::GetInstance()->SetMute(
             AudioStandard::AudioVolumeType::STREAM_RING, false);
         if (ret != ERR_OK) {

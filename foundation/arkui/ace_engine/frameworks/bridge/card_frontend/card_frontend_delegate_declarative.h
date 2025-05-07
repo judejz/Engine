@@ -77,7 +77,7 @@ public:
             updateCardData_(cardData_);
         }
     }
-	
+
     double MeasureText(MeasureContext context) override;
 
     ACE_DISALLOW_COPY_AND_MOVE(CardFrontendDelegateDeclarative);

@@ -708,7 +708,7 @@ protected:
         auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));
         return gestureEvent.IsValid() ? gestureEvent.longPress.eventMarker : defaultMarker;
     };
-        const EventMarker& GetPinchStartId()
+    const EventMarker& GetPinchStartId()
     {
         static EventMarker defaultMarker;
         auto& gestureEvent = static_cast<CommonGestureEvent&>(declaration_->GetEvent(EventTag::COMMON_GESTURE_EVENT));

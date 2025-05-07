@@ -31,6 +31,7 @@ public:
     static ObserverProcess& GetInstance();
     napi_value ProcessRegister(napi_env env, napi_callback_info info);
     napi_value ProcessUnRegister(napi_env env, napi_callback_info info);
+
 private:
     napi_value ProcessNavigationRegister(napi_env env, napi_callback_info info);
     napi_value ProcessNavigationUnRegister(napi_env env, napi_callback_info info);

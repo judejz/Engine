@@ -36,7 +36,7 @@ public:
         RadioModel::GetInstance()->SetIndicatorColor(themeColors->IconOnPrimary());
     }
 
-    static bool ObtainCheckedBackgroundColor(Color &color)
+    static bool ObtainCheckedBackgroundColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->CompBackgroundEmphasize();
@@ -45,7 +45,7 @@ public:
         return false;
     }
 
-    static bool ObtainUncheckedBorderColor(Color &color)
+    static bool ObtainUncheckedBorderColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->IconFourth();
@@ -54,7 +54,7 @@ public:
         return false;
     }
 
-    static bool ObtainIndicatorColor(Color &color)
+    static bool ObtainIndicatorColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->IconOnPrimary();

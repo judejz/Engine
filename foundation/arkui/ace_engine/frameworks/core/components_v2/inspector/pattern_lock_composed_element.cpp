@@ -38,22 +38,14 @@ const std::unordered_map<std::string, std::function<std::string(const PatternLoc
 void PatternLockComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("sideLength: ").append(GetSideLength()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("circleRadius: ").append(GetCircleRadius()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("regularColor: ").append(GetRegularColor()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("selectedColor: ").append(GetSelectedColor()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("activeColor: ").append(GetActiveColor()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("pathColor: ").append(GetPathColor()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("pathStrokeWidth: ").append(GetStrokeWidth()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("autoReset: ").append(GetAutoReset()));
+    DumpLog::GetInstance().AddDesc(std::string("sideLength: ").append(GetSideLength()));
+    DumpLog::GetInstance().AddDesc(std::string("circleRadius: ").append(GetCircleRadius()));
+    DumpLog::GetInstance().AddDesc(std::string("regularColor: ").append(GetRegularColor()));
+    DumpLog::GetInstance().AddDesc(std::string("selectedColor: ").append(GetSelectedColor()));
+    DumpLog::GetInstance().AddDesc(std::string("activeColor: ").append(GetActiveColor()));
+    DumpLog::GetInstance().AddDesc(std::string("pathColor: ").append(GetPathColor()));
+    DumpLog::GetInstance().AddDesc(std::string("pathStrokeWidth: ").append(GetStrokeWidth()));
+    DumpLog::GetInstance().AddDesc(std::string("autoReset: ").append(GetAutoReset()));
 }
 
 std::unique_ptr<JsonValue> PatternLockComposedElement::ToJsonObject() const

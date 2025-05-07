@@ -26,7 +26,7 @@ public:
     explicit DrmDeathRecipient(pid_t pid) : pid_(pid) {}
     virtual ~DrmDeathRecipient() = default;
 
-    void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+    void OnRemoteDied(const wptr<IRemoteObject>& remote) override
     {
         (void)remote;
         if (diedCb_ != nullptr) {
@@ -45,7 +45,7 @@ private:
     pid_t pid_ = 0;
     NotifyCbFunc diedCb_ = nullptr;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif

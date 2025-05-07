@@ -64,7 +64,7 @@ void CheckBoxGroupModelImpl::Create(const std::optional<std::string>& groupName)
 
 void CheckBoxGroupModelImpl::SetSelectAll(bool isSelected)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
     checkboxComponent->SetValue(isSelected);
 }
@@ -87,7 +87,7 @@ void CheckBoxGroupModelImpl::SetOnChange(NG::GroupChangeEvent&& onChange)
 
 void CheckBoxGroupModelImpl::SetWidth(const Dimension& width)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     Dimension padding;
     auto box = stack->GetBoxComponent();
     auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
@@ -100,7 +100,7 @@ void CheckBoxGroupModelImpl::SetWidth(const Dimension& width)
 
 void CheckBoxGroupModelImpl::SetHeight(const Dimension& height)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     auto box = stack->GetBoxComponent();
     Dimension padding;
     auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());

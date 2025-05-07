@@ -27,11 +27,11 @@ enum class TaskPriority {
     SET_OPTIONS,
 };
 
-void Executor(napi_env env, void *data);
+void Executor(napi_env env, void* data);
 
-void Callback(napi_env env, napi_status status, void *data);
+void Callback(napi_env env, napi_status status, void* data);
 
-void PushTask(TaskPriority priority, AsyncWorkExecutor executor, AsyncWorkCallback callback, void *data);
+void PushTask(TaskPriority priority, AsyncWorkExecutor executor, AsyncWorkCallback callback, void* data);
 } // namespace OHOS::NetStack::Socket::Task
 
 #endif /* COMMUNICATIONNETSTACK_TASK_QUEUE_H */

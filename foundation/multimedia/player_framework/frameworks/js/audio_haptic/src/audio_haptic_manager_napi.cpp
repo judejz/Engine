@@ -32,8 +32,8 @@ const int32_t SIZE = 1024;
 const int ERROR = -1;
 const int SUCCESS = 0;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticManagerNapi"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticManagerNapi" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -41,13 +41,12 @@ thread_local napi_ref AudioHapticManagerNapi::sConstructor_ = nullptr;
 thread_local napi_ref AudioHapticManagerNapi::sAudioLatencyMode_ = nullptr;
 thread_local napi_ref AudioHapticManagerNapi::sAudioHapticType_ = nullptr;
 
-AudioHapticManagerNapi::AudioHapticManagerNapi()
-    : env_(nullptr), audioHapticMgrClient_(nullptr) {}
+AudioHapticManagerNapi::AudioHapticManagerNapi() : env_(nullptr), audioHapticMgrClient_(nullptr) {}
 
 AudioHapticManagerNapi::~AudioHapticManagerNapi() = default;
 
-napi_status AudioHapticManagerNapi::AddNamedProperty(napi_env env, napi_value object, const std::string name,
-    int32_t enumValue)
+napi_status AudioHapticManagerNapi::AddNamedProperty(
+    napi_env env, napi_value object, const std::string name, int32_t enumValue)
 {
     napi_status status;
     napi_value napiValue;
@@ -69,7 +68,7 @@ napi_value AudioHapticManagerNapi::CreateAudioLatencyModeObject(napi_env env)
 
     status = napi_create_object(env, &result);
     if (status == napi_ok) {
-        for (auto &iter: audioLatencyModeMap) {
+        for (auto& iter : audioLatencyModeMap) {
             propName = iter.first;
             status = AddNamedProperty(env, result, propName, iter.second);
             if (status != napi_ok) {
@@ -96,7 +95,7 @@ napi_value AudioHapticManagerNapi::CreateAudioHapticTypeObject(napi_env env)
     napi_status status = napi_create_object(env, &result);
     if (status == napi_ok) {
         std::string propName;
-        for (auto &iter: audioHapticTypeMap) {
+        for (auto& iter : audioHapticTypeMap) {
             propName = iter.first;
             status = AddNamedProperty(env, result, propName, iter.second);
             if (status != napi_ok) {
@@ -138,15 +137,15 @@ napi_value AudioHapticManagerNapi::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_PROPERTY("AudioHapticType", CreateAudioHapticTypeObject(env)),
     };
 
-    status = napi_define_class(env, AUDIO_HAPTIC_MANAGER_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct,
-        nullptr, sizeof(audioHapticMgrProp) / sizeof(audioHapticMgrProp[0]), audioHapticMgrProp, &ctorObj);
+    status = napi_define_class(env, AUDIO_HAPTIC_MANAGER_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct, nullptr,
+        sizeof(audioHapticMgrProp) / sizeof(audioHapticMgrProp[0]), audioHapticMgrProp, &ctorObj);
     if (status == napi_ok) {
         if (napi_create_reference(env, ctorObj, refCount, &sConstructor_) == napi_ok) {
-            if (napi_set_named_property(env, exports,
-                AUDIO_HAPTIC_MANAGER_NAPI_CLASS_NAME.c_str(), ctorObj) == napi_ok &&
-                napi_define_properties(env, exports,
-                sizeof(staticProp) / sizeof(staticProp[0]), staticProp) == napi_ok) {
-                    return exports;
+            if (napi_set_named_property(env, exports, AUDIO_HAPTIC_MANAGER_NAPI_CLASS_NAME.c_str(), ctorObj) ==
+                    napi_ok &&
+                napi_define_properties(env, exports, sizeof(staticProp) / sizeof(staticProp[0]), staticProp) ==
+                    napi_ok) {
+                return exports;
             }
         }
     }
@@ -172,8 +171,8 @@ napi_value AudioHapticManagerNapi::Construct(napi_env env, napi_callback_info in
                 return result;
             }
 
-            status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()),
-                AudioHapticManagerNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, thisVar, reinterpret_cast<void*>(obj.get()), AudioHapticManagerNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return thisVar;
@@ -186,9 +185,9 @@ napi_value AudioHapticManagerNapi::Construct(napi_env env, napi_callback_info in
     return result;
 }
 
-void AudioHapticManagerNapi::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void AudioHapticManagerNapi::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
-    AudioHapticManagerNapi *audioHapticManagerhelper = reinterpret_cast<AudioHapticManagerNapi*>(nativeObject);
+    AudioHapticManagerNapi* audioHapticManagerhelper = reinterpret_cast<AudioHapticManagerNapi*>(nativeObject);
     if (audioHapticManagerhelper != nullptr) {
         audioHapticManagerhelper->~AudioHapticManagerNapi();
     }
@@ -219,7 +218,7 @@ napi_value AudioHapticManagerNapi::RegisterSource(napi_env env, napi_callback_in
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     char buffer[SIZE];
     napi_value thisVar = nullptr;
     size_t res = 0;
@@ -235,8 +234,8 @@ napi_value AudioHapticManagerNapi::RegisterSource(napi_env env, napi_callback_in
 
     std::unique_ptr<AudioHapticManagerAsyncContext> asyncContext = std::make_unique<AudioHapticManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && asyncContext->objectInfo != nullptr, result,
-        "RegisterSource: Failed to unwrap object");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && asyncContext->objectInfo != nullptr, result, "RegisterSource: Failed to unwrap object");
 
     for (size_t i = PARAM0; i < argc; i++) {
         napi_valuetype valueType = napi_undefined;
@@ -257,8 +256,8 @@ napi_value AudioHapticManagerNapi::RegisterSource(napi_env env, napi_callback_in
     napi_create_promise(env, &asyncContext->deferred, &result);
 
     napi_create_string_utf8(env, "RegisterSource", NAPI_AUTO_LENGTH, &resource);
-    status = napi_create_async_work(env, nullptr, resource, AsyncRegisterSource,
-        RegisterSourceAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+    status = napi_create_async_work(env, nullptr, resource, AsyncRegisterSource, RegisterSourceAsyncCallbackComp,
+        static_cast<void*>(asyncContext.get()), &asyncContext->work);
     if (status != napi_ok) {
         MEDIA_LOGE("Failed to get create async work");
         napi_get_undefined(env, &result);
@@ -270,21 +269,21 @@ napi_value AudioHapticManagerNapi::RegisterSource(napi_env env, napi_callback_in
     return result;
 }
 
-void AudioHapticManagerNapi::AsyncRegisterSource(napi_env env, void *data)
+void AudioHapticManagerNapi::AsyncRegisterSource(napi_env env, void* data)
 {
-    AudioHapticManagerAsyncContext *context = static_cast<AudioHapticManagerAsyncContext *>(data);
+    AudioHapticManagerAsyncContext* context = static_cast<AudioHapticManagerAsyncContext*>(data);
     if (context->audioUri.empty() || context->hapticUri.empty()) {
         context->status = ERROR;
     } else {
-        context->sourceID = context->objectInfo->audioHapticMgrClient_->
-            RegisterSource(context->audioUri, context->hapticUri);
+        context->sourceID =
+            context->objectInfo->audioHapticMgrClient_->RegisterSource(context->audioUri, context->hapticUri);
         context->status = SUCCESS;
     }
 }
 
-void AudioHapticManagerNapi::RegisterSourceAsyncCallbackComp(napi_env env, napi_status status, void *data)
+void AudioHapticManagerNapi::RegisterSourceAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<AudioHapticManagerAsyncContext *>(data);
+    auto context = static_cast<AudioHapticManagerAsyncContext*>(data);
     napi_value result[2] = {};
 
     if (!context->status) {
@@ -292,8 +291,8 @@ void AudioHapticManagerNapi::RegisterSourceAsyncCallbackComp(napi_env env, napi_
         napi_create_int32(env, context->sourceID, &result[PARAM1]);
     } else {
         napi_value message = nullptr;
-        napi_create_string_utf8(env, "RegisterSource Error: Operation is not supported or failed",
-            NAPI_AUTO_LENGTH, &message);
+        napi_create_string_utf8(
+            env, "RegisterSource Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
         napi_create_error(env, nullptr, message, &result[PARAM0]);
         napi_get_undefined(env, &result[PARAM1]);
     }
@@ -316,7 +315,7 @@ napi_value AudioHapticManagerNapi::UnregisterSource(napi_env env, napi_callback_
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -338,16 +337,17 @@ napi_value AudioHapticManagerNapi::UnregisterSource(napi_env env, napi_callback_
             napi_get_value_int32(env, argv[PARAM0], &asyncContext->sourceID);
         } else {
             MEDIA_LOGE("UnregisterSource: the param type mismatch");
-            AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-                "incorrect parameter types: The type of id must be number");
+            AudioHapticCommonNapi::ThrowError(
+                env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of id must be number");
             return result;
         }
         napi_create_promise(env, &asyncContext->deferred, &result);
 
         napi_create_string_utf8(env, "UnregisterSource", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource,
-            [](napi_env env, void *data) {
-                AudioHapticManagerAsyncContext *context = static_cast<AudioHapticManagerAsyncContext*>(data);
+        status = napi_create_async_work(
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
+                AudioHapticManagerAsyncContext* context = static_cast<AudioHapticManagerAsyncContext*>(data);
                 context->status = context->objectInfo->audioHapticMgrClient_->UnregisterSource(context->sourceID);
             },
             UnregisterSourceAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
@@ -363,9 +363,9 @@ napi_value AudioHapticManagerNapi::UnregisterSource(napi_env env, napi_callback_
     return result;
 }
 
-void AudioHapticManagerNapi::UnregisterSourceAsyncCallbackComp(napi_env env, napi_status status, void *data)
+void AudioHapticManagerNapi::UnregisterSourceAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<AudioHapticManagerAsyncContext *>(data);
+    auto context = static_cast<AudioHapticManagerAsyncContext*>(data);
     napi_value result[2] = {};
 
     napi_get_undefined(env, &result[PARAM1]);
@@ -373,8 +373,8 @@ void AudioHapticManagerNapi::UnregisterSourceAsyncCallbackComp(napi_env env, nap
         napi_get_undefined(env, &result[PARAM0]);
     } else {
         napi_value message = nullptr;
-        napi_create_string_utf8(env, "UnregisterSource Error: Operation is not supported or failed",
-            NAPI_AUTO_LENGTH, &message);
+        napi_create_string_utf8(
+            env, "UnregisterSource Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
         napi_create_error(env, nullptr, message, &result[PARAM0]);
     }
 
@@ -396,9 +396,9 @@ napi_value AudioHapticManagerNapi::SetAudioLatencyMode(napi_env env, napi_callba
     napi_value result = nullptr;
 
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
-    void *data;
+    void* data;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc != ARGS_TWO) {
         MEDIA_LOGE("SetAudioLatencyMode: requires 2 parameters");
@@ -406,9 +406,9 @@ napi_value AudioHapticManagerNapi::SetAudioLatencyMode(napi_env env, napi_callba
         return result;
     }
 
-    void *native = nullptr;
+    void* native = nullptr;
     napi_status status = napi_unwrap(env, thisVar, &native);
-    auto *audioHapticManagerNapi = reinterpret_cast<AudioHapticManagerNapi *>(native);
+    auto* audioHapticManagerNapi = reinterpret_cast<AudioHapticManagerNapi*>(native);
     if (status != napi_ok || audioHapticManagerNapi == nullptr) {
         MEDIA_LOGE("SetAudioLatencyMode: unwrap failure!");
         return result;
@@ -432,14 +432,14 @@ napi_value AudioHapticManagerNapi::SetAudioLatencyMode(napi_env env, napi_callba
     }
     int32_t latencyMode = 0;
     napi_get_value_int32(env, argv[PARAM1], &latencyMode);
-    if (!IsLegalAudioLatencyMode (latencyMode)) {
+    if (!IsLegalAudioLatencyMode(latencyMode)) {
         MEDIA_LOGE("SetAudioLatencyMode: the value of latencyMode is invalid");
         AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_INPUT_INVALID);
         return result;
     }
 
-    int32_t setResult = audioHapticManagerNapi->audioHapticMgrClient_->
-        SetAudioLatencyMode(sourceID, static_cast<AudioLatencyMode>(latencyMode));
+    int32_t setResult = audioHapticManagerNapi->audioHapticMgrClient_->SetAudioLatencyMode(
+        sourceID, static_cast<AudioLatencyMode>(latencyMode));
     if (setResult != SUCCESS) {
         MEDIA_LOGE("SetAudioLatencyMode: Failed to set audio latency mode");
         AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_OPERATE_NOT_ALLOWED);
@@ -465,9 +465,9 @@ napi_value AudioHapticManagerNapi::SetStreamUsage(napi_env env, napi_callback_in
     napi_value result = nullptr;
 
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
-    void *data;
+    void* data;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc != ARGS_TWO) {
         MEDIA_LOGE("SetStreamUsage: requires 2 parameters");
@@ -475,9 +475,9 @@ napi_value AudioHapticManagerNapi::SetStreamUsage(napi_env env, napi_callback_in
         return result;
     }
 
-    void *native = nullptr;
+    void* native = nullptr;
     napi_status status = napi_unwrap(env, thisVar, &native);
-    auto *audioHapticManagerNapi = reinterpret_cast<AudioHapticManagerNapi *>(native);
+    auto* audioHapticManagerNapi = reinterpret_cast<AudioHapticManagerNapi*>(native);
     if (status != napi_ok || audioHapticManagerNapi == nullptr) {
         MEDIA_LOGE("SetStreamUsage: unwrap failure!");
         return result;
@@ -501,15 +501,15 @@ napi_value AudioHapticManagerNapi::SetStreamUsage(napi_env env, napi_callback_in
     }
     int32_t streamUsage = 0;
     napi_get_value_int32(env, argv[PARAM1], &streamUsage);
-    if (!IsLegalAudioStreamUsage (streamUsage)) {
+    if (!IsLegalAudioStreamUsage(streamUsage)) {
         MEDIA_LOGE("SetStreamUsage: the value of streamUsage is invalid");
-        AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "the param of usage must be enum audio.StreamUsage");
+        AudioHapticCommonNapi::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "the param of usage must be enum audio.StreamUsage");
         return result;
     }
 
-    int32_t setResult = audioHapticManagerNapi->audioHapticMgrClient_->
-        SetStreamUsage(sourceID, static_cast<AudioStandard::StreamUsage>(streamUsage));
+    int32_t setResult = audioHapticManagerNapi->audioHapticMgrClient_->SetStreamUsage(
+        sourceID, static_cast<AudioStandard::StreamUsage>(streamUsage));
     if (setResult != SUCCESS) {
         MEDIA_LOGE("SetStreamUsage: Failed to set audio stream usage");
         AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_OPERATE_NOT_ALLOWED);
@@ -549,7 +549,7 @@ napi_value AudioHapticManagerNapi::CreatePlayer(napi_env env, napi_callback_info
     napi_value property = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -587,8 +587,8 @@ napi_value AudioHapticManagerNapi::CreatePlayer(napi_env env, napi_callback_info
     napi_create_promise(env, &asyncContext->deferred, &result);
 
     napi_create_string_utf8(env, "CreatePlayer", NAPI_AUTO_LENGTH, &resource);
-    status = napi_create_async_work(env, nullptr, resource, AsyncCreatePlayer,
-        CreatePlayerAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+    status = napi_create_async_work(env, nullptr, resource, AsyncCreatePlayer, CreatePlayerAsyncCallbackComp,
+        static_cast<void*>(asyncContext.get()), &asyncContext->work);
     if (status != napi_ok) {
         MEDIA_LOGE("CreatePlayer: Failed to get create async work");
         napi_get_undefined(env, &result);
@@ -600,9 +600,9 @@ napi_value AudioHapticManagerNapi::CreatePlayer(napi_env env, napi_callback_info
     return result;
 }
 
-void AudioHapticManagerNapi::AsyncCreatePlayer(napi_env env, void *data)
+void AudioHapticManagerNapi::AsyncCreatePlayer(napi_env env, void* data)
 {
-    AudioHapticManagerAsyncContext *context = static_cast<AudioHapticManagerAsyncContext *>(data);
+    AudioHapticManagerAsyncContext* context = static_cast<AudioHapticManagerAsyncContext*>(data);
     std::shared_ptr<AudioHapticPlayer> audioHapticPlayer =
         context->objectInfo->audioHapticMgrClient_->CreatePlayer(context->sourceID, context->playerOptions);
     if (audioHapticPlayer != nullptr) {
@@ -628,9 +628,9 @@ void AudioHapticManagerNapi::AsyncCreatePlayer(napi_env env, void *data)
     context->errMessage = AudioHapticCommonNapi::GetMessageByCode(context->errCode);
 }
 
-void AudioHapticManagerNapi::CreatePlayerAsyncCallbackComp(napi_env env, napi_status status, void *data)
+void AudioHapticManagerNapi::CreatePlayerAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<AudioHapticManagerAsyncContext *>(data);
+    auto context = static_cast<AudioHapticManagerAsyncContext*>(data);
     napi_value result[2] = {};
     napi_value playerResult = nullptr;
 
@@ -638,8 +638,8 @@ void AudioHapticManagerNapi::CreatePlayerAsyncCallbackComp(napi_env env, napi_st
         playerResult = AudioHapticPlayerNapi::CreatePlayerInstance(env, context->audioHapticPlayer);
         if (playerResult == nullptr) {
             napi_value message = nullptr;
-            napi_create_string_utf8(env, "CreatePlayer Error: Operation is not supported or failed",
-                NAPI_AUTO_LENGTH, &message);
+            napi_create_string_utf8(
+                env, "CreatePlayer Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
             napi_create_error(env, nullptr, message, &result[PARAM0]);
             napi_get_undefined(env, &result[PARAM1]);
         } else {
@@ -682,15 +682,13 @@ static napi_value Init(napi_env env, napi_value exports)
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "multimedia.audioHaptic",
     .nm_priv = (reinterpret_cast<void*>(0)),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 /*
  * module register

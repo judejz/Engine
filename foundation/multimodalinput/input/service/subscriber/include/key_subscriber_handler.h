@@ -47,16 +47,17 @@ public:
 #ifdef OHOS_BUILD_ENABLE_TOUCH
     void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_TOUCH
-    int32_t SubscribeKeyEvent(SessionPtr sess, int32_t subscribeId,
-            const std::shared_ptr<KeyOption> keyOption);
+    int32_t SubscribeKeyEvent(SessionPtr sess, int32_t subscribeId, const std::shared_ptr<KeyOption> keyOption);
     int32_t UnsubscribeKeyEvent(SessionPtr sess, int32_t subscribeId);
     void RemoveSubscriberKeyUpTimer(int32_t keyCode);
     int32_t EnableCombineKey(bool enable);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
+    void Dump(int32_t fd, const std::vector<std::string>& args);
+
 private:
     struct Subscriber {
         Subscriber(int32_t id, SessionPtr sess, std::shared_ptr<KeyOption> keyOption)
-            : id_(id), sess_(sess), keyOption_(keyOption), timerId_(-1) {}
+            : id_(id), sess_(sess), keyOption_(keyOption), timerId_(-1)
+        {}
         int32_t id_ { -1 };
         SessionPtr sess_ { nullptr };
         std::shared_ptr<KeyOption> keyOption_ { nullptr };
@@ -67,44 +68,43 @@ private:
 
 private:
     bool OnSubscribeKeyEvent(std::shared_ptr<KeyEvent> keyEvent);
-    bool HandleKeyDown(const std::shared_ptr<KeyEvent> &keyEvent);
-    bool HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent);
-    bool HandleKeyCancel(const std::shared_ptr<KeyEvent> &keyEvent);
+    bool HandleKeyDown(const std::shared_ptr<KeyEvent>& keyEvent);
+    bool HandleKeyUp(const std::shared_ptr<KeyEvent>& keyEvent);
+    bool HandleKeyCancel(const std::shared_ptr<KeyEvent>& keyEvent);
     bool HandleRingMute(std::shared_ptr<KeyEvent> keyEvent);
-    bool IsPreKeysMatch(const std::set<int32_t> &preKeys, const std::vector<int32_t> &pressedKeys) const;
-    void NotifySubscriber(std::shared_ptr<KeyEvent> keyEvent,
-        const std::shared_ptr<Subscriber> &subscriber);
-    bool AddTimer(const std::shared_ptr<Subscriber> &subscriber, const std::shared_ptr<KeyEvent> &keyEvent);
-    void ClearTimer(const std::shared_ptr<Subscriber> &subscriber);
+    bool IsPreKeysMatch(const std::set<int32_t>& preKeys, const std::vector<int32_t>& pressedKeys) const;
+    void NotifySubscriber(std::shared_ptr<KeyEvent> keyEvent, const std::shared_ptr<Subscriber>& subscriber);
+    bool AddTimer(const std::shared_ptr<Subscriber>& subscriber, const std::shared_ptr<KeyEvent>& keyEvent);
+    void ClearTimer(const std::shared_ptr<Subscriber>& subscriber);
     void OnTimer(const std::shared_ptr<Subscriber> subscriber);
     void OnSessionDelete(SessionPtr sess);
     bool InitSessionDeleteCallback();
     bool CloneKeyEvent(std::shared_ptr<KeyEvent> keyEvent);
-    void RemoveKeyCode(int32_t keyCode, std::vector<int32_t> &keyCodes);
+    void RemoveKeyCode(int32_t keyCode, std::vector<int32_t>& keyCodes);
     bool IsRepeatedKeyEvent(std::shared_ptr<KeyEvent> keyEvent);
     bool IsFunctionKey(const std::shared_ptr<KeyEvent> keyEvent);
     bool IsEnableCombineKey(const std::shared_ptr<KeyEvent> key);
     bool IsEnableCombineKeySwipe(const std::shared_ptr<KeyEvent> key);
-    bool IsNotifyPowerKeySubsciber(int32_t keyCode, const std::vector<int32_t> &keyCodes);
-    void HandleKeyUpWithDelay(std::shared_ptr<KeyEvent> keyEvent, const std::shared_ptr<Subscriber> &subscriber);
-    void PrintKeyUpLog(const std::shared_ptr<Subscriber> &subscriber);
+    bool IsNotifyPowerKeySubsciber(int32_t keyCode, const std::vector<int32_t>& keyCodes);
+    void HandleKeyUpWithDelay(std::shared_ptr<KeyEvent> keyEvent, const std::shared_ptr<Subscriber>& subscriber);
+    void PrintKeyUpLog(const std::shared_ptr<Subscriber>& subscriber);
     void SubscriberNotifyNap(const std::shared_ptr<Subscriber> subscriber);
     bool IsEqualKeyOption(std::shared_ptr<KeyOption> newOption, std::shared_ptr<KeyOption> oldOption);
-    bool IsEqualPreKeys(const std::set<int32_t> &preKeys, const std::set<int32_t> &pressedKeys);
+    bool IsEqualPreKeys(const std::set<int32_t>& preKeys, const std::set<int32_t>& pressedKeys);
     void AddSubscriber(std::shared_ptr<Subscriber> subscriber, std::shared_ptr<KeyOption> option);
     int32_t RemoveSubscriber(SessionPtr sess, int32_t subscribeId);
     bool IsMatchForegroundPid(std::list<std::shared_ptr<Subscriber>> subs, std::set<int32_t> foregroundPids);
-    void NotifyKeyDownSubscriber(const std::shared_ptr<KeyEvent> &keyEvent, std::shared_ptr<KeyOption> keyOption,
-        std::list<std::shared_ptr<Subscriber>> &subscribers, bool &handled);
-    void NotifyKeyDownRightNow(const std::shared_ptr<KeyEvent> &keyEvent,
-        std::list<std::shared_ptr<Subscriber>> &subscribers, bool &handled);
-    void NotifyKeyDownDelay(const std::shared_ptr<KeyEvent> &keyEvent,
-        std::list<std::shared_ptr<Subscriber>> &subscribers, bool &handled);
-    void NotifyKeyUpSubscriber(const std::shared_ptr<KeyEvent> &keyEvent,
-        std::list<std::shared_ptr<Subscriber>> subscribers, bool &handled);
+    void NotifyKeyDownSubscriber(const std::shared_ptr<KeyEvent>& keyEvent, std::shared_ptr<KeyOption> keyOption,
+        std::list<std::shared_ptr<Subscriber>>& subscribers, bool& handled);
+    void NotifyKeyDownRightNow(
+        const std::shared_ptr<KeyEvent>& keyEvent, std::list<std::shared_ptr<Subscriber>>& subscribers, bool& handled);
+    void NotifyKeyDownDelay(
+        const std::shared_ptr<KeyEvent>& keyEvent, std::list<std::shared_ptr<Subscriber>>& subscribers, bool& handled);
+    void NotifyKeyUpSubscriber(
+        const std::shared_ptr<KeyEvent>& keyEvent, std::list<std::shared_ptr<Subscriber>> subscribers, bool& handled);
     void PrintKeyOption(const std::shared_ptr<KeyOption> keyOption);
     void ClearSubscriberTimer(std::list<std::shared_ptr<Subscriber>> subscribers);
-    void GetForegroundPids(std::set<int32_t> &pidList);
+    void GetForegroundPids(std::set<int32_t>& pidList);
 
 private:
     std::map<std::shared_ptr<KeyOption>, std::list<std::shared_ptr<Subscriber>>> subscriberMap_;

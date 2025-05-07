@@ -76,7 +76,7 @@ namespace OHOS::Ace::Framework {
 namespace {
 constexpr char INSPECTOR_ATTRS[] = "$attrs";
 constexpr char INSPECTOR_STYLES[] = "$styles";
-}
+} // namespace
 class JSInspectorTest : public testing::Test {
 public:
     static void SetUpTestSuite() {};

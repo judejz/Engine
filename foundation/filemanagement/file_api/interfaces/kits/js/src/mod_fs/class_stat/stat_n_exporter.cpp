@@ -328,8 +328,7 @@ bool StatNExporter::Export()
 #endif
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className, StatNExporter::Constructor,
-        std::move(props));
+    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className, StatNExporter::Constructor, std::move(props));
     if (!succ) {
         HILOGE("Failed to define class");
         NError(EIO).ThrowErr(exports_.env_);

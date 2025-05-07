@@ -46,8 +46,7 @@ std::shared_ptr<PluginBase> PluginManagerV2::CreatePluginByName(std::string name
 std::string PluginManagerV2::SnifferPlugin(PluginType pluginType, std::shared_ptr<DataSource> dataSource)
 {
     MEDIA_LOG_I("SnifferPlugin pluginType: " PUBLIC_LOG_D32, pluginType);
-    std::vector<PluginDescription> matchedPluginsDescriptions =
-        PluginList::GetInstance().GetPluginsByType(pluginType);
+    std::vector<PluginDescription> matchedPluginsDescriptions = PluginList::GetInstance().GetPluginsByType(pluginType);
     int maxProb = 0;
     std::vector<PluginDescription>::iterator it;
     PluginDescription bestMatchedPlugin;

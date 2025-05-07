@@ -419,9 +419,9 @@ void TimePickerRowPattern::HandleColumnChange(const RefPtr<FrameNode>& tag, bool
     std::vector<RefPtr<FrameNode>> tags;
     for (const auto& tag : tags) {
         auto iter = std::find_if(timePickerColumns_.begin(), timePickerColumns_.end(), [&tag](const auto& c) {
-                auto column = c.Upgrade();
-                return column && column->GetId() == tag->GetId();
-            });
+            auto column = c.Upgrade();
+            return column && column->GetId() == tag->GetId();
+        });
         if (iter != timePickerColumns_.end()) {
             auto timePickerColumn = (*iter).Upgrade();
             CHECK_NULL_VOID(timePickerColumn);
@@ -938,7 +938,7 @@ void TimePickerRowPattern::HandleHour12Change(bool isAdd, uint32_t index, std::v
 uint32_t TimePickerRowPattern::GetAmPmHour(uint32_t hourOf24) const
 {
     if (hourOf24 == 0) {
-        return AM_PM_HOUR_12;                         // AM 12:00 means 00:00 in 24 hour style
+        return AM_PM_HOUR_12; // AM 12:00 means 00:00 in 24 hour style
     }
     if (1 <= hourOf24 && hourOf24 <= AM_PM_HOUR_11) { // 00:00 to 11:00 is the same for any hour style
         return hourOf24;
@@ -979,8 +979,7 @@ std::string TimePickerRowPattern::GetHourFormatString(uint32_t hour) const
             return AddZeroPrefix(Localization::GetInstance()->FormatDateTime(time, "m"));
         }
     } else {
-        if (((GetPrefixHour() == ZeroPrefixType::AUTO) && GetHour24()) ||
-            GetPrefixHour() == ZeroPrefixType::SHOW) {
+        if (((GetPrefixHour() == ZeroPrefixType::AUTO) && GetHour24()) || GetPrefixHour() == ZeroPrefixType::SHOW) {
             return AddZeroPrefix(Localization::GetInstance()->FormatDateTime(time, "m"));
         }
     }

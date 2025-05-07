@@ -35,30 +35,31 @@ namespace Media {
 namespace MediaMonitor {
 
 using AudioEncodeConfig = struct AudioEncodeConfig {
-    int64_t bitRate {0};
-    int32_t sampleRate {0};
-    uint64_t channelLayout {0};
-    AVCodecID audioCodecId {AV_CODEC_ID_NONE};
-    AVSampleFormat sampleFmt {AV_SAMPLE_FMT_NONE};
+    int64_t bitRate { 0 };
+    int32_t sampleRate { 0 };
+    uint64_t channelLayout { 0 };
+    AVCodecID audioCodecId { AV_CODEC_ID_NONE };
+    AVSampleFormat sampleFmt { AV_SAMPLE_FMT_NONE };
 };
 
 using VideoEncodeConfig = struct VideoEncodeConfig {
-    int64_t bitRate {0};
-    AVCodecID videoCodecId {AV_CODEC_ID_NONE};
+    int64_t bitRate { 0 };
+    AVCodecID videoCodecId { AV_CODEC_ID_NONE };
 };
 
 using ResamplePara = struct ResamplePara {
-    uint32_t channels {2}; // 2: STEREO
-    uint32_t sampleRate {0};
-    uint64_t channelLayout {0};
-    AVSampleFormat srcFfFmt {AV_SAMPLE_FMT_NONE};
-    AVSampleFormat destFmt {AV_SAMPLE_FMT_S16};
+    uint32_t channels { 2 }; // 2: STEREO
+    uint32_t sampleRate { 0 };
+    uint64_t channelLayout { 0 };
+    AVSampleFormat srcFfFmt { AV_SAMPLE_FMT_NONE };
+    AVSampleFormat destFmt { AV_SAMPLE_FMT_S16 };
 };
 
 class SampleConvert {
 public:
     int32_t Init(const ResamplePara& param);
     int32_t Convert(const uint8_t* src, size_t size, std::shared_ptr<AVFrame>& frame);
+
 private:
     bool isInit_ = false;
     std::shared_ptr<SwrContext> swrCtx_ = nullptr;
@@ -71,6 +72,7 @@ public:
     ~MediaAudioEncoder() {};
     size_t PcmDataSize();
     int32_t EncodePcmFiles(const std::string& fileDir);
+
 private:
     int32_t EncodePcmToFlac(const std::string& in);
     int32_t Init(const std::string& inputFile);
@@ -79,7 +81,7 @@ private:
     bool IsSupportAudioArgs(std::string& audioArg, const std::vector<std::string>& supportList);
     int32_t ParseAudioArgs(std::string& filename, AudioEncodeConfig& config);
     AudioEncodeConfig GetAudioConfig();
-    int32_t InitMux(const std::string &url);
+    int32_t InitMux(const std::string& url);
     int32_t InitAudioEncode(const AudioEncodeConfig& audioConfig);
     int32_t InitFrame(std::shared_ptr<AVFrame>& frame);
     int32_t InitPacket(std::shared_ptr<AVPacket>& packet);

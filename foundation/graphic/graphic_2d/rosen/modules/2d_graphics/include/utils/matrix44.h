@@ -84,6 +84,7 @@ public:
     {
         return impl_->DowncastingTo<T>();
     }
+
 private:
     std::shared_ptr<Matrix44Impl> impl_;
 };

@@ -82,8 +82,7 @@ public:
     // Get the currently running JS page information in NG structure.
     RefPtr<Framework::RevSourceMap> GetFaAppSourceMap() const override;
 
-    void GetStageSourceMap(
-        std::unordered_map<std::string, RefPtr<Framework::RevSourceMap>>& sourceMap) const override;
+    void GetStageSourceMap(std::unordered_map<std::string, RefPtr<Framework::RevSourceMap>>& sourceMap) const override;
 
     RefPtr<NG::PageRouterManager> GetPageRouterManager() const;
 
@@ -125,8 +124,8 @@ public:
 
     void TransferJsResponseDataPreview(int32_t callbackId, int32_t code, ResponseData responseData) const;
     RefPtr<Component> GetNewComponentWithJsCode(const std::string& jsCode, const std::string& viewID);
-    void InitializeModuleSearcher(const std::string& bundleName, const std::string& moduleName,
-                                  const std::string& assetPath, bool isBundle)
+    void InitializeModuleSearcher(
+        const std::string& bundleName, const std::string& moduleName, const std::string& assetPath, bool isBundle)
     {
         if (jsEngine_) {
             jsEngine_->InitializeModuleSearcher(bundleName, moduleName, assetPath, isBundle);

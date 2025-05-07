@@ -51,7 +51,7 @@ napi_value JsAbilityContext::OnStartAbility(napi_env env, napi_callback_info inf
 {
     HILOG_INFO("OnStartAbility is called.");
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
 
     if (argc == ARGC_ZERO) {
@@ -87,7 +87,7 @@ napi_value JsAbilityContext::OnStartAbility(napi_env env, napi_callback_info inf
         *innerErrorCode = context->StartAbility(cpWant, -1);
     };
 
-    NapiAsyncTask::CompleteCallback complete = [innerErrorCode](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [innerErrorCode](napi_env env, NapiAsyncTask& task, int32_t status) {
         if (*innerErrorCode == 0) {
             task.Resolve(env, CreateJsUndefined(env));
         } else {
@@ -126,16 +126,16 @@ napi_value JsAbilityContext::OnTerminateSelf(napi_env env, napi_callback_info in
         *innerErrorCode = context->TerminateSelf();
     };
 
-    NapiAsyncTask::CompleteCallback complete = [innerErrorCode](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [innerErrorCode](napi_env env, NapiAsyncTask& task, int32_t status) {
         if (*innerErrorCode == 0) {
             task.Resolve(env, CreateJsUndefined(env));
         } else {
             task.Reject(env, CreateJsErrorByNativeErr(env, *innerErrorCode));
         }
     };
-    
+
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
 
     napi_value lastParam = (argc > ARGC_ZERO) ? argv[ARGC_ZERO] : nullptr;
@@ -155,7 +155,7 @@ napi_value JsAbilityContext::OnStartAbilityForResult(napi_env env, napi_callback
 {
     HILOG_INFO("called.");
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
     if (argc == ARGC_ZERO) {
         HILOG_ERROR("Not enough params");
@@ -201,7 +201,7 @@ napi_value JsAbilityContext::OnTerminateSelfWithResult(napi_env env, napi_callba
 {
     HILOG_INFO("called.");
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
     if (argc == 0) {
         HILOG_ERROR("Not enough params");
@@ -228,7 +228,7 @@ napi_value JsAbilityContext::OnTerminateSelfWithResult(napi_env env, napi_callba
         *innerErrorCode = context->TerminateAbilityWithResult(resultWant, resultCode);
     };
 
-    NapiAsyncTask::CompleteCallback complete = [innerErrorCode](napi_env env, NapiAsyncTask &task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [innerErrorCode](napi_env env, NapiAsyncTask& task, int32_t status) {
         if (*innerErrorCode == ERR_OK) {
             task.Resolve(env, CreateJsUndefined(env));
         } else {
@@ -243,8 +243,7 @@ napi_value JsAbilityContext::OnTerminateSelfWithResult(napi_env env, napi_callba
     return result;
 }
 
-napi_value JsAbilityContext::WrapAbilityResult(
-    napi_env env, int32_t resultCode, const AAFwk::Want& resultWant)
+napi_value JsAbilityContext::WrapAbilityResult(napi_env env, int32_t resultCode, const AAFwk::Want& resultWant)
 {
     napi_value objValue = nullptr;
     napi_create_object(env, &objValue);
@@ -257,8 +256,7 @@ napi_value JsAbilityContext::WrapAbilityResult(
     return objValue;
 }
 
-bool JsAbilityContext::UnWrapAbilityResult(
-    napi_env env, napi_value jObj, int32_t& resultCode, AAFwk::Want& resultWant)
+bool JsAbilityContext::UnWrapAbilityResult(napi_env env, napi_value jObj, int32_t& resultCode, AAFwk::Want& resultWant)
 {
     if (jObj == nullptr) {
         HILOG_ERROR("jObj is nullptr");
@@ -274,7 +272,7 @@ bool JsAbilityContext::UnWrapAbilityResult(
     napi_value jsProNameList = nullptr;
     napi_get_named_property(env, jObj, "resultCode", &jsProNameList);
     ConvertFromJsNumber(env, jsProNameList, resultCode);
-    
+
     napi_value jWant = nullptr;
     napi_get_named_property(env, jObj, "want", &jWant);
     if (jWant == nullptr) {
@@ -285,7 +283,7 @@ bool JsAbilityContext::UnWrapAbilityResult(
     return AppExecFwk::UnwrapWant(env, jWant, resultWant);
 }
 
-napi_value CreateJsAbilityContext(napi_env env, const std::shared_ptr<AbilityContext> &context)
+napi_value CreateJsAbilityContext(napi_env env, const std::shared_ptr<AbilityContext>& context)
 {
     if (context == nullptr) {
         HILOG_ERROR("context is nullptr");
@@ -319,8 +317,7 @@ napi_value CreateJsAbilityContext(napi_env env, const std::shared_ptr<AbilityCon
     BindNativeFunction(env, object, "startAbility", moduleName, JsAbilityContext::StartAbility);
     BindNativeFunction(env, object, "terminateSelf", moduleName, JsAbilityContext::TerminateSelf);
     BindNativeFunction(env, object, "startAbilityForResult", moduleName, JsAbilityContext::StartAbilityForResult);
-    BindNativeFunction(
-        env, object, "terminateSelfWithResult", moduleName, JsAbilityContext::TerminateSelfWithResult);
+    BindNativeFunction(env, object, "terminateSelfWithResult", moduleName, JsAbilityContext::TerminateSelfWithResult);
     BindNativeFunction(env, object, "reportDrawnCompleted", moduleName, JsAbilityContext::ReportDrawnCompleted);
     return object;
 }

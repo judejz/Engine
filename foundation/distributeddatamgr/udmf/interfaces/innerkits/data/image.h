@@ -24,7 +24,7 @@ namespace UDMF {
 class API_EXPORT Image : public File {
 public:
     Image();
-    explicit Image(const std::string &uri);
+    explicit Image(const std::string& uri);
     Image(UDType type, ValueType value);
 };
 } // namespace UDMF

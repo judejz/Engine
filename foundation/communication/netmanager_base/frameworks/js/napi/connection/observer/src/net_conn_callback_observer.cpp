@@ -21,7 +21,7 @@
 #include "netmanager_base_log.h"
 
 namespace OHOS::NetManagerStandard {
-int32_t NetConnCallbackObserver::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackObserver::NetAvailable(sptr<NetHandle>& netHandle)
 {
     if (netHandle == nullptr) {
         return 0;
@@ -31,7 +31,7 @@ int32_t NetConnCallbackObserver::NetAvailable(sptr<NetHandle> &netHandle)
         NETMANAGER_BASE_LOGI("can not find netConnection key");
         return 0;
     }
-    NetConnection *netConnection = NET_CONNECTIONS[this];
+    NetConnection* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGI("can not find netConnection handle");
         return 0;
@@ -44,8 +44,8 @@ int32_t NetConnCallbackObserver::NetAvailable(sptr<NetHandle> &netHandle)
     return 0;
 }
 
-int32_t NetConnCallbackObserver::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
-                                                       const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetConnCallbackObserver::NetCapabilitiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     if (netHandle == nullptr) {
         return 0;
@@ -55,7 +55,7 @@ int32_t NetConnCallbackObserver::NetCapabilitiesChange(sptr<NetHandle> &netHandl
         NETMANAGER_BASE_LOGI("can not find netConnection key");
         return 0;
     }
-    NetConnection *netConnection = NET_CONNECTIONS[this];
+    NetConnection* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGI("can not find netConnection handle");
         return 0;
@@ -64,15 +64,15 @@ int32_t NetConnCallbackObserver::NetCapabilitiesChange(sptr<NetHandle> &netHandl
         NETMANAGER_BASE_LOGI("no %{public}s listener", EVENT_NET_CAPABILITIES_CHANGE);
         return 0;
     }
-    auto pair = new std::pair<NetHandle *, NetAllCapabilities *>;
+    auto pair = new std::pair<NetHandle*, NetAllCapabilities*>;
     pair->first = new NetHandle(*netHandle);
     pair->second = new NetAllCapabilities(*netAllCap);
     netConnection->GetEventManager()->EmitByUv(EVENT_NET_CAPABILITIES_CHANGE, pair, NetCapabilitiesChangeCallback);
     return 0;
 }
 
-int32_t NetConnCallbackObserver::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
-                                                               const sptr<NetLinkInfo> &info)
+int32_t NetConnCallbackObserver::NetConnectionPropertiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     if (netHandle == nullptr) {
         return 0;
@@ -82,7 +82,7 @@ int32_t NetConnCallbackObserver::NetConnectionPropertiesChange(sptr<NetHandle> &
         NETMANAGER_BASE_LOGI("can not find netConnection key");
         return 0;
     }
-    NetConnection *netConnection = NET_CONNECTIONS[this];
+    NetConnection* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGI("can not find netConnection handle");
         return 0;
@@ -91,15 +91,15 @@ int32_t NetConnCallbackObserver::NetConnectionPropertiesChange(sptr<NetHandle> &
         NETMANAGER_BASE_LOGI("no %{public}s listener", EVENT_NET_CONNECTION_PROPERTIES_CHANGE);
         return 0;
     }
-    auto pair = new std::pair<NetHandle *, NetLinkInfo *>;
+    auto pair = new std::pair<NetHandle*, NetLinkInfo*>;
     pair->first = new NetHandle(*netHandle);
     pair->second = new NetLinkInfo(*info);
-    netConnection->GetEventManager()->EmitByUv(EVENT_NET_CONNECTION_PROPERTIES_CHANGE, pair,
-                                               NetConnectionPropertiesChangeCallback);
+    netConnection->GetEventManager()->EmitByUv(
+        EVENT_NET_CONNECTION_PROPERTIES_CHANGE, pair, NetConnectionPropertiesChangeCallback);
     return 0;
 }
 
-int32_t NetConnCallbackObserver::NetLost(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackObserver::NetLost(sptr<NetHandle>& netHandle)
 {
     if (netHandle == nullptr) {
         return 0;
@@ -109,7 +109,7 @@ int32_t NetConnCallbackObserver::NetLost(sptr<NetHandle> &netHandle)
         NETMANAGER_BASE_LOGI("can not find netConnection key");
         return 0;
     }
-    NetConnection *netConnection = NET_CONNECTIONS[this];
+    NetConnection* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGI("can not find netConnection handle");
         return 0;
@@ -129,7 +129,7 @@ int32_t NetConnCallbackObserver::NetUnavailable()
         NETMANAGER_BASE_LOGI("can not find netConnection key");
         return 0;
     }
-    NetConnection *netConnection = NET_CONNECTIONS[this];
+    NetConnection* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGI("can not find netConnection handle");
         return 0;
@@ -142,14 +142,14 @@ int32_t NetConnCallbackObserver::NetUnavailable()
     return 0;
 }
 
-int32_t NetConnCallbackObserver::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t NetConnCallbackObserver::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
     if (NET_CONNECTIONS.find(this) == NET_CONNECTIONS.end()) {
         NETMANAGER_BASE_LOGI("can not find netConnection key");
         return 0;
     }
-    NetConnection *netConnection = NET_CONNECTIONS[this];
+    NetConnection* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGI("can not find netConnection handle");
         return 0;
@@ -158,42 +158,42 @@ int32_t NetConnCallbackObserver::NetBlockStatusChange(sptr<NetHandle> &netHandle
         NETMANAGER_BASE_LOGI("no event listener find %{public}s", EVENT_NET_BLOCK_STATUS_CHANGE);
         return 0;
     }
-    auto pair = new std::pair<NetHandle *, bool>;
+    auto pair = new std::pair<NetHandle*, bool>;
     pair->first = new NetHandle(*netHandle);
     pair->second = blocked;
     netConnection->GetEventManager()->EmitByUv(EVENT_NET_BLOCK_STATUS_CHANGE, pair, NetBlockStatusChangeCallback);
     return 0;
 }
 
-napi_value NetConnCallbackObserver::CreateNetHandle(napi_env env, NetHandle *handle)
+napi_value NetConnCallbackObserver::CreateNetHandle(napi_env env, NetHandle* handle)
 {
     napi_value netHandle = ConnectionExec::CreateNetHandle(env, handle);
     delete handle;
     return netHandle;
 }
 
-napi_value NetConnCallbackObserver::CreateNetCapabilities(napi_env env, NetAllCapabilities *capabilities)
+napi_value NetConnCallbackObserver::CreateNetCapabilities(napi_env env, NetAllCapabilities* capabilities)
 {
     napi_value netCapabilities = ConnectionExec::CreateNetCapabilities(env, capabilities);
     delete capabilities;
     return netCapabilities;
 }
 
-napi_value NetConnCallbackObserver::CreateConnectionProperties(napi_env env, NetLinkInfo *linkInfo)
+napi_value NetConnCallbackObserver::CreateConnectionProperties(napi_env env, NetLinkInfo* linkInfo)
 {
     napi_value connectionProperties = ConnectionExec::CreateConnectionProperties(env, linkInfo);
     delete linkInfo;
     return connectionProperties;
 }
 
-napi_value NetConnCallbackObserver::CreateNetAvailableParam(napi_env env, void *data)
+napi_value NetConnCallbackObserver::CreateNetAvailableParam(napi_env env, void* data)
 {
-    return CreateNetHandle(env, static_cast<NetHandle *>(data));
+    return CreateNetHandle(env, static_cast<NetHandle*>(data));
 }
 
-napi_value NetConnCallbackObserver::CreateNetCapabilitiesChangeParam(napi_env env, void *data)
+napi_value NetConnCallbackObserver::CreateNetCapabilitiesChangeParam(napi_env env, void* data)
 {
-    auto pair = static_cast<std::pair<NetHandle *, NetAllCapabilities *> *>(data);
+    auto pair = static_cast<std::pair<NetHandle*, NetAllCapabilities*>*>(data);
     napi_value netHandle = CreateNetHandle(env, pair->first);
     napi_value capabilities = CreateNetCapabilities(env, pair->second);
     napi_value obj = NapiUtils::CreateObject(env);
@@ -203,9 +203,9 @@ napi_value NetConnCallbackObserver::CreateNetCapabilitiesChangeParam(napi_env en
     return obj;
 }
 
-napi_value NetConnCallbackObserver::CreateNetConnectionPropertiesChangeParam(napi_env env, void *data)
+napi_value NetConnCallbackObserver::CreateNetConnectionPropertiesChangeParam(napi_env env, void* data)
 {
-    auto pair = static_cast<std::pair<NetHandle *, NetLinkInfo *> *>(data);
+    auto pair = static_cast<std::pair<NetHandle*, NetLinkInfo*>*>(data);
     napi_value netHandle = CreateNetHandle(env, pair->first);
     napi_value properties = CreateConnectionProperties(env, pair->second);
     napi_value obj = NapiUtils::CreateObject(env);
@@ -215,21 +215,21 @@ napi_value NetConnCallbackObserver::CreateNetConnectionPropertiesChangeParam(nap
     return obj;
 }
 
-napi_value NetConnCallbackObserver::CreateNetLostParam(napi_env env, void *data)
+napi_value NetConnCallbackObserver::CreateNetLostParam(napi_env env, void* data)
 {
-    return CreateNetHandle(env, static_cast<NetHandle *>(data));
+    return CreateNetHandle(env, static_cast<NetHandle*>(data));
 }
 
-napi_value NetConnCallbackObserver::CreateNetUnavailableParam(napi_env env, void *data)
+napi_value NetConnCallbackObserver::CreateNetUnavailableParam(napi_env env, void* data)
 {
     (void)data;
 
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value NetConnCallbackObserver::CreateNetBlockStatusChangeParam(napi_env env, void *data)
+napi_value NetConnCallbackObserver::CreateNetBlockStatusChangeParam(napi_env env, void* data)
 {
-    auto pair = static_cast<std::pair<NetHandle *, bool> *>(data);
+    auto pair = static_cast<std::pair<NetHandle*, bool>*>(data);
     napi_value netHandle = CreateNetHandle(env, pair->first);
     napi_value obj = NapiUtils::CreateObject(env);
     NapiUtils::SetNamedProperty(env, obj, KEY_NET_HANDLE, netHandle);
@@ -238,32 +238,32 @@ napi_value NetConnCallbackObserver::CreateNetBlockStatusChangeParam(napi_env env
     return obj;
 }
 
-void NetConnCallbackObserver::NetAvailableCallback(uv_work_t *work, int status)
+void NetConnCallbackObserver::NetAvailableCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetAvailableParam>(work, status);
 }
 
-void NetConnCallbackObserver::NetCapabilitiesChangeCallback(uv_work_t *work, int status)
+void NetConnCallbackObserver::NetCapabilitiesChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetCapabilitiesChangeParam>(work, status);
 }
 
-void NetConnCallbackObserver::NetConnectionPropertiesChangeCallback(uv_work_t *work, int status)
+void NetConnCallbackObserver::NetConnectionPropertiesChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetConnectionPropertiesChangeParam>(work, status);
 }
 
-void NetConnCallbackObserver::NetLostCallback(uv_work_t *work, int status)
+void NetConnCallbackObserver::NetLostCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetLostParam>(work, status);
 }
 
-void NetConnCallbackObserver::NetUnavailableCallback(uv_work_t *work, int status)
+void NetConnCallbackObserver::NetUnavailableCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetUnavailableParam>(work, status);
 }
 
-void NetConnCallbackObserver::NetBlockStatusChangeCallback(uv_work_t *work, int status)
+void NetConnCallbackObserver::NetBlockStatusChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetBlockStatusChangeParam>(work, status);
 }

@@ -305,7 +305,7 @@ void RenderBox::PanOnActionStart(const GestureEvent& info)
 #if !defined(PREVIEW)
     if (dragItemInfo.pixelMap) {
         auto initRenderNode = AceType::Claim(this);
-        isDragDropNode_  = true;
+        isDragDropNode_ = true;
         pipelineContext->SetInitRenderNode(initRenderNode);
 
         AddDataToClipboard(pipelineContext, dragItemInfo.extraInfo, "", "");
@@ -331,7 +331,7 @@ void RenderBox::PanOnActionStart(const GestureEvent& info)
     positionedComponent->SetLeft(Dimension(GetGlobalOffset().GetX()));
     SetLocalPoint(startPoint_ - GetGlobalOffset());
     auto updatePosition = [renderBox = AceType::Claim(this)](
-                                const std::function<void(const Dimension&, const Dimension&)>& func) {
+                              const std::function<void(const Dimension&, const Dimension&)>& func) {
         if (!renderBox) {
             return;
         }
@@ -345,7 +345,7 @@ void RenderBox::PanOnActionStart(const GestureEvent& info)
 void RenderBox::PanOnActionUpdate(const GestureEvent& info)
 {
 #if !defined(PREVIEW)
-    if (isDragDropNode_  && dragWindow_) {
+    if (isDragDropNode_ && dragWindow_) {
         int32_t x = static_cast<int32_t>(info.GetGlobalPoint().GetX());
         int32_t y = static_cast<int32_t>(info.GetGlobalPoint().GetY());
         if (dragWindow_) {
@@ -361,11 +361,11 @@ void RenderBox::PanOnActionUpdate(const GestureEvent& info)
     }
     RefPtr<DragEvent> event = AceType::MakeRefPtr<DragEvent>();
     auto isContainerModal = pipelineContext->GetWindowModal() == WindowModal::CONTAINER_MODAL &&
-        pipelineContext->GetWindowManager()->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
+                            pipelineContext->GetWindowManager()->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
     if (isContainerModal) {
         auto floatOffset =
             info.GetGlobalPoint() + Offset(-(CONTAINER_BORDER_WIDTH.ConvertToPx() + CONTENT_PADDING.ConvertToPx()),
-            -CONTAINER_TITLE_HEIGHT.ConvertToPx());
+                                        -CONTAINER_TITLE_HEIGHT.ConvertToPx());
         event->SetX(pipelineContext->ConvertPxToVp(Dimension(floatOffset.GetX(), DimensionUnit::PX)));
         event->SetY(pipelineContext->ConvertPxToVp(Dimension(floatOffset.GetY(), DimensionUnit::PX)));
     } else {
@@ -414,7 +414,7 @@ void RenderBox::PanOnActionEnd(const GestureEvent& info)
     }
 #if !defined(PREVIEW)
     if (isDragDropNode_) {
-        isDragDropNode_  = false;
+        isDragDropNode_ = false;
         RestoreCilpboardData(pipelineContext);
 
         if (GetOnDrop()) {
@@ -818,7 +818,7 @@ void RenderBox::ClearRenderObject()
 
     dragDropGesture_ = nullptr;
     parallelRecognizer_ = nullptr;
-    preDragDropNode_  = nullptr;
+    preDragDropNode_ = nullptr;
     initialDragDropNode_ = nullptr;
     updateBuilder_ = nullptr;
     onDragStart_ = nullptr;
@@ -1103,8 +1103,8 @@ bool RenderBox::HandleMouseEvent(const MouseEvent& event)
          "Local(%{public}f,%{public}f)}, Button(%{public}d), Action(%{public}d), "
          "DeviceId(%{public}" PRId64 ", SourceType(%{public}d) }. Return: %{public}d",
         info.GetGlobalLocation().GetX(), info.GetGlobalLocation().GetY(), info.GetLocalLocation().GetX(),
-        info.GetLocalLocation().GetY(), info.GetButton(), info.GetAction(),
-        info.GetDeviceId(), info.GetSourceDevice(), info.IsStopPropagation());
+        info.GetLocalLocation().GetY(), info.GetButton(), info.GetAction(), info.GetDeviceId(), info.GetSourceDevice(),
+        info.IsStopPropagation());
 #else
     LOGI("RenderBox::HandleMouseEvent: Do mouse callback with mouse event{ Global(%{public}f,%{public}f), "
          "Local(%{public}f,%{public}f)}, Button(%{public}d), Action(%{public}d), Time(%{public}lld), "

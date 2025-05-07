@@ -28,7 +28,7 @@ void DummyRelease(T*)
 
 const jint RET_FAIL = -1;
 
-}
+} // namespace
 
 // This is called by the VM when the shared library is first loaded.
 jint JNI_OnLoad(JavaVM* vm, void*)

@@ -37,19 +37,19 @@
 using namespace OHOS::AudioStandard;
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVPlayerNapi" };
-    constexpr uint32_t MIN_ARG_COUNTS = 1;
-    constexpr uint32_t MAX_ARG_COUNTS = 2;
-    constexpr size_t ARRAY_ARG_COUNTS_TWO = 2;
-    constexpr size_t ARRAY_ARG_COUNTS_THREE = 3;
-    constexpr int32_t PLAY_RANGE_DEFAULT_VALUE = -1;
-    constexpr int32_t SEEK_MODE_CLOSEST = 2;
-    constexpr int32_t INDEX_A = 0;
-    constexpr int32_t INDEX_B = 1;
-    constexpr int32_t INDEX_C = 2;
-    constexpr uint32_t TASK_TIME_LIMIT_MS = 2000; // ms
-    constexpr size_t PARAM_COUNT_SINGLE = 1;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVPlayerNapi" };
+constexpr uint32_t MIN_ARG_COUNTS = 1;
+constexpr uint32_t MAX_ARG_COUNTS = 2;
+constexpr size_t ARRAY_ARG_COUNTS_TWO = 2;
+constexpr size_t ARRAY_ARG_COUNTS_THREE = 3;
+constexpr int32_t PLAY_RANGE_DEFAULT_VALUE = -1;
+constexpr int32_t SEEK_MODE_CLOSEST = 2;
+constexpr int32_t INDEX_A = 0;
+constexpr int32_t INDEX_B = 1;
+constexpr int32_t INDEX_C = 2;
+constexpr uint32_t TASK_TIME_LIMIT_MS = 2000; // ms
+constexpr size_t PARAM_COUNT_SINGLE = 1;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -144,7 +144,7 @@ napi_value AVPlayerNapi::Constructor(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "failed to napi_get_cb_info");
 
-    AVPlayerNapi *jsPlayer = new(std::nothrow) AVPlayerNapi();
+    AVPlayerNapi* jsPlayer = new (std::nothrow) AVPlayerNapi();
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to new AVPlayerNapi");
 
     jsPlayer->env_ = env;
@@ -157,8 +157,7 @@ napi_value AVPlayerNapi::Constructor(napi_env env, napi_callback_info info)
     jsPlayer->playerCb_ = std::make_shared<AVPlayerCallback>(env, jsPlayer);
     (void)jsPlayer->player_->SetPlayerCallback(jsPlayer->playerCb_);
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(jsPlayer),
-        AVPlayerNapi::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, reinterpret_cast<void*>(jsPlayer), AVPlayerNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsPlayer;
         MEDIA_LOGE("Failed to wrap native instance");
@@ -169,12 +168,12 @@ napi_value AVPlayerNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void AVPlayerNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void AVPlayerNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        AVPlayerNapi *jsPlayer = reinterpret_cast<AVPlayerNapi *>(nativeObject);
+        AVPlayerNapi* jsPlayer = reinterpret_cast<AVPlayerNapi*>(nativeObject);
         jsPlayer->ClearCallbackReference();
         std::thread([jsPlayer]() -> void {
             auto task = jsPlayer->ReleaseTask();
@@ -213,8 +212,9 @@ napi_value AVPlayerNapi::JsCreateAVPlayer(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsCreateAVPlayer", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void *data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     napi_queue_async_work_with_qos(env, asyncContext->work, napi_qos_user_initiated);
     asyncContext.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsCreateAVPlayer Out", FAKE_POINTER(jsThis));
@@ -227,8 +227,7 @@ std::shared_ptr<TaskHandler<TaskRet>> AVPlayerNapi::PrepareTask()
         MEDIA_LOGI("0x%{public}06" PRIXPTR " Prepare Task In", FAKE_POINTER(this));
         std::unique_lock<std::mutex> lock(taskMutex_);
         auto state = GetCurrentState();
-        if (state == AVPlayerState::STATE_INITIALIZED ||
-            state == AVPlayerState::STATE_STOPPED) {
+        if (state == AVPlayerState::STATE_INITIALIZED || state == AVPlayerState::STATE_STOPPED) {
             int32_t ret = player_->PrepareAsync();
             if (ret != MSERR_OK) {
                 auto errCode = MSErrorToExtErrorAPI9(static_cast<MediaServiceErrCode>(ret));
@@ -266,14 +265,13 @@ napi_value AVPlayerNapi::JsPrepare(napi_env env, napi_callback_info info)
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
     auto state = jsPlayer->GetCurrentState();
-    if (state != AVPlayerState::STATE_INITIALIZED &&
-        state != AVPlayerState::STATE_STOPPED &&
+    if (state != AVPlayerState::STATE_INITIALIZED && state != AVPlayerState::STATE_STOPPED &&
         state != AVPlayerState::STATE_PREPARED) {
         promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
             "current state is not stopped or initialized, unsupport prepare operation");
@@ -285,15 +283,16 @@ napi_value AVPlayerNapi::JsPrepare(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsPrepare", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("Wait Prepare Task Start");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult(true, TASK_TIME_LIMIT_MS);
-            MEDIA_LOGI("Wait Prepare Task End");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("Wait Prepare Task Start");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult(true, TASK_TIME_LIMIT_MS);
+                           MEDIA_LOGI("Wait Prepare Task End");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsPrepare Out", FAKE_POINTER(jsPlayer));
@@ -306,8 +305,7 @@ std::shared_ptr<TaskHandler<TaskRet>> AVPlayerNapi::PlayTask()
         MEDIA_LOGI("0x%{public}06" PRIXPTR " Play Task In", FAKE_POINTER(this));
         std::unique_lock<std::mutex> lock(taskMutex_);
         auto state = GetCurrentState();
-        if (state == AVPlayerState::STATE_PREPARED ||
-            state == AVPlayerState::STATE_PAUSED ||
+        if (state == AVPlayerState::STATE_PREPARED || state == AVPlayerState::STATE_PAUSED ||
             state == AVPlayerState::STATE_COMPLETED) {
             int32_t ret = player_->Play();
             if (ret != MSERR_OK) {
@@ -340,21 +338,18 @@ napi_value AVPlayerNapi::JsPlay(napi_env env, napi_callback_info info)
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
     auto state = jsPlayer->GetCurrentState();
-    if (state != AVPlayerState::STATE_PREPARED &&
-        state != AVPlayerState::STATE_PAUSED &&
-        state != AVPlayerState::STATE_COMPLETED &&
-        state != AVPlayerState::STATE_PLAYING) {
+    if (state != AVPlayerState::STATE_PREPARED && state != AVPlayerState::STATE_PAUSED &&
+        state != AVPlayerState::STATE_COMPLETED && state != AVPlayerState::STATE_PLAYING) {
         promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
             "current state is not prepared/paused/completed, unsupport play operation");
     } else if (state == AVPlayerState::STATE_COMPLETED && jsPlayer->IsLiveSource()) {
-        promiseCtx->SignError(MSERR_EXT_API9_UNSUPPORT_CAPABILITY,
-            "In live mode, replay not be allowed.");
+        promiseCtx->SignError(MSERR_EXT_API9_UNSUPPORT_CAPABILITY, "In live mode, replay not be allowed.");
     } else {
         MEDIA_LOGI("0x%{public}06" PRIXPTR " JsPlay EnqueueTask In", FAKE_POINTER(jsPlayer));
         promiseCtx->asyncTask = jsPlayer->PlayTask();
@@ -365,15 +360,16 @@ napi_value AVPlayerNapi::JsPlay(napi_env env, napi_callback_info info)
 #endif
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsPlay", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("Wait JsPlay Task Start");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult(true, TASK_TIME_LIMIT_MS);
-            MEDIA_LOGI("Wait JsPlay Task End");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("Wait JsPlay Task Start");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult(true, TASK_TIME_LIMIT_MS);
+                           MEDIA_LOGI("Wait JsPlay Task End");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsPlay Out", FAKE_POINTER(jsPlayer));
@@ -397,8 +393,8 @@ std::shared_ptr<TaskHandler<TaskRet>> AVPlayerNapi::PauseTask()
         } else if (state == AVPlayerState::STATE_PAUSED) {
             MEDIA_LOGI("current state is paused, invalid operation");
         } else {
-            return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                "current state is not playing, unsupport pause operation");
+            return TaskRet(
+                MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state is not playing, unsupport pause operation");
         }
 
         MEDIA_LOGI("0x%{public}06" PRIXPTR " Pause Task Out", FAKE_POINTER(this));
@@ -418,16 +414,15 @@ napi_value AVPlayerNapi::JsPause(napi_env env, napi_callback_info info)
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
     auto state = jsPlayer->GetCurrentState();
-    if (state != AVPlayerState::STATE_PLAYING &&
-        state != AVPlayerState::STATE_PAUSED) {
-        promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-            "current state is not playing, unsupport pause operation");
+    if (state != AVPlayerState::STATE_PLAYING && state != AVPlayerState::STATE_PAUSED) {
+        promiseCtx->SignError(
+            MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state is not playing, unsupport pause operation");
     } else {
         MEDIA_LOGI("0x%{public}06" PRIXPTR " JsPause EnqueueTask In", FAKE_POINTER(jsPlayer));
         promiseCtx->asyncTask = jsPlayer->PauseTask();
@@ -436,15 +431,16 @@ napi_value AVPlayerNapi::JsPause(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsPause", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("Wait JsPause Task Start");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult();
-            MEDIA_LOGI("Wait JsPause Task End");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("Wait JsPause Task Start");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult();
+                           MEDIA_LOGI("Wait JsPause Task End");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsPause Out", FAKE_POINTER(jsPlayer));
@@ -466,7 +462,7 @@ std::shared_ptr<TaskHandler<TaskRet>> AVPlayerNapi::StopTask()
             stateChangeCond_.wait(lock, [this]() { return stopWait_.load() || avplayerExit_; });
         } else if (GetCurrentState() == AVPlayerState::STATE_STOPPED) {
             MEDIA_LOGI("current state is stopped, invalid operation");
-        }  else {
+        } else {
             return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
                 "current state is not prepared/playing/paused/completed, unsupport stop operation");
         }
@@ -488,16 +484,14 @@ napi_value AVPlayerNapi::JsStop(napi_env env, napi_callback_info info)
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
     auto state = jsPlayer->GetCurrentState();
-    if (state == AVPlayerState::STATE_IDLE ||
-        state == AVPlayerState::STATE_INITIALIZED ||
-        state == AVPlayerState::STATE_RELEASED ||
-        state == AVPlayerState::STATE_ERROR) {
+    if (state == AVPlayerState::STATE_IDLE || state == AVPlayerState::STATE_INITIALIZED ||
+        state == AVPlayerState::STATE_RELEASED || state == AVPlayerState::STATE_ERROR) {
         promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
             "current state is not prepared/playing/paused/completed, unsupport stop operation");
     } else {
@@ -508,15 +502,16 @@ napi_value AVPlayerNapi::JsStop(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsStop", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("Wait JsStop Task Start");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult();
-            MEDIA_LOGI("Wait JsStop Task End");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("Wait JsStop Task Start");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult();
+                           MEDIA_LOGI("Wait JsStop Task End");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsStop Out", FAKE_POINTER(jsPlayer));
@@ -532,8 +527,8 @@ std::shared_ptr<TaskHandler<TaskRet>> AVPlayerNapi::ResetTask()
         {
             std::unique_lock<std::mutex> lock(taskMutex_);
             if (GetCurrentState() == AVPlayerState::STATE_RELEASED) {
-                return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "current state is not playing, unsupport pause operation");
+                return TaskRet(
+                    MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state is not playing, unsupport pause operation");
             } else if (GetCurrentState() == AVPlayerState::STATE_IDLE) {
                 MEDIA_LOGI("current state is idle, invalid operation");
             } else {
@@ -563,13 +558,13 @@ napi_value AVPlayerNapi::JsReset(napi_env env, napi_callback_info info)
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
     if (jsPlayer->GetCurrentState() == AVPlayerState::STATE_RELEASED) {
-        promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-            "current state is released, unsupport reset operation");
+        promiseCtx->SignError(
+            MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state is released, unsupport reset operation");
     } else {
         MEDIA_LOGI("0x%{public}06" PRIXPTR " JsReset EnqueueTask In", FAKE_POINTER(jsPlayer));
         promiseCtx->asyncTask = jsPlayer->ResetTask();
@@ -583,17 +578,18 @@ napi_value AVPlayerNapi::JsReset(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsReset", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            if (promiseCtx->asyncTask != nullptr) {
-                MEDIA_LOGI("Wait Reset Task Start");
-                promiseCtx->CheckTaskResult();
-                MEDIA_LOGI("Wait Reset Task Stop");
-            }
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           if (promiseCtx->asyncTask != nullptr) {
+                               MEDIA_LOGI("Wait Reset Task Start");
+                               promiseCtx->CheckTaskResult();
+                               MEDIA_LOGI("Wait Reset Task Stop");
+                           }
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsReset Out", FAKE_POINTER(jsPlayer));
@@ -641,7 +637,7 @@ std::shared_ptr<TaskHandler<TaskRet>> AVPlayerNapi::ReleaseTask()
                 playerCb_->Release();
             }
             MEDIA_LOGI("0x%{public}06" PRIXPTR " Release Task Out", FAKE_POINTER(this));
-            std::thread([this] () -> void { this->StopTaskQue(); }).detach();
+            std::thread([this]() -> void { this->StopTaskQue(); }).detach();
             return TaskRet(MSERR_EXT_API9_OK, "Success");
         });
 
@@ -665,7 +661,7 @@ napi_value AVPlayerNapi::JsRelease(napi_env env, napi_callback_info info)
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
@@ -679,17 +675,18 @@ napi_value AVPlayerNapi::JsRelease(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsRelease", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            if (promiseCtx->asyncTask != nullptr) {
-                MEDIA_LOGI("Wait Release Task Start");
-                promiseCtx->CheckTaskResult();
-                MEDIA_LOGI("Wait Release Task Stop");
-            }
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           if (promiseCtx->asyncTask != nullptr) {
+                               MEDIA_LOGI("Wait Release Task Start");
+                               promiseCtx->CheckTaskResult();
+                               MEDIA_LOGI("Wait Release Task Stop");
+                           }
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsRelease Out", FAKE_POINTER(jsPlayer));
@@ -703,8 +700,8 @@ napi_value AVPlayerNapi::JsSeek(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
     napi_value args[ARRAY_ARG_COUNTS_TWO] = { nullptr }; // args[0]:timeMs, args[1]:SeekMode
-    size_t argCount = 2; // args[0]:timeMs, args[1]:SeekMode
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    size_t argCount = 2;                                 // args[0]:timeMs, args[1]:SeekMode
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
     if (jsPlayer->IsLiveSource()) {
         jsPlayer->OnErrorCb(MSERR_EXT_API9_UNSUPPORT_CAPABILITY, "The stream is live stream, not support seek");
@@ -776,7 +773,7 @@ napi_value AVPlayerNapi::JsSetPlaybackRange(napi_env env, napi_callback_info inf
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
     napi_value args[ARRAY_ARG_COUNTS_THREE] = { nullptr };
     size_t argCount = ARRAY_ARG_COUNTS_THREE; // args[0]:startTimeMs, args[1]:endTimeMs, args[2]:SeekMode
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     promiseCtx->deferred = CommonNapi::CreatePromise(env, nullptr, result);
@@ -788,14 +785,15 @@ napi_value AVPlayerNapi::JsSetPlaybackRange(napi_env env, napi_callback_info inf
         promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
             "current state is not initialized/prepared/paused/stopped/completed, unsupport setPlaybackRange operation");
     } else if (argCount < ARRAY_ARG_COUNTS_TWO || napi_typeof(env, args[INDEX_A], &valueType) != napi_ok ||
-        valueType != napi_number || napi_typeof(env, args[INDEX_B], &valueType) != napi_ok || valueType != napi_number
-        || napi_get_value_int32(env, args[INDEX_A], &startTimeMs) != napi_ok ||
-        napi_get_value_int32(env, args[INDEX_B], &endTimeMs) != napi_ok ||
-        startTimeMs < PLAY_RANGE_DEFAULT_VALUE || endTimeMs < PLAY_RANGE_DEFAULT_VALUE) {
+               valueType != napi_number || napi_typeof(env, args[INDEX_B], &valueType) != napi_ok ||
+               valueType != napi_number || napi_get_value_int32(env, args[INDEX_A], &startTimeMs) != napi_ok ||
+               napi_get_value_int32(env, args[INDEX_B], &endTimeMs) != napi_ok ||
+               startTimeMs < PLAY_RANGE_DEFAULT_VALUE || endTimeMs < PLAY_RANGE_DEFAULT_VALUE) {
         promiseCtx->SignError(MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check start or end time");
-    } else if (argCount > ARRAY_ARG_COUNTS_TWO && (napi_typeof(env, args[INDEX_C], &valueType) != napi_ok ||
-        valueType != napi_number || napi_get_value_int32(env, args[INDEX_C], &mode) != napi_ok ||
-        mode < SEEK_PREVIOUS_SYNC || mode > SEEK_MODE_CLOSEST)) {
+    } else if (argCount > ARRAY_ARG_COUNTS_TWO &&
+               (napi_typeof(env, args[INDEX_C], &valueType) != napi_ok || valueType != napi_number ||
+                   napi_get_value_int32(env, args[INDEX_C], &mode) != napi_ok || mode < SEEK_PREVIOUS_SYNC ||
+                   mode > SEEK_MODE_CLOSEST)) {
         promiseCtx->SignError(MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check seek mode");
     } else {
         promiseCtx->asyncTask = jsPlayer->EqueueSetPlayRangeTask(startTimeMs, endTimeMs, mode);
@@ -804,15 +802,16 @@ napi_value AVPlayerNapi::JsSetPlaybackRange(napi_env env, napi_callback_info inf
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetPlaybackRange", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("Wait JsSetPlaybackRange Task Start");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult();
-            MEDIA_LOGI("Wait JsSetPlaybackRange Task End");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("Wait JsSetPlaybackRange Task Start");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult();
+                           MEDIA_LOGI("Wait JsSetPlaybackRange Task End");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsSetPlaybackRange Out", FAKE_POINTER(jsPlayer));
@@ -864,7 +863,7 @@ napi_value AVPlayerNapi::JsSetSpeed(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // setSpeed(speed: number)
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->IsLiveSource()) {
@@ -881,8 +880,7 @@ napi_value AVPlayerNapi::JsSetSpeed(napi_env env, napi_callback_info info)
     int32_t mode = SPEED_FORWARD_1_00_X;
     napi_status status = napi_get_value_int32(env, args[0], &mode);
     if (status != napi_ok || mode < SPEED_FORWARD_0_75_X || mode > SPEED_FORWARD_0_125_X) {
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the speed mode");
+        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the speed mode");
         return result;
     }
 
@@ -914,14 +912,14 @@ napi_value AVPlayerNapi::JsSetVolume(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // setVolume(vol: number)
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->playerCb_->isSetVolume_) {
         MEDIA_LOGI("SetVolume is processing, skip this task until onVolumeChangedCb");
     }
     jsPlayer->playerCb_->isSetVolume_ = true;
-    
+
     napi_valuetype valueType = napi_undefined;
     if (argCount < 1 || napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_number) {
         jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER, "setVolume level is not number");
@@ -963,7 +961,7 @@ napi_value AVPlayerNapi::JsSelectBitrate(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // selectBitrate(bitRate: number)
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     napi_valuetype valueType = napi_undefined;
@@ -1047,7 +1045,7 @@ napi_value AVPlayerNapi::JsAddSubtitleUrl(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // addSubtitleUrl(url: string)
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     napi_valuetype valueType = napi_undefined;
@@ -1070,30 +1068,30 @@ napi_value AVPlayerNapi::JsAddSubtitleAVFileDescriptor(napi_env env, napi_callba
     napi_get_undefined(env, &result);
     napi_value args[3] = { nullptr };
     size_t argCount = 3; // url: string
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
     int32_t subtitleFd = -1;
     napi_status status = napi_get_value_int32(env, args[0], &subtitleFd);
     if (status != napi_ok) {
         MEDIA_LOGE("JsAddSubtitleAVFileDescriptor status != napi_ok");
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check JsAddSubtitleAVFileDescriptor");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check JsAddSubtitleAVFileDescriptor");
         return result;
     }
     int64_t offset = -1;
     napi_status status_offset = napi_get_value_int64(env, args[1], &offset);
     if (status_offset != napi_ok) {
         MEDIA_LOGE("JsAddSubtitleAVFileDescriptor status_offset != napi_ok");
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check JsAddSubtitleAVFileDescriptor");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check JsAddSubtitleAVFileDescriptor");
         return result;
     }
     int64_t length = -1;
     napi_status status_length = napi_get_value_int64(env, args[2], &length);
     if (status_length != napi_ok) {
         MEDIA_LOGE("JsAddSubtitleAVFileDescriptor status_length != napi_ok");
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check JsAddSubtitleAVFileDescriptor");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check JsAddSubtitleAVFileDescriptor");
         return result;
     }
     auto task = std::make_shared<TaskHandler<void>>([jsPlayer, subtitleFd, offset, length]() {
@@ -1119,7 +1117,7 @@ void AVPlayerNapi::SetSource(std::string url)
         int32_t fd = -1;
         if (!StrToInt(inputFd, fd) || fd < 0) {
             OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-                      "invalid parameters, The input parameter is not a fd://+numeric string");
+                "invalid parameters, The input parameter is not a fd://+numeric string");
             return;
         }
         EnqueueFdTask(fd);
@@ -1173,12 +1171,10 @@ void AVPlayerNapi::EnqueueFdTask(const int32_t fd)
     (void)taskQue_->EnqueueTask(task);
 }
 
-void AVPlayerNapi::QueueOnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg)
+void AVPlayerNapi::QueueOnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg)
 {
     CHECK_AND_RETURN(!isReleased_.load());
-    auto task = std::make_shared<TaskHandler<void>>([this, errorCode, errorMsg] {
-        OnErrorCb(errorCode, errorMsg);
-    });
+    auto task = std::make_shared<TaskHandler<void>>([this, errorCode, errorMsg] { OnErrorCb(errorCode, errorMsg); });
     (void)taskQue_->EnqueueTask(task);
 }
 
@@ -1191,7 +1187,7 @@ napi_value AVPlayerNapi::JsSetUrl(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // url: string
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->GetCurrentState() != AVPlayerState::STATE_IDLE) {
@@ -1223,8 +1219,8 @@ napi_value AVPlayerNapi::JsSetDecryptConfig(napi_env env, napi_callback_info inf
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsSetDecryptConfig In");
     napi_value args[ARRAY_ARG_COUNTS_TWO] = { nullptr }; // args[0]:MediaKeySession, args[1]:svp
-    size_t argCount = 2; // args[0]:int64, args[1]:bool
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    size_t argCount = 2;                                 // args[0]:int64, args[1]:bool
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
     bool svp = 0;
     napi_status status = napi_get_value_bool(env, args[1], &svp);
@@ -1235,7 +1231,7 @@ napi_value AVPlayerNapi::JsSetDecryptConfig(napi_env env, napi_callback_info inf
     napi_value sessionObj;
     status = napi_coerce_to_object(env, args[0], &sessionObj);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "JsSetDecryptConfig get sessionObj failure!");
-    
+
     napi_valuetype valueType;
     if (argCount < 1 || napi_typeof(env, sessionObj, &valueType) != napi_ok || valueType != napi_object) {
         jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER, "mediaKeySession should be drm.MediaKeySession.");
@@ -1247,8 +1243,8 @@ napi_value AVPlayerNapi::JsSetDecryptConfig(napi_env env, napi_callback_info inf
     status = napi_has_named_property(env, sessionObj, type.c_str(), &exist);
 
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && exist, result, "can not find %{public}s property", type.c_str());
-    CHECK_AND_RETURN_RET_LOG(napi_get_named_property(env, sessionObj, type.c_str(), &nativePointer) == napi_ok,
-        result, "get %{public}s property fail", type.c_str());
+    CHECK_AND_RETURN_RET_LOG(napi_get_named_property(env, sessionObj, type.c_str(), &nativePointer) == napi_ok, result,
+        "get %{public}s property fail", type.c_str());
 
     int64_t nativePointerInt;
     CHECK_AND_RETURN_RET_LOG(napi_get_value_int64(env, nativePointer, &nativePointerInt) == napi_ok, result,
@@ -1284,7 +1280,7 @@ napi_value AVPlayerNapi::JsGetMediaKeySystemInfos(napi_env env, napi_callback_in
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetMediaKeySystemInfos In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
     CHECK_AND_RETURN_RET_LOG(!jsPlayer->localDrmInfos_.empty(), result, "localDrmInfo is empty");
 
@@ -1330,27 +1326,29 @@ napi_value AVPlayerNapi::JsGetPlaybackInfo(napi_env env, napi_callback_info info
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsGetPlaybackInfo", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("GetPlaybackInfo Task");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("GetPlaybackInfo Task");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
 
-            auto jsPlayer = promiseCtx->napi;
-            if (jsPlayer == nullptr) {
-                return promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "avplayer is deconstructed");
-            }
+                           auto jsPlayer = promiseCtx->napi;
+                           if (jsPlayer == nullptr) {
+                               return promiseCtx->SignError(
+                                   MSERR_EXT_API9_OPERATE_NOT_PERMIT, "avplayer is deconstructed");
+                           }
 
-            Format &playbackInfo = jsPlayer->playbackInfo_;
-            if (jsPlayer->IsControllable() && jsPlayer->player_ != nullptr) {
-                (void)jsPlayer->player_->GetPlaybackInfo(playbackInfo);
-            } else {
-                return promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "current state unsupport get playback info");
-            }
-            promiseCtx->JsResult = std::make_unique<AVCodecJsResultFormat>(playbackInfo);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                           Format& playbackInfo = jsPlayer->playbackInfo_;
+                           if (jsPlayer->IsControllable() && jsPlayer->player_ != nullptr) {
+                               (void)jsPlayer->player_->GetPlaybackInfo(playbackInfo);
+                           } else {
+                               return promiseCtx->SignError(
+                                   MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state unsupport get playback info");
+                           }
+                           promiseCtx->JsResult = std::make_unique<AVCodecJsResultFormat>(playbackInfo);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("GetPlaybackInfo Out");
@@ -1366,7 +1364,7 @@ napi_value AVPlayerNapi::JsSetPlaybackStrategy(napi_env env, napi_callback_info 
 
     size_t paramCountSingle = PARAM_COUNT_SINGLE;
     napi_value args[PARAM_COUNT_SINGLE] = { nullptr };
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, paramCountSingle, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, paramCountSingle, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     auto promiseCtx = std::make_unique<AVPlayerContext>(env);
@@ -1384,25 +1382,24 @@ napi_value AVPlayerNapi::JsSetPlaybackStrategy(napi_env env, napi_callback_info 
         if (strategyTmp.mutedMediaType != MediaType::MEDIA_TYPE_AUD) {
             promiseCtx->SignError(MSERR_EXT_API9_INVALID_PARAMETER, "only support mute media type audio now");
         } else {
-            AVPlayStrategy strategy = {
-                .preferredWidth = strategyTmp.preferredWidth,
+            AVPlayStrategy strategy = { .preferredWidth = strategyTmp.preferredWidth,
                 .preferredHeight = strategyTmp.preferredHeight,
                 .preferredBufferDuration = strategyTmp.preferredBufferDuration,
                 .preferredHdr = strategyTmp.preferredHdr,
-                .mutedMediaType = static_cast<MediaType>(strategyTmp.mutedMediaType)
-            };
+                .mutedMediaType = static_cast<MediaType>(strategyTmp.mutedMediaType) };
             promiseCtx->asyncTask = jsPlayer->SetPlaybackStrategyTask(strategy);
         }
     }
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetPlaybackStrategy", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult();
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult();
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     return result;
@@ -1419,7 +1416,7 @@ napi_value AVPlayerNapi::JsSetMediaMuted(napi_env env, napi_callback_info info)
     const int32_t maxParam = 3; // config + callbackRef
     size_t argCount = maxParam;
     napi_value args[maxParam] = { nullptr };
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     if (!jsPlayer->IsControllable()) {
@@ -1447,13 +1444,14 @@ napi_value AVPlayerNapi::JsSetMediaMuted(napi_env env, napi_callback_info info)
     }
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetMediaMuted", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            promiseCtx->CheckTaskResult();
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           promiseCtx->CheckTaskResult();
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     return result;
@@ -1508,7 +1506,7 @@ napi_value AVPlayerNapi::JsGetUrl(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGD("JsGetUrl In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -1527,7 +1525,7 @@ napi_value AVPlayerNapi::JsSetAVFileDescriptor(napi_env env, napi_callback_info 
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // url: string
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->GetCurrentState() != AVPlayerState::STATE_IDLE) {
@@ -1544,8 +1542,8 @@ napi_value AVPlayerNapi::JsSetAVFileDescriptor(napi_env env, napi_callback_info 
 
     if (!CommonNapi::GetFdArgument(env, args[0], jsPlayer->fileDescriptor_)) {
         MEDIA_LOGE("get fileDescriptor argument failed!");
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the input parameters(fileDescriptor)");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input parameters(fileDescriptor)");
         return result;
     }
 
@@ -1553,8 +1551,8 @@ napi_value AVPlayerNapi::JsSetAVFileDescriptor(napi_env env, napi_callback_info 
         MEDIA_LOGI("SetAVFileDescriptor Task");
         if (jsPlayer->player_ != nullptr) {
             auto playerFd = jsPlayer->fileDescriptor_;
-            MEDIA_LOGI("JsSetAVFileDescriptor fd: %{public}d, offset: %{public}"
-                PRId64 ", size: %{public}" PRId64, playerFd.fd, playerFd.offset, playerFd.length);
+            MEDIA_LOGI("JsSetAVFileDescriptor fd: %{public}d, offset: %{public}" PRId64 ", size: %{public}" PRId64,
+                playerFd.fd, playerFd.offset, playerFd.length);
             if (jsPlayer->player_->SetSource(playerFd.fd, playerFd.offset, playerFd.length) != MSERR_OK) {
                 jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER, "player SetSource FileDescriptor failed");
             }
@@ -1573,7 +1571,7 @@ napi_value AVPlayerNapi::JsGetAVFileDescriptor(napi_env env, napi_callback_info 
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetAVFileDescriptor In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -1593,7 +1591,7 @@ napi_value AVPlayerNapi::JsSetMediaSource(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     napi_value args[ARRAY_ARG_COUNTS_TWO] = { nullptr };
     size_t argCount = 2;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->GetCurrentState() != AVPlayerState::STATE_IDLE) {
@@ -1650,7 +1648,7 @@ napi_value AVPlayerNapi::JsSetDataSrc(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->GetCurrentState() != AVPlayerState::STATE_IDLE) {
@@ -1705,7 +1703,7 @@ napi_value AVPlayerNapi::JsGetDataSrc(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetDataSrc In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
     CHECK_AND_RETURN_RET_LOG(jsPlayer->dataSrcCb_ != nullptr, result, "failed to check dataSrcCb_");
 
@@ -1724,7 +1722,7 @@ napi_value AVPlayerNapi::JsGetDataSrc(napi_env env, napi_callback_info info)
 }
 
 #ifdef SUPPORT_VIDEO
-void AVPlayerNapi::SetSurface(const std::string &surfaceStr)
+void AVPlayerNapi::SetSurface(const std::string& surfaceStr)
 {
     MEDIA_LOGI("get surface, surfaceStr = %{public}s", surfaceStr.c_str());
     uint64_t surfaceId = 0;
@@ -1751,7 +1749,7 @@ void AVPlayerNapi::SetSurface(const std::string &surfaceStr)
     (void)taskQue_->EnqueueTask(task);
 }
 #else
-void AVPlayerNapi::SetSurface(const std::string &surfaceStr)
+void AVPlayerNapi::SetSurface(const std::string& surfaceStr)
 {
     (void)surfaceStr;
     OnErrorCb(MSERR_EXT_API9_UNSUPPORT_CAPABILITY, "The music player does not need to support (Surface)");
@@ -1767,7 +1765,7 @@ napi_value AVPlayerNapi::JsSetSurfaceID(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // surfaceId?: string
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     napi_valuetype valueType = napi_undefined;
@@ -1778,11 +1776,9 @@ napi_value AVPlayerNapi::JsSetSurfaceID(napi_env env, napi_callback_info info)
 
     std::string curState = jsPlayer->GetCurrentState();
     bool setSurfaceFirst = curState == AVPlayerState::STATE_INITIALIZED;
-    bool switchSurface = curState == AVPlayerState::STATE_PREPARED ||
-        curState == AVPlayerState::STATE_PLAYING ||
-        curState == AVPlayerState::STATE_PAUSED ||
-        curState == AVPlayerState::STATE_STOPPED ||
-        curState == AVPlayerState::STATE_COMPLETED;
+    bool switchSurface = curState == AVPlayerState::STATE_PREPARED || curState == AVPlayerState::STATE_PLAYING ||
+                         curState == AVPlayerState::STATE_PAUSED || curState == AVPlayerState::STATE_STOPPED ||
+                         curState == AVPlayerState::STATE_COMPLETED;
 
     if (setSurfaceFirst) {
         MEDIA_LOGI("JsSetSurfaceID set surface first in %{public}s state", curState.c_str());
@@ -1790,13 +1786,12 @@ napi_value AVPlayerNapi::JsSetSurfaceID(napi_env env, napi_callback_info info)
         MEDIA_LOGI("JsSetSurfaceID switch surface in %{public}s state", curState.c_str());
         std::string oldSurface = jsPlayer->surface_;
         if (oldSurface.empty()) {
-            jsPlayer->OnErrorCb(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                "switch surface with no old surface");
+            jsPlayer->OnErrorCb(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "switch surface with no old surface");
             return result;
         }
     } else {
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-            "the attribute(SurfaceID) can only be set in the initialized state");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_OPERATE_NOT_PERMIT, "the attribute(SurfaceID) can only be set in the initialized state");
         return result;
     }
 
@@ -1814,7 +1809,7 @@ napi_value AVPlayerNapi::JsGetSurfaceID(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGD("JsGetSurfaceID In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -1833,7 +1828,7 @@ napi_value AVPlayerNapi::JsSetLoop(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // loop: boolenan
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->IsLiveSource()) {
@@ -1855,8 +1850,7 @@ napi_value AVPlayerNapi::JsSetLoop(napi_env env, napi_callback_info info)
 
     napi_status status = napi_get_value_bool(env, args[0], &jsPlayer->loop_);
     if (status != napi_ok) {
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the input loop");
+        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input loop");
         return result;
     }
 
@@ -1878,7 +1872,7 @@ napi_value AVPlayerNapi::JsGetLoop(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetLoop In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -1896,7 +1890,7 @@ napi_value AVPlayerNapi::JsSetVideoScaleType(napi_env env, napi_callback_info in
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (!jsPlayer->IsControllable()) {
@@ -1913,8 +1907,8 @@ napi_value AVPlayerNapi::JsSetVideoScaleType(napi_env env, napi_callback_info in
 
     int32_t videoScaleType = 0;
     napi_status status = napi_get_value_int32(env, args[0], &videoScaleType);
-    if (status != napi_ok || videoScaleType < static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT)
-        || videoScaleType > static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP)) {
+    if (status != napi_ok || videoScaleType < static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT) ||
+        videoScaleType > static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP)) {
         jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input scale type");
         return result;
     }
@@ -1940,7 +1934,7 @@ napi_value AVPlayerNapi::JsGetVideoScaleType(napi_env env, napi_callback_info in
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetVideoScaleType In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -1958,7 +1952,7 @@ napi_value AVPlayerNapi::JsSetAudioInterruptMode(napi_env env, napi_callback_inf
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (!jsPlayer->IsControllable()) {
@@ -1975,11 +1969,10 @@ napi_value AVPlayerNapi::JsSetAudioInterruptMode(napi_env env, napi_callback_inf
 
     int32_t interruptMode = 0;
     napi_status status = napi_get_value_int32(env, args[0], &interruptMode);
-    if (status != napi_ok ||
-        interruptMode < AudioStandard::InterruptMode::SHARE_MODE ||
+    if (status != napi_ok || interruptMode < AudioStandard::InterruptMode::SHARE_MODE ||
         interruptMode > AudioStandard::InterruptMode::INDEPENDENT_MODE) {
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the input interrupt Mode");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input interrupt Mode");
         return result;
     }
     jsPlayer->interruptMode_ = static_cast<AudioStandard::InterruptMode>(interruptMode);
@@ -2004,7 +1997,7 @@ napi_value AVPlayerNapi::JsGetAudioInterruptMode(napi_env env, napi_callback_inf
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetAudioInterruptMode In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -2022,7 +2015,7 @@ napi_value AVPlayerNapi::JsSetAudioEffectMode(napi_env env, napi_callback_info i
 
     size_t argCount = 1; // 1param audioEffectMode
     napi_value args[1] = { nullptr };
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (!jsPlayer->IsControllable()) {
@@ -2041,8 +2034,8 @@ napi_value AVPlayerNapi::JsSetAudioEffectMode(napi_env env, napi_callback_info i
     napi_status status = napi_get_value_int32(env, args[0], &effectMode);
     if (status != napi_ok || effectMode > OHOS::AudioStandard::AudioEffectMode::EFFECT_DEFAULT ||
         effectMode < OHOS::AudioStandard::AudioEffectMode::EFFECT_NONE) {
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid audioEffectMode, please check the input audio effect Mode");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid audioEffectMode, please check the input audio effect Mode");
         return result;
     }
 
@@ -2074,7 +2067,7 @@ napi_value AVPlayerNapi::JsGetAudioEffectMode(napi_env env, napi_callback_info i
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -2083,7 +2076,7 @@ napi_value AVPlayerNapi::JsGetAudioEffectMode(napi_env env, napi_callback_info i
     return value;
 }
 
-bool AVPlayerNapi::JsHandleParameter(napi_env env, napi_value args, AVPlayerNapi *jsPlayer)
+bool AVPlayerNapi::JsHandleParameter(napi_env env, napi_value args, AVPlayerNapi* jsPlayer)
 {
     int32_t content = CONTENT_TYPE_UNKNOWN;
     int32_t usage = -1;
@@ -2091,34 +2084,21 @@ bool AVPlayerNapi::JsHandleParameter(napi_env env, napi_value args, AVPlayerNapi
     (void)CommonNapi::GetPropertyInt32(env, args, "content", content);
     (void)CommonNapi::GetPropertyInt32(env, args, "usage", usage);
     (void)CommonNapi::GetPropertyInt32(env, args, "rendererFlags", rendererFlags);
-    MEDIA_LOGI("content = %{public}d, usage = %{public}d, rendererFlags = %{public}d",
-        content, usage, rendererFlags);
-    std::vector<int32_t> contents = {
-        CONTENT_TYPE_UNKNOWN, CONTENT_TYPE_SPEECH,
-        CONTENT_TYPE_MUSIC, CONTENT_TYPE_MOVIE,
-        CONTENT_TYPE_SONIFICATION, CONTENT_TYPE_RINGTONE
-    };
-    std::vector<int32_t> usages = {
-        STREAM_USAGE_UNKNOWN, STREAM_USAGE_MEDIA,
-        STREAM_USAGE_MUSIC, STREAM_USAGE_VOICE_COMMUNICATION,
-        STREAM_USAGE_VOICE_ASSISTANT, STREAM_USAGE_ALARM,
-        STREAM_USAGE_VOICE_MESSAGE, STREAM_USAGE_NOTIFICATION_RINGTONE,
-        STREAM_USAGE_RINGTONE, STREAM_USAGE_NOTIFICATION,
-        STREAM_USAGE_ACCESSIBILITY, STREAM_USAGE_SYSTEM,
-        STREAM_USAGE_MOVIE, STREAM_USAGE_GAME,
-        STREAM_USAGE_AUDIOBOOK, STREAM_USAGE_NAVIGATION,
-        STREAM_USAGE_DTMF, STREAM_USAGE_ENFORCED_TONE,
-        STREAM_USAGE_ULTRASONIC,
-        STREAM_USAGE_VIDEO_COMMUNICATION,
-        STREAM_USAGE_ULTRASONIC
-    };
+    MEDIA_LOGI("content = %{public}d, usage = %{public}d, rendererFlags = %{public}d", content, usage, rendererFlags);
+    std::vector<int32_t> contents = { CONTENT_TYPE_UNKNOWN, CONTENT_TYPE_SPEECH, CONTENT_TYPE_MUSIC, CONTENT_TYPE_MOVIE,
+        CONTENT_TYPE_SONIFICATION, CONTENT_TYPE_RINGTONE };
+    std::vector<int32_t> usages = { STREAM_USAGE_UNKNOWN, STREAM_USAGE_MEDIA, STREAM_USAGE_MUSIC,
+        STREAM_USAGE_VOICE_COMMUNICATION, STREAM_USAGE_VOICE_ASSISTANT, STREAM_USAGE_ALARM, STREAM_USAGE_VOICE_MESSAGE,
+        STREAM_USAGE_NOTIFICATION_RINGTONE, STREAM_USAGE_RINGTONE, STREAM_USAGE_NOTIFICATION,
+        STREAM_USAGE_ACCESSIBILITY, STREAM_USAGE_SYSTEM, STREAM_USAGE_MOVIE, STREAM_USAGE_GAME, STREAM_USAGE_AUDIOBOOK,
+        STREAM_USAGE_NAVIGATION, STREAM_USAGE_DTMF, STREAM_USAGE_ENFORCED_TONE, STREAM_USAGE_ULTRASONIC,
+        STREAM_USAGE_VIDEO_COMMUNICATION, STREAM_USAGE_ULTRASONIC };
     if (std::find(contents.begin(), contents.end(), content) == contents.end() ||
         std::find(usages.begin(), usages.end(), usage) == usages.end()) {
         return false;
     }
 
-    if (jsPlayer->audioRendererInfo_.contentType != content ||
-        jsPlayer->audioRendererInfo_.streamUsage != usage) {
+    if (jsPlayer->audioRendererInfo_.contentType != content || jsPlayer->audioRendererInfo_.streamUsage != usage) {
         jsPlayer->audioEffectMode_ = OHOS::AudioStandard::AudioEffectMode::EFFECT_DEFAULT;
     }
 
@@ -2130,7 +2110,7 @@ bool AVPlayerNapi::JsHandleParameter(napi_env env, napi_value args, AVPlayerNapi
     return true;
 }
 
-void AVPlayerNapi::SeekEnqueueTask(AVPlayerNapi *jsPlayer, int32_t time, int32_t mode)
+void AVPlayerNapi::SeekEnqueueTask(AVPlayerNapi* jsPlayer, int32_t time, int32_t mode)
 {
     auto task = std::make_shared<TaskHandler<void>>([jsPlayer, time, mode]() {
         MEDIA_LOGI("0x%{public}06" PRIXPTR " JsSeek Task In", FAKE_POINTER(jsPlayer));
@@ -2144,7 +2124,7 @@ void AVPlayerNapi::SeekEnqueueTask(AVPlayerNapi *jsPlayer, int32_t time, int32_t
     MEDIA_LOGI("0x%{public}06" PRIXPTR " JsSeek Out", FAKE_POINTER(jsPlayer));
 }
 
-void AVPlayerNapi::SelectTrackEnqueueTask(AVPlayerNapi *jsPlayer, int32_t index, int32_t mode)
+void AVPlayerNapi::SelectTrackEnqueueTask(AVPlayerNapi* jsPlayer, int32_t index, int32_t mode)
 {
     auto task = std::make_shared<TaskHandler<void>>([jsPlayer, index, mode]() {
         MEDIA_LOGI("0x%{public}06" PRIXPTR " JsSelectTrack Task In", FAKE_POINTER(jsPlayer));
@@ -2167,7 +2147,7 @@ napi_value AVPlayerNapi::JsSetAudioRendererInfo(napi_env env, napi_callback_info
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
     napi_valuetype valueType = napi_undefined;
     if (argCount < 1 || napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_object) {
@@ -2180,8 +2160,8 @@ napi_value AVPlayerNapi::JsSetAudioRendererInfo(napi_env env, napi_callback_info
         return result;
     }
     if (!AVPlayerNapi::JsHandleParameter(env, args[0], jsPlayer)) {
-        jsPlayer->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the input audio renderer info");
+        jsPlayer->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input audio renderer info");
         return result;
     }
     auto task = std::make_shared<TaskHandler<void>>([jsPlayer]() {
@@ -2206,7 +2186,7 @@ napi_value AVPlayerNapi::JsGetAudioRendererInfo(napi_env env, napi_callback_info
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetAudioRendererInfo In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     int32_t content = static_cast<int32_t>(jsPlayer->audioRendererInfo_.contentType);
@@ -2227,7 +2207,7 @@ napi_value AVPlayerNapi::JsGetCurrentTime(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGD("JsGetCurrentTime In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     int32_t currentTime = -1;
@@ -2255,7 +2235,7 @@ napi_value AVPlayerNapi::JsGetDuration(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGD("JsGetDuration In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     int32_t duration = -1;
@@ -2300,14 +2280,14 @@ std::string AVPlayerNapi::GetCurrentState()
 
     std::string curState = AVPlayerState::STATE_ERROR;
     static const std::map<PlayerStates, std::string> stateMap = {
-        {PLAYER_IDLE, AVPlayerState::STATE_IDLE},
-        {PLAYER_INITIALIZED, AVPlayerState::STATE_INITIALIZED},
-        {PLAYER_PREPARED, AVPlayerState::STATE_PREPARED},
-        {PLAYER_STARTED, AVPlayerState::STATE_PLAYING},
-        {PLAYER_PAUSED, AVPlayerState::STATE_PAUSED},
-        {PLAYER_STOPPED, AVPlayerState::STATE_STOPPED},
-        {PLAYER_PLAYBACK_COMPLETE, AVPlayerState::STATE_COMPLETED},
-        {PLAYER_STATE_ERROR, AVPlayerState::STATE_ERROR},
+        { PLAYER_IDLE, AVPlayerState::STATE_IDLE },
+        { PLAYER_INITIALIZED, AVPlayerState::STATE_INITIALIZED },
+        { PLAYER_PREPARED, AVPlayerState::STATE_PREPARED },
+        { PLAYER_STARTED, AVPlayerState::STATE_PLAYING },
+        { PLAYER_PAUSED, AVPlayerState::STATE_PAUSED },
+        { PLAYER_STOPPED, AVPlayerState::STATE_STOPPED },
+        { PLAYER_PLAYBACK_COMPLETE, AVPlayerState::STATE_COMPLETED },
+        { PLAYER_STATE_ERROR, AVPlayerState::STATE_ERROR },
     };
 
     if (stateMap.find(state_) != stateMap.end()) {
@@ -2323,7 +2303,7 @@ napi_value AVPlayerNapi::JsGetState(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGD("JsGetState In");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     std::string curState = jsPlayer->GetCurrentState();
@@ -2340,7 +2320,7 @@ napi_value AVPlayerNapi::JsGetWidth(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetWidth");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     int32_t width = 0;
@@ -2360,7 +2340,7 @@ napi_value AVPlayerNapi::JsGetHeight(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetHeight");
 
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstance");
 
     int32_t height = 0;
@@ -2389,30 +2369,32 @@ napi_value AVPlayerNapi::JsGetTrackDescription(napi_env env, napi_callback_info 
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsGetTrackDescription", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("GetTrackDescription Task");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("GetTrackDescription Task");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
 
-            auto jsPlayer = promiseCtx->napi;
-            if (jsPlayer == nullptr) {
-                return promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "avplayer is deconstructed");
-            }
+                           auto jsPlayer = promiseCtx->napi;
+                           if (jsPlayer == nullptr) {
+                               return promiseCtx->SignError(
+                                   MSERR_EXT_API9_OPERATE_NOT_PERMIT, "avplayer is deconstructed");
+                           }
 
-            std::vector<Format> &trackInfo = jsPlayer->trackInfoVec_;
-            trackInfo.clear();
-            if (jsPlayer->IsControllable()) {
-                (void)jsPlayer->player_->GetVideoTrackInfo(trackInfo);
-                (void)jsPlayer->player_->GetAudioTrackInfo(trackInfo);
-                (void)jsPlayer->player_->GetSubtitleTrackInfo(trackInfo);
-            } else {
-                return promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "current state unsupport get track description");
-            }
-            promiseCtx->JsResult = std::make_unique<MediaJsResultArray>(trackInfo);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                           std::vector<Format>& trackInfo = jsPlayer->trackInfoVec_;
+                           trackInfo.clear();
+                           if (jsPlayer->IsControllable()) {
+                               (void)jsPlayer->player_->GetVideoTrackInfo(trackInfo);
+                               (void)jsPlayer->player_->GetAudioTrackInfo(trackInfo);
+                               (void)jsPlayer->player_->GetSubtitleTrackInfo(trackInfo);
+                           } else {
+                               return promiseCtx->SignError(
+                                   MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state unsupport get track description");
+                           }
+                           promiseCtx->JsResult = std::make_unique<MediaJsResultArray>(trackInfo);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("GetTrackDescription Out");
@@ -2435,42 +2417,45 @@ napi_value AVPlayerNapi::JsGetSelectedTracks(napi_env env, napi_callback_info in
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsGetSelectedTracks", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void *data) {
-            MEDIA_LOGI("JsGetSelectedTracks Task");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("JsGetSelectedTracks Task");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
 
-            auto jsPlayer = promiseCtx->napi;
-            if (jsPlayer == nullptr) {
-                return promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "avplayer is deconstructed");
-            }
+                           auto jsPlayer = promiseCtx->napi;
+                           if (jsPlayer == nullptr) {
+                               return promiseCtx->SignError(
+                                   MSERR_EXT_API9_OPERATE_NOT_PERMIT, "avplayer is deconstructed");
+                           }
 
-            std::vector<int32_t> trackIndex;
-            if (jsPlayer->IsControllable()) {
-                int32_t videoIndex = -1;
-                (void)jsPlayer->player_->GetCurrentTrack(MediaType::MEDIA_TYPE_VID, videoIndex);
-                if (videoIndex != -1) {
-                    trackIndex.push_back(videoIndex);
-                }
+                           std::vector<int32_t> trackIndex;
+                           if (jsPlayer->IsControllable()) {
+                               int32_t videoIndex = -1;
+                               (void)jsPlayer->player_->GetCurrentTrack(MediaType::MEDIA_TYPE_VID, videoIndex);
+                               if (videoIndex != -1) {
+                                   trackIndex.push_back(videoIndex);
+                               }
 
-                int32_t audioIndex = -1;
-                (void)jsPlayer->player_->GetCurrentTrack(MediaType::MEDIA_TYPE_AUD, audioIndex);
-                if (audioIndex != -1) {
-                    trackIndex.push_back(audioIndex);
-                }
+                               int32_t audioIndex = -1;
+                               (void)jsPlayer->player_->GetCurrentTrack(MediaType::MEDIA_TYPE_AUD, audioIndex);
+                               if (audioIndex != -1) {
+                                   trackIndex.push_back(audioIndex);
+                               }
 
-                int32_t subtitleIndex = -1;
-                (void)jsPlayer->player_->GetCurrentTrack(MediaType::MEDIA_TYPE_SUBTITLE, subtitleIndex);
-                if (subtitleIndex != -1) {
-                    trackIndex.push_back(subtitleIndex);
-                }
-            } else {
-                return promiseCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "current state unsupport get current selections");
-            }
-            promiseCtx->JsResult = std::make_unique<MediaJsResultIntArray>(trackIndex);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                               int32_t subtitleIndex = -1;
+                               (void)jsPlayer->player_->GetCurrentTrack(MediaType::MEDIA_TYPE_SUBTITLE, subtitleIndex);
+                               if (subtitleIndex != -1) {
+                                   trackIndex.push_back(subtitleIndex);
+                               }
+                           } else {
+                               return promiseCtx->SignError(
+                                   MSERR_EXT_API9_OPERATE_NOT_PERMIT, "current state unsupport get current selections");
+                           }
+                           promiseCtx->JsResult = std::make_unique<MediaJsResultIntArray>(trackIndex);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("JsGetSelectedTracks Out");
@@ -2486,7 +2471,7 @@ napi_value AVPlayerNapi::JsSelectTrack(napi_env env, napi_callback_info info)
 
     size_t argCount = 2; // 2 prarm, args[0]:index args[1]:SwitchMode
     napi_value args[ARRAY_ARG_COUNTS_TWO] = { nullptr };
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, ret, "failed to GetJsInstanceWithParameter");
 
     napi_valuetype valueType = napi_undefined;
@@ -2529,9 +2514,9 @@ napi_value AVPlayerNapi::JsDeselectTrack(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    size_t argCount = 1;     // 1 prarm, args[0]:index
+    size_t argCount = 1; // 1 prarm, args[0]:index
     napi_value args[1] = { nullptr };
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     napi_valuetype valueType = napi_undefined;
@@ -2584,27 +2569,28 @@ napi_value AVPlayerNapi::JsGetCurrentTrack(napi_env env, napi_callback_info info
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsGetCurrentTrack", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("GetCurrentTrack Task");
-            auto promiseCtx = reinterpret_cast<AVPlayerContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(promiseCtx->asyncTask != nullptr, "asyncTask is nullptr!");
-            auto result = promiseCtx->asyncTask->GetResult();
-            if (result.HasResult() && result.Value().first != MSERR_EXT_API9_OK) {
-                promiseCtx->SignError(result.Value().first, result.Value().second);
-            } else {
-                promiseCtx->JsResult = std::make_unique<MediaJsResultInt>(stoi(result.Value().second));
-            }
-            MEDIA_LOGI("GetCurrentTrack Task end");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("GetCurrentTrack Task");
+                           auto promiseCtx = reinterpret_cast<AVPlayerContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           CHECK_AND_RETURN_LOG(promiseCtx->asyncTask != nullptr, "asyncTask is nullptr!");
+                           auto result = promiseCtx->asyncTask->GetResult();
+                           if (result.HasResult() && result.Value().first != MSERR_EXT_API9_OK) {
+                               promiseCtx->SignError(result.Value().first, result.Value().second);
+                           } else {
+                               promiseCtx->JsResult = std::make_unique<MediaJsResultInt>(stoi(result.Value().second));
+                           }
+                           MEDIA_LOGI("GetCurrentTrack Task end");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     return result;
 }
 
-void AVPlayerNapi::GetCurrentTrackTask(std::unique_ptr<AVPlayerContext> &promiseCtx, napi_env env, napi_value args)
+void AVPlayerNapi::GetCurrentTrackTask(std::unique_ptr<AVPlayerContext>& promiseCtx, napi_env env, napi_value args)
 {
     if (!promiseCtx->napi->IsControllable()) {
         promiseCtx->napi->OnErrorCb(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
@@ -2628,8 +2614,9 @@ void AVPlayerNapi::GetCurrentTrackTask(std::unique_ptr<AVPlayerContext> &promise
     auto task = std::make_shared<TaskHandler<TaskRet>>([this, trackType]() {
         MEDIA_LOGI("GetCurrentTrack Task In");
         std::unique_lock<std::mutex> lock(taskMutex_);
-        CHECK_AND_RETURN_RET(IsControllable(), TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-            "current state is not prepared/playing/paused/completed, unsupport getCurrentTrack operation"));
+        CHECK_AND_RETURN_RET(IsControllable(),
+            TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
+                "current state is not prepared/playing/paused/completed, unsupport getCurrentTrack operation"));
 
         int32_t index = 0;
         int32_t ret = player_->GetCurrentTrack(trackType, index);
@@ -2654,8 +2641,8 @@ napi_value AVPlayerNapi::JsSetOnCallback(napi_env env, napi_callback_info info)
 
     constexpr size_t requireArgc = 2;
     napi_value args[ARRAY_ARG_COUNTS_TWO] = { nullptr }; // args[0]:type, args[1]:callback
-    size_t argCount = 2; // args[0]:type, args[1]:callback
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    size_t argCount = 2;                                 // args[0]:type, args[1]:callback
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->GetCurrentState() == AVPlayerState::STATE_RELEASED) {
@@ -2690,8 +2677,8 @@ napi_value AVPlayerNapi::JsSetOnCallback(napi_env env, napi_callback_info info)
     std::shared_ptr<AutoRef> autoRef = std::make_shared<AutoRef>(env, ref);
     jsPlayer->SaveCallbackReference(callbackName, autoRef);
 
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " JsSetOnCallback callbackName: %{public}s success",
-        FAKE_POINTER(jsPlayer), callbackName.c_str());
+    MEDIA_LOGI("0x%{public}06" PRIXPTR " JsSetOnCallback callbackName: %{public}s success", FAKE_POINTER(jsPlayer),
+        callbackName.c_str());
     return result;
 }
 
@@ -2703,8 +2690,8 @@ napi_value AVPlayerNapi::JsClearOnCallback(napi_env env, napi_callback_info info
     MEDIA_LOGD("JsClearOnCallback In");
 
     napi_value args[ARRAY_ARG_COUNTS_TWO] = { nullptr }; // args[0]:type, args[1]:callback
-    size_t argCount = 2; // args[0]:type, args[1]:callback
-    AVPlayerNapi *jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    size_t argCount = 2;                                 // args[0]:type, args[1]:callback
+    AVPlayerNapi* jsPlayer = AVPlayerNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsPlayer->GetCurrentState() == AVPlayerState::STATE_RELEASED) {
@@ -2730,7 +2717,7 @@ napi_value AVPlayerNapi::JsClearOnCallback(napi_env env, napi_callback_info info
     return result;
 }
 
-void AVPlayerNapi::SaveCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void AVPlayerNapi::SaveCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[callbackName] = ref;
@@ -2748,7 +2735,7 @@ void AVPlayerNapi::ClearCallbackReference()
     refMap_.clear();
 }
 
-void AVPlayerNapi::ClearCallbackReference(const std::string &callbackName)
+void AVPlayerNapi::ClearCallbackReference(const std::string& callbackName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (playerCb_ != nullptr) {
@@ -2789,11 +2776,11 @@ void AVPlayerNapi::NotifyIsLiveStream()
     isLiveStream_ = true;
 }
 
-void AVPlayerNapi::NotifyDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>> &infos)
+void AVPlayerNapi::NotifyDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>>& infos)
 {
     MEDIA_LOGD("NotifyDrmInfoUpdated");
     std::unique_lock<std::shared_mutex> lock(drmMutex_);
-    for (auto &newItem : infos) {
+    for (auto& newItem : infos) {
         auto pos = localDrmInfos_.equal_range(newItem.first);
         if (pos.first == pos.second && pos.first == localDrmInfos_.end()) {
             localDrmInfos_.insert(newItem);
@@ -2844,8 +2831,8 @@ void AVPlayerNapi::PauseListenCurrentResource()
 /**
  * DO NOT hold taskMutex_ before call this function
  * AVPlayerCallback::OnErrorCb() hold AVPlayerCallback::mutex_ and wait taskMutex_, may cause dead lock
-*/
-void AVPlayerNapi::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg)
+ */
+void AVPlayerNapi::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (playerCb_ != nullptr) {
@@ -2860,22 +2847,22 @@ AVPlayerNapi* AVPlayerNapi::GetJsInstance(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
 
-    AVPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    AVPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, nullptr, "failed to napi_unwrap");
 
     return jsPlayer;
 }
 
-AVPlayerNapi* AVPlayerNapi::GetJsInstanceWithParameter(napi_env env, napi_callback_info info,
-    size_t &argc, napi_value *argv)
+AVPlayerNapi* AVPlayerNapi::GetJsInstanceWithParameter(
+    napi_env env, napi_callback_info info, size_t& argc, napi_value* argv)
 {
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
 
-    AVPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    AVPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, nullptr, "failed to napi_unwrap");
 
     return jsPlayer;

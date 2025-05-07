@@ -45,7 +45,7 @@ napi_value OpenDir::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<DIR, std::function<void(DIR *)>> dir = { opendir(path.get()), closedir };
+    std::unique_ptr<DIR, std::function<void(DIR*)>> dir = { opendir(path.get()), closedir };
     if (dir == nullptr) {
         UniError(errno).ThrowErr(env);
         return nullptr;
@@ -69,7 +69,7 @@ napi_value OpenDir::Sync(napi_env env, napi_callback_info info)
 
 struct OpenDirArgs {
     NRef dirPtr_;
-    DIR *dir = nullptr;
+    DIR* dir = nullptr;
     explicit OpenDirArgs(NVal dirPtr) : dirPtr_(dirPtr) {}
     ~OpenDirArgs() = default;
 };
@@ -91,7 +91,7 @@ napi_value OpenDir::Async(napi_env env, napi_callback_info info)
     string path = tmp.get();
     auto arg = make_shared<OpenDirArgs>(NVal(env, funcArg.GetThisVar()));
     auto cbExec = [arg, path](napi_env env) -> UniError {
-        DIR *dir = nullptr;
+        DIR* dir = nullptr;
         dir = opendir(path.c_str());
         if (dir == nullptr) {
             return UniError(errno);
@@ -104,7 +104,7 @@ napi_value OpenDir::Async(napi_env env, napi_callback_info info)
         if (err) {
             return { env, err.GetNapiErr(env) };
         }
-        std::unique_ptr<DIR, std::function<void(DIR *)>> dir = { arg->dir, closedir };
+        std::unique_ptr<DIR, std::function<void(DIR*)>> dir = { arg->dir, closedir };
         if (!dir) {
             return { env, UniError(errno).GetNapiErr(env) };
         }

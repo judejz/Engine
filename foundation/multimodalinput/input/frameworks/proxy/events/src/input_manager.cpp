@@ -25,23 +25,23 @@
 
 namespace OHOS {
 namespace MMI {
-InputManager *InputManager::instance_ = new (std::nothrow) InputManager();
-InputManager *InputManager::GetInstance()
+InputManager* InputManager::instance_ = new (std::nothrow) InputManager();
+InputManager* InputManager::GetInstance()
 {
     return instance_;
 }
 
-int32_t InputManager::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t InputManager::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     return InputMgrImpl.GetDisplayBindInfo(infos);
 }
 
-int32_t InputManager::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> &datas)
+int32_t InputManager::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas)
 {
     return InputMgrImpl.GetAllMmiSubscribedEvents(datas);
 }
 
-int32_t InputManager::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t InputManager::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     return InputMgrImpl.SetDisplayBind(deviceId, displayId, msg);
 }
@@ -51,18 +51,18 @@ int32_t InputManager::GetWindowPid(int32_t windowId)
     return InputMgrImpl.GetWindowPid(windowId);
 }
 
-int32_t InputManager::UpdateDisplayInfo(const DisplayGroupInfo &displayGroupInfo)
+int32_t InputManager::UpdateDisplayInfo(const DisplayGroupInfo& displayGroupInfo)
 {
     return InputMgrImpl.UpdateDisplayInfo(displayGroupInfo);
 }
 
-int32_t InputManager::UpdateWindowInfo(const WindowGroupInfo &windowGroupInfo)
+int32_t InputManager::UpdateWindowInfo(const WindowGroupInfo& windowGroupInfo)
 {
     return InputMgrImpl.UpdateWindowInfo(windowGroupInfo);
 }
 
-int32_t InputManager::AddInputEventFilter(std::shared_ptr<IInputEventFilter> filter, int32_t priority,
-    uint32_t deviceTags)
+int32_t InputManager::AddInputEventFilter(
+    std::shared_ptr<IInputEventFilter> filter, int32_t priority, uint32_t deviceTags)
 {
     return InputMgrImpl.AddInputEventFilter(filter, priority, deviceTags);
 }
@@ -87,15 +87,15 @@ void InputManager::SetWindowInputEventConsumer(std::shared_ptr<IInputEventConsum
     InputMgrImpl.SetWindowInputEventConsumer(inputEventConsumer, nullptr);
 }
 
-void InputManager::SetWindowInputEventConsumer(std::shared_ptr<IInputEventConsumer> inputEventConsumer,
-    std::shared_ptr<AppExecFwk::EventHandler> eventHandler)
+void InputManager::SetWindowInputEventConsumer(
+    std::shared_ptr<IInputEventConsumer> inputEventConsumer, std::shared_ptr<AppExecFwk::EventHandler> eventHandler)
 {
     CHKPV(eventHandler);
     InputMgrImpl.SetWindowInputEventConsumer(inputEventConsumer, eventHandler);
 }
 
-int32_t InputManager::SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
-    std::function<void(std::shared_ptr<KeyEvent>)> callback)
+int32_t InputManager::SubscribeKeyEvent(
+    std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback)
 {
     return InputMgrImpl.SubscribeKeyEvent(keyOption, callback);
 }
@@ -155,8 +155,8 @@ int32_t InputManager::AddInterceptor(std::function<void(std::shared_ptr<KeyEvent
     return InputMgrImpl.AddInterceptor(interceptor);
 }
 
-int32_t InputManager::AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor, int32_t priority,
-    uint32_t deviceTags)
+int32_t InputManager::AddInterceptor(
+    std::shared_ptr<IInputEventConsumer> interceptor, int32_t priority, uint32_t deviceTags)
 {
     return InputMgrImpl.AddInterceptor(interceptor, priority, deviceTags);
 }
@@ -201,14 +201,13 @@ int32_t InputManager::GetDeviceIds(std::function<void(std::vector<int32_t>&)> ca
     return InputMgrImpl.GetDeviceIds(callback);
 }
 
-int32_t InputManager::GetDevice(int32_t deviceId,
-    std::function<void(std::shared_ptr<InputDevice>)> callback)
+int32_t InputManager::GetDevice(int32_t deviceId, std::function<void(std::shared_ptr<InputDevice>)> callback)
 {
     return InputMgrImpl.GetDevice(deviceId, callback);
 }
 
-int32_t InputManager::SupportKeys(int32_t deviceId, std::vector<int32_t> keyCodes,
-    std::function<void(std::vector<bool>&)> callback)
+int32_t InputManager::SupportKeys(
+    int32_t deviceId, std::vector<int32_t> keyCodes, std::function<void(std::vector<bool>&)> callback)
 {
     return InputMgrImpl.SupportKeys(deviceId, keyCodes, callback);
 }
@@ -218,7 +217,7 @@ int32_t InputManager::SetMouseScrollRows(int32_t Rows)
     return InputMgrImpl.SetMouseScrollRows(Rows);
 }
 
-int32_t InputManager::GetMouseScrollRows(int32_t &Rows)
+int32_t InputManager::GetMouseScrollRows(int32_t& Rows)
 {
     return InputMgrImpl.GetMouseScrollRows(Rows);
 }
@@ -238,7 +237,7 @@ int32_t InputManager::SetPointerSize(int32_t size)
     return InputMgrImpl.SetPointerSize(size);
 }
 
-int32_t InputManager::GetPointerSize(int32_t &size)
+int32_t InputManager::GetPointerSize(int32_t& size)
 {
     return InputMgrImpl.GetPointerSize(size);
 }
@@ -253,7 +252,7 @@ int32_t InputManager::SetMousePrimaryButton(int32_t primaryButton)
     return InputMgrImpl.SetMousePrimaryButton(primaryButton);
 }
 
-int32_t InputManager::GetMousePrimaryButton(int32_t &primaryButton)
+int32_t InputManager::GetMousePrimaryButton(int32_t& primaryButton)
 {
     return InputMgrImpl.GetMousePrimaryButton(primaryButton);
 }
@@ -263,7 +262,7 @@ int32_t InputManager::SetHoverScrollState(bool state)
     return InputMgrImpl.SetHoverScrollState(state);
 }
 
-int32_t InputManager::GetHoverScrollState(bool &state)
+int32_t InputManager::GetHoverScrollState(bool& state)
 {
     return InputMgrImpl.GetHoverScrollState(state);
 }
@@ -283,7 +282,7 @@ int32_t InputManager::SetPointerColor(int32_t color)
     return InputMgrImpl.SetPointerColor(color);
 }
 
-int32_t InputManager::GetPointerColor(int32_t &color)
+int32_t InputManager::GetPointerColor(int32_t& color)
 {
     return InputMgrImpl.GetPointerColor(color);
 }
@@ -298,7 +297,7 @@ int32_t InputManager::SetPointerSpeed(int32_t speed)
     return InputMgrImpl.SetPointerSpeed(speed);
 }
 
-int32_t InputManager::GetPointerSpeed(int32_t &speed)
+int32_t InputManager::GetPointerSpeed(int32_t& speed)
 {
     return InputMgrImpl.GetPointerSpeed(speed);
 }
@@ -318,7 +317,7 @@ int32_t InputManager::SetPointerStyle(int32_t windowId, PointerStyle pointerStyl
     return InputMgrImpl.SetPointerStyle(windowId, pointerStyle, isUiExtension);
 }
 
-int32_t InputManager::GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension)
+int32_t InputManager::GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension)
 {
     return InputMgrImpl.GetPointerStyle(windowId, pointerStyle, isUiExtension);
 }
@@ -384,7 +383,7 @@ int32_t InputManager::GetKeyboardRepeatRate(std::function<void(int32_t)> callbac
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-void InputManager::SetEnhanceConfig(uint8_t *cfg, uint32_t cfgLen)
+void InputManager::SetEnhanceConfig(uint8_t* cfg, uint32_t cfgLen)
 {
     InputMgrImpl.SetEnhanceConfig(cfg, cfgLen);
 }
@@ -395,7 +394,7 @@ int32_t InputManager::SetTouchpadScrollSwitch(bool switchFlag)
     return InputMgrImpl.SetTouchpadScrollSwitch(switchFlag);
 }
 
-int32_t InputManager::GetTouchpadScrollSwitch(bool &switchFlag)
+int32_t InputManager::GetTouchpadScrollSwitch(bool& switchFlag)
 {
     return InputMgrImpl.GetTouchpadScrollSwitch(switchFlag);
 }
@@ -404,7 +403,7 @@ int32_t InputManager::SetTouchpadScrollDirection(bool state)
     return InputMgrImpl.SetTouchpadScrollDirection(state);
 }
 
-int32_t InputManager::GetTouchpadScrollDirection(bool &state)
+int32_t InputManager::GetTouchpadScrollDirection(bool& state)
 {
     return InputMgrImpl.GetTouchpadScrollDirection(state);
 }
@@ -413,7 +412,7 @@ int32_t InputManager::SetTouchpadTapSwitch(bool switchFlag)
     return InputMgrImpl.SetTouchpadTapSwitch(switchFlag);
 }
 
-int32_t InputManager::GetTouchpadTapSwitch(bool &switchFlag)
+int32_t InputManager::GetTouchpadTapSwitch(bool& switchFlag)
 {
     return InputMgrImpl.GetTouchpadTapSwitch(switchFlag);
 }
@@ -423,7 +422,7 @@ int32_t InputManager::SetTouchpadPointerSpeed(int32_t speed)
     return InputMgrImpl.SetTouchpadPointerSpeed(speed);
 }
 
-int32_t InputManager::GetTouchpadPointerSpeed(int32_t &speed)
+int32_t InputManager::GetTouchpadPointerSpeed(int32_t& speed)
 {
     return InputMgrImpl.GetTouchpadPointerSpeed(speed);
 }
@@ -433,7 +432,7 @@ int32_t InputManager::SetTouchpadPinchSwitch(bool switchFlag)
     return InputMgrImpl.SetTouchpadPinchSwitch(switchFlag);
 }
 
-int32_t InputManager::GetTouchpadPinchSwitch(bool &switchFlag)
+int32_t InputManager::GetTouchpadPinchSwitch(bool& switchFlag)
 {
     return InputMgrImpl.GetTouchpadPinchSwitch(switchFlag);
 }
@@ -443,7 +442,7 @@ int32_t InputManager::SetTouchpadSwipeSwitch(bool switchFlag)
     return InputMgrImpl.SetTouchpadSwipeSwitch(switchFlag);
 }
 
-int32_t InputManager::GetTouchpadSwipeSwitch(bool &switchFlag)
+int32_t InputManager::GetTouchpadSwipeSwitch(bool& switchFlag)
 {
     return InputMgrImpl.GetTouchpadSwipeSwitch(switchFlag);
 }
@@ -453,7 +452,7 @@ int32_t InputManager::SetTouchpadRightClickType(int32_t type)
     return InputMgrImpl.SetTouchpadRightClickType(type);
 }
 
-int32_t InputManager::GetTouchpadRightClickType(int32_t &type)
+int32_t InputManager::GetTouchpadRightClickType(int32_t& type)
 {
     return InputMgrImpl.GetTouchpadRightClickType(type);
 }
@@ -463,7 +462,7 @@ int32_t InputManager::SetTouchpadRotateSwitch(bool rotateSwitch)
     return InputMgrImpl.SetTouchpadRotateSwitch(rotateSwitch);
 }
 
-int32_t InputManager::GetTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t InputManager::GetTouchpadRotateSwitch(bool& rotateSwitch)
 {
     return InputMgrImpl.GetTouchpadRotateSwitch(rotateSwitch);
 }
@@ -492,7 +491,7 @@ int32_t InputManager::SetShieldStatus(int32_t shieldMode, bool isShield)
     return InputMgrImpl.SetShieldStatus(shieldMode, isShield);
 }
 
-int32_t InputManager::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t InputManager::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     return InputMgrImpl.GetShieldStatus(shieldMode, isShield);
 }
@@ -516,7 +515,7 @@ int32_t InputManager::MarkProcessed(int32_t eventId, int64_t actionTime, bool en
     return RET_OK;
 }
 
-int32_t InputManager::GetKeyState(std::vector<int32_t> &pressedKeys, std::map<int32_t, int32_t> &specialKeysState)
+int32_t InputManager::GetKeyState(std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState)
 {
     return InputMgrImpl.GetKeyState(pressedKeys, specialKeysState);
 }
@@ -526,7 +525,7 @@ void InputManager::Authorize(bool isAuthorize)
     InputMgrImpl.Authorize(isAuthorize);
 }
 
-int32_t InputManager::HasIrEmitter(bool &hasIrEmitter)
+int32_t InputManager::HasIrEmitter(bool& hasIrEmitter)
 {
     return InputMgrImpl.HasIrEmitter(hasIrEmitter);
 }

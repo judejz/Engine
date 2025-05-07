@@ -30,9 +30,8 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-static AutoRegisterFilter<MetaDataFilter> g_registerTimedMetaSurfaceFilter("builtin.recorder.timed_metadata",
-    FilterType::TIMED_METADATA,
-    [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<MetaDataFilter> g_registerTimedMetaSurfaceFilter(
+    "builtin.recorder.timed_metadata", FilterType::TIMED_METADATA, [](const std::string& name, const FilterType type) {
         return std::make_shared<MetaDataFilter>(name, FilterType::TIMED_METADATA);
     });
 
@@ -40,12 +39,11 @@ class MetaDataFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit MetaDataFilterLinkCallback(std::shared_ptr<MetaDataFilter> metaDataFilter)
         : metaDataFilter_(std::move(metaDataFilter))
-    {
-    }
+    {}
 
     ~MetaDataFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto metaDataFilter = metaDataFilter_.lock()) {
             metaDataFilter->OnLinkedResult(queue, meta);
@@ -54,7 +52,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto metaDataFilter = metaDataFilter_.lock()) {
             metaDataFilter->OnUnlinkedResult(meta);
@@ -63,7 +61,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto metaDataFilter = metaDataFilter_.lock()) {
             metaDataFilter->OnUpdatedResult(meta);
@@ -71,6 +69,7 @@ public:
             MEDIA_LOG_I("invalid metaDataFilter");
         }
     }
+
 private:
     std::weak_ptr<MetaDataFilter> metaDataFilter_;
 };
@@ -79,9 +78,8 @@ class MetaDataSurfaceBufferListener : public IBufferConsumerListener {
 public:
     explicit MetaDataSurfaceBufferListener(std::shared_ptr<MetaDataFilter> metaDataFilter)
         : metaDataFilter_(std::move(metaDataFilter))
-    {
-    }
-    
+    {}
+
     void OnBufferAvailable()
     {
         if (auto metaDataFilter = metaDataFilter_.lock()) {
@@ -95,7 +93,7 @@ private:
     std::weak_ptr<MetaDataFilter> metaDataFilter_;
 };
 
-MetaDataFilter::MetaDataFilter(std::string name, FilterType type): Filter(name, type)
+MetaDataFilter::MetaDataFilter(std::string name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("timed meta data filter create");
 }
@@ -105,14 +103,14 @@ MetaDataFilter::~MetaDataFilter()
     MEDIA_LOG_I("timed meta data filter destroy");
 }
 
-Status MetaDataFilter::SetCodecFormat(const std::shared_ptr<Meta> &format)
+Status MetaDataFilter::SetCodecFormat(const std::shared_ptr<Meta>& format)
 {
     MEDIA_LOG_I("SetCodecFormat");
     return Status::OK;
 }
 
-void MetaDataFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void MetaDataFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     MediaAVCodec::AVCodecTrace trace("MetaDataFilter::Init");
@@ -120,7 +118,7 @@ void MetaDataFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
     filterCallback_ = callback;
 }
 
-Status MetaDataFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status MetaDataFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     configureParameter_ = parameter;
@@ -176,8 +174,8 @@ Status MetaDataFilter::DoPrepare()
 {
     MEDIA_LOG_I("Prepare");
     MediaAVCodec::AVCodecTrace trace("MetaDataFilter::Prepare");
-    filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-        StreamType::STREAMTYPE_ENCODED_VIDEO);
+    filterCallback_->OnCallback(
+        shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_ENCODED_VIDEO);
     return Status::OK;
 }
 
@@ -238,19 +236,19 @@ Status MetaDataFilter::NotifyEos()
     return Status::OK;
 }
 
-void MetaDataFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void MetaDataFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     MediaAVCodec::AVCodecTrace trace("MetaDataFilter::SetParameter");
 }
 
-void MetaDataFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void MetaDataFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
     MediaAVCodec::AVCodecTrace trace("MetaDataFilter::GetParameter");
 }
 
-Status MetaDataFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status MetaDataFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     MediaAVCodec::AVCodecTrace trace("MetaDataFilter::LinkNext");
@@ -262,13 +260,13 @@ Status MetaDataFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, Strea
     return Status::OK;
 }
 
-Status MetaDataFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status MetaDataFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status MetaDataFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status MetaDataFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -280,15 +278,15 @@ FilterType MetaDataFilter::GetFilterType()
     return filterType_;
 }
 
-Status MetaDataFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status MetaDataFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     return Status::OK;
 }
 
-Status MetaDataFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status MetaDataFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
@@ -300,20 +298,19 @@ Status MetaDataFilter::OnUnLinked(StreamType inType, const std::shared_ptr<Filte
     return Status::OK;
 }
 
-void MetaDataFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void MetaDataFilter::OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
     MediaAVCodec::AVCodecTrace trace("MetaDataFilter::OnLinkedResult");
     outputBufferQueueProducer_ = outputBufferQueue;
 }
 
-void MetaDataFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void MetaDataFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
 }
 
-void MetaDataFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void MetaDataFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
 }
@@ -358,13 +355,13 @@ void MetaDataFilter::OnBufferAvailable()
         inputSurface_->ReleaseBuffer(buffer, -1);
         return;
     }
-    std::shared_ptr<AVMemory> &bufferMem = emptyOutputBuffer->memory_;
+    std::shared_ptr<AVMemory>& bufferMem = emptyOutputBuffer->memory_;
     if (emptyOutputBuffer->memory_ == nullptr) {
         MEDIA_LOG_I("emptyOutputBuffer->memory_ is nullptr.");
         inputSurface_->ReleaseBuffer(buffer, -1);
         return;
     }
-    bufferMem->Write((const uint8_t *)buffer->GetVirAddr(), bufferSize, 0);
+    bufferMem->Write((const uint8_t*)buffer->GetVirAddr(), bufferSize, 0);
     UpdateBufferConfig(emptyOutputBuffer, timestamp);
     status = outputBufferQueueProducer_->PushBuffer(emptyOutputBuffer, true);
     FALSE_LOG_MSG(status == Status::OK, "PushBuffer fail");
@@ -389,5 +386,5 @@ void MetaDataFilter::UpdateBufferConfig(std::shared_ptr<AVBuffer> buffer, int64_
 }
 
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

@@ -18,7 +18,7 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-void DecArgv(int &index, int &argc, char **argv)
+void DecArgv(int& index, int& argc, char** argv)
 {
     if (argc <= 0 || index >= argc) {
         return;
@@ -30,7 +30,7 @@ void DecArgv(int &index, int &argc, char **argv)
     --index;
 }
 
-int32_t GetNum(const char *str, const std::string key)
+int32_t GetNum(const char* str, const std::string key)
 {
     int32_t resultInt = 0;
     std::string keyVal = std::string(str);

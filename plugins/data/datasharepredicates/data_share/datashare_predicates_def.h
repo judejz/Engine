@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef DATASHARE_PREDICATES_DEF_H
 #define DATASHARE_PREDICATES_DEF_H
 

@@ -29,8 +29,8 @@ public:
     ~AVBufferQueueProducerProxy() override = default;
     AVBufferQueueProducerProxy(const AVBufferQueueProducerProxy&) = delete;
 
-    Status RequestBuffer(std::shared_ptr<AVBuffer>& outBuffer,
-                                  const AVBufferConfig& config, int32_t timeoutMs) override = 0;
+    Status RequestBuffer(
+        std::shared_ptr<AVBuffer>& outBuffer, const AVBufferConfig& config, int32_t timeoutMs) override = 0;
     Status PushBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool cancel) override = 0;
     Status ReturnBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool cancel) override = 0;
 
@@ -41,11 +41,12 @@ public:
     Status RemoveBufferFilledListener(sptr<IBrokerListener>& listener) override = 0;
     Status SetBufferAvailableListener(sptr<IProducerListener>& listener) override = 0;
     Status Clear() override = 0;
+
 protected:
     explicit AVBufferQueueProducerProxy(const sptr<IRemoteObject>& object);
 };
 
-}
-}
+} // namespace Media
+} // namespace OHOS
 
-#endif //HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_PRODUCER_PROXY_H
+#endif // HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_PRODUCER_PROXY_H

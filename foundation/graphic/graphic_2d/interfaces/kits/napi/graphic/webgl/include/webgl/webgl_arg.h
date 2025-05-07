@@ -76,8 +76,7 @@ struct WebGLArgInfo {
     WebGLArgType argType;
     uint32_t argIndex;
     const char* argName;
-    WebGLArgInfo(uint32_t index, WebGLArgType type, const char* name)
-        : argType(type), argIndex(index), argName(name) {}
+    WebGLArgInfo(uint32_t index, WebGLArgType type, const char* name) : argType(type), argIndex(index), argName(name) {}
     ~WebGLArgInfo() {}
 };
 
@@ -233,8 +232,8 @@ struct TexImageArg {
     GLsizei depth;
 
     TexImageArg()
-        : func(0), target(0), level(0), internalFormat(0),
-        format(0), type(0), width(0), height(0), border(0), depth(0) {}
+        : func(0), target(0), level(0), internalFormat(0), format(0), type(0), width(0), height(0), border(0), depth(0)
+    {}
 
     TexImageArg(const TexImageArg& arg)
     {
@@ -292,7 +291,7 @@ struct TexStorageArg {
 struct TexSubImage2DArg : public TexImageArg {
     GLint xOffset;
     GLint yOffset;
-    TexSubImage2DArg() : TexImageArg(), xOffset(0), yOffset{0} {}
+    TexSubImage2DArg() : TexImageArg(), xOffset(0), yOffset { 0 } {}
     TexSubImage2DArg(const TexSubImage2DArg& arg) : TexImageArg(arg)
     {
         xOffset = arg.xOffset;
@@ -314,7 +313,7 @@ struct TexSubImage3DArg : public TexSubImage2DArg {
 struct CopyTexImage2DArg : public TexImageArg {
     GLint x;
     GLint y;
-    CopyTexImage2DArg() : TexImageArg(), x(0), y{0} {}
+    CopyTexImage2DArg() : TexImageArg(), x(0), y { 0 } {}
 };
 
 struct CopyTexSubImageArg : public TexImageArg {
@@ -322,7 +321,7 @@ struct CopyTexSubImageArg : public TexImageArg {
     GLint yOffset;
     GLint x;
     GLint y;
-    CopyTexSubImageArg() : TexImageArg(), xOffset(0), yOffset{0}, x(0), y(0) {}
+    CopyTexSubImageArg() : TexImageArg(), xOffset(0), yOffset { 0 }, x(0), y(0) {}
 };
 
 struct CopyTexSubImage3DArg : public CopyTexSubImageArg {
@@ -366,8 +365,7 @@ struct UniformExtInfo {
     GLuint srcOffset;
     GLuint srcLength;
     UniformExtInfo(GLuint dimension) : dimension(dimension), elemCount(dimension), srcOffset(0), srcLength(0) {}
-    UniformExtInfo(GLuint dimension, GLuint real)
-        : dimension(dimension), elemCount(real), srcOffset(0), srcLength(0) {}
+    UniformExtInfo(GLuint dimension, GLuint real) : dimension(dimension), elemCount(real), srcOffset(0), srcLength(0) {}
     bool GetUniformExtInfo(napi_env env, const NFuncArg& funcArg, int32_t start);
 };
 
@@ -448,8 +446,8 @@ public:
     WebGLArg(napi_env env, napi_value thisVar) : env_(env) {}
     virtual ~WebGLArg() {}
 
-    static bool GetStringList(napi_env env, napi_value array, std::vector<char *>& list);
-    static void FreeStringList(std::vector<char *>& list);
+    static bool GetStringList(napi_env env, napi_value array, std::vector<char*>& list);
+    static void FreeStringList(std::vector<char*>& list);
     static std::tuple<GLenum, GLintptr> ToGLintptr(napi_env env, napi_value data);
     static uint32_t GetWebGLDataSize(GLenum type);
     template<class T1, class T2>
@@ -481,6 +479,7 @@ public:
     static napi_value GetBoolParameter(napi_env env, GLenum pname);
     static bool CheckString(const std::string& str);
     static bool CheckReservedPrefix(const std::string& name);
+
 private:
     napi_env env_;
     bool GetWebGLArg(napi_value data, WebGLArgValue& args, const WebGLArgInfo& func);
@@ -508,6 +507,7 @@ public:
     {
         return dataLen_;
     }
+
 protected:
     WebGLCommBuffer(const WebGLCommBuffer&) = delete;
     WebGLCommBuffer& operator=(const WebGLCommBuffer&) = delete;
@@ -532,6 +532,7 @@ public:
     {
         return data_;
     }
+
 private:
     WebGLReadBufferArg(const WebGLReadBufferArg&) = delete;
     WebGLReadBufferArg& operator=(const WebGLReadBufferArg&) = delete;
@@ -583,8 +584,8 @@ private:
 class WebGLImageSource {
 public:
     WebGLImageSource(napi_env env, int version, bool unpackFlipY, bool unpackPremultiplyAlpha)
-        : webGLVersion_(version), env_(env), unpackFlipY_(unpackFlipY),
-        unpackPremultiplyAlpha_(unpackPremultiplyAlpha) {}
+        : webGLVersion_(version), env_(env), unpackFlipY_(unpackFlipY), unpackPremultiplyAlpha_(unpackPremultiplyAlpha)
+    {}
     ~WebGLImageSource();
 
     GLsizei GetWidth() const
@@ -605,15 +606,16 @@ public:
     GLenum GenImageSource(const WebGLImageOption& opt, napi_value pixels, GLuint srcOffset);
     GLenum GenImageSource(const WebGLImageOption& opt, napi_value sourceImage);
 
-    static std::tuple<size_t, BufferDataType>  GetBytesPrePixel(GLenum type);
+    static std::tuple<size_t, BufferDataType> GetBytesPrePixel(GLenum type);
     inline static ColorParam FromARGB(uint8_t alpha, uint8_t red, uint8_t green, uint8_t blue)
     {
-        ColorParam colorValue {
-    #if BIG_ENDIANNESS
+        ColorParam colorValue
+        {
+#if BIG_ENDIANNESS
             .argb = { .alpha = alpha, .red = red, .green = green, .blue = blue }
-    #else
-            .argb = { .blue = blue, .green = green, .red = red, .alpha = alpha }
-    #endif
+#else
+            .argb = {.blue = blue, .green = green, .red = red, .alpha = alpha }
+#endif
         };
         return colorValue;
     }
@@ -628,6 +630,7 @@ public:
         return FromARGB(0xff, red, green, blue);
     }
     static const WebGLFormatMap* GetWebGLFormatMap(GLenum type, GLenum format);
+
 private:
     void DecodeData(const WebGLFormatMap* map, uint8_t* array);
     void DecodeDataForRGB_UBYTE(const WebGLFormatMap* formatMap, uint8_t* array);

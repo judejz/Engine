@@ -55,7 +55,7 @@ bool SystemPermission()
     return IsSystemApp();
 }
 
-int32_t MapMimeToAudioCodecFormat(const std::string &mime, AudioCodecFormat &codecFormat)
+int32_t MapMimeToAudioCodecFormat(const std::string& mime, AudioCodecFormat& codecFormat)
 {
     auto iter = g_mimeStrToCodecFormat.find(mime);
     if (iter != g_mimeStrToCodecFormat.end()) {
@@ -64,7 +64,7 @@ int32_t MapMimeToAudioCodecFormat(const std::string &mime, AudioCodecFormat &cod
     return MSERR_INVALID_VAL;
 }
 
-int32_t MapMimeToVideoCodecFormat(const std::string &mime, VideoCodecFormat &codecFormat)
+int32_t MapMimeToVideoCodecFormat(const std::string& mime, VideoCodecFormat& codecFormat)
 {
     auto iter = g_mimeStrToCodecFormat.find(mime);
     if (iter != g_mimeStrToCodecFormat.end()) {
@@ -73,7 +73,7 @@ int32_t MapMimeToVideoCodecFormat(const std::string &mime, VideoCodecFormat &cod
     return MSERR_INVALID_VAL;
 }
 
-int32_t MapExtensionNameToOutputFormat(const std::string &extension, OutputFormatType &type)
+int32_t MapExtensionNameToOutputFormat(const std::string& extension, OutputFormatType& type)
 {
     auto iter = g_extensionToOutputFormat.find(extension);
     if (iter != g_extensionToOutputFormat.end()) {

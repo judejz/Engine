@@ -45,16 +45,16 @@ napi_value UnifiedDataChannelNapi::CreateIntention(napi_env env)
 {
     napi_value intention = nullptr;
     napi_create_object(env, &intention);
-    SetNamedProperty(env, intention, JS_UD_INTENTION_NAME_MAP.at(UD_INTENTION_DATA_HUB),
-        UD_INTENTION_MAP.at(UD_INTENTION_DATA_HUB));
-    SetNamedProperty(env, intention, JS_UD_INTENTION_NAME_MAP.at(UD_INTENTION_DRAG),
-        UD_SYSTEM_INTENTION_MAP.at(UD_INTENTION_DRAG));
+    SetNamedProperty(
+        env, intention, JS_UD_INTENTION_NAME_MAP.at(UD_INTENTION_DATA_HUB), UD_INTENTION_MAP.at(UD_INTENTION_DATA_HUB));
+    SetNamedProperty(
+        env, intention, JS_UD_INTENTION_NAME_MAP.at(UD_INTENTION_DRAG), UD_SYSTEM_INTENTION_MAP.at(UD_INTENTION_DRAG));
     napi_object_freeze(env, intention);
     return intention;
 }
 
-napi_status UnifiedDataChannelNapi::SetNamedProperty(napi_env env, napi_value &obj, const std::string &name,
-    const std::string &value)
+napi_status UnifiedDataChannelNapi::SetNamedProperty(
+    napi_env env, napi_value& obj, const std::string& name, const std::string& value)
 {
     napi_value property = nullptr;
     napi_status status = NapiDataUtils::SetValue(env, value, property);
@@ -73,16 +73,16 @@ napi_value UnifiedDataChannelNapi::InsertData(napi_env env, napi_callback_info i
         std::shared_ptr<UnifiedData> unifiedData;
     };
     std::string intention;
-    UnifiedDataNapi *unifiedDataNapi = nullptr;
+    UnifiedDataNapi* unifiedDataNapi = nullptr;
     auto ctxt = std::make_shared<InsertContext>();
-    auto input = [env, ctxt, &intention, &unifiedDataNapi](size_t argc, napi_value *argv) {
+    auto input = [env, ctxt, &intention, &unifiedDataNapi](size_t argc, napi_value* argv) {
         // require 2 arguments <options, unifiedData>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2,
-            E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = GetNamedProperty(env, argv[0], "intention", intention);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok && UnifiedDataUtils::IsPersist(intention),
             E_INVALID_PARAMETERS, "Parameter error: parameter options intention type must correspond to Intention");
-        ctxt->status = napi_unwrap(env, argv[1], reinterpret_cast<void **>(&unifiedDataNapi));
+        ctxt->status = napi_unwrap(env, argv[1], reinterpret_cast<void**>(&unifiedDataNapi));
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
             "Parameter error: parameter data type must be UnifiedData");
     };
@@ -96,7 +96,7 @@ napi_value UnifiedDataChannelNapi::InsertData(napi_env env, napi_callback_info i
         ASSERT_WITH_ERRCODE(ctxt, status == E_OK, status, "InsertData failed!");
     };
 
-    auto output = [env, ctxt](napi_value &result) {
+    auto output = [env, ctxt](napi_value& result) {
         ctxt->status = NapiDataUtils::SetValue(env, ctxt->key, result);
         ASSERT_WITH_ERRCODE(ctxt, ctxt->status == napi_ok, E_ERROR, "output failed!");
     };
@@ -111,18 +111,18 @@ napi_value UnifiedDataChannelNapi::UpdateData(napi_env env, napi_callback_info i
         std::shared_ptr<UnifiedData> unifiedData;
     };
     std::string key;
-    UnifiedDataNapi *unifiedDataNapi = nullptr;
+    UnifiedDataNapi* unifiedDataNapi = nullptr;
     auto ctxt = std::make_shared<UpdateContext>();
-    auto input = [env, ctxt, &unifiedDataNapi](size_t argc, napi_value *argv) {
+    auto input = [env, ctxt, &unifiedDataNapi](size_t argc, napi_value* argv) {
         // require 2 arguments <options, unifiedData>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2,
-            E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = GetNamedProperty(env, argv[0], "key", ctxt->key);
         UnifiedKey key(ctxt->key);
         ASSERT_BUSINESS_ERR(ctxt,
             ctxt->status == napi_ok && key.IsValid() && UnifiedDataUtils::IsPersist(key.intention),
             E_INVALID_PARAMETERS, "Parameter error: parameter options intention type must correspond to Intention");
-        ctxt->status = napi_unwrap(env, argv[1], reinterpret_cast<void **>(&unifiedDataNapi));
+        ctxt->status = napi_unwrap(env, argv[1], reinterpret_cast<void**>(&unifiedDataNapi));
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
             "Parameter error: parameter data type must be UnifiedData");
     };
@@ -147,17 +147,18 @@ napi_value UnifiedDataChannelNapi::QueryData(napi_env env, napi_callback_info in
     };
     std::string intention;
     auto ctxt = std::make_shared<QueryContext>();
-    auto input = [env, ctxt, &intention](size_t argc, napi_value *argv) {
+    auto input = [env, ctxt, &intention](size_t argc, napi_value* argv) {
         // require 1 arguments <options>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
         napi_status keyStatus;
         napi_status intentionStatus;
         auto options = argv[0];
         keyStatus = GetNamedProperty(env, options, "key", ctxt->key);
         intentionStatus = GetNamedProperty(env, options, "intention", intention);
-        ASSERT_BUSINESS_ERR(ctxt, (keyStatus == napi_ok || intentionStatus == napi_ok) &&
-            UnifiedDataUtils::IsValidOptions(ctxt->key, intention),
+        ASSERT_BUSINESS_ERR(ctxt,
+            (keyStatus == napi_ok || intentionStatus == napi_ok) &&
+                UnifiedDataUtils::IsValidOptions(ctxt->key, intention),
             E_INVALID_PARAMETERS, "Parameter error: parameter options intention type must correspond to Intention");
     };
     ctxt->GetCbInfo(env, info, input);
@@ -172,12 +173,12 @@ napi_value UnifiedDataChannelNapi::QueryData(napi_env env, napi_callback_info in
         LOG_DEBUG(UDMF_SERVICE, "GetBatchData : status =  %{public}d!", status);
         ASSERT_WITH_ERRCODE(ctxt, status == E_OK, status, "QueryData failed!");
     };
-    auto output = [env, ctxt](napi_value &result) {
+    auto output = [env, ctxt](napi_value& result) {
         ASSERT_WITH_ERRCODE(ctxt, !ctxt->unifiedDataSet.empty(), E_ERROR, "unifiedDataSet is empty!");
         ctxt->status = napi_create_array_with_length(env, ctxt->unifiedDataSet.size(), &ctxt->output);
         ASSERT_WITH_ERRCODE(ctxt, ctxt->status == napi_ok, E_ERROR, "napi_create_array_with_length failed!");
         int index = 0;
-        for (const UnifiedData &data : ctxt->unifiedDataSet) {
+        for (const UnifiedData& data : ctxt->unifiedDataSet) {
             std::shared_ptr<UnifiedData> unifiedData = std::make_shared<UnifiedData>();
             unifiedData->SetRecords(data.GetRecords());
             napi_value dataNapi = nullptr;
@@ -200,10 +201,10 @@ napi_value UnifiedDataChannelNapi::DeleteData(napi_env env, napi_callback_info i
     };
     std::string intention;
     auto ctxt = std::make_shared<DeleteContext>();
-    auto input = [env, ctxt, &intention](size_t argc, napi_value *argv) {
+    auto input = [env, ctxt, &intention](size_t argc, napi_value* argv) {
         // require 1 arguments <options>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
         napi_status keyStatus;
         napi_status intentionStatus;
         napi_value options = argv[0];
@@ -226,12 +227,12 @@ napi_value UnifiedDataChannelNapi::DeleteData(napi_env env, napi_callback_info i
         ASSERT_WITH_ERRCODE(ctxt, status == E_OK, status, "DeleteData failed!");
     };
 
-    auto output = [env, ctxt](napi_value &result) {
+    auto output = [env, ctxt](napi_value& result) {
         ASSERT_WITH_ERRCODE(ctxt, !ctxt->unifiedDataSet.empty(), E_ERROR, "unifiedDataSet is empty!");
         ctxt->status = napi_create_array_with_length(env, ctxt->unifiedDataSet.size(), &ctxt->output);
         ASSERT_WITH_ERRCODE(ctxt, ctxt->status == napi_ok, E_ERROR, "napi_create_array_with_length failed!");
         int index = 0;
-        for (const UnifiedData &data : ctxt->unifiedDataSet) {
+        for (const UnifiedData& data : ctxt->unifiedDataSet) {
             std::shared_ptr<UnifiedData> unifiedData = std::make_shared<UnifiedData>();
             unifiedData->SetRecords(data.GetRecords());
             napi_value dataNapi = nullptr;
@@ -244,8 +245,8 @@ napi_value UnifiedDataChannelNapi::DeleteData(napi_env env, napi_callback_info i
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute, output);
 }
 
-napi_status UnifiedDataChannelNapi::GetNamedProperty(napi_env env, napi_value &obj, const std::string &key,
-    std::string &value)
+napi_status UnifiedDataChannelNapi::GetNamedProperty(
+    napi_env env, napi_value& obj, const std::string& key, std::string& value)
 {
     bool hasKey = false;
     napi_status status = napi_has_named_property(env, obj, key.c_str(), &hasKey);
@@ -300,8 +301,8 @@ napi_value UnifiedDataChannelNapi::SetAppShareOptions(napi_env env, napi_callbac
     auto input = [env, ctxt, &intention, &shareOptionValue](size_t argc, napi_value* argv) {
         LOG_DEBUG(UDMF_KITS_NAPI, "set appShareOption, argc = %{public}zu !", argc);
         // required 2 arguments : intention, shareOption
-        ASSERT_BUSINESS_ERR(ctxt, argc > 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc > 1, Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], intention);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
             "Parameter error:The parameter intention must be within the scope of the Intention enumeration.");
@@ -312,10 +313,10 @@ napi_value UnifiedDataChannelNapi::SetAppShareOptions(napi_env env, napi_callbac
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "SetAppShareOption Exit");
     auto status = E_OK;
-    ASSERT_ERR(ctxt->env, intention == "Drag",
-               E_INVALID_PARAMETERS, "Parameter error: The intention parameter is invalid!");
-    ASSERT_ERR(ctxt->env, (shareOptionValue >= IN_APP && shareOptionValue < SHARE_OPTIONS_BUTT),
-               E_INVALID_PARAMETERS, "Parameter error: The shareOptions parameter is invalid!");
+    ASSERT_ERR(
+        ctxt->env, intention == "Drag", E_INVALID_PARAMETERS, "Parameter error: The intention parameter is invalid!");
+    ASSERT_ERR(ctxt->env, (shareOptionValue >= IN_APP && shareOptionValue < SHARE_OPTIONS_BUTT), E_INVALID_PARAMETERS,
+        "Parameter error: The shareOptions parameter is invalid!");
     std::transform(intention.begin(), intention.end(), intention.begin(), ::tolower); // js : Drag --> drag
     status = UdmfClient::GetInstance().SetAppShareOption(intention, static_cast<ShareOptions>(shareOptionValue));
     ASSERT_BUSINESS_ERR_VOID(ctxt, !(status == E_SETTINGS_EXISTED), E_SETTINGS_EXISTED, "Settings already exist!");
@@ -332,16 +333,16 @@ napi_value UnifiedDataChannelNapi::RemoveAppShareOptions(napi_env env, napi_call
     auto input = [env, ctxt, &intention](size_t argc, napi_value* argv) {
         LOG_DEBUG(UDMF_KITS_NAPI, "RemoveAppShareOption, argc = %{public}zu !", argc);
         // required 2 arguments : typeId
-        ASSERT_BUSINESS_ERR(ctxt, argc > 0,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc > 0, Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], intention);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
             "Parameter error:The parameter intention must be within the scope of the Intention enumeration.");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "RemoveAppShareOption Exit");
-    ASSERT_ERR(ctxt->env, intention == "Drag",
-               E_INVALID_PARAMETERS, "Parameter error: The intention parameter is invalid!");
+    ASSERT_ERR(
+        ctxt->env, intention == "Drag", E_INVALID_PARAMETERS, "Parameter error: The intention parameter is invalid!");
     std::transform(intention.begin(), intention.end(), intention.begin(), ::tolower); // js : Drag --> drag
     auto status = E_OK;
     status = UdmfClient::GetInstance().RemoveAppShareOption(intention);

@@ -42,6 +42,7 @@ public:
     ~SvgGraphic() override = default;
 
     void OnDraw(RSCanvas& canvas, const Size& layout, const std::optional<Color>& color) override;
+
 protected:
     void OnGraphicFill()
     {
@@ -67,9 +68,8 @@ protected:
             }
             if (GreatNotEqual(smoothEdge, 0.0f)) {
                 RSFilter filter;
-                filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
-                    RSBlurType::NORMAL, static_cast<double>(smoothEdge), false
-                ));
+                filter.SetMaskFilter(
+                    RSMaskFilter::CreateBlurMaskFilter(RSBlurType::NORMAL, static_cast<double>(smoothEdge), false));
                 auto tmpFillBrush = fillBrush_;
                 tmpFillBrush.SetFilter(filter);
                 rsCanvas_->AttachBrush(tmpFillBrush);
@@ -108,9 +108,8 @@ protected:
             }
             if (GreatNotEqual(smoothEdge, 0.0f)) {
                 RSFilter filter;
-                filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
-                    RSBlurType::NORMAL, static_cast<double>(smoothEdge), false
-                ));
+                filter.SetMaskFilter(
+                    RSMaskFilter::CreateBlurMaskFilter(RSBlurType::NORMAL, static_cast<double>(smoothEdge), false));
                 auto tmpStrokePen = strokePen_;
                 tmpStrokePen.SetFilter(filter);
                 rsCanvas_->AttachPen(tmpStrokePen);

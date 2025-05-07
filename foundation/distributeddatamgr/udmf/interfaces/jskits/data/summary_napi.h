@@ -29,13 +29,13 @@ struct Summary;
 class API_EXPORT SummaryNapi {
 public:
     static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<Summary> in, napi_value &out);
+    static void NewInstance(napi_env env, std::shared_ptr<Summary> in, napi_value& out);
     std::shared_ptr<Summary> value_;
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static SummaryNapi *GetDataSummary(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
+    static void Destructor(napi_env env, void* data, void* hint);
+    static SummaryNapi* GetDataSummary(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
 
     static napi_value GetSummary(napi_env env, napi_callback_info info);
     static napi_value GetTotal(napi_env env, napi_callback_info info);

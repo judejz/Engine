@@ -32,7 +32,7 @@ namespace OHOS {
 namespace Media {
 
 constexpr size_t CACHE_FRAGMENT_MAX_NUM_DEFAULT = 10; // Minimum number of fragment nodes
-constexpr size_t CACHE_FRAGMENT_MIN_NUM_DEFAULT = 3; // Maximum number of fragment nodes
+constexpr size_t CACHE_FRAGMENT_MIN_NUM_DEFAULT = 3;  // Maximum number of fragment nodes
 constexpr double NEW_FRAGMENT_INIT_CHUNK_NUM = 128.0; // Restricting the cache size of seek operation, 128 = 2MB
 constexpr double NEW_FRAGMENT_NIT_DEFAULT_DENOMINATOR = 0.25;
 constexpr double CACHE_RELEASE_FACTOR_DEFAULT = 10;
@@ -66,8 +66,8 @@ inline void InitChunkInfo(CacheChunk& chunkInfo, int64_t offset)
 
 CacheMediaChunkBufferImpl::CacheMediaChunkBufferImpl()
     : totalBuffSize_(0), totalReadSize_(0), chunkMaxNum_(0), chunkSize_(0), bufferAddr_(nullptr),
-      fragmentMaxNum_(CACHE_FRAGMENT_MAX_NUM_DEFAULT),
-      lruCache_(CACHE_FRAGMENT_MAX_NUM_DEFAULT) {}
+      fragmentMaxNum_(CACHE_FRAGMENT_MAX_NUM_DEFAULT), lruCache_(CACHE_FRAGMENT_MAX_NUM_DEFAULT)
+{}
 
 CacheMediaChunkBufferImpl::~CacheMediaChunkBufferImpl()
 {
@@ -92,9 +92,9 @@ bool CacheMediaChunkBufferImpl::Init(uint64_t totalBuffSize, uint32_t chunkSize)
         return false;
     }
 
-    double newFragmentInitChunkNum  = NEW_FRAGMENT_INIT_CHUNK_NUM;
-    int64_t chunkNum = totalBuffSize + chunkSize >= 1 ?
-                       static_cast<int64_t>((totalBuffSize + chunkSize - 1) / chunkSize) + 1 : 1; // 1
+    double newFragmentInitChunkNum = NEW_FRAGMENT_INIT_CHUNK_NUM;
+    int64_t chunkNum =
+        totalBuffSize + chunkSize >= 1 ? static_cast<int64_t>((totalBuffSize + chunkSize - 1) / chunkSize) + 1 : 1; // 1
     if ((chunkNum - static_cast<int64_t>(newFragmentInitChunkNum)) < 0) {
         return false;
     }
@@ -109,13 +109,13 @@ bool CacheMediaChunkBufferImpl::Init(uint64_t totalBuffSize, uint32_t chunkSize)
     readPos_ = fragmentCacheBuffer_.end();
     writePos_ = fragmentCacheBuffer_.end();
     size_t sizePerChunk = sizeof(CacheChunk) + chunkSize;
-    FALSE_RETURN_V_MSG_E(static_cast<int64_t>(sizePerChunk) * chunkNum > 0, false,
-        "Invalid sizePerChunk and chunkNum.");
+    FALSE_RETURN_V_MSG_E(
+        static_cast<int64_t>(sizePerChunk) * chunkNum > 0, false, "Invalid sizePerChunk and chunkNum.");
     bufferAddr_ = static_cast<uint8_t*>(malloc(sizePerChunk * chunkNum));
     if (bufferAddr_ == nullptr) {
         return false;
     }
-    
+
     uint8_t* temp = bufferAddr_;
     for (auto i = 0; i < chunkNum; ++i) {
         auto chunkInfo = reinterpret_cast<CacheChunk*>(temp);
@@ -132,8 +132,8 @@ bool CacheMediaChunkBufferImpl::Init(uint64_t totalBuffSize, uint32_t chunkSize)
     return true;
 }
 
-void CacheMediaChunkBufferImpl::UpdateAccessPos(FragmentIterator& fragmentPos, ChunkIterator& chunkPos,
-    int64_t offsetChunk)
+void CacheMediaChunkBufferImpl::UpdateAccessPos(
+    FragmentIterator& fragmentPos, ChunkIterator& chunkPos, int64_t offsetChunk)
 {
     if (chunkPos == fragmentPos->chunks.end()) {
         auto preChunkPos = std::prev(chunkPos);
@@ -143,7 +143,7 @@ void CacheMediaChunkBufferImpl::UpdateAccessPos(FragmentIterator& fragmentPos, C
             fragmentPos->accessPos = preChunkPos;
         }
     } else if ((*chunkPos)->offset == offsetChunk) {
-            fragmentPos->accessPos = chunkPos;
+        fragmentPos->accessPos = chunkPos;
     } else {
         fragmentPos->accessPos = std::prev(chunkPos);
     }
@@ -173,8 +173,7 @@ size_t CacheMediaChunkBufferImpl::ReadInner(void* ptr, int64_t offset, size_t re
         return 0;
     }
     auto chunkPos = fragmentPos->accessPos;
-    if (chunkPos == fragmentPos->chunks.end() ||
-        offset < (*chunkPos)->offset ||
+    if (chunkPos == fragmentPos->chunks.end() || offset < (*chunkPos)->offset ||
         offset > (*chunkPos)->offset + static_cast<int64_t>((*chunkPos)->dataLength)) {
         chunkPos = GetOffsetChunkCache(fragmentPos->chunks, offset, LeftBoundedRightOpenComp);
     }
@@ -213,8 +212,8 @@ size_t CacheMediaChunkBufferImpl::ReadInner(void* ptr, int64_t offset, size_t re
     return 0;
 }
 
-bool CacheMediaChunkBufferImpl::WriteInPlace(FragmentIterator& fragmentPos, uint8_t* ptr, int64_t inOffset,
-                                             size_t inWriteSize, size_t& outWriteSize)
+bool CacheMediaChunkBufferImpl::WriteInPlace(
+    FragmentIterator& fragmentPos, uint8_t* ptr, int64_t inOffset, size_t inWriteSize, size_t& outWriteSize)
 {
     int64_t offset = inOffset;
     size_t writeSize = inWriteSize;
@@ -222,9 +221,7 @@ bool CacheMediaChunkBufferImpl::WriteInPlace(FragmentIterator& fragmentPos, uint
     auto& chunkList = fragmentPos->chunks;
     outWriteSize = 0;
     ChunkIterator chunkPos = std::upper_bound(chunkList.begin(), chunkList.end(), offset,
-        [](auto inputOffset, const CacheChunk* chunk) {
-            return (inputOffset <= chunk->offset + chunk->dataLength);
-        });
+        [](auto inputOffset, const CacheChunk* chunk) { return (inputOffset <= chunk->offset + chunk->dataLength); });
     if (chunkPos == chunkList.end()) {
         DumpInner(0);
         return false;
@@ -273,15 +270,15 @@ bool CacheMediaChunkBufferImpl::WriteMergerPre(int64_t offset, size_t writeSize,
             break;
         }
         if (offset + static_cast<int64_t>(writeSize) < nextFragmentPos->offsetBegin + nextFragmentPos->dataLength) {
-            auto endPos = GetOffsetChunkCache(nextFragmentPos->chunks,
-                                              offset + static_cast<int64_t>(writeSize), LeftBoundedRightOpenComp);
+            auto endPos = GetOffsetChunkCache(
+                nextFragmentPos->chunks, offset + static_cast<int64_t>(writeSize), LeftBoundedRightOpenComp);
             freeChunks_.splice(freeChunks_.end(), nextFragmentPos->chunks, nextFragmentPos->chunks.begin(), endPos);
             if (endPos == nextFragmentPos->chunks.end()) {
                 nextFragmentPos = EraseFragmentCache(nextFragmentPos);
                 DumpInner(0);
                 return false;
             }
-            auto &chunkInfo  = *endPos;
+            auto& chunkInfo = *endPos;
             int64_t newOffset = offset + static_cast<int64_t>(writeSize);
             int64_t dataLength = static_cast<int64_t>(chunkInfo->dataLength);
             size_t moveLen = static_cast<size_t>(chunkInfo->offset + dataLength - newOffset);
@@ -310,8 +307,7 @@ bool CacheMediaChunkBufferImpl::WriteMergerPre(int64_t offset, size_t writeSize,
 
 void CacheMediaChunkBufferImpl::WriteMergerPost(FragmentIterator& nextFragmentPos)
 {
-    if (nextFragmentPos == fragmentCacheBuffer_.end() || writePos_->chunks.empty() ||
-        nextFragmentPos->chunks.empty()) {
+    if (nextFragmentPos == fragmentCacheBuffer_.end() || writePos_->chunks.empty() || nextFragmentPos->chunks.empty()) {
         return;
     }
     auto preChunkInfo = writePos_->chunks.back();
@@ -436,8 +432,8 @@ size_t CacheMediaChunkBufferImpl::GetNextBufferOffset(int64_t offset)
             return (inputOffset < fragment.offsetBegin + fragment.dataLength);
         });
     if (fragmentIter != fragmentCacheBuffer_.end()) {
-        if (LeftBoundedRightOpenComp(offset, fragmentIter->offsetBegin,
-            fragmentIter->offsetBegin + fragmentIter->dataLength)) {
+        if (LeftBoundedRightOpenComp(
+                offset, fragmentIter->offsetBegin, fragmentIter->offsetBegin + fragmentIter->dataLength)) {
             HandleFragmentPos(fragmentIter);
         }
     }
@@ -474,8 +470,8 @@ inline size_t WriteOneChunkData(CacheChunk& chunkInfo, uint8_t* src, int64_t off
     return writePerOne;
 }
 
-size_t CacheMediaChunkBufferImpl::WriteChunk(FragmentCacheBuffer& fragmentCacheBuffer, ChunkIterator& chunkPos,
-                                             void* ptr, int64_t offset, size_t writeSize)
+size_t CacheMediaChunkBufferImpl::WriteChunk(
+    FragmentCacheBuffer& fragmentCacheBuffer, ChunkIterator& chunkPos, void* ptr, int64_t offset, size_t writeSize)
 {
     if (chunkPos == fragmentCacheBuffer.chunks.end()) {
         MEDIA_LOG_D("input valid.");
@@ -483,7 +479,7 @@ size_t CacheMediaChunkBufferImpl::WriteChunk(FragmentCacheBuffer& fragmentCacheB
     }
     size_t writedTmp = 0;
     auto chunkInfo = *chunkPos;
-    uint8_t* src =  static_cast<uint8_t*>(ptr);
+    uint8_t* src = static_cast<uint8_t*>(ptr);
     if (chunkInfo->chunkSize > chunkInfo->dataLength) {
         writedTmp += WriteOneChunkData(*chunkInfo, src, offset, writeSize);
         fragmentCacheBuffer.dataLength += static_cast<int64_t>(writedTmp);
@@ -505,7 +501,6 @@ size_t CacheMediaChunkBufferImpl::WriteChunk(FragmentCacheBuffer& fragmentCacheB
     }
     return writedTmp;
 }
-
 
 CacheChunk* CacheMediaChunkBufferImpl::UpdateFragmentCacheForDelHead(FragmentIterator& fragmentIter)
 {
@@ -605,8 +600,8 @@ void CacheMediaChunkBufferImpl::DeleteHasReadFragmentCacheBuffer(FragmentIterato
 {
     auto& fragmentCacheChunks = *fragmentIter;
     while (fragmentCacheChunks.chunks.size() >= allowChunkNum &&
-        fragmentCacheChunks.accessLength > static_cast<int64_t>(static_cast<double>(fragmentCacheChunks.dataLength) *
-        CACHE_RELEASE_FACTOR_DEFAULT / TO_PERCENT)) {
+           fragmentCacheChunks.accessLength > static_cast<int64_t>(static_cast<double>(fragmentCacheChunks.dataLength) *
+                                                                   CACHE_RELEASE_FACTOR_DEFAULT / TO_PERCENT)) {
         if (fragmentCacheChunks.accessPos != fragmentCacheChunks.chunks.begin()) {
             auto tmp = UpdateFragmentCacheForDelHead(fragmentIter);
             if (tmp != nullptr) {
@@ -685,8 +680,8 @@ CacheChunk* CacheMediaChunkBufferImpl::GetFreeCacheChunk(int64_t offset, bool ch
     return nullptr;
 }
 
-ChunkIterator CacheMediaChunkBufferImpl::SplitFragmentCacheBuffer(FragmentIterator& currFragmentIter,
-    int64_t offset, ChunkIterator chunkPos)
+ChunkIterator CacheMediaChunkBufferImpl::SplitFragmentCacheBuffer(
+    FragmentIterator& currFragmentIter, int64_t offset, ChunkIterator chunkPos)
 {
     ResetReadSizeAlloc();
 
@@ -701,8 +696,8 @@ ChunkIterator CacheMediaChunkBufferImpl::SplitFragmentCacheBuffer(FragmentIterat
 
     auto newFragmentPos = fragmentCacheBuffer_.emplace(std::next(currFragmentIter), offset);
     if (splitHead == nullptr) {
-        newFragmentPos->chunks.splice(newFragmentPos->chunks.end(), currFragmentIter->chunks, chunkPos,
-            currFragmentIter->chunks.end());
+        newFragmentPos->chunks.splice(
+            newFragmentPos->chunks.end(), currFragmentIter->chunks, chunkPos, currFragmentIter->chunks.end());
     } else {
         newFragmentPos->chunks.splice(newFragmentPos->chunks.end(), currFragmentIter->chunks, std::next(chunkPos),
             currFragmentIter->chunks.end());
@@ -772,8 +767,7 @@ ChunkIterator CacheMediaChunkBufferImpl::AddFragmentCacheBuffer(int64_t offset)
 
 void CacheMediaChunkBufferImpl::ResetReadSizeAlloc()
 {
-    size_t chunkNum = chunkMaxNum_ + 1 >= freeChunks_.size() ?
-                        chunkMaxNum_ + 1 - freeChunks_.size() : 0;
+    size_t chunkNum = chunkMaxNum_ + 1 >= freeChunks_.size() ? chunkMaxNum_ + 1 - freeChunks_.size() : 0;
     if (totalReadSize_ > static_cast<size_t>(UP_LIMIT_MAX_TOTAL_READ_SIZE) && chunkNum > 0) {
         size_t preChunkSize = static_cast<size_t>(MAX_TOTAL_READ_SIZE - 1) / chunkNum;
         for (auto iter = fragmentCacheBuffer_.begin(); iter != fragmentCacheBuffer_.end(); ++iter) {
@@ -851,8 +845,8 @@ bool CacheMediaChunkBufferImpl::CheckInner()
             }
         }
         while (next != fragment.chunks.end()) {
-            auto &chunkPrev = *prev;
-            auto &chunkNext = *next;
+            auto& chunkPrev = *prev;
+            auto& chunkNext = *next;
             dataLength += static_cast<int64_t>(chunkNext->dataLength);
             if (chunkPrev->offset + static_cast<int64_t>(chunkPrev->dataLength) != chunkNext->offset) {
                 checkSuccess = false;
@@ -874,7 +868,6 @@ bool CacheMediaChunkBufferImpl::CheckInner()
     }
     return checkSuccess;
 }
-
 
 CacheMediaChunkBuffer::CacheMediaChunkBuffer()
 {
@@ -937,5 +930,5 @@ bool CacheMediaChunkBuffer::Check()
     return impl_->Check();
 }
 
-}
-}
+} // namespace Media
+} // namespace OHOS

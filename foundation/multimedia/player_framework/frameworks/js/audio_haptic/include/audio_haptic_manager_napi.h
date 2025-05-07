@@ -32,13 +32,11 @@ namespace Media {
 static const std::string AUDIO_HAPTIC_MANAGER_NAPI_CLASS_NAME = "AudioHapticManager";
 
 static const std::map<std::string, AudioLatencyMode> audioLatencyModeMap = {
-    {"AUDIO_LATENCY_MODE_NORMAL", AUDIO_LATENCY_MODE_NORMAL},
-    {"AUDIO_LATENCY_MODE_FAST", AUDIO_LATENCY_MODE_FAST}
+    { "AUDIO_LATENCY_MODE_NORMAL", AUDIO_LATENCY_MODE_NORMAL }, { "AUDIO_LATENCY_MODE_FAST", AUDIO_LATENCY_MODE_FAST }
 };
 
 static const std::map<std::string, AudioHapticType> audioHapticTypeMap = {
-    {"AUDIO_HAPTIC_TYPE_AUDIO", AUDIO_HAPTIC_TYPE_AUDIO},
-    {"AUDIO_HAPTIC_TYPE_HAPTIC", AUDIO_HAPTIC_TYPE_HAPTIC}
+    { "AUDIO_HAPTIC_TYPE_AUDIO", AUDIO_HAPTIC_TYPE_AUDIO }, { "AUDIO_HAPTIC_TYPE_HAPTIC", AUDIO_HAPTIC_TYPE_HAPTIC }
 };
 
 class AudioHapticManagerNapi {
@@ -49,7 +47,7 @@ public:
     ~AudioHapticManagerNapi();
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value GetAudioHapticManager(napi_env env, napi_callback_info info);
     static napi_status AddNamedProperty(napi_env env, napi_value object, const std::string name, int32_t enumValue);
@@ -57,16 +55,16 @@ private:
     static napi_value CreateAudioHapticTypeObject(napi_env env);
 
     static napi_value RegisterSource(napi_env env, napi_callback_info info);
-    static void AsyncRegisterSource(napi_env env, void *data);
+    static void AsyncRegisterSource(napi_env env, void* data);
     static napi_value UnregisterSource(napi_env env, napi_callback_info info);
     static napi_value SetAudioLatencyMode(napi_env env, napi_callback_info info);
     static napi_value SetStreamUsage(napi_env env, napi_callback_info info);
     static napi_value CreatePlayer(napi_env env, napi_callback_info info);
-    static void AsyncCreatePlayer(napi_env env, void *data);
+    static void AsyncCreatePlayer(napi_env env, void* data);
 
-    static void RegisterSourceAsyncCallbackComp(napi_env env, napi_status status, void *data);
-    static void UnregisterSourceAsyncCallbackComp(napi_env env, napi_status status, void *data);
-    static void CreatePlayerAsyncCallbackComp(napi_env env, napi_status status, void *data);
+    static void RegisterSourceAsyncCallbackComp(napi_env env, napi_status status, void* data);
+    static void UnregisterSourceAsyncCallbackComp(napi_env env, napi_status status, void* data);
+    static void CreatePlayerAsyncCallbackComp(napi_env env, napi_status status, void* data);
 
     static bool IsLegalAudioLatencyMode(int32_t latencyMode);
     static bool IsLegalAudioStreamUsage(int32_t streamUsage);
@@ -85,12 +83,12 @@ struct AudioHapticManagerAsyncContext {
     napi_async_work work;
     napi_deferred deferred;
     bool status;
-    AudioHapticManagerNapi *objectInfo;
+    AudioHapticManagerNapi* objectInfo;
     std::string audioUri;
     std::string hapticUri;
     std::shared_ptr<AudioHapticPlayer> audioHapticPlayer;
     int32_t sourceID;
-    AudioHapticPlayerOptions playerOptions {false, false};
+    AudioHapticPlayerOptions playerOptions { false, false };
     std::string errMessage;
     int32_t errCode;
 };

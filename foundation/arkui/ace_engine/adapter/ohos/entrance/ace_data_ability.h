@@ -35,8 +35,7 @@ public:
     void OnStop() override;
 
     int32_t Insert(const Uri& uri, const NativeRdb::ValuesBucket& value) override;
-    std::shared_ptr<NativeRdb::AbsSharedResultSet> Query(
-        const Uri& uri, const std::vector<std::string>& columns,
+    std::shared_ptr<NativeRdb::AbsSharedResultSet> Query(const Uri& uri, const std::vector<std::string>& columns,
         const NativeRdb::DataAbilityPredicates& predicates) override;
     int32_t Update(const Uri& uri, const NativeRdb::ValuesBucket& value,
         const NativeRdb::DataAbilityPredicates& predicates) override;

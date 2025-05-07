@@ -47,19 +47,20 @@ class EncoderAdapterCallback {
 public:
     virtual ~EncoderAdapterCallback() = default;
     virtual void OnError(MediaAVCodec::AVCodecErrorType type, int32_t errorCode) = 0;
-    virtual void OnOutputFormatChanged(const std::shared_ptr<Meta> &format) = 0;
+    virtual void OnOutputFormatChanged(const std::shared_ptr<Meta>& format) = 0;
 };
 
-class SurfaceEncoderAdapter : public std::enable_shared_from_this<SurfaceEncoderAdapter>  {
+class SurfaceEncoderAdapter : public std::enable_shared_from_this<SurfaceEncoderAdapter> {
 public:
     explicit SurfaceEncoderAdapter();
     ~SurfaceEncoderAdapter();
+
 public:
-    Status Init(const std::string &mime, bool isEncoder);
-    Status Configure(const std::shared_ptr<Meta> &meta);
-    Status SetWatermark(std::shared_ptr<AVBuffer> &waterMarkBuffer);
-    Status SetOutputBufferQueue(const sptr<AVBufferQueueProducer> &bufferQueueProducer);
-    Status SetEncoderAdapterCallback(const std::shared_ptr<EncoderAdapterCallback> &encoderAdapterCallback);
+    Status Init(const std::string& mime, bool isEncoder);
+    Status Configure(const std::shared_ptr<Meta>& meta);
+    Status SetWatermark(std::shared_ptr<AVBuffer>& waterMarkBuffer);
+    Status SetOutputBufferQueue(const sptr<AVBufferQueueProducer>& bufferQueueProducer);
+    Status SetEncoderAdapterCallback(const std::shared_ptr<EncoderAdapterCallback>& encoderAdapterCallback);
     Status SetInputSurface(sptr<Surface> surface);
     Status SetTransCoderMode();
     sptr<Surface> GetInputSurface();
@@ -71,31 +72,31 @@ public:
     Status Reset();
     Status Release();
     Status NotifyEos(int64_t pts);
-    Status SetParameter(const std::shared_ptr<Meta> &parameter);
+    Status SetParameter(const std::shared_ptr<Meta>& parameter);
     std::shared_ptr<Meta> GetOutputFormat();
     void TransCoderOnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
-    void SetFaultEvent(const std::string &errMsg);
-    void SetFaultEvent(const std::string &errMsg, int32_t ret);
-    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string &bundleName, uint64_t instanceId);
-    void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> &attribute,
-        std::shared_ptr<Format> &parameter);
+    void SetFaultEvent(const std::string& errMsg);
+    void SetFaultEvent(const std::string& errMsg, int32_t ret);
+    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId);
+    void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<Format>& attribute, std::shared_ptr<Format>& parameter);
 
     std::shared_ptr<EncoderAdapterCallback> encoderAdapterCallback_;
 
 private:
     void ReleaseBuffer();
-    void ConfigureGeneralFormat(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta);
-    void ConfigureAboutRGBA(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta);
-    void ConfigureEnableFormat(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta);
-    void ConfigureAboutEnableTemporalScale(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta);
-    bool CheckFrames(int64_t currentPts, int64_t &checkFramesPauseTime);
-    void GetCurrentTime(int64_t &currentTime);
+    void ConfigureGeneralFormat(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta);
+    void ConfigureAboutRGBA(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta);
+    void ConfigureEnableFormat(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta);
+    void ConfigureAboutEnableTemporalScale(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta);
+    bool CheckFrames(int64_t currentPts, int64_t& checkFramesPauseTime);
+    void GetCurrentTime(int64_t& currentTime);
 
     std::shared_ptr<MediaAVCodec::AVCodecVideoEncoder> codecServer_;
     sptr<AVBufferQueueProducer> outputBufferQueueProducer_;
 
-    std::shared_ptr<Task> releaseBufferTask_{nullptr};
+    std::shared_ptr<Task> releaseBufferTask_ { nullptr };
     std::mutex releaseBufferMutex_;
     std::condition_variable releaseBufferCondition_;
     std::vector<uint32_t> indexs_;
@@ -108,21 +109,21 @@ private:
     std::mutex checkFramesMutex_;
     std::mutex stopMutex_;
     std::condition_variable stopCondition_;
-    int64_t stopTime_{-1};
-    std::atomic<int64_t> eosPts_{UINT32_MAX};
-    std::atomic<int64_t> currentPts_{-1};
-    int64_t totalPauseTime_{0};
+    int64_t stopTime_ { -1 };
+    std::atomic<int64_t> eosPts_ { UINT32_MAX };
+    std::atomic<int64_t> currentPts_ { -1 };
+    int64_t totalPauseTime_ { 0 };
 
-    int64_t startBufferTime_{-1};
-    int64_t lastBufferTime_{-1};
+    int64_t startBufferTime_ { -1 };
+    int64_t lastBufferTime_ { -1 };
     bool isStart_ = false;
     bool isResume_ = false;
     std::string codecMimeType_;
     std::string bundleName_;
-    uint64_t instanceId_{0};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
+    uint64_t instanceId_ { 0 };
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
 };
-} // namespace MediaAVCodec
+} // namespace Media
 } // namespace OHOS
 #endif // FILTERS_SURFACE_ENCODER_ADAPTER_H

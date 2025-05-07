@@ -23,24 +23,23 @@ namespace OHOS {
 namespace PreferencesJsKit {
 JSPreferencesObserver::JSPreferencesObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback, bool sendabel)
     : JSObserver(uvQueue, callback, sendabel)
-{
-}
+{}
 
-void JSPreferencesObserver::OnChange(const std::string &key)
+void JSPreferencesObserver::OnChange(const std::string& key)
 {
-    AsyncCall([key](napi_env env, bool sendable, int &argc, napi_value *argv) {
+    AsyncCall([key](napi_env env, bool sendable, int& argc, napi_value* argv) {
         argc = 1;
         argv[0] = sendable ? Utils::ConvertToSendable(env, key) : JSUtils::Convert2JSValue(env, key);
     });
     LOG_DEBUG("OnChange key end");
 }
 
-void JSPreferencesObserver::OnChange(const std::map<std::string, PreferencesValue> &records)
+void JSPreferencesObserver::OnChange(const std::map<std::string, PreferencesValue>& records)
 {
-    AsyncCall([records](napi_env env, bool sendable, int &argc, napi_value *argv) {
+    AsyncCall([records](napi_env env, bool sendable, int& argc, napi_value* argv) {
         napi_value result;
         std::vector<napi_property_descriptor> descriptors;
-        for (const auto &[key, value] : records) {
+        for (const auto& [key, value] : records) {
             descriptors.push_back(napi_property_descriptor(
                 DECLARE_NAPI_DEFAULT_PROPERTY(key.c_str(), Utils::ConvertToSendable(env, value.value_))));
         }

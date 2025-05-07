@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef NET_PACKET_H
 #define NET_PACKET_H
 
@@ -34,12 +34,12 @@ namespace MMI {
 class NetPacket : public StreamBuffer {
 public:
     explicit NetPacket(MmiMessageId msgId);
-    NetPacket(const NetPacket &pkt);
-    NetPacket &operator = (const NetPacket &pkt);
+    NetPacket(const NetPacket& pkt);
+    NetPacket& operator=(const NetPacket& pkt);
     DISALLOW_MOVE(NetPacket);
     virtual ~NetPacket();
 
-    virtual void MakeData(StreamBuffer &buf) const;
+    virtual void MakeData(StreamBuffer& buf) const;
 
     size_t GetSize() const
     {
@@ -49,7 +49,7 @@ public:
     {
         return (static_cast<int32_t>(sizeof(PackHead)) + wPos_);
     }
-    const char *GetData() const
+    const char* GetData() const
     {
         return Data();
     }

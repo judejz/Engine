@@ -27,9 +27,8 @@
 #include "multi_ver_natural_store.h"
 
 namespace DistributedDB {
-MultiVerNaturalStoreConnection::MultiVerNaturalStoreConnection(MultiVerNaturalStore *kvDB)
-    : SyncAbleKvDBConnection(kvDB),
-      writeHandle_(nullptr)
+MultiVerNaturalStoreConnection::MultiVerNaturalStoreConnection(MultiVerNaturalStore* kvDB)
+    : SyncAbleKvDBConnection(kvDB), writeHandle_(nullptr)
 {}
 
 MultiVerNaturalStoreConnection::~MultiVerNaturalStoreConnection()
@@ -38,7 +37,7 @@ MultiVerNaturalStoreConnection::~MultiVerNaturalStoreConnection()
 }
 
 // Get the value from the database
-int MultiVerNaturalStoreConnection::Get(const IOption &option, const Key &key, Value &value) const
+int MultiVerNaturalStoreConnection::Get(const IOption& option, const Key& key, Value& value) const
 {
     int errCode = CheckDataStatus(key, {}, false);
     if (errCode != E_OK) {
@@ -67,7 +66,7 @@ int MultiVerNaturalStoreConnection::Get(const IOption &option, const Key &key, V
 }
 
 // Put the value to the database
-int MultiVerNaturalStoreConnection::Put(const IOption &option, const Key &key, const Value &value)
+int MultiVerNaturalStoreConnection::Put(const IOption& option, const Key& key, const Value& value)
 {
     bool isAuto = false;
     int errCode = CheckDataStatus(key, value, false);
@@ -99,7 +98,7 @@ int MultiVerNaturalStoreConnection::Put(const IOption &option, const Key &key, c
 }
 
 // Delete the value from the database
-int MultiVerNaturalStoreConnection::Delete(const IOption &option, const Key &key)
+int MultiVerNaturalStoreConnection::Delete(const IOption& option, const Key& key)
 {
     int errCode = CheckDataStatus(key, {}, true);
     if (errCode != E_OK) {
@@ -129,7 +128,7 @@ int MultiVerNaturalStoreConnection::Delete(const IOption &option, const Key &key
 }
 
 // Clear all the data from the database
-int MultiVerNaturalStoreConnection::Clear(const IOption &option)
+int MultiVerNaturalStoreConnection::Clear(const IOption& option)
 {
     bool isAuto = false;
     std::lock_guard<std::mutex> lock(writeMutex_);
@@ -155,8 +154,8 @@ int MultiVerNaturalStoreConnection::Clear(const IOption &option)
 }
 
 // Get all the data from the database
-int MultiVerNaturalStoreConnection::GetEntries(const IOption &option,
-    const Key &keyPrefix, std::vector<Entry> &entries) const
+int MultiVerNaturalStoreConnection::GetEntries(
+    const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     {
         std::lock_guard<std::mutex> lock(writeMutex_);
@@ -176,13 +175,13 @@ int MultiVerNaturalStoreConnection::GetEntries(const IOption &option,
 }
 
 // Put the batch values to the database.
-int MultiVerNaturalStoreConnection::PutBatch(const IOption &option, const std::vector<Entry> &entries)
+int MultiVerNaturalStoreConnection::PutBatch(const IOption& option, const std::vector<Entry>& entries)
 {
     bool isAuto = false;
     if (entries.empty() || entries.size() > DBConstant::MAX_BATCH_SIZE) {
         return -E_INVALID_ARGS;
     }
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         if (CheckDataStatus(item.key, item.value, false) != E_OK) {
             return -E_INVALID_ARGS;
         }
@@ -197,7 +196,7 @@ int MultiVerNaturalStoreConnection::PutBatch(const IOption &option, const std::v
         return errCode;
     }
 
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         errCode = writeHandle_->Put(item.key, item.value);
         if (errCode != E_OK) {
             if (isAuto) {
@@ -214,7 +213,7 @@ int MultiVerNaturalStoreConnection::PutBatch(const IOption &option, const std::v
 }
 
 // Delete the batch values from the database.
-int MultiVerNaturalStoreConnection::DeleteBatch(const IOption &option, const std::vector<Key> &keys)
+int MultiVerNaturalStoreConnection::DeleteBatch(const IOption& option, const std::vector<Key>& keys)
 {
     if (keys.empty() || keys.size() > DBConstant::MAX_BATCH_SIZE) {
         LOGE("[MultiVer]DeleteBatch size[%zu]!", keys.size());
@@ -234,7 +233,7 @@ int MultiVerNaturalStoreConnection::DeleteBatch(const IOption &option, const std
 
     // delete automatic
     bool needCommit = false;
-    for (const auto &item : keys) {
+    for (const auto& item : keys) {
         errCode = writeHandle_->Delete(item);
         if (errCode == E_OK) {
             needCommit = true;
@@ -260,7 +259,7 @@ int MultiVerNaturalStoreConnection::DeleteBatch(const IOption &option, const std
     return errCode;
 }
 
-int MultiVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
+int MultiVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot*& snapshot) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -292,14 +291,14 @@ int MultiVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
 }
 
 // Release the created snapshot
-void MultiVerNaturalStoreConnection::ReleaseSnapshot(IKvDBSnapshot *&snapshot)
+void MultiVerNaturalStoreConnection::ReleaseSnapshot(IKvDBSnapshot*& snapshot)
 {
     if (snapshot == nullptr) {
         return;
     }
 
     std::lock_guard<std::mutex> lock(snapshotMutex_);
-    static_cast<MultiVerNaturalStoreSnapshot *>(snapshot)->Close();
+    static_cast<MultiVerNaturalStoreSnapshot*>(snapshot)->Close();
     snapshots_.erase(snapshot);
     delete snapshot;
     snapshot = nullptr;
@@ -393,7 +392,7 @@ int MultiVerNaturalStoreConnection::RollBackTransactionInner()
     return errCode;
 }
 
-int MultiVerNaturalStoreConnection::StartTransactionInner(bool &isAuto)
+int MultiVerNaturalStoreConnection::StartTransactionInner(bool& isAuto)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -422,8 +421,7 @@ int MultiVerNaturalStoreConnection::StartTransactionInner(bool &isAuto)
     return E_OK;
 }
 
-int MultiVerNaturalStoreConnection::TranslateObserverModeToEventTypes(unsigned mode,
-    std::list<int> &eventTypes) const
+int MultiVerNaturalStoreConnection::TranslateObserverModeToEventTypes(unsigned mode, std::list<int>& eventTypes) const
 {
     if (mode != NATURAL_STORE_COMMIT_EVENT) {
         return -E_NOT_SUPPORT;
@@ -433,7 +431,7 @@ int MultiVerNaturalStoreConnection::TranslateObserverModeToEventTypes(unsigned m
     }
 }
 
-int MultiVerNaturalStoreConnection::Rekey(const CipherPassword &passwd)
+int MultiVerNaturalStoreConnection::Rekey(const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -459,7 +457,7 @@ int MultiVerNaturalStoreConnection::Rekey(const CipherPassword &passwd)
     return errCode;
 }
 
-int MultiVerNaturalStoreConnection::Export(const std::string &filePath, const CipherPassword &passwd)
+int MultiVerNaturalStoreConnection::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -467,7 +465,7 @@ int MultiVerNaturalStoreConnection::Export(const std::string &filePath, const Ci
     return kvDB_->Export(filePath, passwd);
 }
 
-int MultiVerNaturalStoreConnection::Import(const std::string &filePath, const CipherPassword &passwd)
+int MultiVerNaturalStoreConnection::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -490,9 +488,9 @@ int MultiVerNaturalStoreConnection::Import(const std::string &filePath, const Ci
     return errCode;
 }
 
-bool MultiVerNaturalStoreConnection::CheckDeletedKeys(const std::vector<Key> &keys)
+bool MultiVerNaturalStoreConnection::CheckDeletedKeys(const std::vector<Key>& keys)
 {
-    for (const auto &item : keys) {
+    for (const auto& item : keys) {
         if (item.empty() || item.size() > DBConstant::MAX_KEY_SIZE) {
             return false;
         }
@@ -500,17 +498,17 @@ bool MultiVerNaturalStoreConnection::CheckDeletedKeys(const std::vector<Key> &ke
     return true;
 }
 
-int MultiVerNaturalStoreConnection::CheckDataStatus(const Key &key, const Value &value, bool isDeleted) const
+int MultiVerNaturalStoreConnection::CheckDataStatus(const Key& key, const Value& value, bool isDeleted) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    return static_cast<MultiVerNaturalStore *>(kvDB_)->CheckDataStatus(key, value, isDeleted);
+    return static_cast<MultiVerNaturalStore*>(kvDB_)->CheckDataStatus(key, value, isDeleted);
 }
 
-MultiVerStorageExecutor *MultiVerNaturalStoreConnection::GetHandle(bool isWrite, int &errCode) const
+MultiVerStorageExecutor* MultiVerNaturalStoreConnection::GetHandle(bool isWrite, int& errCode) const
 {
-    MultiVerNaturalStore *multiVerNatureStore = GetDB<MultiVerNaturalStore>();
+    MultiVerNaturalStore* multiVerNatureStore = GetDB<MultiVerNaturalStore>();
     if (multiVerNatureStore == nullptr) {
         errCode = -E_INVALID_DB;
         return nullptr;

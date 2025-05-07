@@ -22,97 +22,97 @@
 
 class OptionParser {
 public:
-    int32_t Parse(int32_t argc, const char **argv);
+    int32_t Parse(int32_t argc, const char** argv);
     std::string GetErrorString();
 
     template<typename T>
-    int32_t AddOption(const std::string &shortOpt, const std::string &longOpt, T &result)
+    int32_t AddOption(const std::string& shortOpt, const std::string& longOpt, T& result)
     {
         return 0;
     }
 
     template<>
-    int32_t AddOption<int32_t>(const std::string &shortOpt, const std::string &longOpt, int32_t &result)
+    int32_t AddOption<int32_t>(const std::string& shortOpt, const std::string& longOpt, int32_t& result)
     {
         return AddOption(shortOpt, longOpt, &result, Option::ValueType::i32);
     }
 
     template<>
-    int32_t AddOption<uint32_t>(const std::string &shortOpt, const std::string &longOpt, uint32_t &result)
+    int32_t AddOption<uint32_t>(const std::string& shortOpt, const std::string& longOpt, uint32_t& result)
     {
         return AddOption(shortOpt, longOpt, &result, Option::ValueType::u32);
     }
 
     template<>
-    int32_t AddOption<int64_t>(const std::string &shortOpt, const std::string &longOpt, int64_t &result)
+    int32_t AddOption<int64_t>(const std::string& shortOpt, const std::string& longOpt, int64_t& result)
     {
         return AddOption(shortOpt, longOpt, &result, Option::ValueType::i64);
     }
 
     template<>
-    int32_t AddOption<double>(const std::string &shortOpt, const std::string &longOpt, double &result)
+    int32_t AddOption<double>(const std::string& shortOpt, const std::string& longOpt, double& result)
     {
         return AddOption(shortOpt, longOpt, &result, Option::ValueType::f64);
     }
 
     template<>
-    int32_t AddOption<std::string>(const std::string &shortOpt, const std::string &longOpt, std::string &result)
+    int32_t AddOption<std::string>(const std::string& shortOpt, const std::string& longOpt, std::string& result)
     {
         return AddOption(shortOpt, longOpt, &result, Option::ValueType::str);
     }
 
     template<>
-    int32_t AddOption<bool>(const std::string &shortOpt, const std::string &longOpt, bool &result)
+    int32_t AddOption<bool>(const std::string& shortOpt, const std::string& longOpt, bool& result)
     {
         return AddOption(shortOpt, longOpt, &result, Option::ValueType::bol);
     }
 
     template<typename T>
-    int32_t AddArguments(T &result)
+    int32_t AddArguments(T& result)
     {
         return 0;
     }
 
     template<>
-    int32_t AddArguments<int32_t>(int32_t &result)
+    int32_t AddArguments<int32_t>(int32_t& result)
     {
         return AddArguments(&result, Argument::ValueType::i32);
     }
 
     template<>
-    int32_t AddArguments<uint32_t>(uint32_t &result)
+    int32_t AddArguments<uint32_t>(uint32_t& result)
     {
         return AddArguments(&result, Argument::ValueType::u32);
     }
 
     template<>
-    int32_t AddArguments<int64_t>(int64_t &result)
+    int32_t AddArguments<int64_t>(int64_t& result)
     {
         return AddArguments(&result, Argument::ValueType::i64);
     }
 
     template<>
-    int32_t AddArguments<double>(double &result)
+    int32_t AddArguments<double>(double& result)
     {
         return AddArguments(&result, Argument::ValueType::f64);
     }
 
     template<>
-    int32_t AddArguments<std::string>(std::string &result)
+    int32_t AddArguments<std::string>(std::string& result)
     {
         return AddArguments(&result, Argument::ValueType::str);
     }
 
     int32_t GetSkippedArgc();
-    const char **GetSkippedArgv();
+    const char** GetSkippedArgv();
 
 private:
-    int32_t ParseArgument(const char *arg, const char *arg2);
-    int32_t ParseArgc(const char *arg, const char *arg2);
-    int32_t ParseShortOption(const char *arg1, const char *arg2);
-    int32_t ParseLongEqualOption(const char *arg, const char *arg2);
-    int32_t ParseLongOption(const char *arg1, const char *arg2);
-    int32_t AddSkipped(const char *arg, const char *arg2);
+    int32_t ParseArgument(const char* arg, const char* arg2);
+    int32_t ParseArgc(const char* arg, const char* arg2);
+    int32_t ParseShortOption(const char* arg1, const char* arg2);
+    int32_t ParseLongEqualOption(const char* arg, const char* arg2);
+    int32_t ParseLongOption(const char* arg1, const char* arg2);
+    int32_t AddSkipped(const char* arg, const char* arg2);
 
     struct Option {
         const std::string so;
@@ -124,7 +124,7 @@ private:
             double f64;
             std::string str;
             bool bl;
-        } *result;
+        } * result;
         enum class ValueType {
             i32,
             u32,
@@ -135,8 +135,7 @@ private:
         } type;
     };
 
-    int32_t AddOption(const std::string &shortOpt,
-                      const std::string &longOpt, void *result, Option::ValueType type);
+    int32_t AddOption(const std::string& shortOpt, const std::string& longOpt, void* result, Option::ValueType type);
 
     struct Argument {
         union Value {
@@ -145,7 +144,7 @@ private:
             int64_t i64;
             double f64;
             std::string str;
-        } *result;
+        } * result;
         enum class ValueType {
             i32,
             u32,
@@ -155,11 +154,11 @@ private:
         } type;
     };
 
-    int32_t AddArguments(void *result, Argument::ValueType type);
+    int32_t AddArguments(void* result, Argument::ValueType type);
 
     std::list<struct Argument> arguments;
     std::vector<struct Option> options;
-    std::vector<const char *> skipped;
+    std::vector<const char*> skipped;
     std::string error = "";
 };
 

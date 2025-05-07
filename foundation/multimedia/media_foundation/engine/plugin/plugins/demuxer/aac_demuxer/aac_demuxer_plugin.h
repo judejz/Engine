@@ -28,20 +28,20 @@ namespace Plugin {
 namespace AacDemuxer {
 struct AudioDemuxerUserArg {
     uint32_t fileSize;
-    void *priv;
+    void* priv;
 };
 
 struct AACDemuxerRst {
     uint64_t usedInputLength;
-    uint8_t  *frameBuffer;
+    uint8_t* frameBuffer;
     uint32_t frameLength;
     uint64_t inputNeedOffsetSize;
 
     uint32_t frameBitrateKbps;
     uint32_t frameSampleRate;
-    uint8_t  frameChannels;
-    uint8_t  mpegVersion;
-    uint8_t  audioLayer;
+    uint8_t frameChannels;
+    uint8_t mpegVersion;
+    uint8_t audioLayer;
     uint32_t samplesPerFrame;
 };
 
@@ -49,12 +49,12 @@ class AACDemuxerPlugin : public DemuxerPlugin {
 public:
     explicit AACDemuxerPlugin(std::string name);
     ~AACDemuxerPlugin() override;
-    Status Init()    override;
-    Status Deinit()  override;
+    Status Init() override;
+    Status Deinit() override;
     Status Prepare() override;
-    Status Reset()   override;
-    Status Start()   override;
-    Status Stop()    override;
+    Status Reset() override;
+    Status Start() override;
+    Status Stop() override;
     Status GetParameter(Tag tag, ValueType& value) override;
     Status SetParameter(Tag tag, const ValueType& value) override;
     std::shared_ptr<Allocator> GetAllocator() override;
@@ -71,24 +71,24 @@ public:
 
 private:
     struct IOContext {
-        std::shared_ptr<DataSource> dataSource {nullptr};
-        int64_t offset {0};
-        bool eos {false};
+        std::shared_ptr<DataSource> dataSource { nullptr };
+        int64_t offset { 0 };
+        bool eos { false };
     };
     Status DoReadFromSource(uint32_t readSize);
     Status GetDataFromSource();
-    int GetFrameLength(const uint8_t *data);
-    int AudioDemuxerAACOpen(AudioDemuxerUserArg *userArg);
+    int GetFrameLength(const uint8_t* data);
+    int AudioDemuxerAACOpen(AudioDemuxerUserArg* userArg);
     int AudioDemuxerAACClose();
-    int AudioDemuxerAACPrepare(const uint8_t *buf, uint32_t len, AACDemuxerRst *rst);
-    int AudioDemuxerAACProcess(const uint8_t *buffer, uint32_t bufferLen, AACDemuxerRst *rst);
-    int AudioDemuxerAACFreeFrame(uint8_t *frame);
+    int AudioDemuxerAACPrepare(const uint8_t* buf, uint32_t len, AACDemuxerRst* rst);
+    int AudioDemuxerAACProcess(const uint8_t* buffer, uint32_t bufferLen, AACDemuxerRst* rst);
+    int AudioDemuxerAACFreeFrame(uint8_t* frame);
 
     AACDemuxerRst aacDemuxerRst_;
     IOContext ioContext_;
     uint64_t fileSize_;
     bool isSeekable_;
-    unsigned char *inIoBuffer_;
+    unsigned char* inIoBuffer_;
     int inIoBufferSize_;
     unsigned int ioDataRemainSize_;
 };

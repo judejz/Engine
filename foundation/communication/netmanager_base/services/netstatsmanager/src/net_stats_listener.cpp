@@ -26,7 +26,7 @@ namespace NetManagerStandard {
 namespace {
 using namespace OHOS::EventFwk;
 constexpr const char* UID = "uid";
-NetStatsListener::StatsCallback onUidRemove = [](const Want &want) {
+NetStatsListener::StatsCallback onUidRemove = [](const Want& want) {
     uint32_t uid = want.GetIntParam(UID, 0);
     auto handler = std::make_unique<NetStatsDataHandler>();
     NETMGR_LOG_D("Net Manager delete uid, uid:[%{public}d]", uid);
@@ -34,12 +34,12 @@ NetStatsListener::StatsCallback onUidRemove = [](const Want &want) {
 };
 } // namespace
 
-NetStatsListener::NetStatsListener(const EventFwk::CommonEventSubscribeInfo &sp) : CommonEventSubscriber(sp)
+NetStatsListener::NetStatsListener(const EventFwk::CommonEventSubscribeInfo& sp) : CommonEventSubscriber(sp)
 {
     callbackMap_[CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED] = onUidRemove;
 }
 
-void NetStatsListener::RegisterStatsCallback(const std::string &event, StatsCallback callback)
+void NetStatsListener::RegisterStatsCallback(const std::string& event, StatsCallback callback)
 {
     if (callbackMap_.find(event) != callbackMap_.end()) {
         NETMGR_LOG_W("Key %{public}s has been assigned and will be replaced", event.c_str());
@@ -48,10 +48,10 @@ void NetStatsListener::RegisterStatsCallback(const std::string &event, StatsCall
     NETMGR_LOG_I("NetStatsListener RegisterStatsCallback is successful");
 }
 
-void NetStatsListener::OnReceiveEvent(const CommonEventData &data)
+void NetStatsListener::OnReceiveEvent(const CommonEventData& data)
 {
     NETMGR_LOG_I("NetStatsListener::OnReceiveEvent(), event:[%{public}s], data:[%{public}s], code:[%{public}d]",
-                 data.GetWant().GetAction().c_str(), data.GetData().c_str(), data.GetCode());
+        data.GetWant().GetAction().c_str(), data.GetData().c_str(), data.GetCode());
 
     auto want = data.GetWant();
     auto callback = callbackMap_.find(want.GetAction());

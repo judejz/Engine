@@ -42,11 +42,11 @@ std::vector<std::shared_ptr<Plugin::PluginInfo>> Intersections(
     }
     return intersections;
 }
-}
+} // namespace
 static AutoRegisterFilter<MuxerFilter> g_registerFilterHelper("builtin.recorder.muxer");
 
-MuxerFilter::MuxerFilter(std::string name) : FilterBase(std::move(name)),
-    muxerDataSink_(std::make_shared<MuxerDataSink>())
+MuxerFilter::MuxerFilter(std::string name)
+    : FilterBase(std::move(name)), muxerDataSink_(std::make_shared<MuxerDataSink>())
 {
     filterType_ = FilterType::MUXER;
 }
@@ -74,7 +74,7 @@ bool MuxerFilter::UpdateAndInitPluginByInfo(const std::shared_ptr<Plugin::Plugin
                 return true;
             }
             MEDIA_LOG_W("reuse previous plugin " PUBLIC_LOG_S " failed, will create new plugin",
-                        targetPluginInfo_->name.c_str());
+                targetPluginInfo_->name.c_str());
         }
         plugin_->Deinit();
     }
@@ -94,11 +94,8 @@ bool MuxerFilter::UpdateAndInitPluginByInfo(const std::shared_ptr<Plugin::Plugin
     return true;
 }
 
-bool MuxerFilter::Negotiate(const std::string& inPort,
-                            const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                            Plugin::Capability& negotiatedCap,
-                            const Plugin::Meta& upstreamParams,
-                            Plugin::Meta& downstreamParams)
+bool MuxerFilter::Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+    Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     if (state_ != FilterState::PREPARING) {
         MEDIA_LOG_W("muxer filter is not in preparing when negotiate");
@@ -111,7 +108,7 @@ bool MuxerFilter::Negotiate(const std::string& inPort,
     }
     MEDIA_LOG_I("all track caps has been received, start negotiating downstream");
     auto candidate = FindAvailablePluginsByOutputMime(containerMime_, Plugin::PluginType::MUXER);
-    for (const auto& cache: capabilityCache_) {
+    for (const auto& cache : capabilityCache_) {
         auto tmp = FindAvailablePlugins(cache.second, Plugin::PluginType::MUXER);
         candidate = Intersections(candidate, tmp);
         if (candidate.empty()) {
@@ -139,14 +136,12 @@ ErrorCode MuxerFilter::AddTrackThenConfigure(const std::pair<std::string, Plugin
         MEDIA_LOG_E("muxer plugin add track failed");
         return isTranSuccess;
     }
-    trackInfos_.emplace_back(TrackInfo{static_cast<int32_t>(trackId), metaPair.first, false});
+    trackInfos_.emplace_back(TrackInfo { static_cast<int32_t>(trackId), metaPair.first, false });
     auto parameterMap = PluginParameterTable::GetInstance().FindAllowedParameterMap(filterType_);
     for (const auto& keyPair : parameterMap) {
         Plugin::ValueType outValue;
         auto isGetSuccess = metaPair.second.GetData(static_cast<Plugin::Tag>(keyPair.first), outValue);
-        if (isGetSuccess &&
-            (keyPair.second.second & PARAM_SET) &&
-            keyPair.second.first(keyPair.first, outValue)) {
+        if (isGetSuccess && (keyPair.second.second & PARAM_SET) && keyPair.second.first(keyPair.first, outValue)) {
             plugin_->SetTrackParameter(trackId, keyPair.first, outValue);
         } else {
             if (!Plugin::HasTagInfo(keyPair.first)) {
@@ -163,7 +158,7 @@ ErrorCode MuxerFilter::AddTrackThenConfigure(const std::pair<std::string, Plugin
 ErrorCode MuxerFilter::ConfigureToStart()
 {
     ErrorCode ret;
-    for (const auto& cache: metaCache_) {
+    for (const auto& cache : metaCache_) {
         ret = AddTrackThenConfigure(cache);
         if (ret != ErrorCode::SUCCESS) {
             MEDIA_LOG_E("add and configure for track from inPort " PUBLIC_LOG_S " failed", cache.first.c_str());
@@ -184,12 +179,12 @@ ErrorCode MuxerFilter::ConfigureToStart()
     return ret;
 }
 bool MuxerFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                            Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     std::string tmp;
-    if (!upstreamMeta->Get<Plugin::Tag::MIME>(tmp))  {
+    if (!upstreamMeta->Get<Plugin::Tag::MIME>(tmp)) {
         MEDIA_LOG_E("stream meta must contain mime, which is not found in current stream from port " PUBLIC_LOG_S,
-                    inPort.c_str());
+            inPort.c_str());
         return false;
     }
     metaCache_.emplace_back(std::make_pair(inPort, *upstreamMeta));
@@ -211,11 +206,11 @@ bool MuxerFilter::Configure(const std::string& inPort, const std::shared_ptr<con
     auto ret = ConfigureToStart();
     if (ret != ErrorCode::SUCCESS) {
         MEDIA_LOG_E("muxer filter configure and start error");
-        OnEvent({name_, EventType::EVENT_ERROR, ret});
+        OnEvent({ name_, EventType::EVENT_ERROR, ret });
         return false;
     }
     state_ = FilterState::READY;
-    OnEvent({name_, EventType::EVENT_READY});
+    OnEvent({ name_, EventType::EVENT_READY });
     MEDIA_LOG_I("muxer send EVENT_READY");
     return true;
 }
@@ -226,7 +221,7 @@ ErrorCode MuxerFilter::SetOutputFormat(std::string containerMime)
     return ErrorCode::SUCCESS;
 }
 
-ErrorCode MuxerFilter::AddTrack(std::shared_ptr<InPort> &trackPort)
+ErrorCode MuxerFilter::AddTrack(std::shared_ptr<InPort>& trackPort)
 {
     if (state_ != FilterState::INITIALIZED) {
         return ErrorCode::ERROR_INVALID_OPERATION;
@@ -317,7 +312,7 @@ ErrorCode MuxerFilter::PushData(const std::string& inPort, const AVBufferPtr& bu
     return ErrorCode::SUCCESS;
 }
 
-Plugin::Status MuxerFilter::MuxerDataSink::WriteAt(int64_t offset, const std::shared_ptr<Plugin::Buffer> &buffer)
+Plugin::Status MuxerFilter::MuxerDataSink::WriteAt(int64_t offset, const std::shared_ptr<Plugin::Buffer>& buffer)
 {
     if (muxerFilter_ != nullptr) {
         muxerFilter_->outPorts_[0]->PushData(buffer, offset);
@@ -330,7 +325,7 @@ ErrorCode MuxerFilter::Start()
     eos_ = false;
     return FilterBase::Start();
 }
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // RECORDER_SUPPORT

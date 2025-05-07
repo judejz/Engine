@@ -22,10 +22,10 @@ namespace OHOS {
 namespace NetsysNative {
 class NetDiagCallbackProxy : public IRemoteProxy<INetDiagCallback> {
 public:
-    explicit NetDiagCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NetDiagCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetDiagCallbackProxy() = default;
 
-    int32_t OnNotifyPingResult(const NetDiagPingResult &pingResult) override;
+    int32_t OnNotifyPingResult(const NetDiagPingResult& pingResult) override;
 
 private:
     static inline BrokerDelegator<NetDiagCallbackProxy> delegator_;

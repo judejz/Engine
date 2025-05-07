@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUICheckboxGroupModifier* GetCheckboxGroupModifier();
 const CJUICheckboxGroupModifier* GetCJUICheckboxGroupModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_CHECKBOXGROUP_MODIFIER_H

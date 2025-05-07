@@ -79,8 +79,8 @@ std::map<std::string, int32_t> TO_GESTURE_TYPE = {
     { "fourFingersSwipe", FOUR_FINGERS_SWIPE },
     { "rotate", ROTATE },
     { "threeFingersTap", THREE_FINGERS_TAP },
-    { "joystick", JOYSTICK},
-    { "fingerprint", FINGERPRINT},
+    { "joystick", JOYSTICK },
+    { "fingerprint", FINGERPRINT },
 };
 
 struct MonitorInfo {
@@ -88,8 +88,8 @@ struct MonitorInfo {
     int32_t fingers;
 };
 
-std::map<JsJoystickEvent::Axis, PointerEvent::AxisType> g_joystickAxisType = {
-    { JsJoystickEvent::Axis::ABS_X, PointerEvent::AXIS_TYPE_ABS_X },
+std::map<JsJoystickEvent::Axis, PointerEvent::AxisType> g_joystickAxisType = { { JsJoystickEvent::Axis::ABS_X,
+                                                                                   PointerEvent::AXIS_TYPE_ABS_X },
     { JsJoystickEvent::Axis::ABS_Y, PointerEvent::AXIS_TYPE_ABS_Y },
     { JsJoystickEvent::Axis::ABS_Z, PointerEvent::AXIS_TYPE_ABS_Z },
     { JsJoystickEvent::Axis::ABS_RZ, PointerEvent::AXIS_TYPE_ABS_RZ },
@@ -97,11 +97,10 @@ std::map<JsJoystickEvent::Axis, PointerEvent::AxisType> g_joystickAxisType = {
     { JsJoystickEvent::Axis::ABS_BRAKE, PointerEvent::AXIS_TYPE_ABS_BRAKE },
     { JsJoystickEvent::Axis::ABS_HAT0X, PointerEvent::AXIS_TYPE_ABS_HAT0X },
     { JsJoystickEvent::Axis::ABS_HAT0Y, PointerEvent::AXIS_TYPE_ABS_HAT0Y },
-    { JsJoystickEvent::Axis::ABS_THROTTLE, PointerEvent::AXIS_TYPE_ABS_THROTTLE }
-};
+    { JsJoystickEvent::Axis::ABS_THROTTLE, PointerEvent::AXIS_TYPE_ABS_THROTTLE } };
 
-std::map<JsJoystickEvent::Button, int32_t> g_joystickButtonType = {
-    { JsJoystickEvent::Button::BUTTON_TL2, PointerEvent::JOYSTICK_BUTTON_TL2 },
+std::map<JsJoystickEvent::Button, int32_t> g_joystickButtonType = { { JsJoystickEvent::Button::BUTTON_TL2,
+                                                                        PointerEvent::JOYSTICK_BUTTON_TL2 },
     { JsJoystickEvent::Button::BUTTON_TR2, PointerEvent::JOYSTICK_BUTTON_TR2 },
     { JsJoystickEvent::Button::BUTTON_TL, PointerEvent::JOYSTICK_BUTTON_TL },
     { JsJoystickEvent::Button::BUTTON_TR, PointerEvent::JOYSTICK_BUTTON_TR },
@@ -129,8 +128,7 @@ std::map<JsJoystickEvent::Button, int32_t> g_joystickButtonType = {
     { JsJoystickEvent::Button::BUTTON_DEAD, PointerEvent::JOYSTICK_BUTTON_DEAD },
     { JsJoystickEvent::Button::BUTTON_C, PointerEvent::JOYSTICK_BUTTON_C },
     { JsJoystickEvent::Button::BUTTON_Z, PointerEvent::JOYSTICK_BUTTON_Z },
-    { JsJoystickEvent::Button::BUTTON_MODE, PointerEvent::JOYSTICK_BUTTON_MODE }
-};
+    { JsJoystickEvent::Button::BUTTON_MODE, PointerEvent::JOYSTICK_BUTTON_MODE } };
 
 void CleanData(MonitorInfo** monitorInfo, uv_work_t** work)
 {
@@ -178,8 +176,8 @@ void InputMonitor::OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) cons
 {
     CALL_DEBUG_ENTER;
     CHKPV(pointerEvent);
-    if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE
-        && pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_MOVE) {
+    if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE &&
+        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_MOVE) {
         if (++flowCtrl_ < MOUSE_FLOW) {
             pointerEvent->MarkProcessed();
             return;
@@ -302,10 +300,9 @@ void InputMonitor::MarkConsumed(int32_t eventId)
     consumed_ = true;
 }
 
-JsInputMonitor::JsInputMonitor(napi_env jsEnv, const std::string &typeName, std::vector<Rect> rectParam,
+JsInputMonitor::JsInputMonitor(napi_env jsEnv, const std::string& typeName, std::vector<Rect> rectParam,
     int32_t rectTotal, napi_value callback, int32_t id, int32_t fingers)
-    : monitor_(std::make_shared<InputMonitor>()), jsEnv_(jsEnv), typeName_(typeName), monitorId_(id),
-    fingers_(fingers)
+    : monitor_(std::make_shared<InputMonitor>()), jsEnv_(jsEnv), typeName_(typeName), monitorId_(id), fingers_(fingers)
 {
     SetCallback(callback);
     if (monitor_ == nullptr) {
@@ -323,10 +320,9 @@ JsInputMonitor::JsInputMonitor(napi_env jsEnv, const std::string &typeName, std:
     }
 }
 
-JsInputMonitor::JsInputMonitor(napi_env jsEnv, const std::string &typeName,
-    napi_value callback, int32_t id, int32_t fingers)
-    : monitor_(std::make_shared<InputMonitor>()), jsEnv_(jsEnv), typeName_(typeName), monitorId_(id),
-    fingers_(fingers)
+JsInputMonitor::JsInputMonitor(
+    napi_env jsEnv, const std::string& typeName, napi_value callback, int32_t id, int32_t fingers)
+    : monitor_(std::make_shared<InputMonitor>()), jsEnv_(jsEnv), typeName_(typeName), monitorId_(id), fingers_(fingers)
 {
     SetCallback(callback);
     if (monitor_ == nullptr) {
@@ -409,7 +405,7 @@ MapFun JsInputMonitor::GetInputEventFunc(const std::shared_ptr<InputEvent> input
 int32_t JsInputMonitor::SetInputEventProperty(const std::shared_ptr<InputEvent> inputEvent, napi_value result)
 {
     auto mapFun = GetInputEventFunc(inputEvent);
-    for (const auto &it : mapFun) {
+    for (const auto& it : mapFun) {
         auto setProperty = "Set" + it.first;
         CHKRR(SetNameProperty(jsEnv_, result, it.first, it.second()), setProperty, RET_ERR);
     }
@@ -452,7 +448,7 @@ int32_t JsInputMonitor::GetSourceType(int32_t sourceType) const
     }
 }
 
-int32_t JsInputMonitor::GetJsPointerItem(const PointerEvent::PointerItem &item, napi_value value) const
+int32_t JsInputMonitor::GetJsPointerItem(const PointerEvent::PointerItem& item, napi_value value) const
 {
     CHKRR(SetNameProperty(jsEnv_, value, "id", item.GetPointerId()), "Set id", RET_ERR);
     CHKRR(SetNameProperty(jsEnv_, value, "pressedTime", item.GetDownTime()), "Set pressedTime", RET_ERR);
@@ -493,7 +489,7 @@ int32_t JsInputMonitor::TransformPointerEvent(const std::shared_ptr<PointerEvent
     napi_value pointers = nullptr;
     CHKRR(napi_create_array(jsEnv_, &pointers), "napi_create_array is", RET_ERR);
     std::vector<PointerEvent::PointerItem> pointerItems;
-    for (const auto &item : pointerEvent->GetPointerIds()) {
+    for (const auto& item : pointerEvent->GetPointerIds()) {
         PointerEvent::PointerItem pointerItem;
         if (!pointerEvent->GetPointerItem(item, pointerItem)) {
             MMI_HILOGE("Get pointer item failed");
@@ -502,7 +498,7 @@ int32_t JsInputMonitor::TransformPointerEvent(const std::shared_ptr<PointerEvent
         pointerItems.push_back(pointerItem);
     }
     uint32_t index = 0;
-    for (const auto &it : pointerItems) {
+    for (const auto& it : pointerItems) {
         napi_value element = nullptr;
         CHKRR(napi_create_object(jsEnv_, &element), "napi_create_object is", RET_ERR);
         if (GetJsPointerItem(it, element) != RET_OK) {
@@ -528,8 +524,8 @@ int32_t JsInputMonitor::TransformPinchEvent(const std::shared_ptr<PointerEvent> 
         MMI_HILOGE("Set type property failed");
         return RET_ERR;
     }
-    if (SetNameProperty(jsEnv_, result, "scale",
-        pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_PINCH)) != napi_ok) {
+    if (SetNameProperty(jsEnv_, result, "scale", pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_PINCH)) !=
+        napi_ok) {
         MMI_HILOGE("Set scale property failed");
         return RET_ERR;
     }
@@ -548,8 +544,8 @@ int32_t JsInputMonitor::TransformRotateEvent(const std::shared_ptr<PointerEvent>
         MMI_HILOGE("Set type property failed");
         return RET_ERR;
     }
-    if (SetNameProperty(jsEnv_, result, "angle",
-        pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_ROTATE)) != napi_ok) {
+    if (SetNameProperty(jsEnv_, result, "angle", pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_ROTATE)) !=
+        napi_ok) {
         MMI_HILOGE("Set scale property failed");
         return RET_ERR;
     }
@@ -714,8 +710,8 @@ MapFun JsInputMonitor::GetFuns(const std::shared_ptr<PointerEvent> pointerEvent,
     return mapFun;
 }
 
-bool JsInputMonitor::SetMouseProperty(const std::shared_ptr<PointerEvent> pointerEvent,
-    const PointerEvent::PointerItem& item, napi_value result)
+bool JsInputMonitor::SetMouseProperty(
+    const std::shared_ptr<PointerEvent> pointerEvent, const PointerEvent::PointerItem& item, napi_value result)
 {
     int32_t buttonId = pointerEvent->GetButtonId();
     if (buttonId == PointerEvent::MOUSE_BUTTON_MIDDLE) {
@@ -729,7 +725,7 @@ bool JsInputMonitor::SetMouseProperty(const std::shared_ptr<PointerEvent> pointe
     }
 
     auto mapFun = GetFuns(pointerEvent, item);
-    for (const auto &it : mapFun) {
+    for (const auto& it : mapFun) {
         if (SetNameProperty(jsEnv_, result, it.first, it.second()) != napi_ok) {
             THROWERR(jsEnv_, "Set property failed");
             return false;
@@ -798,7 +794,7 @@ std::optional<int32_t> JsInputMonitor::GetJoystickAction(int32_t action)
 int32_t JsInputMonitor::GetJoystickButton(int32_t buttonId)
 {
     int32_t currentButtonId = -1;
-    for (const auto &item : g_joystickButtonType) {
+    for (const auto& item : g_joystickButtonType) {
         if (buttonId == item.second) {
             currentButtonId = static_cast<int32_t>(item.first);
             break;
@@ -817,7 +813,7 @@ bool JsInputMonitor::GetJoystickPressedButtons(const std::set<int32_t>& pressedB
         return false;
     }
     uint32_t index = 0;
-    for (const auto &item : pressedButtons) {
+    for (const auto& item : pressedButtons) {
         int32_t buttonId = GetJoystickButton(item);
         napi_value element = nullptr;
         if (napi_create_int32(jsEnv_, buttonId, &element) != napi_ok) {
@@ -908,7 +904,7 @@ int32_t JsInputMonitor::GetJoystickPointerItem(const std::shared_ptr<PointerEven
     }
 
     uint32_t index = 0;
-    for (const auto &item : g_joystickAxisType) {
+    for (const auto& item : g_joystickAxisType) {
         if (!pointerEvent->HasAxis(item.second)) {
             continue;
         }
@@ -945,7 +941,6 @@ int32_t JsInputMonitor::GetJoystickPointerItem(const std::shared_ptr<PointerEven
     return RET_OK;
 }
 
-
 bool JsInputMonitor::GetPressedButtons(const std::set<int32_t>& pressedButtons, napi_value result)
 {
     CALL_DEBUG_ENTER;
@@ -956,7 +951,7 @@ bool JsInputMonitor::GetPressedButtons(const std::set<int32_t>& pressedButtons, 
         return false;
     }
     uint32_t index = 0;
-    for (const auto &item : pressedButtons) {
+    for (const auto& item : pressedButtons) {
         int32_t buttonId = item;
         if (buttonId == PointerEvent::MOUSE_BUTTON_MIDDLE) {
             buttonId = MIDDLE;
@@ -992,7 +987,7 @@ bool JsInputMonitor::GetPressedKeys(const std::vector<int32_t>& pressedKeys, nap
         return false;
     }
     uint32_t index = 0;
-    for (const auto &it : pressedKeys) {
+    for (const auto& it : pressedKeys) {
         napi_value element = nullptr;
         if (napi_create_int32(jsEnv_, it, &element) != napi_ok) {
             THROWERR(jsEnv_, "Napi create int32 failed");
@@ -1020,26 +1015,26 @@ bool JsInputMonitor::HasKeyCode(const std::vector<int32_t>& pressedKeys, int32_t
 bool JsInputMonitor::GetPressedKey(const std::vector<int32_t>& pressedKeys, napi_value result)
 {
     CALL_DEBUG_ENTER;
-    bool isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_LEFT)
-        || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_RIGHT);
+    bool isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_RIGHT);
     if (SetNameProperty(jsEnv_, result, "ctrlKey", isExists) != napi_ok) {
         THROWERR(jsEnv_, "Set ctrlKey with failed");
         return false;
     }
-    isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_LEFT)
-        || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_RIGHT);
+    isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_RIGHT);
     if (SetNameProperty(jsEnv_, result, "altKey", isExists) != napi_ok) {
         THROWERR(jsEnv_, "Set altKey failed");
         return false;
     }
-    isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_LEFT)
-        || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_RIGHT);
+    isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_RIGHT);
     if (SetNameProperty(jsEnv_, result, "shiftKey", isExists) != napi_ok) {
         THROWERR(jsEnv_, "Set shiftKey failed");
         return false;
     }
-    isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_LEFT)
-        || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_RIGHT);
+    isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_RIGHT);
     if (SetNameProperty(jsEnv_, result, "logoKey", isExists) != napi_ok) {
         THROWERR(jsEnv_, "Set logoKey failed");
         return false;
@@ -1119,8 +1114,8 @@ int32_t JsInputMonitor::TransformMousePointerEvent(const std::shared_ptr<Pointer
     return RET_OK;
 }
 
-int32_t JsInputMonitor::TransformJoystickPointerEvent(const std::shared_ptr<PointerEvent> pointerEvent,
-    napi_value result)
+int32_t JsInputMonitor::TransformJoystickPointerEvent(
+    const std::shared_ptr<PointerEvent> pointerEvent, napi_value result)
 {
     CALL_DEBUG_ENTER;
     CHKPR(pointerEvent, ERROR_NULL_POINTER);
@@ -1286,13 +1281,13 @@ void JsInputMonitor::OnPointerEvent(std::shared_ptr<PointerEvent> pointerEvent)
     }
 
     if (!evQueue_.empty()) {
-        uv_work_t *work = new (std::nothrow) uv_work_t;
+        uv_work_t* work = new (std::nothrow) uv_work_t;
         CHKPV(work);
-        MonitorInfo *monitorInfo = new MonitorInfo();
+        MonitorInfo* monitorInfo = new MonitorInfo();
         monitorInfo->monitorId = monitorId_;
         monitorInfo->fingers = fingers_;
         work->data = monitorInfo;
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         auto status = napi_get_uv_event_loop(jsEnv_, &loop);
         if (status != napi_ok) {
             THROWERR(jsEnv_, "napi_get_uv_event_loop is failed");
@@ -1304,7 +1299,7 @@ void JsInputMonitor::OnPointerEvent(std::shared_ptr<PointerEvent> pointerEvent)
             return;
         }
         int32_t ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, &JsInputMonitor::JsCallback, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, &JsInputMonitor::JsCallback, uv_qos_user_initiated);
         if (ret != 0) {
             MMI_HILOGE("add uv_queue failed, ret is %{public}d", ret);
             CleanData(&monitorInfo, &work);
@@ -1315,13 +1310,13 @@ void JsInputMonitor::OnPointerEvent(std::shared_ptr<PointerEvent> pointerEvent)
 bool JsInputMonitor::IsBeginAndEnd(std::shared_ptr<PointerEvent> pointerEvent)
 {
     bool res = pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_DOWN ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_UP ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_SWIPE_BEGIN ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_SWIPE_END;
+               pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_UP ||
+               pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_SWIPE_BEGIN ||
+               pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_SWIPE_END;
     return res;
 }
 
-void JsInputMonitor::JsCallback(uv_work_t *work, int32_t status)
+void JsInputMonitor::JsCallback(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
@@ -1335,7 +1330,7 @@ void JsInputMonitor::JsCallback(uv_work_t *work, int32_t status)
     temp = nullptr;
 }
 
-void JsInputMonitor::OnPointerEventInJsThread(const std::string &typeName, int32_t fingers)
+void JsInputMonitor::OnPointerEventInJsThread(const std::string& typeName, int32_t fingers)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
@@ -1416,7 +1411,7 @@ void JsInputMonitor::OnPointerEventInJsThread(const std::string &typeName, int32
                 ret = TransformMultiTapEvent(pointerEvent, napiPointer);
                 break;
             }
-            case TypeName::JOYSTICK:{
+            case TypeName::JOYSTICK: {
                 if (!IsJoystick(pointerEvent)) {
                     MMI_HILOGE("The event is not JoystickEvent");
                     napi_close_handle_scope(jsEnv_, scope);
@@ -1448,18 +1443,18 @@ void JsInputMonitor::OnPointerEventInJsThread(const std::string &typeName, int32
             break;
         }
         napi_value callback = nullptr;
-        CHECK_SCOPE_BEFORE_BREAK(jsEnv_, napi_get_reference_value(jsEnv_, receiver_, &callback),
-            GET_REFERENCE_VALUE, scope, pointerEvent);
+        CHECK_SCOPE_BEFORE_BREAK(
+            jsEnv_, napi_get_reference_value(jsEnv_, receiver_, &callback), GET_REFERENCE_VALUE, scope, pointerEvent);
         napi_value result = nullptr;
-        if (monitor_->GetRectTotal() == 0
-            || IsLocaledWithinRect(jsEnv_, napiPointer, monitor_->GetRectTotal(), monitor_->GetHotRectArea())) {
+        if (monitor_->GetRectTotal() == 0 ||
+            IsLocaledWithinRect(jsEnv_, napiPointer, monitor_->GetRectTotal(), monitor_->GetHotRectArea())) {
             CHECK_SCOPE_BEFORE_BREAK(jsEnv_, napi_call_function(jsEnv_, nullptr, callback, 1, &napiPointer, &result),
                 CALL_FUNCTION, scope, pointerEvent);
         }
 
         bool typeNameFlag = typeName == "touch" || typeName == "pinch" || typeName == "threeFingersSwipe" ||
-            typeName == "fourFingersSwipe" || typeName == "rotate" || typeName == "threeFingersTap" ||
-            typeName == "joystick" || typeName == "fingerprint";
+                            typeName == "fourFingersSwipe" || typeName == "rotate" || typeName == "threeFingersTap" ||
+                            typeName == "joystick" || typeName == "fingerprint";
         if (typeNameFlag) {
             MMI_HILOGI("pointer:%{public}d,pointerAction:%{public}s", pointerEvent->GetPointerId(),
                 pointerEvent->DumpPointerAction());
@@ -1472,8 +1467,8 @@ void JsInputMonitor::OnPointerEventInJsThread(const std::string &typeName, int32
     }
 }
 
-bool JsInputMonitor::IsLocaledWithinRect(napi_env env, napi_value napiPointer,
-    uint32_t rectTotal, std::vector<Rect> hotRectArea)
+bool JsInputMonitor::IsLocaledWithinRect(
+    napi_env env, napi_value napiPointer, uint32_t rectTotal, std::vector<Rect> hotRectArea)
 {
     napi_value xProperty;
     CHKRF(napi_get_named_property(env, napiPointer, "screenX", &xProperty), GET_NAMED_PROPERTY);
@@ -1498,8 +1493,8 @@ bool JsInputMonitor::IsLocaledWithinRect(napi_env env, napi_value napiPointer,
         int32_t hotAreaY = hotRectArea.at(i).y;
         int32_t hotAreaWidth = hotRectArea.at(i).width;
         int32_t hotAreaHeight = hotRectArea.at(i).height;
-        if ((xInt >= hotAreaX) && (xInt <= hotAreaX + hotAreaWidth)
-            && (yInt >= hotAreaY) && (yInt <= hotAreaY + hotAreaHeight)) {
+        if ((xInt >= hotAreaX) && (xInt <= hotAreaX + hotAreaWidth) && (yInt >= hotAreaY) &&
+            (yInt <= hotAreaY + hotAreaHeight)) {
             return true;
         }
     }
@@ -1518,15 +1513,15 @@ void JsInputMonitor::CheckConsumed(bool retValue, std::shared_ptr<PointerEvent> 
 bool JsInputMonitor::IsPinch(std::shared_ptr<PointerEvent> pointerEvent, const int32_t fingers)
 {
     if ((fingers > 0 && ((pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_MOUSE &&
-        pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_TOUCHPAD) ||
-        pointerEvent->GetFingerCount() != fingers)) ||
+                             pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_TOUCHPAD) ||
+                            pointerEvent->GetFingerCount() != fingers)) ||
         (fingers == 0 && (pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_TOUCHPAD ||
-        pointerEvent->GetFingerCount() < THREE_FINGERS))) {
+                             pointerEvent->GetFingerCount() < THREE_FINGERS))) {
         return false;
     }
     if ((pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_AXIS_BEGIN &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_AXIS_UPDATE &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_AXIS_END)) {
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_AXIS_UPDATE &&
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_AXIS_END)) {
         return false;
     }
     return true;
@@ -1536,21 +1531,20 @@ bool JsInputMonitor::IsRotate(std::shared_ptr<PointerEvent> pointerEvent)
 {
     if (pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_MOUSE ||
         (pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_ROTATE_BEGIN &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_ROTATE_UPDATE &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_ROTATE_END)) {
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_ROTATE_UPDATE &&
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_ROTATE_END)) {
         return false;
     }
     return true;
 }
-
 
 bool JsInputMonitor::IsThreeFingersSwipe(std::shared_ptr<PointerEvent> pointerEvent)
 {
     if (pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_TOUCHPAD ||
         pointerEvent->GetFingerCount() != THREE_FINGERS ||
         (pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_BEGIN &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_UPDATE &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_END)) {
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_UPDATE &&
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_END)) {
         return false;
     }
     return true;
@@ -1561,8 +1555,8 @@ bool JsInputMonitor::IsFourFingersSwipe(std::shared_ptr<PointerEvent> pointerEve
     if (pointerEvent->GetSourceType() != PointerEvent::SOURCE_TYPE_TOUCHPAD ||
         pointerEvent->GetFingerCount() != FOUR_FINGERS ||
         (pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_BEGIN &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_UPDATE &&
-        pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_END)) {
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_UPDATE &&
+            pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_SWIPE_END)) {
         return false;
     }
     return true;
@@ -1583,9 +1577,9 @@ bool JsInputMonitor::IsJoystick(std::shared_ptr<PointerEvent> pointerEvent)
     CHKPR(pointerEvent, ERROR_NULL_POINTER);
 
     return (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_JOYSTICK &&
-        (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_UP ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_DOWN ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_UPDATE));
+            (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_UP ||
+                pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_DOWN ||
+                pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_UPDATE));
 }
 
 bool JsInputMonitor::IsFingerprint(std::shared_ptr<PointerEvent> pointerEvent)
@@ -1593,8 +1587,8 @@ bool JsInputMonitor::IsFingerprint(std::shared_ptr<PointerEvent> pointerEvent)
     CHKPR(pointerEvent, ERROR_NULL_POINTER);
     if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_FINGERPRINT &&
         (PointerEvent::POINTER_ACTION_FINGERPRINT_DOWN <= pointerEvent->GetPointerAction() &&
-        pointerEvent->GetPointerAction() <= PointerEvent::POINTER_ACTION_FINGERPRINT_CLICK)) {
-            return true;
+            pointerEvent->GetPointerAction() <= PointerEvent::POINTER_ACTION_FINGERPRINT_CLICK)) {
+        return true;
     }
     return false;
 }

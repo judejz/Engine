@@ -164,8 +164,8 @@ static const std::map<std::string_view, const std::vector<struct JsEnumInt>&> g_
 napi_value JsEnum::JsEnumIntInit(napi_env env, napi_value exports)
 {
     for (auto it = g_intEnumClassMap.begin(); it != g_intEnumClassMap.end(); it++) {
-        auto &enumClassName = it->first;
-        auto &enumItemVec = it->second;
+        auto& enumClassName = it->first;
+        auto& enumItemVec = it->second;
         auto vecSize = enumItemVec.size();
         std::vector<napi_value> value;
         value.resize(vecSize);
@@ -176,8 +176,8 @@ napi_value JsEnum::JsEnumIntInit(napi_env env, napi_value exports)
         std::vector<napi_property_descriptor> property;
         property.resize(vecSize);
         for (size_t index = 0; index < vecSize; ++index) {
-            property[index] = napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(
-                enumItemVec[index].enumName.data(), value[index]);
+            property[index] =
+                napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(enumItemVec[index].enumName.data(), value[index]);
         }
 
         auto napiConstructor = [](napi_env env, napi_callback_info info) {

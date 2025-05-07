@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSIScreenChangeCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSIScreenChangeCallbackInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSIScreenChangeCallbackInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSIScreenChangeCallbackInterfaceCodeAccessVerifier();

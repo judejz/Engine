@@ -36,11 +36,11 @@ using std::make_unique;
 #define LOG_TAG "ImageCreatorNapi"
 
 namespace {
-    constexpr int32_t TEST_WIDTH = 8192;
-    constexpr int32_t TEST_HEIGHT = 8;
-    constexpr int32_t TEST_FORMAT = 4;
-    constexpr int32_t TEST_CAPACITY = 8;
-}
+constexpr int32_t TEST_WIDTH = 8192;
+constexpr int32_t TEST_HEIGHT = 8;
+constexpr int32_t TEST_FORMAT = 4;
+constexpr int32_t TEST_CAPACITY = 8;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -60,18 +60,17 @@ const int PARAM1 = 1;
 const int PARAM2 = 2;
 const int PARAM3 = 3;
 
-ImageCreatorNapi::ImageCreatorNapi():env_(nullptr)
-{}
+ImageCreatorNapi::ImageCreatorNapi() : env_(nullptr) {}
 
 ImageCreatorNapi::~ImageCreatorNapi()
 {
     release();
 }
 
-static void CommonCallbackRoutine(napi_env env, Contextc &context, const napi_value &valueParam, bool isRelease = true)
+static void CommonCallbackRoutine(napi_env env, Contextc& context, const napi_value& valueParam, bool isRelease = true)
 {
     IMAGE_FUNCTION_IN();
-    napi_value result[2] = {0};
+    napi_value result[2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -140,29 +139,17 @@ napi_value ImageCreatorNapi::Init(napi_env env, napi_value exports)
     size_t props_count = IMG_ARRAY_SIZE(props);
     size_t static_props_count = IMG_ARRAY_SIZE(static_prop);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor,
-        nullptr, props_count, props, &constructor)),
-        nullptr,
-        IMAGE_ERR("define class fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
+                             props_count, props, &constructor)),
+        nullptr, IMAGE_ERR("define class fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_create_reference(env, constructor, 1, &sConstructor_)),
-        nullptr,
-        IMAGE_ERR("create reference fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_create_reference(env, constructor, 1, &sConstructor_)), nullptr,
+        IMAGE_ERR("create reference fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_set_named_property(env, exports, CLASS_NAME.c_str(), constructor)),
-        nullptr,
-        IMAGE_ERR("set named property fail")
-    );
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_properties(env, exports, static_props_count, static_prop)),
-        nullptr,
-        IMAGE_ERR("define properties fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_set_named_property(env, exports, CLASS_NAME.c_str(), constructor)), nullptr,
+        IMAGE_ERR("set named property fail"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_properties(env, exports, static_props_count, static_prop)), nullptr,
+        IMAGE_ERR("define properties fail"));
 
     IMAGE_DEBUG("Init success");
 
@@ -187,8 +174,8 @@ napi_value ImageCreatorNapi::Constructor(napi_env env, napi_callback_info info)
             if (!g_creatorTest) {
                 reference->imageCreator_ = staticInstance_;
             }
-            status = napi_wrap(env, thisVar, reinterpret_cast<void *>(reference.get()),
-                               ImageCreatorNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, thisVar, reinterpret_cast<void*>(reference.get()), ImageCreatorNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 IMAGE_FUNCTION_OUT();
                 reference.release();
@@ -202,17 +189,12 @@ napi_value ImageCreatorNapi::Constructor(napi_env env, napi_callback_info info)
     return undefineVar;
 }
 
-void ImageCreatorNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
-{
-}
+void ImageCreatorNapi::Destructor(napi_env env, void* nativeObject, void* finalize) {}
 
 static bool isTest(const int32_t* args, const int32_t len)
 {
-    if ((args[PARAM0] ==  TEST_WIDTH) &&
-        (args[PARAM1] ==  TEST_HEIGHT) &&
-        (args[PARAM2] ==  TEST_FORMAT) &&
-        (args[PARAM3] ==  TEST_CAPACITY) &&
-        (len == ARGS4)) {
+    if ((args[PARAM0] == TEST_WIDTH) && (args[PARAM1] == TEST_HEIGHT) && (args[PARAM2] == TEST_FORMAT) &&
+        (args[PARAM3] == TEST_CAPACITY) && (len == ARGS4)) {
         return true;
     }
     return false;
@@ -224,16 +206,16 @@ napi_value ImageCreatorNapi::JSCreateImageCreator(napi_env env, napi_callback_in
     napi_value result = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS4;
-    napi_value argv[ARGS4] = {0};
-    int32_t args[ARGS4] = {0};
+    napi_value argv[ARGS4] = { 0 };
+    int32_t args[ARGS4] = { 0 };
 
     IMAGE_FUNCTION_IN();
     napi_get_undefined(env, &result);
     status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     if (status != napi_ok || ((argc != ARGS3) && (argc != ARGS4))) {
         std::string errMsg = "Invailed arg counts ";
-        return ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-            errMsg.append(std::to_string(argc)));
+        return ImageNapiUtils::ThrowExceptionError(
+            env, COMMON_ERR_INVALID_PARAMETER, errMsg.append(std::to_string(argc)));
     }
     std::string errMsg;
     if (!ImageNapiUtils::ParseImageCreatorReceiverArgs(env, argc, argv, args, errMsg)) {
@@ -246,8 +228,7 @@ napi_value ImageCreatorNapi::JSCreateImageCreator(napi_env env, napi_callback_in
     status = napi_get_reference_value(env, sConstructor_, &constructor);
     if (IMG_IS_OK(status)) {
         if (!g_creatorTest) {
-            staticInstance_ = ImageCreator::CreateImageCreator(args[PARAM0],
-                args[PARAM1], args[PARAM2], args[PARAM3]);
+            staticInstance_ = ImageCreator::CreateImageCreator(args[PARAM0], args[PARAM1], args[PARAM2], args[PARAM3]);
         }
         status = napi_new_instance(env, constructor, 0, nullptr, &result);
         if (status == napi_ok) {
@@ -260,7 +241,7 @@ napi_value ImageCreatorNapi::JSCreateImageCreator(napi_env env, napi_callback_in
     return result;
 }
 
-static bool CheckArgs(const ImageCreatorCommonArgs &args)
+static bool CheckArgs(const ImageCreatorCommonArgs& args)
 {
     if (args.async != CreatorCallType::GETTER) {
         if (args.queryArgs == nullptr) {
@@ -278,7 +259,7 @@ static bool CheckArgs(const ImageCreatorCommonArgs &args)
     return true;
 }
 
-static bool PrepareOneArg(ImageCreatorCommonArgs &args, struct ImageCreatorInnerContext &ic)
+static bool PrepareOneArg(ImageCreatorCommonArgs& args, struct ImageCreatorInnerContext& ic)
 {
     if (ic.argc == ARGS1) {
         auto argType = ImageNapiUtils::getType(args.env, ic.argv[PARAM0]);
@@ -298,7 +279,7 @@ static bool PrepareOneArg(ImageCreatorCommonArgs &args, struct ImageCreatorInner
     return true;
 }
 
-napi_value ImageCreatorNapi::JSCommonProcess(ImageCreatorCommonArgs &args)
+napi_value ImageCreatorNapi::JSCommonProcess(ImageCreatorCommonArgs& args)
 {
     IMAGE_FUNCTION_IN();
     struct ImageCreatorInnerContext ic;
@@ -318,16 +299,16 @@ napi_value ImageCreatorNapi::JSCommonProcess(ImageCreatorCommonArgs &args)
         }
         ic.status = napi_unwrap(args.env, ic.thisVar, reinterpret_cast<void**>(&(ic.context->constructor_)));
 
-        IMG_NAPI_CHECK_RET_D(IMG_IS_READY(ic.status, ic.context->constructor_),
-            ic.result, IMAGE_ERR("fail to unwrap context"));
+        IMG_NAPI_CHECK_RET_D(
+            IMG_IS_READY(ic.status, ic.context->constructor_), ic.result, IMAGE_ERR("fail to unwrap context"));
         if (ic.context->constructor_ == nullptr) {
             return ic.result;
         }
         if (!g_creatorTest) {
             ic.context->creator_ = ic.context->constructor_->imageCreator_;
 
-            IMG_NAPI_CHECK_RET_D(IMG_IS_READY(ic.status, ic.context->creator_),
-                ic.result, IMAGE_ERR("empty native creator"));
+            IMG_NAPI_CHECK_RET_D(
+                IMG_IS_READY(ic.status, ic.context->creator_), ic.result, IMAGE_ERR("empty native creator"));
         }
     }
     if (args.async != CreatorCallType::GETTER && !args.queryArgs(args, ic)) {
@@ -339,10 +320,9 @@ napi_value ImageCreatorNapi::JSCommonProcess(ImageCreatorCommonArgs &args)
         } else {
             napi_value _resource = nullptr;
             napi_create_string_utf8((args.env), (args.name.c_str()), NAPI_AUTO_LENGTH, &_resource);
-            (ic.status) = napi_create_async_work(args.env, nullptr, _resource,
-                                                 ([](napi_env env, void *data) {}),
-                                                 (reinterpret_cast<napi_async_complete_callback>(args.callBack)),
-                                                 static_cast<void *>((ic.context).get()), &(ic.context->work));
+            (ic.status) = napi_create_async_work(args.env, nullptr, _resource, ([](napi_env env, void* data) {}),
+                (reinterpret_cast<napi_async_complete_callback>(args.callBack)), static_cast<void*>((ic.context).get()),
+                &(ic.context->work));
             napi_queue_async_work((args.env), (ic.context->work));
             IMAGE_ERR("async success");
             ic.context.release();
@@ -374,12 +354,13 @@ napi_value ImageCreatorNapi::JsGetSize(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         if (g_creatorTest) {
             ic.result = BuildJsSize(args.env, TEST_WIDTH, TEST_HEIGHT);
@@ -396,9 +377,7 @@ napi_value ImageCreatorNapi::JsGetSize(napi_env env, napi_callback_info info)
             IMAGE_ERR("Image creator context is nullptr");
             return false;
         }
-        ic.result = BuildJsSize(args.env,
-                                native->iraContext_->GetWidth(),
-                                native->iraContext_->GetHeight());
+        ic.result = BuildJsSize(args.env, native->iraContext_->GetWidth(), native->iraContext_->GetHeight());
         return true;
     };
 
@@ -409,12 +388,13 @@ napi_value ImageCreatorNapi::JsGetCapacity(napi_env env, napi_callback_info info
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         if (g_creatorTest) {
             napi_create_int32(args.env, TEST_CAPACITY, &(ic.result));
@@ -441,12 +421,13 @@ napi_value ImageCreatorNapi::JsGetFormat(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         if (g_creatorTest) {
             napi_create_int32(args.env, TEST_FORMAT, &(ic.result));
@@ -470,8 +451,8 @@ napi_value ImageCreatorNapi::JsGetFormat(napi_env env, napi_callback_info info)
 }
 
 #ifdef IMAGE_DEBUG_FLAG
-static void TestAcquireBuffer(OHOS::sptr<OHOS::IConsumerSurface> &creatorSurface, int32_t &fence,
-    int64_t &timestamp, OHOS::Rect &damage, std::shared_ptr<ImageCreator> imageCreator)
+static void TestAcquireBuffer(OHOS::sptr<OHOS::IConsumerSurface>& creatorSurface, int32_t& fence, int64_t& timestamp,
+    OHOS::Rect& damage, std::shared_ptr<ImageCreator> imageCreator)
 {
     OHOS::sptr<OHOS::SurfaceBuffer> buffer;
     if (creatorSurface == nullptr) {
@@ -511,21 +492,22 @@ static void DoTest(std::shared_ptr<ImageCreator> imageCreator)
     IMAGE_ERR("TestAcquireBuffer 1...");
     TestAcquireBuffer(creatorSurface, flushFence, timestamp, damage, imageCreator);
 }
-static void DoCallBackAfterWork(uv_work_t *work, int status);
+static void DoCallBackAfterWork(uv_work_t* work, int status);
 napi_value ImageCreatorNapi::JsTest(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic) -> bool {
         DoTest(ic.context->creator_);
         if (g_creatorTest && g_listener != nullptr) {
             unique_ptr<uv_work_t> work = make_unique<uv_work_t>();
-            work->data = reinterpret_cast<void *>(g_listener->context.get());
+            work->data = reinterpret_cast<void*>(g_listener->context.get());
             DoCallBackAfterWork(work.release(), ARGS0);
             g_listener = nullptr;
         }
@@ -540,7 +522,8 @@ napi_value ImageCreatorNapi::JsDequeueImage(napi_env env, napi_callback_info inf
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::ASYNC,
         .name = "JsDequeueImage",
         .callBack = nullptr,
@@ -561,10 +544,10 @@ napi_value ImageCreatorNapi::JsDequeueImage(napi_env env, napi_callback_info inf
 
         auto native = context->constructor_->imageCreator_;
         if (native != nullptr) {
-        result = ImageNapi::Create(env, native->DequeueNativeImage());
-        if (result == nullptr) {
-            IMAGE_ERR("ImageNapi Create failed");
-        }
+            result = ImageNapi::Create(env, native->DequeueNativeImage());
+            if (result == nullptr) {
+                IMAGE_ERR("ImageNapi Create failed");
+            }
         } else {
             IMAGE_ERR("Native instance is nullptr");
         }
@@ -575,7 +558,7 @@ napi_value ImageCreatorNapi::JsDequeueImage(napi_env env, napi_callback_info inf
         } else {
             context->status = SUCCESS;
         }
-        
+
         IMAGE_LINE_OUT();
         CommonCallbackRoutine(env, context, result);
     };
@@ -593,47 +576,46 @@ static bool IsTestImageArgs(napi_env env, napi_value value)
     return false;
 }
 
-static bool JsQueueArgs(napi_env env, size_t argc, napi_value* argv,
-                        std::shared_ptr<NativeImage> &imageNapi_, napi_ref* callbackRef)
+static bool JsQueueArgs(
+    napi_env env, size_t argc, napi_value* argv, std::shared_ptr<NativeImage>& imageNapi_, napi_ref* callbackRef)
 {
     if (argc == ARGS1 || argc == ARGS2) {
         auto argType0 = ImageNapiUtils::getType(env, argv[PARAM0]);
         if (argType0 == napi_object) {
             imageNapi_ = ImageNapi::GetNativeImage(env, argv[PARAM0]);
             if (imageNapi_ == nullptr && !IsTestImageArgs(env, argv[PARAM0])) {
-                ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg),
-                    "Could not get queue type object");
+                ImageNapiUtils::ThrowExceptionError(
+                    env, static_cast<int32_t>(napi_invalid_arg), "Could not get queue type object");
                 return false;
             }
         } else {
             std::string errMsg = "Unsupport args0 type: ";
-            ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg),
-                errMsg.append(std::to_string(argType0)));
+            ImageNapiUtils::ThrowExceptionError(
+                env, static_cast<int32_t>(napi_invalid_arg), errMsg.append(std::to_string(argType0)));
             return false;
         }
         if (argc == ARGS2) {
-        auto argType1 = ImageNapiUtils::getType(env, argv[PARAM1]);
-        if (argType1 == napi_function) {
-            int32_t refCount = 1;
-            napi_create_reference(env, argv[PARAM1], refCount, callbackRef);
-        } else {
-            std::string errMsg = "Unsupport args1 type: ";
-            ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg),
-                errMsg.append(std::to_string(argType1)));
-            return false;
+            auto argType1 = ImageNapiUtils::getType(env, argv[PARAM1]);
+            if (argType1 == napi_function) {
+                int32_t refCount = 1;
+                napi_create_reference(env, argv[PARAM1], refCount, callbackRef);
+            } else {
+                std::string errMsg = "Unsupport args1 type: ";
+                ImageNapiUtils::ThrowExceptionError(
+                    env, static_cast<int32_t>(napi_invalid_arg), errMsg.append(std::to_string(argType1)));
+                return false;
+            }
         }
-    }
     } else {
         std::string errMsg = "Invailed argc: ";
-        ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg),
-            errMsg.append(std::to_string(argc)));
+        ImageNapiUtils::ThrowExceptionError(
+            env, static_cast<int32_t>(napi_invalid_arg), errMsg.append(std::to_string(argc)));
         return false;
     }
     return true;
 }
 
-void ImageCreatorNapi::JsQueueImageCallBack(napi_env env, napi_status status,
-                                            ImageCreatorAsyncContext* context)
+void ImageCreatorNapi::JsQueueImageCallBack(napi_env env, napi_status status, ImageCreatorAsyncContext* context)
 {
     IMAGE_FUNCTION_IN();
     napi_value result = nullptr;
@@ -665,7 +647,7 @@ napi_value ImageCreatorNapi::JsQueueImage(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS2;
-    napi_value argv[ARGS2] = {0};
+    napi_value argv[ARGS2] = { 0 };
 
     napi_get_undefined(env, &result);
 
@@ -693,8 +675,8 @@ napi_value ImageCreatorNapi::JsQueueImage(napi_env env, napi_callback_info info)
     napi_create_string_utf8(env, "JsQueueImage", NAPI_AUTO_LENGTH, &resource);
     status = napi_create_async_work(
         env, nullptr, resource, [](napi_env env, void* data) {},
-        reinterpret_cast<napi_async_complete_callback>(JsQueueImageCallBack),
-        static_cast<void *>(context.get()), &(context->work));
+        reinterpret_cast<napi_async_complete_callback>(JsQueueImageCallBack), static_cast<void*>(context.get()),
+        &(context->work));
     if (status != napi_ok) {
         IMAGE_ERR("fail to create async work %{public}d", status);
         return result;
@@ -720,7 +702,7 @@ static bool CheckOnParam0(napi_env env, napi_value value, const std::string& ref
         return false;
     }
 
-    char *buffer = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+    char* buffer = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
     if (buffer == nullptr) {
         return false;
     }
@@ -743,21 +725,21 @@ static bool CheckOnParam0(napi_env env, napi_value value, const std::string& ref
     return ret;
 }
 
-static bool JsOnQueryArgs(ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic)
+static bool JsOnQueryArgs(ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic)
 {
     if (ic.argc == ARGS2) {
         auto argType0 = ImageNapiUtils::getType(args.env, ic.argv[PARAM0]);
         auto argType1 = ImageNapiUtils::getType(args.env, ic.argv[PARAM1]);
         if (argType0 == napi_string && argType1 == napi_function) {
             if (!ImageNapiUtils::GetUtf8String(args.env, ic.argv[PARAM0], ic.onType)) {
-                ImageNapiUtils::ThrowExceptionError(args.env, static_cast<int32_t>(napi_invalid_arg),
-                    "Could not get On type string");
+                ImageNapiUtils::ThrowExceptionError(
+                    args.env, static_cast<int32_t>(napi_invalid_arg), "Could not get On type string");
                 return false;
             }
 
             if (!CheckOnParam0(args.env, ic.argv[PARAM0], "imageRelease")) {
-                ImageNapiUtils::ThrowExceptionError(args.env, static_cast<int32_t>(napi_invalid_arg),
-                    "Unsupport PARAM0");
+                ImageNapiUtils::ThrowExceptionError(
+                    args.env, static_cast<int32_t>(napi_invalid_arg), "Unsupport PARAM0");
                 return false;
             }
 
@@ -770,15 +752,15 @@ static bool JsOnQueryArgs(ImageCreatorCommonArgs &args, ImageCreatorInnerContext
         }
     } else {
         std::string errMsg = "Invailed argc: ";
-        ImageNapiUtils::ThrowExceptionError(args.env, static_cast<int32_t>(napi_invalid_arg),
-            errMsg.append(std::to_string(ic.argc)));
+        ImageNapiUtils::ThrowExceptionError(
+            args.env, static_cast<int32_t>(napi_invalid_arg), errMsg.append(std::to_string(ic.argc)));
         return false;
     }
 
     napi_get_undefined(args.env, &ic.result);
     return true;
 }
-static void DoCallBackAfterWork(uv_work_t *work, int status)
+static void DoCallBackAfterWork(uv_work_t* work, int status)
 {
     IMAGE_LINE_IN();
     Contextc context = reinterpret_cast<Contextc>(work->data);
@@ -792,7 +774,7 @@ static void DoCallBackAfterWork(uv_work_t *work, int status)
                 delete work;
                 return;
             }
-            napi_value result[PARAM2] = {0};
+            napi_value result[PARAM2] = { 0 };
             napi_value retVal = nullptr;
             napi_value callback = nullptr;
             napi_create_uint32(context->env, SUCCESS, &result[0]);
@@ -811,8 +793,8 @@ static void DoCallBackAfterWork(uv_work_t *work, int status)
     delete work;
     IMAGE_LINE_OUT();
 }
-void ImageCreatorNapi::DoCallBack(shared_ptr<ImageCreatorAsyncContext> context,
-    string name, CompleteCreatorCallback callBack)
+void ImageCreatorNapi::DoCallBack(
+    shared_ptr<ImageCreatorAsyncContext> context, string name, CompleteCreatorCallback callBack)
 {
     IMAGE_FUNCTION_IN();
     if (context == nullptr || context->env == nullptr) {
@@ -820,7 +802,7 @@ void ImageCreatorNapi::DoCallBack(shared_ptr<ImageCreatorAsyncContext> context,
         return;
     }
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(context->env, &loop);
     if (loop == nullptr) {
         IMAGE_ERR("napi_get_uv_event_loop failed");
@@ -833,8 +815,9 @@ void ImageCreatorNapi::DoCallBack(shared_ptr<ImageCreatorAsyncContext> context,
         return;
     }
 
-    work->data = reinterpret_cast<void *>(context.get());
-    int ret = uv_queue_work(loop, work.get(), [] (uv_work_t *work) {}, DoCallBackAfterWork);
+    work->data = reinterpret_cast<void*>(context.get());
+    int ret = uv_queue_work(
+        loop, work.get(), [](uv_work_t* work) {}, DoCallBackAfterWork);
     if (ret != 0) {
         IMAGE_ERR("Failed to execute DoCallBack work queue");
     } else {
@@ -847,14 +830,15 @@ napi_value ImageCreatorNapi::JsOn(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::ASYNC,
         .name = "JsOn",
     };
     args.argc = ARGS2;
     args.asyncLater = true;
     args.queryArgs = JsOnQueryArgs;
-    args.nonAsyncBack = [](ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic) -> bool {
         IMAGE_LINE_IN();
         if (g_creatorTest) {
             g_listener = make_shared<ImageCreatorReleaseListener>();
@@ -876,7 +860,7 @@ napi_value ImageCreatorNapi::JsOn(napi_env env, napi_callback_info info)
         listener->context->env = args.env;
         listener->name = args.name;
 
-        native->RegisterBufferReleaseListener((std::shared_ptr<SurfaceBufferReleaseListener> &)listener);
+        native->RegisterBufferReleaseListener((std::shared_ptr<SurfaceBufferReleaseListener>&)listener);
 
         IMAGE_LINE_OUT();
         return true;
@@ -889,7 +873,8 @@ napi_value ImageCreatorNapi::JsRelease(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageCreatorCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CreatorCallType::ASYNC,
         .name = "JsRelease",
         .callBack = nullptr,
@@ -919,5 +904,5 @@ void ImageCreatorNapi::release()
         isRelease = true;
     }
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

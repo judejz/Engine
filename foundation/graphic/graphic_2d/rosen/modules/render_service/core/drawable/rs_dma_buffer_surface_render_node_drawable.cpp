@@ -123,14 +123,14 @@ std::unique_ptr<RSRenderFrame> RSSurfaceRenderNodeDrawable::RequestFrame(
     rsSurface->SetSurfaceBufferUsage(bufferUsage);
 
 #ifdef RS_ENABLE_GL
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL &&
-        renderContext != nullptr) {
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL && renderContext != nullptr) {
         rsSurface->SetRenderContext(renderContext);
     }
 #endif
 #ifdef RS_ENABLE_VK
     if ((RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) && skContext != nullptr) {
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
+        skContext != nullptr) {
         std::static_pointer_cast<RSSurfaceOhosVulkan>(rsSurface)->SetSkContext(skContext);
     }
 #endif
@@ -167,8 +167,8 @@ void RSSurfaceRenderNodeDrawable::DrawDmaBufferWithGPU(RSPaintFilterCanvas& canv
 {
     auto buffer = surfaceHandlerUiFirst_->GetBuffer();
     BufferDrawParam param;
-    param.srcRect = {0, 0, buffer->GetWidth(), buffer->GetHeight()};
-    param.dstRect = {0, 0, boundsWidth_, boundsHeight_};
+    param.srcRect = { 0, 0, buffer->GetWidth(), buffer->GetHeight() };
+    param.dstRect = { 0, 0, boundsWidth_, boundsHeight_ };
     param.threadIndex = 0;
     param.buffer = buffer;
     param.acquireFence = surfaceHandlerUiFirst_->GetAcquireFence();

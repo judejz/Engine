@@ -28,7 +28,7 @@ namespace Test {
 sptr<OHOS::Surface> GetWindowSurface(uint32_t w, uint32_t h)
 {
     sptr<WindowOption> option = new WindowOption();
-    option->SetWindowRect( {0, 0, w, h} );
+    option->SetWindowRect({ 0, 0, w, h });
     option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
     option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
     sptr<OHOS::Rosen::Window> previewWindow = Rosen::Window::Create("xcomponent_window", option);
@@ -42,7 +42,7 @@ sptr<OHOS::Surface> GetWindowSurface(uint32_t w, uint32_t h)
     Rosen::RSTransaction::FlushImplicitTransaction();
     return surfaceNode->GetSurface();
 }
-}
+} // namespace Test
 
 int main()
 {
@@ -56,7 +56,7 @@ int main()
     sptr<OHOS::SurfaceBuffer> buffer;
     int32_t releaseFence;
     OHOS::BufferRequestConfig config = {
-        .width = 700, // width
+        .width = 700,  // width
         .height = 500, // height
         .strideAlignment = 0x8,
         .format = GRAPHIC_PIXEL_FMT_YCBCR_422_P,
@@ -74,7 +74,7 @@ int main()
         return 0;
     }
     if (buffer->GetVirAddr() == nullptr) {
-        std::cout << "get virAddr failed: virAddr is nullptr"<< std::endl;
+        std::cout << "get virAddr failed: virAddr is nullptr" << std::endl;
         return 0;
     }
     std::cout << "RequestBuffer Success" << std::endl;

@@ -75,7 +75,7 @@ ArkUINativeModuleValue LoadingProgressBridge::ResetEnableLoading(ArkUIRuntimeCal
 
 ArkUINativeModuleValue LoadingProgressBridge::SetForegroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
     auto colorArg = runtimeCallInfo->GetCallArgRef(1);
@@ -125,11 +125,11 @@ ArkUINativeModuleValue LoadingProgressBridge::SetContentModifierBuilder(ArkUIRun
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
-            const char* keysOfLoadingprogress[] = { "enableLoading", "enabled"};
+            const char* keysOfLoadingprogress[] = { "enableLoading", "enabled" };
             Local<JSValueRef> valuesOfLoadingprogress[] = { panda::BooleanRef::New(vm, config.enableloading_),
-                panda::BooleanRef::New(vm, config.enabled_)};
-            auto loadingprogress = panda::ObjectRef::NewWithNamedProperties(vm,
-                ArraySize(keysOfLoadingprogress), keysOfLoadingprogress, valuesOfLoadingprogress);
+                panda::BooleanRef::New(vm, config.enabled_) };
+            auto loadingprogress = panda::ObjectRef::NewWithNamedProperties(
+                vm, ArraySize(keysOfLoadingprogress), keysOfLoadingprogress, valuesOfLoadingprogress);
             loadingprogress->SetNativePointerFieldCount(vm, 1);
             loadingprogress->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[2] = { context, loadingprogress };

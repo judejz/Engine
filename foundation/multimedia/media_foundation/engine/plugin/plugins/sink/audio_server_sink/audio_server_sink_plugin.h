@@ -111,6 +111,7 @@ public:
     Status Flush() override;
 
     Status Drain() override;
+
 private:
     class AudioRendererCallbackImpl : public OHOS::AudioStandard::AudioRendererCallback {
     public:
@@ -118,9 +119,10 @@ private:
         void OnInterrupt(const OHOS::AudioStandard::InterruptEvent& interruptEvent) override;
         void OnStateChange(const OHOS::AudioStandard::RendererState state,
             const OHOS::AudioStandard::StateChangeCmdType cmdType) override;
+
     private:
         Callback* callback_ {};
-        bool isPaused_ {false};
+        bool isPaused_ { false };
     };
     void ReleaseRender();
     bool StopRender();
@@ -147,32 +149,32 @@ private:
     Callback* callback_ {};
     AudioRenderInfo audioRenderInfo_ {};
     AudioStandard::AudioRendererOptions rendererOptions_ {};
-    AudioStandard::InterruptMode audioInterruptMode_ {AudioStandard::InterruptMode::SHARE_MODE};
-    std::unique_ptr<AudioStandard::AudioRenderer> audioRenderer_ {nullptr};
-    std::shared_ptr<OHOS::AudioStandard::AudioRendererCallback> audioRendererCallback_ {nullptr};
+    AudioStandard::InterruptMode audioInterruptMode_ { AudioStandard::InterruptMode::SHARE_MODE };
+    std::unique_ptr<AudioStandard::AudioRenderer> audioRenderer_ { nullptr };
+    std::shared_ptr<OHOS::AudioStandard::AudioRendererCallback> audioRendererCallback_ { nullptr };
     AudioStandard::AudioRendererParams rendererParams_ {};
 
-    bool fmtSupported_ {false};
-    bool isForcePaused_ {false};
-    AVSampleFormat reSrcFfFmt_ {AV_SAMPLE_FMT_NONE};
-    const AudioStandard::AudioSampleFormat reStdDestFmt_ {AudioStandard::AudioSampleFormat::SAMPLE_S16LE};
-    const AVSampleFormat reFfDestFmt_ {AV_SAMPLE_FMT_S16};
+    bool fmtSupported_ { false };
+    bool isForcePaused_ { false };
+    AVSampleFormat reSrcFfFmt_ { AV_SAMPLE_FMT_NONE };
+    const AudioStandard::AudioSampleFormat reStdDestFmt_ { AudioStandard::AudioSampleFormat::SAMPLE_S16LE };
+    const AVSampleFormat reFfDestFmt_ { AV_SAMPLE_FMT_S16 };
     AudioChannelLayout channelLayout_ {};
     uint32_t channels_ {};
     uint32_t samplesPerFrame_ {};
-    uint32_t bitsPerSample_ {0};
+    uint32_t bitsPerSample_ { 0 };
     uint32_t sampleRate_ {};
-    int64_t bitRate_ {0};
-    int32_t appPid_ {0};
-    int32_t appUid_ {0};
-    bool needReformat_ {false};
-    Plugin::Seekable seekable_ {Plugin::Seekable::INVALID};
-    std::shared_ptr<Ffmpeg::Resample> resample_ {nullptr};
+    int64_t bitRate_ { 0 };
+    int32_t appPid_ { 0 };
+    int32_t appUid_ { 0 };
+    bool needReformat_ { false };
+    Plugin::Seekable seekable_ { Plugin::Seekable::INVALID };
+    std::shared_ptr<Ffmpeg::Resample> resample_ { nullptr };
 
     std::unordered_map<Tag, std::function<Status(const ValueType& para)>> paramsSetterMap_;
 };
-} // AuSrSinkPlugin
-} // Plugin
-} // Media
-} // OHOS
+} // namespace AuSrSinkPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_AU_SERVER_SINK_PLUGIN_H

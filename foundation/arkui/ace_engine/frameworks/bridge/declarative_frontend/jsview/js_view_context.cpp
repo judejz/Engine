@@ -92,8 +92,8 @@ const char* g_animationInterfaceNames[] = {
     "keyframeAnimateTo",
 };
 
-std::unordered_map<int32_t, std::string> BIND_SHEET_ERROR_MAP = {
-    { ERROR_CODE_BIND_SHEET_CONTENT_ERROR, "The bindSheetContent is incorrect." },
+std::unordered_map<int32_t, std::string> BIND_SHEET_ERROR_MAP = { { ERROR_CODE_BIND_SHEET_CONTENT_ERROR,
+                                                                      "The bindSheetContent is incorrect." },
     { ERROR_CODE_BIND_SHEET_CONTENT_ALREADY_EXIST, "The bindSheetContent already exists." },
     { ERROR_CODE_BIND_SHEET_CONTENT_NOT_FOUND, "The bindSheetContent cannot be found." },
     { ERROR_CODE_TARGET_ID_NOT_EXIST, "The targetId does not exist." },
@@ -102,8 +102,7 @@ std::unordered_map<int32_t, std::string> BIND_SHEET_ERROR_MAP = {
         "The node of targetId is not a child of the page node or NavDestination node." },
     { ERROR_CODE_INTERNAL_ERROR, "Internal error." },
     { ERROR_CODE_PARAM_INVALID, "Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;"
-        "2. Incorrect parameter types; 3. Parameter verification failed." }
-};
+                                "2. Incorrect parameter types; 3. Parameter verification failed." } };
 
 void PrintAnimationInfo(const AnimationOption& option, AnimationInterface interface, const std::optional<int32_t>& cnt)
 {
@@ -217,8 +216,8 @@ void StartAnimationForStageMode(const RefPtr<PipelineBase>& pipelineContext, con
     });
     pipelineContext->PrepareOpenImplicitAnimation();
     if (!pipelineContext->CatchInteractiveAnimations([pipelineContext, option, jsAnimateToFunc, triggerId]() {
-        AnimateToForStageMode(pipelineContext, option, jsAnimateToFunc, triggerId);
-    })) {
+            AnimateToForStageMode(pipelineContext, option, jsAnimateToFunc, triggerId);
+        })) {
         AnimateToForStageMode(pipelineContext, option, jsAnimateToFunc, triggerId);
     }
     pipelineContext->FlushAfterLayoutCallbackInImplicitAnimationTask();
@@ -270,7 +269,7 @@ bool CheckIfSetFormAnimationDuration(const RefPtr<PipelineBase>& pipelineContext
 {
     CHECK_NULL_RETURN(pipelineContext, false);
     return pipelineContext->IsFormAnimationFinishCallback() && pipelineContext->IsFormRender() &&
-        option.GetDuration() > (DEFAULT_DURATION - GetFormAnimationTimeInterval(pipelineContext));
+           option.GetDuration() > (DEFAULT_DURATION - GetFormAnimationTimeInterval(pipelineContext));
 }
 
 std::function<float(float)> ParseCallBackFunction(const JSRef<JSObject>& curveObj)
@@ -309,7 +308,7 @@ AnimationOption ParseKeyframeOverallParam(const JSExecutionContext& executionCon
     if (onFinish->IsFunction()) {
         RefPtr<JsFunction> jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(onFinish));
         std::function<void()> onFinishEvent = [execCtx = executionContext, func = std::move(jsFunc),
-                            id = Container::CurrentIdSafely()]() mutable {
+                                                  id = Container::CurrentIdSafely()]() mutable {
             CHECK_NULL_VOID(func);
             ContainerScope scope(id);
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
@@ -453,8 +452,8 @@ const AnimationOption JSViewContext::CreateAnimation(const JSRef<JSObject>& anim
         duration = 0;
     }
     auto direction = StringToAnimationDirection(animationArgs->GetPropertyValue<std::string>("playMode", "normal"));
-    auto finishCallbackType = static_cast<FinishCallbackType>(
-        animationArgs->GetPropertyValue<int32_t>("finishCallbackType", 0));
+    auto finishCallbackType =
+        static_cast<FinishCallbackType>(animationArgs->GetPropertyValue<int32_t>("finishCallbackType", 0));
     auto curve = ParseCurve(animationArgs->GetProperty("curve"));
 
     // limit animation for ArkTS Form
@@ -634,19 +633,15 @@ void JSViewContext::AnimateToInner(const JSCallbackInfo& info, bool immediately)
             AceAsyncTraceEnd(0, traceStreamPtr->str().c_str(), true);
         };
     } else {
-        onFinishEvent = [traceStreamPtr]() {
-            AceAsyncTraceEnd(0, traceStreamPtr->str().c_str(), true);
-        };
+        onFinishEvent = [traceStreamPtr]() { AceAsyncTraceEnd(0, traceStreamPtr->str().c_str(), true); };
     }
 
     AnimationOption option = CreateAnimation(obj, pipelineContext->IsFormRender());
     option.SetOnFinishEvent(onFinishEvent);
     *traceStreamPtr << "AnimateTo, Options"
-                    << " duration:" << option.GetDuration()
-                    << ",iteration:" << option.GetIteration()
-                    << ",delay:" << option.GetDelay()
-                    << ",tempo:" << option.GetTempo()
-                    << ",direction:" << (uint32_t) option.GetAnimationDirection()
+                    << " duration:" << option.GetDuration() << ",iteration:" << option.GetIteration()
+                    << ",delay:" << option.GetDelay() << ",tempo:" << option.GetTempo()
+                    << ",direction:" << (uint32_t)option.GetAnimationDirection()
                     << ",curve:" << (option.GetCurve() ? option.GetCurve()->ToString().c_str() : "");
     AceAsyncTraceBegin(0, traceStreamPtr->str().c_str(), true);
     if (CheckIfSetFormAnimationDuration(pipelineContext, option)) {
@@ -820,14 +815,14 @@ void JSViewContext::JSOpenBindSheet(const JSCallbackInfo& info)
         }
     }
     sheetStyle.instanceId = Container::CurrentId();
-    TAG_LOGI(AceLogTag::ACE_SHEET, "paramCnt: %{public}d, contentId: %{public}d, targetId: %{public}d",
-        paramCnt, sheetContentNode->GetId(), targetId);
-    auto ret = ViewContextModel::GetInstance()->OpenBindSheet(sheetContentNode,
-        std::move(titleBuilderFunction), sheetStyle, std::move(onAppearCallback), std::move(onDisappearCallback),
-        std::move(shouldDismissFunc), std::move(onWillDismissCallback),  std::move(onWillAppearCallback),
-        std::move(onWillDisappearCallback), std::move(onHeightDidChangeCallback),
-        std::move(onDetentsDidChangeCallback), std::move(onWidthDidChangeCallback),
-        std::move(onTypeDidChangeCallback), std::move(sheetSpringBackFunc), Container::CurrentId(), targetId);
+    TAG_LOGI(AceLogTag::ACE_SHEET, "paramCnt: %{public}d, contentId: %{public}d, targetId: %{public}d", paramCnt,
+        sheetContentNode->GetId(), targetId);
+    auto ret = ViewContextModel::GetInstance()->OpenBindSheet(sheetContentNode, std::move(titleBuilderFunction),
+        sheetStyle, std::move(onAppearCallback), std::move(onDisappearCallback), std::move(shouldDismissFunc),
+        std::move(onWillDismissCallback), std::move(onWillAppearCallback), std::move(onWillDisappearCallback),
+        std::move(onHeightDidChangeCallback), std::move(onDetentsDidChangeCallback),
+        std::move(onWidthDidChangeCallback), std::move(onTypeDidChangeCallback), std::move(sheetSpringBackFunc),
+        Container::CurrentId(), targetId);
 
     ReturnPromise(info, ret);
     return;
@@ -866,8 +861,8 @@ void JSViewContext::JSUpdateBindSheet(const JSCallbackInfo& info)
         sheetStyle.showInPage = false;
         isPartialUpdate = false;
     }
-    TAG_LOGI(AceLogTag::ACE_SHEET, "paramCnt: %{public}d, contentId: %{public}d, isPartialUpdate: %{public}d",
-        paramCnt, sheetContentNode->GetId(), isPartialUpdate);
+    TAG_LOGI(AceLogTag::ACE_SHEET, "paramCnt: %{public}d, contentId: %{public}d, isPartialUpdate: %{public}d", paramCnt,
+        sheetContentNode->GetId(), isPartialUpdate);
     auto ret = ViewContextModel::GetInstance()->UpdateBindSheet(
         sheetContentNode, sheetStyle, isPartialUpdate, Container::CurrentId());
     ReturnPromise(info, ret);
@@ -889,8 +884,7 @@ void JSViewContext::JSCloseBindSheet(const JSCallbackInfo& info)
     }
 
     TAG_LOGI(AceLogTag::ACE_SHEET, "paramCnt: %{public}d, contentId: %{public}d", paramCnt, sheetContentNode->GetId());
-    auto ret =
-        ViewContextModel::GetInstance()->CloseBindSheet(sheetContentNode, Container::CurrentId());
+    auto ret = ViewContextModel::GetInstance()->CloseBindSheet(sheetContentNode, Container::CurrentId());
     ReturnPromise(info, ret);
     return;
 }

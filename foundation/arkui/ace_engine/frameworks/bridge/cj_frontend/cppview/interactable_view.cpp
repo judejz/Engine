@@ -45,9 +45,7 @@ static GestureEventFunc GestureEventWrapper(std::function<void(const ClickInfo& 
 void InteractableView::OnClick(std::function<void(const ClickInfo& clickInfo)> callback)
 {
     ViewAbstractModel::GetInstance()->SetOnClick(
-        GestureEventWrapper(callback), [callback](const ClickInfo* info)->void {
-        callback(*info);
-    });
+        GestureEventWrapper(callback), [callback](const ClickInfo* info) -> void { callback(*info); });
 }
 
 void InteractableView::OnTouch(std::function<void(TouchEventInfo& touchInfo)> callback)
@@ -68,9 +66,7 @@ void InteractableView::OnDisAppear(std::function<void()> callback)
 
 void InteractableView::OnHover(std::function<void(bool)> callback)
 {
-    ViewAbstractModel::GetInstance()->SetOnHover([callback](bool v, HoverInfo& info) {
-        callback(v);
-    });
+    ViewAbstractModel::GetInstance()->SetOnHover([callback](bool v, HoverInfo& info) { callback(v); });
 }
 
 void InteractableView::OnKey(std::function<void(KeyEventInfo& keyInfo)> callback)

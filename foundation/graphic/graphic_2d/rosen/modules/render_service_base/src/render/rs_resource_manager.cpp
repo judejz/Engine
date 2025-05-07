@@ -31,11 +31,12 @@ void RSResourceManager::UploadTexture(bool paraUpload, const std::shared_ptr<Dra
     }
 }
 
-void RSResourceManager::SetUploadTextureFunction(TextureUpload hook) {
+void RSResourceManager::SetUploadTextureFunction(TextureUpload hook)
+{
     if (hook != nullptr) {
         hookFunction_ = hook;
     } else {
         RS_LOGE("SetUploadTextureFunction is nullptr");
     }
 }
-}
+} // namespace OHOS::Rosen

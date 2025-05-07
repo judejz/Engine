@@ -26,9 +26,9 @@ namespace AudioStandard {
 class IStandardAudioPolicyManagerListener : public IRemoteBroker {
 public:
     virtual ~IStandardAudioPolicyManagerListener() = default;
-    virtual void OnInterrupt(const InterruptEventInternal &interruptEvent) = 0;
-    virtual void OnAvailableDeviceChange(const AudioDeviceUsage usage,
-        const DeviceChangeAction &deviceChangeAction) = 0;
+    virtual void OnInterrupt(const InterruptEventInternal& interruptEvent) = 0;
+    virtual void OnAvailableDeviceChange(
+        const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction) = 0;
 
     bool hasBTPermission_ = true;
     bool hasSystemPermission_ = true;

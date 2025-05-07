@@ -22,10 +22,10 @@ namespace UDMF {
 static std::bitset<MAX_BIT_SIZE> g_ruleIntention;
 static std::bitset<MAX_BIT_SIZE> g_ruleBundleName;
 static std::bitset<MAX_BIT_SIZE> g_ruleGroupId;
-static constexpr const char *UNIFIED_KEY_SCHEMA = "udmf://";
-static constexpr const char *ALPHA_AGGREGATE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-static constexpr const char *DIGIT_AGGREGATE = "0123456789";
-static constexpr const char *SYMBOL_AGGREGATE = ":;<=>?@[\\]_`";
+static constexpr const char* UNIFIED_KEY_SCHEMA = "udmf://";
+static constexpr const char* ALPHA_AGGREGATE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+static constexpr const char* DIGIT_AGGREGATE = "0123456789";
+static constexpr const char* SYMBOL_AGGREGATE = ":;<=>?@[\\]_`";
 UnifiedKey::UnifiedKey(std::string key)
 {
     this->key = std::move(key);
@@ -72,7 +72,7 @@ bool UnifiedKey::IsValid()
     }
 
     data = data.substr(pos + separator.size()); // intention/bundleName/groupId
-    pos = data.find('/');        // intention
+    pos = data.find('/');                       // intention
     if (pos == std::string::npos) {
         return false;
     }

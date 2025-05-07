@@ -56,17 +56,16 @@ public:
     static constexpr const int ARG_NUM_8 = 8;
     static constexpr const int ARG_NUM_9 = 9;
 
-    static void DefineProperties(napi_env env, napi_value object,
-        const std::initializer_list<napi_property_descriptor>& properties);
+    static void DefineProperties(
+        napi_env env, napi_value object, const std::initializer_list<napi_property_descriptor>& properties);
     static void DefineClass(napi_env env, napi_value exports,
         const std::initializer_list<napi_property_descriptor>& properties, const std::string& className);
-    static void SetNamedProperty(
-        napi_env env, napi_value object, const std::string& propertyName, napi_value value);
+    static void SetNamedProperty(napi_env env, napi_value object, const std::string& propertyName, napi_value value);
     static napi_value GetNamedProperty(napi_env env, napi_value object, const std::string& propertyName);
     static bool HasNamedProperty(napi_env env, napi_value object, const std::string& propertyName);
     static bool GetPropertyNames(napi_env env, napi_value object, std::vector<std::string>& nameList);
-    static napi_value NewInstance(napi_env env, napi_callback_info info,
-        const std::string& className, size_t argc, const napi_value* argv);
+    static napi_value NewInstance(
+        napi_env env, napi_callback_info info, const std::string& className, size_t argc, const napi_value* argv);
     static napi_value CreateErrorMessage(napi_env env, int errorCode, const std::string& errorMessage);
     static napi_value CreateStringUtf8(napi_env env, const std::string& str);
     static std::string GetStringFromValueUtf8(napi_env env, napi_value value);
@@ -93,10 +92,9 @@ public:
     static napi_ref CreateReference(napi_env env, napi_value callback);
     static napi_value GetReference(napi_env env, napi_ref callbackRef);
     static void DeleteReference(napi_env env, napi_ref callbackRef);
-    static napi_value CallFunction(napi_env env, napi_value recv, napi_value func,
-        size_t argc, const napi_value* argv);
-    static napi_async_work CreateAsyncWork(napi_env env, napi_value asyncWorkName,
-        AsyncWorkExecutor executor, AsyncWorkComplete callback, void* data);
+    static napi_value CallFunction(napi_env env, napi_value recv, napi_value func, size_t argc, const napi_value* argv);
+    static napi_async_work CreateAsyncWork(
+        napi_env env, napi_value asyncWorkName, AsyncWorkExecutor executor, AsyncWorkComplete callback, void* data);
     static void DeleteAsyncWork(napi_env env, napi_async_work asyncWork);
     static bool IsArrayBuffer(napi_env env, napi_value value);
     static bool GetArrayBuffer(napi_env env, napi_value value, std::vector<uint8_t>& vector);

@@ -46,36 +46,33 @@ struct AudioCodecOmxParam {
 
 class HdiCodec : public std::enable_shared_from_this<HdiCodec> {
 public:
-    enum class PortIndex : uint32_t {
-        INPUT_PORT = 0,
-        OUTPUT_PORT = 1
-    };
+    enum class PortIndex : uint32_t { INPUT_PORT = 0, OUTPUT_PORT = 1 };
 
     HdiCodec();
 
-    Status InitComponent(const std::string &name);
+    Status InitComponent(const std::string& name);
 
-    bool IsSupportCodecType(const std::string &name);
+    bool IsSupportCodecType(const std::string& name);
 
-    void InitParameter(AudioCodecOmxParam &param);
+    void InitParameter(AudioCodecOmxParam& param);
 
-    Status GetParameter(uint32_t index, AudioCodecOmxParam &param);
+    Status GetParameter(uint32_t index, AudioCodecOmxParam& param);
 
-    Status SetParameter(uint32_t index, const std::vector<int8_t> &paramVec);
+    Status SetParameter(uint32_t index, const std::vector<int8_t>& paramVec);
 
     Status InitBuffers(uint32_t bufferSize);
 
     Status SendCommand(CodecCommandType cmd, uint32_t param);
 
-    Status EmptyThisBuffer(const std::shared_ptr<AVBuffer> &buffer);
+    Status EmptyThisBuffer(const std::shared_ptr<AVBuffer>& buffer);
 
-    Status FillThisBuffer(std::shared_ptr<AVBuffer> &buffer);
+    Status FillThisBuffer(std::shared_ptr<AVBuffer>& buffer);
 
-    Status OnEventHandler(CodecEventType event, const EventInfo &info);
+    Status OnEventHandler(CodecEventType event, const EventInfo& info);
 
-    Status OnEmptyBufferDone(const OmxCodecBuffer &buffer);
+    Status OnEmptyBufferDone(const OmxCodecBuffer& buffer);
 
-    Status OnFillBufferDone(const OmxCodecBuffer &buffer);
+    Status OnFillBufferDone(const OmxCodecBuffer& buffer);
 
     Status Reset();
 
@@ -85,9 +82,10 @@ public:
     public:
         explicit HdiCallback(std::shared_ptr<HdiCodec> hdiCodec);
         virtual ~HdiCallback() = default;
-        int32_t EventHandler(CodecEventType event, const EventInfo &info) override;
-        int32_t EmptyBufferDone(int64_t appData, const OmxCodecBuffer &buffer) override;
-        int32_t FillBufferDone(int64_t appData, const OmxCodecBuffer &buffer) override;
+        int32_t EventHandler(CodecEventType event, const EventInfo& info) override;
+        int32_t EmptyBufferDone(int64_t appData, const OmxCodecBuffer& buffer) override;
+        int32_t FillBufferDone(int64_t appData, const OmxCodecBuffer& buffer) override;
+
     private:
         std::shared_ptr<HdiCodec> hdiCodec_ = nullptr;
     };
@@ -96,7 +94,7 @@ private:
     sptr<ICodecComponentManager> GetComponentManager();
     std::vector<CodecCompCapability> GetCapabilityList();
     Status InitBuffersByPort(PortIndex portIndex, uint32_t bufferSize);
-    Status FreeBuffer(PortIndex portIndex, const std::shared_ptr<OmxCodecBuffer> &omxBuffer);
+    Status FreeBuffer(PortIndex portIndex, const std::shared_ptr<OmxCodecBuffer>& omxBuffer);
 
 private:
     struct OmxBufferInfo {

@@ -28,10 +28,11 @@ public:
     void* GetImageAnalyzerConfig() override;
     void* ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap) override;
     bool HasImageAnalyzerConfig() override;
+
 private:
     napi_env env_ = nullptr;
     napi_ref analyzerConfigRef_ = nullptr;
     bool hasOptions_ = false;
 };
-}
+} // namespace OHOS::Ace
 #endif

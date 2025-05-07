@@ -16,7 +16,6 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_CANVAS_NODE_COMMAND_H
 #define ROSEN_RENDER_SERVICE_BASE_COMMAND_RS_CANVAS_NODE_COMMAND_H
 
-
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 #include "modifier/rs_modifier_type.h"
@@ -41,9 +40,10 @@ public:
     static void UpdateRecording(
         RSContext& context, NodeId id, std::shared_ptr<Drawing::DrawCmdList> drawCmds, uint16_t modifierType);
     static void ClearRecording(RSContext& context, NodeId id);
+
 private:
-    static bool AddCmdToSingleFrameComposer(std::shared_ptr<RSCanvasRenderNode> node,
-        std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type);
+    static bool AddCmdToSingleFrameComposer(
+        std::shared_ptr<RSCanvasRenderNode> node, std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type);
 };
 
 ADD_COMMAND(RSCanvasNodeCreate, ARG(CANVAS_NODE, CANVAS_NODE_CREATE, RSCanvasNodeCommandHelper::Create, NodeId, bool))

@@ -30,10 +30,10 @@ public:
     std::string GetGroupId() const;
 
     std::shared_ptr<Runtime> GetRuntime() const;
-    void SetRuntime(Runtime &runtime);
+    void SetRuntime(Runtime& runtime);
 
-    void AddRecord(const std::shared_ptr<UnifiedRecord> &record);
-    void AddRecords(const std::vector<std::shared_ptr<UnifiedRecord>> &records);
+    void AddRecord(const std::shared_ptr<UnifiedRecord>& record);
+    void AddRecords(const std::vector<std::shared_ptr<UnifiedRecord>>& records);
     std::shared_ptr<UnifiedRecord> GetRecordAt(std::size_t index);
     void SetRecords(std::vector<std::shared_ptr<UnifiedRecord>> records);
     std::vector<std::shared_ptr<UnifiedRecord>> GetRecords() const;
@@ -41,7 +41,7 @@ public:
     std::vector<UDType> GetUDTypes() const;
     std::string GetTypes();
     std::vector<std::string> GetTypesLabels() const;
-    bool HasType(const std::string &type) const;
+    bool HasType(const std::string& type) const;
 
     bool IsEmpty() const;
     bool IsValid();

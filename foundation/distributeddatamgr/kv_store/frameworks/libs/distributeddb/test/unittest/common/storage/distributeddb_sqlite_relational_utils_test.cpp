@@ -26,22 +26,26 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    constexpr const char *CREATE_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS worker1(" \
-        "id INT PRIMARY KEY,"
-        "name TEXT," \
-        "height REAL ," \
-        "married BOOLEAN ," \
-        "photo BLOB," \
-        "asset BLOB," \
-        "assets BLOB);";
-    const Asset g_localAsset = {
-        .version = 1, .name = "Phone", .assetId = "", .subpath = "/local/sync", .uri = "/local/sync",
-        .modifyTime = "123456", .createTime = "", .size = "256", .hash = "ASE"
-    };
-    std::string g_testDir;
-    std::string g_dbDir;
-    sqlite3 *g_db = nullptr;
+constexpr const char* CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS worker1("
+                                         "id INT PRIMARY KEY,"
+                                         "name TEXT,"
+                                         "height REAL ,"
+                                         "married BOOLEAN ,"
+                                         "photo BLOB,"
+                                         "asset BLOB,"
+                                         "assets BLOB);";
+const Asset g_localAsset = { .version = 1,
+    .name = "Phone",
+    .assetId = "",
+    .subpath = "/local/sync",
+    .uri = "/local/sync",
+    .modifyTime = "123456",
+    .createTime = "",
+    .size = "256",
+    .hash = "ASE" };
+std::string g_testDir;
+std::string g_dbDir;
+sqlite3* g_db = nullptr;
 
 class DistributedDBSqliteRelationalUtilsTest : public testing::Test {
 public:
@@ -49,9 +53,10 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 protected:
     void CreateUserDBAndTable();
-    void PrepareStatement(const std::string &sql, sqlite3_stmt *&statement, bool hasCloudDataTranslate);
+    void PrepareStatement(const std::string& sql, sqlite3_stmt*& statement, bool hasCloudDataTranslate);
     std::shared_ptr<VirtualCloudDataTranslate> virtualCloudDataTranslate_ = nullptr;
 };
 
@@ -62,9 +67,7 @@ void DistributedDBSqliteRelationalUtilsTest::SetUpTestCase(void)
     g_dbDir = g_testDir + "/";
 }
 
-void DistributedDBSqliteRelationalUtilsTest::TearDownTestCase(void)
-{
-}
+void DistributedDBSqliteRelationalUtilsTest::TearDownTestCase(void) {}
 
 void DistributedDBSqliteRelationalUtilsTest::SetUp()
 {
@@ -88,8 +91,8 @@ void DistributedDBSqliteRelationalUtilsTest::CreateUserDBAndTable()
     ASSERT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_TABLE_SQL), SQLITE_OK);
 }
 
-void DistributedDBSqliteRelationalUtilsTest::PrepareStatement(const std::string &sql, sqlite3_stmt *&statement,
-    bool hasCloudDataTranslate)
+void DistributedDBSqliteRelationalUtilsTest::PrepareStatement(
+    const std::string& sql, sqlite3_stmt*& statement, bool hasCloudDataTranslate)
 {
     ASSERT_EQ(SQLiteUtils::GetStatement(g_db, sql, statement), E_OK);
     VBucket data;
@@ -102,17 +105,17 @@ void DistributedDBSqliteRelationalUtilsTest::PrepareStatement(const std::string 
     data.insert_or_assign("asset", g_localAsset);
     Assets assets = { g_localAsset };
     data.insert_or_assign("assets", assets);
-    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 1, data["id"]), E_OK); // 1 is id cid
-    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 2, data["name"]), E_OK); // 2 is name cid
-    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 3, data["height"]), E_OK); // 3 is height cid
+    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 1, data["id"]), E_OK);      // 1 is id cid
+    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 2, data["name"]), E_OK);    // 2 is name cid
+    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 3, data["height"]), E_OK);  // 3 is height cid
     EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 4, data["married"]), E_OK); // 4 is married cid
-    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 5, data["photo"]), E_OK); // 5 is photo cid
+    EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 5, data["photo"]), E_OK);   // 5 is photo cid
     if (hasCloudDataTranslate) {
-        EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 6, data["asset"]), E_OK); // 6 is asset cid
+        EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 6, data["asset"]), E_OK);  // 6 is asset cid
         EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 7, data["assets"]), E_OK); // 7 is assets cid
     } else {
         RuntimeConfig::SetCloudTranslate(nullptr);
-        EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 6, data["asset"]), -E_NOT_INIT); // 6 is asset
+        EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 6, data["asset"]), -E_NOT_INIT);  // 6 is asset
         EXPECT_EQ(SQLiteRelationalUtils::BindStatementByType(statement, 7, data["assets"]), -E_NOT_INIT); // 7 is assets
     }
 }
@@ -130,7 +133,7 @@ HWTEST_F(DistributedDBSqliteRelationalUtilsTest, SqliteRelationalUtilsTest001, T
      * @tc.steps:step1. statement is nullptr
      * @tc.expected: step1. return OK
      */
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
 
     /**
      * @tc.steps:step2. test interface
@@ -168,9 +171,9 @@ HWTEST_F(DistributedDBSqliteRelationalUtilsTest, SqliteRelationalUtilsTest002, T
      * @tc.steps:step1. prepare sql and bind statement
      * @tc.expected: step1. return OK
      */
-    std::string sql = "INSERT OR REPLACE INTO worker1(id, name, height, married, photo, asset, assets)" \
-        "VALUES (?,?,?,?,?,?,?);";
-    sqlite3_stmt *statement = nullptr;
+    std::string sql = "INSERT OR REPLACE INTO worker1(id, name, height, married, photo, asset, assets)"
+                      "VALUES (?,?,?,?,?,?,?);";
+    sqlite3_stmt* statement = nullptr;
     PrepareStatement(sql, statement, false);
     int errCode = E_OK;
     SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -197,9 +200,9 @@ HWTEST_F(DistributedDBSqliteRelationalUtilsTest, SqliteRelationalUtilsTest003, T
      * @tc.steps:step2. insert data
      * @tc.expected: step2. return OK
      */
-    std::string sql = "INSERT OR REPLACE INTO worker1(id, name, height, married, photo, asset, assets)" \
-        "VALUES (?,?,?,?,?,?,?);";
-    sqlite3_stmt *statement = nullptr;
+    std::string sql = "INSERT OR REPLACE INTO worker1(id, name, height, married, photo, asset, assets)"
+                      "VALUES (?,?,?,?,?,?,?);";
+    sqlite3_stmt* statement = nullptr;
     PrepareStatement(sql, statement, true);
     EXPECT_EQ(SQLiteUtils::StepWithRetry(statement), SQLiteUtils::MapSQLiteErrno(SQLITE_DONE));
     int errCode = E_OK;
@@ -218,4 +221,4 @@ HWTEST_F(DistributedDBSqliteRelationalUtilsTest, SqliteRelationalUtilsTest003, T
     SQLiteUtils::ResetStatement(statement, true, errCode);
     ASSERT_EQ(statement, nullptr);
 }
-}
+} // namespace

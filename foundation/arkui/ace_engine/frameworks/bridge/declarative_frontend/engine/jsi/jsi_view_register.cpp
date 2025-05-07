@@ -44,12 +44,12 @@
 
 namespace OHOS::Ace::Framework {
 namespace {
-static constexpr uint32_t PARAM_SIZE_ONE   = 1;
-static constexpr uint32_t PARAM_SIZE_TWO   = 2;
+static constexpr uint32_t PARAM_SIZE_ONE = 1;
+static constexpr uint32_t PARAM_SIZE_TWO = 2;
 static constexpr uint32_t PARAM_SIZE_THREE = 3;
 static constexpr uint32_t PARAM_TRHEE_INDEX = 2;
 constexpr int FUNC_SET_CREATE_ARG_LEN = 2;
-}
+} // namespace
 
 JSRef<JSVal> CreateJsObjectFromJsonValue(const EcmaVM* vm, const std::unique_ptr<JsonValue>& jsonValue)
 {
@@ -328,7 +328,7 @@ panda::Local<panda::JSValueRef> JsRegisterNamedRoute(panda::JsiRuntimeCallInfo* 
 
 panda::Local<panda::JSValueRef> JsNavigationRegister(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     auto argsNum = runtimeCallInfo->GetArgsNumber();
     const uint8_t maxArgSize = 2;
     if (argsNum != maxArgSize) {
@@ -346,8 +346,8 @@ panda::Local<panda::JSValueRef> JsNavigationRegister(panda::JsiRuntimeCallInfo* 
         TAG_LOGE(AceLogTag::ACE_NAVIGATION, "get builder object failed: %{public}s", name.c_str());
         return panda::JSValueRef::Undefined(vm);
     }
-    JsiDeclarativeEngine::AddToNavigationBuilderMap(name,
-        panda::Global<panda::ObjectRef>(vm, Local<panda::ObjectRef>(builderProp)));
+    JsiDeclarativeEngine::AddToNavigationBuilderMap(
+        name, panda::Global<panda::ObjectRef>(vm, Local<panda::ObjectRef>(builderProp)));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -356,7 +356,7 @@ panda::Local<panda::JSValueRef> JSPostCardAction(panda::JsiRuntimeCallInfo* runt
     EcmaVM* vm = runtimeCallInfo->GetVM();
 #if defined(PREVIEW)
     LOGW("[Engine Log] The postCardAction interface in the Previewer is a mocked implementation and"
-"may behave differently than an real device.");
+         "may behave differently than an real device.");
     return panda::JSValueRef::Undefined(vm);
 #endif
     uint32_t argc = runtimeCallInfo->GetArgsNumber();
@@ -596,7 +596,7 @@ RefPtr<FrontendDelegate> JsGetFrontendDelegate()
 
 panda::Local<panda::JSValueRef> JsGetInspectorNodes(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     if (vm == nullptr) {
         return panda::JSValueRef::Undefined(vm);
@@ -612,7 +612,7 @@ panda::Local<panda::JSValueRef> JsGetInspectorNodes(panda::JsiRuntimeCallInfo* r
 
 panda::Local<panda::JSValueRef> JsGetInspectorNodeById(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     uint32_t argc = runtimeCallInfo->GetArgsNumber();
     if (vm == nullptr) {
@@ -637,7 +637,7 @@ panda::Local<panda::JSValueRef> JsGetInspectorNodeById(panda::JsiRuntimeCallInfo
 
 panda::Local<panda::JSValueRef> JsGetInspectorTree(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     if (vm == nullptr) {
         return panda::JSValueRef::Undefined(vm);
@@ -665,7 +665,7 @@ panda::Local<panda::JSValueRef> JsGetInspectorTree(panda::JsiRuntimeCallInfo* ru
 
 panda::Local<panda::JSValueRef> JsGetFilteredInspectorTree(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
 
     auto container = Container::Current();
@@ -713,7 +713,7 @@ panda::Local<panda::JSValueRef> JsGetFilteredInspectorTree(panda::JsiRuntimeCall
 
 panda::Local<panda::JSValueRef> JsGetFilteredInspectorTreeById(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
 
     auto container = Container::Current();
@@ -785,7 +785,7 @@ panda::Local<panda::JSValueRef> JsGetFilteredInspectorTreeById(panda::JsiRuntime
 
 panda::Local<panda::JSValueRef> JsGetInspectorByKey(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     auto argc = runtimeCallInfo->GetArgsNumber();
     if (vm == nullptr) {
@@ -818,7 +818,7 @@ panda::Local<panda::JSValueRef> JsGetInspectorByKey(panda::JsiRuntimeCallInfo* r
 
 panda::Local<panda::JSValueRef> JsSendEventByKey(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     auto argc = runtimeCallInfo->GetArgsNumber();
     if (vm == nullptr) {
@@ -875,7 +875,7 @@ static TouchEvent GetTouchPointFromJS(const JsiObject& value)
 
 panda::Local<panda::JSValueRef> JsSendTouchEvent(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     auto argc = runtimeCallInfo->GetArgsNumber();
     if (vm == nullptr) {
@@ -897,8 +897,8 @@ panda::Local<panda::JSValueRef> JsSendTouchEvent(panda::JsiRuntimeCallInfo* runt
     JsiObject obj(firstArg);
     TouchEvent touchPoint = GetTouchPointFromJS(obj);
     auto result = pipelineContext->GetTaskExecutor()->PostTask(
-        [pipelineContext, touchPoint]() { pipelineContext->OnTouchEvent(touchPoint); },
-        TaskExecutor::TaskType::UI, "ArkUIJsSendTouchEvent");
+        [pipelineContext, touchPoint]() { pipelineContext->OnTouchEvent(touchPoint); }, TaskExecutor::TaskType::UI,
+        "ArkUIJsSendTouchEvent");
     return panda::BooleanRef::New(vm, result);
 }
 
@@ -930,7 +930,7 @@ static KeyEvent GetKeyEventFromJS(const JsiObject& value)
 
 panda::Local<panda::JSValueRef> JsSendKeyEvent(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     auto argc = runtimeCallInfo->GetArgsNumber();
     if (vm == nullptr) {
@@ -952,8 +952,8 @@ panda::Local<panda::JSValueRef> JsSendKeyEvent(panda::JsiRuntimeCallInfo* runtim
     JsiObject obj(firstArg);
     KeyEvent keyEvent = GetKeyEventFromJS(obj);
     auto result = pipelineContext->GetTaskExecutor()->PostTask(
-        [pipelineContext, keyEvent]() { pipelineContext->OnKeyEvent(keyEvent); },
-        TaskExecutor::TaskType::UI, "ArkUIJsSendKeyEvent");
+        [pipelineContext, keyEvent]() { pipelineContext->OnKeyEvent(keyEvent); }, TaskExecutor::TaskType::UI,
+        "ArkUIJsSendKeyEvent");
     return panda::BooleanRef::New(vm, result);
 }
 
@@ -982,7 +982,7 @@ static MouseEvent GetMouseEventFromJS(const JsiObject& value)
 
 panda::Local<panda::JSValueRef> JsSendMouseEvent(panda::JsiRuntimeCallInfo* runtimeCallInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     EcmaVM* vm = runtimeCallInfo->GetVM();
     auto argc = runtimeCallInfo->GetArgsNumber();
     if (vm == nullptr) {
@@ -1004,8 +1004,8 @@ panda::Local<panda::JSValueRef> JsSendMouseEvent(panda::JsiRuntimeCallInfo* runt
     JsiObject obj(firstArg);
     MouseEvent mouseEvent = GetMouseEventFromJS(obj);
     auto result = pipelineContext->GetTaskExecutor()->PostTask(
-        [pipelineContext, mouseEvent]() { pipelineContext->OnMouseEvent(mouseEvent); },
-        TaskExecutor::TaskType::UI, "ArkUIJsSendMouseEvent");
+        [pipelineContext, mouseEvent]() { pipelineContext->OnMouseEvent(mouseEvent); }, TaskExecutor::TaskType::UI,
+        "ArkUIJsSendMouseEvent");
     return panda::BooleanRef::New(vm, result);
 }
 
@@ -1173,7 +1173,7 @@ panda::Local<panda::JSValueRef> Px2Lpx(panda::JsiRuntimeCallInfo* runtimeCallInf
     if (!windowConfig.autoDesignWidth) {
         windowConfig.UpdateDesignWidthScale(width);
     }
-    
+
     double pxValue = firstArg->ToNumber(vm)->Value();
     double lpxValue = pxValue / windowConfig.designWidthScale;
     return panda::NumberRef::New(vm, lpxValue);
@@ -1249,8 +1249,8 @@ panda::Local<panda::JSValueRef> SetCursor(panda::JsiRuntimeCallInfo* runtimeCall
         return panda::JSValueRef::Undefined(vm);
     }
     pipelineContext->GetTaskExecutor()->PostSyncTask(
-        [pipelineContext, intValue]() { pipelineContext->SetCursor(intValue); },
-        TaskExecutor::TaskType::UI, "ArkUIJsSetCursor");
+        [pipelineContext, intValue]() { pipelineContext->SetCursor(intValue); }, TaskExecutor::TaskType::UI,
+        "ArkUIJsSetCursor");
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -1267,8 +1267,7 @@ panda::Local<panda::JSValueRef> RestoreDefault(panda::JsiRuntimeCallInfo* runtim
     if (!pipelineContext->GetTaskExecutor()) {
         return panda::JSValueRef::Undefined(vm);
     }
-    pipelineContext->GetTaskExecutor()->PostSyncTask(
-        [pipelineContext]() { pipelineContext->RestoreDefault(); },
+    pipelineContext->GetTaskExecutor()->PostSyncTask([pipelineContext]() { pipelineContext->RestoreDefault(); },
         TaskExecutor::TaskType::UI, "ArkUIJsRestoreDefault");
     return panda::JSValueRef::Undefined(vm);
 }
@@ -1359,8 +1358,7 @@ void JsRegisterFormViews(
         panda::FunctionRef::New(const_cast<panda::EcmaVM*>(vm), Px2Lpx));
     globalObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "setAppBgColor"),
         panda::FunctionRef::New(const_cast<panda::EcmaVM*>(vm), SetAppBackgroundColor));
-    globalObj->Set(vm,
-        panda::StringRef::NewFromUtf8(vm, "_arkUIUncaughtPromiseError"),
+    globalObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "_arkUIUncaughtPromiseError"),
         panda::FunctionRef::New(const_cast<panda::EcmaVM*>(vm), JSHandleUncaughtException));
 
     JsBindFormViews(globalObj, formModuleList, nativeEngine);
@@ -1540,8 +1538,7 @@ void JsRegisterViews(BindingTarget globalObj, void* nativeEngine)
         panda::FunctionRef::New(const_cast<panda::EcmaVM*>(vm), Px2Lpx));
     globalObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "setAppBgColor"),
         panda::FunctionRef::New(const_cast<panda::EcmaVM*>(vm), SetAppBackgroundColor));
-    globalObj->Set(vm,
-        panda::StringRef::NewFromUtf8(vm, "_arkUIUncaughtPromiseError"),
+    globalObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "_arkUIUncaughtPromiseError"),
         panda::FunctionRef::New(const_cast<panda::EcmaVM*>(vm), JSHandleUncaughtException));
 
     BindingTarget focusControlObj = panda::ObjectRef::New(const_cast<panda::EcmaVM*>(vm));

@@ -73,8 +73,8 @@ void RosenRenderButton::UpdateLayer()
     // The bottom of the component must be close to the bottom of the circle when the type is arc.
     // The center point deviates 2 times downward.
     float translateY = (buttonComponent_->GetType() == ButtonType::ARC)
-                        ? GetLayoutSize().Height() * (INIT_SCALE - scale_) * 2
-                        : GetLayoutSize().Height() / 2 * (1.0 - scale_);
+                           ? GetLayoutSize().Height() * (INIT_SCALE - scale_) * 2
+                           : GetLayoutSize().Height() / 2 * (1.0 - scale_);
     Matrix4 translateMatrix = Matrix4::CreateTranslate(translateX, translateY, 0.0);
     Matrix4 scaleMatrix = Matrix4::CreateScale(scale_, scale_, 1.0);
     Matrix4 transformMatrix = translateMatrix * scaleMatrix;
@@ -303,11 +303,12 @@ void RosenRenderButton::DrawShape(RSCanvas* canvas, const Offset& offset, bool i
 
         if (buttonComponent_->GetType() == ButtonType::CUSTOM) {
             ConvertToVector(buttonComponent_->GetRectRadii(), radii_);
-            rRect = RSRoundRect(RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()),
-                static_cast<RSScalar>(buttonSize_.Height())), radii_);
+            rRect = RSRoundRect(
+                RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()), static_cast<RSScalar>(buttonSize_.Height())),
+                radii_);
         } else {
-            rRect = RSRoundRect(RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()),
-                static_cast<RSScalar>(buttonSize_.Height())),
+            rRect = RSRoundRect(
+                RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()), static_cast<RSScalar>(buttonSize_.Height())),
                 rrectRadius_, rrectRadius_);
         }
         rRect.Offset(offset.GetX(), offset.GetY());
@@ -322,11 +323,12 @@ void RosenRenderButton::DrawShape(RSCanvas* canvas, const Offset& offset, bool i
 
         if (buttonComponent_->GetType() == ButtonType::CUSTOM) {
             ConvertToVector(buttonComponent_->GetRectRadii(), radii_);
-            rRect = RSRoundRect(RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()),
-                static_cast<RSScalar>(buttonSize_.Height())), radii_);
+            rRect = RSRoundRect(
+                RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()), static_cast<RSScalar>(buttonSize_.Height())),
+                radii_);
         } else {
-            rRect = RSRoundRect(RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()),
-                static_cast<RSScalar>(buttonSize_.Height())),
+            rRect = RSRoundRect(
+                RSRect(0, 0, static_cast<RSScalar>(buttonSize_.Width()), static_cast<RSScalar>(buttonSize_.Height())),
                 rrectRadius_, rrectRadius_);
         }
         rRect.Offset(offset.GetX(), offset.GetY());
@@ -360,11 +362,9 @@ void RosenRenderButton::DrawArc(RSCanvas* canvas, const Offset& offset)
 {
     double offsetDelta = NormalizeToPx((OVAL_WIDTH - CIRCLE_DIAMETER)) / 2;
     RSRecordingPath arcPath;
-    arcPath.AddArc(
-        RSRect(0, NormalizeToPx(OFFSET_Y), NormalizeToPx(OVAL_WIDTH), NormalizeToPx(OVAL_HEIGHT + OFFSET_Y)),
+    arcPath.AddArc(RSRect(0, NormalizeToPx(OFFSET_Y), NormalizeToPx(OVAL_WIDTH), NormalizeToPx(OVAL_HEIGHT + OFFSET_Y)),
         OVAL_START_ANGLE * RADIAN_TO_DEGREE, OVAL_SWEEP_ANGLE * RADIAN_TO_DEGREE);
-    arcPath.AddArc(
-        RSRect(offsetDelta, 0, NormalizeToPx(CIRCLE_DIAMETER) + offsetDelta, NormalizeToPx(CIRCLE_DIAMETER)),
+    arcPath.AddArc(RSRect(offsetDelta, 0, NormalizeToPx(CIRCLE_DIAMETER) + offsetDelta, NormalizeToPx(CIRCLE_DIAMETER)),
         CIRCLE_START_ANGLE * RADIAN_TO_DEGREE, CIRCLE_SWEEP_ANGLE * RADIAN_TO_DEGREE);
     arcPath.Offset(offset.GetX() - NormalizeToPx(OFFSET_X), offset.GetY() - NormalizeToPx(OFFSET_Y));
 
@@ -398,8 +398,7 @@ void RosenRenderButton::DrawLineProgress(RSCanvas* canvas, const Offset& offset)
     RSBrush brush;
     brush.SetColor(needFocusColor_ ? progressFocusColor_.GetValue() : progressColor_.GetValue());
     brush.SetAntiAlias(true);
-    RSRoundRect rRect(
-        RSRect(0, 0, buttonSize_.Width(), buttonSize_.Height()), rrectRadius_, rrectRadius_);
+    RSRoundRect rRect(RSRect(0, 0, buttonSize_.Width(), buttonSize_.Height()), rrectRadius_, rrectRadius_);
     rRect.Offset(offset.GetX(), offset.GetY());
     canvas->Save();
     canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
@@ -444,22 +443,20 @@ void RosenRenderButton::DrawLineProgressAnimation(RSCanvas* canvas, const Offset
     double offsetY = offset.GetY();
     double radius = buttonSize_.Height() / 2.0;
     RSRecordingPath path;
-    path.AddArc(RSRect(offsetX, offsetY, buttonSize_.Height() + offsetX, buttonSize_.Height() + offsetY),
-        90, 180);
+    path.AddArc(RSRect(offsetX, offsetY, buttonSize_.Height() + offsetX, buttonSize_.Height() + offsetY), 90, 180);
     if (LessNotEqual(progressWidth_, radius)) {
-        path.AddArc(RSRect(progressWidth_ + offsetX, offsetY,
-            buttonSize_.Height() - progressWidth_ + offsetX, buttonSize_.Height() + offsetY),
+        path.AddArc(RSRect(progressWidth_ + offsetX, offsetY, buttonSize_.Height() - progressWidth_ + offsetX,
+                        buttonSize_.Height() + offsetY),
             270, -180);
     } else if (GreatNotEqual(progressWidth_, buttonSize_.Width() - radius)) {
-        path.AddRect(RSRect(radius + offsetX, offsetY, buttonSize_.Width() - radius + offsetX,
-            buttonSize_.Height() + offsetY),
+        path.AddRect(
+            RSRect(radius + offsetX, offsetY, buttonSize_.Width() - radius + offsetX, buttonSize_.Height() + offsetY),
             RSPathDirection::CW_DIRECTION);
         path.AddArc(RSRect((buttonSize_.Width() - radius) * 2.0 - progressWidth_ + offsetX, offsetY,
-            progressWidth_ + offsetX, buttonSize_.Height() + offsetY),
+                        progressWidth_ + offsetX, buttonSize_.Height() + offsetY),
             270, 180);
     } else {
-        path.AddRect(
-            RSRect(radius + offsetX, offsetY, progressWidth_ + offsetX, buttonSize_.Height() + offsetY),
+        path.AddRect(RSRect(radius + offsetX, offsetY, progressWidth_ + offsetX, buttonSize_.Height() + offsetY),
             RSPathDirection::CW_DIRECTION);
     }
     RSBrush brush;
@@ -493,8 +490,8 @@ void RosenRenderButton::DrawCircleProgress(RSCanvas* canvas, const Offset& offse
     pen.SetWidth(NormalizeToPx(CIRCLE_PROGRESS_THICKNESS));
     pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
     canvas->AttachPen(pen);
-    canvas->DrawArc(RSRect(offset.GetX(), offset.GetY(),
-        progressDiameter_ + offset.GetX(), progressDiameter_ + offset.GetY()),
+    canvas->DrawArc(
+        RSRect(offset.GetX(), offset.GetY(), progressDiameter_ + offset.GetX(), progressDiameter_ + offset.GetY()),
         PROGRESS_START_ANGLE * RADIAN_TO_DEGREE, 360 * progressPercent_);
     canvas->DetachPen();
 }
@@ -522,15 +519,14 @@ void RosenRenderButton::DrawDownloadButton(RSCanvas* canvas, const Offset& offse
         canvas->Save();
         brush.SetColor(GetStateColor());
         canvas->AttachBrush(brush);
-        canvas->DrawCircle(
-            RSPoint(offset.GetX() + buttonSize_.Width() / 2, offset.GetY() + buttonSize_.Height() / 2),
+        canvas->DrawCircle(RSPoint(offset.GetX() + buttonSize_.Width() / 2, offset.GetY() + buttonSize_.Height() / 2),
             (progressDiameter_ + NormalizeToPx(WATCH_DOWNLOAD_SIZE_DELTA)) / 2);
         canvas->DetachBrush();
         canvas->Restore();
 #endif
         if (progressDisplay_) {
             DrawCircleProgress(canvas, offset + Offset((buttonSize_.Width() - progressDiameter_) / 2,
-                (buttonSize_.Height() - progressDiameter_) / 2));
+                                                    (buttonSize_.Height() - progressDiameter_) / 2));
         }
         return;
     }
@@ -762,10 +758,10 @@ void RosenRenderButton::SyncFocusGeometryProperties()
     double focusBorderHeight = boundsSize.Height() + NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
     double focusBorderWidth = boundsSize.Width() + NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
     Offset boundsOffset = GetPaintOffset() + Offset(-NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF),
-                                                    -NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF));
+                                                 -NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF));
     boundsOffset += Offset(-NormalizeToPx(FOCUS_PADDING), -NormalizeToPx(FOCUS_PADDING));
     focusBorderWidth += 2 * NormalizeToPx(FOCUS_PADDING);
-    focusBorderHeight += 2 *NormalizeToPx(FOCUS_PADDING);
+    focusBorderHeight += 2 * NormalizeToPx(FOCUS_PADDING);
     rsNode->SetBounds(boundsOffset.GetX(), boundsOffset.GetY(), focusBorderWidth, focusBorderHeight);
     if (IsTailRenderNode()) {
         Offset frameOffset = GetPaintOffset();

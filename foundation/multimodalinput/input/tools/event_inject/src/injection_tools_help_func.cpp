@@ -35,7 +35,7 @@ constexpr int32_t HELP_ARGV_COUNTS { 2 };
 constexpr int32_t SHORT_OPTION_LENGTH { 2 };
 } // namespace
 
-bool InjectionToolsHelpFunc::CheckInjectionCommand(int32_t argc, char **argv)
+bool InjectionToolsHelpFunc::CheckInjectionCommand(int32_t argc, char** argv)
 {
     CALL_DEBUG_ENTER;
     int32_t c = -1;
@@ -73,19 +73,15 @@ bool InjectionToolsHelpFunc::CheckInjectionCommand(int32_t argc, char **argv)
     return true;
 }
 
-bool InjectionToolsHelpFunc::SelectOptions(int32_t argc, char **argv, int32_t &opt)
+bool InjectionToolsHelpFunc::SelectOptions(int32_t argc, char** argv, int32_t& opt)
 {
     CALL_DEBUG_ENTER;
     if (argc < SHORT_OPTION_LENGTH) {
         std::cout << "Please enter options or parameters" << std::endl;
         return false;
     }
-    struct option longOptions[] = {
-        {"sendevent", no_argument, nullptr, 'S'},
-        {"json", no_argument, nullptr, 'J'},
-        {"help", no_argument, nullptr, '?'},
-        {nullptr, 0, nullptr, 0}
-    };
+    struct option longOptions[] = { { "sendevent", no_argument, nullptr, 'S' }, { "json", no_argument, nullptr, 'J' },
+        { "help", no_argument, nullptr, '?' }, { nullptr, 0, nullptr, 0 } };
     std::string inputOptions = argv[optind];
     if (inputOptions.find('-') == inputOptions.npos) {
         for (uint32_t i = 0; i < sizeof(longOptions) / sizeof(struct option) - 1; ++i) {
@@ -109,7 +105,7 @@ bool InjectionToolsHelpFunc::SelectOptions(int32_t argc, char **argv, int32_t &o
     return true;
 }
 
-bool InjectionToolsHelpFunc::SendEventOption(int32_t argc, char **argv)
+bool InjectionToolsHelpFunc::SendEventOption(int32_t argc, char** argv)
 {
     CALL_DEBUG_ENTER;
     if (argc != SEND_EVENT_ARGV_COUNTS) {
@@ -137,7 +133,7 @@ bool InjectionToolsHelpFunc::SendEventOption(int32_t argc, char **argv)
     return true;
 }
 
-bool InjectionToolsHelpFunc::JsonOption(int32_t argc, char **argv)
+bool InjectionToolsHelpFunc::JsonOption(int32_t argc, char** argv)
 {
     CALL_DEBUG_ENTER;
     if (argc < JSON_ARGV_COUNTS) {
@@ -153,7 +149,7 @@ bool InjectionToolsHelpFunc::JsonOption(int32_t argc, char **argv)
     return true;
 }
 
-bool InjectionToolsHelpFunc::HelpOption(int32_t argc, char **argv)
+bool InjectionToolsHelpFunc::HelpOption(int32_t argc, char** argv)
 {
     CALL_DEBUG_ENTER;
     if (argc != HELP_ARGV_COUNTS) {
@@ -164,12 +160,12 @@ bool InjectionToolsHelpFunc::HelpOption(int32_t argc, char **argv)
     return true;
 }
 
-bool InjectionToolsHelpFunc::IsNumberic(const std::string &str)
+bool InjectionToolsHelpFunc::IsNumberic(const std::string& str)
 {
     return !str.empty() && std::all_of(str.begin(), str.end(), ::isdigit);
 }
 
-void InjectionToolsHelpFunc::SetArgvs(int32_t argc, char **argv, const std::string &str)
+void InjectionToolsHelpFunc::SetArgvs(int32_t argc, char** argv, const std::string& str)
 {
     injectArgvs_.clear();
     injectArgvs_.push_back(str);

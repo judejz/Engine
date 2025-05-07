@@ -49,10 +49,11 @@ public:
     Status Start() override;
     Status Stop() override;
     Status Flush() override;
-    Status CallbackReadAt(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer,
-        size_t expectedLen) override;
+    Status CallbackReadAt(
+        int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
     Status ResetCache(int32_t streamID) override;
     Status ResetAllCache() override;
+
 private:
     Status PullData(int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Plugins::Buffer>& data);
     Status PullDataWithoutCache(int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Buffer>& bufferPtr);
@@ -64,7 +65,8 @@ private:
     Status HandleReadHeader(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen);
     Status HandleReadPacket(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen);
     Status CheckChangeStreamID(int32_t streamID, std::shared_ptr<Buffer>& buffer);
-    Status ProcInnerDash(int32_t streamID,  uint64_t offset, std::shared_ptr<Buffer>& bufferPtr);
+    Status ProcInnerDash(int32_t streamID, uint64_t offset, std::shared_ptr<Buffer>& bufferPtr);
+
 private:
     std::map<int32_t, CacheData> cacheDataMap_;
     uint64_t position_;

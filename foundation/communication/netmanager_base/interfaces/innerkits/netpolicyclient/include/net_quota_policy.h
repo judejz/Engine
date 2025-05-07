@@ -25,9 +25,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-static constexpr const char *PERIOD_DAY = "D";
-static constexpr const char *PERIOD_MONTH = "M";
-static constexpr const char *PERIOD_YEAR = "Y";
+static constexpr const char* PERIOD_DAY = "D";
+static constexpr const char* PERIOD_MONTH = "M";
+static constexpr const char* PERIOD_YEAR = "Y";
 static constexpr int32_t PERIOD_START = 1;
 static constexpr int32_t DAY_MAX = 31;
 static constexpr int32_t MONTH_MAX = 12;
@@ -35,7 +35,7 @@ static constexpr int32_t YEAR_MAX = 366;
 static constexpr int32_t PERIOD_DURATION_SIZE = 2;
 static constexpr int32_t QUOTA_POLICY_MAX_SIZE = 100;
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetQuotaPolicy final : public Parcelable {
     struct NetLogotype {
         /* See {@link NetBearType} */
@@ -76,11 +76,11 @@ struct NET_SYMBOL_VISIBLE NetQuotaPolicy final : public Parcelable {
         std::string possessor;
     } quotapolicy;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Marshalling(Parcel &parcel, const NetQuotaPolicy &quotaPolicy);
-    static bool Marshalling(Parcel &parcel, const std::vector<NetQuotaPolicy> &quotaPolicies);
-    static bool Unmarshalling(Parcel &parcel, NetQuotaPolicy &quotaPolicy);
-    static bool Unmarshalling(Parcel &parcel, std::vector<NetQuotaPolicy> &quotaPolicies);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Marshalling(Parcel& parcel, const NetQuotaPolicy& quotaPolicy);
+    static bool Marshalling(Parcel& parcel, const std::vector<NetQuotaPolicy>& quotaPolicies);
+    static bool Unmarshalling(Parcel& parcel, NetQuotaPolicy& quotaPolicy);
+    static bool Unmarshalling(Parcel& parcel, std::vector<NetQuotaPolicy>& quotaPolicies);
     /**
      * Get the period start, transform the periodDuration to wall time.
      *

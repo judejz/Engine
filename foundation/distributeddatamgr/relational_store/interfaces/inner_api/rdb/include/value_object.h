@@ -66,10 +66,10 @@ public:
     };
 
     template<typename... Types>
-    static variant_size_of<Types...> variant_size_test(const std::variant<Types...> &);
+    static variant_size_of<Types...> variant_size_test(const std::variant<Types...>&);
 
     template<typename T, typename... Types>
-    static variant_index_of<T, Types...> variant_index_test(const T &, const std::variant<Types...> &);
+    static variant_index_of<T, Types...> variant_index_test(const T&, const std::variant<Types...>&);
 
     template<typename T>
     inline constexpr static int32_t TYPE_INDEX =
@@ -110,7 +110,7 @@ public:
      * @brief convert a std::variant input to another std::variant output with different (..._Types)
      */
     template<typename T>
-    static inline std::enable_if_t<(TYPE_INDEX<T>) < TYPE_MAX, const char *> DeclType()
+    static inline std::enable_if_t<(TYPE_INDEX<T>) < TYPE_MAX, const char*> DeclType()
     {
         return DECLARE_TYPES[TYPE_INDEX<T>];
     }
@@ -134,12 +134,12 @@ public:
     /**
      * @brief Move constructor.
      */
-    API_EXPORT ValueObject(ValueObject &&val) noexcept;
+    API_EXPORT ValueObject(ValueObject&& val) noexcept;
 
     /**
      * @brief Copy constructor.
      */
-    API_EXPORT ValueObject(const ValueObject &val);
+    API_EXPORT ValueObject(const ValueObject& val);
 
     /**
      * @brief Constructor.
@@ -193,7 +193,7 @@ public:
      *
      * @param val Indicates an const char * input parameter.
      */
-    API_EXPORT ValueObject(const char *val);
+    API_EXPORT ValueObject(const char* val);
 
     /**
      * @brief Constructor.
@@ -202,7 +202,7 @@ public:
      *
      * @param val Indicates an vector<uint8_t> input parameter.
      */
-    API_EXPORT ValueObject(const std::vector<uint8_t> &blob);
+    API_EXPORT ValueObject(const std::vector<uint8_t>& blob);
 
     /**
      * @brief Constructor.
@@ -230,7 +230,7 @@ public:
      * @param val Indicates an Assets input parameter.
      */
     API_EXPORT ValueObject(BigInt val);
-    
+
     /**
      * @brief Constructor.
      * This constructor is used to convert the FloatVector input parameter to a value of type ValueObject.
@@ -242,12 +242,12 @@ public:
     /**
      * @brief Move assignment operator overloaded function.
      */
-    API_EXPORT ValueObject &operator=(ValueObject &&valueObject) noexcept;
+    API_EXPORT ValueObject& operator=(ValueObject&& valueObject) noexcept;
 
     /**
      * @brief Copy assignment operator overloaded function.
      */
-    API_EXPORT ValueObject &operator=(const ValueObject &valueObject);
+    API_EXPORT ValueObject& operator=(const ValueObject& valueObject);
 
     /**
      * @brief Obtains the type in this {@code ValueObject} object.
@@ -257,47 +257,47 @@ public:
     /**
      * @brief Obtains the int value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetInt(int &val) const;
+    API_EXPORT int GetInt(int& val) const;
 
     /**
      * @brief Obtains the long value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetLong(int64_t &val) const;
+    API_EXPORT int GetLong(int64_t& val) const;
 
     /**
      * @brief Obtains the double value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetDouble(double &val) const;
+    API_EXPORT int GetDouble(double& val) const;
 
     /**
      * @brief Obtains the bool value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetBool(bool &val) const;
+    API_EXPORT int GetBool(bool& val) const;
 
     /**
      * @brief Obtains the string value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetString(std::string &val) const;
+    API_EXPORT int GetString(std::string& val) const;
 
     /**
      * @brief Obtains the vector<uint8_t> value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetBlob(std::vector<uint8_t> &val) const;
+    API_EXPORT int GetBlob(std::vector<uint8_t>& val) const;
 
     /**
      * @brief Obtains the vector<uint8_t> value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetAsset(Asset &val) const;
+    API_EXPORT int GetAsset(Asset& val) const;
 
     /**
      * @brief Obtains the vector<uint8_t> value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetAssets(Assets &val) const;
+    API_EXPORT int GetAssets(Assets& val) const;
 
     /**
      * @brief Obtains the vector<float> value in this {@code ValueObject} object.
      */
-    API_EXPORT int GetVecs(FloatVector &val) const;
+    API_EXPORT int GetVecs(FloatVector& val) const;
 
     /**
      * @brief Type conversion function.
@@ -349,24 +349,24 @@ public:
     API_EXPORT operator Asset() const;
 
     /**
-    * @brief Type conversion function.
-    *
-    * @return Returns the vector<uint8_t> type ValueObject.
-    */
+     * @brief Type conversion function.
+     *
+     * @return Returns the vector<uint8_t> type ValueObject.
+     */
     API_EXPORT operator Assets() const;
 
     /**
-    * @brief Type conversion function.
-    *
-    * @return Returns the vector<float> type ValueObject.
-    */
+     * @brief Type conversion function.
+     *
+     * @return Returns the vector<float> type ValueObject.
+     */
     API_EXPORT operator FloatVector() const;
 
     /**
-    * @brief Type conversion function.
-    *
-    * @return Returns the BigInt type ValueObject.
-    */
+     * @brief Type conversion function.
+     *
+     * @return Returns the BigInt type ValueObject.
+     */
     API_EXPORT operator BigInt() const;
 
     /**
@@ -381,8 +381,8 @@ public:
 
 private:
     template<class T>
-    int Get(T &output) const;
-    static constexpr const char *DECLARE_TYPES[TypeId::TYPE_BUTT] = {
+    int Get(T& output) const;
+    static constexpr const char* DECLARE_TYPES[TypeId::TYPE_BUTT] = {
         /** Indicates the ValueObject type is NULL.*/
         "",
         /** Indicates the ValueObject type is int.*/

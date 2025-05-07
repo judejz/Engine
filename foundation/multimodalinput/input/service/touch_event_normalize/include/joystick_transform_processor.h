@@ -53,8 +53,8 @@ class JoystickTransformProcessor final : public TransformProcessor {
         LIBINPUT_THUMBL_BUTTON_CODE = 317,
         LIBINPUT_THUMBR_BUTTON_CODE = 318
     };
-    const std::map<uint32_t, int32_t> LibinputChangeToPointer = {
-        { LIBINPUT_TL2_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TL2 },
+    const std::map<uint32_t, int32_t> LibinputChangeToPointer = { { LIBINPUT_TL2_BUTTON_CODE,
+                                                                      PointerEvent::JOYSTICK_BUTTON_TL2 },
         { LIBINPUT_TR2_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TR2 },
         { LIBINPUT_TL_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TL },
         { LIBINPUT_TR_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TR },
@@ -67,7 +67,7 @@ class JoystickTransformProcessor final : public TransformProcessor {
         { LIBINPUT_HOMEPAGE_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_HOMEPAGE },
         { LIBINPUT_THUMBL_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_THUMBL },
         { LIBINPUT_THUMBR_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_THUMBR },
-        { LIBINPUT_TRIGGER_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TRIGGER},
+        { LIBINPUT_TRIGGER_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TRIGGER },
         { LIBINPUT_THUMB_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_THUMB },
         { LIBINPUT_THUMB2_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_THUMB2 },
         { LIBINPUT_TOP_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_TOP },
@@ -82,19 +82,19 @@ class JoystickTransformProcessor final : public TransformProcessor {
         { LIBINPUT_DEAD_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_DEAD },
         { LIBINPUT_C_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_C },
         { LIBINPUT_Z_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_Z },
-        { LIBINPUT_MODE_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_MODE }
-    };
+        { LIBINPUT_MODE_BUTTON_CODE, PointerEvent::JOYSTICK_BUTTON_MODE } };
 
 public:
     explicit JoystickTransformProcessor(int32_t deviceId);
     DISALLOW_COPY_AND_MOVE(JoystickTransformProcessor);
     ~JoystickTransformProcessor() = default;
-    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
+    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event* event) override;
 
 private:
     bool OnEventJoystickButton(struct libinput_event* event);
-    bool OnEventJoystickAxis(struct libinput_event *event);
+    bool OnEventJoystickAxis(struct libinput_event* event);
     int32_t LibinputButtonToPointer(const uint32_t button);
+
 private:
     int32_t deviceId_ { 0 };
     bool isPressed_ { false };

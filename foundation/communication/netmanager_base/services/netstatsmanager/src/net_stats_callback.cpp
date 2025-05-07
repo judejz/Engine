@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-void NetStatsCallback::RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback)
+void NetStatsCallback::RegisterNetStatsCallback(const sptr<INetStatsCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("The parameter callback is null");
@@ -46,7 +46,7 @@ void NetStatsCallback::RegisterNetStatsCallback(const sptr<INetStatsCallback> &c
     netStatsCallback_.emplace_back(callback);
 }
 
-void NetStatsCallback::UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback)
+void NetStatsCallback::UnregisterNetStatsCallback(const sptr<INetStatsCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("The parameter of callback is null");
@@ -62,22 +62,22 @@ void NetStatsCallback::UnregisterNetStatsCallback(const sptr<INetStatsCallback> 
     }
 }
 
-int32_t NetStatsCallback::NotifyNetIfaceStatsChanged(const std::string &iface)
+int32_t NetStatsCallback::NotifyNetIfaceStatsChanged(const std::string& iface)
 {
     NETMGR_LOG_D("NotifyNetIfaceStatsChanged info: iface[%{public}s]", iface.c_str());
     std::lock_guard<ffrt::mutex> lock(statsCallbackMetux_);
-    auto iter = std::remove_if(netStatsCallback_.begin(), netStatsCallback_.end(), [&iface](const auto &item) {
+    auto iter = std::remove_if(netStatsCallback_.begin(), netStatsCallback_.end(), [&iface](const auto& item) {
         return item == nullptr || item->NetIfaceStatsChanged(iface) == NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
     });
     netStatsCallback_.erase(iter, netStatsCallback_.end());
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsCallback::NotifyNetUidStatsChanged(const std::string &iface, uint32_t uid)
+int32_t NetStatsCallback::NotifyNetUidStatsChanged(const std::string& iface, uint32_t uid)
 {
     NETMGR_LOG_D("UpdateIfacesStats info: iface[%{public}s] uid[%{public}d]", iface.c_str(), uid);
     std::lock_guard<ffrt::mutex> lock(statsCallbackMetux_);
-    auto iter = std::remove_if(netStatsCallback_.begin(), netStatsCallback_.end(), [&iface, uid](const auto &item) {
+    auto iter = std::remove_if(netStatsCallback_.begin(), netStatsCallback_.end(), [&iface, uid](const auto& item) {
         return item == nullptr || item->NetUidStatsChanged(iface, uid) == NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
     });
     netStatsCallback_.erase(iter, netStatsCallback_.end());

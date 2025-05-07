@@ -17,10 +17,10 @@
 
 namespace DistributedDB {
 namespace {
-    constexpr uint8_t REQUEST_FLAG_RESPONSE_ACK = 1u;
-    constexpr uint8_t ACK_FLAG_LAST_ACK = 1u;
-    constexpr uint8_t ACK_FLAG_SECURITY_OPTION = 2u;
-}
+constexpr uint8_t REQUEST_FLAG_RESPONSE_ACK = 1u;
+constexpr uint8_t ACK_FLAG_LAST_ACK = 1u;
+constexpr uint8_t ACK_FLAG_SECURITY_OPTION = 2u;
+} // namespace
 
 uint32_t RemoteExecutorRequestPacket::GetVersion() const
 {
@@ -42,7 +42,7 @@ void RemoteExecutorRequestPacket::SetFlag(uint32_t flag)
     flag_ = flag;
 }
 
-const PreparedStmt &RemoteExecutorRequestPacket::GetPreparedStmt() const
+const PreparedStmt& RemoteExecutorRequestPacket::GetPreparedStmt() const
 {
     return preparedStmt_;
 }
@@ -57,7 +57,7 @@ void RemoteExecutorRequestPacket::SetNeedResponse()
     flag_ |= REQUEST_FLAG_RESPONSE_ACK;
 }
 
-void RemoteExecutorRequestPacket::SetExtraConditions(const std::map<std::string, std::string> &extraConditions)
+void RemoteExecutorRequestPacket::SetExtraConditions(const std::map<std::string, std::string>& extraConditions)
 {
     extraConditions_ = extraConditions;
 }
@@ -70,7 +70,7 @@ std::map<std::string, std::string> RemoteExecutorRequestPacket::GetExtraConditio
 uint32_t RemoteExecutorRequestPacket::CalculateLen() const
 {
     uint32_t len = Parcel::GetUInt32Len(); // version
-    len += Parcel::GetUInt32Len();  // flag
+    len += Parcel::GetUInt32Len();         // flag
     uint32_t tmpLen = preparedStmt_.CalcLength();
     if ((len + tmpLen) > static_cast<uint32_t>(INT32_MAX) || tmpLen == 0u) {
         LOGE("[RemoteExecutorRequestPacket][CalculateLen] Prepared statement is too large");
@@ -78,7 +78,7 @@ uint32_t RemoteExecutorRequestPacket::CalculateLen() const
     }
     len += tmpLen;
     len += Parcel::GetUInt32Len(); // conditions count
-    for (const auto &entry : extraConditions_) {
+    for (const auto& entry : extraConditions_) {
         // each condition len never greater than 256
         len += Parcel::GetStringLen(entry.first);
         len += Parcel::GetStringLen(entry.second);
@@ -92,11 +92,11 @@ uint32_t RemoteExecutorRequestPacket::CalculateLen() const
     return len;
 }
 
-int RemoteExecutorRequestPacket::Serialization(Parcel &parcel) const
+int RemoteExecutorRequestPacket::Serialization(Parcel& parcel) const
 {
-    (void) parcel.WriteUInt32(version_);
-    (void) parcel.WriteUInt32(flag_);
-    (void) preparedStmt_.Serialize(parcel);
+    (void)parcel.WriteUInt32(version_);
+    (void)parcel.WriteUInt32(flag_);
+    (void)preparedStmt_.Serialize(parcel);
     if (parcel.IsError()) {
         LOGE("[RemoteExecutorRequestPacket] Serialization failed");
         return -E_INVALID_ARGS;
@@ -106,7 +106,7 @@ int RemoteExecutorRequestPacket::Serialization(Parcel &parcel) const
         return -E_INVALID_ARGS;
     }
     parcel.WriteUInt32(static_cast<uint32_t>(extraConditions_.size()));
-    for (const auto &entry : extraConditions_) {
+    for (const auto& entry : extraConditions_) {
         if (entry.first.length() > DBConstant::MAX_CONDITION_KEY_LEN ||
             entry.second.length() > DBConstant::MAX_CONDITION_VALUE_LEN) {
             LOGE("[RemoteExecutorRequestPacket] Serialization failed with too long key or value");
@@ -123,11 +123,11 @@ int RemoteExecutorRequestPacket::Serialization(Parcel &parcel) const
     return E_OK;
 }
 
-int RemoteExecutorRequestPacket::DeSerialization(Parcel &parcel)
+int RemoteExecutorRequestPacket::DeSerialization(Parcel& parcel)
 {
-    (void) parcel.ReadUInt32(version_);
-    (void) parcel.ReadUInt32(flag_);
-    (void) preparedStmt_.DeSerialize(parcel);
+    (void)parcel.ReadUInt32(version_);
+    (void)parcel.ReadUInt32(flag_);
+    (void)preparedStmt_.DeSerialize(parcel);
     if (parcel.IsError()) {
         LOGE("[RemoteExecutorRequestPacket] DeSerialization failed");
         return -E_INVALID_ARGS;
@@ -136,15 +136,15 @@ int RemoteExecutorRequestPacket::DeSerialization(Parcel &parcel)
         return E_OK;
     }
     uint32_t conditionSize = 0u;
-    (void) parcel.ReadUInt32(conditionSize);
+    (void)parcel.ReadUInt32(conditionSize);
     if (conditionSize > DBConstant::MAX_CONDITION_COUNT) {
         return -E_INVALID_ARGS;
     }
     for (uint32_t i = 0; i < conditionSize; i++) {
         std::string conditionKey;
         std::string conditionVal;
-        (void) parcel.ReadString(conditionKey);
-        (void) parcel.ReadString(conditionVal);
+        (void)parcel.ReadString(conditionKey);
+        (void)parcel.ReadString(conditionVal);
         if (conditionKey.length() > DBConstant::MAX_CONDITION_KEY_LEN ||
             conditionVal.length() > DBConstant::MAX_CONDITION_VALUE_LEN) {
             return -E_INVALID_ARGS;
@@ -166,12 +166,12 @@ void RemoteExecutorRequestPacket::SetOpCode(PreparedStmt::ExecutorOperation opCo
     preparedStmt_.SetOpCode(opCode);
 }
 
-void RemoteExecutorRequestPacket::SetSql(const std::string &sql)
+void RemoteExecutorRequestPacket::SetSql(const std::string& sql)
 {
     preparedStmt_.SetSql(sql);
 }
 
-void RemoteExecutorRequestPacket::SetBindArgs(const std::vector<std::string> &bindArgs)
+void RemoteExecutorRequestPacket::SetBindArgs(const std::vector<std::string>& bindArgs)
 {
     preparedStmt_.SetBindArgs(bindArgs);
 }
@@ -191,7 +191,7 @@ RemoteExecutorRequestPacket* RemoteExecutorRequestPacket::Create()
     return new (std::nothrow) RemoteExecutorRequestPacket();
 }
 
-void RemoteExecutorRequestPacket::Release(RemoteExecutorRequestPacket *&packet)
+void RemoteExecutorRequestPacket::Release(RemoteExecutorRequestPacket*& packet)
 {
     delete packet;
     packet = nullptr;
@@ -227,12 +227,12 @@ void RemoteExecutorAckPacket::SetAckCode(int32_t ackCode)
     ackCode_ = ackCode;
 }
 
-void RemoteExecutorAckPacket::MoveInRowDataSet(RelationalRowDataSet &&rowDataSet)
+void RemoteExecutorAckPacket::MoveInRowDataSet(RelationalRowDataSet&& rowDataSet)
 {
     rowDataSet_ = std::move(rowDataSet);
 }
 
-RelationalRowDataSet &&RemoteExecutorAckPacket::MoveOutRowDataSet() const
+RelationalRowDataSet&& RemoteExecutorAckPacket::MoveOutRowDataSet() const
 {
     return std::move(rowDataSet_);
 }
@@ -250,8 +250,8 @@ void RemoteExecutorAckPacket::SetLastAck()
 uint32_t RemoteExecutorAckPacket::CalculateLen() const
 {
     uint32_t len = Parcel::GetUInt32Len(); // version
-    len += Parcel::GetIntLen();    // ackCode
-    len += Parcel::GetUInt32Len();  // flag
+    len += Parcel::GetIntLen();            // ackCode
+    len += Parcel::GetUInt32Len();         // flag
     len = Parcel::GetEightByteAlign(len);
     len += static_cast<uint32_t>(rowDataSet_.CalcLength());
     len += Parcel::GetIntLen(); // secLabel
@@ -259,15 +259,15 @@ uint32_t RemoteExecutorAckPacket::CalculateLen() const
     return len;
 }
 
-int RemoteExecutorAckPacket::Serialization(Parcel &parcel) const
+int RemoteExecutorAckPacket::Serialization(Parcel& parcel) const
 {
-    (void) parcel.WriteUInt32(version_);
-    (void) parcel.WriteInt(ackCode_);
-    (void) parcel.WriteUInt32(flag_);
+    (void)parcel.WriteUInt32(version_);
+    (void)parcel.WriteInt(ackCode_);
+    (void)parcel.WriteUInt32(flag_);
     parcel.EightByteAlign();
-    (void) rowDataSet_.Serialize(parcel);
-    (void) parcel.WriteInt(secLabel_);
-    (void) parcel.WriteInt(secFlag_);
+    (void)rowDataSet_.Serialize(parcel);
+    (void)parcel.WriteInt(secLabel_);
+    (void)parcel.WriteInt(secFlag_);
     if (parcel.IsError()) {
         LOGE("[RemoteExecutorAckPacket] Serialization failed");
         return -E_INVALID_ARGS;
@@ -275,11 +275,11 @@ int RemoteExecutorAckPacket::Serialization(Parcel &parcel) const
     return E_OK;
 }
 
-int RemoteExecutorAckPacket::DeSerialization(Parcel &parcel)
+int RemoteExecutorAckPacket::DeSerialization(Parcel& parcel)
 {
-    (void) parcel.ReadUInt32(version_);
-    (void) parcel.ReadInt(ackCode_);
-    (void) parcel.ReadUInt32(flag_);
+    (void)parcel.ReadUInt32(version_);
+    (void)parcel.ReadInt(ackCode_);
+    (void)parcel.ReadUInt32(flag_);
     parcel.EightByteAlign();
     if (parcel.IsError()) {
         LOGE("[RemoteExecutorAckPacket] DeSerialization failed");
@@ -290,8 +290,8 @@ int RemoteExecutorAckPacket::DeSerialization(Parcel &parcel)
         return errCode;
     }
     if ((flag_ & ACK_FLAG_SECURITY_OPTION) != 0) {
-        (void) parcel.ReadInt(secLabel_);
-        (void) parcel.ReadInt(secFlag_);
+        (void)parcel.ReadInt(secLabel_);
+        (void)parcel.ReadInt(secFlag_);
     } else {
         secLabel_ = NOT_SUPPORT_SEC_CLASSIFICATION;
     }
@@ -304,14 +304,14 @@ int RemoteExecutorAckPacket::DeSerialization(Parcel &parcel)
 
 SecurityOption RemoteExecutorAckPacket::GetSecurityOption() const
 {
-    SecurityOption option = {secLabel_, secFlag_};
+    SecurityOption option = { secLabel_, secFlag_ };
     return option;
 }
 
-void RemoteExecutorAckPacket::SetSecurityOption(const SecurityOption &option)
+void RemoteExecutorAckPacket::SetSecurityOption(const SecurityOption& option)
 {
     secLabel_ = option.securityLabel;
     secFlag_ = option.securityFlag;
     flag_ |= ACK_FLAG_SECURITY_OPTION;
 }
-}
+} // namespace DistributedDB

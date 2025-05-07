@@ -61,7 +61,7 @@ HWTEST_F(SkiaPathEffectTest, InitWithPathDash001, TestSize.Level1)
 HWTEST_F(SkiaPathEffectTest, InitWithDiscrete001, TestSize.Level1)
 {
     SkiaPathEffect skiaPathEffect;
-    skiaPathEffect.InitWithDiscrete(200, 3, 1); //200: egLength, 3: dev, 1: seedAssist
+    skiaPathEffect.InitWithDiscrete(200, 3, 1); // 200: egLength, 3: dev, 1: seedAssist
     skiaPathEffect.SetSkPathEffect(nullptr);
     skiaPathEffect.Serialize();
     skiaPathEffect.Deserialize(nullptr);
@@ -77,7 +77,7 @@ HWTEST_F(SkiaPathEffectTest, InitWithDiscrete001, TestSize.Level1)
 HWTEST_F(SkiaPathEffectTest, InitWithDiscrete002, TestSize.Level1)
 {
     SkiaPathEffect skiaPathEffect;
-    skiaPathEffect.InitWithDiscrete(200, 3, 1); //200: egLength, 3: dev, 1: seedAssist
+    skiaPathEffect.InitWithDiscrete(200, 3, 1); // 200: egLength, 3: dev, 1: seedAssist
 }
 
 /**

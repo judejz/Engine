@@ -94,7 +94,7 @@ struct DataSource {
  */
 struct DemuxerPlugin : public PluginBase {
     /// constructor
-    explicit DemuxerPlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit DemuxerPlugin(std::string name) : PluginBase(std::move(name)) {}
     /**
      * @brief Set the data source to demuxer component.
      *
@@ -210,11 +210,11 @@ using DemuxerPluginSnifferFunc = int (*)(const std::string& name, std::shared_pt
  * @version 1.0
  */
 struct DemuxerPluginDef : public PluginDefBase {
-    std::vector<std::string> extensions;      ///< File extensions supported by demuxer
-    CapabilitySet inCaps;                     ///< Plug-in input capability, For details, @see Capability.
-    CapabilitySet outCaps;                    ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<DemuxerPlugin> creator {nullptr}; ///< Demuxer plugin create function.
-    DemuxerPluginSnifferFunc sniffer {nullptr};         ///< Demuxer plugin sniff function.
+    std::vector<std::string> extensions;                  ///< File extensions supported by demuxer
+    CapabilitySet inCaps;                                 ///< Plug-in input capability, For details, @see Capability.
+    CapabilitySet outCaps;                                ///< Plug-in output capability, For details, @see Capability.
+    PluginCreatorFunc<DemuxerPlugin> creator { nullptr }; ///< Demuxer plugin create function.
+    DemuxerPluginSnifferFunc sniffer { nullptr };         ///< Demuxer plugin sniff function.
     DemuxerPluginDef()
     {
         apiVersion = DEMUXER_API_VERSION; ///< Demuxer plugin version.

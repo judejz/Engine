@@ -38,7 +38,7 @@ napi_value JsTouchEvent::EnumClassConstructor(napi_env env, napi_callback_info i
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -54,7 +54,8 @@ napi_value JsTouchEvent::Export(napi_env env, napi_value exports)
     };
     napi_value action = nullptr;
     CHKRP(napi_define_class(env, "Action", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(actionArr) / sizeof(*actionArr), actionArr, &action), DEFINE_CLASS);
+              sizeof(actionArr) / sizeof(*actionArr), actionArr, &action),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Action", action), SET_NAMED_PROPERTY);
 
     napi_property_descriptor toolTypeArr[] = {
@@ -69,7 +70,8 @@ napi_value JsTouchEvent::Export(napi_env env, napi_value exports)
     };
     napi_value toolType = nullptr;
     CHKRP(napi_define_class(env, "ToolType", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(toolTypeArr) / sizeof(*toolTypeArr), toolTypeArr, &toolType), DEFINE_CLASS);
+              sizeof(toolTypeArr) / sizeof(*toolTypeArr), toolTypeArr, &toolType),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "ToolType", toolType), SET_NAMED_PROPERTY);
 
     napi_property_descriptor sourceTypeArr[] = {
@@ -79,7 +81,8 @@ napi_value JsTouchEvent::Export(napi_env env, napi_value exports)
     };
     napi_value sourceType = nullptr;
     CHKRP(napi_define_class(env, "SourceType", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(sourceTypeArr) / sizeof(*sourceTypeArr), sourceTypeArr, &sourceType), DEFINE_CLASS);
+              sizeof(sourceTypeArr) / sizeof(*sourceTypeArr), sourceTypeArr, &sourceType),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "SourceType", sourceType), SET_NAMED_PROPERTY);
     return exports;
 }

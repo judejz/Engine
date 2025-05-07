@@ -59,6 +59,6 @@ public:
         return RenderBackendType::SOFTWARE;
     }
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

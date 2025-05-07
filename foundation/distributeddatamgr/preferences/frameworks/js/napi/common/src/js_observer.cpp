@@ -22,9 +22,7 @@ JSObserver::JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback, bo
     napi_create_reference(uvQueue->GetEnv(), callback, 1, &callback_);
 }
 
-JSObserver::~JSObserver()
-{
-}
+JSObserver::~JSObserver() {}
 
 napi_ref JSObserver::GetCallback()
 {
@@ -42,7 +40,6 @@ void JSObserver::ClearCallback()
         callback_ = nullptr;
     }
 }
-
 
 napi_env JSObserver::GetEnv()
 {
@@ -75,4 +72,4 @@ void JSObserver::AsyncCall(UvQueue::NapiArgsGenerator genArgs)
         },
         genArgs, sendabel_);
 }
-} // namespace OHOS::DistributedKVStore
+} // namespace OHOS::PreferencesJsKit

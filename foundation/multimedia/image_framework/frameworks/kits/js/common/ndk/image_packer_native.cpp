@@ -109,7 +109,7 @@ static EncodeDynamicRange ParseDynamicRange(int32_t val)
     return EncodeDynamicRange::SDR;
 }
 
-static Image_ErrorCode CopyPackingOptions(const OH_PackingOptions *options, PackOption &packOption)
+static Image_ErrorCode CopyPackingOptions(const OH_PackingOptions* options, PackOption& packOption)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -127,7 +127,7 @@ static Image_ErrorCode CopyPackingOptions(const OH_PackingOptions *options, Pack
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options)
+Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions** options)
 {
     *options = new OH_PackingOptions();
     if (*options == nullptr) {
@@ -137,8 +137,7 @@ Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
-    Image_MimeType *format)
+Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions* options, Image_MimeType* format)
 {
     if (options == nullptr || format == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -149,7 +148,7 @@ Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
     }
 
     format->size = (format->size == SIZE_ZERO) ? options->mimeType.size : format->size;
-    format->data = static_cast<char *>(malloc(format->size));
+    format->data = static_cast<char*>(malloc(format->size));
     if (format->data == nullptr) {
         return IMAGE_ALLOC_FAILED;
     }
@@ -164,8 +163,7 @@ Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
-    Image_MimeType *format)
+Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions* options, Image_MimeType* format)
 {
     if (options == nullptr || format->data == nullptr || format->size == 0) {
         return IMAGE_BAD_PARAMETER;
@@ -175,7 +173,7 @@ Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
         options->mimeType.data = nullptr;
     }
     options->mimeType.size = format->size;
-    options->mimeType.data = static_cast<char *>(malloc(options->mimeType.size));
+    options->mimeType.data = static_cast<char*>(malloc(options->mimeType.size));
     if (options->mimeType.data == nullptr) {
         return IMAGE_ALLOC_FAILED;
     }
@@ -189,7 +187,7 @@ Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options, uint32_t *quality)
+Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions* options, uint32_t* quality)
 {
     if (options == nullptr || quality == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -199,7 +197,7 @@ Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options, uint32_
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options, uint32_t quality)
+Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions* options, uint32_t quality)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -209,7 +207,7 @@ Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options, uint32_
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *options, bool *needsPackProperties)
+Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions* options, bool* needsPackProperties)
 {
     if (options == nullptr || needsPackProperties == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -219,7 +217,7 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *opti
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *options, bool needsPackProperties)
+Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions* options, bool needsPackProperties)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -229,7 +227,7 @@ Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *opti
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *options, int32_t* desiredDynamicRange)
+Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions* options, int32_t* desiredDynamicRange)
 {
     if (options == nullptr || desiredDynamicRange == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -239,7 +237,7 @@ Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *opti
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions *options, int32_t desiredDynamicRange)
+Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions* options, int32_t desiredDynamicRange)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -249,7 +247,7 @@ Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions *opti
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetLoop(OH_PackingOptions *options, uint16_t loop)
+Image_ErrorCode OH_PackingOptions_SetLoop(OH_PackingOptions* options, uint16_t loop)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -259,7 +257,7 @@ Image_ErrorCode OH_PackingOptions_SetLoop(OH_PackingOptions *options, uint16_t l
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetLoop(OH_PackingOptions *options, uint16_t* loop)
+Image_ErrorCode OH_PackingOptions_GetLoop(OH_PackingOptions* options, uint16_t* loop)
 {
     if (options == nullptr || loop == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -269,8 +267,8 @@ Image_ErrorCode OH_PackingOptions_GetLoop(OH_PackingOptions *options, uint16_t* 
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetDelayTimes(OH_PackingOptions *options, uint16_t* delayTimes,
-    uint32_t delayTimesSize)
+Image_ErrorCode OH_PackingOptions_SetDelayTimes(
+    OH_PackingOptions* options, uint16_t* delayTimes, uint32_t delayTimesSize)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -281,8 +279,8 @@ Image_ErrorCode OH_PackingOptions_SetDelayTimes(OH_PackingOptions *options, uint
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetDelayTimes(OH_PackingOptions *options, uint16_t* delayTimes,
-    uint32_t* delayTimesSize)
+Image_ErrorCode OH_PackingOptions_GetDelayTimes(
+    OH_PackingOptions* options, uint16_t* delayTimes, uint32_t* delayTimesSize)
 {
     if (options == nullptr || delayTimes == nullptr || delayTimesSize == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -293,8 +291,8 @@ Image_ErrorCode OH_PackingOptions_GetDelayTimes(OH_PackingOptions *options, uint
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_SetDisposalTypes(OH_PackingOptions *options, uint16_t* disposalTypes,
-    uint32_t disposalTypesSize)
+Image_ErrorCode OH_PackingOptions_SetDisposalTypes(
+    OH_PackingOptions* options, uint16_t* disposalTypes, uint32_t disposalTypesSize)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -305,8 +303,8 @@ Image_ErrorCode OH_PackingOptions_SetDisposalTypes(OH_PackingOptions *options, u
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_GetDisposalTypes(OH_PackingOptions *options, uint16_t* disposalTypes,
-    uint32_t* disposalTypesSize)
+Image_ErrorCode OH_PackingOptions_GetDisposalTypes(
+    OH_PackingOptions* options, uint16_t* disposalTypes, uint32_t* disposalTypesSize)
 {
     if (options == nullptr || disposalTypes == nullptr || disposalTypesSize == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -317,7 +315,7 @@ Image_ErrorCode OH_PackingOptions_GetDisposalTypes(OH_PackingOptions *options, u
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PackingOptions_Release(OH_PackingOptions *options)
+Image_ErrorCode OH_PackingOptions_Release(OH_PackingOptions* options)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -331,7 +329,7 @@ Image_ErrorCode OH_PackingOptions_Release(OH_PackingOptions *options)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative **imagePacker)
+Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative** imagePacker)
 {
     auto imagePacker2 = new OH_ImagePackerNative();
     if (imagePacker2 == nullptr || imagePacker2->GetInnerImagePacker() == nullptr) {
@@ -345,8 +343,8 @@ Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative **imagePacker)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_ImageSourceNative *imageSource, uint8_t *outData, size_t *size)
+Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNative* imagePacker,
+    OH_PackingOptions* options, OH_ImageSourceNative* imageSource, uint8_t* outData, size_t* size)
 {
     if (imagePacker == nullptr || options == nullptr || imageSource == nullptr || outData == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -357,13 +355,13 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNat
     if (errorCode != IMAGE_SUCCESS) {
         return errorCode;
     }
-    return ToNewErrorCode(imagePacker->PackingFromImageSource(&packOption, imageSource,
-        outData, reinterpret_cast<int64_t*>(size)));
+    return ToNewErrorCode(
+        imagePacker->PackingFromImageSource(&packOption, imageSource, outData, reinterpret_cast<int64_t*>(size)));
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_PixelmapNative *pixelmap, uint8_t *outData, size_t *size)
+Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative* imagePacker,
+    OH_PackingOptions* options, OH_PixelmapNative* pixelmap, uint8_t* outData, size_t* size)
 {
     if (imagePacker == nullptr || options == nullptr || pixelmap == nullptr || outData == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -374,13 +372,13 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative
     if (errorCode != IMAGE_SUCCESS) {
         return errorCode;
     }
-    return ToNewErrorCode(imagePacker->PackingFromPixelmap(&packOption, pixelmap, outData,
-        reinterpret_cast<int64_t*>(size)));
+    return ToNewErrorCode(
+        imagePacker->PackingFromPixelmap(&packOption, pixelmap, outData, reinterpret_cast<int64_t*>(size)));
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative *imagePacker, OH_PackingOptions *options,
-    OH_PixelmapNative **pixelmaps, int32_t mapSize, uint8_t* outData, size_t* outDataSize)
+Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative* imagePacker, OH_PackingOptions* options,
+    OH_PixelmapNative** pixelmaps, int32_t mapSize, uint8_t* outData, size_t* outDataSize)
 {
     if (imagePacker == nullptr || options == nullptr || pixelmaps == nullptr || outData == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -392,7 +390,7 @@ Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative *image
     packOption.quality = options->quality;
     packOption.desiredDynamicRange = ParseDynamicRange(options->desiredDynamicRange);
     packOption.loop = options->loop;
-    
+
     for (uint32_t i = 0; i < options->delayTimesSize; i++) {
         packOption.delayTimes.push_back(options->delayTimes[i]);
     }
@@ -402,13 +400,13 @@ Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative *image
     for (int i = 0; i < mapSize; i++) {
         pixelmap.push_back(pixelmaps[i]);
     }
-    return ToNewErrorCode(imagePacker->PackToDataMultiFrames(&packOption, pixelmap, outData,
-        reinterpret_cast<int64_t*>(outDataSize)));
+    return ToNewErrorCode(
+        imagePacker->PackToDataMultiFrames(&packOption, pixelmap, outData, reinterpret_cast<int64_t*>(outDataSize)));
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_ImageSourceNative *imageSource, int32_t fd)
+Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(
+    OH_ImagePackerNative* imagePacker, OH_PackingOptions* options, OH_ImageSourceNative* imageSource, int32_t fd)
 {
     if (imagePacker == nullptr || options == nullptr || imageSource == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -423,8 +421,8 @@ Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(OH_ImagePackerNat
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_PixelmapNative *pixelmap, int32_t fd)
+Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(
+    OH_ImagePackerNative* imagePacker, OH_PackingOptions* options, OH_PixelmapNative* pixelmap, int32_t fd)
 {
     if (imagePacker == nullptr || options == nullptr || pixelmap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -439,8 +437,8 @@ Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePacker_PackToFileMultiFrames(OH_ImagePackerNative *imagePacker, OH_PackingOptions *options,
-    OH_PixelmapNative **pixelmaps, int32_t mapSize, int32_t fd)
+Image_ErrorCode OH_ImagePacker_PackToFileMultiFrames(OH_ImagePackerNative* imagePacker, OH_PackingOptions* options,
+    OH_PixelmapNative** pixelmaps, int32_t mapSize, int32_t fd)
 {
     if (imagePacker == nullptr || options == nullptr || pixelmaps == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -466,7 +464,7 @@ Image_ErrorCode OH_ImagePacker_PackToFileMultiFrames(OH_ImagePackerNative *image
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImagePackerNative_Release(OH_ImagePackerNative *imagePacker)
+Image_ErrorCode OH_ImagePackerNative_Release(OH_ImagePackerNative* imagePacker)
 {
     if (imagePacker == nullptr) {
         return IMAGE_BAD_PARAMETER;

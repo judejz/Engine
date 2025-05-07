@@ -24,7 +24,6 @@
 #define protected public
 #define UNIT_TEST 1
 
-
 using namespace testing::ext;
 
 namespace OHOS {

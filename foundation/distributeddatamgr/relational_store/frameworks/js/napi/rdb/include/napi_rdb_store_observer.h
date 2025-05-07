@@ -19,7 +19,7 @@
 #include "rdb_types.h"
 #include "napi_uv_queue.h"
 
-namespace OHOS::RdbJsKit  {
+namespace OHOS::RdbJsKit {
 class NapiRdbStoreObserver : public DistributedRdb::RdbStoreObserver, public NapiUvQueue {
 public:
     explicit NapiRdbStoreObserver(napi_env env, napi_value callback);
@@ -27,5 +27,5 @@ public:
 
     void OnChange(const std::vector<std::string>& devices) override;
 };
-}
+} // namespace OHOS::RdbJsKit
 #endif

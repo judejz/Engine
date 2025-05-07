@@ -56,8 +56,8 @@ HWTEST_F(ExtensionCustomNodeTestNg, ExtensionCustomNodeTestNg001, TestSize.Level
      * @tc.steps2: Call the function SetMeasureCallback, SetLayoutCallback, OnMeasure and OnLayout.
      * @tc.expected: The function is run ok.
      */
-    customNode->SetMeasureCallback([](NG::LayoutConstraintF& layoutConstraint)->void {});
-    customNode->SetLayoutCallback([](NG::OffsetF& position)->void {});
+    customNode->SetMeasureCallback([](NG::LayoutConstraintF& layoutConstraint) -> void {});
+    customNode->SetLayoutCallback([](NG::OffsetF& position) -> void {});
     customNode->OnMeasure(extensionLayoutConstraint);
     customNode->OnLayout(100, 100, 10, 10);
 }

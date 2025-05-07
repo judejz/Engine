@@ -77,6 +77,7 @@ public:
         }
         return curve_->MoveInternal(1.0f - time);
     }
+
 private:
     const RefPtr<Curve> curve_;
 };
@@ -99,6 +100,7 @@ public:
         }
         return 1.0f - curve_->MoveInternal(time);
     }
+
 private:
     const RefPtr<Curve> curve_;
 };
@@ -188,6 +190,7 @@ public:
         }
         return NearEqual(other->GetTension(), tension_);
     }
+
 private:
     float tension_ = 2.0f; // Default Elastics tension.
 };
@@ -274,6 +277,7 @@ public:
     {
         return "customCallback";
     }
+
 private:
     std::function<float(float)> interpolateFunc_;
 

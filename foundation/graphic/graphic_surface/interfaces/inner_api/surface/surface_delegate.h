@@ -48,27 +48,27 @@ public:
      * Define callback for the surface lifecycle.
      */
     class ISurfaceCallback : virtual public RefBase {
-        public:
-            /*
-             * Callback when the surface was created.
-             *
-             * @param surface the surface.
-             */
-            virtual void OnSurfaceCreated(const sptr<Surface>& surface) = 0;
+    public:
+        /*
+         * Callback when the surface was created.
+         *
+         * @param surface the surface.
+         */
+        virtual void OnSurfaceCreated(const sptr<Surface>& surface) = 0;
 
-            /*
-             * Callback when the surface was changed.
-             *
-             * @param surface the surface.
-             * @param width the surface width.
-             * @param height the surface height.
-             */
-            virtual void OnSurfaceChanged(const sptr<Surface>& surface, int32_t width, int32_t height) = 0;
+        /*
+         * Callback when the surface was changed.
+         *
+         * @param surface the surface.
+         * @param width the surface width.
+         * @param height the surface height.
+         */
+        virtual void OnSurfaceChanged(const sptr<Surface>& surface, int32_t width, int32_t height) = 0;
 
-            /*
-             * Callback when the surface was destroyed.
-             */
-            virtual void OnSurfaceDestroyed() = 0;
+        /*
+         * Callback when the surface was destroyed.
+         */
+        virtual void OnSurfaceDestroyed() = 0;
     };
 
     /*
@@ -96,7 +96,7 @@ public:
      * Destructor of SurfaceDelegate.
      */
     ~SurfaceDelegate() = default;
-    
+
     /*
      * Create the surface.
      *

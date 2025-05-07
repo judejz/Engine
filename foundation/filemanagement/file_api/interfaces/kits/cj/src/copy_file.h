@@ -33,8 +33,7 @@ public:
     static int CopyFile(int32_t src, int32_t dest, int mode);
 };
 constexpr size_t MAX_SIZE = 0x7ffff000;
-}
-}
-
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_COPY_FILE_H

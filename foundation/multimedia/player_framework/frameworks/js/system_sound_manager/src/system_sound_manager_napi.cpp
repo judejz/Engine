@@ -50,8 +50,8 @@ const int TYPEERROR = -2;
 const int ERROR = -1;
 const int SUCCESS = 0;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundManagerNapi"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundManagerNapi" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -60,13 +60,12 @@ thread_local napi_ref SystemSoundManagerNapi::ringtoneType_ = nullptr;
 thread_local napi_ref SystemSoundManagerNapi::systemToneType_ = nullptr;
 thread_local napi_ref SystemSoundManagerNapi::toneCustomizedType_ = nullptr;
 
-SystemSoundManagerNapi::SystemSoundManagerNapi()
-    : env_(nullptr), sysSoundMgrClient_(nullptr) {}
+SystemSoundManagerNapi::SystemSoundManagerNapi() : env_(nullptr), sysSoundMgrClient_(nullptr) {}
 
 SystemSoundManagerNapi::~SystemSoundManagerNapi() = default;
 
-napi_status SystemSoundManagerNapi::AddNamedProperty(napi_env env, napi_value object, const std::string name,
-    int32_t enumValue)
+napi_status SystemSoundManagerNapi::AddNamedProperty(
+    napi_env env, napi_value object, const std::string name, int32_t enumValue)
 {
     napi_status status;
     napi_value napiValue;
@@ -88,7 +87,7 @@ napi_value SystemSoundManagerNapi::CreateRingtoneTypeObject(napi_env env)
 
     status = napi_create_object(env, &result);
     if (status == napi_ok) {
-        for (auto &iter: ringtoneTypeMap) {
+        for (auto& iter : ringtoneTypeMap) {
             propName = iter.first;
             status = AddNamedProperty(env, result, propName, iter.second);
             if (status != napi_ok) {
@@ -118,7 +117,7 @@ napi_value SystemSoundManagerNapi::CreateSystemToneTypeObject(napi_env env)
 
     status = napi_create_object(env, &result);
     if (status == napi_ok) {
-        for (auto &iter: systemToneTypeMap) {
+        for (auto& iter : systemToneTypeMap) {
             propName = iter.first;
             status = AddNamedProperty(env, result, propName, iter.second);
             if (status != napi_ok) {
@@ -148,7 +147,7 @@ napi_value SystemSoundManagerNapi::CreateToneCustomizedTypeObject(napi_env env)
 
     status = napi_create_object(env, &result);
     if (status == napi_ok) {
-        for (auto &iter: toneCustomizedTypeMap) {
+        for (auto& iter : toneCustomizedTypeMap) {
             propName = iter.first;
             status = AddNamedProperty(env, result, propName, iter.second);
             if (status != napi_ok) {
@@ -238,14 +237,14 @@ napi_value SystemSoundManagerNapi::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_PROPERTY("TONE_CATEGORY_ALARM", CreateToneCategoryAlarmObject(env)),
     };
 
-    napi_status status = napi_define_class(env, SYSTEM_SND_MNGR_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH,
-        Construct, nullptr, sizeof(syssndmgr_prop) / sizeof(syssndmgr_prop[0]), syssndmgr_prop, &ctorObj);
+    napi_status status = napi_define_class(env, SYSTEM_SND_MNGR_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct,
+        nullptr, sizeof(syssndmgr_prop) / sizeof(syssndmgr_prop[0]), syssndmgr_prop, &ctorObj);
     if (status == napi_ok) {
         if (napi_create_reference(env, ctorObj, refCount, &sConstructor_) == napi_ok) {
-            if (napi_set_named_property(env, exports, SYSTEM_SND_MNGR_NAPI_CLASS_NAME.c_str(),
-                ctorObj) == napi_ok && napi_define_properties(env, exports,
-                sizeof(static_prop) / sizeof(static_prop[0]), static_prop) == napi_ok) {
-                    return exports;
+            if (napi_set_named_property(env, exports, SYSTEM_SND_MNGR_NAPI_CLASS_NAME.c_str(), ctorObj) == napi_ok &&
+                napi_define_properties(env, exports, sizeof(static_prop) / sizeof(static_prop[0]), static_prop) ==
+                    napi_ok) {
+                return exports;
             }
         }
     }
@@ -292,8 +291,8 @@ napi_value SystemSoundManagerNapi::Construct(napi_env env, napi_callback_info in
                 return result;
             }
 
-            status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()),
-                               SystemSoundManagerNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, thisVar, reinterpret_cast<void*>(obj.get()), SystemSoundManagerNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return thisVar;
@@ -308,7 +307,7 @@ napi_value SystemSoundManagerNapi::Construct(napi_env env, napi_callback_info in
 
 void SystemSoundManagerNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    SystemSoundManagerNapi *systemSoundManagerhelper = reinterpret_cast<SystemSoundManagerNapi*>(nativeObject);
+    SystemSoundManagerNapi* systemSoundManagerhelper = reinterpret_cast<SystemSoundManagerNapi*>(nativeObject);
     if (systemSoundManagerhelper != nullptr) {
         systemSoundManagerhelper->~SystemSoundManagerNapi();
     }
@@ -318,8 +317,7 @@ bool SystemSoundManagerNapi::VerifySelfSystemPermission()
 {
     Security::AccessToken::FullTokenID selfTokenID = IPCSkeleton::GetSelfTokenID();
     auto tokenTypeFlag = Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(static_cast<uint32_t>(selfTokenID));
-    if (tokenTypeFlag == Security::AccessToken::TOKEN_NATIVE ||
-        tokenTypeFlag == Security::AccessToken::TOKEN_SHELL ||
+    if (tokenTypeFlag == Security::AccessToken::TOKEN_NATIVE || tokenTypeFlag == Security::AccessToken::TOKEN_SHELL ||
         Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(selfTokenID)) {
         return true;
     }
@@ -337,7 +335,7 @@ bool SystemSoundManagerNapi::VerifyRingtonePermission()
 
 void SystemSoundManagerNapi::SetSystemSoundUriAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value setUriCallback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -369,7 +367,7 @@ void SystemSoundManagerNapi::SetSystemSoundUriAsyncCallbackComp(napi_env env, na
 
 void SystemSoundManagerNapi::GetSystemSoundUriAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value getUriCallback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -402,8 +400,7 @@ void SystemSoundManagerNapi::GetSystemSoundUriAsyncCallbackComp(napi_env env, na
 napi_value SystemSoundManagerNapi::GetSystemSoundManager(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_status status;
     napi_value result = nullptr;
     napi_value ctor;
@@ -427,7 +424,7 @@ napi_value SystemSoundManagerNapi::SetRingtoneUri(napi_env env, napi_callback_in
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_FOUR;
-    napi_value argv[ARGS_FOUR] = {0};
+    napi_value argv[ARGS_FOUR] = { 0 };
     char buffer[SIZE];
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
@@ -440,8 +437,8 @@ napi_value SystemSoundManagerNapi::SetRingtoneUri(napi_env env, napi_callback_in
     NAPI_ASSERT(env, (argc == ARGS_THREE || argc == ARGS_FOUR), "SetRingtoneUri: requires 4 parameters maximum");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && asyncContext->objectInfo != nullptr, result,
-        "SetRingtoneUri: Failed to unwrap object");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && asyncContext->objectInfo != nullptr, result, "SetRingtoneUri: Failed to unwrap object");
 
     for (size_t i = PARAM0; i < argc; i++) {
         napi_valuetype valueType = napi_undefined;
@@ -467,8 +464,8 @@ napi_value SystemSoundManagerNapi::SetRingtoneUri(napi_env env, napi_callback_in
     }
 
     napi_create_string_utf8(env, "SetRingtoneUri", NAPI_AUTO_LENGTH, &resource);
-    status = napi_create_async_work(env, nullptr, resource, AsyncSetRingtoneUri,
-        SetSystemSoundUriAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+    status = napi_create_async_work(env, nullptr, resource, AsyncSetRingtoneUri, SetSystemSoundUriAsyncCallbackComp,
+        static_cast<void*>(asyncContext.get()), &asyncContext->work);
     if (status != napi_ok) {
         MEDIA_LOGE("Failed to get create async work");
         napi_get_undefined(env, &result);
@@ -480,9 +477,9 @@ napi_value SystemSoundManagerNapi::SetRingtoneUri(napi_env env, napi_callback_in
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncSetRingtoneUri(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncSetRingtoneUri(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->uri.empty()) {
         context->status = ERROR;
     } else {
@@ -501,7 +498,7 @@ napi_value SystemSoundManagerNapi::GetRingtoneUri(napi_env env, napi_callback_in
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_THREE;
-    napi_value argv[ARGS_THREE] = {0};
+    napi_value argv[ARGS_THREE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -534,8 +531,8 @@ napi_value SystemSoundManagerNapi::GetRingtoneUri(napi_env env, napi_callback_in
         }
 
         napi_create_string_utf8(env, "GetRingtoneUri", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource, AsyncGetRingtoneUri,
-            GetSystemSoundUriAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+        status = napi_create_async_work(env, nullptr, resource, AsyncGetRingtoneUri, GetSystemSoundUriAsyncCallbackComp,
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             MEDIA_LOGE("GetRingtoneUri: Failed to get create async work");
             napi_get_undefined(env, &result);
@@ -548,10 +545,9 @@ napi_value SystemSoundManagerNapi::GetRingtoneUri(napi_env env, napi_callback_in
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetRingtoneUri(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetRingtoneUri(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context
-        = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     context->uri = context->objectInfo->sysSoundMgrClient_->GetRingtoneUri(
         context->abilityContext_, static_cast<RingtoneType>(context->ringtoneType));
     context->status = SUCCESS;
@@ -559,7 +555,7 @@ void SystemSoundManagerNapi::AsyncGetRingtoneUri(napi_env env, void *data)
 
 void SystemSoundManagerNapi::GetRingtonePlayerAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value getPlayerCallback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -569,8 +565,8 @@ void SystemSoundManagerNapi::GetRingtonePlayerAsyncCallbackComp(napi_env env, na
         rngplrResult = RingtonePlayerNapi::GetRingtonePlayerInstance(env, context->ringtonePlayer);
         if (rngplrResult == nullptr) {
             napi_value message = nullptr;
-            napi_create_string_utf8(env, "GetRingtonePlayer Error: Operation is not supported or failed",
-                NAPI_AUTO_LENGTH, &message);
+            napi_create_string_utf8(
+                env, "GetRingtonePlayer Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
             napi_create_error(env, nullptr, message, &result[PARAM0]);
             napi_get_undefined(env, &result[PARAM1]);
         } else {
@@ -580,8 +576,8 @@ void SystemSoundManagerNapi::GetRingtonePlayerAsyncCallbackComp(napi_env env, na
     } else {
         MEDIA_LOGE("Failed to get system tone player!");
         napi_value message = nullptr;
-        napi_create_string_utf8(env, "GetRingtonePlayer Error: Operation is not supported or failed",
-            NAPI_AUTO_LENGTH, &message);
+        napi_create_string_utf8(
+            env, "GetRingtonePlayer Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
         napi_create_error(env, nullptr, message, &result[PARAM0]);
         napi_get_undefined(env, &result[PARAM1]);
     }
@@ -608,7 +604,7 @@ napi_value SystemSoundManagerNapi::GetRingtonePlayer(napi_env env, napi_callback
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_THREE;
-    napi_value argv[ARGS_THREE] = {0};
+    napi_value argv[ARGS_THREE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -655,11 +651,11 @@ napi_value SystemSoundManagerNapi::GetRingtonePlayer(napi_env env, napi_callback
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetRingtonePlayer(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetRingtonePlayer(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
-    std::shared_ptr<RingtonePlayer> ringtonePlayer =context->objectInfo->sysSoundMgrClient_->
-        GetRingtonePlayer(context->abilityContext_, static_cast<RingtoneType>(context->ringtoneType));
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
+    std::shared_ptr<RingtonePlayer> ringtonePlayer = context->objectInfo->sysSoundMgrClient_->GetRingtonePlayer(
+        context->abilityContext_, static_cast<RingtoneType>(context->ringtoneType));
     if (ringtonePlayer != nullptr) {
         context->ringtonePlayer = ringtonePlayer;
         context->status = SUCCESS;
@@ -673,7 +669,7 @@ napi_value SystemSoundManagerNapi::SetSystemToneUri(napi_env env, napi_callback_
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_FOUR;
-    napi_value argv[ARGS_FOUR] = {0};
+    napi_value argv[ARGS_FOUR] = { 0 };
     char buffer[SIZE];
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
@@ -686,8 +682,8 @@ napi_value SystemSoundManagerNapi::SetSystemToneUri(napi_env env, napi_callback_
     NAPI_ASSERT(env, (argc == ARGS_THREE || argc == ARGS_FOUR), "SetSystemToneUri: requires 4 parameters maximum");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && asyncContext->objectInfo != nullptr, result,
-        "SetSystemToneUri: Failed to unwrap object");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && asyncContext->objectInfo != nullptr, result, "SetSystemToneUri: Failed to unwrap object");
 
     for (size_t i = PARAM0; i < argc; i++) {
         napi_valuetype valueType = napi_undefined;
@@ -713,8 +709,8 @@ napi_value SystemSoundManagerNapi::SetSystemToneUri(napi_env env, napi_callback_
     }
 
     napi_create_string_utf8(env, "SetSystemToneUri", NAPI_AUTO_LENGTH, &resource);
-    status = napi_create_async_work(env, nullptr, resource, AsyncSetSystemToneUri,
-        SetSystemSoundUriAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+    status = napi_create_async_work(env, nullptr, resource, AsyncSetSystemToneUri, SetSystemSoundUriAsyncCallbackComp,
+        static_cast<void*>(asyncContext.get()), &asyncContext->work);
     if (status != napi_ok) {
         MEDIA_LOGE("Failed to get create async work");
         napi_get_undefined(env, &result);
@@ -726,9 +722,9 @@ napi_value SystemSoundManagerNapi::SetSystemToneUri(napi_env env, napi_callback_
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncSetSystemToneUri(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncSetSystemToneUri(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->uri.empty()) {
         context->status = ERROR;
     } else {
@@ -747,7 +743,7 @@ napi_value SystemSoundManagerNapi::GetSystemToneUri(napi_env env, napi_callback_
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_THREE;
-    napi_value argv[ARGS_THREE] = {0};
+    napi_value argv[ARGS_THREE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -794,10 +790,9 @@ napi_value SystemSoundManagerNapi::GetSystemToneUri(napi_env env, napi_callback_
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetSystemToneUri(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetSystemToneUri(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context
-        = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     context->uri = context->objectInfo->sysSoundMgrClient_->GetSystemToneUri(
         context->abilityContext_, static_cast<SystemToneType>(context->systemToneType));
     context->status = SUCCESS;
@@ -808,7 +803,7 @@ napi_value SystemSoundManagerNapi::GetSystemTonePlayer(napi_env env, napi_callba
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_THREE;
-    napi_value argv[ARGS_THREE] = {0};
+    napi_value argv[ARGS_THREE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -855,11 +850,11 @@ napi_value SystemSoundManagerNapi::GetSystemTonePlayer(napi_env env, napi_callba
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetSystemTonePlayer(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetSystemTonePlayer(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
-    std::shared_ptr<SystemTonePlayer> systemTonePlayer =context->objectInfo->sysSoundMgrClient_->
-        GetSystemTonePlayer(context->abilityContext_, static_cast<SystemToneType>(context->systemToneType));
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
+    std::shared_ptr<SystemTonePlayer> systemTonePlayer = context->objectInfo->sysSoundMgrClient_->GetSystemTonePlayer(
+        context->abilityContext_, static_cast<SystemToneType>(context->systemToneType));
     if (systemTonePlayer != nullptr) {
         context->systemTonePlayer = systemTonePlayer;
         context->status = SUCCESS;
@@ -870,7 +865,7 @@ void SystemSoundManagerNapi::AsyncGetSystemTonePlayer(napi_env env, void *data)
 
 void SystemSoundManagerNapi::GetSystemTonePlayerAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value getPlayerCallback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -880,8 +875,8 @@ void SystemSoundManagerNapi::GetSystemTonePlayerAsyncCallbackComp(napi_env env, 
         rngplrResult = SystemTonePlayerNapi::GetSystemTonePlayerInstance(env, context->systemTonePlayer);
         if (rngplrResult == nullptr) {
             napi_value message = nullptr;
-            napi_create_string_utf8(env, "GetSystemTonePlayer Error: Operation is not supported or failed",
-                NAPI_AUTO_LENGTH, &message);
+            napi_create_string_utf8(
+                env, "GetSystemTonePlayer Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
             napi_create_error(env, nullptr, message, &result[PARAM0]);
             napi_get_undefined(env, &result[PARAM1]);
         } else {
@@ -891,8 +886,8 @@ void SystemSoundManagerNapi::GetSystemTonePlayerAsyncCallbackComp(napi_env env, 
     } else {
         MEDIA_LOGE("Failed to get system tone player!");
         napi_value message = nullptr;
-        napi_create_string_utf8(env, "GetSystemTonePlayer Error: Operation is not supported or failed",
-            NAPI_AUTO_LENGTH, &message);
+        napi_create_string_utf8(
+            env, "GetSystemTonePlayer Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
         napi_create_error(env, nullptr, message, &result[PARAM0]);
         napi_get_undefined(env, &result[PARAM1]);
     }
@@ -917,12 +912,11 @@ void SystemSoundManagerNapi::GetSystemTonePlayerAsyncCallbackComp(napi_env env, 
 napi_value SystemSoundManagerNapi::CreateCustomizedToneAttrs(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_status status;
     napi_value result = nullptr;
-    std::shared_ptr<ToneAttrs> nativeToneAttrs = make_shared<ToneAttrs>("default",
-        "default", "default", CUSTOMISED, TONE_CATEGORY_INVALID);
+    std::shared_ptr<ToneAttrs> nativeToneAttrs =
+        make_shared<ToneAttrs>("default", "default", "default", CUSTOMISED, TONE_CATEGORY_INVALID);
     status = ToneAttrsNapi::NewInstance(env, nativeToneAttrs, result);
     if (status == napi_ok) {
         return result;
@@ -936,19 +930,18 @@ napi_value SystemSoundManagerNapi::CreateCustomizedToneAttrs(napi_env env, napi_
 napi_value SystemSoundManagerNapi::GetDefaultRingtoneAttrs(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetDefaultRingtoneAttrs: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -961,8 +954,8 @@ napi_value SystemSoundManagerNapi::GetDefaultRingtoneAttrs(napi_env env, napi_ca
                 napi_get_value_int32(env, argv[i], &asyncContext->ringtoneType);
             }
         }
-        CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr && (asyncContext->ringtoneType == CARD_0 ||
-            asyncContext->ringtoneType == CARD_1),
+        CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr &&
+                                     (asyncContext->ringtoneType == CARD_0 || asyncContext->ringtoneType == CARD_1),
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "Parameter error");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "GetDefaultRingtoneAttrs", NAPI_AUTO_LENGTH, &resource);
@@ -978,9 +971,9 @@ napi_value SystemSoundManagerNapi::GetDefaultRingtoneAttrs(napi_env env, napi_ca
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetDefaultRingtoneAttrs(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetDefaultRingtoneAttrs(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
         context->toneAttrs = context->objectInfo->sysSoundMgrClient_->GetDefaultRingtoneAttrs(
             context->abilityContext_, static_cast<RingtoneType>(context->ringtoneType));
@@ -994,7 +987,7 @@ void SystemSoundManagerNapi::AsyncGetDefaultRingtoneAttrs(napi_env env, void *da
 
 void SystemSoundManagerNapi::GetDefaultAttrsAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value result[2] = {};
 
     if (context->status == napi_ok) {
@@ -1021,20 +1014,19 @@ void SystemSoundManagerNapi::GetDefaultAttrsAsyncCallbackComp(napi_env env, napi
 napi_value SystemSoundManagerNapi::GetRingtoneAttrList(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetRingtoneAttrList: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1047,8 +1039,8 @@ napi_value SystemSoundManagerNapi::GetRingtoneAttrList(napi_env env, napi_callba
                 napi_get_value_int32(env, argv[i], &asyncContext->ringtoneType);
             }
         }
-        CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr && (asyncContext->ringtoneType == CARD_0 ||
-            asyncContext->ringtoneType == CARD_1),
+        CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr &&
+                                     (asyncContext->ringtoneType == CARD_0 || asyncContext->ringtoneType == CARD_1),
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "Parameter error");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "GetRingtoneAttrList", NAPI_AUTO_LENGTH, &resource);
@@ -1064,9 +1056,9 @@ napi_value SystemSoundManagerNapi::GetRingtoneAttrList(napi_env env, napi_callba
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetRingtoneAttrList(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetRingtoneAttrList(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
         context->toneAttrsArray = context->objectInfo->sysSoundMgrClient_->GetRingtoneAttrList(
             context->abilityContext_, static_cast<RingtoneType>(context->ringtoneType));
@@ -1080,17 +1072,17 @@ void SystemSoundManagerNapi::AsyncGetRingtoneAttrList(napi_env env, void *data)
 
 void SystemSoundManagerNapi::GetToneAttrsListAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value result[2] = {};
     if (context->status == napi_ok) {
         napi_get_undefined(env, &result[PARAM0]);
         context->status = napi_create_array_with_length(env, (context->toneAttrsArray).size(), &result[PARAM1]);
         size_t count = 0;
-        for (auto &toneAttrs : context->toneAttrsArray) {
+        for (auto& toneAttrs : context->toneAttrsArray) {
             napi_value jsToneAttrs = nullptr;
             ToneAttrsNapi::NewInstance(env, toneAttrs, jsToneAttrs);
             context->status = napi_set_element(env, result[PARAM1], count, jsToneAttrs);
-            count ++;
+            count++;
         }
     } else {
         result[PARAM0] = AsyncThrowErrorAndReturn(env, context->errMessage, context->errCode);
@@ -1112,20 +1104,19 @@ void SystemSoundManagerNapi::GetToneAttrsListAsyncCallbackComp(napi_env env, nap
 napi_value SystemSoundManagerNapi::GetDefaultSystemToneAttrs(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetDefaultSystemToneAttrs: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1138,8 +1129,10 @@ napi_value SystemSoundManagerNapi::GetDefaultSystemToneAttrs(napi_env env, napi_
                 napi_get_value_int32(env, argv[i], &asyncContext->systemToneType);
             }
         }
-        CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr && (asyncContext->systemToneType == CARD_0 ||
-            asyncContext->systemToneType == CARD_1 || asyncContext->systemToneType == NOTIFICATION),
+        CHECK_AND_RETURN_RET_LOG(
+            asyncContext->abilityContext_ != nullptr &&
+                (asyncContext->systemToneType == CARD_0 || asyncContext->systemToneType == CARD_1 ||
+                    asyncContext->systemToneType == NOTIFICATION),
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "Parameter error");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "GetDefaultSystemToneAttrs", NAPI_AUTO_LENGTH, &resource);
@@ -1155,11 +1148,11 @@ napi_value SystemSoundManagerNapi::GetDefaultSystemToneAttrs(napi_env env, napi_
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetDefaultSystemToneAttrs(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetDefaultSystemToneAttrs(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        context->toneAttrs= context->objectInfo->sysSoundMgrClient_->GetDefaultSystemToneAttrs(
+        context->toneAttrs = context->objectInfo->sysSoundMgrClient_->GetDefaultSystemToneAttrs(
             context->abilityContext_, static_cast<SystemToneType>(context->systemToneType));
     }
     if (context->toneAttrs == nullptr) {
@@ -1172,24 +1165,23 @@ void SystemSoundManagerNapi::AsyncGetDefaultSystemToneAttrs(napi_env env, void *
 napi_value SystemSoundManagerNapi::GetSystemToneAttrList(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetSystemToneAttrList: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
-        for (size_t i = PARAM0; i < argc; i ++) {
+        for (size_t i = PARAM0; i < argc; i++) {
             napi_valuetype valueType = napi_undefined;
             napi_typeof(env, argv[i], &valueType);
             if (i == PARAM0) {
@@ -1198,8 +1190,10 @@ napi_value SystemSoundManagerNapi::GetSystemToneAttrList(napi_env env, napi_call
                 napi_get_value_int32(env, argv[i], &asyncContext->systemToneType);
             }
         }
-        CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr && (asyncContext->systemToneType == CARD_0 ||
-            asyncContext->systemToneType == CARD_1 || asyncContext->systemToneType == NOTIFICATION),
+        CHECK_AND_RETURN_RET_LOG(
+            asyncContext->abilityContext_ != nullptr &&
+                (asyncContext->systemToneType == CARD_0 || asyncContext->systemToneType == CARD_1 ||
+                    asyncContext->systemToneType == NOTIFICATION),
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "Parameter error");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "GetSystemToneAttrList", NAPI_AUTO_LENGTH, &resource);
@@ -1215,9 +1209,9 @@ napi_value SystemSoundManagerNapi::GetSystemToneAttrList(napi_env env, napi_call
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetSystemToneAttrList(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetSystemToneAttrList(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
         context->toneAttrsArray = context->objectInfo->sysSoundMgrClient_->GetSystemToneAttrList(
             context->abilityContext_, static_cast<SystemToneType>(context->systemToneType));
@@ -1232,13 +1226,12 @@ void SystemSoundManagerNapi::AsyncGetSystemToneAttrList(napi_env env, void *data
 napi_value SystemSoundManagerNapi::SetAlarmToneUri(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     char buffer[SIZE];
     size_t res = 0;
 
@@ -1246,8 +1239,8 @@ napi_value SystemSoundManagerNapi::SetAlarmToneUri(napi_env env, napi_callback_i
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "SetAlarmToneUri: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1256,15 +1249,15 @@ napi_value SystemSoundManagerNapi::SetAlarmToneUri(napi_env env, napi_callback_i
             napi_typeof(env, argv[i], &valueType);
             if (i == PARAM0) {
                 asyncContext->abilityContext_ = GetAbilityContext(env, argv[i]);
-            } else if (i == PARAM1 &&  valueType == napi_string) {
+            } else if (i == PARAM1 && valueType == napi_string) {
                 napi_get_value_string_utf8(env, argv[i], buffer, SIZE, &res);
                 asyncContext->uri = std::string(buffer);
             }
         }
         CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr,
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
-        CHECK_AND_RETURN_RET_LOG(!asyncContext->uri.empty(), ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-            NAPI_ERR_INPUT_INVALID), "invalid arguments");
+        CHECK_AND_RETURN_RET_LOG(!asyncContext->uri.empty(),
+            ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "SetAlarmToneUri", NAPI_AUTO_LENGTH, &resource);
         status = napi_create_async_work(env, nullptr, resource, AsyncSetAlarmToneUri,
@@ -1279,13 +1272,12 @@ napi_value SystemSoundManagerNapi::SetAlarmToneUri(napi_env env, napi_callback_i
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncSetAlarmToneUri(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncSetAlarmToneUri(napi_env env, void* data)
 {
     int32_t result = ERROR;
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        result = context->objectInfo->sysSoundMgrClient_->SetAlarmToneUri(
-            context->abilityContext_, context->uri);
+        result = context->objectInfo->sysSoundMgrClient_->SetAlarmToneUri(context->abilityContext_, context->uri);
     }
     if (result == TYPEERROR) {
         context->status = ERROR;
@@ -1301,19 +1293,18 @@ void SystemSoundManagerNapi::AsyncSetAlarmToneUri(napi_env env, void *data)
 napi_value SystemSoundManagerNapi::GetAlarmToneUri(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetAlarmToneUri: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1334,13 +1325,11 @@ napi_value SystemSoundManagerNapi::GetAlarmToneUri(napi_env env, napi_callback_i
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetAlarmToneUri(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetAlarmToneUri(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context
-        = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        context->uri = context->objectInfo->sysSoundMgrClient_->GetAlarmToneUri(
-            context->abilityContext_);
+        context->uri = context->objectInfo->sysSoundMgrClient_->GetAlarmToneUri(context->abilityContext_);
     }
     if (context->uri.empty()) {
         context->status = ERROR;
@@ -1354,20 +1343,19 @@ void SystemSoundManagerNapi::AsyncGetAlarmToneUri(napi_env env, void *data)
 napi_value SystemSoundManagerNapi::GetDefaultAlarmToneAttrs(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetDefaultAlarmToneAttrs: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1388,12 +1376,12 @@ napi_value SystemSoundManagerNapi::GetDefaultAlarmToneAttrs(napi_env env, napi_c
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetDefaultAlarmToneAttrs(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetDefaultAlarmToneAttrs(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        context->toneAttrs= context->objectInfo->sysSoundMgrClient_->GetDefaultAlarmToneAttrs(
-            context->abilityContext_);
+        context->toneAttrs =
+            context->objectInfo->sysSoundMgrClient_->GetDefaultAlarmToneAttrs(context->abilityContext_);
     }
     if (context->toneAttrs == nullptr) {
         context->status = ERROR;
@@ -1405,8 +1393,7 @@ void SystemSoundManagerNapi::AsyncGetDefaultAlarmToneAttrs(napi_env env, void *d
 napi_value SystemSoundManagerNapi::GetAlarmToneAttrList(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
@@ -1416,8 +1403,8 @@ napi_value SystemSoundManagerNapi::GetAlarmToneAttrList(napi_env env, napi_callb
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "GetAlarmToneAttrList: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1438,12 +1425,12 @@ napi_value SystemSoundManagerNapi::GetAlarmToneAttrList(napi_env env, napi_callb
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncGetAlarmToneAttrList(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncGetAlarmToneAttrList(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        context->toneAttrsArray = context->objectInfo->sysSoundMgrClient_->GetAlarmToneAttrList(
-            context->abilityContext_);
+        context->toneAttrsArray =
+            context->objectInfo->sysSoundMgrClient_->GetAlarmToneAttrList(context->abilityContext_);
     }
     if (context->toneAttrsArray.empty()) {
         context->status = ERROR;
@@ -1455,8 +1442,7 @@ void SystemSoundManagerNapi::AsyncGetAlarmToneAttrList(napi_env env, void *data)
 napi_value SystemSoundManagerNapi::OpenAlarmTone(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
@@ -1469,8 +1455,8 @@ napi_value SystemSoundManagerNapi::OpenAlarmTone(napi_env env, napi_callback_inf
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "OpenAlarmTone: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1479,19 +1465,19 @@ napi_value SystemSoundManagerNapi::OpenAlarmTone(napi_env env, napi_callback_inf
             napi_typeof(env, argv[i], &valueType);
             if (i == PARAM0) {
                 asyncContext->abilityContext_ = GetAbilityContext(env, argv[i]);
-            } else if (i == PARAM1 &&  valueType == napi_string) {
+            } else if (i == PARAM1 && valueType == napi_string) {
                 napi_get_value_string_utf8(env, argv[i], buffer, SIZE, &res);
                 asyncContext->uri = std::string(buffer);
             }
         }
         CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr,
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
-        CHECK_AND_RETURN_RET_LOG(!asyncContext->uri.empty(), ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-            NAPI_ERR_INPUT_INVALID), "invalid arguments");
+        CHECK_AND_RETURN_RET_LOG(!asyncContext->uri.empty(),
+            ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "OpenAlarmTone", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource, AsyncOpenAlarmTone,
-            OpenAlarmToneAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+        status = napi_create_async_work(env, nullptr, resource, AsyncOpenAlarmTone, OpenAlarmToneAsyncCallbackComp,
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -1502,12 +1488,11 @@ napi_value SystemSoundManagerNapi::OpenAlarmTone(napi_env env, napi_callback_inf
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncOpenAlarmTone(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncOpenAlarmTone(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        context->fd = context->objectInfo->sysSoundMgrClient_->OpenAlarmTone(
-            context->abilityContext_, context->uri);
+        context->fd = context->objectInfo->sysSoundMgrClient_->OpenAlarmTone(context->abilityContext_, context->uri);
     }
     if (context->fd == TYPEERROR) {
         context->status = ERROR;
@@ -1522,7 +1507,7 @@ void SystemSoundManagerNapi::AsyncOpenAlarmTone(napi_env env, void *data)
 
 void SystemSoundManagerNapi::OpenAlarmToneAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value result[2] = {};
     if (!context->status) {
         napi_get_undefined(env, &result[PARAM0]);
@@ -1546,20 +1531,19 @@ void SystemSoundManagerNapi::OpenAlarmToneAsyncCallbackComp(napi_env env, napi_s
 napi_value SystemSoundManagerNapi::Close(napi_env env, napi_callback_info info)
 {
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
-    CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
-        "Close: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(
+        (status == napi_ok && thisVar != nullptr), result, "Close: Failed to retrieve details about the callback");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1568,12 +1552,12 @@ napi_value SystemSoundManagerNapi::Close(napi_env env, napi_callback_info info)
         if (valueType == napi_number) {
             napi_get_value_int32(env, argv[0], &asyncContext->fd);
         }
-        CHECK_AND_RETURN_RET_LOG(asyncContext->fd > 0, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-            NAPI_ERR_INPUT_INVALID), "invalid arguments");
+        CHECK_AND_RETURN_RET_LOG(asyncContext->fd > 0,
+            ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "Close", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource, AsyncClose,
-            CloseAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+        status = napi_create_async_work(env, nullptr, resource, AsyncClose, CloseAsyncCallbackComp,
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             napi_get_undefined(env, &result);
         } else {
@@ -1584,9 +1568,9 @@ napi_value SystemSoundManagerNapi::Close(napi_env env, napi_callback_info info)
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncClose(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncClose(napi_env env, void* data)
 {
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
         context->status = context->objectInfo->sysSoundMgrClient_->Close(context->fd);
     }
@@ -1598,7 +1582,7 @@ void SystemSoundManagerNapi::AsyncClose(napi_env env, void *data)
 
 void SystemSoundManagerNapi::CloseAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value result[2] = {};
     napi_get_undefined(env, &result[PARAM1]);
     if (!context->status) {
@@ -1621,8 +1605,8 @@ void SystemSoundManagerNapi::CloseAsyncCallbackComp(napi_env env, napi_status st
 
 napi_value SystemSoundManagerNapi::AddCustomizedTone(napi_env env, napi_callback_info info)
 {
-    CHECK_AND_RETURN_RET_LOG(VerifyRingtonePermission(), ThrowErrorAndReturn(env,
-        NAPI_ERR_NO_PERMISSION_INFO, NAPI_ERR_NO_PERMISSION), "Permission denied");
+    CHECK_AND_RETURN_RET_LOG(VerifyRingtonePermission(),
+        ThrowErrorAndReturn(env, NAPI_ERR_NO_PERMISSION_INFO, NAPI_ERR_NO_PERMISSION), "Permission denied");
     napi_value result = nullptr;
     napi_value thisVar = nullptr;
     size_t argc = ARGS_FIVE;
@@ -1631,8 +1615,8 @@ napi_value SystemSoundManagerNapi::AddCustomizedTone(napi_env env, napi_callback
     size_t res = 0;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
-    CHECK_AND_RETURN_RET_LOG((argc == ARGS_THREE || argc == ARGS_FOUR || argc == ARGS_FIVE), ThrowErrorAndReturn(env,
-        NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG((argc == ARGS_THREE || argc == ARGS_FOUR || argc == ARGS_FIVE),
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1671,10 +1655,10 @@ napi_value SystemSoundManagerNapi::AddCustomizedTone(napi_env env, napi_callback
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncAddCustomizedTone(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncAddCustomizedTone(napi_env env, void* data)
 {
     std::string result = "TYPEERROR";
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ == nullptr) {
         context->status = ERROR;
         context->errCode = NAPI_ERR_IO_ERROR;
@@ -1685,9 +1669,9 @@ void SystemSoundManagerNapi::AsyncAddCustomizedTone(napi_env env, void *data)
         context->status = SUCCESS;
     } else if (context->fd > 0) {
         if (context->offset >= 0 && context->length >= 0) {
-            context->uri = context->objectInfo->sysSoundMgrClient_->AddCustomizedToneByFdAndOffset(
-                context->abilityContext_, context->toneAttrsNapi->GetToneAttrs(),
-                context->fd, context->offset, context->length);
+            context->uri =
+                context->objectInfo->sysSoundMgrClient_->AddCustomizedToneByFdAndOffset(context->abilityContext_,
+                    context->toneAttrsNapi->GetToneAttrs(), context->fd, context->offset, context->length);
             context->status = SUCCESS;
         } else if (context->offset == 0 && context->length == 0) {
             context->uri = context->objectInfo->sysSoundMgrClient_->AddCustomizedToneByFd(
@@ -1712,7 +1696,7 @@ void SystemSoundManagerNapi::AsyncAddCustomizedTone(napi_env env, void *data)
 
 void SystemSoundManagerNapi::AddCustomizedToneAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value result[2] = {};
     if (!context->status) {
         napi_get_undefined(env, &result[PARAM0]);
@@ -1737,8 +1721,8 @@ void SystemSoundManagerNapi::AddCustomizedToneAsyncCallbackComp(napi_env env, na
 
 napi_value SystemSoundManagerNapi::RemoveCustomizedTone(napi_env env, napi_callback_info info)
 {
-    CHECK_AND_RETURN_RET_LOG(VerifyRingtonePermission(), ThrowErrorAndReturn(env,
-        NAPI_ERR_NO_PERMISSION_INFO, NAPI_ERR_NO_PERMISSION), "Permission denied");
+    CHECK_AND_RETURN_RET_LOG(VerifyRingtonePermission(),
+        ThrowErrorAndReturn(env, NAPI_ERR_NO_PERMISSION_INFO, NAPI_ERR_NO_PERMISSION), "Permission denied");
     napi_value result = nullptr;
     napi_value resource = nullptr;
     napi_value thisVar = nullptr;
@@ -1751,8 +1735,8 @@ napi_value SystemSoundManagerNapi::RemoveCustomizedTone(napi_env env, napi_callb
     napi_get_undefined(env, &result);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok && thisVar != nullptr), result,
         "RemoveCustomizedTone: Failed to retrieve details about the callback");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-        NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_TWO,
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     std::unique_ptr<SystemSoundManagerAsyncContext> asyncContext = std::make_unique<SystemSoundManagerAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
@@ -1768,8 +1752,8 @@ napi_value SystemSoundManagerNapi::RemoveCustomizedTone(napi_env env, napi_callb
         }
         CHECK_AND_RETURN_RET_LOG(asyncContext->abilityContext_ != nullptr,
             ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
-        CHECK_AND_RETURN_RET_LOG(!asyncContext->uri.empty(), ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO,
-            NAPI_ERR_INPUT_INVALID), "invalid arguments");
+        CHECK_AND_RETURN_RET_LOG(!asyncContext->uri.empty(),
+            ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "RemoveCustomizedTone", NAPI_AUTO_LENGTH, &resource);
         status = napi_create_async_work(env, nullptr, resource, AsyncRemoveCustomizedTone,
@@ -1785,13 +1769,12 @@ napi_value SystemSoundManagerNapi::RemoveCustomizedTone(napi_env env, napi_callb
     return result;
 }
 
-void SystemSoundManagerNapi::AsyncRemoveCustomizedTone(napi_env env, void *data)
+void SystemSoundManagerNapi::AsyncRemoveCustomizedTone(napi_env env, void* data)
 {
     int32_t result = ERROR;
-    SystemSoundManagerAsyncContext *context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    SystemSoundManagerAsyncContext* context = static_cast<SystemSoundManagerAsyncContext*>(data);
     if (context->objectInfo->sysSoundMgrClient_ != nullptr) {
-        result = context->objectInfo->sysSoundMgrClient_->RemoveCustomizedTone(
-            context->abilityContext_, context->uri);
+        result = context->objectInfo->sysSoundMgrClient_->RemoveCustomizedTone(context->abilityContext_, context->uri);
     }
     if (result == TYPEERROR) {
         context->status = ERROR;
@@ -1806,7 +1789,7 @@ void SystemSoundManagerNapi::AsyncRemoveCustomizedTone(napi_env env, void *data)
 
 void SystemSoundManagerNapi::RemoveCustomizedToneAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemSoundManagerAsyncContext *>(data);
+    auto context = static_cast<SystemSoundManagerAsyncContext*>(data);
     napi_value result[2] = {};
     napi_get_undefined(env, &result[PARAM1]);
     if (!context->status) {
@@ -1833,7 +1816,7 @@ napi_value SystemSoundManagerNapi::ThrowErrorAndReturn(napi_env env, const std::
     napi_value code = nullptr;
     napi_value errVal = nullptr;
     napi_value errNameVal = nullptr;
-    napi_value result{};
+    napi_value result {};
     napi_create_string_utf8(env, errMsg.c_str(), NAPI_AUTO_LENGTH, &message);
     napi_create_error(env, nullptr, message, &errVal);
     napi_create_int32(env, errCode, &code);
@@ -1876,15 +1859,13 @@ static napi_value Init(napi_env env, napi_value exports)
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "multimedia.systemSoundManager",
     .nm_priv = (reinterpret_cast<void*>(0)),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 /*
  * module register

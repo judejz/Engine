@@ -19,7 +19,7 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AVTransCoderCallback"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVTransCoderCallback" };
 }
 
 namespace OHOS {
@@ -34,14 +34,14 @@ AVTransCoderCallback::~AVTransCoderCallback()
     MEDIA_LOGI("0x%{public}06" PRIXPTR "Instances destroy", FAKE_POINTER(this));
 }
 
-void AVTransCoderCallback::SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref)
+void AVTransCoderCallback::SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[name] = ref;
     MEDIA_LOGI("Set callback type: %{public}s", name.c_str());
 }
 
-void AVTransCoderCallback::CancelCallbackReference(const std::string &name)
+void AVTransCoderCallback::CancelCallbackReference(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     auto iter = refMap_.find(name);
@@ -58,7 +58,7 @@ void AVTransCoderCallback::ClearCallbackReference()
     MEDIA_LOGI("ClearCallback!");
 }
 
-void AVTransCoderCallback::SendErrorCallback(MediaServiceExtErrCodeAPI9 errCode, const std::string &msg)
+void AVTransCoderCallback::SendErrorCallback(MediaServiceExtErrCodeAPI9 errCode, const std::string& msg)
 {
     std::string message = MSExtAVErrorToString(errCode) + msg;
     MEDIA_LOGE("SendErrorCallback:errorCode %{public}d, errorMsg %{public}s", errCode, message.c_str());
@@ -68,7 +68,7 @@ void AVTransCoderCallback::SendErrorCallback(MediaServiceExtErrCodeAPI9 errCode,
         return;
     }
 
-    AVTransCoderJsCallback *cb = new(std::nothrow) AVTransCoderJsCallback();
+    AVTransCoderJsCallback* cb = new (std::nothrow) AVTransCoderJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "cb is nullptr");
     cb->autoRef = refMap_.at(AVTransCoderEvent::EVENT_ERROR);
     cb->callbackName = AVTransCoderEvent::EVENT_ERROR;
@@ -77,7 +77,7 @@ void AVTransCoderCallback::SendErrorCallback(MediaServiceExtErrCodeAPI9 errCode,
     return OnJsErrorCallBack(cb);
 }
 
-void AVTransCoderCallback::SendStateCallback(const std::string &state, const StateChangeReason &reason)
+void AVTransCoderCallback::SendStateCallback(const std::string& state, const StateChangeReason& reason)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MEDIA_LOGI("StateChange, currentState: %{public}s to state: %{public}s", currentState_.c_str(), state.c_str());
@@ -92,7 +92,7 @@ void AVTransCoderCallback::SendCompleteCallback()
         return;
     }
 
-    AVTransCoderJsCallback *cb = new(std::nothrow) AVTransCoderJsCallback();
+    AVTransCoderJsCallback* cb = new (std::nothrow) AVTransCoderJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "cb is nullptr");
     cb->autoRef = refMap_.at(AVTransCoderEvent::EVENT_COMPLETE);
     cb->callbackName = AVTransCoderEvent::EVENT_COMPLETE;
@@ -106,7 +106,7 @@ void AVTransCoderCallback::SendProgressUpdateCallback(int32_t progress)
         MEDIA_LOGW("can not find progressupdate callback!");
         return;
     }
-    AVTransCoderJsCallback *cb = new(std::nothrow) AVTransCoderJsCallback();
+    AVTransCoderJsCallback* cb = new (std::nothrow) AVTransCoderJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "cb is nullptr");
     cb->autoRef = refMap_.at(AVTransCoderEvent::EVENT_PROGRESS_UPDATE);
     cb->callbackName = AVTransCoderEvent::EVENT_PROGRESS_UPDATE;
@@ -114,7 +114,7 @@ void AVTransCoderCallback::SendProgressUpdateCallback(int32_t progress)
     return OnJsProgressUpdateCallback(cb);
 }
 
-void AVTransCoderCallback::OnError(int32_t errCode, const std::string &errorMsg)
+void AVTransCoderCallback::OnError(int32_t errCode, const std::string& errorMsg)
 {
     MEDIA_LOGE("AVTransCoderCallback::OnError: %{public}d, %{public}s", errCode, errorMsg.c_str());
     MediaServiceExtErrCodeAPI9 errorCodeApi9 = MSErrorToExtErrorAPI9(static_cast<MediaServiceErrCode>(errCode));
@@ -131,23 +131,25 @@ void AVTransCoderCallback::OnInfo(int32_t type, int32_t extra)
     }
 }
 
-void AVTransCoderCallback::OnJsCompleteCallBack(AVTransCoderJsCallback *jsCb) const
+void AVTransCoderCallback::OnJsCompleteCallBack(AVTransCoderJsCallback* jsCb) const
 {
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete jsCb;
     };
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to get uv event loop");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "fail to new uv_work_t");
-    ON_SCOPE_EXIT(1) {
+    ON_SCOPE_EXIT(1)
+    {
         delete work;
     };
 
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
     int ret = QueueCompleteWork(loop, work);
     CHECK_AND_RETURN_LOG(ret == 0, "fail to uv_queue_work_with_qos task");
 
@@ -155,61 +157,67 @@ void AVTransCoderCallback::OnJsCompleteCallBack(AVTransCoderJsCallback *jsCb) co
     CANCEL_SCOPE_EXIT_GUARD(1);
 }
 
-int32_t AVTransCoderCallback::QueueCompleteWork(uv_loop_s *loop, uv_work_t *work) const
+int32_t AVTransCoderCallback::QueueCompleteWork(uv_loop_s* loop, uv_work_t* work) const
 {
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        AVTransCoderJsCallback *event = reinterpret_cast<AVTransCoderJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGI("uv_queue_work_with_qos start, state changes to %{public}s", event->state.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->autoRef.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            AVTransCoderJsCallback* event = reinterpret_cast<AVTransCoderJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGI("uv_queue_work_with_qos start, state changes to %{public}s", event->state.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->autoRef.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
 
-            napi_value args[2] = { nullptr };
+                napi_value args[2] = { nullptr };
 
-            const size_t argCount = 0;
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    }, uv_qos_user_initiated);
+                const size_t argCount = 0;
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, argCount, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        },
+        uv_qos_user_initiated);
     return ret;
 }
 
-void AVTransCoderCallback::OnJsProgressUpdateCallback(AVTransCoderJsCallback *jsCb) const
+void AVTransCoderCallback::OnJsProgressUpdateCallback(AVTransCoderJsCallback* jsCb) const
 {
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete jsCb;
     };
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to get uv event loop");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "fail to new uv_work_t");
-    ON_SCOPE_EXIT(1) {
+    ON_SCOPE_EXIT(1)
+    {
         delete work;
     };
 
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
     int ret = QueueProgressUpdateWork(loop, work);
     CHECK_AND_RETURN_LOG(ret == 0, "fail to uv_queue_work_with_qos task");
 
@@ -217,48 +225,52 @@ void AVTransCoderCallback::OnJsProgressUpdateCallback(AVTransCoderJsCallback *js
     CANCEL_SCOPE_EXIT_GUARD(1);
 }
 
-int32_t AVTransCoderCallback::QueueProgressUpdateWork(uv_loop_s *loop, uv_work_t *work) const
+int32_t AVTransCoderCallback::QueueProgressUpdateWork(uv_loop_s* loop, uv_work_t* work) const
 {
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        if (work->data == nullptr) {
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            if (work->data == nullptr) {
+                delete work;
+                MEDIA_LOGE("workdata is nullptr");
+                return;
+            }
+            AVTransCoderJsCallback* event = reinterpret_cast<AVTransCoderJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->autoRef.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
+
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
+
+                napi_value args[1] = { nullptr };
+                nstatus = napi_create_int32(ref->env_, event->progress, &args[0]);
+                CHECK_AND_BREAK_LOG(
+                    nstatus == napi_ok && args[0] != nullptr, "%{public}s fail to create callback", request.c_str());
+
+                const size_t argCount = 1;
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, argCount, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
+            } while (0);
+            delete event;
             delete work;
-            MEDIA_LOGE("workdata is nullptr");
-            return;
-        }
-        AVTransCoderJsCallback *event = reinterpret_cast<AVTransCoderJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->autoRef.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
-
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
-
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
-
-            napi_value args[1] = { nullptr };
-            nstatus = napi_create_int32(ref->env_, event->progress, &args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr,
-                "%{public}s fail to create callback", request.c_str());
-
-            const size_t argCount = 1;
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    }, uv_qos_user_initiated);
+        },
+        uv_qos_user_initiated);
     return ret;
 }
 
@@ -268,23 +280,25 @@ std::string AVTransCoderCallback::GetState()
     return currentState_;
 }
 
-void AVTransCoderCallback::OnJsErrorCallBack(AVTransCoderJsCallback *jsCb) const
+void AVTransCoderCallback::OnJsErrorCallBack(AVTransCoderJsCallback* jsCb) const
 {
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete jsCb;
     };
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to get uv event loop");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "fail to new uv_work_t");
-    ON_SCOPE_EXIT(1) {
+    ON_SCOPE_EXIT(1)
+    {
         delete work;
     };
 
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
     // async callback, jsWork and jsWork->data should be heap object.
     int ret = QueueErrorWork(loop, work);
     CHECK_AND_RETURN_LOG(ret == 0, "fail to uv_queue_work_with_qos task");
@@ -293,56 +307,60 @@ void AVTransCoderCallback::OnJsErrorCallBack(AVTransCoderJsCallback *jsCb) const
     CANCEL_SCOPE_EXIT_GUARD(1);
 }
 
-int32_t AVTransCoderCallback::QueueErrorWork(uv_loop_s *loop, uv_work_t *work) const
+int32_t AVTransCoderCallback::QueueErrorWork(uv_loop_s* loop, uv_work_t* work) const
 {
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        if (work->data == nullptr) {
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            if (work->data == nullptr) {
+                delete work;
+                MEDIA_LOGE("workdata is nullptr");
+                return;
+            }
+            AVTransCoderJsCallback* event = reinterpret_cast<AVTransCoderJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGI("uv_queue_work_with_qos start, errorcode:%{public}d , errormessage:%{public}s:",
+                event->errorCode, event->errorMsg.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->autoRef.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
+
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
+
+                napi_value msgValStr = nullptr;
+                nstatus = napi_create_string_utf8(ref->env_, event->errorMsg.c_str(), NAPI_AUTO_LENGTH, &msgValStr);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && msgValStr != nullptr, "create error message str fail");
+
+                napi_value args[1] = { nullptr };
+                nstatus = napi_create_error(ref->env_, nullptr, msgValStr, &args[0]);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr, "create error callback fail");
+
+                nstatus = CommonNapi::FillErrorArgs(ref->env_, event->errorCode, args[0]);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "create error callback fail");
+
+                // Call back function
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
+            } while (0);
+            delete event;
             delete work;
-            MEDIA_LOGE("workdata is nullptr");
-            return;
-        }
-        AVTransCoderJsCallback *event = reinterpret_cast<AVTransCoderJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGI("uv_queue_work_with_qos start, errorcode:%{public}d , errormessage:%{public}s:",
-            event->errorCode, event->errorMsg.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->autoRef.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
-
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
-
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
-
-            napi_value msgValStr = nullptr;
-            nstatus = napi_create_string_utf8(ref->env_, event->errorMsg.c_str(), NAPI_AUTO_LENGTH, &msgValStr);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && msgValStr != nullptr, "create error message str fail");
-
-            napi_value args[1] = { nullptr };
-            nstatus = napi_create_error(ref->env_, nullptr, msgValStr, &args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr, "create error callback fail");
-
-            nstatus = CommonNapi::FillErrorArgs(ref->env_, event->errorCode, args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "create error callback fail");
-
-            // Call back function
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    }, uv_qos_user_initiated);
+        },
+        uv_qos_user_initiated);
     return ret;
 }
 } // namespace Media

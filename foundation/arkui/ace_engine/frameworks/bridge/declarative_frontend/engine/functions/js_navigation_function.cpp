@@ -28,12 +28,12 @@ void JsNavigationTransitionProxy::JSBind(BindingTarget globalObj)
         "to", &JsNavigationTransitionProxy::GetToContentInfo, &JsNavigationTransitionProxy::SetToContentInfo);
     JSClass<JsNavigationTransitionProxy>::CustomMethod(
         "finishTransition", &JsNavigationTransitionProxy::FinishTransition);
-    JSClass<JsNavigationTransitionProxy>::CustomProperty("isInteractive", &JsNavigationTransitionProxy::GetInteractive,
-        &JsNavigationTransitionProxy::SetInteractive);
-    JSClass<JsNavigationTransitionProxy>::CustomMethod("cancelTransition",
-        &JsNavigationTransitionProxy::CancelAnimation);
-    JSClass<JsNavigationTransitionProxy>::CustomMethod("updateTransition",
-        &JsNavigationTransitionProxy::UpdateTransition);
+    JSClass<JsNavigationTransitionProxy>::CustomProperty(
+        "isInteractive", &JsNavigationTransitionProxy::GetInteractive, &JsNavigationTransitionProxy::SetInteractive);
+    JSClass<JsNavigationTransitionProxy>::CustomMethod(
+        "cancelTransition", &JsNavigationTransitionProxy::CancelAnimation);
+    JSClass<JsNavigationTransitionProxy>::CustomMethod(
+        "updateTransition", &JsNavigationTransitionProxy::UpdateTransition);
     JSClass<JsNavigationTransitionProxy>::Bind(
         globalObj, &JsNavigationTransitionProxy::Constructor, &JsNavigationTransitionProxy::Destructor);
 }
@@ -118,8 +118,8 @@ void JsNavigationFunction::JSBind(BindingTarget globalObj)
     JsNavigationTransitionProxy::JSBind(globalObj);
 }
 
-JSRef<JSVal> JsNavigationFunction::Execute(RefPtr<NG::NavDestinationContext> from,
-    RefPtr<NG::NavDestinationContext> to, NG::NavigationOperation navigationOperation)
+JSRef<JSVal> JsNavigationFunction::Execute(RefPtr<NG::NavDestinationContext> from, RefPtr<NG::NavDestinationContext> to,
+    NG::NavigationOperation navigationOperation)
 {
     JSRef<JSVal> fromVal = JsNavigationTransitionProxy::ConvertContentInfo(from);
     JSRef<JSVal> toVal = JsNavigationTransitionProxy::ConvertContentInfo(to);

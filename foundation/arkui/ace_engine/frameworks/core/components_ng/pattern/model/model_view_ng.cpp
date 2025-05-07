@@ -32,9 +32,7 @@ void ModelViewNG::Create(const ModelViewContext& context)
 
     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::MODEL_ETS_TAG, nodeId);
     auto frameNode = FrameNode::GetOrCreateFrameNode(
-        V2::MODEL_ETS_TAG, nodeId, [&context]() {
-            return AceType::MakeRefPtr<ModelPattern>(staticKey++, context);
-        });
+        V2::MODEL_ETS_TAG, nodeId, [&context]() { return AceType::MakeRefPtr<ModelPattern>(staticKey++, context); });
 
     stack->Push(frameNode);
     frameNode_ = AceType::WeakClaim(AceType::RawPtr(frameNode));
@@ -73,7 +71,7 @@ void ModelViewNG::AddCustomRender(const std::shared_ptr<Render3D::CustomRenderDe
         return;
     }
 
-    const auto curCustomRender = paintProperty->GetModelCustomRenderValue({ });
+    const auto curCustomRender = paintProperty->GetModelCustomRenderValue({});
     if (!curCustomRender || (curCustomRender->GetUri() != customRender->GetUri())) {
         ACE_UPDATE_PAINT_PROPERTY(ModelPaintProperty, ModelCustomRender, customRender);
     }
@@ -120,8 +118,8 @@ void ModelViewNG::AddShaderImageTexture(const std::string& path)
         LOGE("model paint property is null!");
         return;
     }
-    
-    const auto& images = paintProperty->GetModelImageTexturePathsValue({ });
+
+    const auto& images = paintProperty->GetModelImageTexturePathsValue({});
     for (auto& image : images) {
         if (image == path) {
             return;

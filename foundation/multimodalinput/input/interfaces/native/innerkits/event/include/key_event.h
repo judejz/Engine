@@ -3077,12 +3077,13 @@ public:
      */
     static const int32_t KEYCODE_CALL_NOTIFICATION_CENTER;
 
-     /**
+    /**
      * Outbound Control Center
      *
      * @since 11
      */
     static const int32_t KEYCODE_CALL_CONTROL_CENTER;
+
 public:
     class KeyItem {
     public:
@@ -3173,7 +3174,7 @@ public:
          * @return Returns <b>true</b> if the data is successfully written; returns <b>false</b> otherwise.
          * @since 9
          */
-        bool WriteToParcel(Parcel &out) const;
+        bool WriteToParcel(Parcel& out) const;
 
         /**
          * @brief Reads data from a <b>Parcel</b> object.
@@ -3181,7 +3182,7 @@ public:
          * @return Returns <b>true</b> if the data is successfully read; returns <b>false</b> otherwise.
          * @since 9
          */
-        bool ReadFromParcel(Parcel &in);
+        bool ReadFromParcel(Parcel& in);
 
     private:
         bool pressed_ = false;
@@ -3192,7 +3193,7 @@ public:
     };
 
 public:
-     static std::shared_ptr<KeyEvent> from(std::shared_ptr<InputEvent> inputEvent);
+    static std::shared_ptr<KeyEvent> from(std::shared_ptr<InputEvent> inputEvent);
 
     /**
      * @brief Converts the action of this key event as a string.
@@ -3401,7 +3402,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully written; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool WriteToParcel(Parcel &out) const;
+    bool WriteToParcel(Parcel& out) const;
 
     /**
      * @brief Reads data from a <b>Parcel</b> object.
@@ -3409,7 +3410,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully read; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool ReadFromParcel(Parcel &in);
+    bool ReadFromParcel(Parcel& in);
 
 protected:
     /**
@@ -3421,7 +3422,7 @@ protected:
 
 private:
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    bool ReadEnhanceDataFromParcel(Parcel &in);
+    bool ReadEnhanceDataFromParcel(Parcel& in);
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
     bool IsValidKeyItem() const;
 

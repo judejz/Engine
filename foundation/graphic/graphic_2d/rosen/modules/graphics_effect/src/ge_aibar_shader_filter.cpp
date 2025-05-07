@@ -26,7 +26,7 @@ namespace Rosen {
 
 GEAIBarShaderFilter::GEAIBarShaderFilter(const Drawing::GEAIBarShaderFilterParams& params)
     : aiBarLow_(params.aiBarLow), aiBarHigh_(params.aiBarHigh), aiBarThreshold_(params.aiBarThreshold),
-    aiBarOpacity_(params.aiBarOpacity), aiBarSaturation_(params.aiBarSaturation)
+      aiBarOpacity_(params.aiBarOpacity), aiBarSaturation_(params.aiBarSaturation)
 {}
 
 const std::string GEAIBarShaderFilter::GetDescription() const

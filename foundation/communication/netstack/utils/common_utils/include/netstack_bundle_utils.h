@@ -20,7 +20,7 @@
 
 namespace OHOS::NetStack::BundleUtils {
 
-bool IsAtomicService(std::string &bundleName);
+bool IsAtomicService(std::string& bundleName);
 }
 
-#endif //COMMUNICATION_NETSTACK_NETSTACK_BUNDLE_UTILS_H
+#endif // COMMUNICATION_NETSTACK_NETSTACK_BUNDLE_UTILS_H

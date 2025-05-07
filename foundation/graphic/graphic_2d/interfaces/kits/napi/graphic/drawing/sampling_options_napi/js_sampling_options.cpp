@@ -24,12 +24,11 @@ thread_local napi_ref JsSamplingOptions::constructor_ = nullptr;
 const std::string CLASS_NAME = "SamplingOptions";
 napi_value JsSamplingOptions::Init(napi_env env, napi_value exportObj)
 {
-    napi_property_descriptor properties[] = {
-    };
+    napi_property_descriptor properties[] = {};
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsSamplingOptions::Init failed to define SamplingOptions class");
         return nullptr;
@@ -53,7 +52,7 @@ napi_value JsSamplingOptions::Init(napi_env env, napi_value exportObj)
 napi_value JsSamplingOptions::Constructor(napi_env env, napi_callback_info info)
 {
     size_t argCount = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
     if (status != napi_ok) {
@@ -72,8 +71,7 @@ napi_value JsSamplingOptions::Constructor(napi_env env, napi_callback_info info)
         jsSamplingOptions = new JsSamplingOptions(samplingOptions);
     }
 
-    status = napi_wrap(env, jsThis, jsSamplingOptions,
-                       JsSamplingOptions::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsSamplingOptions, JsSamplingOptions::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsSamplingOptions;
         ROSEN_LOGE("JsSamplingOptions::Constructor failed to wrap native instance");

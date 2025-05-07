@@ -35,17 +35,17 @@
 namespace OHOS {
 namespace ACELite {
 
-std::vector<std::string> Split(const std::string &str, const std::string &sep);
+std::vector<std::string> Split(const std::string& str, const std::string& sep);
 
-std::string Strip(const std::string &str, char ch = ' ');
+std::string Strip(const std::string& str, char ch = ' ');
 
-bool MethodForGet(const std::string &method);
+bool MethodForGet(const std::string& method);
 
-bool MethodForPost(const std::string &method);
+bool MethodForPost(const std::string& method);
 
-std::string MakeUrl(const std::string &url, std::string param, const std::string &extraParam);
+std::string MakeUrl(const std::string& url, std::string param, const std::string& extraParam);
 
-bool EncodeUrlParam(CURL *curl, std::string &url);
+bool EncodeUrlParam(CURL* curl, std::string& url);
 } // namespace ACELite
 } // namespace OHOS
 

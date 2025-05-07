@@ -20,9 +20,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-Pixmap::Pixmap()
-    : pixmapImplPtr_(ImplFactory::CreatePixmapImpl())
-{}
+Pixmap::Pixmap() : pixmapImplPtr_(ImplFactory::CreatePixmapImpl()) {}
 
 Pixmap::Pixmap(const ImageInfo& imageInfo, const void* addr, size_t rowBytes)
     : pixmapImplPtr_(ImplFactory::CreatePixmapImpl(imageInfo, addr, rowBytes))

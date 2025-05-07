@@ -31,7 +31,8 @@ public:
     void DataDetect(const TextDataDetectInfo& info, const TextDetectResultFunc& resultFunc) override {}
 
     void AdjustCursorPosition(int32_t& caretPos, const std::string& content, TimeStamp& lastAiPosTimeStamp,
-        const TimeStamp& lastClickTimeStamp) {}
+        const TimeStamp& lastClickTimeStamp)
+    {}
 
     void AdjustWordSelection(int32_t& caretPos, const std::string& content, int32_t& start, int32_t& end) {}
 };

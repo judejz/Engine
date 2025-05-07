@@ -24,30 +24,22 @@
 
 namespace DistributedDB {
 std::mutex TimeSync::timeSyncSetLock_;
-std::set<TimeSync *> TimeSync::timeSyncSet_;
+std::set<TimeSync*> TimeSync::timeSyncSet_;
 namespace {
-    constexpr uint64_t TIME_SYNC_INTERVAL = 24 * 60 * 60 * 1000; // 24h
-    constexpr int TRIP_DIV_HALF = 2;
-    constexpr int64_t MAX_TIME_OFFSET_NOISE = 1 * 1000 * 10000; // 1s for 100ns
-    constexpr int64_t MAX_TIME_RTT_NOISE = 1 * 1000 * 10000; // 1s for 100ns
-    constexpr uint64_t RTT_NOISE_CHECK_INTERVAL = 30 * 60 * 1000 * 10000u; // 30min for 100ns
-}
+constexpr uint64_t TIME_SYNC_INTERVAL = 24 * 60 * 60 * 1000; // 24h
+constexpr int TRIP_DIV_HALF = 2;
+constexpr int64_t MAX_TIME_OFFSET_NOISE = 1 * 1000 * 10000;            // 1s for 100ns
+constexpr int64_t MAX_TIME_RTT_NOISE = 1 * 1000 * 10000;               // 1s for 100ns
+constexpr uint64_t RTT_NOISE_CHECK_INTERVAL = 30 * 60 * 1000 * 10000u; // 30min for 100ns
+} // namespace
 
 // Class TimeSyncPacket
 TimeSyncPacket::TimeSyncPacket()
-    : sourceTimeBegin_(0),
-      sourceTimeEnd_(0),
-      targetTimeBegin_(0),
-      targetTimeEnd_(0),
-      version_(TIME_SYNC_VERSION_V1),
-      requestLocalOffset_(0),
-      responseLocalOffset_(0)
-{
-}
+    : sourceTimeBegin_(0), sourceTimeEnd_(0), targetTimeBegin_(0), targetTimeEnd_(0), version_(TIME_SYNC_VERSION_V1),
+      requestLocalOffset_(0), responseLocalOffset_(0)
+{}
 
-TimeSyncPacket::~TimeSyncPacket()
-{
-}
+TimeSyncPacket::~TimeSyncPacket() {}
 
 void TimeSyncPacket::SetSourceTimeBegin(Timestamp sourceTimeBegin)
 {
@@ -122,10 +114,10 @@ void TimeSyncPacket::SetResponseLocalOffset(TimeOffset offset)
 uint32_t TimeSyncPacket::CalculateLen()
 {
     uint32_t len = Parcel::GetUInt32Len(); // version_
-    len += Parcel::GetUInt64Len(); // sourceTimeBegin_
-    len += Parcel::GetUInt64Len(); // sourceTimeEnd_
-    len += Parcel::GetUInt64Len(); // targetTimeBegin_
-    len += Parcel::GetUInt64Len(); // targetTimeEnd_
+    len += Parcel::GetUInt64Len();         // sourceTimeBegin_
+    len += Parcel::GetUInt64Len();         // sourceTimeEnd_
+    len += Parcel::GetUInt64Len();         // targetTimeBegin_
+    len += Parcel::GetUInt64Len();         // targetTimeEnd_
     len = Parcel::GetEightByteAlign(len);
     len += Parcel::GetInt64Len(); // requestLocalOffset_
     len += Parcel::GetInt64Len(); // responseLocalOffset_
@@ -134,19 +126,10 @@ uint32_t TimeSyncPacket::CalculateLen()
 
 // Class TimeSync
 TimeSync::TimeSync()
-    : communicateHandle_(nullptr),
-      metadata_(nullptr),
-      timeHelper_(nullptr),
-      retryTime_(0),
-      driverTimerId_(0),
-      isSynced_(false),
-      isAckReceived_(false),
-      timeChangedListener_(nullptr),
-      timeDriverLockCount_(0),
-      isOnline_(true),
+    : communicateHandle_(nullptr), metadata_(nullptr), timeHelper_(nullptr), retryTime_(0), driverTimerId_(0),
+      isSynced_(false), isAckReceived_(false), timeChangedListener_(nullptr), timeDriverLockCount_(0), isOnline_(true),
       closed_(false)
-{
-}
+{}
 
 TimeSync::~TimeSync()
 {
@@ -168,18 +151,18 @@ TimeSync::~TimeSync()
 int TimeSync::RegisterTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return CalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return CalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return Serialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return DeSerialization(buffer, length, inMsg);
     };
     return MessageTransform::RegTransformFunction(TIME_SYNC_MESSAGE, func);
 }
 
-int TimeSync::Initialize(ICommunicator *communicator, const std::shared_ptr<Metadata> &metadata,
-    const ISyncInterface *storage, const DeviceID &deviceId)
+int TimeSync::Initialize(ICommunicator* communicator, const std::shared_ptr<Metadata>& metadata,
+    const ISyncInterface* storage, const DeviceID& deviceId)
 {
     if ((communicator == nullptr) || (storage == nullptr) || (metadata == nullptr)) {
         return -E_INVALID_ARGS;
@@ -213,7 +196,7 @@ void TimeSync::Finalize()
 {
     // Stop the timer
     LOGD("[TimeSync] Finalize enter!");
-    RuntimeContext *runtimeContext = RuntimeContext::GetInstance();
+    RuntimeContext* runtimeContext = RuntimeContext::GetInstance();
     TimerId timerId;
     {
         std::unique_lock<std::mutex> lock(timeDriverLock_);
@@ -225,7 +208,7 @@ void TimeSync::Finalize()
     LOGD("[TimeSync] Finalized!");
 }
 
-int TimeSync::SyncStart(const CommErrHandler &handler,  uint32_t sessionId)
+int TimeSync::SyncStart(const CommErrHandler& handler, uint32_t sessionId)
 {
     isOnline_ = true;
     TimeSyncPacket packet;
@@ -237,7 +220,7 @@ int TimeSync::SyncStart(const CommErrHandler &handler,  uint32_t sessionId)
     LOGD("[TimeSync] startTime = %" PRIu64 ", offset = % " PRId64 " , dev = %s{private}", startTime, timeOffset,
         deviceId_.c_str());
 
-    Message *message = new (std::nothrow) Message(TIME_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(TIME_SYNC_MESSAGE);
     if (message == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -258,13 +241,13 @@ int TimeSync::SyncStart(const CommErrHandler &handler,  uint32_t sessionId)
     return errCode;
 }
 
-uint32_t TimeSync::CalculateLen(const Message *inMsg)
+uint32_t TimeSync::CalculateLen(const Message* inMsg)
 {
     if (!(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return 0;
     }
 
-    const TimeSyncPacket *packet = const_cast<TimeSyncPacket *>(inMsg->GetObject<TimeSyncPacket>());
+    const TimeSyncPacket* packet = const_cast<TimeSyncPacket*>(inMsg->GetObject<TimeSyncPacket>());
     if (packet == nullptr) {
         return 0;
     }
@@ -272,12 +255,12 @@ uint32_t TimeSync::CalculateLen(const Message *inMsg)
     return TimeSyncPacket::CalculateLen();
 }
 
-int TimeSync::Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int TimeSync::Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_INVALID_ARGS;
     }
-    const TimeSyncPacket *packet = inMsg->GetObject<TimeSyncPacket>();
+    const TimeSyncPacket* packet = inMsg->GetObject<TimeSyncPacket>();
     if ((packet == nullptr) || (length != TimeSyncPacket::CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -317,13 +300,13 @@ int TimeSync::Serialization(uint8_t *buffer, uint32_t length, const Message *inM
     return errCode;
 }
 
-int TimeSync::DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int TimeSync::DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_INVALID_ARGS;
     }
     TimeSyncPacket packet;
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     Timestamp srcBegin;
     Timestamp srcEnd;
     Timestamp targetBegin;
@@ -366,7 +349,7 @@ int TimeSync::DeSerialization(const uint8_t *buffer, uint32_t length, Message *i
     return inMsg->SetCopiedObject<>(packet);
 }
 
-int TimeSync::AckRecv(const Message *message, uint32_t targetSessionId)
+int TimeSync::AckRecv(const Message* message, uint32_t targetSessionId)
 {
     // only check when sessionId is not 0, because old version timesync sessionId is 0.
     if (message != nullptr && message->GetSessionId() != 0 &&
@@ -377,7 +360,7 @@ int TimeSync::AckRecv(const Message *message, uint32_t targetSessionId)
     if (!IsPacketValid(message, TYPE_RESPONSE)) {
         return -E_INVALID_ARGS;
     }
-    const TimeSyncPacket *packet = message->GetObject<TimeSyncPacket>();
+    const TimeSyncPacket* packet = message->GetObject<TimeSyncPacket>();
     if (packet == nullptr) {
         LOGE("[TimeSync] AckRecv packet is null");
         return -E_INVALID_ARGS;
@@ -404,13 +387,13 @@ int TimeSync::AckRecv(const Message *message, uint32_t targetSessionId)
     return errCode;
 }
 
-int TimeSync::RequestRecv(const Message *message)
+int TimeSync::RequestRecv(const Message* message)
 {
     if (!IsPacketValid(message, TYPE_REQUEST)) {
         return -E_INVALID_ARGS;
     }
 
-    const TimeSyncPacket *packet = message->GetObject<TimeSyncPacket>();
+    const TimeSyncPacket* packet = message->GetObject<TimeSyncPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -423,7 +406,7 @@ int TimeSync::RequestRecv(const Message *message)
     }
     ReTimeSyncIfNeed(ackPacket);
 
-    Message *ackMessage = new (std::nothrow) Message(TIME_SYNC_MESSAGE);
+    Message* ackMessage = new (std::nothrow) Message(TIME_SYNC_MESSAGE);
     if (ackMessage == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -446,26 +429,28 @@ int TimeSync::RequestRecv(const Message *message)
     return errCode;
 }
 
-int TimeSync::SaveTimeOffset(const DeviceID &deviceID, TimeOffset timeOffset)
+int TimeSync::SaveTimeOffset(const DeviceID& deviceID, TimeOffset timeOffset)
 {
     return metadata_->SaveTimeOffset(deviceID, timeOffset);
 }
 
-std::pair<TimeOffset, TimeOffset> TimeSync::CalculateTimeOffset(const TimeSyncPacket &timeSyncInfo)
+std::pair<TimeOffset, TimeOffset> TimeSync::CalculateTimeOffset(const TimeSyncPacket& timeSyncInfo)
 {
-    TimeOffset roundTrip = static_cast<TimeOffset>((timeSyncInfo.GetSourceTimeEnd() -
-        timeSyncInfo.GetSourceTimeBegin()) - (timeSyncInfo.GetTargetTimeEnd() - timeSyncInfo.GetTargetTimeBegin()));
-    TimeOffset offset1 = static_cast<TimeOffset>(timeSyncInfo.GetTargetTimeBegin() -
-        timeSyncInfo.GetSourceTimeBegin() - (roundTrip / TRIP_DIV_HALF));
-    TimeOffset offset2 = static_cast<TimeOffset>(timeSyncInfo.GetTargetTimeEnd() + (roundTrip / TRIP_DIV_HALF) -
-        timeSyncInfo.GetSourceTimeEnd());
+    TimeOffset roundTrip =
+        static_cast<TimeOffset>((timeSyncInfo.GetSourceTimeEnd() - timeSyncInfo.GetSourceTimeBegin()) -
+                                (timeSyncInfo.GetTargetTimeEnd() - timeSyncInfo.GetTargetTimeBegin()));
+    TimeOffset offset1 = static_cast<TimeOffset>(
+        timeSyncInfo.GetTargetTimeBegin() - timeSyncInfo.GetSourceTimeBegin() - (roundTrip / TRIP_DIV_HALF));
+    TimeOffset offset2 = static_cast<TimeOffset>(
+        timeSyncInfo.GetTargetTimeEnd() + (roundTrip / TRIP_DIV_HALF) - timeSyncInfo.GetSourceTimeEnd());
     TimeOffset offset = (offset1 / TRIP_DIV_HALF) + (offset2 / TRIP_DIV_HALF);
     LOGD("TimeSync::CalculateTimeOffset roundTrip= %" PRId64 ", offset1 = %" PRId64 ", offset2 = %" PRId64
-        ", offset = %" PRId64, roundTrip, offset1, offset2, offset);
-    return {offset, roundTrip};
+         ", offset = %" PRId64,
+        roundTrip, offset1, offset2, offset);
+    return { offset, roundTrip };
 }
 
-bool TimeSync::IsPacketValid(const Message *inMsg, uint16_t messageType)
+bool TimeSync::IsPacketValid(const Message* inMsg, uint16_t messageType)
 {
     if (inMsg == nullptr) {
         return false;
@@ -481,7 +466,7 @@ bool TimeSync::IsPacketValid(const Message *inMsg, uint16_t messageType)
     return true;
 }
 
-int TimeSync::SendPacket(const DeviceID &deviceId, const Message *message, const CommErrHandler &handler)
+int TimeSync::SendPacket(const DeviceID& deviceId, const Message* message, const CommErrHandler& handler)
 {
     SendConfig conf;
     timeHelper_->SetSendConfig(deviceId, false, SEND_TIME_OUT, conf);
@@ -516,7 +501,7 @@ int TimeSync::TimeSyncDriver(TimerId timerId)
     return E_OK;
 }
 
-int TimeSync::GetTimeOffset(TimeOffset &outOffset, uint32_t timeout, uint32_t sessionId)
+int TimeSync::GetTimeOffset(TimeOffset& outOffset, uint32_t timeout, uint32_t sessionId)
 {
     if (!isSynced_) {
         {
@@ -528,9 +513,8 @@ int TimeSync::GetTimeOffset(TimeOffset &outOffset, uint32_t timeout, uint32_t se
         LOGD("TimeSync::GetTimeOffset start, current time = %" PRIu64 ", errCode = %d, timeout = %" PRIu32 " ms",
             TimeHelper::GetSysCurrentTime(), errCode, timeout);
         std::unique_lock<std::mutex> lock(cvLock_);
-        if (errCode != E_OK || !conditionVar_.wait_for(lock, std::chrono::milliseconds(timeout), [this]() {
-            return this->isAckReceived_ || this->closed_;
-            })) {
+        if (errCode != E_OK || !conditionVar_.wait_for(lock, std::chrono::milliseconds(timeout),
+                                   [this]() { return this->isAckReceived_ || this->closed_; })) {
             LOGD("TimeSync::GetTimeOffset, retryTime_ = %d", retryTime_);
             retryTime_++;
             if (retryTime_ < MAX_RETRY_TIME) {
@@ -560,7 +544,7 @@ void TimeSync::SetOnline(bool isOnline)
     isOnline_ = isOnline;
 }
 
-void TimeSync::CommErrHandlerFunc(int errCode, TimeSync *timeSync)
+void TimeSync::CommErrHandlerFunc(int errCode, TimeSync* timeSync)
 {
     LOGD("[TimeSync][CommErrHandle] errCode:%d", errCode);
     std::lock_guard<std::mutex> lock(timeSyncSetLock_);
@@ -591,8 +575,7 @@ void TimeSync::ResetTimer()
         return;
     }
     RuntimeContext::GetInstance()->RemoveTimer(timerId, true);
-    int errCode = RuntimeContext::GetInstance()->SetTimer(
-        TIME_SYNC_INTERVAL, driverCallback_, nullptr, timerId);
+    int errCode = RuntimeContext::GetInstance()->SetTimer(TIME_SYNC_INTERVAL, driverCallback_, nullptr, timerId);
     if (errCode != E_OK) {
         LOGW("[TimeSync] Reset TimeSync timer failed err :%d", errCode);
     } else {
@@ -614,10 +597,10 @@ void TimeSync::Close()
 bool TimeSync::IsClosed() const
 {
     std::lock_guard<std::mutex> lock(cvLock_);
-    return closed_ ;
+    return closed_;
 }
 
-int TimeSync::SendMessageWithSendEnd(const Message *message, const CommErrHandler &handler)
+int TimeSync::SendMessageWithSendEnd(const Message* message, const CommErrHandler& handler)
 {
     std::shared_ptr<TimeSync> timeSyncPtr = shared_from_this();
     auto sessionId = message->GetSessionId();
@@ -649,7 +632,7 @@ Timestamp TimeSync::GetSourceBeginTime(Timestamp packetBeginTime, uint32_t sessi
     return sendTime;
 }
 
-TimeSyncPacket TimeSync::BuildAckPacket(const TimeSyncPacket &request)
+TimeSyncPacket TimeSync::BuildAckPacket(const TimeSyncPacket& request)
 {
     TimeSyncPacket ackPacket = TimeSyncPacket(request);
     Timestamp targetTimeBegin = timeHelper_->GetTime();
@@ -661,8 +644,8 @@ TimeSyncPacket TimeSync::BuildAckPacket(const TimeSyncPacket &request)
     ackPacket.SetRequestLocalOffset(requestOffset);
     ackPacket.SetResponseLocalOffset(responseOffset);
     LOGD("TimeSync::RequestRecv, dev = %s{private}, sTimeEnd = %" PRIu64 ", tTimeEnd = %" PRIu64 ", sbegin = %" PRIu64
-        ", tbegin = %" PRIu64 ", request offset = %" PRId64 ", response offset = %" PRId64, deviceId_.c_str(),
-        ackPacket.GetSourceTimeEnd(), ackPacket.GetTargetTimeEnd(), ackPacket.GetSourceTimeBegin(),
+         ", tbegin = %" PRIu64 ", request offset = %" PRId64 ", response offset = %" PRId64,
+        deviceId_.c_str(), ackPacket.GetSourceTimeEnd(), ackPacket.GetTargetTimeEnd(), ackPacket.GetSourceTimeBegin(),
         ackPacket.GetTargetTimeBegin(), requestOffset, responseOffset);
     return ackPacket;
 }
@@ -674,7 +657,7 @@ bool TimeSync::IsRemoteLowVersion(uint32_t checkVersion)
     return errCode == -E_NOT_FOUND || (version < checkVersion - SOFTWARE_VERSION_EARLIEST);
 }
 
-void TimeSync::ReTimeSyncIfNeed(const TimeSyncPacket &ackPacket)
+void TimeSync::ReTimeSyncIfNeed(const TimeSyncPacket& ackPacket)
 {
     TimeOffset timeOffsetIgnoreRtt =
         static_cast<TimeOffset>(ackPacket.GetSourceTimeBegin() - ackPacket.GetTargetTimeBegin());
@@ -703,33 +686,27 @@ bool TimeSync::CheckReTimeSyncIfNeedWithLowVersion(TimeOffset timeOffsetIgnoreRt
     TimeOffset metadataTimeOffset;
     metadata_->GetTimeOffset(deviceId_, metadataTimeOffset);
     return (std::abs(metadataTimeOffset) >= INT64_MAX / 2) || // 2 is half of INT64_MAX
-        (std::abs(metadataTimeOffset - timeOffsetIgnoreRtt) > MAX_TIME_OFFSET_NOISE);
+           (std::abs(metadataTimeOffset - timeOffsetIgnoreRtt) > MAX_TIME_OFFSET_NOISE);
 }
 
-bool TimeSync::CheckReTimeSyncIfNeedWithHighVersion(TimeOffset timeOffsetIgnoreRtt, const TimeSyncPacket &ackPacket)
+bool TimeSync::CheckReTimeSyncIfNeedWithHighVersion(TimeOffset timeOffsetIgnoreRtt, const TimeSyncPacket& ackPacket)
 {
-    TimeOffset rawTimeOffset = timeOffsetIgnoreRtt - ackPacket.GetRequestLocalOffset() +
-        ackPacket.GetResponseLocalOffset();
+    TimeOffset rawTimeOffset =
+        timeOffsetIgnoreRtt - ackPacket.GetRequestLocalOffset() + ackPacket.GetResponseLocalOffset();
     auto [errCode, info] = RuntimeContext::GetInstance()->GetDeviceTimeInfo(deviceId_);
     return errCode == -E_NOT_FOUND || (std::abs(info.systemTimeOffset - rawTimeOffset) > MAX_TIME_OFFSET_NOISE);
 }
 
-int TimeSync::SaveOffsetWithAck(const TimeSyncPacket &ackPacket)
+int TimeSync::SaveOffsetWithAck(const TimeSyncPacket& ackPacket)
 {
     // calculate timeoffset of two devices
     auto [offset, rtt] = CalculateTimeOffset(ackPacket);
     TimeOffset rawOffset = CalculateRawTimeOffset(ackPacket, offset);
     LOGD("TimeSync::AckRecv, dev = %s{private}, sEnd = %" PRIu64 ", tEnd = %" PRIu64 ", sBegin = %" PRIu64
-        ", tBegin = %" PRIu64 ", offset = %" PRId64 ", rawOffset = %" PRId64 ", requestLocalOffset = %" PRId64
-        ", responseLocalOffset = %" PRId64,
-        deviceId_.c_str(),
-        ackPacket.GetSourceTimeEnd(),
-        ackPacket.GetTargetTimeEnd(),
-        ackPacket.GetSourceTimeBegin(),
-        ackPacket.GetTargetTimeBegin(),
-        offset,
-        rawOffset,
-        ackPacket.GetRequestLocalOffset(),
+         ", tBegin = %" PRIu64 ", offset = %" PRId64 ", rawOffset = %" PRId64 ", requestLocalOffset = %" PRId64
+         ", responseLocalOffset = %" PRId64,
+        deviceId_.c_str(), ackPacket.GetSourceTimeEnd(), ackPacket.GetTargetTimeEnd(), ackPacket.GetSourceTimeBegin(),
+        ackPacket.GetTargetTimeBegin(), offset, rawOffset, ackPacket.GetRequestLocalOffset(),
         ackPacket.GetResponseLocalOffset());
 
     // save timeoffset into metadata, maybe a block action
@@ -751,7 +728,7 @@ int TimeSync::SaveOffsetWithAck(const TimeSyncPacket &ackPacket)
     return E_OK;
 }
 
-TimeOffset TimeSync::CalculateRawTimeOffset(const TimeSyncPacket &timeSyncInfo, TimeOffset deltaTime)
+TimeOffset TimeSync::CalculateRawTimeOffset(const TimeSyncPacket& timeSyncInfo, TimeOffset deltaTime)
 {
     // deltaTime = (t1' + response - t1 - request + t2' + response - t2 - request)/2
     // rawTimeOffset =  request - response + (t1' - t1 + t2' - t2)/2
@@ -759,7 +736,7 @@ TimeOffset TimeSync::CalculateRawTimeOffset(const TimeSyncPacket &timeSyncInfo, 
     return deltaTime + timeSyncInfo.GetRequestLocalOffset() - timeSyncInfo.GetResponseLocalOffset();
 }
 
-bool TimeSync::CheckSkipTimeSync(const DeviceTimeInfo &info)
+bool TimeSync::CheckSkipTimeSync(const DeviceTimeInfo& info)
 {
     uint64_t currentRawTime = timeHelper_->GetSysCurrentTime();
     if (currentRawTime < info.recordTime) {
@@ -795,8 +772,8 @@ void TimeSync::SetTimeSyncFinishIfNeed()
     }
     int64_t systemTimeOffset = metadata_->GetSystemTimeOffset(deviceId_);
     LOGD("[TimeSync] Check db offset %" PRId64 " cache offset %" PRId64, systemTimeOffset, info.systemTimeOffset);
-    if (!CheckSkipTimeSync(info) || (IsNeedSync() &&
-        std::abs(systemTimeOffset - info.systemTimeOffset) >= MAX_TIME_OFFSET_NOISE)) {
+    if (!CheckSkipTimeSync(info) ||
+        (IsNeedSync() && std::abs(systemTimeOffset - info.systemTimeOffset) >= MAX_TIME_OFFSET_NOISE)) {
         SetTimeSyncFinishInner(false);
         return;
     }
@@ -832,8 +809,8 @@ int TimeSync::GenerateTimeOffsetIfNeed(TimeOffset systemOffset, TimeOffset sende
     if ((timeChange && !syncFinish) ||
         (errCode == E_OK && (std::abs(info.systemTimeOffset + systemOffset) > MAX_TIME_OFFSET_NOISE))) {
         LOGI("[TimeSync] time offset is invalid should do time sync again! packet %" PRId64 " cache %" PRId64
-            " time change %d sync finish %d", -systemOffset, info.systemTimeOffset, static_cast<int>(timeChange),
-            static_cast<int>(syncFinish));
+             " time change %d sync finish %d",
+            -systemOffset, info.systemTimeOffset, static_cast<int>(timeChange), static_cast<int>(syncFinish));
         ClearTimeSyncFinish();
         RuntimeContext::GetInstance()->ClearDeviceTimeInfo(deviceId_);
         return -E_NEED_TIME_SYNC;

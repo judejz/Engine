@@ -62,7 +62,7 @@ void DumpBufferToFile(const std::string& fileName, const std::shared_ptr<Plugin:
 void PrepareDumpDir();
 void EndDumpFile();
 void DumpBufferToLog(const char* desc, const std::shared_ptr<Plugin::Buffer>& buffer, uint64_t offset, size_t dumpSize);
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_DUMP_BUFFER_H

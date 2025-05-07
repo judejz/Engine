@@ -28,15 +28,14 @@ namespace AudioStandard {
 using namespace std;
 static __thread napi_ref g_interruptManagerConstructor = nullptr;
 
-NapiAudioInterruptManager::NapiAudioInterruptManager()
-    : audioSystemMngr_(nullptr), env_(nullptr) {}
+NapiAudioInterruptManager::NapiAudioInterruptManager() : audioSystemMngr_(nullptr), env_(nullptr) {}
 
 NapiAudioInterruptManager::~NapiAudioInterruptManager() = default;
 
-void NapiAudioInterruptManager::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiAudioInterruptManager::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<NapiAudioInterruptManager *>(nativeObject);
+        auto obj = static_cast<NapiAudioInterruptManager*>(nativeObject);
         ObjectRefMap<NapiAudioInterruptManager>::DecreaseRef(obj);
     }
     AUDIO_INFO_LOG("Destructor is successful");
@@ -50,9 +49,9 @@ napi_value NapiAudioInterruptManager::Construct(napi_env env, napi_callback_info
     napi_get_undefined(env, &result);
 
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     unique_ptr<NapiAudioInterruptManager> napiAudioInterruptManager = make_unique<NapiAudioInterruptManager>();
     CHECK_AND_RETURN_RET_LOG(napiAudioInterruptManager != nullptr, result, "No memory");

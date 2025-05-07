@@ -37,15 +37,15 @@ enum {
 typedef struct {
     uint32_t flags;
     uint32_t waitTime;
-    void *args;
+    void* args;
 } MessageOption;
 
-typedef int32_t (*OnRemoteRequest)(uint32_t code, IpcIo *data, IpcIo *reply, MessageOption option);
-typedef void (*OnRemoteDead)(void *args);
+typedef int32_t (*OnRemoteRequest)(uint32_t code, IpcIo* data, IpcIo* reply, MessageOption option);
+typedef void (*OnRemoteDead)(void* args);
 
 typedef struct {
     OnRemoteRequest func;
-    void *args;
+    void* args;
     bool isRemote;
 } IpcObjectStub;
 
@@ -59,20 +59,20 @@ pid_t GetCallingPid(void);
 
 pid_t GetCallingUid(void);
 
-const SvcIdentity *GetContextObject(void);
+const SvcIdentity* GetContextObject(void);
 
 int32_t SetContextObject(SvcIdentity target);
 
-int32_t SendRequest(SvcIdentity target, uint32_t code, IpcIo *data, IpcIo *reply,
-    MessageOption option, uintptr_t *buffer);
+int32_t SendRequest(
+    SvcIdentity target, uint32_t code, IpcIo* data, IpcIo* reply, MessageOption option, uintptr_t* buffer);
 
-int32_t FreeBuffer(void *ptr);
+int32_t FreeBuffer(void* ptr);
 
-int32_t AddDeathRecipient(SvcIdentity target, OnRemoteDead deathFunc, void *args, uint32_t *cbId);
+int32_t AddDeathRecipient(SvcIdentity target, OnRemoteDead deathFunc, void* args, uint32_t* cbId);
 
 int32_t RemoveDeathRecipient(SvcIdentity target, uint32_t cbId);
 
-int32_t MessageOptionInit(MessageOption *option);
+int32_t MessageOptionInit(MessageOption* option);
 
 int32_t ReleaseSvc(SvcIdentity target);
 #ifdef __cplusplus

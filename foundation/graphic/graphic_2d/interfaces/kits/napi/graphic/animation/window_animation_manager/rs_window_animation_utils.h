@@ -28,11 +28,10 @@ namespace OHOS {
 namespace Rosen {
 class RSWindowAnimationUtils {
 public:
-    static napi_value CreateJsWindowAnimationTarget(napi_env env,
-        const sptr<RSWindowAnimationTarget>& target);
+    static napi_value CreateJsWindowAnimationTarget(napi_env env, const sptr<RSWindowAnimationTarget>& target);
 
-    static napi_value CreateJsWindowAnimationTargetArray(napi_env env,
-        const std::vector<sptr<RSWindowAnimationTarget>>& targets);
+    static napi_value CreateJsWindowAnimationTargetArray(
+        napi_env env, const std::vector<sptr<RSWindowAnimationTarget>>& targets);
 
     static napi_value CreateJsWindowAnimationFinishedCallback(
         napi_env env, const sptr<RSIWindowAnimationFinishedCallback>& finishedCallback);

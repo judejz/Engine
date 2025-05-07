@@ -32,8 +32,8 @@ public:
     static napi_status InitNapiAsrProcessingController(napi_env env, napi_value& constructor);
 
 private:
-    static NapiAsrProcessingController* GetParamWithSync(const napi_env &env, napi_callback_info info,
-        size_t& argc, napi_value* args);
+    static NapiAsrProcessingController* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
     static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value CreateAsrProcessingController(napi_env env, napi_callback_info info);
@@ -51,6 +51,6 @@ private:
     AudioSystemManager* audioMngr_;
     napi_env env_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif

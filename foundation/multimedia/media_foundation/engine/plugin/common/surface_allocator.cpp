@@ -25,10 +25,9 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-const std::unordered_map<VideoScaleType, ScalingMode> scaleTypeMap = {
-    { VideoScaleType::VIDEO_SCALE_TYPE_FIT, ScalingMode::SCALING_MODE_SCALE_TO_WINDOW },
-    { VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP, ScalingMode::SCALING_MODE_SCALE_CROP}
-};
+const std::unordered_map<VideoScaleType, ScalingMode> scaleTypeMap = { { VideoScaleType::VIDEO_SCALE_TYPE_FIT,
+                                                                           ScalingMode::SCALING_MODE_SCALE_TO_WINDOW },
+    { VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP, ScalingMode::SCALING_MODE_SCALE_CROP } };
 
 OHOS::ScalingMode GetScaleType(VideoScaleType scaleType)
 {
@@ -42,13 +41,10 @@ constexpr int32_t DEFAULT_SURFACE_WIDTH = 640;
 constexpr int32_t DEFAULT_SURFACE_HEIGHT = 480;
 constexpr int32_t DEFAULT_SURFACE_STRIDE_ALIGN = 8;
 
-SurfaceAllocator::SurfaceAllocator(sptr<Surface> surface)
-    : Allocator(MemoryType::SURFACE_BUFFER),
-      surface_(surface)
+SurfaceAllocator::SurfaceAllocator(sptr<Surface> surface) : Allocator(MemoryType::SURFACE_BUFFER), surface_(surface)
 {
-    requestConfig_ = {
-        DEFAULT_SURFACE_WIDTH, DEFAULT_SURFACE_HEIGHT, DEFAULT_SURFACE_STRIDE_ALIGN,
-        PixelFormat::PIXEL_FMT_RGBA_8888, BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA, 0};
+    requestConfig_ = { DEFAULT_SURFACE_WIDTH, DEFAULT_SURFACE_HEIGHT, DEFAULT_SURFACE_STRIDE_ALIGN,
+        PixelFormat::PIXEL_FMT_RGBA_8888, BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA, 0 };
 }
 
 sptr<SurfaceBuffer> SurfaceAllocator::AllocSurfaceBuffer()
@@ -59,8 +55,8 @@ sptr<SurfaceBuffer> SurfaceAllocator::AllocSurfaceBuffer()
     }
     MEDIA_LOG_DD("width: " PUBLIC_LOG_D32 ", height :" PUBLIC_LOG_D32 ", align: " PUBLIC_LOG_D32
                  ", format: " PUBLIC_LOG_D32 ", usage: " PUBLIC_LOG_U64 ", timeout: " PUBLIC_LOG_D32,
-                 requestConfig_.width, requestConfig_.height, requestConfig_.strideAlignment, requestConfig_.format,
-                 requestConfig_.usage, requestConfig_.timeout);
+        requestConfig_.width, requestConfig_.height, requestConfig_.strideAlignment, requestConfig_.format,
+        requestConfig_.usage, requestConfig_.timeout);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer = nullptr;
     int32_t releaseFence = -1;
     auto ret = surface_->RequestBuffer(surfaceBuffer, releaseFence, requestConfig_);
@@ -77,7 +73,7 @@ sptr<SurfaceBuffer> SurfaceAllocator::AllocSurfaceBuffer()
         surface_->CancelBuffer(surfaceBuffer);
         return nullptr;
     }
-    sptr<SyncFence> autoFence = new(std::nothrow) SyncFence(releaseFence);
+    sptr<SyncFence> autoFence = new (std::nothrow) SyncFence(releaseFence);
     if (autoFence != nullptr) {
         autoFence->Wait(100); // 100ms
     }
@@ -112,12 +108,10 @@ void SurfaceAllocator::Free(void* ptr) // NOLINT: void*
     (void)ptr;
 }
 
-void SurfaceAllocator::Config(int32_t width, int32_t height, uint64_t usage, int32_t format, int32_t strideAlign,
-                              int32_t timeout)
+void SurfaceAllocator::Config(
+    int32_t width, int32_t height, uint64_t usage, int32_t format, int32_t strideAlign, int32_t timeout)
 {
-    requestConfig_ = {
-        width, height, strideAlign, format, usage, timeout
-    };
+    requestConfig_ = { width, height, strideAlign, format, usage, timeout };
 }
 
 void SurfaceAllocator::SetScaleType(VideoScaleType videoScaleType)

@@ -35,13 +35,11 @@ void TypefaceFontAssetProviderTest::SetUpTestCase()
     typefaceFontAssetProvider_ = std::make_shared<TypefaceFontAssetProvider>();
     if (!typefaceFontAssetProvider_) {
         std::cout << "TypefaceFontAssetProviderTest::SetUpTestCase error typefaceFontAssetProvider_ is nullptr"
-            << std::endl;
+                  << std::endl;
     }
 }
 
-void TypefaceFontAssetProviderTest::TearDownTestCase()
-{
-}
+void TypefaceFontAssetProviderTest::TearDownTestCase() {}
 
 /*
  * @tc.name: TypefaceFontAssetProviderTest001

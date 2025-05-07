@@ -58,10 +58,11 @@ public:
     {
         return impl_->DowncastingTo<T>();
     }
+
 private:
     std::shared_ptr<TraceMemoryDumpImpl> impl_;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif // TRACE_MEMORY_DUMP_H

@@ -21,7 +21,7 @@
 using Json = nlohmann::json;
 
 namespace OHOS::Plugin::Request {
-void to_json(Json &jsonProgress, const Progress &progress);
-void from_json(const Json &jsonProgress, Progress &progress);
+void to_json(Json& jsonProgress, const Progress& progress);
+void from_json(const Json& jsonProgress, Progress& progress);
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_ANDROID_PROGRESS_JSON_H

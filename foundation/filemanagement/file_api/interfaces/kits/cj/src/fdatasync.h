@@ -26,6 +26,6 @@ public:
     static int Fdatasync(int32_t fd);
 };
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 #endif // OHOS_FILE_FS_FDATASYNC_H

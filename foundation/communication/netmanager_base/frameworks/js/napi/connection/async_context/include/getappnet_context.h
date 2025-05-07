@@ -28,9 +28,9 @@ namespace NetManagerStandard {
 class GetAppNetContext : public BaseContext {
 public:
     GetAppNetContext() = delete;
-    GetAppNetContext(napi_env env, EventManager *manager);
+    GetAppNetContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     NetHandle netHandle_;

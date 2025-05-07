@@ -169,6 +169,7 @@ struct RCDConfig {
     static void PrintParseRog(rs_rcd::ROGSetting* rog);
     LCDModel* GetLcdModel(const std::string& name) const;
     bool Load(const std::string& configFile);
+
 private:
     xmlDocPtr pDoc = nullptr;
     xmlNodePtr pRoot = nullptr;

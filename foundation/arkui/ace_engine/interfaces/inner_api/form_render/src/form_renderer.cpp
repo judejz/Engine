@@ -55,8 +55,8 @@ FormRenderer::~FormRenderer()
 
 void FormRenderer::PreInitUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
 {
-    HILOG_INFO("InitUIContent width = %{public}f , height = %{public}f, borderWidth = %{public}f.",
-        width_, height_, borderWidth_);
+    HILOG_INFO("InitUIContent width = %{public}f , height = %{public}f, borderWidth = %{public}f.", width_, height_,
+        borderWidth_);
     SetAllowUpdate(allowUpdate_);
     uiContent_->SetFormWidth(width_ - borderWidth_ * DOUBLE);
     uiContent_->SetFormHeight(height_ - borderWidth_ * DOUBLE);
@@ -156,8 +156,8 @@ void FormRenderer::AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk
         std::string statusData = want.GetStringParam(OHOS::AppExecFwk::Constants::FORM_STATUS_DATA);
         RecoverForm(statusData);
     }
-    OnSurfaceCreate(formJsInfo, want.GetBoolParam(
-        OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
+    OnSurfaceCreate(
+        formJsInfo, want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
 }
 
 void FormRenderer::PreInitAddForm(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
@@ -184,8 +184,8 @@ void FormRenderer::RunFormPage(const OHOS::AAFwk::Want& want, const OHOS::AppExe
         std::string statusData = want.GetStringParam(OHOS::AppExecFwk::Constants::FORM_STATUS_DATA);
         RecoverForm(statusData);
     }
-    OnSurfaceCreate(formJsInfo, want.GetBoolParam(
-        OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
+    OnSurfaceCreate(
+        formJsInfo, want.GetBoolParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, false));
 }
 
 void FormRenderer::ReloadForm(const std::string& url)
@@ -271,8 +271,7 @@ void FormRenderer::OnSurfaceChange(float width, float height, float borderWidth)
     borderWidth_ = borderWidth;
 }
 
-void FormRenderer::OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo& formJsInfo,
-    bool isRecoverFormToHandleClickEvent)
+void FormRenderer::OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo& formJsInfo, bool isRecoverFormToHandleClickEvent)
 {
     if (!formRendererDispatcherImpl_) {
         HILOG_ERROR("form renderer dispatcher is null!");
@@ -284,8 +283,8 @@ void FormRenderer::OnSurfaceCreate(const OHOS::AppExecFwk::FormJsInfo& formJsInf
     }
     OHOS::AAFwk::Want newWant;
     newWant.SetParam(FORM_RENDERER_DISPATCHER, formRendererDispatcherImpl_->AsObject());
-    newWant.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT,
-        isRecoverFormToHandleClickEvent);
+    newWant.SetParam(
+        OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, isRecoverFormToHandleClickEvent);
     auto rsSurfaceNode = uiContent_->GetFormRootNode();
     HILOG_INFO("Form OnSurfaceCreate!");
     formRendererDelegate_->OnSurfaceCreate(rsSurfaceNode, formJsInfo, newWant);
@@ -370,8 +369,8 @@ void FormRenderer::SetRenderDelegate(const sptr<IRemoteObject>& remoteObj)
     formRendererDelegate_ = renderRemoteObj;
 
     if (renderDelegateDeathRecipient_ == nullptr) {
-        renderDelegateDeathRecipient_ = new FormRenderDelegateRecipient(
-            [eventHandler = eventHandler_, renderer = weak_from_this()]() {
+        renderDelegateDeathRecipient_ =
+            new FormRenderDelegateRecipient([eventHandler = eventHandler_, renderer = weak_from_this()]() {
                 auto handler = eventHandler.lock();
                 if (!handler) {
                     HILOG_ERROR("eventHandler is nullptr");
@@ -439,8 +438,8 @@ void FormRenderer::AttachForm(const OHOS::AAFwk::Want& want, const OHOS::AppExec
 
 void FormRenderer::AttachUIContent(const OHOS::AAFwk::Want& want, const OHOS::AppExecFwk::FormJsInfo& formJsInfo)
 {
-    HILOG_INFO("AttachUIContent width = %{public}f , height = %{public}f, borderWidth_ = %{public}f.",
-        width_, height_, borderWidth_);
+    HILOG_INFO("AttachUIContent width = %{public}f , height = %{public}f, borderWidth_ = %{public}f.", width_, height_,
+        borderWidth_);
     SetAllowUpdate(allowUpdate_);
     auto rsSurfaceNode = uiContent_->GetFormRootNode();
     if (rsSurfaceNode == nullptr) {
@@ -449,8 +448,8 @@ void FormRenderer::AttachUIContent(const OHOS::AAFwk::Want& want, const OHOS::Ap
     }
     float width = width_ - borderWidth_ * DOUBLE;
     float height = height_ - borderWidth_ * DOUBLE;
-    if (!NearEqual(width, uiContent_->GetFormWidth()) || !NearEqual(height, uiContent_->GetFormHeight())
-        || !NearEqual(borderWidth_, lastBorderWidth_)) {
+    if (!NearEqual(width, uiContent_->GetFormWidth()) || !NearEqual(height, uiContent_->GetFormHeight()) ||
+        !NearEqual(borderWidth_, lastBorderWidth_)) {
         uiContent_->SetFormWidth(width);
         uiContent_->SetFormHeight(height);
         lastBorderWidth_ = borderWidth_;
@@ -470,7 +469,7 @@ void FormRenderer::AttachUIContent(const OHOS::AAFwk::Want& want, const OHOS::Ap
     uiContent_->Foreground();
 }
 
-void FormRenderer::GetRectRelativeToWindow(int32_t &top, int32_t &left) const
+void FormRenderer::GetRectRelativeToWindow(int32_t& top, int32_t& left) const
 {
     if (!formRendererDelegate_) {
         HILOG_ERROR("form renderer delegate is null!");

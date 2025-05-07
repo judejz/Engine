@@ -29,8 +29,8 @@ namespace OHOS {
 namespace MMI {
 namespace {
 const uint32_t NUMBER_PARAMETERS = 2;
-const int32_t  MAX_NUMBER_ARRAY_ELEMENT = 50;
-}
+const int32_t MAX_NUMBER_ARRAY_ELEMENT = 50;
+} // namespace
 
 bool CheckType(const napi_env& env, const napi_value& value, const napi_valuetype& type)
 {
@@ -97,8 +97,8 @@ bool ParsePatternArray(const napi_env& env, const napi_value& value, std::vector
     return true;
 };
 
-bool ParseTransmitInfraredJSParam(const napi_env& env, const napi_callback_info &info, int64_t & infraredFrequency,
-                                  std::vector<int64_t> & vecPattern)
+bool ParseTransmitInfraredJSParam(
+    const napi_env& env, const napi_callback_info& info, int64_t& infraredFrequency, std::vector<int64_t>& vecPattern)
 {
     CALL_DEBUG_ENTER;
     size_t argc = NUMBER_PARAMETERS;
@@ -145,7 +145,7 @@ static void ThrowError(napi_env env, int32_t code, std::string operateType)
     }
 }
 
-napi_value CreateInfraredFrequencyItem(napi_env env, const InfraredFrequency &infraredFrequency)
+napi_value CreateInfraredFrequencyItem(napi_env env, const InfraredFrequency& infraredFrequency)
 {
     napi_value result;
     napi_status status = napi_create_object(env, &result);
@@ -191,8 +191,8 @@ static napi_value GetInfraredFrequencies(napi_env env, napi_callback_info info)
     CHKRP(napi_create_array(env, &result), CREATE_ARRAY);
     for (size_t i = 0; i < size; i++) {
         InfraredFrequency frequencyItem = requencys[i];
-        logPrint = logPrint + std::to_string(i) + "max:" + std::to_string(frequencyItem.max_) + ";min:"
-                    + std::to_string(frequencyItem.min_) + ";";
+        logPrint = logPrint + std::to_string(i) + "max:" + std::to_string(frequencyItem.max_) +
+                   ";min:" + std::to_string(frequencyItem.min_) + ";";
         napi_value item = CreateInfraredFrequencyItem(env, requencys[i]);
         if (item == nullptr) {
             MMI_HILOGE("CreateInfraredFrequencyItem error");
@@ -238,11 +238,9 @@ EXTERN_C_START
 static napi_value MmiInit(napi_env env, napi_value exports)
 {
     CALL_DEBUG_ENTER;
-    napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("hasIrEmitter", HasIrEmitter),
+    napi_property_descriptor desc[] = { DECLARE_NAPI_FUNCTION("hasIrEmitter", HasIrEmitter),
         DECLARE_NAPI_FUNCTION("getInfraredFrequencies", GetInfraredFrequencies),
-        DECLARE_NAPI_FUNCTION("transmitInfrared", TransmitInfrared)
-    };
+        DECLARE_NAPI_FUNCTION("transmitInfrared", TransmitInfrared) };
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
     return exports;
 }
@@ -262,5 +260,5 @@ extern "C" __attribute__((constructor)) void RegisterModule(void)
 {
     napi_module_register(&infraredModule);
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

@@ -17,22 +17,19 @@
 
 namespace OHOS {
 namespace ColorManager {
-CjColorManager::CjColorManager(std::shared_ptr<ColorSpace> ptr): colorSpaceToken_(ptr) {}
+CjColorManager::CjColorManager(std::shared_ptr<ColorSpace> ptr) : colorSpaceToken_(ptr) {}
 
 std::tuple<int32_t, std::string, std::shared_ptr<ColorSpace>> CjColorManager::create(ApiColorSpaceType csType)
 {
     if (csType == ApiColorSpaceType::UNKNOWN || csType == ApiColorSpaceType::CUSTOM) {
         CMLOGE("[CJ]ColorSpaceType is invalid: %{public}u", csType);
         return std::make_tuple(static_cast<int32_t>(CJ_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_ENUM_USAGE)),
-            "Parameter value is abnormal. Cannot create color manager object using ApiColorSpaceType 5",
-            nullptr);
+            "Parameter value is abnormal. Cannot create color manager object using ApiColorSpaceType 5", nullptr);
     }
-    std::shared_ptr<ColorSpace> colorSpace =
-            std::make_shared<ColorSpace>(CJ_TO_NATIVE_COLOR_SPACE_NAME_MAP.at(csType));
+    std::shared_ptr<ColorSpace> colorSpace = std::make_shared<ColorSpace>(CJ_TO_NATIVE_COLOR_SPACE_NAME_MAP.at(csType));
     if (colorSpace == nullptr) {
         return std::make_tuple(static_cast<int32_t>(CJ_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_NULLPTR)),
-            "Parameter value is abnormal. Fail to create JsColorSpaceObject with input parameter(s).",
-            nullptr);
+            "Parameter value is abnormal. Fail to create JsColorSpaceObject with input parameter(s).", nullptr);
     }
     CMLOGI("[CJ]OnCreateColorSpace CreateJsColorSpaceObject is called");
     return std::make_tuple(0, "", colorSpace);
@@ -59,8 +56,8 @@ uint32_t CjColorManager::GetColorSpaceName(int32_t* errCode)
     }
     ColorSpaceName csName = colorSpaceToken_->GetColorSpaceName();
     if (NATIVE_TO_CJ_COLOR_SPACE_TYPE_MAP.count(csName) != 0) {
-        CMLOGI("[CJ]get color space name %{public}u, api type %{public}u",
-            csName, NATIVE_TO_CJ_COLOR_SPACE_TYPE_MAP.at(csName));
+        CMLOGI("[CJ]get color space name %{public}u, api type %{public}u", csName,
+            NATIVE_TO_CJ_COLOR_SPACE_TYPE_MAP.at(csName));
         *errCode = 0;
         return static_cast<uint32_t>(NATIVE_TO_CJ_COLOR_SPACE_TYPE_MAP.at(csName));
     }
@@ -93,5 +90,5 @@ float CjColorManager::GetGamma(int32_t* errCode)
     *errCode = 0;
     return gamma;
 }
-}
-}
+} // namespace ColorManager
+} // namespace OHOS

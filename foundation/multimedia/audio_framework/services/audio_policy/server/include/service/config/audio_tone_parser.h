@@ -29,18 +29,19 @@
 
 namespace OHOS {
 namespace AudioStandard {
-    static constexpr char AUDIO_TONE_CONFIG_FILE[] = "system/etc/audio/audio_tone_dtmf_config.xml";
+static constexpr char AUDIO_TONE_CONFIG_FILE[] = "system/etc/audio/audio_tone_dtmf_config.xml";
 
 class AudioToneParser {
 public:
     AudioToneParser();
     virtual ~AudioToneParser();
-    int32_t LoadConfig(std::unordered_map<int32_t, std::shared_ptr<ToneInfo>> &toneDescriptorMap);
+    int32_t LoadConfig(std::unordered_map<int32_t, std::shared_ptr<ToneInfo>>& toneDescriptorMap);
+
 private:
-    void ParseSegment(xmlNode *node, int32_t segInx, std::shared_ptr<ToneInfo> ltoneDesc);
-    void ParseToneInfoAttribute(xmlNode *sNode, std::shared_ptr<ToneInfo> ltoneDesc);
-    void ParseToneInfo(xmlNode *node, std::unordered_map<int32_t, std::shared_ptr<ToneInfo>> &toneDescriptorMap);
-    void ParseFrequency(std::string freqList, ToneSegment &ltoneSeg);
+    void ParseSegment(xmlNode* node, int32_t segInx, std::shared_ptr<ToneInfo> ltoneDesc);
+    void ParseToneInfoAttribute(xmlNode* sNode, std::shared_ptr<ToneInfo> ltoneDesc);
+    void ParseToneInfo(xmlNode* node, std::unordered_map<int32_t, std::shared_ptr<ToneInfo>>& toneDescriptorMap);
+    void ParseFrequency(std::string freqList, ToneSegment& ltoneSeg);
 };
 } // namespace AudioStandard
 } // namespace OHOS

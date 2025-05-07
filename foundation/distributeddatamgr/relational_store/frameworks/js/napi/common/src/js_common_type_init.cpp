@@ -18,8 +18,7 @@
 #include "common_types.h"
 
 namespace OHOS::CommonType {
-static napi_status SetNamedProperty(napi_env env, napi_value &obj, const std::string &name,
-    int32_t value)
+static napi_status SetNamedProperty(napi_env env, napi_value& obj, const std::string& name, int32_t value)
 {
     napi_value property = nullptr;
     napi_status status = napi_create_int32(env, value, &property);
@@ -43,7 +42,7 @@ static napi_value ExportAssetStatus(napi_env env)
     napi_object_freeze(env, assetStatus);
     return assetStatus;
 }
-}
+} // namespace OHOS::CommonType
 
 static napi_value CommonTypeExport(napi_env env, napi_value exports)
 {
@@ -65,7 +64,7 @@ static napi_module storageModule = {
     .nm_filename = nullptr,
     .nm_register_func = CommonTypeExport,
     .nm_modname = "data.commonType",
-    .nm_priv = ((void *)0),
+    .nm_priv = ((void*)0),
     .reserved = { 0 },
 };
 

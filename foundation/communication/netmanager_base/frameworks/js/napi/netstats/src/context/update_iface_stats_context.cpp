@@ -28,9 +28,9 @@ const std::string RX_PACKETS = "rxPackets";
 const std::string TX_PACKETS = "txPackets";
 } // namespace
 
-UpdateIfacesStatsContext::UpdateIfacesStatsContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+UpdateIfacesStatsContext::UpdateIfacesStatsContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void UpdateIfacesStatsContext::ParseParams(napi_value *params, size_t paramsCount)
+void UpdateIfacesStatsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -41,10 +41,10 @@ void UpdateIfacesStatsContext::ParseParams(napi_value *params, size_t paramsCoun
     end_ = NapiUtils::GetUint32FromValue(GetEnv(), params[ARG_INDEX_2]);
     statsInfo_.rxBytes_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], RX_BYTES));
     statsInfo_.txBytes_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], TX_BYTES));
-    statsInfo_.rxPackets_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(),
-                                                                              params[ARG_INDEX_3], RX_PACKETS));
-    statsInfo_.txPackets_ = static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(),
-                                                                              params[ARG_INDEX_3], TX_PACKETS));
+    statsInfo_.rxPackets_ =
+        static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], RX_PACKETS));
+    statsInfo_.txPackets_ =
+        static_cast<uint64_t>(NapiUtils::GetInt64Property(GetEnv(), params[ARG_INDEX_3], TX_PACKETS));
 
     if (paramsCount == PARAM_FOUR_OPTIONS_AND_CALLBACK) {
         SetParseOK(SetCallback(params[ARG_INDEX_4]) == napi_ok);
@@ -53,7 +53,7 @@ void UpdateIfacesStatsContext::ParseParams(napi_value *params, size_t paramsCoun
     SetParseOK(true);
 }
 
-bool UpdateIfacesStatsContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool UpdateIfacesStatsContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_FOUR_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&

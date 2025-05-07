@@ -96,7 +96,7 @@ void CallComplete(napi_env env, napi_ref completeFuncRef)
     napi_call_function(env, global, completeFunc, COMMON_NUM::ZERO, nullptr, &results);
 }
 
-bool CheckUri(napi_env env, string &path)
+bool CheckUri(napi_env env, string& path)
 {
     constexpr int spilteOne = 1;
     constexpr int spilteTwo = 2;
@@ -118,7 +118,7 @@ bool CheckUri(napi_env env, string &path)
     if (uriSplit[SPLITE_ZERO] != "internal:" || uriSplit[spilteOne] != "" || uriSplit.size() <= spilteThree) {
         return false;
     }
-    AppExecFwk::Ability *ability = AbilityHelper::GetJsAbility(env);
+    AppExecFwk::Ability* ability = AbilityHelper::GetJsAbility(env);
     if (!ability) {
         return false;
     }
@@ -136,7 +136,7 @@ bool CheckUri(napi_env env, string &path)
     return true;
 }
 
-int GetRealPath(string &path)
+int GetRealPath(string& path)
 {
     unique_ptr<char[]> absPath = make_unique<char[]>(PATH_MAX + 1);
     if (realpath(path.c_str(), absPath.get()) == nullptr) {
@@ -177,10 +177,10 @@ string UriToAbsolute(string path)
     return path;
 }
 
-bool GetFileNames(string path, vector<string> &filenames, bool rec, bool isList)
+bool GetFileNames(string path, vector<string>& filenames, bool rec, bool isList)
 {
-    DIR *pDir;
-    struct dirent *ptr = nullptr;
+    DIR* pDir;
+    struct dirent* ptr = nullptr;
     if (!(pDir = opendir(path.c_str()))) {
         return false;
     }
@@ -217,10 +217,10 @@ bool Mkdirs(string path)
     return true;
 }
 
-bool Rmdirs(const string &path)
+bool Rmdirs(const string& path)
 {
-    DIR *pDir;
-    struct dirent *ptr = nullptr;
+    DIR* pDir;
+    struct dirent* ptr = nullptr;
     if (!(pDir = opendir(path.c_str()))) {
         return false;
     }
@@ -254,9 +254,9 @@ string ConvertUri(string path, string originPath, string originUri)
     return path;
 }
 
-void MkdirExec(napi_env env, void *data)
+void MkdirExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncMkdirCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncMkdirCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     asyncCallbackInfo->errorType = FILE_IO_ERROR;
@@ -270,9 +270,9 @@ void MkdirExec(napi_env env, void *data)
     }
 }
 
-void MkdirComp(napi_env env, napi_status status, void *data)
+void MkdirComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncMkdirCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncMkdirCallbackInfo*)data;
 
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ZERO, nullptr);
@@ -287,9 +287,9 @@ void MkdirComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void RmdirExec(napi_env env, void *data)
+void RmdirExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncRmdirCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncRmdirCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     asyncCallbackInfo->errorType = FILE_IO_ERROR;
@@ -305,9 +305,9 @@ void RmdirExec(napi_env env, void *data)
     }
 }
 
-void RmdirComp(napi_env env, napi_status status, void *data)
+void RmdirComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncRmdirCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncRmdirCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ZERO, nullptr);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
@@ -323,9 +323,9 @@ void RmdirComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void GetExec(napi_env env, void *data)
+void GetExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncGetCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncGetCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     asyncCallbackInfo->errorType = FILE_IO_ERROR;
@@ -333,8 +333,8 @@ void GetExec(napi_env env, void *data)
     int statPath = GetRealPath(path);
     if (statPath == COMMON_NUM::ZERO && stat(path.c_str(), &buf) == COMMON_NUM::ZERO) {
         asyncCallbackInfo->length = buf.st_size;
-        asyncCallbackInfo->lastMT = buf.st_mtime * COMMON_NUM::THOUSAND +
-            (int64_t)((buf.st_mtim).tv_nsec / COMMON_NUM::MILLION);
+        asyncCallbackInfo->lastMT =
+            buf.st_mtime * COMMON_NUM::THOUSAND + (int64_t)((buf.st_mtim).tv_nsec / COMMON_NUM::MILLION);
         asyncCallbackInfo->url = path;
         std::vector<string> subFiles;
         bool rec = asyncCallbackInfo->recursive;
@@ -351,16 +351,15 @@ void GetExec(napi_env env, void *data)
     }
 }
 
-void GetComp(napi_env env, napi_status status, void *data)
+void GetComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncGetCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncGetCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         napi_value subFilesNapi = nullptr;
         napi_create_array(env, &subFilesNapi);
         int32_t i = 0;
         for (auto filename : asyncCallbackInfo->subFiles) {
-            napi_set_property(
-                env, subFilesNapi, NVal::CreateInt32(env, i).val_,
+            napi_set_property(env, subFilesNapi, NVal::CreateInt32(env, i).val_,
                 NVal::CreateUTF8String(
                     env, ConvertUri(filename, asyncCallbackInfo->url, asyncCallbackInfo->originUri).c_str())
                     .val_);
@@ -387,9 +386,9 @@ void GetComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void ListExec(napi_env env, void *data)
+void ListExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncListCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncListCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     std::vector<string> fileNames;
@@ -418,8 +417,8 @@ void ListExec(napi_env env, void *data)
                     fi.type = TYPE_FILE;
                 }
                 fi.length = tmp.st_size;
-                fi.lastModifiedTime = tmp.st_mtime * COMMON_NUM::THOUSAND +
-                    (int64_t)((tmp.st_mtim).tv_nsec / COMMON_NUM::MILLION);
+                fi.lastModifiedTime =
+                    tmp.st_mtime * COMMON_NUM::THOUSAND + (int64_t)((tmp.st_mtim).tv_nsec / COMMON_NUM::MILLION);
                 fi.uri = ph;
                 fileList.push_back(fi);
             }
@@ -429,9 +428,9 @@ void ListExec(napi_env env, void *data)
     }
 }
 
-void ListComp(napi_env env, napi_status status, void *data)
+void ListComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncListCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncListCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         napi_value fileListNapi;
         napi_create_array(env, &fileListNapi);
@@ -517,9 +516,9 @@ int DirCopy(const string& srcPath, const string& dstPath)
     return SUCCESS;
 }
 
-void CopyExec(napi_env env, void *data)
+void CopyExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncCopyCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncCopyCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     string pathDst = asyncCallbackInfo->urlDst;
     asyncCallbackInfo->result = FAILED;
@@ -553,12 +552,12 @@ void CopyExec(napi_env env, void *data)
     }
 }
 
-void CopyComp(napi_env env, napi_status status, void *data)
+void CopyComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncCopyCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncCopyCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ONE,
-                        NVal::CreateUTF8String(env, asyncCallbackInfo->originDst).val_);
+            NVal::CreateUTF8String(env, asyncCallbackInfo->originDst).val_);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
         CallBackError(env, asyncCallbackInfo->callback[COMMON_NUM::ONE], "copy file failed", FILE_IO_ERROR);
     } else if (asyncCallbackInfo->errorType == FILE_PATH_ERROR) {
@@ -595,11 +594,11 @@ int DirMove(const string& srcPath, const string& dstPath)
     if (FAILED == mkdir(dest.c_str(), attrSrc.st_mode)) {
         return FILE_IO_ERROR;
     }
-    DIR *dirp = opendir(src.c_str());
+    DIR* dirp = opendir(src.c_str());
     if (dirp == nullptr) {
         return FILE_IO_ERROR;
     }
-    struct dirent *entp;
+    struct dirent* entp;
     while ((entp = readdir(dirp)) != nullptr) {
         if (string(entp->d_name) == "." || string(entp->d_name) == "..") {
             continue;
@@ -626,9 +625,9 @@ int DirMove(const string& srcPath, const string& dstPath)
     return SUCCESS;
 }
 
-void MoveExec(napi_env env, void *data)
+void MoveExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncMoveCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncMoveCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     string pathDst = asyncCallbackInfo->urlDst;
     asyncCallbackInfo->result = FAILED;
@@ -662,12 +661,12 @@ void MoveExec(napi_env env, void *data)
     }
 }
 
-void MoveComp(napi_env env, napi_status status, void *data)
+void MoveComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncMoveCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncMoveCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ONE,
-                        NVal::CreateUTF8String(env, asyncCallbackInfo->originDst).val_);
+            NVal::CreateUTF8String(env, asyncCallbackInfo->originDst).val_);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
         CallBackError(env, asyncCallbackInfo->callback[COMMON_NUM::ONE], "move file failed", FILE_IO_ERROR);
     } else if (asyncCallbackInfo->errorType == FILE_PATH_ERROR) {
@@ -681,9 +680,9 @@ void MoveComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void DeleteExec(napi_env env, void *data)
+void DeleteExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncDeleteCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncDeleteCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     int statPath = GetRealPath(path);
@@ -696,9 +695,9 @@ void DeleteExec(napi_env env, void *data)
     }
 }
 
-void DeleteComp(napi_env env, napi_status status, void *data)
+void DeleteComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncDeleteCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncDeleteCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ZERO, nullptr);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
@@ -714,9 +713,9 @@ void DeleteComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void AccessExec(napi_env env, void *data)
+void AccessExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncAccessCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncAccessCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     int statPath = GetRealPath(path);
@@ -729,9 +728,9 @@ void AccessExec(napi_env env, void *data)
     }
 }
 
-void AccessComp(napi_env env, napi_status status, void *data)
+void AccessComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncAccessCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncAccessCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ZERO, nullptr);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
@@ -747,9 +746,9 @@ void AccessComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void WriteTextExec(napi_env env, void *data)
+void WriteTextExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncWriteCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncWriteCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     string text = asyncCallbackInfo->text;
     asyncCallbackInfo->result = FAILED;
@@ -771,9 +770,9 @@ void WriteTextExec(napi_env env, void *data)
     }
 }
 
-void WriteTextComp(napi_env env, napi_status status, void *data)
+void WriteTextComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncWriteCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncWriteCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ZERO, nullptr);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
@@ -787,9 +786,9 @@ void WriteTextComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void WriteArrayBufferExec(napi_env env, void *data)
+void WriteArrayBufferExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncWriteBufferCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncWriteBufferCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     asyncCallbackInfo->errorType = FILE_IO_ERROR;
@@ -815,9 +814,9 @@ void WriteArrayBufferExec(napi_env env, void *data)
     }
 }
 
-void WriteArrayBufferComp(napi_env env, napi_status status, void *data)
+void WriteArrayBufferComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncWriteBufferCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncWriteBufferCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         CallBackSuccess(env, asyncCallbackInfo->callback[COMMON_NUM::ZERO], COMMON_NUM::ZERO, nullptr);
     } else if (asyncCallbackInfo->errorType == FILE_IO_ERROR) {
@@ -832,9 +831,9 @@ void WriteArrayBufferComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void ReadTextExec(napi_env env, void *data)
+void ReadTextExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncReadCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncReadCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     asyncCallbackInfo->errorType = FILE_IO_ERROR;
@@ -860,9 +859,9 @@ void ReadTextExec(napi_env env, void *data)
     }
 }
 
-void ReadTextComp(napi_env env, napi_status status, void *data)
+void ReadTextComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncReadCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncReadCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         NVal objn = NVal::CreateObject(env);
         objn.AddProp("text", NVal::CreateUTF8String(env, asyncCallbackInfo->contents).val_);
@@ -880,9 +879,9 @@ void ReadTextComp(napi_env env, napi_status status, void *data)
     delete asyncCallbackInfo;
 }
 
-void ReadArrayBufferExec(napi_env env, void *data)
+void ReadArrayBufferExec(napi_env env, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncReadBufferCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncReadBufferCallbackInfo*)data;
     string path = asyncCallbackInfo->url;
     asyncCallbackInfo->result = FAILED;
     asyncCallbackInfo->errorType = FILE_IO_ERROR;
@@ -913,15 +912,15 @@ void ReadArrayBufferExec(napi_env env, void *data)
     }
 }
 
-void ReadArrayBufferComp(napi_env env, napi_status status, void *data)
+void ReadArrayBufferComp(napi_env env, napi_status status, void* data)
 {
-    auto *asyncCallbackInfo = (AsyncReadBufferCallbackInfo *)data;
+    auto* asyncCallbackInfo = (AsyncReadBufferCallbackInfo*)data;
     if (asyncCallbackInfo->result == SUCCESS) {
         napi_value typeArr = nullptr;
         napi_create_array(env, &typeArr);
         for (int32_t i = 0; i < asyncCallbackInfo->len; ++i) {
             napi_set_property(env, typeArr, NVal::CreateInt32(env, i).val_,
-                              NVal::CreateInt32(env, (int32_t)(asyncCallbackInfo->contents)[i]).val_);
+                NVal::CreateInt32(env, (int32_t)(asyncCallbackInfo->contents)[i]).val_);
         }
         NVal objn = NVal::CreateObject(env);
         objn.AddProp("buffer", typeArr);
@@ -947,7 +946,7 @@ napi_value FileNExporter::Mkdir(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncMkdirCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncMkdirCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -971,7 +970,7 @@ napi_value FileNExporter::Mkdir(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, MkdirExec, MkdirComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -984,7 +983,7 @@ napi_value FileNExporter::Rmdir(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncRmdirCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncRmdirCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1008,7 +1007,7 @@ napi_value FileNExporter::Rmdir(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, RmdirExec, RmdirComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
 
     return NVal::CreateUndefined(env).val_;
@@ -1021,7 +1020,7 @@ napi_value FileNExporter::Get(napi_env env, napi_callback_info info)
         UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
         return nullptr;
     }
-    auto *asyncCallbackInfo = new AsyncGetCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncGetCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1045,7 +1044,7 @@ napi_value FileNExporter::Get(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, GetExec, GetComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
 
     return NVal::CreateUndefined(env).val_;
@@ -1058,7 +1057,7 @@ napi_value FileNExporter::List(napi_env env, napi_callback_info info)
         UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
         return nullptr;
     }
-    auto *asyncCallbackInfo = new AsyncListCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncListCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1080,7 +1079,7 @@ napi_value FileNExporter::List(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, ListExec, ListComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
 
     return NVal::CreateUndefined(env).val_;
@@ -1094,7 +1093,7 @@ napi_value FileNExporter::Copy(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncCopyCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncCopyCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1117,7 +1116,7 @@ napi_value FileNExporter::Copy(napi_env env, napi_callback_info info)
     asyncCallbackInfo->urlDst = dstPath;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, CopyExec, CopyComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1130,7 +1129,7 @@ napi_value FileNExporter::Move(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncMoveCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncMoveCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1154,7 +1153,7 @@ napi_value FileNExporter::Move(napi_env env, napi_callback_info info)
     asyncCallbackInfo->urlDst = dstPath;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, MoveExec, MoveComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1167,7 +1166,7 @@ napi_value FileNExporter::Delete(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncDeleteCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncDeleteCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1187,7 +1186,7 @@ napi_value FileNExporter::Delete(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, DeleteExec, DeleteComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
 
     return NVal::CreateUndefined(env).val_;
@@ -1201,7 +1200,7 @@ napi_value FileNExporter::Access(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    AsyncAccessCallbackInfo *asyncCallbackInfo = new AsyncAccessCallbackInfo {
+    AsyncAccessCallbackInfo* asyncCallbackInfo = new AsyncAccessCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1221,7 +1220,7 @@ napi_value FileNExporter::Access(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, AccessExec, AccessComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1233,7 +1232,7 @@ napi_value FileNExporter::WriteText(napi_env env, napi_callback_info info)
         UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
         return nullptr;
     }
-    auto *asyncCallbackInfo = new AsyncWriteCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncWriteCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1270,7 +1269,7 @@ napi_value FileNExporter::WriteText(napi_env env, napi_callback_info info)
     asyncCallbackInfo->append = append;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, WriteTextExec, WriteTextComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1283,7 +1282,7 @@ napi_value FileNExporter::WriteArrayBuffer(napi_env env, napi_callback_info info
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncWriteBufferCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncWriteBufferCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1299,7 +1298,7 @@ napi_value FileNExporter::WriteArrayBuffer(napi_env env, napi_callback_info info
     bool append = false;
     tie(succ, append) = NVal(env, funcArg[NARG_POS::FIRST]).GetProp("append").ToBool();
 
-    void *buffer = nullptr;
+    void* buffer = nullptr;
     size_t bufLength = 0;
     napi_ref bufferRef = nullptr;
     NVal bufNapi = NVal(env, funcArg[NARG_POS::FIRST]).GetProp("buffer");
@@ -1322,7 +1321,7 @@ napi_value FileNExporter::WriteArrayBuffer(napi_env env, napi_callback_info info
     asyncCallbackInfo->bufferAddress = bufferRef;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, WriteArrayBufferExec,
-                           WriteArrayBufferComp, (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        WriteArrayBufferComp, (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1335,7 +1334,7 @@ napi_value FileNExporter::ReadText(napi_env env, napi_callback_info info)
         return nullptr;
     }
     bool succ = false;
-    auto *asyncCallbackInfo = new AsyncReadCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncReadCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1364,7 +1363,7 @@ napi_value FileNExporter::ReadText(napi_env env, napi_callback_info info)
     asyncCallbackInfo->url = path;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, ReadTextExec, ReadTextComp,
-                           (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1376,7 +1375,7 @@ napi_value FileNExporter::ReadArrayBuffer(napi_env env, napi_callback_info info)
         UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
         return nullptr;
     }
-    auto *asyncCallbackInfo = new AsyncReadBufferCallbackInfo {
+    auto* asyncCallbackInfo = new AsyncReadBufferCallbackInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -1405,7 +1404,7 @@ napi_value FileNExporter::ReadArrayBuffer(napi_env env, napi_callback_info info)
     asyncCallbackInfo->position = position;
 
     napi_create_async_work(env, nullptr, NVal::CreateUTF8String(env, "ResourceName").val_, ReadArrayBufferExec,
-                           ReadArrayBufferComp, (void *)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
+        ReadArrayBufferComp, (void*)asyncCallbackInfo, &asyncCallbackInfo->asyncWork);
     napi_queue_async_work(env, asyncCallbackInfo->asyncWork);
     return NVal::CreateUndefined(env).val_;
 }
@@ -1433,9 +1432,7 @@ string FileNExporter::GetClassName()
     return FileNExporter::className_;
 }
 
-FileNExporter::FileNExporter(napi_env env, napi_value exports)
-    : NExporter(env, exports)
-{}
+FileNExporter::FileNExporter(napi_env env, napi_value exports) : NExporter(env, exports) {}
 
 FileNExporter::~FileNExporter() {}
 } // namespace ModuleFile

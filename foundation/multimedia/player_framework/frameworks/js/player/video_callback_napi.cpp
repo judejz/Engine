@@ -19,17 +19,16 @@
 #include "scope_guard.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "VideoCallbackNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "VideoCallbackNapi" };
 const std::string START_RENDER_FRAME_CALLBACK_NAME = "startRenderFrame";
 const std::string VIDEO_SIZE_CHANGED_CALLBACK_NAME = "videoSizeChanged";
 const std::string PLAYBACK_COMPLETED_CALLBACK_NAME = "playbackCompleted";
 const std::string BITRATE_COLLECTED_CALLBACK_NAME = "availableBitratesCollect";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
-VideoCallbackNapi::VideoCallbackNapi(napi_env env)
-    : PlayerCallbackNapi(env), env_(env)
+VideoCallbackNapi::VideoCallbackNapi(napi_env env) : PlayerCallbackNapi(env), env_(env)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
     contextMap_.clear();
@@ -40,11 +39,11 @@ VideoCallbackNapi::~VideoCallbackNapi()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void VideoCallbackNapi::QueueAsyncWork(VideoPlayerAsyncContext *context)
+void VideoCallbackNapi::QueueAsyncWork(VideoPlayerAsyncContext* context)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (contextMap_.find(context->asyncWorkType) == contextMap_.end())  {
-        std::queue<VideoPlayerAsyncContext *> contextQue;
+    if (contextMap_.find(context->asyncWorkType) == contextMap_.end()) {
+        std::queue<VideoPlayerAsyncContext*> contextQue;
         contextQue.push(context);
         contextMap_[context->asyncWorkType] = contextQue;
     } else {
@@ -52,20 +51,20 @@ void VideoCallbackNapi::QueueAsyncWork(VideoPlayerAsyncContext *context)
     }
 }
 
-void VideoCallbackNapi::ClearAsyncWork(bool error, const std::string &msg)
+void VideoCallbackNapi::ClearAsyncWork(bool error, const std::string& msg)
 {
     ClearAsyncWorkWithErrorCode(MSERR_EXT_OPERATE_NOT_PERMIT, error, msg);
 }
 
-void VideoCallbackNapi::ClearAsyncWorkWithErrorCode(MediaServiceExtErrCode extErrCode,
-    bool error, const std::string &msg)
+void VideoCallbackNapi::ClearAsyncWorkWithErrorCode(
+    MediaServiceExtErrCode extErrCode, bool error, const std::string& msg)
 {
     MEDIA_LOGD("%{public}s", msg.c_str());
     std::lock_guard<std::mutex> lock(mutex_);
     for (auto it = contextMap_.begin(); it != contextMap_.end(); it++) {
-        auto &contextQue = it->second;
+        auto& contextQue = it->second;
         while (!contextQue.empty()) {
-            VideoPlayerAsyncContext *context = contextQue.front();
+            VideoPlayerAsyncContext* context = contextQue.front();
             contextQue.pop();
             if (error) {
                 context->SignError(extErrCode, msg);
@@ -76,7 +75,7 @@ void VideoCallbackNapi::ClearAsyncWorkWithErrorCode(MediaServiceExtErrCode extEr
     contextMap_.clear();
 }
 
-void VideoCallbackNapi::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void VideoCallbackNapi::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MEDIA_LOGI("OnInfo is called, PlayerOnInfoType: %{public}d", type);
@@ -115,26 +114,26 @@ void VideoCallbackNapi::OnInfo(PlayerOnInfoType type, int32_t extra, const Forma
     MEDIA_LOGD("send OnInfo callback success");
 }
 
-void VideoCallbackNapi::OnError(int32_t errorCode, const std::string &errorMsg)
+void VideoCallbackNapi::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MediaServiceExtErrCode extErrCode = MSErrorToExtError(static_cast<MediaServiceErrCode>(errorCode));
     if (extErrCode == MSERR_EXT_UNKNOWN) {
         extErrCode = MSERR_EXT_OPERATE_NOT_PERMIT;
     }
-    ClearAsyncWorkWithErrorCode(extErrCode, true,
-        "The request was aborted because en error occurred, please check event(error)");
+    ClearAsyncWorkWithErrorCode(
+        extErrCode, true, "The request was aborted because en error occurred, please check event(error)");
     return PlayerCallbackNapi::OnError(errorCode, errorMsg);
 }
 
 void VideoCallbackNapi::OnSeekDoneCb(int32_t position)
 {
     if (contextMap_.find(AsyncWorkType::ASYNC_WORK_SEEK) == contextMap_.end() ||
-        contextMap_.at(AsyncWorkType::ASYNC_WORK_SEEK).empty())  {
+        contextMap_.at(AsyncWorkType::ASYNC_WORK_SEEK).empty()) {
         MEDIA_LOGE("OnSeekDoneCb is called, But context is empty");
         return;
     }
 
-    VideoPlayerAsyncContext *context = contextMap_.at(AsyncWorkType::ASYNC_WORK_SEEK).front();
+    VideoPlayerAsyncContext* context = contextMap_.at(AsyncWorkType::ASYNC_WORK_SEEK).front();
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
     contextMap_.at(AsyncWorkType::ASYNC_WORK_SEEK).pop();
 
@@ -150,12 +149,12 @@ void VideoCallbackNapi::OnSpeedDoneCb(int32_t speedMode)
     }
 
     if (contextMap_.find(AsyncWorkType::ASYNC_WORK_SPEED) == contextMap_.end() ||
-        contextMap_.at(AsyncWorkType::ASYNC_WORK_SPEED).empty())  {
+        contextMap_.at(AsyncWorkType::ASYNC_WORK_SPEED).empty()) {
         MEDIA_LOGE("OnSpeedDoneCb is called, But context is empty");
         return;
     }
 
-    VideoPlayerAsyncContext *context = contextMap_.at(AsyncWorkType::ASYNC_WORK_SPEED).front();
+    VideoPlayerAsyncContext* context = contextMap_.at(AsyncWorkType::ASYNC_WORK_SPEED).front();
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
     contextMap_.at(AsyncWorkType::ASYNC_WORK_SPEED).pop();
 
@@ -167,12 +166,12 @@ void VideoCallbackNapi::OnSpeedDoneCb(int32_t speedMode)
 void VideoCallbackNapi::OnBitRateDoneCb(int32_t bitRate)
 {
     if (contextMap_.find(AsyncWorkType::ASYNC_WORK_BITRATE) == contextMap_.end() ||
-        contextMap_.at(AsyncWorkType::ASYNC_WORK_BITRATE).empty())  {
+        contextMap_.at(AsyncWorkType::ASYNC_WORK_BITRATE).empty()) {
         MEDIA_LOGE("OnBitRateDoneCb is called, But context is empty");
         return;
     }
 
-    VideoPlayerAsyncContext *context = contextMap_.at(AsyncWorkType::ASYNC_WORK_BITRATE).front();
+    VideoPlayerAsyncContext* context = contextMap_.at(AsyncWorkType::ASYNC_WORK_BITRATE).front();
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
     contextMap_.at(AsyncWorkType::ASYNC_WORK_BITRATE).pop();
 
@@ -184,12 +183,12 @@ void VideoCallbackNapi::OnBitRateDoneCb(int32_t bitRate)
 void VideoCallbackNapi::OnVolumeDoneCb()
 {
     if (contextMap_.find(AsyncWorkType::ASYNC_WORK_VOLUME) == contextMap_.end() ||
-        contextMap_.at(AsyncWorkType::ASYNC_WORK_VOLUME).empty())  {
+        contextMap_.at(AsyncWorkType::ASYNC_WORK_VOLUME).empty()) {
         MEDIA_LOGE("OnVolumeDoneCb is called, But context is empty");
         return;
     }
 
-    VideoPlayerAsyncContext *context = contextMap_.at(AsyncWorkType::ASYNC_WORK_VOLUME).front();
+    VideoPlayerAsyncContext* context = contextMap_.at(AsyncWorkType::ASYNC_WORK_VOLUME).front();
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
     contextMap_.at(AsyncWorkType::ASYNC_WORK_VOLUME).pop();
 
@@ -204,14 +203,14 @@ void VideoCallbackNapi::OnStartRenderFrameCb() const
         MEDIA_LOGW("can not find start render frame callback!");
         return;
     }
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(START_RENDER_FRAME_CALLBACK_NAME);
     cb->callbackName = START_RENDER_FRAME_CALLBACK_NAME;
     return PlayerCallbackNapi::OnJsCallBack(cb);
 }
 
-void VideoCallbackNapi::OnVideoSizeChangedCb(const Format &infoBody)
+void VideoCallbackNapi::OnVideoSizeChangedCb(const Format& infoBody)
 {
     (void)infoBody.GetIntValue(PlayerKeys::PLAYER_WIDTH, width_);
     (void)infoBody.GetIntValue(PlayerKeys::PLAYER_HEIGHT, height_);
@@ -220,7 +219,7 @@ void VideoCallbackNapi::OnVideoSizeChangedCb(const Format &infoBody)
         MEDIA_LOGW("can not find video size changed callback!");
         return;
     }
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(VIDEO_SIZE_CHANGED_CALLBACK_NAME);
     cb->callbackName = VIDEO_SIZE_CHANGED_CALLBACK_NAME;
@@ -237,7 +236,7 @@ void VideoCallbackNapi::OnPlaybackCompleteCb() const
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(PLAYBACK_COMPLETED_CALLBACK_NAME);
     cb->callbackName = PLAYBACK_COMPLETED_CALLBACK_NAME;
@@ -272,13 +271,12 @@ void VideoCallbackNapi::DequeueAsyncWork()
             break;
     }
 
-    if (contextMap_.find(asyncWork) == contextMap_.end() ||
-        contextMap_.at(asyncWork).empty()) {
+    if (contextMap_.find(asyncWork) == contextMap_.end() || contextMap_.at(asyncWork).empty()) {
         MEDIA_LOGE("OnStateChanged(%{public}d) is called, But contextState is empty", currentState_);
         return;
     }
 
-    VideoPlayerAsyncContext *context = contextMap_.at(asyncWork).front();
+    VideoPlayerAsyncContext* context = contextMap_.at(asyncWork).front();
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
 
     contextMap_.at(asyncWork).pop();
@@ -304,21 +302,21 @@ void VideoCallbackNapi::OnStateChangeCb(PlayerStates state)
     }
 }
 
-void VideoCallbackNapi::OnBitRateCollectedCb(const Format &infoBody) const
+void VideoCallbackNapi::OnBitRateCollectedCb(const Format& infoBody) const
 {
     if (refMap_.find(BITRATE_COLLECTED_CALLBACK_NAME) == refMap_.end()) {
         MEDIA_LOGW("can not find bitrate collected callback!");
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(BITRATE_COLLECTED_CALLBACK_NAME);
     cb->callbackName = BITRATE_COLLECTED_CALLBACK_NAME;
 
     if (infoBody.ContainKey(std::string(PlayerKeys::PLAYER_AVAILABLE_BITRATES))) {
-        uint8_t *addr = nullptr;
-        size_t size  = 0;
+        uint8_t* addr = nullptr;
+        size_t size = 0;
         infoBody.GetBuffer(std::string(PlayerKeys::PLAYER_AVAILABLE_BITRATES), &addr, size);
         if (addr == nullptr) {
             delete cb;
@@ -331,7 +329,7 @@ void VideoCallbackNapi::OnBitRateCollectedCb(const Format &infoBody) const
                 break;
             }
 
-            uint32_t bitrate = *(static_cast<uint32_t *>(static_cast<void *>(addr)));
+            uint32_t bitrate = *(static_cast<uint32_t*>(static_cast<void*>(addr)));
             MEDIA_LOGD("bitrate = %{public}u", bitrate);
             addr += sizeof(uint32_t);
             size -= sizeof(uint32_t);
@@ -342,7 +340,7 @@ void VideoCallbackNapi::OnBitRateCollectedCb(const Format &infoBody) const
     return PlayerCallbackNapi::OnJsCallBackIntArray(cb);
 }
 
-void VideoCallbackNapi::UvWorkCallBack(uv_work_t *work, int status)
+void VideoCallbackNapi::UvWorkCallBack(uv_work_t* work, int status)
 {
     napi_status nstatus = napi_generic_failure;
     switch (status) {
@@ -360,13 +358,14 @@ void VideoCallbackNapi::UvWorkCallBack(uv_work_t *work, int status)
             break;
     }
 
-    auto asyncContext = reinterpret_cast<MediaAsyncContext *>(work->data);
+    auto asyncContext = reinterpret_cast<MediaAsyncContext*>(work->data);
     if (asyncContext != nullptr) {
         napi_handle_scope scope = nullptr;
         napi_env env = asyncContext->env_;
         napi_open_handle_scope(env, &scope);
         CHECK_AND_RETURN_LOG(scope != nullptr, "scope is nullptr");
-        ON_SCOPE_EXIT(0) {
+        ON_SCOPE_EXIT(0)
+        {
             napi_close_handle_scope(env, scope);
         };
         MediaAsyncContext::CompleteCallback(asyncContext->env_, nstatus, work->data);
@@ -374,15 +373,16 @@ void VideoCallbackNapi::UvWorkCallBack(uv_work_t *work, int status)
     delete work;
 }
 
-void VideoCallbackNapi::OnJsCallBack(VideoPlayerAsyncContext *context) const
+void VideoCallbackNapi::OnJsCallBack(VideoPlayerAsyncContext* context) const
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop != nullptr) {
-        uv_work_t *work = new(std::nothrow) uv_work_t;
+        uv_work_t* work = new (std::nothrow) uv_work_t;
         if (work != nullptr) {
-            work->data = reinterpret_cast<void *>(context);
-            int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, VideoCallbackNapi::UvWorkCallBack);
+            work->data = reinterpret_cast<void*>(context);
+            int ret = uv_queue_work(
+                loop, work, [](uv_work_t* work) {}, VideoCallbackNapi::UvWorkCallBack);
             if (ret != 0) {
                 MEDIA_LOGE("Failed to execute libuv work queue");
                 delete context;

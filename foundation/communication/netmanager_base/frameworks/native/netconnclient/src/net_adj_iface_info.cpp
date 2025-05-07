@@ -19,7 +19,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 static constexpr uint32_t MAX_ADDR_SIZE = 16;
 static constexpr uint32_t MAX_ROUTE_SIZE = 32;
-bool NetAdjIfaceInfo::Marshalling(OHOS::Parcel &parcel) const
+bool NetAdjIfaceInfo::Marshalling(OHOS::Parcel& parcel) const
 {
     // Write type_
     if (!parcel.WriteUint32(type_)) {
@@ -33,7 +33,7 @@ bool NetAdjIfaceInfo::Marshalling(OHOS::Parcel &parcel) const
     if (!parcel.WriteUint32(netAddrList_.size())) {
         return false;
     }
-    for (const auto &addr : netAddrList_) {
+    for (const auto& addr : netAddrList_) {
         if (!addr.Marshalling(parcel)) {
             return false;
         }
@@ -42,7 +42,7 @@ bool NetAdjIfaceInfo::Marshalling(OHOS::Parcel &parcel) const
     if (!parcel.WriteUint32(routeList_.size())) {
         return false;
     }
-    for (const auto &route : routeList_) {
+    for (const auto& route : routeList_) {
         if (!route.Marshalling(parcel)) {
             return false;
         }
@@ -50,7 +50,7 @@ bool NetAdjIfaceInfo::Marshalling(OHOS::Parcel &parcel) const
     return true;
 }
 
-sptr<NetAdjIfaceInfo> NetAdjIfaceInfo::Unmarshalling(OHOS::Parcel &parcel)
+sptr<NetAdjIfaceInfo> NetAdjIfaceInfo::Unmarshalling(OHOS::Parcel& parcel)
 {
     sptr<NetAdjIfaceInfo> info = new (std::nothrow) NetAdjIfaceInfo();
     if (info != nullptr) {
@@ -85,7 +85,7 @@ sptr<NetAdjIfaceInfo> NetAdjIfaceInfo::Unmarshalling(OHOS::Parcel &parcel)
     return info;
 }
 
-bool NetAdjIfaceInfo::operator==(const NetAdjIfaceInfo &rhs) const
+bool NetAdjIfaceInfo::operator==(const NetAdjIfaceInfo& rhs) const
 {
     if (this == &rhs) {
         return true;
@@ -94,7 +94,7 @@ bool NetAdjIfaceInfo::operator==(const NetAdjIfaceInfo &rhs) const
            routeList_ == rhs.routeList_;
 }
 
-bool NetAdjIfaceInfo::operator!=(const NetAdjIfaceInfo &rhs) const
+bool NetAdjIfaceInfo::operator!=(const NetAdjIfaceInfo& rhs) const
 {
     return !(rhs == *this);
 }

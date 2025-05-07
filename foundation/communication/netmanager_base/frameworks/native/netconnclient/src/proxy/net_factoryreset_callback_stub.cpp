@@ -32,8 +32,8 @@ int32_t NetFactoryResetCallbackStub::OnNetFactoryReset()
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetFactoryResetCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t NetFactoryResetCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetFactoryResetCallbackStub::GetDescriptor();
@@ -54,7 +54,7 @@ int32_t NetFactoryResetCallbackStub::OnRemoteRequest(uint32_t code, MessageParce
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetFactoryResetCallbackStub::OnFactoryReset(MessageParcel &data, MessageParcel &reply)
+int32_t NetFactoryResetCallbackStub::OnFactoryReset(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_E("Execute ContainFileDescriptors failed");

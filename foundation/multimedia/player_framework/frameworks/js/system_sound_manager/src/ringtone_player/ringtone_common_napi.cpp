@@ -18,7 +18,7 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtonePlayerCallbackNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtonePlayerCallbackNapi" };
 }
 
 namespace OHOS {
@@ -29,7 +29,7 @@ std::string RingtoneCommonNapi::GetStringArgument(napi_env env, napi_value value
     size_t bufLength = 0;
     napi_status status = napi_get_value_string_utf8(env, value, nullptr, 0, &bufLength);
     if (status == napi_ok && bufLength > 0 && bufLength < PATH_MAX) {
-        char *buffer = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+        char* buffer = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
         CHECK_AND_RETURN_RET_LOG(buffer != nullptr, strValue, "no memory");
         status = napi_get_value_string_utf8(env, value, buffer, bufLength + 1, &bufLength);
         if (status == napi_ok) {
@@ -42,7 +42,7 @@ std::string RingtoneCommonNapi::GetStringArgument(napi_env env, napi_value value
     return strValue;
 }
 
-void RingtoneCommonNapi::ThrowError(napi_env env, int32_t code, const std::string &errMessage)
+void RingtoneCommonNapi::ThrowError(napi_env env, int32_t code, const std::string& errMessage)
 {
     std::string messageValue;
     if (code == NAPI_ERR_INVALID_PARAM || code == NAPI_ERR_INPUT_INVALID) {
@@ -53,7 +53,7 @@ void RingtoneCommonNapi::ThrowError(napi_env env, int32_t code, const std::strin
     napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
 }
 
-std::string RingtoneCommonNapi::GetMessageByCode(int32_t &code)
+std::string RingtoneCommonNapi::GetMessageByCode(int32_t& code)
 {
     std::string errMessage;
     switch (code) {

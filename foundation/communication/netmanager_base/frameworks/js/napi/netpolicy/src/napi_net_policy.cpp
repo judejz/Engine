@@ -31,9 +31,9 @@ const int32_t DEFAULT_REF_COUNT = 1;
 const int32_t DECIMAL = 10;
 static constexpr uint32_t MAX_POLICY_LEN = 100;
 
-void NapiNetPolicy::ExecSetPolicyByUid(napi_env env, void *data)
+void NapiNetPolicy::ExecSetPolicyByUid(napi_env env, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -41,12 +41,12 @@ void NapiNetPolicy::ExecSetPolicyByUid(napi_env env, void *data)
     NetUidPolicy policy = static_cast<NetUidPolicy>(context->policy);
     context->policyResult = static_cast<int32_t>(NetPolicyClient::GetInstance().SetPolicyByUid(context->uid, policy));
     NETMGR_LOG_I("ExecSetPolicyByUid, policy = [%{public}d], policyResult = [%{public}d]", context->policy,
-                 context->policyResult);
+        context->policyResult);
 }
 
-void NapiNetPolicy::ExecGetUidsByPolicy(napi_env env, void *data)
+void NapiNetPolicy::ExecGetUidsByPolicy(napi_env env, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -54,24 +54,24 @@ void NapiNetPolicy::ExecGetUidsByPolicy(napi_env env, void *data)
     NetUidPolicy policy = static_cast<NetUidPolicy>(context->policy);
     context->uidTogether = NetPolicyClient::GetInstance().GetUidsByPolicy(policy);
     NETMGR_LOG_I("ExecGetUidsByPolicy, policy = [%{public}d], res.length = [%{public}d]", context->policy,
-                 static_cast<int32_t>(context->uidTogether.size()));
+        static_cast<int32_t>(context->uidTogether.size()));
 }
 
-void NapiNetPolicy::ExecGetPolicyByUid(napi_env env, void *data)
+void NapiNetPolicy::ExecGetPolicyByUid(napi_env env, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
     }
     context->policyResult = static_cast<int32_t>(NetPolicyClient::GetInstance().GetPolicyByUid(context->uid));
-    NETMGR_LOG_D("ExecGetPolicyByUid, uid = [%{public}d], policyResult = [%{public}d]", context->uid,
-                 context->policyResult);
+    NETMGR_LOG_D(
+        "ExecGetPolicyByUid, uid = [%{public}d], policyResult = [%{public}d]", context->uid, context->policyResult);
 }
 
-void NapiNetPolicy::ExecSetNetQuotaPolicies(napi_env env, void *data)
+void NapiNetPolicy::ExecSetNetQuotaPolicies(napi_env env, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -79,9 +79,9 @@ void NapiNetPolicy::ExecSetNetQuotaPolicies(napi_env env, void *data)
     context->resultCode = NetPolicyClient::GetInstance().SetNetQuotaPolicies(context->quotaPolicys);
 }
 
-void NapiNetPolicy::ExecSetSnoozePolicy(napi_env env, void *data)
+void NapiNetPolicy::ExecSetSnoozePolicy(napi_env env, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -90,10 +90,10 @@ void NapiNetPolicy::ExecSetSnoozePolicy(napi_env env, void *data)
         NetPolicyClient::GetInstance().SetSnoozePolicy(context->netType, std::to_string(context->simId));
 }
 
-void NapiNetPolicy::ExecOn(napi_env env, void *data)
+void NapiNetPolicy::ExecOn(napi_env env, void* data)
 {
     NETMGR_LOG_I("ExecOn");
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -105,10 +105,10 @@ void NapiNetPolicy::ExecOn(napi_env env, void *data)
     context->policyResult = NetPolicyEventListenerContext::GetInstance().AddEventListener(listen);
 }
 
-void NapiNetPolicy::ExecOff(napi_env env, void *data)
+void NapiNetPolicy::ExecOff(napi_env env, void* data)
 {
     NETMGR_LOG_I("ExecOff");
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -120,9 +120,9 @@ void NapiNetPolicy::ExecOff(napi_env env, void *data)
     context->policyResult = NetPolicyEventListenerContext::GetInstance().RemoveEventListener(listen);
 }
 
-void NapiNetPolicy::CompleteSetPolicyByUid(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteSetPolicyByUid(napi_env env, napi_status status, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -142,7 +142,7 @@ void NapiNetPolicy::CompleteSetPolicyByUid(napi_env env, napi_status status, voi
         }
     } else {
         // call back
-        napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+        napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
         napi_value recv = nullptr;
         napi_value result = nullptr;
         napi_value callbackFunc = nullptr;
@@ -161,15 +161,15 @@ void NapiNetPolicy::CompleteSetPolicyByUid(napi_env env, napi_status status, voi
     context = nullptr;
 }
 
-void NapiNetPolicy::CompleteGetUidsByPolicy(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteGetUidsByPolicy(napi_env env, napi_status status, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
     }
     napi_value info = nullptr;
-    std::vector<uint32_t> &res = context->uidTogether;
+    std::vector<uint32_t>& res = context->uidTogether;
     napi_create_array(env, &info);
     for (unsigned int i = 0; i < res.size(); i++) {
         napi_value num;
@@ -179,7 +179,7 @@ void NapiNetPolicy::CompleteGetUidsByPolicy(napi_env env, napi_status status, vo
     if (!context->callbackRef) {
         NAPI_CALL_RETURN_VOID(env, napi_resolve_deferred(env, context->deferred, info));
     } else {
-        napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+        napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
         napi_value recv = nullptr;
         napi_value result = nullptr;
         napi_value callbackFunc = nullptr;
@@ -194,9 +194,9 @@ void NapiNetPolicy::CompleteGetUidsByPolicy(napi_env env, napi_status status, vo
     context = nullptr;
 }
 
-void NapiNetPolicy::CompleteGetPolicyByUid(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteGetPolicyByUid(napi_env env, napi_status status, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -206,7 +206,7 @@ void NapiNetPolicy::CompleteGetPolicyByUid(napi_env env, napi_status status, voi
     if (!context->callbackRef) {
         NAPI_CALL_RETURN_VOID(env, napi_resolve_deferred(env, context->deferred, info));
     } else {
-        napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+        napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
         napi_value recv = nullptr;
         napi_value result = nullptr;
         napi_value callbackFunc = nullptr;
@@ -221,19 +221,19 @@ void NapiNetPolicy::CompleteGetPolicyByUid(napi_env env, napi_status status, voi
     context = nullptr;
 }
 
-void NapiNetPolicy::CompleteSetNetQuotaPolicies(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteSetNetQuotaPolicies(napi_env env, napi_status status, void* data)
 {
     CompleteNetPolicyResultCode(env, status, data);
 }
 
-void NapiNetPolicy::CompleteSetSnoozePolicy(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteSetSnoozePolicy(napi_env env, napi_status status, void* data)
 {
     CompleteNetPolicyResultCode(env, status, data);
 }
 
-void NapiNetPolicy::CompleteNetPolicyResultCode(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteNetPolicyResultCode(napi_env env, napi_status status, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -251,7 +251,7 @@ void NapiNetPolicy::CompleteNetPolicyResultCode(napi_env env, napi_status status
             NAPI_CALL_RETURN_VOID(env, napi_resolve_deferred(env, context->deferred, info));
         }
     } else { // call back
-        napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+        napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
         napi_value recv = nullptr;
         napi_value result = nullptr;
         napi_value callbackFunc = nullptr;
@@ -270,10 +270,10 @@ void NapiNetPolicy::CompleteNetPolicyResultCode(napi_env env, napi_status status
     context = nullptr;
 }
 
-void NapiNetPolicy::CompleteOn(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteOn(napi_env env, napi_status status, void* data)
 {
     NETMGR_LOG_I("CompleteOn");
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -281,7 +281,7 @@ void NapiNetPolicy::CompleteOn(napi_env env, napi_status status, void *data)
     napi_value info = nullptr;
     if (context->callbackRef != nullptr) {
         if (context->policyResult != 0) {
-            napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+            napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
             napi_value recv = nullptr;
             napi_value result = nullptr;
             napi_value callbackFunc = nullptr;
@@ -298,10 +298,10 @@ void NapiNetPolicy::CompleteOn(napi_env env, napi_status status, void *data)
     context = nullptr;
 }
 
-void NapiNetPolicy::CompleteOff(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteOff(napi_env env, napi_status status, void* data)
 {
     NETMGR_LOG_I("CompleteOff");
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -309,7 +309,7 @@ void NapiNetPolicy::CompleteOff(napi_env env, napi_status status, void *data)
     napi_value info = nullptr;
     if (context->callbackRef != nullptr) {
         if (context->policyResult != 0) {
-            napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+            napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
             napi_value recv = nullptr;
             napi_value result = nullptr;
             napi_value callbackFunc = nullptr;
@@ -352,9 +352,9 @@ bool MatchGetNetQuotaPoliciesInputParam(napi_env env, const napi_value parameter
     }
 }
 
-void NativeGetNetQuotaPolicies(napi_env env, void *data)
+void NativeGetNetQuotaPolicies(napi_env env, void* data)
 {
-    auto context = static_cast<GetNetPolicyContext *>(data);
+    auto context = static_cast<GetNetPolicyContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -364,9 +364,9 @@ void NativeGetNetQuotaPolicies(napi_env env, void *data)
     context->errorCode = static_cast<int32_t>(result);
 }
 
-void GetNetQuotaPoliciesCallback(napi_env env, napi_status status, void *data)
+void GetNetQuotaPoliciesCallback(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<GetNetPolicyContext *>(data);
+    auto context = static_cast<GetNetPolicyContext*>(data);
     napi_value callbackValue = nullptr;
     if (status == napi_ok) {
         if (context->resolved) {
@@ -389,8 +389,8 @@ void GetNetQuotaPoliciesCallback(napi_env env, napi_status status, void *data)
                 napi_set_element(env, callbackValue, i, elementObject);
             }
         } else {
-            callbackValue = NapiCommon::CreateCodeMessage(env, "Failed to GetNetQuotaPolicies",
-                                                          static_cast<int32_t>(context->errorCode));
+            callbackValue = NapiCommon::CreateCodeMessage(
+                env, "Failed to GetNetQuotaPolicies", static_cast<int32_t>(context->errorCode));
         }
     } else {
         callbackValue =
@@ -402,20 +402,20 @@ void GetNetQuotaPoliciesCallback(napi_env env, napi_status status, void *data)
 napi_value NapiNetPolicy::GetNetQuotaPolicies(napi_env env, napi_callback_info info)
 {
     size_t paramsCount = ARGV_NUM_1;
-    napi_value params[ARGV_NUM_1] = {0};
+    napi_value params[ARGV_NUM_1] = { 0 };
     napi_value arg = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &paramsCount, params, &arg, &data);
 
     NAPI_ASSERT(env, MatchGetNetQuotaPoliciesInputParam(env, params, paramsCount),
-                "GetNetQuotaPolicies input param type mismatch");
+        "GetNetQuotaPolicies input param type mismatch");
 
     auto context = std::make_unique<GetNetPolicyContext>().release();
     if (paramsCount == ARGV_NUM_1) {
         napi_create_reference(env, params[0], DEFAULT_REF_COUNT, &context->callbackRef);
     }
-    napi_value result = NapiCommon::HandleAsyncWork(env, context, "GetNetQuotaPolicies", NativeGetNetQuotaPolicies,
-                                                    GetNetQuotaPoliciesCallback);
+    napi_value result = NapiCommon::HandleAsyncWork(
+        env, context, "GetNetQuotaPolicies", NativeGetNetQuotaPolicies, GetNetQuotaPoliciesCallback);
     return result;
 }
 
@@ -423,10 +423,10 @@ bool MatchRestoreAllPoliciesParameters(napi_env env, napi_value argv[], size_t a
 {
     switch (argc) {
         case ARGV_INDEX_1: {
-            return NapiCommon::MatchParameters(env, argv, {napi_number});
+            return NapiCommon::MatchParameters(env, argv, { napi_number });
         }
         case ARGV_INDEX_2: {
-            return NapiCommon::MatchParameters(env, argv, {napi_number, napi_function});
+            return NapiCommon::MatchParameters(env, argv, { napi_number, napi_function });
         }
         default: {
             return false;
@@ -434,17 +434,17 @@ bool MatchRestoreAllPoliciesParameters(napi_env env, napi_value argv[], size_t a
     }
 }
 
-void NapiNetPolicy::ExecRestoreAllPolicies(napi_env env, void *data)
+void NapiNetPolicy::ExecRestoreAllPolicies(napi_env env, void* data)
 {
-    auto context = static_cast<RestoreAllPoliciesContext *>(data);
+    auto context = static_cast<RestoreAllPoliciesContext*>(data);
     NetPolicyClient::GetInstance().SetFactoryPolicy(std::to_string(context->simId));
     context->resolved = true;
 }
 
-void NapiNetPolicy::CompleteRestoreAllPolicies(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteRestoreAllPolicies(napi_env env, napi_status status, void* data)
 {
     NETMGR_LOG_I("CompleteRestoreAllPolicies start");
-    auto context = static_cast<RestoreAllPoliciesContext *>(data);
+    auto context = static_cast<RestoreAllPoliciesContext*>(data);
     napi_value callbackValue = nullptr;
     if (status == napi_ok) {
         if (context->resolved) {
@@ -462,9 +462,9 @@ void NapiNetPolicy::CompleteRestoreAllPolicies(napi_env env, napi_status status,
 napi_value NapiNetPolicy::RestoreAllPolicies(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, &data));
     NAPI_ASSERT(env, MatchRestoreAllPoliciesParameters(env, argv, argc), "type mismatch");
     auto context = std::make_unique<RestoreAllPoliciesContext>().release();
@@ -473,8 +473,8 @@ napi_value NapiNetPolicy::RestoreAllPolicies(napi_env env, napi_callback_info in
     if (argc == ARGV_NUM_2) {
         napi_create_reference(env, argv[1], CALLBACK_REF_CNT, &context->callbackRef);
     }
-    napi_value result = NapiCommon::HandleAsyncWork(env, context, "RestoreAllPolicies", ExecRestoreAllPolicies,
-                                                    CompleteRestoreAllPolicies);
+    napi_value result = NapiCommon::HandleAsyncWork(
+        env, context, "RestoreAllPolicies", ExecRestoreAllPolicies, CompleteRestoreAllPolicies);
     return result;
 }
 
@@ -484,15 +484,15 @@ bool MatchGetBackgroundPolicyParameters(napi_env env, napi_value argv[], size_t 
         case ARGV_INDEX_0:
             return true;
         case ARGV_INDEX_1:
-            return NapiCommon::MatchParameters(env, argv, {napi_function});
+            return NapiCommon::MatchParameters(env, argv, { napi_function });
         default:
             return false;
     }
 }
 
-void NapiNetPolicy::ExecSetBackgroundPolicy(napi_env env, void *data)
+void NapiNetPolicy::ExecSetBackgroundPolicy(napi_env env, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -500,16 +500,16 @@ void NapiNetPolicy::ExecSetBackgroundPolicy(napi_env env, void *data)
     context->resultCode = NetPolicyClient::GetInstance().SetBackgroundPolicy(context->allow);
 }
 
-void NapiNetPolicy::ExecGetBackgroundPolicy(napi_env env, void *data)
+void NapiNetPolicy::ExecGetBackgroundPolicy(napi_env env, void* data)
 {
-    auto context = static_cast<GetBackgroundPolicyContext *>(data);
+    auto context = static_cast<GetBackgroundPolicyContext*>(data);
     context->backgroundPolicy = NetPolicyClient::GetInstance().GetCurrentBackgroundPolicy();
     context->resolved = true;
 }
 
-void NapiNetPolicy::CompleteSetBackgroundPolicy(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteSetBackgroundPolicy(napi_env env, napi_status status, void* data)
 {
-    NetPolicyAsyncContext *context = static_cast<NetPolicyAsyncContext *>(data);
+    NetPolicyAsyncContext* context = static_cast<NetPolicyAsyncContext*>(data);
     if (context == nullptr) {
         NETMGR_LOG_E("context == nullptr");
         return;
@@ -527,7 +527,7 @@ void NapiNetPolicy::CompleteSetBackgroundPolicy(napi_env env, napi_status status
             NAPI_CALL_RETURN_VOID(env, napi_resolve_deferred(env, context->deferred, info));
         }
     } else { // call back
-        napi_value callbackValues[CALLBACK_ARGV_CNT] = {nullptr, nullptr};
+        napi_value callbackValues[CALLBACK_ARGV_CNT] = { nullptr, nullptr };
         napi_value recv = nullptr;
         napi_value result = nullptr;
         napi_value callbackFunc = nullptr;
@@ -546,10 +546,10 @@ void NapiNetPolicy::CompleteSetBackgroundPolicy(napi_env env, napi_status status
     context = nullptr;
 }
 
-void NapiNetPolicy::CompleteGetBackgroundPolicy(napi_env env, napi_status status, void *data)
+void NapiNetPolicy::CompleteGetBackgroundPolicy(napi_env env, napi_status status, void* data)
 {
     NETMGR_LOG_I("CompleteSetBackgroundPolicy start");
-    auto context = static_cast<GetBackgroundPolicyContext *>(data);
+    auto context = static_cast<GetBackgroundPolicyContext*>(data);
     napi_value callbackValue = nullptr;
     if (status == napi_ok) {
         if (context->resolved) {
@@ -567,12 +567,12 @@ void NapiNetPolicy::CompleteGetBackgroundPolicy(napi_env env, napi_status status
 napi_value NapiNetPolicy::SetBackgroundPolicy(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     NAPI_CALL(env, napi_get_value_bool(env, argv[ARGV_INDEX_0], &context->allow));
     NETMGR_LOG_I("JS agvc count = [%{public}d], argv[ARGV_INDEX_0] = [%{public}d], ", static_cast<int>(argc),
-                 static_cast<int>(context->allow));
+        static_cast<int>(context->allow));
     napi_value result = nullptr;
     if (argc == ARGV_NUM_1) {
         if (context->callbackRef == nullptr) {
@@ -591,7 +591,7 @@ napi_value NapiNetPolicy::SetBackgroundPolicy(napi_env env, napi_callback_info i
     NAPI_CALL(env, napi_get_undefined(env, &resource));
     NAPI_CALL(env, napi_create_string_utf8(env, "SetBackgroundPolicy", NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, ExecSetBackgroundPolicy,
-                                          CompleteSetBackgroundPolicy, context, &context->work));
+                       CompleteSetBackgroundPolicy, context, &context->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, context->work, napi_qos_default));
     return result;
 }
@@ -599,17 +599,17 @@ napi_value NapiNetPolicy::SetBackgroundPolicy(napi_env env, napi_callback_info i
 napi_value NapiNetPolicy::GetBackgroundPolicy(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGV_NUM_1;
-    napi_value argv[] = {nullptr};
+    napi_value argv[] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, &data));
     NAPI_ASSERT(env, MatchGetBackgroundPolicyParameters(env, argv, argc), "type mismatch");
     auto context = std::make_unique<GetBackgroundPolicyContext>().release();
     if (argc == 1) {
         napi_create_reference(env, argv[0], CALLBACK_REF_CNT, &context->callbackRef);
     }
-    napi_value result = NapiCommon::HandleAsyncWork(env, context, "GetBackgroundPolicy", ExecGetBackgroundPolicy,
-                                                    CompleteGetBackgroundPolicy);
+    napi_value result = NapiCommon::HandleAsyncWork(
+        env, context, "GetBackgroundPolicy", ExecGetBackgroundPolicy, CompleteGetBackgroundPolicy);
     return result;
 }
 
@@ -635,14 +635,13 @@ napi_value NapiNetPolicy::DeclareNapiNetPolicyInterface(napi_env env, napi_value
 napi_value NapiNetPolicy::SetPolicyByUid(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGV_NUM_3;
-    napi_value argv[] = {nullptr, nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     NAPI_CALL(env, napi_get_value_uint32(env, argv[ARGV_INDEX_0], &context->uid));
     NAPI_CALL(env, napi_get_value_uint32(env, argv[ARGV_INDEX_1], &context->policy));
-    NETMGR_LOG_D(
-        "JS agvc count = [%{public}d], argv[ARGV_INDEX_0] = [%{public}d], "
-        "argv[ARGV_INDEX_1] = [%{public}d]",
+    NETMGR_LOG_D("JS agvc count = [%{public}d], argv[ARGV_INDEX_0] = [%{public}d], "
+                 "argv[ARGV_INDEX_1] = [%{public}d]",
         static_cast<int>(argc), context->uid, static_cast<int>(context->policy));
     napi_value result = nullptr;
     if (argc == ARGV_NUM_2) {
@@ -662,7 +661,7 @@ napi_value NapiNetPolicy::SetPolicyByUid(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_get_undefined(env, &resource));
     NAPI_CALL(env, napi_create_string_utf8(env, "SetPolicyByUid", NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, ExecSetPolicyByUid, CompleteSetPolicyByUid,
-                                          context, &context->work));
+                       context, &context->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, context->work, napi_qos_default));
     return result;
 }
@@ -670,9 +669,9 @@ napi_value NapiNetPolicy::SetPolicyByUid(napi_env env, napi_callback_info info)
 napi_value NapiNetPolicy::GetPolicyByUid(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     NAPI_CALL(env, napi_get_value_uint32(env, argv[ARGV_INDEX_0], &context->uid));
     NETMGR_LOG_D("JS agvc count = [%{public}d], argv[0] = [%{public}d]", static_cast<int32_t>(argc), context->uid);
     // Get and verify parameter[js]
@@ -694,7 +693,7 @@ napi_value NapiNetPolicy::GetPolicyByUid(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_get_undefined(env, &resource));
     NAPI_CALL(env, napi_create_string_utf8(env, "GetUidsByPolicy", NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, ExecGetPolicyByUid, CompleteGetPolicyByUid,
-                                          context, &context->work));
+                       context, &context->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, context->work, napi_qos_default));
     return result;
 }
@@ -702,9 +701,9 @@ napi_value NapiNetPolicy::GetPolicyByUid(napi_env env, napi_callback_info info)
 napi_value NapiNetPolicy::GetUidsByPolicy(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     NAPI_CALL(env, napi_get_value_uint32(env, argv[ARGV_INDEX_0], &context->policy));
     NETMGR_LOG_E("JS agvc count = [%{public}d], argv[0] = [%{public}d]", static_cast<int32_t>(argc), context->policy);
     // Get and verify parameter[js]
@@ -726,7 +725,7 @@ napi_value NapiNetPolicy::GetUidsByPolicy(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_get_undefined(env, &resource));
     NAPI_CALL(env, napi_create_string_utf8(env, "GetUidsByPolicy", NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, ExecGetUidsByPolicy, CompleteGetUidsByPolicy,
-                                          context, &context->work));
+                       context, &context->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, context->work, napi_qos_default));
     return result;
 }
@@ -735,9 +734,9 @@ napi_value NapiNetPolicy::SetNetQuotaPolicies(napi_env env, napi_callback_info i
 {
     NETMGR_LOG_D("SetNetQuotaPolicies");
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
 
     bool isArray = false;
     NAPI_CALL(env, napi_is_array(env, argv[0], &isArray));
@@ -774,7 +773,7 @@ napi_value NapiNetPolicy::SetNetQuotaPolicies(napi_env env, napi_callback_info i
     NAPI_CALL(env, napi_get_undefined(env, &resource));
     NAPI_CALL(env, napi_create_string_utf8(env, "SetNetQuotaPolicies", NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, ExecSetNetQuotaPolicies,
-                                          CompleteSetNetQuotaPolicies, context, &context->work));
+                       CompleteSetNetQuotaPolicies, context, &context->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, context->work, napi_qos_default));
     return result;
 }
@@ -783,9 +782,9 @@ napi_value NapiNetPolicy::SetSnoozePolicy(napi_env env, napi_callback_info info)
 {
     NETMGR_LOG_D("SetSnoozePolicy");
     size_t argc = ARGV_NUM_3;
-    napi_value argv[] = {nullptr, nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     int32_t netType = 0;
     NAPI_CALL(env, napi_get_value_int32(env, argv[ARGV_INDEX_0], &netType));
     context->netType = static_cast<int8_t>(netType);
@@ -809,7 +808,7 @@ napi_value NapiNetPolicy::SetSnoozePolicy(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_get_undefined(env, &resource));
     NAPI_CALL(env, napi_create_string_utf8(env, "SetSnoozePolicy", NAPI_AUTO_LENGTH, &resourceName));
     NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, ExecSetSnoozePolicy, CompleteSetSnoozePolicy,
-                                          context, &context->work));
+                       context, &context->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, context->work, napi_qos_default));
     return result;
 }
@@ -818,12 +817,12 @@ napi_value NapiNetPolicy::On(napi_env env, napi_callback_info info)
 {
     NETMGR_LOG_D("On");
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
     NETMGR_LOG_D("On agvc = %{public}d", static_cast<int32_t>(argc));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     NAPI_CALL(env, napi_get_value_string_utf8(env, argv[ARGV_INDEX_0], context->eventContent, EVENT_CONTENT_MAX_BYTE,
-                                              &(context->eventContentRealBytes)));
+                       &(context->eventContentRealBytes)));
     NETMGR_LOG_D("On eventContent = [%{public}s]", context->eventContent);
     std::string content = context->eventContent;
     napi_value result = nullptr;
@@ -851,12 +850,12 @@ napi_value NapiNetPolicy::Off(napi_env env, napi_callback_info info)
 {
     NETMGR_LOG_D("On");
     size_t argc = ARGV_NUM_2;
-    napi_value argv[] = {nullptr, nullptr};
+    napi_value argv[] = { nullptr, nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
     NETMGR_LOG_D("Off agvc = %{public}d", static_cast<int32_t>(argc));
-    NetPolicyAsyncContext *context = std::make_unique<NetPolicyAsyncContext>().release();
+    NetPolicyAsyncContext* context = std::make_unique<NetPolicyAsyncContext>().release();
     NAPI_CALL(env, napi_get_value_string_utf8(env, argv[ARGV_INDEX_0], context->eventContent, EVENT_CONTENT_MAX_BYTE,
-                                              &(context->eventContentRealBytes)));
+                       &(context->eventContentRealBytes)));
     NETMGR_LOG_D("Off eventContent = [%{public}s]", context->eventContent);
     std::string content = context->eventContent;
     napi_value result = nullptr;
@@ -885,26 +884,21 @@ static napi_value CreateNetUidPolicy(napi_env env, napi_value exports)
     napi_property_descriptor desc[] = {
         DECLARE_NAPI_STATIC_PROPERTY(
             "NET_POLICY_NONE", NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(NetUidPolicy::NET_POLICY_NONE))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NET_POLICY_ALLOW_METERED_BACKGROUND",
+        DECLARE_NAPI_STATIC_PROPERTY("NET_POLICY_ALLOW_METERED_BACKGROUND",
             NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(NetUidPolicy::NET_POLICY_ALLOW_METERED_BACKGROUND))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NET_POLICY_TEMPORARY_ALLOW_METERED",
+        DECLARE_NAPI_STATIC_PROPERTY("NET_POLICY_TEMPORARY_ALLOW_METERED",
             NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(NetUidPolicy::NET_POLICY_TEMPORARY_ALLOW_METERED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NET_POLICY_REJECT_METERED_BACKGROUND",
-            NapiCommon::NapiValueByInt32(env,
-                                         static_cast<int32_t>(NetUidPolicy::NET_POLICY_REJECT_METERED_BACKGROUND))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NET_POLICY_ALLOW_ALL",
+        DECLARE_NAPI_STATIC_PROPERTY("NET_POLICY_REJECT_METERED_BACKGROUND",
+            NapiCommon::NapiValueByInt32(
+                env, static_cast<int32_t>(NetUidPolicy::NET_POLICY_REJECT_METERED_BACKGROUND))),
+        DECLARE_NAPI_STATIC_PROPERTY("NET_POLICY_ALLOW_ALL",
             NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(NetUidPolicy::NET_POLICY_ALLOW_ALL))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "NET_POLICY_REJECT_ALL",
+        DECLARE_NAPI_STATIC_PROPERTY("NET_POLICY_REJECT_ALL",
             NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(NetUidPolicy::NET_POLICY_REJECT_ALL))),
     };
     napi_value result = nullptr;
     napi_define_class(env, "NetUidPolicy", NAPI_AUTO_LENGTH, NapiCommon::CreateEnumConstructor, nullptr,
-                      sizeof(desc) / sizeof(*desc), desc, &result);
+        sizeof(desc) / sizeof(*desc), desc, &result);
     napi_set_named_property(env, exports, "NetUidPolicy", result);
     return exports;
 }
@@ -913,21 +907,18 @@ static napi_value CreateBackgroundPolicy(napi_env env, napi_value exports)
 {
     napi_property_descriptor desc[] = {
         DECLARE_NAPI_STATIC_PROPERTY(
-            "BACKGROUND_POLICY_DISABLE",
-            NapiCommon::NapiValueByInt32(env,
-                                         static_cast<int32_t>(NetBackgroundPolicy::NET_BACKGROUND_POLICY_DISABLE))),
+            "BACKGROUND_POLICY_DISABLE", NapiCommon::NapiValueByInt32(env,
+                                             static_cast<int32_t>(NetBackgroundPolicy::NET_BACKGROUND_POLICY_DISABLE))),
+        DECLARE_NAPI_STATIC_PROPERTY("BACKGROUND_POLICY_ALLOWLISTED",
+            NapiCommon::NapiValueByInt32(
+                env, static_cast<int32_t>(NetBackgroundPolicy::NET_BACKGROUND_POLICY_ALLOWLISTED))),
         DECLARE_NAPI_STATIC_PROPERTY(
-            "BACKGROUND_POLICY_ALLOWLISTED",
-            NapiCommon::NapiValueByInt32(env,
-                                         static_cast<int32_t>(NetBackgroundPolicy::NET_BACKGROUND_POLICY_ALLOWLISTED))),
-        DECLARE_NAPI_STATIC_PROPERTY(
-            "BACKGROUND_POLICY_ENABLED",
-            NapiCommon::NapiValueByInt32(env,
-                                         static_cast<int32_t>(NetBackgroundPolicy::NET_BACKGROUND_POLICY_ENABLED))),
+            "BACKGROUND_POLICY_ENABLED", NapiCommon::NapiValueByInt32(env,
+                                             static_cast<int32_t>(NetBackgroundPolicy::NET_BACKGROUND_POLICY_ENABLED))),
     };
     napi_value result = nullptr;
     napi_define_class(env, "BackgroundPolicy", NAPI_AUTO_LENGTH, NapiCommon::CreateEnumConstructor, nullptr,
-                      sizeof(desc) / sizeof(*desc), desc, &result);
+        sizeof(desc) / sizeof(*desc), desc, &result);
     napi_set_named_property(env, exports, "BackgroundPolicy", result);
     return exports;
 }
@@ -935,14 +926,14 @@ static napi_value CreateBackgroundPolicy(napi_env env, napi_value exports)
 static napi_value CreateMeteringMode(napi_env env, napi_value exports)
 {
     napi_property_descriptor desc[] = {
-        DECLARE_NAPI_STATIC_PROPERTY("UN_METERED",
-                                     NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(MeteringMode::UN_METERED))),
-        DECLARE_NAPI_STATIC_PROPERTY("METERED",
-                                     NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(MeteringMode::METERED))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "UN_METERED", NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(MeteringMode::UN_METERED))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "METERED", NapiCommon::NapiValueByInt32(env, static_cast<int32_t>(MeteringMode::METERED))),
     };
     napi_value result = nullptr;
     napi_define_class(env, "MeteringMode", NAPI_AUTO_LENGTH, NapiCommon::CreateEnumConstructor, nullptr,
-                      sizeof(desc) / sizeof(*desc), desc, &result);
+        sizeof(desc) / sizeof(*desc), desc, &result);
     napi_set_named_property(env, exports, "MeteringMode", result);
     return exports;
 }
@@ -962,8 +953,8 @@ static napi_module _netPolicyModule = {
     .nm_filename = nullptr,
     .nm_register_func = NapiNetPolicy::RegisterNetPolicyInterface,
     .nm_modname = "net.policy",
-    .nm_priv = ((void *)0),
-    .reserved = {0},
+    .nm_priv = ((void*)0),
+    .reserved = { 0 },
 };
 
 extern "C" __attribute__((constructor)) void RegisterNetPolicyModule(void)

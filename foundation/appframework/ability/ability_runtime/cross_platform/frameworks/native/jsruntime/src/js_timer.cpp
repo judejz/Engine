@@ -36,12 +36,12 @@ namespace OHOS {
 namespace AbilityRuntime {
 namespace {
 class JsTimer;
-    
+
 std::atomic<uint32_t> g_callbackId(1);
 
 class JsTimer final {
 public:
-    JsTimer(JsRuntime& jsRuntime, const std::shared_ptr<NativeReference>& jsFunction, const std::string &name,
+    JsTimer(JsRuntime& jsRuntime, const std::shared_ptr<NativeReference>& jsFunction, const std::string& name,
         int64_t interval, bool isInterval)
         : jsRuntime_(jsRuntime), jsFunction_(jsFunction), name_(name), interval_(interval), isInterval_(isInterval)
     {}
@@ -95,13 +95,13 @@ napi_value StartTimeoutOrInterval(napi_env env, napi_callback_info info, bool is
         return nullptr;
     }
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
 
     // parameter check, must have at least 2 params
-    if (argc < 2 ||!CheckTypeForNapiValue(env, argv[0], napi_function)
-        || !CheckTypeForNapiValue(env, argv[1], napi_number)) {
+    if (argc < 2 || !CheckTypeForNapiValue(env, argv[0], napi_function) ||
+        !CheckTypeForNapiValue(env, argv[1], napi_number)) {
         HILOG_ERROR("Set callback timer failed with invalid parameter.");
         return CreateJsUndefined(env);
     }
@@ -147,7 +147,7 @@ napi_value StopTimeoutOrInterval(napi_env env, napi_callback_info info)
         return nullptr;
     }
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr));
 
@@ -167,12 +167,12 @@ napi_value StopTimeoutOrInterval(napi_env env, napi_callback_info info)
     jsRuntime.RemoveTask(name);
     return CreateJsUndefined(env);
 }
-}
+} // namespace
 
 void InitTimerModule(napi_env env, napi_value globalObject)
 {
     HILOG_DEBUG("InitTimerModule begin.");
-    const char *moduleName = "JsTimer";
+    const char* moduleName = "JsTimer";
     BindNativeFunction(env, globalObject, "setTimeout", moduleName, StartTimeout);
     BindNativeFunction(env, globalObject, "setInterval", moduleName, StartInterval);
     BindNativeFunction(env, globalObject, "clearTimeout", moduleName, StopTimeoutOrInterval);

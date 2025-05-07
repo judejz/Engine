@@ -85,7 +85,7 @@ static void SystemCallSetThreadName(const std::string& name)
 namespace OHOS {
 namespace Rosen {
 namespace {
-    static constexpr uint64_t REFRESH_PERIOD = 16666667;
+static constexpr uint64_t REFRESH_PERIOD = 16666667;
 }
 
 void SendFrameEvent(bool start)
@@ -104,8 +104,8 @@ RSRenderThread& RSRenderThread::Instance()
 
 RSRenderThread::RSRenderThread()
 {
-    static std::function<std::shared_ptr<Drawing::Typeface> (uint64_t)> customTypefaceQueryfunc =
-    [] (uint64_t globalUniqueId) -> std::shared_ptr<Drawing::Typeface> {
+    static std::function<std::shared_ptr<Drawing::Typeface>(uint64_t)> customTypefaceQueryfunc =
+        [](uint64_t globalUniqueId) -> std::shared_ptr<Drawing::Typeface> {
         return RSTypefaceCache::Instance().GetDrawingTypefaceCache(globalUniqueId);
     };
     Drawing::DrawOpItem::SetTypefaceQueryCallBack(customTypefaceQueryfunc);
@@ -117,8 +117,8 @@ RSRenderThread::RSRenderThread()
 #endif
         prevTimestamp_ = timestamp_;
         ProcessCommands();
-        ROSEN_LOGD("RSRenderThread DrawFrame(%{public}" PRIu64 ") in %{public}s",
-            prevTimestamp_, renderContext_ ? "GPU" : "CPU");
+        ROSEN_LOGD("RSRenderThread DrawFrame(%{public}" PRIu64 ") in %{public}s", prevTimestamp_,
+            renderContext_ ? "GPU" : "CPU");
         Animate(prevTimestamp_);
         Render();
         SendCommands();
@@ -258,7 +258,7 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
     }
 #endif
 #else
-#if (defined(RS_ENABLE_GL) || defined (RS_ENABLE_VK)) && !defined(ROSEN_PREVIEW)
+#if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)) && !defined(ROSEN_PREVIEW)
     if (renderContext_ == nullptr) {
         renderContext_ = new RenderContext();
         ROSEN_LOGD("Create RenderContext");
@@ -273,10 +273,10 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
         }
 #endif
 #ifdef RS_ENABLE_VK
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        renderContext_->SetUpGpuContext(nullptr);
-    }
+        if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+            renderContext_->SetUpGpuContext(nullptr);
+        }
 #endif
 #endif
     }
@@ -366,8 +366,8 @@ void RSRenderThread::UpdateWindowStatus(bool active)
     } else {
         activeWindowCnt_--;
     }
-    ROSEN_LOGD("RSRenderThread UpdateWindowStatus %{public}d, cur activeWindowCnt_ %{public}d",
-        active, activeWindowCnt_.load());
+    ROSEN_LOGD("RSRenderThread UpdateWindowStatus %{public}d, cur activeWindowCnt_ %{public}d", active,
+        activeWindowCnt_.load());
 }
 
 void RSRenderThread::ProcessCommands()
@@ -445,8 +445,7 @@ void RSRenderThread::PrepareCommandForCrossPlatform(std::vector<std::unique_ptr<
     uint64_t firstCmdTimestamp = cmds_[0]->GetTimestamp();
     uint64_t lastCmdTimestamp = cmds_.back()->GetTimestamp();
     while (index < cmds_.size()) {
-        if (cmds_[index]->GetTimestamp() <
-            std::max({timestamp_, firstCmdTimestamp + 1, lastCmdTimestamp})) {
+        if (cmds_[index]->GetTimestamp() < std::max({ timestamp_, firstCmdTimestamp + 1, lastCmdTimestamp })) {
             index++;
         } else {
             break;
@@ -483,19 +482,20 @@ void RSRenderThread::Animate(uint64_t timestamp)
     // iterate and animate all animating nodes, remove if animation finished
     EraseIf(context_->animatingNodeList_,
         [timestamp, &needRequestNextVsync, &isCalculateAnimationValue](const auto& iter) -> bool {
-        auto node = iter.second.lock();
-        if (node == nullptr) {
-            ROSEN_LOGD("RSRenderThread::Animate removing expired animating node");
-            return true;
-        }
-        auto [hasRunningAnimation, nodeNeedRequestNextVsync, nodeCalculateAnimationValue] = node->Animate(timestamp);
-        if (!hasRunningAnimation) {
-            ROSEN_LOGD("RSRenderThread::Animate removing finished animating node %{public}" PRIu64, node->GetId());
-        }
-        needRequestNextVsync = needRequestNextVsync || nodeNeedRequestNextVsync;
-        isCalculateAnimationValue = isCalculateAnimationValue || nodeCalculateAnimationValue;
-        return !hasRunningAnimation;
-    });
+            auto node = iter.second.lock();
+            if (node == nullptr) {
+                ROSEN_LOGD("RSRenderThread::Animate removing expired animating node");
+                return true;
+            }
+            auto [hasRunningAnimation, nodeNeedRequestNextVsync, nodeCalculateAnimationValue] =
+                node->Animate(timestamp);
+            if (!hasRunningAnimation) {
+                ROSEN_LOGD("RSRenderThread::Animate removing finished animating node %{public}" PRIu64, node->GetId());
+            }
+            needRequestNextVsync = needRequestNextVsync || nodeNeedRequestNextVsync;
+            isCalculateAnimationValue = isCalculateAnimationValue || nodeCalculateAnimationValue;
+            return !hasRunningAnimation;
+        });
     if (!isCalculateAnimationValue && needRequestNextVsync) {
         RS_TRACE_NAME("Animation running empty");
     }

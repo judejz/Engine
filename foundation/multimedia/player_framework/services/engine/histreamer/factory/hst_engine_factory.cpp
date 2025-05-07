@@ -44,12 +44,12 @@ public:
     std::unique_ptr<IPlayerEngine> CreatePlayerEngine(int32_t uid = 0, int32_t pid = 0, uint32_t tokenId = 0) override;
 #endif
 #ifdef SUPPORT_RECORDER
-    std::unique_ptr<IRecorderEngine> CreateRecorderEngine(int32_t appUid, int32_t appPid, uint32_t appTokenId,
-        uint64_t appFullTokenId) override;
+    std::unique_ptr<IRecorderEngine> CreateRecorderEngine(
+        int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId) override;
 #endif
 #ifdef SUPPORT_TRANSCODER
-    std::unique_ptr<ITransCoderEngine> CreateTransCoderEngine(int32_t appUid, int32_t appPid, uint32_t appTokenId,
-        uint64_t appFullTokenId) override;
+    std::unique_ptr<ITransCoderEngine> CreateTransCoderEngine(
+        int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId) override;
 #endif
 #ifdef SUPPORT_METADATA
     std::unique_ptr<IAVMetadataHelperEngine> CreateAVMetadataHelperEngine() override;
@@ -63,7 +63,7 @@ int32_t HstEngineFactory::Score(Scene scene, const int32_t& appUid, const std::s
     (void)uri;
 
     std::string bundleName = GetClientBundleName(appUid);
-    (void) bundleName;
+    (void)bundleName;
     return MAX_SCORE;
 }
 
@@ -72,8 +72,8 @@ std::unique_ptr<IRecorderEngine> HstEngineFactory::CreateRecorderEngine(
     int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId)
 {
     MEDIA_LOG_E("CreateRecorderEngine enter.");
-    auto recorder = std::unique_ptr<HiRecorderImpl>(new (std::nothrow) HiRecorderImpl(
-        appUid, appPid, appTokenId, appFullTokenId));
+    auto recorder =
+        std::unique_ptr<HiRecorderImpl>(new (std::nothrow) HiRecorderImpl(appUid, appPid, appTokenId, appFullTokenId));
     if (recorder && recorder->Init() == 0) {
         return recorder;
     }
@@ -100,8 +100,7 @@ std::unique_ptr<ITransCoderEngine> HstEngineFactory::CreateTransCoderEngine(
 std::unique_ptr<IPlayerEngine> HstEngineFactory::CreatePlayerEngine(int32_t uid, int32_t pid, uint32_t tokenId)
 {
     MEDIA_LOG_I("Hst CreatePlayerEngine enter.");
-    auto player = std::unique_ptr<HiPlayerImpl>(new (std::nothrow) HiPlayerImpl(
-        uid, pid, tokenId, 0));
+    auto player = std::unique_ptr<HiPlayerImpl>(new (std::nothrow) HiPlayerImpl(uid, pid, tokenId, 0));
     if (player) {
         return player;
     }
@@ -128,7 +127,7 @@ std::unique_ptr<IAVMetadataHelperEngine> HstEngineFactory::CreateAVMetadataHelpe
 #ifdef __cplusplus
 extern "C" {
 #endif
-__attribute__((visibility("default"))) OHOS::Media::IEngineFactory *CreateEngineFactory()
+__attribute__((visibility("default"))) OHOS::Media::IEngineFactory* CreateEngineFactory()
 {
     return new (std::nothrow) OHOS::Media::HstEngineFactory();
 }

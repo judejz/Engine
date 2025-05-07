@@ -54,9 +54,9 @@ private:
 
 class NapiDrmError {
 public:
-    static napi_status ThrowError(napi_env env, const char *napiMessage, int32_t napiCode);
+    static napi_status ThrowError(napi_env env, const char* napiMessage, int32_t napiCode);
     static void ThrowError(napi_env env, int32_t code);
-    static std::string GetMessageByCode(int32_t &code);
+    static std::string GetMessageByCode(int32_t& code);
 };
 } // namespace DrmStandard
 } // namespace OHOS

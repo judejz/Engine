@@ -24,29 +24,29 @@
 
 namespace OHOS::Plugin::Request {
 struct DeleteRefHolder {
-    napi_env env {nullptr};
-    napi_ref ref {nullptr};
+    napi_env env { nullptr };
+    napi_ref ref { nullptr };
 };
 
-void DestoryDeleteWork(uv_work_t *work)
+void DestoryDeleteWork(uv_work_t* work)
 {
     if (work == nullptr) {
         return;
     }
     if (work->data != nullptr) {
-        delete (reinterpret_cast<DeleteRefHolder *>(work->data));
+        delete (reinterpret_cast<DeleteRefHolder*>(work->data));
     }
     delete work;
 }
 
-void OnDeleteRefWork(uv_work_t *work, int status)
+void OnDeleteRefWork(uv_work_t* work, int status)
 {
     REQUEST_HILOGI("start");
     if (work == nullptr) {
         REQUEST_HILOGE("work is null");
         return;
     }
-    DeleteRefHolder *deleteRefHolder = reinterpret_cast<DeleteRefHolder *>(work->data);
+    DeleteRefHolder* deleteRefHolder = reinterpret_cast<DeleteRefHolder*>(work->data);
     if (deleteRefHolder == nullptr) {
         REQUEST_HILOGE("deleteRefHolder is invalid");
         DestoryDeleteWork(work);
@@ -61,9 +61,7 @@ void OnDeleteRefWork(uv_work_t *work, int status)
     DestoryDeleteWork(work);
 }
 
-JsRefHolder::JsRefHolder(napi_env env, napi_ref ref) : env_(env), ref_(ref)
-{
-}
+JsRefHolder::JsRefHolder(napi_env env, napi_ref ref) : env_(env), ref_(ref) {}
 
 JsRefHolder::~JsRefHolder()
 {
@@ -72,18 +70,18 @@ JsRefHolder::~JsRefHolder()
         return;
     }
     REQUEST_HILOGI("delete reference");
-    uv_loop_s *loop;
+    uv_loop_s* loop;
     napi_status napiStatus = napi_get_uv_event_loop(env_, &loop);
     if (napiStatus != napi_ok || loop == nullptr) {
         REQUEST_HILOGE("napi_get_uv_event_loop fail");
         return;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         REQUEST_HILOGE("work is null");
         return;
     }
-    DeleteRefHolder *deleteRefHolder = new (std::nothrow) DeleteRefHolder();
+    DeleteRefHolder* deleteRefHolder = new (std::nothrow) DeleteRefHolder();
     if (deleteRefHolder == nullptr) {
         REQUEST_HILOGE("deleteRefHolder is null");
         delete work;
@@ -91,8 +89,9 @@ JsRefHolder::~JsRefHolder()
     }
     deleteRefHolder->env = env_;
     deleteRefHolder->ref = ref_;
-    work->data = reinterpret_cast<void *>(deleteRefHolder);
-    if (uv_queue_work(loop, work, [](uv_work_t *work) {}, OnDeleteRefWork) != 0) {
+    work->data = reinterpret_cast<void*>(deleteRefHolder);
+    if (uv_queue_work(
+            loop, work, [](uv_work_t* work) {}, OnDeleteRefWork) != 0) {
         REQUEST_HILOGE("uv_queue_work fail");
         DestoryDeleteWork(work);
     }

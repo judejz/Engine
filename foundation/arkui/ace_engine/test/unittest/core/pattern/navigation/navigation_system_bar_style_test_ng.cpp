@@ -208,13 +208,11 @@ HWTEST_F(NavigationSystemBarStyleTestNg, SetSystemBarStyle001, TestSize.Level1)
     auto windowManager = pipeline->GetWindowManager();
     ASSERT_NE(windowManager, nullptr);
     std::optional<RefPtr<SystemBarStyle>> styleForSet;
-    windowManager->SetSetSystemBarStyleCallBack([&styleForSet](const RefPtr<SystemBarStyle>& style) {
-        styleForSet = style;
-    });
+    windowManager->SetSetSystemBarStyleCallBack(
+        [&styleForSet](const RefPtr<SystemBarStyle>& style) { styleForSet = style; });
     std::optional<RefPtr<SystemBarStyle>> styleForGet = AceType::MakeRefPtr<MockSystemBarStyle>();
-    windowManager->SetGetSystemBarStyleCallBack([&styleForGet]() -> RefPtr<SystemBarStyle> {
-        return styleForGet.value();
-    });
+    windowManager->SetGetSystemBarStyleCallBack(
+        [&styleForGet]() -> RefPtr<SystemBarStyle> { return styleForGet.value(); });
 
     /**
      * @tc.steps: step3. create newStyle1, call NavigationPattern.SetSystemBarStyle.

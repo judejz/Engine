@@ -93,18 +93,18 @@ void SwiperHelper::SaveDigitIndicatorProperty(const RefPtr<FrameNode>& indicator
     if (digitalParams->dimBottom.has_value()) {
         indicatorProps->UpdateBottom(digitalParams->dimBottom.value());
     }
-    indicatorProps->UpdateFontColor(digitalParams->fontColor.value_or(
-        theme->GetDigitalIndicatorTextStyle().GetTextColor()));
-    indicatorProps->UpdateSelectedFontColor(digitalParams->selectedFontColor.value_or(
-        theme->GetDigitalIndicatorTextStyle().GetTextColor()));
+    indicatorProps->UpdateFontColor(
+        digitalParams->fontColor.value_or(theme->GetDigitalIndicatorTextStyle().GetTextColor()));
+    indicatorProps->UpdateSelectedFontColor(
+        digitalParams->selectedFontColor.value_or(theme->GetDigitalIndicatorTextStyle().GetTextColor()));
     indicatorProps->UpdateFontSize(
         digitalParams->fontSize.value_or(theme->GetDigitalIndicatorTextStyle().GetFontSize()));
-    indicatorProps->UpdateSelectedFontSize(digitalParams->selectedFontSize.value_or(
-        theme->GetDigitalIndicatorTextStyle().GetFontSize()));
-    indicatorProps->UpdateFontWeight(digitalParams->fontWeight.value_or(
-        theme->GetDigitalIndicatorTextStyle().GetFontWeight()));
-    indicatorProps->UpdateSelectedFontWeight(digitalParams->selectedFontWeight.value_or(
-        theme->GetDigitalIndicatorTextStyle().GetFontWeight()));
+    indicatorProps->UpdateSelectedFontSize(
+        digitalParams->selectedFontSize.value_or(theme->GetDigitalIndicatorTextStyle().GetFontSize()));
+    indicatorProps->UpdateFontWeight(
+        digitalParams->fontWeight.value_or(theme->GetDigitalIndicatorTextStyle().GetFontWeight()));
+    indicatorProps->UpdateSelectedFontWeight(
+        digitalParams->selectedFontWeight.value_or(theme->GetDigitalIndicatorTextStyle().GetFontWeight()));
     auto props = swiper.GetLayoutProperty<SwiperLayoutProperty>();
     CHECK_NULL_VOID(props);
     props->UpdateLeft(digitalParams->dimLeft.value_or(0.0_vp));

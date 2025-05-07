@@ -34,22 +34,22 @@ class IPlayerEngineObs : public std::enable_shared_from_this<IPlayerEngineObs> {
 public:
     virtual ~IPlayerEngineObs() = default;
     virtual void OnError(PlayerErrorType errorType, int32_t errorCode) = 0;
-    virtual void OnErrorMessage(int32_t errorCode, const std::string &errorMsg)
+    virtual void OnErrorMessage(int32_t errorCode, const std::string& errorMsg)
     {
         (void)errorCode;
         (void)errorMsg;
     }
-    virtual void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) = 0;
+    virtual void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody) = 0;
 };
 
 class IPlayerEngine {
 public:
     virtual ~IPlayerEngine() = default;
 
-    virtual int32_t SetSource(const std::string &url) = 0;
-    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) = 0;
-    virtual int32_t SetObs(const std::weak_ptr<IPlayerEngineObs> &obs) = 0;
-    virtual int32_t AddSubSource(const std::string &url)
+    virtual int32_t SetSource(const std::string& url) = 0;
+    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) = 0;
+    virtual int32_t SetObs(const std::weak_ptr<IPlayerEngineObs>& obs) = 0;
+    virtual int32_t AddSubSource(const std::string& url)
     {
         (void)url;
         return 0;
@@ -83,25 +83,24 @@ public:
     virtual int32_t Reset() = 0;
     virtual int32_t SetVolume(float leftVolume, float rightVolume) = 0;
     virtual int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) = 0;
-    virtual int32_t GetCurrentTime(int32_t &currentTime) = 0;
-    virtual int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) = 0;
-    virtual int32_t GetPlaybackInfo(Format &playbackInfo) = 0;
-    virtual int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) = 0;
-    virtual int32_t GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+    virtual int32_t GetCurrentTime(int32_t& currentTime) = 0;
+    virtual int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) = 0;
+    virtual int32_t GetPlaybackInfo(Format& playbackInfo) = 0;
+    virtual int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) = 0;
+    virtual int32_t GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
     {
         (void)subtitleTrack;
         return 0;
     }
     virtual int32_t GetVideoWidth() = 0;
     virtual int32_t GetVideoHeight() = 0;
-    virtual int32_t GetDuration(int32_t &duration) = 0;
+    virtual int32_t GetDuration(int32_t& duration) = 0;
     virtual int32_t SetPlaybackSpeed(PlaybackRateMode mode) = 0;
-    virtual int32_t GetPlaybackSpeed(PlaybackRateMode &mode) = 0;
-    virtual int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) = 0;
+    virtual int32_t GetPlaybackSpeed(PlaybackRateMode& mode) = 0;
+    virtual int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) = 0;
     virtual int32_t SetVideoSurface(sptr<Surface> surface) = 0;
 
-    virtual int32_t SetDecryptConfig(const sptr<OHOS::DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp)
+    virtual int32_t SetDecryptConfig(const sptr<OHOS::DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
     {
         (void)keySessionProxy;
         (void)svp;
@@ -109,7 +108,7 @@ public:
     }
 
     virtual int32_t SetLooping(bool loop) = 0;
-    virtual int32_t SetParameter(const Format &param) = 0;
+    virtual int32_t SetParameter(const Format& param) = 0;
     virtual int32_t SelectBitRate(uint32_t bitRate)
     {
         (void)bitRate;
@@ -120,8 +119,8 @@ public:
         (void)videoScaleType;
         return 0;
     }
-    virtual int32_t SetAudioRendererInfo(const int32_t contentType, const int32_t streamUsage,
-        const int32_t rendererFlag)
+    virtual int32_t SetAudioRendererInfo(
+        const int32_t contentType, const int32_t streamUsage, const int32_t rendererFlag)
     {
         (void)contentType;
         (void)streamUsage;
@@ -133,7 +132,7 @@ public:
         (void)interruptMode;
         return 0;
     }
-    
+
     virtual int32_t SelectTrack(int32_t index, PlayerSwitchMode mode = PlayerSwitchMode::SWITCH_SMOOTH)
     {
         (void)index;
@@ -145,7 +144,7 @@ public:
         (void)index;
         return 0;
     }
-    virtual int32_t GetCurrentTrack(int32_t trackType, int32_t &index)
+    virtual int32_t GetCurrentTrack(int32_t trackType, int32_t& index)
     {
         (void)trackType;
         (void)index;
@@ -156,7 +155,7 @@ public:
         (void)effectMode;
         return 0;
     }
-    virtual int32_t GetAudioEffectMode(int32_t &effectMode)
+    virtual int32_t GetAudioEffectMode(int32_t& effectMode)
     {
         (void)effectMode;
         return 0;

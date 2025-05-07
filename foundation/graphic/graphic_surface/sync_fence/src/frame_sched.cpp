@@ -83,7 +83,7 @@ void* FrameSched::LoadSymbol(const char* symName)
         return nullptr;
     }
 
-    void *funcSym = dlsym(schedHandle_, symName);
+    void* funcSym = dlsym(schedHandle_, symName);
     if (funcSym == nullptr) {
         LOGE("Get %{public}s symbol failed: %{public}s\n", symName, dlerror());
         return nullptr;

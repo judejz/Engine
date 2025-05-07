@@ -97,7 +97,7 @@ void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityConnectDone(
     data.WriteString16(u"UIExtensionProvider");
     data.WriteString16(u"parameters");
     data.WriteString16(Str8ToStr16(tmpParameters));
- 
+
     int32_t ret = remoteObject->SendRequest(IAbilityConnection::ON_ABILITY_CONNECT_DONE, data, reply, option);
     if (ret != ERR_OK) {
         NETMGR_LOG_E("Show power dialog is failed:%{public}d", ret);
@@ -116,7 +116,7 @@ void NetAccessPolicyDialogImpl::DialogAbilityConnection::OnAbilityDisconnectDone
     g_isDialogShow = false;
 }
 
-INetAccessPolicyDialog *GetNetAccessPolicyDialog()
+INetAccessPolicyDialog* GetNetAccessPolicyDialog()
 {
     static NetAccessPolicyDialogImpl impl;
     return &impl;

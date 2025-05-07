@@ -20,11 +20,10 @@
 #include "input_manager.h"
 #include "mmi_log.h"
 
-
 namespace OHOS {
 namespace MMI {
 template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -46,8 +45,8 @@ void MoveMouseFuzzTest(const uint8_t* data, size_t size)
     startPos += GetObject<int32_t>(mouseY, data + startPos, size - startPos);
     InputManager::GetInstance()->MoveMouse(mouseX, mouseY);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -56,4 +55,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::MoveMouseFuzzTest(data, size);
     return 0;
 }
-

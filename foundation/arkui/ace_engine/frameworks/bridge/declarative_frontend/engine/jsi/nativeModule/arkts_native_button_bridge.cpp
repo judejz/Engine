@@ -351,9 +351,9 @@ ArkUINativeModuleValue ButtonBridge::ResetFontFamily(ArkUIRuntimeCallInfo* runti
     return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue ButtonBridge::SetBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo)
+ArkUINativeModuleValue ButtonBridge::SetBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
@@ -367,9 +367,9 @@ ArkUINativeModuleValue ButtonBridge::SetBackgroundColor(ArkUIRuntimeCallInfo *ru
     return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue ButtonBridge::ResetBackgroundColor(ArkUIRuntimeCallInfo *runtimeCallInfo)
+ArkUINativeModuleValue ButtonBridge::ResetBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
@@ -520,7 +520,7 @@ void ParseBorderRadius(EcmaVM* vm, const Local<JSValueRef>& args, std::optional<
     }
 }
 
-void PushBorderRadiusVector(const std::optional<CalcDimension>& valueDim, std::vector<ArkUI_Float32> &options)
+void PushBorderRadiusVector(const std::optional<CalcDimension>& valueDim, std::vector<ArkUI_Float32>& options)
 {
     options.push_back(static_cast<ArkUI_Float32>(valueDim.has_value()));
     if (valueDim.has_value()) {
@@ -633,7 +633,7 @@ ArkUINativeModuleValue ButtonBridge::SetButtonSize(ArkUIRuntimeCallInfo* runtime
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); // 0:node info
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
-    Local<JSValueRef> widthArgs = runtimeCallInfo->GetCallArgRef(1); // 1:width value
+    Local<JSValueRef> widthArgs = runtimeCallInfo->GetCallArgRef(1);  // 1:width value
     Local<JSValueRef> heightArgs = runtimeCallInfo->GetCallArgRef(2); // 2:height value
     CalcDimension width;
     std::string widthStr;
@@ -745,16 +745,16 @@ ArkUINativeModuleValue ButtonBridge::SetContentModifierBuilder(ArkUIRuntimeCallI
     }
     panda::CopyableGlobal<panda::ObjectRef> obj(vm, secondArg);
     auto containerId = Container::CurrentId();
-    ButtonModelNG::SetBuilderFunc(frameNode, [vm, frameNode, obj = std::move(obj), containerId](
-            ButtonConfiguration config) -> RefPtr<FrameNode> {
+    ButtonModelNG::SetBuilderFunc(
+        frameNode, [vm, frameNode, obj = std::move(obj), containerId](ButtonConfiguration config) -> RefPtr<FrameNode> {
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             const char* keyOfButton[] = { "label", "pressed", "enabled", "triggerClick" };
             Local<JSValueRef> valuesOfButton[] = { panda::StringRef::NewFromUtf8(vm, config.label_.c_str()),
                 panda::BooleanRef::New(vm, config.pressed_), panda::BooleanRef::New(vm, config.enabled_),
                 panda::FunctionRef::New(vm, JsButtonClickCallback) };
-            auto button = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keyOfButton),
-                keyOfButton, valuesOfButton);
+            auto button =
+                panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keyOfButton), keyOfButton, valuesOfButton);
             button->SetNativePointerFieldCount(vm, 1);
             button->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[CALL_ARG_2] = { context, button };

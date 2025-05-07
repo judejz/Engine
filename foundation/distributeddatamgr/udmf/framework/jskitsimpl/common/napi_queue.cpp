@@ -69,7 +69,7 @@ void ContextBase::GetCbInfo(napi_env envi, napi_callback_info info, NapiCbInfoPa
     }
 }
 
-napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string &name,
+napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string& name,
     NapiAsyncExecute execute, NapiAsyncComplete complete)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork name = %{public}s", name.c_str());
@@ -89,11 +89,12 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
     LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork create string start");
     napi_create_string_utf8(ctxt->env, name.c_str(), NAPI_AUTO_LENGTH, &resource);
     LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork create string finish");
-    napi_create_async_work(ctxt->env, nullptr, resource,
-        [](napi_env env, void *data) {
+    napi_create_async_work(
+        ctxt->env, nullptr, resource,
+        [](napi_env env, void* data) {
             LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork start execute");
             ASSERT_VOID(data != nullptr, "no data");
-            auto ctxt = reinterpret_cast<ContextBase *>(data);
+            auto ctxt = reinterpret_cast<ContextBase*>(data);
             LOG_DEBUG(UDMF_KITS_NAPI, "napi_async_execute_callback ctxt->status = %{public}d", ctxt->status);
             if (ctxt->execute && ctxt->status == napi_ok) {
                 LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork do user design execute");
@@ -101,10 +102,10 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
             }
             LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork finish execute");
         },
-        [](napi_env env, napi_status status, void *data) {
+        [](napi_env env, napi_status status, void* data) {
             LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork start output");
             ASSERT_VOID(data != nullptr, "no data");
-            auto ctxt = reinterpret_cast<ContextBase *>(data);
+            auto ctxt = reinterpret_cast<ContextBase*>(data);
             LOG_DEBUG(UDMF_KITS_NAPI, "napi_async_complete_callback status = %{public}d, ctxt->status = %{public}d",
                 status, ctxt->status);
             if ((status != napi_ok) && (ctxt->status == napi_ok)) {
@@ -118,13 +119,13 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
             GenerateOutput(ctxt);
             LOG_DEBUG(UDMF_KITS_NAPI, "NapiQueue::AsyncWork finish output");
         },
-        reinterpret_cast<void *>(ctxt.get()), &ctxt->work);
+        reinterpret_cast<void*>(ctxt.get()), &ctxt->work);
     napi_queue_async_work(ctxt->env, ctxt->work);
     ctxt->hold = ctxt; // save crossing-thread ctxt.
     return promise;
 }
 
-void NapiQueue::GenerateOutput(ContextBase *ctxt)
+void NapiQueue::GenerateOutput(ContextBase* ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "GenerateOutput start");
     napi_value result[RESULT_ALL] = { nullptr };

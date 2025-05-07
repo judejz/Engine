@@ -35,11 +35,11 @@ public:
     DISALLOW_COPY_AND_MOVE(JsInputMonitorManager);
     ~JsInputMonitorManager() = default;
 
-    void AddMonitor(napi_env jsEnv, const std::string &typeName,
-        std::vector<Rect> hotRectArea, int32_t rectTotal, napi_value callback, const int32_t fingers = 0);
-    void AddMonitor(napi_env jsEnv, const std::string &typeName, napi_value callback, const int32_t fingers = 0);
-    void RemoveMonitor(napi_env jsEnv, const std::string &typeName, napi_value callback, const int32_t fingers = 0);
-    void RemoveMonitor(napi_env jsEnv, const std::string &typeName, const int32_t fingers = 0);
+    void AddMonitor(napi_env jsEnv, const std::string& typeName, std::vector<Rect> hotRectArea, int32_t rectTotal,
+        napi_value callback, const int32_t fingers = 0);
+    void AddMonitor(napi_env jsEnv, const std::string& typeName, napi_value callback, const int32_t fingers = 0);
+    void RemoveMonitor(napi_env jsEnv, const std::string& typeName, napi_value callback, const int32_t fingers = 0);
+    void RemoveMonitor(napi_env jsEnv, const std::string& typeName, const int32_t fingers = 0);
     void RemoveMonitor(napi_env jsEnv);
     void OnPointerEventByMonitorId(int32_t id, int32_t fingers, std::shared_ptr<PointerEvent> pointEvent);
     const std::shared_ptr<JsInputMonitor> GetMonitor(int32_t id, int32_t fingers);
@@ -53,10 +53,10 @@ private:
     bool IsExisting(napi_env env);
     void RemoveEnv(std::map<napi_env, napi_ref>::iterator it);
     void RemoveAllEnv();
-    bool IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor,
-        napi_env jsEnv, const std::string &typeName, napi_value callback, const int32_t fingers);
-    bool IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor,
-        napi_env jsEnv, const std::string &typeName, const int32_t fingers);
+    bool IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor, napi_env jsEnv,
+        const std::string& typeName, napi_value callback, const int32_t fingers);
+    bool IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor, napi_env jsEnv,
+        const std::string& typeName, const int32_t fingers);
 
 private:
     std::list<std::shared_ptr<JsInputMonitor>> monitors_;

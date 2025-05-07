@@ -35,7 +35,7 @@ using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
 #ifdef __MUSL__
-static bool CheckDir(const string &path)
+static bool CheckDir(const string& path)
 {
     std::error_code errCode;
     if (!filesystem::is_directory(path, errCode)) {
@@ -47,7 +47,7 @@ static bool CheckDir(const string &path)
     return true;
 }
 #else
-static bool CheckDir(const string &path)
+static bool CheckDir(const string& path)
 {
     struct stat fileInformation;
     if (stat(path.c_str(), &fileInformation) == 0) {
@@ -85,10 +85,10 @@ static tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>, int> ParseJsOperand(n
     return { true, move(src), move(dest), mode };
 }
 
-static int CopyAndDeleteFile(const string &src, const string &dest)
+static int CopyAndDeleteFile(const string& src, const string& dest)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -137,7 +137,7 @@ static int CopyAndDeleteFile(const string &src, const string &dest)
     return ERRNO_NOERR;
 }
 
-static int RenameFile(const string &src, const string &dest)
+static int RenameFile(const string& src, const string& dest)
 {
     int ret = 0;
     uv_fs_t rename_req;
@@ -152,7 +152,7 @@ static int RenameFile(const string &src, const string &dest)
     return ERRNO_NOERR;
 }
 
-static int MoveFile(const string &src, const string &dest, int mode)
+static int MoveFile(const string& src, const string& dest, int mode)
 {
     uv_fs_t access_req;
     int ret = uv_fs_access(nullptr, &access_req, src.c_str(), W_OK, nullptr);
@@ -230,8 +230,8 @@ napi_value Move::Async(napi_env env, napi_callback_info info)
 
     NVal thisVar(env, funcArg.GetThisVar());
     size_t argc = funcArg.GetArgc();
-    if (argc == NARG_CNT::TWO || (argc == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (argc == NARG_CNT::TWO ||
+        (argc == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_MOVE_NAME, cbExec, cbComplCallback).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);

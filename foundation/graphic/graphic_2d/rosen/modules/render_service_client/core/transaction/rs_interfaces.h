@@ -38,9 +38,9 @@ struct FocusAppInfo {
 
 class RSC_EXPORT RSInterfaces {
 public:
-    static RSInterfaces &GetInstance();
-    RSInterfaces(const RSInterfaces &) = delete;
-    void operator=(const RSInterfaces &) = delete;
+    static RSInterfaces& GetInstance();
+    RSInterfaces(const RSInterfaces&) = delete;
+    void operator=(const RSInterfaces&) = delete;
 
     int32_t SetFocusAppInfo(FocusAppInfo& info);
 
@@ -53,14 +53,8 @@ public:
 
     // mirrorId: decide which screen id to mirror, INVALID_SCREEN_ID means do not mirror any screen.
 #ifndef ROSEN_CROSS_PLATFORM
-    ScreenId CreateVirtualScreen(
-        const std::string &name,
-        uint32_t width,
-        uint32_t height,
-        sptr<Surface> surface,
-        ScreenId mirrorId = 0,
-        int flags = 0,
-        std::vector<NodeId> whiteList = {});
+    ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height, sptr<Surface> surface,
+        ScreenId mirrorId = 0, int flags = 0, std::vector<NodeId> whiteList = {});
 
     int32_t SetVirtualScreenBlackList(ScreenId id, std::vector<NodeId>& blackListVector);
 
@@ -73,7 +67,7 @@ public:
 
     void RemoveVirtualScreen(ScreenId id);
 
-    int32_t SetScreenChangeCallback(const ScreenChangeCallback &callback);
+    int32_t SetScreenChangeCallback(const ScreenChangeCallback& callback);
 
     bool TakeSurfaceCapture(std::shared_ptr<RSSurfaceNode> node, std::shared_ptr<SurfaceCaptureCallback> callback,
         RSSurfaceCaptureConfig captureConfig = {});
@@ -81,11 +75,11 @@ public:
     bool TakeSurfaceCapture(std::shared_ptr<RSDisplayNode> node, std::shared_ptr<SurfaceCaptureCallback> callback,
         RSSurfaceCaptureConfig captureConfig = {});
 
-    bool TakeSurfaceCapture(NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback,
-        RSSurfaceCaptureConfig captureConfig = {});
+    bool TakeSurfaceCapture(
+        NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, RSSurfaceCaptureConfig captureConfig = {});
 
-    bool TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node,
-        std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX = 1.f, float scaleY = 1.f, bool isSync = false);
+    bool TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node, std::shared_ptr<SurfaceCaptureCallback> callback,
+        float scaleX = 1.f, float scaleY = 1.f, bool isSync = false);
 
     bool RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
     bool UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
@@ -193,16 +187,12 @@ public:
     int32_t SetScreenSkipFrameInterval(ScreenId id, uint32_t skipFrameInterval);
 
     std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper = nullptr);
+        const std::string& name, const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr);
 
-    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name,
-        uint64_t id,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper = nullptr,
-        NodeId windowNodeId = 0);
+    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(const std::string& name, uint64_t id,
+        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr, NodeId windowNodeId = 0);
 
-    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect &srcRect);
+    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect& srcRect);
 
     int32_t RegisterOcclusionChangeCallback(const OcclusionChangeCallback& callback);
 
@@ -224,7 +214,7 @@ public:
     // Set the system overload Animated Scenes to RS for special load shedding
     bool SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes);
 
-    void ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow);
+    void ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow);
 
     int32_t ResizeVirtualScreen(ScreenId id, uint32_t width, uint32_t height);
 
@@ -275,8 +265,7 @@ public:
 
     int32_t RegisterUIExtensionCallback(uint64_t userId, const UIExtensionCallback& callback);
 
-    bool RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-        std::shared_ptr<SurfaceBufferCallback> callback);
+    bool RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid, std::shared_ptr<SurfaceBufferCallback> callback);
 
     bool UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid);
 
@@ -284,8 +273,8 @@ private:
     RSInterfaces();
     ~RSInterfaces() noexcept;
 
-    bool TakeSurfaceCaptureForUIWithoutUni(NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback,
-        float scaleX, float scaleY);
+    bool TakeSurfaceCaptureForUIWithoutUni(
+        NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX, float scaleY);
 
     std::unique_ptr<RSRenderServiceClient> renderServiceClient_;
 };

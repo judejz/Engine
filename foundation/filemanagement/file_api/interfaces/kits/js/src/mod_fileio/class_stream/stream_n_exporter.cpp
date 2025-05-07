@@ -48,7 +48,7 @@ napi_value StreamNExporter::ReadSync(napi_env env, napi_callback_info info)
 
     /* To get entity */
     bool succ = false;
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
     if (!streamEntity || !streamEntity->fp) {
         UniError(EBADF).ThrowErr(env, "Stream may have been closed");
@@ -57,11 +57,10 @@ napi_value StreamNExporter::ReadSync(napi_env env, napi_callback_info info)
         filp = streamEntity->fp.get();
     }
 
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t pos = -1;
-    tie(succ, buf, len, pos, ignore) =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
+    tie(succ, buf, len, pos, ignore) = CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
     if (!succ) {
         return nullptr;
     }
@@ -107,7 +106,7 @@ napi_value StreamNExporter::WriteSync(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
     if (!streamEntity || !streamEntity->fp) {
         UniError(EBADF).ThrowErr(env, "Stream may has been closed");
@@ -116,7 +115,7 @@ napi_value StreamNExporter::WriteSync(napi_env env, napi_callback_info info)
         filp = streamEntity->fp.get();
     }
 
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t position = -1;
     unique_ptr<char[]> bufGuard = nullptr;
@@ -145,7 +144,7 @@ struct AsyncWriteArg {
     size_t actLen { 0 };
 
     explicit AsyncWriteArg(NVal refWriteArrayBuf) : refWriteArrayBuf(refWriteArrayBuf) {}
-    explicit AsyncWriteArg(unique_ptr<char[]> &&guardWriteStr) : guardWriteStr(move(guardWriteStr)) {}
+    explicit AsyncWriteArg(unique_ptr<char[]>&& guardWriteStr) : guardWriteStr(move(guardWriteStr)) {}
     ~AsyncWriteArg() = default;
 };
 
@@ -158,7 +157,7 @@ napi_value StreamNExporter::Write(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     int64_t position = -1;
     auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
     if (!streamEntity || !streamEntity->fp) {
@@ -168,7 +167,7 @@ napi_value StreamNExporter::Write(napi_env env, napi_callback_info info)
     filp = streamEntity->fp.get();
 
     unique_ptr<char[]> bufGuard = nullptr;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     tie(succ, bufGuard, buf, len, position) =
         CommonFunc::GetWriteArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
@@ -197,8 +196,8 @@ napi_value StreamNExporter::Write(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule("FileIOStreamWrite", cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -232,11 +231,11 @@ napi_value StreamNExporter::Read(napi_env env, napi_callback_info info)
         UniError(EBADF).ThrowErr(env, "Stream may have been closed");
         return nullptr;
     }
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     filp = streamEntity->fp.get();
 
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t position = -1;
     int64_t offset = 0;
@@ -267,17 +266,15 @@ napi_value StreamNExporter::Read(napi_env env, napi_callback_info info)
             return { env, err.GetNapiErr(env) };
         }
         NVal obj = NVal::CreateObject(env);
-        obj.AddProp({
-            NVal::DeclareNapiProperty("bytesRead", NVal::CreateInt64(env, arg->lenRead).val_),
+        obj.AddProp({ NVal::DeclareNapiProperty("bytesRead", NVal::CreateInt64(env, arg->lenRead).val_),
             NVal::DeclareNapiProperty("buffer", arg->refReadBuf.Deref(env).val_),
-            NVal::DeclareNapiProperty("offset", NVal::CreateInt64(env, arg->offset).val_)
-            });
+            NVal::DeclareNapiProperty("offset", NVal::CreateInt64(env, arg->offset).val_) });
         return { obj };
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule("FileIOStreamRead", cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD)]);
@@ -307,9 +304,7 @@ napi_value StreamNExporter::Close(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto cbExec = [](napi_env env) -> UniError {
-        return UniError(ERRNO_NOERR);
-    };
+    auto cbExec = [](napi_env env) -> UniError { return UniError(ERRNO_NOERR); };
 
     auto cbCompl = [](napi_env env, UniError err) -> NVal {
         if (err) {

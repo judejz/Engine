@@ -28,9 +28,9 @@ class BindSocketContext final : public BaseContext {
 public:
     BindSocketContext() = delete;
 
-    explicit BindSocketContext(napi_env env, EventManager *manager);
+    explicit BindSocketContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     int32_t netId_;
@@ -38,7 +38,7 @@ public:
     int socketFd_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetManagerStandard
 #endif /* NETMANAGER_BASE_BINDSOCKET_CONTEXT_H */

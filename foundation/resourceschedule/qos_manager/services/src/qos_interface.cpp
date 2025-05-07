@@ -306,7 +306,7 @@ int QosLeaveForOther(int tid)
     return ret;
 }
 
-int QosPolicySet(const struct QosPolicyDatas *policyDatas)
+int QosPolicySet(const struct QosPolicyDatas* policyDatas)
 {
     int fd;
     int ret;
@@ -324,13 +324,13 @@ int QosPolicySet(const struct QosPolicyDatas *policyDatas)
     return ret;
 }
 
-int QosGet(int &level)
+int QosGet(int& level)
 {
     int tid = gettid();
     return QosGetForOther(tid, level);
 }
 
-int QosGetForOther(int tid, int &level)
+int QosGetForOther(int tid, int& level)
 {
     int fd;
     int ret = 0;

@@ -40,25 +40,22 @@ SqliteGlobalConfig::SqliteGlobalConfig()
 
     sqlite3_config(SQLITE_CONFIG_LOOKASIDE, 0, 0);
 
-    sqlite3_config(SQLITE_CONFIG_LOG, &Log,
-        GlobalExpr::CALLBACK_LOG_SWITCH ? reinterpret_cast<void *>(1) : NULL);
+    sqlite3_config(SQLITE_CONFIG_LOG, &Log, GlobalExpr::CALLBACK_LOG_SWITCH ? reinterpret_cast<void*>(1) : NULL);
 
     sqlite3_soft_heap_limit(GlobalExpr::SOFT_HEAP_LIMIT);
 
     sqlite3_initialize();
 }
 
-SqliteGlobalConfig::~SqliteGlobalConfig()
-{
-}
+SqliteGlobalConfig::~SqliteGlobalConfig() {}
 
-void SqliteGlobalConfig::Log(const void *data, int err, const char *msg)
+void SqliteGlobalConfig::Log(const void* data, int err, const char* msg)
 {
     bool verboseLog = (data != nullptr);
     auto errType = static_cast<unsigned int>(err);
     errType &= 0xFF;
-    if (errType == 0 || errType == SQLITE_CONSTRAINT || errType == SQLITE_SCHEMA || errType == SQLITE_NOTICE
-        || err == SQLITE_WARNING_AUTOINDEX) {
+    if (errType == 0 || errType == SQLITE_CONSTRAINT || errType == SQLITE_SCHEMA || errType == SQLITE_NOTICE ||
+        err == SQLITE_WARNING_AUTOINDEX) {
         if (verboseLog) {
             LOG_INFO("Error(%{public}d) %{public}s ", err, msg);
         }
@@ -99,7 +96,7 @@ std::string SqliteGlobalConfig::GetDefaultJournalMode()
     return GlobalExpr::JOURNAL_MODE_WAL;
 }
 
-int SqliteGlobalConfig::GetDbPath(const RdbStoreConfig &config, std::string &dbPath)
+int SqliteGlobalConfig::GetDbPath(const RdbStoreConfig& config, std::string& dbPath)
 {
     std::string path;
     if (config.GetRoleType() == VISITOR) {

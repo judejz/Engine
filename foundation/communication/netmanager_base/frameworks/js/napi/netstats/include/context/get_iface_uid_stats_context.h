@@ -28,7 +28,7 @@ namespace NetManagerStandard {
 class GetIfaceUidStatsContext final : public BaseContext {
 public:
     GetIfaceUidStatsContext() = delete;
-    explicit GetIfaceUidStatsContext(napi_env env, EventManager *manager);
+    explicit GetIfaceUidStatsContext(napi_env env, EventManager* manager);
 
     void SetUid(int32_t uid);
     void SetInterfaceName(std::string interfaceName);
@@ -37,11 +37,11 @@ public:
     void SetEnd(uint32_t end);
     int32_t GetUid() const;
     std::string GetInterfaceName() const;
-    NetStatsInfo &GetStatsInfo();
+    NetStatsInfo& GetStatsInfo();
     uint32_t GetStart() const;
     uint32_t GetEnd() const;
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 private:
     int32_t uid_ = 0;
@@ -51,7 +51,7 @@ private:
     uint32_t end_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

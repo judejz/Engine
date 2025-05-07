@@ -35,7 +35,10 @@ public:
     constexpr static uint8_t MARSHALL_SIZE_4 = 4;
     constexpr static uint8_t MARSHALL_SIZE_8 = 8;
 
-    void MarshallingByte(uint8_t byte) { byteBuffer_->push_back(byte); }
+    void MarshallingByte(uint8_t byte)
+    {
+        byteBuffer_->push_back(byte);
+    }
 
     void MarshallingBytes(const uint8_t* buffer, size_t size)
     {
@@ -75,5 +78,5 @@ public:
 private:
     std::vector<uint8_t>* byteBuffer_;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

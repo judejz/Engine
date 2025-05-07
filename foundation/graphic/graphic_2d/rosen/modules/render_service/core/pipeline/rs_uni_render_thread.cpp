@@ -89,7 +89,7 @@ void PerfRequest(int32_t perfRequestCode, bool onOffTag)
     RS_LOGD("RSUniRenderThread::soc perf info [%{public}d %{public}d]", perfRequestCode, onOffTag);
 #endif
 }
-};
+}; // namespace
 
 thread_local CaptureParam RSUniRenderThread::captureParam_ = {};
 
@@ -120,7 +120,7 @@ RSUniRenderThread& RSUniRenderThread::Instance()
 }
 
 RSUniRenderThread::RSUniRenderThread()
-    :postImageReleaseTaskFlag_(Rosen::RSSystemProperties::GetImageReleaseUsingPostTask())
+    : postImageReleaseTaskFlag_(Rosen::RSSystemProperties::GetImageReleaseUsingPostTask())
 {}
 
 RSUniRenderThread::~RSUniRenderThread() noexcept {}
@@ -137,9 +137,8 @@ void RSUniRenderThread::InitGrContext()
 #ifdef RS_ENABLE_VK
     if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
         Drawing::SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        uniRenderEngine_->GetSkContext()->RegisterPostFunc([](const std::function<void()>& task) {
-            RSUniRenderThread::Instance().PostImageReleaseTask(task);
-        });
+        uniRenderEngine_->GetSkContext()->RegisterPostFunc(
+            [](const std::function<void()>& task) { RSUniRenderThread::Instance().PostImageReleaseTask(task); });
     }
     if (Drawing::SystemProperties::GetGpuApiType() == GpuApiType::VULKAN) {
         if (RSSystemProperties::IsFoldScreenFlag()) {
@@ -167,7 +166,7 @@ void RSUniRenderThread::Start()
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
     runner_->Run();
     auto postTaskProxy = [](RSTaskMessage::RSTask task, const std::string& name, int64_t delayTime,
-        AppExecFwk::EventQueue::Priority priority) {
+                             AppExecFwk::EventQueue::Priority priority) {
         RSUniRenderThread::Instance().PostTask(task, name, delayTime, priority);
     };
     RSRenderNodeGC::Instance().SetRenderTask(postTaskProxy);
@@ -262,8 +261,8 @@ void RSUniRenderThread::RunImageReleaseTask()
     }
 }
 
-void RSUniRenderThread::PostTask(RSTaskMessage::RSTask task, const std::string& name, int64_t delayTime,
-    AppExecFwk::EventQueue::Priority priority)
+void RSUniRenderThread::PostTask(
+    RSTaskMessage::RSTask task, const std::string& name, int64_t delayTime, AppExecFwk::EventQueue::Priority priority)
 {
     if (handler_) {
         handler_->PostTask(task, name, delayTime, priority);
@@ -352,8 +351,8 @@ void RSUniRenderThread::ReleaseSelfDrawingNodeBuffer()
             auto releaseTask = [buffer = preBuffer, consumer = surfaceDrawable->GetConsumerOnDraw(),
                                    useReleaseFence = surfaceParams->GetLastFrameHardwareEnabled(),
                                    acquireFence = acquireFence_]() mutable {
-                auto ret = consumer->ReleaseBuffer(buffer, useReleaseFence ?
-                    RSHardwareThread::Instance().releaseFence_ : acquireFence);
+                auto ret = consumer->ReleaseBuffer(
+                    buffer, useReleaseFence ? RSHardwareThread::Instance().releaseFence_ : acquireFence);
                 if (ret != OHOS::SURFACE_ERROR_OK) {
                     RS_LOGD("ReleaseSelfDrawingNodeBuffer failed ret:%{public}d", ret);
                 }
@@ -429,7 +428,7 @@ void RSUniRenderThread::SubScribeSystemAbility()
     std::string strPid = std::to_string(getpid());
     std::string strTid = std::to_string(gettid());
 
-    saStatusChangeListener_ = new (std::nothrow)VSyncSystemAbilityListener(threadName, strUid, strPid, strTid);
+    saStatusChangeListener_ = new (std::nothrow) VSyncSystemAbilityListener(threadName, strUid, strPid, strTid);
     int32_t ret = systemAbilityManager->SubscribeSystemAbility(RES_SCHED_SYS_ABILITY_ID, saStatusChangeListener_);
     if (ret != ERR_OK) {
         RS_LOGE("%{public}s subscribe system ability %{public}d failed.", __func__, RES_SCHED_SYS_ABILITY_ID);
@@ -437,8 +436,7 @@ void RSUniRenderThread::SubScribeSystemAbility()
     }
 }
 #endif
-bool RSUniRenderThread::WaitUntilDisplayNodeBufferReleased(
-    DrawableV2::RSDisplayRenderNodeDrawable& displayNodeDrawable)
+bool RSUniRenderThread::WaitUntilDisplayNodeBufferReleased(DrawableV2::RSDisplayRenderNodeDrawable& displayNodeDrawable)
 {
     std::unique_lock<std::mutex> lock(displayNodeBufferReleasedMutex_);
     displayNodeBufferReleased_ = false; // prevent spurious wakeup of condition variable
@@ -449,8 +447,9 @@ bool RSUniRenderThread::WaitUntilDisplayNodeBufferReleased(
     if (consumer && consumer->QueryIfBufferAvailable()) {
         return true;
     }
-    return displayNodeBufferReleasedCond_.wait_until(lock, std::chrono::system_clock::now() +
-        std::chrono::milliseconds(WAIT_FOR_RELEASED_BUFFER_TIMEOUT), [this]() { return displayNodeBufferReleased_; });
+    return displayNodeBufferReleasedCond_.wait_until(lock,
+        std::chrono::system_clock::now() + std::chrono::milliseconds(WAIT_FOR_RELEASED_BUFFER_TIMEOUT),
+        [this]() { return displayNodeBufferReleased_; });
 }
 
 void RSUniRenderThread::NotifyDisplayNodeBufferReleased()
@@ -482,8 +481,8 @@ void RSUniRenderThread::PerfForBlurIfNeeded()
         }
         auto now = std::chrono::steady_clock::now().time_since_epoch();
         auto timestamp = std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
-        RS_OPTIONAL_TRACE_NAME_FMT("PerfForBlurIfNeeded now[%ld] timestamp[%ld] preBlurCnt[%d]",
-            now, timestamp, preBlurCnt);
+        RS_OPTIONAL_TRACE_NAME_FMT(
+            "PerfForBlurIfNeeded now[%ld] timestamp[%ld] preBlurCnt[%d]", now, timestamp, preBlurCnt);
         if (static_cast<uint64_t>(timestamp) - prePerfTimestamp > PERF_PERIOD_BLUR_TIMEOUT) {
             PerfRequest(BLUR_CNT_TO_BLUR_CODE.at(preBlurCnt), false);
             prePerfTimestamp = 0;
@@ -565,7 +564,7 @@ bool RSUniRenderThread::IsCurtainScreenOn() const
     return renderThreadParams_ ? renderThreadParams_->IsCurtainScreenOn() : false;
 }
 
- std::string FormatNumber(size_t number)
+std::string FormatNumber(size_t number)
 {
     constexpr uint8_t FORMATE_NUM_STEP = 3;
     std::string strNumber = std::to_string(number);
@@ -601,8 +600,8 @@ static void TrimMemShaderType()
 #endif
 }
 
-static void TrimMemGpuLimitType(Drawing::GPUContext* gpuContext, std::string& dumpString,
-    std::string& type, const std::string& typeGpuLimit)
+static void TrimMemGpuLimitType(
+    Drawing::GPUContext* gpuContext, std::string& dumpString, std::string& type, const std::string& typeGpuLimit)
 {
     size_t cacheLimit = 0;
     int maxResources;
@@ -613,8 +612,7 @@ static void TrimMemGpuLimitType(Drawing::GPUContext* gpuContext, std::string& du
     size_t maxResourcesBytes = sizeM * 1000 * 1000L; // max 4G
 
     gpuContext->SetResourceCacheLimits(maxResources, maxResourcesBytes);
-    dumpString.append("setgpulimit: " + FormatNumber(cacheLimit)
-        + "==>" + FormatNumber(maxResourcesBytes) + "\n");
+    dumpString.append("setgpulimit: " + FormatNumber(cacheLimit) + "==>" + FormatNumber(maxResourcesBytes) + "\n");
 }
 
 void RSUniRenderThread::TrimMem(std::string& dumpString, std::string& type)
@@ -673,7 +671,7 @@ void RSUniRenderThread::DumpMem(DfxString& log)
     const auto& nodeMap = RSMainThread::Instance()->GetContext().GetNodeMap();
     nodeMap.TraverseSurfaceNodes([&nodeTags](const std::shared_ptr<RSSurfaceRenderNode> node) {
         std::string name = node->GetName() + " " + std::to_string(node->GetId());
-        nodeTags.push_back({node->GetId(), name});
+        nodeTags.push_back({ node->GetId(), name });
     });
     PostSyncTask([&log, &nodeTags, this]() {
         if (!uniRenderEngine_) {
@@ -823,8 +821,7 @@ void RSUniRenderThread::MemoryManagementBetweenFrames()
 
 void RSUniRenderThread::RenderServiceTreeDump(std::string& dumpString) const
 {
-    const std::shared_ptr<RSBaseRenderNode> rootNode =
-        RSMainThread::Instance()->GetContext().GetGlobalRootRenderNode();
+    const std::shared_ptr<RSBaseRenderNode> rootNode = RSMainThread::Instance()->GetContext().GetGlobalRootRenderNode();
     if (!rootNode) {
         dumpString += "rootNode is nullptr";
         return;
@@ -834,8 +831,7 @@ void RSUniRenderThread::RenderServiceTreeDump(std::string& dumpString) const
 
 void RSUniRenderThread::UpdateDisplayNodeScreenId()
 {
-    const std::shared_ptr<RSBaseRenderNode> rootNode =
-        RSMainThread::Instance()->GetContext().GetGlobalRootRenderNode();
+    const std::shared_ptr<RSBaseRenderNode> rootNode = RSMainThread::Instance()->GetContext().GetGlobalRootRenderNode();
     if (!rootNode) {
         RS_LOGE("RSUniRenderThread::UpdateDisplayNodeScreenId rootNode is nullptr");
         return;

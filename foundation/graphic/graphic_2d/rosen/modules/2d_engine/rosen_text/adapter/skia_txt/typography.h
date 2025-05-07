@@ -48,12 +48,12 @@ public:
     void SetIndents(const std::vector<float>& indents) override;
     float DetectIndents(size_t index) override;
     void Layout(double width) override;
-    void Paint(SkCanvas *canvas, double x, double y) override;
-    void Paint(Drawing::Canvas *drawCanvas, double x, double y) override;
+    void Paint(SkCanvas* canvas, double x, double y) override;
+    void Paint(Drawing::Canvas* drawCanvas, double x, double y) override;
     void Paint(Drawing::Canvas* drawCanvas, Drawing::Path* path, double hOffset, double vOffset) override;
 
-    std::vector<TextRect> GetTextRectsByBoundary(size_t left, size_t right,
-        TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) override;
+    std::vector<TextRect> GetTextRectsByBoundary(
+        size_t left, size_t right, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) override;
     std::vector<TextRect> GetTextRectsOfPlaceholders() override;
     IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) override;
     Boundary GetWordBoundaryByIndex(size_t index) override;
@@ -61,19 +61,20 @@ public:
     double GetLineHeight(int lineNumber) override;
     double GetLineWidth(int lineNumber) override;
     void SetAnimation(
-        std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc
-    ) override;
+        std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+        override;
     void SetParagraghId(uint32_t id) override;
     Drawing::FontMetrics MeasureText() override;
     bool GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespace, LineMetrics* lineMetrics) override;
     std::vector<LineMetrics> GetLineMetrics() override;
     bool GetLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) override;
     Drawing::FontMetrics GetFontMetrics(const OHOS::Rosen::TextStyle& textStyle) override;
-    bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
-        std::vector<Drawing::FontMetrics>& fontMetrics) override;
+    bool GetLineFontMetrics(
+        const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) override;
     std::vector<std::unique_ptr<TextLineBase>> GetTextLines() const override;
     std::unique_ptr<OHOS::Rosen::Typography> CloneSelf() override;
     void UpdateColor(size_t from, size_t to, const Drawing::Color& color) override;
+
 private:
     std::unique_ptr<SPText::Paragraph> paragraph_ = nullptr;
     std::vector<TextStyle> lineMetricsStyles_;

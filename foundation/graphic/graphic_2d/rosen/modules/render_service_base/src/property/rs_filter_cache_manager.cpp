@@ -75,7 +75,7 @@ void RSFilterCacheManager::UpdateCacheStateWithDirtyRegion()
     RS_OPTIONAL_TRACE_FUNC();
     if (cacheUpdateInterval_ > 0) {
         ROSEN_LOGD("RSFilterCacheManager::UpdateCacheStateWithDirtyRegion Delaying cache "
-                    "invalidation for %{public}d frames.",
+                   "invalidation for %{public}d frames.",
             cacheUpdateInterval_);
         pendingPurge_ = true;
     } else {
@@ -128,14 +128,13 @@ bool RSFilterCacheManager::DrawFilterWithoutSnapshot(RSPaintFilterCanvas& canvas
     canvas.ResetMatrix();
     auto visibleRect = canvas.GetVisibleRect();
     visibleRect.Round();
-    auto visibleIRect = Drawing::RectI(
-        static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
+    auto visibleIRect = Drawing::RectI(static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
         static_cast<int>(visibleRect.GetRight()), static_cast<int>(visibleRect.GetBottom()));
     if (!visibleIRect.IsEmpty()) {
         canvas.ClipIRect(visibleIRect, Drawing::ClipOp::INTERSECT);
     }
-    Drawing::Rect srcRect = Drawing::Rect(0, 0, cachedSnapshot_->cachedImage_->GetWidth(),
-        cachedSnapshot_->cachedImage_->GetHeight());
+    Drawing::Rect srcRect =
+        Drawing::Rect(0, 0, cachedSnapshot_->cachedImage_->GetWidth(), cachedSnapshot_->cachedImage_->GetHeight());
     Drawing::Rect dstRect = clipIBounds;
     filter->DrawImageRect(canvas, cachedSnapshot_->cachedImage_, srcRect, dstRect);
     filter->PostProcess(canvas);
@@ -195,8 +194,8 @@ const std::shared_ptr<RSPaintFilterCanvas::CachedEffectData> RSFilterCacheManage
     return cachedFilteredSnapshot;
 }
 
-void RSFilterCacheManager::TakeSnapshot(RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter,
-    const Drawing::RectI& srcRect)
+void RSFilterCacheManager::TakeSnapshot(
+    RSPaintFilterCanvas& canvas, const std::shared_ptr<RSDrawingFilter>& filter, const Drawing::RectI& srcRect)
 {
     auto drawingSurface = canvas.GetSurface();
     if (drawingSurface == nullptr) {
@@ -299,8 +298,8 @@ void RSFilterCacheManager::DrawCachedFilteredSnapshot(RSPaintFilterCanvas& canva
     ClipVisibleRect(canvas);
 
     // The cache type and parameters has been validated, dstRect must be subset of cachedFilteredSnapshot_->cachedRect_.
-    Drawing::Rect dst = {dstRect.GetLeft(), dstRect.GetTop(), dstRect.GetRight(), dstRect.GetBottom()};
-    Drawing::Rect src = {dstRect.GetLeft(), dstRect.GetTop(), dstRect.GetRight(), dstRect.GetBottom()};
+    Drawing::Rect dst = { dstRect.GetLeft(), dstRect.GetTop(), dstRect.GetRight(), dstRect.GetBottom() };
+    Drawing::Rect src = { dstRect.GetLeft(), dstRect.GetTop(), dstRect.GetRight(), dstRect.GetBottom() };
     src.Offset(-cachedFilteredSnapshot_->cachedRect_.GetLeft(), -cachedFilteredSnapshot_->cachedRect_.GetTop());
     RS_OPTIONAL_TRACE_NAME_FMT("DrawCachedFilteredSnapshot cachedRect_:%s, src:%s, dst:%s",
         cachedFilteredSnapshot_->cachedRect_.ToString().c_str(), src.ToString().c_str(), dst.ToString().c_str());
@@ -417,15 +416,14 @@ std::tuple<Drawing::RectI, Drawing::RectI> RSFilterCacheManager::ValidateParams(
         dst = dstRect.value();
         dst.Intersect(deviceRect);
     }
-    RS_OPTIONAL_TRACE_NAME_FMT("RSFilterCacheManager::ValidateParams src:%s, dst:%s",
-        src.ToString().c_str(), dst.ToString().c_str());
+    RS_OPTIONAL_TRACE_NAME_FMT(
+        "RSFilterCacheManager::ValidateParams src:%s, dst:%s", src.ToString().c_str(), dst.ToString().c_str());
     return { src, dst };
 }
 
 void RSFilterCacheManager::CompactFilterCache(bool shouldClearFilteredCache)
 {
-    InvalidateFilterCache(shouldClearFilteredCache ?
-        FilterCacheType::FILTERED_SNAPSHOT : FilterCacheType::SNAPSHOT);
+    InvalidateFilterCache(shouldClearFilteredCache ? FilterCacheType::FILTERED_SNAPSHOT : FilterCacheType::SNAPSHOT);
 }
 } // namespace Rosen
 } // namespace OHOS

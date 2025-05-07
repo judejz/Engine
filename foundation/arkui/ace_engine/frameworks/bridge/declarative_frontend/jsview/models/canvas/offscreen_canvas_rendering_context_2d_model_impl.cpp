@@ -496,9 +496,9 @@ void OffscreenCanvasRenderingContext2DModelImpl::GetImageDataModel(const ImageSi
     if (data != nullptr) {
         for (uint32_t idx = 0; idx < finalHeight * finalWidth; ++idx) {
             Color color = Color(data->data[idx]);
-            buffer[4 * idx] = color.GetRed(); // 4 * idx: the 1st byte format: red.
+            buffer[4 * idx] = color.GetRed();       // 4 * idx: the 1st byte format: red.
             buffer[4 * idx + 1] = color.GetGreen(); // 4 * idx + 1: the 2nd byte format: green.
-            buffer[4 * idx + 2] = color.GetBlue(); // 4 * idx + 2: the 3rd byte format: blue.
+            buffer[4 * idx + 2] = color.GetBlue();  // 4 * idx + 2: the 3rd byte format: blue.
             buffer[4 * idx + 3] = color.GetAlpha(); // 4 * idx + 3: the 4th byte format: alpha.
         }
     }

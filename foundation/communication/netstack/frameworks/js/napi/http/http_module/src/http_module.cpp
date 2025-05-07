@@ -35,11 +35,11 @@
     DECLARE_NAPI_STATIC_PROPERTY(#protocol, NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpProtocol::protocol)))
 
 namespace OHOS::NetStack::Http {
-static constexpr const char *FLUSH_ASYNC_WORK_NAME = "ExecFlush";
+static constexpr const char* FLUSH_ASYNC_WORK_NAME = "ExecFlush";
 
-static constexpr const char *DELETE_ASYNC_WORK_NAME = "ExecDelete";
+static constexpr const char* DELETE_ASYNC_WORK_NAME = "ExecDelete";
 
-static constexpr const char *HTTP_MODULE_NAME = "net.http";
+static constexpr const char* HTTP_MODULE_NAME = "net.http";
 
 static thread_local uint64_t g_moduleId;
 
@@ -60,7 +60,7 @@ napi_value HttpModuleExports::InitHttpModule(napi_env env, napi_value exports)
     std::call_once(g_isAtomicServiceFlag, []() {
         g_appIsAtomicService = CommonUtils::IsAtomicService(g_appBundleName);
         NETSTACK_LOGI("IsAtomicService bundleName is %{public}s, isAtomicService is %{public}d",
-                      g_appBundleName.c_str(), g_appIsAtomicService);
+            g_appBundleName.c_str(), g_appIsAtomicService);
     });
     return exports;
 }
@@ -68,9 +68,9 @@ napi_value HttpModuleExports::InitHttpModule(napi_env env, napi_value exports)
 napi_value HttpModuleExports::CreateHttp(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::NewInstanceWithManagerWrapper(
-        env, info, INTERFACE_HTTP_REQUEST, [](napi_env, void *data, void *) {
+        env, info, INTERFACE_HTTP_REQUEST, [](napi_env, void* data, void*) {
             NETSTACK_LOGD("http request handle is finalized");
-            auto wrapper = reinterpret_cast<EventManagerWrapper *>(data);
+            auto wrapper = reinterpret_cast<EventManagerWrapper*>(data);
             delete wrapper;
         });
 }
@@ -79,7 +79,7 @@ napi_value HttpModuleExports::CreateHttpResponseCache(napi_env env, napi_callbac
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
     if (paramsCount != 1 || NapiUtils::GetValueType(env, params[0]) != napi_number) {
         CacheProxy::RunCache();
@@ -88,9 +88,8 @@ napi_value HttpModuleExports::CreateHttpResponseCache(napi_env env, napi_callbac
         CacheProxy::RunCacheWithSize(size);
     }
 
-    return ModuleTemplate::NewInstanceNoManager(env, info, INTERFACE_HTTP_RESPONSE_CACHE, [](napi_env, void *, void *) {
-        NETSTACK_LOGI("http response cache handle is finalized");
-    });
+    return ModuleTemplate::NewInstanceNoManager(env, info, INTERFACE_HTTP_RESPONSE_CACHE,
+        [](napi_env, void*, void*) { NETSTACK_LOGI("http response cache handle is finalized"); });
 }
 
 void HttpModuleExports::DefineHttpRequestClass(napi_env env, napi_value exports)
@@ -133,10 +132,14 @@ void HttpModuleExports::InitHttpProperties(napi_env env, napi_value exports)
 void HttpModuleExports::InitRequestMethod(napi_env env, napi_value exports)
 {
     std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_REQUEST_METHOD(HTTP_METHOD_OPTIONS), DECLARE_REQUEST_METHOD(HTTP_METHOD_GET),
-        DECLARE_REQUEST_METHOD(HTTP_METHOD_HEAD),    DECLARE_REQUEST_METHOD(HTTP_METHOD_POST),
-        DECLARE_REQUEST_METHOD(HTTP_METHOD_PUT),     DECLARE_REQUEST_METHOD(HTTP_METHOD_DELETE),
-        DECLARE_REQUEST_METHOD(HTTP_METHOD_TRACE),   DECLARE_REQUEST_METHOD(HTTP_METHOD_CONNECT),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_OPTIONS),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_GET),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_HEAD),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_POST),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_PUT),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_DELETE),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_TRACE),
+        DECLARE_REQUEST_METHOD(HTTP_METHOD_CONNECT),
     };
 
     napi_value requestMethod = NapiUtils::CreateObject(env);
@@ -209,12 +212,12 @@ void HttpModuleExports::InitHttpProtocol(napi_env env, napi_value exports)
 void HttpModuleExports::InitCertType(napi_env env, napi_value exports)
 {
     std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_STATIC_PROPERTY(HttpConstant::HTTP_CERT_TYPE_PEM,
-                                     NapiUtils::CreateStringUtf8(env, HttpConstant::HTTP_CERT_TYPE_PEM)),
-        DECLARE_NAPI_STATIC_PROPERTY(HttpConstant::HTTP_CERT_TYPE_DER,
-                                     NapiUtils::CreateStringUtf8(env, HttpConstant::HTTP_CERT_TYPE_DER)),
-        DECLARE_NAPI_STATIC_PROPERTY(HttpConstant::HTTP_CERT_TYPE_P12,
-                                     NapiUtils::CreateStringUtf8(env, HttpConstant::HTTP_CERT_TYPE_P12)),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            HttpConstant::HTTP_CERT_TYPE_PEM, NapiUtils::CreateStringUtf8(env, HttpConstant::HTTP_CERT_TYPE_PEM)),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            HttpConstant::HTTP_CERT_TYPE_DER, NapiUtils::CreateStringUtf8(env, HttpConstant::HTTP_CERT_TYPE_DER)),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            HttpConstant::HTTP_CERT_TYPE_P12, NapiUtils::CreateStringUtf8(env, HttpConstant::HTTP_CERT_TYPE_P12)),
     };
     napi_value httpCertType = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, httpCertType, properties);
@@ -224,12 +227,12 @@ void HttpModuleExports::InitCertType(napi_env env, napi_value exports)
 void HttpModuleExports::InitHttpDataType(napi_env env, napi_value exports)
 {
     std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_STATIC_PROPERTY("STRING",
-                                     NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpDataType::STRING))),
-        DECLARE_NAPI_STATIC_PROPERTY("OBJECT",
-                                     NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpDataType::OBJECT))),
-        DECLARE_NAPI_STATIC_PROPERTY("ARRAY_BUFFER",
-                                     NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpDataType::ARRAY_BUFFER))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "STRING", NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpDataType::STRING))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "OBJECT", NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpDataType::OBJECT))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "ARRAY_BUFFER", NapiUtils::CreateUint32(env, static_cast<uint32_t>(HttpDataType::ARRAY_BUFFER))),
     };
     napi_value httpDataType = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, httpDataType, properties);
@@ -240,7 +243,7 @@ napi_value HttpModuleExports::HttpRequest::Request(napi_env env, napi_callback_i
 {
     return ModuleTemplate::InterfaceWithOutAsyncWorkWithManagerWrapper<RequestContext>(
         env, info,
-        [](napi_env, napi_value, RequestContext *context) -> bool {
+        [](napi_env, napi_value, RequestContext* context) -> bool {
 #if !HAS_NETMANAGER_BASE
             if (!HttpExec::Initialize()) {
                 return false;
@@ -259,7 +262,7 @@ napi_value HttpModuleExports::HttpRequest::RequestInStream(napi_env env, napi_ca
 {
     return ModuleTemplate::InterfaceWithOutAsyncWorkWithManagerWrapper<RequestContext>(
         env, info,
-        [](napi_env, napi_value, RequestContext *context) -> bool {
+        [](napi_env, napi_value, RequestContext* context) -> bool {
 #if !HAS_NETMANAGER_BASE
             if (!HttpExec::Initialize()) {
                 return false;
@@ -279,8 +282,8 @@ napi_value HttpModuleExports::HttpRequest::Destroy(napi_env env, napi_callback_i
 {
     napi_value thisVal = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thisVal, nullptr));
-    EventManagerWrapper *wrapper = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&wrapper));
+    EventManagerWrapper* wrapper = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&wrapper));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -304,22 +307,21 @@ napi_value HttpModuleExports::HttpRequest::Destroy(napi_env env, napi_callback_i
 
 napi_value HttpModuleExports::HttpRequest::On(napi_env env, napi_callback_info info)
 {
-    ModuleTemplate::OnManagerWrapper(
-        env, info, {ON_HEADERS_RECEIVE, ON_DATA_RECEIVE, ON_DATA_END, ON_DATA_RECEIVE_PROGRESS, ON_DATA_SEND_PROGRESS},
-        false);
-    return ModuleTemplate::OnManagerWrapper(env, info, {ON_HEADER_RECEIVE}, true);
+    ModuleTemplate::OnManagerWrapper(env, info,
+        { ON_HEADERS_RECEIVE, ON_DATA_RECEIVE, ON_DATA_END, ON_DATA_RECEIVE_PROGRESS, ON_DATA_SEND_PROGRESS }, false);
+    return ModuleTemplate::OnManagerWrapper(env, info, { ON_HEADER_RECEIVE }, true);
 }
 
 napi_value HttpModuleExports::HttpRequest::Once(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::OnceManagerWrapper(env, info, {ON_HEADER_RECEIVE, ON_HEADERS_RECEIVE}, false);
+    return ModuleTemplate::OnceManagerWrapper(env, info, { ON_HEADER_RECEIVE, ON_HEADERS_RECEIVE }, false);
 }
 
 napi_value HttpModuleExports::HttpRequest::Off(napi_env env, napi_callback_info info)
 {
-    ModuleTemplate::OffManagerWrapper(
-        env, info, {ON_HEADERS_RECEIVE, ON_DATA_RECEIVE, ON_DATA_END, ON_DATA_RECEIVE_PROGRESS, ON_DATA_SEND_PROGRESS});
-    return ModuleTemplate::OffManagerWrapper(env, info, {ON_HEADER_RECEIVE});
+    ModuleTemplate::OffManagerWrapper(env, info,
+        { ON_HEADERS_RECEIVE, ON_DATA_RECEIVE, ON_DATA_END, ON_DATA_RECEIVE_PROGRESS, ON_DATA_SEND_PROGRESS });
+    return ModuleTemplate::OffManagerWrapper(env, info, { ON_HEADER_RECEIVE });
 }
 
 napi_value HttpModuleExports::HttpResponseCache::Flush(napi_env env, napi_callback_info info)
@@ -341,7 +343,7 @@ static napi_module g_httpModule = {
     .nm_register_func = HttpModuleExports::InitHttpModule,
     .nm_modname = HTTP_MODULE_NAME,
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 
 extern "C" __attribute__((constructor)) void RegisterHttpModule(void)

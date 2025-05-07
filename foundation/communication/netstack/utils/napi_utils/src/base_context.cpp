@@ -22,42 +22,17 @@
 #include "node_api.h"
 
 namespace OHOS::NetStack {
-BaseContext::BaseContext(napi_env env, EventManager *manager)
-    : manager_(manager),
-      env_(env),
-      ref_(nullptr),
-      parseOK_(false),
-      requestOK_(false),
-      errorCode_(0),
-      callback_(nullptr),
-      promiseRef_(nullptr),
-      asyncWork_(nullptr),
-      deferred_(nullptr),
-      needPromise_(true),
-      needThrowException_(false),
-      permissionDenied_(false),
-      noAllowedHost_(false)
-{
-}
+BaseContext::BaseContext(napi_env env, EventManager* manager)
+    : manager_(manager), env_(env), ref_(nullptr), parseOK_(false), requestOK_(false), errorCode_(0),
+      callback_(nullptr), promiseRef_(nullptr), asyncWork_(nullptr), deferred_(nullptr), needPromise_(true),
+      needThrowException_(false), permissionDenied_(false), noAllowedHost_(false)
+{}
 
-BaseContext::BaseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager)
-    : manager_(nullptr),
-      env_(env),
-      ref_(nullptr),
-      parseOK_(false),
-      requestOK_(false),
-      errorCode_(0),
-      callback_(nullptr),
-      promiseRef_(nullptr),
-      asyncWork_(nullptr),
-      deferred_(nullptr),
-      needPromise_(true),
-      needThrowException_(false),
-      permissionDenied_(false),
-      noAllowedHost_(false),
-      sharedManager_(sharedManager)
-{
-}
+BaseContext::BaseContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager)
+    : manager_(nullptr), env_(env), ref_(nullptr), parseOK_(false), requestOK_(false), errorCode_(0),
+      callback_(nullptr), promiseRef_(nullptr), asyncWork_(nullptr), deferred_(nullptr), needPromise_(true),
+      needThrowException_(false), permissionDenied_(false), noAllowedHost_(false), sharedManager_(sharedManager)
+{}
 
 BaseContext::~BaseContext()
 {
@@ -81,7 +56,7 @@ void BaseContext::SetErrorCode(int32_t errorCode)
     errorCode_ = errorCode;
 }
 
-void BaseContext::SetError(int32_t errorCode, const std::string &errorMessage)
+void BaseContext::SetError(int32_t errorCode, const std::string& errorMessage)
 {
     errorCode_ = errorCode;
     errorMessage_ = errorMessage;
@@ -115,10 +90,10 @@ napi_async_work BaseContext::GetAsyncWork()
     return asyncWork_;
 }
 
-void BaseContext::CreateAsyncWork(const std::string &name, AsyncWorkExecutor executor, AsyncWorkCallback callback)
+void BaseContext::CreateAsyncWork(const std::string& name, AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
-    napi_status ret = napi_create_async_work(env_, nullptr, NapiUtils::CreateStringUtf8(env_, name), executor, callback,
-                                             this, &asyncWork_);
+    napi_status ret = napi_create_async_work(
+        env_, nullptr, NapiUtils::CreateStringUtf8(env_, name), executor, callback, this, &asyncWork_);
     asyncWorkBack1_ = asyncWork_;
     asyncWorkBack2_ = asyncWork_;
     asyncWorkBack3_ = asyncWork_;
@@ -200,19 +175,19 @@ napi_deferred BaseContext::GetDeferred() const
     return deferred_;
 }
 
-const std::string &BaseContext::GetAsyncWorkName() const
+const std::string& BaseContext::GetAsyncWorkName() const
 {
     return asyncWorkName_;
 }
 
-void BaseContext::EmitSharedManager(const std::string &type, const std::pair<napi_value, napi_value> &argv)
+void BaseContext::EmitSharedManager(const std::string& type, const std::pair<napi_value, napi_value>& argv)
 {
     if (sharedManager_ != nullptr) {
         sharedManager_->Emit(type, argv);
     }
 }
 
-void BaseContext::Emit(const std::string &type, const std::pair<napi_value, napi_value> &argv)
+void BaseContext::Emit(const std::string& type, const std::pair<napi_value, napi_value>& argv)
 {
     if (manager_ != nullptr) {
         manager_->Emit(type, argv);
@@ -229,7 +204,7 @@ bool BaseContext::IsNeedPromise() const
     return needPromise_;
 }
 
-EventManager *BaseContext::GetManager() const
+EventManager* BaseContext::GetManager() const
 {
     return manager_;
 }
@@ -239,12 +214,12 @@ std::shared_ptr<EventManager> BaseContext::GetSharedManager() const
     return sharedManager_;
 }
 
-void BaseContext::SetSharedManager(const std::shared_ptr<EventManager> &sharedManager)
+void BaseContext::SetSharedManager(const std::shared_ptr<EventManager>& sharedManager)
 {
     sharedManager_ = sharedManager;
 }
 
-void BaseContext::ParseParams(napi_value *params, size_t paramsCount)
+void BaseContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (paramsCount != 0 && paramsCount != 1) {
         return;

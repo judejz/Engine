@@ -206,4 +206,4 @@ HWTEST(RSCanvasRenderNodeDrawableTest, EnableRecordingOptimizationTest, TestSize
     res = drawable->EnableRecordingOptimization(params);
     ASSERT_FALSE(res);
 }
-}
+} // namespace OHOS::Rosen

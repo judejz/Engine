@@ -25,8 +25,8 @@ MediaKeySystemCallbackNapi::MediaKeySystemCallbackNapi(napi_env env)
 
 MediaKeySystemCallbackNapi::~MediaKeySystemCallbackNapi() {}
 
-void MediaKeySystemCallbackNapi::SetCallbackReference(const std::string eventType,
-    std::shared_ptr<AutoRef> callbackPair)
+void MediaKeySystemCallbackNapi::SetCallbackReference(
+    const std::string eventType, std::shared_ptr<AutoRef> callbackPair)
 {
     DRM_INFO_LOG("MediaKeySystemCallbackNapi SetCallbackReference");
     std::lock_guard<std::mutex> lock(mutex_);
@@ -40,16 +40,16 @@ void MediaKeySystemCallbackNapi::ClearCallbackReference(const std::string eventT
     callbackMap_.erase(eventType);
 }
 
-void MediaKeySystemCallbackNapi::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void MediaKeySystemCallbackNapi::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     // Js Thread
-    std::shared_ptr<MediaKeySystemJsCallback> context(static_cast<MediaKeySystemJsCallback *>(work->data),
-        [work](MediaKeySystemJsCallback *ptr) {
+    std::shared_ptr<MediaKeySystemJsCallback> context(
+        static_cast<MediaKeySystemJsCallback*>(work->data), [work](MediaKeySystemJsCallback* ptr) {
             delete ptr;
             delete work;
         });
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(work != nullptr, "work is nullptr");
-    MediaKeySystemJsCallback *event = reinterpret_cast<MediaKeySystemJsCallback *>(work->data);
+    MediaKeySystemJsCallback* event = reinterpret_cast<MediaKeySystemJsCallback*>(work->data);
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
 
@@ -66,8 +66,8 @@ void MediaKeySystemCallbackNapi::WorkCallbackInterruptDone(uv_work_t *work, int 
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(nstatus == napi_ok && jsCallback != nullptr,
-            "%{public}s get reference value fail", request.c_str());
+        DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
@@ -78,13 +78,13 @@ void MediaKeySystemCallbackNapi::WorkCallbackInterruptDone(uv_work_t *work, int 
         const size_t argCount = ARGS_ONE;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-        DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(nstatus == napi_ok, "%{public}s fail to call Interrupt callback",
-            request.c_str());
+        DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(
+            nstatus == napi_ok, "%{public}s fail to call Interrupt callback", request.c_str());
     } while (0);
     napi_close_handle_scope(env, scope);
 }
 
-void MediaKeySystemCallbackNapi::SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data)
+void MediaKeySystemCallbackNapi::SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     std::unique_ptr<MediaKeySystemJsCallback> cb = std::make_unique<MediaKeySystemJsCallback>();
@@ -96,13 +96,13 @@ void MediaKeySystemCallbackNapi::SendEvent(const std::string &event, int32_t ext
     return OnJsCallbackInterrupt(cb);
 }
 
-void MediaKeySystemCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<MediaKeySystemJsCallback> &jsCb)
+void MediaKeySystemCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<MediaKeySystemJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(loop != nullptr, "loop nullptr, No memory");
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(work != nullptr, "work nullptr, No memory");
 
     if (jsCb.get() == nullptr) {
@@ -110,10 +110,10 @@ void MediaKeySystemCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<MediaKeyS
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
     int ret = uv_queue_work_with_qos(
-        loop, work, [](uv_work_t *work) {}, WorkCallbackInterruptDone, uv_qos_default);
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         DRM_DEBUG_LOG("Failed to execute libuv work queue");
         delete work;

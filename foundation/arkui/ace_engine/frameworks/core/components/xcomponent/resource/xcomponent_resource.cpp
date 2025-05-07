@@ -48,8 +48,7 @@ void XComponentResource::Release(const std::function<void(bool)>& onRelease)
         return;
     }
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto releaseTask = [this, resRegister, onRelease] {
         bool ret = resRegister->ReleaseResource(hash_);
         if (ret) {
@@ -139,9 +138,8 @@ void XComponentResource::OnError(const std::string& errorCode, const std::string
     }
 }
 
-void XComponentResource::CallResRegisterMethod(const std::string& method,
-                                               const std::string& param,
-                                               const std::function<void(std::string&)>& callback)
+void XComponentResource::CallResRegisterMethod(
+    const std::string& method, const std::string& param, const std::function<void(std::string&)>& callback)
 {
     if (method.empty()) {
         return;
@@ -159,16 +157,17 @@ void XComponentResource::CallResRegisterMethod(const std::string& method,
         return;
     }
 
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([method, param, resRegister, callback] {
-        std::string result;
-        resRegister->OnMethodCall(method, param, result);
-        if (callback) {
-            callback(result);
-        }
-    }, "ArkUIXComponentCallResRegisterMethod");
+    platformTaskExecutor.PostTask(
+        [method, param, resRegister, callback] {
+            std::string result;
+            resRegister->OnMethodCall(method, param, result);
+            if (callback) {
+                callback(result);
+            }
+        },
+        "ArkUIXComponentCallResRegisterMethod");
 }
 
 std::string XComponentResource::GetStringParam(const std::string& param, const std::string& name) const

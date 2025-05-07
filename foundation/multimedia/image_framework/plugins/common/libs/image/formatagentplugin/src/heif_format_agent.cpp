@@ -52,7 +52,7 @@ uint32_t HeifFormatAgent::GetHeaderSize()
     return HEADER_SIZE;
 }
 
-bool HeifFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool HeifFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr) {
         IMAGE_LOGE("check format failed: header data is null.");
@@ -70,9 +70,9 @@ bool HeifFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
         return false;
     }
 
-    const uint32_t *ptr = reinterpret_cast<const uint32_t *>(tmpBuff);
-    uint64_t chunkSize = EndianSwap32(ptr[0]);  // first item
-    uint32_t chunkType = EndianSwap32(ptr[1]);  // second item
+    const uint32_t* ptr = reinterpret_cast<const uint32_t*>(tmpBuff);
+    uint64_t chunkSize = EndianSwap32(ptr[0]); // first item
+    uint32_t chunkType = EndianSwap32(ptr[1]); // second item
     if (chunkType != Fourcc('f', 't', 'y', 'p')) {
         IMAGE_LOGD("head type is not ftyp.");
         return false;
@@ -91,12 +91,12 @@ bool HeifFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
     }
     uint32_t numCompatibleBrands = (chunkDataSize - OFFSET_SIZE) / sizeof(uint32_t);
     if (numCompatibleBrands != 0 && numCompatibleBrands + TIMES_TWO < HEADER_SIZE) {
-        for (size_t i = 0; i < numCompatibleBrands + 2; ++i) {  // need next 2 item
+        for (size_t i = 0; i < numCompatibleBrands + 2; ++i) { // need next 2 item
             if (i == 1) {
                 // Skip this index, it refers to the minorVersion, not a brand.
                 continue;
             }
-            auto *brandPtr = static_cast<const uint32_t *>(tmpBuff) + (numCompatibleBrands + i);
+            auto* brandPtr = static_cast<const uint32_t*>(tmpBuff) + (numCompatibleBrands + i);
             uint32_t brand = EndianSwap32(*brandPtr);
             if (brand == Fourcc('m', 'i', 'f', '1') || brand == Fourcc('h', 'e', 'i', 'c') ||
                 brand == Fourcc('m', 's', 'f', '1') || brand == Fourcc('h', 'e', 'v', 'c')) {
@@ -108,7 +108,7 @@ bool HeifFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
     return false;
 }
 
-bool HeifFormatAgent::IsHeif64(const void *buffer, const size_t bytesRead, int64_t &offset, uint64_t &chunkSize)
+bool HeifFormatAgent::IsHeif64(const void* buffer, const size_t bytesRead, int64_t& offset, uint64_t& chunkSize)
 {
     // If it is 1, a 64-bit check is required.
     if (chunkSize == 1) {
@@ -118,7 +118,7 @@ bool HeifFormatAgent::IsHeif64(const void *buffer, const size_t bytesRead, int64
             IMAGE_LOGE("bytes read [%{public}zd] less than sixteen.", bytesRead);
             return false;
         }
-        auto *chunkSizePtr = static_cast<const uint64_t *>(buffer) + (offset / sizeof(uint64_t));
+        auto* chunkSizePtr = static_cast<const uint64_t*>(buffer) + (offset / sizeof(uint64_t));
         chunkSize = EndianSwap64(*chunkSizePtr);
         if (chunkSize < HEADER_NEXT_SIZE) {
             // The smallest valid chunk is 16 bytes long in this case.

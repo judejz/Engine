@@ -23,7 +23,7 @@ namespace {
 constexpr int8_t PUBLISH_NOTIFICATION_MAX = 3;
 }
 
-napi_value GetCallback(const napi_env &env, const napi_value &value, ParametersInfoPublish &params)
+napi_value GetCallback(const napi_env& env, const napi_value& value, ParametersInfoPublish& params)
 {
     LOGD("enter");
 
@@ -38,12 +38,12 @@ napi_value GetCallback(const napi_env &env, const napi_value &value, ParametersI
     return Common::NapiGetNull(env);
 }
 
-napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, ParametersInfoPublish &params)
+napi_value ParseParameters(const napi_env& env, const napi_callback_info& info, ParametersInfoPublish& params)
 {
     LOGD("enter");
 
     size_t argc = PUBLISH_NOTIFICATION_MAX;
-    napi_value argv[PUBLISH_NOTIFICATION_MAX] = {nullptr};
+    napi_value argv[PUBLISH_NOTIFICATION_MAX] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, NULL, NULL));
     if (argc < 1) {
         LOGW("Wrong number of arguments.");
@@ -99,29 +99,29 @@ napi_value NapiPublish(napi_env env, napi_callback_info info)
     }
 
     napi_value promise = nullptr;
-    auto asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoPublish {.env = env, .asyncWork = nullptr};
+    auto asynccallbackinfo = new (std::nothrow) AsyncCallbackInfoPublish { .env = env, .asyncWork = nullptr };
     if (!asynccallbackinfo) {
         LOGD("asynccallbackinfo is nullptr.");
         return Common::JSParaError(env, params.callback);
     }
     asynccallbackinfo->request = params.request;
     Common::PaddingCallbackPromiseInfo(env, params.callback, asynccallbackinfo->info, promise);
-    NotificationHelper::PublishNotification(asynccallbackinfo->request,
-        static_cast<void*>(asynccallbackinfo), [](void* data, int32_t code) {
-        AsyncCallbackInfoPublish *asynccallbackinfo = static_cast<AsyncCallbackInfoPublish *>(data);
-        if (asynccallbackinfo) {
-            napi_env infoEnv = asynccallbackinfo->env;
-            asynccallbackinfo->info.errorCode = code;
-            Common::CreateReturnValue(infoEnv, asynccallbackinfo->info, Common::NapiGetNull(infoEnv));
-            if (asynccallbackinfo->info.callback != nullptr) {
-                LOGD("Delete napiPublish callback reference.");
-                napi_delete_reference(infoEnv, asynccallbackinfo->info.callback);
+    NotificationHelper::PublishNotification(
+        asynccallbackinfo->request, static_cast<void*>(asynccallbackinfo), [](void* data, int32_t code) {
+            AsyncCallbackInfoPublish* asynccallbackinfo = static_cast<AsyncCallbackInfoPublish*>(data);
+            if (asynccallbackinfo) {
+                napi_env infoEnv = asynccallbackinfo->env;
+                asynccallbackinfo->info.errorCode = code;
+                Common::CreateReturnValue(infoEnv, asynccallbackinfo->info, Common::NapiGetNull(infoEnv));
+                if (asynccallbackinfo->info.callback != nullptr) {
+                    LOGD("Delete napiPublish callback reference.");
+                    napi_delete_reference(infoEnv, asynccallbackinfo->info.callback);
+                }
+                napi_delete_async_work(infoEnv, asynccallbackinfo->asyncWork);
+                delete asynccallbackinfo;
+                asynccallbackinfo = nullptr;
             }
-            napi_delete_async_work(infoEnv, asynccallbackinfo->asyncWork);
-            delete asynccallbackinfo;
-            asynccallbackinfo = nullptr;
-        }
-    });
+        });
 
     bool isCallback = asynccallbackinfo->info.isCallback;
     if (isCallback) {
@@ -132,5 +132,5 @@ napi_value NapiPublish(napi_env env, napi_callback_info info)
     }
 }
 
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

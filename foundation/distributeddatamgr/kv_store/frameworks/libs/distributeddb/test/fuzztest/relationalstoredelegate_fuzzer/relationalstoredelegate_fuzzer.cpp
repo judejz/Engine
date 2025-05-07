@@ -37,20 +37,20 @@ const std::string DEVICE_A = "DEVICE_A";
 std::string g_testDir;
 std::string g_dbDir;
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-sqlite3 *g_db = nullptr;
-RelationalStoreDelegate *g_delegate = nullptr;
+sqlite3* g_db = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
 VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-const std::string NORMAL_CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data(" \
-    "key         BLOB NOT NULL UNIQUE," \
-    "value       BLOB," \
-    "timestamp   INT  NOT NULL," \
-    "flag        INT  NOT NULL," \
-    "device      BLOB," \
-    "ori_device  BLOB," \
-    "hash_key    BLOB PRIMARY KEY NOT NULL," \
-    "w_timestamp INT," \
-    "UNIQUE(device, ori_device));" \
-    "CREATE INDEX key_index ON sync_data (key, flag);";
+const std::string NORMAL_CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data("
+                                            "key         BLOB NOT NULL UNIQUE,"
+                                            "value       BLOB,"
+                                            "timestamp   INT  NOT NULL,"
+                                            "flag        INT  NOT NULL,"
+                                            "device      BLOB,"
+                                            "ori_device  BLOB,"
+                                            "hash_key    BLOB PRIMARY KEY NOT NULL,"
+                                            "w_timestamp INT,"
+                                            "UNIQUE(device, ori_device));"
+                                            "CREATE INDEX key_index ON sync_data (key, flag);";
 
 void Setup()
 {
@@ -128,7 +128,7 @@ void CombineTest(const uint8_t* data, size_t size)
     uint64_t timeout = len;
     g_delegate->RemoteQuery(deviceId, rc, timeout, resultSet);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

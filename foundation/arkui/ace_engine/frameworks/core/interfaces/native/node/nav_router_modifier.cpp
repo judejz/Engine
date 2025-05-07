@@ -37,16 +37,16 @@ void ResetNavRouteMode(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUINavRouterModifier* GetNavRouterModifier()
 {
-    static const ArkUINavRouterModifier modifier = {SetNavRouteMode, ResetNavRouteMode};
+    static const ArkUINavRouterModifier modifier = { SetNavRouteMode, ResetNavRouteMode };
 
     return &modifier;
 }
 
 const CJUINavRouterModifier* GetCJUINavRouterModifier()
 {
-    static const CJUINavRouterModifier modifier = {SetNavRouteMode, ResetNavRouteMode};
+    static const CJUINavRouterModifier modifier = { SetNavRouteMode, ResetNavRouteMode };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

@@ -14,7 +14,7 @@
  */
 #include "query.h"
 namespace DistributedDB {
-Query::Query(const std::string &tableName)
+Query::Query(const std::string& tableName)
 {
     queryExpression_.SetTableName(tableName);
 }
@@ -24,117 +24,116 @@ Query Query::Select()
     return query;
 }
 
-Query Query::Select(const std::string &tableName)
+Query Query::Select(const std::string& tableName)
 {
     Query query(tableName);
     return query;
 }
 
-
-Query &Query::FromTable(const std::vector<std::string> &tableNames)
+Query& Query::FromTable(const std::vector<std::string>& tableNames)
 {
     queryExpression_.SetTables(tableNames);
     return *this;
 }
 
-Query &Query::From(const std::string &tableName)
+Query& Query::From(const std::string& tableName)
 {
     queryExpression_.From(tableName);
     return *this;
 }
 
-Query &Query::BeginGroup()
+Query& Query::BeginGroup()
 {
     queryExpression_.BeginGroup();
     return *this;
 }
 
-Query &Query::EndGroup()
+Query& Query::EndGroup()
 {
     queryExpression_.EndGroup();
     return *this;
 }
 
-Query &Query::IsNotNull(const std::string &field)
+Query& Query::IsNotNull(const std::string& field)
 {
     queryExpression_.IsNotNull(field);
     return *this;
 }
 
-Query &Query::PrefixKey(const std::vector<uint8_t> &key)
+Query& Query::PrefixKey(const std::vector<uint8_t>& key)
 {
     queryExpression_.QueryByPrefixKey(key);
     return *this;
 }
 
-Query &Query::Range(const std::vector<uint8_t> &keyBegin, const std::vector<uint8_t> &keyEnd)
+Query& Query::Range(const std::vector<uint8_t>& keyBegin, const std::vector<uint8_t>& keyEnd)
 {
     queryExpression_.QueryByKeyRange(keyBegin, keyEnd);
     return *this;
 }
 
-Query &Query::SuggestIndex(const std::string &indexName)
+Query& Query::SuggestIndex(const std::string& indexName)
 {
     queryExpression_.QueryBySuggestIndex(indexName);
     return *this;
 }
 
-Query &Query::InKeys(const std::set<Key> &keys)
+Query& Query::InKeys(const std::set<Key>& keys)
 {
     queryExpression_.InKeys(keys);
     return *this;
 }
 
-Query &Query::OrderBy(const std::string &field, bool isAsc)
+Query& Query::OrderBy(const std::string& field, bool isAsc)
 {
     queryExpression_.OrderBy(field, isAsc);
     return *this;
 }
 
-Query &Query::OrderByWriteTime(bool isAsc)
+Query& Query::OrderByWriteTime(bool isAsc)
 {
     queryExpression_.SetSortType(isAsc);
     return *this;
 }
 
-Query &Query::Limit(int number, int offset)
+Query& Query::Limit(int number, int offset)
 {
     queryExpression_.Limit(number, offset);
     return *this;
 }
 
-Query &Query::Like(const std::string &field, const std::string &value)
+Query& Query::Like(const std::string& field, const std::string& value)
 {
     queryExpression_.Like(field, value);
     return *this;
 }
 
-Query &Query::NotLike(const std::string &field, const std::string &value)
+Query& Query::NotLike(const std::string& field, const std::string& value)
 {
     queryExpression_.NotLike(field, value);
     return *this;
 }
 
-Query &Query::IsNull(const std::string &field)
+Query& Query::IsNull(const std::string& field)
 {
     queryExpression_.IsNull(field);
     return *this;
 }
 
-Query &Query::And()
+Query& Query::And()
 {
     queryExpression_.And();
     return *this;
 }
 
-Query &Query::Or()
+Query& Query::Or()
 {
     queryExpression_.Or();
     return *this;
 }
 
-void Query::ExecuteCompareOperation(QueryObjType operType, const std::string &field, const QueryValueType type,
-    const FieldValue &fieldValue)
+void Query::ExecuteCompareOperation(
+    QueryObjType operType, const std::string& field, const QueryValueType type, const FieldValue& fieldValue)
 {
     switch (operType) {
         case QueryObjType::EQUALTO:
@@ -160,8 +159,8 @@ void Query::ExecuteCompareOperation(QueryObjType operType, const std::string &fi
     }
 }
 
-void Query::ExecuteCompareOperation(QueryObjType operType, const std::string &field, const QueryValueType type,
-    const std::vector<FieldValue> &fieldValues)
+void Query::ExecuteCompareOperation(QueryObjType operType, const std::string& field, const QueryValueType type,
+    const std::vector<FieldValue>& fieldValues)
 {
     switch (operType) {
         case QueryObjType::IN:
@@ -174,4 +173,4 @@ void Query::ExecuteCompareOperation(QueryObjType operType, const std::string &fi
             return;
     }
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

@@ -17,7 +17,7 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "JSMediaModule"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "JSMediaModule" };
 }
 
 /*
@@ -67,15 +67,13 @@ static napi_value Export(napi_env env, napi_value exports)
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Export,
     .nm_modname = "multimedia.media",
     .nm_priv = (reinterpret_cast<void*>(0)),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 /*
  * module register

@@ -36,16 +36,15 @@ namespace AudioStandard {
 
 class AudioCapturerSource : public IAudioCapturerSource {
 public:
-    static AudioCapturerSource *GetInstance(const std::string &halName = "primary",
-        const SourceType sourceType = SourceType::SOURCE_TYPE_MIC,
-        const char *sourceName = "Built_in_wakeup");
-    static AudioCapturerSource *GetMicInstance(void);
-    static AudioCapturerSource *GetWakeupInstance(bool isMirror = false);
+    static AudioCapturerSource* GetInstance(const std::string& halName = "primary",
+        const SourceType sourceType = SourceType::SOURCE_TYPE_MIC, const char* sourceName = "Built_in_wakeup");
+    static AudioCapturerSource* GetMicInstance(void);
+    static AudioCapturerSource* GetWakeupInstance(bool isMirror = false);
 
 protected:
     AudioCapturerSource() = default;
     ~AudioCapturerSource() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_CAPTURER_SOURCE_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_CAPTURER_SOURCE_H

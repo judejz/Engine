@@ -35,9 +35,9 @@ using namespace MultimediaPlugin;
 namespace {
 const std::string FORMAT_TYPE = "image/webp";
 constexpr size_t WEBP_MINIMUM_LENGTH = 14;
-const char *WEBP_HEADER_PRE = "RIFF";
+const char* WEBP_HEADER_PRE = "RIFF";
 constexpr int32_t WEBP_HEADER_PRE_LENGTH = 4;
-const char *WEBP_HEADER_POST = "WEBPVP";
+const char* WEBP_HEADER_POST = "WEBPVP";
 constexpr int32_t WEBP_HEADER_OFFSET = 8;
 constexpr int32_t WEBP_HEADER_POST_LENGTH = 6;
 } // namespace
@@ -52,7 +52,7 @@ uint32_t WebpFormatAgent::GetHeaderSize()
     return WEBP_MINIMUM_LENGTH;
 }
 
-bool WebpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool WebpFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr || dataSize == 0) {
         IMAGE_LOGE("check format input parameter abnormal.");
@@ -64,7 +64,7 @@ bool WebpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
      * RIFFXXXXWEBPVP
      * Where XXXX is unspecified.
      */
-    const char *head = static_cast<const char *>(headerData);
+    const char* head = static_cast<const char*>(headerData);
     return dataSize >= WEBP_MINIMUM_LENGTH && !memcmp(head, WEBP_HEADER_PRE, WEBP_HEADER_PRE_LENGTH) &&
            !memcmp(&head[WEBP_HEADER_OFFSET], WEBP_HEADER_POST, WEBP_HEADER_POST_LENGTH);
 }

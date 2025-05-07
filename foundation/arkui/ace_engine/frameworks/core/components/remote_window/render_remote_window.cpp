@@ -31,9 +31,8 @@ void RenderRemoteWindow::PerformLayout()
 
     // render remoteWindow do not support child.
     drawSize_ = Size(GetLayoutParam().GetMaxSize().Width(),
-                     (GetLayoutParam().GetMaxSize().Height() == Size::INFINITE_SIZE) ?
-                     Size::INFINITE_SIZE :
-                     (GetLayoutParam().GetMaxSize().Height()));
+        (GetLayoutParam().GetMaxSize().Height() == Size::INFINITE_SIZE) ? Size::INFINITE_SIZE
+                                                                        : (GetLayoutParam().GetMaxSize().Height()));
     SetLayoutSize(drawSize_);
     SetNeedLayout(false);
 }

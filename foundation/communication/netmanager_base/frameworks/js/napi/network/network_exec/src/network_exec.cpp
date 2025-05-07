@@ -26,12 +26,12 @@
 
 namespace OHOS::NetManagerStandard {
 static constexpr const int ERROR_PARAM_NUM = 2;
-static constexpr const char *ERROR_MSG = "failed";
-static constexpr const char *NETWORK_NONE = "none";
-static constexpr const char *NETWORK_WIFI = "WiFi";
+static constexpr const char* ERROR_MSG = "failed";
+static constexpr const char* NETWORK_NONE = "none";
+static constexpr const char* NETWORK_WIFI = "WiFi";
 static constexpr const uint32_t DEFAULT_TIMEOUT_MS = 1000;
 
-static napi_value MakeNetworkResponse(napi_env env, const std::set<NetBearType> &bearerTypes)
+static napi_value MakeNetworkResponse(napi_env env, const std::set<NetBearType>& bearerTypes)
 {
     napi_value obj = NapiUtils::CreateObject(env);
     if (bearerTypes.find(BEARER_WIFI) != bearerTypes.end()) {
@@ -56,7 +56,7 @@ static napi_value MakeNetworkResponse(napi_env env, const std::set<NetBearType> 
     return obj;
 }
 
-bool NetworkExec::ExecGetType(GetTypeContext *context)
+bool NetworkExec::ExecGetType(GetTypeContext* context)
 {
     NETMANAGER_BASE_LOGD("ExecGetType");
     NetHandle handle;
@@ -80,7 +80,7 @@ bool NetworkExec::ExecGetType(GetTypeContext *context)
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value NetworkExec::GetTypeCallback(GetTypeContext *context)
+napi_value NetworkExec::GetTypeCallback(GetTypeContext* context)
 {
     if (!context->IsExecOK()) {
         napi_value fail = context->GetFailCallback();
@@ -89,15 +89,15 @@ napi_value NetworkExec::GetTypeCallback(GetTypeContext *context)
                 NapiUtils::CreateStringUtf8(context->GetEnv(), ERROR_MSG),
                 NapiUtils::CreateInt32(context->GetEnv(), context->GetErrorCode()),
             };
-            NapiUtils::CallFunction(context->GetEnv(), NapiUtils::GetUndefined(context->GetEnv()), fail,
-                                    ERROR_PARAM_NUM, argv);
+            NapiUtils::CallFunction(
+                context->GetEnv(), NapiUtils::GetUndefined(context->GetEnv()), fail, ERROR_PARAM_NUM, argv);
         }
 
         napi_value complete = context->GetCompleteCallback();
         // if ok complete will be called in observer
         if (NapiUtils::GetValueType(context->GetEnv(), complete) == napi_function) {
-            NapiUtils::CallFunction(context->GetEnv(), NapiUtils::GetUndefined(context->GetEnv()), complete, 0,
-                                    nullptr);
+            NapiUtils::CallFunction(
+                context->GetEnv(), NapiUtils::GetUndefined(context->GetEnv()), complete, 0, nullptr);
         }
     } else {
         napi_value success = context->GetSuccessCallback();
@@ -111,10 +111,10 @@ napi_value NetworkExec::GetTypeCallback(GetTypeContext *context)
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool NetworkExec::ExecSubscribe(SubscribeContext *context)
+bool NetworkExec::ExecSubscribe(SubscribeContext* context)
 {
     NETMANAGER_BASE_LOGI("ExecSubscribe");
-    EventManager *manager = context->GetManager();
+    EventManager* manager = context->GetManager();
 
     sptr<INetConnCallback> callback = g_observerMap[manager];
     if (callback == nullptr) {
@@ -129,7 +129,7 @@ bool NetworkExec::ExecSubscribe(SubscribeContext *context)
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value NetworkExec::SubscribeCallback(SubscribeContext *context)
+napi_value NetworkExec::SubscribeCallback(SubscribeContext* context)
 {
     if (!context->IsExecOK()) {
         napi_value fail = context->GetFailCallback();
@@ -138,18 +138,18 @@ napi_value NetworkExec::SubscribeCallback(SubscribeContext *context)
                 NapiUtils::CreateStringUtf8(context->GetEnv(), ERROR_MSG),
                 NapiUtils::CreateInt32(context->GetEnv(), context->GetErrorCode()),
             };
-            NapiUtils::CallFunction(context->GetEnv(), NapiUtils::GetUndefined(context->GetEnv()), fail,
-                                    ERROR_PARAM_NUM, argv);
+            NapiUtils::CallFunction(
+                context->GetEnv(), NapiUtils::GetUndefined(context->GetEnv()), fail, ERROR_PARAM_NUM, argv);
         }
     }
 
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool NetworkExec::ExecUnsubscribe(UnsubscribeContext *context)
+bool NetworkExec::ExecUnsubscribe(UnsubscribeContext* context)
 {
     NETMANAGER_BASE_LOGI("ExecUnsubscribe");
-    EventManager *manager = context->GetManager();
+    EventManager* manager = context->GetManager();
     sptr<INetConnCallback> callback = g_observerMap[manager];
     if (callback == nullptr) {
         NETMANAGER_BASE_LOGE("callback is null");
@@ -161,7 +161,7 @@ bool NetworkExec::ExecUnsubscribe(UnsubscribeContext *context)
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value NetworkExec::UnsubscribeCallback(UnsubscribeContext *context)
+napi_value NetworkExec::UnsubscribeCallback(UnsubscribeContext* context)
 {
     context->GetManager()->DeleteListener(EVENT_SUBSCRIBE);
     return NapiUtils::GetUndefined(context->GetEnv());

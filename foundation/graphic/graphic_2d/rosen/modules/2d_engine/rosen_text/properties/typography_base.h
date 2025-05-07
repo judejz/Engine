@@ -41,17 +41,12 @@ public:
     virtual bool DidExceedMaxLines();
     virtual void Layout(double width);
     virtual void Paint(Canvas* canvas, double x, double y);
-    virtual std::vector<TypographyProperties::TextBox> GetRectsForRange(
-        size_t start,
-        size_t end,
-        TypographyProperties::RectHeightStyle heightStyle,
-        TypographyProperties::RectWidthStyle widthStyle);
+    virtual std::vector<TypographyProperties::TextBox> GetRectsForRange(size_t start, size_t end,
+        TypographyProperties::RectHeightStyle heightStyle, TypographyProperties::RectWidthStyle widthStyle);
     virtual std::vector<TypographyProperties::TextBox> GetRectsForPlaceholders();
-    virtual TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinate(double dx,
-        double dy);
+    virtual TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinate(double dx, double dy);
 
-    virtual TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinateWithCluster(double dx,
-        double dy);
+    virtual TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinateWithCluster(double dx, double dy);
     virtual TypographyProperties::Range<size_t> GetWordBoundary(size_t offset);
     virtual TypographyProperties::Range<size_t> GetActualTextRange(int lineNumber, bool includeSpaces);
     virtual size_t GetLineCount();

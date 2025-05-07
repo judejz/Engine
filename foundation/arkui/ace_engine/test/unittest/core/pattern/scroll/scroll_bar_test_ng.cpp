@@ -394,8 +394,8 @@ HWTEST_F(ScrollBarTestNg, ScrollBar001, TestSize.Level1)
     barRect = Rect(0.0, 100.0 - NORMAL_WIDTH, 100.0, NORMAL_WIDTH) + Offset::Zero();
     EXPECT_TRUE(IsEqual(scrollBar->barRect_, barRect));
     EXPECT_TRUE(IsEqual(scrollBar->activeRect_, Rect(-9899.0, 100.0 - NORMAL_WIDTH, 9999.0, NORMAL_WIDTH)));
-    EXPECT_TRUE(IsEqual(
-        scrollBar->touchRegion_, Rect(-9899.0, 100.0 - DEFAULT_TOUCH_WIDTH, 9999.0, DEFAULT_TOUCH_WIDTH)));
+    EXPECT_TRUE(
+        IsEqual(scrollBar->touchRegion_, Rect(-9899.0, 100.0 - DEFAULT_TOUCH_WIDTH, 9999.0, DEFAULT_TOUCH_WIDTH)));
 
     /**
      * @tc.steps: step3. When the ShapeMode is RECT and DisplayMode is RIGHT, verify the UpdateScrollBarRegion function.
@@ -407,8 +407,8 @@ HWTEST_F(ScrollBarTestNg, ScrollBar001, TestSize.Level1)
     barRect = Rect(100.0 - NORMAL_WIDTH, 0.0, NORMAL_WIDTH, 100.0) + Offset::Zero();
     EXPECT_TRUE(IsEqual(scrollBar->barRect_, barRect));
     EXPECT_TRUE(IsEqual(scrollBar->activeRect_, Rect(100.0 - NORMAL_WIDTH, -9899.0, NORMAL_WIDTH, 9999.0)));
-    EXPECT_TRUE(IsEqual(
-        scrollBar->touchRegion_, Rect(100.0 - DEFAULT_TOUCH_WIDTH, -9899.0, DEFAULT_TOUCH_WIDTH, 9999.0)));
+    EXPECT_TRUE(
+        IsEqual(scrollBar->touchRegion_, Rect(100.0 - DEFAULT_TOUCH_WIDTH, -9899.0, DEFAULT_TOUCH_WIDTH, 9999.0)));
 
     /**
      * @tc.steps: step4. When the ShapeMode is ROUND and DisplayMode is LEFT, verify the UpdateScrollBarRegion function.

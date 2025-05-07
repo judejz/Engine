@@ -26,7 +26,7 @@ public:
     explicit AVCodecDeathRecipient(pid_t pid) : pid_(pid) {}
     virtual ~AVCodecDeathRecipient() = default;
 
-    void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+    void OnRemoteDied(const wptr<IRemoteObject>& remote) override
     {
         (void)remote;
         if (diedCb_ != nullptr) {

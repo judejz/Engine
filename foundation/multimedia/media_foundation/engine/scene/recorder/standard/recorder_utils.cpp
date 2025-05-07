@@ -23,20 +23,20 @@ namespace OHOS {
 namespace Media {
 namespace {
 const std::pair<ErrorCode, int32_t> g_errorCodePair[] = {
-    {ErrorCode::SUCCESS, MSERR_OK},
-    {ErrorCode::ERROR_UNKNOWN, MSERR_UNKNOWN},
-    {ErrorCode::ERROR_AGAIN, MSERR_UNKNOWN},
-    {ErrorCode::ERROR_UNIMPLEMENTED, MSERR_UNSUPPORT},
-    {ErrorCode::ERROR_INVALID_PARAMETER_VALUE, MSERR_INVALID_VAL},
-    {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, MSERR_INVALID_VAL},
-    {ErrorCode::ERROR_INVALID_OPERATION, MSERR_INVALID_OPERATION},
-    {ErrorCode::ERROR_UNSUPPORTED_FORMAT, MSERR_UNSUPPORT_CONTAINER_TYPE},
-    {ErrorCode::ERROR_NOT_EXISTED, MSERR_OPEN_FILE_FAILED},
-    {ErrorCode::ERROR_TIMED_OUT, MSERR_EXT_TIMEOUT},
-    {ErrorCode::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY},
-    {ErrorCode::ERROR_INVALID_STATE, MSERR_INVALID_STATE},
+    { ErrorCode::SUCCESS, MSERR_OK },
+    { ErrorCode::ERROR_UNKNOWN, MSERR_UNKNOWN },
+    { ErrorCode::ERROR_AGAIN, MSERR_UNKNOWN },
+    { ErrorCode::ERROR_UNIMPLEMENTED, MSERR_UNSUPPORT },
+    { ErrorCode::ERROR_INVALID_PARAMETER_VALUE, MSERR_INVALID_VAL },
+    { ErrorCode::ERROR_INVALID_PARAMETER_TYPE, MSERR_INVALID_VAL },
+    { ErrorCode::ERROR_INVALID_OPERATION, MSERR_INVALID_OPERATION },
+    { ErrorCode::ERROR_UNSUPPORTED_FORMAT, MSERR_UNSUPPORT_CONTAINER_TYPE },
+    { ErrorCode::ERROR_NOT_EXISTED, MSERR_OPEN_FILE_FAILED },
+    { ErrorCode::ERROR_TIMED_OUT, MSERR_EXT_TIMEOUT },
+    { ErrorCode::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY },
+    { ErrorCode::ERROR_INVALID_STATE, MSERR_INVALID_STATE },
 };
-}  // namespace
+} // namespace
 namespace Record {
 int TransErrorCode(ErrorCode errorCode)
 {
@@ -50,8 +50,8 @@ int TransErrorCode(ErrorCode errorCode)
 Plugin::SrcInputType TransAudioInputType(OHOS::Media::AudioSourceType sourceType)
 {
     const static std::pair<OHOS::Media::AudioSourceType, Plugin::SrcInputType> mapArray[] = {
-        {OHOS::Media::AudioSourceType::AUDIO_MIC, Plugin::SrcInputType::AUD_MIC},
-        {OHOS::Media::AudioSourceType::AUDIO_SOURCE_DEFAULT, Plugin::SrcInputType::AUD_MIC},
+        { OHOS::Media::AudioSourceType::AUDIO_MIC, Plugin::SrcInputType::AUD_MIC },
+        { OHOS::Media::AudioSourceType::AUDIO_SOURCE_DEFAULT, Plugin::SrcInputType::AUD_MIC },
     };
     for (const auto& item : mapArray) {
         if (item.first == sourceType) {
@@ -63,8 +63,8 @@ Plugin::SrcInputType TransAudioInputType(OHOS::Media::AudioSourceType sourceType
 Plugin::SrcInputType TransVideoInputType(OHOS::Media::VideoSourceType sourceType)
 {
     const static std::pair<OHOS::Media::VideoSourceType, Plugin::SrcInputType> mapArray[] = {
-        {OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_YUV, Plugin::SrcInputType::VID_SURFACE_YUV},
-        {OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_ES, Plugin::SrcInputType::VID_SURFACE_ES},
+        { OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_YUV, Plugin::SrcInputType::VID_SURFACE_YUV },
+        { OHOS::Media::VideoSourceType::VIDEO_SOURCE_SURFACE_ES, Plugin::SrcInputType::VID_SURFACE_ES },
     };
     for (const auto& item : mapArray) {
         if (item.first == sourceType) {
@@ -107,8 +107,7 @@ bool TransVideoEncoderFmt(OHOS::Media::VideoCodecFormat vFormat, Plugin::Meta& e
 }
 
 namespace {
-#define CAST_TO_ASSIGN(type, param, any) \
-(any) = static_cast<const type&>(param)
+#define CAST_TO_ASSIGN(type, param, any) (any) = static_cast<const type&>(param)
 bool CastAudRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
 {
     auto ret = true;
@@ -159,7 +158,7 @@ bool CastVidRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
 
 bool CastDummyRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
 {
-    auto ret  = true;
+    auto ret = true;
     switch (param.type) {
         case RecorderPublicParamType::OUT_PATH:
             CAST_TO_ASSIGN(OutFilePath, param, val);
@@ -186,7 +185,7 @@ bool CastDummyRecorderParam(const RecorderParam& param, Plugin::ValueType& val)
     return ret;
 }
 #undef CAST_TO_ASSIGN
-}
+} // namespace
 bool CastRecorderParam(int32_t sourceId, const RecorderParam& param, HstRecParam& out)
 {
     out.srcId = sourceId;
@@ -199,6 +198,6 @@ bool CastRecorderParam(int32_t sourceId, const RecorderParam& param, HstRecParam
         return CastDummyRecorderParam(param, out.val);
     }
 }
-}  // namespace Record
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Record
+} // namespace Media
+} // namespace OHOS

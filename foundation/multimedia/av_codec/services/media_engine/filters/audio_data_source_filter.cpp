@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "audio_data_source_filter.h"
 #include "common/log.h"
 #include "filter/filter_factory.h"
@@ -20,28 +20,26 @@
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "AudioDataSourceFilter" };
 static constexpr uint8_t LOG_LIMIT_HUNDRED = 100;
-}
- 
+} // namespace
+
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 constexpr uint32_t TIME_OUT_MS = 0;
 static AutoRegisterFilter<AudioDataSourceFilter> g_registerAudioDataSourceFilter("builtin.recorder.audiodatasource",
-    FilterType::AUDIO_DATA_SOURCE,
-    [](const std::string& name, const FilterType type) {
+    FilterType::AUDIO_DATA_SOURCE, [](const std::string& name, const FilterType type) {
         return std::make_shared<AudioDataSourceFilter>(name, FilterType::AUDIO_DATA_SOURCE);
     });
- 
+
 /// End of Stream Buffer Flag
 constexpr uint32_t BUFFER_FLAG_EOS = 0x00000001;
 class AudioDataSourceFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit AudioDataSourceFilterLinkCallback(std::shared_ptr<AudioDataSourceFilter> audioDataSourceFilter)
         : audioDataSourceFilter_(std::move(audioDataSourceFilter))
-    {
-    }
- 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    {}
+
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto dataSourceFilter = audioDataSourceFilter_.lock()) {
             dataSourceFilter->OnLinkedResult(queue, meta);
@@ -49,8 +47,8 @@ public:
             MEDIA_LOG_I("OnLinkedResult invalid dataSourceFilter");
         }
     }
- 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto dataSourceFilter = audioDataSourceFilter_.lock()) {
             dataSourceFilter->OnUnlinkedResult(meta);
@@ -58,8 +56,8 @@ public:
             MEDIA_LOG_I("OnUnlinkedResult invalid dataSourceFilter");
         }
     }
- 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto dataSourceFilter = audioDataSourceFilter_.lock()) {
             dataSourceFilter->OnUpdatedResult(meta);
@@ -67,33 +65,36 @@ public:
             MEDIA_LOG_I("OnUpdatedResult invalid dataSourceFilter");
         }
     }
- 
+
 private:
     std::weak_ptr<AudioDataSourceFilter> audioDataSourceFilter_;
 };
- 
-AudioDataSourceFilter::AudioDataSourceFilter(std::string name, FilterType type): Filter(name, type)
+
+AudioDataSourceFilter::AudioDataSourceFilter(std::string name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("audio data source filter create");
 }
- 
+
 AudioDataSourceFilter::~AudioDataSourceFilter()
 {
     MEDIA_LOG_I("audio data source filter destroy");
 }
- 
-void AudioDataSourceFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+
+void AudioDataSourceFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("AudioDataSourceFilter Init");
     receiver_ = receiver;
     callback_ = callback;
     if (!taskPtr_) {
         taskPtr_ = std::make_shared<Task>("DataReader");
-        taskPtr_->RegisterJob([this] { ReadLoop(); return 0;});
+        taskPtr_->RegisterJob([this] {
+            ReadLoop();
+            return 0;
+        });
     }
 }
- 
+
 Status AudioDataSourceFilter::DoPrepare()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoPrepare");
@@ -101,11 +102,11 @@ Status AudioDataSourceFilter::DoPrepare()
         MEDIA_LOG_E("callback is nullptr");
         return Status::ERROR_NULL_POINTER;
     }
-    callback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-        StreamType::STREAMTYPE_RAW_AUDIO);
+    callback_->OnCallback(
+        shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_RAW_AUDIO);
     return Status::OK;
 }
- 
+
 Status AudioDataSourceFilter::DoStart()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoStart");
@@ -115,7 +116,7 @@ Status AudioDataSourceFilter::DoStart()
     }
     return Status::OK;
 }
- 
+
 Status AudioDataSourceFilter::DoPause()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoPause");
@@ -124,7 +125,7 @@ Status AudioDataSourceFilter::DoPause()
     }
     return Status::OK;
 }
- 
+
 Status AudioDataSourceFilter::DoResume()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoResume");
@@ -133,7 +134,7 @@ Status AudioDataSourceFilter::DoResume()
     }
     return Status::OK;
 }
- 
+
 Status AudioDataSourceFilter::DoStop()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoStop");
@@ -143,13 +144,13 @@ Status AudioDataSourceFilter::DoStop()
     }
     return Status::OK;
 }
- 
+
 Status AudioDataSourceFilter::DoFlush()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoFlush");
     return Status::OK;
 }
- 
+
 Status AudioDataSourceFilter::DoRelease()
 {
     MEDIA_LOG_I("AudioDataSourceFilter DoRelease");
@@ -160,18 +161,18 @@ Status AudioDataSourceFilter::DoRelease()
     audioDataSource_ = nullptr;
     return Status::OK;
 }
- 
-void AudioDataSourceFilter::SetParameter(const std::shared_ptr<Meta> &meta)
+
+void AudioDataSourceFilter::SetParameter(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("AudioDataSourceFilter SetParameter");
 }
- 
-void AudioDataSourceFilter::GetParameter(std::shared_ptr<Meta> &meta)
+
+void AudioDataSourceFilter::GetParameter(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("AudioDataSourceFilter GetParameter");
 }
- 
-Status AudioDataSourceFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+
+Status AudioDataSourceFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("AudioDataSourceFilter LinkNext");
     auto meta = std::make_shared<Meta>();
@@ -183,13 +184,13 @@ Status AudioDataSourceFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter
     nextFilter->OnLinked(outType, meta, filterLinkCallback);
     return Status::OK;
 }
- 
+
 FilterType AudioDataSourceFilter::GetFilterType()
 {
     MEDIA_LOG_I("AudioDataSourceFilter GetFilterType");
     return FilterType::AUDIO_CAPTURE;
 }
- 
+
 void AudioDataSourceFilter::SetAudioDataSource(const std::shared_ptr<IAudioDataSource>& audioSource)
 {
     audioDataSource_ = audioSource;
@@ -213,7 +214,7 @@ Status AudioDataSourceFilter::SendEos()
     eos_ = true;
     return ret;
 }
- 
+
 void AudioDataSourceFilter::ReadLoop()
 {
     MEDIA_LOG_D("AudioDataSourceFilter ReadLoop In");
@@ -249,57 +250,57 @@ void AudioDataSourceFilter::ReadLoop()
         MEDIA_LOG_E("AudioDataSourceFilter PushBuffer fail");
     }
 }
- 
-void AudioDataSourceFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta)
+
+void AudioDataSourceFilter::OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("AudioDataSourceFilter OnLinkedResult");
     outputBufferQueue_ = queue;
 }
- 
-Status AudioDataSourceFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+
+Status AudioDataSourceFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("AudioDataSourceFilter UpdateNext");
     return Status::OK;
 }
- 
-Status AudioDataSourceFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+
+Status AudioDataSourceFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("AudioDataSourceFilter UnLinkNext");
     return Status::OK;
 }
- 
-Status AudioDataSourceFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+
+Status AudioDataSourceFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("AudioDataSourceFilter OnLinked");
     return Status::OK;
 }
- 
-Status AudioDataSourceFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+
+Status AudioDataSourceFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("AudioDataSourceFilter OnUpdated");
     return Status::OK;
 }
- 
-Status AudioDataSourceFilter::OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback> &callback)
+
+Status AudioDataSourceFilter::OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("AudioDataSourceFilter OnUnLinked");
     return Status::OK;
 }
- 
-void AudioDataSourceFilter::OnUnlinkedResult(const std::shared_ptr<Meta> &meta)
+
+void AudioDataSourceFilter::OnUnlinkedResult(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("AudioDataSourceFilter OnUnlinkedResult");
-    (void) meta;
+    (void)meta;
 }
- 
-void AudioDataSourceFilter::OnUpdatedResult(const std::shared_ptr<Meta> &meta)
+
+void AudioDataSourceFilter::OnUpdatedResult(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("AudioDataSourceFilter OnUpdatedResult");
-    (void) meta;
+    (void)meta;
 }
- 
+
 } // namespace Pipeline
 } // namespace Media
 } // namespace OHOS

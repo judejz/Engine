@@ -41,10 +41,10 @@ public:
     ~Anisotropic() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    void BeforeDraw(OH_Drawing_Canvas *canvas);
-    void Draw(OH_Drawing_Canvas *canvas, int x, int y, int xSize, int ySize);
-    void DrawImage(OH_Drawing_Canvas *canvas, OH_Drawing_Image *image, OH_Drawing_Bitmap *bitmap);
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void BeforeDraw(OH_Drawing_Canvas* canvas);
+    void Draw(OH_Drawing_Canvas* canvas, int x, int y, int xSize, int ySize);
+    void DrawImage(OH_Drawing_Canvas* canvas, OH_Drawing_Image* image, OH_Drawing_Bitmap* bitmap);
 };
 
 #endif // ANISOTROPIC_H

@@ -22,7 +22,7 @@ namespace OHOS::NetStack::HttpOverCurl {
 
 static constexpr size_t MAX_EPOLL_EVENTS = 10;
 
-EpollMultiDriver::EpollMultiDriver(const std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>> &incomingQueue)
+EpollMultiDriver::EpollMultiDriver(const std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo*>>& incomingQueue)
     : incomingQueue_(incomingQueue)
 {
     Initialize();
@@ -38,15 +38,15 @@ void EpollMultiDriver::Initialize()
         return;
     }
 
-    static auto socketCallback = +[](CURL *easy, curl_socket_t s, int action, void *userp, void *socketp) {
-        auto instance = static_cast<EpollMultiDriver *>(userp);
-        return instance->MultiSocketCallback(s, action, static_cast<CurlSocketContext *>(socketp));
+    static auto socketCallback = +[](CURL* easy, curl_socket_t s, int action, void* userp, void* socketp) {
+        auto instance = static_cast<EpollMultiDriver*>(userp);
+        return instance->MultiSocketCallback(s, action, static_cast<CurlSocketContext*>(socketp));
     };
     curl_multi_setopt(multi_, CURLMOPT_SOCKETDATA, this);
     curl_multi_setopt(multi_, CURLMOPT_SOCKETFUNCTION, socketCallback);
 
-    static auto timerCallback = +[](CURLM *multi, long timeout_ms, void *userp) {
-        auto instance = static_cast<EpollMultiDriver *>(userp);
+    static auto timerCallback = +[](CURLM* multi, long timeout_ms, void* userp) {
+        auto instance = static_cast<EpollMultiDriver*>(userp);
         instance->MultiTimeoutCallback(timeout_ms);
     };
     curl_multi_setopt(multi_, CURLMOPT_TIMERDATA, this);
@@ -83,7 +83,7 @@ void EpollMultiDriver::Step(int waitEventsTimeoutMs)
 void EpollMultiDriver::IncomingRequestCallback()
 {
     auto requestsToAdd = incomingQueue_->Flush();
-    for (auto &request : requestsToAdd) {
+    for (auto& request : requestsToAdd) {
         ongoingRequests_[request->easyHandle] = request;
         auto ret = curl_multi_add_handle(multi_, request->easyHandle);
         if (ret != CURLM_OK) {
@@ -128,7 +128,7 @@ void EpollMultiDriver::EpollTimerCallback()
 
 __attribute__((no_sanitize("cfi"))) void EpollMultiDriver::CheckMultiInfo()
 {
-    CURLMsg *message;
+    CURLMsg* message;
     int pending;
 
     while ((message = curl_multi_info_read(multi_, &pending))) {
@@ -151,7 +151,7 @@ __attribute__((no_sanitize("cfi"))) void EpollMultiDriver::CheckMultiInfo()
     }
 }
 
-int EpollMultiDriver::MultiSocketCallback(curl_socket_t socket, int action, CurlSocketContext *socketContext)
+int EpollMultiDriver::MultiSocketCallback(curl_socket_t socket, int action, CurlSocketContext* socketContext)
 {
     switch (action) {
         case CURL_POLL_IN:
@@ -180,8 +180,8 @@ static int CurlPollToEpoll(int action)
     return kind;
 }
 
-EpollMultiDriver::CurlSocketContext::CurlSocketContext(HttpOverCurl::Epoller &poller, curl_socket_t sockDescriptor,
-                                                       int action)
+EpollMultiDriver::CurlSocketContext::CurlSocketContext(
+    HttpOverCurl::Epoller& poller, curl_socket_t sockDescriptor, int action)
     : poller_(poller), socketDescriptor_(sockDescriptor)
 {
     int kind = CurlPollToEpoll(action);

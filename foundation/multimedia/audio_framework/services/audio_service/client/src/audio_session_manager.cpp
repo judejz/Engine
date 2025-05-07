@@ -25,13 +25,13 @@
 namespace OHOS {
 namespace AudioStandard {
 using namespace std;
-AudioSessionManager *AudioSessionManager::GetInstance()
+AudioSessionManager* AudioSessionManager::GetInstance()
 {
     static AudioSessionManager audioSessionManager;
     return &audioSessionManager;
 }
 
-int32_t AudioSessionManager::ActivateAudioSession(const AudioSessionStrategy &strategy)
+int32_t AudioSessionManager::ActivateAudioSession(const AudioSessionStrategy& strategy)
 {
     AUDIO_INFO_LOG("Activate audio session with strategy: %{public}d", static_cast<int32_t>(strategy.concurrencyMode));
     return AudioPolicyManager::GetInstance().ActivateAudioSession(strategy);
@@ -49,14 +49,14 @@ bool AudioSessionManager::IsAudioSessionActivated()
     return AudioPolicyManager::GetInstance().IsAudioSessionActivated();
 }
 
-int32_t AudioSessionManager::SetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &audioSessionCallback)
+int32_t AudioSessionManager::SetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& audioSessionCallback)
 {
     AUDIO_INFO_LOG("in");
     CHECK_AND_RETURN_RET_LOG(audioSessionCallback != nullptr, ERR_INVALID_PARAM, "audioSessionCallback is null");
 
     int32_t result = AudioPolicyManager::GetInstance().SetAudioSessionCallback(audioSessionCallback);
-    CHECK_AND_RETURN_RET_LOG(result == SUCCESS, ERR_OPERATION_FAILED,
-        "SetAudioSessionCallback result:%{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == SUCCESS, ERR_OPERATION_FAILED, "SetAudioSessionCallback result:%{public}d", result);
     return result;
 }
 
@@ -64,20 +64,20 @@ int32_t AudioSessionManager::UnsetAudioSessionCallback()
 {
     AUDIO_INFO_LOG("Unset all audio session callbacks");
     int32_t result = AudioPolicyManager::GetInstance().UnsetAudioSessionCallback();
-    CHECK_AND_RETURN_RET_LOG(result == SUCCESS, ERR_OPERATION_FAILED,
-        "UnsetAudioSessionCallback(all) result:%{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == SUCCESS, ERR_OPERATION_FAILED, "UnsetAudioSessionCallback(all) result:%{public}d", result);
     return result;
 }
 
 int32_t AudioSessionManager::UnsetAudioSessionCallback(
-    const std::shared_ptr<AudioSessionCallback> &audioSessionCallback)
+    const std::shared_ptr<AudioSessionCallback>& audioSessionCallback)
 {
     AUDIO_INFO_LOG("Unset one audio session callback");
     CHECK_AND_RETURN_RET_LOG(audioSessionCallback != nullptr, ERR_INVALID_PARAM, "audioSessionCallback is null");
 
     int32_t result = AudioPolicyManager::GetInstance().UnsetAudioSessionCallback(audioSessionCallback);
-    CHECK_AND_RETURN_RET_LOG(result == SUCCESS, ERR_OPERATION_FAILED,
-        "UnsetAudioSessionCallback result:%{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == SUCCESS, ERR_OPERATION_FAILED, "UnsetAudioSessionCallback result:%{public}d", result);
     return result;
 }
 } // namespace AudioStandard

@@ -27,47 +27,45 @@ namespace Resource {
 using namespace std::placeholders;
 constexpr int PARAMS_NUM_TWO = 2;
 constexpr int PARAMS_NUM_THREE = 3;
-ResourceManagerNapiAsyncImpl::ResourceManagerNapiAsyncImpl()
-{}
+ResourceManagerNapiAsyncImpl::ResourceManagerNapiAsyncImpl() {}
 
-ResourceManagerNapiAsyncImpl::~ResourceManagerNapiAsyncImpl()
-{}
+ResourceManagerNapiAsyncImpl::~ResourceManagerNapiAsyncImpl() {}
 
 std::unordered_map<std::string, std::function<napi_value(napi_env&, napi_callback_info&)>>
     ResourceManagerNapiAsyncImpl::asyncFuncMatch {
-    /*===========================since 6 but deprecated since 9======================================*/
-    {"GetString", std::bind(&ResourceManagerNapiAsyncImpl::GetString, _1, _2)},
-    {"GetStringArray", std::bind(&ResourceManagerNapiAsyncImpl::GetStringArray, _1, _2)},
-    {"GetMedia", std::bind(&ResourceManagerNapiAsyncImpl::GetMedia, _1, _2)},
-    {"GetMediaBase64", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaBase64, _1, _2)},
-    {"GetPluralString", std::bind(&ResourceManagerNapiAsyncImpl::GetPluralString, _1, _2)},
-    {"GetRawFile", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFile, _1, _2)},
-    {"GetRawFileDescriptor", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFileDescriptor, _1, _2)},
-    {"CloseRawFileDescriptor", std::bind(&ResourceManagerNapiAsyncImpl::CloseRawFileDescriptor, _1, _2)},
-    /*===========================since 6 but deprecated since 9========================================*/
+        /*===========================since 6 but deprecated since 9======================================*/
+        { "GetString", std::bind(&ResourceManagerNapiAsyncImpl::GetString, _1, _2) },
+        { "GetStringArray", std::bind(&ResourceManagerNapiAsyncImpl::GetStringArray, _1, _2) },
+        { "GetMedia", std::bind(&ResourceManagerNapiAsyncImpl::GetMedia, _1, _2) },
+        { "GetMediaBase64", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaBase64, _1, _2) },
+        { "GetPluralString", std::bind(&ResourceManagerNapiAsyncImpl::GetPluralString, _1, _2) },
+        { "GetRawFile", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFile, _1, _2) },
+        { "GetRawFileDescriptor", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFileDescriptor, _1, _2) },
+        { "CloseRawFileDescriptor", std::bind(&ResourceManagerNapiAsyncImpl::CloseRawFileDescriptor, _1, _2) },
+        /*===========================since 6 but deprecated since 9========================================*/
 
-    {"GetStringValue", std::bind(&ResourceManagerNapiAsyncImpl::GetStringValue, _1, _2)},
-    {"GetStringArrayValue", std::bind(&ResourceManagerNapiAsyncImpl::GetStringArrayValue, _1, _2)},
-    {"GetMediaContent", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaContent, _1, _2)},
-    {"GetMediaContentBase64", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaContentBase64, _1, _2)},
-    {"GetPluralStringValue", std::bind(&ResourceManagerNapiAsyncImpl::GetPluralStringValue, _1, _2)},
-    {"GetRawFileContent", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFileContent, _1, _2)},
-    {"GetRawFd", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFd, _1, _2)},
-    {"CloseRawFd", std::bind(&ResourceManagerNapiAsyncImpl::CloseRawFd, _1, _2)},
-    {"GetConfiguration", std::bind(&ResourceManagerNapiAsyncImpl::GetConfiguration, _1, _2)},
-    {"GetDeviceCapability", std::bind(&ResourceManagerNapiAsyncImpl::GetDeviceCapability, _1, _2)},
-    {"GetStringByName", std::bind(&ResourceManagerNapiAsyncImpl::GetStringByName, _1, _2)},
-    {"GetStringArrayByName", std::bind(&ResourceManagerNapiAsyncImpl::GetStringArrayByName, _1, _2)},
-    {"GetMediaByName", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaByName, _1, _2)},
-    {"GetMediaBase64ByName", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaBase64ByName, _1, _2)},
-    {"GetPluralStringByName", std::bind(&ResourceManagerNapiAsyncImpl::GetPluralStringByName, _1, _2)},
-    {"GetRawFileList", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFileList, _1, _2)},
-    {"GetColor", std::bind(&ResourceManagerNapiAsyncImpl::GetColor, _1, _2)},
-    {"GetColorByName", std::bind(&ResourceManagerNapiAsyncImpl::GetColorByName, _1, _2)},
-};
+        { "GetStringValue", std::bind(&ResourceManagerNapiAsyncImpl::GetStringValue, _1, _2) },
+        { "GetStringArrayValue", std::bind(&ResourceManagerNapiAsyncImpl::GetStringArrayValue, _1, _2) },
+        { "GetMediaContent", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaContent, _1, _2) },
+        { "GetMediaContentBase64", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaContentBase64, _1, _2) },
+        { "GetPluralStringValue", std::bind(&ResourceManagerNapiAsyncImpl::GetPluralStringValue, _1, _2) },
+        { "GetRawFileContent", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFileContent, _1, _2) },
+        { "GetRawFd", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFd, _1, _2) },
+        { "CloseRawFd", std::bind(&ResourceManagerNapiAsyncImpl::CloseRawFd, _1, _2) },
+        { "GetConfiguration", std::bind(&ResourceManagerNapiAsyncImpl::GetConfiguration, _1, _2) },
+        { "GetDeviceCapability", std::bind(&ResourceManagerNapiAsyncImpl::GetDeviceCapability, _1, _2) },
+        { "GetStringByName", std::bind(&ResourceManagerNapiAsyncImpl::GetStringByName, _1, _2) },
+        { "GetStringArrayByName", std::bind(&ResourceManagerNapiAsyncImpl::GetStringArrayByName, _1, _2) },
+        { "GetMediaByName", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaByName, _1, _2) },
+        { "GetMediaBase64ByName", std::bind(&ResourceManagerNapiAsyncImpl::GetMediaBase64ByName, _1, _2) },
+        { "GetPluralStringByName", std::bind(&ResourceManagerNapiAsyncImpl::GetPluralStringByName, _1, _2) },
+        { "GetRawFileList", std::bind(&ResourceManagerNapiAsyncImpl::GetRawFileList, _1, _2) },
+        { "GetColor", std::bind(&ResourceManagerNapiAsyncImpl::GetColor, _1, _2) },
+        { "GetColorByName", std::bind(&ResourceManagerNapiAsyncImpl::GetColorByName, _1, _2) },
+    };
 
-napi_value ResourceManagerNapiAsyncImpl::GetResource(napi_env env, napi_callback_info info,
-    const std::string &functionName)
+napi_value ResourceManagerNapiAsyncImpl::GetResource(
+    napi_env env, napi_callback_info info, const std::string& functionName)
 {
     auto functionIndex = asyncFuncMatch.find(functionName);
     if (functionIndex == asyncFuncMatch.end()) {
@@ -77,7 +75,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetResource(napi_env env, napi_callback
     return functionIndex->second(env, info);
 }
 
-napi_value GetCallbackErrorCode(napi_env env, const int32_t errCode, const std::string &errMsg)
+napi_value GetCallbackErrorCode(napi_env env, const int32_t errCode, const std::string& errMsg)
 {
     napi_value error = nullptr;
     napi_value eCode = nullptr;
@@ -143,8 +141,8 @@ void ResourceManagerNapiAsyncImpl::Complete(napi_env env, napi_status status, vo
     delete dataContext;
 };
 
-napi_value ResourceManagerNapiAsyncImpl::GetResult(napi_env env, std::unique_ptr<ResMgrDataContext> &dataContext,
-    const std::string &name, napi_async_execute_callback &execute)
+napi_value ResourceManagerNapiAsyncImpl::GetResult(napi_env env, std::unique_ptr<ResMgrDataContext>& dataContext,
+    const std::string& name, napi_async_execute_callback& execute)
 {
     napi_value result = nullptr;
     if (dataContext->callbackRef_ == nullptr) {
@@ -155,7 +153,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetResult(napi_env env, std::unique_ptr
     napi_value resource = nullptr;
     napi_create_string_utf8(env, name.c_str(), NAPI_AUTO_LENGTH, &resource);
     if (napi_create_async_work(env, nullptr, resource, execute, ResourceManagerNapiAsyncImpl::Complete,
-        static_cast<void*>(dataContext.get()), &dataContext->work_) != napi_ok) {
+            static_cast<void*>(dataContext.get()), &dataContext->work_) != napi_ok) {
         HiLog::Error(LABEL, "Failed to create async work for %{public}s", name.c_str());
         return result;
     }
@@ -167,8 +165,8 @@ napi_value ResourceManagerNapiAsyncImpl::GetResult(napi_env env, std::unique_ptr
     return result;
 }
 
-napi_value ResourceManagerNapiAsyncImpl::ProcessNameParamV9(napi_env env, napi_callback_info info,
-    const std::string &name, napi_async_execute_callback execute)
+napi_value ResourceManagerNapiAsyncImpl::ProcessNameParamV9(
+    napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute)
 {
     GET_PARAMS(env, info, PARAMS_NUM_THREE);
     std::unique_ptr<ResMgrDataContext> dataContext = std::make_unique<ResMgrDataContext>();
@@ -199,8 +197,8 @@ napi_value ResourceManagerNapiAsyncImpl::ProcessNameParamV9(napi_env env, napi_c
     return result;
 }
 
-napi_value ResourceManagerNapiAsyncImpl::ProcessIdParamV9(napi_env env, napi_callback_info info,
-    const std::string &name, napi_async_execute_callback execute)
+napi_value ResourceManagerNapiAsyncImpl::ProcessIdParamV9(
+    napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute)
 {
     GET_PARAMS(env, info, PARAMS_NUM_THREE);
 
@@ -232,8 +230,8 @@ napi_value ResourceManagerNapiAsyncImpl::ProcessIdParamV9(napi_env env, napi_cal
     return result;
 }
 
-napi_value ResourceManagerNapiAsyncImpl::ProcessResourceParamV9(napi_env env, napi_callback_info info,
-    const std::string &name, napi_async_execute_callback execute)
+napi_value ResourceManagerNapiAsyncImpl::ProcessResourceParamV9(
+    napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute)
 {
     GET_PARAMS(env, info, PARAMS_NUM_THREE);
 
@@ -272,8 +270,8 @@ napi_value ResourceManagerNapiAsyncImpl::ProcessResourceParamV9(napi_env env, na
     return result;
 }
 
-napi_value ResourceManagerNapiAsyncImpl::ProcessOnlyIdParam(napi_env env, napi_callback_info info,
-    const std::string &name, napi_async_execute_callback execute)
+napi_value ResourceManagerNapiAsyncImpl::ProcessOnlyIdParam(
+    napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute)
 {
     GET_PARAMS(env, info, PARAMS_NUM_TWO);
 
@@ -308,8 +306,8 @@ napi_value ResourceManagerNapiAsyncImpl::ProcessOnlyIdParam(napi_env env, napi_c
     return result;
 }
 
-napi_value ResourceManagerNapiAsyncImpl::ProcessIdNameParam(napi_env env, napi_callback_info info,
-    const std::string& name, napi_async_execute_callback execute)
+napi_value ResourceManagerNapiAsyncImpl::ProcessIdNameParam(
+    napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute)
 {
     GET_PARAMS(env, info, PARAMS_NUM_THREE);
 
@@ -347,14 +345,14 @@ napi_value ResourceManagerNapiAsyncImpl::ProcessIdNameParam(napi_env env, napi_c
     return result;
 }
 
-napi_value ResourceManagerNapiAsyncImpl::ProcessNoParam(napi_env env, napi_callback_info info,
-    const std::string &name, napi_async_execute_callback execute)
+napi_value ResourceManagerNapiAsyncImpl::ProcessNoParam(
+    napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute)
 {
     GET_PARAMS(env, info, 1);
 
     std::unique_ptr<ResMgrDataContext> dataContext = std::make_unique<ResMgrDataContext>();
-    std::shared_ptr<ResourceManagerAddon> *addonPtr = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&addonPtr));
+    std::shared_ptr<ResourceManagerAddon>* addonPtr = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&addonPtr));
     if (status != napi_ok) {
         HiLog::Error(LABEL, "Failed to unwrap ProcessNoParam");
         return nullptr;
@@ -371,7 +369,7 @@ napi_value ResourceManagerNapiAsyncImpl::ProcessNoParam(napi_env env, napi_callb
 }
 
 auto getStringFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
 
@@ -383,9 +381,9 @@ auto getStringFunc = [](napi_env env, void* data) {
     RState state = resMgr->GetStringById(resId, dataContext->value_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetStringById failed state", true, state);
-    #if !defined(__ARKUI_CROSS__)
+#if !defined(__ARKUI_CROSS__)
         ReportGetResourceByIdFail(resId, dataContext->value_, "failed in getStringFunc");
-    #endif
+#endif
         return;
     }
     dataContext->createValueFunc_ = ResourceManagerNapiUtils::CreateJsString;
@@ -409,14 +407,13 @@ napi_value ResourceManagerNapiAsyncImpl::GetString(napi_env env, napi_callback_i
 }
 
 auto getStringByNameFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
-    RState state = dataContext->addon_->GetResMgr()->GetStringByName(dataContext->resName_.c_str(),
-        dataContext->value_);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetStringByName(dataContext->resName_.c_str(), dataContext->value_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetStringByName failed state", false, state);
 #if !defined(__ARKUI_CROSS__)
-        ReportGetResourceByNameFail(dataContext->resName_, dataContext->value_,
-            "failed in getStringByNameFunc");
+        ReportGetResourceByNameFail(dataContext->resName_, dataContext->value_, "failed in getStringByNameFunc");
 #endif
         return;
     }
@@ -433,7 +430,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetStringByName(napi_env env, napi_call
 }
 
 auto getStringArrayFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     RState state;
     int32_t resId = 0;
     std::shared_ptr<ResourceManager> resMgr = nullptr;
@@ -449,8 +446,8 @@ auto getStringArrayFunc = [](napi_env env, void* data) {
             return;
         }
     } else {
-        state = dataContext->addon_->GetResMgr()->GetStringArrayByName(dataContext->resName_.c_str(),
-            dataContext->arrayValue_);
+        state = dataContext->addon_->GetResMgr()->GetStringArrayByName(
+            dataContext->resName_.c_str(), dataContext->arrayValue_);
         if (state != RState::SUCCESS) {
             dataContext->SetErrorMsg("GetStringArrayByName failed state", false, state);
             return;
@@ -485,8 +482,8 @@ napi_value ResourceManagerNapiAsyncImpl::GetStringArrayByName(napi_env env, napi
     return ProcessNameParamV9(env, info, "GetStringArrayByName", getStringArrayFunc);
 }
 
-auto getMediaFunc = [](napi_env env, void *data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+auto getMediaFunc = [](napi_env env, void* data) {
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     std::string path;
     int32_t resId = 0;
     std::shared_ptr<ResourceManager> resMgr = nullptr;
@@ -495,8 +492,7 @@ auto getMediaFunc = [](napi_env env, void *data) {
         HiLog::Error(LABEL, "Failed to GetHapResourceManager in getMediaFunc");
         return;
     }
-    RState state = resMgr->GetMediaDataById(resId, dataContext->len_, dataContext->mediaData,
-        dataContext->density_);
+    RState state = resMgr->GetMediaDataById(resId, dataContext->len_, dataContext->mediaData, dataContext->density_);
     if (state != SUCCESS) {
         dataContext->SetErrorMsg("Failed to get media data in getMediaFunc", true, state);
         return;
@@ -529,8 +525,8 @@ napi_value ResourceManagerNapiAsyncImpl::GetMedia(napi_env env, napi_callback_in
     return media;
 }
 
-auto getMediaBase64Func = [](napi_env env, void *data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+auto getMediaBase64Func = [](napi_env env, void* data) {
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     std::string path;
     RState state;
     if (dataContext->resId_ != 0 || dataContext->resource_ != nullptr) {
@@ -548,8 +544,8 @@ auto getMediaBase64Func = [](napi_env env, void *data) {
         }
         dataContext->createValueFunc_ = ResourceManagerNapiUtils::CreateJsString;
     } else {
-        state = dataContext->addon_->GetResMgr()->GetMediaBase64DataByName(dataContext->resName_.c_str(),
-            dataContext->value_, dataContext->density_);
+        state = dataContext->addon_->GetResMgr()->GetMediaBase64DataByName(
+            dataContext->resName_.c_str(), dataContext->value_, dataContext->density_);
         if (state != RState::SUCCESS) {
             dataContext->SetErrorMsg("Failed to get media data in getMediaBase64Func", false, state);
             return;
@@ -600,8 +596,8 @@ napi_value ResourceManagerNapiAsyncImpl::GetMediaBase64ByName(napi_env env, napi
     return mediaBase64;
 }
 
-auto getPluralCapFunc = [](napi_env env, void *data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+auto getPluralCapFunc = [](napi_env env, void* data) {
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     RState state;
     if (dataContext->resId_ != 0 || dataContext->resource_ != nullptr) {
         int32_t resId = 0;
@@ -611,15 +607,14 @@ auto getPluralCapFunc = [](napi_env env, void *data) {
             HiLog::Error(LABEL, "Failed to GetHapResourceManager in getPluralCapFunc");
             return;
         }
-        state = resMgr->GetPluralStringByIdFormat(dataContext->value_,
-            resId, dataContext->param_, dataContext->param_);
+        state = resMgr->GetPluralStringByIdFormat(dataContext->value_, resId, dataContext->param_, dataContext->param_);
         if (state != RState::SUCCESS) {
             dataContext->SetErrorMsg("GetPluralString failed", true, state);
             return;
         }
     } else {
-        state = dataContext->addon_->GetResMgr()->GetPluralStringByNameFormat(dataContext->value_,
-            dataContext->resName_.c_str(), dataContext->param_, dataContext->param_);
+        state = dataContext->addon_->GetResMgr()->GetPluralStringByNameFormat(
+            dataContext->value_, dataContext->resName_.c_str(), dataContext->param_, dataContext->param_);
         if (state != RState::SUCCESS) {
             dataContext->SetErrorMsg("GetPluralString failed", false, state);
             return;
@@ -652,9 +647,9 @@ napi_value ResourceManagerNapiAsyncImpl::GetPluralString(napi_env env, napi_call
 }
 
 auto g_getRawFileFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
-    RState state = dataContext->addon_->GetResMgr()->GetRawFileFromHap(dataContext->path_,
-        dataContext->len_, dataContext->mediaData);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
+    RState state = dataContext->addon_->GetResMgr()->GetRawFileFromHap(
+        dataContext->path_, dataContext->len_, dataContext->mediaData);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetRawFileContent failed", false, state);
         return;
@@ -677,7 +672,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetRawFile(napi_env env, napi_callback_
 }
 
 auto g_getRawFileDescriptorFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *context = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* context = static_cast<ResMgrDataContext*>(data);
     RState state = context->addon_->GetResMgr()->GetRawFileDescriptorFromHap(context->path_, context->descriptor_);
     if (state != RState::SUCCESS) {
         context->SetErrorMsg("Failed to get descriptor", false, state);
@@ -701,7 +696,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetRawFileDescriptor(napi_env env, napi
 }
 
 auto closeRawFileDescriptorFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     dataContext->createValueFunc_ = ResourceManagerNapiUtils::CloseJsRawFd;
 };
 
@@ -719,10 +714,10 @@ napi_value ResourceManagerNapiAsyncImpl::CloseRawFileDescriptor(napi_env env, na
     return ProcessOnlyIdParam(env, info, "closeRawFileDescriptor", closeRawFileDescriptorFunc);
 }
 
-auto getMediaByNameFunc = [](napi_env env, void *data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
-    RState state = dataContext->addon_->GetResMgr()->GetMediaDataByName(dataContext->resName_.c_str(),
-        dataContext->len_, dataContext->mediaData, dataContext->density_);
+auto getMediaByNameFunc = [](napi_env env, void* data) {
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
+    RState state = dataContext->addon_->GetResMgr()->GetMediaDataByName(
+        dataContext->resName_.c_str(), dataContext->len_, dataContext->mediaData, dataContext->density_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("Failed to get media data in getMediaByNameFunc", false, state);
         return;
@@ -748,8 +743,8 @@ napi_value ResourceManagerNapiAsyncImpl::GetMediaByName(napi_env env, napi_callb
     return media;
 }
 
-auto getConfigFunc = [](napi_env env, void *data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+auto getConfigFunc = [](napi_env env, void* data) {
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     dataContext->createValueFunc_ = ResourceManagerNapiUtils::CreateJsConfig;
 };
 
@@ -758,8 +753,8 @@ napi_value ResourceManagerNapiAsyncImpl::GetConfiguration(napi_env env, napi_cal
     return ProcessNoParam(env, info, "GetConfiguration", getConfigFunc);
 }
 
-auto getDeviceCapFunc = [](napi_env env, void *data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+auto getDeviceCapFunc = [](napi_env env, void* data) {
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     dataContext->createValueFunc_ = ResourceManagerNapiUtils::CreateJsDeviceCap;
 };
 
@@ -769,7 +764,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetDeviceCapability(napi_env env, napi_
 }
 
 auto getRawFileListFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     RState state = dataContext->addon_->GetResMgr()->GetRawFileList(dataContext->path_, dataContext->arrayValue_);
     if (state != SUCCESS) {
         dataContext->SetErrorMsg("GetRawFileList failed state", false, state);
@@ -788,7 +783,7 @@ napi_value ResourceManagerNapiAsyncImpl::GetRawFileList(napi_env env, napi_callb
 }
 
 auto getColorFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
 
@@ -817,9 +812,9 @@ napi_value ResourceManagerNapiAsyncImpl::GetColor(napi_env env, napi_callback_in
 }
 
 auto getColorByNameFunc = [](napi_env env, void* data) {
-    ResMgrDataContext *dataContext = static_cast<ResMgrDataContext*>(data);
-    RState state = dataContext->addon_->GetResMgr()->GetColorByName(dataContext->resName_.c_str(),
-        dataContext->colorValue_);
+    ResMgrDataContext* dataContext = static_cast<ResMgrDataContext*>(data);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetColorByName(dataContext->resName_.c_str(), dataContext->colorValue_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("getColorByNameFunc failed state", false, state);
         return;

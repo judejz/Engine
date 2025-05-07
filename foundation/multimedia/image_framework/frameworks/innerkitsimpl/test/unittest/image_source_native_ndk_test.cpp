@@ -36,7 +36,7 @@ public:
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_Create, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_Create start";
-    OH_ImageSource_Info *ops = nullptr;
+    OH_ImageSource_Info* ops = nullptr;
     Image_ErrorCode ret = OH_ImageSourceInfo_Create(&ops);
     ASSERT_EQ(ret, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_Create end";
@@ -50,8 +50,8 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_Create, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_GetWidth, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_GetWidth start";
-    OH_ImageSource_Info *ops = nullptr;
-    uint32_t *width = nullptr;
+    OH_ImageSource_Info* ops = nullptr;
+    uint32_t* width = nullptr;
     Image_ErrorCode ret = OH_ImageSourceInfo_GetWidth(ops, width);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_GetWidth end";
@@ -65,8 +65,8 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_GetWidth, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_GetHeight, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_GetHeight start";
-    OH_ImageSource_Info *ops = nullptr;
-    uint32_t *width = nullptr;
+    OH_ImageSource_Info* ops = nullptr;
+    uint32_t* width = nullptr;
     Image_ErrorCode ret = OH_ImageSourceInfo_GetHeight(ops, width);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_GetHeight end";
@@ -80,7 +80,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_GetHeight, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_Release, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_Release start";
-    OH_ImageSource_Info *ops = nullptr;
+    OH_ImageSource_Info* ops = nullptr;
     Image_ErrorCode ret = OH_ImageSourceInfo_Release(ops);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceInfo_Release end";
@@ -94,7 +94,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceInfo_Release, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_DecodingOptions_Create, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_DecodingOptions_Create start";
-    OH_DecodingOptions *ops = nullptr;
+    OH_DecodingOptions* ops = nullptr;
     Image_ErrorCode ret = OH_DecodingOptions_Create(&ops);
     ASSERT_EQ(ret, IMAGE_SUCCESS);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_DecodingOptions_Create end";
@@ -108,7 +108,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_DecodingOptions_Create, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetPixelFormat, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSource_DecodingOptionsSetGetPixelFormat start";
-    OH_DecodingOptions *ops = nullptr;
+    OH_DecodingOptions* ops = nullptr;
     Image_ErrorCode ret = IMAGE_UNKNOWN_ERROR;
     int32_t pixelFormat = 0;
     ret = OH_DecodingOptions_Create(&ops);
@@ -127,7 +127,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetPixelFormat, Te
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetIndex, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSource_DecodingOptionsSetGetIndex start";
-    OH_DecodingOptions *ops = nullptr;
+    OH_DecodingOptions* ops = nullptr;
     Image_ErrorCode ret = IMAGE_UNKNOWN_ERROR;
     uint32_t index = 0;
     ret = OH_DecodingOptions_Create(&ops);
@@ -146,7 +146,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetIndex, TestSize
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetRotate, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSource_DecodingOptionsSetGetRotate start";
-    OH_DecodingOptions *ops = nullptr;
+    OH_DecodingOptions* ops = nullptr;
     Image_ErrorCode ret = IMAGE_UNKNOWN_ERROR;
     float rotate = 0;
     ret = OH_DecodingOptions_Create(&ops);
@@ -165,10 +165,10 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetRotate, TestSiz
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetDesiredSize, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSource_DecodingOptionsSetGetDesiredSize start";
-    OH_DecodingOptions *ops = nullptr;
+    OH_DecodingOptions* ops = nullptr;
     Image_ErrorCode ret = IMAGE_UNKNOWN_ERROR;
-    Image_Size desiredSize = {0, 0};
-    Image_Size desiredSize2 = {1, 2};
+    Image_Size desiredSize = { 0, 0 };
+    Image_Size desiredSize2 = { 1, 2 };
     ret = OH_DecodingOptions_Create(&ops);
     ASSERT_EQ(ret, IMAGE_SUCCESS);
     OH_DecodingOptions_SetDesiredSize(ops, &desiredSize2);
@@ -186,10 +186,10 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetDesiredSize, Te
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetDesiredRegion, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSource_DecodingOptionsSetGetDesiredRegion start";
-    OH_DecodingOptions *ops = nullptr;
+    OH_DecodingOptions* ops = nullptr;
     Image_ErrorCode ret = IMAGE_UNKNOWN_ERROR;
-    Image_Region desiredRegion = {0, 0, 0, 0};
-    Image_Region desiredRegion2 = {1, 2, 3, 4};
+    Image_Region desiredRegion = { 0, 0, 0, 0 };
+    Image_Region desiredRegion2 = { 1, 2, 3, 4 };
     ret = OH_DecodingOptions_Create(&ops);
     ASSERT_EQ(ret, IMAGE_SUCCESS);
     OH_DecodingOptions_SetDesiredRegion(ops, &desiredRegion2);
@@ -211,8 +211,8 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSource_DecodingOptionsSetGetDesiredRegion, 
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromUri, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreateFromUri start";
-    OH_ImageSourceNative *imageSource = nullptr;
-    char *uri = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
+    char* uri = nullptr;
     size_t uriSize = 0;
     Image_ErrorCode ret = OH_ImageSourceNative_CreateFromUri(uri, uriSize, &imageSource);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -227,7 +227,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromUri, TestSize.Level3
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromFd, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreateFromFd start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     int32_t fd = 0;
     Image_ErrorCode ret = OH_ImageSourceNative_CreateFromFd(fd, &imageSource);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -242,7 +242,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromFd, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromData, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreateFromData start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     uint8_t* data = nullptr;
     size_t dataSize = 0;
     Image_ErrorCode ret = OH_ImageSourceNative_CreateFromData(data, dataSize, &imageSource);
@@ -258,8 +258,8 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromData, TestSize.Level
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromRawFile002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreateFromRawFile002 start";
-    OH_ImageSourceNative *imageSource = nullptr;
-    RawFileDescriptor *rawFile = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
+    RawFileDescriptor* rawFile = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_CreateFromRawFile(rawFile, &imageSource);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreateFromRawFile002 end";
@@ -273,7 +273,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreateFromRawFile002, TestSize
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreatePixelmap, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreatePixelmap start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     OH_DecodingOptions* ops = nullptr;
     OH_PixelmapNative* resPixMap = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_CreatePixelmap(imageSource, ops, &resPixMap);
@@ -289,8 +289,8 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreatePixelmap, TestSize.Level
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreatePixelmapList, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreatePixelmapList start";
-    OH_DecodingOptions *ops = nullptr;
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_DecodingOptions* ops = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     OH_PixelmapNative** resVecPixMap = nullptr;
     size_t outSize = 0;
     Image_ErrorCode ret = OH_ImageSourceNative_CreatePixelmapList(imageSource, ops, resVecPixMap, outSize);
@@ -306,7 +306,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreatePixelmapList, TestSize.L
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetDelayTimeList, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_GetDelayTimeList start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     int32_t* delayTimeList = nullptr;
     size_t size = 0;
     Image_ErrorCode ret = OH_ImageSourceNative_GetDelayTimeList(imageSource, delayTimeList, size);
@@ -322,7 +322,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetDelayTimeList, TestSize.Lev
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetImageInfo, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_GetImageInfo start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     int32_t index = 0;
     OH_ImageSource_Info* info = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_GetImageInfo(imageSource, index, info);
@@ -338,7 +338,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetImageInfo, TestSize.Level3)
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetImageProperty, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_GetImageProperty start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     Image_String* key = nullptr;
     Image_String* value = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_GetImageProperty(imageSource, key, value);
@@ -354,7 +354,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetImageProperty, TestSize.Lev
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_ModifyImageProperty, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_ModifyImageProperty start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     Image_String* key = nullptr;
     Image_String* value = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_ModifyImageProperty(imageSource, key, value);
@@ -370,7 +370,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_ModifyImageProperty, TestSize.
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetFrameCount, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_GetFrameCount start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     uint32_t* res = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_GetFrameCount(imageSource, res);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
@@ -385,11 +385,11 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_GetFrameCount, TestSize.Level3
 HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_Release, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_Release start";
-    OH_ImageSourceNative *imageSource = nullptr;
+    OH_ImageSourceNative* imageSource = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_Release(imageSource);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_Release end";
 }
 
-}
-}
+} // namespace Media
+} // namespace OHOS

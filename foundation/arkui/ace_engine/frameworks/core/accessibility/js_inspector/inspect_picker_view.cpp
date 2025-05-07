@@ -18,8 +18,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectPickerView::InspectPickerView(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectPickerView::InspectPickerView(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
 
 void InspectPickerView::PackAttrAndStyle()
 {

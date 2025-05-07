@@ -33,8 +33,7 @@ int RSImplicitAnimator::OpenImplicitAnimation(const RSAnimationTimingProtocol& t
     const RSAnimationTimingCurve& timingCurve, std::shared_ptr<AnimationFinishCallback>&& finishCallback,
     std::shared_ptr<AnimationRepeatCallback>&& repeatCallback)
 {
-    globalImplicitParams_.push({ timingProtocol, timingCurve, std::move(finishCallback),
-        std::move(repeatCallback) });
+    globalImplicitParams_.push({ timingProtocol, timingCurve, std::move(finishCallback), std::move(repeatCallback) });
     implicitAnimations_.push({});
     keyframeAnimations_.push({});
     durationKeyframeParams_.push({ false, 0, 0 });
@@ -189,8 +188,9 @@ int RSImplicitAnimator::OpenInterActiveImplicitAnimation(bool isAddImplictAnimat
 {
     isAddInteractiveAnimator_ = true;
     interactiveImplicitAnimations_.push({});
-    return isAddImplictAnimation ?
-        OpenImplicitAnimation(timingProtocol, timingCurve, std::move(finishCallback), nullptr) : 0;
+    return isAddImplictAnimation
+               ? OpenImplicitAnimation(timingProtocol, timingCurve, std::move(finishCallback), nullptr)
+               : 0;
 }
 
 std::vector<std::pair<std::shared_ptr<RSAnimation>, NodeId>> RSImplicitAnimator::CloseInterActiveImplicitAnimation(
@@ -214,7 +214,7 @@ std::vector<std::pair<std::shared_ptr<RSAnimation>, NodeId>> RSImplicitAnimator:
             interactiveImplicitAnimations_.top().emplace_back(animation, nodeId);
         }
     }
-    
+
     auto& interactiveAnimations = interactiveImplicitAnimations_.top();
     std::vector<std::pair<std::shared_ptr<RSAnimation>, NodeId>> resultAnimations;
     for (const auto& [animation, nodeId] : interactiveAnimations) {
@@ -328,9 +328,9 @@ void RSImplicitAnimator::EndImplicitAnimation()
 {
     if (implicitAnimationParams_.empty() ||
         (implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::CANCEL &&
-        implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::CURVE &&
-        implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::SPRING &&
-        implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::INTERPOLATING_SPRING)) {
+            implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::CURVE &&
+            implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::SPRING &&
+            implicitAnimationParams_.top()->GetType() != ImplicitAnimationParamType::INTERPOLATING_SPRING)) {
         ROSEN_LOGE("Failed to end implicit animation, need to begin implicit animation firstly!");
         return;
     }
@@ -517,8 +517,8 @@ void RSImplicitAnimator::CreateImplicitAnimation(const std::shared_ptr<RSNode>& 
             [[maybe_unused]] auto& [isDurationKeyframe, totalDuration, unused] = durationKeyframeParams_.top();
             SetPropertyValue(property, endValue);
             if (keyframeIter == keyframeAnimations.end()) {
-                animation = keyframeImplicitParam->CreateAnimation(property, isDurationKeyframe, totalDuration,
-                    startValue, endValue);
+                animation = keyframeImplicitParam->CreateAnimation(
+                    property, isDurationKeyframe, totalDuration, startValue, endValue);
                 keyframeAnimations[{ target->GetId(), property->GetId() }] = animation;
             } else {
                 if (isDurationKeyframe) {
@@ -600,9 +600,8 @@ void RSImplicitAnimator::CreateImplicitAnimation(const std::shared_ptr<RSNode>& 
         repeatCallback.reset();
     }
 
-    RSAnimationTraceUtils::GetInstance().addAnimationCreateTrace(
-        target->GetId(), target->GetNodeName(), property->GetId(),
-        animation->GetId(), static_cast<int>(params->GetType()), static_cast<int>(property->type_),
+    RSAnimationTraceUtils::GetInstance().addAnimationCreateTrace(target->GetId(), target->GetNodeName(),
+        property->GetId(), animation->GetId(), static_cast<int>(params->GetType()), static_cast<int>(property->type_),
         startValue->GetRenderProperty(), endValue->GetRenderProperty(), animation->GetStartDelay(),
         animation->GetDuration(), protocol.GetRepeatCount());
 
@@ -680,9 +679,8 @@ void RSImplicitAnimator::CreateImplicitAnimationWithInitialVelocity(const std::s
     }
 
     auto protocol = std::get<RSAnimationTimingProtocol>(globalImplicitParams_.top());
-    RSAnimationTraceUtils::GetInstance().addAnimationCreateTrace(
-        target->GetId(), target->GetNodeName(), property->GetId(),
-        animation->GetId(), static_cast<int>(params->GetType()), static_cast<int>(property->type_),
+    RSAnimationTraceUtils::GetInstance().addAnimationCreateTrace(target->GetId(), target->GetNodeName(),
+        property->GetId(), animation->GetId(), static_cast<int>(params->GetType()), static_cast<int>(property->type_),
         startValue->GetRenderProperty(), endValue->GetRenderProperty(), animation->GetStartDelay(),
         animation->GetDuration(), protocol.GetRepeatCount());
 

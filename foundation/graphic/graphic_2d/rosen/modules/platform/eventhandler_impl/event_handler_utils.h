@@ -28,8 +28,7 @@
 #define strerror_r(err, buf, len) strerror_s((buf), (len), (err))
 #endif
 
-#define DEFINE_HILOG_LABEL(name) \
-static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, LOG_DOMAIN, name}
+#define DEFINE_HILOG_LABEL(name) static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, LOG_DOMAIN, name }
 
 #define HILOGE(...) OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, ##__VA_ARGS__)
 #define HILOGW(...) OHOS::HiviewDFX::HiLog::Warn(LOG_LABEL, ##__VA_ARGS__)
@@ -44,7 +43,7 @@ inline const int32_t INFINITE_TIMEOUT = -1;
 inline const uint8_t MAX_ERRORMSG_LEN = 128;
 
 // Help to convert time point into delay time from now.
-static inline int64_t TimePointToTimeOut(const InnerEvent::TimePoint &when)
+static inline int64_t TimePointToTimeOut(const InnerEvent::TimePoint& when)
 {
     InnerEvent::TimePoint now = InnerEvent::Clock::now();
     if (when <= now) {
@@ -69,12 +68,12 @@ static inline int32_t NanosecondsToTimeout(int64_t nanoseconds)
     return (milliseconds > INT32_MAX) ? INT32_MAX : static_cast<int32_t>(milliseconds);
 }
 
-static inline void GetLastErr(char *errmsg, size_t size = MAX_ERRORMSG_LEN)
+static inline void GetLastErr(char* errmsg, size_t size = MAX_ERRORMSG_LEN)
 {
     size = size > MAX_ERRORMSG_LEN ? MAX_ERRORMSG_LEN : size;
     strerror_r(errno, errmsg, size);
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_HANDLER_UTILS_H
+#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_EVENT_HANDLER_UTILS_H

@@ -30,9 +30,9 @@ class GetConnNapiContext final : public BaseContext {
 public:
     GetConnNapiContext() = delete;
 
-    explicit GetConnNapiContext(napi_env env, EventManager *manager);
+    explicit GetConnNapiContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     // for GetDefaultNet
@@ -42,7 +42,7 @@ public:
     std::list<sptr<NetHandle>> netHandleList_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using GetDefaultNetContext = GetConnNapiContext;

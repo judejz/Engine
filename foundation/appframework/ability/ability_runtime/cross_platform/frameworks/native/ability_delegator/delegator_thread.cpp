@@ -29,7 +29,7 @@ DelegatorThread::DelegatorThread(bool isMain)
     handler_ = std::make_shared<EventHandler>(runner_);
 }
 
-bool DelegatorThread::Run(const DTask &task)
+bool DelegatorThread::Run(const DTask& task)
 {
     if (!task) {
         RESMGR_HILOGW(RESMGR_TAG, "Invalid input parameter");
@@ -48,5 +48,5 @@ std::string DelegatorThread::GetThreadName() const
 {
     return threadName_;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

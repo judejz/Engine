@@ -19,9 +19,9 @@
 
 namespace OHOS {
 namespace Rosen {
-#if (defined (ACE_ENABLE_GL) && defined (ACE_ENABLE_VK)) || (defined (RS_ENABLE_GL) && defined (RS_ENABLE_VK))
+#if (defined(ACE_ENABLE_GL) && defined(ACE_ENABLE_VK)) || (defined(RS_ENABLE_GL) && defined(RS_ENABLE_VK))
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
-#elif defined (ACE_ENABLE_GL) || defined (RS_ENABLE_GL)
+#elif defined(ACE_ENABLE_GL) || defined(RS_ENABLE_GL)
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
 #else
 const GpuApiType RSSystemProperties::systemGpuApiType_ = GpuApiType::VULKAN;
@@ -122,7 +122,7 @@ bool RSSystemProperties::GetOcclusionEnabled()
     return {};
 }
 
-std::string RSSystemProperties::GetRSEventProperty(const std::string &paraName)
+std::string RSSystemProperties::GetRSEventProperty(const std::string& paraName)
 {
     return {};
 }
@@ -152,27 +152,21 @@ long long int RSSystemProperties::GetDumpSurfaceId()
     return {};
 }
 
-void RSSystemProperties::SetDrawTextAsBitmap(bool flag)
-{
-}
+void RSSystemProperties::SetDrawTextAsBitmap(bool flag) {}
 
 bool RSSystemProperties::GetDrawTextAsBitmap()
 {
     return {};
 }
 
-void RSSystemProperties::SetCacheEnabledForRotation(bool flag)
-{
-}
+void RSSystemProperties::SetCacheEnabledForRotation(bool flag) {}
 
 bool RSSystemProperties::GetCacheEnabledForRotation()
 {
     return {};
 }
 
-void RSSystemProperties::SetDefaultDeviceRotationOffset(uint32_t offset)
-{
-}
+void RSSystemProperties::SetDefaultDeviceRotationOffset(uint32_t offset) {}
 
 uint32_t RSSystemProperties::GetDefaultDeviceRotationOffset()
 {
@@ -334,7 +328,7 @@ bool RSSystemProperties::GetForegroundFilterEnabled()
 const std::vector<float>& RSSystemProperties::GetAiInvertCoef()
 {
     // Configure AiInvertCoef: Low, High, Threshold, Opacity, Saturation, Filter Radius.
-    std::vector<float> aiInvertCoef = {0.0, 1.0, 0.55, 0.4, 1.6, 45.0};
+    std::vector<float> aiInvertCoef = { 0.0, 1.0, 0.55, 0.4, 1.6, 45.0 };
     return aiInvertCoef;
 }
 

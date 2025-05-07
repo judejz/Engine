@@ -22,7 +22,6 @@
 
 #include "input_device_manager.h"
 
-
 namespace OHOS {
 namespace MMI {
 namespace {
@@ -44,7 +43,7 @@ public:
 HWTEST_F(InputDeviceManagerTest, GetInputDevice_Test_001, TestSize.Level1)
 {
     InputDeviceManager inputDevice;
-    std::shared_ptr<InputDevice> inputDeviceManager{nullptr};
+    std::shared_ptr<InputDevice> inputDeviceManager { nullptr };
     int32_t id = 1;
     bool checked = true;
     inputDeviceManager = inputDevice.GetInputDevice(id, checked);
@@ -73,8 +72,8 @@ HWTEST_F(InputDeviceManagerTest, SupportKeys_Test_001, TestSize.Level1)
 {
     InputDeviceManager inputDevice;
     int32_t deviceId = 1;
-    std::vector<int32_t> keyCodes{12};
-    std::vector<bool> keystroke{true};
+    std::vector<int32_t> keyCodes { 12 };
+    std::vector<bool> keystroke { true };
     int32_t returnCode = 401;
     int32_t ret = inputDevice.SupportKeys(deviceId, keyCodes, keystroke);
     EXPECT_EQ(ret, returnCode);
@@ -162,7 +161,7 @@ HWTEST_F(InputDeviceManagerTest, Dump_Test_001, TestSize.Level1)
 {
     InputDeviceManager inputDevice;
     int32_t fd = 1;
-    std::vector<std::string> args{"test"};
+    std::vector<std::string> args { "test" };
     ASSERT_NO_FATAL_FAILURE(inputDevice.Dump(fd, args));
 }
 
@@ -176,7 +175,7 @@ HWTEST_F(InputDeviceManagerTest, DumpDeviceList_Test_001, TestSize.Level1)
 {
     InputDeviceManager inputDevice;
     int32_t fd = 1;
-    std::vector<std::string> args{"test"};
+    std::vector<std::string> args { "test" };
     ASSERT_NO_FATAL_FAILURE(inputDevice.DumpDeviceList(fd, args));
 }
 

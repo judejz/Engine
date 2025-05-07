@@ -22,14 +22,14 @@
 namespace OHOS::NetStack::Fetch {
 FetchResponse::FetchResponse() : responseCode_(0) {}
 
-void FetchResponse::AppendData(const void *data, size_t length)
+void FetchResponse::AppendData(const void* data, size_t length)
 {
-    data_.append(static_cast<const char *>(data), length);
+    data_.append(static_cast<const char*>(data), length);
 }
 
-void FetchResponse::AppendRawHeader(const void *data, size_t length)
+void FetchResponse::AppendRawHeader(const void* data, size_t length)
 {
-    rawHeader_.append(static_cast<const char *>(data), length);
+    rawHeader_.append(static_cast<const char*>(data), length);
 }
 
 void FetchResponse::SetResponseCode(uint32_t responseCode)
@@ -40,7 +40,7 @@ void FetchResponse::SetResponseCode(uint32_t responseCode)
 void FetchResponse::ParseHeaders()
 {
     std::vector<std::string> vec = CommonUtils::Split(rawHeader_, FetchConstant::HTTP_LINE_SEPARATOR);
-    for (const auto &header : vec) {
+    for (const auto& header : vec) {
         if (CommonUtils::Strip(header).empty()) {
             continue;
         }
@@ -55,7 +55,7 @@ void FetchResponse::ParseHeaders()
     }
 }
 
-const std::string &FetchResponse::GetData() const
+const std::string& FetchResponse::GetData() const
 {
     return data_;
 }
@@ -65,7 +65,7 @@ uint32_t FetchResponse::GetResponseCode() const
     return responseCode_;
 }
 
-const std::map<std::string, std::string> &FetchResponse::GetHeader() const
+const std::map<std::string, std::string>& FetchResponse::GetHeader() const
 {
     return header_;
 }

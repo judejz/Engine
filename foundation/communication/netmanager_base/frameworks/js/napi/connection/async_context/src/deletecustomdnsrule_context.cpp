@@ -21,10 +21,10 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-DeleteCustomDNSRuleContext::DeleteCustomDNSRuleContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+DeleteCustomDNSRuleContext::DeleteCustomDNSRuleContext(napi_env env, EventManager* manager) : BaseContext(env, manager)
+{}
 
-bool DeleteCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool DeleteCustomDNSRuleContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string;
@@ -42,7 +42,7 @@ bool DeleteCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t para
     return false;
 }
 
-void DeleteCustomDNSRuleContext::ParseParams(napi_value *params, size_t paramsCount)
+void DeleteCustomDNSRuleContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("check params type failed");

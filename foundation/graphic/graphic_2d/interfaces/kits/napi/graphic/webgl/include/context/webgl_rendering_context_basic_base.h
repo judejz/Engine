@@ -49,8 +49,8 @@ public:
     void SetUpdateCallback(std::function<void()>) override;
     bool CreateSurface();
     bool SetWebGLContextAttributes(const std::vector<std::string>& vec);
-    napi_value GetContextInstance(napi_env env, std::string className,
-        napi_callback constructor, napi_finalize finalize_cb);
+    napi_value GetContextInstance(
+        napi_env env, std::string className, napi_callback constructor, napi_finalize finalize_cb);
 
     int GetBufferWidth() const
     {
@@ -76,6 +76,7 @@ public:
     }
     std::function<void()> updateCallback_;
     napi_ref contextRef_ = nullptr;
+
 private:
     std::string GetContextAttr(const std::string& str, const std::string& key, int keyLength, int value);
     char* bitMapPtr_ = nullptr;

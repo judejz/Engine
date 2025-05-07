@@ -117,8 +117,7 @@ shared_ptr<JsValue> JsiGroupJsBridge::ProcessJsRequest(const shared_ptr<JsRuntim
             LOGE("invalid args, failed to get JsiDeclarativeEngineInstance from the runtime");
             return runtime->NewUndefined();
         }
-        groupJsBridge =
-            AceType::DynamicCast<JsiGroupJsBridge>(declarativeInstance->GetDelegate()->GetGroupJsBridge());
+        groupJsBridge = AceType::DynamicCast<JsiGroupJsBridge>(declarativeInstance->GetDelegate()->GetGroupJsBridge());
     } else {
         LOGE("Frontend type not supported");
         return runtime->NewUndefined();
@@ -135,12 +134,12 @@ shared_ptr<JsValue> JsiGroupJsBridge::ProcessJsRequest(const shared_ptr<JsRuntim
         return runtime->NewUndefined();
     }
     int32_t callbackId = groupJsBridge->GetPendingCallbackIdAndIncrement();
-    if (!groupJsBridge->SetModuleGroupCallbackFuncs(argv, PLUGIN_REQUEST_ARG_RESOLVE_INDEX,
-        PLUGIN_REQUEST_ARG_REJECT_INDEX, callbackId)) {
+    if (!groupJsBridge->SetModuleGroupCallbackFuncs(
+            argv, PLUGIN_REQUEST_ARG_RESOLVE_INDEX, PLUGIN_REQUEST_ARG_REJECT_INDEX, callbackId)) {
         LOGE("set module callback function failed!");
         return runtime->NewUndefined();
     }
-    std::string groupName  = argv[PLUGIN_REQUEST_ARG_GROUP_NAME_INDEX]->ToString(runtime);
+    std::string groupName = argv[PLUGIN_REQUEST_ARG_GROUP_NAME_INDEX]->ToString(runtime);
     if (groupName.empty()) {
         LOGE("invalid paras, groupName:%{private}s", groupName.c_str());
         return runtime->NewUndefined();
@@ -204,8 +203,8 @@ shared_ptr<JsValue> JsiGroupJsBridge::ProcessJsRequest(const shared_ptr<JsRuntim
     }
     int32_t callbackId = groupJsBridge->GetPendingCallbackIdAndIncrement();
     // the third and fourth parameters are resolve and reject callback function
-    if (!groupJsBridge->SetModuleGroupCallbackFuncs(argv,
-        PLUGIN_REQUEST_ARG_RESOLVE_INDEX, PLUGIN_REQUEST_ARG_REJECT_INDEX, callbackId)) {
+    if (!groupJsBridge->SetModuleGroupCallbackFuncs(
+            argv, PLUGIN_REQUEST_ARG_RESOLVE_INDEX, PLUGIN_REQUEST_ARG_REJECT_INDEX, callbackId)) {
         LOGE("send message, set module callback function failed!");
         return res;
     }
@@ -570,7 +569,7 @@ void JsiGroupJsBridge::TriggerModulePluginGetErrorCallback(
         auto resultJson = JsonUtil::Create(true);
         resultJson->Put(std::string("code").c_str(), errorCode);
         resultJson->Put(std::string("data").c_str(), errorMessage.c_str());
-        shared_ptr<JsValue> emptyReplyCallback = runtime_-> NewString(resultJson->ToString().c_str());
+        shared_ptr<JsValue> emptyReplyCallback = runtime_->NewString(resultJson->ToString().c_str());
         std::vector<shared_ptr<JsValue>> argv;
         argv.push_back(emptyReplyCallback);
         int32_t len = 1;
@@ -667,27 +666,26 @@ void JsiGroupJsBridge::TriggerModuleJsCallbackPreview(int32_t callbackId, int32_
         callBackResult = runtime_->NewString(resultString);
     } else {
         code = PLUGIN_REQUEST_FAIL;
-        callBackResult = runtime_->NewString(std::string("{\"code\":").append(std::to_string(code)).append(",")
-            .append("\"data\":\"invalid response data\"}"));
+        callBackResult = runtime_->NewString(std::string("{\"code\":")
+                                                 .append(std::to_string(code))
+                                                 .append(",")
+                                                 .append("\"data\":\"invalid response data\"}"));
     }
     CallModuleJsCallback(callbackId, code, callBackResult);
 }
 
 const LinearMapNode<void (*)(const char*, OHOS::Ace::RequestData&)> JsiGroupJsBridge::fetchRequestDataMap1[] = {
-    { "data",
-        [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetData(valStr); } },
-    { "method",
-        [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetMethod(valStr); } },
-    { "responseType", [](const char* valStr,
-                            OHOS::Ace::RequestData& requestData) { requestData.SetResponseType(valStr); } },
+    { "data", [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetData(valStr); } },
+    { "method", [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetMethod(valStr); } },
+    { "responseType",
+        [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetResponseType(valStr); } },
     { "url", [](const char* valStr, OHOS::Ace::RequestData& requestData) { requestData.SetUrl(valStr); } },
 };
 
 const LinearMapNode<void (*)(shared_ptr<JsRuntime>, const shared_ptr<JsValue>&, RequestData&)>
     JsiGroupJsBridge::fetchRequestDataMap2[] = {
         { "data",
-            [](shared_ptr<JsRuntime> runtime,
-                const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
+            [](shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
                 std::string objStr = SerializationObjectToString(runtime, val);
                 if (objStr.empty()) {
                     return;
@@ -695,8 +693,7 @@ const LinearMapNode<void (*)(shared_ptr<JsRuntime>, const shared_ptr<JsValue>&, 
                 requestData.SetData(objStr.c_str());
             } },
         { "header",
-            [](shared_ptr<JsRuntime> runtime,
-                const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
+            [](shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& val, OHOS::Ace::RequestData& requestData) {
                 if (!val->IsObject(runtime)) {
                     return;
                 }

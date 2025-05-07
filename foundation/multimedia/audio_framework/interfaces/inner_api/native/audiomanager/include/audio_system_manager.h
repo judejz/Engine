@@ -35,6 +35,7 @@ namespace AudioStandard {
 class AudioDeviceDescriptor;
 class AudioDeviceDescriptor : public Parcelable {
     friend class AudioSystemManager;
+
 public:
     DeviceType getType();
     DeviceRole getRole() const;
@@ -59,20 +60,20 @@ public:
     bool isEnable_ = true;
 
     AudioDeviceDescriptor();
-    AudioDeviceDescriptor(DeviceType type, DeviceRole role, int32_t interruptGroupId, int32_t volumeGroupId,
-        std::string networkId);
+    AudioDeviceDescriptor(
+        DeviceType type, DeviceRole role, int32_t interruptGroupId, int32_t volumeGroupId, std::string networkId);
     AudioDeviceDescriptor(DeviceType type, DeviceRole role);
-    AudioDeviceDescriptor(const AudioDeviceDescriptor &deviceDescriptor);
-    AudioDeviceDescriptor(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    AudioDeviceDescriptor(const AudioDeviceDescriptor& deviceDescriptor);
+    AudioDeviceDescriptor(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
     virtual ~AudioDeviceDescriptor();
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<AudioDeviceDescriptor> Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<AudioDeviceDescriptor> Unmarshalling(Parcel& parcel);
     void SetDeviceInfo(std::string deviceName, std::string macAddress);
-    void SetDeviceCapability(const DeviceStreamInfo &audioStreamInfo, int32_t channelMask,
-        int32_t channelIndexMasks = 0);
+    void SetDeviceCapability(
+        const DeviceStreamInfo& audioStreamInfo, int32_t channelMask, int32_t channelIndexMasks = 0);
 
-    bool isSameDevice(const DeviceInfo &deviceInfo);
+    bool isSameDevice(const DeviceInfo& deviceInfo);
 };
 
 struct AudioSpatialEnabledStateForDevice {
@@ -88,6 +89,7 @@ struct DistributedRoutingInfo {
 class InterruptGroupInfo;
 class InterruptGroupInfo : public Parcelable {
     friend class AudioSystemManager;
+
 public:
     int32_t interruptGroupId_ = 0;
     int32_t mappingId_ = 0;
@@ -95,16 +97,17 @@ public:
     std::string networkId_;
     ConnectType connectType_ = CONNECT_TYPE_LOCAL;
     InterruptGroupInfo();
-    InterruptGroupInfo(int32_t interruptGroupId, int32_t mappingId, std::string groupName, std::string networkId,
-        ConnectType type);
+    InterruptGroupInfo(
+        int32_t interruptGroupId, int32_t mappingId, std::string groupName, std::string networkId, ConnectType type);
     virtual ~InterruptGroupInfo();
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<InterruptGroupInfo> Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<InterruptGroupInfo> Unmarshalling(Parcel& parcel);
 };
 
 class VolumeGroupInfo;
 class VolumeGroupInfo : public Parcelable {
     friend class AudioSystemManager;
+
 public:
     int32_t volumeGroupId_ = 0;
     int32_t mappingId_ = 0;
@@ -129,8 +132,8 @@ public:
      * @param type type
      * @since 9
      */
-    VolumeGroupInfo(int32_t volumeGroupId, int32_t mappingId, std::string groupName, std::string networkId,
-        ConnectType type);
+    VolumeGroupInfo(
+        int32_t volumeGroupId, int32_t mappingId, std::string groupName, std::string networkId, ConnectType type);
     virtual ~VolumeGroupInfo();
 
     /**
@@ -139,7 +142,7 @@ public:
      * @since 8
      * @return bool
      */
-    bool Marshalling(Parcel &parcel) const override;
+    bool Marshalling(Parcel& parcel) const override;
 
     /**
      * @brief Unmarshall.
@@ -147,7 +150,7 @@ public:
      * @since 8
      * @return Returns volume group info
      */
-    static sptr<VolumeGroupInfo> Unmarshalling(Parcel &parcel);
+    static sptr<VolumeGroupInfo> Unmarshalling(Parcel& parcel);
 };
 
 /**
@@ -167,6 +170,7 @@ struct DeviceChangeAction {
 class AudioRendererFilter;
 class AudioRendererFilter : public Parcelable {
     friend class AudioSystemManager;
+
 public:
     AudioRendererFilter();
     virtual ~AudioRendererFilter();
@@ -176,8 +180,8 @@ public:
     AudioStreamType streamType = AudioStreamType::STREAM_DEFAULT;
     int32_t streamId = -1;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<AudioRendererFilter> Unmarshalling(Parcel &in);
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<AudioRendererFilter> Unmarshalling(Parcel& in);
 };
 
 /**
@@ -186,15 +190,16 @@ public:
 class AudioCapturerFilter;
 class AudioCapturerFilter : public Parcelable {
     friend class AudioSystemManager;
+
 public:
     AudioCapturerFilter();
     virtual ~AudioCapturerFilter();
 
     int32_t uid = -1;
-    AudioCapturerInfo capturerInfo = {SOURCE_TYPE_INVALID, 0};
+    AudioCapturerInfo capturerInfo = { SOURCE_TYPE_INVALID, 0 };
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<AudioCapturerFilter> Unmarshalling(Parcel &in);
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<AudioCapturerFilter> Unmarshalling(Parcel& in);
 };
 
 // AudioManagerCallback OnInterrupt is added to handle compilation error in call manager
@@ -208,7 +213,7 @@ public:
      * @param interruptAction Indicates the InterruptAction information needed by client.
      * For details, refer InterruptAction struct in audio_info.h
      */
-    virtual void OnInterrupt(const InterruptAction &interruptAction) = 0;
+    virtual void OnInterrupt(const InterruptAction& interruptAction) = 0;
     std::mutex cbMutex_;
 };
 
@@ -224,8 +229,9 @@ public:
      * For details, refer InterruptAction struct in audio_info.h
      * @since 7
      */
-    void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
-    void SaveCallback(const std::weak_ptr<AudioManagerCallback> &callback);
+    void OnInterrupt(const InterruptEventInternal& interruptEvent) override;
+    void SaveCallback(const std::weak_ptr<AudioManagerCallback>& callback);
+
 private:
     std::weak_ptr<AudioManagerCallback> callback_;
     std::shared_ptr<AudioManagerCallback> cb_;
@@ -241,7 +247,7 @@ public:
      * For details, refer DeviceChangeAction struct
      * @since 8
      */
-    virtual void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) = 0;
+    virtual void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) = 0;
 };
 
 class AudioManagerAvailableDeviceChangeCallback {
@@ -254,8 +260,8 @@ public:
      * For details, refer DeviceChangeAction struct
      * @since 11
      */
-    virtual void OnAvailableDeviceChange(const AudioDeviceUsage usage,
-        const DeviceChangeAction &deviceChangeAction) = 0;
+    virtual void OnAvailableDeviceChange(
+        const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction) = 0;
 };
 
 class VolumeKeyEventCallback {
@@ -319,11 +325,11 @@ public:
      * For details, refer audioFocusInfoList_ struct in audio_policy_server.h
      * @since 9
      */
-    virtual void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) = 0;
+    virtual void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) = 0;
 
-    virtual void OnAudioFocusRequested(const AudioInterrupt &) {}
+    virtual void OnAudioFocusRequested(const AudioInterrupt&) {}
 
-    virtual void OnAudioFocusAbandoned(const AudioInterrupt &) {}
+    virtual void OnAudioFocusAbandoned(const AudioInterrupt&) {}
 };
 
 class AudioFocusInfoChangeCallbackImpl : public AudioFocusInfoChangeCallback {
@@ -338,17 +344,18 @@ public:
      * For details, refer audioFocusInfoList_ struct in audio_policy_server.h
      * @since 9
      */
-    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) override;
-    void OnAudioFocusRequested(const AudioInterrupt &requestFocus) override;
-    void OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus) override;
-    void SaveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback> &callback);
+    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) override;
+    void OnAudioFocusRequested(const AudioInterrupt& requestFocus) override;
+    void OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus) override;
+    void SaveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback>& callback);
 
     /**
      *  Cancel when focus info change.
      *
      * @since 9
      */
-    void RemoveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback> &callback);
+    void RemoveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback>& callback);
+
 private:
     std::list<std::weak_ptr<AudioFocusInfoChangeCallback>> callbackList_;
     std::shared_ptr<AudioFocusInfoChangeCallback> cb_;
@@ -366,7 +373,7 @@ public:
      * For details, refer AudioDeviceDescriptor in audio_system_manager.h
      * @since 9
      */
-    virtual void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor *descriptor, const CastType type) = 0;
+    virtual void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor* descriptor, const CastType type) = 0;
     std::mutex cbMutex_;
 };
 
@@ -382,9 +389,10 @@ public:
      * For details, refer AudioDeviceDescriptor in audio_system_manager.h
      * @since 9
      */
-    void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor *descriptor, const CastType type) override;
-    void SaveCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback);
-    void RemoveCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback);
+    void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor* descriptor, const CastType type) override;
+    void SaveCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback);
+    void RemoveCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback);
+
 private:
     std::list<std::shared_ptr<AudioDistributedRoutingRoleCallback>> callbackList_;
     std::shared_ptr<AudioDistributedRoutingRoleCallback> cb_;
@@ -395,9 +403,9 @@ class AudioDeviceRefiner {
 public:
     virtual ~AudioDeviceRefiner() = default;
 
-    virtual int32_t OnAudioOutputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs,
+    virtual int32_t OnAudioOutputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs,
         RouterType routerType, StreamUsage streamUsage, int32_t clientUid, AudioPipeType audioPipeType) = 0;
-    virtual int32_t OnAudioInputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs,
+    virtual int32_t OnAudioInputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs,
         RouterType routerType, SourceType sourceType, int32_t clientUid, AudioPipeType audioPipeType) = 0;
 };
 
@@ -408,7 +416,7 @@ public:
 
 class AudioSystemManager {
 public:
-    static AudioSystemManager *GetInstance();
+    static AudioSystemManager* GetInstance();
 
     /**
      * @brief Map volume to HDI.
@@ -632,7 +640,7 @@ public:
      * @param value The value of the set audio parameter.
      * @since 9
      */
-    void SetAudioParameter(const std::string &key, const std::string &value);
+    void SetAudioParameter(const std::string& key, const std::string& value);
 
     /**
      * @brief set audio parameter.
@@ -649,7 +657,7 @@ public:
      * @param value The value of the set audio parameter.
      * @since 12
      */
-    int32_t GetAsrAecMode(AsrAecMode &asrAecMode);
+    int32_t GetAsrAecMode(AsrAecMode& asrAecMode);
     /**
      * @brief set audio parameter.
      *
@@ -665,7 +673,7 @@ public:
      * @param value The value of the set audio parameter.
      * @since 12
      */
-    int32_t GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode &asrNoiseSuppressionMode);
+    int32_t GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode& asrNoiseSuppressionMode);
     /**
      * @brief set audio parameter.
      *
@@ -681,7 +689,7 @@ public:
      * @param value The value of the set audio parameter.
      * @since 12
      */
-    int32_t GetAsrWhisperDetectionMode(AsrWhisperDetectionMode &asrWhisperDetectionMode);
+    int32_t GetAsrWhisperDetectionMode(AsrWhisperDetectionMode& asrWhisperDetectionMode);
     /**
      * @brief set audio parameter.
      *
@@ -716,8 +724,8 @@ public:
      * @return Returns {@link SUCCESS} if the setting is successful; returns an error code defined
      * @since 11
      */
-    int32_t GetExtraParameters(const std::string &mainKey,
-        const std::vector<std::string> &subKeys, std::vector<std::pair<std::string, std::string>> &result);
+    int32_t GetExtraParameters(const std::string& mainKey, const std::vector<std::string>& subKeys,
+        std::vector<std::pair<std::string, std::string>>& result);
 
     /**
      * @brief Set audio parameters.
@@ -727,8 +735,7 @@ public:
      * @return Returns {@link SUCCESS} if the setting is successful; returns an error code defined
      * @since 11
      */
-    int32_t SetExtraParameters(const std::string &key,
-        const std::vector<std::pair<std::string, std::string>> &kvpairs);
+    int32_t SetExtraParameters(const std::string& key, const std::vector<std::pair<std::string, std::string>>& kvpairs);
 
     /**
      * @brief Get transaction Id.
@@ -811,7 +818,7 @@ public:
      * in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t SetAudioScene(const AudioScene &scene);
+    int32_t SetAudioScene(const AudioScene& scene);
 
     /**
      * @brief Get audio scene.
@@ -828,8 +835,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t SetDeviceChangeCallback(const DeviceFlag flag, const std::shared_ptr<AudioManagerDeviceChangeCallback>
-        &callback);
+    int32_t SetDeviceChangeCallback(
+        const DeviceFlag flag, const std::shared_ptr<AudioManagerDeviceChangeCallback>& callback);
 
     /**
      * @brief Unregisters the deviceChange callback listener
@@ -848,8 +855,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t SetRingerModeCallback(const int32_t clientId,
-                                  const std::shared_ptr<AudioRingerModeCallback> &callback);
+    int32_t SetRingerModeCallback(const int32_t clientId, const std::shared_ptr<AudioRingerModeCallback>& callback);
 
     /**
      * @brief Unregisters the VolumeKeyEvent callback listener
@@ -867,8 +873,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t RegisterVolumeKeyEventCallback(const int32_t clientPid,
-        const std::shared_ptr<VolumeKeyEventCallback> &callback, API_VERSION api_v = API_9);
+    int32_t RegisterVolumeKeyEventCallback(
+        const int32_t clientPid, const std::shared_ptr<VolumeKeyEventCallback>& callback, API_VERSION api_v = API_9);
 
     /**
      * @brief Unregisters the volumeKeyEvent callback listener
@@ -877,8 +883,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t UnregisterVolumeKeyEventCallback(const int32_t clientPid,
-        const std::shared_ptr<VolumeKeyEventCallback> &callback = nullptr);
+    int32_t UnregisterVolumeKeyEventCallback(
+        const int32_t clientPid, const std::shared_ptr<VolumeKeyEventCallback>& callback = nullptr);
 
     /**
      * @brief Set mono audio state
@@ -905,7 +911,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 10
      */
-    int32_t SetSystemSoundUri(const std::string &key, const std::string &uri);
+    int32_t SetSystemSoundUri(const std::string& key, const std::string& uri);
 
     /**
      * @brief Get system sound uri
@@ -914,7 +920,7 @@ public:
      * @return Returns the value of uri for the key
      * @since 10
      */
-    std::string GetSystemSoundUri(const std::string &key);
+    std::string GetSystemSoundUri(const std::string& key);
 
     // Below APIs are added to handle compilation error in call manager
     // Once call manager adapt to new interrupt APIs, this will be removed
@@ -926,8 +932,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t SetAudioManagerCallback(const AudioVolumeType streamType,
-                                    const std::shared_ptr<AudioManagerCallback> &callback);
+    int32_t SetAudioManagerCallback(
+        const AudioVolumeType streamType, const std::shared_ptr<AudioManagerCallback>& callback);
 
     /**
      * @brief Unregisters the audioManager callback listener
@@ -946,7 +952,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t ActivateAudioInterrupt(const AudioInterrupt &audioInterrupt);
+    int32_t ActivateAudioInterrupt(const AudioInterrupt& audioInterrupt);
 
     /**
      * @brief Deactivactivate audio Interrupt
@@ -956,7 +962,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t DeactivateAudioInterrupt(const AudioInterrupt &audioInterrupt) const;
+    int32_t DeactivateAudioInterrupt(const AudioInterrupt& audioInterrupt) const;
 
     /**
      * @brief registers the Interrupt callback listener
@@ -965,7 +971,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t SetAudioManagerInterruptCallback(const std::shared_ptr<AudioManagerCallback> &callback);
+    int32_t SetAudioManagerInterruptCallback(const std::shared_ptr<AudioManagerCallback>& callback);
 
     /**
      * @brief Unregisters the Interrupt callback listener
@@ -984,7 +990,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t RequestAudioFocus(const AudioInterrupt &audioInterrupt);
+    int32_t RequestAudioFocus(const AudioInterrupt& audioInterrupt);
 
     /**
      * @brief Abandon audio focus
@@ -994,7 +1000,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t AbandonAudioFocus(const AudioInterrupt &audioInterrupt);
+    int32_t AbandonAudioFocus(const AudioInterrupt& audioInterrupt);
 
     /**
      * @brief Reconfigure audio channel
@@ -1005,7 +1011,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t ReconfigureAudioChannel(const uint32_t &count, DeviceType deviceType);
+    int32_t ReconfigureAudioChannel(const uint32_t& count, DeviceType deviceType);
 
     /**
      * @brief Request independent interrupt
@@ -1055,8 +1061,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState,
-                                    StreamUsage streamUsage);
+    int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState, StreamUsage streamUsage);
 
     /**
      * @brief Get Pin Value From Type
@@ -1086,7 +1091,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    int32_t GetVolumeGroups(std::string networkId, std::vector<sptr<VolumeGroupInfo>> &info);
+    int32_t GetVolumeGroups(std::string networkId, std::vector<sptr<VolumeGroupInfo>>& info);
 
     /**
      * @brief Get volume groups manager
@@ -1119,7 +1124,7 @@ public:
      * @return Returns success or not
      * @since 10
      */
-    int32_t GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList);
+    int32_t GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList);
 
     /**
      * @brief Register callback to listen audio focus info change event
@@ -1127,7 +1132,7 @@ public:
      * @return Returns success or not
      * @since 10
      */
-    int32_t RegisterFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback> &callback);
+    int32_t RegisterFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback>& callback);
 
     /**
      * @brief Unregister callback to listen audio focus info change event
@@ -1135,8 +1140,7 @@ public:
      * @return Returns success or not
      * @since 10
      */
-    int32_t UnregisterFocusInfoChangeCallback(
-        const std::shared_ptr<AudioFocusInfoChangeCallback> &callback = nullptr);
+    int32_t UnregisterFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback>& callback = nullptr);
 
     /**
      * @brief Ask audio native process to request thread priority for client
@@ -1146,9 +1150,9 @@ public:
      */
     void RequestThreadPriority(uint32_t tid);
 
-    int32_t SetAudioCapturerSourceCallback(const std::shared_ptr<AudioCapturerSourceCallback> &callback);
+    int32_t SetAudioCapturerSourceCallback(const std::shared_ptr<AudioCapturerSourceCallback>& callback);
 
-    int32_t SetWakeUpSourceCloseCallback(const std::shared_ptr<WakeUpSourceCloseCallback> &callback);
+    int32_t SetWakeUpSourceCloseCallback(const std::shared_ptr<WakeUpSourceCloseCallback>& callback);
 
     /**
      * @brief Set whether or not absolute volume is supported for the specified Bluetooth device
@@ -1156,7 +1160,7 @@ public:
      * @return Returns success or not
      * @since 11
      */
-    int32_t SetDeviceAbsVolumeSupported(const std::string &macAddress, const bool support);
+    int32_t SetDeviceAbsVolumeSupported(const std::string& macAddress, const bool support);
 
     /**
      * @brief Set the absolute volume value for the specified Bluetooth device
@@ -1164,7 +1168,7 @@ public:
      * @return Returns success or not
      * @since 11
      */
-    int32_t SetA2dpDeviceVolume(const std::string &macAddress, const int32_t volume, const bool updateUi);
+    int32_t SetA2dpDeviceVolume(const std::string& macAddress, const int32_t volume, const bool updateUi);
     /**
      * @brief Registers the availbale deviceChange callback listener.
      *
@@ -1172,8 +1176,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 11
      */
-    int32_t SetAvailableDeviceChangeCallback(const AudioDeviceUsage usage,
-        const std::shared_ptr<AudioManagerAvailableDeviceChangeCallback>& callback);
+    int32_t SetAvailableDeviceChangeCallback(
+        const AudioDeviceUsage usage, const std::shared_ptr<AudioManagerAvailableDeviceChangeCallback>& callback);
     /**
      * @brief UnRegisters the availbale deviceChange callback listener.
      *
@@ -1190,7 +1194,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 11
      */
-    int32_t ConfigDistributedRoutingRole(AudioDeviceDescriptor *desciptor, CastType type);
+    int32_t ConfigDistributedRoutingRole(AudioDeviceDescriptor* desciptor, CastType type);
 
     /**
      * @brief Registers the descriptor Change callback listener.
@@ -1199,7 +1203,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 11
      */
-    int32_t SetDistributedRoutingRoleCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback);
+    int32_t SetDistributedRoutingRoleCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback);
 
     /**
      * @brief UnRegisters the descriptor Change callback callback listener.
@@ -1208,7 +1212,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 11
      */
-    int32_t UnsetDistributedRoutingRoleCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback);
+    int32_t UnsetDistributedRoutingRoleCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback);
 
     /**
      * @brief Set device address.
@@ -1229,7 +1233,7 @@ public:
      * @return Returns the effect algorithmic latency in ms.
      * @since 12
      */
-    uint32_t GetEffectLatency(const std::string &sessionId);
+    uint32_t GetEffectLatency(const std::string& sessionId);
 
     /**
      * @brief set useraction command
@@ -1256,31 +1260,29 @@ public:
      * in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t InjectInterruption(const std::string networkId, InterruptEvent &event);
+    int32_t InjectInterruption(const std::string networkId, InterruptEvent& event);
 
 private:
     class WakeUpCallbackImpl : public WakeUpSourceCallback {
     public:
-        WakeUpCallbackImpl(AudioSystemManager *audioSystemManager)
-            :audioSystemManager_(audioSystemManager)
-        {
-        }
+        WakeUpCallbackImpl(AudioSystemManager* audioSystemManager) : audioSystemManager_(audioSystemManager) {}
         void OnCapturerState(bool isActive) override
         {
-            auto callback = audioSystemManager_ -> audioCapturerSourceCallback_;
+            auto callback = audioSystemManager_->audioCapturerSourceCallback_;
             if (callback != nullptr) {
-                callback -> OnCapturerState(isActive);
+                callback->OnCapturerState(isActive);
             }
         }
         void OnWakeupClose() override
         {
-            auto callback = audioSystemManager_ -> audioWakeUpSourceCloseCallback_;
+            auto callback = audioSystemManager_->audioWakeUpSourceCloseCallback_;
             if (callback != nullptr) {
-                callback -> OnWakeupClose();
+                callback->OnWakeupClose();
             }
         }
+
     private:
-        AudioSystemManager *audioSystemManager_;
+        AudioSystemManager* audioSystemManager_;
     };
 
     static constexpr int32_t MAX_VOLUME_LEVEL = 15;
@@ -1292,7 +1294,7 @@ private:
     virtual ~AudioSystemManager();
 
     static std::map<std::pair<ContentType, StreamUsage>, AudioStreamType> CreateStreamMap();
-    static void CreateStreamMap(std::map<std::pair<ContentType, StreamUsage>, AudioStreamType> &streamMap);
+    static void CreateStreamMap(std::map<std::pair<ContentType, StreamUsage>, AudioStreamType>& streamMap);
     int32_t GetCallingPid();
     std::string GetSelfBundleName();
 

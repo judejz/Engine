@@ -49,24 +49,24 @@ enum struct ErrorCode : int32_t {
 const char* GetErrorName(ErrorCode code);
 
 #ifndef FAIL_RETURN
-#define FAIL_RETURN(exec)                                                                                              \
-    do {                                                                                                               \
-        ErrorCode returnValue = (exec);                                                                                \
-        if (returnValue != ErrorCode::SUCCESS) {                                                                       \
-            MEDIA_LOG_E("FAIL_RETURN on ErrorCode(" PUBLIC_LOG_S ").", GetErrorName(returnValue));                     \
-            return returnValue;                                                                                        \
-        }                                                                                                              \
+#define FAIL_RETURN(exec)                                                                          \
+    do {                                                                                           \
+        ErrorCode returnValue = (exec);                                                            \
+        if (returnValue != ErrorCode::SUCCESS) {                                                   \
+            MEDIA_LOG_E("FAIL_RETURN on ErrorCode(" PUBLIC_LOG_S ").", GetErrorName(returnValue)); \
+            return returnValue;                                                                    \
+        }                                                                                          \
     } while (0)
 #endif
 
 #ifndef FAIL_RETURN_MSG_IMPL
-#define FAIL_RETURN_MSG_IMPL(loglevel, exec, fmt, args...)                                                             \
-    do {                                                                                                               \
-        ErrorCode returnValue = (exec);                                                                                \
-        if (returnValue != ErrorCode::SUCCESS) {                                                                       \
-            loglevel(fmt, ##args);                                                                                     \
-            return returnValue;                                                                                        \
-        }                                                                                                              \
+#define FAIL_RETURN_MSG_IMPL(loglevel, exec, fmt, args...) \
+    do {                                                   \
+        ErrorCode returnValue = (exec);                    \
+        if (returnValue != ErrorCode::SUCCESS) {           \
+            loglevel(fmt, ##args);                         \
+            return returnValue;                            \
+        }                                                  \
     } while (0)
 #endif
 
@@ -79,22 +79,22 @@ const char* GetErrorName(ErrorCode code);
 #endif
 
 #ifndef FAIL_LOG
-#define FAIL_LOG(exec)                                                                                                 \
-    do {                                                                                                               \
-        ErrorCode returnValue = (exec);                                                                                \
-        if (returnValue != ErrorCode::SUCCESS) {                                                                       \
-            MEDIA_LOG_E("FAIL_LOG on ErrorCode(" PUBLIC_LOG_S ").", GetErrorName(returnValue));                        \
-        }                                                                                                              \
+#define FAIL_LOG(exec)                                                                          \
+    do {                                                                                        \
+        ErrorCode returnValue = (exec);                                                         \
+        if (returnValue != ErrorCode::SUCCESS) {                                                \
+            MEDIA_LOG_E("FAIL_LOG on ErrorCode(" PUBLIC_LOG_S ").", GetErrorName(returnValue)); \
+        }                                                                                       \
     } while (0)
 #endif
 
 #ifndef FAIL_LOG_MSG_IMPL
-#define FAIL_LOG_MSG_IMPL(loglevel, exec, fmt, args...)                                                                \
-    do {                                                                                                               \
-        ErrorCode returnValue = (exec);                                                                                \
-        if (returnValue != ErrorCode::SUCCESS) {                                                                       \
-            loglevel(fmt, ##args);                                                                                     \
-        }                                                                                                              \
+#define FAIL_LOG_MSG_IMPL(loglevel, exec, fmt, args...) \
+    do {                                                \
+        ErrorCode returnValue = (exec);                 \
+        if (returnValue != ErrorCode::SUCCESS) {        \
+            loglevel(fmt, ##args);                      \
+        }                                               \
     } while (0)
 #endif
 
@@ -105,6 +105,6 @@ const char* GetErrorName(ErrorCode code);
 #ifndef FAIL_LOG_MSG_W
 #define FAIL_LOG_MSG_W(exec, fmt, args...) FAIL_LOG_MSG_IMPL(MEDIA_LOG_W, exec, fmt, ##args)
 #endif
-}  // namespace Media
-}  // namespace OHOS
-#endif  // HISTREAMER_FOUNDATION_ERROR_CODE_H
+} // namespace Media
+} // namespace OHOS
+#endif // HISTREAMER_FOUNDATION_ERROR_CODE_H

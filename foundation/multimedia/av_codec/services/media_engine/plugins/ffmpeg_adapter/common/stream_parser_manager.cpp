@@ -23,13 +23,13 @@ namespace {
 const std::string HEVC_LIB_PATH = "libav_codec_hevc_parser.z.so";
 const std::string VVC_LIB_PATH = "libav_codec_vvc_parser.z.so";
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_DEMUXER, "StreamParserManager" };
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 std::mutex StreamParserManager::mtx_;
-std::map<StreamType, void *> StreamParserManager::handlerMap_ {};
+std::map<StreamType, void*> StreamParserManager::handlerMap_ {};
 std::map<StreamType, CreateFunc> StreamParserManager::createFuncMap_ {};
 std::map<StreamType, DestroyFunc> StreamParserManager::destroyFuncMap_ {};
 
@@ -88,8 +88,8 @@ std::shared_ptr<StreamParserManager> StreamParserManager::Create(StreamType stre
     return loader;
 }
 
-void StreamParserManager::ParseExtraData(const uint8_t *sample, int32_t size,
-    uint8_t **extraDataBuf, int32_t *extraDataSize)
+void StreamParserManager::ParseExtraData(
+    const uint8_t* sample, int32_t size, uint8_t** extraDataBuf, int32_t* extraDataSize)
 {
     FALSE_RETURN_MSG(streamParser_ != nullptr, "stream parser is null!");
     streamParser_->ParseExtraData(sample, size, extraDataBuf, extraDataSize);
@@ -101,7 +101,7 @@ bool StreamParserManager::IsHdrVivid()
     return streamParser_->IsHdrVivid();
 }
 
-bool StreamParserManager::IsSyncFrame(const uint8_t *sample, int32_t size)
+bool StreamParserManager::IsSyncFrame(const uint8_t* sample, int32_t size)
 {
     FALSE_RETURN_V_MSG_E(streamParser_ != nullptr, false, "stream parser is null!");
     return streamParser_->IsSyncFrame(sample, size);
@@ -161,20 +161,20 @@ uint32_t StreamParserManager::GetPicHetInLumaSamples()
     return streamParser_->GetPicHetInLumaSamples();
 }
 
-void StreamParserManager::ConvertExtraDataToAnnexb(uint8_t *extraData, int32_t extraDataSize)
+void StreamParserManager::ConvertExtraDataToAnnexb(uint8_t* extraData, int32_t extraDataSize)
 {
     FALSE_RETURN_MSG(streamParser_ != nullptr, "stream parser is null!");
     streamParser_->ConvertExtraDataToAnnexb(extraData, extraDataSize);
 }
 
-void StreamParserManager::ConvertPacketToAnnexb(uint8_t **hvccPacket, int32_t &hvccPacketSize, uint8_t *sideData,
-    size_t sideDataSize, bool isExtradata)
+void StreamParserManager::ConvertPacketToAnnexb(
+    uint8_t** hvccPacket, int32_t& hvccPacketSize, uint8_t* sideData, size_t sideDataSize, bool isExtradata)
 {
     FALSE_RETURN_MSG(streamParser_ != nullptr, "stream parser is null!");
     streamParser_->ConvertPacketToAnnexb(hvccPacket, hvccPacketSize, sideData, sideDataSize, isExtradata);
 }
 
-void StreamParserManager::ParseAnnexbExtraData(const uint8_t *sample, int32_t size)
+void StreamParserManager::ParseAnnexbExtraData(const uint8_t* sample, int32_t size)
 {
     FALSE_RETURN_MSG(streamParser_ != nullptr, "stream parser is null!");
     streamParser_->ParseAnnexbExtraData(sample, size);
@@ -186,7 +186,7 @@ void StreamParserManager::ResetXPSSendStatus()
     streamParser_->ResetXPSSendStatus();
 }
 
-void *StreamParserManager::LoadPluginFile(const std::string &path)
+void* StreamParserManager::LoadPluginFile(const std::string& path)
 {
     auto ptr = ::dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
     if (ptr == nullptr) {
@@ -195,7 +195,7 @@ void *StreamParserManager::LoadPluginFile(const std::string &path)
     return ptr;
 }
 
-bool StreamParserManager::CheckSymbol(void *handler, StreamType streamType)
+bool StreamParserManager::CheckSymbol(void* handler, StreamType streamType)
 {
     if (handler) {
         std::string createFuncName = "CreateStreamParser";

@@ -32,26 +32,26 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocketServer {
 namespace {
-constexpr const char *CERTIFICATA_DATA = "data";
-constexpr const char *CERTIFICATA_ENCODING_FORMAT = "encodingFormat";
+constexpr const char* CERTIFICATA_DATA = "data";
+constexpr const char* CERTIFICATA_ENCODING_FORMAT = "encodingFormat";
 constexpr const int SYSTEM_INTERNAL_ERROR_CODE = 2300002;
 const std::string SYSTEM_INTERNAL_ERROR_MESSAGE = "system internal error";
 } // namespace
-bool TLSSocketServerExec::ExecGetCertificate(TlsSocket::GetCertificateContext *context)
+bool TLSSocketServerExec::ExecGetCertificate(TlsSocket::GetCertificateContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetCertificate tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
-    tlsSocketServer->GetCertificate([&context](int32_t errorNumber, const TlsSocket::X509CertRawData &cert) {
+    tlsSocketServer->GetCertificate([&context](int32_t errorNumber, const TlsSocket::X509CertRawData& cert) {
         context->localCert_ = cert;
         context->errorNumber_ = errorNumber;
         if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
@@ -61,14 +61,14 @@ bool TLSSocketServerExec::ExecGetCertificate(TlsSocket::GetCertificateContext *c
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecListen(TlsSocket::TLSListenContext *context)
+bool TLSSocketServerExec::ExecListen(TlsSocket::TLSListenContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         tlsSocketServer = new TLSSocketServer();
     }
@@ -84,47 +84,47 @@ bool TLSSocketServerExec::ExecListen(TlsSocket::TLSListenContext *context)
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetCipherSuites(ServerGetCipherSuitesContext *context)
+bool TLSSocketServerExec::ExecGetCipherSuites(ServerGetCipherSuitesContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetCipherSuites tlsSocketServer is null");
-        context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+        context->SetError(
+            TlsSocket::TlsSocketError::TLS_ERR_NO_BIND, MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
-    tlsSocketServer->GetCipherSuite(context->clientId_,
-                                    [&context](int32_t errorNumber, const std::vector<std::string> &suite) {
-                                        context->cipherSuites_ = suite;
-                                        context->errorNumber_ = errorNumber;
-                                        if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
-                                            context->SetError(errorNumber, TlsSocket::MakeErrorMessage(errorNumber));
-                                        }
-                                    });
+    tlsSocketServer->GetCipherSuite(
+        context->clientId_, [&context](int32_t errorNumber, const std::vector<std::string>& suite) {
+            context->cipherSuites_ = suite;
+            context->errorNumber_ = errorNumber;
+            if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
+                context->SetError(errorNumber, TlsSocket::MakeErrorMessage(errorNumber));
+            }
+        });
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetRemoteCertificate(ServerGetRemoteCertificateContext *context)
+bool TLSSocketServerExec::ExecGetRemoteCertificate(ServerGetRemoteCertificateContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetRemoteCertificate tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     tlsSocketServer->GetRemoteCertificate(
-        context->clientId_, [&context](int32_t errorNumber, const TlsSocket::X509CertRawData &cert) {
+        context->clientId_, [&context](int32_t errorNumber, const TlsSocket::X509CertRawData& cert) {
             context->remoteCert_ = cert;
             context->errorNumber_ = errorNumber;
             if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
@@ -134,21 +134,21 @@ bool TLSSocketServerExec::ExecGetRemoteCertificate(ServerGetRemoteCertificateCon
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetProtocol(TlsSocket::GetProtocolContext *context)
+bool TLSSocketServerExec::ExecGetProtocol(TlsSocket::GetProtocolContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetProtocol tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
-    tlsSocketServer->GetProtocol([&context](int32_t errorNumber, const std::string &protocol) {
+    tlsSocketServer->GetProtocol([&context](int32_t errorNumber, const std::string& protocol) {
         context->protocol_ = protocol;
         context->errorNumber_ = errorNumber;
         if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
@@ -158,22 +158,22 @@ bool TLSSocketServerExec::ExecGetProtocol(TlsSocket::GetProtocolContext *context
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetSignatureAlgorithms(ServerGetSignatureAlgorithmsContext *context)
+bool TLSSocketServerExec::ExecGetSignatureAlgorithms(ServerGetSignatureAlgorithmsContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetSignatureAlgorithms tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     tlsSocketServer->GetSignatureAlgorithms(
-        context->clientId_, [&context](int32_t errorNumber, const std::vector<std::string> &algorithms) {
+        context->clientId_, [&context](int32_t errorNumber, const std::vector<std::string>& algorithms) {
             context->signatureAlgorithms_ = algorithms;
             context->errorNumber_ = errorNumber;
             if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
@@ -183,18 +183,18 @@ bool TLSSocketServerExec::ExecGetSignatureAlgorithms(ServerGetSignatureAlgorithm
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecSend(TLSServerSendContext *context)
+bool TLSSocketServerExec::ExecSend(TLSServerSendContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecSend tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     TLSServerSendOptions tcpSendOptions;
@@ -210,18 +210,18 @@ bool TLSSocketServerExec::ExecSend(TLSServerSendContext *context)
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecClose(TLSServerCloseContext *context)
+bool TLSSocketServerExec::ExecClose(TLSServerCloseContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecClose tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     tlsSocketServer->Close(context->clientId_, [&context](int32_t errorNumber) {
@@ -233,18 +233,18 @@ bool TLSSocketServerExec::ExecClose(TLSServerCloseContext *context)
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecStop(TlsSocket::TLSNapiContext *context)
+bool TLSSocketServerExec::ExecStop(TlsSocket::TLSNapiContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecClose tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     tlsSocketServer->Stop([&context](int32_t errorNumber) {
@@ -258,32 +258,32 @@ bool TLSSocketServerExec::ExecStop(TlsSocket::TLSNapiContext *context)
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetRemoteAddress(ServerTLSGetRemoteAddressContext *context)
+bool TLSSocketServerExec::ExecGetRemoteAddress(ServerTLSGetRemoteAddressContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetRemoteAddress tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
-    tlsSocketServer->GetRemoteAddress(context->clientId_,
-                                      [&context](int32_t errorNumber, const Socket::NetAddress address) {
-                                          context->address_ = address;
-                                          context->errorNumber_ = errorNumber;
-                                          if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
-                                              context->SetError(errorNumber, TlsSocket::MakeErrorMessage(errorNumber));
-                                          }
-                                      });
+    tlsSocketServer->GetRemoteAddress(
+        context->clientId_, [&context](int32_t errorNumber, const Socket::NetAddress address) {
+            context->address_ = address;
+            context->errorNumber_ = errorNumber;
+            if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
+                context->SetError(errorNumber, TlsSocket::MakeErrorMessage(errorNumber));
+            }
+        });
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetLocalAddress(TLSServerGetLocalAddressContext *context)
+bool TLSSocketServerExec::ExecGetLocalAddress(TLSServerGetLocalAddressContext* context)
 {
     if (context == nullptr) {
         NETSTACK_LOGE("context is nullptr");
@@ -296,31 +296,31 @@ bool TLSSocketServerExec::ExecGetLocalAddress(TLSServerGetLocalAddressContext *c
         context->SetError(SYSTEM_INTERNAL_ERROR_CODE, SYSTEM_INTERNAL_ERROR_MESSAGE);
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetRemoteAddress tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
-    struct sockaddr_storage addr{};
+    struct sockaddr_storage addr {};
     socklen_t addrLen = sizeof(addr);
-    if (getsockname(tlsSocketServer->GetListenSocketFd(), (struct sockaddr *)&addr, &addrLen) < 0) {
+    if (getsockname(tlsSocketServer->GetListenSocketFd(), (struct sockaddr*)&addr, &addrLen) < 0) {
         context->SetErrorCode(errno);
         return false;
     }
 
-    char ipStr[INET6_ADDRSTRLEN] = {0};
+    char ipStr[INET6_ADDRSTRLEN] = { 0 };
     Socket::NetAddress localAddress;
     if (addr.ss_family == AF_INET) {
-        auto *addr_in = (struct sockaddr_in *)&addr;
+        auto* addr_in = (struct sockaddr_in*)&addr;
         inet_ntop(AF_INET, &addr_in->sin_addr, ipStr, sizeof(ipStr));
         localAddress.SetFamilyBySaFamily(AF_INET);
         localAddress.SetRawAddress(ipStr);
         localAddress.SetPort(ntohs(addr_in->sin_port));
         tlsSocketServer->SetLocalAddress(localAddress);
     } else if (addr.ss_family == AF_INET6) {
-        auto *addr_in6 = (struct sockaddr_in6 *)&addr;
+        auto* addr_in6 = (struct sockaddr_in6*)&addr;
         inet_ntop(AF_INET6, &addr_in6->sin6_addr, ipStr, sizeof(ipStr));
         localAddress.SetFamilyBySaFamily(AF_INET6);
         localAddress.SetRawAddress(ipStr);
@@ -330,7 +330,7 @@ bool TLSSocketServerExec::ExecGetLocalAddress(TLSServerGetLocalAddressContext *c
     return true;
 }
 
-bool TLSSocketServerExec::ExecConnectionGetLocalAddress(TLSConnectionGetLocalAddressContext *context)
+bool TLSSocketServerExec::ExecConnectionGetLocalAddress(TLSConnectionGetLocalAddressContext* context)
 {
     if (context == nullptr) {
         NETSTACK_LOGE("context is nullptr");
@@ -343,25 +343,25 @@ bool TLSSocketServerExec::ExecConnectionGetLocalAddress(TLSConnectionGetLocalAdd
         context->SetError(SYSTEM_INTERNAL_ERROR_CODE, SYSTEM_INTERNAL_ERROR_MESSAGE);
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetRemoteAddress tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
-    tlsSocketServer->GetLocalAddress(context->clientId_,
-                                     [&context](int32_t errorNumber, const Socket::NetAddress address) {
-                                         context->localAddress_ = address;
-                                         context->errorNumber_ = errorNumber;
-                                         if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
-                                             context->SetError(errorNumber, TlsSocket::MakeErrorMessage(errorNumber));
-                                         }
-                                     });
+    tlsSocketServer->GetLocalAddress(
+        context->clientId_, [&context](int32_t errorNumber, const Socket::NetAddress address) {
+            context->localAddress_ = address;
+            context->errorNumber_ = errorNumber;
+            if (errorNumber != TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS) {
+                context->SetError(errorNumber, TlsSocket::MakeErrorMessage(errorNumber));
+            }
+        });
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecGetState(TlsSocket::TLSGetStateContext *context)
+bool TLSSocketServerExec::ExecGetState(TlsSocket::TLSGetStateContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
@@ -369,7 +369,7 @@ bool TLSSocketServerExec::ExecGetState(TlsSocket::TLSGetStateContext *context)
         context->state_.SetIsClose(true);
         return true;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecGetState tlsSocketServer is null");
         return true;
@@ -384,18 +384,18 @@ bool TLSSocketServerExec::ExecGetState(TlsSocket::TLSGetStateContext *context)
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-bool TLSSocketServerExec::ExecSetExtraOptions(TlsSocket::TLSSetExtraOptionsContext *context)
+bool TLSSocketServerExec::ExecSetExtraOptions(TlsSocket::TLSSetExtraOptionsContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecSetExtraOptions tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     tlsSocketServer->SetExtraOptions(context->options_, [&context](int32_t errorNumber) {
@@ -407,114 +407,114 @@ bool TLSSocketServerExec::ExecSetExtraOptions(TlsSocket::TLSSetExtraOptionsConte
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-napi_value TLSSocketServerExec::GetCertificateCallback(TlsSocket::GetCertificateContext *context)
+napi_value TLSSocketServerExec::GetCertificateCallback(TlsSocket::GetCertificateContext* context)
 {
-    void *data = nullptr;
+    void* data = nullptr;
     napi_value arrayBuffer = NapiUtils::CreateArrayBuffer(context->GetEnv(), context->localCert_.data.Length(), &data);
     if (data != nullptr && arrayBuffer != nullptr) {
         if (memcpy_s(data, context->localCert_.data.Length(),
-                     reinterpret_cast<const uint8_t *>(context->localCert_.data.Data()),
-                     context->localCert_.data.Length()) != EOK) {
+                reinterpret_cast<const uint8_t*>(context->localCert_.data.Data()),
+                context->localCert_.data.Length()) != EOK) {
             NETSTACK_LOGE("memcpy_s failed!");
             return NapiUtils::GetUndefined(context->GetEnv());
         }
     }
     napi_value outData = nullptr;
-    napi_create_typedarray(context->GetEnv(), napi_uint8_array, context->localCert_.data.Length(), arrayBuffer, 0,
-                           &outData);
+    napi_create_typedarray(
+        context->GetEnv(), napi_uint8_array, context->localCert_.data.Length(), arrayBuffer, 0, &outData);
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
         return NapiUtils::GetUndefined(context->GetEnv());
     }
     NapiUtils::SetNamedProperty(context->GetEnv(), obj, CERTIFICATA_DATA, outData);
-    NapiUtils::SetInt32Property(context->GetEnv(), obj, CERTIFICATA_ENCODING_FORMAT,
-                                context->localCert_.encodingFormat);
+    NapiUtils::SetInt32Property(
+        context->GetEnv(), obj, CERTIFICATA_ENCODING_FORMAT, context->localCert_.encodingFormat);
     return obj;
 }
 
-napi_value TLSSocketServerExec::ListenCallback(TlsSocket::TLSListenContext *context)
+napi_value TLSSocketServerExec::ListenCallback(TlsSocket::TLSListenContext* context)
 {
-    context->Emit(EVENT_LISTENING, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                                  NapiUtils::GetUndefined(context->GetEnv())));
+    context->Emit(EVENT_LISTENING,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TLSSocketServerExec::GetCipherSuitesCallback(ServerGetCipherSuitesContext *context)
+napi_value TLSSocketServerExec::GetCipherSuitesCallback(ServerGetCipherSuitesContext* context)
 {
     napi_value cipherSuites = NapiUtils::CreateArray(context->GetEnv(), 0);
     int index = 0;
-    for (const auto &cipher : context->cipherSuites_) {
+    for (const auto& cipher : context->cipherSuites_) {
         napi_value cipherSuite = NapiUtils::CreateStringUtf8(context->GetEnv(), cipher);
         NapiUtils::SetArrayElement(context->GetEnv(), cipherSuites, index++, cipherSuite);
     }
     return cipherSuites;
 }
 
-napi_value TLSSocketServerExec::GetRemoteCertificateCallback(ServerGetRemoteCertificateContext *context)
+napi_value TLSSocketServerExec::GetRemoteCertificateCallback(ServerGetRemoteCertificateContext* context)
 {
     napi_value obj = nullptr;
     if (context->remoteCert_.data.Length() > 0 && context->remoteCert_.data.Data() != nullptr) {
-        void *data = nullptr;
+        void* data = nullptr;
         napi_value arrayBuffer =
             NapiUtils::CreateArrayBuffer(context->GetEnv(), context->remoteCert_.data.Length(), &data);
         if (data != nullptr && arrayBuffer != nullptr) {
             if (memcpy_s(data, context->remoteCert_.data.Length(),
-                         reinterpret_cast<const uint8_t *>(context->remoteCert_.data.Data()),
-                         context->remoteCert_.data.Length()) != EOK) {
+                    reinterpret_cast<const uint8_t*>(context->remoteCert_.data.Data()),
+                    context->remoteCert_.data.Length()) != EOK) {
                 NETSTACK_LOGE("memcpy_s failed!");
                 return NapiUtils::GetUndefined(context->GetEnv());
             }
         }
         napi_value outData = nullptr;
-        napi_create_typedarray(context->GetEnv(), napi_uint8_array, context->remoteCert_.data.Length(), arrayBuffer, 0,
-                               &outData);
+        napi_create_typedarray(
+            context->GetEnv(), napi_uint8_array, context->remoteCert_.data.Length(), arrayBuffer, 0, &outData);
         obj = NapiUtils::CreateObject(context->GetEnv());
         if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
             return NapiUtils::GetUndefined(context->GetEnv());
         }
         NapiUtils::SetNamedProperty(context->GetEnv(), obj, CERTIFICATA_DATA, outData);
-        NapiUtils::SetInt32Property(context->GetEnv(), obj, CERTIFICATA_ENCODING_FORMAT,
-                                    context->remoteCert_.encodingFormat);
+        NapiUtils::SetInt32Property(
+            context->GetEnv(), obj, CERTIFICATA_ENCODING_FORMAT, context->remoteCert_.encodingFormat);
     }
     return obj;
 }
 
-napi_value TLSSocketServerExec::GetProtocolCallback(TlsSocket::GetProtocolContext *context)
+napi_value TLSSocketServerExec::GetProtocolCallback(TlsSocket::GetProtocolContext* context)
 {
     return NapiUtils::CreateStringUtf8(context->GetEnv(), context->protocol_);
 }
 
-napi_value TLSSocketServerExec::GetSignatureAlgorithmsCallback(ServerGetSignatureAlgorithmsContext *context)
+napi_value TLSSocketServerExec::GetSignatureAlgorithmsCallback(ServerGetSignatureAlgorithmsContext* context)
 {
     napi_value signatureAlgorithms = NapiUtils::CreateArray(context->GetEnv(), 0);
     int index = 0;
-    for (const auto &algorithm : context->signatureAlgorithms_) {
+    for (const auto& algorithm : context->signatureAlgorithms_) {
         napi_value signatureAlgorithm = NapiUtils::CreateStringUtf8(context->GetEnv(), algorithm);
         NapiUtils::SetArrayElement(context->GetEnv(), signatureAlgorithms, index++, signatureAlgorithm);
     }
     return signatureAlgorithms;
 }
 
-napi_value TLSSocketServerExec::SendCallback(TLSServerSendContext *context)
+napi_value TLSSocketServerExec::SendCallback(TLSServerSendContext* context)
 {
-    context->Emit(EVENT_LISTENING, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                                  NapiUtils::GetUndefined(context->GetEnv())));
+    context->Emit(EVENT_LISTENING,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TLSSocketServerExec::CloseCallback(TLSServerCloseContext *context)
+napi_value TLSSocketServerExec::CloseCallback(TLSServerCloseContext* context)
 {
-    context->Emit(EVENT_CLOSE, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                              NapiUtils::GetUndefined(context->GetEnv())));
+    context->Emit(EVENT_CLOSE,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TLSSocketServerExec::StopCallback(TlsSocket::TLSNapiContext *context)
+napi_value TLSSocketServerExec::StopCallback(TlsSocket::TLSNapiContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TLSSocketServerExec::GetStateCallback(TlsSocket::TLSGetStateContext *context)
+napi_value TLSSocketServerExec::GetStateCallback(TlsSocket::TLSGetStateContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -526,7 +526,7 @@ napi_value TLSSocketServerExec::GetStateCallback(TlsSocket::TLSGetStateContext *
     return obj;
 }
 
-napi_value TLSSocketServerExec::GetRemoteAddressCallback(ServerTLSGetRemoteAddressContext *context)
+napi_value TLSSocketServerExec::GetRemoteAddressCallback(ServerTLSGetRemoteAddressContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -538,7 +538,7 @@ napi_value TLSSocketServerExec::GetRemoteAddressCallback(ServerTLSGetRemoteAddre
     return obj;
 }
 
-napi_value TLSSocketServerExec::GetLocalAddressCallback(TLSServerGetLocalAddressContext *context)
+napi_value TLSSocketServerExec::GetLocalAddressCallback(TLSServerGetLocalAddressContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -549,7 +549,7 @@ napi_value TLSSocketServerExec::GetLocalAddressCallback(TLSServerGetLocalAddress
         NETSTACK_LOGE("manager is nullptr");
         return obj;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("get localAddress callback tlsSocketServer is null");
         return obj;
@@ -561,7 +561,7 @@ napi_value TLSSocketServerExec::GetLocalAddressCallback(TLSServerGetLocalAddress
     return obj;
 }
 
-napi_value TLSSocketServerExec::GetConnectionLocalAddressCallback(TLSConnectionGetLocalAddressContext *context)
+napi_value TLSSocketServerExec::GetConnectionLocalAddressCallback(TLSConnectionGetLocalAddressContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -574,23 +574,23 @@ napi_value TLSSocketServerExec::GetConnectionLocalAddressCallback(TLSConnectionG
     return obj;
 }
 
-napi_value TLSSocketServerExec::SetExtraOptionsCallback(TlsSocket::TLSSetExtraOptionsContext *context)
+napi_value TLSSocketServerExec::SetExtraOptionsCallback(TlsSocket::TLSSetExtraOptionsContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool TLSSocketServerExec::ExecConnectionSend(TLSServerSendContext *context)
+bool TLSSocketServerExec::ExecConnectionSend(TLSServerSendContext* context)
 {
     auto manager = context->GetManager();
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return false;
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("ExecSend tlsSocketServer is null");
         context->SetError(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND,
-                          TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
+            TlsSocket::MakeErrorMessage(TlsSocket::TlsSocketError::TLS_ERR_NO_BIND));
         return false;
     }
     TLSServerSendOptions tcpSendOptions;
@@ -607,7 +607,7 @@ bool TLSSocketServerExec::ExecConnectionSend(TLSServerSendContext *context)
     return context->errorNumber_ == TlsSocket::TlsSocketError::TLSSOCKET_SUCCESS;
 }
 
-napi_value TLSSocketServerExec::ConnectionSendCallback(TLSServerSendContext *context)
+napi_value TLSSocketServerExec::ConnectionSendCallback(TLSServerSendContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }

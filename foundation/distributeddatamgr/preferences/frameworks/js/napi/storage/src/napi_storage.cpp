@@ -40,31 +40,28 @@ struct StorageAysncContext : public BaseContext {
     bool hasKey;
     std::list<std::string> keysModified;
     std::vector<std::weak_ptr<PreferencesObserver>> preferencesObservers;
-    
-    StorageAysncContext() : hasKey(false)
-    {
-    }
-    virtual ~StorageAysncContext(){};
+
+    StorageAysncContext() : hasKey(false) {}
+    virtual ~StorageAysncContext() {};
 };
 
 static __thread napi_ref constructor_;
 
-StorageProxy::StorageProxy(std::shared_ptr<OHOS::NativePreferences::Preferences> &value)
+StorageProxy::StorageProxy(std::shared_ptr<OHOS::NativePreferences::Preferences>& value)
     : value_(value), env_(nullptr), uvQueue_(nullptr)
-{
-}
+{}
 
 StorageProxy::~StorageProxy()
 {
-    for (auto &observer : dataObserver_) {
+    for (auto& observer : dataObserver_) {
         value_->UnRegisterObserver(observer);
     }
     dataObserver_.clear();
 }
 
-void StorageProxy::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void StorageProxy::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    StorageProxy *obj = static_cast<StorageProxy *>(nativeObject);
+    StorageProxy* obj = static_cast<StorageProxy*>(nativeObject);
     delete obj;
 }
 
@@ -93,7 +90,7 @@ void StorageProxy::Init(napi_env env, napi_value exports)
     napi_create_reference(env, cons, 1, &constructor_);
 }
 
-napi_status StorageProxy::NewInstance(napi_env env, napi_value arg, napi_value *instance)
+napi_status StorageProxy::NewInstance(napi_env env, napi_value arg, napi_value* instance)
 {
     napi_status status;
 
@@ -128,7 +125,7 @@ napi_value StorageProxy::New(napi_env env, napi_callback_info info)
     napi_valuetype valueType = napi_undefined;
     NAPI_CALL(env, napi_typeof(env, args[0], &valueType));
     NAPI_ASSERT(env, valueType == napi_string, "input type not string");
-    char *path = new (std::nothrow) char[PATH_MAX];
+    char* path = new (std::nothrow) char[PATH_MAX];
     if (path == nullptr) {
         LOG_ERROR("StorageProxy::New new failed, path is nullptr");
         return nullptr;
@@ -146,7 +143,7 @@ napi_value StorageProxy::New(napi_env env, napi_callback_info info)
         OHOS::NativePreferences::PreferencesHelper::GetPreferences(path, errCode);
     delete[] path;
     NAPI_ASSERT(env, preference != nullptr, "failed to call native");
-    StorageProxy *obj = new (std::nothrow) StorageProxy(preference);
+    StorageProxy* obj = new (std::nothrow) StorageProxy(preference);
     if (obj == nullptr) {
         LOG_ERROR("StorageProxy::New new failed, obj is nullptr");
         return nullptr;
@@ -158,7 +155,8 @@ napi_value StorageProxy::New(napi_env env, napi_callback_info info)
     return thiz;
 }
 
-template<typename T> bool CheckNumberType(double input)
+template<typename T>
+bool CheckNumberType(double input)
 {
     if (input > (std::numeric_limits<T>::max)() || input < (std::numeric_limits<T>::min)()) {
         return false;
@@ -166,7 +164,7 @@ template<typename T> bool CheckNumberType(double input)
     return true;
 }
 
-int ParseString(napi_env env, napi_value jsStr, std::string &output, const unsigned int maxLength)
+int ParseString(napi_env env, napi_value jsStr, std::string& output, const unsigned int maxLength)
 {
     size_t strBufferSize = 0;
     napi_status status = napi_get_value_string_utf8(env, jsStr, nullptr, 0, &strBufferSize);
@@ -178,7 +176,7 @@ int ParseString(napi_env env, napi_value jsStr, std::string &output, const unsig
         LOG_ERROR("GetString: string over maximum length.");
         return ERR;
     }
-    char *str = new (std::nothrow) char[strBufferSize + 1];
+    char* str = new (std::nothrow) char[strBufferSize + 1];
     if (str == nullptr) {
         LOG_ERROR("GetString: new failed");
         return ERR;
@@ -213,8 +211,8 @@ napi_value StorageProxy::GetValueSync(napi_env env, napi_callback_info info)
     // get input key
     std::string key;
     NAPI_ASSERT(env, ParseString(env, args[0], key, MAX_KEY_LENGTH) == E_OK, "ParseString failed");
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     NAPI_ASSERT(env, (obj != nullptr && obj->value_ != nullptr), "unwrap null native pointer");
 
     napi_value output = nullptr;
@@ -225,7 +223,7 @@ napi_value StorageProxy::GetValueSync(napi_env env, napi_callback_info info)
         double result = obj->value_->GetDouble(key, value);
         NAPI_CALL(env, napi_create_double(env, result, &output)); // double
     } else if (valueType == napi_string) {
-        char *value = new (std::nothrow) char[MAX_VALUE_LENGTH];
+        char* value = new (std::nothrow) char[MAX_VALUE_LENGTH];
         if (value == nullptr) {
             LOG_ERROR("StorageProxy::GetValueSync new failed, value is nullptr");
             return nullptr;
@@ -273,7 +271,7 @@ int ParseKey(const napi_env env, const napi_value arg, std::shared_ptr<StorageAy
         return ERR;
     }
     // get input key
-    char *key = new (std::nothrow) char[keyBufferSize + 1];
+    char* key = new (std::nothrow) char[keyBufferSize + 1];
     if (key == nullptr) {
         return ERR;
     }
@@ -335,8 +333,7 @@ int ParseDefValue(const napi_env env, const napi_value jsVal, std::shared_ptr<St
         asyncContext->defValue = bValue;
     } else {
         LOG_ERROR("Wrong second parameter type");
-        std::shared_ptr<JSError> paramError =
-            std::make_shared<ParamTypeError>("The type of value must be ValueType.");
+        std::shared_ptr<JSError> paramError = std::make_shared<ParamTypeError>("The type of value must be ValueType.");
         asyncContext->SetError(paramError);
         return ERR;
     }
@@ -347,7 +344,7 @@ napi_value StorageProxy::GetValue(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("GetValue start");
     auto context = std::make_shared<StorageAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         PRE_CHECK_RETURN_VOID(ParseDefValue(env, argv[1], context) == OK);
@@ -355,7 +352,7 @@ napi_value StorageProxy::GetValue(napi_env env, napi_callback_info info)
     };
     auto exec = [context]() -> int {
         int errCode = OK;
-        StorageProxy *obj = reinterpret_cast<StorageProxy *>(context->boundObj);
+        StorageProxy* obj = reinterpret_cast<StorageProxy*>(context->boundObj);
         if (context->defValue.IsBool()) {
             bool tmpValue = (bool)obj->value_->GetBool(context->key, context->defValue);
             context->defValue = PreferencesValue(tmpValue);
@@ -368,10 +365,10 @@ napi_value StorageProxy::GetValue(napi_env env, napi_callback_info info)
         } else {
             errCode = ERR;
         }
-    
+
         return errCode;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         int errCode = OK;
         if (context->defValue.IsBool()) {
             napi_get_boolean(context->env_, context->defValue, &result);
@@ -386,7 +383,7 @@ napi_value StorageProxy::GetValue(napi_env env, napi_callback_info info)
         PRE_CHECK_RETURN_VOID_SET(errCode == OK, std::make_shared<InnerError>("type error in get value."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "GetValue");
 }
@@ -405,12 +402,12 @@ napi_value StorageProxy::SetValueSync(napi_env env, napi_callback_info info)
     napi_valuetype valueType = napi_undefined;
     NAPI_CALL(env, napi_typeof(env, args[0], &valueType));
     NAPI_ASSERT(env, valueType == napi_string, "type mismatch for key");
-    
+
     std::string key;
     NAPI_ASSERT(env, ParseString(env, args[0], key, MAX_KEY_LENGTH) == E_OK, "ParseString failed");
-    
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     NAPI_ASSERT(env, (obj != nullptr && obj->value_ != nullptr), "unwrap null native pointer");
 
     NAPI_CALL(env, napi_typeof(env, args[1], &valueType));
@@ -437,7 +434,7 @@ napi_value StorageProxy::SetValue(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("SetValue start");
     auto context = std::make_shared<StorageAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         PRE_CHECK_RETURN_VOID(ParseDefValue(env, argv[1], context) == OK);
@@ -445,7 +442,7 @@ napi_value StorageProxy::SetValue(napi_env env, napi_callback_info info)
     };
     auto exec = [context]() -> int {
         int errCode = OK;
-        StorageProxy *obj = reinterpret_cast<StorageProxy *>(context->boundObj);
+        StorageProxy* obj = reinterpret_cast<StorageProxy*>(context->boundObj);
         if (context->defValue.IsBool()) {
             errCode = obj->value_->PutBool(context->key, context->defValue);
         } else if (context->defValue.IsString()) {
@@ -457,13 +454,13 @@ napi_value StorageProxy::SetValue(napi_env env, napi_callback_info info)
         }
         return errCode;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(context->env_, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when setting value."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when setting value."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "SetValue");
 }
@@ -482,8 +479,8 @@ napi_value StorageProxy::DeleteSync(napi_env env, napi_callback_info info)
 
     std::string key;
     NAPI_ASSERT(env, ParseString(env, args[0], key, MAX_KEY_LENGTH) == E_OK, "ParseString failed");
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     int result = obj->value_->Delete(key);
     NAPI_ASSERT(env, result == E_OK, "call Delete failed");
     LOG_DEBUG("Delete");
@@ -494,23 +491,23 @@ napi_value StorageProxy::Delete(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("Delete start");
     auto context = std::make_shared<StorageAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         napi_unwrap(env, self, &context->boundObj);
     };
     auto exec = [context]() -> int {
-        StorageProxy *obj = reinterpret_cast<StorageProxy *>(context->boundObj);
+        StorageProxy* obj = reinterpret_cast<StorageProxy*>(context->boundObj);
         int errCode = obj->value_->Delete(context->key);
         return errCode;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(context->env_, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when deleting value."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when deleting value."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "Delete");
 }
@@ -526,11 +523,11 @@ napi_value StorageProxy::HasKeySync(napi_env env, napi_callback_info info)
     napi_valuetype valueType;
     NAPI_CALL(env, napi_typeof(env, args[0], &valueType));
     NAPI_ASSERT(env, valueType == napi_string, "type mismatch for key");
-    
+
     std::string key;
     NAPI_ASSERT(env, ParseString(env, args[0], key, MAX_KEY_LENGTH) == E_OK, "ParseString failed");
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     bool result = obj->value_->HasKey(key);
     napi_value output = nullptr;
     NAPI_CALL(env, napi_get_boolean(env, result, &output));
@@ -542,24 +539,24 @@ napi_value StorageProxy::HasKey(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("HasKeySync start");
     auto context = std::make_shared<StorageAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         napi_unwrap(env, self, &context->boundObj);
     };
     auto exec = [context]() -> int {
-        StorageProxy *obj = reinterpret_cast<StorageProxy *>(context->boundObj);
+        StorageProxy* obj = reinterpret_cast<StorageProxy*>(context->boundObj);
         context->hasKey = obj->value_->HasKey(context->key);
 
         return OK;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_boolean(context->env_, context->hasKey, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get boolean when having key."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get boolean when having key."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "HasKey");
 }
@@ -568,21 +565,21 @@ napi_value StorageProxy::Flush(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("Flush start");
     auto context = std::make_shared<StorageAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 0, std::make_shared<ParamNumError>("0 or 1"));
         napi_unwrap(env, self, &context->boundObj);
     };
     auto exec = [context]() -> int {
-        StorageProxy *obj = reinterpret_cast<StorageProxy *>(context->boundObj);
+        StorageProxy* obj = reinterpret_cast<StorageProxy*>(context->boundObj);
         return obj->value_->FlushSync();
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(context->env_, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when flushing."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when flushing."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "Flush");
 }
@@ -591,8 +588,8 @@ napi_value StorageProxy::FlushSync(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr));
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     int result = obj->value_->FlushSync();
     napi_value output = nullptr;
     NAPI_CALL(env, napi_create_int64(env, result, &output));
@@ -604,8 +601,8 @@ napi_value StorageProxy::ClearSync(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr));
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     int result = obj->value_->Clear();
     NAPI_ASSERT(env, result == E_OK, "call Clear failed");
     LOG_DEBUG("Clear");
@@ -616,21 +613,21 @@ napi_value StorageProxy::Clear(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("Flush start");
     auto context = std::make_shared<StorageAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 0, std::make_shared<ParamNumError>("0 or 1"));
         napi_unwrap(env, self, &context->boundObj);
     };
     auto exec = [context]() -> int {
-        StorageProxy *obj = reinterpret_cast<StorageProxy *>(context->boundObj);
+        StorageProxy* obj = reinterpret_cast<StorageProxy*>(context->boundObj);
         return obj->value_->Clear();
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(context->env_, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when clearing."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when clearing."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "Clear");
 }
@@ -653,8 +650,8 @@ napi_value StorageProxy::RegisterObserver(napi_env env, napi_callback_info info)
     NAPI_CALL(env, napi_typeof(env, args[1], &type));
     NAPI_ASSERT(env, type == napi_function, "observer not function type");
 
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     obj->RegisterObserver(args[1]);
 
     return nullptr;
@@ -678,8 +675,8 @@ napi_value StorageProxy::UnRegisterObserver(napi_env env, napi_callback_info inf
     NAPI_CALL(env, napi_typeof(env, args[1], &type));
     NAPI_ASSERT(env, type == napi_function, "observer not function type");
 
-    StorageProxy *obj = nullptr;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&obj)));
+    StorageProxy* obj = nullptr;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&obj)));
     obj->UnRegisterObserver(args[1]);
 
     return nullptr;
@@ -688,7 +685,7 @@ napi_value StorageProxy::UnRegisterObserver(napi_env env, napi_callback_info inf
 bool StorageProxy::HasRegisteredObserver(napi_value callback)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    for (auto &it : dataObserver_) {
+    for (auto& it : dataObserver_) {
         if (JSUtils::Equals(env_, callback, it->GetCallback())) {
             LOG_INFO("The observer has already subscribed.");
             return true;

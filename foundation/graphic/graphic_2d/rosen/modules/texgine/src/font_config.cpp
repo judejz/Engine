@@ -47,7 +47,7 @@ FontConfig::FontConfig(const char* fname)
 char* FontConfig::GetFileData(const char* fname, int& size)
 {
 #ifdef BUILD_NON_SDK_VER
-    char realPath[PATH_MAX] = {0};
+    char realPath[PATH_MAX] = { 0 };
     if (fname == nullptr || realpath(fname, realPath) == NULL) {
         LOGSO_FUNC_LINE(ERROR) << "path or realPath is NULL";
         return nullptr;
@@ -76,7 +76,7 @@ char* FontConfig::GetFileData(const char* fname, int& size)
             return nullptr;
         }
 #else
-            memset(data, 0, size);
+        memset(data, 0, size);
 #endif
         (void)fread(data, size, 1, fp);
         fclose(fp);
@@ -108,7 +108,7 @@ int FontConfig::ParseFont(const cJSON* root)
         return FAILED;
     }
     int size = cJSON_GetArraySize(filters);
-    for (int i = 0; i < size;i++) {
+    for (int i = 0; i < size; i++) {
         cJSON* item = cJSON_GetArrayItem(filters, i);
         if (item != nullptr && cJSON_IsString(item)) {
             fontSet_.emplace_back(rootPath_ + std::string(item->valuestring));
@@ -225,7 +225,7 @@ int FontConfigJson::ParseConfigList(const char* fname)
         return FAILED;
     }
     // "generic", "fallback" - font attribute
-    const char* keys[] = {"generic", "fallback", "fontdir", nullptr};
+    const char* keys[] = { "generic", "fallback", "fontdir", nullptr };
     int index = 0;
     while (true) {
         if (keys[index] == nullptr) {
@@ -260,7 +260,7 @@ int FontConfigJson::ParseConfigListPath(const char* fname)
     return SUCCESSED;
 }
 
-int FontConfigJson::ParseAdjustArr(const cJSON* arr, FontGenericInfo &genericInfo)
+int FontConfigJson::ParseAdjustArr(const cJSON* arr, FontGenericInfo& genericInfo)
 {
     if (arr == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "parse adjust arr failed";
@@ -277,7 +277,7 @@ int FontConfigJson::ParseAdjustArr(const cJSON* arr, FontGenericInfo &genericInf
     return SUCCESSED;
 }
 
-int FontConfigJson::ParseAliasArr(const cJSON* arr, FontGenericInfo &genericInfo)
+int FontConfigJson::ParseAliasArr(const cJSON* arr, FontGenericInfo& genericInfo)
 {
     if (arr == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "ParseAliasArr failed";
@@ -333,7 +333,7 @@ int FontConfigJson::ParseGeneric(const cJSON* root, const char* key)
     return SUCCESSED;
 }
 
-int FontConfigJson::ParseAlias(const cJSON* root, FontGenericInfo &genericInfo)
+int FontConfigJson::ParseAlias(const cJSON* root, FontGenericInfo& genericInfo)
 {
     if (root == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "root is nullptr";
@@ -351,14 +351,14 @@ int FontConfigJson::ParseAlias(const cJSON* root, FontGenericInfo &genericInfo)
             continue;
         }
         int weight = item->valueint;
-        AliasInfo info = {aliasName, weight};
+        AliasInfo info = { aliasName, weight };
         genericInfo.aliasSet.emplace_back(std::move(info));
     }
 
     return SUCCESSED;
 }
 
-int FontConfigJson::ParseAdjust(const cJSON* root, FontGenericInfo &genericInfo)
+int FontConfigJson::ParseAdjust(const cJSON* root, FontGenericInfo& genericInfo)
 {
     if (root == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "root is nullptr";
@@ -378,7 +378,7 @@ int FontConfigJson::ParseAdjust(const cJSON* root, FontGenericInfo &genericInfo)
         value[i] = item->valueint;
     }
 
-    AdjustInfo info = {value[0], value[1]};
+    AdjustInfo info = { value[0], value[1] };
     genericInfo.adjustSet.emplace_back(std::move(info));
     return SUCCESSED;
 }
@@ -442,30 +442,29 @@ int FontConfigJson::ParseFontMap(const cJSON* root, const char* key)
     return SUCCESSED;
 }
 
-void FontConfigJson::DumpAlias(const AliasSet &aliasSet) const
+void FontConfigJson::DumpAlias(const AliasSet& aliasSet) const
 {
     if (!aliasSet.empty()) {
         const std::string space = "    ";
         LOGSO_FUNC_LINE(INFO) << "  \"alias\": [";
         for (auto it : aliasSet) {
             LOGSO_FUNC_LINE(INFO) << "  {";
-            LOGSO_FUNC_LINE(INFO) << space << "  \"" <<
-                it.familyName << "\" : " << it.weight;
+            LOGSO_FUNC_LINE(INFO) << space << "  \"" << it.familyName << "\" : " << it.weight;
             LOGSO_FUNC_LINE(INFO) << "   },";
         }
         LOGSO_FUNC_LINE(INFO) << "  ],";
     }
 }
 
-void FontConfigJson::DumpAjdust(const AdjustSet &adjustSet) const
+void FontConfigJson::DumpAjdust(const AdjustSet& adjustSet) const
 {
     if (!adjustSet.empty()) {
         LOGSO_FUNC_LINE(INFO) << "  \"adjust\": [";
         const std::string space = "    ";
         for (auto it : adjustSet) {
             LOGSO_FUNC_LINE(INFO) << "   {";
-            LOGSO_FUNC_LINE(INFO) << space << "  \"weght\" :" <<
-                it.origValue << " , " << "\"to\" :" << it.newValue;
+            LOGSO_FUNC_LINE(INFO) << space << "  \"weght\" :" << it.origValue << " , "
+                                  << "\"to\" :" << it.newValue;
             LOGSO_FUNC_LINE(INFO) << "   },";
         }
         LOGSO_FUNC_LINE(INFO) << "  ],";
@@ -477,7 +476,7 @@ void FontConfigJson::DumpGeneric() const
     LOGSO_FUNC_LINE(INFO) << "generic : [";
     if (!fontPtr->genericSet.empty()) {
         for (auto it : fontPtr->genericSet) {
-            LOGSO_FUNC_LINE(INFO) << "  \"family\": [\""<< it.familyName << "\"],";
+            LOGSO_FUNC_LINE(INFO) << "  \"family\": [\"" << it.familyName << "\"],";
             DumpAlias(it.aliasSet);
             DumpAjdust(it.adjustSet);
         }
@@ -492,12 +491,12 @@ void FontConfigJson::DumpForbak() const
         LOGSO_FUNC_LINE(INFO) << "{";
         for (auto group : fontPtr->fallbackGroupSet) {
             LOGSO_FUNC_LINE(INFO) << " \"" << group.groupName << "\" : [";
-            if (group.fallbackInfoSet.empty()) continue;
+            if (group.fallbackInfoSet.empty())
+                continue;
             const std::string space = "    ";
             for (auto it : group.fallbackInfoSet) {
                 LOGSO_FUNC_LINE(INFO) << "  {";
-                LOGSO_FUNC_LINE(INFO) << space << it.font << "\" : \""
-                    << it.familyName << "\"";
+                LOGSO_FUNC_LINE(INFO) << space << it.font << "\" : \"" << it.familyName << "\"";
                 LOGSO_FUNC_LINE(INFO) << "   },";
             }
             LOGSO_FUNC_LINE(INFO) << " ]";
@@ -512,7 +511,7 @@ void FontConfigJson::DumpFontDir() const
     LOGSO_FUNC_LINE(INFO) << "fontdir : [";
     if (!fontPtr->fontDirSet.empty()) {
         for (auto it : fontPtr->fontDirSet) {
-            LOGSO_FUNC_LINE(INFO) << "\""<< it << "\",";
+            LOGSO_FUNC_LINE(INFO) << "\"" << it << "\",";
         }
     }
     LOGSO_FUNC_LINE(INFO) << "]";
@@ -521,8 +520,7 @@ void FontConfigJson::DumpFontDir() const
 void FontConfigJson::DumpFontFileMap() const
 {
     for (auto it : (*fontFileMap)) {
-        LOGSO_FUNC_LINE(INFO) << "\"" << it.first << "\": \""
-            << it.second << "\"";
+        LOGSO_FUNC_LINE(INFO) << "\"" << it.first << "\": \"" << it.second << "\"";
     }
 }
 

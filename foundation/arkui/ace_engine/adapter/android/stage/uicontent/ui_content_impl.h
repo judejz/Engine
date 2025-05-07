@@ -86,8 +86,7 @@ public:
     void NotifyMemoryLevel(int32_t level) override;
 
 private:
-    void InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
+    void InitializeInner(OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
     void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage);
     void InitializeSubWindow();
     void DestroyCallback() const;

@@ -148,15 +148,15 @@ public:
 
     static napi_status GetValue(napi_env env, napi_value in, JsSchema*& out);
 
-    static napi_status GetValue(napi_env env, napi_value in, DataQuery &out);
+    static napi_status GetValue(napi_env env, napi_value in, DataQuery& out);
 
-    static napi_status GetValue(napi_env env, napi_value jsValue, ValueObject::Type &valueObject);
+    static napi_status GetValue(napi_env env, napi_value jsValue, ValueObject::Type& valueObject);
 
-    static napi_status GetValue(napi_env env, napi_value in, ContextParam &param);
+    static napi_status GetValue(napi_env env, napi_value in, ContextParam& param);
 
-    static napi_status GetCurrentAbilityParam(napi_env env, ContextParam &param);
+    static napi_status GetCurrentAbilityParam(napi_env env, ContextParam& param);
     /* napi_get_named_property wrapper */
-    template <typename T>
+    template<typename T>
     static inline napi_status GetNamedProperty(
         napi_env env, napi_value in, const std::string& prop, T& value, bool optional = false)
     {
@@ -165,8 +165,8 @@ public:
     };
 
     /* napi_define_class  wrapper */
-    static napi_value DefineClass(napi_env env, const std::string& name,
-        const napi_property_descriptor* properties, size_t count, napi_callback newcb);
+    static napi_value DefineClass(napi_env env, const std::string& name, const napi_property_descriptor* properties,
+        size_t count, napi_callback newcb);
 
     /* napi_new_instance  wrapper */
     static napi_ref NewWithRef(napi_env env, size_t argc, napi_value* argv, void** out, napi_value constructor);

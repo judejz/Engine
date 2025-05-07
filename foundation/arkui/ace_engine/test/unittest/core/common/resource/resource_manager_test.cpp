@@ -34,7 +34,7 @@ std::string MakeCacheKey(const std::string& bundleName, const std::string& modul
 {
     return bundleName + "." + moduleName;
 }
-}
+} // namespace
 class ResourceManagerTest : public testing::Test {};
 
 /**

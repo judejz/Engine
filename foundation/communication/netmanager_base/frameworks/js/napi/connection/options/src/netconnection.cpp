@@ -19,19 +19,15 @@
 #include <mutex>
 
 namespace OHOS::NetManagerStandard {
-std::map<NetConnCallbackObserver *, NetConnection *> NET_CONNECTIONS;
+std::map<NetConnCallbackObserver*, NetConnection*> NET_CONNECTIONS;
 std::mutex g_netConnectionsMutex;
 
-NetConnection::NetConnection(EventManager *eventManager)
-    : hasNetSpecifier_(false),
-      hasTimeout_(false),
-      timeout_(0),
-      observer_(new NetConnCallbackObserver),
+NetConnection::NetConnection(EventManager* eventManager)
+    : hasNetSpecifier_(false), hasTimeout_(false), timeout_(0), observer_(new NetConnCallbackObserver),
       manager_(eventManager)
-{
-}
+{}
 
-NetConnection *NetConnection::MakeNetConnection(EventManager *eventManager)
+NetConnection* NetConnection::MakeNetConnection(EventManager* eventManager)
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
     auto netConnection = new NetConnection(eventManager);
@@ -39,7 +35,7 @@ NetConnection *NetConnection::MakeNetConnection(EventManager *eventManager)
     return netConnection;
 }
 
-void NetConnection::DeleteNetConnection(NetConnection *netConnection)
+void NetConnection::DeleteNetConnection(NetConnection* netConnection)
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
     NET_CONNECTIONS.erase(netConnection->observer_.GetRefPtr());
@@ -51,7 +47,7 @@ sptr<NetConnCallbackObserver> NetConnection::GetObserver() const
     return observer_;
 }
 
-EventManager *NetConnection::GetEventManager() const
+EventManager* NetConnection::GetEventManager() const
 {
     return manager_;
 }

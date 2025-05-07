@@ -93,6 +93,6 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Rosen::DoSavePixelmapToFile(data, size); // SavePixelmapToFile
-    OHOS::Rosen::DoGetLocalTime(data, size); // GetLocalTime
+    OHOS::Rosen::DoGetLocalTime(data, size);       // GetLocalTime
     return 0;
 }

@@ -34,6 +34,7 @@
 namespace OHOS::Ace {
 class ACE_EXPORT FormFrontendDeclarative : public DeclarativeFrontend {
     DECLARE_ACE_TYPE(FormFrontendDeclarative, DeclarativeFrontend);
+
 public:
     FormFrontendDeclarative() = default;
 
@@ -47,8 +48,7 @@ public:
     UIContentErrorCode RunDynamicPage(
         const std::string& url, const std::string& params, const std::string& entryPoint) override;
 
-    void SetErrorEventHandler(
-        std::function<void(const std::string&, const std::string&)>&& errorCallback) override;
+    void SetErrorEventHandler(std::function<void(const std::string&, const std::string&)>&& errorCallback) override;
 
     void OnSurfaceChanged(int32_t width, int32_t height) override;
     void SetColorMode(ColorMode colorMode) override;

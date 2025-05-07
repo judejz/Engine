@@ -145,5 +145,5 @@ HWTEST_F(KeyEventNormalizeTest, GetShieldStatus_NotFound, TestSize.Level1)
     int32_t result = KeyEventHdr->GetShieldStatus(shieldMode, isShield);
     EXPECT_EQ(result, RET_ERR);
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

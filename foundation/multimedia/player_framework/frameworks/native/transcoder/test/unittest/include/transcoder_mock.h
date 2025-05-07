@@ -29,17 +29,17 @@
 namespace OHOS {
 namespace Media {
 namespace TranscoderTestParam {
-    constexpr uint32_t TRASCODER_AUDIO_ENCODING_BIT_RATE = 20000;
-    constexpr uint32_t TRASCODER_VIDEO_ENCODING_BIT_RATE = 30000;
-    constexpr int32_t TRANSCODER_BUFFER_WIDTH = 320;
-    constexpr int32_t TRANSCODER_BUFFER_HEIGHT = 240;
-    constexpr int32_t TRANSCODER_BUFFER_WIDTH_480p = 640;
-    constexpr int32_t TRANSCODER_BUFFER_HEIGHT_480p = 480;
-    constexpr int32_t ERROR_WRONG_STATE = -5;
-    constexpr uint64_t TRANSCODER_FILE_OFFSET = 37508084;
-    constexpr uint64_t TRANSCODER_FILE_SIZE = 2735029;
-    const std::string TRANSCODER_ROOT_SRC = "/data/test/media/transcoder_src/";
-    const std::string TRANSCODER_ROOT_DST = "/data/test/media/transcoder_dst/";
+constexpr uint32_t TRASCODER_AUDIO_ENCODING_BIT_RATE = 20000;
+constexpr uint32_t TRASCODER_VIDEO_ENCODING_BIT_RATE = 30000;
+constexpr int32_t TRANSCODER_BUFFER_WIDTH = 320;
+constexpr int32_t TRANSCODER_BUFFER_HEIGHT = 240;
+constexpr int32_t TRANSCODER_BUFFER_WIDTH_480p = 640;
+constexpr int32_t TRANSCODER_BUFFER_HEIGHT_480p = 480;
+constexpr int32_t ERROR_WRONG_STATE = -5;
+constexpr uint64_t TRANSCODER_FILE_OFFSET = 37508084;
+constexpr uint64_t TRANSCODER_FILE_SIZE = 2735029;
+const std::string TRANSCODER_ROOT_SRC = "/data/test/media/transcoder_src/";
+const std::string TRANSCODER_ROOT_DST = "/data/test/media/transcoder_dst/";
 } // namespace TranscoderTestParam
 class TranscoderMock {
 public:
@@ -54,13 +54,14 @@ public:
     int32_t SetAudioEncodingBitRate(int32_t bitRate);
     int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size);
     int32_t SetOutputFile(int32_t fd);
-    int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback);
+    int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback);
     int32_t Prepare();
     int32_t Start();
     int32_t Pause();
     int32_t Resume();
     int32_t Cancel();
     int32_t Release();
+
 private:
     std::shared_ptr<TransCoder> transcoder_ = nullptr;
     std::atomic<bool> isExit_ { false };
@@ -69,9 +70,9 @@ private:
 class TransCoderCallbackTest : public TransCoderCallback, public NoCopyable {
 public:
     ~TransCoderCallbackTest() {}
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
     void OnInfo(int32_t type, int32_t extra) override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

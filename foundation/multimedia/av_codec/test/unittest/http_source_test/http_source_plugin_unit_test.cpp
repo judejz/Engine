@@ -33,19 +33,16 @@ public:
     static void TearDownTestCase(void);
     void SetUp(void);
     void TearDown(void);
+
 protected:
     std::shared_ptr<HttpSourcePlugin> httpSourcePlugin;
     std::shared_ptr<Meta> meta;
     std::shared_ptr<Buffer> buffer;
 };
 
-void HttpSourcePluginUnitTest::SetUpTestCase(void)
-{
-}
+void HttpSourcePluginUnitTest::SetUpTestCase(void) {}
 
-void HttpSourcePluginUnitTest::TearDownTestCase(void)
-{
-}
+void HttpSourcePluginUnitTest::TearDownTestCase(void) {}
 
 void HttpSourcePluginUnitTest::SetUp(void)
 {
@@ -196,7 +193,7 @@ HWTEST_F(HttpSourcePluginUnitTest, SetInterruptState2, TestSize.Level1)
     EXPECT_EQ(httpSourcePlugin->isInterruptNeeded_, isInterruptNeeded);
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

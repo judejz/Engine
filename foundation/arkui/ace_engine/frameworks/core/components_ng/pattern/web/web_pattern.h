@@ -57,7 +57,7 @@
 namespace OHOS::Ace {
 class WebDelegateObserver;
 class ImageAnalyzerManager;
-}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -98,12 +98,7 @@ enum WebOverlayType { INSERT_OVERLAY, SELECTION_OVERLAY, INVALID_OVERLAY };
 #endif
 } // namespace
 
-enum class WebInfoType : int32_t {
-    TYPE_MOBILE,
-    TYPE_TABLET,
-    TYPE_2IN1,
-    TYPE_UNKNOWN
-};
+enum class WebInfoType : int32_t { TYPE_MOBILE, TYPE_TABLET, TYPE_2IN1, TYPE_UNKNOWN };
 
 class WebPattern : public NestableScrollContainer, public TextBase {
     DECLARE_ACE_TYPE(WebPattern, NestableScrollContainer, TextBase);
@@ -121,19 +116,15 @@ public:
     using WebComponentClickCallback = std::function<void(int64_t, const std::string)>;
     WebPattern();
     WebPattern(const std::string& webSrc, const RefPtr<WebController>& webController,
-               RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
-			   const std::string& sharedRenderProcessToken = "");
+        RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
+        const std::string& sharedRenderProcessToken = "");
     WebPattern(const std::string& webSrc, const SetWebIdCallback& setWebIdCallback,
-               RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
-			   const std::string& sharedRenderProcessToken = "");
+        RenderMode type = RenderMode::ASYNC_RENDER, bool incognitoMode = false,
+        const std::string& sharedRenderProcessToken = "");
 
     ~WebPattern() override;
 
-    enum class VkState {
-        VK_NONE,
-        VK_SHOW,
-        VK_HIDE
-    };
+    enum class VkState { VK_NONE, VK_SHOW, VK_HIDE };
 
     enum class WebAccessibilityType : int32_t {
         ID = 0,
@@ -195,13 +186,12 @@ public:
         return MakeRefPtr<WebAccessibilityProperty>();
     }
 
-
     void OnModifyDone() override;
 
     void DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap, bool needsRecordData = false) override;
 
-    void NotifyFillRequestSuccess(RefPtr<ViewDataWrap> viewDataWrap,
-        RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType) override;
+    void NotifyFillRequestSuccess(
+        RefPtr<ViewDataWrap> viewDataWrap, RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType) override;
 
     void NotifyFillRequestFailed(int32_t errCode, const std::string& fillContent = "", bool isPopup = false) override;
 
@@ -497,16 +487,12 @@ public:
         std::shared_ptr<OHOS::NWeb::NWebQuickMenuCallback> callback);
     void OnContextMenuShow(const std::shared_ptr<BaseEventInfo>& info);
     void OnContextMenuHide();
-    void QuickMenuIsNeedNewAvoid(
-        SelectOverlayInfo& selectInfo,
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
+    void QuickMenuIsNeedNewAvoid(SelectOverlayInfo& selectInfo, std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle);
-    RectF ComputeClippedSelectionBounds(
-        std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
+    RectF ComputeClippedSelectionBounds(std::shared_ptr<OHOS::NWeb::NWebQuickMenuParams> params,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startHandle,
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle,
-        bool& isNewAvoid);
+        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endHandle, bool& isNewAvoid);
     void OnQuickMenuDismissed();
     void HideHandleAndQuickMenuIfNecessary(bool hide);
     void ChangeVisibilityOfQuickMenu();
@@ -520,8 +506,7 @@ public:
     std::shared_ptr<OHOS::Media::PixelMap> CreatePixelMapFromString(const std::string& filePath);
     void OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
         std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback);
-    void OnDateTimeChooserPopup(
-        std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
+    void OnDateTimeChooserPopup(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
         const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback);
     void OnDateTimeChooserClose();
@@ -546,10 +531,10 @@ public:
     {
         isCurrentStartHandleDragging_ = isStartHandle;
     }
-    void ParseViewDataNumber(const std::string& key, int32_t value,
-        RefPtr<PageNodeInfoWrap> node, RectT<float>& rect, float viewScale);
-    void ParseNWebViewDataNode(std::unique_ptr<JsonValue> child,
-        std::vector<RefPtr<PageNodeInfoWrap>>& nodeInfos, int32_t nodeId);
+    void ParseViewDataNumber(
+        const std::string& key, int32_t value, RefPtr<PageNodeInfoWrap> node, RectT<float>& rect, float viewScale);
+    void ParseNWebViewDataNode(
+        std::unique_ptr<JsonValue> child, std::vector<RefPtr<PageNodeInfoWrap>>& nodeInfos, int32_t nodeId);
     void ParseNWebViewDataCommonField(std::unique_ptr<JsonValue> child, ViewDataCommon& viewDataCommon);
     void ParseNWebViewDataJson(const std::shared_ptr<OHOS::NWeb::NWebMessage>& viewDataJson,
         std::vector<RefPtr<PageNodeInfoWrap>>& nodeInfos, ViewDataCommon& viewDataCommon);
@@ -573,8 +558,7 @@ public:
     void UpdateJavaScriptOnDocumentEnd();
     void JavaScriptOnDocumentStart(const ScriptItems& scriptItems);
     void JavaScriptOnDocumentEnd(const ScriptItems& scriptItems);
-    void SetTouchEventInfo(const TouchEvent& touchEvent,
-        TouchEventInfo& touchEventInfo, const std::string& embdedId);
+    void SetTouchEventInfo(const TouchEvent& touchEvent, TouchEventInfo& touchEventInfo, const std::string& embdedId);
     DragRet GetDragAcceptableStatus();
     Offset GetDragOffset() const;
     void OnOverScrollFlingVelocity(float xVelocity, float yVelocity, bool isFling);
@@ -617,8 +601,8 @@ public:
     std::vector<int8_t> GetWordSelection(const std::string& text, int8_t offset);
     bool Backward();
     void OnSelectionMenuOptionsUpdate(const WebMenuOptionsParam& webMenuOption);
-    void UpdateEditMenuOptions(const NG::OnCreateMenuCallback&& onCreateMenuCallback,
-        const NG::OnMenuItemClickCallback&& onMenuItemClick);
+    void UpdateEditMenuOptions(
+        const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick);
     void NotifyForNextTouchEvent() override;
     void CloseKeyboard();
     void CreateOverlay(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, int offsetX, int offsetY, int rectWidth,
@@ -643,9 +627,9 @@ public:
     {
         return cursorInfo_;
     }
-    void OnAttachContext(PipelineContext *context) override;
-    void OnDetachContext(PipelineContext *context) override;
-    void SetUpdateInstanceIdCallback(std::function<void(int32_t)> &&callabck);
+    void OnAttachContext(PipelineContext* context) override;
+    void OnDetachContext(PipelineContext* context) override;
+    void SetUpdateInstanceIdCallback(std::function<void(int32_t)>&& callabck);
     Rosen::NodeId GetWebSurfaceNodeId() const
     {
         auto rosenRenderContext = AceType::DynamicCast<NG::RosenRenderContext>(renderContextForSurface_);
@@ -667,7 +651,10 @@ public:
     }
     void RegisterWebComponentClickCallback(WebComponentClickCallback&& callback);
     void UnregisterWebComponentClickCallback();
-    WebComponentClickCallback GetWebComponentClickCallback() const { return webComponentClickCallback_; }
+    WebComponentClickCallback GetWebComponentClickCallback() const
+    {
+        return webComponentClickCallback_;
+    }
 
 private:
     friend class WebContextSelectOverlay;
@@ -675,7 +662,7 @@ private:
         TextResponseType responseType = TextResponseType::RIGHT_CLICK, bool handleReverse = false);
     void CloseContextSelectionMenu();
     RectF ComputeMouseClippedSelectionBounds(int32_t x, int32_t y, int32_t w, int32_t h);
-    void RegistVirtualKeyBoardListener(const RefPtr<PipelineContext> &context);
+    void RegistVirtualKeyBoardListener(const RefPtr<PipelineContext>& context);
     bool IsNeedResizeVisibleViewport();
     bool ProcessVirtualKeyBoardHide(int32_t width, int32_t height, bool safeAreaEnabled);
     bool ProcessVirtualKeyBoardShow(int32_t width, int32_t height, double keyboard, bool safeAreaEnabled);
@@ -839,8 +826,7 @@ private:
     void SuggestionSelected(int32_t index);
     void RegisterSelectOverLayOnClose(SelectOverlayInfo& selectInfo);
 #ifdef OHOS_STANDARD_SYSTEM
-    WebOverlayType GetTouchHandleOverlayType(
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+    WebOverlayType GetTouchHandleOverlayType(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle);
 #endif
@@ -854,12 +840,10 @@ private:
     std::optional<OffsetF> GetCoordinatePoint();
     static void InitSelectPopupMenuViewOption(const std::vector<RefPtr<FrameNode>>& options,
         const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback>& callback,
-        const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam>& params,
-        const double& dipScale);
+        const std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam>& params, const double& dipScale);
     static void InitSelectPopupMenuView(RefPtr<FrameNode>& menuWrapper,
         std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback,
-        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
-        const double& dipScale);
+        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params, const double& dipScale);
     OffsetF GetSelectPopupPostion(std::shared_ptr<OHOS::NWeb::NWebSelectMenuBound> bound);
     void SetSelfAsParentOfWebCoreNode(std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> info) const;
     bool GetAccessibilityFocusRect(RectT<int32_t>& paintRect, int64_t accessibilityId) const;
@@ -894,7 +878,7 @@ private:
     void CalculateTooltipMargin(RefPtr<FrameNode>& textNode, MarginProperty& textMargin);
     void HandleShowTooltip(const std::string& tooltip, int64_t tooltipTimestamp);
     void ShowTooltip(const std::string& tooltip, int64_t tooltipTimestamp);
-    void RegisterVisibleAreaChangeCallback(const RefPtr<PipelineContext> &context);
+    void RegisterVisibleAreaChangeCallback(const RefPtr<PipelineContext>& context);
     void SetMouseHoverExit(bool isHoverExit)
     {
         isHoverExit_ = isHoverExit;
@@ -924,15 +908,13 @@ private:
         return transformHintChangedCallbackId_.has_value();
     }
 
-    void JsonNodePutDefaultValue(std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode,
-        WebAccessibilityType key, int32_t value, int32_t defaultValue);
-    void JsonNodePutDefaultValue(std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode,
-        WebAccessibilityType key, bool value);
-    void JsonNodePutDefaultValue(std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode,
-        WebAccessibilityType key, std::string value);
+    void JsonNodePutDefaultValue(
+        std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, int32_t value, int32_t defaultValue);
+    void JsonNodePutDefaultValue(std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, bool value);
+    void JsonNodePutDefaultValue(
+        std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode, WebAccessibilityType key, std::string value);
     void WebNodeInfoToJsonValue(std::shared_ptr<OHOS::Ace::JsonValue>& jsonNodeArray,
-                                std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> webNodeInfo,
-                                std::string& nodeTag);
+        std::shared_ptr<OHOS::NWeb::NWebAccessibilityNodeInfo> webNodeInfo, std::string& nodeTag);
     void GetWebAllInfosImpl(WebNodeInfoCallback cb, int32_t webId);
     std::string EnumTypeToString(WebAccessibilityType type);
     std::string VectorIntToString(std::vector<int64_t>&& vec);
@@ -974,7 +956,7 @@ private:
     std::shared_ptr<FullScreenEnterEvent> fullScreenExitHandler_ = nullptr;
     bool needOnFocus_ = false;
     Size drawSize_;
-    Size visibleViewportSize_{-1.0, -1.0};
+    Size visibleViewportSize_ { -1.0, -1.0 };
     bool isKeyboardInSafeArea_ = false;
     WebKeyboardAvoidMode keyBoardAvoidMode_ = WebKeyboardAvoidMode::DEFAULT;
     Size rootLayerChangeSize_;
@@ -1044,7 +1026,7 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(WebPattern);
     bool accessibilityState_ = false;
     RefPtr<WebAccessibilityNode> webAccessibilityNode_;
-    TouchEventInfo touchEventInfo_{"touchEvent"};
+    TouchEventInfo touchEventInfo_ { "touchEvent" };
     std::vector<TouchEventInfo> touchEventInfoList_ {};
     bool isParentReachEdge_ = false;
     ReachEdge isFlingReachEdge_ = { false, false };

@@ -26,9 +26,9 @@ class FetchAsyncWork final {
 public:
     DISALLOW_COPY_AND_MOVE(FetchAsyncWork);
 
-    static void ExecFetch(napi_env env, void *data);
+    static void ExecFetch(napi_env env, void* data);
 
-    static void FetchCallback(napi_env env, napi_status status, void *data);
+    static void FetchCallback(napi_env env, napi_status status, void* data);
 };
 } // namespace OHOS::NetStack::Fetch
 

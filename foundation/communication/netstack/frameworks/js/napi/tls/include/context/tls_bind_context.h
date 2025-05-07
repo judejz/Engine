@@ -29,10 +29,10 @@ namespace OHOS::NetStack::TlsSocket {
 class TLSBindContext final : public BaseContext {
 public:
     TLSBindContext() = delete;
-    explicit TLSBindContext(napi_env env, EventManager *manager);
+    explicit TLSBindContext(napi_env env, EventManager* manager);
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
     [[nodiscard]] int GetSocketFd() const;
 
 public:
@@ -40,7 +40,7 @@ public:
     int32_t errorNumber_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::TlsSocket
 #endif // TLS_BIND_CONTEXT_H

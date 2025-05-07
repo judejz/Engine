@@ -58,6 +58,6 @@ public:
 private:
     RemoteDiedHandler handler_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_STUB_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_STUB_H

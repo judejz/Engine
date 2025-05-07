@@ -22,14 +22,12 @@
 #include "runtime_context.h"
 
 namespace DistributedDB {
-SQLiteStorageEngine::SQLiteStorageEngine()
-{}
+SQLiteStorageEngine::SQLiteStorageEngine() {}
 
-SQLiteStorageEngine::~SQLiteStorageEngine()
-{}
+SQLiteStorageEngine::~SQLiteStorageEngine() {}
 
-int SQLiteStorageEngine::InitSQLiteStorageEngine(const StorageEngineAttr &poolSize, const OpenDbProperties &option,
-    const std::string &identifier)
+int SQLiteStorageEngine::InitSQLiteStorageEngine(
+    const StorageEngineAttr& poolSize, const OpenDbProperties& option, const std::string& identifier)
 {
     if (StorageEngine::CheckEngineAttr(poolSize)) {
         LOGE("Invalid storage engine attributes!");
@@ -49,12 +47,12 @@ int SQLiteStorageEngine::InitSQLiteStorageEngine(const StorageEngineAttr &poolSi
     return errCode;
 }
 
-StorageExecutor *SQLiteStorageEngine::NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite, bool isMemDb)
+StorageExecutor* SQLiteStorageEngine::NewSQLiteStorageExecutor(sqlite3* dbHandle, bool isWrite, bool isMemDb)
 {
     return new (std::nothrow) SQLiteStorageExecutor(dbHandle, isWrite, isMemDb);
 }
 
-int SQLiteStorageEngine::Upgrade(sqlite3 *db)
+int SQLiteStorageEngine::Upgrade(sqlite3* db)
 {
     // SQLiteSingleVerStorageEngine override this function to do table structure and even content upgrade
     // SQLiteLocalStorageEngine is used by SQLiteLocalKvDB, and SQLiteLocalKvDB is used as LocalStore, CommitStorage,
@@ -67,9 +65,9 @@ int SQLiteStorageEngine::Upgrade(sqlite3 *db)
     return E_OK;
 }
 
-int SQLiteStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&handle)
+int SQLiteStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor*& handle)
 {
-    sqlite3 *dbHandle = nullptr;
+    sqlite3* dbHandle = nullptr;
     int errCode = SQLiteUtils::OpenDatabase(option_, dbHandle);
     if (errCode != E_OK) {
         return errCode;
@@ -101,7 +99,7 @@ void SQLiteStorageEngine::ClearEnginePasswd()
     option_.passwd.Clear();
 }
 
-int SQLiteStorageEngine::CheckEngineOption(const KvDBProperties &kvDBProp) const
+int SQLiteStorageEngine::CheckEngineOption(const KvDBProperties& kvDBProp) const
 {
     SecurityOption securityOpt;
     if (RuntimeContext::GetInstance()->IsProcessSystemApiAdapterValid()) {
@@ -129,12 +127,10 @@ int SQLiteStorageEngine::CheckEngineOption(const KvDBProperties &kvDBProp) const
 
     bool isMemDb = kvDBProp.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     // Here both schema empty or "not empty and equal exactly", this is ok as required
-    if (isMemDb == false &&
-        option_.createDirByStoreIdOnly == createDirByStoreIdOnly &&
-        option_.securityOpt == securityOpt &&
-        option_.conflictReslovePolicy == conflictResolvePolicy) {
+    if (isMemDb == false && option_.createDirByStoreIdOnly == createDirByStoreIdOnly &&
+        option_.securityOpt == securityOpt && option_.conflictReslovePolicy == conflictResolvePolicy) {
         return E_OK;
     }
     return -E_INVALID_ARGS;
 }
-}
+} // namespace DistributedDB

@@ -31,8 +31,8 @@ void DCLCommand::ParseCommand(std::vector<std::string> argv)
     const size_t threeParam = 3;
     switch (argv.size()) {
         case twoParam:
-            std::cout << "iterate frame by default, beginFrame = " << beginFrame_ << ", endFrame = " <<
-            endFrame_ << std::endl;
+            std::cout << "iterate frame by default, beginFrame = " << beginFrame_ << ", endFrame = " << endFrame_
+                      << std::endl;
             break;
         case threeParam:
             if (strcmp(argv.back().c_str(), "--help") != 0 || strcmp(argv.back().c_str(), "-h") != 0) {
@@ -89,7 +89,7 @@ void DCLCommand::HandleCommandIterateType(const std::string& inputStr)
             iterateType_ = IterateType::REPLAY_SKP;
             break;
         default:
-            std::cout <<"Wrong Parameter: iterateType" << std::endl;
+            std::cout << "Wrong Parameter: iterateType" << std::endl;
             return;
     }
 }
@@ -130,10 +130,10 @@ void DCLCommand::HandleCommand(std::string option, const std::string& augment)
             }
             break;
         case CommandType::CT_H:
-            std::cout << dclMsg_ <<std::endl;
+            std::cout << dclMsg_ << std::endl;
             break;
         default:
-            std::cout << "other unknown args:" <<std::endl;
+            std::cout << "other unknown args:" << std::endl;
             break;
     }
 }
@@ -150,5 +150,5 @@ void DCLCommand::CheckParameter()
         opItemStep_ = 1;
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

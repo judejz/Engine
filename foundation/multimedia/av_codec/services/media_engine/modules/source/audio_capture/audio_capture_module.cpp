@@ -28,14 +28,14 @@ namespace OHOS {
 namespace Media {
 namespace AudioCaptureModule {
 using namespace OHOS::MediaAVCodec;
-#define FAIL_LOG_RETURN(exec, msg) \
-do { \
-    auto ret = (exec); \
-    if (ret != 0) { \
-        MEDIA_LOG_E(msg " failed return " PUBLIC_LOG_D32, ret); \
-        return Error2Status(ret); \
-    } \
-} while (0)
+#define FAIL_LOG_RETURN(exec, msg)                                  \
+    do {                                                            \
+        auto ret = (exec);                                          \
+        if (ret != 0) {                                             \
+            MEDIA_LOG_E(msg " failed return " PUBLIC_LOG_D32, ret); \
+            return Error2Status(ret);                               \
+        }                                                           \
+    } while (0)
 
 constexpr size_t MAX_CAPTURE_BUFFER_SIZE = 100000;
 
@@ -43,30 +43,26 @@ class AudioCapturerCallbackImpl : public AudioStandard::AudioCapturerCallback {
 public:
     explicit AudioCapturerCallbackImpl(std::shared_ptr<AudioCaptureModuleCallback> audioCaptureModuleCallback)
         : audioCaptureModuleCallback_(audioCaptureModuleCallback)
-    {
-    }
+    {}
 
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override
+    void OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent) override
     {
-        MEDIA_LOG_E("AudioCapture OnInterrupt Hint: " PUBLIC_LOG_D32 ", EventType: " PUBLIC_LOG_D32 ", forceType: "
-            PUBLIC_LOG_D32, interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
+        MEDIA_LOG_E("AudioCapture OnInterrupt Hint: " PUBLIC_LOG_D32 ", EventType: " PUBLIC_LOG_D32
+                    ", forceType: " PUBLIC_LOG_D32,
+            interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
         if (audioCaptureModuleCallback_ != nullptr) {
             MEDIA_LOG_I("audioCaptureModuleCallback_ send info to audioCaptureFilter");
             audioCaptureModuleCallback_->OnInterrupt("AudioCapture OnInterrupt");
         }
     }
 
-    void OnStateChange(const AudioStandard::CapturerState state) override
-    {
-    }
+    void OnStateChange(const AudioStandard::CapturerState state) override {}
 
 private:
     std::shared_ptr<AudioCaptureModuleCallback> audioCaptureModuleCallback_;
 };
 
-AudioCaptureModule::AudioCaptureModule()
-{
-}
+AudioCaptureModule::AudioCaptureModule() {}
 
 AudioCaptureModule::~AudioCaptureModule()
 {
@@ -119,12 +115,12 @@ Status AudioCaptureModule::Prepare()
     MEDIA_LOG_I("Prepare enter.");
     size_t size;
     {
-        AutoLock lock (captureMutex_);
+        AutoLock lock(captureMutex_);
         FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_WRONG_STATE, "no available audio capture");
         FAIL_LOG_RETURN(audioCapturer_->GetBufferSize(size), "audioCapturer GetBufferSize");
     }
-    FALSE_RETURN_V_MSG_E(size < MAX_CAPTURE_BUFFER_SIZE, Status::ERROR_INVALID_PARAMETER,
-        "bufferSize is too big: " PUBLIC_LOG_ZU, size);
+    FALSE_RETURN_V_MSG_E(
+        size < MAX_CAPTURE_BUFFER_SIZE, Status::ERROR_INVALID_PARAMETER, "bufferSize is too big: " PUBLIC_LOG_ZU, size);
     bufferSize_ = size;
     MEDIA_LOG_E("bufferSize is: " PUBLIC_LOG_ZU, bufferSize_);
     return Status::OK;
@@ -134,7 +130,7 @@ Status AudioCaptureModule::Reset()
 {
     MEDIA_LOG_I("Reset enter.");
     {
-        AutoLock lock (captureMutex_);
+        AutoLock lock(captureMutex_);
         FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_WRONG_STATE, "no available audio capture");
         if (audioCapturer_->GetStatus() == AudioStandard::CapturerState::CAPTURER_RUNNING) {
             FALSE_LOG_MSG(audioCapturer_->Stop(), "Stop audioCapturer fail");
@@ -149,7 +145,7 @@ Status AudioCaptureModule::Reset()
 Status AudioCaptureModule::Start()
 {
     MEDIA_LOG_I("start enter.");
-    AutoLock lock (captureMutex_);
+    AutoLock lock(captureMutex_);
     FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_WRONG_STATE, "no available audio capture");
     if (audioCapturer_->GetStatus() != AudioStandard::CapturerState::CAPTURER_RUNNING) {
         if (!audioCapturer_->Start()) {
@@ -165,7 +161,7 @@ Status AudioCaptureModule::Start()
 Status AudioCaptureModule::Stop()
 {
     MEDIA_LOG_I("stop enter.");
-    AutoLock lock (captureMutex_);
+    AutoLock lock(captureMutex_);
     if (audioCapturer_ && audioCapturer_->GetStatus() == AudioStandard::CAPTURER_RUNNING) {
         if (!audioCapturer_->Stop()) {
             MEDIA_LOG_E("Stop audioCapturer fail");
@@ -176,12 +172,12 @@ Status AudioCaptureModule::Stop()
     return Status::OK;
 }
 
-Status AudioCaptureModule::GetParameter(std::shared_ptr<Meta> &meta)
+Status AudioCaptureModule::GetParameter(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("GetParameter enter.");
     AudioStandard::AudioCapturerParams params;
     {
-        AutoLock lock (captureMutex_);
+        AutoLock lock(captureMutex_);
         if (!audioCapturer_) {
             return Status::ERROR_WRONG_STATE;
         }
@@ -195,8 +191,8 @@ Status AudioCaptureModule::GetParameter(std::shared_ptr<Meta> &meta)
     FALSE_LOG(meta->Set<Tag::AUDIO_SAMPLE_RATE>(params.samplingRate));
 
     if (params.audioChannel != options_.streamInfo.channels) {
-        MEDIA_LOG_W("audioChannel has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32,
-            options_.streamInfo.channels, params.audioChannel);
+        MEDIA_LOG_W("audioChannel has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32, options_.streamInfo.channels,
+            params.audioChannel);
     }
     FALSE_LOG(meta->Set<Tag::AUDIO_CHANNEL_COUNT>(params.audioChannel));
 
@@ -210,7 +206,7 @@ Status AudioCaptureModule::GetParameter(std::shared_ptr<Meta> &meta)
     return Status::OK;
 }
 
-Status AudioCaptureModule::SetParameter(const std::shared_ptr<Meta> &meta)
+Status AudioCaptureModule::SetParameter(const std::shared_ptr<Meta>& meta)
 {
     FALSE_LOG_MSG(meta->Get<Tag::APP_TOKEN_ID>(appTokenId_), "Unknown APP_TOKEN_ID");
     FALSE_LOG_MSG(meta->Get<Tag::APP_UID>(appUid_), "Unknown APP_UID");
@@ -258,8 +254,8 @@ bool AudioCaptureModule::AssignSampleRateIfSupported(const int32_t value)
 {
     uint32_t sampleRate = static_cast<uint32_t>(value);
     AudioStandard::AudioSamplingRate aRate = AudioStandard::SAMPLE_RATE_8000;
-    FALSE_RETURN_V_MSG_E(SampleRateNum2Enum(sampleRate, aRate), false, "sample rate " PUBLIC_LOG_U32
-        "not supported", sampleRate);
+    FALSE_RETURN_V_MSG_E(
+        SampleRateNum2Enum(sampleRate, aRate), false, "sample rate " PUBLIC_LOG_U32 "not supported", sampleRate);
     for (const auto& rate : AudioStandard::AudioCapturer::GetSupportedSamplingRates()) {
         if (rate == sampleRate) {
             options_.streamInfo.samplingRate = rate;
@@ -278,8 +274,8 @@ bool AudioCaptureModule::AssignChannelNumIfSupported(const int32_t value)
         return false;
     }
     AudioStandard::AudioChannel aChannel = AudioStandard::MONO;
-    FALSE_RETURN_V_MSG_E(ChannelNumNum2Enum(channelNum, aChannel), false, "Channel num "
-        PUBLIC_LOG_U32 "not supported", channelNum);
+    FALSE_RETURN_V_MSG_E(
+        ChannelNumNum2Enum(channelNum, aChannel), false, "Channel num " PUBLIC_LOG_U32 "not supported", channelNum);
     for (const auto& channel : AudioStandard::AudioCapturer::GetSupportedChannels()) {
         if (channel == channelNum) {
             options_.streamInfo.channels = channel;
@@ -304,7 +300,7 @@ bool AudioCaptureModule::AssignSampleFmtIfSupported(const Plugins::AudioSampleFo
     return false;
 }
 
-Status AudioCaptureModule::Read(std::shared_ptr<AVBuffer> &buffer, size_t expectedLen)
+Status AudioCaptureModule::Read(std::shared_ptr<AVBuffer>& buffer, size_t expectedLen)
 {
     MEDIA_LOG_D("AudioCaptureModule Read");
     auto bufferMeta = buffer->meta_;
@@ -327,8 +323,8 @@ Status AudioCaptureModule::Read(std::shared_ptr<AVBuffer> &buffer, size_t expect
     FALSE_RETURN_V_MSG_E(size >= 0, Status::ERROR_NOT_ENOUGH_DATA, "audioCapturer Read() fail");
 
     if (isTrackMaxAmplitude) {
-        TrackMaxAmplitude((int16_t *)bufData->GetAddr(),
-            static_cast<int32_t>(static_cast<uint32_t>(bufData->GetSize()) >> 1));
+        TrackMaxAmplitude(
+            (int16_t*)bufData->GetAddr(), static_cast<int32_t>(static_cast<uint32_t>(bufData->GetSize()) >> 1));
     }
     return ret;
 }
@@ -342,7 +338,7 @@ Status AudioCaptureModule::GetSize(uint64_t& size)
     return Status::OK;
 }
 
-Status AudioCaptureModule::SetAudioInterruptListener(const std::shared_ptr<AudioCaptureModuleCallback> &callback)
+Status AudioCaptureModule::SetAudioInterruptListener(const std::shared_ptr<AudioCaptureModuleCallback>& callback)
 {
     if (callback == nullptr) {
         MEDIA_LOG_E("SetAudioInterruptListener callback input param is nullptr");
@@ -353,7 +349,7 @@ Status AudioCaptureModule::SetAudioInterruptListener(const std::shared_ptr<Audio
 }
 
 Status AudioCaptureModule::SetAudioCapturerInfoChangeCallback(
-    const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> &callback)
+    const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback>& callback)
 {
     if (audioCapturer_ == nullptr) {
         return Status::ERROR_WRONG_STATE;
@@ -368,7 +364,7 @@ Status AudioCaptureModule::SetAudioCapturerInfoChangeCallback(
     return Status::OK;
 }
 
-Status AudioCaptureModule::GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo &changeInfo)
+Status AudioCaptureModule::GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo& changeInfo)
 {
     FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_INVALID_OPERATION,
         "audioCapturer is nullptr, cannot get audio capturer change info");
@@ -391,7 +387,7 @@ void AudioCaptureModule::SetAudioSource(AudioStandard::SourceType source)
     options_.capturerInfo.sourceType = source;
 }
 
-void AudioCaptureModule::TrackMaxAmplitude(int16_t *data, int32_t size)
+void AudioCaptureModule::TrackMaxAmplitude(int16_t* data, int32_t size)
 {
     for (int32_t i = 0; i < size; i++) {
         int16_t value = *data++;
@@ -404,12 +400,12 @@ void AudioCaptureModule::TrackMaxAmplitude(int16_t *data, int32_t size)
     }
 }
 
-void AudioCaptureModule::SetFaultEvent(const std::string &errMsg, int32_t ret)
+void AudioCaptureModule::SetFaultEvent(const std::string& errMsg, int32_t ret)
 {
     SetFaultEvent(errMsg + ", ret = " + std::to_string(ret));
 }
 
-void AudioCaptureModule::SetFaultEvent(const std::string &errMsg)
+void AudioCaptureModule::SetFaultEvent(const std::string& errMsg)
 {
     AudioSourceFaultInfo audioSourceFaultInfo;
     audioSourceFaultInfo.appName = bundleName_;
@@ -419,8 +415,8 @@ void AudioCaptureModule::SetFaultEvent(const std::string &errMsg)
     FaultRecordAudioEventWrite(audioSourceFaultInfo);
 }
 
-void AudioCaptureModule::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void AudioCaptureModule::SetCallingInfo(
+    int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;

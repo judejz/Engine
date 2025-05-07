@@ -22,9 +22,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-GetSockfdRxBytesContext::GetSockfdRxBytesContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+GetSockfdRxBytesContext::GetSockfdRxBytesContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void GetSockfdRxBytesContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetSockfdRxBytesContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -39,7 +39,7 @@ void GetSockfdRxBytesContext::ParseParams(napi_value *params, size_t paramsCount
     SetParseOK(true);
 }
 
-bool GetSockfdRxBytesContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetSockfdRxBytesContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number;

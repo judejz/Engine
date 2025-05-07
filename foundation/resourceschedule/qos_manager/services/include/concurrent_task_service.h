@@ -30,6 +30,7 @@ public:
     void QueryInterval(int queryItem, IntervalReply& queryRs) override;
     void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const Json::Value& payload) override;
     void RequestAuth(const Json::Value& payload) override;
+
 private:
     DISALLOW_COPY_AND_MOVE(ConcurrentTaskService);
 };

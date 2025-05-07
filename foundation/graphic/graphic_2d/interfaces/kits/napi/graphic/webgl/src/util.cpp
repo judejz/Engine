@@ -32,7 +32,7 @@ void Util::SplitString(const string& str, vector<string>& vec, const string& pat
     }
 }
 
-bool Util::GetContextInfo(napi_env env, napi_value thisVar, std::string &contextId, std::vector<std::string> &info)
+bool Util::GetContextInfo(napi_env env, napi_value thisVar, std::string& contextId, std::vector<std::string>& info)
 {
     napi_status status;
     bool succ = false;
@@ -67,7 +67,7 @@ bool Util::GetContextInfo(napi_env env, napi_value thisVar, std::string &context
     return true;
 }
 
-WebGLRenderingContextBasicBase *Util::GetContextObject(napi_env env, napi_value thisVar)
+WebGLRenderingContextBasicBase* Util::GetContextObject(napi_env env, napi_value thisVar)
 {
     string contextId;
     std::vector<std::string> info;

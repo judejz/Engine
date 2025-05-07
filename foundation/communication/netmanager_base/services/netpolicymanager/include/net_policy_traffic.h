@@ -47,7 +47,7 @@ public:
      * @param quotaPolicies The updated quota policies
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}
      */
-    int32_t UpdateQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies);
+    int32_t UpdateQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * Get network policies.
@@ -55,7 +55,7 @@ public:
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies);
+    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * Update the limit or warning remind time of quota policy.
@@ -65,7 +65,7 @@ public:
      * @param remindType {@link RemindType}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType);
+    int32_t UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType);
 
     /**
      * Handle the event from NetPolicyCore
@@ -73,21 +73,21 @@ public:
      * @param eventId The event id
      * @param policyEvent The informations passed from other core
      */
-    void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent);
+    void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent>& policyEvent);
 
     /**
      * Get the metered ifaces.
      *
      * @return const std::vector<std::string>& The vector of metered ifaces
      */
-    const std::vector<std::string> &GetMeteredIfaces();
+    const std::vector<std::string>& GetMeteredIfaces();
 
     /**
      * Reset network policies\rules\quota policies\firewall rules.
      *
      * @param simId Specify the matched simId of quota policy.
      */
-    int32_t ResetPolicies(const std::string &simId);
+    int32_t ResetPolicies(const std::string& simId);
 
     /**
      * Reset all network policies\rules\quota policies\firewall rules.
@@ -95,9 +95,9 @@ public:
      */
     int32_t ResetPolicies();
 
-    void ReachedLimit(const std::string &iface);
+    void ReachedLimit(const std::string& iface);
     void UpdateNetPolicy();
-    void GetDumpMessage(std::string &message);
+    void GetDumpMessage(std::string& message);
 
 private:
     class NetsysControllerCallbackImpl : public NetsysControllerCallback {
@@ -106,39 +106,39 @@ private:
         {
             traffic_ = traffic;
         }
-        int32_t OnInterfaceAddressUpdated(const std::string &, const std::string &, int32_t, int32_t)
+        int32_t OnInterfaceAddressUpdated(const std::string&, const std::string&, int32_t, int32_t)
         {
             return 0;
         }
-        int32_t OnInterfaceAddressRemoved(const std::string &, const std::string &, int32_t, int32_t)
+        int32_t OnInterfaceAddressRemoved(const std::string&, const std::string&, int32_t, int32_t)
         {
             return 0;
         }
-        int32_t OnInterfaceAdded(const std::string &)
+        int32_t OnInterfaceAdded(const std::string&)
         {
             return 0;
         }
-        int32_t OnInterfaceRemoved(const std::string &)
+        int32_t OnInterfaceRemoved(const std::string&)
         {
             return 0;
         }
-        int32_t OnInterfaceChanged(const std::string &, bool)
+        int32_t OnInterfaceChanged(const std::string&, bool)
         {
             return 0;
         }
-        int32_t OnInterfaceLinkStateChanged(const std::string &, bool)
+        int32_t OnInterfaceLinkStateChanged(const std::string&, bool)
         {
             return 0;
         }
-        int32_t OnRouteChanged(bool, const std::string &, const std::string &, const std::string &)
+        int32_t OnRouteChanged(bool, const std::string&, const std::string&, const std::string&)
         {
             return 0;
         }
-        int32_t OnDhcpSuccess(NetsysControllerCallback::DhcpResult &dhcpResult)
+        int32_t OnDhcpSuccess(NetsysControllerCallback::DhcpResult& dhcpResult)
         {
             return 0;
         }
-        int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface)
+        int32_t OnBandwidthReachedLimit(const std::string& limitName, const std::string& iface)
         {
             traffic_->ReachedLimit(iface);
             return 0;
@@ -154,7 +154,7 @@ private:
         {
             connCallBack_ = connCallBack;
         }
-        int32_t NetAvailable(sptr<NetHandle> &netHandle)
+        int32_t NetAvailable(sptr<NetHandle>& netHandle)
         {
             if (connCallBack_ != nullptr) {
                 connCallBack_->UpdateNetPolicy();
@@ -162,17 +162,17 @@ private:
             }
             return -1;
         }
-        int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap)
+        int32_t NetCapabilitiesChange(sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
         {
             return 0;
         }
 
-        int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info)
+        int32_t NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
         {
             return 0;
         }
 
-        int32_t NetLost(sptr<NetHandle> &netHandle)
+        int32_t NetLost(sptr<NetHandle>& netHandle)
         {
             return 0;
         }
@@ -182,7 +182,7 @@ private:
             return 0;
         }
 
-        int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+        int32_t NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
         {
             return 0;
         }
@@ -193,27 +193,27 @@ private:
 
 private:
     int32_t UpdateQuotaPoliciesInner();
-    int64_t GetQuotaRemain(NetQuotaPolicy &quotaPolicy);
+    int64_t GetQuotaRemain(NetQuotaPolicy& quotaPolicy);
     void UpdateQuotaNotify();
-    void UpdateMeteredIfaces(std::vector<std::string> &newMeteredIfaces);
-    void UpdateNetEnableStatus(const NetQuotaPolicy &quotaPolicy);
-    void FormalizeQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies);
+    void UpdateMeteredIfaces(std::vector<std::string>& newMeteredIfaces);
+    void UpdateNetEnableStatus(const NetQuotaPolicy& quotaPolicy);
+    void FormalizeQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies);
     const std::vector<std::string> UpdateMeteredIfacesQuota();
 
-    bool IsValidQuotaPolicy(const NetQuotaPolicy &quotaPolicy);
-    int64_t GetTotalQuota(NetQuotaPolicy &quotaPolicy);
-    void SetNetworkEnableStatus(const NetQuotaPolicy &quotaPolicy, bool enable);
+    bool IsValidQuotaPolicy(const NetQuotaPolicy& quotaPolicy);
+    int64_t GetTotalQuota(NetQuotaPolicy& quotaPolicy);
+    void SetNetworkEnableStatus(const NetQuotaPolicy& quotaPolicy, bool enable);
     void NotifyQuotaWarning(int64_t totalQuota);
     void NotifyQuotaLimit(int64_t totalQuota);
     void NotifyQuotaLimitReminded(int64_t totalQuota);
-    void PublishQuotaEvent(const std::string &action, const std::string &describe, int64_t quota);
+    void PublishQuotaEvent(const std::string& action, const std::string& describe, int64_t quota);
     void ReadQuotaPolicies();
     bool WriteQuotaPolicies();
-    const std::string GetMatchIfaces(const NetQuotaPolicy &quotaPolicy);
+    const std::string GetMatchIfaces(const NetQuotaPolicy& quotaPolicy);
 
     bool IsValidNetType(int32_t netType);
-    bool IsValidPeriodDuration(const std::string &periodDuration);
-    bool IsQuotaPolicyExist(int32_t netType, const std::string &simId);
+    bool IsValidPeriodDuration(const std::string& periodDuration);
+    bool IsQuotaPolicyExist(int32_t netType, const std::string& simId);
     bool IsValidNetRemindType(uint32_t remindType);
 
 private:

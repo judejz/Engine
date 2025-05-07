@@ -21,7 +21,7 @@
 using Json = nlohmann::json;
 
 namespace OHOS::Plugin::Request {
-void to_json(Json &json, const Filter &filter);
-void from_json(const Json &json, Filter &filter);
+void to_json(Json& json, const Filter& filter);
+void from_json(const Json& json, Filter& filter);
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_ANDROID_FILTER_JSON_H

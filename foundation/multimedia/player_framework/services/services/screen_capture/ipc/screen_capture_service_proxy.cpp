@@ -20,12 +20,12 @@
 
 namespace {
 constexpr int MAX_WINDOWS_LEN = 1000;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureServiceProxy"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureServiceProxy" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureServiceProxy::ScreenCaptureServiceProxy(const sptr<IRemoteObject> &impl)
+ScreenCaptureServiceProxy::ScreenCaptureServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardScreenCaptureService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -46,13 +46,13 @@ int32_t ScreenCaptureServiceProxy::DestroyStub()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(DESTROY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "DestroyStub failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "DestroyStub failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t ScreenCaptureServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t ScreenCaptureServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -63,8 +63,8 @@ int32_t ScreenCaptureServiceProxy::SetListenerObject(const sptr<IRemoteObject> &
 
     (void)data.WriteRemoteObject(object);
     int error = Remote()->SendRequest(SET_LISTENER_OBJ, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetListenerObject failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetListenerObject failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -95,8 +95,8 @@ int32_t ScreenCaptureServiceProxy::SetCaptureMode(CaptureMode captureMode)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write SetCaptureMode!");
 
     int error = Remote()->SendRequest(SET_CAPTURE_MODE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetCaptureMode failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetCaptureMode failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -114,8 +114,8 @@ int32_t ScreenCaptureServiceProxy::SetDataType(DataType dataType)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write SetDataType!");
 
     int error = Remote()->SendRequest(SET_DATA_TYPE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetDataType failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetDataType failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -133,8 +133,8 @@ int32_t ScreenCaptureServiceProxy::SetRecorderInfo(RecorderInfo recorderInfo)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write recorderInfo!");
 
     int error = Remote()->SendRequest(SET_RECORDER_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetRecorderInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetRecorderInfo failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -151,8 +151,8 @@ int32_t ScreenCaptureServiceProxy::SetOutputFile(int32_t fd)
     (void)data.WriteFileDescriptor(fd);
 
     int error = Remote()->SendRequest(SET_OUTPUT_FILE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetOutputFile failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetOutputFile failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -170,8 +170,8 @@ int32_t ScreenCaptureServiceProxy::InitAudioEncInfo(AudioEncInfo audioEncInfo)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write audioEncInfo!");
 
     int error = Remote()->SendRequest(INIT_AUDIO_ENC_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "InitAudioEncInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "InitAudioEncInfo failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -185,13 +185,13 @@ int32_t ScreenCaptureServiceProxy::InitAudioCap(AudioCaptureInfo audioInfo)
     bool token = data.WriteInterfaceToken(ScreenCaptureServiceProxy::GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
-    token = data.WriteInt32(audioInfo.audioSampleRate) && data.WriteInt32(audioInfo.audioChannels)
-            && data.WriteInt32(audioInfo.audioSource);
+    token = data.WriteInt32(audioInfo.audioSampleRate) && data.WriteInt32(audioInfo.audioChannels) &&
+            data.WriteInt32(audioInfo.audioSource);
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write audioinfo!");
 
     int error = Remote()->SendRequest(INIT_AUDIO_CAP, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "InitAudioCap failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "InitAudioCap failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -210,8 +210,8 @@ int32_t ScreenCaptureServiceProxy::InitVideoEncInfo(VideoEncInfo videoEncInfo)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write videoEncInfo!");
 
     int error = Remote()->SendRequest(INIT_VIDEO_ENC_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "InitVideoEncInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "InitVideoEncInfo failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -260,8 +260,8 @@ int32_t ScreenCaptureServiceProxy::StartScreenCapture(bool isPrivacyAuthorityEna
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write isPrivacyAuthorityEnabled!");
 
     int error = Remote()->SendRequest(START_SCREEN_CAPTURE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "StartScreenCapture failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "StartScreenCapture failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -291,8 +291,8 @@ int32_t ScreenCaptureServiceProxy::StartScreenCaptureWithSurface(sptr<Surface> s
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write isPrivacyAuthorityEnabled!");
 
     int error = Remote()->SendRequest(START_SCREEN_CAPTURE_WITH_SURFACE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "StartScreenCapture failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "StartScreenCapture failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -307,14 +307,14 @@ int32_t ScreenCaptureServiceProxy::StopScreenCapture()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(STOP_SCREEN_CAPTURE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "StopScreenCapture failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "StopScreenCapture failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t ScreenCaptureServiceProxy::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer,
-                                                      AudioCaptureSourceType type)
+int32_t ScreenCaptureServiceProxy::AcquireAudioBuffer(
+    std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -327,8 +327,8 @@ int32_t ScreenCaptureServiceProxy::AcquireAudioBuffer(std::shared_ptr<AudioBuffe
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write type!");
 
     int error = Remote()->SendRequest(ACQUIRE_AUDIO_BUF, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "AcquireAudioBuffer failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "AcquireAudioBuffer failed, error: %{public}d", error);
     int ret = reply.ReadInt32();
     if (ret == MSERR_OK) {
         int32_t audioBufferLen = reply.ReadInt32();
@@ -336,7 +336,7 @@ int32_t ScreenCaptureServiceProxy::AcquireAudioBuffer(std::shared_ptr<AudioBuffe
             return MSERR_INVALID_VAL;
         }
         auto buffer = reply.ReadBuffer(audioBufferLen);
-        uint8_t* audiobuffer = static_cast<uint8_t *>(malloc(audioBufferLen));
+        uint8_t* audiobuffer = static_cast<uint8_t*>(malloc(audioBufferLen));
         CHECK_AND_RETURN_RET_LOG(audiobuffer != nullptr, MSERR_NO_MEMORY, "audio buffer malloc failed");
         memset_s(audiobuffer, audioBufferLen, 0, audioBufferLen);
         if (memcpy_s(audiobuffer, audioBufferLen, buffer, audioBufferLen) != EOK) {
@@ -352,8 +352,8 @@ int32_t ScreenCaptureServiceProxy::AcquireAudioBuffer(std::shared_ptr<AudioBuffe
     return ret;
 }
 
-int32_t ScreenCaptureServiceProxy::AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfaceBuffer, int32_t &fence,
-                                                      int64_t &timestamp, OHOS::Rect &damage)
+int32_t ScreenCaptureServiceProxy::AcquireVideoBuffer(
+    sptr<OHOS::SurfaceBuffer>& surfaceBuffer, int32_t& fence, int64_t& timestamp, OHOS::Rect& damage)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -363,8 +363,8 @@ int32_t ScreenCaptureServiceProxy::AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> 
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(ACQUIRE_VIDEO_BUF, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "AcquireVideoBuffer failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "AcquireVideoBuffer failed, error: %{public}d", error);
     int ret = reply.ReadInt32();
     if (ret == MSERR_OK) {
         if (surfaceBuffer != nullptr) {
@@ -393,8 +393,8 @@ int32_t ScreenCaptureServiceProxy::ReleaseAudioBuffer(AudioCaptureSourceType typ
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write type!");
 
     int error = Remote()->SendRequest(RELEASE_AUDIO_BUF, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "ReleaseAudioBuffer failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "ReleaseAudioBuffer failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -408,12 +408,12 @@ int32_t ScreenCaptureServiceProxy::ReleaseVideoBuffer()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(RELEASE_VIDEO_BUF, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "ReleaseVideoBuffer failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "ReleaseVideoBuffer failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t ScreenCaptureServiceProxy::ExcludeContent(ScreenCaptureContentFilter &contentFilter)
+int32_t ScreenCaptureServiceProxy::ExcludeContent(ScreenCaptureContentFilter& contentFilter)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -426,7 +426,7 @@ int32_t ScreenCaptureServiceProxy::ExcludeContent(ScreenCaptureContentFilter &co
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write filteredAudioContents size!");
 
     // The filteredAudioContents size is limited, no big data risk.
-    for (const auto &element : contentFilter.filteredAudioContents) {
+    for (const auto& element : contentFilter.filteredAudioContents) {
         token = data.WriteInt32(static_cast<int32_t>(element));
         CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write filteredAudioContents");
     }
@@ -437,8 +437,8 @@ int32_t ScreenCaptureServiceProxy::ExcludeContent(ScreenCaptureContentFilter &co
         CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write windowIDs");
     }
     int error = Remote()->SendRequest(EXCLUDE_CONTENT, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "ExcludeContent failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "ExcludeContent failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -455,8 +455,8 @@ int32_t ScreenCaptureServiceProxy::SetMicrophoneEnabled(bool isMicrophone)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write Microphone state!");
 
     int error = Remote()->SendRequest(SET_MIC_ENABLE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "SetMicrophoneEnabled failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMicrophoneEnabled failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -473,8 +473,8 @@ int32_t ScreenCaptureServiceProxy::SetCanvasRotation(bool canvasRotation)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write Microphone state!");
 
     int error = Remote()->SendRequest(SET_SCREEN_ROTATION, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "SetCanvasRotation failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetCanvasRotation failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -491,12 +491,12 @@ int32_t ScreenCaptureServiceProxy::ResizeCanvas(int32_t width, int32_t height)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write width or height!");
 
     int error = Remote()->SendRequest(RESIZE_CANVAS, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "ResizeCanvas failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "ResizeCanvas failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t ScreenCaptureServiceProxy::SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec)
+int32_t ScreenCaptureServiceProxy::SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -511,8 +511,8 @@ int32_t ScreenCaptureServiceProxy::SkipPrivacyMode(std::vector<uint64_t> &window
         CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write windowIDs");
     }
     int error = Remote()->SendRequest(SKIP_PRIVACY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-                             "SkipPrivacyMode failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SkipPrivacyMode failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 } // namespace Media

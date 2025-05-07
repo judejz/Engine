@@ -41,9 +41,7 @@ static AutoRegisterFilter<VideoEncoderFilter> g_registerFilterHelper("builtin.re
 
 class VideoEncoderFilter::DataCallbackImpl : public Plugin::DataCallbackHelper {
 public:
-    explicit DataCallbackImpl(VideoEncoderFilter& filter) : encFilter_(filter)
-    {
-    }
+    explicit DataCallbackImpl(VideoEncoderFilter& filter) : encFilter_(filter) {}
 
     ~DataCallbackImpl() override = default;
 
@@ -149,17 +147,15 @@ ErrorCode VideoEncoderFilter::SetVideoEncoder(int32_t sourceId, std::shared_ptr<
 {
     std::string mime;
     FALSE_RETURN_V_MSG_E(encoderMeta->Get<Plugin::Tag::MIME>(mime), ErrorCode::ERROR_INVALID_PARAMETER_VALUE,
-                         "Encoder meta must contains mime");
+        "Encoder meta must contains mime");
     vencFormat_.mime = mime;
     codecMeta_ = std::move(encoderMeta);
     return ErrorCode::SUCCESS;
 }
 
 bool VideoEncoderFilter::Negotiate(const std::string& inPort,
-                                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                   Plugin::Capability& negotiatedCap,
-                                   const Plugin::Meta& upstreamParams,
-                                   Plugin::Meta& downstreamParams)
+    const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("video encoder negotiate start");
     if (state_ != FilterState::PREPARING) {
@@ -175,8 +171,7 @@ bool VideoEncoderFilter::Negotiate(const std::string& inPort,
         FALSE_LOG_MSG(!candidate.first->outCaps.empty(), "encoder plugin must have out caps");
         for (const auto& outCap : candidate.first->outCaps) { // each codec plugin should have at least one out cap
             Plugin::Meta tmpMeta;
-            if (outCap.mime != vencFormat_.mime ||
-                !MergeMetaWithCapability(*codecMeta_, outCap, tmpMeta)) {
+            if (outCap.mime != vencFormat_.mime || !MergeMetaWithCapability(*codecMeta_, outCap, tmpMeta)) {
                 continue;
             }
             auto thisOut = std::make_shared<Plugin::Capability>();
@@ -200,19 +195,18 @@ bool VideoEncoderFilter::Negotiate(const std::string& inPort,
         }
     }
     FALSE_RETURN_V_MSG_E(atLeastOutCapMatched && selectedPluginInfo != nullptr, false,
-                         "can't find available encoder plugin with " PUBLIC_LOG_S,
-                         Capability2String(*upstreamCap).c_str());
-    auto res = UpdateAndInitPluginByInfo<Plugin::Codec>(plugin_, pluginInfo_, selectedPluginInfo,
-        [this](const std::string& name)-> std::shared_ptr<Plugin::Codec> {
-        return Plugin::PluginManager::Instance().CreateCodecPlugin(name, pluginType_);
-    });
+        "can't find available encoder plugin with " PUBLIC_LOG_S, Capability2String(*upstreamCap).c_str());
+    auto res = UpdateAndInitPluginByInfo<Plugin::Codec>(
+        plugin_, pluginInfo_, selectedPluginInfo, [this](const std::string& name) -> std::shared_ptr<Plugin::Codec> {
+            return Plugin::PluginManager::Instance().CreateCodecPlugin(name, pluginType_);
+        });
     negotiatedCap = *upstreamCap;
     PROFILE_END("video encoder negotiate end");
     return res;
 }
 
 bool VideoEncoderFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("video encoder configure start");
     MEDIA_LOG_I("receive upstream meta " PUBLIC_LOG_S, Meta2String(*upstreamMeta).c_str());
@@ -293,20 +287,19 @@ uint32_t VideoEncoderFilter::CalculateBufferSize(const std::shared_ptr<const Plu
     // YUV420: size = stride * height * 1.5
     uint32_t stride = Plugin::AlignUp(vencFormat_.width, VIDEO_ALIGN_SIZE);
     if (vencFormat_.format == Plugin::VideoPixelFormat::YUV420P ||
-        vencFormat_.format == Plugin::VideoPixelFormat::NV21 ||
-        vencFormat_.format == Plugin::VideoPixelFormat::NV12) {
+        vencFormat_.format == Plugin::VideoPixelFormat::NV21 || vencFormat_.format == Plugin::VideoPixelFormat::NV12) {
         bufferSize = static_cast<uint32_t>(Plugin::AlignUp(stride, VIDEO_ALIGN_SIZE) *
                                            Plugin::AlignUp(vencFormat_.height, VIDEO_ALIGN_SIZE) * VIDEO_PIX_DEPTH);
         MEDIA_LOG_D("Output buffer size: " PUBLIC_LOG_U32, bufferSize);
     } else {
         // need to check video sink support and calc buffer size
-        MEDIA_LOG_E("Unsupported video pixel format: " PUBLIC_LOG_S,
-            Plugin::GetVideoPixelFormatNameStr(vencFormat_.format));
+        MEDIA_LOG_E(
+            "Unsupported video pixel format: " PUBLIC_LOG_S, Plugin::GetVideoPixelFormatNameStr(vencFormat_.format));
     }
     return bufferSize;
 }
 
-ErrorCode VideoEncoderFilter::SetVideoEncoderFormat(const std::shared_ptr<const Plugin::Meta> &meta)
+ErrorCode VideoEncoderFilter::SetVideoEncoderFormat(const std::shared_ptr<const Plugin::Meta>& meta)
 {
     FALSE_LOG(meta->Get<Plugin::Tag::VIDEO_PIXEL_FORMAT>(vencFormat_.format));
     FALSE_LOG(meta->Get<Plugin::Tag::VIDEO_WIDTH>(vencFormat_.width));
@@ -321,33 +314,29 @@ ErrorCode VideoEncoderFilter::SetVideoEncoderFormat(const std::shared_ptr<const 
 ErrorCode VideoEncoderFilter::ConfigurePluginParams()
 {
     FALSE_RETURN_V_MSG_W(SetPluginParameterLocked(Tag::VIDEO_WIDTH, vencFormat_.width) == ErrorCode::SUCCESS,
-                         ErrorCode::ERROR_UNKNOWN, "Set width to plugin fail");
+        ErrorCode::ERROR_UNKNOWN, "Set width to plugin fail");
     FALSE_RETURN_V_MSG_W(SetPluginParameterLocked(Tag::VIDEO_HEIGHT, vencFormat_.height) == ErrorCode::SUCCESS,
-                         ErrorCode::ERROR_UNKNOWN, "Set height to plugin fail");
+        ErrorCode::ERROR_UNKNOWN, "Set height to plugin fail");
     FALSE_RETURN_V_MSG_W(SetPluginParameterLocked(Tag::VIDEO_PIXEL_FORMAT, vencFormat_.format) == ErrorCode::SUCCESS,
-                         ErrorCode::ERROR_UNKNOWN, "Set pixel format to plugin fail");
+        ErrorCode::ERROR_UNKNOWN, "Set pixel format to plugin fail");
     if (vencFormat_.bitRate > 0) {
         auto ret = SetPluginParameterLocked(Tag::MEDIA_BITRATE, vencFormat_.bitRate);
-        FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN,
-                             "Set bitrate to plugin fail");
+        FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN, "Set bitrate to plugin fail");
     }
     if (vencFormat_.frameRate > 0) {
         auto ret = SetPluginParameterLocked(Tag::VIDEO_FRAME_RATE, vencFormat_.frameRate);
-        FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN,
-                             "Set framerate to plugin fail");
+        FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN, "Set framerate to plugin fail");
     }
     if (vencFormat_.mime == MEDIA_MIME_VIDEO_H264) {
         if (codecMeta_->Get<Plugin::Tag::VIDEO_H264_PROFILE>(vencFormat_.profile)) {
             auto ret = SetPluginParameterLocked(Tag::VIDEO_H264_PROFILE, vencFormat_.profile);
-            FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN,
-                                 "Set profile to plugin fail");
+            FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN, "Set profile to plugin fail");
         } else {
             MEDIA_LOG_W("Get VIDEO_H264_PROFILE, fail");
         }
         if (codecMeta_->Get<Plugin::Tag::VIDEO_H264_LEVEL>(vencFormat_.level)) {
             auto ret = SetPluginParameterLocked(Tag::VIDEO_H264_LEVEL, vencFormat_.level);
-            FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN,
-                                 "Set level to plugin fail");
+            FALSE_RETURN_V_MSG_W(ret == ErrorCode::SUCCESS, ErrorCode::ERROR_UNKNOWN, "Set level to plugin fail");
         } else {
             MEDIA_LOG_W("Get VIDEO_H264_LEVEL, failed.");
         }
@@ -359,10 +348,11 @@ ErrorCode VideoEncoderFilter::ConfigurePluginParams()
             MEDIA_LOG_W("Set extradata to plugin fail");
         }
     }
-    MEDIA_LOG_D("ConfigurePluginParams success, mime: " PUBLIC_LOG_S ", width: " PUBLIC_LOG_U32 ", height: "
-                PUBLIC_LOG_U32 ", format: " PUBLIC_LOG_S ", bitRate: " PUBLIC_LOG_D64 ", frameRate: " PUBLIC_LOG_U32,
-                vencFormat_.mime.c_str(), vencFormat_.width, vencFormat_.height,
-                Plugin::GetVideoPixelFormatNameStr(vencFormat_.format), vencFormat_.bitRate, vencFormat_.frameRate);
+    MEDIA_LOG_D("ConfigurePluginParams success, mime: " PUBLIC_LOG_S ", width: " PUBLIC_LOG_U32
+                ", height: " PUBLIC_LOG_U32 ", format: " PUBLIC_LOG_S ", bitRate: " PUBLIC_LOG_D64
+                ", frameRate: " PUBLIC_LOG_U32,
+        vencFormat_.mime.c_str(), vencFormat_.width, vencFormat_.height,
+        Plugin::GetVideoPixelFormatNameStr(vencFormat_.format), vencFormat_.bitRate, vencFormat_.frameRate);
     return ErrorCode::SUCCESS;
 }
 
@@ -385,8 +375,7 @@ ErrorCode VideoEncoderFilter::ConfigurePluginOutputBuffers()
 
 ErrorCode VideoEncoderFilter::ConfigurePlugin()
 {
-    FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->SetDataCallback(dataCallback_)),
-        "Set plugin callback fail");
+    FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->SetDataCallback(dataCallback_)), "Set plugin callback fail");
     FAIL_RETURN_MSG(ConfigurePluginOutputBuffers(), "Configure plugin output buffers error");
     FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->Prepare()), "Prepare plugin fail");
     return TranslatePluginStatus(plugin_->Start());
@@ -469,7 +458,7 @@ void VideoEncoderFilter::FlushEnd()
 
 ErrorCode VideoEncoderFilter::Stop()
 {
-    FALSE_RETURN_V_MSG_W(plugin_!= nullptr, ErrorCode::ERROR_NULL_POINTER, "plugin is null");
+    FALSE_RETURN_V_MSG_W(plugin_ != nullptr, ErrorCode::ERROR_NULL_POINTER, "plugin is null");
     FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->Flush()), "Flush plugin fail");
     FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->Stop()), "Stop plugin fail");
     isStop_ = true;

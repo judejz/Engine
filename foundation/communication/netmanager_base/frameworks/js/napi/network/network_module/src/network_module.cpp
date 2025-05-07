@@ -37,11 +37,11 @@ napi_value NetworkModule::InitNetworkModule(napi_env env, napi_value exports)
     observer->SetManager(manager);
     g_observerMap[manager] = observer;
 
-    auto finalizer = [](napi_env, void *data, void *) {
-        auto manager = reinterpret_cast<EventManager *>(data);
+    auto finalizer = [](napi_env, void* data, void*) {
+        auto manager = reinterpret_cast<EventManager*>(data);
         manager->SetInvalid();
     };
-    napi_wrap(env, exports, reinterpret_cast<void *>(manager), finalizer, nullptr, nullptr);
+    napi_wrap(env, exports, reinterpret_cast<void*>(manager), finalizer, nullptr, nullptr);
     NapiUtils::SetEnvValid(env);
     napi_add_env_cleanup_hook(env, NapiUtils::HookForEnvCleanup, env);
     return exports;
@@ -58,8 +58,7 @@ napi_value NetworkModule::Subscribe(napi_env env, napi_callback_info info)
 {
     NETMANAGER_BASE_LOGI("Subscribe is called");
     return ModuleTemplate::Interface<SubscribeContext>(env, info, "SystemNetworkSubscribe", nullptr,
-                                                       NetworkAsyncWork::ExecSubscribe,
-                                                       NetworkAsyncWork::SubscribeCallback);
+        NetworkAsyncWork::ExecSubscribe, NetworkAsyncWork::SubscribeCallback);
 }
 
 napi_value NetworkModule::Unsubscribe(napi_env env, napi_callback_info info)

@@ -23,12 +23,12 @@ protected:
     constexpr NonCopyable() = default;
     ~NonCopyable() = default;
 
-    NonCopyable(NonCopyable &&) = default;
-    NonCopyable &operator=(NonCopyable &&) = default;
+    NonCopyable(NonCopyable&&) = default;
+    NonCopyable& operator=(NonCopyable&&) = default;
 
 private:
-    NonCopyable(const NonCopyable &) = delete;
-    void operator=(const NonCopyable &) = delete;
+    NonCopyable(const NonCopyable&) = delete;
+    void operator=(const NonCopyable&) = delete;
 };
 
 class RejectMovable {
@@ -36,12 +36,12 @@ protected:
     constexpr RejectMovable() = default;
     ~RejectMovable() = default;
 
-    RejectMovable(const RejectMovable &) = default;
-    RejectMovable &operator=(const RejectMovable &) = default;
+    RejectMovable(const RejectMovable&) = default;
+    RejectMovable& operator=(const RejectMovable&) = default;
 
 private:
-    RejectMovable(RejectMovable &&) = delete;
-    void operator=(RejectMovable &&) = delete;
+    RejectMovable(RejectMovable&&) = delete;
+    void operator=(RejectMovable&&) = delete;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

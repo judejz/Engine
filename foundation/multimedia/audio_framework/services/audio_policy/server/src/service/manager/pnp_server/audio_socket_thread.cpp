@@ -46,18 +46,17 @@ AudioEvent AudioSocketThread::audioSocketEvent_ = {
 
 AudioDevBusUsbDevice g_audioUsbDeviceList[AUDIO_UEVENT_USB_DEVICE_COUNT] = {};
 
-bool AudioSocketThread::IsUpdatePnpDeviceState(AudioEvent *pnpDeviceEvent)
+bool AudioSocketThread::IsUpdatePnpDeviceState(AudioEvent* pnpDeviceEvent)
 {
     if (pnpDeviceEvent->eventType == audioSocketEvent_.eventType &&
-        pnpDeviceEvent->deviceType == audioSocketEvent_.deviceType &&
-        pnpDeviceEvent->name == audioSocketEvent_.name &&
+        pnpDeviceEvent->deviceType == audioSocketEvent_.deviceType && pnpDeviceEvent->name == audioSocketEvent_.name &&
         pnpDeviceEvent->address == audioSocketEvent_.address) {
         return false;
     }
     return true;
 }
 
-void AudioSocketThread::UpdatePnpDeviceState(AudioEvent *pnpDeviceEvent)
+void AudioSocketThread::UpdatePnpDeviceState(AudioEvent* pnpDeviceEvent)
 {
     audioSocketEvent_.eventType = pnpDeviceEvent->eventType;
     audioSocketEvent_.deviceType = pnpDeviceEvent->deviceType;
@@ -65,7 +64,7 @@ void AudioSocketThread::UpdatePnpDeviceState(AudioEvent *pnpDeviceEvent)
     audioSocketEvent_.address = pnpDeviceEvent->address;
 }
 
-int AudioSocketThread::AudioPnpUeventOpen(int *fd)
+int AudioSocketThread::AudioPnpUeventOpen(int* fd)
 {
     int socketFd = -1;
     int buffSize = UEVENT_SOCKET_BUFF_SIZE;
@@ -98,7 +97,7 @@ int AudioSocketThread::AudioPnpUeventOpen(int *fd)
         return ERROR;
     }
 
-    if (::bind(socketFd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+    if (::bind(socketFd, (struct sockaddr*)&addr, sizeof(addr)) < 0) {
         AUDIO_ERR_LOG("bind socket failed, %{public}d", errno);
         close(socketFd);
         return ERROR;
@@ -108,12 +107,12 @@ int AudioSocketThread::AudioPnpUeventOpen(int *fd)
     return SUCCESS;
 }
 
-ssize_t AudioSocketThread::AudioPnpReadUeventMsg(int sockFd, char *buffer, size_t length)
+ssize_t AudioSocketThread::AudioPnpReadUeventMsg(int sockFd, char* buffer, size_t length)
 {
-    char credMsg[CMSG_SPACE(sizeof(struct ucred))] = {0};
+    char credMsg[CMSG_SPACE(sizeof(struct ucred))] = { 0 };
     iovec iov;
     sockaddr_nl addr;
-    msghdr msghdr = {0};
+    msghdr msghdr = { 0 };
 
     memset_s(&addr, sizeof(addr), 0, sizeof(addr));
 
@@ -131,7 +130,7 @@ ssize_t AudioSocketThread::AudioPnpReadUeventMsg(int sockFd, char *buffer, size_
     if (len <= 0) {
         return ERROR;
     }
-    cmsghdr *hdr = CMSG_FIRSTHDR(&msghdr);
+    cmsghdr* hdr = CMSG_FIRSTHDR(&msghdr);
     if (hdr == NULL || hdr->cmsg_type != SCM_CREDENTIALS) {
         AUDIO_ERR_LOG("Unexpected control message, ignored");
         *buffer = '\0';
@@ -140,7 +139,7 @@ ssize_t AudioSocketThread::AudioPnpReadUeventMsg(int sockFd, char *buffer, size_
     return len;
 }
 
-int32_t AudioSocketThread::SetAudioPnpServerEventValue(AudioEvent *audioEvent, struct AudioPnpUevent *audioPnpUevent)
+int32_t AudioSocketThread::SetAudioPnpServerEventValue(AudioEvent* audioEvent, struct AudioPnpUevent* audioPnpUevent)
 {
     if (strncmp(audioPnpUevent->subSystem, UEVENT_SUBSYSTEM_SWITCH, strlen(UEVENT_SUBSYSTEM_SWITCH)) == 0) {
         static uint32_t h2wTypeLast = AUDIO_HEADSET;
@@ -192,14 +191,14 @@ int32_t AudioSocketThread::SetAudioPnpServerEventValue(AudioEvent *audioEvent, s
     return SUCCESS;
 }
 
-int32_t AudioSocketThread::AudioAnalogHeadsetDetectDevice(struct AudioPnpUevent *audioPnpUevent)
+int32_t AudioSocketThread::AudioAnalogHeadsetDetectDevice(struct AudioPnpUevent* audioPnpUevent)
 {
     AudioEvent audioEvent;
     if (audioPnpUevent == NULL) {
         AUDIO_ERR_LOG("audioPnpUevent is null!");
         return HDF_ERR_INVALID_PARAM;
     }
- 
+
     if (SetAudioPnpServerEventValue(&audioEvent, audioPnpUevent) != SUCCESS) {
         return ERROR;
     }
@@ -216,7 +215,7 @@ int32_t AudioSocketThread::AudioAnalogHeadsetDetectDevice(struct AudioPnpUevent 
     return SUCCESS;
 }
 
-int32_t AudioSocketThread::CheckUsbDesc(struct UsbDevice *usbDevice)
+int32_t AudioSocketThread::CheckUsbDesc(struct UsbDevice* usbDevice)
 {
     if (usbDevice->descLen > USB_DES_LEN_MAX) {
         AUDIO_ERR_LOG("usbDevice->descLen is more than USB_DES_LEN_MAX");
@@ -255,14 +254,14 @@ int32_t AudioSocketThread::CheckUsbDesc(struct UsbDevice *usbDevice)
     return SUCCESS;
 }
 
-int32_t AudioSocketThread::ReadAndScanUsbDev(const char *devPath)
+int32_t AudioSocketThread::ReadAndScanUsbDev(const char* devPath)
 {
-    FILE *fp = NULL;
+    FILE* fp = NULL;
     struct UsbDevice usbDevice;
     size_t len;
     errno_t error;
     uint32_t tryTime = 0;
-    char realpathRes[PATH_MAX + 1] = {'\0'};
+    char realpathRes[PATH_MAX + 1] = { '\0' };
 
     if (devPath == NULL) {
         AUDIO_ERR_LOG("audio devPath null");
@@ -271,8 +270,8 @@ int32_t AudioSocketThread::ReadAndScanUsbDev(const char *devPath)
 
     while (tryTime < AUDIO_DEVICE_WAIT_TRY_TIME) {
         if (realpath(devPath, realpathRes) != NULL || (strlen(devPath) > PATH_MAX)) {
-            AUDIO_INFO_LOG("audio try[%{public}d] realpath fail[%{public}d] realpathRes [%{public}s]",
-                tryTime, errno, realpathRes);
+            AUDIO_INFO_LOG("audio try[%{public}d] realpath fail[%{public}d] realpathRes [%{public}s]", tryTime, errno,
+                realpathRes);
             break;
         }
         tryTime++;
@@ -293,8 +292,7 @@ int32_t AudioSocketThread::ReadAndScanUsbDev(const char *devPath)
     }
     fclose(fp);
 
-    error = strncpy_s((char *)usbDevice.devName, sizeof(usbDevice.devName), realpathRes,
-        sizeof(usbDevice.devName) - 1);
+    error = strncpy_s((char*)usbDevice.devName, sizeof(usbDevice.devName), realpathRes, sizeof(usbDevice.devName) - 1);
     if (error != EOK) {
         AUDIO_ERR_LOG("audio realpath strncpy fail");
         return ERROR;
@@ -304,7 +302,7 @@ int32_t AudioSocketThread::ReadAndScanUsbDev(const char *devPath)
     return CheckUsbDesc(&usbDevice);
 }
 
-bool AudioSocketThread::FindAudioUsbDevice(const char *devName)
+bool AudioSocketThread::FindAudioUsbDevice(const char* devName)
 {
     if (strlen(devName) > USB_DEV_NAME_LEN_MAX - 1) {
         AUDIO_ERR_LOG("find usb audio device name exceed max len");
@@ -313,14 +311,14 @@ bool AudioSocketThread::FindAudioUsbDevice(const char *devName)
 
     for (uint32_t count = 0; count < AUDIO_UEVENT_USB_DEVICE_COUNT; count++) {
         if (g_audioUsbDeviceList[count].isUsed &&
-            (strncmp((char *)g_audioUsbDeviceList[count].devName, devName, strlen(devName)) == EOK)) {
+            (strncmp((char*)g_audioUsbDeviceList[count].devName, devName, strlen(devName)) == EOK)) {
             return true;
         }
     }
     return false;
 }
 
-bool AudioSocketThread::AddAudioUsbDevice(const char *devName)
+bool AudioSocketThread::AddAudioUsbDevice(const char* devName)
 {
     if (strlen(devName) > USB_DEV_NAME_LEN_MAX - 1) {
         AUDIO_ERR_LOG("add usb audio device name exceed max len");
@@ -336,8 +334,8 @@ bool AudioSocketThread::AddAudioUsbDevice(const char *devName)
         if (g_audioUsbDeviceList[count].isUsed) {
             continue;
         }
-        if (strncpy_s((char *)g_audioUsbDeviceList[count].devName, USB_DEV_NAME_LEN_MAX, devName, strlen(devName))
-            != EOK) {
+        if (strncpy_s((char*)g_audioUsbDeviceList[count].devName, USB_DEV_NAME_LEN_MAX, devName, strlen(devName)) !=
+            EOK) {
             AUDIO_ERR_LOG("add usb audio device name fail");
             return false;
         }
@@ -348,16 +346,19 @@ bool AudioSocketThread::AddAudioUsbDevice(const char *devName)
     return false;
 }
 
-bool AudioSocketThread::CheckAudioUsbDevice(const char *devName)
+bool AudioSocketThread::CheckAudioUsbDevice(const char* devName)
 {
     int32_t state = 0;
     int32_t len;
-    char subDir[USB_DEV_NAME_LEN_MAX] = {0};
+    char subDir[USB_DEV_NAME_LEN_MAX] = { 0 };
 
     if (*devName == '\0') {
         return false;
     }
-    len = snprintf_s(subDir, USB_DEV_NAME_LEN_MAX, USB_DEV_NAME_LEN_MAX - 1, "/dev/" "%s", devName);
+    len = snprintf_s(subDir, USB_DEV_NAME_LEN_MAX, USB_DEV_NAME_LEN_MAX - 1,
+        "/dev/"
+        "%s",
+        devName);
     if (len < 0) {
         AUDIO_ERR_LOG("audio snprintf dev dir fail");
         return false;
@@ -371,7 +372,7 @@ bool AudioSocketThread::CheckAudioUsbDevice(const char *devName)
     return false;
 }
 
-bool AudioSocketThread::DeleteAudioUsbDevice(const char *devName)
+bool AudioSocketThread::DeleteAudioUsbDevice(const char* devName)
 {
     if (strlen(devName) > USB_DEV_NAME_LEN_MAX - 1) {
         AUDIO_ERR_LOG("delete usb audio device name exceed max len");
@@ -380,7 +381,7 @@ bool AudioSocketThread::DeleteAudioUsbDevice(const char *devName)
 
     for (uint32_t count = 0; count < AUDIO_UEVENT_USB_DEVICE_COUNT; count++) {
         if (g_audioUsbDeviceList[count].isUsed &&
-            strncmp((char *)g_audioUsbDeviceList[count].devName, devName, strlen(devName)) == EOK) {
+            strncmp((char*)g_audioUsbDeviceList[count].devName, devName, strlen(devName)) == EOK) {
             g_audioUsbDeviceList[count].isUsed = false;
             AUDIO_INFO_LOG("delete usb audio device name[%{public}s]", devName);
             return true;
@@ -390,15 +391,14 @@ bool AudioSocketThread::DeleteAudioUsbDevice(const char *devName)
     return false;
 }
 
-int32_t AudioSocketThread::AudioDpDetectDevice(struct AudioPnpUevent *audioPnpUevent)
+int32_t AudioSocketThread::AudioDpDetectDevice(struct AudioPnpUevent* audioPnpUevent)
 {
-    AudioEvent audioEvent = {0};
+    AudioEvent audioEvent = { 0 };
     if (audioPnpUevent == NULL) {
         return HDF_ERR_INVALID_PARAM;
     }
     if ((strcmp(audioPnpUevent->subSystem, "switch") != 0) ||
-        (strstr(audioPnpUevent->switchName, "hdmi_audio") == NULL) ||
-        (strcmp(audioPnpUevent->action, "change") != 0)) {
+        (strstr(audioPnpUevent->switchName, "hdmi_audio") == NULL) || (strcmp(audioPnpUevent->action, "change") != 0)) {
         return HDF_ERR_INVALID_PARAM;
     }
 
@@ -416,15 +416,15 @@ int32_t AudioSocketThread::AudioDpDetectDevice(struct AudioPnpUevent *audioPnpUe
 
     auto portBegin = switchNameStr.find("device_port=");
     if (portBegin != switchNameStr.npos) {
-        audioEvent.name = switchNameStr.substr(portBegin + std::strlen("device_port="),
-            switchNameStr.length() - portBegin - std::strlen("device_port="));
+        audioEvent.name = switchNameStr.substr(
+            portBegin + std::strlen("device_port="), switchNameStr.length() - portBegin - std::strlen("device_port="));
     }
-    
+
     auto addressBegin = switchNameStr.find("hdmi_audio");
     auto addressEnd = switchNameStr.find_first_of("device_port", portBegin);
     if (addressEnd != switchNameStr.npos) {
-        std::string portId = switchNameStr.substr(addressBegin + std::strlen("hdmi_audio"),
-            addressEnd - addressBegin - std::strlen("hdmi_audio")-1);
+        std::string portId = switchNameStr.substr(
+            addressBegin + std::strlen("hdmi_audio"), addressEnd - addressBegin - std::strlen("hdmi_audio") - 1);
         audioEvent.address = portId;
         AUDIO_INFO_LOG("audio dp device portId:[%{public}s]", portId.c_str());
     }
@@ -443,9 +443,9 @@ int32_t AudioSocketThread::AudioDpDetectDevice(struct AudioPnpUevent *audioPnpUe
     return SUCCESS;
 }
 
-int32_t AudioSocketThread::AudioUsbHeadsetDetectDevice(struct AudioPnpUevent *audioPnpUevent)
+int32_t AudioSocketThread::AudioUsbHeadsetDetectDevice(struct AudioPnpUevent* audioPnpUevent)
 {
-    AudioEvent audioEvent = {0};
+    AudioEvent audioEvent = { 0 };
 
     if (audioPnpUevent == NULL) {
         return HDF_ERR_INVALID_PARAM;
@@ -491,9 +491,9 @@ int32_t AudioSocketThread::AudioUsbHeadsetDetectDevice(struct AudioPnpUevent *au
     return SUCCESS;
 }
 
-bool AudioSocketThread::AudioPnpUeventParse(const char *msg, const ssize_t strLength)
+bool AudioSocketThread::AudioPnpUeventParse(const char* msg, const ssize_t strLength)
 {
-    struct AudioPnpUevent audioPnpUevent = {"", "", "", "", "", "", "", "", ""};
+    struct AudioPnpUevent audioPnpUevent = { "", "", "", "", "", "", "", "", "" };
 
     if (strncmp(msg, "libudev", strlen("libudev")) == 0) {
         return false;
@@ -504,21 +504,17 @@ bool AudioSocketThread::AudioPnpUeventParse(const char *msg, const ssize_t strLe
         return false;
     }
     AUDIO_DEBUG_LOG("Param strLength: %{public}zu msg:[%{public}s] len:[%{public}zu]", strLength, msg, strlen(msg));
-    for (const char *msgTmp = msg; msgTmp < (msg + strLength);) {
+    for (const char* msgTmp = msg; msgTmp < (msg + strLength);) {
         if (*msgTmp == '\0') {
             msgTmp++;
             continue;
         }
         AUDIO_DEBUG_LOG("Param msgTmp:[%{public}s] len:[%{public}zu]", msgTmp, strlen(msgTmp));
-        const char *arrStrTmp[UEVENT_ARR_SIZE] = {
-            UEVENT_ACTION, UEVENT_DEV_NAME, UEVENT_NAME, UEVENT_STATE, UEVENT_DEVTYPE,
-            UEVENT_SUBSYSTEM, UEVENT_SWITCH_NAME, UEVENT_SWITCH_STATE, UEVENT_HDI_NAME
-        };
-        const char **arrVarTmp[UEVENT_ARR_SIZE] = {
-            &audioPnpUevent.action, &audioPnpUevent.devName, &audioPnpUevent.name,
-            &audioPnpUevent.state, &audioPnpUevent.devType, &audioPnpUevent.subSystem,
-            &audioPnpUevent.switchName, &audioPnpUevent.switchState, &audioPnpUevent.hidName
-        };
+        const char* arrStrTmp[UEVENT_ARR_SIZE] = { UEVENT_ACTION, UEVENT_DEV_NAME, UEVENT_NAME, UEVENT_STATE,
+            UEVENT_DEVTYPE, UEVENT_SUBSYSTEM, UEVENT_SWITCH_NAME, UEVENT_SWITCH_STATE, UEVENT_HDI_NAME };
+        const char** arrVarTmp[UEVENT_ARR_SIZE] = { &audioPnpUevent.action, &audioPnpUevent.devName,
+            &audioPnpUevent.name, &audioPnpUevent.state, &audioPnpUevent.devType, &audioPnpUevent.subSystem,
+            &audioPnpUevent.switchName, &audioPnpUevent.switchState, &audioPnpUevent.hidName };
         for (int count = 0; count < UEVENT_ARR_SIZE; count++) {
             if (strncmp(msgTmp, arrStrTmp[count], strlen(arrStrTmp[count])) == 0) {
                 msgTmp += strlen(arrStrTmp[count]);
@@ -542,10 +538,10 @@ bool AudioSocketThread::AudioPnpUeventParse(const char *msg, const ssize_t strLe
     return false;
 }
 
-int32_t AudioSocketThread::DetectAnalogHeadsetState(AudioEvent *audioEvent)
+int32_t AudioSocketThread::DetectAnalogHeadsetState(AudioEvent* audioEvent)
 {
     int8_t state = 0;
-    FILE *fp = fopen(SWITCH_STATE_PATH, "r");
+    FILE* fp = fopen(SWITCH_STATE_PATH, "r");
     if (fp == NULL) {
         AUDIO_ERR_LOG("audio open switch state node fail, %{public}d", errno);
         return HDF_ERR_INVALID_PARAM;
@@ -572,7 +568,7 @@ int32_t AudioSocketThread::DetectAnalogHeadsetState(AudioEvent *audioEvent)
 
 void AudioSocketThread::UpdateDeviceState(AudioEvent audioEvent)
 {
-    char pnpInfo[AUDIO_EVENT_INFO_LEN_MAX] = {0};
+    char pnpInfo[AUDIO_EVENT_INFO_LEN_MAX] = { 0 };
     int32_t ret;
     if (!IsUpdatePnpDeviceState(&audioEvent)) {
         AUDIO_ERR_LOG("audio first pnp device[%{public}u] state[%{public}u] not need flush !", audioEvent.deviceType,
@@ -590,7 +586,7 @@ void AudioSocketThread::UpdateDeviceState(AudioEvent audioEvent)
     return;
 }
 
-inline bool AudioSocketThread::IsBadName(const char *name)
+inline bool AudioSocketThread::IsBadName(const char* name)
 {
     if (*name == '\0') {
         AUDIO_ERR_LOG("name is null");
@@ -606,13 +602,13 @@ inline bool AudioSocketThread::IsBadName(const char *name)
     return false;
 }
 
-int32_t AudioSocketThread::ScanUsbBusSubDir(const char *subDir)
+int32_t AudioSocketThread::ScanUsbBusSubDir(const char* subDir)
 {
     int32_t len;
-    DIR *devDir = NULL;
-    dirent *dirEnt = NULL;
+    DIR* devDir = NULL;
+    dirent* dirEnt = NULL;
 
-    char devName[USB_DEV_NAME_LEN_MAX] = {0};
+    char devName[USB_DEV_NAME_LEN_MAX] = { 0 };
 
     devDir = opendir(subDir);
     if (devDir == NULL) {
@@ -626,8 +622,7 @@ int32_t AudioSocketThread::ScanUsbBusSubDir(const char *subDir)
             continue;
         }
 
-        len = snprintf_s(devName, USB_DEV_NAME_LEN_MAX, USB_DEV_NAME_LEN_MAX - 1, "%s/%s", subDir,
-            dirEnt->d_name);
+        len = snprintf_s(devName, USB_DEV_NAME_LEN_MAX, USB_DEV_NAME_LEN_MAX - 1, "%s/%s", subDir, dirEnt->d_name);
         if (len < 0) {
             AUDIO_ERR_LOG("audio snprintf dev dir fail");
             state = ERROR;
@@ -637,7 +632,7 @@ int32_t AudioSocketThread::ScanUsbBusSubDir(const char *subDir)
         AUDIO_DEBUG_LOG("audio usb dir[%{public}s]", devName);
         state = ReadAndScanUsbDev(devName);
         if (state == AUDIO_DEVICE_ONLINE) {
-            char *subDevName = devName + strlen("/dev/");
+            char* subDevName = devName + strlen("/dev/");
             AUDIO_ERR_LOG("audio sub dev dir=[%{public}s]", subDevName);
             if (AddAudioUsbDevice(subDevName)) {
                 AUDIO_ERR_LOG("audio add usb audio device success");
@@ -650,13 +645,13 @@ int32_t AudioSocketThread::ScanUsbBusSubDir(const char *subDir)
     return state;
 }
 
-int32_t AudioSocketThread::DetectUsbHeadsetState(AudioEvent *audioEvent)
+int32_t AudioSocketThread::DetectUsbHeadsetState(AudioEvent* audioEvent)
 {
     int32_t len;
-    DIR *busDir = NULL;
-    dirent *dirEnt = NULL;
+    DIR* busDir = NULL;
+    dirent* dirEnt = NULL;
 
-    char subDir[USB_DEV_NAME_LEN_MAX] = {0};
+    char subDir[USB_DEV_NAME_LEN_MAX] = { 0 };
 
     busDir = opendir(DEV_BUS_USB_DIR);
     if (busDir == NULL) {
@@ -670,8 +665,7 @@ int32_t AudioSocketThread::DetectUsbHeadsetState(AudioEvent *audioEvent)
             continue;
         }
 
-        len = snprintf_s(subDir, USB_DEV_NAME_LEN_MAX, USB_DEV_NAME_LEN_MAX - 1, DEV_BUS_USB_DIR "/%s",
-            dirEnt->d_name);
+        len = snprintf_s(subDir, USB_DEV_NAME_LEN_MAX, USB_DEV_NAME_LEN_MAX - 1, DEV_BUS_USB_DIR "/%s", dirEnt->d_name);
         if (len < 0) {
             AUDIO_ERR_LOG("audio snprintf dev dir fail");
             break;

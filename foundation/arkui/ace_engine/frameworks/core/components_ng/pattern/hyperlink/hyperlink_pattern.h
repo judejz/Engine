@@ -65,7 +65,7 @@ private:
     RefPtr<InputEvent> onHoverEvent_;
     RefPtr<InputEvent> onMouseEvent_;
     RefPtr<ClickEvent> clickListener_;
-    
+
     ACE_DISALLOW_COPY_AND_MOVE(HyperlinkPattern);
 };
 } // namespace OHOS::Ace::NG

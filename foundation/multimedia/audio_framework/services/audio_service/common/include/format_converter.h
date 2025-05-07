@@ -23,8 +23,8 @@ namespace OHOS {
 namespace AudioStandard {
 class FormatConverter {
 public:
-    static int32_t S16MonoToS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstDesc);
-    static int32_t S16StereoToS16Mono(const BufferDesc &srcDesc, const BufferDesc &dstDesc);
+    static int32_t S16MonoToS16Stereo(const BufferDesc& srcDesc, const BufferDesc& dstDesc);
+    static int32_t S16StereoToS16Mono(const BufferDesc& srcDesc, const BufferDesc& dstDesc);
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -29,9 +29,9 @@ namespace NetManagerStandard {
 class SetGlobalHttpProxyContext : public BaseContext {
 public:
     SetGlobalHttpProxyContext() = delete;
-    SetGlobalHttpProxyContext(napi_env env, EventManager *manager);
+    SetGlobalHttpProxyContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     HttpProxy httpProxy_;

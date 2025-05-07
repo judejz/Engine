@@ -34,7 +34,7 @@ public:
     };
 
     virtual int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) = 0;
+        const sptr<IRemoteObject>& listener, sptr<IRemoteObject>& stubObject) = 0;
 
     DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecServiceInterface");
 };

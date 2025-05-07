@@ -67,19 +67,18 @@ napi_value JsWindowStage::OnLoadContent(napi_env env, napi_callback_info info, b
     }
 
     napi_value result = nullptr;
-    NapiAsyncTask::CompleteCallback complete =
-        [weak = windowStage_, storageRef, contextUrl, isLoadedByName](napi_env env, NapiAsyncTask& task,
-            int32_t status) {
-            auto weakStage = weak.lock();
-            if (weakStage == nullptr || weakStage->GetMainWindow() == nullptr) {
-                WLOGE("JsWindowStage::OnLoadContent : no main window");
-                task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
-                return;
-            }
-            LoadContentTask(env, storageRef, contextUrl, weakStage->GetMainWindow(), task, isLoadedByName);
-        };
-    NapiAsyncTask::Schedule("JsWindowStage::OnLoadContent",
-        env, CreateAsyncTaskWithLastParam(env, callback, nullptr, std::move(complete), &result));
+    NapiAsyncTask::CompleteCallback complete = [weak = windowStage_, storageRef, contextUrl, isLoadedByName](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
+        auto weakStage = weak.lock();
+        if (weakStage == nullptr || weakStage->GetMainWindow() == nullptr) {
+            WLOGE("JsWindowStage::OnLoadContent : no main window");
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
+            return;
+        }
+        LoadContentTask(env, storageRef, contextUrl, weakStage->GetMainWindow(), task, isLoadedByName);
+    };
+    NapiAsyncTask::Schedule("JsWindowStage::OnLoadContent", env,
+        CreateAsyncTaskWithLastParam(env, callback, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -105,30 +104,30 @@ napi_value JsWindowStage::OnGetMainWindow(napi_env env, napi_callback_info info)
     }
     WLOGD("JsWindowStage::OnGetMainWindow : processing...");
     napi_value result = nullptr;
-    NapiAsyncTask::CompleteCallback complete =
-        [weak = windowStage_](napi_env env, NapiAsyncTask& task, int32_t status) {
-            auto weakStage = weak.lock();
-            if (weakStage == nullptr) {
-                task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
-                return;
-            }
-            auto window = weakStage->GetMainWindow();
-            if (window != nullptr) {
-                WLOGD("JsWindowStage::OnGetMainWindow : Get main window windowId=%{public}u, "
-                            "windowName=%{public}s",
-                    window->GetWindowId(), window->GetWindowName().c_str());
-                task.Resolve(env, OHOS::Rosen::CreateJsWindowObject(env, window));
-            } else {
-                task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY,
-                    "Get main window failed."));
-            }
-        };
+    NapiAsyncTask::CompleteCallback complete = [weak = windowStage_](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
+        auto weakStage = weak.lock();
+        if (weakStage == nullptr) {
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
+            return;
+        }
+        auto window = weakStage->GetMainWindow();
+        if (window != nullptr) {
+            WLOGD("JsWindowStage::OnGetMainWindow : Get main window windowId=%{public}u, "
+                  "windowName=%{public}s",
+                window->GetWindowId(), window->GetWindowName().c_str());
+            task.Resolve(env, OHOS::Rosen::CreateJsWindowObject(env, window));
+        } else {
+            task.Reject(
+                env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "Get main window failed."));
+        }
+    };
     napi_value callback = nullptr;
     if (argc > 0 && IsFunction(env, argv[0])) {
         callback = argv[0];
     }
-    NapiAsyncTask::Schedule("JsWindowStage::OnGetMainWindow",
-        env, CreateAsyncTaskWithLastParam(env, callback, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JsWindowStage::OnGetMainWindow", env,
+        CreateAsyncTaskWithLastParam(env, callback, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -195,8 +194,8 @@ napi_value JsWindowStage::OnEvent(napi_env env, napi_callback_info info)
         return CreateUndefined(env);
     }
     g_listenerManager->RegisterListener(env, window, eventString, CaseType::CASE_STAGE, argv[1]);
-    WLOGD("JsWindowStage::OnEvent : Window [%{public}u, %{public}s] register event %{public}s",
-        window->GetWindowId(), window->GetWindowName().c_str(), eventString.c_str());
+    WLOGD("JsWindowStage::OnEvent : Window [%{public}u, %{public}s] register event %{public}s", window->GetWindowId(),
+        window->GetWindowName().c_str(), eventString.c_str());
 
     return CreateUndefined(env);
 }
@@ -288,8 +287,8 @@ napi_value JsWindowStage::OnCreateSubWindow(napi_env env, napi_callback_info inf
         return CreateJsUndefined(env);
     }
 
-    NapiAsyncTask::CompleteCallback complete =
-        [weak = windowStage_, windowName](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weak = windowStage_, windowName](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindowStage = weak.lock();
         if (weakWindowStage == nullptr) {
             WLOGE("JsWindowStage::OnCreateSubWindow : Window scene is null");
@@ -299,8 +298,7 @@ napi_value JsWindowStage::OnCreateSubWindow(napi_env env, napi_callback_info inf
         auto window = weakWindowStage->CreateSubWindow(windowName);
         if (window == nullptr) {
             WLOGE("JsWindowStage::OnCreateSubWindow : create sub window failed");
-            task.Reject(env, CreateWindowsJsError(env,
-                WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "Get window failed"));
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "Get window failed"));
             return;
         }
         task.Resolve(env, CreateJsWindowObject(env, window));
@@ -343,17 +341,17 @@ napi_value JsWindowStage::OnGetSubWindow(napi_env env, napi_callback_info info)
         return CreateJsUndefined(env);
     }
 
-    NapiAsyncTask::CompleteCallback complete =
-        [weak = windowStage_](napi_env env, NapiAsyncTask& task, int32_t status) {
-            auto weakWindowStage = weak.lock();
-            if (weakWindowStage == nullptr) {
-                WLOGE("JsWindowStage::OnGetSubWindow : Window scene is nullptr");
-                task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
-                return;
-            }
-            std::vector<std::shared_ptr<Window>> subWindowVec = weakWindowStage->GetSubWindow();
-            task.Resolve(env, CreateJsSubWindowArrayObject(env, subWindowVec));
-            WLOGD("JsWindowStage::OnGetSubWindow : Get sub windows, size = %{public}zu", subWindowVec.size());
+    NapiAsyncTask::CompleteCallback complete = [weak = windowStage_](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
+        auto weakWindowStage = weak.lock();
+        if (weakWindowStage == nullptr) {
+            WLOGE("JsWindowStage::OnGetSubWindow : Window scene is nullptr");
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
+            return;
+        }
+        std::vector<std::shared_ptr<Window>> subWindowVec = weakWindowStage->GetSubWindow();
+        task.Resolve(env, CreateJsSubWindowArrayObject(env, subWindowVec));
+        WLOGD("JsWindowStage::OnGetSubWindow : Get sub windows, size = %{public}zu", subWindowVec.size());
     };
     napi_value callback = nullptr;
     if (argc >= 1 && IsFunction(env, argv[0])) {
@@ -373,16 +371,13 @@ void JsWindowStage::Finalizer(napi_env env, void* data, void* hint)
 napi_value CreateJsWindowStage(napi_env env, std::shared_ptr<Rosen::WindowStage> WindowStage)
 {
     WLOGD("CreateJsWindowStage");
-    const napi_property_descriptor props[] = {
-        DECLARE_NAPI_FUNCTION("loadContent", JsWindowStage::LoadContent),
+    const napi_property_descriptor props[] = { DECLARE_NAPI_FUNCTION("loadContent", JsWindowStage::LoadContent),
         DECLARE_NAPI_FUNCTION("loadContentByName", JsWindowStage::LoadContentByName),
         DECLARE_NAPI_FUNCTION("getMainWindow", JsWindowStage::GetMainWindow),
         DECLARE_NAPI_FUNCTION("getMainWindowSync", JsWindowStage::GetMainWindowSync),
         DECLARE_NAPI_FUNCTION("createSubWindow", JsWindowStage::CreateSubWindow),
         DECLARE_NAPI_FUNCTION("getSubWindow", JsWindowStage::GetSubWindow),
-        DECLARE_NAPI_FUNCTION("on", JsWindowStage::On),
-        DECLARE_NAPI_FUNCTION("off", JsWindowStage::Off)
-    };
+        DECLARE_NAPI_FUNCTION("on", JsWindowStage::On), DECLARE_NAPI_FUNCTION("off", JsWindowStage::Off) };
     std::unique_ptr<JsWindowStage> jsWindowStage = std::make_unique<JsWindowStage>(WindowStage);
     napi_value object = CreateObject(env, "JsWindowStage", props, sizeof(props) / sizeof(props[0]));
     if (object != nullptr) {

@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #define LOG_TAG "NapiRdbPredicates"
 #include "napi_rdb_predicates.h"
 
@@ -103,7 +103,7 @@ napi_value RdbPredicatesProxy::New(napi_env env, napi_callback_info info)
         RDB_NAPI_ASSERT(env, valueType == napi_string, std::make_shared<ParamError>("name", "a string"));
         std::string tableName = JSUtils::Convert2String(env, args[0]);
         RDB_NAPI_ASSERT(env, !tableName.empty(), std::make_shared<ParamError>("name", "not empty"));
-        auto *proxy = new (std::nothrow) RdbPredicatesProxy(tableName);
+        auto* proxy = new (std::nothrow) RdbPredicatesProxy(tableName);
         if (proxy == nullptr) {
             LOG_ERROR("RdbPredicatesProxy::New new failed, proxy is nullptr.");
             return nullptr;
@@ -145,8 +145,8 @@ napi_value RdbPredicatesProxy::NewInstance(napi_env env, std::shared_ptr<NativeR
         return nullptr;
     }
 
-    RdbPredicatesProxy *proxy = nullptr;
-    status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (status != napi_ok) {
         LOG_ERROR("RdbPredicatesProxy::NewInstance native instance is nullptr! napi_status:%{public}d!", status);
         return instance;
@@ -155,9 +155,9 @@ napi_value RdbPredicatesProxy::NewInstance(napi_env env, std::shared_ptr<NativeR
     return instance;
 }
 
-void RdbPredicatesProxy::Destructor(napi_env env, void *nativeObject, void *)
+void RdbPredicatesProxy::Destructor(napi_env env, void* nativeObject, void*)
 {
-    RdbPredicatesProxy *proxy = static_cast<RdbPredicatesProxy *>(nativeObject);
+    RdbPredicatesProxy* proxy = static_cast<RdbPredicatesProxy*>(nativeObject);
     delete proxy;
 }
 
@@ -166,24 +166,24 @@ RdbPredicatesProxy::~RdbPredicatesProxy()
     LOG_DEBUG("RdbPredicatesProxy destructor.");
 }
 
-RdbPredicatesProxy::RdbPredicatesProxy(std::string &tableName)
+RdbPredicatesProxy::RdbPredicatesProxy(std::string& tableName)
 {
     SetInstance(std::make_shared<NativeRdb::RdbPredicates>(tableName));
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::GetNativePredicates(napi_env env, napi_callback_info info, napi_value &thiz)
+RdbPredicatesProxy* RdbPredicatesProxy::GetNativePredicates(napi_env env, napi_callback_info info, napi_value& thiz)
 {
     auto status = napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr);
     RDB_NAPI_ASSERT(env, status == napi_ok && thiz != nullptr, std::make_shared<ParamError>("predicates", "null"));
-    RdbPredicatesProxy *proxy = nullptr;
-    status = napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    status = napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(
         env, status == napi_ok && proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldArrayByName(napi_env env, napi_callback_info info, napi_value &thiz,
-    std::vector<std::string> &fieldarray, const std::string fieldName, const std::string fieldType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldArrayByName(napi_env env, napi_callback_info info, napi_value& thiz,
+    std::vector<std::string>& fieldarray, const std::string fieldName, const std::string fieldType)
 {
     size_t argc = 1;
     napi_value args[1] = { nullptr };
@@ -199,14 +199,14 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldArrayByName(napi_env env, napi
     }
     RDB_NAPI_ASSERT(env, ret == napi_ok, std::make_shared<ParamError>(fieldName, "a " + fieldType + " array."));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldByName(
-    napi_env env, napi_callback_info info, napi_value &thiz, std::string &field, const std::string fieldName)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldByName(
+    napi_env env, napi_callback_info info, napi_value& thiz, std::string& field, const std::string fieldName)
 {
     size_t argc = 1;
     napi_value args[1] = { 0 };
@@ -216,14 +216,14 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldByName(
     field = JSUtils::Convert2String(env, args[0]);
     RDB_NAPI_ASSERT(env, !field.empty(), std::make_shared<ParamError>(fieldName, "not empty"));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseInt32FieldByName(
-    napi_env env, napi_callback_info info, napi_value &thiz, int32_t &field, const std::string fieldName)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseInt32FieldByName(
+    napi_env env, napi_callback_info info, napi_value& thiz, int32_t& field, const std::string fieldName)
 {
     size_t argc = 1;
     napi_value args[1] = { 0 };
@@ -233,14 +233,14 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseInt32FieldByName(
     napi_status status = napi_get_value_int32(env, args[0], &field);
     RDB_NAPI_ASSERT(env, status == napi_ok, std::make_shared<ParamError>(fieldName, "a number."));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndValueArray(napi_env env, napi_callback_info info,
-    napi_value &thiz, std::string &field, std::vector<ValueObject> &value, const std::string valueType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldAndValueArray(napi_env env, napi_callback_info info, napi_value& thiz,
+    std::string& field, std::vector<ValueObject>& value, const std::string valueType)
 {
     size_t argc = 2;
     napi_value args[2] = { 0 };
@@ -254,14 +254,14 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndValueArray(napi_env env, na
     int32_t ret = JSUtils::Convert2Value(env, args[1], value);
     RDB_NAPI_ASSERT(env, ret == napi_ok, std::make_shared<ParamError>("value", "a " + valueType + " array."));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndValue(napi_env env, napi_callback_info info, napi_value &thiz,
-    std::string &field, ValueObject &value, const std::string valueType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldAndValue(napi_env env, napi_callback_info info, napi_value& thiz,
+    std::string& field, ValueObject& value, const std::string valueType)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     size_t argc = 2;
@@ -276,14 +276,14 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndValue(napi_env env, napi_ca
     int32_t ret = JSUtils::Convert2Value(env, args[1], value);
     RDB_NAPI_ASSERT(env, ret == napi_ok, std::make_shared<ParamError>("value", "a " + valueType + " array."));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndStringValue(napi_env env, napi_callback_info info,
-    napi_value &thiz, std::string &field, std::string &value, const std::string valueType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldAndStringValue(napi_env env, napi_callback_info info,
+    napi_value& thiz, std::string& field, std::string& value, const std::string valueType)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     size_t argc = 2;
@@ -298,14 +298,14 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndStringValue(napi_env env, n
     int32_t ret = JSUtils::Convert2Value(env, args[1], value);
     RDB_NAPI_ASSERT(env, ret == napi_ok, std::make_shared<ParamError>("value", "a string."));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldLowAndHigh(
-    napi_env env, napi_callback_info info, napi_value &thiz, std::string &field, ValueObject &low, ValueObject &high)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldLowAndHigh(
+    napi_env env, napi_callback_info info, napi_value& thiz, std::string& field, ValueObject& low, ValueObject& high)
 {
     size_t argc = 3;
     // 3 parameters need to converte to field, low, high
@@ -324,8 +324,8 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldLowAndHigh(
     ret = JSUtils::Convert2Value(env, args[2], high);
     RDB_NAPI_ASSERT(env, ret == napi_ok, std::make_shared<ParamError>("high", "a valueType."));
 
-    RdbPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
     return proxy;
 }
@@ -356,7 +356,7 @@ napi_value RdbPredicatesProxy::NotEqualTo(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::BeginWrap(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->BeginWrap();
     return thiz;
@@ -365,7 +365,7 @@ napi_value RdbPredicatesProxy::BeginWrap(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::EndWrap(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->EndWrap();
     return thiz;
@@ -374,7 +374,7 @@ napi_value RdbPredicatesProxy::EndWrap(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::Or(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->Or();
     return thiz;
@@ -383,7 +383,7 @@ napi_value RdbPredicatesProxy::Or(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::And(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->And();
     return thiz;
@@ -474,7 +474,6 @@ napi_value RdbPredicatesProxy::NotLike(napi_env env, napi_callback_info info)
     predicatesProxy->GetInstance()->NotLike(field, value);
     return thiz;
 }
-
 
 napi_value RdbPredicatesProxy::Glob(napi_env env, napi_callback_info info)
 {
@@ -578,7 +577,7 @@ napi_value RdbPredicatesProxy::OrderByDesc(napi_env env, napi_callback_info info
 napi_value RdbPredicatesProxy::Distinct(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->Distinct();
     return thiz;
@@ -590,11 +589,11 @@ napi_value RdbPredicatesProxy::Limit(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value args[2] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *proxy = nullptr;
-    auto status = napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    auto status = napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(
         env, status == napi_ok && proxy && proxy->GetInstance(), std::make_shared<ParamError>("predicates", "null"));
-    //Ensure that the number of parameters is 1 or 2
+    // Ensure that the number of parameters is 1 or 2
     RDB_NAPI_ASSERT(env, argc == 1 || argc == 2, std::make_shared<ParamNumError>("1 or 2"));
 
     int32_t offset = AbsPredicates::INIT_OFFSET_VALUE;
@@ -716,7 +715,7 @@ napi_value RdbPredicatesProxy::On(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::GetStatement(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
 
     std::string statement = predicatesProxy->GetInstance()->GetStatement();
@@ -726,7 +725,7 @@ napi_value RdbPredicatesProxy::GetStatement(napi_env env, napi_callback_info inf
 napi_value RdbPredicatesProxy::GetBindArgs(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
 
     std::vector<ValueObject> bindArgs = predicatesProxy->GetInstance()->GetBindArgs();
@@ -736,7 +735,7 @@ napi_value RdbPredicatesProxy::GetBindArgs(napi_env env, napi_callback_info info
 napi_value RdbPredicatesProxy::Clear(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->Clear();
     return thiz;
@@ -755,7 +754,7 @@ napi_value RdbPredicatesProxy::CrossJoin(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::GetJoinCount(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     int errCode = predicatesProxy->GetInstance()->GetJoinCount();
     return JSUtils::Convert2JSValue(env, errCode);
@@ -774,7 +773,7 @@ napi_value RdbPredicatesProxy::SetJoinCount(napi_env env, napi_callback_info inf
 napi_value RdbPredicatesProxy::GetJoinTypes(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     auto joinTypes = predicatesProxy->GetInstance()->GetJoinTypes();
     return JSUtils::Convert2JSValue(env, joinTypes);
@@ -783,7 +782,7 @@ napi_value RdbPredicatesProxy::GetJoinTypes(napi_env env, napi_callback_info inf
 napi_value RdbPredicatesProxy::GetJoinTableNames(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     auto joinTableNames = predicatesProxy->GetInstance()->GetJoinTableNames();
     return JSUtils::Convert2JSValue(env, joinTableNames);
@@ -792,7 +791,7 @@ napi_value RdbPredicatesProxy::GetJoinTableNames(napi_env env, napi_callback_inf
 napi_value RdbPredicatesProxy::GetJoinConditions(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     auto joinConditions = predicatesProxy->GetInstance()->GetJoinConditions();
     return JSUtils::Convert2JSValue(env, joinConditions);
@@ -846,7 +845,7 @@ napi_value RdbPredicatesProxy::InDevices(napi_env env, napi_callback_info info)
 napi_value RdbPredicatesProxy::InAllDevices(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    RdbPredicatesProxy *predicatesProxy = GetNativePredicates(env, info, thiz);
+    RdbPredicatesProxy* predicatesProxy = GetNativePredicates(env, info, thiz);
     CHECK_RETURN_NULL(predicatesProxy && predicatesProxy->GetInstance());
     predicatesProxy->GetInstance()->InAllDevices();
     return thiz;

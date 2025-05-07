@@ -35,7 +35,7 @@ void ErrorExit(j_common_ptr dinfo)
         return;
     }
     // dinfo->err really points to a ErrorMgr struct, so coerce pointer.
-    ErrorMgr *err = static_cast<ErrorMgr *>(dinfo->err);
+    ErrorMgr* err = static_cast<ErrorMgr*>(dinfo->err);
     (*dinfo->err->output_message)(dinfo);
     // return control to the setjmp point.
     longjmp(err->setjmp_buffer, SET_JUMP_VALUE);
@@ -59,7 +59,7 @@ void InitSrcStream(j_decompress_ptr dinfo) __attribute__((no_sanitize("cfi")))
         IMAGE_LOGE("init source stream error.");
         return;
     }
-    JpegSrcMgr *src = static_cast<JpegSrcMgr *>(dinfo->src);
+    JpegSrcMgr* src = static_cast<JpegSrcMgr*>(dinfo->src);
     src->next_input_byte = src->streamData.inputStreamBuffer;
     src->bytes_in_buffer = 0;
 }
@@ -71,7 +71,7 @@ boolean FillInputBuffer(j_decompress_ptr dinfo)
         IMAGE_LOGE("fill input buffer error, decompress struct is null.");
         return FALSE;
     }
-    JpegSrcMgr *src = static_cast<JpegSrcMgr *>(dinfo->src);
+    JpegSrcMgr* src = static_cast<JpegSrcMgr*>(dinfo->src);
     if ((src == nullptr) || (src->inputStream == nullptr)) {
         IMAGE_LOGE("fill input buffer error, source stream is null.");
         ERREXIT(dinfo, JERR_FILE_READ);
@@ -90,8 +90,8 @@ boolean FillInputBuffer(j_decompress_ptr dinfo)
     if (!src->inputStream->IsStreamCompleted() && src->streamData.dataSize < JPEG_BUFFER_SIZE) {
         uint32_t curr = src->inputStream->Tell();
         src->inputStream->Seek(curr - src->streamData.dataSize);
-        IMAGE_LOGD("fill input buffer seekTo=%{public}u, rewindSize=%{public}u.",
-            curr - src->streamData.dataSize, src->streamData.dataSize);
+        IMAGE_LOGD("fill input buffer seekTo=%{public}u, rewindSize=%{public}u.", curr - src->streamData.dataSize,
+            src->streamData.dataSize);
         return FALSE;
     }
     src->next_input_byte = src->streamData.inputStreamBuffer;
@@ -106,7 +106,7 @@ void SkipInputData(j_decompress_ptr dinfo, long numBytes)
         IMAGE_LOGE("skip input buffer error, decompress struct is null.");
         return;
     }
-    JpegSrcMgr *src = static_cast<JpegSrcMgr *>(dinfo->src);
+    JpegSrcMgr* src = static_cast<JpegSrcMgr*>(dinfo->src);
     if ((src == nullptr) || (src->inputStream == nullptr)) {
         IMAGE_LOGE("skip input buffer error, source stream is null.");
         ERREXIT(dinfo, JERR_FILE_READ);
@@ -134,8 +134,7 @@ void SkipInputData(j_decompress_ptr dinfo, long numBytes)
 }
 
 // this is called by jpeg_finish_decompress() after all data has been read. Often a no-op.
-void TermSrcStream(j_decompress_ptr dinfo)
-{}
+void TermSrcStream(j_decompress_ptr dinfo) {}
 
 // for destination manager
 // this is called by jpeg_start_compress() before any data is actually written.
@@ -145,7 +144,7 @@ void InitDstStream(j_compress_ptr cinfo)
         IMAGE_LOGE("init destination stream error.");
         return;
     }
-    JpegDstMgr *dest = static_cast<JpegDstMgr *>(cinfo->dest);
+    JpegDstMgr* dest = static_cast<JpegDstMgr*>(cinfo->dest);
     dest->next_output_byte = dest->buffer;
     dest->free_in_buffer = dest->bufferSize;
 }
@@ -157,7 +156,7 @@ boolean EmptyOutputBuffer(j_compress_ptr cinfo)
         IMAGE_LOGE("write output buffer error, compress struct is null.");
         return FALSE;
     }
-    JpegDstMgr *dest = static_cast<JpegDstMgr *>(cinfo->dest);
+    JpegDstMgr* dest = static_cast<JpegDstMgr*>(cinfo->dest);
     if ((dest == nullptr) || (dest->outputStream == nullptr)) {
         IMAGE_LOGE("write output buffer error, dest stream is null.");
         ERREXIT(cinfo, JERR_FILE_WRITE);
@@ -180,7 +179,7 @@ void TermDstStream(j_compress_ptr cinfo)
         IMAGE_LOGE("term output buffer error, compress struct is null.");
         return;
     }
-    JpegDstMgr *dest = static_cast<JpegDstMgr *>(cinfo->dest);
+    JpegDstMgr* dest = static_cast<JpegDstMgr*>(cinfo->dest);
     if ((dest == nullptr) || (dest->outputStream == nullptr)) {
         IMAGE_LOGE("term output buffer error, dest stream is null.");
         ERREXIT(cinfo, JERR_FILE_WRITE);

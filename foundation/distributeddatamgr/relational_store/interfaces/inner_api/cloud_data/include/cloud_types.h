@@ -22,12 +22,7 @@
 #include <map>
 
 namespace OHOS::CloudData {
-enum Role : int32_t {
-    ROLE_NIL = -1,
-    ROLE_INVITER,
-    ROLE_INVITEE,
-    ROLE_BUTT
-};
+enum Role : int32_t { ROLE_NIL = -1, ROLE_INVITER, ROLE_INVITEE, ROLE_BUTT };
 
 enum Confirmation : int32_t {
     CFM_NIL = -1,
@@ -66,7 +61,7 @@ struct QueryKey {
     std::string accountId;
     std::string bundleName;
     std::string storeId;
-    bool operator<(const QueryKey &queryKey) const
+    bool operator<(const QueryKey& queryKey) const
     {
         if (accountId < queryKey.accountId) {
             return true;
@@ -93,7 +88,7 @@ using Results = std::tuple<int32_t, std::string, std::vector<std::pair<int32_t, 
 using QueryResults = std::tuple<int32_t, std::string, Participants>;
 using QueryLastResults = std::map<std::string, CloudSyncInfo>;
 
-constexpr const char *DATA_CHANGE_EVENT_ID = "cloud_data_change";
+constexpr const char* DATA_CHANGE_EVENT_ID = "cloud_data_change";
 
 /**
  * Enumerates the error code of sharing invitation.
@@ -170,16 +165,8 @@ enum SharingCode : int32_t {
     CUSTOM_ERROR = 1000,
 };
 
-enum Strategy : uint32_t {
-    STRATEGY_HEAD,
-    STRATEGY_NETWORK = STRATEGY_HEAD,
-    STRATEGY_BUTT
-};
+enum Strategy : uint32_t { STRATEGY_HEAD, STRATEGY_NETWORK = STRATEGY_HEAD, STRATEGY_BUTT };
 
-enum NetWorkStrategy : uint32_t {
-    WIFI = 0x01,
-    CELLULAR = 0x02,
-    NETWORK_STRATEGY_BUTT
-};
+enum NetWorkStrategy : uint32_t { WIFI = 0x01, CELLULAR = 0x02, NETWORK_STRATEGY_BUTT };
 } // namespace OHOS::CloudData
 #endif // OHOS_DISTRIBUTED_DATA_CLOUD_CLOUD_TYPES_H

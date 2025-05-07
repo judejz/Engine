@@ -30,51 +30,49 @@ constexpr int ARRAY_SUBCRIPTOR_ONE = 1;
 constexpr int ARRAY_SUBCRIPTOR_TWO = 2;
 constexpr int PARAMS_NUM_TWO = 2;
 constexpr int PARAMS_NUM_THREE = 3;
-ResourceManagerNapiSyncImpl::ResourceManagerNapiSyncImpl()
-{}
+ResourceManagerNapiSyncImpl::ResourceManagerNapiSyncImpl() {}
 
-ResourceManagerNapiSyncImpl::~ResourceManagerNapiSyncImpl()
-{}
+ResourceManagerNapiSyncImpl::~ResourceManagerNapiSyncImpl() {}
 
 std::unordered_map<std::string, std::function<napi_value(napi_env&, napi_callback_info&)>>
     ResourceManagerNapiSyncImpl::syncFuncMatch {
-    {"GetStringSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringSync, _1, _2)},
-    {"GetStringByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringByNameSync, _1, _2)},
-    {"GetBoolean", std::bind(&ResourceManagerNapiSyncImpl::GetBoolean, _1, _2)},
-    {"GetBooleanByName", std::bind(&ResourceManagerNapiSyncImpl::GetBooleanByName, _1, _2)},
-    {"GetNumber", std::bind(&ResourceManagerNapiSyncImpl::GetNumber, _1, _2)},
-    {"GetNumberByName", std::bind(&ResourceManagerNapiSyncImpl::GetNumberByName, _1, _2)},
-    {"GetDrawableDescriptor", std::bind(&ResourceManagerNapiSyncImpl::GetDrawableDescriptor, _1, _2)},
-    {"GetDrawableDescriptorByName", std::bind(&ResourceManagerNapiSyncImpl::GetDrawableDescriptorByName, _1, _2)},
-    {"GetColorSync", std::bind(&ResourceManagerNapiSyncImpl::GetColorSync, _1, _2)},
-    {"GetColorByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetColorByNameSync, _1, _2)},
-    {"AddResource", std::bind(&ResourceManagerNapiSyncImpl::AddResource, _1, _2)},
-    {"RemoveResource", std::bind(&ResourceManagerNapiSyncImpl::RemoveResource, _1, _2)},
-    {"GetMediaContentBase64Sync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaContentBase64Sync, _1, _2)},
-    {"GetMediaContentSync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaContentSync, _1, _2)},
-    {"GetPluralStringValueSync", std::bind(&ResourceManagerNapiSyncImpl::GetPluralStringValueSync, _1, _2)},
-    {"GetStringArrayValueSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringArrayValueSync, _1, _2)},
-    {"GetRawFileContentSync", std::bind(&ResourceManagerNapiSyncImpl::GetRawFileContentSync, _1, _2)},
-    {"GetRawFdSync", std::bind(&ResourceManagerNapiSyncImpl::GetRawFdSync, _1, _2)},
-    {"CloseRawFdSync", std::bind(&ResourceManagerNapiSyncImpl::CloseRawFdSync, _1, _2)},
-    {"GetRawFileListSync", std::bind(&ResourceManagerNapiSyncImpl::GetRawFileListSync, _1, _2)},
-    {"GetPluralStringByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetPluralStringByNameSync, _1, _2)},
-    {"GetMediaBase64ByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaBase64ByNameSync, _1, _2)},
-    {"GetMediaByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaByNameSync, _1, _2)},
-    {"GetStringArrayByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringArrayByNameSync, _1, _2)},
-    {"GetConfigurationSync", std::bind(&ResourceManagerNapiSyncImpl::GetConfigurationSync, _1, _2)},
-    {"GetDeviceCapabilitySync", std::bind(&ResourceManagerNapiSyncImpl::GetDeviceCapabilitySync, _1, _2)},
-    {"GetLocales", std::bind(&ResourceManagerNapiSyncImpl::GetLocales, _1, _2)},
-    {"GetSymbol", std::bind(&ResourceManagerNapiSyncImpl::GetSymbol, _1, _2)},
-    {"GetSymbolByName", std::bind(&ResourceManagerNapiSyncImpl::GetSymbolByName, _1, _2)},
-    {"IsRawDir", std::bind(&ResourceManagerNapiSyncImpl::IsRawDir, _1, _2)},
-    {"GetOverrideResourceManager", std::bind(&ResourceManagerNapiSyncImpl::GetOverrideResourceManager, _1, _2)},
-    {"GetOverrideConfiguration", std::bind(&ResourceManagerNapiSyncImpl::GetOverrideConfiguration, _1, _2)},
-    {"UpdateOverrideConfiguration", std::bind(&ResourceManagerNapiSyncImpl::UpdateOverrideConfiguration, _1, _2)}
-};
+        { "GetStringSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringSync, _1, _2) },
+        { "GetStringByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringByNameSync, _1, _2) },
+        { "GetBoolean", std::bind(&ResourceManagerNapiSyncImpl::GetBoolean, _1, _2) },
+        { "GetBooleanByName", std::bind(&ResourceManagerNapiSyncImpl::GetBooleanByName, _1, _2) },
+        { "GetNumber", std::bind(&ResourceManagerNapiSyncImpl::GetNumber, _1, _2) },
+        { "GetNumberByName", std::bind(&ResourceManagerNapiSyncImpl::GetNumberByName, _1, _2) },
+        { "GetDrawableDescriptor", std::bind(&ResourceManagerNapiSyncImpl::GetDrawableDescriptor, _1, _2) },
+        { "GetDrawableDescriptorByName", std::bind(&ResourceManagerNapiSyncImpl::GetDrawableDescriptorByName, _1, _2) },
+        { "GetColorSync", std::bind(&ResourceManagerNapiSyncImpl::GetColorSync, _1, _2) },
+        { "GetColorByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetColorByNameSync, _1, _2) },
+        { "AddResource", std::bind(&ResourceManagerNapiSyncImpl::AddResource, _1, _2) },
+        { "RemoveResource", std::bind(&ResourceManagerNapiSyncImpl::RemoveResource, _1, _2) },
+        { "GetMediaContentBase64Sync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaContentBase64Sync, _1, _2) },
+        { "GetMediaContentSync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaContentSync, _1, _2) },
+        { "GetPluralStringValueSync", std::bind(&ResourceManagerNapiSyncImpl::GetPluralStringValueSync, _1, _2) },
+        { "GetStringArrayValueSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringArrayValueSync, _1, _2) },
+        { "GetRawFileContentSync", std::bind(&ResourceManagerNapiSyncImpl::GetRawFileContentSync, _1, _2) },
+        { "GetRawFdSync", std::bind(&ResourceManagerNapiSyncImpl::GetRawFdSync, _1, _2) },
+        { "CloseRawFdSync", std::bind(&ResourceManagerNapiSyncImpl::CloseRawFdSync, _1, _2) },
+        { "GetRawFileListSync", std::bind(&ResourceManagerNapiSyncImpl::GetRawFileListSync, _1, _2) },
+        { "GetPluralStringByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetPluralStringByNameSync, _1, _2) },
+        { "GetMediaBase64ByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaBase64ByNameSync, _1, _2) },
+        { "GetMediaByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetMediaByNameSync, _1, _2) },
+        { "GetStringArrayByNameSync", std::bind(&ResourceManagerNapiSyncImpl::GetStringArrayByNameSync, _1, _2) },
+        { "GetConfigurationSync", std::bind(&ResourceManagerNapiSyncImpl::GetConfigurationSync, _1, _2) },
+        { "GetDeviceCapabilitySync", std::bind(&ResourceManagerNapiSyncImpl::GetDeviceCapabilitySync, _1, _2) },
+        { "GetLocales", std::bind(&ResourceManagerNapiSyncImpl::GetLocales, _1, _2) },
+        { "GetSymbol", std::bind(&ResourceManagerNapiSyncImpl::GetSymbol, _1, _2) },
+        { "GetSymbolByName", std::bind(&ResourceManagerNapiSyncImpl::GetSymbolByName, _1, _2) },
+        { "IsRawDir", std::bind(&ResourceManagerNapiSyncImpl::IsRawDir, _1, _2) },
+        { "GetOverrideResourceManager", std::bind(&ResourceManagerNapiSyncImpl::GetOverrideResourceManager, _1, _2) },
+        { "GetOverrideConfiguration", std::bind(&ResourceManagerNapiSyncImpl::GetOverrideConfiguration, _1, _2) },
+        { "UpdateOverrideConfiguration", std::bind(&ResourceManagerNapiSyncImpl::UpdateOverrideConfiguration, _1, _2) }
+    };
 
-napi_value ResourceManagerNapiSyncImpl::GetResource(napi_env env, napi_callback_info info,
-    const std::string &functionName)
+napi_value ResourceManagerNapiSyncImpl::GetResource(
+    napi_env env, napi_callback_info info, const std::string& functionName)
 {
     auto functionIndex = syncFuncMatch.find(functionName);
     if (functionIndex == syncFuncMatch.end()) {
@@ -84,8 +82,8 @@ napi_value ResourceManagerNapiSyncImpl::GetResource(napi_env env, napi_callback_
     return functionIndex->second(env, info);
 }
 
-int32_t ResourceManagerNapiSyncImpl::InitPathAddon(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::InitPathAddon(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     GET_PARAMS(env, info, PARAMS_NUM_TWO);
     dataContext->addon_ = ResMgrDataContext::GetResourceManagerAddon(env, info);
@@ -114,8 +112,8 @@ napi_value ResourceManagerNapiSyncImpl::GetRawFileListSync(napi_env env, napi_ca
         return nullptr;
     }
 
-    RState state = dataContext->addon_->GetResMgr()->GetRawFileList(dataContext->path_.c_str(),
-        dataContext->arrayValue_);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetRawFileList(dataContext->path_.c_str(), dataContext->arrayValue_);
     if (state != RState::SUCCESS || dataContext->arrayValue_.empty()) {
         HiLog::Error(LABEL, "Failed to get rawfile list by %{public}s", dataContext->path_.c_str());
         ResourceManagerNapiUtils::NapiThrow(env, ERROR_CODE_RES_PATH_INVALID);
@@ -138,8 +136,8 @@ napi_value ResourceManagerNapiSyncImpl::GetRawFileContentSync(napi_env env, napi
         return nullptr;
     }
 
-    RState state = dataContext->addon_->GetResMgr()->GetRawFileFromHap(dataContext->path_,
-        dataContext->len_, dataContext->mediaData);
+    RState state = dataContext->addon_->GetResMgr()->GetRawFileFromHap(
+        dataContext->path_, dataContext->len_, dataContext->mediaData);
     if (state != SUCCESS) {
         HiLog::Error(LABEL, "Failed to get rawfile by %{public}s", dataContext->path_.c_str());
         ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -162,8 +160,8 @@ napi_value ResourceManagerNapiSyncImpl::GetRawFdSync(napi_env env, napi_callback
         return nullptr;
     }
 
-    RState state = dataContext->addon_->GetResMgr()->GetRawFileDescriptorFromHap(dataContext->path_,
-        dataContext->descriptor_);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetRawFileDescriptorFromHap(dataContext->path_, dataContext->descriptor_);
     if (state != RState::SUCCESS) {
         HiLog::Error(LABEL, "Failed to get rawfd by %{public}s", dataContext->path_.c_str());
         ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -199,8 +197,8 @@ napi_value ResourceManagerNapiSyncImpl::CloseRawFdSync(napi_env env, napi_callba
     return undefined;
 }
 
-bool ResourceManagerNapiSyncImpl::InitParamsFromParamArray(napi_env env, napi_value value,
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams)
+bool ResourceManagerNapiSyncImpl::InitParamsFromParamArray(
+    napi_env env, napi_value value, std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>& jsParams)
 {
     napi_valuetype valuetype = ResourceManagerNapiUtils::GetType(env, value);
     if (valuetype == napi_number) {
@@ -230,7 +228,7 @@ bool ResourceManagerNapiSyncImpl::InitParamsFromParamArray(napi_env env, napi_va
 }
 
 bool ResourceManagerNapiSyncImpl::InitNapiParameters(napi_env env, napi_callback_info info,
-    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams)
+    std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>& jsParams)
 {
     size_t size = 1;
     napi_get_cb_info(env, info, &size, nullptr, nullptr, nullptr);
@@ -249,8 +247,8 @@ bool ResourceManagerNapiSyncImpl::InitNapiParameters(napi_env env, napi_callback
     return true;
 }
 
-int32_t ResourceManagerNapiSyncImpl::InitIdResourceAddon(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::InitIdResourceAddon(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     GET_PARAMS(env, info, PARAMS_NUM_TWO);
     dataContext->addon_ = ResMgrDataContext::GetResourceManagerAddon(env, info);
@@ -271,8 +269,8 @@ int32_t ResourceManagerNapiSyncImpl::InitIdResourceAddon(napi_env env, napi_call
     return SUCCESS;
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessStrResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessStrResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -319,8 +317,8 @@ napi_value ResourceManagerNapiSyncImpl::GetStringSync(napi_env env, napi_callbac
     return ResourceManagerNapiUtils::CreateJsString(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessSymbolResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessSymbolResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -361,8 +359,8 @@ napi_value ResourceManagerNapiSyncImpl::GetSymbol(napi_env env, napi_callback_in
     return ResourceManagerNapiUtils::CreateJsSymbol(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessColorResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessColorResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -404,8 +402,8 @@ napi_value ResourceManagerNapiSyncImpl::GetColorSync(napi_env env, napi_callback
     return ResourceManagerNapiUtils::CreateJsColor(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessNumResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessNumResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -446,8 +444,8 @@ napi_value ResourceManagerNapiSyncImpl::GetNumber(napi_env env, napi_callback_in
     return ResourceManagerNapiUtils::CreateJsNumber(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessBoolResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessBoolResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -487,8 +485,8 @@ napi_value ResourceManagerNapiSyncImpl::GetBoolean(napi_env env, napi_callback_i
     return ResourceManagerNapiUtils::CreateJsBool(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcesstMediaContentBase64Resource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcesstMediaContentBase64Resource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -532,8 +530,8 @@ napi_value ResourceManagerNapiSyncImpl::GetMediaContentBase64Sync(napi_env env, 
     return ResourceManagerNapiUtils::CreateJsString(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessMediaContentResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessMediaContentResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -542,8 +540,7 @@ int32_t ResourceManagerNapiSyncImpl::ProcessMediaContentResource(napi_env env, n
         HiLog::Error(LABEL, "Failed to get resMgr in GetMediaContentSync");
         return ERROR_CODE_RES_NOT_FOUND_BY_ID;
     }
-    RState state = resMgr->GetMediaDataById(resId, dataContext->len_, dataContext->mediaData,
-        dataContext->density_);
+    RState state = resMgr->GetMediaDataById(resId, dataContext->len_, dataContext->mediaData, dataContext->density_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("Failed to GetMediaContentSync state", true);
         return state;
@@ -578,8 +575,8 @@ napi_value ResourceManagerNapiSyncImpl::GetMediaContentSync(napi_env env, napi_c
     return ResourceManagerNapiUtils::CreateJsUint8Array(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessPluralStringValueResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessPluralStringValueResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -588,8 +585,8 @@ int32_t ResourceManagerNapiSyncImpl::ProcessPluralStringValueResource(napi_env e
         HiLog::Error(LABEL, "Failed to get resMgr in GetPluralStringValueSync");
         return ERROR_CODE_RES_NOT_FOUND_BY_ID;
     }
-    RState state = resMgr->GetPluralStringByIdFormat(dataContext->value_,
-        resId, dataContext->param_, dataContext->param_);
+    RState state =
+        resMgr->GetPluralStringByIdFormat(dataContext->value_, resId, dataContext->param_, dataContext->param_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("Failed to GetPluralStringValueSync state", true);
         return state;
@@ -627,8 +624,8 @@ napi_value ResourceManagerNapiSyncImpl::GetPluralStringValueSync(napi_env env, n
     return ResourceManagerNapiUtils::CreateJsString(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessStringArrayValueResource(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessStringArrayValueResource(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     std::shared_ptr<ResourceManager> resMgr = nullptr;
     int32_t resId = 0;
@@ -704,13 +701,13 @@ napi_value ResourceManagerNapiSyncImpl::GetDrawableDescriptor(napi_env env, napi
         std::pair<std::unique_ptr<uint8_t[]>, size_t> backgroundInfo;
         state = resMgr->GetThemeIcons(resId, foregroundInfo, backgroundInfo, dataContext->density_);
         if (state == SUCCESS) {
-            auto drawableDescriptor = Ace::Napi::DrawableDescriptorFactory::Create(foregroundInfo, backgroundInfo,
-                themeMask, drawableType, resMgr);
+            auto drawableDescriptor = Ace::Napi::DrawableDescriptorFactory::Create(
+                foregroundInfo, backgroundInfo, themeMask, drawableType, resMgr);
             return Ace::Napi::JsDrawableDescriptor::ToNapi(env, drawableDescriptor.release(), drawableType);
         }
     }
-    auto drawableDescriptor = Ace::Napi::DrawableDescriptorFactory::Create(resId, resMgr,
-        state, drawableType, dataContext->density_);
+    auto drawableDescriptor =
+        Ace::Napi::DrawableDescriptorFactory::Create(resId, resMgr, state, drawableType, dataContext->density_);
     if (state != SUCCESS) {
         dataContext->SetErrorMsg("Failed to Create drawableDescriptor", true);
         ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -719,8 +716,8 @@ napi_value ResourceManagerNapiSyncImpl::GetDrawableDescriptor(napi_env env, napi
     return Ace::Napi::JsDrawableDescriptor::ToNapi(env, drawableDescriptor.release(), drawableType);
 }
 
-int32_t ResourceManagerNapiSyncImpl::InitNameAddon(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::InitNameAddon(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     GET_PARAMS(env, info, PARAMS_NUM_TWO);
     dataContext->addon_ = ResMgrDataContext::GetResourceManagerAddon(env, info);
@@ -736,16 +733,16 @@ int32_t ResourceManagerNapiSyncImpl::InitNameAddon(napi_env env, napi_callback_i
     return SUCCESS;
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessStrResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessStrResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     if (!InitNapiParameters(env, info, dataContext->jsParams_)) {
         HiLog::Error(LABEL, "GetStringByNameSync formatting error");
         return ERROR_CODE_RES_NAME_FORMAT_ERROR;
     }
 
-    RState state = dataContext->addon_->GetResMgr()->GetStringFormatByName(dataContext->resName_.c_str(),
-        dataContext->value_, dataContext->jsParams_);
+    RState state = dataContext->addon_->GetResMgr()->GetStringFormatByName(
+        dataContext->resName_.c_str(), dataContext->value_, dataContext->jsParams_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetStringByNameSync failed state", false);
         return state;
@@ -772,15 +769,15 @@ napi_value ResourceManagerNapiSyncImpl::GetStringByNameSync(napi_env env, napi_c
         ResourceManagerNapiUtils::NapiThrow(env, state);
         return nullptr;
     }
-    
+
     return ResourceManagerNapiUtils::CreateJsString(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessSymbolResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessSymbolResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
-    RState state = dataContext->addon_->GetResMgr()->GetSymbolByName(dataContext->resName_.c_str(),
-        dataContext->symbolValue_);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetSymbolByName(dataContext->resName_.c_str(), dataContext->symbolValue_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetSymbolByName failed state", false);
     }
@@ -810,12 +807,11 @@ napi_value ResourceManagerNapiSyncImpl::GetSymbolByName(napi_env env, napi_callb
     return ResourceManagerNapiUtils::CreateJsSymbol(env, *dataContext);
 }
 
-
-int32_t ResourceManagerNapiSyncImpl::ProcessColorResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessColorResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
-    RState state = dataContext->addon_->GetResMgr()->GetColorByName(dataContext->resName_.c_str(),
-        dataContext->colorValue_);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetColorByName(dataContext->resName_.c_str(), dataContext->colorValue_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetColorByNameSync failed state", false);
         return state;
@@ -842,16 +838,15 @@ napi_value ResourceManagerNapiSyncImpl::GetColorByNameSync(napi_env env, napi_ca
         ResourceManagerNapiUtils::NapiThrow(env, state);
         return nullptr;
     }
-    
+
     return ResourceManagerNapiUtils::CreateJsColor(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessNumResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessNumResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     auto resMgr = dataContext->addon_->GetResMgr();
-    RState state = resMgr->GetIntegerByName(dataContext->resName_.c_str(),
-        dataContext->iValue_);
+    RState state = resMgr->GetIntegerByName(dataContext->resName_.c_str(), dataContext->iValue_);
     if (state != RState::SUCCESS) {
         state = resMgr->GetFloatByName(dataContext->resName_.c_str(), dataContext->fValue_);
         return state;
@@ -895,8 +890,8 @@ napi_value ResourceManagerNapiSyncImpl::GetBooleanByName(napi_env env, napi_call
         return nullptr;
     }
 
-    RState state = dataContext->addon_->GetResMgr()->GetBooleanByName(dataContext->resName_.c_str(),
-        dataContext->bValue_);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetBooleanByName(dataContext->resName_.c_str(), dataContext->bValue_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetBooleanByName failed state", false);
         ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -935,10 +930,10 @@ napi_value ResourceManagerNapiSyncImpl::GetDrawableDescriptorByName(napi_env env
     RState state = SUCCESS;
     Ace::Napi::DrawableDescriptor::DrawableType drawableType;
     if (dataContext->iconType_ == 1) {
-        std::tuple<const char *, uint32_t, uint32_t> drawableInfo(dataContext->resName_.c_str(),
-        dataContext->iconType_, dataContext->density_);
-        auto drawableDescriptor = Ace::Napi::DrawableDescriptorFactory::Create(drawableInfo, resMgr,
-            state, drawableType);
+        std::tuple<const char*, uint32_t, uint32_t> drawableInfo(
+            dataContext->resName_.c_str(), dataContext->iconType_, dataContext->density_);
+        auto drawableDescriptor =
+            Ace::Napi::DrawableDescriptorFactory::Create(drawableInfo, resMgr, state, drawableType);
         if (state != SUCCESS) {
             dataContext->SetErrorMsg("Failed to Create drawableDescriptor ", false);
             ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -946,8 +941,8 @@ napi_value ResourceManagerNapiSyncImpl::GetDrawableDescriptorByName(napi_env env
         }
         return Ace::Napi::JsDrawableDescriptor::ToNapi(env, drawableDescriptor.release(), drawableType);
     }
-    auto drawableDescriptor = Ace::Napi::DrawableDescriptorFactory::Create(dataContext->resName_.c_str(),
-        resMgr, state, drawableType, dataContext->density_);
+    auto drawableDescriptor = Ace::Napi::DrawableDescriptorFactory::Create(
+        dataContext->resName_.c_str(), resMgr, state, drawableType, dataContext->density_);
     if (state != SUCCESS) {
         dataContext->SetErrorMsg("Failed to Create drawableDescriptor ", false);
         ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -1002,11 +997,11 @@ napi_value ResourceManagerNapiSyncImpl::RemoveResource(napi_env env, napi_callba
     return nullptr;
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessPluralStrResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessPluralStrResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
-    RState state = dataContext->addon_->GetResMgr()->GetPluralStringByNameFormat(dataContext->value_,
-        dataContext->resName_.c_str(), dataContext->param_, dataContext->param_);
+    RState state = dataContext->addon_->GetResMgr()->GetPluralStringByNameFormat(
+        dataContext->value_, dataContext->resName_.c_str(), dataContext->param_, dataContext->param_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetPluralStringByNameSync failed state", false);
         return state;
@@ -1046,11 +1041,11 @@ napi_value ResourceManagerNapiSyncImpl::GetPluralStringByNameSync(napi_env env, 
     return ResourceManagerNapiUtils::CreateJsString(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessMediaBase64ResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessMediaBase64ResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
-    RState state = dataContext->addon_->GetResMgr()->GetMediaBase64DataByName(dataContext->resName_.c_str(),
-        dataContext->value_, dataContext->density_);
+    RState state = dataContext->addon_->GetResMgr()->GetMediaBase64DataByName(
+        dataContext->resName_.c_str(), dataContext->value_, dataContext->density_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("Failed to get media data in GetMediaBase64ByNameSync", false);
         return state;
@@ -1089,11 +1084,11 @@ napi_value ResourceManagerNapiSyncImpl::GetMediaBase64ByNameSync(napi_env env, n
     return ResourceManagerNapiUtils::CreateJsString(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessMediaResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessMediaResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
-    RState state = dataContext->addon_->GetResMgr()->GetMediaDataByName(dataContext->resName_.c_str(),
-        dataContext->len_, dataContext->mediaData, dataContext->density_);
+    RState state = dataContext->addon_->GetResMgr()->GetMediaDataByName(
+        dataContext->resName_.c_str(), dataContext->len_, dataContext->mediaData, dataContext->density_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetMediaByNameSync failed state", false);
         return state;
@@ -1132,11 +1127,11 @@ napi_value ResourceManagerNapiSyncImpl::GetMediaByNameSync(napi_env env, napi_ca
     return ResourceManagerNapiUtils::CreateJsUint8Array(env, *dataContext);
 }
 
-int32_t ResourceManagerNapiSyncImpl::ProcessStringArrayResourceByName(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+int32_t ResourceManagerNapiSyncImpl::ProcessStringArrayResourceByName(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
-    RState state = dataContext->addon_->GetResMgr()->GetStringArrayByName(dataContext->resName_.c_str(),
-        dataContext->arrayValue_);
+    RState state =
+        dataContext->addon_->GetResMgr()->GetStringArrayByName(dataContext->resName_.c_str(), dataContext->arrayValue_);
     if (state != RState::SUCCESS) {
         dataContext->SetErrorMsg("GetStringArrayByNameSync failed state", false);
         return state;
@@ -1189,8 +1184,7 @@ napi_value ResourceManagerNapiSyncImpl::GetLocales(napi_env env, napi_callback_i
     dataContext->addon_ = ResMgrDataContext::GetResourceManagerAddon(env, info);
 
     // includeSystem optional parameters
-    if (ResourceManagerNapiUtils::GetIncludeSystem(env, argv[ARRAY_SUBCRIPTOR_ZERO],
-        dataContext->bValue_) != SUCCESS) {
+    if (ResourceManagerNapiUtils::GetIncludeSystem(env, argv[ARRAY_SUBCRIPTOR_ZERO], dataContext->bValue_) != SUCCESS) {
         ResourceManagerNapiUtils::NapiThrow(env, ERROR_CODE_INVALID_INPUT_PARAMETER);
         return nullptr;
     }
@@ -1210,8 +1204,7 @@ napi_value ResourceManagerNapiSyncImpl::IsRawDir(napi_env env, napi_callback_inf
         return nullptr;
     }
 
-    RState state = dataContext->addon_->GetResMgr()->IsRawDirFromHap(dataContext->path_,
-        dataContext->bValue_);
+    RState state = dataContext->addon_->GetResMgr()->IsRawDirFromHap(dataContext->path_, dataContext->bValue_);
     if (state != RState::SUCCESS) {
         HiLog::Error(LABEL, "Failed to determine the raw file is directory by %{public}s", dataContext->path_.c_str());
         ResourceManagerNapiUtils::NapiThrow(env, state);
@@ -1231,8 +1224,8 @@ napi_value ResourceManagerNapiSyncImpl::GetOverrideResourceManager(napi_env env,
     }
 
     std::shared_ptr<ResourceManager> resMgr = dataContext->addon_->GetResMgr();
-    std::shared_ptr<ResourceManager> overrideResMgr = resMgr->GetOverrideResourceManager(
-        dataContext->overrideResConfig_);
+    std::shared_ptr<ResourceManager> overrideResMgr =
+        resMgr->GetOverrideResourceManager(dataContext->overrideResConfig_);
     if (overrideResMgr == nullptr) {
         dataContext->SetErrorMsg("GetOverrideResourceManager, overrideResMgr is null", false);
         HiLog::Error(LABEL, "GetOverrideResourceManager, overrideResMgr is null");
@@ -1242,8 +1235,8 @@ napi_value ResourceManagerNapiSyncImpl::GetOverrideResourceManager(napi_env env,
     return dataContext->addon_->CreateOverrideAddon(env, overrideResMgr);
 }
 
-RState ResourceManagerNapiSyncImpl::getAddonAndConfig(napi_env env, napi_callback_info info,
-    std::unique_ptr<ResMgrDataContext> &dataContext)
+RState ResourceManagerNapiSyncImpl::getAddonAndConfig(
+    napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     GET_PARAMS(env, info, PARAMS_NUM_TWO);
     dataContext->addon_ = ResMgrDataContext::GetResourceManagerAddon(env, info);

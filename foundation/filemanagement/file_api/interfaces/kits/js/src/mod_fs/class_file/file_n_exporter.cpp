@@ -37,7 +37,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static FileEntity *GetFileEntity(napi_env env, napi_value raf_entity)
+static FileEntity* GetFileEntity(napi_env env, napi_value raf_entity)
 {
     auto rafEntity = NClass::GetEntityOf<FileEntity>(env, raf_entity);
     if (!rafEntity) {
@@ -70,19 +70,19 @@ napi_value FileNExporter::GetFD(napi_env env, napi_callback_info info)
 }
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-static tuple<int, unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*>> RealPathCore(const string &srcPath)
+static tuple<int, unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*>> RealPathCore(const string& srcPath)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> realpath_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> realpath_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!realpath_req) {
         HILOGE("Failed to request heap memory.");
-        return { ENOMEM, move(realpath_req)};
+        return { ENOMEM, move(realpath_req) };
     }
     int ret = uv_fs_realpath(nullptr, realpath_req.get(), srcPath.c_str(), nullptr);
     return { ret, move(realpath_req) };
 }
 
-static bool GetExclusive(napi_env env, NFuncArg &funcArg, bool &exclusive)
+static bool GetExclusive(napi_env env, NFuncArg& funcArg, bool& exclusive)
 {
     if (funcArg.GetArgc() >= NARG_CNT::ONE) {
         bool succ = false;
@@ -120,7 +120,7 @@ napi_value FileNExporter::GetPath(napi_env env, napi_callback_info info)
         NError(realPathRes).ThrowErr(env);
         return nullptr;
     }
-    return NVal::CreateUTF8String(env, string(static_cast<const char *>(realPath->ptr))).val_;
+    return NVal::CreateUTF8String(env, string(static_cast<const char*>(realPath->ptr))).val_;
 }
 
 napi_value FileNExporter::GetName(napi_env env, napi_callback_info info)
@@ -147,7 +147,7 @@ napi_value FileNExporter::GetName(napi_env env, napi_callback_info info)
         NError(realPathRes).ThrowErr(env);
         return nullptr;
     }
-    string path(static_cast<const char *>(realPath->ptr));
+    string path(static_cast<const char*>(realPath->ptr));
     auto pos = path.find_last_of('/');
     if (pos == string::npos) {
         HILOGE("Failed to split filename from path");
@@ -183,7 +183,7 @@ napi_value FileNExporter::GetParent(napi_env env, napi_callback_info info)
             NError(realPathRes).ThrowErr(env);
             return nullptr;
         }
-        path = static_cast<const char *>(realPath->ptr);
+        path = static_cast<const char*>(realPath->ptr);
     }
     auto pos = path.find_last_of('/');
     if (pos == string::npos) {
@@ -238,8 +238,8 @@ napi_value FileNExporter::Lock(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ZERO || (funcArg.GetArgc() == NARG_CNT::ONE &&
-        !NVal(env, funcArg[NARG_POS::FIRST]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ZERO ||
+        (funcArg.GetArgc() == NARG_CNT::ONE && !NVal(env, funcArg[NARG_POS::FIRST]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_LOCK_NAME, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::FIRST);
@@ -351,8 +351,7 @@ bool FileNExporter::Export()
 #endif
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className,
-        FileNExporter::Constructor, move(props));
+    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className, FileNExporter::Constructor, move(props));
     if (!succ) {
         HILOGE("Define class exceptions");
         NError(EIO).ThrowErr(exports_.env_);

@@ -29,15 +29,11 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolSetVolumeFuzzer::SoundPoolSetVolumeFuzzer()
-{
-}
+SoundPoolSetVolumeFuzzer::SoundPoolSetVolumeFuzzer() {}
 
-SoundPoolSetVolumeFuzzer::~SoundPoolSetVolumeFuzzer()
-{
-}
+SoundPoolSetVolumeFuzzer::~SoundPoolSetVolumeFuzzer() {}
 
-bool SoundPoolSetVolumeFuzzer::FuzzSoundPoolSetVolume(uint8_t *data, size_t size)
+bool SoundPoolSetVolumeFuzzer::FuzzSoundPoolSetVolume(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -65,10 +61,10 @@ bool SoundPoolSetVolumeFuzzer::FuzzSoundPoolSetVolume(uint8_t *data, size_t size
     sleep(waitTime3);
 
     struct PlayParams playParameters;
-    playParameters.leftVolume = *reinterpret_cast<float *>(data);
-    playParameters.rightVolume = *reinterpret_cast<float *>(data);
-    float leftVolume = *reinterpret_cast<float *>(data);
-    float rightVolume = *reinterpret_cast<float *>(data);
+    playParameters.leftVolume = *reinterpret_cast<float*>(data);
+    playParameters.rightVolume = *reinterpret_cast<float*>(data);
+    float leftVolume = *reinterpret_cast<float*>(data);
+    float rightVolume = *reinterpret_cast<float*>(data);
     if (soundID > 0) {
         int32_t streamID = TestSoundPool::Play(soundID, playParameters);
         sleep(waitTime1);
@@ -78,7 +74,7 @@ bool SoundPoolSetVolumeFuzzer::FuzzSoundPoolSetVolume(uint8_t *data, size_t size
                 sleep(waitTime1);
             }
         }
-        int32_t streamId = *reinterpret_cast<int32_t *>(data);
+        int32_t streamId = *reinterpret_cast<int32_t*>(data);
         if (size >= sizeof(float)) {
             TestSoundPool::SetVolume(streamId, leftVolume, rightVolume);
             sleep(waitTime1);
@@ -91,7 +87,7 @@ bool SoundPoolSetVolumeFuzzer::FuzzSoundPoolSetVolume(uint8_t *data, size_t size
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolSetVolume(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolSetVolume(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolSetVolumeFuzzer>();
     return soundPool_->FuzzSoundPoolSetVolume(data, size);
@@ -99,7 +95,7 @@ bool FuzzTestSoundPoolSetVolume(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolSetVolume(data, size);

@@ -41,7 +41,7 @@ constexpr string_view INPUT_FILE_PATH = "/data/test/media/test.pcm";
 constexpr string_view OUTPUT_FILE_PATH = "/data/test/media/opus_encoder_test.opus";
 } // namespace
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -49,7 +49,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -57,21 +57,21 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
-    AEncSignal *signal = static_cast<AEncSignal *>(userData);
+    AEncSignal* signal = static_cast<AEncSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                    void *userData)
+static void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     (void)codec;
-    AEncSignal *signal = static_cast<AEncSignal *>(userData);
+    AEncSignal* signal = static_cast<AEncSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(data);
@@ -88,12 +88,12 @@ static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemo
 void AEncOpusDemo::RunCase()
 {
     CreateEnc();
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), SAM_RATE_COUNT);
     OH_AVFormat_SetLongValue(format, MediaDescriptionKey::MD_KEY_BITRATE.data(), BIT_RATE_COUNT);
-    OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-        AudioSampleFormat::SAMPLE_S16LE);
+    OH_AVFormat_SetIntValue(
+        format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_S16LE);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(), BIT_PER_CODE_COUNT);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_COMPLIANCE_LEVEL.data(), COMPLEXITY_COUNT);
     Configure(format);
@@ -107,14 +107,10 @@ void AEncOpusDemo::RunCase()
 }
 
 AEncOpusDemo::AEncOpusDemo()
-    : isRunning_(false),
-      inputFile_(std::make_unique<std::ifstream>(INPUT_FILE_PATH, std::ios::binary)),
-      outputFile_(std::make_unique<std::ofstream>(OUTPUT_FILE_PATH, std::ios::binary)),
-      audioEnc_(nullptr),
-      signal_(nullptr),
-      frameCount_(0)
-{
-}
+    : isRunning_(false), inputFile_(std::make_unique<std::ifstream>(INPUT_FILE_PATH, std::ios::binary)),
+      outputFile_(std::make_unique<std::ofstream>(OUTPUT_FILE_PATH, std::ios::binary)), audioEnc_(nullptr),
+      signal_(nullptr), frameCount_(0)
+{}
 
 AEncOpusDemo::~AEncOpusDemo()
 {
@@ -128,7 +124,7 @@ int32_t AEncOpusDemo::CreateEnc()
 {
     audioEnc_ = OH_AudioEncoder_CreateByName((AVCodecCodecName::AUDIO_ENCODER_OPUS_NAME).data());
     signal_ = new AEncSignal();
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
 
     isFirstFrame_ = true;
     frameCount_ = 0;
@@ -139,7 +135,7 @@ int32_t AEncOpusDemo::CreateEnc()
     return AVCS_ERR_OK;
 }
 
-int32_t AEncOpusDemo::Configure(OH_AVFormat *format)
+int32_t AEncOpusDemo::Configure(OH_AVFormat* format)
 {
     return OH_AudioEncoder_Configure(audioEnc_, format);
 }
@@ -212,7 +208,7 @@ int32_t AEncOpusDemo::Release()
     return 0;
 }
 
-void AEncOpusDemo::HandleEOS(const uint32_t &index)
+void AEncOpusDemo::HandleEOS(const uint32_t& index)
 {
     OH_AVCodecBufferAttr info;
     info.size = 0;
@@ -246,7 +242,7 @@ void AEncOpusDemo::InputFunc()
         auto buffer = signal_->inBufferQueue_.front();
         DEMO_CHECK_AND_BREAK_LOG(buffer != nullptr, "Fatal: GetInputBuffer fail");
         if (!inputFile_->eof()) {
-            inputFile_->read(reinterpret_cast<char *>(OH_AVMemory_GetAddr(buffer)), frameBytes);
+            inputFile_->read(reinterpret_cast<char*>(OH_AVMemory_GetAddr(buffer)), frameBytes);
         } else {
             cout << "eofeofeofeofeof" << endl;
             HandleEOS(index);
@@ -295,12 +291,12 @@ void AEncOpusDemo::OutputFunc()
         uint32_t index = signal_->outQueue_.front();
         cout << "encode 1" << endl;
         OH_AVCodecBufferAttr attr = signal_->attrQueue_.front();
-        OH_AVMemory *data = signal_->outBufferQueue_.front();
+        OH_AVMemory* data = signal_->outBufferQueue_.front();
         if (data != nullptr) {
             codesize = attr.size;
-            outputFile_->write(reinterpret_cast<char *>(&codesize), sizeof(int64_t));
-            outputFile_->write(reinterpret_cast<char *>(&codesize), sizeof(int64_t));
-            outputFile_->write(reinterpret_cast<char *>(OH_AVMemory_GetAddr(data)), attr.size);
+            outputFile_->write(reinterpret_cast<char*>(&codesize), sizeof(int64_t));
+            outputFile_->write(reinterpret_cast<char*>(&codesize), sizeof(int64_t));
+            outputFile_->write(reinterpret_cast<char*>(OH_AVMemory_GetAddr(data)), attr.size);
         }
         if (attr.flags == AVCODEC_BUFFER_FLAGS_EOS || attr.size == 0) {
             cout << "encode eos" << endl;

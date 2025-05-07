@@ -35,8 +35,9 @@ public:
     size_t GetFileSize(const std::string& filePath);
     std::shared_ptr<AVDemuxer> demuxer_ = nullptr;
     std::shared_ptr<OHOS::Media::AVBuffer> avBuffer;
+
 private:
-    int32_t InitWithFile(const std::string &path, bool local);
+    int32_t InitWithFile(const std::string& path, bool local);
     int32_t ReadSampleAndSave();
     int32_t CheckPtsFromIndex();
     int32_t CheckIndexFromPts();
@@ -69,6 +70,6 @@ private:
     int32_t retForPts;
     uint32_t indexForPts = 0;
 };
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif

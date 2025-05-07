@@ -46,8 +46,8 @@ ImageSourceNative* OH_ImageSource_InitNative(napi_env env, napi_value source)
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src,
-    struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_Create(
+    napi_env env, struct OhosImageSource* src, struct OhosImageSourceOps* ops, napi_value* res)
 {
     ImageSourceArgs args;
     args.inEnv = env;
@@ -59,8 +59,8 @@ int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size,
-    struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreateFromUri(
+    napi_env env, char* uri, size_t size, struct OhosImageSourceOps* ops, napi_value* res)
 {
     if (uri == nullptr || size == SIZE_ZERO) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -75,8 +75,7 @@ int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd,
-    struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSourceOps* ops, napi_value* res)
 {
     ImageSourceArgs args;
     args.inEnv = env;
@@ -88,8 +87,8 @@ int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSize,
-    struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreateFromData(
+    napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value* res)
 {
     ImageSourceArgs args;
     DataArray dataArray;
@@ -104,8 +103,8 @@ int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSi
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile,
-    struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreateFromRawFile(
+    napi_env env, RawFileDescriptor rawFile, struct OhosImageSourceOps* ops, napi_value* res)
 {
     ImageSourceArgs args;
     args.inEnv = env;
@@ -117,8 +116,8 @@ int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateIncremental(napi_env env,
-    struct OhosImageSource* source, struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreateIncremental(
+    napi_env env, struct OhosImageSource* source, struct OhosImageSourceOps* ops, napi_value* res)
 {
     ImageSourceArgs args;
     args.inEnv = env;
@@ -130,8 +129,8 @@ int32_t OH_ImageSource_CreateIncremental(napi_env env,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t* data, size_t dataSize,
-    struct OhosImageSourceOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreateIncrementalFromData(
+    napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value* res)
 {
     ImageSourceArgs args;
     DataArray dataArray;
@@ -155,8 +154,8 @@ int32_t OH_ImageSource_GetSupportedFormats(struct OhosImageSourceSupportedFormat
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native,
-    struct OhosImageDecodingOps* ops, napi_value *res)
+int32_t OH_ImageSource_CreatePixelMap(
+    const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value* res)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -171,8 +170,8 @@ int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native,
-    struct OhosImageDecodingOps* ops, napi_value* res)
+int32_t OH_ImageSource_CreatePixelMapList(
+    const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value* res)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -187,8 +186,7 @@ int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native,
-    struct OhosImageSourceDelayTimeList* res)
+int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native, struct OhosImageSourceDelayTimeList* res)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -201,7 +199,7 @@ int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *res)
+int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t* res)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -214,8 +212,7 @@ int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index,
-    struct OhosImageSourceInfo* info)
+int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index, struct OhosImageSourceInfo* info)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -229,8 +226,8 @@ int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t ind
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native,
-    struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)
+int32_t OH_ImageSource_GetImageProperty(
+    const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -244,8 +241,8 @@ int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native,
-    struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)
+int32_t OH_ImageSource_ModifyImageProperty(
+    const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -259,8 +256,7 @@ int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native,
 }
 
 MIDK_EXPORT
-int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native,
-    struct OhosImageSourceUpdateData* data)
+int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native, struct OhosImageSourceUpdateData* data)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;

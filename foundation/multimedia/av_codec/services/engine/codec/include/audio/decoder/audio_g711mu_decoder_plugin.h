@@ -27,9 +27,9 @@ public:
     AudioG711muDecoderPlugin();
     ~AudioG711muDecoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+    int32_t Init(const Format& format) override;
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer) override;
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer) override;
     int32_t Reset() override;
     int32_t Release() override;
     int32_t Flush() override;
@@ -43,10 +43,10 @@ public:
     }
 
 private:
-    int32_t CheckInit(const Format &format);
+    int32_t CheckInit(const Format& format);
     int16_t G711MuLawDecode(uint8_t muLawValue);
     Format format_;
-    std::mutex avMutext_;  // mutable
+    std::mutex avMutext_; // mutable
     std::vector<int16_t> decodeResult_;
 };
 } // namespace MediaAVCodec

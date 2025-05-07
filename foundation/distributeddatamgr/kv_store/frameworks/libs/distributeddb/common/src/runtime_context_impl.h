@@ -38,15 +38,15 @@ public:
     ~RuntimeContextImpl() override;
 
     // Get/Set the label of this process.
-    void SetProcessLabel(const std::string &label) override;
+    void SetProcessLabel(const std::string& label) override;
     std::string GetProcessLabel() const override;
-    int SetCommunicatorAdapter(IAdapter *adapter) override;
-    int GetCommunicatorAggregator(ICommunicatorAggregator *&outAggregator) override;
-    void SetCommunicatorAggregator(ICommunicatorAggregator *inAggregator) override;
-    int GetLocalIdentity(std::string &outTarget) override;
+    int SetCommunicatorAdapter(IAdapter* adapter) override;
+    int GetCommunicatorAggregator(ICommunicatorAggregator*& outAggregator) override;
+    void SetCommunicatorAggregator(ICommunicatorAggregator* inAggregator) override;
+    int GetLocalIdentity(std::string& outTarget) override;
     // Add and start a timer.
-    int SetTimer(int milliSeconds, const TimerAction &action,
-        const TimerFinalizer &finalizer, TimerId &timerId) override;
+    int SetTimer(
+        int milliSeconds, const TimerAction& action, const TimerFinalizer& finalizer, TimerId& timerId) override;
 
     // Modify the interval of the timer.
     int ModifyTimer(TimerId timerId, int milliSeconds) override;
@@ -55,45 +55,45 @@ public:
     void RemoveTimer(TimerId timerId, bool wait) override;
 
     // Task interfaces.
-    int ScheduleTask(const TaskAction &task) override;
-    int ScheduleQueuedTask(const std::string &queueTag, const TaskAction &task) override;
+    int ScheduleTask(const TaskAction& task) override;
+    int ScheduleQueuedTask(const std::string& queueTag, const TaskAction& task) override;
 
     // Shrink as much memory as possible.
-    void ShrinkMemory(const std::string &description) override;
+    void ShrinkMemory(const std::string& description) override;
 
     // Register a time changed lister, it will be callback when local time changed.
-    NotificationChain::Listener *RegisterTimeChangedLister(const TimeChangedAction &action,
-        const TimeFinalizeAction &finalize, int &errCode) override;
+    NotificationChain::Listener* RegisterTimeChangedLister(
+        const TimeChangedAction& action, const TimeFinalizeAction& finalize, int& errCode) override;
 
-    int SetPermissionCheckCallback(const PermissionCheckCallback &callback) override;
+    int SetPermissionCheckCallback(const PermissionCheckCallback& callback) override;
 
-    int SetPermissionCheckCallback(const PermissionCheckCallbackV2 &callback) override;
+    int SetPermissionCheckCallback(const PermissionCheckCallbackV2& callback) override;
 
-    int SetPermissionCheckCallback(const PermissionCheckCallbackV3 &callback) override;
+    int SetPermissionCheckCallback(const PermissionCheckCallbackV3& callback) override;
 
-    int RunPermissionCheck(const PermissionCheckParam &param, uint8_t flag) const override;
+    int RunPermissionCheck(const PermissionCheckParam& param, uint8_t flag) const override;
 
-    int EnableKvStoreAutoLaunch(const KvDBProperties &properties, AutoLaunchNotifier notifier,
-        const AutoLaunchOption &option) override;
+    int EnableKvStoreAutoLaunch(
+        const KvDBProperties& properties, AutoLaunchNotifier notifier, const AutoLaunchOption& option) override;
 
-    int DisableKvStoreAutoLaunch(const std::string &normalIdentifier, const std::string &dualTupleIdentifier,
-        const std::string &userId) override;
+    int DisableKvStoreAutoLaunch(const std::string& normalIdentifier, const std::string& dualTupleIdentifier,
+        const std::string& userId) override;
 
-    void GetAutoLaunchSyncDevices(const std::string &identifier, std::vector<std::string> &devices) const override;
+    void GetAutoLaunchSyncDevices(const std::string& identifier, std::vector<std::string>& devices) const override;
 
-    void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback, DBTypeInner type) override;
+    void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback, DBTypeInner type) override;
 
-    NotificationChain::Listener *RegisterLockStatusLister(const LockStatusNotifier &action, int &errCode) override;
+    NotificationChain::Listener* RegisterLockStatusLister(const LockStatusNotifier& action, int& errCode) override;
 
     bool IsAccessControlled() const override;
 
-    int SetSecurityOption(const std::string &filePath, const SecurityOption &option) const override;
+    int SetSecurityOption(const std::string& filePath, const SecurityOption& option) const override;
 
-    int GetSecurityOption(const std::string &filePath, SecurityOption &option) const override;
+    int GetSecurityOption(const std::string& filePath, SecurityOption& option) const override;
 
-    bool CheckDeviceSecurityAbility(const std::string &devId, const SecurityOption &option) const override;
+    bool CheckDeviceSecurityAbility(const std::string& devId, const SecurityOption& option) const override;
 
-    int SetProcessSystemApiAdapter(const std::shared_ptr<IProcessSystemApiAdapter> &adapter) override;
+    int SetProcessSystemApiAdapter(const std::shared_ptr<IProcessSystemApiAdapter>& adapter) override;
 
     bool IsProcessSystemApiAdapterValid() const override;
 
@@ -102,20 +102,19 @@ public:
     // Notify TIME_CHANGE_EVENT.
     void NotifyTimestampChanged(TimeOffset offset) const override;
 
-    void SetStoreStatusNotifier(const StoreStatusNotifier &notifier) override;
+    void SetStoreStatusNotifier(const StoreStatusNotifier& notifier) override;
 
-    void NotifyDatabaseStatusChange(const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, bool onlineStatus) override;
+    void NotifyDatabaseStatusChange(const std::string& userId, const std::string& appId, const std::string& storeId,
+        const std::string& deviceId, bool onlineStatus) override;
 
-    int SetSyncActivationCheckCallback(const SyncActivationCheckCallback &callback) override;
+    int SetSyncActivationCheckCallback(const SyncActivationCheckCallback& callback) override;
 
-    int SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2 &callback) override;
+    int SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2& callback) override;
 
-    bool IsSyncerNeedActive(const DBProperties &properties) const override;
+    bool IsSyncerNeedActive(const DBProperties& properties) const override;
 
     // Register a user changed lister, it will be callback when user change.
-    NotificationChain::Listener *RegisterUserChangedListener(const UserChangedAction &action,
-        EventType event) override;
+    NotificationChain::Listener* RegisterUserChangedListener(const UserChangedAction& action, EventType event) override;
     // Notify TIME_CHANGE_EVENT.
     int NotifyUserChanged() const override;
 
@@ -123,86 +122,86 @@ public:
 
     void DumpCommonInfo(int fd) override;
 
-    void CloseAutoLaunchConnection(DBTypeInner type, const DBProperties &properties) override;
+    void CloseAutoLaunchConnection(DBTypeInner type, const DBProperties& properties) override;
 
-    int SetPermissionConditionCallback(const PermissionConditionCallback &callback) override;
+    int SetPermissionConditionCallback(const PermissionConditionCallback& callback) override;
 
-    std::map<std::string, std::string> GetPermissionCheckParam(const DBProperties &properties) override;
+    std::map<std::string, std::string> GetPermissionCheckParam(const DBProperties& properties) override;
 
     void StopTaskPool() override;
 
     void StopTimeTickMonitorIfNeed() override;
 
-    void SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &handle) override;
+    void SetDBInfoHandle(const std::shared_ptr<DBInfoHandle>& handle) override;
 
-    void NotifyDBInfos(const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos) override;
+    void NotifyDBInfos(const DeviceInfos& devInfos, const std::vector<DBInfo>& dbInfos) override;
 
-    void RecordRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId, const QuerySyncObject &query) override;
+    void RecordRemoteSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId, const QuerySyncObject& query) override;
 
-    void RemoveRemoteSubscribe(const DeviceID &deviceId) override;
+    void RemoveRemoteSubscribe(const DeviceID& deviceId) override;
 
-    void RemoveRemoteSubscribe(const DBInfo &dbInfo) override;
+    void RemoveRemoteSubscribe(const DBInfo& dbInfo) override;
 
-    void RemoveRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId) override;
+    void RemoveRemoteSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId) override;
 
-    void RemoveRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId, const QuerySyncObject &query) override;
+    void RemoveRemoteSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId, const QuerySyncObject& query) override;
 
-    void GetSubscribeQuery(const DBInfo &dbInfo,
-        std::map<std::string, std::vector<QuerySyncObject>> &subscribeQuery) override;
+    void GetSubscribeQuery(
+        const DBInfo& dbInfo, std::map<std::string, std::vector<QuerySyncObject>>& subscribeQuery) override;
 
-    bool IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &devInfo) override;
+    bool IsNeedAutoSync(const std::string& userId, const std::string& appId, const std::string& storeId,
+        const std::string& devInfo) override;
 
-    void SetRemoteOptimizeCommunication(const std::string &dev, bool optimize) override;
+    void SetRemoteOptimizeCommunication(const std::string& dev, bool optimize) override;
 
-    void SetTranslateToDeviceIdCallback(const TranslateToDeviceIdCallback &callback) override;
+    void SetTranslateToDeviceIdCallback(const TranslateToDeviceIdCallback& callback) override;
 
-    int TranslateDeviceId(const std::string &deviceId,
-        const StoreInfo &info, std::string &newDeviceId) override;
+    int TranslateDeviceId(const std::string& deviceId, const StoreInfo& info, std::string& newDeviceId) override;
 
     bool ExistTranslateDevIdCallback() const override;
 
-    void SetThreadPool(const std::shared_ptr<IThreadPool> &threadPool) override;
+    void SetThreadPool(const std::shared_ptr<IThreadPool>& threadPool) override;
 
     std::shared_ptr<IThreadPool> GetThreadPool() const override;
 
-    void SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate> &dataTranslate) override;
-    int AssetToBlob(const Asset &asset, std::vector<uint8_t> &blob) override;
-    int AssetsToBlob(const Assets &assets, std::vector<uint8_t> &blob) override;
-    int BlobToAsset(const std::vector<uint8_t> &blob, Asset &asset) override;
-    int BlobToAssets(const std::vector<uint8_t> &blob, Assets &assets) override;
+    void SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate>& dataTranslate) override;
+    int AssetToBlob(const Asset& asset, std::vector<uint8_t>& blob) override;
+    int AssetsToBlob(const Assets& assets, std::vector<uint8_t>& blob) override;
+    int BlobToAsset(const std::vector<uint8_t>& blob, Asset& asset) override;
+    int BlobToAssets(const std::vector<uint8_t>& blob, Assets& assets) override;
 
-    std::pair<int, DeviceTimeInfo> GetDeviceTimeInfo(const std::string &device) const override;
-    void SetDeviceTimeInfo(const std::string &device, const DeviceTimeInfo &deviceTimeInfo) override;
-    void ClearDeviceTimeInfo(const std::string &device) override;
+    std::pair<int, DeviceTimeInfo> GetDeviceTimeInfo(const std::string& device) const override;
+    void SetDeviceTimeInfo(const std::string& device, const DeviceTimeInfo& deviceTimeInfo) override;
+    void ClearDeviceTimeInfo(const std::string& device) override;
     void ClearAllDeviceTimeInfo() override;
     void RecordAllTimeChange() override;
-    void ResetDBTimeChangeStatus(const std::vector<uint8_t> &dbId) override;
-    bool CheckDBTimeChange(const std::vector<uint8_t> &dbId) override;
+    void ResetDBTimeChangeStatus(const std::vector<uint8_t>& dbId) override;
+    bool CheckDBTimeChange(const std::vector<uint8_t>& dbId) override;
     bool IsTimeTickMonitorValid() const override;
     bool IsTimeChanged() const override;
     void SetTimeChanged(bool timeChange) override;
-private:
-    static constexpr int MAX_TP_THREADS = 10;  // max threads of the task pool.
-    static constexpr int MIN_TP_THREADS = 1;   // min threads of the task pool.
-    static constexpr int TASK_POOL_REPORTS_INTERVAL = 10000;   // task pool reports its state every 10 seconds.
 
-    int PrepareLoop(IEventLoop *&loop);
+private:
+    static constexpr int MAX_TP_THREADS = 10;                // max threads of the task pool.
+    static constexpr int MIN_TP_THREADS = 1;                 // min threads of the task pool.
+    static constexpr int TASK_POOL_REPORTS_INTERVAL = 10000; // task pool reports its state every 10 seconds.
+
+    int PrepareLoop(IEventLoop*& loop);
     int PrepareTaskPool();
-    int AllocTimerId(IEvent *evTimer, TimerId &timerId);
+    int AllocTimerId(IEvent* evTimer, TimerId& timerId);
     std::shared_ptr<DBStatusAdapter> GetDBStatusAdapter();
     std::shared_ptr<SubscribeRecorder> GetSubscribeRecorder();
 
-    int ScheduleTaskByThreadPool(const TaskAction &task) const __attribute__((no_sanitize("cfi")));
+    int ScheduleTaskByThreadPool(const TaskAction& task) const __attribute__((no_sanitize("cfi")));
 
-    int SetTimerByThreadPool(int milliSeconds, const TimerAction &action,
-        const TimerFinalizer &finalizer, bool allocTimerId, TimerId &timerId) __attribute__((no_sanitize("cfi")));
+    int SetTimerByThreadPool(int milliSeconds, const TimerAction& action, const TimerFinalizer& finalizer,
+        bool allocTimerId, TimerId& timerId) __attribute__((no_sanitize("cfi")));
 
     int ModifyTimerByThreadPool(TimerId timerId, int milliSeconds);
 
     void RemoveTimerByThreadPool(TimerId timerId, bool wait) __attribute__((no_sanitize("cfi")));
 
-    void ThreadPoolTimerAction(int milliSeconds, const TimerAction &action, TimerId timerId);
+    void ThreadPoolTimerAction(int milliSeconds, const TimerAction& action, TimerId timerId);
 
     // Context fields
     mutable std::mutex labelMutex_;
@@ -210,19 +209,19 @@ private:
 
     // Communicator
     mutable std::mutex communicatorLock_;
-    IAdapter *adapter_;
-    ICommunicatorAggregator *communicatorAggregator_;
+    IAdapter* adapter_;
+    ICommunicatorAggregator* communicatorAggregator_;
 
     // Loop and timer
     mutable std::mutex loopLock_;
-    IEventLoop *mainLoop_;
+    IEventLoop* mainLoop_;
     std::mutex timersLock_;
     TimerId currentTimerId_;
-    std::map<TimerId, IEvent *> timers_;
+    std::map<TimerId, IEvent*> timers_;
 
     // Task pool
     std::mutex taskLock_;
-    TaskPool *taskPool_;
+    TaskPool* taskPool_;
     TimerId taskPoolReportsTimerId_;
 
     // TimeTick
@@ -240,7 +239,7 @@ private:
     mutable std::recursive_mutex systemApiAdapterLock_;
     std::shared_ptr<IProcessSystemApiAdapter> systemApiAdapter_;
     mutable std::mutex lockStatusLock_; // Mutex for lockStatusObserver_.
-    LockStatusObserver *lockStatusObserver_;
+    LockStatusObserver* lockStatusObserver_;
 
     mutable std::shared_mutex databaseStatusCallbackMutex_ {};
     StoreStatusNotifier databaseStatusNotifyCallback_;

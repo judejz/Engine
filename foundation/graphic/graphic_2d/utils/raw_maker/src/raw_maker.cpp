@@ -27,7 +27,7 @@ namespace {
 DEFINE_HILOG_LABEL("RawMaker");
 } // namespace
 
-void RawMaker::SetFilename(const std::string &filename)
+void RawMaker::SetFilename(const std::string& filename)
 {
     if (firstFrame) {
         this->filename = filename;
@@ -67,7 +67,7 @@ void RawMaker::SetHeaderType(RawHeaderType type)
     }
 }
 
-int32_t RawMaker::WriteNextData(const uint8_t *addr)
+int32_t RawMaker::WriteNextData(const uint8_t* addr)
 {
     int32_t ret = 0;
     if (firstFrame) {
@@ -113,7 +113,7 @@ int32_t RawMaker::PrepareInNone()
     return 0;
 }
 
-int32_t RawMaker::PrepareInRaw(const uint8_t *addr)
+int32_t RawMaker::PrepareInRaw(const uint8_t* addr)
 {
     writing.type = RAW_HEADER_TYPE_RAW;
     writing.compressedLength = writing.length;
@@ -121,7 +121,7 @@ int32_t RawMaker::PrepareInRaw(const uint8_t *addr)
     return UpdateLastFrame(addr);
 }
 
-int32_t RawMaker::PrepareInCompress(const uint8_t *addr)
+int32_t RawMaker::PrepareInCompress(const uint8_t* addr)
 {
     writing.type = RAW_HEADER_TYPE_COMPRESSED;
 
@@ -138,7 +138,7 @@ int32_t RawMaker::PrepareInCompress(const uint8_t *addr)
     return UpdateLastFrame(addr);
 }
 
-int32_t RawMaker::UpdateLastFrame(const uint8_t *addr)
+int32_t RawMaker::UpdateLastFrame(const uint8_t* addr)
 {
     auto dst = lastFrame.get() + writing.offset;
     auto dstlen = size - writing.offset;
@@ -147,7 +147,8 @@ int32_t RawMaker::UpdateLastFrame(const uint8_t *addr)
     auto ret = memcpy_s(dst, dstlen, src, srclen);
     if (ret) {
         GSLOG2HI(ERROR) << "memcpy_s failed with <" << strerror(errno) << ">"
-            << ", params: " << "dstlen(" << dstlen << "), srclen(" << srclen << ")";
+                        << ", params: "
+                        << "dstlen(" << dstlen << "), srclen(" << srclen << ")";
         return ret;
     }
     return 0;
@@ -159,7 +160,7 @@ int32_t RawMaker::WriteData()
     WriteInt32(writing.offset);
     WriteInt32(writing.length);
     WriteInt32(writing.compressedLength);
-    ofs.write(reinterpret_cast<const char *>(writing.data), writing.compressedLength);
+    ofs.write(reinterpret_cast<const char*>(writing.data), writing.compressedLength);
 
     int32_t align = writing.compressedLength % 0x4;
     while (align) {
@@ -171,10 +172,10 @@ int32_t RawMaker::WriteData()
 
 void RawMaker::WriteInt32(int32_t integer)
 {
-    ofs.write(reinterpret_cast<const char *>(&integer), sizeof(integer));
+    ofs.write(reinterpret_cast<const char*>(&integer), sizeof(integer));
 }
 
-void RawMaker::CompareWithLastFrame(const uint8_t *addr)
+void RawMaker::CompareWithLastFrame(const uint8_t* addr)
 {
     writing.length = 0;
     writing.offset = size;

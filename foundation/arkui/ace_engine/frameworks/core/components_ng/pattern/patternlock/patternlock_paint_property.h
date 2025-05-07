@@ -73,16 +73,16 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("circleRadius",
-            GetCircleRadius().value_or(patternLockTheme->GetCircleRadius()).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "circleRadius", GetCircleRadius().value_or(patternLockTheme->GetCircleRadius()).ToString().c_str(), filter);
         json->PutExtAttr("regularColor",
             GetRegularColor().value_or(patternLockTheme->GetRegularColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("selectedColor",
             GetSelectedColor().value_or(patternLockTheme->GetSelectedColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("activeColor",
             GetActiveColor().value_or(patternLockTheme->GetActiveColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("pathColor",
-            GetPathColor().value_or(patternLockTheme->GetPathColor()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "pathColor", GetPathColor().value_or(patternLockTheme->GetPathColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("pathStrokeWidth",
             GetPathStrokeWidth().value_or(patternLockTheme->GetPathStrokeWidth()).ToString().c_str(), filter);
         json->PutExtAttr("autoReset", GetAutoReset().value_or(true) ? "true" : "false", filter);

@@ -24,11 +24,11 @@
 namespace OHOS {
 class IPCObjectProxy : public IRemoteObject {
 public:
-    explicit IPCObjectProxy(int handle, std::u16string descriptor = std::u16string(),
-        int proto = IRemoteObject::IF_PROT_DEFAULT);
+    explicit IPCObjectProxy(
+        int handle, std::u16string descriptor = std::u16string(), int proto = IRemoteObject::IF_PROT_DEFAULT);
     ~IPCObjectProxy();
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &optionoption) override;
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& optionoption) override;
 
     bool IsProxyObject() const override
     {
@@ -39,15 +39,15 @@ public:
 
     int32_t GetObjectRefCount() override;
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override;
+    int Dump(int fd, const std::vector<std::u16string>& args) override;
 
-    void OnFirstStrongRef(const void *objectId) override;
+    void OnFirstStrongRef(const void* objectId) override;
 
-    void OnLastStrongRef(const void *objectId) override;
+    void OnLastStrongRef(const void* objectId) override;
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override;
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient) override;
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override;
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient) override;
 
     void SendObituary();
 
@@ -64,9 +64,9 @@ public:
         return handle_;
     };
 
-    int InvokeListenThread(MessageParcel &data, MessageParcel &reply);
+    int InvokeListenThread(MessageParcel& data, MessageParcel& reply);
     int32_t NoticeServiceDie();
-    int GetPidUid(MessageParcel &reply);
+    int GetPidUid(MessageParcel& reply);
     std::string GetSessionName();
     std::string GetSessionNameForPidUid(uint32_t uid, uint32_t pid);
     std::string GetGrantedSessionName();
@@ -76,8 +76,8 @@ public:
 
 private:
     void MarkObjectDied();
-    int SendLocalRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &optionoption);
-    int SendRequestInner(bool isLocal, uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    int SendLocalRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& optionoption);
+    int SendRequestInner(bool isLocal, uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
     void ClearDeathRecipients();
 
 #ifndef CONFIG_IPC_SINGLE
@@ -99,7 +99,7 @@ private:
 
     void ReleaseBinderProto();
 
-    bool UpdateDatabusClientSession(int handle, MessageParcel &reply);
+    bool UpdateDatabusClientSession(int handle, MessageParcel& reply);
 
     bool CheckHaveSession();
 #endif

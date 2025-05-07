@@ -28,7 +28,7 @@ std::shared_ptr<ITaskManagerAdp> ITaskManagerAdp::Get()
     return std::make_shared<AndroidAdapter>();
 }
 
-ITask *AndroidAdapter::Create(const Config &config)
+ITask* AndroidAdapter::Create(const Config& config)
 {
     auto task = new (std::nothrow) Task(config, shared_from_this());
     if (task == nullptr) {
@@ -52,7 +52,7 @@ int32_t AndroidAdapter::Remove(int64_t taskId)
     return result;
 }
 
-int32_t AndroidAdapter::GetTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info)
+int32_t AndroidAdapter::GetTaskInfo(int64_t taskId, const std::string& token, TaskInfo& info)
 {
     int32_t result = E_OK;
     if (token == "") {
@@ -64,7 +64,7 @@ int32_t AndroidAdapter::GetTaskInfo(int64_t taskId, const std::string &token, Ta
     return result;
 }
 
-int32_t AndroidAdapter::Search(const Filter &filter, std::vector<std::string> &taskIdList)
+int32_t AndroidAdapter::Search(const Filter& filter, std::vector<std::string>& taskIdList)
 {
     int32_t result = TaskManagerJni::Get().Search(filter, taskIdList);
     REQUEST_HILOGI("search task: %{public}d", result);

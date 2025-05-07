@@ -68,30 +68,30 @@ public:
     };
 
     // IRecorderService override
-    int32_t SetVideoSource(VideoSourceType source, int32_t &sourceId) override;
+    int32_t SetVideoSource(VideoSourceType source, int32_t& sourceId) override;
     int32_t SetVideoEncoder(int32_t sourceId, VideoCodecFormat encoder) override;
     int32_t SetVideoSize(int32_t sourceId, int32_t width, int32_t height) override;
     int32_t SetVideoFrameRate(int32_t sourceId, int32_t frameRate) override;
     int32_t SetVideoEncodingBitRate(int32_t sourceId, int32_t rate) override;
     int32_t SetVideoIsHdr(int32_t sourceId, bool isHdr) override;
     int32_t SetVideoEnableTemporalScale(int32_t sourceId, bool enableTemporalScale) override;
-    int32_t SetMetaSource(MetaSourceType source, int32_t &sourceId) override;
+    int32_t SetMetaSource(MetaSourceType source, int32_t& sourceId) override;
     int32_t SetMetaConfigs(int32_t sourceId) override;
-    int32_t SetMetaMimeType(int32_t sourceId, const std::string_view &type) override;
-    int32_t SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey) override;
-    int32_t SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime) override;
+    int32_t SetMetaMimeType(int32_t sourceId, const std::string_view& type) override;
+    int32_t SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey) override;
+    int32_t SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime) override;
     int32_t SetCaptureRate(int32_t sourceId, double fps) override;
     sptr<OHOS::Surface> GetSurface(int32_t sourceId) override;
     sptr<OHOS::Surface> GetMetaSurface(int32_t sourceId) override;
-    int32_t SetAudioSource(AudioSourceType source, int32_t &sourceId) override;
+    int32_t SetAudioSource(AudioSourceType source, int32_t& sourceId) override;
     int32_t SetAudioDataSource(const std::shared_ptr<IAudioDataSource>& audioSource, int32_t& sourceId) override;
     int32_t SetAudioEncoder(int32_t sourceId, AudioCodecFormat encoder) override;
     int32_t SetAudioSampleRate(int32_t sourceId, int32_t rate) override;
     int32_t SetAudioChannels(int32_t sourceId, int32_t num) override;
     int32_t SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRate) override;
-    int32_t SetDataSource(DataSourceType dataType, int32_t &sourceId) override;
-    int32_t SetUserCustomInfo(Meta &userCustomInfo) override;
-    int32_t SetGenre(std::string &genre) override;
+    int32_t SetDataSource(DataSourceType dataType, int32_t& sourceId) override;
+    int32_t SetUserCustomInfo(Meta& userCustomInfo) override;
+    int32_t SetGenre(std::string& genre) override;
     int32_t SetMaxDuration(int32_t duration) override;
     int32_t SetOutputFormat(OutputFormatType format) override;
     int32_t SetOutputFile(int32_t fd) override;
@@ -100,7 +100,7 @@ public:
     int32_t SetMaxFileSize(int64_t size) override;
     void SetLocation(float latitude, float longitude) override;
     void SetOrientationHint(int32_t rotation) override;
-    int32_t SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback) override;
+    int32_t SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback) override;
     int32_t Prepare() override;
     int32_t Start() override;
     int32_t Pause() override;
@@ -109,31 +109,32 @@ public:
     int32_t Reset() override;
     int32_t Release() override;
     int32_t SetFileSplitDuration(FileSplitType type, int64_t timestamp, uint32_t duration) override;
-    int32_t SetParameter(int32_t sourceId, const Format &format) override;
+    int32_t SetParameter(int32_t sourceId, const Format& format) override;
     int32_t DumpInfo(int32_t fd);
-    int32_t GetAVRecorderConfig(ConfigMap &configMap) override;
-    int32_t GetLocation(Location &location) override;
-    int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo) override;
-    int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo) override;
+    int32_t GetAVRecorderConfig(ConfigMap& configMap) override;
+    int32_t GetLocation(Location& location) override;
+    int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo) override;
+    int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo) override;
     int32_t GetMaxAmplitude() override;
 
     // IRecorderEngineObs override
     void OnError(ErrorType errorType, int32_t errorCode) override;
     void OnInfo(InfoType type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
+    void OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo) override;
 
     void SetMetaDataReport();
     int64_t GetCurrentMillisecond();
-    void SetErrorInfo(int32_t errCode, std::string &errMsg);
+    void SetErrorInfo(int32_t errCode, std::string& errMsg);
     std::string GetVideoMime(VideoCodecFormat encoder);
     std::string GetAudioMime(AudioCodecFormat encoder);
 
     /* used for DFX events */
     uint64_t instanceId_ = 0;
     std::string bundleName_;
+
 private:
     int32_t Init();
-    const std::string &GetStatusDescription(OHOS::Media::RecorderServer::RecStatus status);
+    const std::string& GetStatusDescription(OHOS::Media::RecorderServer::RecStatus status);
     bool CheckCameraOutputState();
 
     std::unique_ptr<IRecorderEngine> recorderEngine_ = nullptr;
@@ -191,7 +192,7 @@ private:
     int64_t startTime_ = 0;
 #ifdef SUPPORT_POWER_MANAGER
     sptr<SaveDocumentSyncCallback> syncCallback_ = nullptr;
-    PowerMgr::ShutdownClient &shutdownClient_ = PowerMgr::ShutdownClient::GetInstance();
+    PowerMgr::ShutdownClient& shutdownClient_ = PowerMgr::ShutdownClient::GetInstance();
 #endif
 };
 } // namespace Media

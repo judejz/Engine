@@ -32,10 +32,7 @@
 namespace DistributedDB {
 class RemoteExecutor : public RefObject {
 public:
-    enum class Status {
-        WAITING = 0,
-        WORKING
-    };
+    enum class Status { WAITING = 0, WORKING };
 
     using OnFinished = std::function<void(int32_t, std::shared_ptr<ResultSet>)>;
 
@@ -56,15 +53,15 @@ public:
 
     ~RemoteExecutor() = default;
 
-    int Initialize(ISyncInterface *syncInterface, ICommunicator *communicator);
+    int Initialize(ISyncInterface* syncInterface, ICommunicator* communicator);
 
-    int RemoteQuery(const std::string &device, const RemoteCondition &condition,
-        uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result);
+    int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        uint64_t connectionId, std::shared_ptr<ResultSet>& result);
 
     // receive request and ack, and process in another thread
-    int ReceiveMessage(const std::string &targetDev, Message *inMsg);
+    int ReceiveMessage(const std::string& targetDev, Message* inMsg);
 
-    void NotifyDeviceOffline(const std::string &device);
+    void NotifyDeviceOffline(const std::string& device);
 
     void NotifyUserChange();
 
@@ -73,11 +70,11 @@ public:
     void NotifyConnectionClosed(uint64_t connectionId);
 
 protected:
-    virtual void ParseOneRequestMessage(const std::string &device, Message *inMsg);
+    virtual void ParseOneRequestMessage(const std::string& device, Message* inMsg);
 
     virtual bool IsPacketValid(uint32_t sessionId);
 
-    int ResponseFailed(int errCode, uint32_t sessionId, uint32_t sequenceId, const std::string &device);
+    int ResponseFailed(int errCode, uint32_t sessionId, uint32_t sequenceId, const std::string& device);
 
 private:
     struct SendMessage {
@@ -87,33 +84,33 @@ private:
         SecurityOption option;
     };
 
-    void ReceiveMessageInner(const std::string &targetDev, Message *inMsg);
+    void ReceiveMessageInner(const std::string& targetDev, Message* inMsg);
 
-    int ReceiveRemoteExecutorRequest(const std::string &targetDev, Message *inMsg);
+    int ReceiveRemoteExecutorRequest(const std::string& targetDev, Message* inMsg);
 
-    int ReceiveRemoteExecutorAck(const std::string &targetDev, Message *inMsg);
+    int ReceiveRemoteExecutorAck(const std::string& targetDev, Message* inMsg);
 
-    int CheckPermissions(const std::string &device, Message *inMsg);
+    int CheckPermissions(const std::string& device, Message* inMsg);
 
-    int SendRemoteExecutorData(const std::string &device, const Message *inMsg);
+    int SendRemoteExecutorData(const std::string& device, const Message* inMsg);
 
-    bool CheckParamValid(const std::string &device, uint64_t timeout) const;
+    bool CheckParamValid(const std::string& device, uint64_t timeout) const;
 
-    bool CheckTaskExeStatus(const std::string &device);
+    bool CheckTaskExeStatus(const std::string& device);
 
     uint32_t GenerateSessionId();
     uint32_t GenerateTaskId();
 
-    int RemoteQueryInner(const Task &task);
-    void TryExecuteTaskInLock(const std::string &device);
+    int RemoteQueryInner(const Task& task);
+    void TryExecuteTaskInLock(const std::string& device);
     void DoRollBack(uint32_t sessionId);
 
     int RequestStart(uint32_t sessionId);
-    int SendRequestMessage(const std::string &target, Message *message, uint32_t sessionId);
+    int SendRequestMessage(const std::string& target, Message* message, uint32_t sessionId);
 
-    int ResponseData(RelationalRowDataSet &&dataSet, const SendMessage &sendMessage, const std::string &device);
-    int ResponseStart(RemoteExecutorAckPacket *packet, uint32_t sessionId, uint32_t sequenceId,
-        const std::string &device);
+    int ResponseData(RelationalRowDataSet&& dataSet, const SendMessage& sendMessage, const std::string& device);
+    int ResponseStart(
+        RemoteExecutorAckPacket* packet, uint32_t sessionId, uint32_t sequenceId, const std::string& device);
 
     void StartTimer(uint64_t timeout, uint32_t sessionId);
     void RemoveTimer(uint32_t sessionId);
@@ -123,52 +120,52 @@ private:
     void DoSendFailed(uint32_t sessionId, int errCode);
     void DoFinished(uint32_t sessionId, int errCode);
 
-    int ClearTaskInfo(uint32_t sessionId, Task &task);
+    int ClearTaskInfo(uint32_t sessionId, Task& task);
     void ClearInnerSource();
 
-    int FillRequestPacket(RemoteExecutorRequestPacket *packet, uint32_t sessionId, std::string &target);
+    int FillRequestPacket(RemoteExecutorRequestPacket* packet, uint32_t sessionId, std::string& target);
 
-    void ReceiveDataWithValidSession(const std::string &targetDev, uint32_t sessionId, uint32_t sequenceId,
-        const RemoteExecutorAckPacket *packet);
+    void ReceiveDataWithValidSession(
+        const std::string& targetDev, uint32_t sessionId, uint32_t sequenceId, const RemoteExecutorAckPacket* packet);
 
-    void RemoveTaskByDevice(const std::string &device, std::vector<uint32_t> &removeList);
+    void RemoveTaskByDevice(const std::string& device, std::vector<uint32_t>& removeList);
     void RemoveAllTask(int errCode);
-    void RemoveTaskByConnection(uint64_t connectionId, std::vector<uint32_t> &removeList);
+    void RemoveTaskByConnection(uint64_t connectionId, std::vector<uint32_t>& removeList);
 
-    int GetPacketSize(const std::string &device, size_t &packetSize) const;
-    int CheckSecurityOption(ISyncInterface *storage, ICommunicator *communicator, const SecurityOption &remoteOption);
-    bool CheckRemoteSecurityOption(const std::string &device, const SecurityOption &remoteOption,
-        const SecurityOption &localOption);
-    int ResponseRemoteQueryRequest(RelationalDBSyncInterface *storage, const PreparedStmt &stmt,
-        const std::string &device, uint32_t sessionId);
+    int GetPacketSize(const std::string& device, size_t& packetSize) const;
+    int CheckSecurityOption(ISyncInterface* storage, ICommunicator* communicator, const SecurityOption& remoteOption);
+    bool CheckRemoteSecurityOption(
+        const std::string& device, const SecurityOption& remoteOption, const SecurityOption& localOption);
+    int ResponseRemoteQueryRequest(
+        RelationalDBSyncInterface* storage, const PreparedStmt& stmt, const std::string& device, uint32_t sessionId);
 
-    ICommunicator *GetAndIncCommunicator() const;
-    ISyncInterface *GetAndIncSyncInterface() const;
-    static int CheckRemoteRecvData(const std::string &device, SyncGenericInterface *storage, int32_t remoteSecLabel,
-        uint32_t remoteVersion);
+    ICommunicator* GetAndIncCommunicator() const;
+    ISyncInterface* GetAndIncSyncInterface() const;
+    static int CheckRemoteRecvData(
+        const std::string& device, SyncGenericInterface* storage, int32_t remoteSecLabel, uint32_t remoteVersion);
 
     std::mutex taskLock_;
     std::map<std::string, std::deque<uint32_t>> searchTaskQueue_; // key is device, value is sessionId queue
-    std::map<std::string, std::set<uint32_t>> deviceWorkingSet_; // key is device, value is sessionId set
-    std::map<uint32_t, Task> taskMap_; // key is sessionId
+    std::map<std::string, std::set<uint32_t>> deviceWorkingSet_;  // key is device, value is sessionId set
+    std::map<uint32_t, Task> taskMap_;                            // key is sessionId
 
     std::mutex timeoutLock_;
-    std::map<TimerId, uint32_t> timeoutMap_; // use to abort task when timeout
+    std::map<TimerId, uint32_t> timeoutMap_;    // use to abort task when timeout
     std::map<uint32_t, TimerId> taskFinishMap_; // use to wake up timer when task finished
 
     std::mutex msgQueueLock_;
-    std::queue<std::pair<std::string, Message *>> searchMessageQueue_;
+    std::queue<std::pair<std::string, Message*>> searchMessageQueue_;
     std::atomic<uint32_t> workingThreadsCount_;
 
     mutable std::mutex innerSourceLock_;
-    ISyncInterface *syncInterface_;
-    ICommunicator *communicator_;
+    ISyncInterface* syncInterface_;
+    ICommunicator* communicator_;
 
     uint32_t lastSessionId_;
     uint32_t lastTaskId_;
     std::atomic<bool> closed_;
 
-    std::condition_variable clearCV_;  // msgQueueLock_
+    std::condition_variable clearCV_; // msgQueueLock_
 };
-}
+} // namespace DistributedDB
 #endif

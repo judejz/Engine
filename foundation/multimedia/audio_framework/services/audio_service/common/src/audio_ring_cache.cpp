@@ -26,7 +26,7 @@ namespace AudioStandard {
 namespace {
 static const size_t MAX_CACHE_SIZE = 16 * 1024 * 1024; // 16M
 static const size_t BASE_INDEX_FENCE = SIZE_MAX - 2 * MAX_CACHE_SIZE;
-}
+} // namespace
 AudioRingCache::AudioRingCache(size_t cacheSize) : cacheTotalSize_(cacheSize)
 {
     AUDIO_INFO_LOG("AudioRingCache() with cacheSize:%{public}zu", cacheSize);
@@ -102,9 +102,9 @@ OptResult AudioRingCache::ReConfig(size_t cacheSize, bool copyRemained)
         return result;
     }
     std::unique_ptr<uint8_t[]> temp = std::make_unique<uint8_t[]>(result.size);
-    result = Dequeue({temp.get(), result.size});
-    CHECK_AND_RETURN_RET_LOG(result.ret == OPERATION_SUCCESS, result,
-        "ReConfig dequeue failed ret:%{public}d", result.ret);
+    result = Dequeue({ temp.get(), result.size });
+    CHECK_AND_RETURN_RET_LOG(
+        result.ret == OPERATION_SUCCESS, result, "ReConfig dequeue failed ret:%{public}d", result.ret);
     std::unique_lock<std::mutex> uniqueLock(cacheMutex_);
     cacheTotalSize_ = cacheSize;
     if (Init() != true) {
@@ -112,7 +112,7 @@ OptResult AudioRingCache::ReConfig(size_t cacheSize, bool copyRemained)
         return result;
     }
     uniqueLock.unlock(); // unlock as Enqueue will lock
-    result = Enqueue({temp.get(), result.size});
+    result = Enqueue({ temp.get(), result.size });
 
     return result;
 }
@@ -147,8 +147,8 @@ OptResult AudioRingCache::GetWritableSizeNoLock()
     if (writeIndex_ < readIndex_ || writeIndex_ - readIndex_ > cacheTotalSize_) {
         result.ret = INVALID_STATUS;
         result.size = 0;
-        AUDIO_ERR_LOG("GetWritableSize failed: writeIndex_[%{public}zu] readIndex_[%{public}zu]",
-            writeIndex_, readIndex_);
+        AUDIO_ERR_LOG(
+            "GetWritableSize failed: writeIndex_[%{public}zu] readIndex_[%{public}zu]", writeIndex_, readIndex_);
         return result;
     }
     result.size = cacheTotalSize_ - (writeIndex_ - readIndex_);
@@ -169,8 +169,8 @@ OptResult AudioRingCache::GetReadableSizeNoLock()
     if (writeIndex_ < readIndex_ || writeIndex_ - readIndex_ > cacheTotalSize_) {
         result.ret = INVALID_STATUS;
         result.size = 0;
-        AUDIO_ERR_LOG("GetReadableSize failed: writeIndex_[%{public}zu] readIndex_[%{public}zu]",
-            writeIndex_, readIndex_);
+        AUDIO_ERR_LOG(
+            "GetReadableSize failed: writeIndex_[%{public}zu] readIndex_[%{public}zu]", writeIndex_, readIndex_);
         return result;
     }
     result.size = writeIndex_ - readIndex_;
@@ -178,7 +178,7 @@ OptResult AudioRingCache::GetReadableSizeNoLock()
     return result;
 }
 
-OptResult AudioRingCache::Enqueue(const BufferWrap &buffer)
+OptResult AudioRingCache::Enqueue(const BufferWrap& buffer)
 {
     std::lock_guard<std::mutex> lock(cacheMutex_);
     OptResult result;
@@ -195,7 +195,7 @@ OptResult AudioRingCache::Enqueue(const BufferWrap &buffer)
     size_t writableSize = result.size;
 
     if (buffer.dataSize > writableSize) {
-        result = {INDEX_OUT_OF_RANGE, writableSize};
+        result = { INDEX_OUT_OF_RANGE, writableSize };
         AUDIO_WARNING_LOG("Enqueue find buffer not enough, writableSize:%{public}zu , enqueue size:%{public}zu",
             writableSize, buffer.dataSize);
         return result;
@@ -206,31 +206,33 @@ OptResult AudioRingCache::Enqueue(const BufferWrap &buffer)
     if (writeIndex_ < baseIndex_ + cacheTotalSize_ && tempWriteIndex > baseIndex_ + cacheTotalSize_) {
         size_t headSize = baseIndex_ + cacheTotalSize_ - writeIndex_;
         size_t tailSize = tempWriteIndex - (baseIndex_ + cacheTotalSize_);
-        void *headPtr = static_cast<void *>(basePtr_.get() + (writeIndex_ - baseIndex_));
-        void *tailPtr = static_cast<void *>(basePtr_.get());
-        if ((memcpy_s(headPtr, headSize, static_cast<void *>(buffer.dataPtr), headSize)) == EOK &&
-            memcpy_s(tailPtr, tailSize, static_cast<void *>(buffer.dataPtr + headSize), tailSize) == EOK) {
+        void* headPtr = static_cast<void*>(basePtr_.get() + (writeIndex_ - baseIndex_));
+        void* tailPtr = static_cast<void*>(basePtr_.get());
+        if ((memcpy_s(headPtr, headSize, static_cast<void*>(buffer.dataPtr), headSize)) == EOK &&
+            memcpy_s(tailPtr, tailSize, static_cast<void*>(buffer.dataPtr + headSize), tailSize) == EOK) {
             writeIndex_ = tempWriteIndex; // move write index
-            result = {OPERATION_SUCCESS, buffer.dataSize};
+            result = { OPERATION_SUCCESS, buffer.dataSize };
             return result;
         }
-        result = {OPERATION_FAILED, writableSize};
+        result = { OPERATION_FAILED, writableSize };
         AUDIO_ERR_LOG("Enqueue memcpy_s failed: writeIndex_[%{public}zu] baseIndex_[%{public}zu] buffer.dataSize"
-            "[%{public}zu]", writeIndex_, baseIndex_, buffer.dataSize);
+                      "[%{public}zu]",
+            writeIndex_, baseIndex_, buffer.dataSize);
         return result;
     }
     // not cross
-    size_t offset = writeIndex_ >= baseIndex_ + cacheTotalSize_ ? (writeIndex_ - baseIndex_ - cacheTotalSize_) :
-        (writeIndex_ - baseIndex_);
-    void *writePtr = static_cast<void *>(basePtr_.get() + offset);
-    if ((memcpy_s(writePtr, buffer.dataSize, static_cast<void *>(buffer.dataPtr), buffer.dataSize)) == EOK) {
+    size_t offset = writeIndex_ >= baseIndex_ + cacheTotalSize_ ? (writeIndex_ - baseIndex_ - cacheTotalSize_)
+                                                                : (writeIndex_ - baseIndex_);
+    void* writePtr = static_cast<void*>(basePtr_.get() + offset);
+    if ((memcpy_s(writePtr, buffer.dataSize, static_cast<void*>(buffer.dataPtr), buffer.dataSize)) == EOK) {
         writeIndex_ = tempWriteIndex; // move write index
-        result = {OPERATION_SUCCESS, buffer.dataSize};
+        result = { OPERATION_SUCCESS, buffer.dataSize };
         return result;
     }
     AUDIO_ERR_LOG("Enqueue memcpy_s failed: writeIndex_[%{public}zu] baseIndex_[%{public}zu] buffer.dataSize"
-        "[%{public}zu]", writeIndex_, baseIndex_, buffer.dataSize);
-    result = {OPERATION_FAILED, writableSize};
+                  "[%{public}zu]",
+        writeIndex_, baseIndex_, buffer.dataSize);
+    result = { OPERATION_FAILED, writableSize };
     return result;
 }
 
@@ -242,19 +244,20 @@ void AudioRingCache::ReIndex()
     readIndex_ -= baseIndex_;
     baseIndex_ = 0;
 }
-OptResult AudioRingCache::HandleCrossDequeue(size_t tempReadIndex, size_t readableSize, const BufferWrap &buffer)
+OptResult AudioRingCache::HandleCrossDequeue(size_t tempReadIndex, size_t readableSize, const BufferWrap& buffer)
 {
     OptResult result;
     // cross
     size_t headSize = baseIndex_ + cacheTotalSize_ - readIndex_;
     size_t tailSize = tempReadIndex - (baseIndex_ + cacheTotalSize_);
-    void *headPtr = static_cast<void *>(basePtr_.get() + (readIndex_ - baseIndex_));
-    void *tailPtr = static_cast<void *>(basePtr_.get());
-    if (memcpy_s(static_cast<void *>(buffer.dataPtr), headSize, headPtr, headSize) != EOK ||
-        memcpy_s(static_cast<void *>(buffer.dataPtr + headSize), tailSize, tailPtr, tailSize) != EOK) {
-        result = {OPERATION_FAILED, readableSize};
+    void* headPtr = static_cast<void*>(basePtr_.get() + (readIndex_ - baseIndex_));
+    void* tailPtr = static_cast<void*>(basePtr_.get());
+    if (memcpy_s(static_cast<void*>(buffer.dataPtr), headSize, headPtr, headSize) != EOK ||
+        memcpy_s(static_cast<void*>(buffer.dataPtr + headSize), tailSize, tailPtr, tailSize) != EOK) {
+        result = { OPERATION_FAILED, readableSize };
         AUDIO_ERR_LOG("Dequeue memcpy_s failed: readIndex[%{public}zu] baseIndex_[%{public}zu] buffer.dataSize"
-            "[%{public}zu]", readIndex_, baseIndex_, buffer.dataSize);
+                      "[%{public}zu]",
+            readIndex_, baseIndex_, buffer.dataSize);
         return result;
     }
     if (memset_s(headPtr, headSize, 0, headSize) != EOK) {
@@ -264,16 +267,16 @@ OptResult AudioRingCache::HandleCrossDequeue(size_t tempReadIndex, size_t readab
         AUDIO_ERR_LOG("reset headPtr fail.");
     }
 
-    readIndex_ = tempReadIndex; // move write index
+    readIndex_ = tempReadIndex;    // move write index
     baseIndex_ += cacheTotalSize_; // move base index
     if (baseIndex_ >= BASE_INDEX_FENCE) {
         ReIndex();
     }
-    result = {OPERATION_SUCCESS, buffer.dataSize};
+    result = { OPERATION_SUCCESS, buffer.dataSize };
     return result;
 }
 
-OptResult AudioRingCache::Dequeue(const BufferWrap &buffer)
+OptResult AudioRingCache::Dequeue(const BufferWrap& buffer)
 {
     std::lock_guard<std::mutex> lock(cacheMutex_);
     OptResult result;
@@ -288,7 +291,7 @@ OptResult AudioRingCache::Dequeue(const BufferWrap &buffer)
     CHECK_AND_RETURN_RET_LOG(result.ret == OPERATION_SUCCESS, result, "Dequeue failed to get readable size.");
     size_t readableSize = result.size;
     if (buffer.dataSize > readableSize) {
-        result = {INVALID_OPERATION, readableSize};
+        result = { INVALID_OPERATION, readableSize };
         AUDIO_WARNING_LOG("Dequeue find buffer not enough, readableSize:%{public}zu , Dequeue size:%{public}zu",
             readableSize, buffer.dataSize);
         return result;
@@ -302,11 +305,12 @@ OptResult AudioRingCache::Dequeue(const BufferWrap &buffer)
     }
 
     // not cross
-    void *readPtr = static_cast<void *>(basePtr_.get() + readIndex_ - baseIndex_);
-    if ((memcpy_s(static_cast<void *>(buffer.dataPtr), buffer.dataSize, readPtr, buffer.dataSize)) != EOK) {
+    void* readPtr = static_cast<void*>(basePtr_.get() + readIndex_ - baseIndex_);
+    if ((memcpy_s(static_cast<void*>(buffer.dataPtr), buffer.dataSize, readPtr, buffer.dataSize)) != EOK) {
         AUDIO_ERR_LOG("Dequeue memcpy_s failed: readIndex_[%{public}zu] baseIndex_[%{public}zu] buffer.dataSize"
-            "[%{public}zu]", readIndex_, baseIndex_, buffer.dataSize);
-        result = {OPERATION_FAILED, readableSize};
+                      "[%{public}zu]",
+            readIndex_, baseIndex_, buffer.dataSize);
+        result = { OPERATION_FAILED, readableSize };
         return result;
     }
     if (memset_s(readPtr, buffer.dataSize, 0, buffer.dataSize) != EOK) {
@@ -319,7 +323,7 @@ OptResult AudioRingCache::Dequeue(const BufferWrap &buffer)
     if (baseIndex_ >= BASE_INDEX_FENCE) {
         ReIndex();
     }
-    result = {OPERATION_SUCCESS, buffer.dataSize};
+    result = { OPERATION_SUCCESS, buffer.dataSize };
     return result;
 }
 } // namespace AudioStandard

@@ -28,11 +28,11 @@ public:
 
     CloseContext() = delete;
 
-    CloseContext(napi_env env, EventManager *manager);
+    CloseContext(napi_env env, EventManager* manager);
 
-    CloseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
+    CloseContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
     [[nodiscard]] int32_t GetErrorCode() const override;
 
@@ -43,7 +43,7 @@ public:
     std::string reason;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::Websocket
 

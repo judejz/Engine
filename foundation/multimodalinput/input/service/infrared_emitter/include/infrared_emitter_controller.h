@@ -33,18 +33,18 @@ public:
      * @return Returns the pointer to the <b>InfraredEmitterController</b> instance.
      * @since 12
      */
-    static InfraredEmitterController *GetInstance();
+    static InfraredEmitterController* GetInstance();
     virtual ~InfraredEmitterController() = default;
     void InitInfraredEmitter();
     bool Transmit(int64_t carrierFreq, std::vector<int64_t> pattern);
-    bool GetFrequencies(std::vector<InfraredFrequencyInfo> &frequencyInfo);
+    bool GetFrequencies(std::vector<InfraredFrequencyInfo>& frequencyInfo);
 
 private:
-     InfraredEmitterController() =default;
-     DISALLOW_COPY_AND_MOVE(InfraredEmitterController);
-     static InfraredEmitterController *instance_;
-     sptr<OHOS::HDI::Consumerir::V1_0::ConsumerIr> irInterface_ {nullptr};
+    InfraredEmitterController() = default;
+    DISALLOW_COPY_AND_MOVE(InfraredEmitterController);
+    static InfraredEmitterController* instance_;
+    sptr<OHOS::HDI::Consumerir::V1_0::ConsumerIr> irInterface_ { nullptr };
 };
-}
-}
+} // namespace MMI
+} // namespace OHOS
 #endif // INFRARED_EMMITTER_CONTROLLER_H

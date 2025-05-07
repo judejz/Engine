@@ -20,8 +20,7 @@
 
 namespace OHOS::PreferencesJsKit {
 constexpr size_t MAX_CALLBACK_ARG_NUM = 6;
-UvQueue::UvQueue(napi_env env)
-    : env_(env)
+UvQueue::UvQueue(napi_env env) : env_(env)
 {
     if (env != nullptr) {
         napi_get_uv_event_loop(env, &loop_);
@@ -45,22 +44,23 @@ void UvQueue::AsyncCall(NapiCallbackGetter getter, NapiArgsGenerator genArgs, bo
     if (work == nullptr) {
         return;
     }
-    work->data = new (std::nothrow) UvEntry{ env_, getter, std::move(genArgs), sendable };
+    work->data = new (std::nothrow) UvEntry { env_, getter, std::move(genArgs), sendable };
     if (work->data == nullptr) {
         delete work;
         return;
     }
-    int ret = uv_queue_work(loop_, work, [](uv_work_t* work) {}, UvQueue::Work);
+    int ret = uv_queue_work(
+        loop_, work, [](uv_work_t* work) {}, UvQueue::Work);
     if (ret != 0) {
         LOG_ERROR("Failed to uv_queue_work.");
-        delete static_cast<UvEntry *>(work->data);
+        delete static_cast<UvEntry*>(work->data);
         delete work;
     }
 }
 
 void UvQueue::Work(uv_work_t* work, int uvstatus)
 {
-    std::shared_ptr<UvEntry> entry(static_cast<UvEntry *>(work->data), [work](UvEntry *data) {
+    std::shared_ptr<UvEntry> entry(static_cast<UvEntry*>(work->data), [work](UvEntry* data) {
         delete data;
         delete work;
     });
@@ -73,7 +73,7 @@ void UvQueue::Work(uv_work_t* work, int uvstatus)
     if (method == nullptr) {
         LOG_WARN("the callback is invalid, maybe is cleared!");
         napi_close_handle_scope(entry->env, scope);
-        return ;
+        return;
     }
     int argc = 0;
     napi_value argv[MAX_CALLBACK_ARG_NUM] = { nullptr };
@@ -96,4 +96,4 @@ napi_env UvQueue::GetEnv()
 {
     return env_;
 }
-} // namespace OHOS::DistributedKVStore
+} // namespace OHOS::PreferencesJsKit

@@ -41,7 +41,7 @@ public:
      *
      * @return Returns 0, successfully add an interface to a network, otherwise it will fail
      */
-    virtual int32_t AddInterface(std::string &) = 0;
+    virtual int32_t AddInterface(std::string&) = 0;
 
     /**
      * Remove an interface from a network
@@ -50,7 +50,7 @@ public:
      *
      * @return Returns 0, successfully remove an interface from a network, otherwise it will fail
      */
-    virtual int32_t RemoveInterface(std::string &) = 0;
+    virtual int32_t RemoveInterface(std::string&) = 0;
 
     /**
      * Clear all interfaces
@@ -66,7 +66,7 @@ public:
      *
      * @return Returns true exist interface, false otherwise
      */
-    bool ExistInterface(std::string &interfaceName);
+    bool ExistInterface(std::string& interfaceName);
 
     /**
      * Judge network type whether or not physical
@@ -83,7 +83,7 @@ public:
      *
      * @return Returns interfaces_
      */
-    const std::set<std::string> &GetAllInterface() const
+    const std::set<std::string>& GetAllInterface() const
     {
         return interfaces_;
     }

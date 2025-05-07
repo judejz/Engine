@@ -56,12 +56,12 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    void SetNativeToken(const std::string &processName);
+    void SetNativeToken(const std::string& processName);
     static void AllocHapToken1();
     static void AllocHapToken2();
     void SetHapToken1();
     void SetHapToken2();
-    void AddPrivilege(QueryOption &option);
+    void AddPrivilege(QueryOption& option);
 };
 
 void UdmfClientSystemHapTest::SetUpTestCase()
@@ -83,11 +83,9 @@ void UdmfClientSystemHapTest::SetUp()
     SetHapToken1();
 }
 
-void UdmfClientSystemHapTest::TearDown()
-{
-}
+void UdmfClientSystemHapTest::TearDown() {}
 
-void UdmfClientSystemHapTest::SetNativeToken(const std::string &processName)
+void UdmfClientSystemHapTest::SetNativeToken(const std::string& processName)
 {
     auto tokenId = AccessTokenKit::GetNativeTokenId(processName);
     SetSelfTokenID(tokenId);
@@ -103,31 +101,21 @@ void UdmfClientSystemHapTest::AllocHapToken1()
         .isSystemApp = true,
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_SYSTEM_BASIC,
+    HapPolicyParams policy = { .apl = APL_SYSTEM_BASIC,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo1",
-                .grantMode = 1,
-                .availableLevel = APL_SYSTEM_BASIC,
-                .label = "label",
-                .labelId = 1,
-                .description = "test1",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo1",
+            .grantMode = 1,
+            .availableLevel = APL_SYSTEM_BASIC,
+            .label = "label",
+            .labelId = 1,
+            .description = "test1",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -142,31 +130,21 @@ void UdmfClientSystemHapTest::AllocHapToken2()
         .isSystemApp = true,
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_SYSTEM_BASIC,
+    HapPolicyParams policy = { .apl = APL_SYSTEM_BASIC,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo2",
-                .grantMode = 1,
-                .availableLevel = APL_SYSTEM_BASIC,
-                .label = "label",
-                .labelId = 1,
-                .description = "test2",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo2",
+            .grantMode = 1,
+            .availableLevel = APL_SYSTEM_BASIC,
+            .label = "label",
+            .labelId = 1,
+            .description = "test2",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -183,7 +161,7 @@ void UdmfClientSystemHapTest::SetHapToken2()
     SetSelfTokenID(tokenId);
 }
 
-void UdmfClientSystemHapTest::AddPrivilege(QueryOption &option)
+void UdmfClientSystemHapTest::AddPrivilege(QueryOption& option)
 {
     Privilege privilege;
     privilege.tokenId = AccessTokenKit::GetHapTokenID(USER_ID, "ohos.test.demo2", INST_INDEX);
@@ -195,10 +173,10 @@ void UdmfClientSystemHapTest::AddPrivilege(QueryOption &option)
 }
 
 /**
-* @tc.name: SetAppShareOption001
-* @tc.desc: SetAppShareOption
-* @tc.type: FUNC
-*/
+ * @tc.name: SetAppShareOption001
+ * @tc.desc: SetAppShareOption
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientSystemHapTest, SetAppShareOption001, TestSize.Level1)
 {
     AllocHapToken1();
@@ -212,10 +190,10 @@ HWTEST_F(UdmfClientSystemHapTest, SetAppShareOption001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetAppShareOption002
-* @tc.desc: SetAppShareOption
-* @tc.type: FUNC
-*/
+ * @tc.name: SetAppShareOption002
+ * @tc.desc: SetAppShareOption
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientSystemHapTest, SetAppShareOption002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetAppShareOption002 begin.");
@@ -235,10 +213,10 @@ HWTEST_F(UdmfClientSystemHapTest, SetAppShareOption002, TestSize.Level1)
 }
 
 /**
-* @tc.name: RemoveAppShareOption001
-* @tc.desc: RemoveAppShareOption
-* @tc.type: FUNC
-*/
+ * @tc.name: RemoveAppShareOption001
+ * @tc.desc: RemoveAppShareOption
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientSystemHapTest, RemoveAppShareOption001, TestSize.Level1)
 {
     AllocHapToken1();
@@ -249,10 +227,10 @@ HWTEST_F(UdmfClientSystemHapTest, RemoveAppShareOption001, TestSize.Level1)
 }
 
 /**
-* @tc.name: DeleteData002
-* @tc.desc: Delete data with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: DeleteData002
+ * @tc.desc: Delete data with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientSystemHapTest, systemAppSetData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "systemAppSetData001 begin.");
@@ -282,19 +260,19 @@ HWTEST_F(UdmfClientSystemHapTest, systemAppSetData001, TestSize.Level1)
     ASSERT_NE(record2, nullptr);
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::PLAIN_TEXT);
-    auto text2 = static_cast<Text *>(record2.get());
+    auto text2 = static_cast<Text*>(record2.get());
     ASSERT_NE(text2, nullptr);
-    auto plainText2 = static_cast<PlainText *>(record2.get());
+    auto plainText2 = static_cast<PlainText*>(record2.get());
     ASSERT_EQ(plainText2->GetContent(), "systemApptestcontent1");
 
     LOG_INFO(UDMF_TEST, "systemAppSetData001 end.");
 }
 
 /**
-* @tc.name: systemAppSetData002
-* @tc.desc: systemAppSetData CROSS_APP
-* @tc.type: FUNC
-*/
+ * @tc.name: systemAppSetData002
+ * @tc.desc: systemAppSetData CROSS_APP
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientSystemHapTest, systemAppSetData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "systemAppSetData002 begin.");
@@ -322,4 +300,4 @@ HWTEST_F(UdmfClientSystemHapTest, systemAppSetData002, TestSize.Level1)
 
     LOG_INFO(UDMF_TEST, "systemAppSetData002 end.");
 }
-} // OHOS::Test
+} // namespace OHOS::Test

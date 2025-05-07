@@ -1,27 +1,26 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "core/components_ng/pattern/text/span/tlv_util.h"
-
 
 namespace OHOS::Ace {
 void TLVUtil::WriteString(std::vector<uint8_t>& buff, const std::string& value)
 {
     WriteUint8(buff, TLV_STRING_TAG);
     WriteInt32(buff, value.length());
-    for (char ch: value) {
+    for (char ch : value) {
         WriteUint8(buff, static_cast<uint8_t>(ch));
     }
 }
@@ -110,7 +109,7 @@ void TLVUtil::WriteFontFamily(std::vector<uint8_t>& buff, std::vector<std::strin
 {
     WriteUint8(buff, TLV_FONTFAMILIES_TAG);
     WriteInt32(buff, value.size());
-    for (auto& fontFamily: value) {
+    for (auto& fontFamily : value) {
         WriteString(buff, fontFamily);
     }
 }
@@ -155,7 +154,7 @@ Shadow TLVUtil::ReadTextShadow(std::vector<uint8_t>& buff, int32_t& cursor)
     shadow.SetBlurRadius(blurRadius);
     shadow.SetColor(color);
     shadow.SetShadowType(type);
-    shadow.SetOffset({offsetX, offsetY});
+    shadow.SetOffset({ offsetX, offsetY });
     shadow.SetIsFilled(false);
     return shadow;
 }
@@ -164,7 +163,7 @@ void TLVUtil::WriteTextShadows(std::vector<uint8_t>& buff, std::vector<Shadow>& 
 {
     WriteUint8(buff, TLV_TEXTSHADOWS_TAG);
     WriteInt32(buff, value.size());
-    for (auto& shadow: value) {
+    for (auto& shadow : value) {
         WriteTextShadow(buff, shadow);
     }
 }
@@ -176,7 +175,7 @@ std::vector<Shadow> TLVUtil::ReadTextShadows(std::vector<uint8_t>& buff, int32_t
         return shadows;
     }
     int32_t shadowSize = ReadInt32(buff, cursor);
-    for (auto i = 0; i < shadowSize; i ++) {
+    for (auto i = 0; i < shadowSize; i++) {
         shadows.emplace_back(ReadTextShadow(buff, cursor));
     }
     return shadows;
@@ -202,7 +201,7 @@ std::list<std::pair<std::string, int32_t>> TLVUtil::ReadFontFeature(std::vector<
     for (auto i = 0; i < len; i++) {
         std::string first = ReadString(buff, cursor);
         int32_t second = ReadInt32(buff, cursor);
-        fontFeatureList.push_back({first, second});
+        fontFeatureList.push_back({ first, second });
     }
     return fontFeatureList;
 }
@@ -327,8 +326,8 @@ ImageSpanSize TLVUtil::ReadImageSpanSize(std::vector<uint8_t>& buff, int32_t& cu
     if (ReadUint8(buff, cursor) != TLV_IMAGESPANSIZE_TAG) {
         return imageSpanSize;
     }
-    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor);
-        tag != TLV_IMAGESPANSIZE_END_TAG; tag = TLVUtil::ReadUint8(buff, cursor)) {
+    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor); tag != TLV_IMAGESPANSIZE_END_TAG;
+         tag = TLVUtil::ReadUint8(buff, cursor)) {
         switch (tag) {
             case TLV_IMAGESPANSIZE_WIDTH_TAG: {
                 imageSpanSize.width = ReadCalcDimension(buff, cursor);
@@ -373,8 +372,8 @@ NG::PaddingProperty TLVUtil::ReadPaddingProperty(std::vector<uint8_t>& buff, int
     if (ReadUint8(buff, cursor) != TLV_PADDINGPROPERTY_TAG) {
         return pad;
     }
-    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor);
-        tag != TLV_PADDINGPROPERTY_END_TAG; tag = TLVUtil::ReadUint8(buff, cursor)) {
+    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor); tag != TLV_PADDINGPROPERTY_END_TAG;
+         tag = TLVUtil::ReadUint8(buff, cursor)) {
         switch (tag) {
             case TLV_PADDINGPROPERTY_LEFT_TAG: {
                 pad.left = ReadCalcLength(buff, cursor);
@@ -435,8 +434,8 @@ ImageSpanAttribute TLVUtil::ReadImageSpanAttribute(std::vector<uint8_t>& buff, i
     if (ReadUint8(buff, cursor) != TLV_IMAGESPANATTRIBUTE_TAG) {
         return l;
     }
-    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor);
-        tag != TLV_IMAGESPANATTRIBUTE_END_TAG; tag = TLVUtil::ReadUint8(buff, cursor)) {
+    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor); tag != TLV_IMAGESPANATTRIBUTE_END_TAG;
+         tag = TLVUtil::ReadUint8(buff, cursor)) {
         switch (tag) {
             case TLV_IMAGESPANATTRIBUTE_SIZE_TAG: {
                 l.size = ReadImageSpanSize(buff, cursor);

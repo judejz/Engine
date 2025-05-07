@@ -22,15 +22,14 @@
 #include <utility>
 
 namespace OHOS::NetStack::Websocket {
-ConnectContext::ConnectContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
-ConnectContext::ConnectContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager)
+ConnectContext::ConnectContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
+ConnectContext::ConnectContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager)
     : BaseContext(env, sharedManager)
-{
-}
+{}
 
 ConnectContext::~ConnectContext() = default;
 
-static void AddSlashBeforeQuery(std::string &url)
+static void AddSlashBeforeQuery(std::string& url)
 {
     if (url.empty()) {
         return;
@@ -52,7 +51,7 @@ static void AddSlashBeforeQuery(std::string &url)
     }
 }
 
-void ConnectContext::ParseParams(napi_value *params, size_t paramsCount)
+void ConnectContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         ParseCallback(params, paramsCount);
@@ -90,7 +89,7 @@ void ConnectContext::ParseParams(napi_value *params, size_t paramsCount)
     }
 }
 
-void ConnectContext::ParseCallback(napi_value const *params, size_t paramsCount)
+void ConnectContext::ParseCallback(napi_value const* params, size_t paramsCount)
 {
     if (paramsCount == FUNCTION_PARAM_ONE) {
         if (NapiUtils::GetValueType(GetEnv(), params[FUNCTION_PARAM_ONE - 1]) == napi_function) {
@@ -114,7 +113,7 @@ void ConnectContext::ParseCallback(napi_value const *params, size_t paramsCount)
     }
 }
 
-void ConnectContext::ParseParamsCountThree(napi_value const *params)
+void ConnectContext::ParseParamsCountThree(napi_value const* params)
 {
     if (NapiUtils::GetValueType(GetEnv(), params[0]) == napi_string) {
         url = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[0]);
@@ -147,7 +146,7 @@ void ConnectContext::ParseHeader(napi_value optionsValue)
         return;
     }
     auto names = NapiUtils::GetPropertyNames(GetEnv(), jsHeader);
-    std::for_each(names.begin(), names.end(), [jsHeader, this](const std::string &name) {
+    std::for_each(names.begin(), names.end(), [jsHeader, this](const std::string& name) {
         auto value = NapiUtils::GetStringPropertyUtf8(GetEnv(), jsHeader, name);
         if (!value.empty()) {
             // header key ignores key but value not
@@ -169,14 +168,14 @@ void ConnectContext::ParseCaPath(napi_value optionsValue)
     caPath_ = NapiUtils::GetStringPropertyUtf8(GetEnv(), optionsValue, ContextKey::CAPATH);
 }
 
-void ConnectContext::GetClientCert(std::string &cert, Secure::SecureChar &key, Secure::SecureChar &keyPassword)
+void ConnectContext::GetClientCert(std::string& cert, Secure::SecureChar& key, Secure::SecureChar& keyPassword)
 {
     cert = clientCert_;
     key = clientKey_;
     keyPassword = keyPassword_;
 }
 
-void ConnectContext::SetClientCert(std::string &cert, Secure::SecureChar &key, Secure::SecureChar &keyPassword)
+void ConnectContext::SetClientCert(std::string& cert, Secure::SecureChar& key, Secure::SecureChar& keyPassword)
 {
     clientCert_ = cert;
     clientKey_ = key;
@@ -266,7 +265,7 @@ bool ConnectContext::ParseProtocol(napi_value optionsValue)
     return false;
 }
 
-bool ConnectContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool ConnectContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == FUNCTION_PARAM_ONE) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_string;
@@ -274,7 +273,7 @@ bool ConnectContext::CheckParamsType(napi_value *params, size_t paramsCount)
     if (paramsCount == FUNCTION_PARAM_TWO) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_string &&
                (NapiUtils::GetValueType(GetEnv(), params[1]) == napi_function ||
-                NapiUtils::GetValueType(GetEnv(), params[1]) == napi_object);
+                   NapiUtils::GetValueType(GetEnv(), params[1]) == napi_object);
     }
     if (paramsCount == FUNCTION_PARAM_THREE) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_string &&
@@ -304,14 +303,14 @@ WebsocketProxyType ConnectContext::GetUsingWebsocketProxyType() const
     return usingWebsocketProxyType_;
 }
 
-void ConnectContext::SetSpecifiedWebsocketProxy(const std::string &host, int32_t port, const std::string &exclusionList)
+void ConnectContext::SetSpecifiedWebsocketProxy(const std::string& host, int32_t port, const std::string& exclusionList)
 {
     websocketProxyHost_ = host;
     websocketProxyPort_ = port;
     websocketProxyExclusions_ = exclusionList;
 }
 
-void ConnectContext::GetSpecifiedWebsocketProxy(std::string &host, uint32_t &port, std::string &exclusionList) const
+void ConnectContext::GetSpecifiedWebsocketProxy(std::string& host, uint32_t& port, std::string& exclusionList) const
 {
     host = websocketProxyHost_;
     port = websocketProxyPort_;
@@ -371,7 +370,7 @@ void ConnectContext::SetAtomicService(bool isAtomicService)
     isAtomicService_ = isAtomicService;
 }
 
-void ConnectContext::SetBundleName(const std::string &bundleName)
+void ConnectContext::SetBundleName(const std::string& bundleName)
 {
     bundleName_ = bundleName;
 }

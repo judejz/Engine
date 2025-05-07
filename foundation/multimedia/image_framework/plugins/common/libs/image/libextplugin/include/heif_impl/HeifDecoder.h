@@ -35,28 +35,31 @@ struct HeifStream {
     virtual ~HeifStream() {}
 
     virtual size_t read(void*, size_t) = 0;
-    virtual bool   rewind()            = 0;
-    virtual bool   seek(size_t)        = 0;
-    virtual bool   hasLength() const   = 0;
-    virtual size_t getLength() const   = 0;
-    virtual bool   hasPosition() const = 0;
+    virtual bool rewind() = 0;
+    virtual bool seek(size_t) = 0;
+    virtual bool hasLength() const = 0;
+    virtual size_t getLength() const = 0;
+    virtual bool hasPosition() const = 0;
     virtual size_t getPosition() const = 0;
 };
 
 struct HeifNclxColor {
     uint16_t colorPrimaries = 0;
-    uint16_t transferCharacteristics = 0;;
-    uint16_t matrixCoefficients = 0;;
-    uint8_t fullRangeFlag = 0;;
+    uint16_t transferCharacteristics = 0;
+    ;
+    uint16_t matrixCoefficients = 0;
+    ;
+    uint8_t fullRangeFlag = 0;
+    ;
 };
 
 struct HeifFrameInfo {
     uint32_t mWidth = 0;
     uint32_t mHeight = 0;
-    int32_t  mRotationAngle = 0;           // Rotation angle, clockwise, should be multiple of 90
-    uint32_t mBytesPerPixel = 0;           // Number of bytes for one pixel
-    int64_t mDurationUs = 0;               // Duration of the frame in us
-    std::vector<uint8_t> mIccData;     // ICC data array
+    int32_t mRotationAngle = 0;    // Rotation angle, clockwise, should be multiple of 90
+    uint32_t mBytesPerPixel = 0;   // Number of bytes for one pixel
+    int64_t mDurationUs = 0;       // Duration of the frame in us
+    std::vector<uint8_t> mIccData; // ICC data array
     bool hasNclxColor = false;
     HeifNclxColor nclxColor;
 };
@@ -76,7 +79,7 @@ struct HeifDecoder {
 
     virtual bool init(HeifStream* stream, HeifFrameInfo* frameInfo) = 0;
 
-    virtual bool getSequenceInfo(HeifFrameInfo* frameInfo, size_t *frameCount) = 0;
+    virtual bool getSequenceInfo(HeifFrameInfo* frameInfo, size_t* frameCount) = 0;
 
     virtual bool decode(HeifFrameInfo* frameInfo) = 0;
 
@@ -84,19 +87,19 @@ struct HeifDecoder {
 
     virtual bool setOutputColor(SkHeifColorFormat colorFormat) = 0;
 
-    virtual void setDstBuffer(uint8_t *dstBuffer, size_t rowStride, void *context) = 0;
+    virtual void setDstBuffer(uint8_t* dstBuffer, size_t rowStride, void* context) = 0;
 
     virtual bool getScanline(uint8_t* dst) = 0;
 
     virtual size_t skipScanlines(int count) = 0;
-    virtual bool getImageInfo(HeifFrameInfo *frameInfo) = 0;
+    virtual bool getImageInfo(HeifFrameInfo* frameInfo) = 0;
     virtual bool decodeGainmap() = 0;
     virtual void setGainmapDstBuffer(uint8_t* dstBuffer, size_t rowStride) = 0;
     virtual bool getGainmapInfo(HeifFrameInfo* frameInfo) = 0;
     virtual bool getTmapInfo(HeifFrameInfo* frameInfo) = 0;
     virtual HeifImageHdrType getHdrType() = 0;
-    virtual void getVividMetadata(std::vector<uint8_t>& uwaInfo, std::vector<uint8_t>& displayInfo,
-        std::vector<uint8_t>& lightInfo) = 0;
+    virtual void getVividMetadata(
+        std::vector<uint8_t>& uwaInfo, std::vector<uint8_t>& displayInfo, std::vector<uint8_t>& lightInfo) = 0;
     virtual void getISOMetadata(std::vector<uint8_t>& isoMetadata) = 0;
     virtual void getErrMsg(std::string& errMsg) = 0;
 };

@@ -68,63 +68,63 @@ struct ContextParam {
 };
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, Asset &output);
+int32_t Convert2Value(napi_env env, napi_value input, Asset& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, DistributedRdb::Reference &output);
+int32_t Convert2Value(napi_env env, napi_value jsValue, DistributedRdb::Reference& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, DistributedRdb::DistributedConfig &output);
+int32_t Convert2Value(napi_env env, napi_value jsValue, DistributedRdb::DistributedConfig& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject &valueObject);
+int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject& valueObject);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, RdbConfig &rdbConfig);
+int32_t Convert2Value(napi_env env, napi_value jsValue, RdbConfig& rdbConfig);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, ContextParam &context);
+int32_t Convert2Value(napi_env env, napi_value jsValue, ContextParam& context);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Asset &value);
+napi_value Convert2JSValue(napi_env env, const Asset& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const RowEntity &value);
+napi_value Convert2JSValue(napi_env env, const RowEntity& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const ValueObject &value);
+napi_value Convert2JSValue(napi_env env, const ValueObject& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::Statistic &value);
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::Statistic& value);
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::TableDetail &value);
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::TableDetail& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::ProgressDetail &value);
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::ProgressDetail& value);
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::Details &details);
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::Details& details);
 template<>
-napi_value Convert2JSValue(napi_env env, const JSChangeInfo &value);
+napi_value Convert2JSValue(napi_env env, const JSChangeInfo& value);
 template<>
-napi_value Convert2JSValue(napi_env env, const Date &date);
+napi_value Convert2JSValue(napi_env env, const Date& date);
 template<>
-napi_value Convert2JSValue(napi_env env, const BigInt &value);
+napi_value Convert2JSValue(napi_env env, const BigInt& value);
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, BigInt &value);
+int32_t Convert2Value(napi_env env, napi_value jsValue, BigInt& value);
 template<>
-std::string ToString(const PRIKey &key);
+std::string ToString(const PRIKey& key);
 template<>
-napi_value Convert2JSValue(napi_env env, const SqlExecInfo &value);
+napi_value Convert2JSValue(napi_env env, const SqlExecInfo& value);
 bool IsNapiString(napi_env env, napi_value value);
 
 std::tuple<int32_t, std::shared_ptr<Error>> GetRealPath(
-    napi_env env, napi_value jsValue, RdbConfig &rdbConfig, ContextParam &param);
-RdbStoreConfig GetRdbStoreConfig(const RdbConfig &rdbConfig, const ContextParam &param);
+    napi_env env, napi_value jsValue, RdbConfig& rdbConfig, ContextParam& param);
+RdbStoreConfig GetRdbStoreConfig(const RdbConfig& rdbConfig, const ContextParam& param);
 
-bool HasDuplicateAssets(const ValueObject &value);
-bool HasDuplicateAssets(const std::vector<ValueObject> &values);
-bool HasDuplicateAssets(const ValuesBucket &value);
-bool HasDuplicateAssets(const std::vector<ValuesBucket> &values);
+bool HasDuplicateAssets(const ValueObject& value);
+bool HasDuplicateAssets(const std::vector<ValueObject>& values);
+bool HasDuplicateAssets(const ValuesBucket& value);
+bool HasDuplicateAssets(const std::vector<ValuesBucket>& values);
 }; // namespace JSUtils
 } // namespace OHOS::AppDataMgrJsKit
 #endif // RDB_JSKIT_NAPI_RDB_JS_UTILS_H

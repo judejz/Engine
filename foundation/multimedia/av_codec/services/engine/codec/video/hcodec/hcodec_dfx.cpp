@@ -24,7 +24,7 @@
 namespace OHOS::MediaAVCodec {
 using namespace std;
 
-ScopedTrace::ScopedTrace(const std::string &value)
+ScopedTrace::ScopedTrace(const std::string& value)
 {
     StartTrace(HITRACE_TAG_ZMEDIA, value);
 }
@@ -48,8 +48,7 @@ void HCodec::OnPrintAllBufferOwner(const MsgInfo& msg)
 {
     std::chrono::time_point<std::chrono::steady_clock> lastOwnerChangeTime;
     msg.param->GetValue(KEY_LAST_OWNER_CHANGE_TIME, lastOwnerChangeTime);
-    if ((lastOwnerChangeTime == lastOwnerChangeTime_) &&
-        (circulateWarnPrintedTimes_ < MAX_CIRCULATE_WARN_TIMES)) {
+    if ((lastOwnerChangeTime == lastOwnerChangeTime_) && (circulateWarnPrintedTimes_ < MAX_CIRCULATE_WARN_TIMES)) {
         HLOGW("buffer circulate stoped");
         UpdateOwner();
         PrintAllBufferInfo();
@@ -57,8 +56,7 @@ void HCodec::OnPrintAllBufferOwner(const MsgInfo& msg)
     }
     ParamSP param = make_shared<ParamBundle>();
     param->SetValue(KEY_LAST_OWNER_CHANGE_TIME, lastOwnerChangeTime_);
-    SendAsyncMsg(MsgWhat::PRINT_ALL_BUFFER_OWNER, param,
-                 THREE_SECONDS_IN_US * (circulateWarnPrintedTimes_ + 1));
+    SendAsyncMsg(MsgWhat::PRINT_ALL_BUFFER_OWNER, param, THREE_SECONDS_IN_US * (circulateWarnPrintedTimes_ + 1));
 }
 
 void HCodec::PrintAllBufferInfo()
@@ -81,8 +79,8 @@ void HCodec::PrintAllBufferInfo(bool isInput, std::chrono::time_point<std::chron
         int64_t holdMs = chrono::duration_cast<chrono::milliseconds>(now - info.lastOwnerChangeTime).count();
         s << info.bufferId << ":" << ToString(info.owner) << "(" << holdMs << "), ";
     }
-    HLOGI("%s: eos=%d, cnt=%" PRIu64 ", %d/%d/%d/%d, %s", inOutStr, eos, cnt,
-          arr[OWNED_BY_US], arr[OWNED_BY_USER], arr[OWNED_BY_OMX], arr[OWNED_BY_SURFACE], s.str().c_str());
+    HLOGI("%s: eos=%d, cnt=%" PRIu64 ", %d/%d/%d/%d, %s", inOutStr, eos, cnt, arr[OWNED_BY_US], arr[OWNED_BY_USER],
+        arr[OWNED_BY_OMX], arr[OWNED_BY_SURFACE], s.str().c_str());
 }
 
 std::string HCodec::OnGetHidumperInfo()
@@ -91,22 +89,28 @@ std::string HCodec::OnGetHidumperInfo()
     std::stringstream s;
     s << endl;
     s << "        " << compUniqueStr_ << "[" << currState_->GetName() << "]" << endl;
-    s << "        " << "------------INPUT-----------" << endl;
-    s << "        " << "eos:" << inputPortEos_ << ", etb:" << inTotalCnt_ << endl;
+    s << "        "
+      << "------------INPUT-----------" << endl;
+    s << "        "
+      << "eos:" << inputPortEos_ << ", etb:" << inTotalCnt_ << endl;
     for (const BufferInfo& info : inputBufferPool_) {
         int64_t holdMs = chrono::duration_cast<chrono::milliseconds>(now - info.lastOwnerChangeTime).count();
-        s << "        " << "inBufId = " << info.bufferId << ", owner = " << ToString(info.owner)
-          << ", holdMs = " << holdMs << endl;
+        s << "        "
+          << "inBufId = " << info.bufferId << ", owner = " << ToString(info.owner) << ", holdMs = " << holdMs << endl;
     }
-    s << "        " << "----------------------------" << endl;
-    s << "        " << "------------OUTPUT----------" << endl;
-    s << "        " << "eos:" << outputPortEos_ << ", fbd:" << outRecord_.totalCnt << endl;
+    s << "        "
+      << "----------------------------" << endl;
+    s << "        "
+      << "------------OUTPUT----------" << endl;
+    s << "        "
+      << "eos:" << outputPortEos_ << ", fbd:" << outRecord_.totalCnt << endl;
     for (const BufferInfo& info : outputBufferPool_) {
         int64_t holdMs = chrono::duration_cast<chrono::milliseconds>(now - info.lastOwnerChangeTime).count();
-        s << "        " << "outBufId = " << info.bufferId << ", owner = " << ToString(info.owner)
-          << ", holdMs = " << holdMs << endl;
+        s << "        "
+          << "outBufId = " << info.bufferId << ", owner = " << ToString(info.owner) << ", holdMs = " << holdMs << endl;
     }
-    s << "        " << "----------------------------" << endl;
+    s << "        "
+      << "----------------------------" << endl;
     return s.str();
 }
 
@@ -123,7 +127,7 @@ void HCodec::UpdateOwner(bool isInput)
     const vector<BufferInfo>& pool = isInput ? inputBufferPool_ : outputBufferPool_;
 
     arr.fill(0);
-    for (const BufferInfo &info : pool) {
+    for (const BufferInfo& info : pool) {
         arr[info.owner]++;
     }
     for (uint32_t owner = 0; owner < static_cast<uint32_t>(OWNER_CNT); owner++) {
@@ -141,8 +145,8 @@ void HCodec::ReduceOwner(bool isInput, BufferOwner owner)
 
 void HCodec::PrintStatistic(bool isInput, std::chrono::time_point<std::chrono::steady_clock> now)
 {
-    int64_t fromFirstToNow = chrono::duration_cast<chrono::microseconds>(
-        now - (isInput ? firstInTime_ : firstOutTime_)).count();
+    int64_t fromFirstToNow =
+        chrono::duration_cast<chrono::microseconds>(now - (isInput ? firstInTime_ : firstOutTime_)).count();
     if (fromFirstToNow == 0) {
         return;
     }
@@ -153,9 +157,9 @@ void HCodec::PrintStatistic(bool isInput, std::chrono::time_point<std::chrono::s
         TotalCntAndCost& holdRecord = isInput ? inputHoldTimeRecord_[owner] : outputHoldTimeRecord_[owner];
         aveHoldMs[owner] = (holdRecord.totalCnt == 0) ? -1 : (holdRecord.totalCostUs / US_TO_MS / holdRecord.totalCnt);
     }
-    HLOGI("%s:%.0f; %d/%d/%d/%d, %.0f/%.0f/%.0f/%.0f", (isInput ? " in" : "out"), fps,
-        arr[OWNED_BY_US], arr[OWNED_BY_USER], arr[OWNED_BY_OMX], arr[OWNED_BY_SURFACE],
-        aveHoldMs[OWNED_BY_US], aveHoldMs[OWNED_BY_USER], aveHoldMs[OWNED_BY_OMX], aveHoldMs[OWNED_BY_SURFACE]);
+    HLOGI("%s:%.0f; %d/%d/%d/%d, %.0f/%.0f/%.0f/%.0f", (isInput ? " in" : "out"), fps, arr[OWNED_BY_US],
+        arr[OWNED_BY_USER], arr[OWNED_BY_OMX], arr[OWNED_BY_SURFACE], aveHoldMs[OWNED_BY_US], aveHoldMs[OWNED_BY_USER],
+        aveHoldMs[OWNED_BY_OMX], aveHoldMs[OWNED_BY_SURFACE]);
 }
 
 void HCodec::ChangeOwner(BufferInfo& info, BufferOwner newOwner)
@@ -177,10 +181,9 @@ void HCodec::ChangeOwnerNormal(BufferInfo& info, BufferOwner newOwner)
     CountTrace(HITRACE_TAG_ZMEDIA, ownerStr[oldOwner], arr[oldOwner]);
     CountTrace(HITRACE_TAG_ZMEDIA, ownerStr[newOwner], arr[newOwner]);
 
-    uint64_t holdUs = static_cast<uint64_t>(
-        chrono::duration_cast<chrono::microseconds>(now - info.lastOwnerChangeTime).count());
-    TotalCntAndCost& holdRecord = info.isInput ? inputHoldTimeRecord_[oldOwner] :
-                                                outputHoldTimeRecord_[oldOwner];
+    uint64_t holdUs =
+        static_cast<uint64_t>(chrono::duration_cast<chrono::microseconds>(now - info.lastOwnerChangeTime).count());
+    TotalCntAndCost& holdRecord = info.isInput ? inputHoldTimeRecord_[oldOwner] : outputHoldTimeRecord_[oldOwner];
     holdRecord.totalCnt++;
     holdRecord.totalCostUs += holdUs;
 
@@ -196,7 +199,7 @@ void HCodec::ChangeOwnerNormal(BufferInfo& info, BufferOwner newOwner)
         if (inTotalCnt_ % PRINT_PER_FRAME == 0) {
             PrintStatistic(info.isInput, now);
             firstInTime_ = now;
-            inputHoldTimeRecord_.fill({0, 0});
+            inputHoldTimeRecord_.fill({ 0, 0 });
         }
     }
     if (!info.isInput && oldOwner == OWNED_BY_OMX && newOwner == OWNED_BY_US) {
@@ -207,7 +210,7 @@ void HCodec::ChangeOwnerNormal(BufferInfo& info, BufferOwner newOwner)
         if (outRecord_.totalCnt % PRINT_PER_FRAME == 0) {
             PrintStatistic(info.isInput, now);
             firstOutTime_ = now;
-            outputHoldTimeRecord_.fill({0, 0});
+            outputHoldTimeRecord_.fill({ 0, 0 });
         }
     }
 }
@@ -230,11 +233,10 @@ void HCodec::ChangeOwnerDebug(BufferInfo& info, BufferOwner newOwner)
     const char* newOwnerStr = ToString(newOwner);
     const char* idStr = info.isInput ? "inBufId" : "outBufId";
 
-    uint64_t holdUs = static_cast<uint64_t>
-        (chrono::duration_cast<chrono::microseconds>(now - info.lastOwnerChangeTime).count());
+    uint64_t holdUs =
+        static_cast<uint64_t>(chrono::duration_cast<chrono::microseconds>(now - info.lastOwnerChangeTime).count());
     double holdMs = holdUs / US_TO_MS;
-    TotalCntAndCost& holdRecord = info.isInput ? inputHoldTimeRecord_[oldOwner] :
-                                                outputHoldTimeRecord_[oldOwner];
+    TotalCntAndCost& holdRecord = info.isInput ? inputHoldTimeRecord_[oldOwner] : outputHoldTimeRecord_[oldOwner];
     holdRecord.totalCnt++;
     holdRecord.totalCostUs += holdUs;
     double aveHoldMs = holdRecord.totalCostUs / US_TO_MS / holdRecord.totalCnt;
@@ -242,9 +244,8 @@ void HCodec::ChangeOwnerDebug(BufferInfo& info, BufferOwner newOwner)
     // now change owner
     info.lastOwnerChangeTime = now;
     info.owner = newOwner;
-    HLOGI("%s = %u, after hold %.1f ms (%.1f ms), %s -> %s, %d/%d/%d/%d",
-          idStr, info.bufferId, holdMs, aveHoldMs, oldOwnerStr, newOwnerStr,
-          arr[OWNED_BY_US], arr[OWNED_BY_USER], arr[OWNED_BY_OMX], arr[OWNED_BY_SURFACE]);
+    HLOGI("%s = %u, after hold %.1f ms (%.1f ms), %s -> %s, %d/%d/%d/%d", idStr, info.bufferId, holdMs, aveHoldMs,
+        oldOwnerStr, newOwnerStr, arr[OWNED_BY_US], arr[OWNED_BY_USER], arr[OWNED_BY_OMX], arr[OWNED_BY_SURFACE]);
 
     if (info.isInput && oldOwner == OWNED_BY_US && newOwner == OWNED_BY_OMX) {
         UpdateInputRecord(info, now);
@@ -265,15 +266,15 @@ void HCodec::UpdateInputRecord(const BufferInfo& info, std::chrono::time_point<s
     }
     inTotalCnt_++;
 
-    uint64_t fromFirstInToNow = static_cast<uint64_t>
-        (chrono::duration_cast<chrono::microseconds>(now - firstInTime_).count());
+    uint64_t fromFirstInToNow =
+        static_cast<uint64_t>(chrono::duration_cast<chrono::microseconds>(now - firstInTime_).count());
     if (fromFirstInToNow == 0) {
-        HLOGI("pts = %" PRId64 ", len = %u, flags = 0x%x",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag);
+        HLOGI("pts = %" PRId64 ", len = %u, flags = 0x%x", info.omxBuffer->pts, info.omxBuffer->filledLen,
+            info.omxBuffer->flag);
     } else {
         double inFps = inTotalCnt_ * US_TO_S / fromFirstInToNow;
-        HLOGI("pts = %" PRId64 ", len = %u, flags = 0x%x, in fps %.2f",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, inFps);
+        HLOGI("pts = %" PRId64 ", len = %u, flags = 0x%x, in fps %.2f", info.omxBuffer->pts, info.omxBuffer->filledLen,
+            info.omxBuffer->flag, inFps);
     }
 }
 
@@ -291,26 +292,24 @@ void HCodec::UpdateOutputRecord(const BufferInfo& info, std::chrono::time_point<
     }
     outRecord_.totalCnt++;
 
-    uint64_t fromInToOut = static_cast<uint64_t>
-        (chrono::duration_cast<chrono::microseconds>(now - it->second).count());
+    uint64_t fromInToOut = static_cast<uint64_t>(chrono::duration_cast<chrono::microseconds>(now - it->second).count());
     inTimeMap_.erase(it);
     outRecord_.totalCostUs += fromInToOut;
     double oneFrameCostMs = fromInToOut / US_TO_MS;
     double averageCostMs = outRecord_.totalCostUs / US_TO_MS / outRecord_.totalCnt;
 
-    uint64_t fromFirstOutToNow = static_cast<uint64_t>
-        (chrono::duration_cast<chrono::microseconds>(now - firstOutTime_).count());
+    uint64_t fromFirstOutToNow =
+        static_cast<uint64_t>(chrono::duration_cast<chrono::microseconds>(now - firstOutTime_).count());
     if (fromFirstOutToNow == 0) {
         HLOGI("pts = %" PRId64 ", len = %u, flags = 0x%x, "
               "cost %.2f ms (%.2f ms)",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag,
-              oneFrameCostMs, averageCostMs);
+            info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, oneFrameCostMs, averageCostMs);
     } else {
         double outFps = outRecord_.totalCnt * US_TO_S / fromFirstOutToNow;
         HLOGI("pts = %" PRId64 ", len = %u, flags = 0x%x, "
               "cost %.2f ms (%.2f ms), out fps %.2f",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag,
-              oneFrameCostMs, averageCostMs, outFps);
+            info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, oneFrameCostMs, averageCostMs,
+            outFps);
     }
 }
 
@@ -332,13 +331,11 @@ bool HCodec::BufferInfo::IsValidFrame() const
 void HCodec::BufferInfo::Dump(const string& prefix, uint64_t cnt, DumpMode dumpMode, bool isEncoder) const
 {
     if (isInput) {
-        if (((dumpMode & DUMP_ENCODER_INPUT) && isEncoder) ||
-            ((dumpMode & DUMP_DECODER_INPUT) && !isEncoder)) {
+        if (((dumpMode & DUMP_ENCODER_INPUT) && isEncoder) || ((dumpMode & DUMP_DECODER_INPUT) && !isEncoder)) {
             Dump(prefix + "_Input", cnt);
         }
     } else {
-        if (((dumpMode & DUMP_ENCODER_OUTPUT) && isEncoder) ||
-            ((dumpMode & DUMP_DECODER_OUTPUT) && !isEncoder)) {
+        if (((dumpMode & DUMP_ENCODER_OUTPUT) && isEncoder) || ((dumpMode & DUMP_DECODER_OUTPUT) && !isEncoder)) {
             Dump(prefix + "_Output", cnt);
         }
     }
@@ -378,13 +375,11 @@ void HCodec::BufferInfo::DumpSurfaceBuffer(const std::string& prefix, uint64_t c
     char name[128];
     int ret = 0;
     if (dumpAsVideo) {
-        ret = sprintf_s(name, sizeof(name), "%s/%s_%dx%d(%dx%d)_fmt%s.%s",
-                        DUMP_PATH, prefix.c_str(), w, h, byteStride, alignedH,
-                        fmt->strFmt.c_str(), suffix.c_str());
+        ret = sprintf_s(name, sizeof(name), "%s/%s_%dx%d(%dx%d)_fmt%s.%s", DUMP_PATH, prefix.c_str(), w, h, byteStride,
+            alignedH, fmt->strFmt.c_str(), suffix.c_str());
     } else {
-        ret = sprintf_s(name, sizeof(name), "%s/%s_%" PRIu64 "_%dx%d(%d)_fmt%s_pts%" PRId64 "_seq%u.%s",
-                        DUMP_PATH, prefix.c_str(), cnt, w, h, byteStride,
-                        fmt->strFmt.c_str(), omxBuffer->pts, seq, suffix.c_str());
+        ret = sprintf_s(name, sizeof(name), "%s/%s_%" PRIu64 "_%dx%d(%d)_fmt%s_pts%" PRId64 "_seq%u.%s", DUMP_PATH,
+            prefix.c_str(), cnt, w, h, byteStride, fmt->strFmt.c_str(), omxBuffer->pts, seq, suffix.c_str());
     }
     if (ret > 0) {
         ofstream ofs(name, ios::binary | ios::app);
@@ -408,7 +403,7 @@ void HCodec::BufferInfo::DecideDumpInfo(int& alignedH, uint32_t& totalSize, stri
         case GRAPHIC_PIXEL_FMT_YCBCR_420_SP:
         case GRAPHIC_PIXEL_FMT_YCBCR_P010:
         case GRAPHIC_PIXEL_FMT_YCRCB_P010: {
-            OH_NativeBuffer_Planes *planes = nullptr;
+            OH_NativeBuffer_Planes* planes = nullptr;
             GSError err = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
             if (err != GSERROR_OK || planes == nullptr) { // compressed
                 suffix = "bin";
@@ -462,4 +457,4 @@ void HCodec::BufferInfo::DumpLinearBuffer(const string& prefix) const
     }
 }
 #endif // BUILD_ENG_VERSION
-}
+} // namespace OHOS::MediaAVCodec

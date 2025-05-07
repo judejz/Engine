@@ -31,9 +31,7 @@ class ACE_EXPORT PolygonPaintMethod : public ShapePaintMethod {
     DECLARE_ACE_TYPE(PolygonPaintMethod, ShapePaintMethod)
 public:
     PolygonPaintMethod() = default;
-    PolygonPaintMethod(
-        bool isClose,
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
+    PolygonPaintMethod(bool isClose, const RefPtr<ShapePaintProperty>& shapePaintProperty,
         const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier), isClose_(isClose)
     {}
@@ -65,11 +63,11 @@ public:
             return nullptr;
         }
         return [shapePaintProperty, isClose = isClose_, paintWrapper](RSCanvas& canvas) {
-                    PolygonPainter::DrawPolygon(canvas, *shapePaintProperty, isClose);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            PolygonPainter::DrawPolygon(canvas, *shapePaintProperty, isClose);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
 private:

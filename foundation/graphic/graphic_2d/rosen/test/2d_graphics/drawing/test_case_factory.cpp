@@ -20,14 +20,14 @@
 using namespace OHOS::Rosen;
 namespace {
 std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> FunctionalMap = {
-    {"drawrect", []() -> std::shared_ptr<TestBase> {return std::make_shared<DrawRectTest>();}},
-    {"drawpath", []() -> std::shared_ptr<TestBase> {return std::make_shared<DrawPathTest>();}},
-    {"drawtextblob", []() -> std::shared_ptr<TestBase> {return std::make_shared<DrawTextBlobTest>();}},
+    { "drawrect", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawRectTest>(); } },
+    { "drawpath", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawPathTest>(); } },
+    { "drawtextblob", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawTextBlobTest>(); } },
 };
 std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> PerformanceMap = {
-    {"drawrect", []() -> std::shared_ptr<TestBase> {return std::make_shared<DrawRectTest>();}},
-    {"drawpath", []() -> std::shared_ptr<TestBase> {return std::make_shared<DrawPathTest>();}},
-    {"drawtextblob", []() -> std::shared_ptr<TestBase> {return std::make_shared<DrawTextBlobTest>();}},
+    { "drawrect", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawRectTest>(); } },
+    { "drawpath", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawPathTest>(); } },
+    { "drawtextblob", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawTextBlobTest>(); } },
 };
 } // namespace
 

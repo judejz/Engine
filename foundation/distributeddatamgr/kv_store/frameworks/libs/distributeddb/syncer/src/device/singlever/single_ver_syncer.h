@@ -20,24 +20,24 @@
 namespace DistributedDB {
 class SingleVerSyncer : public GenericSyncer {
 public:
-    void RemoteDataChanged(const std::string &device) override;
+    void RemoteDataChanged(const std::string& device) override;
 
-    void RemoteDeviceOffline(const std::string &device) override;
+    void RemoteDeviceOffline(const std::string& device) override;
 
     // Set stale data wipe policy
     int SetStaleDataWipePolicy(WipePolicy policy) override;
 
     // delete specified device's watermark
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash) override;
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash) override;
 
     // delete specified device's and table's watermark
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
-        const std::string &tableName) override;
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName) override;
 
-    int GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const override;
+    int GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const override;
+
 protected:
     // Create a sync engine, if has memory error, will return nullptr.
-    ISyncEngine *CreateSyncEngine() override;
+    ISyncEngine* CreateSyncEngine() override;
 };
-}
+} // namespace DistributedDB
 #endif // SYNCER_H

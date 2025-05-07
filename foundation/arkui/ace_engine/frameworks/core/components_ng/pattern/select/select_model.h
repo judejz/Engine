@@ -101,6 +101,7 @@ public:
     virtual void SetControlSize(const std::optional<ControlSize>& controlSize);
     virtual void SetLayoutDirection(TextDirection value);
     virtual ControlSize GetControlSize();
+
 private:
     static std::unique_ptr<SelectModel> instance_;
     static std::mutex mutex_;

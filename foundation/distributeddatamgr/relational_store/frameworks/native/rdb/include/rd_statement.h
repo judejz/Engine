@@ -53,21 +53,21 @@ public:
 
 private:
     friend class RdConnection;
-    int Prepare(GRD_DB *db, const std::string &sql);
-    int InnerBindBlobTypeArgs(const ValueObject &bindArg, uint32_t index) const;
+    int Prepare(GRD_DB* db, const std::string& sql);
+    int InnerBindBlobTypeArgs(const ValueObject& bindArg, uint32_t index) const;
     int IsValid(int index) const;
     void ReportDbCorruptedEvent(int errorCode);
 
     bool readOnly_ = false;
     std::string sql_ = "";
-    GRD_SqlStmt *stmtHandle_ = nullptr;
-    GRD_DB *dbHandle_ = nullptr;
+    GRD_SqlStmt* stmtHandle_ = nullptr;
+    GRD_DB* dbHandle_ = nullptr;
     std::shared_ptr<Connection> conn_;
     int columnCount_ = 0;
 
-    std::map<std::string, std::function<int32_t(const int &value)>> setPragmas_;
-    std::map<std::string, std::function<int32_t(int &version)>> getPragmas_;
-    const RdbStoreConfig *config_ = nullptr;
+    std::map<std::string, std::function<int32_t(const int& value)>> setPragmas_;
+    std::map<std::string, std::function<int32_t(int& version)>> getPragmas_;
+    const RdbStoreConfig* config_ = nullptr;
 };
 } // namespace NativeRdb
 } // namespace OHOS

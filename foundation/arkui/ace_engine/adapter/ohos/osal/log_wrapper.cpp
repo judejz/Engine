@@ -123,10 +123,10 @@ const std::unordered_map<AceLogTag, const char*> g_DOMAIN_CONTENTS_MAP = {
     { AceLogTag::ACE_MOVING_PHOTO, "AceMovingPhoto" },
     { AceLogTag::ACE_ARK_COMPONENT, "AceArkComponent" },
     { AceLogTag::ACE_WINDOW, "AceWindow" },
-    { AceLogTag::ACE_INPUTKEYFLOW, "InputKeyFlow"},
-    { AceLogTag::ACE_APPBAR, "AceAppBar"},
-    { AceLogTag::ACE_SELECT_OVERLAY, "AceSelectOverlay"},
-    { AceLogTag::ACE_SECURITY_COMPONENT, "AceSecurityComponent"},
+    { AceLogTag::ACE_INPUTKEYFLOW, "InputKeyFlow" },
+    { AceLogTag::ACE_APPBAR, "AceAppBar" },
+    { AceLogTag::ACE_SELECT_OVERLAY, "AceSelectOverlay" },
+    { AceLogTag::ACE_SECURITY_COMPONENT, "AceSecurityComponent" },
     { AceLogTag::ACE_LAYOUT_INSPECTOR, "AceLayoutInspector" },
     { AceLogTag::ACE_MEDIA_QUERY, "AceMediaQuery" },
     { AceLogTag::ACE_LAYOUT, "AceLayout" },
@@ -169,8 +169,8 @@ bool LogBacktrace(size_t maxFrameNums)
     static std::mutex mtx;
     std::lock_guard lock(mtx);
     size_t skipFrameNum = 2;
-    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s",
-        skipFrameNum, maxFrameNums, pfnGetTrace(skipFrameNum, maxFrameNums));
+    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s", skipFrameNum, maxFrameNums,
+        pfnGetTrace(skipFrameNum, maxFrameNums));
     return true;
 }
 } // namespace OHOS::Ace

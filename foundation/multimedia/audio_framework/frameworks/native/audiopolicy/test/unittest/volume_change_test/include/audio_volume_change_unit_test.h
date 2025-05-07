@@ -31,7 +31,7 @@ public:
 };
 class ApplicationCallback : public VolumeKeyEventCallback {
 public:
-    explicit ApplicationCallback(const std::string &testCaseName);
+    explicit ApplicationCallback(const std::string& testCaseName);
     ~ApplicationCallback() = default;
 
     void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;

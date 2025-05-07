@@ -39,14 +39,14 @@ void MultiFingersRecognizer::UpdateFingerListInfo()
     auto maxTimeStamp = TimeStamp::min().time_since_epoch().count();
     for (const auto& point : touchPoints_) {
         PointF localPoint(point.second.x, point.second.y);
-        NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false,
-            isPostEventResult_, point.second.postEventNodeId);
+        NGGestureRecognizer::Transform(
+            localPoint, GetAttachedNode(), false, isPostEventResult_, point.second.postEventNodeId);
         FingerInfo fingerInfo = { point.second.originalId, point.second.GetOffset(),
-            Offset(localPoint.GetX(), localPoint.GetY()),
-            point.second.GetScreenOffset(), point.second.sourceType, point.second.sourceTool };
+            Offset(localPoint.GetX(), localPoint.GetY()), point.second.GetScreenOffset(), point.second.sourceType,
+            point.second.sourceTool };
         fingerList_.emplace_back(fingerInfo);
-        if (maxTimeStamp <= point.second.GetTimeStamp().time_since_epoch().count()
-            && point.second.pointers.size() >= touchPoints_.size()) {
+        if (maxTimeStamp <= point.second.GetTimeStamp().time_since_epoch().count() &&
+            point.second.pointers.size() >= touchPoints_.size()) {
             lastPointEvent_ = point.second.pointerEvent;
             maxTimeStamp = point.second.GetTimeStamp().time_since_epoch().count();
         }
@@ -66,7 +66,7 @@ bool MultiFingersRecognizer::IsNeedResetStatus()
     }
 
     auto groupList = group->GetGroupRecognizer();
-    for (auto &recognizer : groupList) {
+    for (auto& recognizer : groupList) {
         auto multiFingersRecognizer = AceType::DynamicCast<MultiFingersRecognizer>(recognizer);
         if (!multiFingersRecognizer) {
             continue;
@@ -91,9 +91,8 @@ void MultiFingersRecognizer::OnFinishGestureReferee(int32_t touchId, bool isBloc
 
 void MultiFingersRecognizer::CleanRecognizerState()
 {
-    if ((refereeState_ == RefereeState::SUCCEED ||
-        refereeState_ == RefereeState::FAIL ||
-        refereeState_ == RefereeState::DETECTING) &&
+    if ((refereeState_ == RefereeState::SUCCEED || refereeState_ == RefereeState::FAIL ||
+            refereeState_ == RefereeState::DETECTING) &&
         currentFingers_ == 0) {
         refereeState_ = RefereeState::READY;
         disposal_ = GestureDisposal::NONE;

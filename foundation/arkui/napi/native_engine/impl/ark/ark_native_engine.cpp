@@ -66,8 +66,9 @@ public:
     {
         __set_hook_flag(previousState_);
     }
+
 private:
-    bool previousState_ {true};
+    bool previousState_ { true };
 };
 
 static HookJsConfig* g_hookJsConfig = nullptr;
@@ -97,8 +98,8 @@ using panda::BigIntRef;
 static constexpr auto PANDA_MAIN_FUNCTION = "_GLOBAL::func_main_0";
 static constexpr auto PANDA_MODULE_NAME = "_GLOBAL_MODULE_NAME";
 static constexpr auto PANDA_MODULE_NAME_LEN = 32;
-static std::unordered_set<std::string> NATIVE_MODULE = {"system.app", "ohos.app", "system.router",
-    "system.curves", "ohos.curves", "system.matrix4", "ohos.matrix4"};
+static std::unordered_set<std::string> NATIVE_MODULE = { "system.app", "ohos.app", "system.router", "system.curves",
+    "ohos.curves", "system.matrix4", "ohos.matrix4" };
 static constexpr auto NATIVE_MODULE_PREFIX = "@native:";
 static constexpr auto OHOS_MODULE_PREFIX = "@ohos:";
 #ifdef ENABLE_HITRACE
@@ -107,10 +108,10 @@ std::atomic<uint64_t> g_chainId = 0;
 constexpr int NAPI_CALL_STACK = 2; // just for napi call stack
 #endif
 
-std::string ArkNativeEngine::tempModuleName_ {""};
-bool ArkNativeEngine::napiProfilerEnabled {false};
-bool ArkNativeEngine::napiProfilerParamReaded {false};
-PermissionCheckCallback ArkNativeEngine::permissionCheckCallback_ {nullptr};
+std::string ArkNativeEngine::tempModuleName_ { "" };
+bool ArkNativeEngine::napiProfilerEnabled { false };
+bool ArkNativeEngine::napiProfilerParamReaded { false };
+PermissionCheckCallback ArkNativeEngine::permissionCheckCallback_ { nullptr };
 
 // This interface is using by ace_engine
 napi_value LocalValueToLocalNapiValue(panda::Local<panda::JSValueRef> local)
@@ -125,7 +126,7 @@ panda::Local<panda::JSValueRef> NapiValueToLocalValue(napi_value v)
 }
 
 #ifdef ENABLE_CONTAINER_SCOPE
-void FunctionSetContainerId(const EcmaVM *vm, panda::Local<panda::JSValueRef> &value)
+void FunctionSetContainerId(const EcmaVM* vm, panda::Local<panda::JSValueRef>& value)
 {
     if (!value->IsFunction(vm)) {
         return;
@@ -140,25 +141,27 @@ void FunctionSetContainerId(const EcmaVM *vm, panda::Local<panda::JSValueRef> &v
         return;
     }
 
-    NapiFunctionInfo *funcInfo = NapiFunctionInfo::CreateNewInstance();
+    NapiFunctionInfo* funcInfo = NapiFunctionInfo::CreateNewInstance();
     if (funcInfo == nullptr) {
         HILOG_ERROR("funcInfo is nullptr");
         return;
     }
     funcInfo->scopeId = OHOS::Ace::ContainerScope::CurrentId();
-    funcValue->SetData(vm, reinterpret_cast<void*>(funcInfo),
-        [](void* env, void *externalPointer, void *data) {
+    funcValue->SetData(
+        vm, reinterpret_cast<void*>(funcInfo),
+        [](void* env, void* externalPointer, void* data) {
             auto info = reinterpret_cast<NapiFunctionInfo*>(data);
             if (info != nullptr) {
                 delete info;
                 info = nullptr;
             }
-        }, true);
+        },
+        true);
 }
 #endif
 
-panda::Local<panda::JSValueRef> NapiDefineClass(napi_env env, const char* name, NapiNativeCallback callback,
-    void* data, const NapiPropertyDescriptor* properties, size_t length)
+panda::Local<panda::JSValueRef> NapiDefineClass(napi_env env, const char* name, NapiNativeCallback callback, void* data,
+    const NapiPropertyDescriptor* properties, size_t length)
 {
     auto vm = const_cast<EcmaVM*>(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm());
     std::string className(name);
@@ -177,13 +180,14 @@ panda::Local<panda::JSValueRef> NapiDefineClass(napi_env env, const char* name, 
     funcInfo->scopeId = OHOS::Ace::ContainerScope::CurrentId();
 #endif
 
-    Local<panda::FunctionRef> fn = panda::FunctionRef::NewConcurrentClassFunction(vm, ArkNativeFunctionCallBack,
+    Local<panda::FunctionRef> fn = panda::FunctionRef::NewConcurrentClassFunction(
+        vm, ArkNativeFunctionCallBack,
         [](void* env, void* externalPointer, void* data) {
             auto info = reinterpret_cast<NapiFunctionInfo*>(data);
-                if (info != nullptr) {
-                    delete info;
-                }
-            },
+            if (info != nullptr) {
+                delete info;
+            }
+        },
         reinterpret_cast<void*>(funcInfo), true);
 
     Local<panda::StringRef> fnName = panda::StringRef::NewFromUtf8(vm, className.c_str());
@@ -210,10 +214,8 @@ panda::Local<panda::JSValueRef> NapiDefineClass(napi_env env, const char* name, 
     return fn;
 }
 
-Local<panda::JSValueRef> NapiNativeCreateSendableFunction(napi_env env,
-                                                          const char* name,
-                                                          NapiNativeCallback cb,
-                                                          void* value)
+Local<panda::JSValueRef> NapiNativeCreateSendableFunction(
+    napi_env env, const char* name, NapiNativeCallback cb, void* value)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = const_cast<EcmaVM*>(engine->GetEcmaVm());
@@ -237,13 +239,8 @@ Local<panda::JSValueRef> NapiNativeCreateSendableFunction(napi_env env,
     return fn;
 }
 
-panda::Local<panda::JSValueRef> NapiDefineSendableClass(napi_env env,
-                                                        const char* name,
-                                                        NapiNativeCallback callback,
-                                                        void* data,
-                                                        const NapiPropertyDescriptor* properties,
-                                                        size_t propertiesLength,
-                                                        napi_value parent)
+panda::Local<panda::JSValueRef> NapiDefineSendableClass(napi_env env, const char* name, NapiNativeCallback callback,
+    void* data, const NapiPropertyDescriptor* properties, size_t propertiesLength, napi_value parent)
 {
     const EcmaVM* vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     NapiFunctionInfo* funcInfo = NapiFunctionInfo::CreateNewInstance();
@@ -343,18 +340,16 @@ void ArkNativeEngine::CopyPropertyApiFilter(const std::unique_ptr<ApiAllowListCh
     }
 }
 
-ArkNativeEngine::ArkNativeEngine(EcmaVM* vm, void* jsEngine, bool isLimitedWorker) : NativeEngine(jsEngine),
-                                                                                     vm_(vm),
-                                                                                     topScope_(vm),
-                                                                                     isLimitedWorker_(isLimitedWorker)
+ArkNativeEngine::ArkNativeEngine(EcmaVM* vm, void* jsEngine, bool isLimitedWorker)
+    : NativeEngine(jsEngine), vm_(vm), topScope_(vm), isLimitedWorker_(isLimitedWorker)
 {
     HILOG_DEBUG("ArkNativeEngine::ArkNativeEngine");
     panda::JSNApi::SetEnv(vm, this);
 #ifdef ENABLE_HITRACE
     if (!ArkNativeEngine::napiProfilerParamReaded) {
-        char napiProfilerParam[NAPI_PROFILER_PARAM_SIZE] = {0};
-        int ret = GetParameter("persist.hiviewdfx.napiprofiler.enabled", "false",
-            napiProfilerParam, sizeof(napiProfilerParam));
+        char napiProfilerParam[NAPI_PROFILER_PARAM_SIZE] = { 0 };
+        int ret = GetParameter(
+            "persist.hiviewdfx.napiprofiler.enabled", "false", napiProfilerParam, sizeof(napiProfilerParam));
         if (ret > 0 && strcmp(napiProfilerParam, "true") == 0) {
             ArkNativeEngine::napiProfilerEnabled = true;
         }
@@ -365,170 +360,161 @@ ArkNativeEngine::ArkNativeEngine(EcmaVM* vm, void* jsEngine, bool isLimitedWorke
     Local<StringRef> requireInternalName = StringRef::NewFromUtf8(vm, "requireInternal");
     void* requireData = static_cast<void*>(this);
 
-    Local<FunctionRef> requireNapi =
-        FunctionRef::New(
-            vm,
-            [](JsiRuntimeCallInfo *info) -> Local<JSValueRef> {
-                EcmaVM *ecmaVm = info->GetVM();
-                panda::EscapeLocalScope scope(ecmaVm);
-                NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
-                ArkNativeEngine* arkNativeEngine = static_cast<ArkNativeEngine*>(info->GetData());
-                Local<StringRef> moduleName(info->GetCallArgRef(0));
-                NativeModule* module = nullptr;
-                bool isAppModule = false;
-                std::string errInfo = "";
-                Local<JSValueRef> exports(JSValueRef::Undefined(ecmaVm));
+    Local<FunctionRef> requireNapi = FunctionRef::New(
+        vm,
+        [](JsiRuntimeCallInfo* info) -> Local<JSValueRef> {
+            EcmaVM* ecmaVm = info->GetVM();
+            panda::EscapeLocalScope scope(ecmaVm);
+            NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+            ArkNativeEngine* arkNativeEngine = static_cast<ArkNativeEngine*>(info->GetData());
+            Local<StringRef> moduleName(info->GetCallArgRef(0));
+            NativeModule* module = nullptr;
+            bool isAppModule = false;
+            std::string errInfo = "";
+            Local<JSValueRef> exports(JSValueRef::Undefined(ecmaVm));
 #ifdef IOS_PLATFORM
-                if (arkNativeEngine->isLimitedWorker_) {
-                    if (!moduleManager->CheckModuleRestricted(moduleName->ToString(ecmaVm).c_str())) {
-                        HILOG_ERROR("module %{public}s does not found in whitelist",
-                            moduleName->ToString(ecmaVm).c_str());
-                        return scope.Escape(exports);
-                    }
+            if (arkNativeEngine->isLimitedWorker_) {
+                if (!moduleManager->CheckModuleRestricted(moduleName->ToString(ecmaVm).c_str())) {
+                    HILOG_ERROR("module %{public}s does not found in whitelist", moduleName->ToString(ecmaVm).c_str());
+                    return scope.Escape(exports);
                 }
-                module = moduleManager->LoadNativeModule(
-                    moduleName->ToString(ecmaVm).c_str(), nullptr, false, errInfo, false, "");
+            }
+            module = moduleManager->LoadNativeModule(
+                moduleName->ToString(ecmaVm).c_str(), nullptr, false, errInfo, false, "");
 #else
-                const uint32_t lengthMax = 2;
-                if (info->GetArgsNumber() >= lengthMax) {
-                    Local<BooleanRef> ret(info->GetCallArgRef(1));
-                    isAppModule = ret->Value();
+            const uint32_t lengthMax = 2;
+            if (info->GetArgsNumber() >= lengthMax) {
+                Local<BooleanRef> ret(info->GetCallArgRef(1));
+                isAppModule = ret->Value();
+            }
+            arkNativeEngine->isAppModule_ = isAppModule;
+            if (arkNativeEngine->isLimitedWorker_ && !isAppModule) {
+                if (!moduleManager->CheckModuleRestricted(moduleName->ToString(ecmaVm).c_str())) {
+                    HILOG_ERROR("module %{public}s does not found in whitelist", moduleName->ToString(ecmaVm).c_str());
+                    return scope.Escape(exports);
                 }
-                arkNativeEngine->isAppModule_ = isAppModule;
-                if (arkNativeEngine->isLimitedWorker_ && !isAppModule) {
-                    if (!moduleManager->CheckModuleRestricted(moduleName->ToString(ecmaVm).c_str())) {
-                        HILOG_ERROR("module %{public}s does not found in whitelist",
-                            moduleName->ToString(ecmaVm).c_str());
+            }
+
+            if (info->GetArgsNumber() == 3) {                  // 3:Determine if the number of parameters is equal to 3
+                Local<StringRef> path(info->GetCallArgRef(2)); // 2:Take the second parameter
+                module = moduleManager->LoadNativeModule(moduleName->ToString(ecmaVm).c_str(),
+                    path->ToString(ecmaVm).c_str(), isAppModule, errInfo, false, "");
+            } else if (info->GetArgsNumber() == 4) {           // 4:Determine if the number of parameters is equal to 4
+                Local<StringRef> path(info->GetCallArgRef(2)); // 2:Take the second parameter
+                Local<StringRef> relativePath(info->GetCallArgRef(3)); // 3:Take the second parameter
+                module = moduleManager->LoadNativeModule(moduleName->ToString(ecmaVm).c_str(), nullptr, isAppModule,
+                    errInfo, false, relativePath->ToString(ecmaVm).c_str());
+            } else {
+                module = moduleManager->LoadNativeModule(
+                    moduleName->ToString(ecmaVm).c_str(), nullptr, isAppModule, errInfo, false, "");
+            }
+#endif
+            if (module != nullptr) {
+                auto it = arkNativeEngine->loadedModules_.find(module);
+                if (it != arkNativeEngine->loadedModules_.end()) {
+                    return scope.Escape(it->second.ToLocal(ecmaVm));
+                }
+                std::string strModuleName = moduleName->ToString(ecmaVm);
+                moduleManager->SetNativeEngine(strModuleName, arkNativeEngine);
+                MoudleNameLocker nameLocker(strModuleName);
+
+                if (module->jsCode == nullptr && module->getABCCode != nullptr) {
+                    module->getABCCode(&module->jsCode, &module->jsCodeLen);
+                }
+                if (module->jsABCCode != nullptr || module->jsCode != nullptr) {
+                    char fileName[NAPI_PATH_MAX] = { 0 };
+                    const char* name = module->name;
+                    if (sprintf_s(fileName, sizeof(fileName), "lib%s.z.so/%s.js", name, name) == -1) {
+                        HILOG_ERROR("sprintf_s file name failed");
                         return scope.Escape(exports);
                     }
-                }
-
-                if (info->GetArgsNumber() == 3) { // 3:Determine if the number of parameters is equal to 3
-                    Local<StringRef> path(info->GetCallArgRef(2)); // 2:Take the second parameter
-                    module = moduleManager->LoadNativeModule(moduleName->ToString(ecmaVm).c_str(),
-                        path->ToString(ecmaVm).c_str(), isAppModule, errInfo, false, "");
-                } else if (info->GetArgsNumber() == 4) { // 4:Determine if the number of parameters is equal to 4
-                    Local<StringRef> path(info->GetCallArgRef(2)); // 2:Take the second parameter
-                    Local<StringRef> relativePath(info->GetCallArgRef(3)); // 3:Take the second parameter
-                    module = moduleManager->LoadNativeModule(moduleName->ToString(ecmaVm).c_str(), nullptr, isAppModule,
-                        errInfo, false, relativePath->ToString(ecmaVm).c_str());
-                } else {
-                    module =
-                        moduleManager->LoadNativeModule(moduleName->ToString(ecmaVm).c_str(),
-                        nullptr, isAppModule, errInfo, false, "");
-                }
-#endif
-                if (module != nullptr) {
-                    auto it = arkNativeEngine->loadedModules_.find(module);
-                    if (it != arkNativeEngine->loadedModules_.end()) {
-                        return scope.Escape(it->second.ToLocal(ecmaVm));
-                    }
-                    std::string strModuleName = moduleName->ToString(ecmaVm);
-                    moduleManager->SetNativeEngine(strModuleName, arkNativeEngine);
-                    MoudleNameLocker nameLocker(strModuleName);
-
-                    if (module->jsCode == nullptr && module->getABCCode != nullptr) {
-                        module->getABCCode(&module->jsCode, &module->jsCodeLen);
-                    }
-                    if (module->jsABCCode != nullptr || module->jsCode != nullptr) {
-                        char fileName[NAPI_PATH_MAX] = { 0 };
-                        const char* name = module->name;
-                        if (sprintf_s(fileName, sizeof(fileName), "lib%s.z.so/%s.js", name, name) == -1) {
-                            HILOG_ERROR("sprintf_s file name failed");
-                            return scope.Escape(exports);
-                        }
-                        HILOG_DEBUG("load js code from %{public}s", fileName);
-                        const void *buffer = nullptr;
-                        if (module->jsABCCode) {
-                            buffer = static_cast<const void *>(module->jsABCCode);
-                        } else {
-                            buffer = static_cast<const void *>(module->jsCode);
-                        }
-                        auto exportObject = arkNativeEngine->LoadArkModule(buffer,
-                            module->jsCodeLen, fileName);
-                        if (exportObject->IsUndefined()) {
-                            HILOG_ERROR("load module failed");
-                            return scope.Escape(exports);
-                        } else {
-                            exports = exportObject;
-                            arkNativeEngine->loadedModules_[module] = Global<JSValueRef>(ecmaVm, exports);
-                        }
-                    } else if (module->registerCallback != nullptr) {
-                        Local<ObjectRef> exportObj = ObjectRef::New(ecmaVm);
-#ifdef ENABLE_HITRACE
-                        StartTrace(HITRACE_TAG_ACE, "NAPI module init, name = " + std::string(module->name));
-#endif
-                        arkNativeEngine->SetModuleName(exportObj, module->name);
-                        module->registerCallback(reinterpret_cast<napi_env>(arkNativeEngine),
-                                                 JsValueFromLocalValue(exportObj));
-#ifdef ENABLE_HITRACE
-                        FinishTrace(HITRACE_TAG_ACE);
-#endif
-                        panda::Local<panda::ObjectRef> exportCopy = panda::ObjectRef::New(ecmaVm);
-                        panda::ecmascript::ApiCheckContext context{moduleManager, ecmaVm, moduleName, exportObj, scope};
-                        if (CheckArkApiAllowList(module, context, exportCopy)) {
-                            return scope.Escape(exportCopy);
-                        }
-                        exports = exportObj;
-                        arkNativeEngine->loadedModules_[module] = Global<JSValueRef>(ecmaVm, exports);
+                    HILOG_DEBUG("load js code from %{public}s", fileName);
+                    const void* buffer = nullptr;
+                    if (module->jsABCCode) {
+                        buffer = static_cast<const void*>(module->jsABCCode);
                     } else {
-                        HILOG_ERROR("init module failed");
+                        buffer = static_cast<const void*>(module->jsCode);
+                    }
+                    auto exportObject = arkNativeEngine->LoadArkModule(buffer, module->jsCodeLen, fileName);
+                    if (exportObject->IsUndefined()) {
+                        HILOG_ERROR("load module failed");
                         return scope.Escape(exports);
+                    } else {
+                        exports = exportObject;
+                        arkNativeEngine->loadedModules_[module] = Global<JSValueRef>(ecmaVm, exports);
                     }
-                }
-                if (module == nullptr) {
-                    HILOG_INFO("%{public}s", errInfo.c_str());
-                    exports = panda::ObjectRef::CreateNativeModuleFailureInfo(ecmaVm, errInfo);
-                }
-                return scope.Escape(exports);
-            },
-            nullptr,
-            requireData);
-
-    Local<FunctionRef> requireInternal =
-        FunctionRef::New(
-            vm,
-            [](JsiRuntimeCallInfo *info) -> Local<JSValueRef> {
-                EcmaVM *ecmaVm = info->GetVM();
-                panda::EscapeLocalScope scope(ecmaVm);
-                NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
-                ArkNativeEngine* arkNativeEngine = static_cast<ArkNativeEngine*>(info->GetData());
-                Local<StringRef> moduleName(info->GetCallArgRef(0));
-                std::string errInfo = "";
-                Local<JSValueRef> exports(JSValueRef::Undefined(ecmaVm));
-                if (arkNativeEngine->isLimitedWorker_) {
-                    if (!moduleManager->CheckModuleRestricted(moduleName->ToString(ecmaVm).c_str())) {
-                        HILOG_ERROR("module %{public}s does not found in whitelist",
-                            moduleName->ToString(ecmaVm).c_str());
-                        return scope.Escape(exports);
-                    }
-                }
-                NativeModule* module = moduleManager->LoadNativeModule(moduleName->ToString(ecmaVm).c_str(),
-                    nullptr, false, errInfo, false, "");
-                MoudleNameLocker nameLocker(moduleName->ToString(ecmaVm).c_str());
-                if (module != nullptr && arkNativeEngine) {
-                    auto it = arkNativeEngine->loadedModules_.find(module);
-                    if (it != arkNativeEngine->loadedModules_.end()) {
-                        return scope.Escape(it->second.ToLocal(ecmaVm));
-                    }
-                    std::string strModuleName = moduleName->ToString(ecmaVm);
-                    moduleManager->SetNativeEngine(strModuleName, arkNativeEngine);
+                } else if (module->registerCallback != nullptr) {
                     Local<ObjectRef> exportObj = ObjectRef::New(ecmaVm);
-                    if (exportObj->IsObject(ecmaVm)) {
-                        arkNativeEngine->SetModuleName(exportObj, module->name);
-                        module->registerCallback(reinterpret_cast<napi_env>(arkNativeEngine),
-                                                 JsValueFromLocalValue(exportObj));
-                        exports = exportObj;
-                        arkNativeEngine->loadedModules_[module] = Global<JSValueRef>(ecmaVm, exports);
-                    } else {
-                        HILOG_ERROR("exportObject is nullptr");
-                        return scope.Escape(exports);
+#ifdef ENABLE_HITRACE
+                    StartTrace(HITRACE_TAG_ACE, "NAPI module init, name = " + std::string(module->name));
+#endif
+                    arkNativeEngine->SetModuleName(exportObj, module->name);
+                    module->registerCallback(
+                        reinterpret_cast<napi_env>(arkNativeEngine), JsValueFromLocalValue(exportObj));
+#ifdef ENABLE_HITRACE
+                    FinishTrace(HITRACE_TAG_ACE);
+#endif
+                    panda::Local<panda::ObjectRef> exportCopy = panda::ObjectRef::New(ecmaVm);
+                    panda::ecmascript::ApiCheckContext context { moduleManager, ecmaVm, moduleName, exportObj, scope };
+                    if (CheckArkApiAllowList(module, context, exportCopy)) {
+                        return scope.Escape(exportCopy);
                     }
+                    exports = exportObj;
+                    arkNativeEngine->loadedModules_[module] = Global<JSValueRef>(ecmaVm, exports);
+                } else {
+                    HILOG_ERROR("init module failed");
+                    return scope.Escape(exports);
                 }
-                return scope.Escape(exports);
-            },
-            nullptr,
-            requireData);
+            }
+            if (module == nullptr) {
+                HILOG_INFO("%{public}s", errInfo.c_str());
+                exports = panda::ObjectRef::CreateNativeModuleFailureInfo(ecmaVm, errInfo);
+            }
+            return scope.Escape(exports);
+        },
+        nullptr, requireData);
+
+    Local<FunctionRef> requireInternal = FunctionRef::New(
+        vm,
+        [](JsiRuntimeCallInfo* info) -> Local<JSValueRef> {
+            EcmaVM* ecmaVm = info->GetVM();
+            panda::EscapeLocalScope scope(ecmaVm);
+            NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
+            ArkNativeEngine* arkNativeEngine = static_cast<ArkNativeEngine*>(info->GetData());
+            Local<StringRef> moduleName(info->GetCallArgRef(0));
+            std::string errInfo = "";
+            Local<JSValueRef> exports(JSValueRef::Undefined(ecmaVm));
+            if (arkNativeEngine->isLimitedWorker_) {
+                if (!moduleManager->CheckModuleRestricted(moduleName->ToString(ecmaVm).c_str())) {
+                    HILOG_ERROR("module %{public}s does not found in whitelist", moduleName->ToString(ecmaVm).c_str());
+                    return scope.Escape(exports);
+                }
+            }
+            NativeModule* module = moduleManager->LoadNativeModule(
+                moduleName->ToString(ecmaVm).c_str(), nullptr, false, errInfo, false, "");
+            MoudleNameLocker nameLocker(moduleName->ToString(ecmaVm).c_str());
+            if (module != nullptr && arkNativeEngine) {
+                auto it = arkNativeEngine->loadedModules_.find(module);
+                if (it != arkNativeEngine->loadedModules_.end()) {
+                    return scope.Escape(it->second.ToLocal(ecmaVm));
+                }
+                std::string strModuleName = moduleName->ToString(ecmaVm);
+                moduleManager->SetNativeEngine(strModuleName, arkNativeEngine);
+                Local<ObjectRef> exportObj = ObjectRef::New(ecmaVm);
+                if (exportObj->IsObject(ecmaVm)) {
+                    arkNativeEngine->SetModuleName(exportObj, module->name);
+                    module->registerCallback(
+                        reinterpret_cast<napi_env>(arkNativeEngine), JsValueFromLocalValue(exportObj));
+                    exports = exportObj;
+                    arkNativeEngine->loadedModules_[module] = Global<JSValueRef>(ecmaVm, exports);
+                } else {
+                    HILOG_ERROR("exportObject is nullptr");
+                    return scope.Escape(exports);
+                }
+            }
+            return scope.Escape(exports);
+        },
+        nullptr, requireData);
 
     Local<ObjectRef> global = panda::JSNApi::GetGlobalObject(vm);
 #if !defined(PREVIEW)
@@ -548,18 +534,13 @@ ArkNativeEngine::ArkNativeEngine(EcmaVM* vm, void* jsEngine, bool isLimitedWorke
     JSNApi::SetUnloadNativeModuleCallback(vm, func);
     Init();
     panda::JSNApi::SetLoop(vm, loop_);
-    panda::JSNApi::SetWeakFinalizeTaskCallback(vm, [this] () -> void {
-        this->PostFinalizeTasks();
-    });
-    JSNApi::SetAsyncCleanTaskCallback(vm, [this] (AsyncNativeCallbacksPack *callbacksPack) {
-        this->PostAsyncTask(callbacksPack);
-    });
+    panda::JSNApi::SetWeakFinalizeTaskCallback(vm, [this]() -> void { this->PostFinalizeTasks(); });
+    JSNApi::SetAsyncCleanTaskCallback(
+        vm, [this](AsyncNativeCallbacksPack* callbacksPack) { this->PostAsyncTask(callbacksPack); });
 #if defined(ENABLE_EVENT_HANDLER)
     if (JSNApi::IsJSMainThreadOfEcmaVM(vm)) {
         arkIdleMonitor_ = new ArkIdleMonitor(vm);
-        JSNApi::SetTriggerGCTaskCallback(vm, [this](TriggerGCData& data) {
-            this->PostTriggerGCTask(data);
-        });
+        JSNApi::SetTriggerGCTaskCallback(vm, [this](TriggerGCData& data) { this->PostTriggerGCTask(data); });
         arkIdleMonitor_->SetStartTimerCallback();
         PostLooperTriggerIdleGCTask();
     }
@@ -589,13 +570,13 @@ ArkNativeEngine::~ArkNativeEngine()
 }
 
 #ifdef ENABLE_HITRACE
-static inline bool CheckHookConfig(const std::string &nameRef)
+static inline bool CheckHookConfig(const std::string& nameRef)
 {
-    if (g_hookJsConfig == nullptr || g_hookJsConfig->jsStackReport <= 0 ||
-        g_hookJsConfig->maxJsStackDepth == 0 || !g_hookJsConfig->jsFpUnwind) {
+    if (g_hookJsConfig == nullptr || g_hookJsConfig->jsStackReport <= 0 || g_hookJsConfig->maxJsStackDepth == 0 ||
+        !g_hookJsConfig->jsFpUnwind) {
         return false;
     } else if (g_hookJsConfig->filterNapiName[0] != '\0' &&
-        nameRef.find(g_hookJsConfig->filterNapiName) != std::string::npos) {
+               nameRef.find(g_hookJsConfig->filterNapiName) != std::string::npos) {
         return false;
     }
     return true;
@@ -606,7 +587,7 @@ static inline uint64_t StartNapiProfilerTrace(panda::JsiRuntimeCallInfo* runtime
 {
 #ifdef ENABLE_HITRACE
     if (ArkNativeEngine::napiProfilerEnabled) {
-        EcmaVM *vm = runtimeInfo->GetVM();
+        EcmaVM* vm = runtimeInfo->GetVM();
         LocalScope scope(vm);
         Local<panda::FunctionRef> fn = runtimeInfo->GetFunctionRef();
         Local<panda::StringRef> nameRef = fn->GetName(vm);
@@ -630,9 +611,9 @@ static inline uint64_t StartNapiProfilerTrace(panda::JsiRuntimeCallInfo* runtime
         OHOS::HiviewDFX::HiTraceChain::ClearId();
         std::unique_ptr<OHOS::HiviewDFX::HiTraceId> arkCallBackTraceId = std::make_unique<OHOS::HiviewDFX::HiTraceId>(
             OHOS::HiviewDFX::HiTraceChain::Begin("New ArkCallBackTrace", 0));
-        char buffer[256] = {0}; // 256 : buffer size of tag name
+        char buffer[256] = { 0 }; // 256 : buffer size of tag name
         if (sprintf_s(buffer, sizeof(buffer), "napi:0x%x:%s", arkCallBackTraceId->GetChainId(),
-                      nameRef->ToString(vm).c_str()) == -1) {
+                nameRef->ToString(vm).c_str()) == -1) {
             return 0;
         }
         uint64_t addr = reinterpret_cast<uint64_t>(cb);
@@ -653,8 +634,8 @@ static inline uint64_t StartNapiProfilerTrace(panda::JsiRuntimeCallInfo* runtime
     engine->BuildJsStackInfoListWithCustomDepth(jsFrames);
     std::stringstream ssRawStack;
     for (size_t i = 0; i < jsFrames.size() && i < g_hookJsConfig->maxJsStackDepth; i++) {
-        ssRawStack << jsFrames[i].functionName << JS_SYMBOL_FILEPATH_SEP << jsFrames[i].fileName << ":" <<
-            jsFrames[i].pos;
+        ssRawStack << jsFrames[i].functionName << JS_SYMBOL_FILEPATH_SEP << jsFrames[i].fileName << ":"
+                   << jsFrames[i].pos;
         if (i < jsFrames.size() - 1) {
             ssRawStack << JS_CALL_STACK_DEPTH_SEP;
         }
@@ -701,10 +682,10 @@ static inline void FinishNapiProfilerTrace(uint64_t value)
 #endif
 }
 
-template <bool changeState>
-panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo *runtimeInfo)
+template<bool changeState>
+panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo* runtimeInfo)
 {
-    EcmaVM *vm = runtimeInfo->GetVM();
+    EcmaVM* vm = runtimeInfo->GetVM();
     panda::LocalScope scope(vm);
     bool getStackBeforeCallNapiSuccess = false;
     JSNApi::GetStackBeforeCallNapiSuccess(vm, getStackBeforeCallNapiSuccess);
@@ -716,9 +697,9 @@ panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo *runtimeInfo)
         HILOG_ERROR("native engine is null");
         return **JSValueRef::Undefined(vm);
     }
-    uint64_t nestChainId = StartNapiProfilerTrace(runtimeInfo, reinterpret_cast<void *>(cb));
+    uint64_t nestChainId = StartNapiProfilerTrace(runtimeInfo, reinterpret_cast<void*>(cb));
     if (JSNApi::IsMixedDebugEnabled(vm)) {
-        JSNApi::NotifyNativeCalling(vm, reinterpret_cast<void *>(cb));
+        JSNApi::NotifyNativeCalling(vm, reinterpret_cast<void*>(cb));
     }
 
     napi_value result = nullptr;
@@ -732,7 +713,7 @@ panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo *runtimeInfo)
     }
 
     if (JSNApi::IsMixedDebugEnabled(vm)) {
-        JSNApi::NotifyNativeReturn(vm, reinterpret_cast<void *>(cb));
+        JSNApi::NotifyNativeReturn(vm, reinterpret_cast<void*>(cb));
     }
 
     Local<panda::JSValueRef> localRet = panda::JSValueRef::Undefined(vm);
@@ -755,8 +736,8 @@ panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo *runtimeInfo)
     return **localRet;
 }
 
-static Local<panda::JSValueRef> NapiNativeCreateFunction(napi_env env, const char* name,
-                                                         NapiNativeCallback cb, void* value)
+static Local<panda::JSValueRef> NapiNativeCreateFunction(
+    napi_env env, const char* name, NapiNativeCallback cb, void* value)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = const_cast<EcmaVM*>(engine->GetEcmaVm());
@@ -779,14 +760,13 @@ static Local<panda::JSValueRef> NapiNativeCreateFunction(napi_env env, const cha
                 delete info;
             }
         },
-        reinterpret_cast<void*>(funcInfo), true
-    );
+        reinterpret_cast<void*>(funcInfo), true);
     Local<panda::StringRef> fnName = panda::StringRef::NewFromUtf8(vm, name);
     fn->SetName(vm, fnName);
     return fn;
 }
 
-static Local<JSValueRef> GetProperty(EcmaVM* vm, Local<panda::ObjectRef> &obj, const char* name)
+static Local<JSValueRef> GetProperty(EcmaVM* vm, Local<panda::ObjectRef>& obj, const char* name)
 {
     Local<StringRef> key = StringRef::NewFromUtf8(vm, name);
     Local<JSValueRef> val = obj->Get(vm, key);
@@ -809,14 +789,14 @@ void GetCString(EcmaVM* vm, Local<StringRef> str, char* buffer, size_t size, siz
     }
 }
 
-std::string NapiGetModuleName(napi_env env, Local<panda::ObjectRef> &obj)
+std::string NapiGetModuleName(napi_env env, Local<panda::ObjectRef>& obj)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = const_cast<EcmaVM*>(engine->GetEcmaVm());
     std::string moduleName("");
     auto nativeModuleName = GetProperty(vm, obj, PANDA_MODULE_NAME);
     if (nativeModuleName->IsString(vm)) {
-        char arrayName[PANDA_MODULE_NAME_LEN] = {0};
+        char arrayName[PANDA_MODULE_NAME_LEN] = { 0 };
         size_t len = 0;
         GetCString(vm, nativeModuleName, arrayName, PANDA_MODULE_NAME_LEN, &len);
         moduleName += arrayName;
@@ -825,11 +805,8 @@ std::string NapiGetModuleName(napi_env env, Local<panda::ObjectRef> &obj)
     return moduleName;
 }
 
-void NapiDefinePropertyInner(napi_env env,
-                             Local<panda::ObjectRef> &obj,
-                             NapiPropertyDescriptor &propertyDescriptor,
-                             Local<panda::JSValueRef> &propertyName,
-                             bool &result)
+void NapiDefinePropertyInner(napi_env env, Local<panda::ObjectRef>& obj, NapiPropertyDescriptor& propertyDescriptor,
+    Local<panda::JSValueRef>& propertyName, bool& result)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = engine->GetEcmaVm();
@@ -846,13 +823,13 @@ void NapiDefinePropertyInner(napi_env env,
 
         if (propertyDescriptor.getter != nullptr) {
             fullName += "getter";
-            localGetter = NapiNativeCreateFunction(env, fullName.c_str(),
-                                                   propertyDescriptor.getter, propertyDescriptor.data);
+            localGetter =
+                NapiNativeCreateFunction(env, fullName.c_str(), propertyDescriptor.getter, propertyDescriptor.data);
         }
         if (propertyDescriptor.setter != nullptr) {
             fullName += "setter";
-            localSetter = NapiNativeCreateFunction(env, fullName.c_str(),
-                                                   propertyDescriptor.setter, propertyDescriptor.data);
+            localSetter =
+                NapiNativeCreateFunction(env, fullName.c_str(), propertyDescriptor.setter, propertyDescriptor.data);
         }
 
         PropertyAttribute attr(panda::JSValueRef::Undefined(vm), false, enumable, configable);
@@ -865,11 +842,11 @@ void NapiDefinePropertyInner(napi_env env,
             fullName += propertyDescriptor.utf8name;
         } else {
             fullName += propertyName->IsString(vm)
-                        ? Local<panda::StringRef>(propertyName)->ToString(vm)
-                        : Local<panda::SymbolRef>(propertyName)->GetDescription(vm)->ToString(vm);
+                            ? Local<panda::StringRef>(propertyName)->ToString(vm)
+                            : Local<panda::SymbolRef>(propertyName)->GetDescription(vm)->ToString(vm);
         }
-        Local<panda::JSValueRef> cbObj = NapiNativeCreateFunction(env, fullName.c_str(),
-                                                                  propertyDescriptor.method, propertyDescriptor.data);
+        Local<panda::JSValueRef> cbObj =
+            NapiNativeCreateFunction(env, fullName.c_str(), propertyDescriptor.method, propertyDescriptor.data);
         PropertyAttribute attr(cbObj, writable, enumable, configable);
         result = obj->DefineProperty(vm, propertyName, attr);
     } else {
@@ -880,7 +857,7 @@ void NapiDefinePropertyInner(napi_env env,
     }
 }
 
-bool NapiDefineProperty(napi_env env, Local<panda::ObjectRef> &obj, NapiPropertyDescriptor propertyDescriptor)
+bool NapiDefineProperty(napi_env env, Local<panda::ObjectRef>& obj, NapiPropertyDescriptor propertyDescriptor)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = engine->GetEcmaVm();
@@ -905,14 +882,12 @@ bool NapiDefineProperty(napi_env env, Local<panda::ObjectRef> &obj, NapiProperty
 }
 
 panda::Local<panda::ObjectRef> NapiCreateObjectWithProperties(napi_env env, size_t propertyCount,
-                                                              const napi_property_descriptor *properties,
-                                                              Local<panda::JSValueRef> *keys,
-                                                              PropertyAttribute *attrs)
+    const napi_property_descriptor* properties, Local<panda::JSValueRef>* keys, PropertyAttribute* attrs)
 {
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::EscapeLocalScope scope(vm);
     for (size_t i = 0; i < propertyCount; ++i) {
-        const napi_property_descriptor &property = properties[i];
+        const napi_property_descriptor& property = properties[i];
 
         const char* utf8name = property.utf8name;
         uint32_t attributes = property.attributes;
@@ -923,7 +898,7 @@ panda::Local<panda::ObjectRef> NapiCreateObjectWithProperties(napi_env env, size
         NapiNativeCallback getter = reinterpret_cast<NapiNativeCallback>(property.getter);
         NapiNativeCallback setter = reinterpret_cast<NapiNativeCallback>(property.setter);
         napi_value value = property.value;
-        void *data = property.data;
+        void* data = property.data;
 
         Local<panda::JSValueRef> val = panda::JSValueRef::Undefined(vm);
 
@@ -949,16 +924,15 @@ panda::Local<panda::ObjectRef> NapiCreateObjectWithProperties(napi_env env, size
         } else {
             val = LocalValueFromJsValue(value);
         }
-        new (reinterpret_cast<void *>(&attrs[i])) PropertyAttribute(val, writable, enumable, configable);
+        new (reinterpret_cast<void*>(&attrs[i])) PropertyAttribute(val, writable, enumable, configable);
         keys[i] = panda::StringRef::NewFromUtf8(vm, utf8name);
     }
     Local<panda::ObjectRef> object = panda::ObjectRef::NewWithProperties(vm, propertyCount, keys, attrs);
     return scope.Escape(object);
 }
 
-panda::Local<panda::ObjectRef> NapiCreateSObjectWithProperties(napi_env env,
-                                                               size_t propertyCount,
-                                                               const NapiPropertyDescriptor* properties)
+panda::Local<panda::ObjectRef> NapiCreateSObjectWithProperties(
+    napi_env env, size_t propertyCount, const NapiPropertyDescriptor* properties)
 {
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::EscapeLocalScope scope(vm);
@@ -970,9 +944,8 @@ panda::Local<panda::ObjectRef> NapiCreateSObjectWithProperties(napi_env env,
     return scope.Escape(object);
 }
 
-panda::Local<panda::ObjectRef> ArkNativeEngine::GetModuleFromName(
-    const std::string& moduleName, bool isAppModule, const std::string& id, const std::string& param,
-    const std::string& instanceName, void** instance)
+panda::Local<panda::ObjectRef> ArkNativeEngine::GetModuleFromName(const std::string& moduleName, bool isAppModule,
+    const std::string& id, const std::string& param, const std::string& instanceName, void** instance)
 {
     panda::EscapeLocalScope scope(vm_);
     Local<ObjectRef> exports(JSValueRef::Undefined(vm_));
@@ -997,8 +970,8 @@ panda::Local<panda::ObjectRef> ArkNativeEngine::GetModuleFromName(
         module->registerCallback(reinterpret_cast<napi_env>(this), JsValueFromLocalValue(exportObj));
         napi_value nExport = JsValueFromLocalValue(exportObj);
         napi_value exportInstance = nullptr;
-        napi_status status = napi_get_named_property(
-            reinterpret_cast<napi_env>(this), nExport, instanceName.c_str(), &exportInstance);
+        napi_status status =
+            napi_get_named_property(reinterpret_cast<napi_env>(this), nExport, instanceName.c_str(), &exportInstance);
         if (status != napi_ok) {
             HILOG_ERROR("GetModuleFromName napi_get_named_property status != napi_ok");
         }
@@ -1028,8 +1001,8 @@ panda::Local<panda::ObjectRef> ArkNativeEngine::LoadModuleByName(const std::stri
     Local<ObjectRef> exports(JSValueRef::Undefined(vm_));
     NativeModuleManager* moduleManager = NativeModuleManager::GetInstance();
     std::string errInfo = "";
-    NativeModule* module = moduleManager->LoadNativeModule(moduleName.c_str(),
-        path.empty() ? nullptr : path.c_str(), isAppModule, errInfo);
+    NativeModule* module = moduleManager->LoadNativeModule(
+        moduleName.c_str(), path.empty() ? nullptr : path.c_str(), isAppModule, errInfo);
     if (module != nullptr) {
         Local<ObjectRef> exportObj = ObjectRef::New(vm_);
         NapiPropertyDescriptor paramProperty, instanceProperty;
@@ -1076,7 +1049,7 @@ void ArkNativeEngine::Loop(LoopMode mode, bool needSync)
     panda::JSNApi::ExecutePendingJob(vm_);
 }
 
-void ArkNativeEngine::SetModuleName(Local<ObjectRef> &nativeObj, std::string moduleName)
+void ArkNativeEngine::SetModuleName(Local<ObjectRef>& nativeObj, std::string moduleName)
 {
 #ifdef ENABLE_HITRACE
     if (ArkNativeEngine::napiProfilerEnabled) {
@@ -1087,12 +1060,12 @@ void ArkNativeEngine::SetModuleName(Local<ObjectRef> &nativeObj, std::string mod
 #endif
 }
 
-static void ConcurrentCallbackFunc(Local<JSValueRef> result, bool success, void *taskInfo, void *data)
+static void ConcurrentCallbackFunc(Local<JSValueRef> result, bool success, void* taskInfo, void* data)
 {
     if (data == nullptr) {
         return;
     }
-    auto engine = static_cast<ArkNativeEngine *>(data);
+    auto engine = static_cast<ArkNativeEngine*>(data);
     auto concurrentCallbackFunc = engine->GetConcurrentCallbackFunc();
     if (concurrentCallbackFunc == nullptr) {
         return;
@@ -1104,13 +1077,13 @@ static void ConcurrentCallbackFunc(Local<JSValueRef> result, bool success, void 
 bool ArkNativeEngine::InitTaskPoolThread(NativeEngine* engine, NapiConcurrentCallback callback)
 {
     concurrentCallbackFunc_ = callback;
-    return JSNApi::InitForConcurrentThread(vm_, ConcurrentCallbackFunc, static_cast<void *>(this));
+    return JSNApi::InitForConcurrentThread(vm_, ConcurrentCallbackFunc, static_cast<void*>(this));
 }
 
 bool ArkNativeEngine::InitTaskPoolThread(napi_env env, NapiConcurrentCallback callback)
 {
     concurrentCallbackFunc_ = callback;
-    return JSNApi::InitForConcurrentThread(vm_, ConcurrentCallbackFunc, static_cast<void *>(this));
+    return JSNApi::InitForConcurrentThread(vm_, ConcurrentCallbackFunc, static_cast<void*>(this));
 }
 
 bool ArkNativeEngine::InitTaskPoolFunc(napi_env env, napi_value func, void* taskInfo)
@@ -1160,8 +1133,7 @@ void ArkNativeEngine::NotifyTaskFinished() const
     JSNApi::NotifyTaskFinished(vm_);
 }
 
-napi_value ArkNativeEngine::CallFunction(
-    napi_value thisVar, napi_value function, napi_value const* argv, size_t argc)
+napi_value ArkNativeEngine::CallFunction(napi_value thisVar, napi_value function, napi_value const* argv, size_t argc)
 {
     if (function == nullptr) {
         return nullptr;
@@ -1194,8 +1166,7 @@ napi_value ArkNativeEngine::CallFunction(
 }
 
 bool ArkNativeEngine::NapiNewTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                        Local<panda::ArrayBufferRef> arrayBuf,
-                                        size_t byte_offset, size_t length, napi_value* result)
+    Local<panda::ArrayBufferRef> arrayBuf, size_t byte_offset, size_t length, napi_value* result)
 {
     Local<panda::TypedArrayRef> typedArray;
     switch (typedArrayType) {
@@ -1241,8 +1212,7 @@ bool ArkNativeEngine::NapiNewTypedArray(const EcmaVM* vm, NativeTypedArrayType t
 }
 
 bool ArkNativeEngine::NapiNewSendableTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                                Local<panda::SendableArrayBufferRef> arrayBuf,
-                                                size_t byte_offset, size_t length, napi_value* result)
+    Local<panda::SendableArrayBufferRef> arrayBuf, size_t byte_offset, size_t length, napi_value* result)
 {
     Local<panda::SendableTypedArrayRef> typedArray;
     switch (typedArrayType) {
@@ -1367,7 +1337,7 @@ Local<JSValueRef> ArkNativeEngine::NapiLoadNativeModule(std::string path)
     return panda::JSNApi::ExecuteNativeModule(vm_, key);
 }
 
-ModuleTypes ArkNativeEngine::CheckLoadType(const std::string &path)
+ModuleTypes ArkNativeEngine::CheckLoadType(const std::string& path)
 {
     if (path[0] == '@') {
         return ModuleTypes::NATIVE_MODULE;
@@ -1465,7 +1435,7 @@ void ArkNativeEngine::SetPackagePath(const std::string appLibPathKey, const std:
     }
 }
 
-napi_value ArkNativeEngine::CreateInstance(napi_value constructor, napi_value const *argv, size_t argc)
+napi_value ArkNativeEngine::CreateInstance(napi_value constructor, napi_value const* argv, size_t argc)
 {
     if (constructor == nullptr) {
         return nullptr;
@@ -1490,32 +1460,32 @@ napi_value ArkNativeEngine::CreateInstance(napi_value constructor, napi_value co
     return JsValueFromLocalValue(scope.Escape(instance));
 }
 
-NativeReference* ArkNativeEngine::CreateReference(napi_value value, uint32_t initialRefcount,
-    bool flag, NapiNativeFinalize callback, void* data, void* hint, size_t nativeBindingSize)
+NativeReference* ArkNativeEngine::CreateReference(napi_value value, uint32_t initialRefcount, bool flag,
+    NapiNativeFinalize callback, void* data, void* hint, size_t nativeBindingSize)
 {
     return new ArkNativeReference(this, value, initialRefcount, flag, callback, data, hint, false, nativeBindingSize);
 }
 
-NativeReference* ArkNativeEngine::CreateAsyncReference(napi_value value, uint32_t initialRefcount,
-    bool flag, NapiNativeFinalize callback, void* data, void* hint)
+NativeReference* ArkNativeEngine::CreateAsyncReference(
+    napi_value value, uint32_t initialRefcount, bool flag, NapiNativeFinalize callback, void* data, void* hint)
 {
     return new ArkNativeReference(this, value, initialRefcount, flag, callback, data, hint, true);
 }
 
-__attribute__((optnone)) void ArkNativeEngine::RunCallbacks(TriggerGCData *triggerGCData)
+__attribute__((optnone)) void ArkNativeEngine::RunCallbacks(TriggerGCData* triggerGCData)
 {
 #ifdef ENABLE_HITRACE
     StartTrace(HITRACE_TAG_ACE, "RunTriggerGCTaskCallback");
 #endif
-    std::pair<void *, uint8_t> &param = *triggerGCData;
-    JSNApi::TriggerIdleGC(reinterpret_cast<panda::ecmascript::EcmaVM *>(param.first),
+    std::pair<void*, uint8_t>& param = *triggerGCData;
+    JSNApi::TriggerIdleGC(reinterpret_cast<panda::ecmascript::EcmaVM*>(param.first),
         static_cast<panda::JSNApi::TRIGGER_IDLE_GC_TYPE>(param.second));
 #ifdef ENABLE_HITRACE
     FinishTrace(HITRACE_TAG_ACE);
 #endif
 }
 
-__attribute__((optnone)) void ArkNativeEngine::RunCallbacks(ArkFinalizersPack *finalizersPack)
+__attribute__((optnone)) void ArkNativeEngine::RunCallbacks(ArkFinalizersPack* finalizersPack)
 {
 #ifdef ENABLE_HITRACE
     StartTrace(HITRACE_TAG_ACE, "RunFinalizeCallbacks:" + std::to_string(finalizersPack->GetNumFinalizers()));
@@ -1526,16 +1496,16 @@ __attribute__((optnone)) void ArkNativeEngine::RunCallbacks(ArkFinalizersPack *f
 #endif
 }
 
-__attribute__((optnone)) void ArkNativeEngine::RunAsyncCallbacks(std::vector<RefFinalizer> *finalizers)
+__attribute__((optnone)) void ArkNativeEngine::RunAsyncCallbacks(std::vector<RefFinalizer>* finalizers)
 {
 #ifdef ENABLE_HITRACE
     StartTrace(HITRACE_TAG_ACE, "RunFinalizeCallbacks:" + std::to_string(finalizers->size()));
 #endif
     for (auto iter : (*finalizers)) {
         NapiNativeFinalize callback = iter.first;
-        std::tuple<NativeEngine*, void*, void*> &param = iter.second;
-        callback(reinterpret_cast<napi_env>(std::get<0>(param)),
-                 std::get<1>(param), std::get<2>(param)); // 2 is the param.
+        std::tuple<NativeEngine*, void*, void*>& param = iter.second;
+        callback(
+            reinterpret_cast<napi_env>(std::get<0>(param)), std::get<1>(param), std::get<2>(param)); // 2 is the param.
     }
 #ifdef ENABLE_HITRACE
     FinishTrace(HITRACE_TAG_ACE);
@@ -1548,19 +1518,20 @@ void ArkNativeEngine::PostFinalizeTasks()
         return;
     }
     if (!pendingAsyncFinalizers_.empty()) {
-        uv_work_t *asynWork = new uv_work_t;
-        std::vector<RefFinalizer> *asyncFinalizers = new std::vector<RefFinalizer>();
+        uv_work_t* asynWork = new uv_work_t;
+        std::vector<RefFinalizer>* asyncFinalizers = new std::vector<RefFinalizer>();
         asyncFinalizers->swap(pendingAsyncFinalizers_);
-        asynWork->data = reinterpret_cast<void *>(asyncFinalizers);
+        asynWork->data = reinterpret_cast<void*>(asyncFinalizers);
 
-        int ret = uv_queue_work_with_qos(GetUVLoop(), asynWork, [](uv_work_t *asynWork) {
-            std::vector<RefFinalizer> *finalizers = reinterpret_cast<std::vector<RefFinalizer> *>(asynWork->data);
-            RunAsyncCallbacks(finalizers);
-            HILOG_DEBUG("uv_queue_work async running ");
-            delete finalizers;
-        }, [](uv_work_t *asynWork, int32_t) {
-            delete asynWork;
-        }, uv_qos_t(napi_qos_background));
+        int ret = uv_queue_work_with_qos(
+            GetUVLoop(), asynWork,
+            [](uv_work_t* asynWork) {
+                std::vector<RefFinalizer>* finalizers = reinterpret_cast<std::vector<RefFinalizer>*>(asynWork->data);
+                RunAsyncCallbacks(finalizers);
+                HILOG_DEBUG("uv_queue_work async running ");
+                delete finalizers;
+            },
+            [](uv_work_t* asynWork, int32_t) { delete asynWork; }, uv_qos_t(napi_qos_background));
         if (ret != 0) {
             HILOG_ERROR("uv_queue_work fail ret '%{public}d'", ret);
             RunAsyncCallbacks(asyncFinalizers);
@@ -1571,7 +1542,7 @@ void ArkNativeEngine::PostFinalizeTasks()
     if (arkFinalizersPack_.Empty()) {
         return;
     }
-    ArkFinalizersPack *finalizersPack = new ArkFinalizersPack();
+    ArkFinalizersPack* finalizersPack = new ArkFinalizersPack();
     std::swap(arkFinalizersPack_, *finalizersPack);
     if (!IsMainThread()) {
         panda::JsiNativeScope nativeScope(vm_);
@@ -1589,20 +1560,23 @@ void ArkNativeEngine::PostFinalizeTasks()
         delete finalizersPack;
         return;
     }
-    uv_work_t *syncWork = new uv_work_t;
-    finalizersPack->RegisterFinishNotify([this] (size_t totalNativeBindingSize) {
+    uv_work_t* syncWork = new uv_work_t;
+    finalizersPack->RegisterFinishNotify([this](size_t totalNativeBindingSize) {
         this->DecreasePendingFinalizersPackNativeBindingSize(totalNativeBindingSize);
     });
     IncreasePendingFinalizersPackNativeBindingSize(bindingSize);
-    
-    syncWork->data = reinterpret_cast<void *>(finalizersPack);
-    int ret = uv_queue_work_with_qos(GetUVLoop(), syncWork, [](uv_work_t *) {}, [](uv_work_t *syncWork, int32_t) {
-        ArkFinalizersPack *finalizersPack = reinterpret_cast<ArkFinalizersPack*>(syncWork->data);
-        RunCallbacks(finalizersPack);
-        HILOG_DEBUG("uv_queue_work running");
-        delete syncWork;
-        delete finalizersPack;
-    }, uv_qos_t(napi_qos_background));
+
+    syncWork->data = reinterpret_cast<void*>(finalizersPack);
+    int ret = uv_queue_work_with_qos(
+        GetUVLoop(), syncWork, [](uv_work_t*) {},
+        [](uv_work_t* syncWork, int32_t) {
+            ArkFinalizersPack* finalizersPack = reinterpret_cast<ArkFinalizersPack*>(syncWork->data);
+            RunCallbacks(finalizersPack);
+            HILOG_DEBUG("uv_queue_work running");
+            delete syncWork;
+            delete finalizersPack;
+        },
+        uv_qos_t(napi_qos_background));
     if (ret != 0) {
         HILOG_ERROR("uv_queue_work fail ret '%{public}d'", ret);
         panda::JsiNativeScope nativeScope(vm_);
@@ -1612,7 +1586,7 @@ void ArkNativeEngine::PostFinalizeTasks()
     }
 }
 
-__attribute__((optnone)) void ArkNativeEngine::RunCallbacks(AsyncNativeCallbacksPack *callbacksPack)
+__attribute__((optnone)) void ArkNativeEngine::RunCallbacks(AsyncNativeCallbacksPack* callbacksPack)
 {
 #ifdef ENABLE_HITRACE
     StartTrace(HITRACE_TAG_ACE, "RunNativeCallbacks:" + std::to_string(callbacksPack->GetNumCallBacks()));
@@ -1623,22 +1597,25 @@ __attribute__((optnone)) void ArkNativeEngine::RunCallbacks(AsyncNativeCallbacks
 #endif
 }
 
-void ArkNativeEngine::PostAsyncTask(AsyncNativeCallbacksPack *callBacksPack)
+void ArkNativeEngine::PostAsyncTask(AsyncNativeCallbacksPack* callBacksPack)
 {
     if (IsInDestructor()) {
         delete callBacksPack;
         return;
     }
-    uv_work_t *syncWork = new uv_work_t;
-    syncWork->data = reinterpret_cast<void *>(callBacksPack);
+    uv_work_t* syncWork = new uv_work_t;
+    syncWork->data = reinterpret_cast<void*>(callBacksPack);
 
-    int ret = uv_queue_work_with_qos(GetUVLoop(), syncWork, [](uv_work_t *) {}, [](uv_work_t *syncWork, int32_t) {
-        AsyncNativeCallbacksPack *finalizers = reinterpret_cast<AsyncNativeCallbacksPack*>(syncWork->data);
-        RunCallbacks(finalizers);
-        HILOG_DEBUG("uv_queue_work running");
-        delete syncWork;
-        delete finalizers;
-    }, uv_qos_t(napi_qos_background));
+    int ret = uv_queue_work_with_qos(
+        GetUVLoop(), syncWork, [](uv_work_t*) {},
+        [](uv_work_t* syncWork, int32_t) {
+            AsyncNativeCallbacksPack* finalizers = reinterpret_cast<AsyncNativeCallbacksPack*>(syncWork->data);
+            RunCallbacks(finalizers);
+            HILOG_DEBUG("uv_queue_work running");
+            delete syncWork;
+            delete finalizers;
+        },
+        uv_qos_t(napi_qos_background));
     if (ret != 0) {
         HILOG_ERROR("uv_queue_work fail ret '%{public}d'", ret);
         panda::JsiNativeScope nativeScope(vm_);
@@ -1650,15 +1627,18 @@ void ArkNativeEngine::PostAsyncTask(AsyncNativeCallbacksPack *callBacksPack)
 
 void ArkNativeEngine::PostTriggerGCTask(TriggerGCData& data)
 {
-    TriggerGCData *triggerGCData = new TriggerGCData(data);
-    uv_work_t *syncWork = new uv_work_t;
-    syncWork->data = reinterpret_cast<void *>(triggerGCData);
-    int ret = uv_queue_work_with_qos(GetUVLoop(), syncWork, [](uv_work_t *) {}, [](uv_work_t *syncWork, int32_t) {
-            auto triggerGCData = reinterpret_cast<TriggerGCData *>(syncWork->data);
+    TriggerGCData* triggerGCData = new TriggerGCData(data);
+    uv_work_t* syncWork = new uv_work_t;
+    syncWork->data = reinterpret_cast<void*>(triggerGCData);
+    int ret = uv_queue_work_with_qos(
+        GetUVLoop(), syncWork, [](uv_work_t*) {},
+        [](uv_work_t* syncWork, int32_t) {
+            auto triggerGCData = reinterpret_cast<TriggerGCData*>(syncWork->data);
             RunCallbacks(triggerGCData);
             delete syncWork;
             delete triggerGCData;
-        }, uv_qos_t(napi_qos_user_initiated));
+        },
+        uv_qos_t(napi_qos_user_initiated));
     if (ret != 0) {
         HILOG_ERROR("uv_queue_work fail ret '%{public}d'", ret);
         RunCallbacks(triggerGCData);
@@ -1668,7 +1648,7 @@ void ArkNativeEngine::PostTriggerGCTask(TriggerGCData& data)
 }
 
 #if defined(OHOS_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-void ArkNativeEngine::SetAttribute(bool isLimitedWorker, panda::RuntimeOption &option)
+void ArkNativeEngine::SetAttribute(bool isLimitedWorker, panda::RuntimeOption& option)
 {
     int arkProperties = OHOS::system::GetIntParameter<int>("persist.ark.properties", -1);
     std::string bundleName = OHOS::system::GetParameter("persist.ark.arkbundlename", "");
@@ -1812,7 +1792,7 @@ std::string ArkNativeEngine::GetBundleName()
     return panda::JSNApi::GetBundleName(vm_);
 }
 
-std::string ArkNativeEngine::GetPkgName(const std::string &moduleName)
+std::string ArkNativeEngine::GetPkgName(const std::string& moduleName)
 {
     LocalScope scope(vm_);
     return panda::JSNApi::GetPkgName(vm_, moduleName);
@@ -1884,8 +1864,8 @@ void ArkNativeEngine::SetPromiseRejectCallback(NativeReference* rejectCallbackRe
     }
     promiseRejectCallbackRef_ = rejectCallbackRef;
     checkCallbackRef_ = checkCallbackRef;
-    JSNApi::SetHostPromiseRejectionTracker(vm_, reinterpret_cast<void*>(PromiseRejectCallback),
-                                           reinterpret_cast<void*>(this));
+    JSNApi::SetHostPromiseRejectionTracker(
+        vm_, reinterpret_cast<void*>(PromiseRejectCallback), reinterpret_cast<void*>(this));
 }
 
 void ArkNativeEngine::PromiseRejectCallback(void* info)
@@ -1910,7 +1890,7 @@ void ArkNativeEngine::PromiseRejectCallback(void* info)
 
     Local<JSValueRef> type(IntegerRef::New(vm, static_cast<int32_t>(operation)));
 
-    Local<JSValueRef> args[] = {type, promise, reason};
+    Local<JSValueRef> args[] = { type, promise, reason };
 
     napi_value promiseNapiRejectCallback = env->promiseRejectCallbackRef_->Get(env);
     Local<FunctionRef> promiseRejectCallback = LocalValueFromJsValue(promiseNapiRejectCallback);
@@ -1926,8 +1906,8 @@ void ArkNativeEngine::PromiseRejectCallback(void* info)
     }
 }
 
-void ArkNativeEngine::DumpHeapSnapshot(const std::string& path, bool isVmMode, DumpFormat dumpFormat,
-                                       bool isPrivate, bool captureNumericValue)
+void ArkNativeEngine::DumpHeapSnapshot(
+    const std::string& path, bool isVmMode, DumpFormat dumpFormat, bool isPrivate, bool captureNumericValue)
 {
     panda::ecmascript::DumpSnapShotOption dumpOption;
     dumpOption.isVmMode = isVmMode;
@@ -2017,7 +1997,7 @@ bool ArkNativeEngine::DeleteWorker(NativeEngine* workerEngine)
         HILOG_WARN("ARK does not support dfx on windows");
 #endif
         return false;
-        }
+    }
     return false;
 }
 
@@ -2026,7 +2006,7 @@ bool ArkNativeEngine::StartHeapTracking(double timeInterval, bool isVmMode)
     return DFXJSNApi::StartHeapTracking(vm_, timeInterval, isVmMode);
 }
 
-bool ArkNativeEngine::StopHeapTracking(const std::string &filePath)
+bool ArkNativeEngine::StopHeapTracking(const std::string& filePath)
 {
     return DFXJSNApi::StopHeapTracking(vm_, filePath);
 }
@@ -2248,7 +2228,7 @@ void ArkNativeEngine::NotifyForceExpandState([[maybe_unused]] int32_t value)
 }
 #endif
 
-void ArkNativeEngine::SetMockModuleList(const std::map<std::string, std::string> &list)
+void ArkNativeEngine::SetMockModuleList(const std::map<std::string, std::string>& list)
 {
     JSNApi::SetMockModuleList(vm_, list);
 }
@@ -2325,7 +2305,7 @@ bool ArkNativeEngine::IsMixedDebugEnabled()
     return JSNApi::IsMixedDebugEnabled(vm_);
 }
 
-void ArkNativeEngine::NotifyNativeCalling(const void *nativeAddress)
+void ArkNativeEngine::NotifyNativeCalling(const void* nativeAddress)
 {
     JSNApi::NotifyNativeCalling(vm_, nativeAddress);
 }
@@ -2348,7 +2328,7 @@ std::string DumpHybridStack(const EcmaVM* vm)
         HILOG_ERROR("Failed to unwind local");
     }
 
-    for (auto &frame : frames) {
+    for (auto& frame : frames) {
         if (frame.isJsFrame) {
             DFXJSNApi::TranslateJSStackInfo(vm, frame.mapName, frame.line, frame.column);
         }
@@ -2367,8 +2347,7 @@ void ArkNativeEngine::PostLooperTriggerIdleGCTask()
         HILOG_FATAL("ArkNativeEngine:: the mainEventRunner is nullptr");
         return;
     }
-    auto callback = [this](OHOS::AppExecFwk::EventRunnerStage stage,
-        const OHOS::AppExecFwk::StageInfo* info) -> int {
+    auto callback = [this](OHOS::AppExecFwk::EventRunnerStage stage, const OHOS::AppExecFwk::StageInfo* info) -> int {
         switch (stage) {
             case OHOS::AppExecFwk::EventRunnerStage::STAGE_BEFORE_WAITING:
                 arkIdleMonitor_->NotifyLooperIdleStart(info->timestamp, info->sleepTime);
@@ -2382,7 +2361,7 @@ void ArkNativeEngine::PostLooperTriggerIdleGCTask()
         return 0;
     };
     uint32_t stage = (static_cast<uint32_t>(OHOS::AppExecFwk::EventRunnerStage::STAGE_BEFORE_WAITING) |
-        static_cast<uint32_t>(OHOS::AppExecFwk::EventRunnerStage::STAGE_AFTER_WAITING));
+                      static_cast<uint32_t>(OHOS::AppExecFwk::EventRunnerStage::STAGE_AFTER_WAITING));
     mainThreadRunner->GetEventQueue()->AddObserver(OHOS::AppExecFwk::Observer::ARKTS_GC, stage, callback);
 #endif
 }
@@ -2572,8 +2551,8 @@ napi_value ArkNativeEngine::RunBufferScript(std::vector<uint8_t>& buffer)
         ret = panda::JSNApi::Execute(vm_, desc, PANDA_MAIN_FUNCTION);                                \
     }
 
-napi_value ArkNativeEngine::RunActor(uint8_t* buffer, size_t bufferSize,
-    const char* descriptor, char* entryPoint, bool checkPath)
+napi_value ArkNativeEngine::RunActor(
+    uint8_t* buffer, size_t bufferSize, const char* descriptor, char* entryPoint, bool checkPath)
 {
     if (buffer == nullptr && descriptor == nullptr) {
         HILOG_ERROR("invalid param, both buffer and descriptor are nullptr");
@@ -2605,8 +2584,8 @@ napi_value ArkNativeEngine::RunActor(uint8_t* buffer, size_t bufferSize,
     // LCOV_EXCL_STOP
 }
 
-panda::Local<panda::ObjectRef> ArkNativeEngine::LoadArkModule(const void* buffer,
-    int32_t len, const std::string& fileName)
+panda::Local<panda::ObjectRef> ArkNativeEngine::LoadArkModule(
+    const void* buffer, int32_t len, const std::string& fileName)
 {
     panda::EscapeLocalScope scope(vm_);
     Local<ObjectRef> undefObj(JSValueRef::Undefined(vm_));

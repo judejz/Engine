@@ -32,19 +32,19 @@
 #include "net_conn_client.h"
 #endif
 
-static constexpr const char *PROTOCOL_DELIMITER = "//";
+static constexpr const char* PROTOCOL_DELIMITER = "//";
 
-static constexpr const char *NAME_END = ":";
+static constexpr const char* NAME_END = ":";
 
-static constexpr const char *STATUS_LINE_SEP = " ";
+static constexpr const char* STATUS_LINE_SEP = " ";
 
 static constexpr const size_t STATUS_LINE_ELEM_NUM = 2;
 
-static constexpr const char *PREFIX_HTTPS = "https";
+static constexpr const char* PREFIX_HTTPS = "https";
 
-static constexpr const char *PREFIX_WSS = "wss";
+static constexpr const char* PREFIX_WSS = "wss";
 
-static constexpr const char *PREFIX_WS = "ws";
+static constexpr const char* PREFIX_WS = "ws";
 
 static constexpr const int MAX_URI_LENGTH = 1024;
 
@@ -58,28 +58,27 @@ static constexpr const int FD_LIMIT_PER_THREAD = 1 + 1 + 1;
 
 static constexpr const int COMMON_ERROR_CODE = 200;
 
-static constexpr const char *EVENT_KEY_CODE = "code";
+static constexpr const char* EVENT_KEY_CODE = "code";
 
-static constexpr const char *EVENT_KEY_STATUS = "status";
+static constexpr const char* EVENT_KEY_STATUS = "status";
 
-static constexpr const char *EVENT_KEY_REASON = "reason";
+static constexpr const char* EVENT_KEY_REASON = "reason";
 
-static constexpr const char *EVENT_KEY_MESSAGE = "message";
+static constexpr const char* EVENT_KEY_MESSAGE = "message";
 
-static constexpr const char *LINK_DOWN = "The link is down";
+static constexpr const char* LINK_DOWN = "The link is down";
 
 static constexpr const int32_t UID_TRANSFORM_DIVISOR = 200000;
 
-static constexpr const char *BASE_PATH = "/data/certificates/user_cacerts/";
+static constexpr const char* BASE_PATH = "/data/certificates/user_cacerts/";
 
-static constexpr const char *WEBSOCKET_SYSTEM_PREPARE_CA_PATH = "/etc/security/certificates";
+static constexpr const char* WEBSOCKET_SYSTEM_PREPARE_CA_PATH = "/etc/security/certificates";
 
-static constexpr const char *WEBSOCKET_CLIENT_THREAD_RUN = "OS_NET_WSJsCli";
+static constexpr const char* WEBSOCKET_CLIENT_THREAD_RUN = "OS_NET_WSJsCli";
 
 namespace OHOS::NetStack::Websocket {
 static const lws_protocols LWS_PROTOCOLS[] = {
-    {"lws-minimal-client", WebSocketExec::LwsCallback, 0, 0},
-    {nullptr, nullptr, 0, 0}, // this line is needed
+    { "lws-minimal-client", WebSocketExec::LwsCallback, 0, 0 }, { nullptr, nullptr, 0, 0 }, // this line is needed
 };
 
 static const lws_retry_bo_t RETRY = {
@@ -90,7 +89,7 @@ static const lws_retry_bo_t RETRY = {
 
 struct CallbackDispatcher {
     lws_callback_reasons reason;
-    int (*callback)(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+    int (*callback)(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len);
 };
 
 struct OnOpenClosePara {
@@ -99,29 +98,27 @@ struct OnOpenClosePara {
     std::string message;
 };
 
-static const std::vector<std::string> WS_PREFIX = {PREFIX_WSS, PREFIX_WS};
+static const std::vector<std::string> WS_PREFIX = { PREFIX_WSS, PREFIX_WS };
 
 class UserData {
 public:
     struct SendData {
-        SendData(void *paraData, size_t paraLength, lws_write_protocol paraProtocol)
+        SendData(void* paraData, size_t paraLength, lws_write_protocol paraProtocol)
             : data(paraData), length(paraLength), protocol(paraProtocol)
-        {
-        }
+        {}
 
         SendData() = delete;
 
         ~SendData() = default;
 
-        void *data;
+        void* data;
         size_t length;
         lws_write_protocol protocol;
     };
 
-    explicit UserData(lws_context *context)
+    explicit UserData(lws_context* context)
         : closeStatus(LWS_CLOSE_STATUS_NOSTATUS), openStatus(0), closed_(false), threadStop_(false), context_(context)
-    {
-    }
+    {}
 
     bool IsClosed()
     {
@@ -139,7 +136,7 @@ public:
         threadStop_.store(threadStop);
     }
 
-    void Close(lws_close_status status, const std::string &reason)
+    void Close(lws_close_status status, const std::string& reason)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         closeStatus = status;
@@ -147,7 +144,7 @@ public:
         closed_ = true;
     }
 
-    void Push(void *data, size_t length, lws_write_protocol protocol)
+    void Push(void* data, size_t length, lws_write_protocol protocol)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         dataQueue_.emplace(data, length, protocol);
@@ -157,19 +154,19 @@ public:
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (dataQueue_.empty()) {
-            return {nullptr, 0, LWS_WRITE_TEXT};
+            return { nullptr, 0, LWS_WRITE_TEXT };
         }
         SendData data = dataQueue_.front();
         dataQueue_.pop();
         return data;
     }
 
-    void SetContext(lws_context *context)
+    void SetContext(lws_context* context)
     {
         context_ = context;
     }
 
-    lws_context *GetContext()
+    lws_context* GetContext()
     {
         return context_;
     }
@@ -183,7 +180,7 @@ public:
         return false;
     }
 
-    void SetLws(lws *wsi)
+    void SetLws(lws* wsi)
     {
         std::lock_guard<std::mutex> lock(mutexForLws_);
         if (wsi == nullptr) {
@@ -221,47 +218,48 @@ private:
 
     std::mutex mutexForLws_;
 
-    lws_context *context_;
+    lws_context* context_;
 
     std::queue<SendData> dataQueue_;
 
-    lws *wsi_ = nullptr;
+    lws* wsi_ = nullptr;
 };
 
-template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTemplate(uv_work_t *work, int status)
+template<napi_value (*MakeJsValue)(napi_env, void*)>
+static void CallbackTemplate(uv_work_t* work, int status)
 {
     (void)status;
 
-    auto workWrapper = static_cast<UvWorkWrapperShared *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapperShared*>(work->data);
     napi_env env = workWrapper->env;
     auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
     std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
 
     napi_value obj = MakeJsValue(env, workWrapper->data);
     auto undefined = NapiUtils::GetUndefined(workWrapper->env);
-    std::pair<napi_value, napi_value> arg = {undefined, obj};
+    std::pair<napi_value, napi_value> arg = { undefined, obj };
     if (workWrapper->manager) {
         workWrapper->manager->Emit(workWrapper->type, arg);
         if (workWrapper->type == EventName::EVENT_MESSAGE &&
             workWrapper->manager->HasEventListener(EventName::EVENT_DATA_END)) {
-            workWrapper->manager->Emit(EventName::EVENT_DATA_END, {undefined, undefined});
+            workWrapper->manager->Emit(EventName::EVENT_DATA_END, { undefined, undefined });
         }
     }
     delete workWrapper;
     delete work;
 }
 
-bool WebSocketExec::ParseUrl(ConnectContext *context, char *protocol, size_t protocolLen, char *address,
-                             size_t addressLen, char *path, size_t pathLen, int *port)
+bool WebSocketExec::ParseUrl(ConnectContext* context, char* protocol, size_t protocolLen, char* address,
+    size_t addressLen, char* path, size_t pathLen, int* port)
 {
-    char uri[MAX_URI_LENGTH] = {0};
+    char uri[MAX_URI_LENGTH] = { 0 };
     if (strcpy_s(uri, MAX_URI_LENGTH, context->url.c_str()) < 0) {
         NETSTACK_LOGE("strcpy_s failed");
         return false;
     }
-    const char *tempProt = nullptr;
-    const char *tempAddress = nullptr;
-    const char *tempPath = nullptr;
+    const char* tempProt = nullptr;
+    const char* tempAddress = nullptr;
+    const char* tempPath = nullptr;
     (void)lws_parse_uri(uri, &tempProt, &tempAddress, port, &tempPath);
     if (strcpy_s(protocol, protocolLen, tempProt) < 0) {
         NETSTACK_LOGE("strcpy_s failed");
@@ -286,7 +284,7 @@ void RunService(std::shared_ptr<UserData> userData, std::shared_ptr<EventManager
 {
     NETSTACK_LOGI("websocket run service start");
     int res = 0;
-    lws_context *context = userData->GetContext();
+    lws_context* context = userData->GetContext();
     if (context == nullptr) {
         NETSTACK_LOGE("context is null");
         return;
@@ -300,13 +298,13 @@ void RunService(std::shared_ptr<UserData> userData, std::shared_ptr<EventManager
     NETSTACK_LOGI("websocket run service end");
 }
 
-int WebSocketExec::RaiseError(EventManager *manager, uint32_t httpResponse)
+int WebSocketExec::RaiseError(EventManager* manager, uint32_t httpResponse)
 {
     OnError(manager, COMMON_ERROR_CODE, httpResponse);
     return -1;
 }
 
-uint32_t WebSocketExec::GetHttpResponseFromWsi(lws *wsi)
+uint32_t WebSocketExec::GetHttpResponseFromWsi(lws* wsi)
 {
     if (wsi == nullptr) {
         return 0;
@@ -314,37 +312,37 @@ uint32_t WebSocketExec::GetHttpResponseFromWsi(lws *wsi)
     return lws_http_client_http_response(wsi);
 }
 
-int WebSocketExec::HttpDummy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::HttpDummy(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     int ret = lws_callback_http_dummy(wsi, reason, user, in, len);
     if (ret < 0) {
-        OnError(reinterpret_cast<EventManager *>(user), COMMON_ERROR_CODE, GetHttpResponseFromWsi(wsi));
+        OnError(reinterpret_cast<EventManager*>(user), COMMON_ERROR_CODE, GetHttpResponseFromWsi(wsi));
     }
     return 0;
 }
 
-int WebSocketExec::LwsCallbackClientAppendHandshakeHeader(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                          size_t len)
+int WebSocketExec::LwsCallbackClientAppendHandshakeHeader(
+    lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback client append handshake header");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto userData = manager->GetWebSocketUserData();
     if (userData == nullptr) {
         NETSTACK_LOGE("user data is null");
         return RaiseError(manager, GetHttpResponseFromWsi(wsi));
     }
 
-    auto payload = reinterpret_cast<unsigned char **>(in);
+    auto payload = reinterpret_cast<unsigned char**>(in);
     if (payload == nullptr || (*payload) == nullptr || len == 0) {
         NETSTACK_LOGE("header payload is null, do not append header");
         return RaiseError(manager, GetHttpResponseFromWsi(wsi));
     }
     auto payloadEnd = (*payload) + len;
-    for (const auto &pair : userData->header) {
+    for (const auto& pair : userData->header) {
         std::string name = pair.first + NAME_END;
-        if (lws_add_http_header_by_name(wsi, reinterpret_cast<const unsigned char *>(name.c_str()),
-                                        reinterpret_cast<const unsigned char *>(pair.second.c_str()),
-                                        static_cast<int>(strlen(pair.second.c_str())), payload, payloadEnd)) {
+        if (lws_add_http_header_by_name(wsi, reinterpret_cast<const unsigned char*>(name.c_str()),
+                reinterpret_cast<const unsigned char*>(pair.second.c_str()),
+                static_cast<int>(strlen(pair.second.c_str())), payload, payloadEnd)) {
             NETSTACK_LOGE("add header failed");
             return RaiseError(manager, GetHttpResponseFromWsi(wsi));
         }
@@ -353,11 +351,11 @@ int WebSocketExec::LwsCallbackClientAppendHandshakeHeader(lws *wsi, lws_callback
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackWsPeerInitiatedClose(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                   size_t len)
+int WebSocketExec::LwsCallbackWsPeerInitiatedClose(
+    lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback ws peer initiated close");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto userData = manager->GetWebSocketUserData();
     if (userData == nullptr) {
         NETSTACK_LOGE("user data is null");
@@ -370,17 +368,17 @@ int WebSocketExec::LwsCallbackWsPeerInitiatedClose(lws *wsi, lws_callback_reason
         return HttpDummy(wsi, reason, user, in, len);
     }
 
-    uint16_t closeStatus = ntohs(*reinterpret_cast<uint16_t *>(in));
+    uint16_t closeStatus = ntohs(*reinterpret_cast<uint16_t*>(in));
     std::string closeReason;
-    closeReason.append(reinterpret_cast<char *>(in) + sizeof(uint16_t), len - sizeof(uint16_t));
+    closeReason.append(reinterpret_cast<char*>(in) + sizeof(uint16_t), len - sizeof(uint16_t));
     userData->Close(static_cast<lws_close_status>(closeStatus), closeReason);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallbackClientWritable(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback client writable");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto userData = manager->GetWebSocketUserData();
     if (userData == nullptr) {
         NETSTACK_LOGE("user data is null");
@@ -389,8 +387,8 @@ int WebSocketExec::LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reas
     if (userData->IsClosed()) {
         NETSTACK_LOGI("need to close");
         lws_close_reason(wsi, userData->closeStatus,
-                         reinterpret_cast<unsigned char *>(const_cast<char *>(userData->closeReason.c_str())),
-                         strlen(userData->closeReason.c_str()));
+            reinterpret_cast<unsigned char*>(const_cast<char*>(userData->closeReason.c_str())),
+            strlen(userData->closeReason.c_str()));
         // here do not emit error, because we close it
         return -1;
     }
@@ -398,8 +396,8 @@ int WebSocketExec::LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reas
     if (sendData.data == nullptr || sendData.length == 0) {
         return HttpDummy(wsi, reason, user, in, len);
     }
-    int sendLength = lws_write(wsi, reinterpret_cast<unsigned char *>(sendData.data) + LWS_SEND_BUFFER_PRE_PADDING,
-                               sendData.length, sendData.protocol);
+    int sendLength = lws_write(wsi, reinterpret_cast<unsigned char*>(sendData.data) + LWS_SEND_BUFFER_PRE_PADDING,
+        sendData.length, sendData.protocol);
     free(sendData.data);
     NETSTACK_LOGD("lws send data length is %{public}d", sendLength);
     if (!userData->IsEmpty()) {
@@ -408,10 +406,10 @@ int WebSocketExec::LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reas
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-static napi_value CreateConnectError(napi_env env, void *callbackPara)
+static napi_value CreateConnectError(napi_env env, void* callbackPara)
 {
-    auto pair = reinterpret_cast<std::pair<int, uint32_t> *>(callbackPara);
-    auto deleter = [](std::pair<int, uint32_t> *p) { delete p; };
+    auto pair = reinterpret_cast<std::pair<int, uint32_t>*>(callbackPara);
+    auto deleter = [](std::pair<int, uint32_t>* p) { delete p; };
     std::unique_ptr<std::pair<int, uint32_t>, decltype(deleter)> handler(pair, deleter);
     napi_value err = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, err) != napi_object) {
@@ -422,7 +420,7 @@ static napi_value CreateConnectError(napi_env env, void *callbackPara)
     return err;
 }
 
-void OnConnectError(EventManager *manager, int32_t code, uint32_t httpResponse)
+void OnConnectError(EventManager* manager, int32_t code, uint32_t httpResponse)
 {
     NETSTACK_LOGI("OnError %{public}d", code);
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
@@ -443,29 +441,29 @@ void OnConnectError(EventManager *manager, int32_t code, uint32_t httpResponse)
     manager->EmitByUvWithoutCheckShared(EventName::EVENT_ERROR, pair, CallbackTemplate<CreateConnectError>);
 }
 
-int WebSocketExec::LwsCallbackClientConnectionError(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                    size_t len)
+int WebSocketExec::LwsCallbackClientConnectionError(
+    lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    NETSTACK_LOGI("Lws client connection error %{public}s", (in == nullptr) ? "null" : reinterpret_cast<char *>(in));
+    NETSTACK_LOGI("Lws client connection error %{public}s", (in == nullptr) ? "null" : reinterpret_cast<char*>(in));
     // 200 means connect failed
-    OnConnectError(reinterpret_cast<EventManager *>(user), COMMON_ERROR_CODE, GetHttpResponseFromWsi(wsi));
+    OnConnectError(reinterpret_cast<EventManager*>(user), COMMON_ERROR_CODE, GetHttpResponseFromWsi(wsi));
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackClientReceive(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallbackClientReceive(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback client receive");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto isFinal = lws_is_final_fragment(wsi);
     OnMessage(manager, in, len, lws_frame_is_binary(wsi), isFinal);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_reasons reason, void *user, void *in,
-                                                       size_t len)
+int WebSocketExec::LwsCallbackClientFilterPreEstablish(
+    lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback client filter preEstablish");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto userData = manager->GetWebSocketUserData();
     if (userData == nullptr) {
         NETSTACK_LOGE("user data is null");
@@ -473,7 +471,7 @@ int WebSocketExec::LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_re
     }
 
     userData->openStatus = GetHttpResponseFromWsi(wsi);
-    char statusLine[MAX_HDR_LENGTH] = {0};
+    char statusLine[MAX_HDR_LENGTH] = { 0 };
     if (lws_hdr_copy(wsi, statusLine, MAX_HDR_LENGTH, WSI_TOKEN_HTTP) < 0 || strlen(statusLine) == 0) {
         return HttpDummy(wsi, reason, user, in, len);
     }
@@ -491,7 +489,7 @@ int WebSocketExec::LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_re
             std::string str;
             if (lws_token_to_string(static_cast<lws_token_indexes>(i))) {
                 str =
-                    std::string(reinterpret_cast<const char *>(lws_token_to_string(static_cast<lws_token_indexes>(i))));
+                    std::string(reinterpret_cast<const char*>(lws_token_to_string(static_cast<lws_token_indexes>(i))));
             }
             if (!str.empty() && str.back() == ':') {
                 responseHeader.emplace(str.substr(0, str.size() - 1), std::string(buffer));
@@ -500,8 +498,8 @@ int WebSocketExec::LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_re
     }
     lws_hdr_custom_name_foreach(
         wsi,
-        [](const char *name, int nlen, void *opaque) -> void {
-            auto header = static_cast<std::map<std::string, std::string> *>(opaque);
+        [](const char* name, int nlen, void* opaque) -> void {
+            auto header = static_cast<std::map<std::string, std::string>*>(opaque);
             if (header == nullptr) {
                 return;
             }
@@ -512,10 +510,10 @@ int WebSocketExec::LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_re
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackClientEstablished(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallbackClientEstablished(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback client established");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto userData = manager->GetWebSocketUserData();
     if (userData == nullptr) {
         NETSTACK_LOGE("user data is null");
@@ -523,14 +521,14 @@ int WebSocketExec::LwsCallbackClientEstablished(lws *wsi, lws_callback_reasons r
     }
     lws_callback_on_writable(wsi);
     userData->SetLws(wsi);
-    OnOpen(reinterpret_cast<EventManager *>(user), userData->openStatus, userData->openMessage);
+    OnOpen(reinterpret_cast<EventManager*>(user), userData->openStatus, userData->openMessage);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackClientClosed(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallbackClientClosed(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback client closed");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     auto userData = manager->GetWebSocketUserData();
     if (userData == nullptr) {
         NETSTACK_LOGE("user data is null");
@@ -544,14 +542,14 @@ int WebSocketExec::LwsCallbackClientClosed(lws *wsi, lws_callback_reasons reason
         NETSTACK_LOGE("The link is down, onError");
         OnError(manager, COMMON_ERROR_CODE, GetHttpResponseFromWsi(wsi));
     }
-    OnClose(reinterpret_cast<EventManager *>(user), userData->closeStatus, userData->closeReason);
+    OnClose(reinterpret_cast<EventManager*>(user), userData->closeStatus, userData->closeReason);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackWsiDestroy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallbackWsiDestroy(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback wsi destroy");
-    auto manager = reinterpret_cast<EventManager *>(user);
+    auto manager = reinterpret_cast<EventManager*>(user);
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is null");
         return RaiseError(manager, GetHttpResponseFromWsi(wsi));
@@ -565,26 +563,26 @@ int WebSocketExec::LwsCallbackWsiDestroy(lws *wsi, lws_callback_reasons reason, 
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallbackProtocolDestroy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallbackProtocolDestroy(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGD("lws callback protocol destroy");
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int WebSocketExec::LwsCallback(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int WebSocketExec::LwsCallback(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGI("lws callback reason is %{public}d", reason);
     CallbackDispatcher dispatchers[] = {
-        {LWS_CALLBACK_CLIENT_APPEND_HANDSHAKE_HEADER, LwsCallbackClientAppendHandshakeHeader},
-        {LWS_CALLBACK_WS_PEER_INITIATED_CLOSE, LwsCallbackWsPeerInitiatedClose},
-        {LWS_CALLBACK_CLIENT_WRITEABLE, LwsCallbackClientWritable},
-        {LWS_CALLBACK_CLIENT_CONNECTION_ERROR, LwsCallbackClientConnectionError},
-        {LWS_CALLBACK_CLIENT_RECEIVE, LwsCallbackClientReceive},
-        {LWS_CALLBACK_CLIENT_FILTER_PRE_ESTABLISH, LwsCallbackClientFilterPreEstablish},
-        {LWS_CALLBACK_CLIENT_ESTABLISHED, LwsCallbackClientEstablished},
-        {LWS_CALLBACK_CLIENT_CLOSED, LwsCallbackClientClosed},
-        {LWS_CALLBACK_WSI_DESTROY, LwsCallbackWsiDestroy},
-        {LWS_CALLBACK_PROTOCOL_DESTROY, LwsCallbackProtocolDestroy},
+        { LWS_CALLBACK_CLIENT_APPEND_HANDSHAKE_HEADER, LwsCallbackClientAppendHandshakeHeader },
+        { LWS_CALLBACK_WS_PEER_INITIATED_CLOSE, LwsCallbackWsPeerInitiatedClose },
+        { LWS_CALLBACK_CLIENT_WRITEABLE, LwsCallbackClientWritable },
+        { LWS_CALLBACK_CLIENT_CONNECTION_ERROR, LwsCallbackClientConnectionError },
+        { LWS_CALLBACK_CLIENT_RECEIVE, LwsCallbackClientReceive },
+        { LWS_CALLBACK_CLIENT_FILTER_PRE_ESTABLISH, LwsCallbackClientFilterPreEstablish },
+        { LWS_CALLBACK_CLIENT_ESTABLISHED, LwsCallbackClientEstablished },
+        { LWS_CALLBACK_CLIENT_CLOSED, LwsCallbackClientClosed },
+        { LWS_CALLBACK_WSI_DESTROY, LwsCallbackWsiDestroy },
+        { LWS_CALLBACK_PROTOCOL_DESTROY, LwsCallbackProtocolDestroy },
     };
 
     for (const auto dispatcher : dispatchers) {
@@ -596,17 +594,17 @@ int WebSocketExec::LwsCallback(lws *wsi, lws_callback_reasons reason, void *user
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-void WebSocketExec::FillContextInfo(ConnectContext *context, lws_context_creation_info &info, char *proxyAds)
+void WebSocketExec::FillContextInfo(ConnectContext* context, lws_context_creation_info& info, char* proxyAds)
 {
     info.options = LWS_SERVER_OPTION_DO_SSL_GLOBAL_INIT;
     info.port = CONTEXT_PORT_NO_LISTEN;
     info.protocols = LWS_PROTOCOLS;
     info.fd_limit_per_thread = FD_LIMIT_PER_THREAD;
 
-    char tempUri[MAX_URI_LENGTH] = {0};
-    const char *tempProtocol = nullptr;
-    const char *tempAddress = nullptr;
-    const char *tempPath = nullptr;
+    char tempUri[MAX_URI_LENGTH] = { 0 };
+    const char* tempProtocol = nullptr;
+    const char* tempAddress = nullptr;
+    const char* tempPath = nullptr;
     int32_t tempPort = 0;
 
     std::string host;
@@ -631,14 +629,14 @@ void WebSocketExec::FillContextInfo(ConnectContext *context, lws_context_creatio
     }
 }
 
-bool WebSocketExec::CreatConnectInfo(ConnectContext *context, lws_context *lwsContext,
-                                     const std::shared_ptr<EventManager> &manager)
+bool WebSocketExec::CreatConnectInfo(
+    ConnectContext* context, lws_context* lwsContext, const std::shared_ptr<EventManager>& manager)
 {
     lws_client_connect_info connectInfo = {};
-    char protocol[MAX_URI_LENGTH] = {0};
-    char address[MAX_URI_LENGTH] = {0};
-    char path[MAX_URI_LENGTH] = {0};
-    char customizedProtocol[MAX_PROTOCOL_LENGTH] = {0};
+    char protocol[MAX_URI_LENGTH] = { 0 };
+    char address[MAX_URI_LENGTH] = { 0 };
+    char path[MAX_URI_LENGTH] = { 0 };
+    char customizedProtocol[MAX_PROTOCOL_LENGTH] = { 0 };
     int port = 0;
 
     if (!ParseUrl(context, protocol, MAX_URI_LENGTH, address, MAX_URI_LENGTH, path, MAX_URI_LENGTH, &port)) {
@@ -668,7 +666,7 @@ bool WebSocketExec::CreatConnectInfo(ConnectContext *context, lws_context *lwsCo
     if (strcmp(protocol, PREFIX_HTTPS) == 0 || strcmp(protocol, PREFIX_WSS) == 0) {
         connectInfo.ssl_connection = LCCSCF_USE_SSL | LCCSCF_SKIP_SERVER_CERT_HOSTNAME_CHECK | LCCSCF_ALLOW_SELFSIGNED;
     }
-    lws *wsi = nullptr;
+    lws* wsi = nullptr;
     connectInfo.pwsi = &wsi;
     connectInfo.retry_and_idle_policy = &RETRY;
     connectInfo.userdata = manager.get();
@@ -681,10 +679,10 @@ bool WebSocketExec::CreatConnectInfo(ConnectContext *context, lws_context *lwsCo
     return true;
 }
 
-static bool CheckFilePath(std::string &path)
+static bool CheckFilePath(std::string& path)
 {
-    char tmpPath[PATH_MAX] = {0};
-    if (!realpath(static_cast<const char *>(path.c_str()), tmpPath)) {
+    char tmpPath[PATH_MAX] = { 0 };
+    if (!realpath(static_cast<const char*>(path.c_str()), tmpPath)) {
         NETSTACK_LOGE("path is error");
         return false;
     }
@@ -692,7 +690,7 @@ static bool CheckFilePath(std::string &path)
     return true;
 }
 
-bool WebSocketExec::FillCaPath(ConnectContext *context, lws_context_creation_info &info)
+bool WebSocketExec::FillCaPath(ConnectContext* context, lws_context_creation_info& info)
 {
     if (!context->caPath_.empty()) {
         if (!CheckFilePath(context->caPath_)) {
@@ -709,7 +707,7 @@ bool WebSocketExec::FillCaPath(ConnectContext *context, lws_context_creation_inf
         NETSTACK_LOGD("load system CA");
     }
     if (!context->clientCert_.empty()) {
-        char realKeyPath[PATH_MAX] = {0};
+        char realKeyPath[PATH_MAX] = { 0 };
         if (!CheckFilePath(context->clientCert_) || !realpath(context->clientKey_.Data(), realKeyPath)) {
             NETSTACK_LOGE("client cert not exist");
             context->SetErrorCode(WEBSOCKET_ERROR_CODE_FILE_NOT_EXIST);
@@ -723,7 +721,7 @@ bool WebSocketExec::FillCaPath(ConnectContext *context, lws_context_creation_inf
     return true;
 }
 
-bool WebSocketExec::ExecConnect(ConnectContext *context)
+bool WebSocketExec::ExecConnect(ConnectContext* context)
 {
     NETSTACK_LOGD("websocket Connect exec");
     if (context == nullptr) {
@@ -734,9 +732,8 @@ bool WebSocketExec::ExecConnect(ConnectContext *context)
         context->SetPermissionDenied(true);
         return false;
     }
-    if (context->IsAtomicService() &&
-        !CommonUtils::IsAllowedHostname(context->GetBundleName(), CommonUtils::DOMAIN_TYPE_WEBSOCKET_REQUEST,
-                                        context->url)) {
+    if (context->IsAtomicService() && !CommonUtils::IsAllowedHostname(context->GetBundleName(),
+                                          CommonUtils::DOMAIN_TYPE_WEBSOCKET_REQUEST, context->url)) {
         context->SetNoAllowedHost(true);
         return false;
     }
@@ -745,12 +742,12 @@ bool WebSocketExec::ExecConnect(ConnectContext *context)
         return false;
     }
     lws_context_creation_info info = {};
-    char proxyAds[MAX_ADDRESS_LENGTH] = {0};
+    char proxyAds[MAX_ADDRESS_LENGTH] = { 0 };
     FillContextInfo(context, info, proxyAds);
     if (!FillCaPath(context, info)) {
         return false;
     }
-    lws_context *lwsContext = nullptr;
+    lws_context* lwsContext = nullptr;
     std::shared_ptr<UserData> userData;
     if (manager->GetWebSocketUserData() == nullptr) {
         lwsContext = lws_create_context(&info);
@@ -779,7 +776,7 @@ bool WebSocketExec::ExecConnect(ConnectContext *context)
     return true;
 }
 
-napi_value WebSocketExec::ConnectCallback(ConnectContext *context)
+napi_value WebSocketExec::ConnectCallback(ConnectContext* context)
 {
     if (context->GetErrorCode() < 0) {
         NETSTACK_LOGI("ConnectCallback connect failed");
@@ -789,7 +786,7 @@ napi_value WebSocketExec::ConnectCallback(ConnectContext *context)
     return NapiUtils::GetBoolean(context->GetEnv(), true);
 }
 
-bool WebSocketExec::ExecSend(SendContext *context)
+bool WebSocketExec::ExecSend(SendContext* context)
 {
     if (context == nullptr) {
         NETSTACK_LOGE("context is nullptr");
@@ -819,12 +816,12 @@ bool WebSocketExec::ExecSend(SendContext *context)
     return true;
 }
 
-napi_value WebSocketExec::SendCallback(SendContext *context)
+napi_value WebSocketExec::SendCallback(SendContext* context)
 {
     return NapiUtils::GetBoolean(context->GetEnv(), true);
 }
 
-bool WebSocketExec::ExecClose(CloseContext *context)
+bool WebSocketExec::ExecClose(CloseContext* context)
 {
     if (context == nullptr) {
         NETSTACK_LOGE("context is nullptr");
@@ -856,7 +853,7 @@ bool WebSocketExec::ExecClose(CloseContext *context)
     return true;
 }
 
-napi_value WebSocketExec::CloseCallback(CloseContext *context)
+napi_value WebSocketExec::CloseCallback(CloseContext* context)
 {
     auto manager = context->GetSharedManager();
     if (manager != nullptr) {
@@ -866,10 +863,10 @@ napi_value WebSocketExec::CloseCallback(CloseContext *context)
     return NapiUtils::GetBoolean(context->GetEnv(), true);
 }
 
-static napi_value CreateError(napi_env env, void *callbackPara)
+static napi_value CreateError(napi_env env, void* callbackPara)
 {
-    auto pair = reinterpret_cast<std::pair<int, uint32_t> *>(callbackPara);
-    auto deleter = [](std::pair<int, uint32_t> *p) { delete p; };
+    auto pair = reinterpret_cast<std::pair<int, uint32_t>*>(callbackPara);
+    auto deleter = [](std::pair<int, uint32_t>* p) { delete p; };
     std::unique_ptr<std::pair<int, uint32_t>, decltype(deleter)> handler(pair, deleter);
     napi_value err = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, err) != napi_object) {
@@ -880,10 +877,10 @@ static napi_value CreateError(napi_env env, void *callbackPara)
     return err;
 }
 
-static napi_value CreateOpenPara(napi_env env, void *callbackPara)
+static napi_value CreateOpenPara(napi_env env, void* callbackPara)
 {
-    auto para = reinterpret_cast<OnOpenClosePara *>(callbackPara);
-    auto deleter = [](const OnOpenClosePara *p) { delete p; };
+    auto para = reinterpret_cast<OnOpenClosePara*>(callbackPara);
+    auto deleter = [](const OnOpenClosePara* p) { delete p; };
     std::unique_ptr<OnOpenClosePara, decltype(deleter)> handler(para, deleter);
     napi_value obj = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, obj) != napi_object) {
@@ -894,10 +891,10 @@ static napi_value CreateOpenPara(napi_env env, void *callbackPara)
     return obj;
 }
 
-static napi_value CreateClosePara(napi_env env, void *callbackPara)
+static napi_value CreateClosePara(napi_env env, void* callbackPara)
 {
-    auto para = reinterpret_cast<OnOpenClosePara *>(callbackPara);
-    auto deleter = [](const OnOpenClosePara *p) { delete p; };
+    auto para = reinterpret_cast<OnOpenClosePara*>(callbackPara);
+    auto deleter = [](const OnOpenClosePara* p) { delete p; };
     std::unique_ptr<OnOpenClosePara, decltype(deleter)> handler(para, deleter);
     napi_value obj = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, obj) != napi_object) {
@@ -908,13 +905,13 @@ static napi_value CreateClosePara(napi_env env, void *callbackPara)
     return obj;
 }
 
-static napi_value CreateTextMessagePara(napi_env env, void *callbackPara)
+static napi_value CreateTextMessagePara(napi_env env, void* callbackPara)
 {
-    auto manager = reinterpret_cast<EventManager *>(callbackPara);
+    auto manager = reinterpret_cast<EventManager*>(callbackPara);
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
         return NapiUtils::CreateStringUtf8(env, "");
     }
-    auto msg = reinterpret_cast<std::string *>(manager->GetQueueData());
+    auto msg = reinterpret_cast<std::string*>(manager->GetQueueData());
     if (!msg) {
         NETSTACK_LOGE("msg is nullptr");
         return NapiUtils::GetUndefined(env);
@@ -924,15 +921,15 @@ static napi_value CreateTextMessagePara(napi_env env, void *callbackPara)
     return text;
 }
 
-static napi_value CreateBinaryMessagePara(napi_env env, void *callbackPara)
+static napi_value CreateBinaryMessagePara(napi_env env, void* callbackPara)
 {
-    auto manager = reinterpret_cast<EventManager *>(callbackPara);
-    auto msg = reinterpret_cast<std::string *>(manager->GetQueueData());
+    auto manager = reinterpret_cast<EventManager*>(callbackPara);
+    auto msg = reinterpret_cast<std::string*>(manager->GetQueueData());
     if (!msg) {
         NETSTACK_LOGE("msg is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    void *data = nullptr;
+    void* data = nullptr;
     napi_value arrayBuffer = NapiUtils::CreateArrayBuffer(env, msg->size(), &data);
     if (data != nullptr && NapiUtils::ValueIsArrayBuffer(env, arrayBuffer) &&
         memcpy_s(data, msg->size(), msg->data(), msg->size()) >= 0) {
@@ -943,7 +940,7 @@ static napi_value CreateBinaryMessagePara(napi_env env, void *callbackPara)
     return NapiUtils::GetUndefined(env);
 }
 
-void WebSocketExec::OnError(EventManager *manager, int32_t code, uint32_t httpResponse)
+void WebSocketExec::OnError(EventManager* manager, int32_t code, uint32_t httpResponse)
 {
     NETSTACK_LOGI("OnError %{public}d", code);
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
@@ -960,13 +957,13 @@ void WebSocketExec::OnError(EventManager *manager, int32_t code, uint32_t httpRe
     manager->EmitByUvWithoutCheckShared(EventName::EVENT_ERROR, pair, CallbackTemplate<CreateError>);
 }
 
-napi_value CreateResponseHeader(napi_env env, void *callbackPara)
+napi_value CreateResponseHeader(napi_env env, void* callbackPara)
 {
-    auto para = reinterpret_cast<std::map<std::string, std::string> *>(callbackPara);
+    auto para = reinterpret_cast<std::map<std::string, std::string>*>(callbackPara);
     if (para == nullptr) {
         return NapiUtils::GetUndefined(env);
     }
-    auto deleter = [](const std::map<std::string, std::string> *p) {
+    auto deleter = [](const std::map<std::string, std::string>* p) {
         delete p;
         p = nullptr;
     };
@@ -975,13 +972,13 @@ napi_value CreateResponseHeader(napi_env env, void *callbackPara)
     if (NapiUtils::GetValueType(env, header) != napi_object) {
         return NapiUtils::GetUndefined(env);
     }
-    for (const auto &singleHeader : *para) {
+    for (const auto& singleHeader : *para) {
         NapiUtils::SetStringPropertyUtf8(env, header, singleHeader.first, singleHeader.second);
     }
     return header;
 }
 
-void WebSocketExec::OnOpen(EventManager *manager, uint32_t status, const std::string &message)
+void WebSocketExec::OnOpen(EventManager* manager, uint32_t status, const std::string& message)
 {
     NETSTACK_LOGI("OnOpen %{public}u %{public}s", status, message.c_str());
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
@@ -998,7 +995,7 @@ void WebSocketExec::OnOpen(EventManager *manager, uint32_t status, const std::st
     manager->EmitByUvWithoutCheckShared(EventName::EVENT_OPEN, para, CallbackTemplate<CreateOpenPara>);
 }
 
-void WebSocketExec::OnClose(EventManager *manager, lws_close_status closeStatus, const std::string &closeReason)
+void WebSocketExec::OnClose(EventManager* manager, lws_close_status closeStatus, const std::string& closeReason)
 {
     NETSTACK_LOGI("OnClose %{public}u %{public}s", closeStatus, closeReason.c_str());
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
@@ -1015,7 +1012,7 @@ void WebSocketExec::OnClose(EventManager *manager, lws_close_status closeStatus,
     manager->EmitByUvWithoutCheckShared(EventName::EVENT_CLOSE, para, CallbackTemplate<CreateClosePara>);
 }
 
-void WebSocketExec::OnMessage(EventManager *manager, void *data, size_t length, bool isBinary, bool isFinal)
+void WebSocketExec::OnMessage(EventManager* manager, void* data, size_t length, bool isBinary, bool isFinal)
 {
     NETSTACK_LOGD("OnMessage %{public}d", isBinary);
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
@@ -1033,37 +1030,37 @@ void WebSocketExec::OnMessage(EventManager *manager, void *data, size_t length, 
     HandleRcvMessage(manager, data, length, isBinary, isFinal);
 }
 
-void WebSocketExec::HandleRcvMessage(EventManager *manager, void *data, size_t length, bool isBinary, bool isFinal)
+void WebSocketExec::HandleRcvMessage(EventManager* manager, void* data, size_t length, bool isBinary, bool isFinal)
 {
     if (isBinary) {
         manager->AppendWebSocketBinaryData(data, length);
         if (isFinal) {
-            const std::string &msgFromManager = manager->GetWebSocketBinaryData();
+            const std::string& msgFromManager = manager->GetWebSocketBinaryData();
             auto msg = new std::string;
             msg->append(msgFromManager.data(), msgFromManager.size());
             manager->SetQueueData(msg);
-            manager->EmitByUvWithoutCheckShared(EventName::EVENT_MESSAGE, manager,
-                                                CallbackTemplate<CreateBinaryMessagePara>);
+            manager->EmitByUvWithoutCheckShared(
+                EventName::EVENT_MESSAGE, manager, CallbackTemplate<CreateBinaryMessagePara>);
             manager->ClearWebSocketBinaryData();
         }
     } else {
         manager->AppendWebSocketTextData(data, length);
         if (isFinal) {
-            const std::string &msgFromManager = manager->GetWebSocketTextData();
+            const std::string& msgFromManager = manager->GetWebSocketTextData();
             auto msg = new (std::nothrow) std::string;
             if (msg == nullptr) {
                 return;
             }
             msg->append(msgFromManager.data(), msgFromManager.size());
             manager->SetQueueData(msg);
-            manager->EmitByUvWithoutCheckShared(EventName::EVENT_MESSAGE, manager,
-                                                CallbackTemplate<CreateTextMessagePara>);
+            manager->EmitByUvWithoutCheckShared(
+                EventName::EVENT_MESSAGE, manager, CallbackTemplate<CreateTextMessagePara>);
             manager->ClearWebSocketTextData();
         }
     }
 }
 
-void WebSocketExec::OnHeaderReceive(EventManager *manager, const std::map<std::string, std::string> &headers)
+void WebSocketExec::OnHeaderReceive(EventManager* manager, const std::map<std::string, std::string>& headers)
 {
     if (manager == nullptr || manager->innerMagic_.magicNumber != EVENT_MANAGER_MAGIC_NUMBER) {
         NETSTACK_LOGE("manager is null");
@@ -1078,8 +1075,8 @@ void WebSocketExec::OnHeaderReceive(EventManager *manager, const std::map<std::s
     manager->EmitByUvWithoutCheckShared(EventName::EVENT_HEADER_RECEIVE, para, CallbackTemplate<CreateResponseHeader>);
 }
 
-void WebSocketExec::GetWebsocketProxyInfo(ConnectContext *context, std::string &host, uint32_t &port,
-                                          std::string &exclusions)
+void WebSocketExec::GetWebsocketProxyInfo(
+    ConnectContext* context, std::string& host, uint32_t& port, std::string& exclusions)
 {
     if (context->GetUsingWebsocketProxyType() == WebsocketProxyType::USE_SYSTEM) {
 #ifdef HAS_NETMANAGER_BASE

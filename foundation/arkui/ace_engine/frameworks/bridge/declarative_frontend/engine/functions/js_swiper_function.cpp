@@ -15,21 +15,18 @@
 
 #include "frameworks/bridge/declarative_frontend/engine/functions/js_swiper_function.h"
 
-
 namespace OHOS::Ace::Framework {
 void JsSwiperContentTransitionProxy::JSBind(BindingTarget globalObj)
 {
     JSClass<JsSwiperContentTransitionProxy>::Declare("SwiperContentTransitionProxy");
-    JSClass<JsSwiperContentTransitionProxy>::CustomProperty(
-        "selectedIndex", &JsSwiperContentTransitionProxy::GetSelectedIndex,
-        &JsSwiperContentTransitionProxy::SetSelectedIndex);
+    JSClass<JsSwiperContentTransitionProxy>::CustomProperty("selectedIndex",
+        &JsSwiperContentTransitionProxy::GetSelectedIndex, &JsSwiperContentTransitionProxy::SetSelectedIndex);
     JSClass<JsSwiperContentTransitionProxy>::CustomProperty(
         "index", &JsSwiperContentTransitionProxy::GetIndex, &JsSwiperContentTransitionProxy::SetIndex);
     JSClass<JsSwiperContentTransitionProxy>::CustomProperty(
         "position", &JsSwiperContentTransitionProxy::GetPosition, &JsSwiperContentTransitionProxy::SetPosition);
-    JSClass<JsSwiperContentTransitionProxy>::CustomProperty(
-        "mainAxisLength", &JsSwiperContentTransitionProxy::GetMainAxisLength,
-        &JsSwiperContentTransitionProxy::SetMainAxisLength);
+    JSClass<JsSwiperContentTransitionProxy>::CustomProperty("mainAxisLength",
+        &JsSwiperContentTransitionProxy::GetMainAxisLength, &JsSwiperContentTransitionProxy::SetMainAxisLength);
     JSClass<JsSwiperContentTransitionProxy>::CustomMethod(
         "finishTransition", &JsSwiperContentTransitionProxy::FinishTransition);
     JSClass<JsSwiperContentTransitionProxy>::Bind(

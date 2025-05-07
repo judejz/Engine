@@ -55,8 +55,8 @@ std::shared_ptr<RdbStore> RdbEncryptTest::testStore = nullptr;
 
 class EncryptTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -64,23 +64,19 @@ std::string const EncryptTestOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE IF 
                                                                "KEY AUTOINCREMENT, name TEXT NOT NULL, age INTEGER, "
                                                                "salary REAL, blobType BLOB)";
 
-int EncryptTestOpenCallback::OnCreate(RdbStore &store)
+int EncryptTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int EncryptTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int EncryptTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbEncryptTest::SetUpTestCase(void)
-{
-}
+void RdbEncryptTest::SetUpTestCase(void) {}
 
-void RdbEncryptTest::TearDownTestCase(void)
-{
-}
+void RdbEncryptTest::TearDownTestCase(void) {}
 
 void RdbEncryptTest::SetUp(void)
 {
@@ -225,7 +221,7 @@ HWTEST_F(RdbEncryptTest, RdbStore_Encrypt_05, TestSize.Level1)
  */
 HWTEST_F(RdbEncryptTest, RdbStore_Encrypt_06, TestSize.Level1)
 {
-    std::vector<uint8_t> key{ 1, 2, 3 };
+    std::vector<uint8_t> key { 1, 2, 3 };
     RdbStoreConfig config(RdbEncryptTest::ENCRYPTED_DATABASE_NAME);
     config.SetEncryptKey(key);
     EncryptTestOpenCallback helper;
@@ -243,7 +239,7 @@ HWTEST_F(RdbEncryptTest, RdbStore_Encrypt_06, TestSize.Level1)
     store.reset();
     RdbHelper::ClearCache();
 
-    std::vector<uint8_t> wrongKey{ 4, 5, 6 };
+    std::vector<uint8_t> wrongKey { 4, 5, 6 };
     config.SetEncryptKey(wrongKey);
     store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
     EXPECT_EQ(store, nullptr);

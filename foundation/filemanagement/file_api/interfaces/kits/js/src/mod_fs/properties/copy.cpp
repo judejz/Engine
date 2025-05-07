@@ -59,7 +59,7 @@ constexpr std::chrono::milliseconds NOTIFY_PROGRESS_DELAY(300);
 std::recursive_mutex Copy::mutex_;
 std::map<FileInfos, std::shared_ptr<JsCallbackObject>> Copy::jsCbMap_;
 
-static int OpenSrcFile(const string &srcPth, std::shared_ptr<FileInfos> infos, int32_t &srcFd)
+static int OpenSrcFile(const string& srcPth, std::shared_ptr<FileInfos> infos, int32_t& srcFd)
 {
     Uri uri(infos->srcUri);
     if (uri.GetAuthority() == MEDIA) {
@@ -89,18 +89,17 @@ static int OpenSrcFile(const string &srcPth, std::shared_ptr<FileInfos> infos, i
     return ERRNO_NOERR;
 }
 
-static int SendFileCore(std::unique_ptr<DistributedFS::FDGuard> srcFdg,
-                        std::unique_ptr<DistributedFS::FDGuard> destFdg,
-                        std::shared_ptr<FileInfos> infos)
+static int SendFileCore(std::unique_ptr<DistributedFS::FDGuard> srcFdg, std::unique_ptr<DistributedFS::FDGuard> destFdg,
+    std::shared_ptr<FileInfos> infos)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> sendFileReq = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> sendFileReq = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (sendFileReq == nullptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
     }
     int64_t offset = 0;
-    struct stat srcStat{};
+    struct stat srcStat {};
     if (fstat(srcFdg->GetFD(), &srcStat) < 0) {
         HILOGE("Failed to get stat of file by fd: %{public}d ,errno = %{public}d", srcFdg->GetFD(), errno);
         return errno;
@@ -108,8 +107,7 @@ static int SendFileCore(std::unique_ptr<DistributedFS::FDGuard> srcFdg,
     int32_t ret = 0;
     int64_t size = static_cast<int64_t>(srcStat.st_size);
     while (size >= 0) {
-        ret = uv_fs_sendfile(nullptr, sendFileReq.get(), destFdg->GetFD(), srcFdg->GetFD(),
-            offset, MAX_SIZE, nullptr);
+        ret = uv_fs_sendfile(nullptr, sendFileReq.get(), destFdg->GetFD(), srcFdg->GetFD(), offset, MAX_SIZE, nullptr);
         if (ret < 0) {
             HILOGE("Failed to sendfile by errno : %{public}d", errno);
             return errno;
@@ -132,7 +130,7 @@ static int SendFileCore(std::unique_ptr<DistributedFS::FDGuard> srcFdg,
     return ERRNO_NOERR;
 }
 
-bool Copy::IsValidUri(const std::string &uri)
+bool Copy::IsValidUri(const std::string& uri)
 {
     return uri.find(FILE_PREFIX_NAME) == 0;
 }
@@ -151,7 +149,7 @@ tuple<bool, std::string> Copy::ParseJsOperand(napi_env env, NVal pathOrFdFromJsA
     return { false, "" };
 }
 
-tuple<bool, NVal> Copy::GetListenerFromOptionArg(napi_env env, const NFuncArg &funcArg)
+tuple<bool, NVal> Copy::GetListenerFromOptionArg(napi_env env, const NFuncArg& funcArg)
 {
     if (funcArg.GetArgc() >= NARG_CNT::THREE) {
         NVal op(env, funcArg[NARG_POS::THIRD]);
@@ -166,7 +164,7 @@ tuple<bool, NVal> Copy::GetListenerFromOptionArg(napi_env env, const NFuncArg &f
     return { true, NVal() };
 }
 
-tuple<bool, NVal> Copy::GetCopySignalFromOptionArg(napi_env env, const NFuncArg &funcArg)
+tuple<bool, NVal> Copy::GetCopySignalFromOptionArg(napi_env env, const NFuncArg& funcArg)
 {
     if (funcArg.GetArgc() < NARG_CNT::THREE) {
         return { true, NVal() };
@@ -182,13 +180,13 @@ tuple<bool, NVal> Copy::GetCopySignalFromOptionArg(napi_env env, const NFuncArg 
     return { true, NVal() };
 }
 
-bool Copy::IsRemoteUri(const std::string &uri)
+bool Copy::IsRemoteUri(const std::string& uri)
 {
     // NETWORK_PARA
     return uri.find(NETWORK_PARA) != uri.npos;
 }
 
-bool Copy::IsDirectory(const std::string &path)
+bool Copy::IsDirectory(const std::string& path)
 {
     struct stat buf {};
     int ret = stat(path.c_str(), &buf);
@@ -199,7 +197,7 @@ bool Copy::IsDirectory(const std::string &path)
     return (buf.st_mode & S_IFMT) == S_IFDIR;
 }
 
-bool Copy::IsFile(const std::string &path)
+bool Copy::IsFile(const std::string& path)
 {
     struct stat buf {};
     int ret = stat(path.c_str(), &buf);
@@ -210,14 +208,14 @@ bool Copy::IsFile(const std::string &path)
     return (buf.st_mode & S_IFMT) == S_IFREG;
 }
 
-bool Copy::IsMediaUri(const std::string &uriPath)
+bool Copy::IsMediaUri(const std::string& uriPath)
 {
     Uri uri(uriPath);
     string bundleName = uri.GetAuthority();
     return bundleName == MEDIA;
 }
 
-tuple<int, uint64_t> Copy::GetFileSize(const std::string &path)
+tuple<int, uint64_t> Copy::GetFileSize(const std::string& path)
 {
     struct stat buf {};
     int ret = stat(path.c_str(), &buf);
@@ -228,7 +226,7 @@ tuple<int, uint64_t> Copy::GetFileSize(const std::string &path)
     return { ERRNO_NOERR, buf.st_size };
 }
 
-int Copy::CheckOrCreatePath(const std::string &destPath)
+int Copy::CheckOrCreatePath(const std::string& destPath)
 {
     std::error_code errCode;
     if (!filesystem::exists(destPath, errCode) && errCode.value() == ERRNO_NOERR) {
@@ -245,7 +243,7 @@ int Copy::CheckOrCreatePath(const std::string &destPath)
     return ERRNO_NOERR;
 }
 
-int Copy::CopyFile(const string &src, const string &dest, std::shared_ptr<FileInfos> infos)
+int Copy::CopyFile(const string& src, const string& dest, std::shared_ptr<FileInfos> infos)
 {
     HILOGD("src = %{public}s, dest = %{public}s", src.c_str(), dest.c_str());
     int32_t srcFd = -1;
@@ -270,7 +268,7 @@ int Copy::CopyFile(const string &src, const string &dest, std::shared_ptr<FileIn
     return SendFileCore(move(srcFdg), move(destFdg), infos);
 }
 
-int Copy::MakeDir(const string &path)
+int Copy::MakeDir(const string& path)
 {
     filesystem::path destDir(path);
     std::error_code errCode;
@@ -281,7 +279,7 @@ int Copy::MakeDir(const string &path)
     return ERRNO_NOERR;
 }
 
-int Copy::CopySubDir(const string &srcPath, const string &destPath, std::shared_ptr<FileInfos> infos)
+int Copy::CopySubDir(const string& srcPath, const string& destPath, std::shared_ptr<FileInfos> infos)
 {
     std::error_code errCode;
     if (!filesystem::exists(destPath, errCode) && errCode.value() == ERRNO_NOERR) {
@@ -321,7 +319,7 @@ int Copy::CopySubDir(const string &srcPath, const string &destPath, std::shared_
     return RecurCopyDir(srcPath, destPath, infos);
 }
 
-static int FilterFunc(const struct dirent *filename)
+static int FilterFunc(const struct dirent* filename)
 {
     if (string_view(filename->d_name) == "." || string_view(filename->d_name) == "..") {
         return DISMATCH;
@@ -330,11 +328,11 @@ static int FilterFunc(const struct dirent *filename)
 }
 
 struct NameList {
-    struct dirent **namelist = { nullptr };
+    struct dirent** namelist = { nullptr };
     int direntNum = 0;
 };
 
-static void Deleter(struct NameList *arg)
+static void Deleter(struct NameList* arg)
 {
     for (int i = 0; i < arg->direntNum; i++) {
         free((arg->namelist)[i]);
@@ -346,7 +344,7 @@ static void Deleter(struct NameList *arg)
 std::string Copy::GetRealPath(const std::string& path)
 {
     fs::path tempPath(path);
-    fs::path realPath{};
+    fs::path realPath {};
     for (const auto& component : tempPath) {
         if (component == ".") {
             continue;
@@ -361,7 +359,7 @@ std::string Copy::GetRealPath(const std::string& path)
 
 uint64_t Copy::GetDirSize(std::shared_ptr<FileInfos> infos, std::string path)
 {
-    unique_ptr<struct NameList, decltype(Deleter) *> pNameList = { new (nothrow) struct NameList, Deleter };
+    unique_ptr<struct NameList, decltype(Deleter)*> pNameList = { new (nothrow) struct NameList, Deleter };
     if (pNameList == nullptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -388,9 +386,9 @@ uint64_t Copy::GetDirSize(std::shared_ptr<FileInfos> infos, std::string path)
     return size;
 }
 
-int Copy::RecurCopyDir(const string &srcPath, const string &destPath, std::shared_ptr<FileInfos> infos)
+int Copy::RecurCopyDir(const string& srcPath, const string& destPath, std::shared_ptr<FileInfos> infos)
 {
-    unique_ptr<struct NameList, decltype(Deleter) *> pNameList = { new (nothrow) struct NameList, Deleter };
+    unique_ptr<struct NameList, decltype(Deleter)*> pNameList = { new (nothrow) struct NameList, Deleter };
     if (pNameList == nullptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -418,7 +416,7 @@ int Copy::RecurCopyDir(const string &srcPath, const string &destPath, std::share
     return ERRNO_NOERR;
 }
 
-int Copy::CopyDirFunc(const string &src, const string &dest, std::shared_ptr<FileInfos> infos)
+int Copy::CopyDirFunc(const string& src, const string& dest, std::shared_ptr<FileInfos> infos)
 {
     HILOGD("CopyDirFunc in, src = %{public}s, dest = %{public}s", src.c_str(), dest.c_str());
     size_t found = dest.find(src);
@@ -459,8 +457,7 @@ int Copy::ExecLocal(std::shared_ptr<FileInfos> infos, std::shared_ptr<JsCallback
     return ExecCopy(infos);
 }
 
-int Copy::SubscribeLocalListener(std::shared_ptr<FileInfos> infos,
-                                 std::shared_ptr<JsCallbackObject> callback)
+int Copy::SubscribeLocalListener(std::shared_ptr<FileInfos> infos, std::shared_ptr<JsCallbackObject> callback)
 {
     infos->notifyFd = inotify_init();
     if (infos->notifyFd < 0) {
@@ -478,7 +475,7 @@ int Copy::SubscribeLocalListener(std::shared_ptr<FileInfos> infos,
     if (newWd < 0) {
         auto errCode = errno;
         HILOGE("Failed to add watch, errno = %{public}d, notifyFd: %{public}d, destPath: %{public}s", errno,
-               infos->notifyFd, infos->destPath.c_str());
+            infos->notifyFd, infos->destPath.c_str());
         CloseNotifyFd(infos, callback);
         return errCode;
     }
@@ -502,7 +499,7 @@ int Copy::SubscribeLocalListener(std::shared_ptr<FileInfos> infos,
     return err;
 }
 
-std::shared_ptr<JsCallbackObject> Copy::RegisterListener(napi_env env, const std::shared_ptr<FileInfos> &infos)
+std::shared_ptr<JsCallbackObject> Copy::RegisterListener(napi_env env, const std::shared_ptr<FileInfos>& infos)
 {
     auto callback = CreateSharedPtr<JsCallbackObject>(env, infos->listener);
     if (callback == nullptr) {
@@ -534,14 +531,14 @@ void Copy::UnregisterListener(std::shared_ptr<FileInfos> infos)
     jsCbMap_.erase(*infos);
 }
 
-void Copy::ReceiveComplete(uv_work_t *work, int stat)
+void Copy::ReceiveComplete(uv_work_t* work, int stat)
 {
     if (work == nullptr) {
         HILOGE("uv_work_t pointer is nullptr.");
         return;
     }
 
-    std::shared_ptr<UvEntry> entry(static_cast<UvEntry *>(work->data), [work](UvEntry *data) {
+    std::shared_ptr<UvEntry> entry(static_cast<UvEntry*>(work->data), [work](UvEntry* data) {
         delete data;
         delete work;
     });
@@ -579,9 +576,9 @@ void Copy::ReceiveComplete(uv_work_t *work, int stat)
     }
 }
 
-uv_work_t *Copy::GetUVwork(std::shared_ptr<FileInfos> infos)
+uv_work_t* Copy::GetUVwork(std::shared_ptr<FileInfos> infos)
 {
-    UvEntry *entry = nullptr;
+    UvEntry* entry = nullptr;
     {
         std::lock_guard<std::recursive_mutex> lock(mutex_);
         auto iter = jsCbMap_.find(*infos);
@@ -599,7 +596,7 @@ uv_work_t *Copy::GetUVwork(std::shared_ptr<FileInfos> infos)
         entry->progressSize = callback->progressSize;
         entry->totalSize = callback->totalSize;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         HILOGE("Failed to create uv_work_t pointer");
         delete entry;
@@ -611,25 +608,25 @@ uv_work_t *Copy::GetUVwork(std::shared_ptr<FileInfos> infos)
 
 void Copy::OnFileReceive(std::shared_ptr<FileInfos> infos)
 {
-    uv_work_t *work = GetUVwork(infos);
+    uv_work_t* work = GetUVwork(infos);
     if (work == nullptr) {
         HILOGE("failed to get uv work");
         return;
     }
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(infos->env, &loop);
     auto ret = uv_queue_work(
-        loop, work, [](uv_work_t *work) {}, reinterpret_cast<uv_after_work_cb>(ReceiveComplete));
+        loop, work, [](uv_work_t* work) {}, reinterpret_cast<uv_after_work_cb>(ReceiveComplete));
     if (ret != 0) {
         HILOGE("failed to uv_queue_work");
-        delete (reinterpret_cast<UvEntry *>(work->data));
+        delete (reinterpret_cast<UvEntry*>(work->data));
         delete work;
     }
 }
 
 std::shared_ptr<ReceiveInfo> Copy::GetReceivedInfo(int wd, std::shared_ptr<JsCallbackObject> callback)
 {
-    for (auto &it : callback->wds) {
+    for (auto& it : callback->wds) {
         if (it.first == wd) {
             return it.second;
         }
@@ -637,14 +634,13 @@ std::shared_ptr<ReceiveInfo> Copy::GetReceivedInfo(int wd, std::shared_ptr<JsCal
     return nullptr;
 }
 
-bool Copy::CheckFileValid(const std::string &filePath, std::shared_ptr<FileInfos> infos)
+bool Copy::CheckFileValid(const std::string& filePath, std::shared_ptr<FileInfos> infos)
 {
     return infos->filePaths.count(filePath) != 0;
 }
 
-int Copy::UpdateProgressSize(const std::string &filePath,
-                             std::shared_ptr<ReceiveInfo> receivedInfo,
-                             std::shared_ptr<JsCallbackObject> callback)
+int Copy::UpdateProgressSize(
+    const std::string& filePath, std::shared_ptr<ReceiveInfo> receivedInfo, std::shared_ptr<JsCallbackObject> callback)
 {
     auto [err, fileSize] = GetFileSize(filePath);
     if (err != ERRNO_NOERR) {
@@ -684,7 +680,7 @@ void Copy::CloseNotifyFd(std::shared_ptr<FileInfos> infos, std::shared_ptr<JsCal
 }
 
 tuple<bool, int, bool> Copy::HandleProgress(
-    inotify_event *event, std::shared_ptr<FileInfos> infos, std::shared_ptr<JsCallbackObject> callback)
+    inotify_event* event, std::shared_ptr<FileInfos> infos, std::shared_ptr<JsCallbackObject> callback)
 {
     if (callback == nullptr) {
         return { true, EINVAL, false };
@@ -716,13 +712,14 @@ tuple<bool, int, bool> Copy::HandleProgress(
 void Copy::ReadNotifyEvent(std::shared_ptr<FileInfos> infos)
 {
     char buf[BUF_SIZE] = { 0 };
-    struct inotify_event *event = nullptr;
+    struct inotify_event* event = nullptr;
     int len = 0;
     int64_t index = 0;
     auto callback = GetRegisteredListener(infos);
-    while (((len = read(infos->notifyFd, &buf, sizeof(buf))) < 0) && (errno == EINTR)) {}
+    while (((len = read(infos->notifyFd, &buf, sizeof(buf))) < 0) && (errno == EINTR)) {
+    }
     while (infos->run && index < len) {
-        event = reinterpret_cast<inotify_event *>(buf + index);
+        event = reinterpret_cast<inotify_event*>(buf + index);
         auto [needContinue, errCode, needSend] = HandleProgress(event, infos, callback);
         if (!needContinue) {
             infos->exceptionCode = errCode;
@@ -779,7 +776,7 @@ void Copy::GetNotifyEvent(std::shared_ptr<FileInfos> infos)
 }
 
 tuple<int, std::shared_ptr<FileInfos>> Copy::CreateFileInfos(
-    const std::string &srcUri, const std::string &destUri, NVal &listener, NVal copySignal)
+    const std::string& srcUri, const std::string& destUri, NVal& listener, NVal copySignal)
 {
     auto infos = CreateSharedPtr<FileInfos>();
     if (infos == nullptr) {
@@ -814,9 +811,7 @@ tuple<int, std::shared_ptr<FileInfos>> Copy::CreateFileInfos(
 void Copy::StartNotify(std::shared_ptr<FileInfos> infos, std::shared_ptr<JsCallbackObject> callback)
 {
     if (infos->hasListener && callback != nullptr) {
-        callback->notifyHandler = std::thread([infos] {
-            GetNotifyEvent(infos);
-            });
+        callback->notifyHandler = std::thread([infos] { GetNotifyEvent(infos); });
     }
 }
 
@@ -839,7 +834,7 @@ int Copy::ExecCopy(std::shared_ptr<FileInfos> infos)
     return EINVAL;
 }
 
-int Copy::ParseJsParam(napi_env env, NFuncArg &funcArg, std::shared_ptr<FileInfos> &fileInfos)
+int Copy::ParseJsParam(napi_env env, NFuncArg& funcArg, std::shared_ptr<FileInfos>& fileInfos)
 {
     if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::FOUR)) {
         HILOGE("Number of arguments unmatched");
@@ -897,8 +892,7 @@ napi_value Copy::Async(napi_env env, napi_callback_info info)
             if (infos->taskSignal != nullptr) {
                 infos->taskSignal->MarkRemoteTask();
             }
-            auto ret = TransListener::CopyFileFromSoftBus(infos->srcUri, infos->destUri,
-                                                          infos, std::move(callback));
+            auto ret = TransListener::CopyFileFromSoftBus(infos->srcUri, infos->destUri, infos, std::move(callback));
             return ret;
         }
         auto result = Copy::ExecLocal(infos, callback);

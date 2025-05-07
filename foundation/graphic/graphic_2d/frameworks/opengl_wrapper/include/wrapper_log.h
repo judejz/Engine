@@ -18,13 +18,13 @@
 #include <hilog/log.h>
 namespace OHOS {
 #if (defined(__aarch64__) || defined(__x86_64__))
-#define WPUBI64  "%{public}ld"
+#define WPUBI64 "%{public}ld"
 #define WPUB_SIZE "%{public}lu"
-#define WPUBU64  "%{public}lu"
+#define WPUBU64 "%{public}lu"
 #else
-#define WPUBI64  "%{public}lld"
+#define WPUBI64 "%{public}lld"
 #define WPUB_SIZE "%{public}u"
-#define WPUBU64  "%{public}llu"
+#define WPUBU64 "%{public}llu"
 #endif
 
 #undef LOG_DOMAIN

@@ -22,13 +22,13 @@
 namespace OHOS {
 namespace Media {
 namespace Test {
-    using namespace Plugin;
-    using namespace Ffmpeg;
-    using namespace testing::ext;
-    std::shared_ptr<CodecPlugin> VideoFfmpegDecoderCreator(const std::string& name)
-    {
-        return std::make_shared<VideoFfmpegDecoderPlugin>(name);
-    }
+using namespace Plugin;
+using namespace Ffmpeg;
+using namespace testing::ext;
+std::shared_ptr<CodecPlugin> VideoFfmpegDecoderCreator(const std::string& name)
+{
+    return std::make_shared<VideoFfmpegDecoderPlugin>(name);
+}
 
 HWTEST(VideoFfmpegDecoderPluginTest, test_State, TestSize.Level1)
 {
@@ -80,7 +80,6 @@ HWTEST(VideoFfmpegDecoderPluginTest, test_QueueInputBuffer, TestSize.Level1)
     ASSERT_EQ(Status::ERROR_WRONG_STATE, videoDecoderPlugin->QueueInputBuffer(inputBuffer, timeoutMs));
 }
 
-} //namespace Test
-} //namespace Media
-} //namespace OHOS
-
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

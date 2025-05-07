@@ -23,9 +23,9 @@ namespace OHOS {
 namespace Multimedia {
 static const std::string ERROR_MESSAGE = "ImageEventTest SetDecodeErrorMsg";
 class ImageEventTest : public testing::Test {
-    public:
-        ImageEventTest() {}
-        ~ImageEventTest() {}
+public:
+    ImageEventTest() {}
+    ~ImageEventTest() {}
 };
 
 /**

@@ -77,7 +77,7 @@ FontCollectionMgr& FontCollectionMgr::GetInstance()
 void FontCollectionMgr::Insert(void* key, std::shared_ptr<FontCollectionType> fontCollection)
 {
     std::unique_lock lock(mutex_);
-    collections_.insert({key, std::move(fontCollection)});
+    collections_.insert({ key, std::move(fontCollection) });
 }
 
 std::shared_ptr<FontCollectionMgr::FontCollectionType> FontCollectionMgr::Find(void* key)
@@ -87,7 +87,7 @@ std::shared_ptr<FontCollectionMgr::FontCollectionType> FontCollectionMgr::Find(v
     if (iter != collections_.end()) {
         return iter->second;
     } else {
-        return {nullptr};
+        return { nullptr };
     }
 }
 
@@ -112,7 +112,7 @@ TypefaceMgr& TypefaceMgr::GetInstance()
 void TypefaceMgr::Insert(void* key, std::shared_ptr<Typeface> typeface)
 {
     std::unique_lock lock(mutex_);
-    typeface_.insert({key, std::move(typeface)});
+    typeface_.insert({ key, std::move(typeface) });
 }
 
 std::shared_ptr<Typeface> TypefaceMgr::Find(void* key)
@@ -122,7 +122,7 @@ std::shared_ptr<Typeface> TypefaceMgr::Find(void* key)
     if (iter != typeface_.end()) {
         return iter->second;
     } else {
-        return {nullptr};
+        return { nullptr };
     }
 }
 

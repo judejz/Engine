@@ -41,29 +41,21 @@ static StoreId storeIdTest;
 
 class MyDeathRecipient : public KvStoreDeathRecipient {
 public:
-    MyDeathRecipient()
-    {
-    }
-    virtual ~MyDeathRecipient()
-    {
-    }
-    void OnRemoteDied() override
-    {
-    }
+    MyDeathRecipient() {}
+    virtual ~MyDeathRecipient() {}
+    void OnRemoteDied() override {}
 };
 
 class SwitchDataObserver : public KvStoreObserver {
 public:
     SwitchDataObserver() {}
     ~SwitchDataObserver() {}
-    SwitchDataObserver(const SwitchDataObserver &) = delete;
-    SwitchDataObserver &operator=(const SwitchDataObserver &) = delete;
-    SwitchDataObserver(SwitchDataObserver &&) = delete;
-    SwitchDataObserver &operator=(SwitchDataObserver &&) = delete;
+    SwitchDataObserver(const SwitchDataObserver&) = delete;
+    SwitchDataObserver& operator=(const SwitchDataObserver&) = delete;
+    SwitchDataObserver(SwitchDataObserver&&) = delete;
+    SwitchDataObserver& operator=(SwitchDataObserver&&) = delete;
 
-    void OnSwitchChange(const SwitchNotification &notification) override
-    {
-    }
+    void OnSwitchChange(const SwitchNotification& notification) override {}
 };
 
 void SetUpTestCase(void)
@@ -91,7 +83,7 @@ void TearDown(void)
     (void)remove("/data/service/el1/public/database/distributedkvdatamanagerfuzzertest");
 }
 
-void GetKvStoreFuzz(const uint8_t *data, size_t size)
+void GetKvStoreFuzz(const uint8_t* data, size_t size)
 {
     StoreId storeId;
     storeId.storeId = std::string(data, data + size);
@@ -103,7 +95,7 @@ void GetKvStoreFuzz(const uint8_t *data, size_t size)
     manager.DeleteKvStore(appId, storeId);
 }
 
-void GetAllKvStoreFuzz(const uint8_t *data, size_t size)
+void GetAllKvStoreFuzz(const uint8_t* data, size_t size)
 {
     std::vector<StoreId> storeIds;
     manager.GetAllKvStoreId(appId, storeIds);
@@ -122,7 +114,7 @@ void GetAllKvStoreFuzz(const uint8_t *data, size_t size)
     manager.GetAllKvStoreId(appId, storeIds);
 }
 
-void CloseKvStoreFuzz(const uint8_t *data, size_t size)
+void CloseKvStoreFuzz(const uint8_t* data, size_t size)
 {
     StoreId storeId;
     storeId.storeId = std::string(data, data + size);
@@ -133,7 +125,7 @@ void CloseKvStoreFuzz(const uint8_t *data, size_t size)
     manager.CloseKvStore(appId, storeId);
 }
 
-void DeleteKvStoreFuzz(const uint8_t *data, size_t size)
+void DeleteKvStoreFuzz(const uint8_t* data, size_t size)
 {
     StoreId storeId;
     storeId.storeId = std::string(data, data + size);
@@ -147,7 +139,7 @@ void DeleteKvStoreFuzz(const uint8_t *data, size_t size)
     manager.CloseKvStore(appId, storeId);
 }
 
-void DeleteAllKvStoreFuzz1(const uint8_t *data, size_t size)
+void DeleteAllKvStoreFuzz1(const uint8_t* data, size_t size)
 {
     std::vector<StoreId> storeIds;
     manager.GetAllKvStoreId(appId, storeIds);
@@ -166,7 +158,7 @@ void DeleteAllKvStoreFuzz1(const uint8_t *data, size_t size)
     manager.DeleteAllKvStore(appId, create.baseDir);
 }
 
-void DeleteAllKvStoreFuzz2(const uint8_t *data, size_t size)
+void DeleteAllKvStoreFuzz2(const uint8_t* data, size_t size)
 {
     std::vector<StoreId> storeIds;
     manager.GetAllKvStoreId(appId, storeIds);
@@ -184,7 +176,7 @@ void DeleteAllKvStoreFuzz2(const uint8_t *data, size_t size)
     manager.DeleteAllKvStore(appId, create.baseDir);
 }
 
-void DeleteAllKvStoreFuzz3(const uint8_t *data, size_t size)
+void DeleteAllKvStoreFuzz3(const uint8_t* data, size_t size)
 {
     std::vector<StoreId> storeIds;
     manager.GetAllKvStoreId(appId, storeIds);
@@ -214,7 +206,7 @@ void UnRegisterKvStoreServiceDeathRecipientFuzz()
     kvStoreDeathRecipient->OnRemoteDied();
 }
 
-void PutSwitchFuzz(const uint8_t *data, size_t size)
+void PutSwitchFuzz(const uint8_t* data, size_t size)
 {
     std::string appIds(data, data + size);
     uint32_t input = static_cast<uint32_t>(size);
@@ -225,7 +217,7 @@ void PutSwitchFuzz(const uint8_t *data, size_t size)
     manager.PutSwitch({ "distributed_device_profile_service" }, switchData);
 }
 
-void GetSwitchFuzz(const uint8_t *data, size_t size)
+void GetSwitchFuzz(const uint8_t* data, size_t size)
 {
     std::string appIds(data, data + size);
     std::string networkId(data, data + size);
@@ -233,14 +225,14 @@ void GetSwitchFuzz(const uint8_t *data, size_t size)
     manager.GetSwitch({ "distributed_device_profile_service" }, networkId);
 }
 
-void SubscribeSwitchDataFuzz(const uint8_t *data, size_t size)
+void SubscribeSwitchDataFuzz(const uint8_t* data, size_t size)
 {
     std::string appIds(data, data + size);
     std::shared_ptr<SwitchDataObserver> observer = std::make_shared<SwitchDataObserver>();
     manager.SubscribeSwitchData({ appIds }, observer);
 }
 
-void UnsubscribeSwitchDataFuzz(const uint8_t *data, size_t size)
+void UnsubscribeSwitchDataFuzz(const uint8_t* data, size_t size)
 {
     std::string appIds(data, data + size);
     std::shared_ptr<SwitchDataObserver> observer = std::make_shared<SwitchDataObserver>();
@@ -250,7 +242,7 @@ void UnsubscribeSwitchDataFuzz(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::SetUpTestCase();

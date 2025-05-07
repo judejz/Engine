@@ -27,26 +27,25 @@
 
 namespace OHOS {
 namespace UDMF {
-constexpr const char *TAG = "UdmfClient::";
+constexpr const char* TAG = "UdmfClient::";
 using namespace OHOS::DistributedDataDfx;
 using namespace RadarReporter;
-UdmfClient &UdmfClient::GetInstance()
+UdmfClient& UdmfClient::GetInstance()
 {
     static UdmfClient instance;
     return instance;
 }
 
-Status UdmfClient::SetData(CustomOption &option, UnifiedData &unifiedData, std::string &key)
+Status UdmfClient::SetData(CustomOption& option, UnifiedData& unifiedData, std::string& key)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
-    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__),
-        BizScene::SET_DATA, SetDataStage::SET_DATA_BEGIN, StageRes::IDLE, BizState::DFX_BEGIN);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__), BizScene::SET_DATA, SetDataStage::SET_DATA_BEGIN,
+        StageRes::IDLE, BizState::DFX_BEGIN);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
-        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__),
-            BizScene::SET_DATA, SetDataStage::SET_DATA_BEGIN, StageRes::FAILED, E_IPC, BizState::DFX_ABNORMAL_END);
+        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__), BizScene::SET_DATA, SetDataStage::SET_DATA_BEGIN,
+            StageRes::FAILED, E_IPC, BizState::DFX_ABNORMAL_END);
         return E_IPC;
     }
 
@@ -55,7 +54,7 @@ Status UdmfClient::SetData(CustomOption &option, UnifiedData &unifiedData, std::
         auto status = GetAppShareOption(UD_INTENTION_MAP.at(option.intention), shareOption);
         if (status != E_NOT_FOUND && status != E_OK) {
             LOG_ERROR(UDMF_CLIENT, "get appShareOption fail, intention:%{public}s",
-                      UD_INTENTION_MAP.at(option.intention).c_str());
+                UD_INTENTION_MAP.at(option.intention).c_str());
             return static_cast<Status>(status);
         }
         if (shareOption == ShareOptions::IN_APP) {
@@ -65,59 +64,57 @@ Status UdmfClient::SetData(CustomOption &option, UnifiedData &unifiedData, std::
             dataCache_.Clear();
             dataCache_.Insert(key, unifiedData);
             LOG_INFO(UDMF_CLIENT, "SetData in app success, bundleName:%{public}s.", bundleName.c_str());
-            RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__),
-                BizScene::SET_DATA, SetDataStage::SET_DATA_END, StageRes::SUCCESS, BizState::DFX_NORMAL_END);
+            RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__), BizScene::SET_DATA,
+                SetDataStage::SET_DATA_END, StageRes::SUCCESS, BizState::DFX_NORMAL_END);
             return E_OK;
         }
     }
     int32_t ret = service->SetData(option, unifiedData, key);
     if (ret != E_OK) {
-        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__),
-            BizScene::SET_DATA, SetDataStage::SET_DATA_END, StageRes::FAILED, ret, BizState::DFX_ABNORMAL_END);
+        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__), BizScene::SET_DATA, SetDataStage::SET_DATA_END,
+            StageRes::FAILED, ret, BizState::DFX_ABNORMAL_END);
         LOG_ERROR(UDMF_CLIENT, "failed! ret = %{public}d", ret);
     }
-    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__),
-        BizScene::SET_DATA, SetDataStage::SET_DATA_END, StageRes::SUCCESS, BizState::DFX_NORMAL_END);
+    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__), BizScene::SET_DATA, SetDataStage::SET_DATA_END,
+        StageRes::SUCCESS, BizState::DFX_NORMAL_END);
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::GetData(const QueryOption &query, UnifiedData &unifiedData)
+Status UdmfClient::GetData(const QueryOption& query, UnifiedData& unifiedData)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
-    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__),
-        BizScene::GET_DATA, GetDataStage::GET_DATA_BEGIN, StageRes::IDLE, BizState::DFX_BEGIN);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__), BizScene::GET_DATA, GetDataStage::GET_DATA_BEGIN,
+        StageRes::IDLE, BizState::DFX_BEGIN);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
-        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__),
-            BizScene::GET_DATA, GetDataStage::GET_DATA_BEGIN, StageRes::FAILED, E_IPC, BizState::DFX_ABNORMAL_END);
+        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__), BizScene::GET_DATA, GetDataStage::GET_DATA_BEGIN,
+            StageRes::FAILED, E_IPC, BizState::DFX_ABNORMAL_END);
         return E_IPC;
     }
     auto it = dataCache_.Find(query.key);
     if (it.first) {
         unifiedData = it.second;
         dataCache_.Erase(query.key);
-        RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__),
-            BizScene::GET_DATA, GetDataStage::GET_DATA_END, StageRes::SUCCESS, BizState::DFX_NORMAL_END);
+        RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__), BizScene::GET_DATA, GetDataStage::GET_DATA_END,
+            StageRes::SUCCESS, BizState::DFX_NORMAL_END);
         return E_OK;
     }
     LOG_WARN(UDMF_CLIENT, "query data from cache failed! key = %{public}s", query.key.c_str());
     int32_t ret = service->GetData(query, unifiedData);
     if (ret != E_OK) {
-        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__),
-            BizScene::GET_DATA, GetDataStage::GET_DATA_END, StageRes::FAILED, ret, BizState::DFX_ABNORMAL_END);
+        RadarReporterAdapter::ReportFail(std::string(__FUNCTION__), BizScene::GET_DATA, GetDataStage::GET_DATA_END,
+            StageRes::FAILED, ret, BizState::DFX_ABNORMAL_END);
         LOG_ERROR(UDMF_CLIENT, "failed! ret = %{public}d", ret);
     }
-    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__),
-        BizScene::GET_DATA, GetDataStage::GET_DATA_END, StageRes::SUCCESS, BizState::DFX_NORMAL_END);
+    RadarReporterAdapter::ReportNormal(std::string(__FUNCTION__), BizScene::GET_DATA, GetDataStage::GET_DATA_END,
+        StageRes::SUCCESS, BizState::DFX_NORMAL_END);
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::GetBatchData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet)
+Status UdmfClient::GetBatchData(const QueryOption& query, std::vector<UnifiedData>& unifiedDataSet)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -130,10 +127,9 @@ Status UdmfClient::GetBatchData(const QueryOption &query, std::vector<UnifiedDat
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::UpdateData(const QueryOption &query, UnifiedData &unifiedData)
+Status UdmfClient::UpdateData(const QueryOption& query, UnifiedData& unifiedData)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -146,10 +142,9 @@ Status UdmfClient::UpdateData(const QueryOption &query, UnifiedData &unifiedData
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::DeleteData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet)
+Status UdmfClient::DeleteData(const QueryOption& query, std::vector<UnifiedData>& unifiedDataSet)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -162,10 +157,9 @@ Status UdmfClient::DeleteData(const QueryOption &query, std::vector<UnifiedData>
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::GetSummary(const QueryOption &query, Summary &summary)
+Status UdmfClient::GetSummary(const QueryOption& query, Summary& summary)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -185,10 +179,9 @@ Status UdmfClient::GetSummary(const QueryOption &query, Summary &summary)
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::AddPrivilege(const QueryOption &query, Privilege &privilege)
+Status UdmfClient::AddPrivilege(const QueryOption& query, Privilege& privilege)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -201,10 +194,9 @@ Status UdmfClient::AddPrivilege(const QueryOption &query, Privilege &privilege)
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::Sync(const QueryOption &query, const std::vector<std::string> &devices)
+Status UdmfClient::Sync(const QueryOption& query, const std::vector<std::string>& devices)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -217,10 +209,9 @@ Status UdmfClient::Sync(const QueryOption &query, const std::vector<std::string>
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::IsRemoteData(const QueryOption &query, bool &result)
+Status UdmfClient::IsRemoteData(const QueryOption& query, bool& result)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -233,10 +224,9 @@ Status UdmfClient::IsRemoteData(const QueryOption &query, bool &result)
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::SetAppShareOption(const std::string &intention, enum ShareOptions shareOption)
+Status UdmfClient::SetAppShareOption(const std::string& intention, enum ShareOptions shareOption)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -249,10 +239,9 @@ Status UdmfClient::SetAppShareOption(const std::string &intention, enum ShareOpt
     return static_cast<Status>(ret);
 }
 
-Status UdmfClient::GetAppShareOption(const std::string &intention, enum ShareOptions &shareOption)
+Status UdmfClient::GetAppShareOption(const std::string& intention, enum ShareOptions& shareOption)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -269,11 +258,9 @@ Status UdmfClient::GetAppShareOption(const std::string &intention, enum ShareOpt
     return static_cast<Status>(ret);
 }
 
-
-Status UdmfClient::RemoveAppShareOption(const std::string &intention)
+Status UdmfClient::RemoveAppShareOption(const std::string& intention)
 {
-    DdsTrace trace(
-        std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(std::string(TAG) + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     auto service = UdmfServiceClient::GetInstance();
     if (service == nullptr) {
         LOG_ERROR(UDMF_CLIENT, "Service unavailable");
@@ -290,8 +277,8 @@ std::string UdmfClient::GetSelfBundleName()
 {
     uint32_t tokenId = IPCSkeleton::GetSelfTokenID();
     Security::AccessToken::HapTokenInfo hapInfo;
-    if (Security::AccessToken::AccessTokenKit::GetHapTokenInfo(tokenId, hapInfo)
-        != Security::AccessToken::AccessTokenKitRet::RET_SUCCESS) {
+    if (Security::AccessToken::AccessTokenKit::GetHapTokenInfo(tokenId, hapInfo) !=
+        Security::AccessToken::AccessTokenKitRet::RET_SUCCESS) {
         return "";
     }
     return hapInfo.bundleName;

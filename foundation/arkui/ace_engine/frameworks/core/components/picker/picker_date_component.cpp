@@ -89,8 +89,8 @@ void PickerDateComponent::OnSelectedSaving()
     selectedDate_ = GetCurrentDate();
 }
 
-std::string PickerDateComponent::GetSelectedObject(bool isColumnChange,
-    const std::string& changeColumnTag, int status) const
+std::string PickerDateComponent::GetSelectedObject(
+    bool isColumnChange, const std::string& changeColumnTag, int status) const
 {
     auto date = selectedDate_;
     if (isColumnChange) {
@@ -101,8 +101,8 @@ std::string PickerDateComponent::GetSelectedObject(bool isColumnChange,
     return date.ToString(true, status);
 }
 
-void PickerDateComponent::OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-    std::vector<std::string>& resultTags)
+void PickerDateComponent::OnDataLinking(
+    const std::string& tag, bool isAdd, uint32_t index, std::vector<std::string>& resultTags)
 {
     if (tag == PICKER_YEAR_COLUMN) {
         HandleYearChange(isAdd, index, resultTags);
@@ -121,7 +121,6 @@ void PickerDateComponent::OnDataLinking(const std::string& tag, bool isAdd, uint
 
     LOGE("unknown tag[%{private}s] of column.", tag.c_str());
 }
-
 
 void PickerDateComponent::OnAnimationPlaying()
 {
@@ -148,7 +147,7 @@ PickerDate PickerDateComponent::GetCurrentDate() const
     if (!lunar_) {
         result.SetYear(startDateSolar_.GetYear() + yearColumn->GetCurrentIndex());
         result.SetMonth(monthColumn->GetCurrentIndex() + 1); // month from 1 to 12, index from 0 to 11.
-        result.SetDay(dayColumn->GetCurrentIndex() + 1); // day from 1 to 31, index from 0 to 30.
+        result.SetDay(dayColumn->GetCurrentIndex() + 1);     // day from 1 to 31, index from 0 to 30.
         return result;
     }
 
@@ -296,7 +295,7 @@ void PickerDateComponent::HandleLunarMonthChange(bool isAdd, uint32_t index)
 void PickerDateComponent::HandleSolarMonthChange(bool isAdd, uint32_t index)
 {
     auto date = GetCurrentDate();
-    if (isAdd && date.GetMonth() == 1) { // first month is 1
+    if (isAdd && date.GetMonth() == 1) {  // first month is 1
         date.SetYear(date.GetYear() + 1); // add 1 year, the next year
         if (date.GetYear() > endDateSolar_.GetYear()) {
             date.SetYear(startDateSolar_.GetYear());
@@ -341,9 +340,9 @@ void PickerDateComponent::HandleSolarDayChange(bool isAdd, uint32_t index)
 
     auto date = GetCurrentDate();
     if (isAdd && index == 0) {
-        date.SetMonth(date.GetMonth() + 1); // add to next month
-        if (date.GetMonth() > 12) { // invalidate month, max month is 12
-            date.SetMonth(1); // first month is 1
+        date.SetMonth(date.GetMonth() + 1);   // add to next month
+        if (date.GetMonth() > 12) {           // invalidate month, max month is 12
+            date.SetMonth(1);                 // first month is 1
             date.SetYear(date.GetYear() + 1); // add to next year
             if (date.GetYear() > endDateSolar_.GetYear()) {
                 date.SetYear(startDateSolar_.GetYear());
@@ -352,10 +351,10 @@ void PickerDateComponent::HandleSolarDayChange(bool isAdd, uint32_t index)
     }
     uint32_t val = dayColumn->GetOptionCount() > 0 ? dayColumn->GetOptionCount() - 1 : 0;
     if (!isAdd && dayColumn->GetCurrentIndex() == val) { // last index is count - 1
-        date.SetMonth(date.GetMonth() - 1); // reduce to previous month
-        if (date.GetMonth() == 0) { // min month is 1, invalidate
-            date.SetMonth(12); // set to be the last month
-            date.SetYear(date.GetYear() - 1); // reduce to previous year
+        date.SetMonth(date.GetMonth() - 1);              // reduce to previous month
+        if (date.GetMonth() == 0) {                      // min month is 1, invalidate
+            date.SetMonth(12);                           // set to be the last month
+            date.SetYear(date.GetYear() - 1);            // reduce to previous year
             if (date.GetYear() < startDateSolar_.GetYear()) {
                 date.SetYear(endDateSolar_.GetYear());
             }
@@ -396,7 +395,7 @@ void PickerDateComponent::HandleAddLunarDayChange(uint32_t index)
     if (index == 0) {
         uint32_t val = monthColumn->GetOptionCount() > 0 ? monthColumn->GetOptionCount() - 1 : 0;
         if (monthColumn->GetCurrentIndex() == val) { // max index is count - 1
-            lunarDate.year = lunarDate.year + 1; // add to next year
+            lunarDate.year = lunarDate.year + 1;     // add to next year
             if (lunarDate.year > endDateLunar_.year) {
                 lunarDate.year = startDateLunar_.year;
             }
@@ -451,7 +450,7 @@ void PickerDateComponent::HandleReduceLunarDayChange(uint32_t index)
             if (lunarDate.isLeapMonth) {
                 lunarDate.isLeapMonth = false;
             } else if (!hasLeapMonth) {
-                lunarDate.month = lunarDate.month - 1; // reduce to previous month
+                lunarDate.month = lunarDate.month - 1;          // reduce to previous month
             } else if (lunarLeapMonth == lunarDate.month - 1) { // leap month is previous month
                 lunarDate.isLeapMonth = true;
                 lunarDate.month = lunarLeapMonth;
@@ -753,9 +752,9 @@ int PickerDateComponent::SolarDateCompare(const PickerDate& left, const PickerDa
 
 int PickerDateComponent::LunarDateCompare(const LunarDate& left, const LunarDate& right) const
 {
-    static const int leftEqualRight = 0; // means left = right
-    static const int leftGreatRight = 1; // means left > right
-    static const int leftLessRight = -1; // means left < right
+    static const int leftEqualRight = 0;   // means left = right
+    static const int leftGreatRight = 1;   // means left > right
+    static const int leftLessRight = -1;   // means left < right
     static const double addingValue = 0.5; // adding value for leap month.
     if (left.year > right.year) {
         return leftGreatRight;

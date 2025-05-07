@@ -21,7 +21,7 @@
 #include "avsharedmemory_ipc.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaDataSourceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaDataSourceStub" };
 }
 
 namespace OHOS {
@@ -31,7 +31,7 @@ public:
     BufferCache() = default;
     ~BufferCache() = default;
 
-    int32_t ReadFromParcel(MessageParcel &parcel, std::shared_ptr<AVSharedMemory> &memory)
+    int32_t ReadFromParcel(MessageParcel& parcel, std::shared_ptr<AVSharedMemory>& memory)
     {
         CacheFlag flag = static_cast<CacheFlag>(parcel.ReadUint8());
         if (flag == CacheFlag::HIT_CACHE) {
@@ -51,8 +51,7 @@ private:
     std::shared_ptr<AVSharedMemory> caches_;
 };
 
-MediaDataSourceStub::MediaDataSourceStub(const std::shared_ptr<IMediaDataSource> &dataSrc)
-    : dataSrc_(dataSrc)
+MediaDataSourceStub::MediaDataSourceStub(const std::shared_ptr<IMediaDataSource>& dataSrc) : dataSrc_(dataSrc)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -62,8 +61,8 @@ MediaDataSourceStub::~MediaDataSourceStub()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int MediaDataSourceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int MediaDataSourceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (MediaDataSourceStub::GetDescriptor() != remoteDescriptor) {
@@ -105,8 +104,8 @@ int MediaDataSourceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Mes
     }
 }
 
-int32_t MediaDataSourceStub::ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos,
-    bool isHiStreamer)
+int32_t MediaDataSourceStub::ReadAt(
+    const std::shared_ptr<AVSharedMemory>& mem, uint32_t length, int64_t pos, bool isHiStreamer)
 {
     MEDIA_LOGD("ReadAt in isHiStreamer =  %{public}d", isHiStreamer);
     CHECK_AND_RETURN_RET_LOG(dataSrc_ != nullptr, SOURCE_ERROR_IO, "dataSrc_ is nullptr");
@@ -114,7 +113,7 @@ int32_t MediaDataSourceStub::ReadAt(const std::shared_ptr<AVSharedMemory> &mem, 
     return dataSrc_->ReadAt(mem, length, pos);
 }
 
-int32_t MediaDataSourceStub::GetSize(int64_t &size)
+int32_t MediaDataSourceStub::GetSize(int64_t& size)
 {
     CHECK_AND_RETURN_RET_LOG(dataSrc_ != nullptr, MSERR_INVALID_OPERATION, "dataSrc_ is nullptr");
     return dataSrc_->GetSize(size);

@@ -28,8 +28,7 @@ namespace OHOS {
 namespace AudioStandard {
 static __thread napi_ref g_volumeManagerConstructor = nullptr;
 
-NapiAudioVolumeManager::NapiAudioVolumeManager()
-    : audioSystemMngr_(nullptr), env_(nullptr) {}
+NapiAudioVolumeManager::NapiAudioVolumeManager() : audioSystemMngr_(nullptr), env_(nullptr) {}
 
 NapiAudioVolumeManager::~NapiAudioVolumeManager() = default;
 
@@ -44,8 +43,8 @@ bool NapiAudioVolumeManager::CheckContextStatus(std::shared_ptr<AudioVolumeManag
     return true;
 }
 
-bool NapiAudioVolumeManager::CheckAudioVolumeManagerStatus(NapiAudioVolumeManager *napi,
-    std::shared_ptr<AudioVolumeManagerAsyncContext> context)
+bool NapiAudioVolumeManager::CheckAudioVolumeManagerStatus(
+    NapiAudioVolumeManager* napi, std::shared_ptr<AudioVolumeManagerAsyncContext> context)
 {
     CHECK_AND_RETURN_RET_LOG(napi != nullptr, false, "napi object is nullptr.");
     if (napi->audioSystemMngr_ == nullptr) {
@@ -56,27 +55,27 @@ bool NapiAudioVolumeManager::CheckAudioVolumeManagerStatus(NapiAudioVolumeManage
     return true;
 }
 
-NapiAudioVolumeManager* NapiAudioVolumeManager::GetParamWithSync(const napi_env &env, napi_callback_info info,
-    size_t &argc, napi_value *args)
+NapiAudioVolumeManager* NapiAudioVolumeManager::GetParamWithSync(
+    const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args)
 {
-    NapiAudioVolumeManager *napiAudioVolumeManager = nullptr;
+    NapiAudioVolumeManager* napiAudioVolumeManager = nullptr;
     napi_value jsThis = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr,
-        "GetParamWithSync fail to napi_get_cb_info");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && jsThis != nullptr, nullptr, "GetParamWithSync fail to napi_get_cb_info");
 
-    status = napi_unwrap(env, jsThis, (void **)&napiAudioVolumeManager);
+    status = napi_unwrap(env, jsThis, (void**)&napiAudioVolumeManager);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "napi_unwrap failed");
-    CHECK_AND_RETURN_RET_LOG(napiAudioVolumeManager != nullptr && napiAudioVolumeManager->audioSystemMngr_ !=
-        nullptr, napiAudioVolumeManager, "GetParamWithSync fail to napi_unwrap");
+    CHECK_AND_RETURN_RET_LOG(napiAudioVolumeManager != nullptr && napiAudioVolumeManager->audioSystemMngr_ != nullptr,
+        napiAudioVolumeManager, "GetParamWithSync fail to napi_unwrap");
     return napiAudioVolumeManager;
 }
 
-void NapiAudioVolumeManager::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiAudioVolumeManager::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<NapiAudioVolumeManager *>(nativeObject);
+        auto obj = static_cast<NapiAudioVolumeManager*>(nativeObject);
         ObjectRefMap<NapiAudioVolumeManager>::DecreaseRef(obj);
     }
     AUDIO_INFO_LOG("Destructor is successful");
@@ -90,9 +89,9 @@ napi_value NapiAudioVolumeManager::Construct(napi_env env, napi_callback_info in
     napi_get_undefined(env, &result);
 
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
 
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     std::unique_ptr<NapiAudioVolumeManager> napiAudioVolumeManager = std::make_unique<NapiAudioVolumeManager>();
@@ -173,7 +172,7 @@ napi_value NapiAudioVolumeManager::GetVolumeGroupInfos(napi_env env, napi_callba
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         napi_valuetype valueType = napi_undefined;
         napi_typeof(env, argv[PARAM0], &valueType);
@@ -186,15 +185,15 @@ napi_value NapiAudioVolumeManager::GetVolumeGroupInfos(napi_env env, napi_callba
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioVolumeManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioVolumeManager = objectGuard.GetPtr();
+        auto* napiAudioVolumeManager = objectGuard.GetPtr();
         CHECK_AND_RETURN_LOG(CheckAudioVolumeManagerStatus(napiAudioVolumeManager, context),
             "audio volume group manager state is error.");
-        context->intValue = napiAudioVolumeManager->audioSystemMngr_->GetVolumeGroups(
-            context->networkId, context->volumeGroupInfos);
+        context->intValue =
+            napiAudioVolumeManager->audioSystemMngr_->GetVolumeGroups(context->networkId, context->volumeGroupInfos);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "getvolumegroups failed", NAPI_ERR_SYSTEM);
     };
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         NapiParamUtils::SetVolumeGroupInfos(env, context->volumeGroupInfos, output);
     };
     return NapiAsyncWork::Enqueue(env, context, "GetVolumeGroupInfos", executor, complete);
@@ -206,18 +205,23 @@ napi_value NapiAudioVolumeManager::GetVolumeGroupInfosSync(napi_env env, napi_ca
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioVolumeManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(argc >= ARGS_ONE, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "invalid arguments");
+    auto* napiAudioVolumeManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(argc >= ARGS_ONE,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "invalid arguments");
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, args[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_string, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of networkId must be string"), "invalid valueType");
+    CHECK_AND_RETURN_RET_LOG(valueType == napi_string,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of networkId must be string"),
+        "invalid valueType");
 
     std::string networkId = NapiParamUtils::GetStringArgument(env, args[PARAM0]);
-    CHECK_AND_RETURN_RET_LOG(!networkId.empty(), NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-        "parameter verification failed: The param of networkId is empty"), "get networkid failed");
+    CHECK_AND_RETURN_RET_LOG(!networkId.empty(),
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of networkId is empty"),
+        "get networkid failed");
 
     std::vector<sptr<VolumeGroupInfo>> volumeGroupInfos;
     if (napiAudioVolumeManager == nullptr || napiAudioVolumeManager->audioSystemMngr_ == nullptr) {
@@ -240,14 +244,14 @@ napi_value NapiAudioVolumeManager::GetVolumeGroupManager(napi_env env, napi_call
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->groupId, argv[PARAM0]);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get groupId failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         output = NapiAudioVolumeGroupManager::CreateAudioVolumeGroupManagerWrapper(env, context->groupId);
         NapiAudioVolumeGroupManager::isConstructSuccess_ = SUCCESS;
     };
@@ -261,13 +265,16 @@ napi_value NapiAudioVolumeManager::GetVolumeGroupManagerSync(napi_env env, napi_
     napi_value args[ARGS_ONE] = {};
     napi_status status = NapiParamUtils::GetParam(env, info, argc, args);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "getparam failed");
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "invalid arguments");
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, args[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_number, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of groupId must be number"), "invalid valueType");
+    CHECK_AND_RETURN_RET_LOG(valueType == napi_number,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of groupId must be number"),
+        "invalid valueType");
 
     int32_t groupId;
     NapiParamUtils::GetValueInt32(env, groupId, args[PARAM0]);
@@ -287,18 +294,18 @@ napi_value NapiAudioVolumeManager::GetVolumeGroupManagerSync(napi_env env, napi_
     return result;
 }
 
-napi_value NapiAudioVolumeManager::RegisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *args,
-    const std::string &cbName)
+napi_value NapiAudioVolumeManager::RegisterCallback(
+    napi_env env, napi_value jsThis, size_t argc, napi_value* args, const std::string& cbName)
 {
     napi_value undefinedResult = nullptr;
-    NapiAudioVolumeManager *napiVolumeManager = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiVolumeManager));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "status error");
+    NapiAudioVolumeManager* napiVolumeManager = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiVolumeManager));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "status error");
     CHECK_AND_RETURN_RET_LOG(napiVolumeManager != nullptr, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY),
         "napiVolumeManager is nullptr");
-    CHECK_AND_RETURN_RET_LOG(napiVolumeManager->audioSystemMngr_ != nullptr, NapiAudioError::ThrowErrorAndReturn(
-        env, NAPI_ERR_NO_MEMORY), "audioSystemMngr_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(napiVolumeManager->audioSystemMngr_ != nullptr,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "audioSystemMngr_ is nullptr");
 
     if (!cbName.compare(VOLUME_KEY_EVENT_CALLBACK_NAME)) {
         if (napiVolumeManager->volumeKeyEventCallbackNapi_ == nullptr) {
@@ -316,8 +323,8 @@ napi_value NapiAudioVolumeManager::RegisterCallback(napi_env env, napi_value jsT
         cb->SaveCallbackReference(cbName, args[PARAM1]);
     } else {
         AUDIO_ERR_LOG("No such callback supported");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported");
     }
     return undefinedResult;
 }
@@ -329,7 +336,7 @@ napi_value NapiAudioVolumeManager::On(napi_env env, napi_callback_info info)
 
     const size_t minArgCount = ARGS_TWO;
     size_t argCount = ARGS_THREE;
-    napi_value args[minArgCount + PARAM1] = {nullptr, nullptr, nullptr};
+    napi_value args[minArgCount + PARAM1] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || argCount < minArgCount) {
@@ -339,8 +346,8 @@ napi_value NapiAudioVolumeManager::On(napi_env env, napi_callback_info info)
 
     napi_valuetype eventType = napi_undefined;
     if (napi_typeof(env, args[PARAM0], &eventType) != napi_ok || eventType != napi_string) {
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of eventType must be string");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string");
         return undefinedResult;
     }
     std::string callbackName = NapiParamUtils::GetStringArgument(env, args[PARAM0]);
@@ -349,8 +356,8 @@ napi_value NapiAudioVolumeManager::On(napi_env env, napi_callback_info info)
     napi_valuetype handler = napi_undefined;
     if (napi_typeof(env, args[PARAM1], &handler) != napi_ok || handler != napi_function) {
         AUDIO_ERR_LOG("On type mismatch for parameter 2");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of callback must be function");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of callback must be function");
         return undefinedResult;
     }
 
@@ -364,7 +371,7 @@ napi_value NapiAudioVolumeManager::Off(napi_env env, napi_callback_info info)
 
     const size_t minArgCount = ARGS_ONE;
     size_t argc = ARGS_TWO;
-    napi_value args[minArgCount + PARAM2] = {nullptr, nullptr, nullptr};
+    napi_value args[minArgCount + PARAM2] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
     if (status != napi_ok || argc < minArgCount) {
@@ -373,8 +380,8 @@ napi_value NapiAudioVolumeManager::Off(napi_env env, napi_callback_info info)
     }
     napi_valuetype eventType = napi_undefined;
     if (napi_typeof(env, args[PARAM0], &eventType) != napi_ok || eventType != napi_string) {
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of eventType must be string");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string");
         return undefinedResult;
     }
     std::string callbackName = NapiParamUtils::GetStringArgument(env, args[PARAM0]);
@@ -383,18 +390,18 @@ napi_value NapiAudioVolumeManager::Off(napi_env env, napi_callback_info info)
     return UnregisterCallback(env, jsThis, argc, args, callbackName);
 }
 
-napi_value NapiAudioVolumeManager::UnregisterCallback(napi_env env, napi_value jsThis,
-    size_t argc, napi_value *args, const std::string &cbName)
+napi_value NapiAudioVolumeManager::UnregisterCallback(
+    napi_env env, napi_value jsThis, size_t argc, napi_value* args, const std::string& cbName)
 {
     napi_value undefinedResult = nullptr;
-    NapiAudioVolumeManager *napiVolumeManager = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiVolumeManager));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "status error");
+    NapiAudioVolumeManager* napiVolumeManager = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiVolumeManager));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "status error");
     CHECK_AND_RETURN_RET_LOG(napiVolumeManager != nullptr, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY),
         "napiVolumeManager is nullptr");
-    CHECK_AND_RETURN_RET_LOG(napiVolumeManager->audioSystemMngr_ != nullptr, NapiAudioError::ThrowErrorAndReturn(
-        env, NAPI_ERR_NO_MEMORY), "audioSystemMngr_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(napiVolumeManager->audioSystemMngr_ != nullptr,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "audioSystemMngr_ is nullptr");
 
     if (!cbName.compare(VOLUME_KEY_EVENT_CALLBACK_NAME)) {
         napi_value callback = nullptr;
@@ -422,22 +429,22 @@ napi_value NapiAudioVolumeManager::UnregisterCallback(napi_env env, napi_value j
         }
     } else {
         AUDIO_ERR_LOG("No such callback supported");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported");
     }
     return undefinedResult;
 }
 
-std::shared_ptr<NapiAudioVolumeKeyEvent> NapiAudioVolumeManager::GetVolumeEventNapiCallback(napi_value argv,
-    NapiAudioVolumeManager *napiVolumeManager)
+std::shared_ptr<NapiAudioVolumeKeyEvent> NapiAudioVolumeManager::GetVolumeEventNapiCallback(
+    napi_value argv, NapiAudioVolumeManager* napiVolumeManager)
 {
     std::shared_ptr<NapiAudioVolumeKeyEvent> cb = nullptr;
-    for (auto &iter : napiVolumeManager->volumeKeyEventCallbackNapiList_) {
+    for (auto& iter : napiVolumeManager->volumeKeyEventCallbackNapiList_) {
         if (iter->ContainSameJsCallback(argv)) {
             cb = iter;
         }
     }
     return cb;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

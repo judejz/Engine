@@ -26,7 +26,7 @@ namespace Rosen {
 
 static void CreatePixelMap(OH_PixelmapNative*** pixelmap)
 {
-    OH_Pixelmap_InitializationOptions *ops = nullptr;
+    OH_Pixelmap_InitializationOptions* ops = nullptr;
     OH_PixelmapInitializationOptions_Create(&ops);
     // 2 means alphaType
     OH_PixelmapInitializationOptions_SetAlphaType(ops, 2);
@@ -37,12 +37,7 @@ static void CreatePixelMap(OH_PixelmapNative*** pixelmap)
     // 4 means pixelFormat
     OH_PixelmapInitializationOptions_SetPixelFormat(ops, 4);
     // 255 means rgba data
-    uint8_t data[] = {
-        255, 255, 0, 255,
-        255, 255, 0, 255,
-        255, 255, 0, 255,
-        255, 255, 0, 255
-    };
+    uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
     OH_PixelmapNative_CreatePixelmap(data, dataLength, ops, *pixelmap);
@@ -58,12 +53,12 @@ static void CreatePixelMap(OH_PixelmapNative*** pixelmap)
 HWTEST_F(EffectFilterUnittest, OH_Filter_CreateEffect001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_CreateEffect001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(nullptr, &filter) != EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, nullptr) != EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
@@ -81,12 +76,12 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_CreateEffect001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_Invert001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_Invert001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_Invert(filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_Invert(nullptr) == EFFECT_BAD_PARAMETER);
@@ -104,12 +99,12 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_Invert001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_Blur001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_Blur001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     // 0.5 for test
     ASSERT_TRUE(OH_Filter_Blur(filter, 0.5f) == EFFECT_SUCCESS);
@@ -129,12 +124,12 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_Blur001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_GrayScale001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_GrayScale001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_GrayScale(filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_GrayScale(nullptr) == EFFECT_BAD_PARAMETER);
@@ -152,12 +147,12 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_GrayScale001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_Brighten001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_Brighten001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     // 0.5 for test
     ASSERT_TRUE(OH_Filter_Brighten(filter, 0.5) == EFFECT_SUCCESS);
@@ -177,20 +172,15 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_Brighten001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_SetColorMatrix001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_SetColorMatrix001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     // -1 means color matrix value for test
-    OH_Filter_ColorMatrix matrix {
-        -1.0, 0, 0, 0, 1,
-        0, -1.0, 0, 0, 1,
-        0, 0, -1.0, 0, 1,
-        0, 0, 0, 1, 0
-    };
+    OH_Filter_ColorMatrix matrix { -1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0 };
     ASSERT_TRUE(OH_Filter_SetColorMatrix(filter, &matrix) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_SetColorMatrix(nullptr, &matrix) == EFFECT_BAD_PARAMETER);
     ASSERT_TRUE(OH_Filter_Release(filter) == EFFECT_SUCCESS);
@@ -207,15 +197,15 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_SetColorMatrix001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_GetEffectPixelMap001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_GetEffectPixelMap001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_Invert(filter) == EFFECT_SUCCESS);
-    OH_PixelmapNative*pixelMap1 = nullptr;
+    OH_PixelmapNative* pixelMap1 = nullptr;
     ASSERT_TRUE(OH_Filter_GetEffectPixelMap(filter, &pixelMap1) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_Release(filter) == EFFECT_SUCCESS);
     OH_PixelmapNative_Release(*pixMap);
@@ -232,12 +222,12 @@ HWTEST_F(EffectFilterUnittest, OH_Filter_GetEffectPixelMap001, TestSize.Level1)
 HWTEST_F(EffectFilterUnittest, OH_Filter_Release001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "EffectFilterUnittest OH_Filter_Release001 start";
-    OH_PixelmapNative *pixmap = nullptr;
+    OH_PixelmapNative* pixmap = nullptr;
     /** pixmap is necessary, otherwize can not create pixelmap*/
-    OH_PixelmapNative ** pixMap = &pixmap;
+    OH_PixelmapNative** pixMap = &pixmap;
     CreatePixelMap(&pixMap);
     ASSERT_TRUE(*pixMap != nullptr);
-    OH_Filter *filter = nullptr;
+    OH_Filter* filter = nullptr;
     ASSERT_TRUE(OH_Filter_CreateEffect(*pixMap, &filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_Invert(filter) == EFFECT_SUCCESS);
     ASSERT_TRUE(OH_Filter_Release(nullptr) == EFFECT_BAD_PARAMETER);

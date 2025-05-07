@@ -1583,10 +1583,10 @@ HWTEST_F(TabBarTestNg, TabBarBlurStyle001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetTabBarStyle001
-* @tc.desc: test AddTabBarItem
-* @tc.type: FUNC
-*/
+ * @tc.name: SetTabBarStyle001
+ * @tc.desc: test AddTabBarItem
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabBarTestNg, SetTabBarStyle001, TestSize.Level1)
 {
     TabsModelNG model = CreateTabs();
@@ -1596,10 +1596,10 @@ HWTEST_F(TabBarTestNg, SetTabBarStyle001, TestSize.Level1)
     auto tabContentPattern = tabContentFrameNode->GetPattern<TabContentPattern>();
 
     /**
-    * @tc.steps: step1. step1.SetTabBarStyle Set TabBarStyle to TabBarStyle: SUBTABBATSTYLE
-    * @tc.steps: sCall the GetTabBarStyle interface under the TabContentModelNG
-    * @tc.expected: Equal to TabBarStyle: SUBTABBATSTYLE.
-    */
+     * @tc.steps: step1. step1.SetTabBarStyle Set TabBarStyle to TabBarStyle: SUBTABBATSTYLE
+     * @tc.steps: sCall the GetTabBarStyle interface under the TabContentModelNG
+     * @tc.expected: Equal to TabBarStyle: SUBTABBATSTYLE.
+     */
     const std::string text_test = "text_test";
     tabContentPattern->SetTabBar(text_test, "", std::nullopt, nullptr);
     EXPECT_EQ(tabContentPattern->GetTabBarParam().GetText(), text_test);
@@ -1614,10 +1614,10 @@ HWTEST_F(TabBarTestNg, SetTabBarStyle001, TestSize.Level1)
 }
 
 /**
-* @tc.name: TabBarPatternProvideRestoreInfo003
-* @tc.desc: test Measure
-* @tc.type: FUNC
-*/
+ * @tc.name: TabBarPatternProvideRestoreInfo003
+ * @tc.desc: test Measure
+ * @tc.type: FUNC
+ */
 HWTEST_F(TabBarTestNg, TabBarPatternProvideRestoreInfo003, TestSize.Level1)
 {
     TabsModelNG model = CreateTabs();
@@ -1707,7 +1707,8 @@ HWTEST_F(TabBarTestNg, TabBarPatternInitDragEvent001, TestSize.Level1)
      */
     for (int i = 0; i <= 1; i++) {
         tabBarPattern_->InitDragEvent(gestureHub);
-        tabBarPattern_->dragEvent_ = AceType::MakeRefPtr<DragEvent>(nullptr, [](GestureEvent&) {}, nullptr, nullptr);
+        tabBarPattern_->dragEvent_ = AceType::MakeRefPtr<DragEvent>(
+            nullptr, [](GestureEvent&) {}, nullptr, nullptr);
     }
 }
 } // namespace OHOS::Ace::NG

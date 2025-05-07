@@ -15,17 +15,17 @@
 #include "image_creator_impl.h"
 
 namespace OHOS {
-    namespace Media {
-        extern "C" {
-            ImageCreatorImpl::ImageCreatorImpl(int32_t width, int32_t height, int32_t format, int32_t capacity)
-            {
-                real_ = ImageCreator::CreateImageCreator(width, height, format, capacity);
-            }
+namespace Media {
+extern "C" {
+ImageCreatorImpl::ImageCreatorImpl(int32_t width, int32_t height, int32_t format, int32_t capacity)
+{
+    real_ = ImageCreator::CreateImageCreator(width, height, format, capacity);
+}
 
-            std::shared_ptr<ImageCreator> ImageCreatorImpl::GetImageCreator()
-            {
-                return real_;
-            }
-        }
-    }  // namespace Media
-}  // namespace OHOS
+std::shared_ptr<ImageCreator> ImageCreatorImpl::GetImageCreator()
+{
+    return real_;
+}
+}
+} // namespace Media
+} // namespace OHOS

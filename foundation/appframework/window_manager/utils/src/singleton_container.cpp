@@ -39,7 +39,7 @@ SingletonContainer::~SingletonContainer()
                 dependencySetMap.erase(it->first);
             }
 
-            for (const auto &[k, v] : stringMap) {
+            for (const auto& [k, v] : stringMap) {
                 if (v == it->first) {
                     WLOGD("remove %{public}s", k.c_str());
                     break;

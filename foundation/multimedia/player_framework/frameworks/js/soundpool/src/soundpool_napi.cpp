@@ -20,7 +20,7 @@
 #include "soundpool_napi.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundPoolNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundPoolNapi" };
 }
 
 namespace OHOS {
@@ -84,7 +84,7 @@ napi_value SoundPoolNapi::Constructor(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "failed to napi_get_cb_info");
 
-    SoundPoolNapi *soundPoolNapi = new(std::nothrow) SoundPoolNapi();
+    SoundPoolNapi* soundPoolNapi = new (std::nothrow) SoundPoolNapi();
     CHECK_AND_RETURN_RET_LOG(soundPoolNapi != nullptr, result, "No memory!");
 
     soundPoolNapi->env_ = env;
@@ -100,8 +100,8 @@ napi_value SoundPoolNapi::Constructor(napi_env env, napi_callback_info info)
         (void)soundPoolNapi->soundPool_->SetSoundPoolCallback(soundPoolNapi->callbackNapi_);
     }
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(soundPoolNapi),
-        SoundPoolNapi::Destructor, nullptr, nullptr);
+    status =
+        napi_wrap(env, jsThis, reinterpret_cast<void*>(soundPoolNapi), SoundPoolNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete soundPoolNapi;
         MEDIA_LOGE("Failed to warp native instance!");
@@ -111,12 +111,12 @@ napi_value SoundPoolNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void SoundPoolNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void SoundPoolNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        SoundPoolNapi *napi = reinterpret_cast<SoundPoolNapi *>(nativeObject);
+        SoundPoolNapi* napi = reinterpret_cast<SoundPoolNapi*>(nativeObject);
         napi->callbackNapi_ = nullptr;
 
         if (napi->soundPool_) {
@@ -155,9 +155,10 @@ napi_value SoundPoolNapi::JsCreateSoundPool(napi_env env, napi_callback_info inf
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsCreateSoundPool", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        MEDIA_LOGD("JsCreateSoundPool napi_create_async_work");
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) { MEDIA_LOGD("JsCreateSoundPool napi_create_async_work"); },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
@@ -188,27 +189,32 @@ napi_value SoundPoolNapi::JsLoad(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsLoad", NAPI_AUTO_LENGTH, &resource);
     if (asyncCtx->napi->ParserLoadOptionFromJs(asyncCtx, env, args, argCount) == MSERR_OK) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t soundId;
-            if (asyncCtx->url_.empty()) {
-                soundId = asyncCtx->soundPool_->Load(asyncCtx->fd_, asyncCtx->offset_, asyncCtx->length_);
-            } else {
-                soundId = asyncCtx->soundPool_->Load(asyncCtx->url_);
-            }
-            if (soundId < 0) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "load sound failed");
-            } else {
-                asyncCtx->JsResult = std::make_unique<MediaJsResultInt>(soundId);
-            }
-            MEDIA_LOGI("The js thread of load finishes execution and returns, soundId: %{public}d", soundId);
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env,
+            napi_create_async_work(
+                env, nullptr, resource,
+                [](napi_env env, void* data) {
+                    SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                    CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                    CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                    int32_t soundId;
+                    if (asyncCtx->url_.empty()) {
+                        soundId = asyncCtx->soundPool_->Load(asyncCtx->fd_, asyncCtx->offset_, asyncCtx->length_);
+                    } else {
+                        soundId = asyncCtx->soundPool_->Load(asyncCtx->url_);
+                    }
+                    if (soundId < 0) {
+                        asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "load sound failed");
+                    } else {
+                        asyncCtx->JsResult = std::make_unique<MediaJsResultInt>(soundId);
+                    }
+                    MEDIA_LOGI("The js thread of load finishes execution and returns, soundId: %{public}d", soundId);
+                },
+                MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsLoad napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env,
+            napi_create_async_work(
+                env, nullptr, resource, [](napi_env env, void* data) { MEDIA_LOGD("JsLoad napi_create_async_work"); },
+                MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     }
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
@@ -240,22 +246,27 @@ napi_value SoundPoolNapi::JsPlay(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsPlay", NAPI_AUTO_LENGTH, &resource);
     if (asyncCtx->napi->ParserPlayOptionFromJs(asyncCtx, env, args, argCount) == MSERR_OK) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t streamId = asyncCtx->soundPool_->Play(asyncCtx->soundId_, asyncCtx->playParameters_);
-            if (streamId < 0) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "play sound failed");
-            } else {
-                asyncCtx->JsResult = std::make_unique<MediaJsResultInt>(streamId);
-            }
-            MEDIA_LOGI("The js thread of play finishes execution and returns, streamId: %{public}d", streamId);
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env,
+            napi_create_async_work(
+                env, nullptr, resource,
+                [](napi_env env, void* data) {
+                    SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                    CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                    CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                    int32_t streamId = asyncCtx->soundPool_->Play(asyncCtx->soundId_, asyncCtx->playParameters_);
+                    if (streamId < 0) {
+                        asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "play sound failed");
+                    } else {
+                        asyncCtx->JsResult = std::make_unique<MediaJsResultInt>(streamId);
+                    }
+                    MEDIA_LOGI("The js thread of play finishes execution and returns, streamId: %{public}d", streamId);
+                },
+                MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsPlay napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env,
+            napi_create_async_work(
+                env, nullptr, resource, [](napi_env env, void* data) { MEDIA_LOGD("JsPlay napi_create_async_work"); },
+                MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     }
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
@@ -287,21 +298,25 @@ napi_value SoundPoolNapi::JsStop(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsStop", NAPI_AUTO_LENGTH, &resource);
     if (status == napi_ok && asyncCtx->streamId_ > 0) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->Stop(asyncCtx->streamId_);
-            if (ret != MSERR_OK) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "stop streamId failed");
-            }
-            MEDIA_LOGI("The js thread of stop finishes execution and returns");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) {
+                               SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                               CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                               CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                               int32_t ret = asyncCtx->soundPool_->Stop(asyncCtx->streamId_);
+                               if (ret != MSERR_OK) {
+                                   asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "stop streamId failed");
+                               }
+                               MEDIA_LOGI("The js thread of stop finishes execution and returns");
+                           },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsStop napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env,
+            napi_create_async_work(
+                env, nullptr, resource, [](napi_env env, void* data) { MEDIA_LOGD("JsStop napi_create_async_work"); },
+                MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     }
     asyncCtx.release();
@@ -337,21 +352,25 @@ napi_value SoundPoolNapi::JsSetLoop(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetLoop", NAPI_AUTO_LENGTH, &resource);
     if (status == napi_ok && asyncCtx->streamId_ > 0) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->SetLoop(asyncCtx->streamId_, asyncCtx->loop_);
-            if (ret != MSERR_OK) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "setLoop streamId failed");
-            }
-            MEDIA_LOGI("The js thread of SetLoop finishes execution and returns");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) {
+                               SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                               CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                               CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                               int32_t ret = asyncCtx->soundPool_->SetLoop(asyncCtx->streamId_, asyncCtx->loop_);
+                               if (ret != MSERR_OK) {
+                                   asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "setLoop streamId failed");
+                               }
+                               MEDIA_LOGI("The js thread of SetLoop finishes execution and returns");
+                           },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsSetLoop napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) { MEDIA_LOGD("JsSetLoop napi_create_async_work"); },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     }
     asyncCtx.release();
@@ -388,21 +407,26 @@ napi_value SoundPoolNapi::JsSetPriority(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetPriority", NAPI_AUTO_LENGTH, &resource);
     if (status == napi_ok && asyncCtx->streamId_ > 0) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->SetPriority(asyncCtx->streamId_, asyncCtx->priority_);
-            if (ret != MSERR_OK) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "SetPriority streamId failed");
-            }
-            MEDIA_LOGI("The js thread of SetPriority finishes execution and returns");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(
+            env, napi_create_async_work(
+                     env, nullptr, resource,
+                     [](napi_env env, void* data) {
+                         SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                         CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                         CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                         int32_t ret = asyncCtx->soundPool_->SetPriority(asyncCtx->streamId_, asyncCtx->priority_);
+                         if (ret != MSERR_OK) {
+                             asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "SetPriority streamId failed");
+                         }
+                         MEDIA_LOGI("The js thread of SetPriority finishes execution and returns");
+                     },
+                     MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsSetPriority napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) { MEDIA_LOGD("JsSetPriority napi_create_async_work"); },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     }
     asyncCtx.release();
@@ -430,21 +454,25 @@ napi_value SoundPoolNapi::JsSetRate(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetRate", NAPI_AUTO_LENGTH, &resource);
     if (asyncCtx->napi->ParserRateOptionFromJs(asyncCtx, env, args) == MSERR_OK) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->SetRate(asyncCtx->streamId_, asyncCtx->renderRate_);
-            if (ret != MSERR_OK) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "SetRate streamId failed");
-            }
-            MEDIA_LOGI("The js thread of SetRate finishes execution and returns");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) {
+                               SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                               CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                               CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                               int32_t ret = asyncCtx->soundPool_->SetRate(asyncCtx->streamId_, asyncCtx->renderRate_);
+                               if (ret != MSERR_OK) {
+                                   asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "SetRate streamId failed");
+                               }
+                               MEDIA_LOGI("The js thread of SetRate finishes execution and returns");
+                           },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsSetRate napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) { MEDIA_LOGD("JsSetRate napi_create_async_work"); },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     }
     asyncCtx.release();
@@ -472,22 +500,26 @@ napi_value SoundPoolNapi::JsSetVolume(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsSetVolume", NAPI_AUTO_LENGTH, &resource);
     if (asyncCtx->napi->ParserVolumeOptionFromJs(asyncCtx, env, args) == MSERR_OK) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->SetVolume(asyncCtx->streamId_,
-                asyncCtx->leftVolume_, asyncCtx->rightVolume_);
-            if (ret != MSERR_OK) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "setVolume streamId failed");
-            }
-            MEDIA_LOGI("The js thread of SetVolume finishes execution and returns");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) {
+                               SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                               CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                               CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                               int32_t ret = asyncCtx->soundPool_->SetVolume(
+                                   asyncCtx->streamId_, asyncCtx->leftVolume_, asyncCtx->rightVolume_);
+                               if (ret != MSERR_OK) {
+                                   asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "setVolume streamId failed");
+                               }
+                               MEDIA_LOGI("The js thread of SetVolume finishes execution and returns");
+                           },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsSetVolume napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) { MEDIA_LOGD("JsSetVolume napi_create_async_work"); },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     }
     asyncCtx.release();
@@ -520,22 +552,26 @@ napi_value SoundPoolNapi::JsUnload(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsUnload", NAPI_AUTO_LENGTH, &resource);
     if (status == napi_ok && asyncCtx->soundId_ > 0) {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->Unload(asyncCtx->soundId_);
-            if (ret != MSERR_OK) {
-                asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "unLoad soundID failed");
-            }
-            MEDIA_LOGI("The js thread of Unload finishes execution and returns, soundID: %{public}d",
-                asyncCtx->soundId_);
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env, napi_create_async_work(
+                           env, nullptr, resource,
+                           [](napi_env env, void* data) {
+                               SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                               CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                               CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                               int32_t ret = asyncCtx->soundPool_->Unload(asyncCtx->soundId_);
+                               if (ret != MSERR_OK) {
+                                   asyncCtx->SignError(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "unLoad soundID failed");
+                               }
+                               MEDIA_LOGI("The js thread of Unload finishes execution and returns, soundID: %{public}d",
+                                   asyncCtx->soundId_);
+                           },
+                           MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     } else {
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            MEDIA_LOGD("JsUnload napi_create_async_work");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+        NAPI_CALL(env,
+            napi_create_async_work(
+                env, nullptr, resource, [](napi_env env, void* data) { MEDIA_LOGD("JsUnload napi_create_async_work"); },
+                MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
         NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     }
     asyncCtx.release();
@@ -564,16 +600,19 @@ napi_value SoundPoolNapi::JsRelease(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsRelease", NAPI_AUTO_LENGTH, &resource);
-        NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-            SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-            CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
-            int32_t ret = asyncCtx->soundPool_->Release();
-            CHECK_AND_RETURN_LOG(ret == MSERR_OK, "Release failed!");
-            asyncCtx->napi->CancelCallback();
-            MEDIA_LOGI("The js thread of JsRelease finishes execution and returns");
-        }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
-        NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           SoundPoolAsyncContext* asyncCtx = reinterpret_cast<SoundPoolAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                           CHECK_AND_RETURN_LOG(asyncCtx->soundPool_ != nullptr, "soundPool_ is nullptr!");
+                           int32_t ret = asyncCtx->soundPool_->Release();
+                           CHECK_AND_RETURN_LOG(ret == MSERR_OK, "Release failed!");
+                           asyncCtx->napi->CancelCallback();
+                           MEDIA_LOGI("The js thread of JsRelease finishes execution and returns");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
     return result;
@@ -588,7 +627,7 @@ napi_value SoundPoolNapi::JsSetOnCallback(napi_env env, napi_callback_info info)
 
     size_t argCount = 2;
     napi_value args[2] = { nullptr, nullptr };
-    SoundPoolNapi *soundPoolNapi = SoundPoolNapi::GetJsInstanceAndArgs(env, info, argCount, args);
+    SoundPoolNapi* soundPoolNapi = SoundPoolNapi::GetJsInstanceAndArgs(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(soundPoolNapi != nullptr, result, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -627,7 +666,7 @@ napi_value SoundPoolNapi::JsClearOnCallback(napi_env env, napi_callback_info inf
 
     size_t argCount = 1;
     napi_value args[1] = { nullptr };
-    SoundPoolNapi *soundPoolNapi = SoundPoolNapi::GetJsInstanceAndArgs(env, info, argCount, args);
+    SoundPoolNapi* soundPoolNapi = SoundPoolNapi::GetJsInstanceAndArgs(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(soundPoolNapi != nullptr, result, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -649,29 +688,29 @@ napi_value SoundPoolNapi::JsClearOnCallback(napi_env env, napi_callback_info inf
     return result;
 }
 
-SoundPoolNapi* SoundPoolNapi::GetJsInstanceAndArgs(napi_env env, napi_callback_info info,
-    size_t &argCount, napi_value *args)
+SoundPoolNapi* SoundPoolNapi::GetJsInstanceAndArgs(
+    napi_env env, napi_callback_info info, size_t& argCount, napi_value* args)
 {
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
     MEDIA_LOGI("0x:%{public}06" PRIXPTR " instance argCount:%{public}zu", FAKE_POINTER(jsThis), argCount);
 
-    SoundPoolNapi *soundPoolNapi = nullptr;
+    SoundPoolNapi* soundPoolNapi = nullptr;
 
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&soundPoolNapi));
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&soundPoolNapi));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && soundPoolNapi != nullptr, nullptr, "failed to retrieve instance");
 
     return soundPoolNapi;
 }
 
-napi_status SoundPoolNapi::GetJsInstanceWithParameter(napi_env env, napi_value *argv)
+napi_status SoundPoolNapi::GetJsInstanceWithParameter(napi_env env, napi_value* argv)
 {
     napi_status status = napi_get_value_int32(env, argv[PARAM0], &maxStreams); // get maxStreams
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, status, "failed to get napi maxStreams");
 
     napi_value tempValue = nullptr;
-    int32_t intValue = {0};
+    int32_t intValue = { 0 };
     status = napi_get_named_property(env, argv[PARAM1], "content", &tempValue);
     if (status == napi_ok) {
         napi_get_value_int32(env, tempValue, &intValue);
@@ -692,8 +731,8 @@ napi_status SoundPoolNapi::GetJsInstanceWithParameter(napi_env env, napi_value *
     return status;
 }
 
-int32_t SoundPoolNapi::ParserLoadOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-    napi_env env, napi_value *argv, size_t argCount)
+int32_t SoundPoolNapi::ParserLoadOptionFromJs(
+    std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv, size_t argCount)
 {
     int32_t ret = MSERR_OK;
     MEDIA_LOGI("ParserLoadOptionFromJs argCount %{public}zu", argCount);
@@ -735,8 +774,8 @@ static std::shared_ptr<AbilityRuntime::Context> GetAbilityContext(napi_env env)
     return faContext;
 }
 
-int32_t SoundPoolNapi::ParserPlayOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-    napi_env env, napi_value *argv, size_t argCount)
+int32_t SoundPoolNapi::ParserPlayOptionFromJs(
+    std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv, size_t argCount)
 {
     int32_t ret = MSERR_OK;
     MEDIA_LOGI("ParserPlayOptionFromJs argCount %{public}zu", argCount);
@@ -765,15 +804,15 @@ int32_t SoundPoolNapi::ParserPlayOptionFromJs(std::unique_ptr<SoundPoolAsyncCont
         asyncCtx->playParameters_.cacheDir = "/data/storage/el2/base/temp";
     }
     MEDIA_LOGI("playParameters_ loop:%{public}d, rate:%{public}d, leftVolume:%{public}f, rightvolume:%{public}f,"
-        "priority:%{public}d, parallelPlayFlag:%{public}d", asyncCtx->playParameters_.loop,
-        asyncCtx->playParameters_.rate, asyncCtx->playParameters_.leftVolume,
+               "priority:%{public}d, parallelPlayFlag:%{public}d",
+        asyncCtx->playParameters_.loop, asyncCtx->playParameters_.rate, asyncCtx->playParameters_.leftVolume,
         asyncCtx->playParameters_.rightVolume, asyncCtx->playParameters_.priority,
         asyncCtx->playParameters_.parallelPlayFlag);
     return MSERR_OK;
 }
 
-int32_t SoundPoolNapi::ParserRateOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-    napi_env env, napi_value *argv)
+int32_t SoundPoolNapi::ParserRateOptionFromJs(
+    std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv)
 {
     int32_t ret = MSERR_OK;
     napi_status status = napi_get_value_int32(env, argv[PARAM0], &asyncCtx->streamId_);
@@ -782,15 +821,15 @@ int32_t SoundPoolNapi::ParserRateOptionFromJs(std::unique_ptr<SoundPoolAsyncCont
     int32_t rendderRate;
     status = napi_get_value_int32(env, argv[PARAM1], &rendderRate);
     CHECK_AND_RETURN_RET(status == napi_ok,
-        (asyncCtx->SoundPoolAsyncSignError(MSERR_INVALID_VAL, "getaudiorennderrate",
-        "audiorennderrate"), MSERR_INVALID_VAL));
+        (asyncCtx->SoundPoolAsyncSignError(MSERR_INVALID_VAL, "getaudiorennderrate", "audiorennderrate"),
+            MSERR_INVALID_VAL));
     asyncCtx->renderRate_ = static_cast<AudioStandard::AudioRendererRate>(rendderRate);
 
     return ret;
 }
 
-int32_t SoundPoolNapi::ParserVolumeOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-    napi_env env, napi_value *argv)
+int32_t SoundPoolNapi::ParserVolumeOptionFromJs(
+    std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv)
 {
     int32_t ret = MSERR_OK;
     napi_status status = napi_get_value_int32(env, argv[PARAM0], &asyncCtx->streamId_);
@@ -810,7 +849,7 @@ int32_t SoundPoolNapi::ParserVolumeOptionFromJs(std::unique_ptr<SoundPoolAsyncCo
     return ret;
 }
 
-void SoundPoolNapi::ErrorCallback(int32_t errCode, const std::string &operate, const std::string &add)
+void SoundPoolNapi::ErrorCallback(int32_t errCode, const std::string& operate, const std::string& add)
 {
     MEDIA_LOGE("failed to %{public}s, errCode = %{public}d", operate.c_str(), errCode);
     CHECK_AND_RETURN_LOG(callbackNapi_ != nullptr, "soundpoolCb_ is nullptr!");
@@ -821,7 +860,7 @@ void SoundPoolNapi::ErrorCallback(int32_t errCode, const std::string &operate, c
     napiCb->SendErrorCallback(errCode, msg);
 }
 
-void SoundPoolNapi::SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void SoundPoolNapi::SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     eventCbMap_[callbackName] = ref;
     CHECK_AND_RETURN_LOG(callbackNapi_ != nullptr, "soundpoolCb_ is nullptr!");
@@ -829,7 +868,7 @@ void SoundPoolNapi::SetCallbackReference(const std::string &callbackName, std::s
     napiCb->SaveCallbackReference(callbackName, ref);
 }
 
-void SoundPoolNapi::CancelCallbackReference(const std::string &callbackName)
+void SoundPoolNapi::CancelCallbackReference(const std::string& callbackName)
 {
     CHECK_AND_RETURN_LOG(callbackNapi_ != nullptr, "soundpoolCb_ is nullptr!");
     auto napiCb = std::static_pointer_cast<SoundPoolCallBackNapi>(callbackNapi_);
@@ -844,7 +883,7 @@ void SoundPoolNapi::CancelCallback()
     napiCb->ClearCallbackReference();
 }
 
-bool SoundPoolNapi::GetPropertyBool(napi_env env, napi_value configObj, const std::string &type, bool &result)
+bool SoundPoolNapi::GetPropertyBool(napi_env env, napi_value configObj, const std::string& type, bool& result)
 {
     napi_value item = nullptr;
     bool exist = false;
@@ -866,7 +905,7 @@ bool SoundPoolNapi::GetPropertyBool(napi_env env, napi_value configObj, const st
     return true;
 }
 
-RetInfo GetRetInfo(int32_t errCode, const std::string &operate, const std::string &param, const std::string &add = "")
+RetInfo GetRetInfo(int32_t errCode, const std::string& operate, const std::string& param, const std::string& add = "")
 {
     MEDIA_LOGE("failed to %{public}s, param %{public}s, errCode = %{public}d", operate.c_str(), param.c_str(), errCode);
     MediaServiceExtErrCodeAPI9 err = MSErrorToExtErrorAPI9(static_cast<MediaServiceErrCode>(errCode));
@@ -889,8 +928,8 @@ RetInfo GetRetInfo(int32_t errCode, const std::string &operate, const std::strin
     return RetInfo(err, message);
 }
 
-void SoundPoolAsyncContext::SoundPoolAsyncSignError(int32_t errCode, const std::string &operate,
-    const std::string &param, const std::string &add)
+void SoundPoolAsyncContext::SoundPoolAsyncSignError(
+    int32_t errCode, const std::string& operate, const std::string& param, const std::string& add)
 {
     RetInfo retInfo = GetRetInfo(errCode, operate, param, add);
     SignError(retInfo.first, retInfo.second);

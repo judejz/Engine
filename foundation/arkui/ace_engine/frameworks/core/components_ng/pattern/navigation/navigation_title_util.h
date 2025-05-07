@@ -58,7 +58,7 @@ public:
     static RefPtr<FrameNode> CreateBarItemTextNode(const std::string& text);
     static RefPtr<FrameNode> CreateBarItemIconNode(const BarItem& barItem, bool isButtonEnabled);
     static void InitTitleBarButtonEvent(const RefPtr<FrameNode>& buttonNode, const RefPtr<FrameNode>& iconNode,
-        bool isMoreButton,  BarItem menuItem = BarItem(), bool isButtonEnabled = true);
+        bool isMoreButton, BarItem menuItem = BarItem(), bool isButtonEnabled = true);
     static void SetAccessibility(const RefPtr<FrameNode>& node, const std::string& message);
     static void UpdateBarItemNodeWithItem(
         const RefPtr<BarItemNode>& barItemNode, const BarItem& barItem, bool isButtonEnabled);
@@ -86,7 +86,7 @@ public:
         CHECK_NULL_VOID(node);
         node->UpdateInspectorId(id);
     }
-    
+
 private:
     static RefPtr<FrameNode> CreatePopupDialogNode(
         const RefPtr<FrameNode> targetNode, const std::vector<NG::BarItem>& menuItems, int32_t index);

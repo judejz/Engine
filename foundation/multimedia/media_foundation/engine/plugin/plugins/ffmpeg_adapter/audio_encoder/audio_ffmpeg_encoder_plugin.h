@@ -98,21 +98,21 @@ private:
     std::map<Tag, ValueType> audioParameter_ {};
 
     mutable OSAL::Mutex avMutex_ {};
-    std::shared_ptr<const AVCodec> avCodec_ {nullptr};
-    std::shared_ptr<AVCodecContext> avCodecContext_ {nullptr};
-    std::shared_ptr<AVFrame> cachedFrame_ {nullptr};
-    uint32_t fullInputFrameSize_ {0};
-    std::shared_ptr<Buffer> outBuffer_ {nullptr};
+    std::shared_ptr<const AVCodec> avCodec_ { nullptr };
+    std::shared_ptr<AVCodecContext> avCodecContext_ { nullptr };
+    std::shared_ptr<AVFrame> cachedFrame_ { nullptr };
+    uint32_t fullInputFrameSize_ { 0 };
+    std::shared_ptr<Buffer> outBuffer_ { nullptr };
     uint64_t prev_pts_;
-    bool needReformat_ {false};
-    AVSampleFormat srcFmt_ {AVSampleFormat::AV_SAMPLE_FMT_NONE};
-    uint32_t srcBytesPerSample_ {0};
-    DataCallback* dataCallback_ {nullptr};
-    std::shared_ptr<Ffmpeg::Resample> resample_ {nullptr};
+    bool needReformat_ { false };
+    AVSampleFormat srcFmt_ { AVSampleFormat::AV_SAMPLE_FMT_NONE };
+    uint32_t srcBytesPerSample_ { 0 };
+    DataCallback* dataCallback_ { nullptr };
+    std::shared_ptr<Ffmpeg::Resample> resample_ { nullptr };
     mutable OSAL::Mutex bufferMetaMutex_ {};
-    std::shared_ptr<BufferMeta> bufferMeta_ {nullptr};
+    std::shared_ptr<BufferMeta> bufferMeta_ { nullptr };
 };
-} // Ffmpeg
+} // namespace Ffmpeg
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

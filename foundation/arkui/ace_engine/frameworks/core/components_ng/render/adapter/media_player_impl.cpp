@@ -77,17 +77,20 @@ void MediaPlayerImpl::InitListener()
 
     auto onPrepared = [uiTaskExecutor, weak = WeakClaim(this)](uint32_t width, uint32_t height, bool isPlaying,
                           uint32_t duration, uint32_t currentPos, bool needFireEvent) {
-        uiTaskExecutor.PostSyncTask([weak, width, height, isPlaying, duration, currentPos, needFireEvent] {
+        uiTaskExecutor.PostSyncTask(
+            [weak, width, height, isPlaying, duration, currentPos, needFireEvent] {
                 auto player = weak.Upgrade();
                 CHECK_NULL_VOID(player);
                 if (player->stateChangeCallback_) {
                     player->stateChangeCallback_(PlaybackStatus::PREPARED);
                 }
-            }, "ArkUIVideoPlayerPrepared");
+            },
+            "ArkUIVideoPlayerPrepared");
     };
 
     auto onPlayerStatus = [weak = WeakClaim(this), uiTaskExecutor](bool isPlaying) {
-        uiTaskExecutor.PostSyncTask([weak, isPlaying] {
+        uiTaskExecutor.PostSyncTask(
+            [weak, isPlaying] {
                 auto player = weak.Upgrade();
                 CHECK_NULL_VOID(player);
                 if (player->stateChangeCallback_) {
@@ -98,27 +101,32 @@ void MediaPlayerImpl::InitListener()
                     player->startRenderFrameCallback_();
                 }
 #endif
-            }, "ArkUIVideoPlayerStatusChanged");
+            },
+            "ArkUIVideoPlayerStatusChanged");
     };
 
     auto onCurrentTimeChange = [weak = WeakClaim(this), uiTaskExecutor](uint32_t currentPos) {
-        uiTaskExecutor.PostSyncTask([weak, currentPos] {
+        uiTaskExecutor.PostSyncTask(
+            [weak, currentPos] {
                 auto player = weak.Upgrade();
                 CHECK_NULL_VOID(player);
                 if (player->positionUpdateCallback_) {
                     player->positionUpdateCallback_(currentPos);
                 }
-            }, "ArkUIVideoPlayerCurrentTimeChanged");
+            },
+            "ArkUIVideoPlayerCurrentTimeChanged");
     };
 
     auto onCompletion = [weak = WeakClaim(this), uiTaskExecutor] {
-        uiTaskExecutor.PostSyncTask([weak] {
+        uiTaskExecutor.PostSyncTask(
+            [weak] {
                 auto player = weak.Upgrade();
                 CHECK_NULL_VOID(player);
                 if (player->stateChangeCallback_) {
                     player->stateChangeCallback_(PlaybackStatus::PLAYBACK_COMPLETE);
                 }
-            }, "ArkUIVideoPlayerCompletion");
+            },
+            "ArkUIVideoPlayerCompletion");
     };
 
     player_->AddPreparedListener(onPrepared);
@@ -151,7 +159,7 @@ void MediaPlayerImpl::SetRenderSurface(const RefPtr<RenderSurface>& renderSurfac
 {
     renderSurface_ = renderSurface;
 #ifdef RENDER_EXTRACT_SUPPORTED
-    if (renderSurface ->IsTexture()) {
+    if (renderSurface->IsTexture()) {
         auto surfaceImpl = AceType::DynamicCast<RenderTextureImpl>(renderSurface);
         surfaceImpl->SetExtSurfaceCallback(AceType::Claim(this));
     } else {
@@ -219,7 +227,7 @@ int32_t MediaPlayerImpl::SetSurface()
     auto renderSurface = renderSurface_.Upgrade();
     CHECK_NULL_RETURN(renderSurface, -1);
 #ifdef RENDER_EXTRACT_SUPPORTED
-    if (renderSurface ->IsTexture()) {
+    if (renderSurface->IsTexture()) {
         auto textureImpl = AceType::DynamicCast<RenderTextureImpl>(renderSurface);
         CHECK_NULL_RETURN(textureImpl, -1);
         player_->SetSurfaceId(textureImpl->GetTextureId(), true);

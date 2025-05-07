@@ -69,7 +69,7 @@ void SwdecInnerApiNdkTest::TearDown()
     if (signal_) {
         signal_ = nullptr;
     }
-    
+
     if (vdec_ != nullptr) {
         vdec_->Release();
         vdec_ = nullptr;

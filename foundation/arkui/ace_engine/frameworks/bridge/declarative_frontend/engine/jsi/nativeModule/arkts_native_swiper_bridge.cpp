@@ -643,9 +643,9 @@ std::string GetSwiperDotIndicator(ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM*
     std::string top = GetStringByValueRef(vm, topArg);
     std::string right = GetStringByValueRef(vm, rightArg);
     std::string bottom = GetStringByValueRef(vm, bottomArg);
-    std::string indicatorStr = itemWidth + "|" + itemHeight + "|" + selectedItemWidth + "|" +
-                               selectedItemHeight + "|" + mask + "|" + colorStr + "|" + selectedColor + "|" + left +
-                               "|" + top + "|" + right + "|" + bottom;
+    std::string indicatorStr = itemWidth + "|" + itemHeight + "|" + selectedItemWidth + "|" + selectedItemHeight + "|" +
+                               mask + "|" + colorStr + "|" + selectedColor + "|" + left + "|" + top + "|" + right +
+                               "|" + bottom;
     return indicatorStr;
 }
 std::string GetSwiperDigitIndicator(ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm)
@@ -681,9 +681,9 @@ std::string GetSwiperDigitIndicator(ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaV
     std::string top = GetStringByValueRef(vm, topArg);
     std::string right = GetStringByValueRef(vm, rightArg);
     std::string bottom = GetStringByValueRef(vm, bottomArg);
-    std::string indicatorStr = fontColor + "|" + selectedFontColor + "|" + digitFontSize + "|" + digitFontWeight +
-                   "|" + selectedDigitFontSize + "|" + selectedDigitFontWeight + "|" + left + "|" + top + "|" + right +
-                   "|" + bottom;
+    std::string indicatorStr = fontColor + "|" + selectedFontColor + "|" + digitFontSize + "|" + digitFontWeight + "|" +
+                               selectedDigitFontSize + "|" + selectedDigitFontWeight + "|" + left + "|" + top + "|" +
+                               right + "|" + bottom;
     return indicatorStr;
 }
 ArkUINativeModuleValue SwiperBridge::SetSwiperIndicator(ArkUIRuntimeCallInfo* runtimeCallInfo)
@@ -786,8 +786,8 @@ ArkUINativeModuleValue SwiperBridge::SetSwiperOnChange(ArkUIRuntimeCallInfo* run
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(const BaseEventInfo* info)> callback =
-        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](const BaseEventInfo* info) {
+    std::function<void(const BaseEventInfo* info)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                                  const BaseEventInfo* info) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
@@ -798,7 +798,7 @@ ArkUINativeModuleValue SwiperBridge::SetSwiperOnChange(ArkUIRuntimeCallInfo* run
         }
         panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, swiperInfo->GetIndex());
         panda::Local<panda::JSValueRef> params[1] = { indexParam }; // 1: Array length
-        func->Call(vm, func.ToLocal(), params, 1); // 1: Array length
+        func->Call(vm, func.ToLocal(), params, 1);                  // 1: Array length
     };
     GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnChange(nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
@@ -828,24 +828,27 @@ ArkUINativeModuleValue SwiperBridge::SetSwiperOnAnimationStart(ArkUIRuntimeCallI
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(int32_t, int32_t, const AnimationCallbackInfo&)> callback =
-        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
-        int32_t index, int32_t targetIndex, const AnimationCallbackInfo& extraInfo) {
+    std::function<void(int32_t, int32_t, const AnimationCallbackInfo&)> callback = [vm, frameNode,
+                                                                                       func = panda::CopyableGlobal(
+                                                                                           vm, func)](int32_t index,
+                                                                                       int32_t targetIndex,
+                                                                                       const AnimationCallbackInfo&
+                                                                                           extraInfo) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
         panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
         panda::Local<panda::NumberRef> targetIndexParam = panda::NumberRef::New(vm, targetIndex);
-        const char* keys[] = {"currentOffset", "targetOffset", "velocity"};
+        const char* keys[] = { "currentOffset", "targetOffset", "velocity" };
         Local<JSValueRef> values[] = { panda::NumberRef::New(vm, extraInfo.currentOffset.value()),
             panda::NumberRef::New(vm, extraInfo.targetOffset.value()),
             panda::NumberRef::New(vm, extraInfo.velocity.value()) };
         auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
         panda::Local<panda::JSValueRef> params[3] = { indexParam, targetIndexParam, eventObject }; // 3: Array length
-        func->Call(vm, func.ToLocal(), params, 3); // 3: Array length
+        func->Call(vm, func.ToLocal(), params, 3);                                                 // 3: Array length
     };
-    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnAnimationStart(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnAnimationStart(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -873,22 +876,21 @@ ArkUINativeModuleValue SwiperBridge::SetSwiperOnAnimationEnd(ArkUIRuntimeCallInf
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(int32_t, const AnimationCallbackInfo&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](int32_t index, const AnimationCallbackInfo& extraInfo) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
-        const char* keys[] = {"currentOffset", "targetOffset", "velocity"};
-        Local<JSValueRef> values[] = { panda::NumberRef::New(vm, extraInfo.currentOffset.value()),
-            panda::NumberRef::New(vm, 0),
-            panda::NumberRef::New(vm, 0) };
-        auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
-        panda::Local<panda::JSValueRef> params[2] = { indexParam, eventObject }; // 2: Array length
-        func->Call(vm, func.ToLocal(), params, 2); // 2: Array length
-    };
-    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnAnimationEnd(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    std::function<void(int32_t, const AnimationCallbackInfo&)> callback =
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](int32_t index, const AnimationCallbackInfo& extraInfo) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
+            const char* keys[] = { "currentOffset", "targetOffset", "velocity" };
+            Local<JSValueRef> values[] = { panda::NumberRef::New(vm, extraInfo.currentOffset.value()),
+                panda::NumberRef::New(vm, 0), panda::NumberRef::New(vm, 0) };
+            auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
+            panda::Local<panda::JSValueRef> params[2] = { indexParam, eventObject }; // 2: Array length
+            func->Call(vm, func.ToLocal(), params, 2);                               // 2: Array length
+        };
+    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnAnimationEnd(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -916,22 +918,21 @@ ArkUINativeModuleValue SwiperBridge::SetSwiperOnGestureSwipe(ArkUIRuntimeCallInf
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(int32_t, const AnimationCallbackInfo&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](int32_t index, const AnimationCallbackInfo& extraInfo) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
-        const char* keys[] = {"currentOffset", "targetOffset", "velocity"};
-        Local<JSValueRef> values[] = { panda::NumberRef::New(vm, extraInfo.currentOffset.value()),
-            panda::NumberRef::New(vm, 0),
-            panda::NumberRef::New(vm, 0) };
-        auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
-        panda::Local<panda::JSValueRef> params[2] = { indexParam, eventObject }; // 2: Array length
-        func->Call(vm, func.ToLocal(), params, 2); // 2: Array length
-    };
-    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnGestureSwipe(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    std::function<void(int32_t, const AnimationCallbackInfo&)> callback =
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](int32_t index, const AnimationCallbackInfo& extraInfo) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
+            const char* keys[] = { "currentOffset", "targetOffset", "velocity" };
+            Local<JSValueRef> values[] = { panda::NumberRef::New(vm, extraInfo.currentOffset.value()),
+                panda::NumberRef::New(vm, 0), panda::NumberRef::New(vm, 0) };
+            auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
+            panda::Local<panda::JSValueRef> params[2] = { indexParam, eventObject }; // 2: Array length
+            func->Call(vm, func.ToLocal(), params, 2);                               // 2: Array length
+        };
+    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnGestureSwipe(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -971,8 +972,7 @@ ArkUINativeModuleValue SwiperBridge::SetSwiperCustomContentTransition(ArkUIRunti
 
     JSRef<JSVal> transition = transitionObj->GetProperty("transition");
     if (transition->IsFunction()) {
-        auto jsOnTransition =
-            AceType::MakeRefPtr<JsSwiperFunction>(JSRef<JSFunc>::Cast(transition));
+        auto jsOnTransition = AceType::MakeRefPtr<JsSwiperFunction>(JSRef<JSFunc>::Cast(transition));
         auto onTransition = [execCtx = info.GetExecutionContext(), func = std::move(jsOnTransition)](
                                 const RefPtr<SwiperContentTransitionProxy>& proxy) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
@@ -1012,22 +1012,22 @@ ArkUINativeModuleValue SwiperBridge::SetOnContentDidScroll(ArkUIRuntimeCallInfo*
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(int32_t, int32_t, float_t, float_t)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](int32_t selectedIndex, int32_t index,
-        float position, float mainAxisLength) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        panda::Local<panda::NumberRef> selectedIndexParam = panda::NumberRef::New(vm, selectedIndex);
-        panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
-        panda::Local<panda::NumberRef> positionParam = panda::NumberRef::New(vm, position);
-        panda::Local<panda::NumberRef> mainAxisLengthParam = panda::NumberRef::New(vm, mainAxisLength);
-        panda::Local<panda::JSValueRef> params[4] = { selectedIndexParam, indexParam, // 4: Array length
-            positionParam, mainAxisLengthParam };
-        func->Call(vm, func.ToLocal(), params, 4); // 4: Array length
-    };
-    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnContentDidScroll(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    std::function<void(int32_t, int32_t, float_t, float_t)> callback =
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+            int32_t selectedIndex, int32_t index, float position, float mainAxisLength) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            panda::Local<panda::NumberRef> selectedIndexParam = panda::NumberRef::New(vm, selectedIndex);
+            panda::Local<panda::NumberRef> indexParam = panda::NumberRef::New(vm, index);
+            panda::Local<panda::NumberRef> positionParam = panda::NumberRef::New(vm, position);
+            panda::Local<panda::NumberRef> mainAxisLengthParam = panda::NumberRef::New(vm, mainAxisLength);
+            panda::Local<panda::JSValueRef> params[4] = { selectedIndexParam, indexParam, // 4: Array length
+                positionParam, mainAxisLengthParam };
+            func->Call(vm, func.ToLocal(), params, 4); // 4: Array length
+        };
+    GetArkUINodeModifiers()->getSwiperModifier()->setSwiperOnContentDidScroll(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 

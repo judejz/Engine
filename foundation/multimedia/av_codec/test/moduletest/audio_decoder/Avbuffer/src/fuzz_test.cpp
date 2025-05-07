@@ -51,10 +51,10 @@ void FuzzTest::TearDown() {}
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_001, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
+    OH_AVCodec* codec = nullptr;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     for (int i = 0; i < FUZZ_TEST_NUM; i++) {
         codec = aDecBufferDemo->CreateByMime(commonTool->GetRandString().c_str());
         result0 = aDecBufferDemo->Destroy(codec);
@@ -71,10 +71,10 @@ HWTEST_F(FuzzTest, FUZZ_TEST_001, TestSize.Level2)
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_002, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
+    OH_AVCodec* codec = nullptr;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     for (int i = 0; i < FUZZ_TEST_NUM; i++) {
         codec = aDecBufferDemo->CreateByName(commonTool->GetRandString().c_str());
         result0 = aDecBufferDemo->Destroy(codec);
@@ -91,13 +91,13 @@ HWTEST_F(FuzzTest, FUZZ_TEST_002, TestSize.Level2)
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_003, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVCodec* codec = nullptr;
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t channel = 1;
     int32_t sampleRate = 8000;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     codec = aDecBufferDemo->CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU);
     ASSERT_NE(codec, nullptr);
     result0 = aDecBufferDemo->SetCallback(codec);
@@ -119,13 +119,13 @@ HWTEST_F(FuzzTest, FUZZ_TEST_003, TestSize.Level2)
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_004, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVCodec* codec = nullptr;
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t channel = 1;
     int32_t sampleRate = 8000;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     codec = aDecBufferDemo->CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU);
     ASSERT_NE(codec, nullptr);
     result0 = aDecBufferDemo->SetCallback(codec);
@@ -147,14 +147,14 @@ HWTEST_F(FuzzTest, FUZZ_TEST_004, TestSize.Level2)
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_005, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVCodec* codec = nullptr;
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t channel = 1;
     int32_t sampleRate = 8000;
     uint32_t index;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     codec = aDecBufferDemo->CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU);
     ASSERT_NE(codec, nullptr);
     result0 = aDecBufferDemo->SetCallback(codec);
@@ -181,14 +181,14 @@ HWTEST_F(FuzzTest, FUZZ_TEST_005, TestSize.Level2)
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_006, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVCodec* codec = nullptr;
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t channel = 1;
     int32_t sampleRate = 8000;
     uint32_t index;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     codec = aDecBufferDemo->CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU);
     ASSERT_NE(codec, nullptr);
     result0 = aDecBufferDemo->SetCallback(codec);
@@ -218,14 +218,14 @@ HWTEST_F(FuzzTest, FUZZ_TEST_006, TestSize.Level2)
  */
 HWTEST_F(FuzzTest, FUZZ_TEST_007, TestSize.Level2)
 {
-    OH_AVCodec *codec = nullptr;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVCodec* codec = nullptr;
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t channel = 1;
     int32_t sampleRate = 8000;
     uint32_t index;
     OH_AVErrCode result0;
-    ADecBufferDemo *aDecBufferDemo = new ADecBufferDemo();
-    CommonTool *commonTool = new CommonTool();
+    ADecBufferDemo* aDecBufferDemo = new ADecBufferDemo();
+    CommonTool* commonTool = new CommonTool();
     codec = aDecBufferDemo->CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU);
     ASSERT_NE(codec, nullptr);
     result0 = aDecBufferDemo->SetCallback(codec);

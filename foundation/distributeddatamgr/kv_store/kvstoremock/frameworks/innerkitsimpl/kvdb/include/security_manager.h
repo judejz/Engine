@@ -20,23 +20,23 @@ namespace OHOS::DistributedKv {
 class SecurityManager {
 public:
     using DBPassword = DistributedDB::CipherPassword;
-    static SecurityManager &GetInstance();
-    DBPassword GetDBPassword(const std::string &name, const std::string &path, bool needCreate = false);
-    bool SaveDBPassword(const std::string &name, const std::string &path, const DBPassword &key);
-    void DelDBPassword(const std::string &name, const std::string &path);
+    static SecurityManager& GetInstance();
+    DBPassword GetDBPassword(const std::string& name, const std::string& path, bool needCreate = false);
+    bool SaveDBPassword(const std::string& name, const std::string& path, const DBPassword& key);
+    void DelDBPassword(const std::string& name, const std::string& path);
 
 private:
-    static constexpr const char *ROOT_KEY_ALIAS = "distributed_db_root_key";
-    static constexpr const char *STRATEGY_META_PREFIX = "StrategyMetaData";
-    static constexpr const char *CAPABILITY_ENABLED = "capabilityEnabled";
-    static constexpr const char *CAPABILITY_RANGE = "capabilityRange";
-    static constexpr const char *HKS_BLOB_TYPE_NONCE = "Z5s0Bo571KoqwIi6";
-    static constexpr const char *HKS_BLOB_TYPE_AAD = "distributeddata";
+    static constexpr const char* ROOT_KEY_ALIAS = "distributed_db_root_key";
+    static constexpr const char* STRATEGY_META_PREFIX = "StrategyMetaData";
+    static constexpr const char* CAPABILITY_ENABLED = "capabilityEnabled";
+    static constexpr const char* CAPABILITY_RANGE = "capabilityRange";
+    static constexpr const char* HKS_BLOB_TYPE_NONCE = "Z5s0Bo571KoqwIi6";
+    static constexpr const char* HKS_BLOB_TYPE_AAD = "distributeddata";
     static constexpr int KEY_SIZE = 32;
 
     std::vector<uint8_t> Random(int32_t len);
-    std::vector<uint8_t> LoadKeyFromFile(const std::string &name, const std::string &path);
-    bool SaveKeyToFile(const std::string &name, const std::string &path, const std::vector<uint8_t> &key);
+    std::vector<uint8_t> LoadKeyFromFile(const std::string& name, const std::string& path);
+    bool SaveKeyToFile(const std::string& name, const std::string& path, const std::vector<uint8_t>& key);
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_SECURITY_MANAGER_H

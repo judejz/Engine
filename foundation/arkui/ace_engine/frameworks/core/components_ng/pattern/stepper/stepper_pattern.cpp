@@ -705,7 +705,7 @@ void StepperPattern::OnLanguageConfigurationUpdate()
             CHECK_NULL_VOID(leftimageLayoutProperty);
             auto leftRow = DynamicCast<FrameNode>(leftImage_->GetParent());
             CHECK_NULL_VOID(leftRow);
-            
+
             ImageSourceInfo leftimageSourceInfo;
             if (isRightToLeft_) {
                 leftRow->GetLayoutProperty()->UpdateLayoutDirection(TextDirection::RTL);

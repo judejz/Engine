@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-std::unique_ptr<HeifDecoderInterface> HeifDecoderWrapper::CreateHeifDecoderInterface(InputDataStream &stream)
+std::unique_ptr<HeifDecoderInterface> HeifDecoderWrapper::CreateHeifDecoderInterface(InputDataStream& stream)
 {
 #ifdef DUAL_ADAPTER
     return Media::HeifDecoderAdapter::MakeFromStream(stream);
@@ -29,4 +29,4 @@ std::unique_ptr<HeifDecoderInterface> HeifDecoderWrapper::CreateHeifDecoderInter
 #endif
 }
 } // namespace ImagePlugin
-};  // namespace OHOS
+}; // namespace OHOS

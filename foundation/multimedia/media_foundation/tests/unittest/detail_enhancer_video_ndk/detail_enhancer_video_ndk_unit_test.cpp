@@ -53,17 +53,11 @@ const VideoProcessing_ColorSpaceInfo DST_INFO {
     .pixelFormat = NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP,
 };
 
-void OnError(OH_VideoProcessing* handle, VideoProcessing_ErrorCode errorCode, void* userData)
-{
-}
+void OnError(OH_VideoProcessing* handle, VideoProcessing_ErrorCode errorCode, void* userData) {}
 
-void OnState(OH_VideoProcessing* instance, VideoProcessing_State state, void* userData)
-{
-}
+void OnState(OH_VideoProcessing* instance, VideoProcessing_State state, void* userData) {}
 
-void OnNewOutputBuffer(OH_VideoProcessing* instance, uint32_t index, void* userData)
-{
-}
+void OnNewOutputBuffer(OH_VideoProcessing* instance, uint32_t index, void* userData) {}
 
 class DetailEnhancerVideoNdkUnitTest : public testing::Test {
 public:
@@ -74,21 +68,13 @@ public:
     uint32_t FlushSurf(OHNativeWindowBuffer* ohNativeWindowBuffer, OHNativeWindow* window);
 };
 
-void DetailEnhancerVideoNdkUnitTest::SetUpTestCase(void)
-{
-}
+void DetailEnhancerVideoNdkUnitTest::SetUpTestCase(void) {}
 
-void DetailEnhancerVideoNdkUnitTest::TearDownTestCase(void)
-{
-}
+void DetailEnhancerVideoNdkUnitTest::TearDownTestCase(void) {}
 
-void DetailEnhancerVideoNdkUnitTest::SetUp(void)
-{
-}
+void DetailEnhancerVideoNdkUnitTest::SetUp(void) {}
 
-void DetailEnhancerVideoNdkUnitTest::TearDown(void)
-{
-}
+void DetailEnhancerVideoNdkUnitTest::TearDown(void) {}
 
 int64_t GetSystemTime()
 {
@@ -101,7 +87,7 @@ int64_t GetSystemTime()
 uint32_t DetailEnhancerVideoNdkUnitTest::FlushSurf(OHNativeWindowBuffer* ohNativeWindowBuffer, OHNativeWindow* window)
 {
     struct Region region;
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0;
     rect->y = 0;
     rect->w = DEFAULT_WIDTH;
@@ -307,8 +293,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_15, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing_Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     VideoProcessing_ErrorCode ret = OH_VideoProcessing_SetParameter(instance, parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing_Destroy(instance);
@@ -322,8 +308,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_15_1, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing::Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     VideoProcessing_ErrorCode ret = instance->GetObj()->SetParameter(parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing::Destroy(instance);
@@ -337,8 +323,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_16, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing_Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM);
     VideoProcessing_ErrorCode ret = OH_VideoProcessing_SetParameter(instance, parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing_Destroy(instance);
@@ -352,8 +338,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_16_1, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing::Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM);
     VideoProcessing_ErrorCode ret = instance->GetObj()->SetParameter(parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing::Destroy(instance);
@@ -367,8 +353,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_17, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing_Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW);
     VideoProcessing_ErrorCode ret = OH_VideoProcessing_SetParameter(instance, parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing_Destroy(instance);
@@ -382,8 +368,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_17_1, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing::Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW);
     VideoProcessing_ErrorCode ret = instance->GetObj()->SetParameter(parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing::Destroy(instance);
@@ -397,8 +383,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_18, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing_Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE);
     VideoProcessing_ErrorCode ret = OH_VideoProcessing_SetParameter(instance, parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing_Destroy(instance);
@@ -412,8 +398,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_18_1, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing::Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameter = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE);
+    OH_AVFormat_SetIntValue(
+        parameter, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE);
     VideoProcessing_ErrorCode ret = instance->GetObj()->SetParameter(parameter);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_VideoProcessing::Destroy(instance);
@@ -466,8 +452,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_21, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing_Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameterSetted = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     OH_VideoProcessing_SetParameter(instance, parameterSetted);
     OH_AVFormat* parameterGot = OH_AVFormat_Create();
     VideoProcessing_ErrorCode ret = OH_VideoProcessing_GetParameter(instance, parameterGot);
@@ -483,8 +469,8 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_21_1, TestSize.Level1)
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing::Create(&instance, CREATE_TYPE);
     OH_AVFormat* parameterSetted = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     instance->GetObj()->SetParameter(parameterSetted);
     OH_AVFormat* parameterGot = OH_AVFormat_Create();
     VideoProcessing_ErrorCode ret = instance->GetObj()->GetParameter(parameterGot);
@@ -825,7 +811,7 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_32, TestSize.Level1)
 // start processing with flush surface then stop
 HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_33, TestSize.Level1)
 {
-    OHNativeWindowBuffer *ohNativeWindowBuffer;
+    OHNativeWindowBuffer* ohNativeWindowBuffer;
     OH_VideoProcessing_InitializeEnvironment();
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing* instance2 = nullptr;
@@ -839,15 +825,15 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_33, TestSize.Level1)
     auto userData = VIDEO_PROCESSING_STATE_STOPPED;
     OH_VideoProcessing_RegisterCallback(instance, callback, &userData);
     OH_AVFormat* parameterSetted = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     OH_VideoProcessing_SetParameter(instance, parameterSetted);
     OHNativeWindow* window = nullptr;
     OHNativeWindow* window2 = nullptr;
     OH_VideoProcessing_GetSurface(instance, &window);
     OH_VideoProcessing_GetSurface(instance2, &window2);
     OH_VideoProcessing_SetSurface(instance, window2);
-    VideoProcessing_ErrorCode ret =  OH_VideoProcessing_Start(instance);
+    VideoProcessing_ErrorCode ret = OH_VideoProcessing_Start(instance);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_FORMAT, NV12_FMT_INDEX);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY, DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -864,7 +850,7 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_33, TestSize.Level1)
 // start processing with flush surface then stop impl
 HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_33_1, TestSize.Level1)
 {
-    OHNativeWindowBuffer *ohNativeWindowBuffer;
+    OHNativeWindowBuffer* ohNativeWindowBuffer;
     OH_VideoProcessing_InitializeEnvironment();
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing* instance2 = nullptr;
@@ -878,15 +864,15 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_33_1, TestSize.Level1)
     auto userData = VIDEO_PROCESSING_STATE_STOPPED;
     instance->GetObj()->RegisterCallback(callback, &userData);
     OH_AVFormat* parameterSetted = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     instance->GetObj()->SetParameter(parameterSetted);
     OHNativeWindow* window = nullptr;
     OHNativeWindow* window2 = nullptr;
     instance->GetObj()->GetSurface(&window);
     instance->GetObj()->GetSurface(&window2);
     instance->GetObj()->SetSurface(window2);
-    VideoProcessing_ErrorCode ret =  instance->GetObj()->Start();
+    VideoProcessing_ErrorCode ret = instance->GetObj()->Start();
     EXPECT_NE(ret, VIDEO_PROCESSING_SUCCESS);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_FORMAT, NV12_FMT_INDEX);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY, DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -904,7 +890,7 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_33_1, TestSize.Level1)
 // start repeatedly
 HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_34, TestSize.Level1)
 {
-    OHNativeWindowBuffer *ohNativeWindowBuffer;
+    OHNativeWindowBuffer* ohNativeWindowBuffer;
     OH_VideoProcessing_InitializeEnvironment();
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing* instance2 = nullptr;
@@ -918,19 +904,19 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_34, TestSize.Level1)
     auto userData = VIDEO_PROCESSING_STATE_STOPPED;
     OH_VideoProcessing_RegisterCallback(instance, callback, &userData);
     OH_AVFormat* parameterSetted = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     OH_VideoProcessing_SetParameter(instance, parameterSetted);
     OHNativeWindow* window = nullptr;
     OHNativeWindow* window2 = nullptr;
     OH_VideoProcessing_GetSurface(instance, &window);
     OH_VideoProcessing_GetSurface(instance2, &window2);
     OH_VideoProcessing_SetSurface(instance, window2);
-    VideoProcessing_ErrorCode ret =  OH_VideoProcessing_Start(instance);
+    VideoProcessing_ErrorCode ret = OH_VideoProcessing_Start(instance);
     EXPECT_EQ(ret, VIDEO_PROCESSING_SUCCESS);
-    ret =  OH_VideoProcessing_Start(instance);
+    ret = OH_VideoProcessing_Start(instance);
     EXPECT_NE(ret, VIDEO_PROCESSING_SUCCESS);
-    ret =  OH_VideoProcessing_Start(instance);
+    ret = OH_VideoProcessing_Start(instance);
     EXPECT_NE(ret, VIDEO_PROCESSING_SUCCESS);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_FORMAT, NV12_FMT_INDEX);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY, DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -952,7 +938,7 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_34, TestSize.Level1)
 // start repeatedly impl
 HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_34_1, TestSize.Level1)
 {
-    OHNativeWindowBuffer *ohNativeWindowBuffer;
+    OHNativeWindowBuffer* ohNativeWindowBuffer;
     OH_VideoProcessing_InitializeEnvironment();
     OH_VideoProcessing* instance = nullptr;
     OH_VideoProcessing* instance2 = nullptr;
@@ -966,19 +952,19 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_34_1, TestSize.Level1)
     auto userData = VIDEO_PROCESSING_STATE_STOPPED;
     instance->GetObj()->RegisterCallback(callback, &userData);
     OH_AVFormat* parameterSetted = OH_AVFormat_Create();
-    OH_AVFormat_SetIntValue(parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL,
-        VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
+    OH_AVFormat_SetIntValue(
+        parameterSetted, VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL, VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH);
     instance->GetObj()->SetParameter(parameterSetted);
     OHNativeWindow* window = nullptr;
     OHNativeWindow* window2 = nullptr;
     instance->GetObj()->GetSurface(&window);
     instance->GetObj()->GetSurface(&window2);
     instance->GetObj()->SetSurface(window2);
-    VideoProcessing_ErrorCode ret =  instance->GetObj()->Start();
+    VideoProcessing_ErrorCode ret = instance->GetObj()->Start();
     EXPECT_NE(ret, VIDEO_PROCESSING_SUCCESS);
-    ret =  instance->GetObj()->Start();
+    ret = instance->GetObj()->Start();
     EXPECT_NE(ret, VIDEO_PROCESSING_SUCCESS);
-    ret =  instance->GetObj()->Start();
+    ret = instance->GetObj()->Start();
     EXPECT_NE(ret, VIDEO_PROCESSING_SUCCESS);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_FORMAT, NV12_FMT_INDEX);
     OH_NativeWindow_NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY, DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -1029,6 +1015,6 @@ HWTEST_F(DetailEnhancerVideoNdkUnitTest, vpeVideoNdk_36, TestSize.Level1)
     callback->OnState(instance, VIDEO_PROCESSING_STATE_RUNNING, nullptr);
     callback->OnNewOutputBuffer(instance, 0, nullptr);
 }
-}
+} // namespace VideoProcessingEngine
 } // namespace Media
 } // namespace OHOS

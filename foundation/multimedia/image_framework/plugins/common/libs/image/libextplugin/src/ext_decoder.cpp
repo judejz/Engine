@@ -54,36 +54,36 @@
 #define LOG_TAG "ExtDecoder"
 
 namespace {
-    constexpr static int32_t ZERO = 0;
-    constexpr static int32_t NUM_2 = 2;
-    constexpr static int32_t NUM_3 = 3;
-    constexpr static int32_t NUM_4 = 4;
-    constexpr static int32_t OFFSET = 1;
-    constexpr static size_t SIZE_ZERO = 0;
-    constexpr static uint32_t DEFAULT_SAMPLE_SIZE = 1;
-    constexpr static uint32_t NO_EXIF_TAG = 1;
-    constexpr static uint32_t OFFSET_0 = 0;
-    constexpr static uint32_t OFFSET_1 = 1;
-    constexpr static uint32_t OFFSET_2 = 2;
-    constexpr static uint32_t OFFSET_3 = 3;
-    constexpr static uint32_t OFFSET_5 = 5;
-    constexpr static uint32_t SHIFT_BITS_8 = 8;
-    constexpr static uint32_t SHIFT_BITS_16 = 16;
-    constexpr static uint32_t SHIFT_BITS_24 = 24;
-    constexpr static uint32_t DESC_SIGNATURE = 0x64657363;
-    constexpr static size_t SIZE_1 = 1;
-    constexpr static size_t SIZE_4 = 4;
-    constexpr static int HARDWARE_MIN_DIM = 1024;
-    constexpr static int HARDWARE_MAX_DIM = 8192;
-    constexpr static float HALF = 0.5;
-    constexpr static float QUARTER = 0.25;
-    constexpr static float ONE_EIGHTH = 0.125;
-    constexpr static uint64_t ICC_HEADER_SIZE = 132;
-    constexpr static size_t SMALL_FILE_SIZE = 1000 * 1000 * 10;
-    constexpr static int32_t LOOP_COUNT_INFINITE = 0;
-    constexpr static int32_t SK_REPETITION_COUNT_INFINITE = -1;
-    constexpr static int32_t SK_REPETITION_COUNT_ERROR_VALUE = -2;
-}
+constexpr static int32_t ZERO = 0;
+constexpr static int32_t NUM_2 = 2;
+constexpr static int32_t NUM_3 = 3;
+constexpr static int32_t NUM_4 = 4;
+constexpr static int32_t OFFSET = 1;
+constexpr static size_t SIZE_ZERO = 0;
+constexpr static uint32_t DEFAULT_SAMPLE_SIZE = 1;
+constexpr static uint32_t NO_EXIF_TAG = 1;
+constexpr static uint32_t OFFSET_0 = 0;
+constexpr static uint32_t OFFSET_1 = 1;
+constexpr static uint32_t OFFSET_2 = 2;
+constexpr static uint32_t OFFSET_3 = 3;
+constexpr static uint32_t OFFSET_5 = 5;
+constexpr static uint32_t SHIFT_BITS_8 = 8;
+constexpr static uint32_t SHIFT_BITS_16 = 16;
+constexpr static uint32_t SHIFT_BITS_24 = 24;
+constexpr static uint32_t DESC_SIGNATURE = 0x64657363;
+constexpr static size_t SIZE_1 = 1;
+constexpr static size_t SIZE_4 = 4;
+constexpr static int HARDWARE_MIN_DIM = 1024;
+constexpr static int HARDWARE_MAX_DIM = 8192;
+constexpr static float HALF = 0.5;
+constexpr static float QUARTER = 0.25;
+constexpr static float ONE_EIGHTH = 0.125;
+constexpr static uint64_t ICC_HEADER_SIZE = 132;
+constexpr static size_t SMALL_FILE_SIZE = 1000 * 1000 * 10;
+constexpr static int32_t LOOP_COUNT_INFINITE = 0;
+constexpr static int32_t SK_REPETITION_COUNT_INFINITE = -1;
+constexpr static int32_t SK_REPETITION_COUNT_ERROR_VALUE = -2;
+} // namespace
 
 namespace OHOS {
 namespace ImagePlugin {
@@ -173,13 +173,11 @@ static const map<PixelFormat, SkHeifColorFormat> HEIF_FORMAT_MAP = {
 };
 #endif
 
-static const map<PixelFormat, JpegYuvFmt> PLPIXEL_FORMAT_YUV_JPG_MAP = {
-    { PixelFormat::NV21, JpegYuvFmt::OutFmt_NV21 }, { PixelFormat::NV12, JpegYuvFmt::OutFmt_NV12 }
-};
+static const map<PixelFormat, JpegYuvFmt> PLPIXEL_FORMAT_YUV_JPG_MAP = { { PixelFormat::NV21, JpegYuvFmt::OutFmt_NV21 },
+    { PixelFormat::NV12, JpegYuvFmt::OutFmt_NV12 } };
 
 // LCOV_EXCL_START
-static void SetDecodeContextBuffer(DecodeContext &context,
-    AllocatorType type, uint8_t* ptr, uint64_t count, void* fd)
+static void SetDecodeContextBuffer(DecodeContext& context, AllocatorType type, uint8_t* ptr, uint64_t count, void* fd)
 {
     context.allocatorType = type;
     context.freeFunc = nullptr;
@@ -188,7 +186,7 @@ static void SetDecodeContextBuffer(DecodeContext &context,
     context.pixelsBuffer.context = fd;
 }
 
-static uint32_t ShareMemAlloc(DecodeContext &context, uint64_t count)
+static uint32_t ShareMemAlloc(DecodeContext& context, uint64_t count)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport share mem alloc");
@@ -212,13 +210,12 @@ static uint32_t ShareMemAlloc(DecodeContext &context, uint64_t count)
         IMAGE_LOGE("::mmap failed");
         return ERR_SHAMEM_DATA_ABNORMAL;
     }
-    SetDecodeContextBuffer(context,
-        AllocatorType::SHARE_MEM_ALLOC, static_cast<uint8_t*>(ptr), count, fd.release());
+    SetDecodeContextBuffer(context, AllocatorType::SHARE_MEM_ALLOC, static_cast<uint8_t*>(ptr), count, fd.release());
     return SUCCESS;
 #endif
 }
 
-uint32_t ExtDecoder::DmaMemAlloc(DecodeContext &context, uint64_t count, SkImageInfo &dstInfo)
+uint32_t ExtDecoder::DmaMemAlloc(DecodeContext& context, uint64_t count, SkImageInfo& dstInfo)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
@@ -228,7 +225,7 @@ uint32_t ExtDecoder::DmaMemAlloc(DecodeContext &context, uint64_t count, SkImage
     BufferRequestConfig requestConfig = {
         .width = dstInfo.width(),
         .height = dstInfo.height(),
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // hardware decode only support rgba8888
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_MEM_MMZ_CACHE,
         .timeout = 0,
@@ -261,19 +258,19 @@ uint32_t ExtDecoder::DmaMemAlloc(DecodeContext &context, uint64_t count, SkImage
 
     IMAGE_LOGD("ExtDecoder::DmaMemAlloc sb stride is %{public}d, height is %{public}d, size is %{public}d",
         sb->GetStride(), sb->GetHeight(), sb->GetSize());
-    SetDecodeContextBuffer(context,
-        AllocatorType::DMA_ALLOC, static_cast<uint8_t*>(sb->GetVirAddr()), count, nativeBuffer);
+    SetDecodeContextBuffer(
+        context, AllocatorType::DMA_ALLOC, static_cast<uint8_t*>(sb->GetVirAddr()), count, nativeBuffer);
     return SUCCESS;
 #endif
 }
 
-static uint32_t HeapMemAlloc(DecodeContext &context, uint64_t count)
+static uint32_t HeapMemAlloc(DecodeContext& context, uint64_t count)
 {
     if (count == 0 || count > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("HeapMemAlloc Invalid value of bufferSize");
         return ERR_IMAGE_DATA_ABNORMAL;
     }
-    auto out = static_cast<uint8_t *>(malloc(count));
+    auto out = static_cast<uint8_t*>(malloc(count));
 #ifdef _WIN32
     if (memset_s(out, ZERO, count) != EOK) {
 #else
@@ -287,7 +284,7 @@ static uint32_t HeapMemAlloc(DecodeContext &context, uint64_t count)
     return SUCCESS;
 }
 
-uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext &context)
+uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     HeifHardwareDecoder decoder;
@@ -299,8 +296,7 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext &context)
     } else if (context.info.pixelFormat == PixelFormat::YCBCR_P010) {
         graphicPixelFormat = GRAPHIC_PIXEL_FMT_YCBCR_P010;
     }
-    sptr<SurfaceBuffer> hwBuffer
-            = decoder.AllocateOutputBuffer(info_.width(), info_.height(), graphicPixelFormat);
+    sptr<SurfaceBuffer> hwBuffer = decoder.AllocateOutputBuffer(info_.width(), info_.height(), graphicPixelFormat);
     if (hwBuffer == nullptr) {
         IMAGE_LOGE("HeifHardwareDecoder AllocateOutputBuffer return null");
         return ERR_DMA_NOT_EXIST;
@@ -314,17 +310,19 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext &context)
     }
 
     IMAGE_LOGI("ExtDecoder::HeifYUVMemAlloc sb stride is %{public}d, height is %{public}d, size is %{public}d",
-               hwBuffer->GetStride(), hwBuffer->GetHeight(), hwBuffer->GetSize());
+        hwBuffer->GetStride(), hwBuffer->GetHeight(), hwBuffer->GetSize());
     uint64_t yuvBufferSize = JpegDecoderYuv::GetYuvOutSize(info_.width(), info_.height());
-    SetDecodeContextBuffer(context, AllocatorType::DMA_ALLOC,
-                           static_cast<uint8_t*>(hwBuffer->GetVirAddr()), yuvBufferSize, nativeBuffer);
-    OH_NativeBuffer_Planes *planes = nullptr;
+    SetDecodeContextBuffer(
+        context, AllocatorType::DMA_ALLOC, static_cast<uint8_t*>(hwBuffer->GetVirAddr()), yuvBufferSize, nativeBuffer);
+    OH_NativeBuffer_Planes* planes = nullptr;
     GSError retVal = hwBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
     if (retVal != OHOS::GSERROR_OK || planes == nullptr || planes->planeCount < NUM_2) {
         IMAGE_LOGE("heif yuv decode, Get planesInfo failed, retVal:%{public}d", retVal);
     } else {
-        uint32_t uvPlaneOffset = (context.info.pixelFormat == PixelFormat::NV12 ||
-                context.info.pixelFormat == PixelFormat::YCBCR_P010) ? NUM_ONE : NUM_2;
+        uint32_t uvPlaneOffset =
+            (context.info.pixelFormat == PixelFormat::NV12 || context.info.pixelFormat == PixelFormat::YCBCR_P010)
+                ? NUM_ONE
+                : NUM_2;
         context.yuvInfo.imageSize = { info_.width(), info_.height() };
         context.yuvInfo.yWidth = info_.width();
         context.yuvInfo.yHeight = info_.height();
@@ -342,9 +340,7 @@ uint32_t ExtDecoder::HeifYUVMemAlloc(OHOS::ImagePlugin::DecodeContext &context)
 }
 // LCOV_EXCL_STOP
 
-ExtDecoder::ExtDecoder() : codec_(nullptr), frameCount_(ZERO)
-{
-}
+ExtDecoder::ExtDecoder() : codec_(nullptr), frameCount_(ZERO) {}
 
 ExtDecoder::~ExtDecoder()
 {
@@ -354,7 +350,7 @@ ExtDecoder::~ExtDecoder()
     }
 }
 
-void ExtDecoder::SetSource(InputDataStream &sourceStream)
+void ExtDecoder::SetSource(InputDataStream& sourceStream)
 {
     stream_ = &sourceStream;
     streamOff_ = sourceStream.Tell();
@@ -378,7 +374,7 @@ static inline float Max(float a, float b)
 }
 
 // LCOV_EXCL_START
-bool ExtDecoder::GetScaledSize(int &dWidth, int &dHeight, float &scale)
+bool ExtDecoder::GetScaledSize(int& dWidth, int& dHeight, float& scale)
 {
     if (info_.isEmpty() && !DecodeHeader()) {
         IMAGE_LOGE("DecodeHeader failed in GetScaledSize!");
@@ -390,8 +386,7 @@ bool ExtDecoder::GetScaledSize(int &dWidth, int &dHeight, float &scale)
     }
     float finalScale = scale;
     if (scale == ZERO) {
-        finalScale = Max(static_cast<float>(dWidth) / info_.width(),
-            static_cast<float>(dHeight) / info_.height());
+        finalScale = Max(static_cast<float>(dWidth) / info_.width(), static_cast<float>(dHeight) / info_.height());
     }
     auto scaledDimension = codec_->getScaledDimensions(finalScale);
     dWidth = scaledDimension.width();
@@ -404,7 +399,8 @@ bool ExtDecoder::GetScaledSize(int &dWidth, int &dHeight, float &scale)
 }
 
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-bool ExtDecoder::GetHardwareScaledSize(int &dWidth, int &dHeight, float &scale) {
+bool ExtDecoder::GetHardwareScaledSize(int& dWidth, int& dHeight, float& scale)
+{
     if (info_.isEmpty() && !DecodeHeader()) {
         IMAGE_LOGE("DecodeHeader failed in GetHardwareScaledSize!");
         return false;
@@ -417,8 +413,7 @@ bool ExtDecoder::GetHardwareScaledSize(int &dWidth, int &dHeight, float &scale) 
     int oriWidth = info_.width();
     int oriHeight = info_.height();
     if (scale == ZERO) {
-        finalScale = Max(static_cast<float>(dWidth) / oriWidth,
-                         static_cast<float>(dHeight) / oriHeight);
+        finalScale = Max(static_cast<float>(dWidth) / oriWidth, static_cast<float>(dHeight) / oriHeight);
     }
     // calculate sample size and dst size for hardware decode
     if (finalScale > HALF) {
@@ -455,7 +450,7 @@ bool ExtDecoder::IsSupportCropOnDecode()
     return IsSupportCropOnDecode(innerRect);
 }
 
-bool ExtDecoder::IsSupportCropOnDecode(SkIRect &target)
+bool ExtDecoder::IsSupportCropOnDecode(SkIRect& target)
 {
     if (info_.isEmpty() && !DecodeHeader()) {
         return false;
@@ -483,7 +478,7 @@ bool ExtDecoder::HasProperty(string key)
     return false;
 }
 
-uint32_t ExtDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t ExtDecoder::GetImageSize(uint32_t index, Size& size)
 {
     IMAGE_LOGD("GetImageSize index:%{public}u", index);
     if (!CheckIndexValied(index)) {
@@ -502,14 +497,13 @@ uint32_t ExtDecoder::GetImageSize(uint32_t index, Size &size)
 }
 // LCOV_EXCL_STOP
 
-static inline bool IsLowDownScale(const Size &size, SkImageInfo &info)
+static inline bool IsLowDownScale(const Size& size, SkImageInfo& info)
 {
-    return size.width < info.width() &&
-        size.height < info.height();
+    return size.width < info.width() && size.height < info.height();
 }
 
 // LCOV_EXCL_START
-static inline bool IsValidCrop(const OHOS::Media::Rect &crop, SkImageInfo &info, SkIRect &out)
+static inline bool IsValidCrop(const OHOS::Media::Rect& crop, SkImageInfo& info, SkIRect& out)
 {
     out = SkIRect::MakeXYWH(crop.left, crop.top, crop.width, crop.height);
     if (out.fLeft < ZERO || out.fTop < ZERO) {
@@ -525,7 +519,7 @@ static inline bool IsValidCrop(const OHOS::Media::Rect &crop, SkImageInfo &info,
 }
 // LCOV_EXCL_STOP
 
-static sk_sp<SkColorSpace> getDesiredColorSpace(SkImageInfo &srcInfo, const PixelDecodeOptions &opts)
+static sk_sp<SkColorSpace> getDesiredColorSpace(SkImageInfo& srcInfo, const PixelDecodeOptions& opts)
 {
     if (opts.plDesiredColorSpace == nullptr) {
         return srcInfo.refColorSpace();
@@ -534,16 +528,16 @@ static sk_sp<SkColorSpace> getDesiredColorSpace(SkImageInfo &srcInfo, const Pixe
 }
 
 // LCOV_EXCL_START
-uint32_t ExtDecoder::CheckDecodeOptions(uint32_t index, const PixelDecodeOptions &opts)
+uint32_t ExtDecoder::CheckDecodeOptions(uint32_t index, const PixelDecodeOptions& opts)
 {
     if (ImageUtils::CheckMulOverflow(dstInfo_.width(), dstInfo_.height(), dstInfo_.bytesPerPixel())) {
-        IMAGE_LOGE("SetDecodeOptions failed, width:%{public}d, height:%{public}d is too large",
-                     dstInfo_.width(), dstInfo_.height());
+        IMAGE_LOGE("SetDecodeOptions failed, width:%{public}d, height:%{public}d is too large", dstInfo_.width(),
+            dstInfo_.height());
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     if (!IsValidCrop(opts.CropRect, info_, dstSubset_)) {
-        IMAGE_LOGE("Invalid crop rect xy [%{public}d x %{public}d], wh [%{public}d x %{public}d]",
-            dstSubset_.left(), dstSubset_.top(), dstSubset_.width(), dstSubset_.height());
+        IMAGE_LOGE("Invalid crop rect xy [%{public}d x %{public}d], wh [%{public}d x %{public}d]", dstSubset_.left(),
+            dstSubset_.top(), dstSubset_.width(), dstSubset_.height());
         return ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -554,7 +548,7 @@ uint32_t ExtDecoder::CheckDecodeOptions(uint32_t index, const PixelDecodeOptions
     return SUCCESS;
 }
 
-uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     if (!CheckIndexValied(index)) {
         IMAGE_LOGE("Invalid index:%{public}u, range:%{public}d", index, frameCount_);
@@ -591,8 +585,8 @@ uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
         if (IsLowDownScale(opts.desiredSize, info_) && GetHardwareScaledSize(dstWidth, dstHeight, scale)) {
             hwDstInfo_ = SkImageInfo::Make(dstWidth, dstHeight, desireColor, desireAlpha, info_.refColorSpace());
         } else {
-            hwDstInfo_ = SkImageInfo::Make(info_.width(), info_.height(),
-                                           desireColor, desireAlpha, info_.refColorSpace());
+            hwDstInfo_ =
+                SkImageInfo::Make(info_.width(), info_.height(), desireColor, desireAlpha, info_.refColorSpace());
         }
         // restore dstWidth and dstHeight
         dstWidth = opts.desiredSize.width;
@@ -600,11 +594,10 @@ uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
     }
 #endif
     if (IsLowDownScale(opts.desiredSize, info_) && GetScaledSize(dstWidth, dstHeight, scale)) {
-        dstInfo_ = SkImageInfo::Make(dstWidth, dstHeight, desireColor, desireAlpha,
-            getDesiredColorSpace(info_, opts));
+        dstInfo_ = SkImageInfo::Make(dstWidth, dstHeight, desireColor, desireAlpha, getDesiredColorSpace(info_, opts));
     } else {
-        dstInfo_ = SkImageInfo::Make(info_.width(), info_.height(),
-            desireColor, desireAlpha, getDesiredColorSpace(info_, opts));
+        dstInfo_ = SkImageInfo::Make(
+            info_.width(), info_.height(), desireColor, desireAlpha, getDesiredColorSpace(info_, opts));
     }
     auto resCode = CheckDecodeOptions(index, opts);
     if (resCode != SUCCESS) {
@@ -616,7 +609,7 @@ uint32_t ExtDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
     return SUCCESS;
 }
 
-uint32_t ExtDecoder::SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &context)
+uint32_t ExtDecoder::SetContextPixelsBuffer(uint64_t byteCount, DecodeContext& context)
 {
     if (byteCount == ZERO) {
         return ERR_IMAGE_INVALID_PARAMETER;
@@ -629,17 +622,15 @@ uint32_t ExtDecoder::SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &c
     return HeapMemAlloc(context, byteCount);
 }
 
-static void DebugInfo(SkImageInfo &info, SkImageInfo &dstInfo, SkCodec::Options &opts)
+static void DebugInfo(SkImageInfo& info, SkImageInfo& dstInfo, SkCodec::Options& opts)
 {
-    IMAGE_LOGD("Decode source info: WH[%{public}d x %{public}d], A %{public}d, C %{public}d.",
-        info.width(), info.height(),
-        info.alphaType(), info.colorType());
-    IMAGE_LOGD("Decode dst info: WH[%{public}d x %{public}d], A %{public}d, C %{public}d.",
-        dstInfo.width(), dstInfo.height(), dstInfo.alphaType(), dstInfo.colorType());
+    IMAGE_LOGD("Decode source info: WH[%{public}d x %{public}d], A %{public}d, C %{public}d.", info.width(),
+        info.height(), info.alphaType(), info.colorType());
+    IMAGE_LOGD("Decode dst info: WH[%{public}d x %{public}d], A %{public}d, C %{public}d.", dstInfo.width(),
+        dstInfo.height(), dstInfo.alphaType(), dstInfo.colorType());
     if (opts.fSubset != nullptr) {
-        IMAGE_LOGD("Decode dstOpts sub: (%{public}d, %{public}d), WH[%{public}d x %{public}d]",
-            opts.fSubset->fLeft, opts.fSubset->fTop,
-            opts.fSubset->width(), opts.fSubset->height());
+        IMAGE_LOGD("Decode dstOpts sub: (%{public}d, %{public}d), WH[%{public}d x %{public}d]", opts.fSubset->fLeft,
+            opts.fSubset->fTop, opts.fSubset->width(), opts.fSubset->height());
     }
 }
 // LCOV_EXCL_STOP
@@ -649,7 +640,7 @@ static uint64_t GetByteSize(int32_t width, int32_t height)
     return static_cast<uint64_t>(width * height + ((width + 1) / NUM_2) * ((height + 1) / NUM_2) * NUM_2);
 }
 
-static void UpdateContextYuvInfo(DecodeContext &context, DestConvertInfo &destInfo)
+static void UpdateContextYuvInfo(DecodeContext& context, DestConvertInfo& destInfo)
 {
     context.yuvInfo.yWidth = static_cast<uint32_t>(destInfo.width);
     context.yuvInfo.yHeight = static_cast<uint32_t>(destInfo.height);
@@ -661,7 +652,7 @@ static void UpdateContextYuvInfo(DecodeContext &context, DestConvertInfo &destIn
     context.yuvInfo.uvOffset = destInfo.uvOffset;
 }
 
-static void FreeContextBuffer(const Media::CustomFreePixelMap &func, AllocatorType allocType, PlImageBuffer &buffer)
+static void FreeContextBuffer(const Media::CustomFreePixelMap& func, AllocatorType allocType, PlImageBuffer& buffer)
 {
     if (func != nullptr) {
         func(buffer.buffer, buffer.context, buffer.bufferSize);
@@ -670,7 +661,7 @@ static void FreeContextBuffer(const Media::CustomFreePixelMap &func, AllocatorTy
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
-        int *fd = static_cast<int *>(buffer.context);
+        int* fd = static_cast<int*>(buffer.context);
         if (buffer.buffer != nullptr) {
             ::munmap(buffer.buffer, buffer.bufferSize);
         }
@@ -680,7 +671,7 @@ static void FreeContextBuffer(const Media::CustomFreePixelMap &func, AllocatorTy
         return;
     } else if (allocType == AllocatorType::DMA_ALLOC) {
         if (buffer.buffer != nullptr) {
-            ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer *>(buffer.context));
+            ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(buffer.context));
             buffer.context = nullptr;
         }
     } else if (allocType == AllocatorType::HEAP_ALLOC) {
@@ -697,17 +688,17 @@ static void FreeContextBuffer(const Media::CustomFreePixelMap &func, AllocatorTy
 #endif
 }
 
-uint32_t ExtDecoder::ConvertFormatToYUV(DecodeContext &context, SkImageInfo &skInfo,
-    uint64_t byteCount, PixelFormat format)
+uint32_t ExtDecoder::ConvertFormatToYUV(
+    DecodeContext& context, SkImageInfo& skInfo, uint64_t byteCount, PixelFormat format)
 {
     ConvertDataInfo srcDataInfo;
     srcDataInfo.buffer = static_cast<uint8_buffer_type>(context.pixelsBuffer.buffer);
     srcDataInfo.bufferSize = byteCount;
-    srcDataInfo.imageSize = {skInfo.width(), skInfo.height()};
+    srcDataInfo.imageSize = { skInfo.width(), skInfo.height() };
     srcDataInfo.pixelFormat = context.pixelFormat;
     srcDataInfo.colorSpace = static_cast<ColorSpace>(context.colorSpace);
 
-    DestConvertInfo destInfo = {skInfo.width(), skInfo.height()};
+    DestConvertInfo destInfo = { skInfo.width(), skInfo.height() };
     destInfo.format = format;
     destInfo.allocType = context.allocatorType;
     auto ret = Media::ImageFormatConvert::ConvertImageFormat(srcDataInfo, destInfo);
@@ -716,18 +707,17 @@ uint32_t ExtDecoder::ConvertFormatToYUV(DecodeContext &context, SkImageInfo &skI
         return ret;
     }
     FreeContextBuffer(context.freeFunc, context.allocatorType, context.pixelsBuffer);
-    SetDecodeContextBuffer(context, context.allocatorType, static_cast<uint8_t *>(destInfo.buffer),
-        destInfo.bufferSize, destInfo.context);
+    SetDecodeContextBuffer(
+        context, context.allocatorType, static_cast<uint8_t*>(destInfo.buffer), destInfo.bufferSize, destInfo.context);
     context.info.pixelFormat = format;
     UpdateContextYuvInfo(context, destInfo);
     return SUCCESS;
 }
 
-static uint32_t RGBxToRGB(uint8_t* srcBuffer, size_t srsSize,
-    uint8_t* dstBuffer, size_t dstSize, size_t pixelCount)
+static uint32_t RGBxToRGB(uint8_t* srcBuffer, size_t srsSize, uint8_t* dstBuffer, size_t dstSize, size_t pixelCount)
 {
-    ExtPixels src = {srcBuffer, srsSize, pixelCount};
-    ExtPixels dst = {dstBuffer, dstSize, pixelCount};
+    ExtPixels src = { srcBuffer, srsSize, pixelCount };
+    ExtPixels dst = { dstBuffer, dstSize, pixelCount };
     auto res = ExtPixelConvert::RGBxToRGB(src, dst);
     if (res != SUCCESS) {
         IMAGE_LOGE("RGBxToRGB failed %{public}d", res);
@@ -750,7 +740,7 @@ uint32_t ExtDecoder::PreDecodeCheck(uint32_t index)
         IMAGE_LOGE("Decode failed, dst info is empty");
         return ERR_IMAGE_DECODE_FAILED;
     }
-        return SUCCESS;
+    return SUCCESS;
 }
 // LCOV_EXCL_STOP
 
@@ -808,7 +798,7 @@ bool ExtDecoder::ResetCodec()
 }
 
 #ifdef JPEG_HW_DECODE_ENABLE
-uint32_t ExtDecoder::DoHardWareDecode(DecodeContext &context)
+uint32_t ExtDecoder::DoHardWareDecode(DecodeContext& context)
 {
     if (HardWareDecode(context) == SUCCESS) {
         return SUCCESS;
@@ -817,7 +807,7 @@ uint32_t ExtDecoder::DoHardWareDecode(DecodeContext &context)
 }
 #endif
 
-uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext& context)
 {
 #ifdef JPEG_HW_DECODE_ENABLE
     if (IsSupportHardwareDecode() && DoHardWareDecode(context) == SUCCESS) {
@@ -859,7 +849,7 @@ uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext &context)
         context.isHardDecode = true;
     }
     uint64_t byteCount = static_cast<uint64_t>(dstInfo_.computeMinByteSize());
-    uint8_t *dstBuffer = nullptr;
+    uint8_t* dstBuffer = nullptr;
     std::unique_ptr<uint8_t[]> tmpBuffer;
     if (dstInfo_.colorType() == SkColorType::kRGB_888x_SkColorType) {
         tmpBuffer = make_unique<uint8_t[]>(byteCount);
@@ -872,7 +862,7 @@ uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext &context)
             return res;
         }
         if (dstBuffer == nullptr) {
-            dstBuffer = static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+            dstBuffer = static_cast<uint8_t*>(context.pixelsBuffer.buffer);
         }
     }
     dstOptions_.fFrameIndex = static_cast<int>(index);
@@ -880,12 +870,10 @@ uint32_t ExtDecoder::Decode(uint32_t index, DecodeContext &context)
     uint64_t rowStride = dstInfo_.minRowBytes64();
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (context.allocatorType == Media::AllocatorType::DMA_ALLOC) {
-        SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*> (context.pixelsBuffer.context);
+        SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(context.pixelsBuffer.context);
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
     }
-    ffrt::submit([skEncodeFormat] {
-        ReportImageType(skEncodeFormat);
-    }, {}, {});
+    ffrt::submit([skEncodeFormat] { ReportImageType(skEncodeFormat); }, {}, {});
 #endif
     IMAGE_LOGD("decode format %{public}d", skEncodeFormat);
     if (skEncodeFormat == SkEncodedImageFormat::kGIF || skEncodeFormat == SkEncodedImageFormat::kWEBP) {
@@ -957,7 +945,7 @@ JpegYuvFmt ExtDecoder::GetJpegYuvOutFmt(PixelFormat desiredFormat)
 }
 // LCOV_EXCL_STOP
 
-uint32_t ExtDecoder::DecodeToYuv420(uint32_t index, DecodeContext &context)
+uint32_t ExtDecoder::DecodeToYuv420(uint32_t index, DecodeContext& context)
 {
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     return 0;
@@ -985,7 +973,7 @@ uint32_t ExtDecoder::DecodeToYuv420(uint32_t index, DecodeContext &context)
         }
     }
     JpegYuvFmt decodeOutFormat = GetJpegYuvOutFmt(context.info.pixelFormat);
-    Size jpgSize = {static_cast<uint32_t>(info_.width()), static_cast<uint32_t>(info_.height())};
+    Size jpgSize = { static_cast<uint32_t>(info_.width()), static_cast<uint32_t>(info_.height()) };
     Size desiredSize = desiredSizeYuv_;
     bool bRet = JpegDecoderYuv::GetScaledSize(jpgSize.width, jpgSize.height, desiredSize.width, desiredSize.height);
     if (!bRet || desiredSize.width == 0 || desiredSize.height == 0) {
@@ -998,10 +986,10 @@ uint32_t ExtDecoder::DecodeToYuv420(uint32_t index, DecodeContext &context)
         IMAGE_LOGE("ExtDecoder::DecodeToYuv420 SetContextPixelsBuffer failed");
         return res;
     }
-    uint8_t *yuvBuffer = static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+    uint8_t* yuvBuffer = static_cast<uint8_t*>(context.pixelsBuffer.buffer);
     std::unique_ptr<JpegDecoderYuv> jpegYuvDecoder_ = std::make_unique<JpegDecoderYuv>();
-    JpegDecoderYuvParameter para = {jpgSize.width, jpgSize.height, jpegBuffer, jpegBufferSize,
-        yuvBuffer, yuvBufferSize, decodeOutFormat, desiredSize.width, desiredSize.height};
+    JpegDecoderYuvParameter para = { jpgSize.width, jpgSize.height, jpegBuffer, jpegBufferSize, yuvBuffer,
+        yuvBufferSize, decodeOutFormat, desiredSize.width, desiredSize.height };
     int retDecode = jpegYuvDecoder_->DoDecode(context, para);
     if (retDecode != JpegYuvDecodeError_Success) {
         IMAGE_LOGE("DecodeToYuv420 DoDecode return %{public}d", retDecode);
@@ -1052,14 +1040,9 @@ void ExtDecoder::ReportImageType(SkEncodedImageFormat skEncodeFormat)
     IMAGE_LOGD("ExtDecoder::ReportImageType format %{public}d start", skEncodeFormat);
     static constexpr char IMAGE_FWK_UE[] = "IMAGE_FWK_UE";
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    int32_t ret = HiSysEventWrite(
-            IMAGE_FWK_UE,
-            "DECODED_IMAGE_TYPE_STATISTICS",
-            HiviewDFX::HiSysEvent::EventType::STATISTIC,
-            "PNAMEID", DEFAULT_PACKAGE_NAME,
-            "PVERSIONID", DEFAULT_VERSION_ID,
-            "IMAGE_TYPE", GetFormatStr(skEncodeFormat)
-    );
+    int32_t ret = HiSysEventWrite(IMAGE_FWK_UE, "DECODED_IMAGE_TYPE_STATISTICS",
+        HiviewDFX::HiSysEvent::EventType::STATISTIC, "PNAMEID", DEFAULT_PACKAGE_NAME, "PVERSIONID", DEFAULT_VERSION_ID,
+        "IMAGE_TYPE", GetFormatStr(skEncodeFormat));
     if (SUCCESS != ret) {
         IMAGE_LOGD("ExtDecoder::ReportImageType failed, ret = %{public}d", ret);
         return;
@@ -1068,8 +1051,8 @@ void ExtDecoder::ReportImageType(SkEncodedImageFormat skEncodeFormat)
     IMAGE_LOGD("ExtDecoder::ReportImageType format %{public}d success", skEncodeFormat);
 }
 #ifdef JPEG_HW_DECODE_ENABLE
-uint32_t ExtDecoder::AllocOutputBuffer(DecodeContext &context,
-    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer)
+uint32_t ExtDecoder::AllocOutputBuffer(
+    DecodeContext& context, OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer)
 {
     uint64_t byteCount = static_cast<uint64_t>(hwDstInfo_.height() * hwDstInfo_.width() * hwDstInfo_.bytesPerPixel());
     uint32_t ret = DmaMemAlloc(context, byteCount, hwDstInfo_);
@@ -1081,7 +1064,7 @@ uint32_t ExtDecoder::AllocOutputBuffer(DecodeContext &context,
         IMAGE_LOGE("Alloc OutputBuffer failed, context is null");
         return ERR_IMAGE_DECODE_ABNORMAL;
     }
-    BufferHandle *handle = (static_cast<SurfaceBuffer*>(context.pixelsBuffer.context))->GetBufferHandle();
+    BufferHandle* handle = (static_cast<SurfaceBuffer*>(context.pixelsBuffer.context))->GetBufferHandle();
     if (outputColorFmt_ == PIXEL_FMT_RGBA_8888) {
         outputBufferSize_.width = static_cast<uint32_t>(handle->stride) / NUM_4;
     } else {
@@ -1093,7 +1076,7 @@ uint32_t ExtDecoder::AllocOutputBuffer(DecodeContext &context,
     return SUCCESS;
 }
 
-bool ExtDecoder::CheckContext(const DecodeContext &context)
+bool ExtDecoder::CheckContext(const DecodeContext& context)
 {
     if (IsYuv420Format(context.info.pixelFormat)) {
         if (outputColorFmt_ == PIXEL_FMT_YCRCB_420_SP) {
@@ -1110,7 +1093,7 @@ bool ExtDecoder::CheckContext(const DecodeContext &context)
 }
 // LCOV_EXCL_STOP
 
-void ExtDecoder::ReleaseOutputBuffer(DecodeContext &context, Media::AllocatorType allocatorType)
+void ExtDecoder::ReleaseOutputBuffer(DecodeContext& context, Media::AllocatorType allocatorType)
 {
     ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(context.pixelsBuffer.context));
     context.pixelsBuffer.buffer = nullptr;
@@ -1120,7 +1103,7 @@ void ExtDecoder::ReleaseOutputBuffer(DecodeContext &context, Media::AllocatorTyp
     context.pixelsBuffer.context = nullptr;
 }
 
-uint32_t ExtDecoder::HardWareDecode(DecodeContext &context)
+uint32_t ExtDecoder::HardWareDecode(DecodeContext& context)
 {
     JpegHardwareDecoder hwDecoder;
     orgImgSize_.width = static_cast<uint32_t>(info_.width());
@@ -1148,7 +1131,7 @@ uint32_t ExtDecoder::HardWareDecode(DecodeContext &context)
 
     SurfaceBuffer* sbuffer = static_cast<SurfaceBuffer*>(context.pixelsBuffer.context);
     if (sbuffer) {
-        OH_NativeBuffer_Planes *planes = nullptr;
+        OH_NativeBuffer_Planes* planes = nullptr;
         GSError retVal = sbuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
         if (retVal != OHOS::GSERROR_OK || planes == nullptr) {
             IMAGE_LOGE("jpeg hardware decode, Get planesInfo failed, retVal:%{public}d", retVal);
@@ -1165,7 +1148,7 @@ uint32_t ExtDecoder::HardWareDecode(DecodeContext &context)
     context.outInfo.size.width = static_cast<uint32_t>(hwDstInfo_.width());
     context.outInfo.size.height = static_cast<uint32_t>(hwDstInfo_.height());
     if (outputColorFmt_ == PIXEL_FMT_YCRCB_420_SP) {
-        context.yuvInfo.imageSize = {hwDstInfo_.width(), hwDstInfo_.height()};
+        context.yuvInfo.imageSize = { hwDstInfo_.width(), hwDstInfo_.height() };
     }
     return SUCCESS;
 }
@@ -1194,7 +1177,7 @@ uint32_t ExtDecoder::HandleGifCache(uint8_t* src, uint8_t* dst, uint64_t rowStri
 
 ExtDecoder::FrameCacheInfo ExtDecoder::InitFrameCacheInfo(const uint64_t rowStride, SkImageInfo info)
 {
-    FrameCacheInfo cacheInfo = {0, 0, 0, 0};
+    FrameCacheInfo cacheInfo = { 0, 0, 0, 0 };
     int width = info.width();
     int height = info.height();
     if (width < 0 || height < 0) {
@@ -1214,8 +1197,8 @@ bool ExtDecoder::FrameCacheInfoIsEqual(ExtDecoder::FrameCacheInfo& src, ExtDecod
         IMAGE_LOGE("FrameCacheInfoIsEqual, incorrect info");
         return false;
     }
-    return (src.byteCount == dst.byteCount) && (src.rowStride == dst.rowStride) &&
-        (src.height == dst.height) && (src.width == dst.width);
+    return (src.byteCount == dst.byteCount) && (src.rowStride == dst.rowStride) && (src.height == dst.height) &&
+           (src.width == dst.width);
 }
 
 uint32_t ExtDecoder::GetFramePixels(SkImageInfo& info, uint8_t* buffer, uint64_t rowStride, SkCodec::Options options)
@@ -1236,7 +1219,7 @@ uint32_t ExtDecoder::GetFramePixels(SkImageInfo& info, uint8_t* buffer, uint64_t
     return SUCCESS;
 }
 
-uint32_t ExtDecoder::GifDecode(uint32_t index, DecodeContext &context, const uint64_t rowStride)
+uint32_t ExtDecoder::GifDecode(uint32_t index, DecodeContext& context, const uint64_t rowStride)
 {
     IMAGE_LOGD("In GifDecoder, frame index %{public}d", index);
     SkCodec::FrameInfo curInfo {};
@@ -1255,14 +1238,14 @@ uint32_t ExtDecoder::GifDecode(uint32_t index, DecodeContext &context, const uin
         }
     }
     ExtDecoder::FrameCacheInfo dstFrameCacheInfo = InitFrameCacheInfo(rowStride, dstInfo_);
-    uint8_t* dstBuffer = static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+    uint8_t* dstBuffer = static_cast<uint8_t*>(context.pixelsBuffer.buffer);
     if (curInfo.fDisposalMethod != SkCodecAnimation::DisposalMethod::kRestorePrevious) {
         if (gifCache_ == nullptr) {
             frameCacheInfo_ = InitFrameCacheInfo(rowStride, dstInfo_);
             if (frameCacheInfo_.byteCount == 0) {
                 return ERR_IMAGE_DECODE_ABNORMAL;
             }
-            gifCache_ = static_cast<uint8_t *>(calloc(frameCacheInfo_.byteCount, 1));
+            gifCache_ = static_cast<uint8_t*>(calloc(frameCacheInfo_.byteCount, 1));
         }
         if (!FrameCacheInfoIsEqual(frameCacheInfo_, dstFrameCacheInfo)) {
             IMAGE_LOGE("Frame info is not equal");
@@ -1283,7 +1266,7 @@ uint32_t ExtDecoder::GifDecode(uint32_t index, DecodeContext &context, const uin
     return GetFramePixels(dstInfo_, dstBuffer, rowStride, dstOptions_);
 }
 
-uint32_t ExtDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t ExtDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     // currently not support increment decode
     return ERR_IMAGE_DATA_UNSUPPORT;
@@ -1333,13 +1316,12 @@ bool ExtDecoder::CheckIndexValied(uint32_t index)
     return static_cast<int32_t>(index) >= ZERO && static_cast<int32_t>(index) < frameCount_;
 }
 
-static uint32_t GetFormatName(SkEncodedImageFormat format, std::string &name)
+static uint32_t GetFormatName(SkEncodedImageFormat format, std::string& name)
 {
     auto formatNameIter = FORMAT_NAME.find(format);
     if (formatNameIter != FORMAT_NAME.end() && !formatNameIter->second.empty()) {
         name = formatNameIter->second;
-        IMAGE_LOGD("GetFormatName: get encoded format name (%{public}d)=>[%{public}s].",
-            format, name.c_str());
+        IMAGE_LOGD("GetFormatName: get encoded format name (%{public}d)=>[%{public}s].", format, name.c_str());
         return SUCCESS;
     }
     IMAGE_LOGE("GetFormatName: get encoded format name failed %{public}d.", format);
@@ -1347,16 +1329,14 @@ static uint32_t GetFormatName(SkEncodedImageFormat format, std::string &name)
 }
 
 // LCOV_EXCL_START
-bool ExtDecoder::ConvertInfoToAlphaType(SkAlphaType &alphaType, AlphaType &outputType)
+bool ExtDecoder::ConvertInfoToAlphaType(SkAlphaType& alphaType, AlphaType& outputType)
 {
     if (info_.isEmpty()) {
         return false;
     }
     alphaType = info_.alphaType();
     auto findItem = std::find_if(ALPHA_TYPE_MAP.begin(), ALPHA_TYPE_MAP.end(),
-        [alphaType](const map<AlphaType, SkAlphaType>::value_type item) {
-        return item.second == alphaType;
-    });
+        [alphaType](const map<AlphaType, SkAlphaType>::value_type item) { return item.second == alphaType; });
     if (findItem == ALPHA_TYPE_MAP.end()) {
         return false;
     }
@@ -1365,16 +1345,15 @@ bool ExtDecoder::ConvertInfoToAlphaType(SkAlphaType &alphaType, AlphaType &outpu
     return true;
 }
 
-bool ExtDecoder::ConvertInfoToColorType(SkColorType &format, PixelFormat &outputFormat)
+bool ExtDecoder::ConvertInfoToColorType(SkColorType& format, PixelFormat& outputFormat)
 {
     if (info_.isEmpty()) {
         return false;
     }
     auto colorType = info_.colorType();
     auto findItem = std::find_if(COLOR_TYPE_MAP.begin(), COLOR_TYPE_MAP.end(),
-        [colorType](const map<PixelFormat, ColorTypeOutput>::value_type item) {
-        return item.second.skFormat == colorType;
-    });
+        [colorType](
+            const map<PixelFormat, ColorTypeOutput>::value_type item) { return item.second.skFormat == colorType; });
     if (findItem == COLOR_TYPE_MAP.end()) {
         return false;
     }
@@ -1383,7 +1362,7 @@ bool ExtDecoder::ConvertInfoToColorType(SkColorType &format, PixelFormat &output
     return true;
 }
 
-SkAlphaType ExtDecoder::ConvertToAlphaType(AlphaType desiredType, AlphaType &outputType)
+SkAlphaType ExtDecoder::ConvertToAlphaType(AlphaType desiredType, AlphaType& outputType)
 {
     if (desiredType != AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN) {
         auto alphaType = ALPHA_TYPE_MAP.find(desiredType);
@@ -1403,7 +1382,7 @@ SkAlphaType ExtDecoder::ConvertToAlphaType(AlphaType desiredType, AlphaType &out
     return SkAlphaType::kPremul_SkAlphaType;
 }
 
-SkColorType ExtDecoder::ConvertToColorType(PixelFormat format, PixelFormat &outputFormat)
+SkColorType ExtDecoder::ConvertToColorType(PixelFormat format, PixelFormat& outputFormat)
 {
     if (format != PixelFormat::UNKNOWN) {
         auto colorType = COLOR_TYPE_MAP.find(format);
@@ -1427,8 +1406,8 @@ SkColorType ExtDecoder::ConvertToColorType(PixelFormat format, PixelFormat &outp
 #ifdef IMAGE_COLORSPACE_FLAG
 static uint32_t u8ToU32(const uint8_t* p)
 {
-    return (p[OFFSET_0] << SHIFT_BITS_24) | (p[OFFSET_1] << SHIFT_BITS_16) |
-        (p[OFFSET_2] << SHIFT_BITS_8) | p[OFFSET_3];
+    return (p[OFFSET_0] << SHIFT_BITS_24) | (p[OFFSET_1] << SHIFT_BITS_16) | (p[OFFSET_2] << SHIFT_BITS_8) |
+           p[OFFSET_3];
 }
 
 struct ICCTag {
@@ -1443,16 +1422,15 @@ struct ColorSpaceNameEnum {
 };
 
 static std::vector<ColorSpaceNameEnum> sColorSpaceNamedMap = {
-    {"Display P3", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3},
-    {"sRGB EOTF with DCI-P3 Color Gamut", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3},
-    {"DCI-P3 D65 Gamut with sRGB Transfer", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3},
-    {"Adobe RGB (1998)", OHOS::ColorManager::ColorSpaceName::ADOBE_RGB},
-    {"DCI P3", OHOS::ColorManager::ColorSpaceName::DCI_P3},
-    {"sRGB", OHOS::ColorManager::ColorSpaceName::SRGB}
+    { "Display P3", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "sRGB EOTF with DCI-P3 Color Gamut", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "DCI-P3 D65 Gamut with sRGB Transfer", OHOS::ColorManager::ColorSpaceName::DISPLAY_P3 },
+    { "Adobe RGB (1998)", OHOS::ColorManager::ColorSpaceName::ADOBE_RGB },
+    { "DCI P3", OHOS::ColorManager::ColorSpaceName::DCI_P3 }, { "sRGB", OHOS::ColorManager::ColorSpaceName::SRGB }
     /*{"BT.2020", OHOS::ColorManager::ColorSpaceName::BT2020}*/
 };
 
-static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorManager::ColorSpaceName &name)
+static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorManager::ColorSpaceName& name)
 {
     if (buf == nullptr || size <= OFFSET_5) {
         return false;
@@ -1480,7 +1458,7 @@ static bool MatchColorSpaceName(const uint8_t* buf, uint32_t size, OHOS::ColorMa
     return false;
 }
 
-static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManager::ColorSpaceName &name)
+static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManager::ColorSpaceName& name)
 {
     if (profile == nullptr || profile->buffer == nullptr) {
         IMAGE_LOGD("profile is nullptr");
@@ -1508,7 +1486,7 @@ static bool GetColorSpaceName(const skcms_ICCProfile* profile, OHOS::ColorManage
 static OHOS::ColorManager::ColorSpaceName GetHeifNclxColor(SkCodec* codec)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
-    auto decoder = reinterpret_cast<HeifDecoder *>(codec->getHeifContext());
+    auto decoder = reinterpret_cast<HeifDecoder*>(codec->getHeifContext());
     if (decoder == nullptr) {
         return ColorManager::NONE;
     }
@@ -1567,8 +1545,7 @@ bool ExtDecoder::IsSupportICCProfile()
 }
 #endif
 
-static uint32_t ProcessWithStreamData(InputDataStream *input,
-    std::function<uint32_t(uint8_t*, size_t)> process)
+static uint32_t ProcessWithStreamData(InputDataStream* input, std::function<uint32_t(uint8_t*, size_t)> process)
 {
     size_t inputSize = input->GetStreamSize();
     if (inputSize == SIZE_ZERO) {
@@ -1589,22 +1566,21 @@ static uint32_t ProcessWithStreamData(InputDataStream *input,
     return process(tmpBuffer.get(), copySize);
 }
 
-static bool ParseExifData(InputDataStream *input, EXIFInfo &info)
+static bool ParseExifData(InputDataStream* input, EXIFInfo& info)
 {
     if (info.IsExifDataParsed()) {
         return true;
     }
     IMAGE_LOGD("ParseExifData enter");
-    auto code = ProcessWithStreamData(input, [&info](uint8_t* buffer, size_t size) {
-        return info.ParseExifData(buffer, size);
-    });
+    auto code = ProcessWithStreamData(
+        input, [&info](uint8_t* buffer, size_t size) { return info.ParseExifData(buffer, size); });
     if (code != SUCCESS) {
         IMAGE_LOGE("Error parsing EXIF: code %{public}d", code);
     }
     return code == SUCCESS;
 }
 
-bool ExtDecoder::GetPropertyCheck(uint32_t index, const std::string &key, uint32_t &res)
+bool ExtDecoder::GetPropertyCheck(uint32_t index, const std::string& key, uint32_t& res)
 {
     if (IsSameTextStr(key, ACTUAL_IMAGE_ENCODED_FORMAT)) {
         res = Media::ERR_MEDIA_VALUE_INVALID;
@@ -1631,7 +1607,7 @@ bool ExtDecoder::GetPropertyCheck(uint32_t index, const std::string &key, uint32
 }
 
 // LCOV_EXCL_START
-static uint32_t GetDelayTime(SkCodec * codec, uint32_t index, int32_t &value)
+static uint32_t GetDelayTime(SkCodec* codec, uint32_t index, int32_t& value)
 {
     if (codec->getEncodedFormat() != SkEncodedImageFormat::kGIF &&
         codec->getEncodedFormat() != SkEncodedImageFormat::kWEBP) {
@@ -1648,7 +1624,7 @@ static uint32_t GetDelayTime(SkCodec * codec, uint32_t index, int32_t &value)
     return SUCCESS;
 }
 
-static uint32_t GetDisposalType(SkCodec * codec, uint32_t index, int32_t &value)
+static uint32_t GetDisposalType(SkCodec* codec, uint32_t index, int32_t& value)
 {
     if (codec->getEncodedFormat() != SkEncodedImageFormat::kGIF) {
         IMAGE_LOGE("[GetDisposalType] Should not get disposal type in %{public}d", codec->getEncodedFormat());
@@ -1665,7 +1641,7 @@ static uint32_t GetDisposalType(SkCodec * codec, uint32_t index, int32_t &value)
 }
 // LCOV_EXCL_STOP
 
-static uint32_t GetLoopCount(SkCodec *codec, int32_t &value)
+static uint32_t GetLoopCount(SkCodec* codec, int32_t& value)
 {
     if (codec->getEncodedFormat() != SkEncodedImageFormat::kGIF) {
         IMAGE_LOGE("[GetLoopCount] Should not get loop count in %{public}d", codec->getEncodedFormat());
@@ -1684,7 +1660,7 @@ static uint32_t GetLoopCount(SkCodec *codec, int32_t &value)
 }
 
 // LCOV_EXCL_START
-uint32_t ExtDecoder::GetImagePropertyInt(uint32_t index, const std::string &key, int32_t &value)
+uint32_t ExtDecoder::GetImagePropertyInt(uint32_t index, const std::string& key, int32_t& value)
 {
     IMAGE_LOGD("[GetImagePropertyInt] enter ExtDecoder plugin, key:%{public}s", key.c_str());
     uint32_t res = Media::ERR_IMAGE_DATA_ABNORMAL;
@@ -1718,7 +1694,7 @@ uint32_t ExtDecoder::GetImagePropertyInt(uint32_t index, const std::string &key,
     return Media::ERR_MEDIA_VALUE_INVALID;
 }
 
-uint32_t ExtDecoder::GetImagePropertyString(uint32_t index, const std::string &key, std::string &value)
+uint32_t ExtDecoder::GetImagePropertyString(uint32_t index, const std::string& key, std::string& value)
 {
     IMAGE_LOGD("[GetImagePropertyString] enter jpeg plugin, key:%{public}s", key.c_str());
     uint32_t res = Media::ERR_IMAGE_DATA_ABNORMAL;
@@ -1763,7 +1739,7 @@ uint32_t ExtDecoder::GetImagePropertyString(uint32_t index, const std::string &k
 }
 // LCOV_EXCL_STOP
 
-uint32_t ExtDecoder::GetMakerImagePropertyString(const std::string &key, std::string &value)
+uint32_t ExtDecoder::GetMakerImagePropertyString(const std::string& key, std::string& value)
 {
     if (exifInfo_.makerInfoTagValueMap.find(key) != exifInfo_.makerInfoTagValueMap.end()) {
         value = exifInfo_.makerInfoTagValueMap[key];
@@ -1772,30 +1748,28 @@ uint32_t ExtDecoder::GetMakerImagePropertyString(const std::string &key, std::st
     return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
 }
 
-uint32_t ExtDecoder::ModifyImageProperty(uint32_t index, const std::string &key,
-    const std::string &value, const std::string &path)
+uint32_t ExtDecoder::ModifyImageProperty(
+    uint32_t index, const std::string& key, const std::string& value, const std::string& path)
 {
     IMAGE_LOGD("[ModifyImageProperty] with key:%{public}s", key.c_str());
     return exifInfo_.ModifyExifData(key, value, path);
 }
 
-uint32_t ExtDecoder::ModifyImageProperty(uint32_t index, const std::string &key,
-    const std::string &value, const int fd)
+uint32_t ExtDecoder::ModifyImageProperty(uint32_t index, const std::string& key, const std::string& value, const int fd)
 {
-    IMAGE_LOGD("[ModifyImageProperty] with fd:%{public}d, key:%{public}s, value:%{public}s",
-        fd, key.c_str(), value.c_str());
+    IMAGE_LOGD(
+        "[ModifyImageProperty] with fd:%{public}d, key:%{public}s, value:%{public}s", fd, key.c_str(), value.c_str());
     return exifInfo_.ModifyExifData(key, value, fd);
 }
 
-uint32_t ExtDecoder::ModifyImageProperty(uint32_t index, const std::string &key,
-    const std::string &value, uint8_t *data, uint32_t size)
+uint32_t ExtDecoder::ModifyImageProperty(
+    uint32_t index, const std::string& key, const std::string& value, uint8_t* data, uint32_t size)
 {
-    IMAGE_LOGD("[ModifyImageProperty] with key:%{public}s, value:%{public}s",
-        key.c_str(), value.c_str());
+    IMAGE_LOGD("[ModifyImageProperty] with key:%{public}s, value:%{public}s", key.c_str(), value.c_str());
     return exifInfo_.ModifyExifData(key, value, data, size);
 }
 
-uint32_t ExtDecoder::GetFilterArea(const int &privacyType, std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+uint32_t ExtDecoder::GetFilterArea(const int& privacyType, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
 {
     IMAGE_LOGD("[GetFilterArea] with privacyType:%{public}d ", privacyType);
     if (!CheckCodec()) {
@@ -1821,7 +1795,7 @@ uint32_t ExtDecoder::GetFilterArea(const int &privacyType, std::vector<std::pair
     });
 }
 
-uint32_t ExtDecoder::GetTopLevelImageNum(uint32_t &num)
+uint32_t ExtDecoder::GetTopLevelImageNum(uint32_t& num)
 {
     if (!CheckIndexValied(SIZE_ZERO) && frameCount_ <= ZERO) {
         return ERR_IMAGE_DECODE_HEAD_ABNORMAL;
@@ -1831,18 +1805,19 @@ uint32_t ExtDecoder::GetTopLevelImageNum(uint32_t &num)
 }
 
 // LCOV_EXCL_START
-bool ExtDecoder::IsSupportHardwareDecode() {
+bool ExtDecoder::IsSupportHardwareDecode()
+{
     if (info_.isEmpty() && !DecodeHeader()) {
         return false;
     }
-    if (!(ImageSystemProperties::GetHardWareDecodeEnabled()
-        && codec_->getEncodedFormat() == SkEncodedImageFormat::kJPEG)) {
+    if (!(ImageSystemProperties::GetHardWareDecodeEnabled() &&
+            codec_->getEncodedFormat() == SkEncodedImageFormat::kJPEG)) {
         return false;
     }
     int width = info_.width();
     int height = info_.height();
-    return width >= HARDWARE_MIN_DIM && width <= HARDWARE_MAX_DIM
-        && height >= HARDWARE_MIN_DIM && height <= HARDWARE_MAX_DIM;
+    return width >= HARDWARE_MIN_DIM && width <= HARDWARE_MAX_DIM && height >= HARDWARE_MIN_DIM &&
+           height <= HARDWARE_MAX_DIM;
 }
 // LCOV_EXCL_STOP
 
@@ -1854,12 +1829,12 @@ bool ExtDecoder::IsYuv420Format(PixelFormat format) const
     return false;
 }
 
-bool ExtDecoder::IsHeifToYuvDecode(const DecodeContext &context) const
+bool ExtDecoder::IsHeifToYuvDecode(const DecodeContext& context) const
 {
     return codec_->getEncodedFormat() == SkEncodedImageFormat::kHEIF && IsYuv420Format(context.info.pixelFormat);
 }
 
-uint32_t ExtDecoder::DoHeifToYuvDecode(OHOS::ImagePlugin::DecodeContext &context)
+uint32_t ExtDecoder::DoHeifToYuvDecode(OHOS::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     auto decoder = reinterpret_cast<HeifDecoder*>(codec_->getHeifContext());
@@ -1872,10 +1847,10 @@ uint32_t ExtDecoder::DoHeifToYuvDecode(OHOS::ImagePlugin::DecodeContext &context
         return allocRet;
     }
     auto dstBuffer = reinterpret_cast<SurfaceBuffer*>(context.pixelsBuffer.context);
-    decoder->setOutputColor(context.info.pixelFormat
-        == PixelFormat::NV12 ? kHeifColorFormat_NV12 : kHeifColorFormat_NV21);
-    decoder->setDstBuffer(reinterpret_cast<uint8_t *>(context.pixelsBuffer.buffer),
-                          dstBuffer->GetStride(), context.pixelsBuffer.context);
+    decoder->setOutputColor(
+        context.info.pixelFormat == PixelFormat::NV12 ? kHeifColorFormat_NV12 : kHeifColorFormat_NV21);
+    decoder->setDstBuffer(
+        reinterpret_cast<uint8_t*>(context.pixelsBuffer.buffer), dstBuffer->GetStride(), context.pixelsBuffer.context);
     bool decodeRet = decoder->decode(nullptr);
     if (!decodeRet) {
         decoder->getErrMsg(context.hardDecodeError);
@@ -1889,12 +1864,12 @@ uint32_t ExtDecoder::DoHeifToYuvDecode(OHOS::ImagePlugin::DecodeContext &context
 bool ExtDecoder::IsHeifToSingleHdrDecode(const DecodeContext& context) const
 {
     return codec_->getEncodedFormat() == SkEncodedImageFormat::kHEIF &&
-        (context.info.pixelFormat == PixelFormat::RGBA_1010102 ||
-         context.info.pixelFormat == PixelFormat::YCBCR_P010 ||
-         context.info.pixelFormat == PixelFormat::YCRCB_P010);
+           (context.info.pixelFormat == PixelFormat::RGBA_1010102 ||
+               context.info.pixelFormat == PixelFormat::YCBCR_P010 ||
+               context.info.pixelFormat == PixelFormat::YCRCB_P010);
 }
 
-uint32_t ExtDecoder::DoHeifToSingleHdrDecode(DecodeContext &context)
+uint32_t ExtDecoder::DoHeifToSingleHdrDecode(DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     auto decoder = reinterpret_cast<HeifDecoder*>(codec_->getHeifContext());
@@ -1920,8 +1895,8 @@ uint32_t ExtDecoder::DoHeifToSingleHdrDecode(DecodeContext &context)
     auto formatSearch = HEIF_FORMAT_MAP.find(context.info.pixelFormat);
     heifFormat = (formatSearch != HEIF_FORMAT_MAP.end()) ? formatSearch->second : kHeifColorFormat_RGBA_1010102;
     decoder->setOutputColor(heifFormat);
-    decoder->setDstBuffer(reinterpret_cast<uint8_t*>(context.pixelsBuffer.buffer),
-        dstBuffer->GetStride(), context.pixelsBuffer.context);
+    decoder->setDstBuffer(
+        reinterpret_cast<uint8_t*>(context.pixelsBuffer.buffer), dstBuffer->GetStride(), context.pixelsBuffer.context);
     bool decodeRet = decoder->decode(nullptr);
     if (!decodeRet) {
         decoder->getErrMsg(context.hardDecodeError);
@@ -2001,8 +1976,8 @@ bool ExtDecoder::DecodeHeifGainMap(DecodeContext& context)
         return false;
     }
     IMAGE_LOGD("DecodeHeifGainmap size:%{public}d-%{public}d", width, height);
-    SkImageInfo dstInfo = SkImageInfo::Make(static_cast<int>(width), static_cast<int>(height),
-        dstInfo_.colorType(), dstInfo_.alphaType(), dstInfo_.refColorSpace());
+    SkImageInfo dstInfo = SkImageInfo::Make(static_cast<int>(width), static_cast<int>(height), dstInfo_.colorType(),
+        dstInfo_.alphaType(), dstInfo_.refColorSpace());
     uint64_t byteCount = static_cast<uint64_t>(dstInfo.computeMinByteSize());
     context.info.size.width = width;
     context.info.size.height = height;
@@ -2044,9 +2019,9 @@ bool ExtDecoder::GetHeifHdrColorSpace(ColorManager::ColorSpaceName& gainmap, Col
     HeifFrameInfo tmapInfo;
     decoder->getTmapInfo(&tmapInfo);
     if (tmapInfo.hasNclxColor) {
-        hdr = ColorUtils::CicpToColorSpace(tmapInfo.nclxColor.colorPrimaries,
-            tmapInfo.nclxColor.transferCharacteristics, tmapInfo.nclxColor.matrixCoefficients,
-            tmapInfo.nclxColor.fullRangeFlag);
+        hdr =
+            ColorUtils::CicpToColorSpace(tmapInfo.nclxColor.colorPrimaries, tmapInfo.nclxColor.transferCharacteristics,
+                tmapInfo.nclxColor.matrixCoefficients, tmapInfo.nclxColor.fullRangeFlag);
     }
     return true;
 #endif
@@ -2058,7 +2033,7 @@ uint32_t ExtDecoder::GetHeifParseErr()
     return heifParseErr_;
 }
 
-void ExtDecoder::SetHeifDecodeError(OHOS::ImagePlugin::DecodeContext &context)
+void ExtDecoder::SetHeifDecodeError(OHOS::ImagePlugin::DecodeContext& context)
 {
 #ifdef HEIF_HW_DECODE_ENABLE
     if (codec_ == nullptr || codec_->getEncodedFormat() != SkEncodedImageFormat::kHEIF) {
@@ -2099,7 +2074,7 @@ void ExtDecoder::SetHeifParseError()
     if (fileLength <= 0) {
         return;
     }
-    uint8_t *fileMem = reinterpret_cast<uint8_t*>(malloc(fileLength));
+    uint8_t* fileMem = reinterpret_cast<uint8_t*>(malloc(fileLength));
     if (fileMem == nullptr) {
         return;
     }

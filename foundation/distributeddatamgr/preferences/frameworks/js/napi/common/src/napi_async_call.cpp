@@ -18,8 +18,8 @@
 
 namespace OHOS {
 namespace PreferencesJsKit {
-bool g_async = true;  // do not reset the value, used in DECLARE_NAPI_FUNCTION_WITH_DATA only
-bool g_sync = !g_async;  // do not reset the value, used in DECLARE_NAPI_FUNCTION_WITH_DATA only
+bool g_async = true;    // do not reset the value, used in DECLARE_NAPI_FUNCTION_WITH_DATA only
+bool g_sync = !g_async; // do not reset the value, used in DECLARE_NAPI_FUNCTION_WITH_DATA only
 static constexpr int64_t ASYNC_PROCESS_WARING_TIME = 500;
 
 void BaseContext::SetAction(
@@ -29,7 +29,7 @@ void BaseContext::SetAction(
     size_t argc = MAX_INPUT_COUNT;
     napi_value self = nullptr;
     napi_value argv[MAX_INPUT_COUNT] = { nullptr };
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &self, &data);
     napi_is_sendable(env, self, &sendable_);
     napi_valuetype valueType = napi_undefined;
@@ -41,7 +41,7 @@ void BaseContext::SetAction(
         }
     }
     if (data) {
-        isAsync_ = *reinterpret_cast<bool *>(data);
+        isAsync_ = *reinterpret_cast<bool*>(data);
     }
 
     // int -->input_(env, argc, argv, self)
@@ -79,7 +79,7 @@ BaseContext::~BaseContext()
     env_ = nullptr;
 }
 
-void AsyncCall::SetBusinessError(napi_env env, napi_value *businessError, std::shared_ptr<JSError> error)
+void AsyncCall::SetBusinessError(napi_env env, napi_value* businessError, std::shared_ptr<JSError> error)
 {
     napi_value code = nullptr;
     napi_value msg = nullptr;
@@ -96,12 +96,12 @@ void AsyncCall::SetBusinessError(napi_env env, napi_value *businessError, std::s
     }
 }
 
-napi_value AsyncCall::Call(napi_env env, std::shared_ptr<BaseContext> context, const std::string &name)
+napi_value AsyncCall::Call(napi_env env, std::shared_ptr<BaseContext> context, const std::string& name)
 {
     return context->isAsync_ ? Async(env, context, name) : Sync(env, context);
 }
 
-napi_value AsyncCall::Async(napi_env env, std::shared_ptr<BaseContext> context, const std::string &name)
+napi_value AsyncCall::Async(napi_env env, std::shared_ptr<BaseContext> context, const std::string& name)
 {
     napi_value promise = nullptr;
 
@@ -118,7 +118,7 @@ napi_value AsyncCall::Async(napi_env env, std::shared_ptr<BaseContext> context, 
     napi_create_string_utf8(env, name_resource.c_str(), NAPI_AUTO_LENGTH, &resource);
     // create async work, execute function is OnExecute, complete function is OnComplete
     napi_create_async_work(env, nullptr, resource, AsyncCall::OnExecute, AsyncCall::OnComplete,
-                           reinterpret_cast<void *>(context.get()), &context->work_);
+        reinterpret_cast<void*>(context.get()), &context->work_);
     // add async work to execute queue
     napi_queue_async_work_with_qos(env, context->work_, napi_qos_user_initiated);
     auto end_time = std::chrono::steady_clock::now();
@@ -131,23 +131,23 @@ napi_value AsyncCall::Async(napi_env env, std::shared_ptr<BaseContext> context, 
 
 napi_value AsyncCall::Sync(napi_env env, std::shared_ptr<BaseContext> context)
 {
-    OnExecute(env, reinterpret_cast<void *>(context.get()));
-    OnComplete(env, reinterpret_cast<void *>(context.get()));
+    OnExecute(env, reinterpret_cast<void*>(context.get()));
+    OnComplete(env, reinterpret_cast<void*>(context.get()));
     return context->result_;
 }
 
-void AsyncCall::OnExecute(napi_env env, void *data)
+void AsyncCall::OnExecute(napi_env env, void* data)
 {
-    BaseContext *context = reinterpret_cast<BaseContext *>(data);
+    BaseContext* context = reinterpret_cast<BaseContext*>(data);
     if (context->exec_) {
         context->execCode_ = context->exec_();
     }
     context->exec_ = nullptr;
 }
 
-void AsyncCall::OnComplete(napi_env env, void *data)
+void AsyncCall::OnComplete(napi_env env, void* data)
 {
-    BaseContext *context = reinterpret_cast<BaseContext *>(data);
+    BaseContext* context = reinterpret_cast<BaseContext*>(data);
     if (context->execCode_ != NativePreferences::E_OK) {
         context->SetError(std::make_shared<InnerError>(context->execCode_));
         LOG_ERROR("The async execute status is %{public}d", context->execCode_);
@@ -159,15 +159,15 @@ void AsyncCall::OnComplete(napi_env env, void *data)
     context->output_ = nullptr;
 }
 
-void AsyncCall::OnComplete(napi_env env, napi_status status, void *data)
+void AsyncCall::OnComplete(napi_env env, napi_status status, void* data)
 {
     OnComplete(env, data);
     OnReturn(env, status, data);
 }
 
-void AsyncCall::OnReturn(napi_env env, napi_status status, void *data)
+void AsyncCall::OnReturn(napi_env env, napi_status status, void* data)
 {
-    BaseContext *context = reinterpret_cast<BaseContext *>(data);
+    BaseContext* context = reinterpret_cast<BaseContext*>(data);
     napi_value result[ARG_BUTT] = { 0 };
     // if out function status is ok then async renturn output data, else return error.
     if (context->error == nullptr) {

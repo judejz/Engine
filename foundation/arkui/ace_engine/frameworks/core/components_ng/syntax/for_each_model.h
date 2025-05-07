@@ -55,6 +55,6 @@ public:
 
     virtual void OnMove(std::function<void(int32_t, int32_t)>&& onMove) = 0;
 };
-} // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_FOR_EACH_H

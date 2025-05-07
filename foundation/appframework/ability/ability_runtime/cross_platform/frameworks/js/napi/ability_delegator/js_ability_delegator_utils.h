@@ -27,7 +27,7 @@ namespace OHOS {
 namespace AbilityDelegatorJs {
 napi_value CreateJsAbilityDelegator(napi_env env);
 napi_value CreateJsAbilityDelegatorArguments(
-    napi_env env, const std::shared_ptr<AbilityDelegatorArgs> &abilityDelegatorArgs);
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+    napi_env env, const std::shared_ptr<AbilityDelegatorArgs>& abilityDelegatorArgs);
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
 #endif // OHOS_ABILITY_RUNTIME_JS_ABILITY_DELEGATOR_UTILS_H

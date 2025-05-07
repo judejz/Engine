@@ -26,10 +26,10 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    static PolicyConfigData::ScreenSetting defaultScreenSetting;
-    static PolicyConfigData::StrategyConfigMap defaultStrategyConfigMap;
-    const std::string NULL_STRATEGY_CONFIG_NAME = "null";
-}
+static PolicyConfigData::ScreenSetting defaultScreenSetting;
+static PolicyConfigData::StrategyConfigMap defaultStrategyConfigMap;
+const std::string NULL_STRATEGY_CONFIG_NAME = "null";
+} // namespace
 
 HgmMultiAppStrategy::HgmMultiAppStrategy()
     : screenSettingCache_(defaultScreenSetting), strategyConfigMapCache_(defaultStrategyConfigMap)
@@ -49,13 +49,13 @@ HgmErrCode HgmMultiAppStrategy::HandlePkgsEvent(const std::vector<std::string>& 
         }
         pkgs_ = pkgs;
         // update pid of pkg
-        for (auto &it : foregroundPidAppMap_) {
+        for (auto& it : foregroundPidAppMap_) {
             backgroundPid_.Put(it.first);
         }
         foregroundPidAppMap_.clear();
         pidAppTypeMap_.clear();
         CheckPackageInConfigList(pkgs_);
-        for (auto &param : pkgs_) {
+        for (auto& param : pkgs_) {
             RS_TRACE_NAME_FMT("pkg update:%s", param.c_str());
             HGM_LOGI("pkg update:%{public}s", param.c_str());
             auto [pkgName, pid, appType] = AnalyzePkgParam(param);
@@ -74,10 +74,9 @@ HgmErrCode HgmMultiAppStrategy::HandlePkgsEvent(const std::vector<std::string>& 
 
 void HgmMultiAppStrategy::HandleTouchInfo(const TouchInfo& touchInfo)
 {
-    RS_TRACE_NAME_FMT("[HandleTouchInfo] pkgName:%s, touchState:%d",
-        touchInfo.pkgName.c_str(), touchInfo.touchState);
-    HGM_LOGD("touch info update, pkgName:%{public}s, touchState:%{public}d",
-        touchInfo.pkgName.c_str(), touchInfo.touchState);
+    RS_TRACE_NAME_FMT("[HandleTouchInfo] pkgName:%s, touchState:%d", touchInfo.pkgName.c_str(), touchInfo.touchState);
+    HGM_LOGD("touch info update, pkgName:%{public}s, touchState:%{public}d", touchInfo.pkgName.c_str(),
+        touchInfo.touchState);
     {
         std::lock_guard<std::mutex> lock(touchInfoMutex_);
         touchInfo_ = { touchInfo.pkgName, touchInfo.touchState, touchInfo.upExpectFps };
@@ -107,14 +106,14 @@ void HgmMultiAppStrategy::CalcVote()
     static std::mutex calcVoteMutex;
     std::unique_lock<std::mutex> lock(calcVoteMutex);
     voteRes_ = { HGM_ERROR, {
-        .min = OledRefreshRate::OLED_NULL_HZ,
-        .max = OledRefreshRate::OLED_120_HZ,
-        .dynamicMode = DynamicModeType::TOUCH_ENABLED,
-        .isFactor = false,
-        .drawMin = OledRefreshRate::OLED_NULL_HZ,
-        .drawMax = OledRefreshRate::OLED_120_HZ,
-        .down = OledRefreshRate::OLED_120_HZ,
-    }};
+                                .min = OledRefreshRate::OLED_NULL_HZ,
+                                .max = OledRefreshRate::OLED_120_HZ,
+                                .dynamicMode = DynamicModeType::TOUCH_ENABLED,
+                                .isFactor = false,
+                                .drawMin = OledRefreshRate::OLED_NULL_HZ,
+                                .drawMax = OledRefreshRate::OLED_120_HZ,
+                                .down = OledRefreshRate::OLED_120_HZ,
+                            } };
     {
         std::lock_guard<std::mutex> lock(touchInfoMutex_);
         uniqueTouchInfo_ = std::make_unique<TouchInfo>(touchInfo_);
@@ -151,8 +150,8 @@ void HgmMultiAppStrategy::CalcVote()
     UpdateStrategyByTouch(voteRes_.second, "", true);
     uniqueTouchInfo_ = nullptr;
 
-    HGM_LOGD("final apps res: %{public}d, [%{public}d, %{public}d]",
-        voteRes_.first, voteRes_.second.min, voteRes_.second.max);
+    HGM_LOGD("final apps res: %{public}d, [%{public}d, %{public}d]", voteRes_.first, voteRes_.second.min,
+        voteRes_.second.max);
 
     OnStrategyChange();
 }
@@ -182,14 +181,14 @@ bool HgmMultiAppStrategy::CheckPidValid(pid_t pid)
 std::string HgmMultiAppStrategy::GetAppStrategyConfigName(const std::string& pkgName)
 {
     std::unique_lock<std::mutex> cacheLock(updateCacheMutex_);
-    auto &appConfigMap = screenSettingCache_.appList;
+    auto& appConfigMap = screenSettingCache_.appList;
     if (appConfigMap.find(pkgName) != appConfigMap.end()) {
         return appConfigMap.at(pkgName);
     }
     std::lock_guard<std::mutex> lock(pidAppTypeMutex_);
     if (pidAppTypeMap_.find(pkgName) != pidAppTypeMap_.end()) {
-        auto &appType = pidAppTypeMap_.at(pkgName).second;
-        auto &appTypes = screenSettingCache_.appTypes;
+        auto& appType = pidAppTypeMap_.at(pkgName).second;
+        auto& appTypes = screenSettingCache_.appTypes;
         if (appTypes.find(appType) != appTypes.end()) {
             return appTypes.at(appType);
         }
@@ -239,7 +238,7 @@ void HgmMultiAppStrategy::CleanApp(pid_t pid)
 void HgmMultiAppStrategy::UpdateXmlConfigCache()
 {
     std::unique_lock<std::mutex> lock(updateCacheMutex_);
-    auto &hgmCore = HgmCore::Instance();
+    auto& hgmCore = HgmCore::Instance();
     auto frameRateMgr = hgmCore.GetFrameRateMgr();
 
     auto configData = hgmCore.GetPolicyConfigData();
@@ -257,7 +256,7 @@ void HgmMultiAppStrategy::UpdateXmlConfigCache()
         HGM_LOGD("curScreenStrategyId not existed: %{public}s", curScreenStrategyId.c_str());
         return;
     }
-    auto &screenConfig = configData->screenConfigs_[curScreenStrategyId];
+    auto& screenConfig = configData->screenConfigs_[curScreenStrategyId];
 
     auto curRefreshRateMode = std::to_string(frameRateMgr->GetCurRefreshRateMode());
     if (screenConfig.find(curRefreshRateMode) == screenConfig.end()) {
@@ -312,7 +311,7 @@ HgmErrCode HgmMultiAppStrategy::GetAppStrategyConfig(
 void HgmMultiAppStrategy::UseStrategyNum()
 {
     std::unique_lock<std::mutex> lock(updateCacheMutex_);
-    auto &strategyName = screenSettingCache_.multiAppStrategyName;
+    auto& strategyName = screenSettingCache_.multiAppStrategyName;
     RS_TRACE_NAME_FMT("[UseStrategyNum] strategyName:%s", strategyName.c_str());
     if (strategyConfigMapCache_.find(strategyName) != strategyConfigMapCache_.end()) {
         voteRes_.first = EXEC_SUCCESS;
@@ -341,7 +340,7 @@ void HgmMultiAppStrategy::UseMax()
     RS_TRACE_FUNC();
     std::lock_guard<std::mutex> lock(pkgsMutex_);
     PolicyConfigData::StrategyConfig pkgStrategyConfig;
-    for (const auto &param : pkgs_) {
+    for (const auto& param : pkgs_) {
         auto [pkgName, pid, appType] = AnalyzePkgParam(param);
         if (GetAppStrategyConfig(pkgName, pkgStrategyConfig) != EXEC_SUCCESS) {
             continue;
@@ -349,14 +348,14 @@ void HgmMultiAppStrategy::UseMax()
         auto isVoteSuccess = voteRes_.first;
         OnLightFactor(pkgStrategyConfig);
         UpdateStrategyByTouch(pkgStrategyConfig, pkgName);
-        HGM_LOGD("app %{public}s res: [%{public}d, %{public}d]",
-            pkgName.c_str(), voteRes_.second.min, voteRes_.second.max);
+        HGM_LOGD(
+            "app %{public}s res: [%{public}d, %{public}d]", pkgName.c_str(), voteRes_.second.min, voteRes_.second.max);
         if (isVoteSuccess != EXEC_SUCCESS) {
             voteRes_.first = EXEC_SUCCESS;
             voteRes_.second = pkgStrategyConfig;
             continue;
         }
-        auto &strategyRes = voteRes_.second;
+        auto& strategyRes = voteRes_.second;
         strategyRes.min = strategyRes.min > pkgStrategyConfig.min ? strategyRes.min : pkgStrategyConfig.min;
         strategyRes.max = strategyRes.max > pkgStrategyConfig.max ? strategyRes.max : pkgStrategyConfig.max;
     }
@@ -427,13 +426,13 @@ void HgmMultiAppStrategy::UpdateStrategyByTouch(
 
         auto touchInfo = std::move(uniqueTouchInfo_);
         if (touchInfo->touchState == TouchState::DOWN_STATE) {
-            RS_TRACE_NAME_FMT("[UpdateStrategyByTouch] state:%d, downFps:%d force update",
-                touchInfo->touchState, strategy.down);
+            RS_TRACE_NAME_FMT(
+                "[UpdateStrategyByTouch] state:%d, downFps:%d force update", touchInfo->touchState, strategy.down);
             strategy.min = settingStrategy.down;
             strategy.max = settingStrategy.down;
         } else if (touchInfo->touchState == TouchState::UP_STATE && touchInfo->upExpectFps > 0) {
-            RS_TRACE_NAME_FMT("[UpdateStrategyByTouch] state:%d, upExpectFps:%d force update",
-                touchInfo->touchState, touchInfo->upExpectFps);
+            RS_TRACE_NAME_FMT("[UpdateStrategyByTouch] state:%d, upExpectFps:%d force update", touchInfo->touchState,
+                touchInfo->upExpectFps);
             strategy.min = touchInfo->upExpectFps;
             strategy.max = touchInfo->upExpectFps;
         }
@@ -443,8 +442,8 @@ void HgmMultiAppStrategy::UpdateStrategyByTouch(
         }
         auto touchInfo = std::move(uniqueTouchInfo_);
         if (touchInfo->touchState == TouchState::DOWN_STATE) {
-            RS_TRACE_NAME_FMT("[UpdateStrategyByTouch] pkgName:%s, state:%d, downFps:%d",
-                pkgName.c_str(), touchInfo->touchState, strategy.down);
+            RS_TRACE_NAME_FMT("[UpdateStrategyByTouch] pkgName:%s, state:%d, downFps:%d", pkgName.c_str(),
+                touchInfo->touchState, strategy.down);
             strategy.min = strategy.down;
             strategy.max = strategy.down;
             voteRes_.first = EXEC_SUCCESS;
@@ -461,11 +460,9 @@ void HgmMultiAppStrategy::UpdateStrategyByTouch(
 void HgmMultiAppStrategy::OnStrategyChange()
 {
     HGM_LOGD("multi app strategy change: [%{public}d, %{public}d]", voteRes_.second.min, voteRes_.second.max);
-    for (const auto &callback : strategyChangeCallbacks_) {
+    for (const auto& callback : strategyChangeCallbacks_) {
         if (callback != nullptr && handler_ != nullptr) {
-            handler_->PostTask([callback, strategy = voteRes_.second] () {
-                callback(strategy);
-            });
+            handler_->PostTask([callback, strategy = voteRes_.second]() { callback(strategy); });
         }
     }
 }
@@ -486,12 +483,12 @@ void HgmMultiAppStrategy::CheckPackageInConfigList(const std::vector<std::string
     if (videoConfigFromHgm.empty() || pkgs.size() > 1) {
         return;
     }
-    for (auto &param: pkgs) {
+    for (auto& param : pkgs) {
         std::string pkgNameForCheck = param.substr(0, param.find(':'));
         // 1 means crop source tuning
         if (videoConfigFromHgm[pkgNameForCheck] == "1") {
             rsCommonHook.SetVideoSurfaceFlag(true);
-        // 2 means skip hardware disabled by hwc node and background alpha
+            // 2 means skip hardware disabled by hwc node and background alpha
         } else if (videoConfigFromHgm[pkgNameForCheck] == "2") {
             rsCommonHook.SetHardwareEnabledByHwcnodeBelowSelfInAppFlag(true);
             rsCommonHook.SetHardwareEnabledByBackgroundAlphaFlag(true);

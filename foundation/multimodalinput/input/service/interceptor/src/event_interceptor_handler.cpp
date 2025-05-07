@@ -36,8 +36,7 @@ void EventInterceptorHandler::HandleKeyEvent(const std::shared_ptr<KeyEvent> key
 {
     CHKPV(keyEvent);
     if (OnHandleEvent(keyEvent)) {
-        MMI_HILOGD("KeyEvent filter find a keyEvent from Original event keyCode:%{public}d",
-            keyEvent->GetKeyCode());
+        MMI_HILOGD("KeyEvent filter find a keyEvent from Original event keyCode:%{public}d", keyEvent->GetKeyCode());
         BytraceAdapter::StartBytrace(keyEvent, BytraceAdapter::KEY_INTERCEPT_EVENT);
         return;
     }
@@ -74,8 +73,8 @@ void EventInterceptorHandler::HandleTouchEvent(const std::shared_ptr<PointerEven
 }
 #endif // OHOS_BUILD_ENABLE_TOUCH
 
-int32_t EventInterceptorHandler::AddInputHandler(InputHandlerType handlerType,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags, SessionPtr session)
+int32_t EventInterceptorHandler::AddInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags, SessionPtr session)
 {
     CALL_INFO_TRACE;
     CHKPR(session, RET_ERR);
@@ -85,13 +84,13 @@ int32_t EventInterceptorHandler::AddInputHandler(InputHandlerType handlerType,
     }
     InitSessionLostCallback();
     SessionHandler interceptor { handlerType, eventType, priority, deviceTags, session };
-    MMI_HILOGD("handlerType:%{public}d, eventType:%{public}d, deviceTags:%{public}d, priority:%{public}d",
-        handlerType, eventType, deviceTags, priority);
+    MMI_HILOGD("handlerType:%{public}d, eventType:%{public}d, deviceTags:%{public}d, priority:%{public}d", handlerType,
+        eventType, deviceTags, priority);
     return interceptors_.AddInterceptor(interceptor);
 }
 
-void EventInterceptorHandler::RemoveInputHandler(InputHandlerType handlerType,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags, SessionPtr session)
+void EventInterceptorHandler::RemoveInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags, SessionPtr session)
 {
     CALL_INFO_TRACE;
     CHKPV(session);
@@ -129,14 +128,14 @@ bool EventInterceptorHandler::OnHandleEvent(std::shared_ptr<PointerEvent> pointe
 
 void EventInterceptorHandler::InitSessionLostCallback()
 {
-    if (sessionLostCallbackInitialized_)  {
+    if (sessionLostCallbackInitialized_) {
         MMI_HILOGE("Init session is failed");
         return;
     }
     auto udsServerPtr = InputHandler->GetUDSServer();
     CHKPV(udsServerPtr);
-    udsServerPtr->AddSessionDeletedCallback(std::bind(
-        &EventInterceptorHandler::OnSessionLost, this, std::placeholders::_1));
+    udsServerPtr->AddSessionDeletedCallback(
+        std::bind(&EventInterceptorHandler::OnSessionLost, this, std::placeholders::_1));
     sessionLostCallbackInitialized_ = true;
     MMI_HILOGD("The callback on session deleted is registered successfully");
 }
@@ -203,9 +202,8 @@ bool EventInterceptorHandler::InterceptorCollection::HandleEvent(std::shared_ptr
     std::shared_ptr<InputDevice> inputDevice = InputDevMgr->GetInputDevice(keyItems.front().GetDeviceId());
     CHKPF(inputDevice);
     uint32_t capKeyboard = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_KEYBOARD);
-    for (const auto &interceptor : interceptors_) {
-        MMI_HILOGD("eventType:%{public}d, deviceTags:%{public}d",
-            interceptor.eventType_, interceptor.deviceTags_);
+    for (const auto& interceptor : interceptors_) {
+        MMI_HILOGD("eventType:%{public}d, deviceTags:%{public}d", interceptor.eventType_, interceptor.deviceTags_);
         if ((capKeyboard & interceptor.deviceTags_) == 0) {
             MMI_HILOGD("Interceptor cap does not have keyboard");
             continue;
@@ -229,13 +227,13 @@ bool EventInterceptorHandler::InterceptorCollection::CheckInputDeviceSource(
 {
     if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_TOUCHSCREEN) &&
         ((deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TOUCH)) ||
-        (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TABLET_TOOL)))) {
+            (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TABLET_TOOL)))) {
         return true;
     } else if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE) &&
-        (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
+               (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
         return true;
     } else if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_TOUCHPAD) &&
-        (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
+               (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
         return true;
     }
     return false;
@@ -261,9 +259,8 @@ bool EventInterceptorHandler::InterceptorCollection::HandleEvent(std::shared_ptr
     CHKPF(inputDevice);
     uint32_t capPointer = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER);
     uint32_t capTouch = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TOUCH);
-    for (const auto &interceptor : interceptors_) {
-        MMI_HILOGD("eventType:%{public}d, deviceTags:%{public}d",
-            interceptor.eventType_, interceptor.deviceTags_);
+    for (const auto& interceptor : interceptors_) {
+        MMI_HILOGD("eventType:%{public}d, deviceTags:%{public}d", interceptor.eventType_, interceptor.deviceTags_);
         if (((capPointer | capTouch) & interceptor.deviceTags_) == 0) {
             MMI_HILOGD("Interceptor cap does not have pointer or touch");
             continue;
@@ -355,26 +352,24 @@ void EventInterceptorHandler::InterceptorCollection::OnSessionLost(SessionPtr se
     }
 }
 
-void EventInterceptorHandler::Dump(int32_t fd, const std::vector<std::string> &args)
+void EventInterceptorHandler::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     return interceptors_.Dump(fd, args);
 }
 
-void EventInterceptorHandler::InterceptorCollection::Dump(int32_t fd, const std::vector<std::string> &args)
+void EventInterceptorHandler::InterceptorCollection::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Interceptor information:\t");
     mprintf(fd, "interceptors: count=%d", interceptors_.size());
-    for (const auto &item : interceptors_) {
+    for (const auto& item : interceptors_) {
         SessionPtr session = item.session_;
         CHKPV(session);
         mprintf(fd,
-                "handlerType:%d | eventType:%d | Pid:%d | Uid:%d | Fd:%d "
-                "| EarliestEventTime:%" PRId64 " | Descript:%s \t",
-                item.handlerType_, item.eventType_,
-                session->GetPid(), session->GetUid(),
-                session->GetFd(),
-                session->GetEarliestEventTime(), session->GetDescript().c_str());
+            "handlerType:%d | eventType:%d | Pid:%d | Uid:%d | Fd:%d "
+            "| EarliestEventTime:%" PRId64 " | Descript:%s \t",
+            item.handlerType_, item.eventType_, session->GetPid(), session->GetUid(), session->GetFd(),
+            session->GetEarliestEventTime(), session->GetDescript().c_str());
     }
 }
 } // namespace MMI

@@ -65,9 +65,7 @@ bool PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std::string& na
 #if defined(OHOS_PLATFORM) || defined(ANDROID_PLATFORM)
 constexpr int32_t GC_CHECK_PERIOD = 1;
 
-void InitializeGcTrigger()
-{
-}
+void InitializeGcTrigger() {}
 #endif // #if defined(OHOS_PLATFORM) || defined(ANDROID_PLATFORM)
 
 } // namespace

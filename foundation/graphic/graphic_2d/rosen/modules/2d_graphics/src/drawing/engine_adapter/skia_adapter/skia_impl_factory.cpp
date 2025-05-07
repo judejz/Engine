@@ -213,8 +213,8 @@ std::unique_ptr<FontImpl> SkiaImplFactory::CreateFont()
     return std::make_unique<SkiaFont>();
 }
 
-std::unique_ptr<FontImpl> SkiaImplFactory::CreateFont(std::shared_ptr<Typeface> typeface,
-    scalar size, scalar scaleX, scalar skewX)
+std::unique_ptr<FontImpl> SkiaImplFactory::CreateFont(
+    std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX, scalar skewX)
 {
     return std::make_unique<SkiaFont>(typeface, size, scaleX, skewX);
 }

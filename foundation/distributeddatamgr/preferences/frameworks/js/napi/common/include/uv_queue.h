@@ -30,6 +30,7 @@ public:
 
     napi_env GetEnv();
     void AsyncCall(NapiCallbackGetter getter, NapiArgsGenerator genArgs = NapiArgsGenerator(), bool sendable = false);
+
 private:
     static void Work(uv_work_t* work, int uvstatus);
     struct UvEntry {

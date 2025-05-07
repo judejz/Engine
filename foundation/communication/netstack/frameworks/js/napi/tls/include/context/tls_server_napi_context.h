@@ -34,7 +34,7 @@ namespace TlsSocketServer {
 class TLSServerNapiContext final : public BaseContext {
 public:
     TLSServerNapiContext() = delete;
-    explicit TLSServerNapiContext(napi_env env, EventManager *manager);
+    explicit TLSServerNapiContext(napi_env env, EventManager* manager);
 
 public:
     int32_t clientId_ = 0;
@@ -46,10 +46,10 @@ public:
     std::vector<std::string> signatureAlgorithms_;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using ServerTLSGetRemoteAddressContext = TLSServerNapiContext;

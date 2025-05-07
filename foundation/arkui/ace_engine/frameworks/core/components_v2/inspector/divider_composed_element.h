@@ -42,6 +42,7 @@ public:
     {
         return DividerElement::TypeId();
     }
+
 private:
     RefPtr<RenderDivider> GetRenderDivider() const;
 };

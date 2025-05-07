@@ -32,13 +32,13 @@ public:
     ImageOverlayModifier();
 
     void onDraw(DrawingContext& drawingContext) override;
-    
+
     void SetIsSelected(bool isSelected)
     {
         CHECK_NULL_VOID(isSelected_);
         isSelected_->Set(isSelected);
     }
-    
+
     void SetSize(const SizeF& size)
     {
         CHECK_NULL_VOID(size_);

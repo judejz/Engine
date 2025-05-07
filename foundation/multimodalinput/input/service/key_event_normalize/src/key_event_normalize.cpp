@@ -40,7 +40,7 @@ std::shared_ptr<KeyEvent> KeyEventNormalize::GetKeyEvent()
     return keyEvent_;
 }
 
-int32_t KeyEventNormalize::Normalize(struct libinput_event *event, std::shared_ptr<KeyEvent> keyEvent)
+int32_t KeyEventNormalize::Normalize(struct libinput_event* event, std::shared_ptr<KeyEvent> keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, PARAM_INPUT_INVALID);
@@ -55,8 +55,8 @@ int32_t KeyEventNormalize::Normalize(struct libinput_event *event, std::shared_p
     int32_t keyCode = static_cast<int32_t>(libinput_event_keyboard_get_key(data));
     MMI_HILOGD("The linux input keyCode:%{public}d", keyCode);
     keyCode = KeyMapMgr->TransferDeviceKeyValue(device, keyCode);
-    int32_t keyAction = (libinput_event_keyboard_get_key_state(data) == 0) ?
-        (KeyEvent::KEY_ACTION_UP) : (KeyEvent::KEY_ACTION_DOWN);
+    int32_t keyAction =
+        (libinput_event_keyboard_get_key_state(data) == 0) ? (KeyEvent::KEY_ACTION_UP) : (KeyEvent::KEY_ACTION_DOWN);
     auto preAction = keyEvent->GetAction();
     if (preAction == KeyEvent::KEY_ACTION_UP) {
         std::optional<KeyEvent::KeyItem> preUpKeyItem = keyEvent->GetKeyItem();
@@ -91,8 +91,8 @@ int32_t KeyEventNormalize::Normalize(struct libinput_event *event, std::shared_p
     return RET_OK;
 }
 
-void KeyEventNormalize::HandleKeyAction(struct libinput_device* device, KeyEvent::KeyItem &item,
-    std::shared_ptr<KeyEvent> keyEvent)
+void KeyEventNormalize::HandleKeyAction(
+    struct libinput_device* device, KeyEvent::KeyItem& item, std::shared_ptr<KeyEvent> keyEvent)
 {
     CHKPV(device);
     CHKPV(keyEvent);
@@ -106,8 +106,8 @@ void KeyEventNormalize::HandleKeyAction(struct libinput_device* device, KeyEvent
         if (funcKey != KeyEvent::UNKNOWN_FUNCTION_KEY) {
             int32_t ret = keyEvent->SetFunctionKey(funcKey, libinput_get_funckey_state(device, funcKey));
             if (ret == funcKey) {
-                MMI_HILOGD("Set function key:%{public}d to state:%{public}d succeed",
-                           funcKey, keyEvent->GetFunctionKey(funcKey));
+                MMI_HILOGD("Set function key:%{public}d to state:%{public}d succeed", funcKey,
+                    keyEvent->GetFunctionKey(funcKey));
             }
         }
         std::optional<KeyEvent::KeyItem> pressedKeyItem = keyEvent->GetKeyItem(keyCode);
@@ -129,12 +129,9 @@ void KeyEventNormalize::ResetKeyEvent(struct libinput_device* device)
         }
         if (libinput_has_event_led_type(device)) {
             CHKPV(keyEvent_);
-            const std::vector<int32_t> funcKeys = {
-                KeyEvent::NUM_LOCK_FUNCTION_KEY,
-                KeyEvent::CAPS_LOCK_FUNCTION_KEY,
-                KeyEvent::SCROLL_LOCK_FUNCTION_KEY
-            };
-            for (const auto &funcKey : funcKeys) {
+            const std::vector<int32_t> funcKeys = { KeyEvent::NUM_LOCK_FUNCTION_KEY, KeyEvent::CAPS_LOCK_FUNCTION_KEY,
+                KeyEvent::SCROLL_LOCK_FUNCTION_KEY };
+            for (const auto& funcKey : funcKeys) {
                 keyEvent_->SetFunctionKey(funcKey, libinput_get_funckey_state(device, funcKey));
             }
         }
@@ -143,8 +140,8 @@ void KeyEventNormalize::ResetKeyEvent(struct libinput_device* device)
 
 int32_t KeyEventNormalize::SetShieldStatus(int32_t shieldMode, bool isShield)
 {
-    MMI_HILOGD("last shield mode:%{public}d, set shield mode:%{public}d, status:%{public}d",
-        lastShieldMode_, shieldMode, isShield);
+    MMI_HILOGD("last shield mode:%{public}d, set shield mode:%{public}d, status:%{public}d", lastShieldMode_,
+        shieldMode, isShield);
     auto iter = shieldStatus_.find(lastShieldMode_);
     if (isShield) {
         if (lastShieldMode_ == shieldMode) {
@@ -169,12 +166,12 @@ int32_t KeyEventNormalize::SetShieldStatus(int32_t shieldMode, bool isShield)
         return RET_ERR;
     }
     iter->second = isShield;
-    MMI_HILOGD("last shield mode:%{public}d, set shield mode:%{public}d, status:%{public}d",
-        lastShieldMode_, shieldMode, isShield);
+    MMI_HILOGD("last shield mode:%{public}d, set shield mode:%{public}d, status:%{public}d", lastShieldMode_,
+        shieldMode, isShield);
     return RET_OK;
 }
 
-int32_t KeyEventNormalize::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t KeyEventNormalize::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     CALL_DEBUG_ENTER;
     auto iter = shieldStatus_.find(shieldMode);
@@ -183,8 +180,8 @@ int32_t KeyEventNormalize::GetShieldStatus(int32_t shieldMode, bool &isShield)
         return RET_ERR;
     }
     isShield = iter->second;
-    MMI_HILOGD("last shield mode:%{public}d, get shield mode:%{public}d, status:%{public}d",
-        lastShieldMode_, shieldMode, isShield);
+    MMI_HILOGD("last shield mode:%{public}d, get shield mode:%{public}d, status:%{public}d", lastShieldMode_,
+        shieldMode, isShield);
     return RET_OK;
 }
 

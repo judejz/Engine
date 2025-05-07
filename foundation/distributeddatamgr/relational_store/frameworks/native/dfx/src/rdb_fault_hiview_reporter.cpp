@@ -27,15 +27,15 @@ namespace OHOS::NativeRdb {
 
 using namespace OHOS::Rdb;
 
-static constexpr const char *EVENT_NAME = "DATABASE_CORRUPTED";
-static constexpr const char *DISTRIBUTED_DATAMGR = "DISTDATAMGR";
+static constexpr const char* EVENT_NAME = "DATABASE_CORRUPTED";
+static constexpr const char* DISTRIBUTED_DATAMGR = "DISTDATAMGR";
 
-void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent &eventInfo)
+void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent& eventInfo)
 {
-    char *bundleName = eventInfo.bundleName.data();
-    char *moduleName = eventInfo.moduleName.data();
-    char *storeType = eventInfo.storeType.data();
-    char *storeName = eventInfo.storeName.data();
+    char* bundleName = eventInfo.bundleName.data();
+    char* moduleName = eventInfo.moduleName.data();
+    char* storeType = eventInfo.storeType.data();
+    char* storeName = eventInfo.storeName.data();
     uint32_t checkType = eventInfo.integrityCheck;
     std::string appendInfo = eventInfo.appendix;
     if (eventInfo.dbFileStatRet >= 0) {
@@ -46,7 +46,7 @@ void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent &eventInf
     }
     LOG_WARN("storeName: %{public}s, errorCode: %{public}d, appendInfo : %{public}s.", storeName, eventInfo.errorCode,
         appendInfo.c_str());
-    char *errorOccurTime = GetDateInfo(eventInfo.errorOccurTime).data();
+    char* errorOccurTime = GetDateInfo(eventInfo.errorOccurTime).data();
     HiSysEventParam params[] = {
         { .name = "BUNDLE_NAME", .t = HISYSEVENT_STRING, .v = { .s = bundleName }, .arraySize = 0 },
         { .name = "MODULE_NAME", .t = HISYSEVENT_STRING, .v = { .s = moduleName }, .arraySize = 0 },
@@ -64,7 +64,7 @@ void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent &eventInf
     OH_HiSysEvent_Write(DISTRIBUTED_DATAMGR, EVENT_NAME, HISYSEVENT_FAULT, params, sizeof(params) / sizeof(params[0]));
 }
 
-std::string RdbFaultHiViewReporter::GetFileStatInfo(const struct stat &fileStat)
+std::string RdbFaultHiViewReporter::GetFileStatInfo(const struct stat& fileStat)
 {
     const int permission = 0777;
     std::stringstream oss;

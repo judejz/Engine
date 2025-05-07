@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-static constexpr const char *ICCID_1 = "sim_abcdefg_1";
+static constexpr const char* ICCID_1 = "sim_abcdefg_1";
 using namespace testing::ext;
 NetQuotaPolicy GetQuota()
 {
@@ -132,7 +132,7 @@ HWTEST_F(UtNetQuotaPolicy, Marshalling003, TestSize.Level1)
     std::vector<NetQuotaPolicy> recv;
     ret = NetQuotaPolicy::Unmarshalling(parcel, recv);
     ASSERT_TRUE(ret);
-    std::for_each(recv.begin(), recv.end(), [this](const auto &cv) {
+    std::for_each(recv.begin(), recv.end(), [this](const auto& cv) {
         EXPECT_EQ(cv.networkmatchrule.simId, GetQuota().networkmatchrule.simId);
         EXPECT_EQ(cv.networkmatchrule.ident, GetQuota().networkmatchrule.ident);
     });

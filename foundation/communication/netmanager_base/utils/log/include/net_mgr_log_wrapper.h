@@ -32,19 +32,19 @@ enum class NetMgrLogLevel {
 
 class NetMgrLogWrapper {
 public:
-    static bool JudgeLevel(const NetMgrLogLevel &level);
+    static bool JudgeLevel(const NetMgrLogLevel& level);
 
-    static void SetLogLevel(const NetMgrLogLevel &level)
+    static void SetLogLevel(const NetMgrLogLevel& level)
     {
         level_ = level;
     }
 
-    static const NetMgrLogLevel &GetLogLevel()
+    static const NetMgrLogLevel& GetLogLevel()
     {
         return level_;
     }
 
-    static std::string GetBriefFileName(const std::string &file);
+    static std::string GetBriefFileName(const std::string& file);
 
 private:
     static NetMgrLogLevel level_;
@@ -59,9 +59,8 @@ private:
 
 #ifdef NETMGR_DEBUG
 #define MAKE_FILE_NAME (strrchr(__FILE__, '/') + 1)
-#define PRINT_LOG(op, fmt, ...)                                                                               \
-    (void)HILOG_##op(LOG_CORE, "[%{public}s:%{public}d]" fmt,  \
-                                    MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
+#define PRINT_LOG(op, fmt, ...) \
+    (void)HILOG_##op(LOG_CORE, "[%{public}s:%{public}d]" fmt, MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
 #else
 #define PRINT_LOG(op, fmt, ...)
 #endif

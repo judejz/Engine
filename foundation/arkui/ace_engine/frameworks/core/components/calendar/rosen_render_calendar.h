@@ -38,7 +38,7 @@
 #endif
 
 namespace OHOS::Rosen {
-    class DrawCmdList;
+class DrawCmdList;
 }
 namespace OHOS::Ace {
 
@@ -63,8 +63,7 @@ private:
     void DrawBlurArea(SkCanvas* canvas, const Offset& offset, double x, double y) const;
 #else
     void DrawWeekAndDates(RSCanvas* canvas, Offset offset);
-    void DrawFocusedArea(
-        RSCanvas* canvas, const Offset& offset, const CalendarDay& day, double x, double y) const;
+    void DrawFocusedArea(RSCanvas* canvas, const Offset& offset, const CalendarDay& day, double x, double y) const;
     void DrawWeek(RSCanvas* canvas, const Offset& offset) const;
     void DrawBlurArea(RSCanvas* canvas, const Offset& offset, double x, double y) const;
 #endif
@@ -81,15 +80,13 @@ private:
 #endif
 #else
 #ifndef USE_GRAPHIC_TEXT_GINE
-    void PaintDay(
-        RSCanvas* canvas, const Offset& offset, const CalendarDay& day, txt::TextStyle& textStyle) const;
-    void PaintLunarDay(RSCanvas* canvas, const Offset& offset, const CalendarDay& day,
-        const txt::TextStyle& textStyle) const;
+    void PaintDay(RSCanvas* canvas, const Offset& offset, const CalendarDay& day, txt::TextStyle& textStyle) const;
+    void PaintLunarDay(
+        RSCanvas* canvas, const Offset& offset, const CalendarDay& day, const txt::TextStyle& textStyle) const;
 #else
-    void PaintDay(
-        RSCanvas* canvas, const Offset& offset, const CalendarDay& day, Rosen::TextStyle& textStyle) const;
-    void PaintLunarDay(RSCanvas* canvas, const Offset& offset, const CalendarDay& day,
-        const Rosen::TextStyle& textStyle) const;
+    void PaintDay(RSCanvas* canvas, const Offset& offset, const CalendarDay& day, Rosen::TextStyle& textStyle) const;
+    void PaintLunarDay(
+        RSCanvas* canvas, const Offset& offset, const CalendarDay& day, const Rosen::TextStyle& textStyle) const;
 #endif
 #endif
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -103,10 +100,10 @@ private:
     void DrawTvCalendar(
         SkCanvas* canvas, const Offset& offset, const Offset& dayOffset, const CalendarDay& day, int32_t dateNumber);
 #else
-    void DrawCardCalendar(RSCanvas* canvas, const Offset& offset, const Offset& dayOffset,
-        const CalendarDay& day, int32_t dateNumber);
-    void DrawTvCalendar(RSCanvas* canvas, const Offset& offset, const Offset& dayOffset,
-        const CalendarDay& day, int32_t dateNumber);
+    void DrawCardCalendar(
+        RSCanvas* canvas, const Offset& offset, const Offset& dayOffset, const CalendarDay& day, int32_t dateNumber);
+    void DrawTvCalendar(
+        RSCanvas* canvas, const Offset& offset, const Offset& dayOffset, const CalendarDay& day, int32_t dateNumber);
 #endif
 #ifndef USE_GRAPHIC_TEXT_GINE
     void InitTextStyle(txt::TextStyle& dateTextStyle, txt::TextStyle& lunarTextStyle);
@@ -137,11 +134,11 @@ private:
 #endif
 #else
 #ifndef USE_GRAPHIC_TEXT_GINE
-    void SetWorkStateStyle(const CalendarDay& day, RSColorQuad workColor,
-        RSColorQuad offColor, txt::TextStyle& workStateStyle) const;
+    void SetWorkStateStyle(
+        const CalendarDay& day, RSColorQuad workColor, RSColorQuad offColor, txt::TextStyle& workStateStyle) const;
 #else
-    void SetWorkStateStyle(const CalendarDay& day, RSColorQuad workColor,
-        RSColorQuad offColor, Rosen::TextStyle& workStateStyle) const;
+    void SetWorkStateStyle(
+        const CalendarDay& day, RSColorQuad workColor, RSColorQuad offColor, Rosen::TextStyle& workStateStyle) const;
 #endif
 #endif
     void SetCalendarTheme();

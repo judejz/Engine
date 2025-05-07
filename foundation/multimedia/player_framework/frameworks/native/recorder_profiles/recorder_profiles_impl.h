@@ -24,7 +24,7 @@ namespace Media {
 class RecorderProfilesImpl : public RecorderProfiles, public NoCopyable {
 public:
     ~RecorderProfilesImpl();
-    bool IsAudioRecorderConfigSupported(const AudioRecorderProfile &profile) override;
+    bool IsAudioRecorderConfigSupported(const AudioRecorderProfile& profile) override;
     bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
     std::vector<std::shared_ptr<AudioRecorderCaps>> GetAudioRecorderCaps() override;
     std::vector<std::shared_ptr<VideoRecorderCaps>> GetVideoRecorderCaps() override;
@@ -37,7 +37,6 @@ private:
     int32_t Init();
     std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_IMPL_H
-
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_IMPL_H

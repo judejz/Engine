@@ -18,7 +18,7 @@
 #include <thread>
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "watchdog"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "watchdog" };
 }
 
 namespace OHOS {
@@ -41,7 +41,7 @@ void WatchDog::EnableWatchDog()
         }
 
         enable_ = true;
-        thread_ = std::make_unique<std::thread>([this] () -> void { this->WatchDogThread(); });
+        thread_ = std::make_unique<std::thread>([this]() -> void { this->WatchDogThread(); });
         break;
     }
 }
@@ -116,20 +116,17 @@ void WatchDog::WatchDogThread()
 {
     while (true) {
         std::unique_lock<std::mutex> lock(mutex_);
-        
+
         // For pause/resume control, wait only when paused.
-        cond_.wait(lock, [this] {
-            return (enable_ == false) || (pause_ == false);
-        });
+        cond_.wait(lock, [this] { return (enable_ == false) || (pause_ == false); });
 
         if (paused_) {
             paused_ = false;
         }
 
         // For timeout detection.
-        cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs_), [this] {
-            return (enable_ == false) || (pause_ == true) || (count_ > 0);
-        });
+        cond_.wait_for(lock, std::chrono::milliseconds(timeoutMs_),
+            [this] { return (enable_ == false) || (pause_ == true) || (count_ > 0); });
 
         if (enable_ == false) {
             break;
@@ -138,7 +135,7 @@ void WatchDog::WatchDogThread()
         if (pause_ == true || paused_ == true) {
             continue;
         }
-        
+
         if (count_ == 0) {
             MEDIA_LOGI("Watchdog timeout!");
             if (alarmed_ == false) {

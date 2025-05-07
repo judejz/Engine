@@ -26,9 +26,7 @@ constexpr uint32_t MATRIX_ARRAY_SIZE = 16;
 
 SurfaceUtils* SurfaceUtils::GetInstance()
 {
-    std::call_once(createFlag_, [&]() {
-        instance = new SurfaceUtils();
-    });
+    std::call_once(createFlag_, [&]() { instance = new SurfaceUtils(); });
 
     return instance;
 }
@@ -55,7 +53,7 @@ sptr<Surface> SurfaceUtils::GetSurface(uint64_t uniqueId)
     return surface;
 }
 
-SurfaceError SurfaceUtils::Add(uint64_t uniqueId, const wptr<Surface> &surface)
+SurfaceError SurfaceUtils::Add(uint64_t uniqueId, const wptr<Surface>& surface)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (surface == nullptr) {
@@ -80,12 +78,12 @@ SurfaceError SurfaceUtils::Remove(uint64_t uniqueId)
     return GSERROR_OK;
 }
 
-std::array<float, MATRIX_ARRAY_SIZE> SurfaceUtils::MatrixProduct(const std::array<float, MATRIX_ARRAY_SIZE>& lMat,
-    const std::array<float, MATRIX_ARRAY_SIZE>& rMat)
+std::array<float, MATRIX_ARRAY_SIZE> SurfaceUtils::MatrixProduct(
+    const std::array<float, MATRIX_ARRAY_SIZE>& lMat, const std::array<float, MATRIX_ARRAY_SIZE>& rMat)
 {
     // Product matrix 4 * 4 = 16
-    return std::array<float, MATRIX_ARRAY_SIZE> {
-        lMat[0] * rMat[0] + lMat[4] * rMat[1] + lMat[8] * rMat[2] + lMat[12] * rMat[3],
+    return std::array<float, MATRIX_ARRAY_SIZE> { lMat[0] * rMat[0] + lMat[4] * rMat[1] + lMat[8] * rMat[2] +
+                                                      lMat[12] * rMat[3],
         lMat[1] * rMat[0] + lMat[5] * rMat[1] + lMat[9] * rMat[2] + lMat[13] * rMat[3],
         lMat[2] * rMat[0] + lMat[6] * rMat[1] + lMat[10] * rMat[2] + lMat[14] * rMat[3],
         lMat[3] * rMat[0] + lMat[7] * rMat[1] + lMat[11] * rMat[2] + lMat[15] * rMat[3],
@@ -103,16 +101,15 @@ std::array<float, MATRIX_ARRAY_SIZE> SurfaceUtils::MatrixProduct(const std::arra
         lMat[0] * rMat[12] + lMat[4] * rMat[13] + lMat[8] * rMat[14] + lMat[12] * rMat[15],
         lMat[1] * rMat[12] + lMat[5] * rMat[13] + lMat[9] * rMat[14] + lMat[13] * rMat[15],
         lMat[2] * rMat[12] + lMat[6] * rMat[13] + lMat[10] * rMat[14] + lMat[14] * rMat[15],
-        lMat[3] * rMat[12] + lMat[7] * rMat[13] + lMat[11] * rMat[14] + lMat[15] * rMat[15]
-    };
+        lMat[3] * rMat[12] + lMat[7] * rMat[13] + lMat[11] * rMat[14] + lMat[15] * rMat[15] };
 }
 
-std::array<float, MATRIX_ARRAY_SIZE> SurfaceUtils::MatrixProductV2(const std::array<float, MATRIX_ARRAY_SIZE>& lMat,
-    const std::array<float, MATRIX_ARRAY_SIZE>& rMat)
+std::array<float, MATRIX_ARRAY_SIZE> SurfaceUtils::MatrixProductV2(
+    const std::array<float, MATRIX_ARRAY_SIZE>& lMat, const std::array<float, MATRIX_ARRAY_SIZE>& rMat)
 {
     // Product matrix 4 * 4 = 16
-    return std::array<float, MATRIX_ARRAY_SIZE> {
-        lMat[0] * rMat[0] + lMat[1] * rMat[4] + lMat[2] * rMat[8] + lMat[3] * rMat[12],
+    return std::array<float, MATRIX_ARRAY_SIZE> { lMat[0] * rMat[0] + lMat[1] * rMat[4] + lMat[2] * rMat[8] +
+                                                      lMat[3] * rMat[12],
         lMat[0] * rMat[1] + lMat[1] * rMat[5] + lMat[2] * rMat[9] + lMat[3] * rMat[13],
         lMat[0] * rMat[2] + lMat[1] * rMat[6] + lMat[2] * rMat[10] + lMat[3] * rMat[14],
         lMat[0] * rMat[3] + lMat[1] * rMat[7] + lMat[2] * rMat[11] + lMat[3] * rMat[15],
@@ -130,18 +127,18 @@ std::array<float, MATRIX_ARRAY_SIZE> SurfaceUtils::MatrixProductV2(const std::ar
         lMat[12] * rMat[0] + lMat[13] * rMat[4] + lMat[14] * rMat[8] + lMat[15] * rMat[12],
         lMat[12] * rMat[1] + lMat[13] * rMat[5] + lMat[14] * rMat[9] + lMat[15] * rMat[13],
         lMat[12] * rMat[2] + lMat[13] * rMat[6] + lMat[14] * rMat[10] + lMat[15] * rMat[14],
-        lMat[12] * rMat[3] + lMat[13] * rMat[7] + lMat[14] * rMat[11] + lMat[15] * rMat[15]
-    };
+        lMat[12] * rMat[3] + lMat[13] * rMat[7] + lMat[14] * rMat[11] + lMat[15] * rMat[15] };
 }
 
-void SurfaceUtils::ComputeTransformByMatrix(GraphicTransformType& transform,
-    std::array<float, TRANSFORM_MATRIX_ELE_COUNT> *transformMatrix)
+void SurfaceUtils::ComputeTransformByMatrix(
+    GraphicTransformType& transform, std::array<float, TRANSFORM_MATRIX_ELE_COUNT>* transformMatrix)
 {
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate90 = {0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate180 = {-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate270 = {0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipH = {-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipV = {1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate90 = { 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate180 = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+        1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate270 = { 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipH = { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipV = { 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
 
     switch (transform) {
         case GraphicTransformType::GRAPHIC_ROTATE_NONE:
@@ -194,7 +191,7 @@ void SurfaceUtils::ComputeTransformMatrix(float matrix[MATRIX_ARRAY_SIZE], uint3
     float ty = 0.f;
     float sx = 1.f;
     float sy = 1.f;
-    std::array<float, TRANSFORM_MATRIX_ELE_COUNT> transformMatrix = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    std::array<float, TRANSFORM_MATRIX_ELE_COUNT> transformMatrix = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     ComputeTransformByMatrix(transform, &transformMatrix);
 
     float bufferWidth = buffer->GetWidth();
@@ -211,25 +208,25 @@ void SurfaceUtils::ComputeTransformMatrix(float matrix[MATRIX_ARRAY_SIZE], uint3
         changeFlag = true;
     }
     if (changeFlag) {
-        std::array<float, MATRIX_ARRAY_SIZE> cropMatrix = {sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, tx, ty, 0, 1};
+        std::array<float, MATRIX_ARRAY_SIZE> cropMatrix = { sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, tx, ty, 0, 1 };
         transformMatrix = MatrixProduct(cropMatrix, transformMatrix);
     }
 
-    auto ret = memcpy_s(matrix, matrixSize * sizeof(float),
-                        transformMatrix.data(), sizeof(transformMatrix));
+    auto ret = memcpy_s(matrix, matrixSize * sizeof(float), transformMatrix.data(), sizeof(transformMatrix));
     if (ret != EOK) {
         BLOGE("ComputeTransformMatrix: transformMatrix memcpy_s failed");
     }
 }
 
-void SurfaceUtils::ComputeTransformByMatrixV2(GraphicTransformType& transform,
-    std::array<float, TRANSFORM_MATRIX_ELE_COUNT> *transformMatrix)
+void SurfaceUtils::ComputeTransformByMatrixV2(
+    GraphicTransformType& transform, std::array<float, TRANSFORM_MATRIX_ELE_COUNT>* transformMatrix)
 {
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate90 = {0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate180 = {-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate270 = {0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipH = {-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1};
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipV = {1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1};
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate90 = { 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate180 = { -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 1, 0,
+        1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> rotate270 = { 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipH = { -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1 };
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipV = { 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1 };
 
     switch (transform) {
         case GraphicTransformType::GRAPHIC_ROTATE_NONE:
@@ -282,7 +279,7 @@ void SurfaceUtils::ComputeTransformMatrixV2(float matrix[MATRIX_ARRAY_SIZE], uin
     float ty = 0.f;
     float sx = 1.f;
     float sy = 1.f;
-    std::array<float, TRANSFORM_MATRIX_ELE_COUNT> transformMatrix = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    std::array<float, TRANSFORM_MATRIX_ELE_COUNT> transformMatrix = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     ComputeTransformByMatrixV2(transform, &transformMatrix);
 
     float bufferWidth = buffer->GetWidth();
@@ -299,15 +296,14 @@ void SurfaceUtils::ComputeTransformMatrixV2(float matrix[MATRIX_ARRAY_SIZE], uin
         changeFlag = true;
     }
     if (changeFlag) {
-        std::array<float, MATRIX_ARRAY_SIZE> cropMatrix = {sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, tx, ty, 0, 1};
+        std::array<float, MATRIX_ARRAY_SIZE> cropMatrix = { sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, tx, ty, 0, 1 };
         transformMatrix = MatrixProductV2(cropMatrix, transformMatrix);
     }
 
-    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipV = {1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1};
+    const std::array<float, TRANSFORM_MATRIX_ELE_COUNT> flipV = { 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1 };
     transformMatrix = MatrixProductV2(flipV, transformMatrix);
 
-    auto ret = memcpy_s(matrix, matrixSize * sizeof(float),
-                        transformMatrix.data(), sizeof(transformMatrix));
+    auto ret = memcpy_s(matrix, matrixSize * sizeof(float), transformMatrix.data(), sizeof(transformMatrix));
     if (ret != EOK) {
         BLOGE("ComputeTransformMatrixV2: transformMatrix memcpy_s failed");
     }
@@ -323,7 +319,7 @@ void* SurfaceUtils::GetNativeWindow(uint64_t uniqueId)
     return nativeWindowCache_[uniqueId];
 }
 
-SurfaceError SurfaceUtils::AddNativeWindow(uint64_t uniqueId, void *nativeWidow)
+SurfaceError SurfaceUtils::AddNativeWindow(uint64_t uniqueId, void* nativeWidow)
 {
     if (nativeWidow == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;

@@ -54,7 +54,8 @@ std::shared_ptr<CJAbilityStageObject> CJAbilityStageObject::LoadModule(const std
     auto handle = g_cjAbilityStageFuncs->LoadAbilityStage(moduleName.c_str());
     if (!handle) {
         HILOG_ERROR("Failed to invoke CJAbilityStageObject::LoadModule. AbilityStage"
-            " is not registered: %{public}s.", moduleName.c_str());
+                    " is not registered: %{public}s.",
+            moduleName.c_str());
         return nullptr;
     }
 
@@ -101,7 +102,8 @@ std::string CJAbilityStageObject::OnAcceptWant(const AAFwk::Want& want) const
     return result;
 }
 
-void CJAbilityStageObject::OnConfigurationUpdated(const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const
+void CJAbilityStageObject::OnConfigurationUpdated(
+    const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const
 {
     if (g_cjAbilityStageFuncs == nullptr) {
         HILOG_ERROR("cj functions for CJAbilityStage are not registered");

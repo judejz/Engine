@@ -26,8 +26,7 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioCapturerStateCallback::NapiAudioCapturerStateCallback(napi_env env)
-    : env_(env)
+NapiAudioCapturerStateCallback::NapiAudioCapturerStateCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioCapturerStateCallback: instance create");
 }
@@ -53,7 +52,7 @@ void NapiAudioCapturerStateCallback::SaveCallbackReference(napi_value args)
 }
 
 void NapiAudioCapturerStateCallback::OnCapturerStateChange(
-    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos)
+    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
     AUDIO_INFO_LOG("OnCapturerStateChange is called");
 
@@ -62,7 +61,7 @@ void NapiAudioCapturerStateCallback::OnCapturerStateChange(
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory!!");
 
     std::vector<std::unique_ptr<AudioCapturerChangeInfo>> capturerChangeInfos;
-    for (const auto &changeInfo : audioCapturerChangeInfos) {
+    for (const auto& changeInfo : audioCapturerChangeInfos) {
         capturerChangeInfos.push_back(std::make_unique<AudioCapturerChangeInfo>(*changeInfo));
     }
 
@@ -72,16 +71,15 @@ void NapiAudioCapturerStateCallback::OnCapturerStateChange(
     return OnJsCallbackCapturerState(cb);
 }
 
-void NapiAudioCapturerStateCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioCapturerStateCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioCapturerStateJsCallback> context(
-        static_cast<AudioCapturerStateJsCallback*>(work->data),
-        [work](AudioCapturerStateJsCallback* ptr) {
+        static_cast<AudioCapturerStateJsCallback*>(work->data), [work](AudioCapturerStateJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioCapturerStateJsCallback *event = reinterpret_cast<AudioCapturerStateJsCallback *>(work->data);
+    AudioCapturerStateJsCallback* event = reinterpret_cast<AudioCapturerStateJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
     napi_env env = event->callback->env_;
@@ -95,8 +93,7 @@ void NapiAudioCapturerStateCallback::WorkCallbackInterruptDone(uv_work_t *work, 
         CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "callback get reference value fail");
         napi_value args[ARGS_ONE] = { nullptr };
         NapiParamUtils::SetCapturerChangeInfos(env, event->changeInfos, args[PARAM0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
-            "fail to convert to jsobj");
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr, "fail to convert to jsobj");
 
         const size_t argCount = ARGS_ONE;
         napi_value result = nullptr;
@@ -106,18 +103,18 @@ void NapiAudioCapturerStateCallback::WorkCallbackInterruptDone(uv_work_t *work, 
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioCapturerStateCallback::OnJsCallbackCapturerState(std::unique_ptr<AudioCapturerStateJsCallback> &jsCb)
+void NapiAudioCapturerStateCallback::OnJsCallbackCapturerState(std::unique_ptr<AudioCapturerStateJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackCapturerState: No memory");
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;

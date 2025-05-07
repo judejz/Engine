@@ -18,21 +18,16 @@
 #include "multi_ver_commit.h"
 
 namespace DistributedDB {
-MultiVerCommit::MultiVerCommit()
-    : versionInfo_(0),
-      timestamp_(0),
-      localFlag_(true)
-{}
+MultiVerCommit::MultiVerCommit() : versionInfo_(0), timestamp_(0), localFlag_(true) {}
 
-MultiVerCommit::~MultiVerCommit()
-{}
+MultiVerCommit::~MultiVerCommit() {}
 
 Version MultiVerCommit::GetCommitVersion() const
 {
     return versionInfo_;
 }
 
-void MultiVerCommit::SetCommitVersion(const Version &versionInfo)
+void MultiVerCommit::SetCommitVersion(const Version& versionInfo)
 {
     versionInfo_ = versionInfo;
     return;
@@ -43,7 +38,7 @@ CommitID MultiVerCommit::GetCommitId() const
     return commitID_;
 }
 
-void MultiVerCommit::SetCommitId(const CommitID &id)
+void MultiVerCommit::SetCommitId(const CommitID& id)
 {
     commitID_ = id;
     return;
@@ -54,7 +49,7 @@ CommitID MultiVerCommit::GetLeftParentId() const
     return leftParentID_;
 }
 
-void MultiVerCommit::SetLeftParentId(const CommitID &id)
+void MultiVerCommit::SetLeftParentId(const CommitID& id)
 {
     leftParentID_ = id;
     return;
@@ -65,7 +60,7 @@ CommitID MultiVerCommit::GetRightParentId() const
     return rightParentID_;
 }
 
-void MultiVerCommit::SetRightParentId(const CommitID &id)
+void MultiVerCommit::SetRightParentId(const CommitID& id)
 {
     rightParentID_ = id;
     return;
@@ -98,7 +93,7 @@ DeviceID MultiVerCommit::GetDeviceInfo() const
     return deviceInfo_;
 }
 
-void MultiVerCommit::SetDeviceInfo(const DeviceID &deviceInfo)
+void MultiVerCommit::SetDeviceInfo(const DeviceID& deviceInfo)
 {
     deviceInfo_ = deviceInfo;
     return;
@@ -106,9 +101,8 @@ void MultiVerCommit::SetDeviceInfo(const DeviceID &deviceInfo)
 
 bool MultiVerCommit::CheckCommit() const
 {
-    if (commitID_.empty() || commitID_.size() > MAX_COMMIT_ID_LENGTH ||
-        leftParentID_.size() > MAX_COMMIT_ID_LENGTH || rightParentID_.size() > MAX_COMMIT_ID_LENGTH ||
-        deviceInfo_.size() > MAX_COMMIT_DEV_LENGTH) {
+    if (commitID_.empty() || commitID_.size() > MAX_COMMIT_ID_LENGTH || leftParentID_.size() > MAX_COMMIT_ID_LENGTH ||
+        rightParentID_.size() > MAX_COMMIT_ID_LENGTH || deviceInfo_.size() > MAX_COMMIT_DEV_LENGTH) {
         LOGE("Check commit failed! Error length of commit ID.");
         return false;
     }
@@ -120,5 +114,5 @@ bool MultiVerCommit::CheckCommit() const
     }
     return true;
 }
-}
+} // namespace DistributedDB
 #endif

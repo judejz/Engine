@@ -47,5 +47,4 @@ void DOMSvgFeColorMatrix::PrepareSpecializedComponent()
     }
 }
 
-
 } // namespace OHOS::Ace::Framework

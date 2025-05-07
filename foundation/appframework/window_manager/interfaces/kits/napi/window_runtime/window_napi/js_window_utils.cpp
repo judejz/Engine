@@ -29,42 +29,35 @@ napi_value WindowTypeInit(napi_env env)
 {
     WLOGD("WindowTypeInit");
     const napi_property_descriptor props[] = {
-        DECLARE_NAPI_PROPERTY("TYPE_APP",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_APP))),
-        DECLARE_NAPI_PROPERTY("TYPE_SYSTEM_ALERT",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_SYSTEM_ALERT))),
-        DECLARE_NAPI_PROPERTY("TYPE_INPUT_METHOD",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_INPUT_METHOD))),
-        DECLARE_NAPI_PROPERTY("TYPE_STATUS_BAR",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_STATUS_BAR))),
-        DECLARE_NAPI_PROPERTY("TYPE_PANEL",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_PANEL))),
-        DECLARE_NAPI_PROPERTY("TYPE_KEYGUARD",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_KEYGUARD))),
-        DECLARE_NAPI_PROPERTY("TYPE_VOLUME_OVERLAY",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_VOLUME_OVERLAY))),
-        DECLARE_NAPI_PROPERTY("TYPE_NAVIGATION_BAR",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_NAVIGATION_BAR))),
-        DECLARE_NAPI_PROPERTY("TYPE_FLOAT",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_FLOAT))),
-        DECLARE_NAPI_PROPERTY("TYPE_FLOAT_CAMERA",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_FLOAT_CAMERA))),
-        DECLARE_NAPI_PROPERTY("TYPE_WALLPAPER",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_WALLPAPER))),
-        DECLARE_NAPI_PROPERTY("TYPE_DESKTOP",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_DESKTOP))),
-        DECLARE_NAPI_PROPERTY("TYPE_LAUNCHER_RECENT",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_LAUNCHER_RECENT))),
-        DECLARE_NAPI_PROPERTY("TYPE_LAUNCHER_DOCK",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_LAUNCHER_DOCK))),
-        DECLARE_NAPI_PROPERTY("TYPE_VOICE_INTERACTION",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_VOICE_INTERACTION))),
-        DECLARE_NAPI_PROPERTY("TYPE_DIALOG",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_DIALOG))),
-        DECLARE_NAPI_PROPERTY("TYPE_POINTER",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_POINTER))),
-        DECLARE_NAPI_PROPERTY("TYPE_SCREENSHOT",
-            CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_SCREENSHOT))),
+        DECLARE_NAPI_PROPERTY("TYPE_APP", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_APP))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_SYSTEM_ALERT", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_SYSTEM_ALERT))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_INPUT_METHOD", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_INPUT_METHOD))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_STATUS_BAR", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_STATUS_BAR))),
+        DECLARE_NAPI_PROPERTY("TYPE_PANEL", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_PANEL))),
+        DECLARE_NAPI_PROPERTY("TYPE_KEYGUARD", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_KEYGUARD))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_VOLUME_OVERLAY", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_VOLUME_OVERLAY))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_NAVIGATION_BAR", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_NAVIGATION_BAR))),
+        DECLARE_NAPI_PROPERTY("TYPE_FLOAT", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_FLOAT))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_FLOAT_CAMERA", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_FLOAT_CAMERA))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_WALLPAPER", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_WALLPAPER))),
+        DECLARE_NAPI_PROPERTY("TYPE_DESKTOP", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_DESKTOP))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_LAUNCHER_RECENT", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_LAUNCHER_RECENT))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_LAUNCHER_DOCK", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_LAUNCHER_DOCK))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_VOICE_INTERACTION", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_VOICE_INTERACTION))),
+        DECLARE_NAPI_PROPERTY("TYPE_DIALOG", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_DIALOG))),
+        DECLARE_NAPI_PROPERTY("TYPE_POINTER", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_POINTER))),
+        DECLARE_NAPI_PROPERTY(
+            "TYPE_SCREENSHOT", CreateJsValue(env, static_cast<int32_t>(ApiWindowType::TYPE_SCREENSHOT))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -73,16 +66,11 @@ napi_value WindowModeInit(napi_env env)
 {
     WLOGD("WindowModeInit");
     const napi_property_descriptor props[] = {
-        DECLARE_NAPI_PROPERTY("UNDEFINED", CreateJsValue(env,
-            static_cast<int32_t>(ApiWindowMode::UNDEFINED))),
-        DECLARE_NAPI_PROPERTY("FULLSCREEN", CreateJsValue(env,
-            static_cast<int32_t>(ApiWindowMode::FULLSCREEN))),
-        DECLARE_NAPI_PROPERTY("PRIMARY", CreateJsValue(env,
-            static_cast<int32_t>(ApiWindowMode::PRIMARY))),
-        DECLARE_NAPI_PROPERTY("SECONDARY", CreateJsValue(env,
-            static_cast<int32_t>(ApiWindowMode::SECONDARY))),
-        DECLARE_NAPI_PROPERTY("FLOATING", CreateJsValue(env,
-            static_cast<int32_t>(ApiWindowMode::FLOATING))),
+        DECLARE_NAPI_PROPERTY("UNDEFINED", CreateJsValue(env, static_cast<int32_t>(ApiWindowMode::UNDEFINED))),
+        DECLARE_NAPI_PROPERTY("FULLSCREEN", CreateJsValue(env, static_cast<int32_t>(ApiWindowMode::FULLSCREEN))),
+        DECLARE_NAPI_PROPERTY("PRIMARY", CreateJsValue(env, static_cast<int32_t>(ApiWindowMode::PRIMARY))),
+        DECLARE_NAPI_PROPERTY("SECONDARY", CreateJsValue(env, static_cast<int32_t>(ApiWindowMode::SECONDARY))),
+        DECLARE_NAPI_PROPERTY("FLOATING", CreateJsValue(env, static_cast<int32_t>(ApiWindowMode::FLOATING))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -91,30 +79,25 @@ napi_value OrientationInit(napi_env env)
 {
     WLOGD("OrientationInit");
     const napi_property_descriptor props[] = {
-        DECLARE_NAPI_PROPERTY("UNSPECIFIED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::UNSPECIFIED))),
-        DECLARE_NAPI_PROPERTY("PORTRAIT", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::VERTICAL))),
-        DECLARE_NAPI_PROPERTY("LANDSCAPE", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::HORIZONTAL))),
-        DECLARE_NAPI_PROPERTY("PORTRAIT_INVERTED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::REVERSE_VERTICAL))),
-        DECLARE_NAPI_PROPERTY("LANDSCAPE_INVERTED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::REVERSE_HORIZONTAL))),
-        DECLARE_NAPI_PROPERTY("AUTO_ROTATION", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::SENSOR))),
-        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_PORTRAIT", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::SENSOR_VERTICAL))),
-        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_LANDSCAPE", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::SENSOR_HORIZONTAL))),
-        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_RESTRICTED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::AUTO_ROTATION_RESTRICTED))),
-        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_PORTRAIT_RESTRICTED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::AUTO_ROTATION_PORTRAIT_RESTRICTED))),
-        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_LANDSCAPE_RESTRICTED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::AUTO_ROTATION_LANDSCAPE_RESTRICTED))),
-        DECLARE_NAPI_PROPERTY("LOCKED", CreateJsValue(env,
-            static_cast<int32_t>(Orientation::LOCKED))),
+        DECLARE_NAPI_PROPERTY("UNSPECIFIED", CreateJsValue(env, static_cast<int32_t>(Orientation::UNSPECIFIED))),
+        DECLARE_NAPI_PROPERTY("PORTRAIT", CreateJsValue(env, static_cast<int32_t>(Orientation::VERTICAL))),
+        DECLARE_NAPI_PROPERTY("LANDSCAPE", CreateJsValue(env, static_cast<int32_t>(Orientation::HORIZONTAL))),
+        DECLARE_NAPI_PROPERTY(
+            "PORTRAIT_INVERTED", CreateJsValue(env, static_cast<int32_t>(Orientation::REVERSE_VERTICAL))),
+        DECLARE_NAPI_PROPERTY(
+            "LANDSCAPE_INVERTED", CreateJsValue(env, static_cast<int32_t>(Orientation::REVERSE_HORIZONTAL))),
+        DECLARE_NAPI_PROPERTY("AUTO_ROTATION", CreateJsValue(env, static_cast<int32_t>(Orientation::SENSOR))),
+        DECLARE_NAPI_PROPERTY(
+            "AUTO_ROTATION_PORTRAIT", CreateJsValue(env, static_cast<int32_t>(Orientation::SENSOR_VERTICAL))),
+        DECLARE_NAPI_PROPERTY(
+            "AUTO_ROTATION_LANDSCAPE", CreateJsValue(env, static_cast<int32_t>(Orientation::SENSOR_HORIZONTAL))),
+        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_RESTRICTED",
+            CreateJsValue(env, static_cast<int32_t>(Orientation::AUTO_ROTATION_RESTRICTED))),
+        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_PORTRAIT_RESTRICTED",
+            CreateJsValue(env, static_cast<int32_t>(Orientation::AUTO_ROTATION_PORTRAIT_RESTRICTED))),
+        DECLARE_NAPI_PROPERTY("AUTO_ROTATION_LANDSCAPE_RESTRICTED",
+            CreateJsValue(env, static_cast<int32_t>(Orientation::AUTO_ROTATION_LANDSCAPE_RESTRICTED))),
+        DECLARE_NAPI_PROPERTY("LOCKED", CreateJsValue(env, static_cast<int32_t>(Orientation::LOCKED))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -125,10 +108,10 @@ napi_value WindowEventTypeInit(napi_env env)
     const napi_property_descriptor props[] = {
         DECLARE_NAPI_PROPERTY("WINDOW_SHOWN", CreateJsValue(env, static_cast<int32_t>(LifeCycleEventType::FOREGROUND))),
         DECLARE_NAPI_PROPERTY("WINDOW_ACTIVE", CreateJsValue(env, static_cast<int32_t>(LifeCycleEventType::ACTIVE))),
-        DECLARE_NAPI_PROPERTY("WINDOW_INACTIVE", CreateJsValue(
-            env, static_cast<int32_t>(LifeCycleEventType::INACTIVE))),
-        DECLARE_NAPI_PROPERTY("WINDOW_HIDDEN", CreateJsValue(
-            env, static_cast<int32_t>(LifeCycleEventType::BACKGROUND))),
+        DECLARE_NAPI_PROPERTY(
+            "WINDOW_INACTIVE", CreateJsValue(env, static_cast<int32_t>(LifeCycleEventType::INACTIVE))),
+        DECLARE_NAPI_PROPERTY(
+            "WINDOW_HIDDEN", CreateJsValue(env, static_cast<int32_t>(LifeCycleEventType::BACKGROUND))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -149,36 +132,32 @@ napi_value WindowErrorInit(napi_env env)
 {
     WLOGD("WindowErrorInit");
     const napi_property_descriptor props[] = {
-        DECLARE_NAPI_PROPERTY("WM_DO_NOTHING", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_DO_NOTHING))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_NO_MEM", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_NO_MEM))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_DESTROYED_OBJECT", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_DESTROYED_OBJECT))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_WINDOW", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_INVALID_WINDOW))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_WINDOW_MODE_OR_SIZE", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_INVALID_WINDOW_MODE_OR_SIZE))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_OPERATION", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_INVALID_OPERATION))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_PERMISSION", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_INVALID_PERMISSION))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_NO_REMOTE_ANIMATION", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_NO_REMOTE_ANIMATION))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_DEVICE_NOT_SUPPORT", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_DEVICE_NOT_SUPPORT))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_NULLPTR", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_NULLPTR))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_TYPE", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_INVALID_TYPE))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_PARAM", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_INVALID_PARAM))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_SAMGR", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_SAMGR))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_IPC_FAILED", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_IPC_FAILED))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_START_ABILITY_FAILED", CreateJsValue(env,
-            static_cast<int32_t>(WMError::WM_ERROR_START_ABILITY_FAILED))),
+        DECLARE_NAPI_PROPERTY("WM_DO_NOTHING", CreateJsValue(env, static_cast<int32_t>(WMError::WM_DO_NOTHING))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_NO_MEM", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_NO_MEM))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_DESTROYED_OBJECT", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_DESTROYED_OBJECT))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_INVALID_WINDOW", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_INVALID_WINDOW))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_WINDOW_MODE_OR_SIZE",
+            CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_INVALID_WINDOW_MODE_OR_SIZE))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_OPERATION",
+            CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_INVALID_OPERATION))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_PERMISSION",
+            CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_INVALID_PERMISSION))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_NO_REMOTE_ANIMATION",
+            CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_NO_REMOTE_ANIMATION))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_DEVICE_NOT_SUPPORT",
+            CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_DEVICE_NOT_SUPPORT))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_NULLPTR", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_NULLPTR))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_INVALID_TYPE", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_INVALID_TYPE))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_INVALID_PARAM", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_INVALID_PARAM))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_SAMGR", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_SAMGR))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_IPC_FAILED", CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_IPC_FAILED))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_START_ABILITY_FAILED",
+            CreateJsValue(env, static_cast<int32_t>(WMError::WM_ERROR_START_ABILITY_FAILED))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -187,28 +166,26 @@ napi_value WindowErrorCodeInit(napi_env env)
 {
     WLOGD("WindowErrorCodeInit");
     const napi_property_descriptor props[] = {
-        DECLARE_NAPI_PROPERTY("WM_ERROR_NO_PERMISSION", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_NO_PERMISSION))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_NOT_SYSTEM_APP", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_NOT_SYSTEM_APP))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_PARAM", CreateJsValue(env,
-            WmErrorCode::WM_ERROR_INVALID_PARAM)),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_DEVICE_NOT_SUPPORT", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_DEVICE_NOT_SUPPORT))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_REPEAT_OPERATION", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_REPEAT_OPERATION))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_STATE_ABNORMALLY", CreateJsValue(env,
-            WmErrorCode::WM_ERROR_STATE_ABNORMALLY)),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_SYSTEM_ABNORMALLY", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_SYSTEM_ABNORMALLY))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_CALLING", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_INVALID_CALLING))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_STAGE_ABNORMALLY", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_STAGE_ABNORMALLY))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_CONTEXT_ABNORMALLY", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_CONTEXT_ABNORMALLY))),
-        DECLARE_NAPI_PROPERTY("WM_ERROR_START_ABILITY_FAILED", CreateJsValue(env,
-            static_cast<int32_t>(WmErrorCode::WM_ERROR_START_ABILITY_FAILED))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_NO_PERMISSION", CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_NO_PERMISSION))),
+        DECLARE_NAPI_PROPERTY(
+            "WM_ERROR_NOT_SYSTEM_APP", CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_NOT_SYSTEM_APP))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_PARAM", CreateJsValue(env, WmErrorCode::WM_ERROR_INVALID_PARAM)),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_DEVICE_NOT_SUPPORT",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_DEVICE_NOT_SUPPORT))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_REPEAT_OPERATION",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_REPEAT_OPERATION))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_STATE_ABNORMALLY", CreateJsValue(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY)),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_SYSTEM_ABNORMALLY",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_SYSTEM_ABNORMALLY))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_INVALID_CALLING",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_INVALID_CALLING))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_STAGE_ABNORMALLY",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_STAGE_ABNORMALLY))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_CONTEXT_ABNORMALLY",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_CONTEXT_ABNORMALLY))),
+        DECLARE_NAPI_PROPERTY("WM_ERROR_START_ABILITY_FAILED",
+            CreateJsValue(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_START_ABILITY_FAILED))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -217,10 +194,9 @@ napi_value WindowColorSpaceInit(napi_env env)
 {
     WLOGD("WindowColorSpaceInit");
     const napi_property_descriptor props[] = {
-        DECLARE_NAPI_PROPERTY("DEFAULT", CreateJsValue(env,
-            static_cast<int32_t>(ColorSpace::COLOR_SPACE_DEFAULT))),
-        DECLARE_NAPI_PROPERTY("WIDE_GAMUT", CreateJsValue(env,
-            static_cast<int32_t>(ColorSpace::COLOR_SPACE_WIDE_GAMUT))),
+        DECLARE_NAPI_PROPERTY("DEFAULT", CreateJsValue(env, static_cast<int32_t>(ColorSpace::COLOR_SPACE_DEFAULT))),
+        DECLARE_NAPI_PROPERTY(
+            "WIDE_GAMUT", CreateJsValue(env, static_cast<int32_t>(ColorSpace::COLOR_SPACE_WIDE_GAMUT))),
     };
     return CreateObject(env, nullptr, props, sizeof(props) / sizeof(props[0]));
 }
@@ -278,8 +254,8 @@ static std::string GetHexColor(uint32_t color)
     return finalColor;
 }
 
-bool GetSystemBarStatus(std::map<WindowType, SystemBarProperty>& systemBarProperties,
-                        napi_env env, size_t argc, const napi_value arg, std::shared_ptr<Window>& window)
+bool GetSystemBarStatus(std::map<WindowType, SystemBarProperty>& systemBarProperties, napi_env env, size_t argc,
+    const napi_value arg, std::shared_ptr<Window>& window)
 {
     bool isArray;
     napi_status status = napi_is_array(env, arg, &isArray);
@@ -321,11 +297,11 @@ bool GetSystemBarStatus(std::map<WindowType, SystemBarProperty>& systemBarProper
     return true;
 }
 
-bool GetSpecificBarStatus(std::map<WindowType, SystemBarProperty>& systemBarProperties,
-                          napi_env env, napi_callback_info info, std::shared_ptr<Window>& window)
+bool GetSpecificBarStatus(std::map<WindowType, SystemBarProperty>& systemBarProperties, napi_env env,
+    napi_callback_info info, std::shared_ptr<Window>& window)
 {
     size_t argc = 4;
-    napi_value argv[4] = {nullptr};
+    napi_value argv[4] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     std::string name;
     if (!ConvertFromJsValue(env, argv[0], name)) {
@@ -364,8 +340,8 @@ napi_value ConvertAvoidAreaToJsValue(napi_env env, const AvoidArea& avoidArea, A
         WLOGE("Failed to convert avoidArea to jsObject");
         return nullptr;
     }
-    napi_set_named_property(env, objValue, "visible",
-        CreateJsValue(env, type == AvoidAreaType::TYPE_CUTOUT ? false : true));
+    napi_set_named_property(
+        env, objValue, "visible", CreateJsValue(env, type == AvoidAreaType::TYPE_CUTOUT ? false : true));
     napi_set_named_property(env, objValue, "leftRect", GetRectAndConvertToJsValue(env, avoidArea.leftRect_));
     napi_set_named_property(env, objValue, "topRect", GetRectAndConvertToJsValue(env, avoidArea.topRect_));
     napi_set_named_property(env, objValue, "rightRect", GetRectAndConvertToJsValue(env, avoidArea.rightRect_));
@@ -373,7 +349,7 @@ napi_value ConvertAvoidAreaToJsValue(napi_env env, const AvoidArea& avoidArea, A
     return objValue;
 }
 
-void LoadContentTask(napi_env env, napi_ref storageRef, const std::string &contextUrl,
+void LoadContentTask(napi_env env, napi_ref storageRef, const std::string& contextUrl,
     std::shared_ptr<Window> weakWindow, NapiAsyncTask& task, bool isLoadedByName)
 {
     napi_value nativeStorage = nullptr;
@@ -388,8 +364,8 @@ void LoadContentTask(napi_env env, napi_ref storageRef, const std::string &conte
         }
     }
     WLOGI("LoadContentTask : contextUrl %{public}s", contextUrl.c_str());
-    WMError ret = weakWindow->SetUIContent(contextUrl,
-        reinterpret_cast<NativeEngine*>(env), nativeStorage, false, nullptr, isLoadedByName);
+    WMError ret = weakWindow->SetUIContent(
+        contextUrl, reinterpret_cast<NativeEngine*>(env), nativeStorage, false, nullptr, isLoadedByName);
     if (ret == WMError::WM_OK) {
         task.Resolve(env, CreateUndefined(env));
     } else {
@@ -397,8 +373,8 @@ void LoadContentTask(napi_env env, napi_ref storageRef, const std::string &conte
     }
 }
 
-bool GetContentArg(napi_env env,
-    napi_callback_info info, std::string &contextUrl, napi_value &storage, napi_value &callback)
+bool GetContentArg(
+    napi_env env, napi_callback_info info, std::string& contextUrl, napi_value& storage, napi_value& callback)
 {
     size_t argc = WINDOW_ARGC_MAX_COUNT;
     napi_value argv[WINDOW_ARGC_MAX_COUNT] = { nullptr };
@@ -415,7 +391,7 @@ bool GetContentArg(napi_env env,
     }
 
     napi_valuetype type;
-    if (argc > 2) { // 2 func
+    if (argc > 2) {                       // 2 func
         napi_typeof(env, argv[2], &type); // 2 func
         if (type == napi_function) {
             callback = argv[2];
@@ -432,8 +408,8 @@ bool GetContentArg(napi_env env,
     return true;
 }
 
-bool SetWindowObjectProperties(napi_env env,
-    napi_value object, const char *moduleName, const napi_property_descriptor *props, size_t size)
+bool SetWindowObjectProperties(
+    napi_env env, napi_value object, const char* moduleName, const napi_property_descriptor* props, size_t size)
 {
     napi_status status = napi_ok;
     for (size_t i = 0; i < size; i++) {
@@ -453,7 +429,7 @@ bool SetWindowObjectProperties(napi_env env,
     return true;
 }
 
-napi_value CreateObject(napi_env env, const char *moduleName, const napi_property_descriptor *props, size_t size)
+napi_value CreateObject(napi_env env, const char* moduleName, const napi_property_descriptor* props, size_t size)
 {
     napi_value obj = nullptr;
     napi_status status = napi_create_object(env, &obj);
@@ -482,14 +458,14 @@ napi_value AvoidAreaTypeInit(napi_env env)
         return nullptr;
     }
 
-    napi_set_named_property(env, objValue, "TYPE_SYSTEM", CreateJsValue(env,
-        static_cast<int32_t>(AvoidAreaType::TYPE_SYSTEM)));
-    napi_set_named_property(env, objValue, "TYPE_CUTOUT", CreateJsValue(env,
-        static_cast<int32_t>(AvoidAreaType::TYPE_CUTOUT)));
-    napi_set_named_property(env, objValue, "TYPE_SYSTEM_GESTURE", CreateJsValue(env,
-        static_cast<int32_t>(AvoidAreaType::TYPE_SYSTEM_GESTURE)));
-    napi_set_named_property(env, objValue, "TYPE_KEYBOARD",
-        CreateJsValue(env, static_cast<int32_t>(AvoidAreaType::TYPE_KEYBOARD)));
+    napi_set_named_property(
+        env, objValue, "TYPE_SYSTEM", CreateJsValue(env, static_cast<int32_t>(AvoidAreaType::TYPE_SYSTEM)));
+    napi_set_named_property(
+        env, objValue, "TYPE_CUTOUT", CreateJsValue(env, static_cast<int32_t>(AvoidAreaType::TYPE_CUTOUT)));
+    napi_set_named_property(env, objValue, "TYPE_SYSTEM_GESTURE",
+        CreateJsValue(env, static_cast<int32_t>(AvoidAreaType::TYPE_SYSTEM_GESTURE)));
+    napi_set_named_property(
+        env, objValue, "TYPE_KEYBOARD", CreateJsValue(env, static_cast<int32_t>(AvoidAreaType::TYPE_KEYBOARD)));
     napi_set_named_property(env, objValue, "TYPE_NAVIGATION_INDICATOR",
         CreateJsValue(env, static_cast<int32_t>(AvoidAreaType::TYPE_NAVIGATION_INDICATOR)));
     return objValue;

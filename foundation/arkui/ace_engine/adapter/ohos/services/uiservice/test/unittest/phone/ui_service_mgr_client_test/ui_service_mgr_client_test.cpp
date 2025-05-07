@@ -36,14 +36,10 @@ public:
     void TearDown();
 };
 
-void UIServiceMgrClientTest::SetUpTestCase(void)
-{}
-void UIServiceMgrClientTest::TearDownTestCase(void)
-{}
-void UIServiceMgrClientTest::SetUp()
-{}
-void UIServiceMgrClientTest::TearDown()
-{}
+void UIServiceMgrClientTest::SetUpTestCase(void) {}
+void UIServiceMgrClientTest::TearDownTestCase(void) {}
+void UIServiceMgrClientTest::SetUp() {}
+void UIServiceMgrClientTest::TearDown() {}
 
 /**
  * @tc.name: UIServiceMgrClient_RegisterCallBack_0100
@@ -60,7 +56,7 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_RegisterCallBack_0100, TestS
 
     MockUIServiceMgrClient::GetInstance();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
+    EXPECT_CALL(*((MockUIMgrService*)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
         RegisterCallBackCall(testing::_, testing::_))
         .Times(1);
     AAFwk::Want want;
@@ -80,7 +76,7 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_UnregisterCallBack_0100, Tes
 {
     GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_UnregisterCallBack_0100 start";
     MockUIServiceMgrClient::GetInstance();
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
+    EXPECT_CALL(*((MockUIMgrService*)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
         UnregisterCallBackCall(testing::_))
         .Times(1);
     AAFwk::Want want;
@@ -102,7 +98,7 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Push_0100, TestSize.Level1)
 
     MockUIServiceMgrClient::GetInstance()->Connect();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
+    EXPECT_CALL(*((MockUIMgrService*)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
         PushCall(testing::_, testing::_, testing::_, testing::_, testing::_))
         .Times(1);
 
@@ -128,7 +124,7 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_Request_0100, TestSize.Level
 
     MockUIServiceMgrClient::GetInstance()->Connect();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
+    EXPECT_CALL(*((MockUIMgrService*)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
         RequestCall(testing::_, testing::_, testing::_))
         .Times(1);
 
@@ -152,7 +148,7 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_ReturnRequest_0100, TestSize
 
     MockUIServiceMgrClient::GetInstance()->Connect();
 
-    EXPECT_CALL(*((MockUIMgrService *)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
+    EXPECT_CALL(*((MockUIMgrService*)(UIServiceMgrClient::GetInstance()->remoteObject_).GetRefPtr()),
         ReturnRequestCall(testing::_, testing::_, testing::_, testing::_))
         .Times(1);
 
@@ -164,5 +160,5 @@ HWTEST_F(UIServiceMgrClientTest, UIServiceMgrClient_ReturnRequest_0100, TestSize
     testing::Mock::AllowLeak(UIServiceMgrClient::GetInstance()->remoteObject_);
     GTEST_LOG_(INFO) << "UIServiceMgrClientTest_UIServiceMgrClient_ReturnRequest_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

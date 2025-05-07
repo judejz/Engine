@@ -21,14 +21,13 @@ const std::string JSON_PATH = "path";
 const std::string JSON_RESPONSE_CODE = "responseCode";
 const std::string JSON_MESSAGE = "message";
 
-void to_json(Json &json, const TaskState &taskState)
+void to_json(Json& json, const TaskState& taskState)
 {
-    json = Json({{JSON_PATH, taskState.path},
-                {JSON_RESPONSE_CODE, taskState.responseCode},
-                {JSON_MESSAGE, taskState.message}});
+    json = Json({ { JSON_PATH, taskState.path }, { JSON_RESPONSE_CODE, taskState.responseCode },
+        { JSON_MESSAGE, taskState.message } });
 }
 
-void from_json(const Json &json, TaskState &taskState)
+void from_json(const Json& json, TaskState& taskState)
 {
     if (json.find(JSON_PATH) != json.end() && json[JSON_PATH].is_string()) {
         json.at(JSON_PATH).get_to(taskState.path);

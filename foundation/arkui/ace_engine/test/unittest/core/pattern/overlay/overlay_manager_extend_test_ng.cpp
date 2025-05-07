@@ -77,8 +77,7 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 
 namespace {
-const NG::BorderColorProperty BORDER_COLOR_TEST = { Color::BLUE,
-    Color::BLUE, Color::BLUE, Color::BLUE };
+const NG::BorderColorProperty BORDER_COLOR_TEST = { Color::BLUE, Color::BLUE, Color::BLUE, Color::BLUE };
 const std::string TEXT_TAG = "text";
 const std::string MESSAGE = "hello world";
 const std::string BOTTOMSTRING = "test";
@@ -822,4 +821,4 @@ HWTEST_F(OverlayManagerExtendTestNg, OverlayManagerExtendTest019, TestSize.Level
     testResult = overlayManager->RemoveBubble(popupNodeEx);
     EXPECT_TRUE(testResult);
 }
-}
+} // namespace OHOS::Ace::NG

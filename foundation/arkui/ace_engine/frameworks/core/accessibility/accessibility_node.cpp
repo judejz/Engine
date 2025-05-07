@@ -62,11 +62,11 @@ void MergeItems(const std::vector<std::pair<std::string, std::string>>& newItems
         std::unordered_map<std::string, std::string> originItems;
         std::vector<std::pair<std::string, std::string>> sameVec;
         std::vector<std::pair<std::string, std::string>> diffVec;
-        for (const auto& item: items) {
+        for (const auto& item : items) {
             originItems[item.first] = item.second;
         }
 
-        for (const auto& item: newItems) {
+        for (const auto& item : newItems) {
             originItems[item.first] = item.second;
         }
 
@@ -338,9 +338,11 @@ void AccessibilityNode::SetOperableInfo()
             { .checkable = false, .clickable = true, .scrollable = false, .longClickable = true, .focusable = true } },
         { ACCESSIBILITY_TAG_DIV,
             { .checkable = false, .clickable = true, .scrollable = false, .longClickable = true, .focusable = true } },
-        { ACCESSIBILITY_TAG_DIVIDER,
-            { .checkable = false, .clickable = false, .scrollable = false,
-              .longClickable = false, .focusable = false } },
+        { ACCESSIBILITY_TAG_DIVIDER, { .checkable = false,
+                                         .clickable = false,
+                                         .scrollable = false,
+                                         .longClickable = false,
+                                         .focusable = false } },
         { ACCESSIBILITY_TAG_IMAGE,
             { .checkable = false, .clickable = true, .scrollable = false, .longClickable = true, .focusable = true } },
         { ACCESSIBILITY_TAG_INPUT,
@@ -422,10 +424,18 @@ void AccessibilityNode::SetOperableInfo()
 std::unordered_set<AceAction> AccessibilityNode::GetSupportAction(uint64_t enableActions) const
 {
     static const AceAction allActions[] = {
-        AceAction::ACTION_NONE, AceAction::GLOBAL_ACTION_BACK, AceAction::CUSTOM_ACTION, AceAction::ACTION_CLICK,
-        AceAction::ACTION_LONG_CLICK, AceAction::ACTION_SCROLL_FORWARD, AceAction::ACTION_SCROLL_BACKWARD,
-        AceAction::ACTION_FOCUS, AceAction::ACTION_ACCESSIBILITY_FOCUS, AceAction::ACTION_CLEAR_ACCESSIBILITY_FOCUS,
-        AceAction::ACTION_NEXT_AT_MOVEMENT_GRANULARITY, AceAction::ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY,
+        AceAction::ACTION_NONE,
+        AceAction::GLOBAL_ACTION_BACK,
+        AceAction::CUSTOM_ACTION,
+        AceAction::ACTION_CLICK,
+        AceAction::ACTION_LONG_CLICK,
+        AceAction::ACTION_SCROLL_FORWARD,
+        AceAction::ACTION_SCROLL_BACKWARD,
+        AceAction::ACTION_FOCUS,
+        AceAction::ACTION_ACCESSIBILITY_FOCUS,
+        AceAction::ACTION_CLEAR_ACCESSIBILITY_FOCUS,
+        AceAction::ACTION_NEXT_AT_MOVEMENT_GRANULARITY,
+        AceAction::ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY,
         AceAction::ACTION_SET_TEXT,
     };
 
@@ -454,8 +464,7 @@ void AccessibilityNode::SetFocusChangeEventMarker(const EventMarker& eventId)
 #ifndef NG_BUILD
     auto pipelineContext = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
     CHECK_NULL_VOID(pipelineContext);
-    focusChangeEventId_ =
-        AceAsyncEvent<void(const std::string&)>::Create(eventId, pipelineContext);
+    focusChangeEventId_ = AceAsyncEvent<void(const std::string&)>::Create(eventId, pipelineContext);
 #endif
 }
 

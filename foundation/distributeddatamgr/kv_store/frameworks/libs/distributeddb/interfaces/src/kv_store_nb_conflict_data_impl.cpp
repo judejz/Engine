@@ -25,12 +25,12 @@ KvStoreNbConflictType KvStoreNbConflictDataImpl::GetType() const
     return static_cast<KvStoreNbConflictType>(data_.type);
 }
 
-void KvStoreNbConflictDataImpl::GetKey(Key &key) const
+void KvStoreNbConflictDataImpl::GetKey(Key& key) const
 {
     key = data_.key;
 }
 
-DBStatus KvStoreNbConflictDataImpl::GetValue(ValueType type, Value &value) const
+DBStatus KvStoreNbConflictDataImpl::GetValue(ValueType type, Value& value) const
 {
     if (IsDeleted(type)) {
         return DB_ERROR;
@@ -61,8 +61,8 @@ bool KvStoreNbConflictDataImpl::IsNative(ValueType type) const
     return data_.newData.isLocal;
 }
 
-void KvStoreNbConflictDataImpl::SetConflictData(const KvDBConflictEntry &conflictData)
+void KvStoreNbConflictDataImpl::SetConflictData(const KvDBConflictEntry& conflictData)
 {
     data_ = conflictData;
 }
-}
+} // namespace DistributedDB

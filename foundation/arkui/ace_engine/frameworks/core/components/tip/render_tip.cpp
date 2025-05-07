@@ -61,8 +61,9 @@ void RenderTip::PerformLayout()
         double paddingTop = NormalizeToPx(padding_.Top());
         child->SetPosition(Offset(paddingLeft, paddingTop));
         childSize_ = layoutSize + padding_.GetLayoutSizeInPx(context->GetDipScale());
-        border_.SetBorderRadius(direction_ == Axis::VERTICAL ? Radius(Dimension(childSize_.Width() * HALF,
-            DimensionUnit::PX)) : Radius(Dimension(childSize_.Height() * HALF, DimensionUnit::PX)));
+        border_.SetBorderRadius(direction_ == Axis::VERTICAL
+                                    ? Radius(Dimension(childSize_.Width() * HALF, DimensionUnit::PX))
+                                    : Radius(Dimension(childSize_.Height() * HALF, DimensionUnit::PX)));
         SetLayoutSize(maxLayoutSize);
     }
 }

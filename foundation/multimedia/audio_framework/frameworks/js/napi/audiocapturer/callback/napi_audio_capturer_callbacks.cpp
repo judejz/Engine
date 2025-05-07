@@ -23,8 +23,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioCapturerCallback::NapiAudioCapturerCallback(napi_env env)
-    : env_(env)
+NapiAudioCapturerCallback::NapiAudioCapturerCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioCapturerCallback: instance create");
 }
@@ -34,14 +33,14 @@ NapiAudioCapturerCallback::~NapiAudioCapturerCallback()
     AUDIO_DEBUG_LOG("NapiAudioCapturerCallback: instance destroy");
 }
 
-void NapiAudioCapturerCallback::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiAudioCapturerCallback::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
     const int32_t refCount = 1;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "NapiAudioCapturerCallback: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "NapiAudioCapturerCallback: creating reference for callback fail");
 
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     if (callbackName == INTERRUPT_CALLBACK_NAME || callbackName == AUDIO_INTERRUPT_CALLBACK_NAME) {
@@ -53,7 +52,7 @@ void NapiAudioCapturerCallback::SaveCallbackReference(const std::string &callbac
     }
 }
 
-void NapiAudioCapturerCallback::RemoveCallbackReference(const std::string &callbackName)
+void NapiAudioCapturerCallback::RemoveCallbackReference(const std::string& callbackName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
 
@@ -66,7 +65,7 @@ void NapiAudioCapturerCallback::RemoveCallbackReference(const std::string &callb
     }
 }
 
-void NapiAudioCapturerCallback::OnInterrupt(const InterruptEvent &interruptEvent)
+void NapiAudioCapturerCallback::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     AUDIO_DEBUG_LOG("NapiAudioCapturerCallback: OnInterrupt is called, hintType: %{public}d", interruptEvent.hintType);
@@ -80,13 +79,13 @@ void NapiAudioCapturerCallback::OnInterrupt(const InterruptEvent &interruptEvent
     return OnJsCallbackInterrupt(cb);
 }
 
-void NapiAudioCapturerCallback::OnJsCallbackInterrupt(std::unique_ptr<AudioCapturerJsCallback> &jsCb)
+void NapiAudioCapturerCallback::OnJsCallbackInterrupt(std::unique_ptr<AudioCapturerJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop nullptr, No memory");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "work nullptr, No memory");
 
     if (jsCb.get() == nullptr) {
@@ -94,9 +93,10 @@ void NapiAudioCapturerCallback::OnJsCallbackInterrupt(std::unique_ptr<AudioCaptu
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -119,13 +119,13 @@ void NapiAudioCapturerCallback::OnStateChange(const CapturerState state)
     return OnJsCallbackStateChange(cb);
 }
 
-void NapiAudioCapturerCallback::OnJsCallbackStateChange(std::unique_ptr<AudioCapturerJsCallback> &jsCb)
+void NapiAudioCapturerCallback::OnJsCallbackStateChange(std::unique_ptr<AudioCapturerJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop nullptr, No memory");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "work nullptr, No memory");
     if (jsCb.get() == nullptr) {
         AUDIO_ERR_LOG("NapiAudioCapturerCallback: OnJsCallbackStateChange: jsCb.get() is null");
@@ -133,9 +133,10 @@ void NapiAudioCapturerCallback::OnJsCallbackStateChange(std::unique_ptr<AudioCap
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackStateChangeDone, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackStateChangeDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -144,17 +145,16 @@ void NapiAudioCapturerCallback::OnJsCallbackStateChange(std::unique_ptr<AudioCap
     }
 }
 
-void NapiAudioCapturerCallback::WorkCallbackStateChangeDone(uv_work_t *work, int status)
+void NapiAudioCapturerCallback::WorkCallbackStateChangeDone(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<AudioCapturerJsCallback> context(
-        static_cast<AudioCapturerJsCallback*>(work->data),
-        [work](AudioCapturerJsCallback* ptr) {
+        static_cast<AudioCapturerJsCallback*>(work->data), [work](AudioCapturerJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioCapturerJsCallback *event = reinterpret_cast<AudioCapturerJsCallback *>(work->data);
+    AudioCapturerJsCallback* event = reinterpret_cast<AudioCapturerJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
 
@@ -170,8 +170,8 @@ void NapiAudioCapturerCallback::WorkCallbackStateChangeDone(uv_work_t *work, int
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[1] = { nullptr };
@@ -187,17 +187,16 @@ void NapiAudioCapturerCallback::WorkCallbackStateChangeDone(uv_work_t *work, int
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioCapturerCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioCapturerCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<AudioCapturerJsCallback> context(
-        static_cast<AudioCapturerJsCallback*>(work->data),
-        [work](AudioCapturerJsCallback* ptr) {
+        static_cast<AudioCapturerJsCallback*>(work->data), [work](AudioCapturerJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioCapturerJsCallback *event = reinterpret_cast<AudioCapturerJsCallback *>(work->data);
+    AudioCapturerJsCallback* event = reinterpret_cast<AudioCapturerJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
 
@@ -214,8 +213,8 @@ void NapiAudioCapturerCallback::WorkCallbackInterruptDone(uv_work_t *work, int s
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
@@ -230,5 +229,5 @@ void NapiAudioCapturerCallback::WorkCallbackInterruptDone(uv_work_t *work, int s
     } while (0);
     napi_close_handle_scope(env, scope);
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

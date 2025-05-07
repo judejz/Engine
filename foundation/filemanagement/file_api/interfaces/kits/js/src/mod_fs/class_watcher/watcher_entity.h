@@ -26,11 +26,8 @@
 #include "filemgmt_libn.h"
 #include "singleton.h"
 namespace OHOS::FileManagement::ModuleFileIO {
-using WatcherCallback = void (*)(napi_env env,
-                                 LibN::NRef &callback,
-                                 const std::string &filename,
-                                 const uint32_t &event,
-                                 const uint32_t &cookie);
+using WatcherCallback = void (*)(
+    napi_env env, LibN::NRef& callback, const std::string& filename, const uint32_t& event, const uint32_t& cookie);
 
 constexpr int BUF_SIZE = 1024;
 struct WatcherInfoArg {
@@ -48,8 +45,8 @@ public:
     FileWatcher();
     ~FileWatcher();
 
-    FileWatcher(FileWatcher const &) = delete;
-    void operator=(FileWatcher const &) = delete;
+    FileWatcher(FileWatcher const&) = delete;
+    void operator=(FileWatcher const&) = delete;
 
     int32_t GetNotifyId();
     bool InitNotify();
@@ -57,14 +54,15 @@ public:
     int StopNotify(std::shared_ptr<WatcherInfoArg> arg);
     void GetNotifyEvent(WatcherCallback callback);
     void ReadNotifyEvent(WatcherCallback callback);
-    bool AddWatcherInfo(const std::string &fileName, std::shared_ptr<WatcherInfoArg> arg);
-    bool CheckEventValid(const uint32_t &event);
+    bool AddWatcherInfo(const std::string& fileName, std::shared_ptr<WatcherInfoArg> arg);
+    bool CheckEventValid(const uint32_t& event);
+
 private:
     uint32_t RemoveWatcherInfo(std::shared_ptr<WatcherInfoArg> arg);
-    std::tuple<bool, int> CheckEventWatched(const std::string &fileName, const uint32_t &event);
-    void NotifyEvent(const struct inotify_event *event, WatcherCallback callback);
+    std::tuple<bool, int> CheckEventWatched(const std::string& fileName, const uint32_t& event);
+    void NotifyEvent(const struct inotify_event* event, WatcherCallback callback);
     int CloseNotifyFd();
-    int NotifyToWatchNewEvents(const std::string &fileName, const int &wd, const uint32_t &watchEvents);
+    int NotifyToWatchNewEvents(const std::string& fileName, const int& wd, const uint32_t& watchEvents);
 
 private:
     static std::mutex watchMutex_;
@@ -78,5 +76,5 @@ private:
 struct WatcherEntity {
     std::shared_ptr<WatcherInfoArg> data_;
 };
-} // namespace OHOS::FileManagement::ModuleFileIO namespace OHOS
+} // namespace OHOS::FileManagement::ModuleFileIO
 #endif

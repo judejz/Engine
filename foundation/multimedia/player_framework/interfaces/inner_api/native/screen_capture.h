@@ -31,12 +31,12 @@ const std::string STATE_IDLE = "idle";
 const std::string STATE_STARTED = "started";
 const std::string STATE_STOPPED = "stopped";
 const std::string STATE_ERROR = "error";
-}
+} // namespace ScreenCaptureState
 
 namespace ScreenCaptureEvent {
 const std::string EVENT_STATE_CHANGE = "stateChange";
 const std::string EVENT_ERROR = "error";
-}
+} // namespace ScreenCaptureEvent
 
 enum ScreenCaptureErrorType : int32_t {
     SCREEN_CAPTURE_ERROR_INTERNAL,
@@ -71,12 +71,7 @@ enum AudioCaptureSourceType : int32_t {
     APP_PLAYBACK = 3
 };
 
-enum DataType {
-    ORIGINAL_STREAM = 0,
-    ENCODED_STREAM = 1,
-    CAPTURE_FILE = 2,
-    INVAILD = -1
-};
+enum DataType { ORIGINAL_STREAM = 0, ENCODED_STREAM = 1, CAPTURE_FILE = 2, INVAILD = -1 };
 
 enum CaptureMode : int32_t {
     /* capture home screen */
@@ -198,10 +193,9 @@ struct AVScreenCaptureConfig {
 };
 
 struct AudioBuffer {
-    AudioBuffer(uint8_t *buf, int32_t size, int64_t timestamp, AudioCaptureSourceType type)
+    AudioBuffer(uint8_t* buf, int32_t size, int64_t timestamp, AudioCaptureSourceType type)
         : buffer(std::move(buf)), length(size), timestamp(timestamp), sourcetype(type)
-    {
-    }
+    {}
     ~AudioBuffer()
     {
         if (buffer != nullptr) {
@@ -211,7 +205,7 @@ struct AudioBuffer {
         length = 0;
         timestamp = 0;
     }
-    uint8_t *buffer;
+    uint8_t* buffer;
     int32_t length;
     int64_t timestamp;
     AudioCaptureSourceType sourcetype;
@@ -249,19 +243,19 @@ public:
     virtual int32_t SetMicrophoneEnabled(bool isMicrophone) = 0;
     virtual int32_t SetCanvasRotation(bool canvasRotation) = 0;
     virtual int32_t ResizeCanvas(int32_t width, int32_t height) = 0;
-    virtual int32_t SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec) = 0;
+    virtual int32_t SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec) = 0;
     virtual int32_t StartScreenCapture() = 0;
     virtual int32_t StartScreenCaptureWithSurface(sptr<Surface> surface) = 0;
     virtual int32_t StopScreenCapture() = 0;
     virtual int32_t StartScreenRecording() = 0;
     virtual int32_t StopScreenRecording() = 0;
-    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audiobuffer, AudioCaptureSourceType type) = 0;
-    virtual sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, Rect &damage) = 0;
+    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audiobuffer, AudioCaptureSourceType type) = 0;
+    virtual sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t& fence, int64_t& timestamp, Rect& damage) = 0;
     virtual int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) = 0;
     virtual int32_t ReleaseVideoBuffer() = 0;
     virtual int32_t Release() = 0;
-    virtual int32_t SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack> &callback) = 0;
-    virtual int32_t ExcludeContent(ScreenCaptureContentFilter &contentFilter) = 0;
+    virtual int32_t SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack>& callback) = 0;
+    virtual int32_t ExcludeContent(ScreenCaptureContentFilter& contentFilter) = 0;
     virtual int32_t SetPrivacyAuthorityEnabled() = 0;
 };
 

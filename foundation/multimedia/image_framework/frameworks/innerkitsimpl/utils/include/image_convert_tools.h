@@ -30,19 +30,22 @@ public:
     static ConverterHandle& GetInstance();
     void InitConverter();
     void DeInitConverter();
-    const OHOS::OpenSourceLibyuv::ImageYuvConverter &GetHandle();
-    using DlHandle = void *;
+    const OHOS::OpenSourceLibyuv::ImageYuvConverter& GetHandle();
+    using DlHandle = void*;
 
 private:
     ConverterHandle(const ConverterHandle&) = delete;
-    ConverterHandle& operator= (const ConverterHandle&) = delete;
+    ConverterHandle& operator=(const ConverterHandle&) = delete;
     ConverterHandle(ConverterHandle&&) = delete;
-    ConverterHandle& operator= (ConverterHandle&&) = delete;
+    ConverterHandle& operator=(ConverterHandle&&) = delete;
     ConverterHandle() = default;
-    ~ConverterHandle() { DeInitConverter(); };
+    ~ConverterHandle()
+    {
+        DeInitConverter();
+    };
     std::atomic<bool> isInited_ = false;
     DlHandle dlHandler_ = nullptr;
-    OHOS::OpenSourceLibyuv::ImageYuvConverter converter_ = {0};
+    OHOS::OpenSourceLibyuv::ImageYuvConverter converter_ = { 0 };
 };
 #endif
 } // namespace Media

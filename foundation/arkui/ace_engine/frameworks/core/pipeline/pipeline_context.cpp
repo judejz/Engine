@@ -3093,8 +3093,8 @@ void PipelineContext::ProcessDragEventEnd(
     SetInitRenderNode(nullptr);
 }
 
-void PipelineContext::OnDragEvent(const PointerEvent& pointerEvent, DragEventAction action,
-    const RefPtr<NG::FrameNode>& node)
+void PipelineContext::OnDragEvent(
+    const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node)
 {
     if (!clipboard_) {
         clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(GetTaskExecutor());
@@ -3352,8 +3352,7 @@ bool PipelineContext::GetIsDeclarative() const
 {
     RefPtr<Frontend> front = GetFrontend();
     if (front) {
-        return (front->GetType() == FrontendType::DECLARATIVE_JS ||
-                front->GetType() == FrontendType::JS_PLUGIN ||
+        return (front->GetType() == FrontendType::DECLARATIVE_JS || front->GetType() == FrontendType::JS_PLUGIN ||
                 front->GetType() == FrontendType::DECLARATIVE_CJ);
     }
     return false;

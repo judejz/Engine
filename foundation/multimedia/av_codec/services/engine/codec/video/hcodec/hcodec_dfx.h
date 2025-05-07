@@ -19,7 +19,7 @@
 namespace OHOS::MediaAVCodec {
 
 struct ScopedTrace {
-    explicit ScopedTrace(const std::string &value);
+    explicit ScopedTrace(const std::string& value);
     ~ScopedTrace();
 };
 #define SCOPED_TRACE() ScopedTrace trace("hcodec" + compUniqueStr_ + __func__)
@@ -28,10 +28,11 @@ struct ScopedTrace {
 struct FuncTracker {
     explicit FuncTracker(std::string value);
     ~FuncTracker();
+
 private:
     std::string value_;
 };
 #define FUNC_TRACKER() FuncTracker tracker(compUniqueStr_ + __func__)
 
-}
+} // namespace OHOS::MediaAVCodec
 #endif

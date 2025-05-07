@@ -25,13 +25,13 @@ namespace OHOS {
 namespace AppDistributedKv {
 class KvStoreObserverNbImpl : public DistributedDB::KvStoreObserver {
 public:
-    KvStoreObserverNbImpl(AppKvStoreObserver *appKvStoreObserver, const SubscribeType &subscribeType)
+    KvStoreObserverNbImpl(AppKvStoreObserver* appKvStoreObserver, const SubscribeType& subscribeType)
     {
         appKvStoreObserver_ = appKvStoreObserver;
         subscribeType_ = subscribeType;
     }
 
-    virtual void OnChange(const DistributedDB::KvStoreChangedData &data)
+    virtual void OnChange(const DistributedDB::KvStoreChangedData& data)
     {
         if (appKvStoreObserver_ == nullptr) {
             ZLOGE("appKvStoreObserver_ is nullptr.");
@@ -45,7 +45,7 @@ public:
         std::list<Entry> updateListTmp;
         std::list<Entry> deletedListTmp;
 
-        for (const auto &entry : insertList) {
+        for (const auto& entry : insertList) {
             Key key(entry.key);
             Value value(entry.value);
             Entry tmpEntry;
@@ -54,7 +54,7 @@ public:
             insertListTmp.push_back(tmpEntry);
         }
 
-        for (const auto &entry : updateList) {
+        for (const auto& entry : updateList) {
             Key key(entry.key);
             Value value(entry.value);
             Entry tmpEntry;
@@ -63,7 +63,7 @@ public:
             updateListTmp.push_back(tmpEntry);
         }
 
-        for (const auto &entry : deletedList) {
+        for (const auto& entry : deletedList) {
             Key key(entry.key);
             Value value(entry.value);
             Entry tmpEntry;
@@ -76,12 +76,12 @@ public:
         appKvStoreObserver_->OnChange(changeNotification);
     }
 
-    virtual ~KvStoreObserverNbImpl()
-    {}
+    virtual ~KvStoreObserverNbImpl() {}
+
 private:
-    AppKvStoreObserver *appKvStoreObserver_;
+    AppKvStoreObserver* appKvStoreObserver_;
     SubscribeType subscribeType_;
 };
-}  // namespace AppDistributedKv
-}  // namespace OHOS
-#endif  // APP_KV_STORE_OBSERVER_H
+} // namespace AppDistributedKv
+} // namespace OHOS
+#endif // APP_KV_STORE_OBSERVER_H

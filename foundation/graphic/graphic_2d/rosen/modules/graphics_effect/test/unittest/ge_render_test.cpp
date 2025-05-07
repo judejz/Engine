@@ -268,10 +268,10 @@ HWTEST_F(GERenderTest, GenerateShaderFilter001, TestSize.Level1)
     GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter001 start";
 
     auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_AI_BAR);
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_LOW, 1.0f); // 1.0 AI bar blur low
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_HIGH, 1.0f); // 1.0 AI bar blur high
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_THRESHOLD, 1.0f); // 1.0 AI bar blur threshold
-    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_OPACITY, 1.0f); // 1.0 AI bar blur opacity
+    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_LOW, 1.0f);        // 1.0 AI bar blur low
+    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_HIGH, 1.0f);       // 1.0 AI bar blur high
+    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_THRESHOLD, 1.0f);  // 1.0 AI bar blur threshold
+    visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_OPACITY, 1.0f);    // 1.0 AI bar blur opacity
     visualEffect->SetParam(Drawing::GE_FILTER_AI_BAR_SATURATION, 1.0f); // 1.0 AI bar blur saturation
     Drawing::GEVisualEffectContainer veContainer;
     veContainer.AddToChainedFilter(visualEffect);
@@ -351,7 +351,7 @@ HWTEST_F(GERenderTest, GenerateShaderFilter004, TestSize.Level1)
 HWTEST_F(GERenderTest, GenerateShaderFilter005, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter005 start";
- 
+
     auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_WATER_RIPPLE);
     visualEffect->SetParam("PROGRESS", 0.5f);
     visualEffect->SetParam("WAVE_NUM", 1.0f);
@@ -362,7 +362,7 @@ HWTEST_F(GERenderTest, GenerateShaderFilter005, TestSize.Level1)
     auto geRender = std::make_shared<GERender>();
     auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
     EXPECT_NE(shaderFilters[0], nullptr);
- 
+
     GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter005 end";
 }
 
@@ -374,14 +374,14 @@ HWTEST_F(GERenderTest, GenerateShaderFilter005, TestSize.Level1)
 HWTEST_F(GERenderTest, GenerateShaderFilter006, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter006 start";
- 
+
     auto visualEffect = std::make_shared<Drawing::GEVisualEffect>(Drawing::GE_FILTER_MAGNIFIER);
     Drawing::GEVisualEffectContainer veContainer;
     veContainer.AddToChainedFilter(visualEffect);
     auto geRender = std::make_shared<GERender>();
     auto shaderFilters = geRender->GenerateShaderFilter(veContainer);
     EXPECT_NE(shaderFilters[0], nullptr);
- 
+
     GTEST_LOG_(INFO) << "GERenderTest GenerateShaderFilter006 end";
 }
 

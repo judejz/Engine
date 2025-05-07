@@ -27,8 +27,8 @@ using namespace std;
 using namespace OHOS::Media;
 void WebGLImageOption::Dump()
 {
-    LOGD("ImageOption format 0x%{public}x type 0x%{public}x size [%{public}d, %{public}d]",
-        format, type, width, height);
+    LOGD(
+        "ImageOption format 0x%{public}x type 0x%{public}x size [%{public}d, %{public}d]", format, type, width, height);
 }
 
 bool WebGLArg::GetWebGLArg(napi_value data, WebGLArgValue& arg, const WebGLArgInfo& func)
@@ -290,8 +290,8 @@ napi_status WebGLReadBufferArg::GenBufferData(napi_value data, BufferDataType de
         LOGD("WebGL WebGLReadBufferArg DataView");
         bufferType_ = BUFFER_DATA_VIEW;
         type_ = BUFFER_DATA_UINT_8;
-        status = napi_get_dataview_info(
-            env_, data, &dataLen_, reinterpret_cast<void**>(&data_), &arrayBuffer, &byteOffset);
+        status =
+            napi_get_dataview_info(env_, data, &dataLen_, reinterpret_cast<void**>(&data_), &arrayBuffer, &byteOffset);
     } else if (isArrayBuffer) {
         LOGD("WebGL WebGLReadBufferArg ArrayBuffer");
         bufferType_ = BUFFER_ARRAY_BUFFER;
@@ -327,13 +327,10 @@ napi_value WebGLWriteBufferArg::GenExternalArray()
     napi_value outputArray = nullptr;
     napi_status status = napi_ok;
     if (data_ == nullptr) {
-        status = napi_create_arraybuffer(env_, dataLen_, reinterpret_cast<void **>(&data_), &outputBuffer);
+        status = napi_create_arraybuffer(env_, dataLen_, reinterpret_cast<void**>(&data_), &outputBuffer);
     } else {
         status = napi_create_external_arraybuffer(
-            env_, data_, dataLen_,
-            [](napi_env env_, void* finalizeData, void* finalizeHint) {
-                free(finalizeData);
-            },
+            env_, data_, dataLen_, [](napi_env env_, void* finalizeData, void* finalizeHint) { free(finalizeData); },
             nullptr, &outputBuffer);
     }
     if (status == napi_ok) {
@@ -437,17 +434,17 @@ tuple<bool, T> WebGLImageSource::GetObjectIntField(napi_value resultObject, cons
     return make_tuple(status == napi_ok, static_cast<T>(res));
 }
 
-const WebGLFormatMap *WebGLImageSource::GetWebGLFormatMap(GLenum type, GLenum format)
+const WebGLFormatMap* WebGLImageSource::GetWebGLFormatMap(GLenum type, GLenum format)
 {
     static const WebGLFormatMap formatTypeMaps[] = {
-        {GL_RGBA, GL_UNSIGNED_BYTE, 4, 4, BUFFER_DATA_UINT_8, DECODE_RGBA_UBYTE},
-        {GL_RGB, GL_UNSIGNED_BYTE, 3, 3, BUFFER_DATA_UINT_8, DECODE_RGB_UBYTE},
-        {GL_RGBA, GL_UNSIGNED_SHORT_4_4_4_4, 4, 2, BUFFER_DATA_UINT_16, DECODE_RGBA_USHORT_4444},
-        {GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, 4, 2, BUFFER_DATA_UINT_16, DECODE_RGBA_USHORT_5551},
-        {GL_RGB, GL_UNSIGNED_SHORT_5_6_5, 3, 2, BUFFER_DATA_UINT_16, DECODE_RGB_USHORT_565},
-        {GL_LUMINANCE_ALPHA, GL_UNSIGNED_BYTE, 2, 2, BUFFER_DATA_UINT_8, DECODE_LUMINANCE_ALPHA_UBYTE},
-        {GL_LUMINANCE, GL_UNSIGNED_BYTE, 1, 1, BUFFER_DATA_UINT_8, DECODE_LUMINANCE_UBYTE},
-        {GL_ALPHA, GL_UNSIGNED_BYTE, 1, 1, BUFFER_DATA_UINT_8, DECODE_ALPHA_UBYTE},
+        { GL_RGBA, GL_UNSIGNED_BYTE, 4, 4, BUFFER_DATA_UINT_8, DECODE_RGBA_UBYTE },
+        { GL_RGB, GL_UNSIGNED_BYTE, 3, 3, BUFFER_DATA_UINT_8, DECODE_RGB_UBYTE },
+        { GL_RGBA, GL_UNSIGNED_SHORT_4_4_4_4, 4, 2, BUFFER_DATA_UINT_16, DECODE_RGBA_USHORT_4444 },
+        { GL_RGBA, GL_UNSIGNED_SHORT_5_5_5_1, 4, 2, BUFFER_DATA_UINT_16, DECODE_RGBA_USHORT_5551 },
+        { GL_RGB, GL_UNSIGNED_SHORT_5_6_5, 3, 2, BUFFER_DATA_UINT_16, DECODE_RGB_USHORT_565 },
+        { GL_LUMINANCE_ALPHA, GL_UNSIGNED_BYTE, 2, 2, BUFFER_DATA_UINT_8, DECODE_LUMINANCE_ALPHA_UBYTE },
+        { GL_LUMINANCE, GL_UNSIGNED_BYTE, 1, 1, BUFFER_DATA_UINT_8, DECODE_LUMINANCE_UBYTE },
+        { GL_ALPHA, GL_UNSIGNED_BYTE, 1, 1, BUFFER_DATA_UINT_8, DECODE_ALPHA_UBYTE },
     };
     for (size_t i = 0; i < sizeof(formatTypeMaps) / sizeof(formatTypeMaps[0]); ++i) {
         if (type == formatTypeMaps[i].type && format == formatTypeMaps[i].format) {
@@ -496,8 +493,9 @@ bool WebGLImageSource::HandleImageSourceData(napi_value resultData, napi_valuety
     if (errorCode == 0) {
         errorCode = imageSource->GetImageInfo(imageInfo);
         LOGD("WebGl ImageSource  [%{public}u %{public}u] pixelFormat %{public}u colorSpace %{public}u"
-            " alphaType  %{public}u", imageInfo.size.width, imageInfo.size.height, imageInfo.pixelFormat,
-            imageInfo.colorSpace, imageInfo.alphaType);
+             " alphaType  %{public}u",
+            imageInfo.size.width, imageInfo.size.height, imageInfo.pixelFormat, imageInfo.colorSpace,
+            imageInfo.alphaType);
         imageOption_.width = imageInfo.size.width;
         imageOption_.height = imageInfo.size.height;
     } else {
@@ -517,10 +515,11 @@ void WebGLImageSource::DecodeData(const WebGLFormatMap* formatMap, uint8_t* arra
     imageData_.clear();
     for (int32_t i = 0; i < imageOption_.height; ++i) {
         for (int32_t j = 0; j < imageOption_.width; ++j) {
-            uint8_t *data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
+            uint8_t* data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
             // 0,1,2,3 -- red,green,blue,alpha
-            imageData_.emplace_back(FromARGB(static_cast<uint8_t>(data[3]),
-                static_cast<uint8_t>(data[0]), static_cast<uint8_t>(data[1]), static_cast<uint8_t>(data[2])).value);
+            imageData_.emplace_back(FromARGB(static_cast<uint8_t>(data[3]), static_cast<uint8_t>(data[0]),
+                static_cast<uint8_t>(data[1]), static_cast<uint8_t>(data[2]))
+                                        .value);
         }
     }
 }
@@ -530,10 +529,11 @@ void WebGLImageSource::DecodeDataForRGB_UBYTE(const WebGLFormatMap* formatMap, u
     imageData_.clear();
     for (int32_t i = 0; i < imageOption_.height; ++i) {
         for (int32_t j = 0; j < imageOption_.width; ++j) {
-            uint8_t *data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
+            uint8_t* data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
             // 0,1,2 -- red,green,blue
-            imageData_.emplace_back(FromRGB(
-                static_cast<uint8_t>(data[0]), static_cast<uint8_t>(data[1]), static_cast<uint8_t>(data[2])).value);
+            imageData_.emplace_back(
+                FromRGB(static_cast<uint8_t>(data[0]), static_cast<uint8_t>(data[1]), static_cast<uint8_t>(data[2]))
+                    .value);
         }
     }
 }
@@ -543,11 +543,11 @@ void WebGLImageSource::DecodeDataForRGBA_USHORT_4444(const WebGLFormatMap* forma
     imageData_.clear();
     for (int32_t i = 0; i < imageOption_.height; ++i) {
         for (int32_t j = 0; j < imageOption_.width; ++j) {
-            uint8_t *data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
+            uint8_t* data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
             ColorParam_4_4_4_4 param;
-            param.value = *reinterpret_cast<uint16_t *>(data);
-            imageData_.emplace_back(FromARGB(
-                param.rgba.alpha, param.rgba.red, param.rgba.green, param.rgba.blue).value);
+            param.value = *reinterpret_cast<uint16_t*>(data);
+            imageData_.emplace_back(
+                FromARGB(param.rgba.alpha, param.rgba.red, param.rgba.green, param.rgba.blue).value);
         }
     }
 }
@@ -557,11 +557,11 @@ void WebGLImageSource::DecodeDataForRGBA_USHORT_5551(const WebGLFormatMap* forma
     imageData_.clear();
     for (int32_t i = 0; i < imageOption_.height; ++i) {
         for (int32_t j = 0; j < imageOption_.width; ++j) {
-            uint8_t *data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
+            uint8_t* data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
             ColorParam_5_5_5_1 param;
-            param.value = *reinterpret_cast<uint16_t *>(data);
-            imageData_.emplace_back(FromARGB(
-                param.rgba.alpha, param.rgba.red, param.rgba.green, param.rgba.blue).value);
+            param.value = *reinterpret_cast<uint16_t*>(data);
+            imageData_.emplace_back(
+                FromARGB(param.rgba.alpha, param.rgba.red, param.rgba.green, param.rgba.blue).value);
         }
     }
 }
@@ -571,9 +571,9 @@ void WebGLImageSource::DecodeDataForRGB_USHORT_565(const WebGLFormatMap* formatM
     imageData_.clear();
     for (int32_t i = 0; i < imageOption_.height; ++i) {
         for (int32_t j = 0; j < imageOption_.width; ++j) {
-            uint8_t *data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
+            uint8_t* data = array + formatMap->bytesPrePixel * (j + imageOption_.width * i);
             ColorParam_5_6_5 param;
-            param.value = *reinterpret_cast<uint16_t *>(data);
+            param.value = *reinterpret_cast<uint16_t*>(data);
             imageData_.emplace_back(FromRGB(param.rgb.red, param.rgb.green, param.rgb.blue).value);
         }
     }
@@ -589,7 +589,7 @@ bool WebGLImageSource::DecodeImageData(
         return false;
     }
 
-    uint8_t *start = bufferDataArg->GetBuffer() + srcOffset;
+    uint8_t* start = bufferDataArg->GetBuffer() + srcOffset;
     switch (formatMap->decodeFunc) {
         case DECODE_RGBA_UBYTE:
             DecodeData(formatMap, start);
@@ -629,7 +629,7 @@ GLenum WebGLImageSource::GenImageSource(const WebGLImageOption& opt, napi_value 
     if (readBuffer_ == nullptr) {
         return GL_INVALID_OPERATION;
     }
-    const WebGLFormatMap *formatMap = GetWebGLFormatMap(imageOption_.type, imageOption_.format);
+    const WebGLFormatMap* formatMap = GetWebGLFormatMap(imageOption_.type, imageOption_.format);
     if (formatMap == nullptr) {
         return false;
     }
@@ -647,7 +647,7 @@ GLenum WebGLImageSource::GenImageSource(const WebGLImageOption& opt, napi_value 
     bool succ = false;
     if (readBuffer_->GetBufferDataType() == BUFFER_DATA_UINT_8 ||
         readBuffer_->GetBufferDataType() == BUFFER_DATA_UINT_16) {
-            succ = DecodeImageData(formatMap, readBuffer_.get(), srcOffset);
+        succ = DecodeImageData(formatMap, readBuffer_.get(), srcOffset);
     } else {
         return GL_INVALID_OPERATION;
     }
@@ -702,7 +702,7 @@ GLenum WebGLImageSource::GenImageSource(const WebGLImageOption& opt, napi_value 
     return HandleImageSourceData(resultData, valueType) ? GL_NO_ERROR : GL_INVALID_VALUE;
 }
 
-WebGLReadBufferArg *WebGLImageSource::GetWebGLReadBuffer() const
+WebGLReadBufferArg* WebGLImageSource::GetWebGLReadBuffer() const
 {
     return readBuffer_ == nullptr ? nullptr : readBuffer_.get();
 }
@@ -714,9 +714,9 @@ GLvoid* WebGLImageSource::GetImageSourceData() const
     }
 
     LOGD("WebGl ImageSource [%{public}u %{public}u] byteCount %{public}u pixelBytes %{public}u rowBytes %{public}u "
-        " flipY %{public}u premultiplyAlpha %{public}u", pixelMap_->GetWidth(), pixelMap_->GetHeight(),
-        pixelMap_->GetByteCount(), pixelMap_->GetPixelBytes(), pixelMap_->GetRowBytes(),
-        unpackFlipY_, unpackPremultiplyAlpha_);
+         " flipY %{public}u premultiplyAlpha %{public}u",
+        pixelMap_->GetWidth(), pixelMap_->GetHeight(), pixelMap_->GetByteCount(), pixelMap_->GetPixelBytes(),
+        pixelMap_->GetRowBytes(), unpackFlipY_, unpackPremultiplyAlpha_);
     if (unpackFlipY_ || unpackPremultiplyAlpha_) {
         pixelMap_->flip(false, unpackFlipY_);
     }
@@ -835,15 +835,15 @@ napi_value WebGLArg::GetFloatParameter(napi_env env, GLenum pname)
 
 void TexImageArg::Dump(const std::string& info) const
 {
-    LOGD("%{public}s target %{public}u %{public}d internalFormat %{public}u format %{public}u %{public}u",
-        info.c_str(), target, level, internalFormat, format, type);
+    LOGD("%{public}s target %{public}u %{public}d internalFormat %{public}u format %{public}u %{public}u", info.c_str(),
+        target, level, internalFormat, format, type);
     LOGD("width %{public}d height %{public}d border %{public}d depth %{public}d", width, height, border, depth);
 }
 
 void TexStorageArg::Dump(const std::string& info) const
 {
-    LOGD("%{public}s target %{public}u %{public}d internalFormat %{public}u ",
-        info.c_str(), target, levels, internalFormat);
+    LOGD("%{public}s target %{public}u %{public}d internalFormat %{public}u ", info.c_str(), target, levels,
+        internalFormat);
     LOGD("width %{public}d height %{public}d depth %{public}d", width, height, depth);
 }
 
@@ -865,10 +865,10 @@ void PixelsArg::Dump(const std::string& info) const
         info.c_str(), x, y, width, height, format, type);
 }
 
-void VertexAttribArg::Dump(const std::string &info) const
+void VertexAttribArg::Dump(const std::string& info) const
 {
     LOGD("%{public}s vertexAttrib index %{public}u %{public}d type %{public}u %{public}d "
-        "stride [%{public}u %{public}u]",
+         "stride [%{public}u %{public}u]",
         info.c_str(), index, size, type, normalized, stride, static_cast<unsigned int>(offset));
 }
 

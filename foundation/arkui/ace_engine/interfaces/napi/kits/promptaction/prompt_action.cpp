@@ -217,8 +217,8 @@ void GetToastTextColor(napi_env env, napi_value textColorNApi, std::optional<Col
     }
 }
 
-void GetToastBackgroundBlurStyle(napi_env env,
-    napi_value backgroundBlurStyleNApi, std::optional<int32_t>& backgroundBlurStyle)
+void GetToastBackgroundBlurStyle(
+    napi_env env, napi_value backgroundBlurStyleNApi, std::optional<int32_t>& backgroundBlurStyle)
 {
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, backgroundBlurStyleNApi, &valueType);
@@ -538,8 +538,7 @@ void DeleteContextAndThrowError(
     NapiThrow(env, errorMessage, ERROR_CODE_PARAM_INVALID);
 }
 
-int32_t GetButtonArraryLen(napi_env env, std::shared_ptr<PromptAsyncContext>& context,
-    int32_t maxButtonNum)
+int32_t GetButtonArraryLen(napi_env env, std::shared_ptr<PromptAsyncContext>& context, int32_t maxButtonNum)
 {
     uint32_t buttonsLen = 0;
     napi_get_array_length(env, context->buttonsNApi, &buttonsLen);
@@ -550,8 +549,8 @@ int32_t GetButtonArraryLen(napi_env env, std::shared_ptr<PromptAsyncContext>& co
     return buttonsLenInt;
 }
 
-void GetPrimaryButtonNum(napi_env env, std::shared_ptr<PromptAsyncContext>& context,
-    int32_t buttonsLenInt, int32_t& primaryButtonNum)
+void GetPrimaryButtonNum(
+    napi_env env, std::shared_ptr<PromptAsyncContext>& context, int32_t buttonsLenInt, int32_t& primaryButtonNum)
 {
     napi_value buttonArray = nullptr;
     napi_value primaryButtonNApi = nullptr;
@@ -570,8 +569,8 @@ void GetPrimaryButtonNum(napi_env env, std::shared_ptr<PromptAsyncContext>& cont
     }
 }
 
-bool ParseButtons(napi_env env, std::shared_ptr<PromptAsyncContext>& context,
-    int32_t maxButtonNum, int32_t& primaryButtonNum)
+bool ParseButtons(
+    napi_env env, std::shared_ptr<PromptAsyncContext>& context, int32_t maxButtonNum, int32_t& primaryButtonNum)
 {
     napi_value buttonArray = nullptr;
     napi_value textNApi = nullptr;
@@ -619,8 +618,8 @@ bool ParseButtons(napi_env env, std::shared_ptr<PromptAsyncContext>& context,
     return true;
 }
 
-bool ParseButtonsPara(napi_env env, std::shared_ptr<PromptAsyncContext>& context,
-    int32_t maxButtonNum, bool isShowActionMenu)
+bool ParseButtonsPara(
+    napi_env env, std::shared_ptr<PromptAsyncContext>& context, int32_t maxButtonNum, bool isShowActionMenu)
 {
     bool isBool = false;
     napi_valuetype valueType = napi_undefined;
@@ -637,7 +636,8 @@ bool ParseButtonsPara(napi_env env, std::shared_ptr<PromptAsyncContext>& context
     }
     if (isShowActionMenu) {
         ButtonInfo buttonInfo = { .text = Localization::GetInstance()->GetEntryLetters("common.cancel"),
-            .textColor = "", .isPrimary = primaryButtonNum == 0 ? true : false};
+            .textColor = "",
+            .isPrimary = primaryButtonNum == 0 ? true : false };
         context->buttons.emplace_back(buttonInfo);
     }
     return true;
@@ -697,8 +697,8 @@ void GetNapiDialogProps(napi_env env, const std::shared_ptr<PromptAsyncContext>&
     }
 }
 
-void GetNapiDialogbackgroundBlurStyleProps(napi_env env, const std::shared_ptr<PromptAsyncContext>& asyncContext,
-    std::optional<int32_t>& backgroundBlurStyle)
+void GetNapiDialogbackgroundBlurStyleProps(
+    napi_env env, const std::shared_ptr<PromptAsyncContext>& asyncContext, std::optional<int32_t>& backgroundBlurStyle)
 {
     TAG_LOGD(AceLogTag::ACE_DIALOG, "get napi dialog backgroundBlurStyle props enter");
     napi_valuetype valueType = napi_undefined;
@@ -1042,8 +1042,8 @@ int32_t GetDialogKeyboardAvoidMode(napi_env env, napi_value keyboardAvoidModeApi
     return 0;
 }
 
-void GetNapiNamedProperties(napi_env env, napi_value* argv, size_t index,
-    std::shared_ptr<PromptAsyncContext>& asyncContext)
+void GetNapiNamedProperties(
+    napi_env env, napi_value* argv, size_t index, std::shared_ptr<PromptAsyncContext>& asyncContext)
 {
     napi_valuetype valueType = napi_undefined;
 
@@ -1192,8 +1192,7 @@ napi_value JSPromptShowDialog(napi_env env, napi_callback_info info)
     void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc < requireArgc) {
-        NapiThrow(
-            env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
+        NapiThrow(env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return nullptr;
     }
     if (thisVar == nullptr) {
@@ -1204,7 +1203,7 @@ napi_value JSPromptShowDialog(napi_env env, napi_callback_info info)
     if (valueTypeOfThis == napi_undefined) {
         return nullptr;
     }
-    
+
     auto asyncContext = std::make_shared<PromptAsyncContext>();
     asyncContext->env = env;
     asyncContext->instanceId = Container::CurrentIdSafely();
@@ -1264,8 +1263,8 @@ napi_value JSPromptShowDialog(napi_env env, napi_callback_info info)
             return nullptr;
         }
     }
-    auto onLanguageChange = [shadowProps, alignment, offset, maskRect,
-        updateAlignment = UpdatePromptAlignment](DialogProperties& dialogProps) {
+    auto onLanguageChange = [shadowProps, alignment, offset, maskRect, updateAlignment = UpdatePromptAlignment](
+                                DialogProperties& dialogProps) {
         bool isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
         if (shadowProps.has_value()) {
             std::optional<Shadow> shadow = shadowProps.value();
@@ -1460,8 +1459,7 @@ napi_value JSPromptShowActionMenu(napi_env env, napi_callback_info info)
     void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc < requireArgc) {
-        NapiThrow(
-            env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
+        NapiThrow(env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return nullptr;
     }
     if (thisVar == nullptr) {
@@ -1662,11 +1660,10 @@ napi_value JSRemoveCustomDialog(napi_env env, napi_callback_info info)
     return nullptr;
 }
 
-void ParseDialogCallback(std::shared_ptr<PromptAsyncContext>& asyncContext,
-    std::function<void(const int32_t& info)>& onWillDismiss)
+void ParseDialogCallback(
+    std::shared_ptr<PromptAsyncContext>& asyncContext, std::function<void(const int32_t& info)>& onWillDismiss)
 {
-    onWillDismiss = [env = asyncContext->env, onWillDismissRef = asyncContext->onWillDismissRef]
-        (const int32_t& info) {
+    onWillDismiss = [env = asyncContext->env, onWillDismissRef = asyncContext->onWillDismissRef](const int32_t& info) {
         if (onWillDismissRef) {
             napi_value onWillDismissFunc = nullptr;
             napi_value value = nullptr;
@@ -1719,8 +1716,7 @@ PromptDialogAttr GetDialogLifeCycleCallback(napi_env env, const std::shared_ptr<
             napi_delete_reference(env, onWillDisappearRef);
         }
     };
-    PromptDialogAttr promptDialogAttr = {
-        .onDidAppear =  std::move(onDidAppear),
+    PromptDialogAttr promptDialogAttr = { .onDidAppear = std::move(onDidAppear),
         .onDidDisappear = std::move(onDidDisappear),
         .onWillAppear = std::move(onWillAppear),
         .onWillDisappear = std::move(onWillDisappear) };
@@ -1823,7 +1819,7 @@ PromptDialogAttr GetPromptActionDialog(napi_env env, const std::shared_ptr<Promp
         .onDidDisappear = lifeCycleAttr.onDidDisappear,
         .onWillAppear = lifeCycleAttr.onWillAppear,
         .onWillDisappear = lifeCycleAttr.onWillDisappear,
-        .keyboardAvoidMode = KEYBOARD_AVOID_MODE[mode]};
+        .keyboardAvoidMode = KEYBOARD_AVOID_MODE[mode] };
     return promptDialogAttr;
 }
 
@@ -1833,8 +1829,8 @@ std::string GetErrorMsg(int32_t errorCode)
     if (errorCode == ERROR_CODE_DIALOG_CONTENT_ERROR) {
         strMsg = ErrorToMessage(ERROR_CODE_DIALOG_CONTENT_ERROR) + "The ComponentContent is incorrect.";
     } else if (errorCode == ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST) {
-        strMsg = ErrorToMessage(ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST) +
-            "The ComponentContent has already been opened.";
+        strMsg =
+            ErrorToMessage(ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST) + "The ComponentContent has already been opened.";
     } else if (errorCode == ERROR_CODE_DIALOG_CONTENT_NOT_FOUND) {
         strMsg = ErrorToMessage(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND) + "The ComponentContent cannot be found.";
     } else {
@@ -1858,8 +1854,8 @@ std::string GetErrorCode(int32_t errorCode)
     return strCode;
 }
 
-void ParseCustomDialogContentCallback(std::shared_ptr<PromptAsyncContext>& asyncContext,
-    std::function<void(int32_t)>& callBack)
+void ParseCustomDialogContentCallback(
+    std::shared_ptr<PromptAsyncContext>& asyncContext, std::function<void(int32_t)>& callBack)
 {
     callBack = [asyncContext](int32_t errorCode) mutable {
         if (!asyncContext) {
@@ -1908,8 +1904,8 @@ void ParseCustomDialogContentCallback(std::shared_ptr<PromptAsyncContext>& async
     };
 }
 
-void ParseCustomDialogIdCallback(std::shared_ptr<PromptAsyncContext>& asyncContext,
-    std::function<void(int32_t)>& callBack)
+void ParseCustomDialogIdCallback(
+    std::shared_ptr<PromptAsyncContext>& asyncContext, std::function<void(int32_t)>& callBack)
 {
     callBack = [asyncContext](int32_t dialogId) mutable {
         if (!asyncContext) {
@@ -1995,8 +1991,7 @@ napi_value JSPromptOpenCustomDialog(napi_env env, napi_callback_info info)
     napi_value argv[2] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (argc < 1) {
-        NapiThrow(
-            env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
+        NapiThrow(env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return nullptr;
     }
 

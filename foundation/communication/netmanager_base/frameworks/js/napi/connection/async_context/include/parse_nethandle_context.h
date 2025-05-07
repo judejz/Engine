@@ -27,9 +27,9 @@ class ParseNetHandleContext final : public BaseContext {
 public:
     ParseNetHandleContext() = delete;
 
-    explicit ParseNetHandleContext(napi_env env, EventManager *manager);
+    explicit ParseNetHandleContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     NetHandle netHandle_;
@@ -39,7 +39,7 @@ public:
     NetLinkInfo linkInfo_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using GetNetCapabilitiesContext = ParseNetHandleContext;

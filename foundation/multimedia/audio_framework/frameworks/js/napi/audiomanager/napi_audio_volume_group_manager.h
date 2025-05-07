@@ -60,11 +60,13 @@ private:
         bool outputBArgTransFlag;
         int32_t policyType;
 
-        sptr<AudioDeviceDescriptor> inputDeviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();;
-        sptr<AudioDeviceDescriptor> outputDeviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();;
+        sptr<AudioDeviceDescriptor> inputDeviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();
+        ;
+        sptr<AudioDeviceDescriptor> outputDeviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();
+        ;
     };
 
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value GetVolume(napi_env env, napi_callback_info info);
     static napi_value GetVolumeSync(napi_env env, napi_callback_info info);
@@ -96,16 +98,16 @@ private:
     static napi_value GetMaxAmplitudeForOutputDevice(napi_env env, napi_callback_info info);
     static napi_value GetMaxAmplitudeForInputDevice(napi_env env, napi_callback_info info);
 
-    static napi_value RegisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *args,
-        const std::string &cbName);
-    static napi_value UnregisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *args,
-        const std::string &cbName);
-    static napi_status InitNapiAudioVolumeGroupManager(napi_env env, napi_value &constructor);
+    static napi_value RegisterCallback(
+        napi_env env, napi_value jsThis, size_t argc, napi_value* args, const std::string& cbName);
+    static napi_value UnregisterCallback(
+        napi_env env, napi_value jsThis, size_t argc, napi_value* args, const std::string& cbName);
+    static napi_status InitNapiAudioVolumeGroupManager(napi_env env, napi_value& constructor);
     static bool CheckContextStatus(std::shared_ptr<AudioVolumeGroupManagerAsyncContext> context);
-    static bool CheckAudioVolumeGroupManagerStatus(NapiAudioVolumeGroupManager *napi,
-        std::shared_ptr<AudioVolumeGroupManagerAsyncContext> context);
-    static NapiAudioVolumeGroupManager* GetParamWithSync(const napi_env &env, napi_callback_info info,
-        size_t &argc, napi_value *args);
+    static bool CheckAudioVolumeGroupManagerStatus(
+        NapiAudioVolumeGroupManager* napi, std::shared_ptr<AudioVolumeGroupManagerAsyncContext> context);
+    static NapiAudioVolumeGroupManager* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
 
     static std::mutex volumeGroupManagerMutex_;
 
@@ -114,6 +116,6 @@ private:
     std::shared_ptr<AudioRingerModeCallback> ringerModecallbackNapi_ = nullptr;
     std::shared_ptr<AudioManagerMicStateChangeCallback> micStateChangeCallbackNapi_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_VOLUME_GROUP_MANAGER_H */

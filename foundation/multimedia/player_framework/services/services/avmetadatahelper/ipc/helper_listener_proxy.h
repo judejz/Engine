@@ -25,11 +25,11 @@ namespace OHOS {
 namespace Media {
 class HelperListenerCallback : public HelperCallback, public NoCopyable {
 public:
-    explicit HelperListenerCallback(const sptr<IStandardHelperListener> &listener);
+    explicit HelperListenerCallback(const sptr<IStandardHelperListener>& listener);
     virtual ~HelperListenerCallback();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
 
 private:
     sptr<IStandardHelperListener> listener_ = nullptr;
@@ -37,14 +37,14 @@ private:
 
 class HelperListenerProxy : public IRemoteProxy<IStandardHelperListener>, public NoCopyable {
 public:
-    explicit HelperListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit HelperListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~HelperListenerProxy();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
 
 private:
-    int32_t SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    int32_t SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
     static inline BrokerDelegator<HelperListenerProxy> delegator_;
 };
 } // namespace Media

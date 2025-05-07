@@ -28,41 +28,42 @@
 namespace OHOS {
 namespace AudioStandard {
 struct DevicePortInfo {
-    IAudioDeviceAdapterCallback *devAdpCb;
+    IAudioDeviceAdapterCallback* devAdpCb;
     uint32_t portId = 0;
 };
 
 class AudioDeviceAdapterImpl : public IAudioDeviceAdapter {
 public:
-    AudioDeviceAdapterImpl(const std::string &adapterName, sptr<IAudioAdapter> audioAdapter)
-        : adapterName_(adapterName), audioAdapter_(audioAdapter) {}
+    AudioDeviceAdapterImpl(const std::string& adapterName, sptr<IAudioAdapter> audioAdapter)
+        : adapterName_(adapterName), audioAdapter_(audioAdapter)
+    {}
     ~AudioDeviceAdapterImpl() = default;
 
-    static int32_t ParamEventCallback(AudioExtParamKey key, const char *condition, const char *value, void *reserved,
+    static int32_t ParamEventCallback(AudioExtParamKey key, const char* condition, const char* value, void* reserved,
         std::shared_ptr<AudioDeviceAdapterImpl> cookie);
     void SetParamCallback(std::shared_ptr<AudioDeviceAdapterImpl> callback);
     static std::shared_ptr<AudioDeviceAdapterImpl> GetParamCallback();
 
     int32_t Init() override;
     int32_t RegExtraParamObserver() override;
-    int32_t CreateRender(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-        sptr<IAudioRender> &audioRender, IAudioDeviceAdapterCallback *renderCb, uint32_t &renderId) override;
-    void DestroyRender(sptr<IAudioRender> audioRender, uint32_t &renderId) override;
-    int32_t CreateCapture(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-        sptr<IAudioCapture> &audioCapture, IAudioDeviceAdapterCallback *captureCb, uint32_t &captureId) override;
-    void DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t &captureId) override;
-    void SetAudioParameter(const AudioParamKey key, const std::string &condition, const std::string &value) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
-    int32_t UpdateAudioRoute(const AudioRoute &route) override;
+    int32_t CreateRender(const AudioDeviceDescriptor& devDesc, const AudioSampleAttributes& attr,
+        sptr<IAudioRender>& audioRender, IAudioDeviceAdapterCallback* renderCb, uint32_t& renderId) override;
+    void DestroyRender(sptr<IAudioRender> audioRender, uint32_t& renderId) override;
+    int32_t CreateCapture(const AudioDeviceDescriptor& devDesc, const AudioSampleAttributes& attr,
+        sptr<IAudioCapture>& audioCapture, IAudioDeviceAdapterCallback* captureCb, uint32_t& captureId) override;
+    void DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t& captureId) override;
+    void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) override;
+    std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
+    int32_t UpdateAudioRoute(const AudioRoute& route) override;
     int32_t Release() override;
 
 private:
     static int32_t HandleStateChangeEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter, const AudioParamKey key,
-        const char *condition, const char *value);
+        const char* condition, const char* value);
     static int32_t HandleRenderParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-        const AudioParamKey audioKey, const char *condition, const char *value);
+        const AudioParamKey audioKey, const char* condition, const char* value);
     static int32_t HandleCaptureParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-        const AudioParamKey audioKey, const char *condition, const char *value);
+        const AudioParamKey audioKey, const char* condition, const char* value);
     size_t GetRenderPortsNum();
     size_t GetCapturePortsNum();
 
@@ -89,6 +90,6 @@ private:
     sptr<IAudioCallback> callbackStub_ = nullptr;
     static std::shared_ptr<AudioDeviceAdapterImpl> paramCallback_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_DEVICE_ADAPTER_IMPL_H

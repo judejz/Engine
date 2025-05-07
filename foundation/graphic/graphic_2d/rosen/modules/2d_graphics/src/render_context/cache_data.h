@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #ifndef OHOS_CACHE_DATA_H
 #define OHOS_CACHE_DATA_H
@@ -28,33 +28,27 @@ namespace OHOS {
 namespace Rosen {
 class CacheData {
 public:
-    enum class ErrorCode {
-        NO_ERR = 0,
-        KEY_NOT_FOUND,
-        VALUE_SIZE_TOO_SAMLL,
-        VALUE_SIZE_OVER_MAX_SIZE,
-        COPY_FAILED
-    };
+    enum class ErrorCode { NO_ERR = 0, KEY_NOT_FOUND, VALUE_SIZE_TOO_SAMLL, VALUE_SIZE_OVER_MAX_SIZE, COPY_FAILED };
 
-    CacheData(const size_t maxKeySize, const size_t maxValueSize,
-        const size_t maxTotalSize, const std::string& fileName);
+    CacheData(
+        const size_t maxKeySize, const size_t maxValueSize, const size_t maxTotalSize, const std::string& fileName);
 
     ~CacheData();
 
-    void Rewrite(const void *key, const size_t keySize, const void *value, const size_t valueSize);
+    void Rewrite(const void* key, const size_t keySize, const void* value, const size_t valueSize);
 
-    std::tuple<CacheData::ErrorCode, size_t> Get(const void *key, const size_t keySize,
-        void *value, const size_t valueSize);
+    std::tuple<CacheData::ErrorCode, size_t> Get(
+        const void* key, const size_t keySize, void* value, const size_t valueSize);
 
     size_t SerializedSize() const;
 
-    int Serialize(uint8_t *buffer, const size_t size) const;
+    int Serialize(uint8_t* buffer, const size_t size) const;
 
     void WriteToFile();
 
     void ReadFromFile();
-    
-    int DeSerialize(uint8_t const *buffer, const size_t size);
+
+    int DeSerialize(uint8_t const* buffer, const size_t size);
 
     void Clear()
     {
@@ -76,7 +70,7 @@ private:
     CacheData(const CacheData&);
     void operator=(const CacheData&);
 
-    unsigned short cleanInit_[3] = {0};
+    unsigned short cleanInit_[3] = { 0 };
     size_t cleanThreshold_ = 0;
 
     bool IfSizeValidate(const size_t newSize, const size_t addedSize) const;
@@ -92,7 +86,7 @@ private:
 
     class DataPointer {
     public:
-        DataPointer(const void *data, size_t size, bool ifOccupy);
+        DataPointer(const void* data, size_t size, bool ifOccupy);
         ~DataPointer();
 
         bool operator<(const DataPointer& rValue) const
@@ -103,7 +97,7 @@ private:
                 return size_ < rValue.size_;
             }
         }
-        const void *GetData() const
+        const void* GetData() const
         {
             return pointer_;
         }
@@ -115,7 +109,7 @@ private:
     private:
         DataPointer(const DataPointer&);
         void operator=(const DataPointer&);
-        const void *pointer_;
+        const void* pointer_;
         size_t size_;
         bool toFree_;
     };
@@ -179,6 +173,6 @@ private:
     size_t maxTotalSize_;
     std::string cacheDir_;
 };
-}   // namespace Rosen
-}   // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_CACHE_DATA_H

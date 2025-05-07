@@ -32,21 +32,13 @@ public:
     void TearDown();
 };
 
-void QosTest::SetUpTestCase()
-{
-}
+void QosTest::SetUpTestCase() {}
 
-void QosTest::TearDownTestCase()
-{
-}
+void QosTest::TearDownTestCase() {}
 
-void QosTest::SetUp()
-{
-}
+void QosTest::SetUp() {}
 
-void QosTest::TearDown()
-{
-}
+void QosTest::TearDown() {}
 
 /**
  * @tc.name: QosTest
@@ -126,5 +118,5 @@ HWTEST_F(QosTest, GetThreadQosTest2, TestSize.Level1)
     ret = GetThreadQos(level);
     EXPECT_EQ(ret, -1);
 }
-} // QOS
-} // OHOS
+} // namespace QOS
+} // namespace OHOS

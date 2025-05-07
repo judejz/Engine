@@ -25,12 +25,12 @@ class WatcherNExporter final : public NExporter {
 public:
     class JSCallbackContext {
     public:
-        explicit JSCallbackContext(NRef &ref) : ref_(ref) {}
+        explicit JSCallbackContext(NRef& ref) : ref_(ref) {}
         ~JSCallbackContext() {}
 
     public:
         napi_env env_ = nullptr;
-        NRef &ref_;
+        NRef& ref_;
         std::string fileName_;
         uint32_t event_ = 0;
         uint32_t cookie_ = 0;
@@ -44,8 +44,8 @@ public:
     static napi_value Constructor(napi_env env, napi_callback_info info);
     static napi_value Start(napi_env env, napi_callback_info info);
     static napi_value Stop(napi_env env, napi_callback_info info);
-    static void WatcherCallback(napi_env env, NRef &callback, const std::string &fileName, const uint32_t &event,
-                                const uint32_t &cookie);
+    static void WatcherCallback(
+        napi_env env, NRef& callback, const std::string& fileName, const uint32_t& event, const uint32_t& cookie);
 
     WatcherNExporter(napi_env env, napi_value exports);
     ~WatcherNExporter() override;

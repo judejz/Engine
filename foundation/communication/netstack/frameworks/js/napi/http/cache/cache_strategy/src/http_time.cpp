@@ -20,14 +20,14 @@
 #include <iomanip>
 #include <sstream>
 
-static constexpr const char *GMT_TIME = "%a, %d %b %Y %H:%M:%S GMT";
+static constexpr const char* GMT_TIME = "%a, %d %b %Y %H:%M:%S GMT";
 
 static constexpr const int MAX_TIME_LEN = 128;
 
 namespace OHOS::NetStack::Http {
-time_t HttpTime::StrTimeToTimestamp(const std::string &time_str)
+time_t HttpTime::StrTimeToTimestamp(const std::string& time_str)
 {
-    std::tm tm = {0};
+    std::tm tm = { 0 };
     std::stringstream ss(time_str);
     ss >> std::get_time(&tm, GMT_TIME);
 
@@ -48,7 +48,7 @@ std::string HttpTime::GetNowTimeGMT()
 {
     auto now = std::chrono::system_clock::now();
     time_t timeSeconds = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
-    std::tm timeInfo = {0};
+    std::tm timeInfo = { 0 };
 #ifdef WINDOWS_PLATFORM
     if (gmtime_s(&timeInfo, &timeSeconds) == 0) {
 #else
@@ -56,7 +56,7 @@ std::string HttpTime::GetNowTimeGMT()
 #endif
         return {};
     }
-    char s[MAX_TIME_LEN] = {0};
+    char s[MAX_TIME_LEN] = { 0 };
     if (strftime(s, sizeof(s), GMT_TIME, &timeInfo) == 0) {
         return {};
     }

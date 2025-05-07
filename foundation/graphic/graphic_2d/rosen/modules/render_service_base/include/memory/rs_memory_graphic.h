@@ -32,9 +32,8 @@ public:
     void IncreaseCpuMemory(float glSize);
     void IncreaseGpuMemory(float graphicSize);
 
-
-    bool Marshalling(Parcel &parcel) const override;
-    static MemoryGraphic *Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static MemoryGraphic* Unmarshalling(Parcel& parcel);
 
     int32_t GetPid() const;
     float GetGpuMemorySize() const; // Memory of gpu = SkiaGpu

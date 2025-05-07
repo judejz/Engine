@@ -71,50 +71,47 @@ public:
     void TestDecodeToSize(int width, int height);
     uint64_t GetNowTimeMicroSeconds();
     void DoTimeTest(std::string jpgname);
-    bool ReadFile(void *chOrg, std::string path, int32_t totalsize, int32_t srcNum);
+    bool ReadFile(void* chOrg, std::string path, int32_t totalsize, int32_t srcNum);
     void DecodeToFormat(std::string srcjpg, PixelFormat outfmt, int width, int height);
-    void DecodeToYuv(std::string srcjpg, PixelFormat outfmt, std::string outname, int &width, int &height);
-    void YuvWriteToFile(std::string outpath, ImageSize &imageSize, std::string outname, uint8_t *data, uint32_t &size);
-    void YuvCrop(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize &imageSize);
-    void YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize &imageSize);
-    void YuvRotate(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize &imageSize, float degrees);
-    void YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSize &imageSize, float degrees);
-    void YuvWriteConvert(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize &imageSize);
-    void ScaleYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-        ImageSize &imageSize, AntiAliasingOption option);
-    void ScaleYuv420P010(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, AntiAliasingOption option);
-    void ResizeYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname, ImageSize &imageSize);
-    void ResizeYuv420P010(PixelFormat outfmt, std::string &outname, ImageSize &imageSize);
-    void GetFlipAxis(size_t i, bool &xAxis, bool &yAxis);
-    void FlipYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-        ImageSize &imageSize, size_t i);
-    void FlipYuv420P010(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, size_t i);
-    void ApplyColorSpaceYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-        ImageSize &imageSize, const OHOS::ColorManager::ColorSpace &grColorSpace);
-    void TranslateYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-        ImageSize &imageSize, Coordinate &coordinate);
-    void TranslateYuv420P010(PixelFormat outfmt, std::string &outname,
-        ImageSize &imageSize, Coordinate &coordinate);
-    void ReadYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-        Position &pos, ImageSize &imageSize);
-    void WriteYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-        Position &pos, ImageSize &imageSize);
-    void WritesYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname, ImageSize &imageSize);
-    void RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageSize &imageSize);
-    void RGBA1010102Rotate(PixelFormat outfmt, std::string outname, ImageSize &imageSize, float degrees);
-    void RGBA1010102Scale(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, AntiAliasingOption option);
-    void RGBA1010102Resize(PixelFormat outfmt, std::string &outname, ImageSize &imageSize);
-    void RGBA1010102Flip(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, size_t size);
-    void RGBA1010102Translate(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, Coordinate &coordinate);
+    void DecodeToYuv(std::string srcjpg, PixelFormat outfmt, std::string outname, int& width, int& height);
+    void YuvWriteToFile(std::string outpath, ImageSize& imageSize, std::string outname, uint8_t* data, uint32_t& size);
+    void YuvCrop(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize& imageSize);
+    void YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize& imageSize);
+    void YuvRotate(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize& imageSize, float degrees);
+    void YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSize& imageSize, float degrees);
+    void YuvWriteConvert(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize& imageSize);
+    void ScaleYuv420(
+        std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, AntiAliasingOption option);
+    void ScaleYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, AntiAliasingOption option);
+    void ResizeYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize);
+    void ResizeYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize);
+    void GetFlipAxis(size_t i, bool& xAxis, bool& yAxis);
+    void FlipYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i);
+    void FlipYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i);
+    void ApplyColorSpaceYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize,
+        const OHOS::ColorManager::ColorSpace& grColorSpace);
+    void TranslateYuv420(
+        std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate);
+    void TranslateYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate);
+    void ReadYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, Position& pos, ImageSize& imageSize);
+    void WriteYuv420(
+        std::string& srcjpg, PixelFormat outfmt, std::string& outname, Position& pos, ImageSize& imageSize);
+    void WritesYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize);
+    void RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageSize& imageSize);
+    void RGBA1010102Rotate(PixelFormat outfmt, std::string outname, ImageSize& imageSize, float degrees);
+    void RGBA1010102Scale(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, AntiAliasingOption option);
+    void RGBA1010102Resize(PixelFormat outfmt, std::string& outname, ImageSize& imageSize);
+    void RGBA1010102Flip(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t size);
+    void RGBA1010102Translate(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate);
 };
 
 void JpgYuvTest::TestDecodeToSize(int width, int height)
 {
-    const char* srcjpg[] = { "test-tree-444.jpg", "test-tree-422.jpg", "test-tree-420.jpg",
-        "test-tree-400.jpg", "test-tree-440.jpg", "test-tree-411.jpg"};
-    const char* outNamePart1[] = { "tree-444", "tree-422", "tree-420", "tree-400", "tree-440", "tree-411"};
-    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv"};
-    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21};
+    const char* srcjpg[] = { "test-tree-444.jpg", "test-tree-422.jpg", "test-tree-420.jpg", "test-tree-400.jpg",
+        "test-tree-440.jpg", "test-tree-411.jpg" };
+    const char* outNamePart1[] = { "tree-444", "tree-422", "tree-420", "tree-400", "tree-440", "tree-411" };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     for (uint32_t k = 0; k < sizeof(srcjpg) / sizeof(char*); k++) {
         for (uint32_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
             std::string jpgpath = IMAGE_INPUT_JPG_PATH;
@@ -185,8 +182,8 @@ void JpgYuvTest::DecodeToYuv(std::string srcjpg, PixelFormat outfmt, std::string
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -211,8 +208,8 @@ void JpgYuvTest::DecodeToYuv(std::string srcjpg, PixelFormat outfmt, std::string
     }
 }
 
-void JpgYuvTest::YuvWriteToFile(std::string outpath, ImageSize &imageSize, std::string outname,
-    uint8_t *data, uint32_t &size)
+void JpgYuvTest::YuvWriteToFile(
+    std::string outpath, ImageSize& imageSize, std::string outname, uint8_t* data, uint32_t& size)
 {
     std::filesystem::path dir(outpath);
     std::filesystem::create_directory(dir);
@@ -221,7 +218,7 @@ void JpgYuvTest::YuvWriteToFile(std::string outpath, ImageSize &imageSize, std::
     outpath.append(std::to_string(imageSize.height));
     outpath.append("-");
     outpath.append(outname);
-    FILE *outfile = fopen(outpath.c_str(), "wb");
+    FILE* outfile = fopen(outpath.c_str(), "wb");
     if (outfile) {
         fwrite(data, 1, size, outfile);
         int32_t fret = fclose(outfile);
@@ -231,8 +228,8 @@ void JpgYuvTest::YuvWriteToFile(std::string outpath, ImageSize &imageSize, std::
     }
 }
 
-void JpgYuvTest::YuvRotate(std::string srcjpg, PixelFormat outfmt, std::string outname,
-    ImageSize &imageSize, float degrees)
+void JpgYuvTest::YuvRotate(
+    std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize& imageSize, float degrees)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -250,10 +247,10 @@ void JpgYuvTest::YuvRotate(std::string srcjpg, PixelFormat outfmt, std::string o
 
     pixelMap->rotate(degrees);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
-    uint32_t size = pixelMap->GetWidth() * pixelMap->GetHeight() + ((pixelMap->GetWidth() + 1) / NUM_2) *
-        ((pixelMap->GetHeight() + 1) / NUM_2) * NUM_2;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
+    uint32_t size = pixelMap->GetWidth() * pixelMap->GetHeight() +
+                    ((pixelMap->GetWidth() + 1) / NUM_2) * ((pixelMap->GetHeight() + 1) / NUM_2) * NUM_2;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
     bool ret = bufferPackerStream.Write(buffer, size);
@@ -265,7 +262,7 @@ void JpgYuvTest::YuvRotate(std::string srcjpg, PixelFormat outfmt, std::string o
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::YuvCrop(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize &imageSize)
+void JpgYuvTest::YuvCrop(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize& imageSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -280,15 +277,15 @@ void JpgYuvTest::YuvCrop(std::string srcjpg, PixelFormat outfmt, std::string out
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    Rect rect = {0, 0, 100, 100};
+    Rect rect = { 0, 0, 100, 100 };
     ASSERT_EQ(pixelMap->GetPixelFormat(), outfmt);
     ASSERT_EQ(pixelMap->crop(rect), SUCCESS);
     ASSERT_EQ(pixelMap->GetPixelFormat(), outfmt);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
-    uint32_t size = pixelMap->GetWidth() * pixelMap->GetHeight() + ((pixelMap->GetWidth() + 1) / NUM_2) *
-        ((pixelMap->GetHeight() + 1) / NUM_2) * NUM_2;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
+    uint32_t size = pixelMap->GetWidth() * pixelMap->GetHeight() +
+                    ((pixelMap->GetWidth() + 1) / NUM_2) * ((pixelMap->GetHeight() + 1) / NUM_2) * NUM_2;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
     bool ret = bufferPackerStream.Write(buffer, size);
@@ -300,7 +297,7 @@ void JpgYuvTest::YuvCrop(std::string srcjpg, PixelFormat outfmt, std::string out
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::YuvWriteConvert(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize &imageSize)
+void JpgYuvTest::YuvWriteConvert(std::string srcjpg, PixelFormat outfmt, std::string outname, ImageSize& imageSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -318,22 +315,22 @@ void JpgYuvTest::YuvWriteConvert(std::string srcjpg, PixelFormat outfmt, std::st
     ASSERT_NE(pixelMap.get(), nullptr);
 
     ASSERT_EQ(pixelMap->GetPixelFormat(), outfmt);
-    Rect region = {10, 10, 100, 100}; // The size of the crop
-    size_t bufferSize = (region.width * region.height + ((region.width + 1) / NUM_2) *
-        ((region.height + 1) / NUM_2) * NUM_2);
+    Rect region = { 10, 10, 100, 100 }; // The size of the crop
+    size_t bufferSize =
+        (region.width * region.height + ((region.width + 1) / NUM_2) * ((region.height + 1) / NUM_2) * NUM_2);
     std::unique_ptr<uint8_t[]> dst = std::make_unique<uint8_t[]>(bufferSize);
     int stride = static_cast<uint32_t>(region.width) * NUM_3 / NUM_2;
     ASSERT_EQ(pixelMap->ReadPixels(bufferSize, 0, stride, region, dst.get()), SUCCESS);
 
-    Rect rect = {50, 50, 100, 100}; // The location and size of the write
+    Rect rect = { 50, 50, 100, 100 }; // The location and size of the write
     stride = static_cast<uint32_t>(rect.width) * NUM_3 / NUM_2;
     ASSERT_EQ(pixelMap->WritePixels(dst.get(), bufferSize, 0, stride, rect), SUCCESS);
     ASSERT_EQ(pixelMap->GetPixelFormat(), outfmt);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
-    uint32_t size = pixelMap->GetWidth() * pixelMap->GetHeight() + ((pixelMap->GetWidth() + 1) / NUM_2) *
-        ((pixelMap->GetHeight() + 1) / NUM_2) * NUM_2;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
+    uint32_t size = pixelMap->GetWidth() * pixelMap->GetHeight() +
+                    ((pixelMap->GetWidth() + 1) / NUM_2) * ((pixelMap->GetHeight() + 1) / NUM_2) * NUM_2;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
     bool ret = bufferPackerStream.Write(buffer, size);
@@ -345,8 +342,8 @@ void JpgYuvTest::YuvWriteConvert(std::string srcjpg, PixelFormat outfmt, std::st
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::ScaleYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-    ImageSize &imageSize, AntiAliasingOption option)
+void JpgYuvTest::ScaleYuv420(
+    std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, AntiAliasingOption option)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -364,8 +361,8 @@ void JpgYuvTest::ScaleYuv420(std::string &srcjpg, PixelFormat outfmt, std::strin
 
     pixelMap->scale(imageSize.dstWidth, imageSize.dstHeight, option);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -378,7 +375,7 @@ void JpgYuvTest::ScaleYuv420(std::string &srcjpg, PixelFormat outfmt, std::strin
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::ResizeYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname, ImageSize &imageSize)
+void JpgYuvTest::ResizeYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -396,8 +393,8 @@ void JpgYuvTest::ResizeYuv420(std::string &srcjpg, PixelFormat outfmt, std::stri
 
     pixelMap->resize(imageSize.dstWidth, imageSize.dstHeight);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -410,7 +407,7 @@ void JpgYuvTest::ResizeYuv420(std::string &srcjpg, PixelFormat outfmt, std::stri
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::GetFlipAxis(size_t i, bool &xAxis, bool &yAxis)
+void JpgYuvTest::GetFlipAxis(size_t i, bool& xAxis, bool& yAxis)
 {
     if (i & 1) {
         yAxis = false;
@@ -424,8 +421,8 @@ void JpgYuvTest::GetFlipAxis(size_t i, bool &xAxis, bool &yAxis)
     }
 }
 
-void JpgYuvTest::FlipYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-    ImageSize &imageSize, size_t i)
+void JpgYuvTest::FlipYuv420(
+    std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -446,8 +443,8 @@ void JpgYuvTest::FlipYuv420(std::string &srcjpg, PixelFormat outfmt, std::string
     GetFlipAxis(i, xAxis, yAxis);
     pixelMap->flip(xAxis, yAxis);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -460,8 +457,8 @@ void JpgYuvTest::FlipYuv420(std::string &srcjpg, PixelFormat outfmt, std::string
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::TranslateYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-    ImageSize &imageSize, Coordinate &coordinate)
+void JpgYuvTest::TranslateYuv420(
+    std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -479,8 +476,8 @@ void JpgYuvTest::TranslateYuv420(std::string &srcjpg, PixelFormat outfmt, std::s
 
     pixelMap->translate(coordinate.xAxis, coordinate.yAxis);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -493,8 +490,8 @@ void JpgYuvTest::TranslateYuv420(std::string &srcjpg, PixelFormat outfmt, std::s
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::ReadYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-    Position &pos, ImageSize &imageSize)
+void JpgYuvTest::ReadYuv420(
+    std::string& srcjpg, PixelFormat outfmt, std::string& outname, Position& pos, ImageSize& imageSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -512,8 +509,8 @@ void JpgYuvTest::ReadYuv420(std::string &srcjpg, PixelFormat outfmt, std::string
 
     pixelMap->ReadPixel(pos, imageSize.dst);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -526,8 +523,8 @@ void JpgYuvTest::ReadYuv420(std::string &srcjpg, PixelFormat outfmt, std::string
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::WriteYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-    Position &pos, ImageSize &imageSize)
+void JpgYuvTest::WriteYuv420(
+    std::string& srcjpg, PixelFormat outfmt, std::string& outname, Position& pos, ImageSize& imageSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -547,8 +544,8 @@ void JpgYuvTest::WriteYuv420(std::string &srcjpg, PixelFormat outfmt, std::strin
 
     pixelMap->ReadPixel(pos, imageSize.dst);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -561,7 +558,7 @@ void JpgYuvTest::WriteYuv420(std::string &srcjpg, PixelFormat outfmt, std::strin
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-void JpgYuvTest::WritesYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname, ImageSize &imageSize)
+void JpgYuvTest::WritesYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname, ImageSize& imageSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -580,8 +577,8 @@ void JpgYuvTest::WritesYuv420(std::string &srcjpg, PixelFormat outfmt, std::stri
     uint32_t res = pixelMap->WritePixels(imageSize.color);
     ASSERT_EQ(res, 1);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -594,7 +591,7 @@ void JpgYuvTest::WritesYuv420(std::string &srcjpg, PixelFormat outfmt, std::stri
     YuvWriteToFile(outpath, imageSize, outname, data, size);
 }
 
-bool JpgYuvTest::ReadFile(void *chOrg, std::string path, int32_t totalsize, int32_t srcNum)
+bool JpgYuvTest::ReadFile(void* chOrg, std::string path, int32_t totalsize, int32_t srcNum)
 {
     FILE* const fileOrg = fopen(path.c_str(), "rb");
     if (fileOrg == NULL) {
@@ -617,7 +614,7 @@ bool JpgYuvTest::ReadFile(void *chOrg, std::string path, int32_t totalsize, int3
     return true;
 }
 
-void JpgYuvTest::YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize &imageSize)
+void JpgYuvTest::YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize& imageSize)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -627,9 +624,9 @@ void JpgYuvTest::YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize 
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH3, totalSize, 1);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize * 2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
-    opts.srcPixelFormat =outfmt;
+    opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
     opts.size.width = imageSize.width;
@@ -639,14 +636,15 @@ void JpgYuvTest::YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize 
 
     std::shared_ptr<PixelMap> srcPixelMap = std::move(pixelMap);
 
-    Rect rect = {0, 0, 100, 100};
+    Rect rect = { 0, 0, 100, 100 };
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), outfmt);
     ASSERT_EQ(srcPixelMap->crop(rect), SUCCESS);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
-    uint32_t size = (srcPixelMap->GetWidth() * srcPixelMap->GetHeight() + ((srcPixelMap->GetWidth() + 1) / NUM_2) *
-        ((srcPixelMap->GetHeight() + 1) / NUM_2) * NUM_2) * NUM_2;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
+    uint32_t size = (srcPixelMap->GetWidth() * srcPixelMap->GetHeight() +
+                        ((srcPixelMap->GetWidth() + 1) / NUM_2) * ((srcPixelMap->GetHeight() + 1) / NUM_2) * NUM_2) *
+                    NUM_2;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
     bool ret = bufferPackerStream.Write(buffer, size);
@@ -659,7 +657,7 @@ void JpgYuvTest::YuvP010Crop(PixelFormat outfmt, std::string outname, ImageSize 
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSize &imageSize, float degrees)
+void JpgYuvTest::YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSize& imageSize, float degrees)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -669,7 +667,7 @@ void JpgYuvTest::YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSiz
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH3, totalSize, 1);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize * 2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -682,10 +680,11 @@ void JpgYuvTest::YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSiz
     std::shared_ptr<PixelMap> srcPixelMap = std::move(pixelMap);
     srcPixelMap->rotate(degrees);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
-    uint32_t size = (srcPixelMap->GetWidth() * srcPixelMap->GetHeight() + ((srcPixelMap->GetWidth() + 1) / NUM_2) *
-        ((srcPixelMap->GetHeight() + 1) / NUM_2) * NUM_2) * NUM_2;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
+    uint32_t size = (srcPixelMap->GetWidth() * srcPixelMap->GetHeight() +
+                        ((srcPixelMap->GetWidth() + 1) / NUM_2) * ((srcPixelMap->GetHeight() + 1) / NUM_2) * NUM_2) *
+                    NUM_2;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
     bool ret = bufferPackerStream.Write(buffer, size);
@@ -698,8 +697,8 @@ void JpgYuvTest::YuvP010Rotate(PixelFormat outfmt, std::string outname, ImageSiz
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::ScaleYuv420P010(PixelFormat outfmt, std::string &outname,
-    ImageSize &imageSize, AntiAliasingOption option)
+void JpgYuvTest::ScaleYuv420P010(
+    PixelFormat outfmt, std::string& outname, ImageSize& imageSize, AntiAliasingOption option)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -709,7 +708,7 @@ void JpgYuvTest::ScaleYuv420P010(PixelFormat outfmt, std::string &outname,
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH3, totalSize, 1);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize * 2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -723,8 +722,8 @@ void JpgYuvTest::ScaleYuv420P010(PixelFormat outfmt, std::string &outname,
 
     srcPixelMap->scale(imageSize.dstWidth, imageSize.dstHeight, option);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -738,7 +737,7 @@ void JpgYuvTest::ScaleYuv420P010(PixelFormat outfmt, std::string &outname,
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::ResizeYuv420P010(PixelFormat outfmt, std::string &outname, ImageSize &imageSize)
+void JpgYuvTest::ResizeYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -748,7 +747,7 @@ void JpgYuvTest::ResizeYuv420P010(PixelFormat outfmt, std::string &outname, Imag
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH3, totalSize, 1);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize * 2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -761,8 +760,8 @@ void JpgYuvTest::ResizeYuv420P010(PixelFormat outfmt, std::string &outname, Imag
     std::shared_ptr<PixelMap> srcPixelMap = std::move(pixelMap);
     srcPixelMap->resize(imageSize.dstWidth, imageSize.dstHeight);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -776,7 +775,7 @@ void JpgYuvTest::ResizeYuv420P010(PixelFormat outfmt, std::string &outname, Imag
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::FlipYuv420P010(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, size_t i)
+void JpgYuvTest::FlipYuv420P010(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -786,7 +785,7 @@ void JpgYuvTest::FlipYuv420P010(PixelFormat outfmt, std::string &outname, ImageS
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH3, totalSize, 1);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize * 2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -803,8 +802,8 @@ void JpgYuvTest::FlipYuv420P010(PixelFormat outfmt, std::string &outname, ImageS
     GetFlipAxis(i, xAxis, yAxis);
     srcPixelMap->flip(xAxis, yAxis);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -818,8 +817,8 @@ void JpgYuvTest::FlipYuv420P010(PixelFormat outfmt, std::string &outname, ImageS
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::TranslateYuv420P010(PixelFormat outfmt, std::string &outname,
-    ImageSize &imageSize, Coordinate &coordinate)
+void JpgYuvTest::TranslateYuv420P010(
+    PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate)
 {
     GTEST_LOG_(INFO) << "jpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -829,7 +828,7 @@ void JpgYuvTest::TranslateYuv420P010(PixelFormat outfmt, std::string &outname,
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH3, totalSize, 1);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize * 2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -843,8 +842,8 @@ void JpgYuvTest::TranslateYuv420P010(PixelFormat outfmt, std::string &outname,
 
     srcPixelMap->translate(coordinate.xAxis, coordinate.yAxis);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -858,7 +857,7 @@ void JpgYuvTest::TranslateYuv420P010(PixelFormat outfmt, std::string &outname,
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageSize &imageSize)
+void JpgYuvTest::RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageSize& imageSize)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -867,9 +866,9 @@ void JpgYuvTest::RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageS
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH4, totalSize, 0);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
-    opts.srcPixelFormat =outfmt;
+    opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     opts.size.width = imageSize.width;
@@ -879,12 +878,12 @@ void JpgYuvTest::RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageS
 
     std::shared_ptr<PixelMap> srcPixelMap = std::move(pixelMap);
 
-    Rect rect = {0, 0, 100, 100};
+    Rect rect = { 0, 0, 100, 100 };
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), outfmt);
     ASSERT_EQ(srcPixelMap->crop(rect), SUCCESS);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetWidth() * srcPixelMap->GetHeight() * NUM_4;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -898,7 +897,7 @@ void JpgYuvTest::RGBA1010102Crop(PixelFormat outfmt, std::string outname, ImageS
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::RGBA1010102Rotate(PixelFormat outfmt, std::string outname, ImageSize &imageSize, float degrees)
+void JpgYuvTest::RGBA1010102Rotate(PixelFormat outfmt, std::string outname, ImageSize& imageSize, float degrees)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -907,7 +906,7 @@ void JpgYuvTest::RGBA1010102Rotate(PixelFormat outfmt, std::string outname, Imag
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH4, totalSize, 0);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -920,8 +919,8 @@ void JpgYuvTest::RGBA1010102Rotate(PixelFormat outfmt, std::string outname, Imag
     std::shared_ptr<PixelMap> srcPixelMap = std::move(pixelMap);
     srcPixelMap->rotate(degrees);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetWidth() * srcPixelMap->GetHeight() * NUM_4;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -935,8 +934,8 @@ void JpgYuvTest::RGBA1010102Rotate(PixelFormat outfmt, std::string outname, Imag
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::RGBA1010102Scale(PixelFormat outfmt, std::string &outname, ImageSize &imageSize,
-    AntiAliasingOption option)
+void JpgYuvTest::RGBA1010102Scale(
+    PixelFormat outfmt, std::string& outname, ImageSize& imageSize, AntiAliasingOption option)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -945,7 +944,7 @@ void JpgYuvTest::RGBA1010102Scale(PixelFormat outfmt, std::string &outname, Imag
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH4, totalSize, 0);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -959,8 +958,8 @@ void JpgYuvTest::RGBA1010102Scale(PixelFormat outfmt, std::string &outname, Imag
 
     srcPixelMap->scale(imageSize.dstWidth, imageSize.dstHeight, option);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetWidth() * srcPixelMap->GetHeight() * NUM_4;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -974,7 +973,7 @@ void JpgYuvTest::RGBA1010102Scale(PixelFormat outfmt, std::string &outname, Imag
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::RGBA1010102Resize(PixelFormat outfmt, std::string &outname, ImageSize &imageSize)
+void JpgYuvTest::RGBA1010102Resize(PixelFormat outfmt, std::string& outname, ImageSize& imageSize)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -983,7 +982,7 @@ void JpgYuvTest::RGBA1010102Resize(PixelFormat outfmt, std::string &outname, Ima
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH4, totalSize, 0);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -996,8 +995,8 @@ void JpgYuvTest::RGBA1010102Resize(PixelFormat outfmt, std::string &outname, Ima
     std::shared_ptr<PixelMap> srcPixelMap = std::move(pixelMap);
     srcPixelMap->resize(imageSize.dstWidth, imageSize.dstHeight);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetWidth() * srcPixelMap->GetHeight() * NUM_4;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -1011,7 +1010,7 @@ void JpgYuvTest::RGBA1010102Resize(PixelFormat outfmt, std::string &outname, Ima
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::RGBA1010102Flip(PixelFormat outfmt, std::string &outname, ImageSize &imageSize, size_t i)
+void JpgYuvTest::RGBA1010102Flip(PixelFormat outfmt, std::string& outname, ImageSize& imageSize, size_t i)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -1020,7 +1019,7 @@ void JpgYuvTest::RGBA1010102Flip(PixelFormat outfmt, std::string &outname, Image
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH4, totalSize, 0);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -1037,8 +1036,8 @@ void JpgYuvTest::RGBA1010102Flip(PixelFormat outfmt, std::string &outname, Image
     GetFlipAxis(i, xAxis, yAxis);
     srcPixelMap->flip(xAxis, yAxis);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetWidth() * srcPixelMap->GetHeight() * NUM_4;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -1052,8 +1051,8 @@ void JpgYuvTest::RGBA1010102Flip(PixelFormat outfmt, std::string &outname, Image
     YuvWriteToFile(outpath, imageSize, outname, data8, size);
 }
 
-void JpgYuvTest::RGBA1010102Translate(PixelFormat outfmt, std::string &outname, ImageSize &imageSize,
-    Coordinate &coordinate)
+void JpgYuvTest::RGBA1010102Translate(
+    PixelFormat outfmt, std::string& outname, ImageSize& imageSize, Coordinate& coordinate)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: request size(" << imageSize.width << ", " << imageSize.height << ")";
     int32_t ySize = imageSize.width * imageSize.height;
@@ -1062,7 +1061,7 @@ void JpgYuvTest::RGBA1010102Translate(PixelFormat outfmt, std::string &outname, 
     bool result = ReadFile(chOrg, IMAGE_INPUT_YUV_PATH4, totalSize, 0);
     ASSERT_EQ(result, true);
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = outfmt;
     opts.pixelFormat = outfmt;
@@ -1076,8 +1075,8 @@ void JpgYuvTest::RGBA1010102Translate(PixelFormat outfmt, std::string &outname, 
 
     srcPixelMap->translate(coordinate.xAxis, coordinate.yAxis);
 
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = srcPixelMap->GetWidth() * srcPixelMap->GetHeight() * NUM_4;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data8, maxSize);
@@ -1126,8 +1125,8 @@ HWTEST_F(JpgYuvTest, JpgYuvTest005, TestSize.Level3)
 
 HWTEST_F(JpgYuvTest, JpgYuvTest006, TestSize.Level3)
 {
-    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21};
-    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     for (uint32_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
         std::string jpgpath = IMAGE_INPUT_JPG_PATH;
         jpgpath.append("test_hw.jpg");
@@ -1200,11 +1199,11 @@ HWTEST_F(JpgYuvTest, JpgYuvTest009, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgYuvTest010, TestSize.Level3)
 {
     const char* srcjpg[] = { "test-treeodd-444.jpg", "test-treeodd-422.jpg", "test-treeodd-420.jpg",
-        "test-treeodd-400.jpg", "test-treeodd-440.jpg", "test-treeodd-411.jpg"};
-    const char* outNamePart1[] = { "treeodd-444", "treeodd-422", "treeodd-420",
-        "treeodd-400", "treeodd-440", "treeodd-411"};
-    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv"};
-    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21};
+        "test-treeodd-400.jpg", "test-treeodd-440.jpg", "test-treeodd-411.jpg" };
+    const char* outNamePart1[] = { "treeodd-444", "treeodd-422", "treeodd-420", "treeodd-400", "treeodd-440",
+        "treeodd-411" };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     for (uint32_t k = 0; k < sizeof(srcjpg) / sizeof(char*); k++) {
         for (uint32_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
             std::string jpgpath = IMAGE_INPUT_JPG_PATH;
@@ -1307,19 +1306,19 @@ HWTEST_F(JpgYuvTest, JpgYuvTest020, TestSize.Level3)
 
 HWTEST_F(JpgYuvTest, JpgYuvTest021, TestSize.Level3)
 {
-    const char *srcjpg[] = {"test-treeodd-444.jpg"};
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
+    const char* srcjpg[] = { "test-treeodd-444.jpg" };
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     std::string jpgpath = IMAGE_INPUT_JPG_PATH;
     jpgpath.append(srcjpg[0]);
-    float degrees[] = {90, 180, 270, 280};
+    float degrees[] = { 90, 180, 270, 280 };
     int k = 0;
-    const char *outFileName[] = {"90-nv12.yuv", "180-nv12.yuv", "270-nv12.yuv", "280-nv12.yuv",
-                                    "90-nv21.yuv", "180-nv21.yuv", "270-nv21.yuv", "280-nv21.yuv"};
+    const char* outFileName[] = { "90-nv12.yuv", "180-nv12.yuv", "270-nv12.yuv", "280-nv12.yuv", "90-nv21.yuv",
+        "180-nv21.yuv", "270-nv21.yuv", "280-nv21.yuv" };
     for (int i = 0; i < sizeof(outfmt) / sizeof(PixelFormat); ++i) {
         for (int j = 0; j < sizeof(degrees) / sizeof(float); ++j) {
             std::string outname;
             outname.append(outFileName[k++]);
-            ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             YuvRotate(jpgpath, outfmt[i], outname, imageSize, degrees[j]);
         }
     }
@@ -1327,41 +1326,40 @@ HWTEST_F(JpgYuvTest, JpgYuvTest021, TestSize.Level3)
 
 HWTEST_F(JpgYuvTest, JpgYuvTest022, TestSize.Level3)
 {
-    const char *srcjpg[] = {"test-treeodd-444.jpg"};
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
+    const char* srcjpg[] = { "test-treeodd-444.jpg" };
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     std::string jpgpath = IMAGE_INPUT_JPG_PATH;
     jpgpath.append(srcjpg[0]);
-    const char *outFileName[] = {"-nv12.yuv", "-nv21.yuv"};
+    const char* outFileName[] = { "-nv12.yuv", "-nv21.yuv" };
     for (int i = 0; i < sizeof(outfmt) / sizeof(outfmt[0]); ++i) {
         std::string outname;
         outname.append(outFileName[i]);
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         YuvCrop(jpgpath, outfmt[i], outname, imageSize);
     }
 }
 
 HWTEST_F(JpgYuvTest, JpgYuvTest023, TestSize.Level3)
 {
-    const char *srcjpg[] = {"test-treeodd-444.jpg"};
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
+    const char* srcjpg[] = { "test-treeodd-444.jpg" };
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     std::string jpgpath = IMAGE_INPUT_JPG_PATH;
     jpgpath.append(srcjpg[0]);
-    const char *outFileName[] = {"-nv12.yuv", "-nv21.yuv"};
-    for (int i = 0; i < sizeof(outfmt) / sizeof(outfmt[0]); ++i)
-    {
+    const char* outFileName[] = { "-nv12.yuv", "-nv21.yuv" };
+    for (int i = 0; i < sizeof(outfmt) / sizeof(outfmt[0]); ++i) {
         std::string outname;
         outname.append(outFileName[i]);
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         YuvWriteConvert(jpgpath, outfmt[i], outname, imageSize);
     }
 }
 
 HWTEST_F(JpgYuvTest, JpgYuvTest024, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char *outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
-    AntiAliasingOption options[] = {AntiAliasingOption::NONE, AntiAliasingOption::LOW,
-                                    AntiAliasingOption::MEDIUM, AntiAliasingOption::HIGH};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
+    AntiAliasingOption options[] = { AntiAliasingOption::NONE, AntiAliasingOption::LOW, AntiAliasingOption::MEDIUM,
+        AntiAliasingOption::HIGH };
     std::filesystem::path dir("scale");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1389,7 +1387,7 @@ HWTEST_F(JpgYuvTest, JpgYuvTest024, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0};
+            ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0 };
             ScaleYuv420(jpgpath, outfmt[j], outname, imageSize, options[i]);
         }
     }
@@ -1397,8 +1395,8 @@ HWTEST_F(JpgYuvTest, JpgYuvTest024, TestSize.Level3)
 
 HWTEST_F(JpgYuvTest, JpgYuvTest025, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char *outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     std::filesystem::path dir("resize");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1409,16 +1407,16 @@ HWTEST_F(JpgYuvTest, JpgYuvTest025, TestSize.Level3)
         std::string outname;
         outname.append("testhw");
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0 };
         ResizeYuv420(jpgpath, outfmt[j], outname, imageSize);
     }
 }
 
 HWTEST_F(JpgYuvTest, JpgYuvTest026, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char *outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
-    bool flips[4][2] = {{true, true}, {true, false}, {false, true}, {false, false}};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
+    bool flips[4][2] = { { true, true }, { true, false }, { false, true }, { false, false } };
     std::filesystem::path dir("flip");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1446,7 +1444,7 @@ HWTEST_F(JpgYuvTest, JpgYuvTest026, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             FlipYuv420(jpgpath, outfmt[j], outname, imageSize, i);
         }
     }
@@ -1454,8 +1452,8 @@ HWTEST_F(JpgYuvTest, JpgYuvTest026, TestSize.Level3)
 
 #ifdef IMAGE_COLORSPACE_FLAG
 // using namespace OHOS::ColorManager;
-void JpgYuvTest::ApplyColorSpaceYuv420(std::string &srcjpg, PixelFormat outfmt, std::string &outname,
-    ImageSize &imageSize, const OHOS::ColorManager::ColorSpace &grColorSpace)
+void JpgYuvTest::ApplyColorSpaceYuv420(std::string& srcjpg, PixelFormat outfmt, std::string& outname,
+    ImageSize& imageSize, const OHOS::ColorManager::ColorSpace& grColorSpace)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -1473,8 +1471,8 @@ void JpgYuvTest::ApplyColorSpaceYuv420(std::string &srcjpg, PixelFormat outfmt, 
 
     pixelMap->ApplyColorSpace(grColorSpace);
 
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -1489,13 +1487,13 @@ void JpgYuvTest::ApplyColorSpaceYuv420(std::string &srcjpg, PixelFormat outfmt, 
 
 HWTEST_F(JpgYuvTest, JpgYuvTest027, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char *outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
-    OHOS::ColorManager::ColorSpace colorSpaces[] = {
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB),
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
+    OHOS::ColorManager::ColorSpace colorSpaces[] = { OHOS::ColorManager::ColorSpace(
+                                                         OHOS::ColorManager::ColorSpaceName::SRGB),
         OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::ADOBE_RGB),
         OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::DISPLAY_P3),
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::BT2020)};
+        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::BT2020) };
     std::filesystem::path dir("applyCorlorSpace");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1523,7 +1521,7 @@ HWTEST_F(JpgYuvTest, JpgYuvTest027, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             ApplyColorSpaceYuv420(jpgpath, outfmt[j], outname, imageSize, colorSpaces[i]);
         }
     }
@@ -1532,8 +1530,8 @@ HWTEST_F(JpgYuvTest, JpgYuvTest027, TestSize.Level3)
 
 HWTEST_F(JpgYuvTest, JpgYuvTest028, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char* outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     std::filesystem::path dir("translate");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1544,16 +1542,16 @@ HWTEST_F(JpgYuvTest, JpgYuvTest028, TestSize.Level3)
         std::string outname;
         outname.append("testhw");
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
-        Coordinate coordinate = {1, 1};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
+        Coordinate coordinate = { 1, 1 };
         TranslateYuv420(jpgpath, outfmt[j], outname, imageSize, coordinate);
     }
 }
 
 HWTEST_F(JpgYuvTest, JpgYuvTest029, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char* outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     std::filesystem::path dir("read");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1567,15 +1565,15 @@ HWTEST_F(JpgYuvTest, JpgYuvTest029, TestSize.Level3)
         Position pos;
         pos.x = 1;
         pos.y = 1;
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         ReadYuv420(jpgpath, outfmt[j], outname, pos, imageSize);
     }
 }
 
 HWTEST_F(JpgYuvTest, JpgYuvTest030, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char* outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     std::filesystem::path dir("write");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1589,15 +1587,15 @@ HWTEST_F(JpgYuvTest, JpgYuvTest030, TestSize.Level3)
         Position pos;
         pos.x = 1;
         pos.y = 1;
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         WriteYuv420(jpgpath, outfmt[j], outname, pos, imageSize);
     }
 }
 
 HWTEST_F(JpgYuvTest, JpgYuvTest031, TestSize.Level3)
 {
-    PixelFormat outfmt[] = {PixelFormat::NV12, PixelFormat::NV21};
-    const char* outNamePart2[] = {"-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     std::filesystem::path dir("writePixels");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1608,7 +1606,7 @@ HWTEST_F(JpgYuvTest, JpgYuvTest031, TestSize.Level3)
         std::string outname;
         outname.append("testhw");
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         WritesYuv420(jpgpath, outfmt[j], outname, imageSize);
     }
 }
@@ -1616,12 +1614,12 @@ HWTEST_F(JpgYuvTest, JpgYuvTest031, TestSize.Level3)
 HWTEST_F(JpgYuvTest, P010JpgYuvTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest001 start";
-    PixelFormat outfmt[] = {PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010};
-    const char *outFileName[] = {"-ycbcr_p010.yuv", "-ycrcb_p010.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010 };
+    const char* outFileName[] = { "-ycbcr_p010.yuv", "-ycrcb_p010.yuv" };
     for (int i = 0; i < sizeof(outfmt) / sizeof(outfmt[0]); ++i) {
         std::string outname;
         outname.append(outFileName[i]);
-        ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         YuvP010Crop(outfmt[i], outname, imageSize);
     }
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest001 end";
@@ -1630,16 +1628,16 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest001, TestSize.Level3)
 HWTEST_F(JpgYuvTest, P010JpgYuvTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest002 start";
-    PixelFormat outfmt[] = {PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010};
-    float degrees[] = {90, 180, 270};
+    PixelFormat outfmt[] = { PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010 };
+    float degrees[] = { 90, 180, 270 };
     int k = 0;
-    const char *outFileName[] = {"90-ycbcr_p010.yuv", "180-ycbcr_p010.yuv", "270-ycbcr_p010.yuv",
-                                    "90-ycrcb_p010.yuv", "180-ycrcb_p010.yuv", "270-ycrcb_p010.yuv"};
+    const char* outFileName[] = { "90-ycbcr_p010.yuv", "180-ycbcr_p010.yuv", "270-ycbcr_p010.yuv", "90-ycrcb_p010.yuv",
+        "180-ycrcb_p010.yuv", "270-ycrcb_p010.yuv" };
     for (int i = 0; i < sizeof(outfmt) / sizeof(PixelFormat); ++i) {
         for (int j = 0; j < sizeof(degrees) / sizeof(float); ++j) {
             std::string outname;
             outname.append(outFileName[k++]);
-            ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             YuvP010Rotate(outfmt[i], outname, imageSize, degrees[j]);
         }
     }
@@ -1648,10 +1646,10 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest002, TestSize.Level3)
 HWTEST_F(JpgYuvTest, P010JpgYuvTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest003 start";
-    PixelFormat outfmt[] = {PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010};
-    const char *outNamePart2[] = {"-ycbcr_p010.yuv", "-ycrcb_p010.yuv"};
-    AntiAliasingOption options[] = {AntiAliasingOption::NONE, AntiAliasingOption::LOW,
-                                    AntiAliasingOption::MEDIUM, AntiAliasingOption::HIGH};
+    PixelFormat outfmt[] = { PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010 };
+    const char* outNamePart2[] = { "-ycbcr_p010.yuv", "-ycrcb_p010.yuv" };
+    AntiAliasingOption options[] = { AntiAliasingOption::NONE, AntiAliasingOption::LOW, AntiAliasingOption::MEDIUM,
+        AntiAliasingOption::HIGH };
     std::filesystem::path dir("scale");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1677,7 +1675,7 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest003, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0};
+            ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0 };
             ScaleYuv420P010(outfmt[j], outname, imageSize, options[i]);
         }
     }
@@ -1687,8 +1685,8 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest003, TestSize.Level3)
 HWTEST_F(JpgYuvTest, P010JpgYuvTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest004 start";
-    PixelFormat outfmt[] = {PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010};
-    const char *outNamePart2[] = {"-ycbcr_p010.yuv", "-ycrcb_p010.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010 };
+    const char* outNamePart2[] = { "-ycbcr_p010.yuv", "-ycrcb_p010.yuv" };
     std::filesystem::path dir("resize");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1697,7 +1695,7 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest004, TestSize.Level3)
         std::string outname;
         outname.append("p010");
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0};
+        ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0 };
         ResizeYuv420P010(outfmt[j], outname, imageSize);
     }
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest004 end";
@@ -1706,9 +1704,9 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest004, TestSize.Level3)
 HWTEST_F(JpgYuvTest, P010JpgYuvTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest005 start";
-    PixelFormat outfmt[] = {PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010};
-    const char *outNamePart2[] = {"-ycbcr_p010.yuv", "-ycrcb_p010.yuv"};
-    bool flips[4][2] = {{true, true}, {true, false}, {false, true}, {false, false}};
+    PixelFormat outfmt[] = { PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010 };
+    const char* outNamePart2[] = { "-ycbcr_p010.yuv", "-ycrcb_p010.yuv" };
+    bool flips[4][2] = { { true, true }, { true, false }, { false, true }, { false, false } };
     std::filesystem::path dir("flip");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1734,7 +1732,7 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest005, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             FlipYuv420P010(outfmt[j], outname, imageSize, i);
         }
     }
@@ -1744,8 +1742,8 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest005, TestSize.Level3)
 HWTEST_F(JpgYuvTest, P010JpgYuvTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest006 start";
-    PixelFormat outfmt[] = {PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010};
-    const char *outNamePart2[] = {"-ycbcr_p010.yuv", "-ycrcb_p010.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::YCBCR_P010, PixelFormat::YCRCB_P010 };
+    const char* outNamePart2[] = { "-ycbcr_p010.yuv", "-ycrcb_p010.yuv" };
     std::filesystem::path dir("translate");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1754,8 +1752,8 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest006, TestSize.Level3)
         std::string outname;
         outname.append("testhw");
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
-        Coordinate coordinate = {1, 1};
+        ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
+        Coordinate coordinate = { 1, 1 };
         TranslateYuv420P010(outfmt[j], outname, imageSize, coordinate);
     }
     GTEST_LOG_(INFO) << "JpgYuvTest: P010JpgYuvTest006 end";
@@ -1764,12 +1762,12 @@ HWTEST_F(JpgYuvTest, P010JpgYuvTest006, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgRgbaTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest001 start";
-    PixelFormat outfmt[] = {PixelFormat::RGBA_1010102};
-    const char *outFileName[] = {"-RGBA_1010102.rgba"};
+    PixelFormat outfmt[] = { PixelFormat::RGBA_1010102 };
+    const char* outFileName[] = { "-RGBA_1010102.rgba" };
     for (int i = 0; i < sizeof(outfmt) / sizeof(outfmt[0]); ++i) {
         std::string outname;
         outname.append(outFileName[i]);
-        ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+        ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
         RGBA1010102Crop(outfmt[i], outname, imageSize);
     }
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest001 end";
@@ -1778,15 +1776,15 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest001, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgRgbaTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest002 start";
-    PixelFormat outfmt[] = {PixelFormat::RGBA_1010102};
-    float degrees[] = {90, 180, 270};
+    PixelFormat outfmt[] = { PixelFormat::RGBA_1010102 };
+    float degrees[] = { 90, 180, 270 };
     int k = 0;
-    const char *outFileName[] = {"90-rgba_1010102.rgba", "180-rgba_1010102.rgba", "270-rgba_1010102.rgba"};
+    const char* outFileName[] = { "90-rgba_1010102.rgba", "180-rgba_1010102.rgba", "270-rgba_1010102.rgba" };
     for (int i = 0; i < sizeof(outfmt) / sizeof(PixelFormat); ++i) {
         for (int j = 0; j < sizeof(degrees) / sizeof(float); ++j) {
             std::string outname;
             outname.append(outFileName[k++]);
-            ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             RGBA1010102Rotate(outfmt[i], outname, imageSize, degrees[j]);
         }
     }
@@ -1795,10 +1793,10 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest002, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgRgbaTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest003 start";
-    PixelFormat outfmt[] = {PixelFormat::RGBA_1010102};
-    const char *outNamePart2[] = {"-rgba_1010102.rgba"};
-    AntiAliasingOption options[] = {AntiAliasingOption::NONE, AntiAliasingOption::LOW,
-                                    AntiAliasingOption::MEDIUM, AntiAliasingOption::HIGH};
+    PixelFormat outfmt[] = { PixelFormat::RGBA_1010102 };
+    const char* outNamePart2[] = { "-rgba_1010102.rgba" };
+    AntiAliasingOption options[] = { AntiAliasingOption::NONE, AntiAliasingOption::LOW, AntiAliasingOption::MEDIUM,
+        AntiAliasingOption::HIGH };
     std::filesystem::path dir("scale");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1824,7 +1822,7 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest003, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0};
+            ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0 };
             RGBA1010102Scale(outfmt[j], outname, imageSize, options[i]);
         }
     }
@@ -1834,8 +1832,8 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest003, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgRgbaTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest004 start";
-    PixelFormat outfmt[] = {PixelFormat::RGBA_1010102};
-    const char *outNamePart2[] = {"-rgba_1010102.rgba"};
+    PixelFormat outfmt[] = { PixelFormat::RGBA_1010102 };
+    const char* outNamePart2[] = { "-rgba_1010102.rgba" };
     std::filesystem::path dir("resize");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1843,7 +1841,7 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest004, TestSize.Level3)
     for (size_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
         std::string outname;
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0};
+        ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, NUM_2, NUM_2, 0, 0 };
         RGBA1010102Resize(outfmt[j], outname, imageSize);
     }
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest004 end";
@@ -1852,9 +1850,9 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest004, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgRgbaTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest005 start";
-    PixelFormat outfmt[] = {PixelFormat::RGBA_1010102};
-    const char *outNamePart2[] = {"-rgba_1010102.rgba"};
-    bool flips[4][2] = {{true, true}, {true, false}, {false, true}, {false, false}};
+    PixelFormat outfmt[] = { PixelFormat::RGBA_1010102 };
+    const char* outNamePart2[] = { "-rgba_1010102.rgba" };
+    bool flips[4][2] = { { true, true }, { true, false }, { false, true }, { false, false } };
     std::filesystem::path dir("flip");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1880,7 +1878,7 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest005, TestSize.Level3)
                     break;
             }
             outname.append(outNamePart2[j]);
-            ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
+            ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
             RGBA1010102Flip(outfmt[j], outname, imageSize, i);
         }
     }
@@ -1890,8 +1888,8 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest005, TestSize.Level3)
 HWTEST_F(JpgYuvTest, JpgRgbaTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest006 start";
-    PixelFormat outfmt[] = {PixelFormat::RGBA_1010102};
-    const char *outNamePart2[] = {"-rgba_1010102.rgba"};
+    PixelFormat outfmt[] = { PixelFormat::RGBA_1010102 };
+    const char* outNamePart2[] = { "-rgba_1010102.rgba" };
     std::filesystem::path dir("translate");
     if (!std::filesystem::exists(dir)) {
         ASSERT_EQ(std::filesystem::create_directory(dir), true);
@@ -1900,11 +1898,11 @@ HWTEST_F(JpgYuvTest, JpgRgbaTest006, TestSize.Level3)
         std::string outname;
         outname.append("testhw");
         outname.append(outNamePart2[j]);
-        ImageSize imageSize = {P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0};
-        Coordinate coordinate = {1, 1};
+        ImageSize imageSize = { P101TREE_ORIGINAL_WIDTH, P101TREE_ORIGINAL_HEIGHT, 0, 0, 0, 0 };
+        Coordinate coordinate = { 1, 1 };
         RGBA1010102Translate(outfmt[j], outname, imageSize, coordinate);
     }
     GTEST_LOG_(INFO) << "JpgYuvTest: JpgRgbaTest006 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

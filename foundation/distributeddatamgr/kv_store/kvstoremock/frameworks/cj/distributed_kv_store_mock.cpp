@@ -16,57 +16,57 @@
 #include "cj_ffi/cj_common_ffi.h"
 
 extern "C" {
-    FFI_EXPORT int FfiOHOSDistributedKVStoreCreateKVManager = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreCreateKVManager = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreGetKVStore = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreGetKVStore = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreCloseKVStore = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreCloseKVStore = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeleteKVStore = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeleteKVStore = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreGetAllKVStoreId = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreGetAllKVStoreId = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStorePut = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStorePut = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStorePutBatch = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStorePutBatch = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreDelete = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreDelete = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreDeleteBatch = 0;
-    
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreGet = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreDeleteBatch = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreBackup = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreGet = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreRestore = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreBackup = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreStartTransaction = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreRestore = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreCommit = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreStartTransaction = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreRollback = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreCommit = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreEnableSync = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreRollback = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreSetSyncParam = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreEnableSync = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreQueryConstructor = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreSingleKVStoreSetSyncParam = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreQueryReset = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreQueryConstructor = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreQueryEqualTo = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreQueryReset = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGet = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreQueryEqualTo = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetEntries = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGet = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetEntriesQuery = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetEntries = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetEntriesQuery = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSize = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery = 0;
 
-    FFI_EXPORT int FfiOHOSDistributedKVStoreKVStoreResultSetGetCount = 0;
+FFI_EXPORT int FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSize = 0;
+
+FFI_EXPORT int FfiOHOSDistributedKVStoreKVStoreResultSetGetCount = 0;
 }

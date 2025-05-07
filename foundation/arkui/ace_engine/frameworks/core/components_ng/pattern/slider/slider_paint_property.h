@@ -98,15 +98,15 @@ public:
         jsonConstructor->Put("direction",
             (GetDirection().value_or(Axis::HORIZONTAL)) == Axis::VERTICAL ? "Axis.Vertical" : "Axis.Horizontal");
         json->PutExtAttr("constructor", jsonConstructor, filter);
-        json->PutExtAttr("blockColor",
-            GetBlockColor().value_or(theme->GetBlockColor()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "blockColor", GetBlockColor().value_or(theme->GetBlockColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("trackColor", ToJsonTrackBackgroundColor().c_str(), filter);
-        json->PutExtAttr("selectedColor",
-            GetSelectColor().value_or(theme->GetTrackSelectedColor()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "selectedColor", GetSelectColor().value_or(theme->GetTrackSelectedColor()).ColorToString().c_str(), filter);
         json->PutExtAttr("showSteps", GetShowSteps().value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("showTips", GetShowTips().value_or(false) ? "true" : "false", filter);
-        json->PutExtAttr("blockBorderColor",
-            GetBlockBorderColorValue(Color::TRANSPARENT).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "blockBorderColor", GetBlockBorderColorValue(Color::TRANSPARENT).ColorToString().c_str(), filter);
         json->PutExtAttr("blockBorderWidth", GetBlockBorderWidthValue(Dimension()).ToString().c_str(), filter);
         json->PutExtAttr("stepColor", GetStepColorValue(theme->GetMarkerColor()).ColorToString().c_str(), filter);
         if (GetTrackBorderRadius().has_value()) {
@@ -122,7 +122,8 @@ public:
         };
         json->PutExtAttr("blockType",
             SLIDER_BLOCK_TYPE_TO_STRING.at(static_cast<int>(GetBlockTypeValue(SliderModelNG::BlockStyleType::DEFAULT)))
-                .c_str(), filter);
+                .c_str(),
+            filter);
         json->PutExtAttr("stepSize", GetStepSizeValue(theme->GetMarkerSize()).ToString().c_str(), filter);
         if (GetCustomContent().has_value()) {
             json->PutFixedAttr("content", GetCustomContent().value().c_str(), filter, FIXED_ATTR_CONTENT);
@@ -134,9 +135,10 @@ public:
         json->PutExtAttr("sliderInteractionMode",
             SLIDER_INTERACTION_MODE_TO_STRING
                 .at(static_cast<int>(GetSliderInteractionModeValue(SliderModelNG::SliderInteraction::SLIDE_AND_CLICK)))
-                .c_str(), filter);
-        json->PutExtAttr("minResponsiveDistance",
-            std::to_string(GetMinResponsiveDistance().value_or(0.0f)).c_str(), filter);
+                .c_str(),
+            filter);
+        json->PutExtAttr(
+            "minResponsiveDistance", std::to_string(GetMinResponsiveDistance().value_or(0.0f)).c_str(), filter);
         auto slideRangeValues = GetValidSlideRange();
         if (slideRangeValues.has_value() && slideRangeValues.value()->HasValidValues()) {
             auto slideRange = JsonUtil::Create(true);

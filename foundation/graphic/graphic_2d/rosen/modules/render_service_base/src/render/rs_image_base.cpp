@@ -48,18 +48,18 @@ RSImageBase::~RSImageBase()
             RSImageCache::Instance().CollectUniqueId(uniqueId_);
         }
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_VK)
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        RSTaskDispatcher::GetInstance().PostTask(tid_, [nativeWindowBuffer = nativeWindowBuffer_,
-            cleanupHelper = cleanUpHelper_]() {
-            if (nativeWindowBuffer != nullptr) {
-                DestroyNativeWindowBuffer(nativeWindowBuffer);
-            }
-            if (cleanupHelper != nullptr) {
-                NativeBufferUtils::DeleteVkImage(cleanupHelper);
-            }
-        });
-    }
+        if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+            RSTaskDispatcher::GetInstance().PostTask(
+                tid_, [nativeWindowBuffer = nativeWindowBuffer_, cleanupHelper = cleanUpHelper_]() {
+                    if (nativeWindowBuffer != nullptr) {
+                        DestroyNativeWindowBuffer(nativeWindowBuffer);
+                    }
+                    if (cleanupHelper != nullptr) {
+                        NativeBufferUtils::DeleteVkImage(cleanupHelper);
+                    }
+                });
+        }
 #endif
     } else { // if pixelMap_ not nullptr, do not release skImage cache
         if (image_) {
@@ -212,7 +212,6 @@ static bool UnmarshallingAndCacheDrawingImage(
     return true;
 }
 
-
 static bool UnmarshallingAndCachePixelMap(Parcel& parcel, std::shared_ptr<Media::PixelMap>& pixelMap, uint64_t uniqueId)
 {
     if (pixelMap != nullptr) {
@@ -257,8 +256,8 @@ bool RSImageBase::UnmarshallingDrawingImageAndPixelMap(Parcel& parcel, uint64_t 
     }
     if (useSkImage) {
         img = RSImageCache::Instance().GetDrawingImageCache(uniqueId);
-        RS_TRACE_NAME_FMT("RSImageBase::Unmarshalling Image uniqueId:%lu, size:[%d %d], cached:%d",
-            uniqueId, img ? img->GetWidth() : 0, img ? img->GetHeight() : 0, img != nullptr);
+        RS_TRACE_NAME_FMT("RSImageBase::Unmarshalling Image uniqueId:%lu, size:[%d %d], cached:%d", uniqueId,
+            img ? img->GetWidth() : 0, img ? img->GetHeight() : 0, img != nullptr);
         if (!UnmarshallingAndCacheDrawingImage(parcel, img, uniqueId, imagepixelAddr)) {
             RS_LOGE("RSImageBase::Unmarshalling UnmarshalAndCacheSkImage fail");
             return false;
@@ -269,8 +268,8 @@ bool RSImageBase::UnmarshallingDrawingImageAndPixelMap(Parcel& parcel, uint64_t 
             return false;
         }
         pixelMap = RSImageCache::Instance().GetPixelMapCache(uniqueId);
-        RS_TRACE_NAME_FMT("RSImageBase::Unmarshalling pixelMap uniqueId:%lu, size:[%d %d], cached:%d",
-            uniqueId, pixelMap ? pixelMap->GetWidth() : 0, pixelMap ? pixelMap->GetHeight() : 0, pixelMap != nullptr);
+        RS_TRACE_NAME_FMT("RSImageBase::Unmarshalling pixelMap uniqueId:%lu, size:[%d %d], cached:%d", uniqueId,
+            pixelMap ? pixelMap->GetWidth() : 0, pixelMap ? pixelMap->GetHeight() : 0, pixelMap != nullptr);
         if (!UnmarshallingAndCachePixelMap(parcel, pixelMap, uniqueId)) {
             RS_LOGE("RSImageBase::Unmarshalling UnmarshalAndCachePixelMap fail");
             return false;
@@ -279,8 +278,7 @@ bool RSImageBase::UnmarshallingDrawingImageAndPixelMap(Parcel& parcel, uint64_t 
     return true;
 }
 
-void RSImageBase::IncreaseCacheRefCount(uint64_t uniqueId, bool useSkImage, std::shared_ptr<Media::PixelMap>
-    pixelMap)
+void RSImageBase::IncreaseCacheRefCount(uint64_t uniqueId, bool useSkImage, std::shared_ptr<Media::PixelMap> pixelMap)
 {
     if (useSkImage) {
         RSImageCache::Instance().IncreaseDrawingImageCacheRefCount(uniqueId);
@@ -292,12 +290,10 @@ void RSImageBase::IncreaseCacheRefCount(uint64_t uniqueId, bool useSkImage, std:
 bool RSImageBase::Marshalling(Parcel& parcel) const
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    bool success = RSMarshallingHelper::Marshalling(parcel, uniqueId_) &&
-                   RSMarshallingHelper::Marshalling(parcel, srcRect_) &&
-                   RSMarshallingHelper::Marshalling(parcel, dstRect_) &&
-                   parcel.WriteBool(pixelMap_ == nullptr) &&
-                   RSMarshallingHelper::Marshalling(parcel, image_) &&
-                   RSMarshallingHelper::Marshalling(parcel, pixelMap_);
+    bool success =
+        RSMarshallingHelper::Marshalling(parcel, uniqueId_) && RSMarshallingHelper::Marshalling(parcel, srcRect_) &&
+        RSMarshallingHelper::Marshalling(parcel, dstRect_) && parcel.WriteBool(pixelMap_ == nullptr) &&
+        RSMarshallingHelper::Marshalling(parcel, image_) && RSMarshallingHelper::Marshalling(parcel, pixelMap_);
     return success;
 }
 
@@ -356,8 +352,8 @@ void RSImageBase::ConvertPixelMapToDrawingImage(bool paraUpload)
 #endif
             }
 #ifdef RS_ENABLE_PARALLEL_UPLOAD
-            RSResourceManager::Instance().UploadTexture(paraUpload && renderServiceImage_, image_,
-                pixelMap_, uniqueId_);
+            RSResourceManager::Instance().UploadTexture(
+                paraUpload && renderServiceImage_, image_, pixelMap_, uniqueId_);
 #endif
         }
     }
@@ -388,8 +384,8 @@ void RSImageBase::ProcessYUVImage(std::shared_ptr<Drawing::GPUContext> gpuContex
         SKResourceManager::Instance().HoldResource(image);
         RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(uniqueId_, image, gettid());
     } else {
-        RS_LOGE("make yuv image %{public}d (%{public}d, %{public}d) failed",
-            (int)uniqueId_, (int)srcRect_.width_, (int)srcRect_.height_);
+        RS_LOGE("make yuv image %{public}d (%{public}d, %{public}d) failed", (int)uniqueId_, (int)srcRect_.width_,
+            (int)srcRect_.height_);
     }
 }
 #endif
@@ -400,8 +396,7 @@ std::shared_ptr<Media::PixelMap> RSImageBase::GetPixelMap() const
 }
 
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_VK)
-std::shared_ptr<Drawing::Image> RSImageBase::MakeFromTextureForVK(
-    Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer)
+std::shared_ptr<Drawing::Image> RSImageBase::MakeFromTextureForVK(Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer)
 {
     if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
         RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
@@ -437,8 +432,8 @@ std::shared_ptr<Drawing::Image> RSImageBase::MakeFromTextureForVK(
     Drawing::ColorType colorType = GetColorTypeWithVKFormat(vkTextureInfo->format);
     Drawing::BitmapFormat bitmapFormat = { colorType, Drawing::AlphaType::ALPHATYPE_PREMUL };
     if (!dmaImage->BuildFromTexture(*canvas.GetGPUContext(), backendTexture_.GetTextureInfo(),
-        Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr, NativeBufferUtils::DeleteVkImage,
-        cleanUpHelper_->Ref())) {
+            Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr, NativeBufferUtils::DeleteVkImage,
+            cleanUpHelper_->Ref())) {
         RS_LOGE("RSImageBase MakeFromTextureForVK build image failed");
         return nullptr;
     }
@@ -461,4 +456,4 @@ void RSImageBase::BindPixelMapToDrawingImage(Drawing::Canvas& canvas)
     }
 }
 #endif
-}
+} // namespace OHOS::Rosen

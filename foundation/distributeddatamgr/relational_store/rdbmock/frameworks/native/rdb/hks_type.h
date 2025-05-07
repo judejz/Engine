@@ -64,7 +64,7 @@ enum HksKeySize {
 
 struct HksBlob {
     uint32_t size;
-    uint8_t *data;
+    uint8_t* data;
 };
 
 struct HksParam {
@@ -94,7 +94,6 @@ enum HksTag {
 };
 
 struct HksParamSet;
-
 
 #ifdef __cplusplus
 }

@@ -26,17 +26,16 @@ namespace MediaMonitor {
 
 class MediaMonitorClient : public IRemoteProxy<IMediaMonitor> {
 public:
-    explicit MediaMonitorClient(const sptr<IRemoteObject> &impl);
+    explicit MediaMonitorClient(const sptr<IRemoteObject>& impl);
     virtual ~MediaMonitorClient() = default;
 
-    void WriteLogMsg(std::shared_ptr<EventBean> &bean)  override;
+    void WriteLogMsg(std::shared_ptr<EventBean>& bean) override;
 
-    int32_t GetAudioRouteMsg(std::map<PerferredType,
-        std::shared_ptr<MonitorDeviceInfo>> &perferredDevices) override;
+    int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices) override;
 
-    int32_t WriteAudioBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer) override;
+    int32_t WriteAudioBuffer(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer) override;
 
-    int32_t GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, int32_t size) override;
+    int32_t GetInputBuffer(std::shared_ptr<AVBuffer>& buffer, int32_t size) override;
 
     int32_t InputBufferFilled(std::string fileName, uint64_t bufferId) override;
 

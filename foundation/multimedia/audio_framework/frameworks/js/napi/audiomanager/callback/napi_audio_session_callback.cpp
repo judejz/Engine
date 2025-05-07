@@ -22,8 +22,7 @@
 namespace OHOS {
 namespace AudioStandard {
 
-NapiAudioSessionCallback::NapiAudioSessionCallback(napi_env env)
-    :env_(env)
+NapiAudioSessionCallback::NapiAudioSessionCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioSessionCallback::Constructor");
 }
@@ -33,12 +32,11 @@ NapiAudioSessionCallback::~NapiAudioSessionCallback()
     AUDIO_DEBUG_LOG("NapiAudioSessionCallback::Destructor");
 }
 
-void NapiAudioSessionCallback::OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent)
+void NapiAudioSessionCallback::OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent)
 {
-    AUDIO_INFO_LOG("OnAudioSessionDeactive is called AudioSessionDeactiveEvent=%{public}d",
-        deactiveEvent.deactiveReason);
-    CHECK_AND_RETURN_LOG(audioSessionJsCallback_ != nullptr,
-        "OnAudioSessionDeactive:No JS callback registered return");
+    AUDIO_INFO_LOG(
+        "OnAudioSessionDeactive is called AudioSessionDeactiveEvent=%{public}d", deactiveEvent.deactiveReason);
+    CHECK_AND_RETURN_LOG(audioSessionJsCallback_ != nullptr, "OnAudioSessionDeactive:No JS callback registered return");
     std::unique_ptr<AudioSessionJsCallback> cb = std::make_unique<AudioSessionJsCallback>();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = audioSessionJsCallback_;
@@ -54,22 +52,21 @@ void NapiAudioSessionCallback::SaveCallbackReference(napi_value args)
     napi_ref callback = nullptr;
     const int32_t refCount = 1;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "NapiAudioSessionCallback: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "NapiAudioSessionCallback: creating reference for callback fail");
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     audioSessionJsCallback_ = cb;
 }
 
-void NapiAudioSessionCallback::WorkCallbackAudioSessionChangeDone(uv_work_t *work, int status)
+void NapiAudioSessionCallback::WorkCallbackAudioSessionChangeDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioSessionJsCallback> context(
-        static_cast<AudioSessionJsCallback*>(work->data),
-        [work](AudioSessionJsCallback* ptr) {
+        static_cast<AudioSessionJsCallback*>(work->data), [work](AudioSessionJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioSessionJsCallback *event = reinterpret_cast<AudioSessionJsCallback *>(work->data);
+    AudioSessionJsCallback* event = reinterpret_cast<AudioSessionJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -84,8 +81,8 @@ void NapiAudioSessionCallback::WorkCallbackAudioSessionChangeDone(uv_work_t *wor
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         napi_value args[ARGS_ONE] = { nullptr };
         NapiParamUtils::SetAudioSessionDeactiveEvent(env, event->audioSessionDeactiveEvent, args[PARAM0]);
@@ -95,19 +92,18 @@ void NapiAudioSessionCallback::WorkCallbackAudioSessionChangeDone(uv_work_t *wor
         const size_t argCount = ARGS_ONE;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call SetaudioSession callback",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call SetaudioSession callback", request.c_str());
     } while (0);
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioSessionCallback::OnJsCallbackAudioSession(std::unique_ptr<AudioSessionJsCallback> &jsCb)
+void NapiAudioSessionCallback::OnJsCallbackAudioSession(std::unique_ptr<AudioSessionJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackDeviceChange: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -116,9 +112,9 @@ void NapiAudioSessionCallback::OnJsCallbackAudioSession(std::unique_ptr<AudioSes
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackAudioSessionChangeDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackAudioSessionChangeDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;

@@ -31,27 +31,27 @@ namespace UDMF {
 class TypeDescriptor;
 class API_EXPORT UtdClient {
 public:
-    static UtdClient &GetInstance();
-    Status GetTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor);
-    Status GetUniformDataTypeByFilenameExtension(const std::string &fileExtension, std::string &typeId,
-                                                 std::string belongsTo = DEFAULT_TYPE_ID);
-    Status GetUniformDataTypeByMIMEType(const std::string &mimeType, std::string &typeId,
-                                        std::string belongsTo = DEFAULT_TYPE_ID);
-    Status IsUtd(std::string typeId, bool &result);
+    static UtdClient& GetInstance();
+    Status GetTypeDescriptor(const std::string& typeId, std::shared_ptr<TypeDescriptor>& descriptor);
+    Status GetUniformDataTypeByFilenameExtension(
+        const std::string& fileExtension, std::string& typeId, std::string belongsTo = DEFAULT_TYPE_ID);
+    Status GetUniformDataTypeByMIMEType(
+        const std::string& mimeType, std::string& typeId, std::string belongsTo = DEFAULT_TYPE_ID);
+    Status IsUtd(std::string typeId, bool& result);
 
 private:
     UtdClient();
     ~UtdClient();
-    UtdClient(const UtdClient &obj) = delete;
-    UtdClient &operator=(const UtdClient &obj) = delete;
+    UtdClient(const UtdClient& obj) = delete;
+    UtdClient& operator=(const UtdClient& obj) = delete;
     void Init();
     bool IsHapTokenType();
     std::string GetCustomUtdPath();
     Status GetCurrentActiveUserId(int32_t& userId);
-    bool IsValidFileExtension(const std::string &fileExtension);
-    bool IsValidMimeType(const std::string &mimeType);
-    Status GetFlexibleTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor);
-    std::string GetTypeIdFromCfg(const std::string &mimeType);
+    bool IsValidFileExtension(const std::string& fileExtension);
+    bool IsValidMimeType(const std::string& mimeType);
+    Status GetFlexibleTypeDescriptor(const std::string& typeId, std::shared_ptr<TypeDescriptor>& descriptor);
+    std::string GetTypeIdFromCfg(const std::string& mimeType);
     std::vector<TypeDescriptorCfg> descriptorCfgs_;
 };
 } // namespace UDMF

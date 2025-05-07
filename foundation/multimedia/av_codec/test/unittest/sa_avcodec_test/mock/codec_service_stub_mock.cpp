@@ -18,14 +18,14 @@
 #define PRINT_HILOG
 #include "unittest_log.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "CodecServiceStubMock"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "CodecServiceStubMock" };
 std::mutex g_mutex;
 std::weak_ptr<OHOS::MediaAVCodec::CodecServiceStubMock> g_mockObject;
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-void CodecServiceStub::RegisterMock(std::shared_ptr<CodecServiceStubMock> &mock)
+void CodecServiceStub::RegisterMock(std::shared_ptr<CodecServiceStubMock>& mock)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("CodecServiceStub:0x%" PRIXPTR, FAKE_POINTER(mock.get()));
@@ -55,11 +55,11 @@ CodecServiceStub::~CodecServiceStub()
     mock->CodecServiceStubDtor();
 }
 
-int32_t CodecServiceStub::Init(AVCodecType type, bool isMimeType, const std::string &name)
+int32_t CodecServiceStub::Init(AVCodecType type, bool isMimeType, const std::string& name)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
-    UNITTEST_INFO_LOG("type:%d, isMimeType:%d, name:%s", static_cast<int32_t>(type), static_cast<int32_t>(isMimeType),
-                      name.c_str());
+    UNITTEST_INFO_LOG(
+        "type:%d, isMimeType:%d, name:%s", static_cast<int32_t>(type), static_cast<int32_t>(isMimeType), name.c_str());
     auto mock = g_mockObject.lock();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(mock != nullptr, AVCS_ERR_UNKNOWN, "mock object is nullptr");
     return mock->Init(type, isMimeType, name);

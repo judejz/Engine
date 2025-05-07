@@ -25,19 +25,19 @@ NAsyncWorkCallback::NAsyncWorkCallback(napi_env env, NVal thisPtr, NVal cb) : NA
     ctx_ = new NAsyncContextCallback(thisPtr, cb);
 }
 
-static void CallbackExecute(napi_env env, void *data)
+static void CallbackExecute(napi_env env, void* data)
 {
-    auto ctx = static_cast<NAsyncContextCallback *>(data);
+    auto ctx = static_cast<NAsyncContextCallback*>(data);
     if (ctx != nullptr && ctx->cbExec_ != nullptr) {
         ctx->err_ = ctx->cbExec_(env);
     }
 }
 
-static void CallbackComplete(napi_env env, napi_status status, void *data)
+static void CallbackComplete(napi_env env, napi_status status, void* data)
 {
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
-    auto ctx = static_cast<NAsyncContextCallback *>(data);
+    auto ctx = static_cast<NAsyncContextCallback*>(data);
     if (ctx == nullptr) {
         napi_close_handle_scope(env, scope);
         return;

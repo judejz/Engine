@@ -39,7 +39,7 @@ public:
     bool GetCaptureEnabled() const;
     void InitConfigsFromParam();
     bool SetupMultiFrame();
-    SkCanvas*  BeginCapture(SkCanvas* canvas, int width, int height);
+    SkCanvas* BeginCapture(SkCanvas* canvas, int width, int height);
     void EndCapture();
     static void SavePicture(const sk_sp<SkData>& data, const std::string& filename);
 
@@ -58,7 +58,7 @@ private:
     std::unique_ptr<SkPictureRecorder> recorder_;
     std::unique_ptr<SkNWayCanvas> nwayCanvas_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

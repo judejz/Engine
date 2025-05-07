@@ -130,8 +130,8 @@ void InteractiveEffect::CancelTouchAnimation()
     StartTouchAnimation(controller_, alphaAnimation);
 }
 
-void InteractiveEffect::StartTouchAnimation(RefPtr<Animator> controller,
-    RefPtr<KeyframeAnimation<double>>& doubleAnimation, int32_t startDelay)
+void InteractiveEffect::StartTouchAnimation(
+    RefPtr<Animator> controller, RefPtr<KeyframeAnimation<double>>& doubleAnimation, int32_t startDelay)
 {
     if (!controller || !doubleAnimation) {
         return;
@@ -144,8 +144,8 @@ void InteractiveEffect::StartTouchAnimation(RefPtr<Animator> controller,
     controller->Play();
 }
 
-void InteractiveEffect::CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue,
-    double endValue)
+void InteractiveEffect::CreateDoubleAnimation(
+    RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue, double endValue)
 {
     if (!doubleAnimation) {
         return;

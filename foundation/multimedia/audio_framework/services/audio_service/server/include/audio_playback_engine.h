@@ -26,10 +26,10 @@ class AudioPlaybackEngine : public IAudioEngine {
 public:
     AudioPlaybackEngine();
     virtual ~AudioPlaybackEngine() override;
-    virtual int32_t AddRenderer(const std::shared_ptr<IRendererStream> &stream);
-    virtual void RemoveRenderer(const std::shared_ptr<IRendererStream> &stream);
+    virtual int32_t AddRenderer(const std::shared_ptr<IRendererStream>& stream);
+    virtual void RemoveRenderer(const std::shared_ptr<IRendererStream>& stream);
 
-    virtual int32_t Init(const DeviceInfo &type, bool isVoip) override;
+    virtual int32_t Init(const DeviceInfo& type, bool isVoip) override;
     virtual int32_t Start() override;
     virtual int32_t Stop() override;
     virtual int32_t Pause() override;
@@ -41,7 +41,7 @@ protected:
     virtual void MixStreams() {}
 
 protected:
-    IAudioRendererSink *renderSink_;
+    IAudioRendererSink* renderSink_;
     std::unique_ptr<AudioThreadTask> playbackThread_;
     std::vector<std::shared_ptr<IRendererStream>> streams_;
 };

@@ -68,7 +68,7 @@ void MMIClient::MarkIsEventHandlerChanged(EventHandlerPtr eventHandler)
         currentRunner->GetRunnerThreadName().c_str(), newRunner->GetRunnerThreadName().c_str());
 }
 
-bool MMIClient::SendMessage(const NetPacket &pkt) const
+bool MMIClient::SendMessage(const NetPacket& pkt) const
 {
     return SendMsg(pkt);
 }
@@ -87,8 +87,8 @@ bool MMIClient::Start()
 {
     CALL_DEBUG_ENTER;
     msgHandler_.Init();
-    auto callback = std::bind(&ClientMsgHandler::OnMsgHandler, &msgHandler_,
-        std::placeholders::_1, std::placeholders::_2);
+    auto callback =
+        std::bind(&ClientMsgHandler::OnMsgHandler, &msgHandler_, std::placeholders::_1, std::placeholders::_2);
     if (!StartClient(callback)) {
         MMI_HILOGE("Client startup failed");
         Stop();
@@ -152,8 +152,8 @@ bool MMIClient::AddFdListener(int32_t fd)
     }
     CHKPF(eventHandler_);
     auto fdListener = std::make_shared<MMIFdListener>(GetSharedPtr());
-    auto errCode = eventHandler_->AddFileDescriptorListener(fd, FILE_DESCRIPTOR_INPUT_EVENT, fdListener, "MMITask",
-        AppExecFwk::EventQueue::Priority::VIP);
+    auto errCode = eventHandler_->AddFileDescriptorListener(
+        fd, FILE_DESCRIPTOR_INPUT_EVENT, fdListener, "MMITask", AppExecFwk::EventQueue::Priority::VIP);
     if (errCode != ERR_OK) {
         MMI_HILOGE("Add fd listener failed,fd:%{public}d code:%{public}u str:%{public}s", fd, errCode,
             GetErrorStr(errCode).c_str());
@@ -189,7 +189,7 @@ void MMIClient::OnPacket(NetPacket& pkt)
     recvFun_(*this, pkt);
 }
 
-void MMIClient::OnRecvMsg(const char *buf, size_t size)
+void MMIClient::OnRecvMsg(const char* buf, size_t size)
 {
     CHKPV(buf);
     if (size == 0 || size > MAX_PACKET_BUF_SIZE) {
@@ -316,16 +316,14 @@ void MMIClient::Stop()
 const std::string& MMIClient::GetErrorStr(ErrCode code) const
 {
     const static std::string defErrString = "Unknown event handler error!";
-    const static std::map<ErrCode, std::string> mapStrings = {
-        {ERR_OK, "ERR_OK."},
-        {EVENT_HANDLER_ERR_INVALID_PARAM, "Invalid parameters"},
-        {EVENT_HANDLER_ERR_NO_EVENT_RUNNER, "Have not set event runner yet"},
-        {EVENT_HANDLER_ERR_FD_NOT_SUPPORT, "Not support to listen file descriptors"},
-        {EVENT_HANDLER_ERR_FD_ALREADY, "File descriptor is already in listening"},
-        {EVENT_HANDLER_ERR_FD_FAILED, "Failed to listen file descriptor"},
-        {EVENT_HANDLER_ERR_RUNNER_NO_PERMIT, "No permit to start or stop deposited event runner"},
-        {EVENT_HANDLER_ERR_RUNNER_ALREADY, "Event runner is already running"}
-    };
+    const static std::map<ErrCode, std::string> mapStrings = { { ERR_OK, "ERR_OK." },
+        { EVENT_HANDLER_ERR_INVALID_PARAM, "Invalid parameters" },
+        { EVENT_HANDLER_ERR_NO_EVENT_RUNNER, "Have not set event runner yet" },
+        { EVENT_HANDLER_ERR_FD_NOT_SUPPORT, "Not support to listen file descriptors" },
+        { EVENT_HANDLER_ERR_FD_ALREADY, "File descriptor is already in listening" },
+        { EVENT_HANDLER_ERR_FD_FAILED, "Failed to listen file descriptor" },
+        { EVENT_HANDLER_ERR_RUNNER_NO_PERMIT, "No permit to start or stop deposited event runner" },
+        { EVENT_HANDLER_ERR_RUNNER_ALREADY, "Event runner is already running" } };
     auto it = mapStrings.find(code);
     if (it != mapStrings.end()) {
         return it->second;

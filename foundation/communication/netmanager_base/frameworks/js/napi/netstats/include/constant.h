@@ -18,10 +18,10 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-constexpr const char *EVENT_STATS_CHANGE = "netStatsChange";
-constexpr const char *KEY_IFACE = "iface";
-constexpr const char *KEY_UID = "uid";
-constexpr const char *KEY_RULE = "rule";
+constexpr const char* EVENT_STATS_CHANGE = "netStatsChange";
+constexpr const char* KEY_IFACE = "iface";
+constexpr const char* KEY_UID = "uid";
+constexpr const char* KEY_RULE = "rule";
 constexpr int KEY_UID_ARG = -1;
 } // namespace NetManagerStandard
 } // namespace OHOS

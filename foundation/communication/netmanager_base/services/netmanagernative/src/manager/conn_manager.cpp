@@ -59,8 +59,8 @@ int32_t ConnManager::SetInternetPermission(uint32_t uid, uint8_t allow, uint8_t 
         return NETMANAGER_ERROR;
     }
     if (isBroker) {
-        BpfMapper<sock_permission_key, sock_permission_value> permissionMap(BROKER_SOCKET_PERMISSION_MAP_PATH,
-                                                                            BPF_F_WRONLY);
+        BpfMapper<sock_permission_key, sock_permission_value> permissionMap(
+            BROKER_SOCKET_PERMISSION_MAP_PATH, BPF_F_WRONLY);
         if (!permissionMap.IsValid()) {
             return NETMANAGER_ERROR;
         }
@@ -87,7 +87,7 @@ int32_t ConnManager::CreatePhysicalNetwork(uint16_t netId, NetworkPermission per
 {
     if (needReinitRouteFlag_) {
         std::set<int32_t> netIds;
-        networks_.Iterate([&netIds](int32_t id, std::shared_ptr<NetsysNetwork> &NetsysNetworkPtr) {
+        networks_.Iterate([&netIds](int32_t id, std::shared_ptr<NetsysNetwork>& NetsysNetworkPtr) {
             if (id == LOCAL_NET_ID || NetsysNetworkPtr == nullptr) {
                 return;
             }
@@ -122,12 +122,12 @@ int32_t ConnManager::DestroyNetwork(int32_t netId)
         NETNATIVE_LOGE("Cannot destroy local network");
         return NETMANAGER_ERROR;
     }
-    const auto &net = FindNetworkById(netId);
+    const auto& net = FindNetworkById(netId);
     if (std::get<0>(net)) {
         std::shared_ptr<NetsysNetwork> nw = std::get<1>(net);
         if (defaultNetId_ == netId) {
             if (nw->IsPhysical()) {
-                static_cast<PhysicalNetwork *>(nw.get())->RemoveDefault();
+                static_cast<PhysicalNetwork*>(nw.get())->RemoveDefault();
             }
             defaultNetId_ = 0;
         }
@@ -144,25 +144,25 @@ int32_t ConnManager::SetDefaultNetwork(int32_t netId)
     }
 
     // check if this network exists
-    const auto &net = FindNetworkById(netId);
+    const auto& net = FindNetworkById(netId);
     if (std::get<0>(net)) {
         std::shared_ptr<NetsysNetwork> nw = std::get<1>(net);
         if (!nw->IsPhysical()) {
             NETNATIVE_LOGE("SetDefaultNetwork fail, network :%{public}d is not physical ", netId);
             return NETMANAGER_ERROR;
         }
-        static_cast<PhysicalNetwork *>(nw.get())->AddDefault();
+        static_cast<PhysicalNetwork*>(nw.get())->AddDefault();
     }
 
     if (defaultNetId_ != 0) {
-        const auto &defaultNet = FindNetworkById(defaultNetId_);
+        const auto& defaultNet = FindNetworkById(defaultNetId_);
         if (std::get<0>(defaultNet)) {
             std::shared_ptr<NetsysNetwork> nw = std::get<1>(defaultNet);
             if (!nw->IsPhysical()) {
                 NETNATIVE_LOGE("SetDefaultNetwork fail, defaultNetId_ :%{public}d is not physical", defaultNetId_);
                 return NETMANAGER_ERROR;
             }
-            static_cast<PhysicalNetwork *>(nw.get())->RemoveDefault();
+            static_cast<PhysicalNetwork*>(nw.get())->RemoveDefault();
         }
     }
     defaultNetId_ = netId;
@@ -172,14 +172,14 @@ int32_t ConnManager::SetDefaultNetwork(int32_t netId)
 int32_t ConnManager::ClearDefaultNetwork()
 {
     if (defaultNetId_ != 0) {
-        const auto &net = FindNetworkById(defaultNetId_);
+        const auto& net = FindNetworkById(defaultNetId_);
         if (std::get<0>(net)) {
             std::shared_ptr<NetsysNetwork> nw = std::get<1>(net);
             if (!nw->IsPhysical()) {
                 NETNATIVE_LOGE("ClearDefaultNetwork fail, defaultNetId_ :%{public}d is not physical", defaultNetId_);
                 return NETMANAGER_ERROR;
             }
-            static_cast<PhysicalNetwork *>(nw.get())->RemoveDefault();
+            static_cast<PhysicalNetwork*>(nw.get())->RemoveDefault();
         }
     }
     defaultNetId_ = 0;
@@ -202,31 +202,31 @@ int32_t ConnManager::GetDefaultNetwork() const
     return defaultNetId_;
 }
 
-int32_t ConnManager::GetNetworkForInterface(int32_t netId, std::string &interfaceName)
+int32_t ConnManager::GetNetworkForInterface(int32_t netId, std::string& interfaceName)
 {
     NETNATIVE_LOG_D("Entry ConnManager::GetNetworkForInterface interfaceName:%{public}s", interfaceName.c_str());
     std::map<int32_t, std::shared_ptr<NetsysNetwork>>::iterator it;
     int32_t InterfaceId = INTERFACE_UNSET;
     bool isInternalNetId = IsInternalNetId(netId);
-    networks_.Iterate([&InterfaceId, &interfaceName, isInternalNetId]
-        (int32_t id, std::shared_ptr<NetsysNetwork> &NetsysNetworkPtr) {
-        if (IsInternalNetId(id) != isInternalNetId) {
-            return;
-        }
-        if (InterfaceId != INTERFACE_UNSET) {
-            return;
-        }
-        if (NetsysNetworkPtr != nullptr) {
-            if (NetsysNetworkPtr->ExistInterface(interfaceName)) {
-                InterfaceId = id;
+    networks_.Iterate(
+        [&InterfaceId, &interfaceName, isInternalNetId](int32_t id, std::shared_ptr<NetsysNetwork>& NetsysNetworkPtr) {
+            if (IsInternalNetId(id) != isInternalNetId) {
+                return;
             }
-        }
-    });
+            if (InterfaceId != INTERFACE_UNSET) {
+                return;
+            }
+            if (NetsysNetworkPtr != nullptr) {
+                if (NetsysNetworkPtr->ExistInterface(interfaceName)) {
+                    InterfaceId = id;
+                }
+            }
+        });
     return InterfaceId;
 }
 
-int32_t ConnManager::AddInterfaceToNetwork(int32_t netId, std::string &interfaceName,
-                                           NetManagerStandard::NetBearType netBearerType)
+int32_t ConnManager::AddInterfaceToNetwork(
+    int32_t netId, std::string& interfaceName, NetManagerStandard::NetBearType netBearerType)
 {
     NETNATIVE_LOG_D(
         "Entry ConnManager::AddInterfaceToNetwork netId:%{public}d, interfaceName:%{public}s, netBearerType: "
@@ -238,12 +238,12 @@ int32_t ConnManager::AddInterfaceToNetwork(int32_t netId, std::string &interface
         return NETMANAGER_ERROR;
     }
 
-    const auto &net = FindNetworkById(netId);
+    const auto& net = FindNetworkById(netId);
     if (std::get<0>(net)) {
         // Create Map Table to establish the relationship betweet netId and the id about interfaceName.
         BpfMapper<net_index, net_interface_name_id> netIdAndIfaceMap(NET_INDEX_AND_IFACE_MAP_PATH, BPF_ANY);
         if (netIdAndIfaceMap.IsValid()) {
-            net_interface_name_id v = {0};
+            net_interface_name_id v = { 0 };
             if (netBearerType == BEARER_WIFI) {
                 v = NETWORK_BEARER_TYPE_WIFI;
             } else if (netBearerType == BEARER_CELLULAR) {
@@ -267,13 +267,13 @@ int32_t ConnManager::AddInterfaceToNetwork(int32_t netId, std::string &interface
     return NETMANAGER_ERROR;
 }
 
-int32_t ConnManager::RemoveInterfaceFromNetwork(int32_t netId, std::string &interfaceName)
+int32_t ConnManager::RemoveInterfaceFromNetwork(int32_t netId, std::string& interfaceName)
 {
     int32_t alreadySetNetId = GetNetworkForInterface(netId, interfaceName);
     if ((alreadySetNetId != netId) || (alreadySetNetId == INTERFACE_UNSET)) {
         return NETMANAGER_SUCCESS;
     } else if (alreadySetNetId == netId) {
-        const auto &net = FindNetworkById(netId);
+        const auto& net = FindNetworkById(netId);
         if (std::get<0>(net)) {
             std::shared_ptr<NetsysNetwork> nw = std::get<1>(net);
             int32_t ret = nw->RemoveInterface(interfaceName);
@@ -285,7 +285,7 @@ int32_t ConnManager::RemoveInterfaceFromNetwork(int32_t netId, std::string &inte
             BpfMapper<net_index, net_interface_name_id> netIdAndIfaceMap(NET_INDEX_AND_IFACE_MAP_PATH, BPF_ANY);
             if (netIdAndIfaceMap.IsValid() && netIdAndIfaceMap.Delete(netId) != 0) {
                 NETNATIVE_LOGE("netIdAndIfaceMap remove error: netId:%{public}d, interfaceName:%{public}s", netId,
-                               interfaceName.c_str());
+                    interfaceName.c_str());
             }
             return ret;
         }
@@ -355,43 +355,43 @@ std::shared_ptr<NetsysNetwork> ConnManager::FindVirtualNetwork(int32_t netId)
     return netsysNetworkPtr;
 }
 
-int32_t ConnManager::AddUidsToNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t ConnManager::AddUidsToNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     auto netsysNetwork = FindVirtualNetwork(netId);
     if (netsysNetwork == nullptr) {
         NETNATIVE_LOGE("cannot add uids to non-virtual network with netId:%{public}d", netId);
         return NETMANAGER_ERROR;
     }
-    return static_cast<VirtualNetwork *>(netsysNetwork.get())->AddUids(uidRanges);
+    return static_cast<VirtualNetwork*>(netsysNetwork.get())->AddUids(uidRanges);
 }
 
-int32_t ConnManager::RemoveUidsFromNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t ConnManager::RemoveUidsFromNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     auto netsysNetwork = FindVirtualNetwork(netId);
     if (netsysNetwork == nullptr) {
         NETNATIVE_LOGE("cannot remove uids from non-virtual network with netId:%{public}d", netId);
         return NETMANAGER_ERROR;
     }
-    return static_cast<VirtualNetwork *>(netsysNetwork.get())->RemoveUids(uidRanges);
+    return static_cast<VirtualNetwork*>(netsysNetwork.get())->RemoveUids(uidRanges);
 }
 
-void ConnManager::GetDumpInfos(std::string &infos)
+void ConnManager::GetDumpInfos(std::string& infos)
 {
     static const std::string TAB = "  ";
     infos.append("Netsys connect manager :\n");
     infos.append(TAB + "default NetId: " + std::to_string(defaultNetId_) + "\n");
-    networks_.Iterate([&infos](int32_t id, std::shared_ptr<NetsysNetwork> &NetsysNetworkPtr) {
+    networks_.Iterate([&infos](int32_t id, std::shared_ptr<NetsysNetwork>& NetsysNetworkPtr) {
         infos.append(TAB + "NetId:" + std::to_string(id));
         std::string interfaces = TAB + "interfaces: {";
-        for (const auto &interface : NetsysNetworkPtr->GetAllInterface()) {
+        for (const auto& interface : NetsysNetworkPtr->GetAllInterface()) {
             interfaces.append(interface + ", ");
         }
         infos.append(interfaces + "}\n");
     });
 }
 
-int32_t ConnManager::SetNetworkAccessPolicy(uint32_t uid, NetManagerStandard::NetworkAccessPolicy policy,
-                                            bool reconfirmFlag, bool isBroker)
+int32_t ConnManager::SetNetworkAccessPolicy(
+    uint32_t uid, NetManagerStandard::NetworkAccessPolicy policy, bool reconfirmFlag, bool isBroker)
 {
     NETNATIVE_LOGI("SetNetworkAccessPolicy isBroker: %{public}d", isBroker);
 
@@ -401,7 +401,7 @@ int32_t ConnManager::SetNetworkAccessPolicy(uint32_t uid, NetManagerStandard::Ne
             return NETMANAGER_ERROR;
         }
         // 0 means no permission
-        app_uid_key v = {0};
+        app_uid_key v = { 0 };
         v = uid;
         if (brokerUidAccessPolicyMap.Write(DEFAULT_BROKER_UID_KEY, v, 0) != 0) {
             NETNATIVE_LOGE("SetNetworkAccessPolicy Write brokerUidAccessPolicyMap err");
@@ -417,8 +417,8 @@ int32_t ConnManager::SetNetworkAccessPolicy(uint32_t uid, NetManagerStandard::Ne
         return NETMANAGER_ERROR;
     }
 
-    uid_access_policy_value v = {0};
-    uid_access_policy_value v2 = {0};
+    uid_access_policy_value v = { 0 };
+    uid_access_policy_value v2 = { 0 };
     (void)uidAccessPolicyMap.Read(uid, v);
 
     v.configSetFromFlag = reconfirmFlag;

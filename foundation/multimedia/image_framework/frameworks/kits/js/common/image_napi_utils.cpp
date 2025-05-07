@@ -31,7 +31,7 @@ const int PARAM1 = 1;
 const int PARAM2 = 2;
 const int PARAM3 = 3;
 
-bool ImageNapiUtils::GetBufferByName(napi_env env, napi_value root, const char* name, void **res, size_t* len)
+bool ImageNapiUtils::GetBufferByName(napi_env env, napi_value root, const char* name, void** res, size_t* len)
 {
     napi_value tempValue = nullptr;
 
@@ -42,7 +42,7 @@ bool ImageNapiUtils::GetBufferByName(napi_env env, napi_value root, const char* 
     return true;
 }
 
-bool ImageNapiUtils::GetUint32ByName(napi_env env, napi_value root, const char* name, uint32_t *res)
+bool ImageNapiUtils::GetUint32ByName(napi_env env, napi_value root, const char* name, uint32_t* res)
 {
     napi_value tempValue = nullptr;
 
@@ -53,7 +53,7 @@ bool ImageNapiUtils::GetUint32ByName(napi_env env, napi_value root, const char* 
     return true;
 }
 
-bool ImageNapiUtils::GetInt32ByName(napi_env env, napi_value root, const char* name, int32_t *res)
+bool ImageNapiUtils::GetInt32ByName(napi_env env, napi_value root, const char* name, int32_t* res)
 {
     napi_value tempValue = nullptr;
 
@@ -64,7 +64,7 @@ bool ImageNapiUtils::GetInt32ByName(napi_env env, napi_value root, const char* n
     return true;
 }
 
-bool ImageNapiUtils::GetDoubleByName(napi_env env, napi_value root, const char* name, double *res)
+bool ImageNapiUtils::GetDoubleByName(napi_env env, napi_value root, const char* name, double* res)
 {
     napi_value tempValue = nullptr;
 
@@ -75,7 +75,7 @@ bool ImageNapiUtils::GetDoubleByName(napi_env env, napi_value root, const char* 
     return true;
 }
 
-bool ImageNapiUtils::GetBoolByName(napi_env env, napi_value root, const char* name, bool *res)
+bool ImageNapiUtils::GetBoolByName(napi_env env, napi_value root, const char* name, bool* res)
 {
     napi_value tempValue = nullptr;
 
@@ -86,37 +86,38 @@ bool ImageNapiUtils::GetBoolByName(napi_env env, napi_value root, const char* na
     return true;
 }
 
-bool ImageNapiUtils::GetNodeByName(napi_env env, napi_value root, const char* name, napi_value *res)
+bool ImageNapiUtils::GetNodeByName(napi_env env, napi_value root, const char* name, napi_value* res)
 {
     IMG_NAPI_CHECK_RET(IMG_IS_OK(napi_get_named_property(env, root, name, res)), false);
 
     return true;
 }
 
-bool ImageNapiUtils::GetUtf8String(napi_env env, napi_value root, std::string &res, bool eof)
+bool ImageNapiUtils::GetUtf8String(napi_env env, napi_value root, std::string& res, bool eof)
 {
     size_t bufferSize = NUM0;
-    IMG_NAPI_CHECK_RET(IMG_IS_OK(napi_get_value_string_utf8(env, root, nullptr,
-        NUM0, &bufferSize)) && bufferSize > NUM0, false);
+    IMG_NAPI_CHECK_RET(
+        IMG_IS_OK(napi_get_value_string_utf8(env, root, nullptr, NUM0, &bufferSize)) && bufferSize > NUM0, false);
 
     size_t resultSize = NUM0;
     if (eof) {
         bufferSize = bufferSize + NUM1;
     }
     std::vector<char> buffer(bufferSize);
-    IMG_NAPI_CHECK_RET(IMG_IS_OK(napi_get_value_string_utf8(env, root, &(buffer[NUM0]),
-        bufferSize, &resultSize)) && resultSize > NUM0, false);
+    IMG_NAPI_CHECK_RET(
+        IMG_IS_OK(napi_get_value_string_utf8(env, root, &(buffer[NUM0]), bufferSize, &resultSize)) && resultSize > NUM0,
+        false);
     res.assign(buffer.begin(), buffer.end());
     return true;
 }
 
-bool ImageNapiUtils::CreateArrayBuffer(napi_env env, void* src, size_t srcLen, napi_value *res)
+bool ImageNapiUtils::CreateArrayBuffer(napi_env env, void* src, size_t srcLen, napi_value* res)
 {
     if (src == nullptr || srcLen == 0) {
         return false;
     }
 
-    void *nativePtr = nullptr;
+    void* nativePtr = nullptr;
     if (napi_create_arraybuffer(env, srcLen, &nativePtr, res) != napi_ok || nativePtr == nullptr) {
         return false;
     }
@@ -127,7 +128,7 @@ bool ImageNapiUtils::CreateArrayBuffer(napi_env env, void* src, size_t srcLen, n
     return true;
 }
 
-bool ImageNapiUtils::CreateNapiInt32(napi_env env, int32_t value, napi_value &root)
+bool ImageNapiUtils::CreateNapiInt32(napi_env env, int32_t value, napi_value& root)
 {
     if (napi_create_int32(env, value, &root) != napi_ok) {
         return false;
@@ -135,7 +136,7 @@ bool ImageNapiUtils::CreateNapiInt32(napi_env env, int32_t value, napi_value &ro
     return true;
 }
 
-bool ImageNapiUtils::CreateNapiDouble(napi_env env, double value, napi_value &root)
+bool ImageNapiUtils::CreateNapiDouble(napi_env env, double value, napi_value& root)
 {
     if (napi_create_double(env, value, &root) != napi_ok) {
         return false;
@@ -158,8 +159,8 @@ static bool ParseSize(napi_env env, napi_value root, int32_t& width, int32_t& he
     return true;
 }
 
-bool ImageNapiUtils::ParseImageCreatorReceiverArgs(napi_env env, size_t argc,
-    napi_value argv[], int32_t args[], std::string &errMsg)
+bool ImageNapiUtils::ParseImageCreatorReceiverArgs(
+    napi_env env, size_t argc, napi_value argv[], int32_t args[], std::string& errMsg)
 {
     if ((argc != ARGS3) && (argc != ARGS4)) {
         errMsg = "Invalid arg counts ";
@@ -215,13 +216,11 @@ void ImageNapiUtils::HicheckerReport()
 #endif
 }
 
-void ImageNapiUtils::CreateErrorObj(napi_env env, napi_value &errorObj,
-    const int32_t errCode, const std::string errMsg)
+void ImageNapiUtils::CreateErrorObj(napi_env env, napi_value& errorObj, const int32_t errCode, const std::string errMsg)
 {
     napi_value outErrorCode = nullptr;
     napi_value outErrorMsg = nullptr;
-    napi_status status = napi_create_string_utf8(env, std::to_string(errCode).c_str(),
-        NAPI_AUTO_LENGTH, &outErrorCode);
+    napi_status status = napi_create_string_utf8(env, std::to_string(errCode).c_str(), NAPI_AUTO_LENGTH, &outErrorCode);
     if (status != napi_ok) {
         return;
     }
@@ -237,8 +236,7 @@ void ImageNapiUtils::CreateErrorObj(napi_env env, napi_value &errorObj,
     }
 }
 
-napi_value ImageNapiUtils::ThrowExceptionError(napi_env env, const int32_t errCode,
-    const std::string errMsg)
+napi_value ImageNapiUtils::ThrowExceptionError(napi_env env, const int32_t errCode, const std::string errMsg)
 {
     napi_value result = nullptr;
     napi_status status = napi_throw_error(env, std::to_string(errCode).c_str(), errMsg.c_str());
@@ -247,5 +245,5 @@ napi_value ImageNapiUtils::ThrowExceptionError(napi_env env, const int32_t errCo
     }
     return result;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

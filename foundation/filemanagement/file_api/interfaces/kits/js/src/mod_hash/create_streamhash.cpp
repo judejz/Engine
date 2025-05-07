@@ -39,7 +39,7 @@ napi_value CreateStreamHash::Hash(napi_env env, napi_callback_info info)
     napi_get_named_property(env, streamhash, HASH_STREAM_CLASS.c_str(), &constructor);
     napi_value streamObj = nullptr;
 
-    napi_value argv[NARG_CNT::ONE] = {funcArg[NARG_POS::FIRST]};
+    napi_value argv[NARG_CNT::ONE] = { funcArg[NARG_POS::FIRST] };
     napi_status status = napi_new_instance(env, constructor, NARG_CNT::ONE, argv, &streamObj);
     if (status != napi_ok) {
         HILOGE("create stream obj fail");

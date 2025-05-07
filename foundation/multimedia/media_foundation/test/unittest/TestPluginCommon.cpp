@@ -24,9 +24,10 @@ namespace Media {
 namespace Test {
 using namespace Plugin;
 using namespace testing::ext;
-HWTEST(PluginBufferTest, test_PluginBuffer, TestSize.Level1) {
-    std::shared_ptr<Buffer> audioBuffer = Buffer::CreateDefaultBuffer(BufferMetaType::AUDIO, 16,
-                                                                      std::shared_ptr<Allocator>(), 1);
+HWTEST(PluginBufferTest, test_PluginBuffer, TestSize.Level1)
+{
+    std::shared_ptr<Buffer> audioBuffer =
+        Buffer::CreateDefaultBuffer(BufferMetaType::AUDIO, 16, std::shared_ptr<Allocator>(), 1);
     audioBuffer->AllocMemory(nullptr, 16);
     ASSERT_TRUE(nullptr == audioBuffer->GetMemory(10));
     std::shared_ptr<Memory> memory = audioBuffer->GetMemory(0);
@@ -40,10 +41,10 @@ HWTEST(PluginBufferTest, test_PluginBuffer, TestSize.Level1) {
     audioBuffer->Reset();
     audioBuffer->ChangeBufferMetaType(BufferMetaType::AUDIO);
     audioBuffer->ChangeBufferMetaType(BufferMetaType::VIDEO);
-    std::shared_ptr<Buffer> videoBuffer = Buffer::CreateDefaultBuffer(BufferMetaType::VIDEO, 16,
-                                                                      std::shared_ptr<Allocator>(), 1);
+    std::shared_ptr<Buffer> videoBuffer =
+        Buffer::CreateDefaultBuffer(BufferMetaType::VIDEO, 16, std::shared_ptr<Allocator>(), 1);
     videoBuffer->Reset();
 }
-} //namespace Test
-} //namespace Media
-} //namespace OHOS
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

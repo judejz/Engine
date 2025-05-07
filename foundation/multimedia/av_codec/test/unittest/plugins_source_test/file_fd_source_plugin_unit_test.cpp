@@ -33,13 +33,9 @@ namespace Plugins {
 namespace FileFdSource {
 const std::string MEDIA_ROOT = "file:///data/test/media/";
 const std::string VIDEO_FILE1 = MEDIA_ROOT + "camera_info_parser.mp4";
-void OHOS::Media::Plugins::FileFdSource::FileFdSourceUnitTest::SetUpTestCase(void)
-{
-}
+void OHOS::Media::Plugins::FileFdSource::FileFdSourceUnitTest::SetUpTestCase(void) {}
 
-void FileFdSourceUnitTest::TearDownTestCase(void)
-{
-}
+void FileFdSourceUnitTest::TearDownTestCase(void) {}
 
 void FileFdSourceUnitTest::SetUp(void)
 {
@@ -82,7 +78,7 @@ public:
 
 class CallbackMock : public Plugins::Callback {
 public:
-    void OnEvent(const PluginEvent &event)
+    void OnEvent(const PluginEvent& event)
     {
         description_ = event.description;
     }
@@ -92,7 +88,7 @@ public:
 
 class SourceCallback : public Plugins::Callback {
 public:
-    void OnEvent(const Plugins::PluginEvent &event) override
+    void OnEvent(const Plugins::PluginEvent& event) override
     {
         (void)event;
     }
@@ -165,7 +161,7 @@ HWTEST_F(FileFdSourceUnitTest, FileFdSource_NotifyBufferingPercent_0100, TestSiz
     fileFdSourcePlugin_->NotifyBufferingPercent();
     EXPECT_EQ(Status::OK, fileFdSourcePlugin_->SetCallback(sourceCallback));
     fileFdSourcePlugin_->NotifyBufferingPercent();
-    
+
     fileFdSourcePlugin_->SetBundleName("TestFileFdSource");
     fileFdSourcePlugin_->NotifyBufferingPercent();
     fileFdSourcePlugin_->isBuffering_ = true;
@@ -432,13 +428,15 @@ HWTEST_F(FileFdSourceUnitTest, FileFdSource_NotifyBufferingPercent_0200, TestSiz
     fileFdSourcePlugin_->ringBuffer_ = buffer;
     fileFdSourcePlugin_->NotifyBufferingPercent();
     fileFdSourcePlugin_->waterLineAbove_ = 1;
-    fileFdSourcePlugin_->ringBufferSize_ = 100;;
+    fileFdSourcePlugin_->ringBufferSize_ = 100;
+    ;
     fileFdSourcePlugin_->isBuffering_ = true;
     CallbackMock* cb = new CallbackMock();
     fileFdSourcePlugin_->callback_ = cb;
     fileFdSourcePlugin_->NotifyBufferingStart();
     EXPECT_EQ("start", cb->description_);
-    fileFdSourcePlugin_->isInterrupted_ = true;;
+    fileFdSourcePlugin_->isInterrupted_ = true;
+    ;
     fileFdSourcePlugin_->NotifyBufferingPercent();
 
     fileFdSourcePlugin_->callback_ = nullptr;
@@ -595,15 +593,15 @@ HWTEST_F(FileFdSourceUnitTest, FileFdSource_CheckReadTime_0100, TestSize.Level1)
     EXPECT_EQ(10, fileFdSourcePlugin_->lastReadTime_);
 
     fileFdSourcePlugin_->lastReadTime_ = 1000;
-    fileFdSourcePlugin_->curReadTime_  = 2000;
+    fileFdSourcePlugin_->curReadTime_ = 2000;
     fileFdSourcePlugin_->CheckReadTime();
     EXPECT_EQ(1000, fileFdSourcePlugin_->lastReadTime_);
 
-    fileFdSourcePlugin_->curReadTime_  = 1020;
+    fileFdSourcePlugin_->curReadTime_ = 1020;
     fileFdSourcePlugin_->CheckReadTime();
     EXPECT_EQ(1000, fileFdSourcePlugin_->lastReadTime_);
 
-    fileFdSourcePlugin_->curReadTime_  = 1040;
+    fileFdSourcePlugin_->curReadTime_ = 1040;
     fileFdSourcePlugin_->CheckReadTime();
     EXPECT_EQ(0, fileFdSourcePlugin_->lastReadTime_);
 }
@@ -622,7 +620,7 @@ HWTEST_F(FileFdSourceUnitTest, FileFdSource_checkReadTime_0200, TestSize.Level1)
     ASSERT_FALSE(isValidTime);
     fileFdSourcePlugin_->CheckReadTime();
 }
-} // namespace FileSource
+} // namespace FileFdSource
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS

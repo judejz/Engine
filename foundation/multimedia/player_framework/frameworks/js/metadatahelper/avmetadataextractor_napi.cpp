@@ -33,16 +33,16 @@
 using namespace OHOS::AudioStandard;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataExtractorNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataExtractorNapi" };
 }
 
 namespace OHOS {
 namespace Media {
 static const std::map<HelperStates, std::string> stateMap = {
-    {HELPER_IDLE, AVMetadataHelperState::STATE_IDLE},
-    {HELPER_PREPARED, AVMetadataHelperState::STATE_PREPARED},
-    {HELPER_RELEASED, AVMetadataHelperState::STATE_RELEASED},
-    {HELPER_CALL_DONE, AVMetadataHelperState::STATE_CALL_DONE},
+    { HELPER_IDLE, AVMetadataHelperState::STATE_IDLE },
+    { HELPER_PREPARED, AVMetadataHelperState::STATE_PREPARED },
+    { HELPER_RELEASED, AVMetadataHelperState::STATE_RELEASED },
+    { HELPER_CALL_DONE, AVMetadataHelperState::STATE_CALL_DONE },
 };
 
 thread_local napi_ref AVMetadataExtractorNapi::constructor_ = nullptr;
@@ -103,7 +103,7 @@ napi_value AVMetadataExtractorNapi::Constructor(napi_env env, napi_callback_info
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "failed to napi_get_cb_info");
 
-    AVMetadataExtractorNapi *extractor = new(std::nothrow) AVMetadataExtractorNapi();
+    AVMetadataExtractorNapi* extractor = new (std::nothrow) AVMetadataExtractorNapi();
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to new AVMetadataExtractorNapi");
 
     extractor->env_ = env;
@@ -116,8 +116,8 @@ napi_value AVMetadataExtractorNapi::Constructor(napi_env env, napi_callback_info
     extractor->extractorCb_ = std::make_shared<AVMetadataHelperCallback>(env, extractor);
     (void)extractor->helper_->SetHelperCallback(extractor->extractorCb_);
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(extractor),
-        AVMetadataExtractorNapi::Destructor, nullptr, nullptr);
+    status = napi_wrap(
+        env, jsThis, reinterpret_cast<void*>(extractor), AVMetadataExtractorNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete extractor;
         MEDIA_LOGE("Failed to wrap native instance");
@@ -128,11 +128,11 @@ napi_value AVMetadataExtractorNapi::Constructor(napi_env env, napi_callback_info
     return jsThis;
 }
 
-void AVMetadataExtractorNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void AVMetadataExtractorNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        AVMetadataExtractorNapi *extractor = reinterpret_cast<AVMetadataExtractorNapi *>(nativeObject);
+        AVMetadataExtractorNapi* extractor = reinterpret_cast<AVMetadataExtractorNapi*>(nativeObject);
         auto task = extractor->ReleaseTask();
         if (task != nullptr) {
             MEDIA_LOGI("Destructor Wait Release Task Start");
@@ -168,8 +168,9 @@ napi_value AVMetadataExtractorNapi::JsCreateAVMetadataExtractor(napi_env env, na
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsCreateAVMetadataExtractor", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void *data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     MEDIA_LOGI("JsCreateAVMetadataExtractor Out");
@@ -177,7 +178,7 @@ napi_value AVMetadataExtractorNapi::JsCreateAVMetadataExtractor(napi_env env, na
 }
 
 std::shared_ptr<TaskHandler<TaskRet>> AVMetadataExtractorNapi::ResolveMetadataTask(
-    std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx)
+    std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx)
 {
     auto task = std::make_shared<TaskHandler<TaskRet>>([this, &metadata = promiseCtx->metadata_]() {
         MEDIA_LOGI("ResolveMetadata Task In");
@@ -187,8 +188,8 @@ std::shared_ptr<TaskHandler<TaskRet>> AVMetadataExtractorNapi::ResolveMetadataTa
             std::shared_ptr<Meta> res = helper_->GetAVMetadata();
             if (res == nullptr) {
                 MEDIA_LOGE("ResolveMetadata Task AVMetadata is nullptr");
-                return TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT,
-                    "failed to ResolveMetadata Task, AVMetadata is nullptr!");
+                return TaskRet(
+                    MSERR_EXT_API9_UNSUPPORT_FORMAT, "failed to ResolveMetadata Task, AVMetadata is nullptr!");
             }
             MEDIA_LOGD("ResolveMetadata Task end");
             metadata = res;
@@ -224,8 +225,7 @@ napi_value AVMetadataExtractorNapi::JsResolveMetadata(napi_env env, napi_callbac
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
 
-    AVMetadataExtractorNapi* extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
     promiseCtx->napi = extractor;
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
@@ -236,29 +236,30 @@ napi_value AVMetadataExtractorNapi::JsResolveMetadata(napi_env env, napi_callbac
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsResolveMetadata", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
 
-            if (promiseCtx->task_) {
-                auto result = promiseCtx->task_->GetResult();
-                MEDIA_LOGD("JsResolveMetadata get result end");
-                if (result.Value().first != MSERR_EXT_API9_OK) {
-                    MEDIA_LOGE("JsResolveMetadata get result SignError");
-                    promiseCtx->SignError(result.Value().first, result.Value().second);
-                }
-            }
-            MEDIA_LOGI("The js thread of resolving meta data finishes execution and returns");
-        },
-        ResolveMetadataComplete, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                           if (promiseCtx->task_) {
+                               auto result = promiseCtx->task_->GetResult();
+                               MEDIA_LOGD("JsResolveMetadata get result end");
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   MEDIA_LOGE("JsResolveMetadata get result SignError");
+                                   promiseCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI("The js thread of resolving meta data finishes execution and returns");
+                       },
+                       ResolveMetadataComplete, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, promiseCtx->work));
     promiseCtx.release();
     MEDIA_LOGI("JsResolveMetadata Out");
     return result;
 }
 
-void AVMetadataExtractorNapi::ResolveMetadataComplete(napi_env env, napi_status status, void *data)
+void AVMetadataExtractorNapi::ResolveMetadataComplete(napi_env env, napi_status status, void* data)
 {
     MEDIA_LOGI("ResolveMetadataComplete In");
     auto promiseCtx = static_cast<AVMetadataExtractorAsyncContext*>(data);
@@ -279,7 +280,7 @@ void AVMetadataExtractorNapi::ResolveMetadataComplete(napi_env env, napi_status 
         CommonCallbackRoutine(env, promiseCtx, result);
         return;
     }
-    for (const auto &key : g_Metadata) {
+    for (const auto& key : g_Metadata) {
         if (metadata->Find(key) == metadata->end()) {
             MEDIA_LOGE("failed to find key: %{public}s", key.c_str());
             continue;
@@ -313,52 +314,49 @@ void AVMetadataExtractorNapi::ResolveMetadataComplete(napi_env env, napi_status 
 }
 
 std::shared_ptr<TaskHandler<TaskRet>> AVMetadataExtractorNapi::FetchArtPictureTask(
-    std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx)
+    std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx)
 {
-    auto task = std::make_shared<TaskHandler<TaskRet>>(
-        [this, &napi = promiseCtx->napi, &picture = promiseCtx->artPicture_]() {
-        MEDIA_LOGI("FetchArtPicture Task In");
-        std::unique_lock<std::mutex> lock(taskMutex_);
-        auto state = GetCurrentState();
-        if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
-            auto mem = helper_->FetchArtPicture();
-            if (mem == nullptr) {
+    auto task =
+        std::make_shared<TaskHandler<TaskRet>>([this, &napi = promiseCtx->napi, &picture = promiseCtx->artPicture_]() {
+            MEDIA_LOGI("FetchArtPicture Task In");
+            std::unique_lock<std::mutex> lock(taskMutex_);
+            auto state = GetCurrentState();
+            if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
+                auto mem = helper_->FetchArtPicture();
+                if (mem == nullptr) {
+                    return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "FetchArtPicture result is nullptr.");
+                }
+                MEDIA_LOGD("FetchArtPicture Task end size: %{public}d", mem->GetSize());
+                SourceOptions options;
+                uint32_t errCode;
+                std::unique_ptr<ImageSource> imageSource =
+                    ImageSource::CreateImageSource(mem->GetBase(), mem->GetSize(), options, errCode);
+                if (imageSource == nullptr) {
+                    return TaskRet(MSERR_EXT_API9_INVALID_PARAMETER, "Create image source failed.");
+                }
+
+                DecodeOptions decodeParam;
+                std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(0, decodeParam, errCode);
+                if (pixelMap == nullptr) {
+                    return TaskRet(MSERR_EXT_API9_INVALID_PARAMETER, "Create pixel map failed.");
+                }
+                picture = std::move(pixelMap);
+
+                stopWait_ = false;
+                stateChangeCond_.wait(lock, [this]() { return stopWait_.load(); });
+
+                if (GetCurrentState() == AVMetadataHelperState::STATE_ERROR) {
+                    return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
+                        "failed to FetchArtPicture, metadata helper enter error status!");
+                }
+            } else {
                 return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "FetchArtPicture result is nullptr.");
-            }
-            MEDIA_LOGD("FetchArtPicture Task end size: %{public}d", mem->GetSize());
-            SourceOptions options;
-            uint32_t errCode;
-            std::unique_ptr<ImageSource> imageSource
-                = ImageSource::CreateImageSource(mem->GetBase(), mem->GetSize(), options, errCode);
-            if (imageSource == nullptr) {
-                return TaskRet(MSERR_EXT_API9_INVALID_PARAMETER,
-                    "Create image source failed.");
+                    "current state is not initialized, unsupport FetchArtPicture operation");
             }
 
-            DecodeOptions decodeParam;
-            std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(0, decodeParam, errCode);
-            if (pixelMap == nullptr) {
-                return TaskRet(MSERR_EXT_API9_INVALID_PARAMETER,
-                    "Create pixel map failed.");
-            }
-            picture = std::move(pixelMap);
-
-            stopWait_ = false;
-            stateChangeCond_.wait(lock, [this]() { return stopWait_.load(); });
-
-            if (GetCurrentState() == AVMetadataHelperState::STATE_ERROR) {
-                return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "failed to FetchArtPicture, metadata helper enter error status!");
-            }
-        } else {
-            return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                "current state is not initialized, unsupport FetchArtPicture operation");
-        }
-
-        MEDIA_LOGI("FetchArtPicture Task Out");
-        return TaskRet(MSERR_EXT_API9_OK, "Success");
-    });
+            MEDIA_LOGI("FetchArtPicture Task Out");
+            return TaskRet(MSERR_EXT_API9_OK, "Success");
+        });
 
     (void)taskQue_->EnqueueTask(task);
     return task;
@@ -375,8 +373,7 @@ napi_value AVMetadataExtractorNapi::JsFetchArtPicture(napi_env env, napi_callbac
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
 
-    AVMetadataExtractorNapi* extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
     promiseCtx->napi = extractor;
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
@@ -387,30 +384,31 @@ napi_value AVMetadataExtractorNapi::JsFetchArtPicture(napi_env env, napi_callbac
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsFetchArtPicture", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            MEDIA_LOGI("JsFetchArtPicture task start");
-            auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           MEDIA_LOGI("JsFetchArtPicture task start");
+                           auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
 
-            if (promiseCtx->task_) {
-                auto result = promiseCtx->task_->GetResult();
-                MEDIA_LOGD("JsFetchArtPicture get result end");
-                if (result.Value().first != MSERR_EXT_API9_OK) {
-                    MEDIA_LOGI("JsFetchArtPicture get result SignError");
-                    promiseCtx->SignError(result.Value().first, result.Value().second);
-                }
-            }
-            MEDIA_LOGI("The js thread of resolving meta data finishes execution and returns");
-        },
-        FetchArtPictureComplete, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                           if (promiseCtx->task_) {
+                               auto result = promiseCtx->task_->GetResult();
+                               MEDIA_LOGD("JsFetchArtPicture get result end");
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   MEDIA_LOGI("JsFetchArtPicture get result SignError");
+                                   promiseCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI("The js thread of resolving meta data finishes execution and returns");
+                       },
+                       FetchArtPictureComplete, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, promiseCtx->work));
     promiseCtx.release();
     MEDIA_LOGI("JsFetchArtPicture Out");
     return result;
 }
 
-void AVMetadataExtractorNapi::FetchArtPictureComplete(napi_env env, napi_status status, void *data)
+void AVMetadataExtractorNapi::FetchArtPictureComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
 
@@ -428,10 +426,10 @@ void AVMetadataExtractorNapi::FetchArtPictureComplete(napi_env env, napi_status 
     CommonCallbackRoutine(env, context, result);
 }
 
-void AVMetadataExtractorNapi::CommonCallbackRoutine(napi_env env, AVMetadataExtractorAsyncContext* &asyncContext,
-    const napi_value &valueParam)
+void AVMetadataExtractorNapi::CommonCallbackRoutine(
+    napi_env env, AVMetadataExtractorAsyncContext*& asyncContext, const napi_value& valueParam)
 {
-    napi_value result[2] = {0};
+    napi_value result[2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -508,7 +506,7 @@ std::shared_ptr<TaskHandler<TaskRet>> AVMetadataExtractorNapi::ReleaseTask()
             extractorCb_->Release();
         }
 
-        std::thread([this] () -> void { this->StopTaskQue(); }).detach();
+        std::thread([this]() -> void { this->StopTaskQue(); }).detach();
 
         MEDIA_LOGI("Release Task Out");
         return TaskRet(MSERR_EXT_API9_OK, "Success");
@@ -532,8 +530,7 @@ napi_value AVMetadataExtractorNapi::JsRelease(napi_env env, napi_callback_info i
     auto promiseCtx = std::make_unique<AVMetadataExtractorAsyncContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVMetadataExtractorNapi *extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
@@ -546,24 +543,25 @@ napi_value AVMetadataExtractorNapi::JsRelease(napi_env env, napi_callback_info i
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsRelease", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            if (promiseCtx->task_ == nullptr) {
-                promiseCtx->SignError(MSERR_INVALID_VAL, "Async release task is invalid.");
-                return;
-            }
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           if (promiseCtx->task_ == nullptr) {
+                               promiseCtx->SignError(MSERR_INVALID_VAL, "Async release task is invalid.");
+                               return;
+                           }
 
-            auto result = promiseCtx->task_->GetResult();
-            MEDIA_LOGD("Release task GetResult end.");
-            if (result.HasResult() && result.Value().first != MSERR_EXT_API9_OK) {
-                promiseCtx->SignError(result.Value().first, result.Value().second);
-                return;
-            }
-            MEDIA_LOGI("Release task completed.");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                           auto result = promiseCtx->task_->GetResult();
+                           MEDIA_LOGD("Release task GetResult end.");
+                           if (result.HasResult() && result.Value().first != MSERR_EXT_API9_OK) {
+                               promiseCtx->SignError(result.Value().first, result.Value().second);
+                               return;
+                           }
+                           MEDIA_LOGI("Release task completed.");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("JsRelease Out");
@@ -631,8 +629,7 @@ napi_value AVMetadataExtractorNapi::JsSetUrl(napi_env env, napi_callback_info in
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // url: string
-    AVMetadataExtractorNapi *extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (extractor->GetCurrentState() != AVMetadataHelperState::STATE_IDLE) {
@@ -661,7 +658,7 @@ napi_value AVMetadataExtractorNapi::JsGetUrl(napi_env env, napi_callback_info in
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetUrl In");
 
-    AVMetadataExtractorNapi *extractor = AVMetadataExtractorNapi::GetJsInstance(env, info);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -671,8 +668,8 @@ napi_value AVMetadataExtractorNapi::JsGetUrl(napi_env env, napi_callback_info in
     return value;
 }
 
-void AVMetadataExtractorNapi::SetAVFileDescriptorTask(std::shared_ptr<AVMetadataHelper>& avHelper,
-    AVFileDescriptor& fileDescriptor)
+void AVMetadataExtractorNapi::SetAVFileDescriptorTask(
+    std::shared_ptr<AVMetadataHelper>& avHelper, AVFileDescriptor& fileDescriptor)
 {
     auto task = std::make_shared<TaskHandler<void>>([this, &helper_ = avHelper, &fileDescriptor_ = fileDescriptor]() {
         MEDIA_LOGI("SetAVFileDescriptor Task");
@@ -704,8 +701,7 @@ napi_value AVMetadataExtractorNapi::JsSetAVFileDescriptor(napi_env env, napi_cal
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // url: string
-    AVMetadataExtractorNapi *extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (extractor->GetCurrentState() != AVMetadataHelperState::STATE_IDLE) {
@@ -722,8 +718,8 @@ napi_value AVMetadataExtractorNapi::JsSetAVFileDescriptor(napi_env env, napi_cal
 
     if (!CommonNapi::GetFdArgument(env, args[0], extractor->fileDescriptor_)) {
         MEDIA_LOGE("get fileDescriptor argument failed!");
-        extractor->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the input parameters(fileDescriptor)");
+        extractor->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input parameters(fileDescriptor)");
         return result;
     }
     extractor->SetAVFileDescriptorTask(extractor->helper_, extractor->fileDescriptor_);
@@ -738,7 +734,7 @@ napi_value AVMetadataExtractorNapi::JsGetAVFileDescriptor(napi_env env, napi_cal
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetAVFileDescriptor In");
 
-    AVMetadataExtractorNapi *extractor = AVMetadataExtractorNapi::GetJsInstance(env, info);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -751,8 +747,8 @@ napi_value AVMetadataExtractorNapi::JsGetAVFileDescriptor(napi_env env, napi_cal
     return value;
 }
 
-void AVMetadataExtractorNapi::SetDataSrcTask(std::shared_ptr<AVMetadataHelper>& avHelper,
-    std::shared_ptr<HelperDataSourceCallback>& dataSrcCb)
+void AVMetadataExtractorNapi::SetDataSrcTask(
+    std::shared_ptr<AVMetadataHelper>& avHelper, std::shared_ptr<HelperDataSourceCallback>& dataSrcCb)
 {
     auto task = std::make_shared<TaskHandler<void>>([this, &helper_ = avHelper, &dataSrcCb_ = dataSrcCb]() {
         MEDIA_LOGI("SetDataSrc Task");
@@ -785,8 +781,8 @@ napi_value AVMetadataExtractorNapi::JsSetDataSrc(napi_env env, napi_callback_inf
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVMetadataExtractorNapi *jsMetaHelper
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* jsMetaHelper =
+        AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(jsMetaHelper != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (jsMetaHelper->GetCurrentState() != AVMetadataHelperState::STATE_IDLE) {
@@ -802,13 +798,13 @@ napi_value AVMetadataExtractorNapi::JsSetDataSrc(napi_env env, napi_callback_inf
     }
     (void)CommonNapi::GetPropertyInt64(env, args[0], "fileSize", jsMetaHelper->dataSrcDescriptor_.fileSize);
     if (jsMetaHelper->dataSrcDescriptor_.fileSize < -1 || jsMetaHelper->dataSrcDescriptor_.fileSize == 0) {
-        jsMetaHelper->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check parameter fileSize");
+        jsMetaHelper->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check parameter fileSize");
         return result;
     }
     MEDIA_LOGI("Recvive filesize is %{public}" PRId64 "", jsMetaHelper->dataSrcDescriptor_.fileSize);
-    jsMetaHelper->dataSrcCb_
-        = std::make_shared<HelperDataSourceCallback>(env, jsMetaHelper->dataSrcDescriptor_.fileSize);
+    jsMetaHelper->dataSrcCb_ =
+        std::make_shared<HelperDataSourceCallback>(env, jsMetaHelper->dataSrcDescriptor_.fileSize);
 
     napi_value callback = nullptr;
     napi_ref ref = nullptr;
@@ -832,7 +828,7 @@ napi_value AVMetadataExtractorNapi::JsGetDataSrc(napi_env env, napi_callback_inf
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetDataSrc In");
 
-    AVMetadataExtractorNapi *jsMetaHelper = AVMetadataExtractorNapi::GetJsInstance(env, info);
+    AVMetadataExtractorNapi* jsMetaHelper = AVMetadataExtractorNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(jsMetaHelper != nullptr, result, "failed to GetJsInstance");
     CHECK_AND_RETURN_RET_LOG(jsMetaHelper->dataSrcCb_ != nullptr, result, "failed to check dataSrcCb_");
 
@@ -864,7 +860,7 @@ std::string AVMetadataExtractorNapi::GetCurrentState()
     }
 }
 
-void AVMetadataExtractorNapi::SaveCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void AVMetadataExtractorNapi::SaveCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[callbackName] = ref;
@@ -882,7 +878,7 @@ void AVMetadataExtractorNapi::ClearCallbackReference()
     refMap_.clear();
 }
 
-void AVMetadataExtractorNapi::ClearCallbackReference(const std::string &callbackName)
+void AVMetadataExtractorNapi::ClearCallbackReference(const std::string& callbackName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (extractorCb_ != nullptr) {
@@ -928,8 +924,8 @@ void AVMetadataExtractorNapi::PauseListenCurrentResource()
 /**
  * DO NOT hold taskMutex_ before call this function
  * AVMetadataExtractorNapi::OnErrorCb() hold AVMetadataHelperCallback::mutex_ and wait taskMutex_, may cause dead lock
-*/
-void AVMetadataExtractorNapi::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg)
+ */
+void AVMetadataExtractorNapi::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (extractorCb_ != nullptr) {
@@ -944,22 +940,22 @@ AVMetadataExtractorNapi* AVMetadataExtractorNapi::GetJsInstance(napi_env env, na
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
 
-    AVMetadataExtractorNapi *extractor = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&extractor));
+    AVMetadataExtractorNapi* extractor = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&extractor));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && extractor != nullptr, nullptr, "failed to napi_unwrap");
 
     return extractor;
 }
 
-AVMetadataExtractorNapi* AVMetadataExtractorNapi::GetJsInstanceWithParameter(napi_env env, napi_callback_info info,
-    size_t &argc, napi_value *argv)
+AVMetadataExtractorNapi* AVMetadataExtractorNapi::GetJsInstanceWithParameter(
+    napi_env env, napi_callback_info info, size_t& argc, napi_value* argv)
 {
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
 
-    AVMetadataExtractorNapi *extractor = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&extractor));
+    AVMetadataExtractorNapi* extractor = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&extractor));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && extractor != nullptr, nullptr, "failed to napi_unwrap");
 
     return extractor;
@@ -974,8 +970,7 @@ napi_value AVMetadataExtractorNapi::JSGetTimeByFrameIndex(napi_env env, napi_cal
 
     napi_value args[2] = { nullptr };
     size_t argCount = 2;
-    AVMetadataExtractorNapi* extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
 
     auto promiseCtx = std::make_unique<AVMetadataExtractorAsyncContext>(env);
@@ -995,47 +990,49 @@ napi_value AVMetadataExtractorNapi::JSGetTimeByFrameIndex(napi_env env, napi_cal
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JSGetTimeByFrameIndex", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            if (promiseCtx->task_) {
-                auto result = promiseCtx->task_->GetResult();
-                if (result.Value().first != MSERR_EXT_API9_OK) {
-                    MEDIA_LOGE("JSGetTimeByFrameIndex get result SignError");
-                    promiseCtx->SignError(result.Value().first, result.Value().second);
-                }
-            }
-        },
-        GetTimeByFrameIndexComplete, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           if (promiseCtx->task_) {
+                               auto result = promiseCtx->task_->GetResult();
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   MEDIA_LOGE("JSGetTimeByFrameIndex get result SignError");
+                                   promiseCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                       },
+                       GetTimeByFrameIndexComplete, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, promiseCtx->work));
     promiseCtx.release();
     return result;
 }
 
 std::shared_ptr<TaskHandler<TaskRet>> AVMetadataExtractorNapi::GetTimeByFrameIndexTask(
-    std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx)
+    std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx)
 {
-    auto task = std::make_shared<TaskHandler<TaskRet>>([this, &index = promiseCtx->index_,
-        &timeStamp = promiseCtx->timeStamp_, &errCode = promiseCtx->errCode, &errMsg = promiseCtx->errMessage]() {
-        std::unique_lock<std::mutex> lock(taskMutex_);
-        auto state = GetCurrentState();
-        if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
-            CHECK_AND_RETURN_RET(errCode == napi_ok, TaskRet(errCode, errMsg));
-            auto res = helper_->GetTimeByFrameIndex(index, timeStamp);
-            CHECK_AND_RETURN_RET(res == MSERR_OK, TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT,
-                "failed to GetTimeByFrameIndex"));
-        } else {
-            return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                "current state is not initialized, unsupport get time by frame index operation");
-        }
-        return TaskRet(MSERR_EXT_API9_OK, "Success");
-    });
+    auto task =
+        std::make_shared<TaskHandler<TaskRet>>([this, &index = promiseCtx->index_, &timeStamp = promiseCtx->timeStamp_,
+                                                   &errCode = promiseCtx->errCode, &errMsg = promiseCtx->errMessage]() {
+            std::unique_lock<std::mutex> lock(taskMutex_);
+            auto state = GetCurrentState();
+            if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
+                CHECK_AND_RETURN_RET(errCode == napi_ok, TaskRet(errCode, errMsg));
+                auto res = helper_->GetTimeByFrameIndex(index, timeStamp);
+                CHECK_AND_RETURN_RET(
+                    res == MSERR_OK, TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT, "failed to GetTimeByFrameIndex"));
+            } else {
+                return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
+                    "current state is not initialized, unsupport get time by frame index operation");
+            }
+            return TaskRet(MSERR_EXT_API9_OK, "Success");
+        });
     (void)taskQue_->EnqueueTask(task);
     return task;
 }
 
-void AVMetadataExtractorNapi::GetTimeByFrameIndexComplete(napi_env env, napi_status status, void *data)
+void AVMetadataExtractorNapi::GetTimeByFrameIndexComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     auto context = static_cast<AVMetadataExtractorAsyncContext*>(data);
@@ -1059,8 +1056,7 @@ napi_value AVMetadataExtractorNapi::JSGetFrameIndexByTime(napi_env env, napi_cal
 
     napi_value args[2] = { nullptr };
     size_t argCount = 2;
-    AVMetadataExtractorNapi* extractor
-        = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVMetadataExtractorNapi* extractor = AVMetadataExtractorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(extractor != nullptr, result, "failed to GetJsInstance");
 
     auto promiseCtx = std::make_unique<AVMetadataExtractorAsyncContext>(env);
@@ -1081,47 +1077,49 @@ napi_value AVMetadataExtractorNapi::JSGetFrameIndexByTime(napi_env env, napi_cal
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JSGetFrameIndexByTime", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            if (promiseCtx->task_) {
-                auto result = promiseCtx->task_->GetResult();
-                if (result.Value().first != MSERR_EXT_API9_OK) {
-                    MEDIA_LOGE("JSGetFrameIndexByTime get result SignError");
-                    promiseCtx->SignError(result.Value().first, result.Value().second);
-                }
-            }
-        },
-        GetFrameIndexByTimeComplete, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVMetadataExtractorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           if (promiseCtx->task_) {
+                               auto result = promiseCtx->task_->GetResult();
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   MEDIA_LOGE("JSGetFrameIndexByTime get result SignError");
+                                   promiseCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                       },
+                       GetFrameIndexByTimeComplete, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, promiseCtx->work));
     promiseCtx.release();
     return result;
 }
 
 std::shared_ptr<TaskHandler<TaskRet>> AVMetadataExtractorNapi::GetFrameIndexByTimeTask(
-    std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx)
+    std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx)
 {
-    auto task = std::make_shared<TaskHandler<TaskRet>>([this, &index = promiseCtx->index_,
-        &timeStamp = promiseCtx->timeStamp_, &errCode = promiseCtx->errCode, &errMsg = promiseCtx->errMessage]() {
-        std::unique_lock<std::mutex> lock(taskMutex_);
-        auto state = GetCurrentState();
-        if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
-            CHECK_AND_RETURN_RET(errCode == napi_ok, TaskRet(errCode, errMsg));
-            auto res = helper_->GetFrameIndexByTime(timeStamp, index);
-            CHECK_AND_RETURN_RET(res == MSERR_OK, TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT,
-                "failed to getFrameIndexByTime"));
-        } else {
-            return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                "current state is not initialized, unsupport get time by frame index operation");
-        }
-        return TaskRet(MSERR_EXT_API9_OK, "Success");
-    });
+    auto task =
+        std::make_shared<TaskHandler<TaskRet>>([this, &index = promiseCtx->index_, &timeStamp = promiseCtx->timeStamp_,
+                                                   &errCode = promiseCtx->errCode, &errMsg = promiseCtx->errMessage]() {
+            std::unique_lock<std::mutex> lock(taskMutex_);
+            auto state = GetCurrentState();
+            if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
+                CHECK_AND_RETURN_RET(errCode == napi_ok, TaskRet(errCode, errMsg));
+                auto res = helper_->GetFrameIndexByTime(timeStamp, index);
+                CHECK_AND_RETURN_RET(
+                    res == MSERR_OK, TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT, "failed to getFrameIndexByTime"));
+            } else {
+                return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
+                    "current state is not initialized, unsupport get time by frame index operation");
+            }
+            return TaskRet(MSERR_EXT_API9_OK, "Success");
+        });
     (void)taskQue_->EnqueueTask(task);
     return task;
 }
 
-void AVMetadataExtractorNapi::GetFrameIndexByTimeComplete(napi_env env, napi_status status, void *data)
+void AVMetadataExtractorNapi::GetFrameIndexByTimeComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     auto context = static_cast<AVMetadataExtractorAsyncContext*>(data);

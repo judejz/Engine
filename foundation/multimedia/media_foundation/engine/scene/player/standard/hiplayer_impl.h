@@ -79,16 +79,16 @@ public:
     int32_t GetVideoWidth() override;
     int32_t GetVideoHeight() override;
     int32_t SetVideoScaleType(VideoScaleType videoScaleType) override;
-    int32_t SetAudioRendererInfo(const int32_t contentType, const int32_t streamUsage,
-                                 const int32_t rendererFlag) override;
+    int32_t SetAudioRendererInfo(
+        const int32_t contentType, const int32_t streamUsage, const int32_t rendererFlag) override;
     int32_t SetAudioInterruptMode(const int32_t interruptMode) override;
     int32_t SelectBitRate(uint32_t bitRate) override;
 
     // internal interfaces
     void OnEvent(const Event& event) override;
     void OnStateChanged(StateId state) override;
-    ErrorCode OnCallback(const Pipeline::FilterCallbackType& type, Pipeline::Filter* filter,
-                         const Plugin::Any& parameter) override;
+    ErrorCode OnCallback(
+        const Pipeline::FilterCallbackType& type, Pipeline::Filter* filter, const Plugin::Any& parameter) override;
 
     ErrorCode DoSetSource(const std::shared_ptr<MediaSource>& source);
     ErrorCode PrepareFilters();
@@ -122,20 +122,20 @@ private:
     void NotifyBufferingUpdate(const std::string_view& type, int32_t param);
     void HandleResolutionChangeEvent(const Event& event);
     void HandlePluginEvent(const Event& event);
-    
+
     OSAL::Mutex stateMutex_ {};
     OSAL::ConditionVariable cond_ {};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
     std::shared_ptr<Pipeline::PipelineCore> pipeline_;
-    std::atomic<PlayerStates> pipelineStates_ {PlayerStates::PLAYER_IDLE}; // only update in UpdateStateNoLock()
+    std::atomic<PlayerStates> pipelineStates_ { PlayerStates::PLAYER_IDLE }; // only update in UpdateStateNoLock()
     std::queue<PlayerStates> pendingStates_ {};
-    std::atomic<bool> initialized_ {false};
+    std::atomic<bool> initialized_ { false };
 
     std::weak_ptr<Plugin::Meta> sourceMeta_ {};
     std::vector<std::weak_ptr<Plugin::Meta>> streamMeta_ {};
-    int64_t duration_ {-1};
-    std::atomic<bool> singleLoop_ {false};
+    int64_t duration_ { -1 };
+    std::atomic<bool> singleLoop_ { false };
     float volume_;
     MediaStatStub mediaStats_;
 
@@ -150,12 +150,12 @@ private:
     std::unordered_map<std::string, std::shared_ptr<Pipeline::AudioDecoderFilter>> audioDecoderMap_;
     std::shared_ptr<Pipeline::MediaSyncManager> syncManager_;
     HiPlayerCallbackLooper callbackLooper_ {};
-    sptr<Surface> surface_ {nullptr};
+    sptr<Surface> surface_ { nullptr };
 
-    int32_t videoWidth_ {0};
-    int32_t videoHeight_ {0};
+    int32_t videoWidth_ { 0 };
+    int32_t videoHeight_ { 0 };
     std::string url_;
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_SCENE_STD_HIPLAYER_IMPL_H

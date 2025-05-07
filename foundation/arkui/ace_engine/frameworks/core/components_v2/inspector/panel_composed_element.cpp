@@ -36,7 +36,6 @@ const std::unordered_map<std::string, std::function<std::string(const PanelCompo
 
 }
 
-
 std::unique_ptr<JsonValue> PanelComposedElement::ToJsonObject() const
 {
     auto resultJson = InspectorComposedElement::ToJsonObject();
@@ -49,22 +48,14 @@ std::unique_ptr<JsonValue> PanelComposedElement::ToJsonObject() const
 void PanelComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("type: ").append(GetPanelType()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("mode: ").append(GetPanelMode()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("dragBar: ").append(GetDragBar()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("fullHeight: ").append(GetFullHeight()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("halfHeight: ").append(GetHalfHeight()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("miniHeight: ").append(GetMiniHeight()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("show: ").append(GetShow()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("backgroundMask: ").append(GetBackgroundMask()));
+    DumpLog::GetInstance().AddDesc(std::string("type: ").append(GetPanelType()));
+    DumpLog::GetInstance().AddDesc(std::string("mode: ").append(GetPanelMode()));
+    DumpLog::GetInstance().AddDesc(std::string("dragBar: ").append(GetDragBar()));
+    DumpLog::GetInstance().AddDesc(std::string("fullHeight: ").append(GetFullHeight()));
+    DumpLog::GetInstance().AddDesc(std::string("halfHeight: ").append(GetHalfHeight()));
+    DumpLog::GetInstance().AddDesc(std::string("miniHeight: ").append(GetMiniHeight()));
+    DumpLog::GetInstance().AddDesc(std::string("show: ").append(GetShow()));
+    DumpLog::GetInstance().AddDesc(std::string("backgroundMask: ").append(GetBackgroundMask()));
 }
 
 std::string PanelComposedElement::GetPanelType() const

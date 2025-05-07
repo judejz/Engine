@@ -79,8 +79,8 @@ public:
 #if defined(PREVIEW)
     void TriggerModuleJsCallbackPreview(int32_t callbackId, int32_t code, ResponseData responseData) override;
     void GetRequestData(const shared_ptr<JsValue>& valObject, OHOS::Ace::RequestData& requestData);
-    ParseJsDataResult ParseRequestData(
-    int32_t argc, const std::vector<shared_ptr<JsValue>>& argv, OHOS::Ace::RequestData& requestData, int32_t requestId);
+    ParseJsDataResult ParseRequestData(int32_t argc, const std::vector<shared_ptr<JsValue>>& argv,
+        OHOS::Ace::RequestData& requestData, int32_t requestId);
 #endif
 
 private:
@@ -132,8 +132,8 @@ private:
     shared_ptr<JsRuntime> runtime_;
 #if defined(PREVIEW)
     static const LinearMapNode<void (*)(const char*, RequestData&)> fetchRequestDataMap1[];
-    static const LinearMapNode<void (*)(shared_ptr<JsRuntime>,
-        const shared_ptr<JsValue>&, RequestData&)> fetchRequestDataMap2[];
+    static const LinearMapNode<void (*)(shared_ptr<JsRuntime>, const shared_ptr<JsValue>&, RequestData&)>
+        fetchRequestDataMap2[];
 #endif
 };
 

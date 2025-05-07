@@ -20,18 +20,18 @@
 #include "netmanager_base_log.h"
 #include "securec.h"
 
-static constexpr const char *NETWORK_NONE = "none";
+static constexpr const char* NETWORK_NONE = "none";
 
-static constexpr const char *NETWORK_WIFI = "WiFi";
+static constexpr const char* NETWORK_WIFI = "WiFi";
 
 static std::mutex OBSERVER_MUTEX;
 
 namespace OHOS::NetManagerStandard {
-std::map<EventManager *, sptr<NetworkObserver>> g_observerMap;
+std::map<EventManager*, sptr<NetworkObserver>> g_observerMap;
 
-static napi_value MakeNetworkResponse(napi_env env, NetworkType *data)
+static napi_value MakeNetworkResponse(napi_env env, NetworkType* data)
 {
-    auto deleter = [](NetworkType *t) { delete t; };
+    auto deleter = [](NetworkType* t) { delete t; };
     std::unique_ptr<NetworkType, decltype(deleter)> netType(data, deleter);
 
     napi_value obj = NapiUtils::CreateObject(env);
@@ -57,12 +57,12 @@ static napi_value MakeNetworkResponse(napi_env env, NetworkType *data)
     return obj;
 }
 
-int32_t NetworkObserver::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t NetworkObserver::NetAvailable(sptr<NetHandle>& netHandle)
 {
     return 0;
 }
 
-int32_t NetworkObserver::NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetworkObserver::NetCapabilitiesChange(sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     NETMANAGER_BASE_LOGI("NetworkObserver::NetCapabilitiesChange");
 
@@ -82,12 +82,12 @@ int32_t NetworkObserver::NetCapabilitiesChange(sptr<NetHandle> &netHandle, const
     return 0;
 }
 
-int32_t NetworkObserver::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info)
+int32_t NetworkObserver::NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     return 0;
 }
 
-int32_t NetworkObserver::NetLost(sptr<NetHandle> &netHandle)
+int32_t NetworkObserver::NetLost(sptr<NetHandle>& netHandle)
 {
     return 0;
 }
@@ -110,12 +110,12 @@ int32_t NetworkObserver::NetUnavailable()
     return 0;
 }
 
-int32_t NetworkObserver::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t NetworkObserver::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
     return 0;
 }
 
-void NetworkObserver::SetManager(EventManager *manager)
+void NetworkObserver::SetManager(EventManager* manager)
 {
     manager_ = manager;
 }

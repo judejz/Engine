@@ -33,7 +33,7 @@ char* MallocCString(const std::string& origin);
 
 class Timer {
 public:
-    const char* timerName_{nullptr};
+    const char* timerName_ { nullptr };
     Timer();
     void Start(time_t time);
     void Start();
@@ -41,16 +41,16 @@ public:
     double Elapsed() const;
 
 private:
-    time_t startTime_{0};
-    time_t endTime_{0};
+    time_t startTime_ { 0 };
+    time_t endTime_ { 0 };
 };
 
 class TimerMap {
 public:
-    Timer& RecieveTimer(const char *const type);
+    Timer& RecieveTimer(const char* const type);
 
 private:
-    std::map<const char *const, Timer> timerMap_;
+    std::map<const char* const, Timer> timerMap_;
 };
 
 class TimeUtils {
@@ -60,26 +60,26 @@ public:
     static double Microseconds2Milliseconds(time_t microseconds);
 };
 
-time_t StrTimeToTimestamp(const std::string &time_str);
+time_t StrTimeToTimestamp(const std::string& time_str);
 
 time_t GetNowTimeSeconds();
 
 std::string GetNowTimeGMT();
 
-std::string Encode(const std::string &source);
+std::string Encode(const std::string& source);
 
-std::string Decode(const std::string &encoded);
+std::string Decode(const std::string& encoded);
 
 class SecureChar {
 public:
     SecureChar();
     ~SecureChar();
-    explicit SecureChar(const std::string &secureChar);
-    SecureChar(const uint8_t *secureChar, size_t length);
-    SecureChar(const SecureChar &secureChar);
-    SecureChar &operator=(const SecureChar &secureChar);
+    explicit SecureChar(const std::string& secureChar);
+    SecureChar(const uint8_t* secureChar, size_t length);
+    SecureChar(const SecureChar& secureChar);
+    SecureChar& operator=(const SecureChar& secureChar);
 
-    const char *Data() const;
+    const char* Data() const;
     size_t Length() const;
 
 private:

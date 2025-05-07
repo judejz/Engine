@@ -1922,9 +1922,8 @@ HWTEST_F(GestureEventHubTestNg, SetResponseRegion001, TestSize.Level1)
     guestureEventHub->SetResponseRegion(responseRegion);
     responseRegion.push_back(DimensionRect());
     int32_t callbackInfo = 0;
-    guestureEventHub->SetResponseRegionFunc([&callbackInfo](const std::vector<DimensionRect>& /*reponseRegion*/) {
-        callbackInfo = 1;
-    });
+    guestureEventHub->SetResponseRegionFunc(
+        [&callbackInfo](const std::vector<DimensionRect>& /*reponseRegion*/) { callbackInfo = 1; });
     guestureEventHub->SetResponseRegion(responseRegion);
     ASSERT_TRUE(guestureEventHub->isResponseRegion_);
 }
@@ -1945,9 +1944,8 @@ HWTEST_F(GestureEventHubTestNg, RemoveLastResponseRect001, TestSize.Level1)
     guestureEventHub->SetResponseRegion(responseRegion);
     guestureEventHub->RemoveLastResponseRect();
     int32_t callbackInfo = 0;
-    guestureEventHub->SetResponseRegionFunc([&callbackInfo](const std::vector<DimensionRect>& /*reponseRegion*/) {
-        callbackInfo = 1;
-    });
+    guestureEventHub->SetResponseRegionFunc(
+        [&callbackInfo](const std::vector<DimensionRect>& /*reponseRegion*/) { callbackInfo = 1; });
     guestureEventHub->RemoveLastResponseRect();
     ASSERT_FALSE(guestureEventHub->isResponseRegion_);
 }

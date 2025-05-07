@@ -22,12 +22,11 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-MulticastGetLoopbackContext::MulticastGetLoopbackContext(napi_env env, EventManager *manager)
+MulticastGetLoopbackContext::MulticastGetLoopbackContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager)
-{
-}
+{}
 
-void MulticastGetLoopbackContext::ParseParams(napi_value *params, size_t paramsCount)
+void MulticastGetLoopbackContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -40,7 +39,7 @@ void MulticastGetLoopbackContext::ParseParams(napi_value *params, size_t paramsC
     SetParseOK(true);
 }
 
-bool MulticastGetLoopbackContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool MulticastGetLoopbackContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         return true;
@@ -105,7 +104,7 @@ std::string MulticastGetLoopbackContext::GetErrorMessage() const
     ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
     return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 #endif

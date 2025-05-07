@@ -42,13 +42,11 @@ JpegHwDecoderFlow::~JpegHwDecoderFlow()
 
 bool JpegHwDecoderFlow::AllocOutputBuffer()
 {
-    AllocInfo alloc = {
-        .width = scaledImgSize_.width,
+    AllocInfo alloc = { .width = scaledImgSize_.width,
         .height = scaledImgSize_.height,
-        .usage =  HBM_USE_CPU_READ | HBM_USE_CPU_WRITE | HBM_USE_MEM_DMA,
-        .format = outputColorFmt_
-    };
-    BufferHandle *handle = nullptr;
+        .usage = HBM_USE_CPU_READ | HBM_USE_CPU_WRITE | HBM_USE_MEM_DMA,
+        .format = outputColorFmt_ };
+    BufferHandle* handle = nullptr;
     int32_t ret = bufferMgr_->AllocMem(alloc, handle);
     if (ret != HDF_SUCCESS) {
         JPEG_HW_LOGE("failed to alloc output buffer, err=%{public}d", ret);
@@ -82,7 +80,7 @@ bool JpegHwDecoderFlow::DoDecode()
 bool JpegHwDecoderFlow::DumpDecodeResult()
 {
     JPEG_HW_LOGI("dump decode result");
-    auto getColorDesc = [this]()->std::string {
+    auto getColorDesc = [this]() -> std::string {
         if (outputColorFmt_ == PIXEL_FMT_YCRCB_420_SP) {
             return "YUV";
         } else if (outputColorFmt_ == PIXEL_FMT_RGBA_8888) {
@@ -92,11 +90,11 @@ bool JpegHwDecoderFlow::DumpDecodeResult()
     };
 
     constexpr int maxPathLen = 256;
-    char outputFilePath[maxPathLen] = {0};
+    char outputFilePath[maxPathLen] = { 0 };
     std::string colorDesc = getColorDesc();
     int ret = sprintf_s(outputFilePath, sizeof(outputFilePath), "%s/out_%d(%d)x%d_org_%dx%d_%s.bin",
-                        outputPath_.c_str(), scaledImgSize_.width, outputBufferSize_.width, scaledImgSize_.height,
-                        orgImgSize_.width, orgImgSize_.height, colorDesc.c_str());
+        outputPath_.c_str(), scaledImgSize_.width, outputBufferSize_.width, scaledImgSize_.height, orgImgSize_.width,
+        orgImgSize_.height, colorDesc.c_str());
     if (ret == -1) {
         JPEG_HW_LOGE("failed to create dump file");
         return false;
@@ -109,7 +107,7 @@ bool JpegHwDecoderFlow::DumpDecodeResult()
         return false;
     }
 
-    BufferHandle *outputHandle = outputBuffer_.buffer->GetBufferHandle();
+    BufferHandle* outputHandle = outputBuffer_.buffer->GetBufferHandle();
     bufferMgr_->Mmap(*outputHandle);
     (void)bufferMgr_->InvalidateCache(*outputHandle);
     dumpOutFile.write(reinterpret_cast<char*>(outputHandle->virAddr), outputHandle->size);
@@ -122,10 +120,8 @@ bool JpegHwDecoderFlow::DumpDecodeResult()
 
 std::optional<PixelFormat> JpegHwDecoderFlow::UserColorFmtToPixelFmt(UserColorFormat usrColorFmt)
 {
-    static const std::map<UserColorFormat, PixelFormat> colorMap = {
-        { UserColorFormat::YUV, PIXEL_FMT_YCRCB_420_SP },
-        { UserColorFormat::RGB, PIXEL_FMT_RGBA_8888 }
-    };
+    static const std::map<UserColorFormat, PixelFormat> colorMap = { { UserColorFormat::YUV, PIXEL_FMT_YCRCB_420_SP },
+        { UserColorFormat::RGB, PIXEL_FMT_RGBA_8888 } };
     auto iter = colorMap.find(usrColorFmt);
     if (iter == colorMap.end()) {
         JPEG_HW_LOGE("unsupported color format(%{public}d)", static_cast<int>(usrColorFmt));
@@ -151,7 +147,7 @@ bool JpegHwDecoderFlow::Run(const CommandOpt& opt, bool needDumpOutput)
     scaledImgSize_.width = static_cast<int32_t>(AlignUp(opt.width / opt.sampleSize, ALIGN_8));
     scaledImgSize_.height = static_cast<int32_t>(AlignUp(opt.height / opt.sampleSize, ALIGN_8));
     JPEG_HW_LOGD("orgImgSize=[%{public}ux%{public}u], scaledImgSize=[%{public}ux%{public}u], sampleSize=%{public}u",
-                 orgImgSize_.width, orgImgSize_.height, scaledImgSize_.width, scaledImgSize_.height, sampleSize_);
+        orgImgSize_.width, orgImgSize_.height, scaledImgSize_.width, scaledImgSize_.height, sampleSize_);
 
     bool ret = AllocOutputBuffer();
     ret = ret && DoDecode();

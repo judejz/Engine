@@ -55,6 +55,7 @@ public:
     void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override;
     void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override;
     void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override;
+
 private:
     bool IsGestureEvent(std::shared_ptr<PointerEvent> pointerEvent) const;
     void SetConsumeState(std::shared_ptr<PointerEvent> pointerEvent) const;
@@ -73,10 +74,10 @@ private:
 
 class JsInputMonitor final {
 public:
-    static void JsCallback(uv_work_t *work, int32_t status);
-    JsInputMonitor(napi_env jsEnv, const std::string &typeName, std::vector<Rect> hotRectArea,
-        int32_t rectTotal, napi_value callback, int32_t id, int32_t fingers);
-    JsInputMonitor(napi_env jsEnv, const std::string &typeName, napi_value callback, int32_t id, int32_t fingers);
+    static void JsCallback(uv_work_t* work, int32_t status);
+    JsInputMonitor(napi_env jsEnv, const std::string& typeName, std::vector<Rect> hotRectArea, int32_t rectTotal,
+        napi_value callback, int32_t id, int32_t fingers);
+    JsInputMonitor(napi_env jsEnv, const std::string& typeName, napi_value callback, int32_t id, int32_t fingers);
     ~JsInputMonitor();
 
     int32_t Start();
@@ -86,11 +87,12 @@ public:
     int32_t IsMatch(napi_env jsEnv);
     int32_t GetId() const;
     int32_t GetFingers() const;
-    void OnPointerEventInJsThread(const std::string &typeName, const int32_t fingers);
+    void OnPointerEventInJsThread(const std::string& typeName, const int32_t fingers);
     void CheckConsumed(bool retValue, std::shared_ptr<PointerEvent> pointerEvent);
     void OnPointerEvent(const std::shared_ptr<PointerEvent> pointerEvent);
     std::string GetTypeName() const;
     bool IsLocaledWithinRect(napi_env env, napi_value napiPointer, uint32_t rectTotal, std::vector<Rect> hotRectArea);
+
 private:
     void SetCallback(napi_value callback);
     MapFun GetInputEventFunc(const std::shared_ptr<InputEvent> inputEvent);
@@ -105,7 +107,7 @@ private:
 #ifdef OHOS_BUILD_ENABLE_FINGERPRINT
     int32_t GetFingerprintAction(int32_t action) const;
 #endif // OHOS_BUILD_ENABLE_FINGERPRINT
-    int32_t GetJsPointerItem(const PointerEvent::PointerItem &item, napi_value value) const;
+    int32_t GetJsPointerItem(const PointerEvent::PointerItem& item, napi_value value) const;
     int32_t TransformTsActionValue(int32_t pointerAction);
     int32_t TransformMousePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent, napi_value result);
     int32_t TransformPinchEvent(const std::shared_ptr<PointerEvent> pointerEvent, napi_value result);
@@ -120,8 +122,8 @@ private:
     std::optional<int32_t> GetJoystickAction(int32_t action);
     int32_t GetJoystickButton(int32_t button);
     int32_t GetJoystickPointerItem(const std::shared_ptr<PointerEvent> pointerEvent, napi_value result);
-    bool SetMouseProperty(const std::shared_ptr<PointerEvent> pointerEvent,
-        const PointerEvent::PointerItem& item, napi_value result);
+    bool SetMouseProperty(
+        const std::shared_ptr<PointerEvent> pointerEvent, const PointerEvent::PointerItem& item, napi_value result);
     bool GetAxesValue(const std::shared_ptr<PointerEvent> pointerEvent, napi_value element);
     bool GetPressedKeys(const std::vector<int32_t>& pressedKeys, napi_value result);
     bool GetJoystickPressedButtons(const std::set<int32_t>& pressedButtons, napi_value result);
@@ -137,6 +139,7 @@ private:
     bool IsJoystick(std::shared_ptr<PointerEvent> pointerEvent);
     bool IsFingerprint(std::shared_ptr<PointerEvent> pointerEvent);
     MapFun GetFuns(const std::shared_ptr<PointerEvent> pointerEvent, const PointerEvent::PointerItem& item);
+
 private:
     std::shared_ptr<InputMonitor> monitor_ { nullptr };
     std::queue<std::shared_ptr<PointerEvent>> evQueue_;

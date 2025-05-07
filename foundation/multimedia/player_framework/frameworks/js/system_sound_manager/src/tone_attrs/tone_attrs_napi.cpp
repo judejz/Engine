@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "tone_attrs_napi.h"
 
@@ -27,7 +27,7 @@
 using OHOS::Security::AccessToken::AccessTokenKit;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "ToneAttrsNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "ToneAttrsNapi" };
 }
 
 namespace OHOS {
@@ -57,9 +57,8 @@ napi_value ToneAttrsNapi::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("getCategory", GetCategory),
     };
 
-    status = napi_define_class(env, TONE_ATTRS_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH,
-        Construct, nullptr, sizeof(tone_attrs_prop) / sizeof(tone_attrs_prop[0]),
-        tone_attrs_prop, &ctorObj);
+    status = napi_define_class(env, TONE_ATTRS_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct, nullptr,
+        sizeof(tone_attrs_prop) / sizeof(tone_attrs_prop[0]), tone_attrs_prop, &ctorObj);
     if (status == napi_ok) {
         if (napi_create_reference(env, ctorObj, refCount, &sConstructor_) == napi_ok) {
             status = napi_set_named_property(env, exports, TONE_ATTRS_NAPI_CLASS_NAME.c_str(), ctorObj);
@@ -83,8 +82,8 @@ napi_value ToneAttrsNapi::Construct(napi_env env, napi_callback_info info)
         std::unique_ptr<ToneAttrsNapi> obj = std::make_unique<ToneAttrsNapi>();
         if (obj != nullptr && thisVar != nullptr) {
             obj->env_ = env;
-            status = napi_wrap(env, thisVar, static_cast<void*>(obj.get()),
-                               ToneAttrsNapi::Destructor, nullptr, nullptr);
+            status =
+                napi_wrap(env, thisVar, static_cast<void*>(obj.get()), ToneAttrsNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return thisVar;
@@ -96,9 +95,9 @@ napi_value ToneAttrsNapi::Construct(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void ToneAttrsNapi::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void ToneAttrsNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    ToneAttrsNapi *ToneAttrsHelper = reinterpret_cast<ToneAttrsNapi*>(nativeObject);
+    ToneAttrsNapi* ToneAttrsHelper = reinterpret_cast<ToneAttrsNapi*>(nativeObject);
     if (ToneAttrsHelper != nullptr) {
         ObjectRefMap<ToneAttrsNapi>::DecreaseRef(ToneAttrsHelper);
     }
@@ -108,10 +107,10 @@ napi_status ToneAttrsNapi::NewInstance(napi_env env, std::shared_ptr<ToneAttrs>&
 {
     napi_value constructor {};
     NAPI_CALL_BASE(env, napi_get_reference_value(env, sConstructor_, &constructor), napi_generic_failure);
-    napi_value instance{};
+    napi_value instance {};
     NAPI_CALL_BASE(env, napi_new_instance(env, constructor, 0, nullptr, &instance), napi_generic_failure);
 
-    ToneAttrsNapi* toneAttrsNapi{};
+    ToneAttrsNapi* toneAttrsNapi {};
     NAPI_CALL_BASE(env, napi_unwrap(env, instance, reinterpret_cast<void**>(&toneAttrsNapi)), napi_generic_failure);
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi != nullptr, napi_invalid_arg, "toneAttrsNapi is nullptr");
 
@@ -131,7 +130,7 @@ napi_value ToneAttrsNapi::ThrowErrorAndReturn(napi_env env, const std::string& e
     napi_value code = nullptr;
     napi_value errVal = nullptr;
     napi_value errNameVal = nullptr;
-    napi_value result{};
+    napi_value result {};
     napi_create_string_utf8(env, errMsg.c_str(), NAPI_AUTO_LENGTH, &message);
     napi_create_error(env, nullptr, message, &errVal);
     napi_create_int32(env, errCode, &code);
@@ -147,8 +146,7 @@ bool ToneAttrsNapi::VerifySelfSystemPermission()
 {
     Security::AccessToken::FullTokenID selfTokenID = IPCSkeleton::GetSelfTokenID();
     auto tokenTypeFlag = Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(static_cast<uint32_t>(selfTokenID));
-    if (tokenTypeFlag == Security::AccessToken::TOKEN_NATIVE ||
-        tokenTypeFlag == Security::AccessToken::TOKEN_SHELL ||
+    if (tokenTypeFlag == Security::AccessToken::TOKEN_NATIVE || tokenTypeFlag == Security::AccessToken::TOKEN_SHELL ||
         Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(selfTokenID)) {
         return true;
     }
@@ -157,12 +155,11 @@ bool ToneAttrsNapi::VerifySelfSystemPermission()
 
 napi_value ToneAttrsNapi::GetTitle(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 0;
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, nullptr, &jsThis, nullptr);
 
@@ -171,20 +168,18 @@ napi_value ToneAttrsNapi::GetTitle(napi_env env, napi_callback_info info)
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi != nullptr, nullptr, "toneAttrsNapi is nullptr");
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi->toneAttrs_ != nullptr, nullptr, "toneAttrs_ is nullptr");
     napi_value result;
-    napi_create_string_utf8(env,
-        toneAttrsNapi->toneAttrs_->GetTitle().c_str(), NAPI_AUTO_LENGTH, &result);
+    napi_create_string_utf8(env, toneAttrsNapi->toneAttrs_->GetTitle().c_str(), NAPI_AUTO_LENGTH, &result);
     return result;
 }
 
 napi_value ToneAttrsNapi::SetTitle(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 1;
     napi_value argv[1] = {};
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
 
@@ -194,8 +189,7 @@ napi_value ToneAttrsNapi::SetTitle(napi_env env, napi_callback_info info)
 
     std::string toneAttrsTitle = CommonNapi::GetStringArgument(env, argv[0]);
     CHECK_AND_RETURN_RET_LOG(argc == 1 && !toneAttrsTitle.empty(),
-        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID),
-        "invalid arguments");
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");
 
     napi_unwrap(env, jsThis, reinterpret_cast<void**>(&toneAttrsNapi));
@@ -207,12 +201,11 @@ napi_value ToneAttrsNapi::SetTitle(napi_env env, napi_callback_info info)
 
 napi_value ToneAttrsNapi::GetFileName(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 0;
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");
@@ -220,20 +213,18 @@ napi_value ToneAttrsNapi::GetFileName(napi_env env, napi_callback_info info)
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi != nullptr, nullptr, "toneAttrsNapi is nullptr");
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi->toneAttrs_ != nullptr, nullptr, "toneAttrs_ is nullptr");
     napi_value result;
-    napi_create_string_utf8(env,
-        toneAttrsNapi->toneAttrs_->GetFileName().c_str(), NAPI_AUTO_LENGTH, &result);
+    napi_create_string_utf8(env, toneAttrsNapi->toneAttrs_->GetFileName().c_str(), NAPI_AUTO_LENGTH, &result);
     return result;
 }
 
 napi_value ToneAttrsNapi::SetFileName(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 1;
     napi_value argv[1] = {};
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
 
@@ -243,8 +234,7 @@ napi_value ToneAttrsNapi::SetFileName(napi_env env, napi_callback_info info)
 
     std::string toneAttrsFileName = CommonNapi::GetStringArgument(env, argv[0]);
     CHECK_AND_RETURN_RET_LOG(argc == 1 && !toneAttrsFileName.empty(),
-        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID),
-        "invalid arguments");
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");
 
     napi_unwrap(env, jsThis, reinterpret_cast<void**>(&toneAttrsNapi));
@@ -256,12 +246,11 @@ napi_value ToneAttrsNapi::SetFileName(napi_env env, napi_callback_info info)
 
 napi_value ToneAttrsNapi::GetUri(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 0;
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");
@@ -269,19 +258,17 @@ napi_value ToneAttrsNapi::GetUri(napi_env env, napi_callback_info info)
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi != nullptr, nullptr, "toneAttrsNapi is nullptr");
     CHECK_AND_RETURN_RET_LOG(toneAttrsNapi->toneAttrs_ != nullptr, nullptr, "toneAttrs_ is nullptr");
     napi_value result;
-    napi_create_string_utf8(env,
-        toneAttrsNapi->toneAttrs_->GetUri().c_str(), NAPI_AUTO_LENGTH, &result);
+    napi_create_string_utf8(env, toneAttrsNapi->toneAttrs_->GetUri().c_str(), NAPI_AUTO_LENGTH, &result);
     return result;
 }
 
 napi_value ToneAttrsNapi::GetCustomizedType(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 0;
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");
@@ -295,13 +282,12 @@ napi_value ToneAttrsNapi::GetCustomizedType(napi_env env, napi_callback_info inf
 
 napi_value ToneAttrsNapi::SetCategory(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 1;
     napi_value argv[1] = {};
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
 
@@ -316,8 +302,7 @@ napi_value ToneAttrsNapi::SetCategory(napi_env env, napi_callback_info info)
         isCategoryValid = true;
     }
     CHECK_AND_RETURN_RET_LOG(argc == 1 && isCategoryValid,
-        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID),
-        "invalid arguments");
+        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID_INFO, NAPI_ERR_INPUT_INVALID), "invalid arguments");
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");
 
     napi_unwrap(env, jsThis, reinterpret_cast<void**>(&toneAttrsNapi));
@@ -329,12 +314,11 @@ napi_value ToneAttrsNapi::SetCategory(napi_env env, napi_callback_info info)
 
 napi_value ToneAttrsNapi::GetCategory(napi_env env, napi_callback_info info)
 {
-    ToneAttrsNapi *toneAttrsNapi = nullptr;
+    ToneAttrsNapi* toneAttrsNapi = nullptr;
     napi_value jsThis = nullptr;
     size_t argc = 0;
     CHECK_AND_RETURN_RET_LOG(VerifySelfSystemPermission(),
-        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED),
-        "No system permission");
+        ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED_INFO, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     napi_status status = napi_get_cb_info(env, info, &argc, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG((status == napi_ok) && (jsThis != nullptr), nullptr, "jsThis is nullptr");

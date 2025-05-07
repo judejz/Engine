@@ -36,154 +36,139 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *STATISTICS_MODULE_NAME = "net.statistics";
+constexpr const char* STATISTICS_MODULE_NAME = "net.statistics";
 
-constexpr const char *FUNCTION_GET_CELLULAR_RXBYTES = "getCellularRxBytes";
-constexpr const char *FUNCTION_GET_CELLULAR_TXBYTES = "getCellularTxBytes";
-constexpr const char *FUNCTION_GET_ALL_RXBYTES = "getAllRxBytes";
-constexpr const char *FUNCTION_GET_ALL_TXBYTES = "getAllTxBytes";
-constexpr const char *FUNCTION_GET_UID_RXBYTES = "getUidRxBytes";
-constexpr const char *FUNCTION_GET_UID_TXBYTES = "getUidTxBytes";
-constexpr const char *FUNCTION_GET_IFACE_RXBYTES = "getIfaceRxBytes";
-constexpr const char *FUNCTION_GET_IFACE_TXBYTES = "getIfaceTxBytes";
-constexpr const char *FUNCTION_GET_IFACE_STATS = "getTrafficStatsByIface";
-constexpr const char *FUNCTION_GET_IFACE_UID_STATS = "getTrafficStatsByUid";
-constexpr const char *FUNCTION_UPDATE_IFACE_STATS = "updateIfacesStats";
-constexpr const char *FUNCTION_UPDATE_STATS_DATA = "updateStatsData";
-constexpr const char *FUNCTION_ON = "on";
-constexpr const char *FUNCTION_OFF = "off";
-constexpr const char *FUNCTION_GET_SOCKFD_RXBYTES = "getSockfdRxBytes";
-constexpr const char *FUNCTION_GET_SOCKFD_TXBYTES = "getSockfdTxBytes";
-constexpr const char *FUNCTION_GET_TRAFFIC_STATS_BY_NETWORK = "getTrafficStatsByNetwork";
-constexpr const char *FUNCTION_GET_TRAFFIC_STATS_BY_UID_NETWORK = "getTrafficStatsByUidNetwork";
+constexpr const char* FUNCTION_GET_CELLULAR_RXBYTES = "getCellularRxBytes";
+constexpr const char* FUNCTION_GET_CELLULAR_TXBYTES = "getCellularTxBytes";
+constexpr const char* FUNCTION_GET_ALL_RXBYTES = "getAllRxBytes";
+constexpr const char* FUNCTION_GET_ALL_TXBYTES = "getAllTxBytes";
+constexpr const char* FUNCTION_GET_UID_RXBYTES = "getUidRxBytes";
+constexpr const char* FUNCTION_GET_UID_TXBYTES = "getUidTxBytes";
+constexpr const char* FUNCTION_GET_IFACE_RXBYTES = "getIfaceRxBytes";
+constexpr const char* FUNCTION_GET_IFACE_TXBYTES = "getIfaceTxBytes";
+constexpr const char* FUNCTION_GET_IFACE_STATS = "getTrafficStatsByIface";
+constexpr const char* FUNCTION_GET_IFACE_UID_STATS = "getTrafficStatsByUid";
+constexpr const char* FUNCTION_UPDATE_IFACE_STATS = "updateIfacesStats";
+constexpr const char* FUNCTION_UPDATE_STATS_DATA = "updateStatsData";
+constexpr const char* FUNCTION_ON = "on";
+constexpr const char* FUNCTION_OFF = "off";
+constexpr const char* FUNCTION_GET_SOCKFD_RXBYTES = "getSockfdRxBytes";
+constexpr const char* FUNCTION_GET_SOCKFD_TXBYTES = "getSockfdTxBytes";
+constexpr const char* FUNCTION_GET_TRAFFIC_STATS_BY_NETWORK = "getTrafficStatsByNetwork";
+constexpr const char* FUNCTION_GET_TRAFFIC_STATS_BY_UID_NETWORK = "getTrafficStatsByUidNetwork";
 } // namespace
 
 napi_value GetCellularRxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetCellularRxBytesContext>(env, info, FUNCTION_GET_CELLULAR_RXBYTES, nullptr,
-                                                                StatisticsAsyncWork::ExecGetCellularRxBytes,
-                                                                StatisticsAsyncWork::GetCellularRxBytesCallback);
+        StatisticsAsyncWork::ExecGetCellularRxBytes, StatisticsAsyncWork::GetCellularRxBytesCallback);
 }
 
 napi_value GetCellularTxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetCellularTxBytesContext>(env, info, FUNCTION_GET_CELLULAR_TXBYTES, nullptr,
-                                                                StatisticsAsyncWork::ExecGetCellularTxBytes,
-                                                                StatisticsAsyncWork::GetCellularTxBytesCallback);
+        StatisticsAsyncWork::ExecGetCellularTxBytes, StatisticsAsyncWork::GetCellularTxBytesCallback);
 }
 
 napi_value GetAllRxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetAllRxBytesContext>(env, info, FUNCTION_GET_ALL_RXBYTES, nullptr,
-                                                           StatisticsAsyncWork::ExecGetAllRxBytes,
-                                                           StatisticsAsyncWork::GetAllRxBytesCallback);
+        StatisticsAsyncWork::ExecGetAllRxBytes, StatisticsAsyncWork::GetAllRxBytesCallback);
 }
 
 napi_value GetAllTxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetAllTxBytesContext>(env, info, FUNCTION_GET_ALL_TXBYTES, nullptr,
-                                                           StatisticsAsyncWork::ExecGetAllTxBytes,
-                                                           StatisticsAsyncWork::GetAllTxBytesCallback);
+        StatisticsAsyncWork::ExecGetAllTxBytes, StatisticsAsyncWork::GetAllTxBytesCallback);
 }
 
 napi_value GetUidRxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetUidRxBytesContext>(env, info, FUNCTION_GET_UID_RXBYTES, nullptr,
-                                                           StatisticsAsyncWork::ExecGetUidRxBytes,
-                                                           StatisticsAsyncWork::GetUidRxBytesCallback);
+        StatisticsAsyncWork::ExecGetUidRxBytes, StatisticsAsyncWork::GetUidRxBytesCallback);
 }
 
 napi_value GetUidTxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetUidTxBytesContext>(env, info, FUNCTION_GET_UID_TXBYTES, nullptr,
-                                                           StatisticsAsyncWork::ExecGetUidTxBytes,
-                                                           StatisticsAsyncWork::GetUidTxBytesCallback);
+        StatisticsAsyncWork::ExecGetUidTxBytes, StatisticsAsyncWork::GetUidTxBytesCallback);
 }
 
 napi_value GetSockfdRxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetSockfdRxBytesContext>(env, info, FUNCTION_GET_SOCKFD_RXBYTES, nullptr,
-                                                              StatisticsAsyncWork::ExecGetSockfdRxBytes,
-                                                              StatisticsAsyncWork::GetSockfdRxBytesCallback);
+        StatisticsAsyncWork::ExecGetSockfdRxBytes, StatisticsAsyncWork::GetSockfdRxBytesCallback);
 }
 
 napi_value GetSockfdTxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetSockfdTxBytesContext>(env, info, FUNCTION_GET_SOCKFD_TXBYTES, nullptr,
-                                                              StatisticsAsyncWork::ExecGetSockfdTxBytes,
-                                                              StatisticsAsyncWork::GetSockfdTxBytesCallback);
+        StatisticsAsyncWork::ExecGetSockfdTxBytes, StatisticsAsyncWork::GetSockfdTxBytesCallback);
 }
 
 napi_value GetIfaceRxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetIfaceRxBytesContext>(env, info, FUNCTION_GET_IFACE_RXBYTES, nullptr,
-                                                             StatisticsAsyncWork::ExecGetIfaceRxBytes,
-                                                             StatisticsAsyncWork::GetIfaceRxBytesCallback);
+        StatisticsAsyncWork::ExecGetIfaceRxBytes, StatisticsAsyncWork::GetIfaceRxBytesCallback);
 }
 
 napi_value GetIfaceTxBytes(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetIfaceTxBytesContext>(env, info, FUNCTION_GET_IFACE_TXBYTES, nullptr,
-                                                             StatisticsAsyncWork::ExecGetIfaceTxBytes,
-                                                             StatisticsAsyncWork::GetIfaceTxBytesCallback);
+        StatisticsAsyncWork::ExecGetIfaceTxBytes, StatisticsAsyncWork::GetIfaceTxBytesCallback);
 }
 
 napi_value GetIfaceStats(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetIfaceStatsContext>(env, info, FUNCTION_GET_IFACE_STATS, nullptr,
-                                                           StatisticsAsyncWork::ExecGetIfaceStats,
-                                                           StatisticsAsyncWork::GetIfaceStatsCallback);
+        StatisticsAsyncWork::ExecGetIfaceStats, StatisticsAsyncWork::GetIfaceStatsCallback);
 }
 
 napi_value GetIfaceUidStats(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetIfaceUidStatsContext>(env, info, FUNCTION_GET_IFACE_UID_STATS, nullptr,
-                                                              StatisticsAsyncWork::ExecGetIfaceUidStats,
-                                                              StatisticsAsyncWork::GetIfaceUidStatsCallback);
+        StatisticsAsyncWork::ExecGetIfaceUidStats, StatisticsAsyncWork::GetIfaceUidStatsCallback);
 }
 
 napi_value GetTrafficStatsByNetwork(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetTrafficStatsByNetworkContext>(
-        env, info, FUNCTION_GET_TRAFFIC_STATS_BY_NETWORK, nullptr, StatisticsAsyncWork::ExecGetTrafficStatsByNetwork,
+    return ModuleTemplate::Interface<GetTrafficStatsByNetworkContext>(env, info, FUNCTION_GET_TRAFFIC_STATS_BY_NETWORK,
+        nullptr, StatisticsAsyncWork::ExecGetTrafficStatsByNetwork,
         StatisticsAsyncWork::GetTrafficStatsByNetworkCallback);
 }
 
 napi_value GetTrafficStatsByUidNetwork(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetTrafficStatsByUidNetworkContext>(
-        env, info, FUNCTION_GET_TRAFFIC_STATS_BY_UID_NETWORK, nullptr,
-        StatisticsAsyncWork::ExecGetTrafficStatsByUidNetwork, StatisticsAsyncWork::GetTrafficStatsByUidNetworkCallback);
+    return ModuleTemplate::Interface<GetTrafficStatsByUidNetworkContext>(env, info,
+        FUNCTION_GET_TRAFFIC_STATS_BY_UID_NETWORK, nullptr, StatisticsAsyncWork::ExecGetTrafficStatsByUidNetwork,
+        StatisticsAsyncWork::GetTrafficStatsByUidNetworkCallback);
 }
 
 napi_value UpdateIfacesStats(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<UpdateIfacesStatsContext>(env, info, FUNCTION_UPDATE_IFACE_STATS, nullptr,
-                                                               StatisticsAsyncWork::ExecUpdateIfacesStats,
-                                                               StatisticsAsyncWork::UpdateIfacesStatsCallback);
+        StatisticsAsyncWork::ExecUpdateIfacesStats, StatisticsAsyncWork::UpdateIfacesStatsCallback);
 }
 
 napi_value UpdateStatsData(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<UpdateStatsDataContext>(env, info, FUNCTION_UPDATE_STATS_DATA, nullptr,
-                                                             StatisticsAsyncWork::ExecUpdateStatsData,
-                                                             StatisticsAsyncWork::UpdateStatsDataCallback);
+        StatisticsAsyncWork::ExecUpdateStatsData, StatisticsAsyncWork::UpdateStatsDataCallback);
 }
 
 napi_value On(napi_env env, napi_callback_info info)
 {
-    return StatisticsObserverWrapper::GetInstance().On(env, info, {EVENT_STATS_CHANGE}, false);
+    return StatisticsObserverWrapper::GetInstance().On(env, info, { EVENT_STATS_CHANGE }, false);
 }
 
 napi_value Off(napi_env env, napi_callback_info info)
 {
-    return StatisticsObserverWrapper::GetInstance().Off(env, info, {EVENT_STATS_CHANGE}, false);
+    return StatisticsObserverWrapper::GetInstance().Off(env, info, { EVENT_STATS_CHANGE }, false);
 }
 
 napi_value InitStatisticsModule(napi_env env, napi_value exports)
 {
-    NapiUtils::DefineProperties(
-        env, exports,
+    NapiUtils::DefineProperties(env, exports,
         {
             DECLARE_NAPI_FUNCTION(FUNCTION_GET_CELLULAR_RXBYTES, GetCellularRxBytes),
             DECLARE_NAPI_FUNCTION(FUNCTION_GET_CELLULAR_TXBYTES, GetCellularTxBytes),
@@ -216,7 +201,7 @@ static napi_module g_statisticsModule = {
     .nm_register_func = InitStatisticsModule,
     .nm_modname = STATISTICS_MODULE_NAME,
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 
 extern "C" __attribute__((constructor)) void RegisterNetStatsModule(void)

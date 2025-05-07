@@ -60,8 +60,8 @@ HWTEST_F(SkiaShaderEffectTest, InitWithColor001, TestSize.Level1)
  */
 HWTEST_F(SkiaShaderEffectTest, InitWithBlend001, TestSize.Level1)
 {
-    ShaderEffect shaderEffect1{ShaderEffect::ShaderEffectType::BLEND, 0xFF000000};
-    ShaderEffect shaderEffect2{ShaderEffect::ShaderEffectType::LINEAR_GRADIENT, 0xFF000000};
+    ShaderEffect shaderEffect1 { ShaderEffect::ShaderEffectType::BLEND, 0xFF000000 };
+    ShaderEffect shaderEffect2 { ShaderEffect::ShaderEffectType::LINEAR_GRADIENT, 0xFF000000 };
     SkiaShaderEffect skiaShaderEffect;
     skiaShaderEffect.InitWithBlend(shaderEffect1, shaderEffect2, BlendMode::CLEAR);
 }
@@ -147,8 +147,8 @@ HWTEST_F(SkiaShaderEffectTest, InitWithTwoPointConical001, TestSize.Level1)
     std::vector<scalar> pos { 30.0f };
     SkiaShaderEffect skiaShaderEffect;
     Matrix matrix;
-    skiaShaderEffect.InitWithTwoPointConical(startPt, startRadius, endPt, endRadius, color, pos, TileMode::CLAMP,
-        &matrix);
+    skiaShaderEffect.InitWithTwoPointConical(
+        startPt, startRadius, endPt, endRadius, color, pos, TileMode::CLAMP, &matrix);
 }
 
 /**

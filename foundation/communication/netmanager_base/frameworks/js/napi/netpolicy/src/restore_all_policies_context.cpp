@@ -22,9 +22,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-RestoreAllPoliciesContext::RestoreAllPoliciesContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+RestoreAllPoliciesContext::RestoreAllPoliciesContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void RestoreAllPoliciesContext::ParseParams(napi_value *params, size_t paramsCount)
+void RestoreAllPoliciesContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("Check params failed");
@@ -40,7 +40,7 @@ void RestoreAllPoliciesContext::ParseParams(napi_value *params, size_t paramsCou
     SetParseOK(true);
 }
 
-bool RestoreAllPoliciesContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool RestoreAllPoliciesContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string;

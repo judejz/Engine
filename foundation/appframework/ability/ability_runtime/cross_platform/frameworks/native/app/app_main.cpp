@@ -130,8 +130,8 @@ void AppMain::CreateAbilityDelegator(const std::string& bundleName, const std::s
     want.SetParam("timeout", timeout);
     auto args = std::make_shared<AppExecFwk::AbilityDelegatorArgs>(want);
     auto applicationContext = ApplicationContext::GetInstance();
-    std::unique_ptr<AppExecFwk::TestRunner> testRunner = AppExecFwk::TestRunner::Create(application_->GetRuntime(),
-        args, false, bundleContainer_->GetBundleInfo());
+    std::unique_ptr<AppExecFwk::TestRunner> testRunner =
+        AppExecFwk::TestRunner::Create(application_->GetRuntime(), args, false, bundleContainer_->GetBundleInfo());
     HILOG_INFO("PrepareAbilityDelegator create TestRunner.");
     if (testRunner == nullptr) {
         HILOG_WARN("AbilityDelegator: testRunner is null.");
@@ -195,8 +195,8 @@ void AppMain::ParseBundleComplete()
     }
 
     if (!CreateRuntime(applicationInfo->bundleName,
-        bundleInfo->hapModuleInfos.back().compileMode != AppExecFwk::CompileMode::ES_MODULE,
-        AbilityRuntime::CJRuntime::IsCJAbility(bundleInfo->hapModuleInfos.back().srcEntrance))) {
+            bundleInfo->hapModuleInfos.back().compileMode != AppExecFwk::CompileMode::ES_MODULE,
+            AbilityRuntime::CJRuntime::IsCJAbility(bundleInfo->hapModuleInfos.back().srcEntrance))) {
         HILOG_ERROR("runtime create failed.");
         return;
     }
@@ -264,9 +264,7 @@ void AppMain::OnConfigurationUpdate(const std::string& jsonConfiguration)
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [jsonConfiguration]() {
-        AppMain::GetInstance()->HandleOnConfigurationUpdate(jsonConfiguration);
-    };
+    auto task = [jsonConfiguration]() { AppMain::GetInstance()->HandleOnConfigurationUpdate(jsonConfiguration); };
     eventHandler_->PostTask(task);
 }
 
@@ -277,9 +275,7 @@ void AppMain::InitConfiguration(const std::string& jsonConfiguration)
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    auto task = [jsonConfiguration]() {
-        AppMain::GetInstance()->HandleInitConfiguration(jsonConfiguration);
-    };
+    auto task = [jsonConfiguration]() { AppMain::GetInstance()->HandleInitConfiguration(jsonConfiguration); };
     eventHandler_->PostTask(task);
 }
 
@@ -457,8 +453,7 @@ void AppMain::HandleDispatchOnAbilityResult(
     }
     Want abilityResultWant;
     abilityResultWant.ParseJson(resultWant);
-    application_->DispatchOnAbilityResult(
-        TransformToWant(instanceName), requestCode, resultCode, abilityResultWant);
+    application_->DispatchOnAbilityResult(TransformToWant(instanceName), requestCode, resultCode, abilityResultWant);
 }
 
 void AppMain::ParseHspModuleJson(const std::string& moduleName)

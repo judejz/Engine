@@ -110,9 +110,9 @@ bool ChangeModeFile(const std::string& fileName, const mode_t& mode);
 bool ChangeModeDirectory(const std::string& path, const mode_t& mode);
 
 /**
-* The PathToRealPath function is get real path from relative path,
-* return true if change succ, else false.
-*/
+ * The PathToRealPath function is get real path from relative path,
+ * return true if change succ, else false.
+ */
 bool PathToRealPath(const std::string& path, std::string& realPath);
 } // namespace OHOS
 

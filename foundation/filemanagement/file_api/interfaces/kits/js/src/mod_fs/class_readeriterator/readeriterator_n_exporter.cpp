@@ -62,7 +62,7 @@ napi_value ReaderIteratorNExporter::Next(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    Str *str = NextLine(readerIteratorEntity->iterator);
+    Str* str = NextLine(readerIteratorEntity->iterator);
     if (str == nullptr && readerIteratorEntity->offset != 0) {
         HILOGE("Failed to get next line, error:%{public}d", errno);
         NError(errno).ThrowErr(env);
@@ -93,8 +93,8 @@ bool ReaderIteratorNExporter::Export()
 
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className, ReaderIteratorNExporter::Constructor,
-        std::move(props));
+    tie(succ, classValue) =
+        NClass::DefineClass(exports_.env_, className, ReaderIteratorNExporter::Constructor, std::move(props));
     if (!succ) {
         HILOGE("Failed to define class");
         NError(UNKROWN_ERR).ThrowErr(exports_.env_);

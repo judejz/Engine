@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSIBufferAvailableCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSIBufferAvailableCallbackInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSIBufferAvailableCallbackInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSIBufferAvailableCallbackInterfaceCodeAccessVerifier();

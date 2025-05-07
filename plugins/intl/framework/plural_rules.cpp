@@ -34,7 +34,7 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-std::string PluralRules::ParseOption(std::map<std::string, std::string> &options, const std::string &key)
+std::string PluralRules::ParseOption(std::map<std::string, std::string>& options, const std::string& key)
 {
     std::map<std::string, std::string>::iterator it = options.find(key);
     if (it != options.end()) {
@@ -44,7 +44,7 @@ std::string PluralRules::ParseOption(std::map<std::string, std::string> &options
     }
 }
 
-int PluralRules::GetValidInteger(std::string &integerStr, int minValue, int maxValue, int defaultValue)
+int PluralRules::GetValidInteger(std::string& integerStr, int minValue, int maxValue, int defaultValue)
 {
     int status = 0;
     int validInteger = ConvertString2Int(integerStr, status);
@@ -60,7 +60,7 @@ int PluralRules::GetValidInteger(std::string &integerStr, int minValue, int maxV
     return validInteger;
 }
 
-void PluralRules::ParseAllOptions(std::map<std::string, std::string> &options)
+void PluralRules::ParseAllOptions(std::map<std::string, std::string>& options)
 {
     localeMatcher = ParseOption(options, "localeMatcher");
     localeMatcher = (localeMatcher == "") ? "best fit" : localeMatcher;
@@ -88,19 +88,18 @@ void PluralRules::ParseAllOptions(std::map<std::string, std::string> &options)
         if (minFractionStr != "" || maxFractionStr != "") {
             // 0 is minValue and defaultValue, 20 is maxValue
             minFraction = GetValidInteger(minFractionStr, 0, 20, 0);
-            int maxFractionDefault = std::max(3, minFraction);  // 3 is the default value of minFraction
-            int maxFractionMin = std::max(1, minFraction);  // 1 is the min value of minFraction
+            int maxFractionDefault = std::max(3, minFraction); // 3 is the default value of minFraction
+            int maxFractionMin = std::max(1, minFraction);     // 1 is the min value of minFraction
             // 21 is max value
             maxFraction = GetValidInteger(maxFractionStr, maxFractionMin, 21, maxFractionDefault);
         } else {
-            minFraction = 0;  // 0 is the default value of minFraction.
-            maxFraction = 3;  // 3 is the default value of maxFraction
+            minFraction = 0; // 0 is the default value of minFraction.
+            maxFraction = 3; // 3 is the default value of maxFraction
         }
     }
 }
 
-void PluralRules::InitPluralRules(std::vector<std::string> &localeTags,
-    std::map<std::string, std::string> &options)
+void PluralRules::InitPluralRules(std::vector<std::string>& localeTags, std::map<std::string, std::string>& options)
 {
     UPluralType uPluralType = (type == "cardinal") ? UPLURAL_TYPE_CARDINAL : UPLURAL_TYPE_ORDINAL;
     UErrorCode status = UErrorCode::U_ZERO_ERROR;
@@ -142,8 +141,8 @@ void PluralRules::InitNumberFormatter()
 
     if (minSignificant >= 0) {
         if (minSignificant > 0) {
-            icu::number::Precision precision = icu::number::Precision::minMaxSignificantDigits(minSignificant,
-                maxSignificant);
+            icu::number::Precision precision =
+                icu::number::Precision::minMaxSignificantDigits(minSignificant, maxSignificant);
             numberFormatter = numberFormatter.precision(precision);
         } else {
             icu::number::Precision precision = icu::number::Precision::minMaxFraction(minFraction, maxFraction);
@@ -152,7 +151,7 @@ void PluralRules::InitNumberFormatter()
     }
 }
 
-PluralRules::PluralRules(std::vector<std::string> &localeTags, std::map<std::string, std::string> &options)
+PluralRules::PluralRules(std::vector<std::string>& localeTags, std::map<std::string, std::string>& options)
 {
     ParseAllOptions(options);
     InitPluralRules(localeTags, options);

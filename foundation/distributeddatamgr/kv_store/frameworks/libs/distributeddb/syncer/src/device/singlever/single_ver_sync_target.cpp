@@ -22,16 +22,11 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-SingleVerSyncTarget::SingleVerSyncTarget()
-    : endWaterMark_(0)
-{
-}
+SingleVerSyncTarget::SingleVerSyncTarget() : endWaterMark_(0) {}
 
-SingleVerSyncTarget::~SingleVerSyncTarget()
-{
-}
+SingleVerSyncTarget::~SingleVerSyncTarget() {}
 
-void SingleVerSyncTarget::SetSyncOperation(SyncOperation *operation)
+void SingleVerSyncTarget::SetSyncOperation(SyncOperation* operation)
 {
     SyncTarget::SetSyncOperation(operation);
     if ((operation != nullptr) && !operation->IsKilled()) {
@@ -60,7 +55,7 @@ uint32_t SingleVerSyncTarget::GetResponseSessionId() const
     return responseSessionId_;
 }
 
-void SingleVerSyncTarget::SetQuery(const QuerySyncObject &query)
+void SingleVerSyncTarget::SetQuery(const QuerySyncObject& query)
 {
     query_ = query;
 }

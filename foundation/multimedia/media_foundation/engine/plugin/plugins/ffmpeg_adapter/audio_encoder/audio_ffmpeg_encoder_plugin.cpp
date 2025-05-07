@@ -30,7 +30,7 @@ void UpdatePluginDefinition(const AVCodec* codec, CodecPluginDef& definition);
 
 std::map<std::string, std::shared_ptr<const AVCodec>> codecMap;
 const size_t BUFFER_QUEUE_SIZE = 6;
-std::set<AVCodecID> g_supportedCodec = {AV_CODEC_ID_AAC, AV_CODEC_ID_AAC_LATM};
+std::set<AVCodecID> g_supportedCodec = { AV_CODEC_ID_AAC, AV_CODEC_ID_AAC_LATM };
 
 std::shared_ptr<CodecPlugin> AuFfmpegEncoderCreator(const std::string& name)
 {
@@ -47,8 +47,8 @@ Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
             continue;
         }
         if (g_supportedCodec.find(codec->id) == g_supportedCodec.end()) {
-            MEDIA_LOG_DD("codec " PUBLIC_LOG_S "(" PUBLIC_LOG_S ") is not supported right now",
-                         codec->name, codec->long_name);
+            MEDIA_LOG_DD(
+                "codec " PUBLIC_LOG_S "(" PUBLIC_LOG_S ") is not supported right now", codec->name, codec->long_name);
             continue;
         }
         CodecPluginDef definition;
@@ -100,7 +100,7 @@ void UpdateOutCaps(const AVCodec* codec, CodecPluginDef& definition)
             break;
         case AV_CODEC_ID_AAC_LATM:
             capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_AAC_LATM)
-                .SetAudioMpegVersion(4)  // 4
+                .SetAudioMpegVersion(4) // 4
                 .SetAudioAacStreamFormat(AudioAacStreamFormat::MP4LOAS);
             break;
         default:
@@ -121,9 +121,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace Ffmpeg {
-AudioFfmpegEncoderPlugin::AudioFfmpegEncoderPlugin(std::string name) : CodecPlugin(std::move(name)), prev_pts_(0)
-{
-}
+AudioFfmpegEncoderPlugin::AudioFfmpegEncoderPlugin(std::string name) : CodecPlugin(std::move(name)), prev_pts_(0) {}
 
 AudioFfmpegEncoderPlugin::~AudioFfmpegEncoderPlugin()
 {
@@ -141,7 +139,7 @@ Status AudioFfmpegEncoderPlugin::Init()
     }
     OSAL::ScopedLock lock(avMutex_);
     avCodec_ = ite->second;
-    cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* frame) { av_frame_free(&frame);});
+    cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* frame) { av_frame_free(&frame); });
     return Status::OK;
 }
 
@@ -264,10 +262,10 @@ Status AudioFfmpegEncoderPlugin::Start()
     }
     auto res = avcodec_open2(avCodecContext_.get(), avCodec_.get(), nullptr);
     FALSE_RETURN_V_MSG_E(res == 0, Status::ERROR_UNKNOWN, "avcodec open error " PUBLIC_LOG_S " when start encoder",
-                      AVStrError(res).c_str());
+        AVStrError(res).c_str());
     FALSE_RETURN_V_MSG_E(avCodecContext_->frame_size > 0, Status::ERROR_UNKNOWN, "frame_size unknown");
-    fullInputFrameSize_ = (uint32_t)av_samples_get_buffer_size(nullptr, avCodecContext_->channels,
-        avCodecContext_->frame_size, srcFmt_, 1);
+    fullInputFrameSize_ = (uint32_t)av_samples_get_buffer_size(
+        nullptr, avCodecContext_->channels, avCodecContext_->frame_size, srcFmt_, 1);
     srcBytesPerSample_ = static_cast<uint32_t>((av_get_bytes_per_sample(srcFmt_) * avCodecContext_->channels));
     if (needReformat_) {
         Ffmpeg::ResamplePara resamplePara = {
@@ -376,8 +374,9 @@ void AudioFfmpegEncoderPlugin::FillInFrameCache(const std::shared_ptr<Memory>& m
         FALSE_LOG(resample_->Convert(srcBuffer, srcLength, destBuffer, destLength) == Status::OK);
         if (destLength) {
             sampleData = destBuffer;
-            nbSamples = static_cast<int32_t>((static_cast<int32_t>(destLength)
-                / av_get_bytes_per_sample(avCodecContext_->sample_fmt) / avCodecContext_->channels));
+            nbSamples = static_cast<int32_t>(
+                (static_cast<int32_t>(destLength) / av_get_bytes_per_sample(avCodecContext_->sample_fmt) /
+                    avCodecContext_->channels));
         }
     } else {
         sampleData = destBuffer;
@@ -391,21 +390,21 @@ void AudioFfmpegEncoderPlugin::FillInFrameCache(const std::shared_ptr<Memory>& m
     if (av_sample_fmt_is_planar(avCodecContext_->sample_fmt) && avCodecContext_->channels > 1) {
         if (avCodecContext_->channels > AV_NUM_DATA_POINTERS) {
             av_freep(cachedFrame_->extended_data);
-            cachedFrame_->extended_data = static_cast<uint8_t**>(av_malloc_array(avCodecContext_->channels,
-                sizeof(uint8_t *)));
+            cachedFrame_->extended_data =
+                static_cast<uint8_t**>(av_malloc_array(avCodecContext_->channels, sizeof(uint8_t*)));
         } else {
             cachedFrame_->extended_data = cachedFrame_->data;
         }
         cachedFrame_->extended_data[0] = sampleData;
         cachedFrame_->linesize[0] = nbSamples * av_get_bytes_per_sample(avCodecContext_->sample_fmt);
         for (int i = 1; i < avCodecContext_->channels; i++) {
-            cachedFrame_->extended_data[i] = cachedFrame_->extended_data[i-1] + cachedFrame_->linesize[0];
+            cachedFrame_->extended_data[i] = cachedFrame_->extended_data[i - 1] + cachedFrame_->linesize[0];
         }
     } else {
         cachedFrame_->data[0] = sampleData;
         cachedFrame_->extended_data = cachedFrame_->data;
-        cachedFrame_->linesize[0] = nbSamples * av_get_bytes_per_sample(avCodecContext_->sample_fmt) *
-            avCodecContext_->channels;
+        cachedFrame_->linesize[0] =
+            nbSamples * av_get_bytes_per_sample(avCodecContext_->sample_fmt) * avCodecContext_->channels;
     }
 }
 
@@ -422,8 +421,8 @@ Status AudioFfmpegEncoderPlugin::SendBufferLocked(const std::shared_ptr<Buffer>&
             return Status::ERROR_UNKNOWN;
         }
         FALSE_RETURN_V_MSG_W(inputMemory->GetSize() == fullInputFrameSize_, Status::ERROR_NOT_ENOUGH_DATA,
-            "Not enough data, input: " PUBLIC_LOG_ZU ", fullInputFrameSize: " PUBLIC_LOG_U32,
-            inputMemory->GetSize(), fullInputFrameSize_);
+            "Not enough data, input: " PUBLIC_LOG_ZU ", fullInputFrameSize: " PUBLIC_LOG_U32, inputMemory->GetSize(),
+            fullInputFrameSize_);
         FillInFrameCache(inputMemory);
     }
     AVFrame* inputFrame = nullptr;
@@ -446,22 +445,22 @@ Status AudioFfmpegEncoderPlugin::SendBufferLocked(const std::shared_ptr<Buffer>&
     }
 }
 
-Status AudioFfmpegEncoderPlugin::ReceiveFrameSucc(const std::shared_ptr<Buffer>& ioInfo,
-                                                  const std::shared_ptr<AVPacket>& packet)
+Status AudioFfmpegEncoderPlugin::ReceiveFrameSucc(
+    const std::shared_ptr<Buffer>& ioInfo, const std::shared_ptr<AVPacket>& packet)
 {
     auto ioInfoMem = ioInfo->GetMemory();
     if (ioInfoMem == nullptr) {
         MEDIA_LOG_E("ReceiveFrameSucc ioInfo GetMemory nullptr");
         return Status::ERROR_UNKNOWN;
     }
-    FALSE_RETURN_V_MSG_W(ioInfoMem->GetCapacity() >= static_cast<size_t>(packet->size),
-                         Status::ERROR_NO_MEMORY, "buffer size is not enough");
+    FALSE_RETURN_V_MSG_W(ioInfoMem->GetCapacity() >= static_cast<size_t>(packet->size), Status::ERROR_NO_MEMORY,
+        "buffer size is not enough");
     ioInfoMem->Write(packet->data, packet->size);
     // how get perfect pts with upstream pts ?
     ioInfo->duration = ConvertTimeFromFFmpeg(packet->duration, avCodecContext_->time_base);
-    uint64_t res = (UINT64_MAX - prev_pts_ < static_cast<uint64_t>(packet->duration)) ?
-                   (static_cast<uint64_t>(ioInfo->duration) - (UINT64_MAX - prev_pts_)) :
-                   (prev_pts_ + static_cast<uint64_t>(ioInfo->duration));
+    uint64_t res = (UINT64_MAX - prev_pts_ < static_cast<uint64_t>(packet->duration))
+                       ? (static_cast<uint64_t>(ioInfo->duration) - (UINT64_MAX - prev_pts_))
+                       : (prev_pts_ + static_cast<uint64_t>(ioInfo->duration));
     ioInfo->pts = static_cast<int64_t>(res);
     prev_pts_ = static_cast<uint64_t>(ioInfo->pts);
     return Status::OK;
@@ -496,8 +495,7 @@ Status AudioFfmpegEncoderPlugin::ReceiveBufferLocked(const std::shared_ptr<Buffe
 Status AudioFfmpegEncoderPlugin::ReceiveBuffer()
 {
     std::shared_ptr<Buffer> ioInfo = outBuffer_;
-    if ((ioInfo == nullptr) || ioInfo->IsEmpty() ||
-        (ioInfo->GetBufferMeta()->GetType() != BufferMetaType::AUDIO)) {
+    if ((ioInfo == nullptr) || ioInfo->IsEmpty() || (ioInfo->GetBufferMeta()->GetType() != BufferMetaType::AUDIO)) {
         MEDIA_LOG_W("cannot fetch valid buffer to output");
         return Status::ERROR_NO_MEMORY;
     }

@@ -37,7 +37,7 @@ namespace Plugin {
  */
 struct SourcePlugin : public PluginBase {
     /// constructor
-    explicit SourcePlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit SourcePlugin(std::string name) : PluginBase(std::move(name)) {}
     /**
      * @brief Set the data source to source plugin.
      *
@@ -118,7 +118,7 @@ struct SourcePlugin : public PluginBase {
      * @brief Get duration from current source
      * @return Execution status return
      */
-    virtual Status GetDuration(int64_t& duration) 
+    virtual Status GetDuration(int64_t& duration)
     {
         return Status::ERROR_UNIMPLEMENTED;
     }
@@ -126,18 +126,18 @@ struct SourcePlugin : public PluginBase {
     /**
      * @brief Get bitrates that current source supports
      * @return Execution status return
-    */
-    virtual Status GetBitRates(std::vector<uint32_t>& bitRates) 
+     */
+    virtual Status GetBitRates(std::vector<uint32_t>& bitRates)
     {
         return Status::ERROR_UNIMPLEMENTED;
     }
-    
+
     /**
-     * @brief Select bitrate for current source 
+     * @brief Select bitrate for current source
      * @param bitRate user selects a bitrate
      * @return Execution status return
-    */
-    virtual Status SelectBitRate(uint32_t bitRate) 
+     */
+    virtual Status SelectBitRate(uint32_t bitRate)
     {
         return Status::ERROR_UNIMPLEMENTED;
     }
@@ -159,10 +159,10 @@ struct SourcePlugin : public PluginBase {
  * @version 1.0
  */
 struct SourcePluginDef : public PluginDefBase {
-    std::vector<ProtocolType> protocol;      ///< Protocols supported by playback source
-    SrcInputType inputType;                   ///< Input type supported by record source
-    CapabilitySet outCaps;                   ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<SourcePlugin> creator {nullptr}; ///< Source plugin create function.
+    std::vector<ProtocolType> protocol;                  ///< Protocols supported by playback source
+    SrcInputType inputType;                              ///< Input type supported by record source
+    CapabilitySet outCaps;                               ///< Plug-in output capability, For details, @see Capability.
+    PluginCreatorFunc<SourcePlugin> creator { nullptr }; ///< Source plugin create function.
     SourcePluginDef()
     {
         apiVersion = SOURCE_API_VERSION; ///< Source plugin version.

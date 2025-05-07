@@ -507,7 +507,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractRecognizerParallel001, TestSize.Level1)
     auto topFrameNodeOne = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto frameNode = AceType::DynamicCast<FrameNode>(topFrameNodeOne);
     ASSERT_NE(frameNode, nullptr);
-    
+
     NG::ShouldBuiltInRecognizerParallelWithFunc shouldBuiltInRecognizerParallelWithFunc;
     ViewAbstract::SetShouldBuiltInRecognizerParallelWith(std::move(shouldBuiltInRecognizerParallelWithFunc));
 
@@ -533,7 +533,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractGestureRecognizerJudge001, TestSize.Lev
     auto topFrameNodeOne = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto frameNode = AceType::DynamicCast<FrameNode>(topFrameNodeOne);
     ASSERT_NE(frameNode, nullptr);
-    
+
     GestureRecognizerJudgeFunc gestureRecognizerJudgeFunc;
     ViewAbstract::SetOnGestureRecognizerJudgeBegin(std::move(gestureRecognizerJudgeFunc));
 
@@ -559,7 +559,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractOnTouchTest001, TestSize.Level1)
     auto topFrameNodeOne = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto frameNode = AceType::DynamicCast<FrameNode>(topFrameNodeOne);
     ASSERT_NE(frameNode, nullptr);
-    
+
     NG::OnChildTouchTestFunc onChildTouchTest;
     ViewAbstract::SetOnTouchTestFunc(std::move(onChildTouchTest));
 
@@ -587,7 +587,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractFocusBoxStyle001, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto node = AceType::DynamicCast<NG::FrameNode>(frameNode);
     ASSERT_NE(node, nullptr);
-    
+
     NG::FocusBoxStyle style;
     ViewAbstract::SetFocusBoxStyle(std::move(style));
 
@@ -751,7 +751,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractOnAttach001, TestSize.Level1)
      */
     ViewAbstract::DisableOnAttach(AceType::RawPtr(node));
     EXPECT_EQ(callback, nullptr);
-    
+
     /**
      * @tc.steps: step3. Finish view stack.
      */
@@ -1068,9 +1068,15 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractPositionEdges002, TestSize.Level1)
 
     EXPECT_NE(FRAME_NODE_ROOT->GetRenderContext(), nullptr);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetPositionEdgesValue(EdgesParam {}).bottom.value_or(Dimension {}).ConvertToVp(), 0.0f);
+                  ->GetPositionEdgesValue(EdgesParam {})
+                  .bottom.value_or(Dimension {})
+                  .ConvertToVp(),
+        0.0f);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetPositionEdgesValue(EdgesParam {}).right.value_or(Dimension {}).ConvertToVp(), 0.0f);
+                  ->GetPositionEdgesValue(EdgesParam {})
+                  .right.value_or(Dimension {})
+                  .ConvertToVp(),
+        0.0f);
 
     /**
      * @tc.steps: step5. finish view stack.
@@ -1110,9 +1116,15 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractOffset002, TestSize.Level1)
 
     EXPECT_NE(FRAME_NODE_ROOT->GetRenderContext(), nullptr);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOffsetEdgesValue(EdgesParam {}).top.value_or(Dimension {}).ConvertToVp(), 0.0f);
+                  ->GetOffsetEdgesValue(EdgesParam {})
+                  .top.value_or(Dimension {})
+                  .ConvertToVp(),
+        0.0f);
     EXPECT_EQ(FRAME_NODE_ROOT->GetRenderContext()
-                  ->GetOffsetEdgesValue(EdgesParam {}).left.value_or(Dimension {}).ConvertToVp(), 0.0f);
+                  ->GetOffsetEdgesValue(EdgesParam {})
+                  .left.value_or(Dimension {})
+                  .ConvertToVp(),
+        0.0f);
 
     /**
      * @tc.steps: step5. finish view stack.

@@ -31,9 +31,9 @@ class GetAddressByNameContext final : public BaseContext {
 public:
     GetAddressByNameContext() = delete;
 
-    explicit GetAddressByNameContext(napi_env env, EventManager *manager);
+    explicit GetAddressByNameContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     int32_t netId_;
@@ -43,7 +43,7 @@ public:
     std::vector<NetAddress> addresses_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetManagerStandard
 

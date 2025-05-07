@@ -19,14 +19,12 @@
 
 #include "testngpp/testngpp.hpp"
 
-
 int StartLiteStreamPlayer(std::string dataPath);
 
 // @fixture(tags=audio_play_fast)
 FIXTURE(TestLiteStreamPlayerFast)
 {
-    DATA_PROVIDER(musicUrls, 1,
-    DATA_GROUP(std::string(RESOURCE_DIR "/WAV/wav_stream")));
+    DATA_PROVIDER(musicUrls, 1, DATA_GROUP(std::string(RESOURCE_DIR "/WAV/wav_stream")));
 
     // @test(data="musicUrls")
     PTEST((std::string url), Test play stream source automatically stop)

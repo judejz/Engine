@@ -32,9 +32,9 @@ class RecorderSetAudioEncodingBitRateFuzzer : public TestRecorder {
 public:
     RecorderSetAudioEncodingBitRateFuzzer();
     ~RecorderSetAudioEncodingBitRateFuzzer();
-    bool FuzzRecorderSetAudioEncodingBitRate(uint8_t *data, size_t size);
+    bool FuzzRecorderSetAudioEncodingBitRate(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetAudioEncodingBitRate(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetAudioEncodingBitRate(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

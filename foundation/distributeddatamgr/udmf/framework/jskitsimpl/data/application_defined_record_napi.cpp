@@ -43,38 +43,38 @@ napi_value ApplicationDefinedRecordNapi::New(napi_env env, napi_callback_info in
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *record = new (std::nothrow) ApplicationDefinedRecordNapi();
+    auto* record = new (std::nothrow) ApplicationDefinedRecordNapi();
     ASSERT_ERR(ctxt->env, record != nullptr, Status::E_ERROR, "no memory for application defined record!");
     record->value_ = std::make_shared<ApplicationDefinedRecord>();
     ASSERT_CALL(ctxt->env, napi_wrap(env, ctxt->self, record, Destructor, nullptr, nullptr), record);
     return ctxt->self;
 }
 
-void ApplicationDefinedRecordNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void ApplicationDefinedRecordNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *record = new (std::nothrow) ApplicationDefinedRecordNapi();
+    auto* record = new (std::nothrow) ApplicationDefinedRecordNapi();
     ASSERT_ERR_VOID(env, record != nullptr, Status::E_ERROR, "no memory for application defined record!");
     record->value_ = std::static_pointer_cast<ApplicationDefinedRecord>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, record, Destructor, nullptr, nullptr), record);
 }
 
-void ApplicationDefinedRecordNapi::Destructor(napi_env env, void *data, void *hint)
+void ApplicationDefinedRecordNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi finalize.");
-    auto *record = static_cast<ApplicationDefinedRecordNapi *>(data);
+    auto* record = static_cast<ApplicationDefinedRecordNapi*>(data);
     ASSERT_VOID(record != nullptr, "finalize null!");
     delete record;
 }
 
-ApplicationDefinedRecordNapi *ApplicationDefinedRecordNapi::GetApplicationDefinedRecord(
+ApplicationDefinedRecordNapi* ApplicationDefinedRecordNapi::GetApplicationDefinedRecord(
     napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<ApplicationDefinedRecordNapi *>(ctxt->native);
+    return static_cast<ApplicationDefinedRecordNapi*>(ctxt->native);
 }
 
 napi_value ApplicationDefinedRecordNapi::GetApplicationDefinedType(napi_env env, napi_callback_info info)
@@ -82,8 +82,7 @@ napi_value ApplicationDefinedRecordNapi::GetApplicationDefinedType(napi_env env,
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto record = GetApplicationDefinedRecord(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, record->value_->GetApplicationDefinedType(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set type failed!");
     return ctxt->output;
@@ -94,18 +93,17 @@ napi_value ApplicationDefinedRecordNapi::SetApplicationDefinedType(napi_env env,
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string type;
-    auto input = [env, ctxt, &type](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &type](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], type);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter applicationDefinedType type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter applicationDefinedType type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto record = static_cast<ApplicationDefinedRecordNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto record = static_cast<ApplicationDefinedRecordNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
     record->value_->SetApplicationDefinedType(type);
     return nullptr;
 }
@@ -115,8 +113,7 @@ napi_value ApplicationDefinedRecordNapi::GetRawData(napi_env env, napi_callback_
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto record = GetApplicationDefinedRecord(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, record->value_->GetRawData(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set rawData failed!");
     return ctxt->output;
@@ -127,18 +124,17 @@ napi_value ApplicationDefinedRecordNapi::SetRawData(napi_env env, napi_callback_
     LOG_DEBUG(UDMF_KITS_NAPI, "ApplicationDefinedRecordNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::vector<uint8_t> rawData;
-    auto input = [env, ctxt, &rawData](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &rawData](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], rawData);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter rawData type must be Uint8Array");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter rawData type must be Uint8Array");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto record = static_cast<ApplicationDefinedRecordNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto record = static_cast<ApplicationDefinedRecordNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (record != nullptr && record->value_ != nullptr), Status::E_ERROR, "invalid object!");
     record->value_->SetRawData(rawData);
     return nullptr;
 }

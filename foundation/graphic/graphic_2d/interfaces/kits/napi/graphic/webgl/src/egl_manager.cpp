@@ -28,9 +28,9 @@ extern "C" {
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const int OPENGL_ES2_VERSION = 2;
-    const int OPENGL_ES3_VERSION = 3;
-}
+const int OPENGL_ES2_VERSION = 2;
+const int OPENGL_ES3_VERSION = 3;
+} // namespace
 using namespace std;
 
 EGLConfig EglManager::GetConfig(int version, EGLDisplay eglDisplay)
@@ -39,16 +39,8 @@ EGLConfig EglManager::GetConfig(int version, EGLDisplay eglDisplay)
     if (version == OPENGL_ES3_VERSION) {
         renderableType = EGL_OPENGL_ES3_BIT;
     }
-    int attribList[] = {
-        EGL_SURFACE_TYPE, EGL_PBUFFER_BIT | EGL_WINDOW_BIT,
-        EGL_RENDERABLE_TYPE, renderableType,
-        EGL_RED_SIZE, 8,
-        EGL_GREEN_SIZE, 8,
-        EGL_BLUE_SIZE, 8,
-        EGL_ALPHA_SIZE, 8,
-        EGL_DEPTH_SIZE, 24,
-        EGL_NONE
-    };
+    int attribList[] = { EGL_SURFACE_TYPE, EGL_PBUFFER_BIT | EGL_WINDOW_BIT, EGL_RENDERABLE_TYPE, renderableType,
+        EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8, EGL_DEPTH_SIZE, 24, EGL_NONE };
     EGLConfig configs = NULL;
     int numConfigs;
     if (!eglChooseConfig(eglDisplay, attribList, &configs, 1, &numConfigs)) {
@@ -73,13 +65,8 @@ EGLSurface EglManager::CreateSurface(NativeWindow* window)
         LOGD("EglManager CreateSurface from eglWindow");
         eglSurface = eglCreateWindowSurface(eglDisplay_, eglConfig_, window, NULL);
     } else {
-        LOGD("EglManager CreateSurface from PBuffer width = %{public}d, height = %{public}d",
-            eglWidth_, eglHeight_);
-        int surfaceAttributes[] = {
-            EGL_WIDTH, eglWidth_,
-            EGL_HEIGHT, eglHeight_,
-            EGL_NONE
-        };
+        LOGD("EglManager CreateSurface from PBuffer width = %{public}d, height = %{public}d", eglWidth_, eglHeight_);
+        int surfaceAttributes[] = { EGL_WIDTH, eglWidth_, EGL_HEIGHT, eglHeight_, EGL_NONE };
         eglSurface = eglCreatePbufferSurface(eglDisplay_, eglConfig_, surfaceAttributes);
     }
     if (eglSurface == NULL) {
@@ -98,13 +85,8 @@ void EglManager::CreateContext(int version)
             return;
         }
     } else {
-        LOGD("EglManager Init eglSurface from PBuffer width = %{public}d, height = %{public}d",
-            eglWidth_, eglHeight_);
-        int surfaceAttributes[] = {
-            EGL_WIDTH, eglWidth_,
-            EGL_HEIGHT, eglHeight_,
-            EGL_NONE
-        };
+        LOGD("EglManager Init eglSurface from PBuffer width = %{public}d, height = %{public}d", eglWidth_, eglHeight_);
+        int surfaceAttributes[] = { EGL_WIDTH, eglWidth_, EGL_HEIGHT, eglHeight_, EGL_NONE };
         currentSurface_ = eglCreatePbufferSurface(eglDisplay_, eglConfig_, surfaceAttributes);
         if (currentSurface_ == NULL) {
             LOGE("EglManager Init eglCreateContext eglSurface = null");
@@ -112,10 +94,7 @@ void EglManager::CreateContext(int version)
         }
     }
 
-    int attrib3List[] = {
-        EGL_CONTEXT_CLIENT_VERSION, version,
-        EGL_NONE
-    };
+    int attrib3List[] = { EGL_CONTEXT_CLIENT_VERSION, version, EGL_NONE };
     eglContext_ = eglCreateContext(eglDisplay_, eglConfig_, nullptr, attrib3List);
     int error = eglGetError();
     if (error == EGL_SUCCESS) {

@@ -39,7 +39,7 @@ napi_value NapiGetUndefined(napi_env env)
 
 void NapiPrintErrorInfo(napi_env env)
 {
-    const napi_extended_error_info *error_info;
+    const napi_extended_error_info* error_info;
     napi_get_last_error_info(env, &error_info);
     LOGE("JsDisplaySync ErrorInfo: %{public}s", error_info->error_message);
     return;
@@ -75,8 +75,7 @@ static size_t ParseArgs(
     size_t len = 0;
     napi_get_value_string_utf8(env, argv[0], type, STR_MAX_BUFFER_SIZE, &len);
     NAPI_ASSERT_BASE(env, len < STR_MAX_BUFFER_SIZE, "condition string too long", 0);
-    NAPI_ASSERT_BASE(
-        env, (strcmp("frame", type) == 0), "type mismatch('frame')", 0);
+    NAPI_ASSERT_BASE(env, (strcmp("frame", type) == 0), "type mismatch('frame')", 0);
     if (strcmp("frame", type) == 0) {
         callbackType = CallbackType::ONFRAME;
     } else {
@@ -102,8 +101,7 @@ DisplaySync* GetDisplaySync(napi_env env, napi_callback_info info)
     return displaySync;
 }
 
-void CreateTimeInfoJsObject(const napi_env env, RefPtr<DisplaySyncData> displaySyncData,
-                            napi_value& intervalInfo)
+void CreateTimeInfoJsObject(const napi_env env, RefPtr<DisplaySyncData> displaySyncData, napi_value& intervalInfo)
 {
     napi_status status = napi_create_object(env, &intervalInfo);
     if (status != napi_ok) {
@@ -240,15 +238,14 @@ void DisplaySync::NapiSerializer(napi_env& env, napi_value& jsDisplaySync)
         nullptr, nullptr);
 }
 
-void DisplaySync::RegisterOnFrameCallback(napi_value cb, napi_ref& onFrameRef,
-    CallbackType callbackType, napi_env env)
+void DisplaySync::RegisterOnFrameCallback(napi_value cb, napi_ref& onFrameRef, CallbackType callbackType, napi_env env)
 {
     if (onFrameRef) {
         return;
     }
     napi_create_reference(env, cb, 1, &onFrameRef);
 
-    GetUIDisplaySync()->RegisterOnFrameWithData([env, onFrameRef] (RefPtr<DisplaySyncData> displaySyncData) {
+    GetUIDisplaySync()->RegisterOnFrameWithData([env, onFrameRef](RefPtr<DisplaySyncData> displaySyncData) {
         napi_handle_scope innerScope = nullptr;
         napi_status status = napi_open_handle_scope(env, &innerScope);
         if (status != napi_ok) {
@@ -345,8 +342,8 @@ static napi_value JSCreate(napi_env env, napi_callback_info info)
         DECLARE_NAPI_FUNCTION("stop", JSStop),
     };
 
-    NAPI_CALL(env, napi_define_properties(
-        env, jsDisplaySync, sizeof(resultFuncs) / sizeof(resultFuncs[0]), resultFuncs));
+    NAPI_CALL(
+        env, napi_define_properties(env, jsDisplaySync, sizeof(resultFuncs) / sizeof(resultFuncs[0]), resultFuncs));
     return jsDisplaySync;
 }
 
@@ -355,8 +352,8 @@ static napi_value DisplaySyncExport(napi_env env, napi_value exports)
     napi_property_descriptor displaySyncDesc[] = {
         DECLARE_NAPI_FUNCTION("create", JSCreate),
     };
-    NAPI_CALL(env, napi_define_properties(
-        env, exports, sizeof(displaySyncDesc) / sizeof(displaySyncDesc[0]), displaySyncDesc));
+    NAPI_CALL(env,
+        napi_define_properties(env, exports, sizeof(displaySyncDesc) / sizeof(displaySyncDesc[0]), displaySyncDesc));
     return exports;
 }
 

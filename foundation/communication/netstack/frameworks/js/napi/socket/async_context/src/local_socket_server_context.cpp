@@ -27,7 +27,7 @@ int LocalSocketServerBaseContext::GetSocketFd() const
     if (manager_ == nullptr) {
         return -1;
     }
-    LocalSocketServerManager *pManagerInfo = reinterpret_cast<LocalSocketServerManager *>(manager_->GetData());
+    LocalSocketServerManager* pManagerInfo = reinterpret_cast<LocalSocketServerManager*>(manager_->GetData());
     return (pManagerInfo != nullptr) ? pManagerInfo->sockfd_ : -1;
 }
 
@@ -36,13 +36,13 @@ void LocalSocketServerBaseContext::SetSocketFd(int sock)
     if (manager_ == nullptr) {
         return;
     }
-    LocalSocketServerManager *pManagerInfo = reinterpret_cast<LocalSocketServerManager *>(manager_->GetData());
+    LocalSocketServerManager* pManagerInfo = reinterpret_cast<LocalSocketServerManager*>(manager_->GetData());
     if (pManagerInfo != nullptr) {
         pManagerInfo->sockfd_ = sock;
     }
 }
 
-void LocalSocketServerListenContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerListenContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithOptions(params, paramsCount)) {
         return;
@@ -57,12 +57,12 @@ void LocalSocketServerListenContext::ParseParams(napi_value *params, size_t para
     SetParseOK(true);
 }
 
-const std::string &LocalSocketServerListenContext::GetSocketPath() const
+const std::string& LocalSocketServerListenContext::GetSocketPath() const
 {
     return socketPath_;
 }
 
-void LocalSocketServerEndContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerEndContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithoutOptions(params, paramsCount)) {
         return;
@@ -74,7 +74,7 @@ void LocalSocketServerEndContext::ParseParams(napi_value *params, size_t paramsC
     SetParseOK(true);
 }
 
-void LocalSocketServerGetStateContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerGetStateContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithoutOptions(params, paramsCount)) {
         return;
@@ -86,12 +86,12 @@ void LocalSocketServerGetStateContext::ParseParams(napi_value *params, size_t pa
     SetParseOK(true);
 }
 
-SocketStateBase &LocalSocketServerGetStateContext::GetStateRef()
+SocketStateBase& LocalSocketServerGetStateContext::GetStateRef()
 {
     return state_;
 }
 
-void LocalSocketServerSetExtraOptionsContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerSetExtraOptionsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithOptions(params, paramsCount)) {
         return;
@@ -118,12 +118,12 @@ void LocalSocketServerSetExtraOptionsContext::ParseParams(napi_value *params, si
     SetParseOK(true);
 }
 
-LocalExtraOptions &LocalSocketServerSetExtraOptionsContext::GetOptionsRef()
+LocalExtraOptions& LocalSocketServerSetExtraOptionsContext::GetOptionsRef()
 {
     return options_;
 }
 
-void LocalSocketServerGetExtraOptionsContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerGetExtraOptionsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithoutOptions(params, paramsCount)) {
         return;
@@ -135,7 +135,7 @@ void LocalSocketServerGetExtraOptionsContext::ParseParams(napi_value *params, si
     SetParseOK(true);
 }
 
-LocalExtraOptions &LocalSocketServerGetExtraOptionsContext::GetOptionsRef()
+LocalExtraOptions& LocalSocketServerGetExtraOptionsContext::GetOptionsRef()
 {
     return options_;
 }
@@ -158,7 +158,7 @@ bool LocalSocketServerSendContext::GetData(napi_value sendOptions)
 
     if (NapiUtils::ValueIsArrayBuffer(GetEnv(), jsData)) {
         size_t length = 0;
-        void *data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), jsData, &length);
+        void* data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), jsData, &length);
         if (data == nullptr || length == 0) {
             NETSTACK_LOGE("arraybuffer data is empty");
             return true;
@@ -169,7 +169,7 @@ bool LocalSocketServerSendContext::GetData(napi_value sendOptions)
     return false;
 }
 
-void LocalSocketServerSendContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerSendContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithOptions(params, paramsCount)) {
         return;
@@ -193,11 +193,11 @@ int LocalSocketServerSendContext::GetAcceptFd()
     if (manager_ == nullptr) {
         return -1;
     }
-    LocalSocketServerManager *pManagerInfo = reinterpret_cast<LocalSocketServerManager *>(manager_->GetData());
+    LocalSocketServerManager* pManagerInfo = reinterpret_cast<LocalSocketServerManager*>(manager_->GetData());
     return (pManagerInfo != nullptr) ? pManagerInfo->GetAcceptFd(clientId_) : -1;
 }
 
-LocalSocketOptions &LocalSocketServerSendContext::GetOptionsRef()
+LocalSocketOptions& LocalSocketServerSendContext::GetOptionsRef()
 {
     return options_;
 }
@@ -212,7 +212,7 @@ void LocalSocketServerSendContext::SetClientId(int clientId)
     clientId_ = clientId;
 }
 
-void LocalSocketServerCloseContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerCloseContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsWithoutOptions(params, paramsCount)) {
         return;
@@ -234,7 +234,7 @@ void LocalSocketServerCloseContext::SetClientId(int clientId)
     clientId_ = clientId;
 }
 
-void LocalSocketServerGetLocalAddressContext::ParseParams(napi_value *params, size_t paramsCount)
+void LocalSocketServerGetLocalAddressContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (paramsCount != PARAM_NONE) {
         NETSTACK_LOGE("get local address param error");

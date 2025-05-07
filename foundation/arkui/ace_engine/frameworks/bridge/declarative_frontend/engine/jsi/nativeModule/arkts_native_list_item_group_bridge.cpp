@@ -129,8 +129,8 @@ ArkUINativeModuleValue ListItemGroupBridge::SetListItemGroupInitialize(ArkUIRunt
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> spaceArg = runtimeCallInfo->GetCallArgRef(1); //1 is index of space
-    Local<JSValueRef> styleArg = runtimeCallInfo->GetCallArgRef(2); //2 is index of style
+    Local<JSValueRef> spaceArg = runtimeCallInfo->GetCallArgRef(1); // 1 is index of space
+    Local<JSValueRef> styleArg = runtimeCallInfo->GetCallArgRef(2); // 2 is index of style
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
 
     double space = 0.0;

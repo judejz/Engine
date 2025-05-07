@@ -27,11 +27,12 @@ public:
     explicit AVScreenCaptureCallback(napi_env env);
     virtual ~AVScreenCaptureCallback();
 
-    void SendErrorCallback(int32_t errCode, const std::string &msg);
+    void SendErrorCallback(int32_t errCode, const std::string& msg);
     void SendStateCallback(AVScreenCaptureStateCode stateCode);
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &name);
+    void SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& name);
     void ClearCallbackReference();
+
 protected:
     void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;
     void OnStateChange(AVScreenCaptureStateCode stateCode) override;
@@ -44,6 +45,7 @@ protected:
     {
         (void)isReady;
     }
+
 private:
     struct AVScreenCaptureJsCallback {
         std::weak_ptr<AutoRef> autoRef;
@@ -52,9 +54,9 @@ private:
         int32_t errorCode = MSERR_EXT_UNKNOWN;
         AVScreenCaptureStateCode stateCode;
     };
-    static void OnJsErrorCallBackWork(uv_work_t *work, int status);
-    void OnJsErrorCallBack(AVScreenCaptureJsCallback *jsCb) const;
-    void OnJsStateChangeCallBack(AVScreenCaptureJsCallback *jsCb) const;
+    static void OnJsErrorCallBackWork(uv_work_t* work, int status);
+    void OnJsErrorCallBack(AVScreenCaptureJsCallback* jsCb) const;
+    void OnJsStateChangeCallBack(AVScreenCaptureJsCallback* jsCb) const;
     napi_env env_ = nullptr;
     std::mutex mutex_;
     std::map<std::string, std::weak_ptr<AutoRef>> refMap_;

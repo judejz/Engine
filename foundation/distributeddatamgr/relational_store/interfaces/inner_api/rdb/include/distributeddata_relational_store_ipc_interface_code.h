@@ -62,9 +62,7 @@ enum class KvStoreInterfaceCode {
     REGISTER_DEATH_OBSERVER,
 };
 
-enum class CloudKvStoreInterfaceCode {
-    GET_FEATURE_INTERFACE = 0
-};
+enum class CloudKvStoreInterfaceCode { GET_FEATURE_INTERFACE = 0 };
 
 enum class RdbServiceInterfaceCode {
     RDB_SERVICE_CMD_OBTAIN_TABLE,

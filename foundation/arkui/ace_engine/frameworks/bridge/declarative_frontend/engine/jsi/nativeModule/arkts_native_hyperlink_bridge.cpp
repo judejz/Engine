@@ -68,4 +68,4 @@ ArkUINativeModuleValue HyperlinkBridge::ResetDraggable(ArkUIRuntimeCallInfo* run
     GetArkUINodeModifiers()->getHyperlinkModifier()->resetHyperlinkDraggable(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

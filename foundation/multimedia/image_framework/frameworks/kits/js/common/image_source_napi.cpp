@@ -32,14 +32,14 @@
 #define LOG_TAG "ImageSourceNapi"
 
 namespace {
-    constexpr int INVALID_FD = -1;
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-    constexpr uint32_t NUM_3 = 3;
-    constexpr uint32_t NUM_4 = 4;
-    constexpr uint32_t NUM_5 = 5;
-}
+constexpr int INVALID_FD = -1;
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+constexpr uint32_t NUM_3 = 3;
+constexpr uint32_t NUM_4 = 4;
+constexpr uint32_t NUM_5 = 5;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -75,7 +75,7 @@ struct ImageSourceAsyncContext {
     napi_async_work work;
     napi_deferred deferred;
     napi_ref callbackRef = nullptr;
-    ImageSourceNapi *constructor_;
+    ImageSourceNapi* constructor_;
     uint32_t status;
     std::string pathName = "";
     int fdIndex = INVALID_FD;
@@ -88,7 +88,7 @@ struct ImageSourceAsyncContext {
     std::string defaultValueStr;
     int32_t valueInt;
     int32_t deufltValueInt;
-    void *updataBuffer;
+    void* updataBuffer;
     size_t updataBufferSize;
     uint32_t updataBufferOffset = 0;
     uint32_t updataLength = 0;
@@ -112,7 +112,7 @@ struct ImageSourceAsyncContext {
 };
 
 struct ImageSourceSyncContext {
-    ImageSourceNapi *constructor_;
+    ImageSourceNapi* constructor_;
     uint32_t status;
     uint32_t index = 0;
     DecodeOptions decodeOpts;
@@ -127,232 +127,232 @@ struct ImageEnum {
 };
 
 static std::vector<struct ImageEnum> sPixelMapFormatMap = {
-    {"UNKNOWN", 0, ""},
-    {"ARGB_8888", 1, ""},
-    {"RGB_565", 2, ""},
-    {"RGBA_8888", 3, ""},
-    {"BGRA_8888", 4, ""},
-    {"RGB_888", 5, ""},
-    {"ALPHA_8", 6, ""},
-    {"RGBA_F16", 7, ""},
-    {"NV21", 8, ""},
-    {"NV12", 9, ""},
-    {"RGBA_1010102", 10, ""},
-    {"YCBCR_P010", 11, ""},
-    {"YCRCB_P010", 12, ""},
+    { "UNKNOWN", 0, "" },
+    { "ARGB_8888", 1, "" },
+    { "RGB_565", 2, "" },
+    { "RGBA_8888", 3, "" },
+    { "BGRA_8888", 4, "" },
+    { "RGB_888", 5, "" },
+    { "ALPHA_8", 6, "" },
+    { "RGBA_F16", 7, "" },
+    { "NV21", 8, "" },
+    { "NV12", 9, "" },
+    { "RGBA_1010102", 10, "" },
+    { "YCBCR_P010", 11, "" },
+    { "YCRCB_P010", 12, "" },
 };
 static std::vector<struct ImageEnum> sPropertyKeyMap = {
-    {"BITS_PER_SAMPLE", 0, "BitsPerSample"},
-    {"ORIENTATION", 0, "Orientation"},
-    {"IMAGE_LENGTH", 0, "ImageLength"},
-    {"IMAGE_WIDTH", 0, "ImageWidth"},
-    {"GPS_LATITUDE", 0, "GPSLatitude"},
-    {"GPS_LONGITUDE", 0, "GPSLongitude"},
-    {"GPS_LATITUDE_REF", 0, "GPSLatitudeRef"},
-    {"GPS_LONGITUDE_REF", 0, "GPSLongitudeRef"},
-    {"DATE_TIME_ORIGINAL", 0, "DateTimeOriginal"},
-    {"EXPOSURE_TIME", 0, "ExposureTime"},
-    {"SCENE_TYPE", 0, "SceneType"},
-    {"ISO_SPEED_RATINGS", 0, "ISOSpeedRatings"},
-    {"F_NUMBER", 0, "FNumber"},
-    {"COMPRESSED_BITS_PER_PIXEL", 0, "CompressedBitsPerPixel"},
-    {"DATE_TIME", 0, "DateTime"},
-    {"GPS_TIME_STAMP", 0, "GPSTimeStamp"},
-    {"GPS_DATE_STAMP", 0, "GPSDateStamp"},
-    {"IMAGE_DESCRIPTION", 0, "ImageDescription"},
-    {"MAKE", 0, "Make"},
-    {"MODEL", 0, "Model"},
-    {"PHOTO_MODE", 0, "PhotoMode"},
-    {"SENSITIVITY_TYPE", 0, "SensitivityType"},
-    {"STANDARD_OUTPUT_SENSITIVITY", 0, "StandardOutputSensitivity"},
-    {"RECOMMENDED_EXPOSURE_INDEX", 0, "RecommendedExposureIndex"},
-    {"ISO_SPEED", 0, "ISOSpeedRatings"},
-    {"APERTURE_VALUE", 0, "ApertureValue"},
-    {"EXPOSURE_BIAS_VALUE", 0, "ExposureBiasValue"},
-    {"METERING_MODE", 0, "MeteringMode"},
-    {"LIGHT_SOURCE", 0, "LightSource"},
-    {"FLASH", 0, "Flash"},
-    {"FOCAL_LENGTH", 0, "FocalLength"},
-    {"USER_COMMENT", 0, "UserComment"},
-    {"PIXEL_X_DIMENSION", 0, "PixelXDimension"},
-    {"PIXEL_Y_DIMENSION", 0, "PixelYDimension"},
-    {"WHITE_BALANCE", 0, "WhiteBalance"},
-    {"FOCAL_LENGTH_IN_35_MM_FILM", 0, "FocalLengthIn35mmFilm"},
-    {"CAPTURE_MODE", 0, "HwMnoteCaptureMode"},
-    {"PHYSICAL_APERTURE", 0, "HwMnotePhysicalAperture"},
-    {"ROLL_ANGLE", 0, "HwMnoteRollAngle"},
-    {"PITCH_ANGLE", 0, "HwMnotePitchAngle"},
-    {"SCENE_FOOD_CONF", 0, "HwMnoteSceneFoodConf"},
-    {"SCENE_STAGE_CONF", 0, "HwMnoteSceneStageConf"},
-    {"SCENE_BLUE_SKY_CONF", 0, "HwMnoteSceneBlueSkyConf"},
-    {"SCENE_GREEN_PLANT_CONF", 0, "HwMnoteSceneGreenPlantConf"},
-    {"SCENE_BEACH_CONF", 0, "HwMnoteSceneBeachConf"},
-    {"SCENE_SNOW_CONF", 0, "HwMnoteSceneSnowConf"},
-    {"SCENE_SUNSET_CONF", 0, "HwMnoteSceneSunsetConf"},
-    {"SCENE_FLOWERS_CONF", 0, "HwMnoteSceneFlowersConf"},
-    {"SCENE_NIGHT_CONF", 0, "HwMnoteSceneNightConf"},
-    {"SCENE_TEXT_CONF", 0, "HwMnoteSceneTextConf"},
-    {"FACE_COUNT", 0, "HwMnoteFaceCount"},
-    {"FOCUS_MODE", 0, "HwMnoteFocusMode"},
-    {"COMPRESSION", 0, "Compression"},
-    {"PHOTOMETRIC_INTERPRETATION", 0, "PhotometricInterpretation"},
-    {"STRIP_OFFSETS", 0, "StripOffsets"},
-    {"SAMPLES_PER_PIXEL", 0, "SamplesPerPixel"},
-    {"ROWS_PER_STRIP", 0, "RowsPerStrip"},
-    {"STRIP_BYTE_COUNTS", 0, "StripByteCounts"},
-    {"X_RESOLUTION", 0, "XResolution"},
-    {"Y_RESOLUTION", 0, "YResolution"},
-    {"PLANAR_CONFIGURATION", 0, "PlanarConfiguration"},
-    {"RESOLUTION_UNIT", 0, "ResolutionUnit"},
-    {"TRANSFER_FUNCTION", 0, "TransferFunction"},
-    {"SOFTWARE", 0, "Software"},
-    {"ARTIST", 0, "Artist"},
-    {"WHITE_POINT", 0, "WhitePoint"},
-    {"PRIMARY_CHROMATICITIES", 0, "PrimaryChromaticities"},
-    {"YCBCR_COEFFICIENTS", 0, "YCbCrCoefficients"},
-    {"YCBCR_SUB_SAMPLING", 0, "YCbCrSubSampling"},
-    {"YCBCR_POSITIONING", 0, "YCbCrPositioning"},
-    {"REFERENCE_BLACK_WHITE", 0, "ReferenceBlackWhite"},
-    {"COPYRIGHT", 0, "Copyright"},
-    {"JPEG_INTERCHANGE_FORMAT", 0, "JPEGInterchangeFormat"},
-    {"JPEG_INTERCHANGE_FORMAT_LENGTH", 0, "JPEGInterchangeFormatLength"},
-    {"EXPOSURE_PROGRAM", 0, "ExposureProgram"},
-    {"SPECTRAL_SENSITIVITY", 0, "SpectralSensitivity"},
-    {"OECF", 0, "OECF"},
-    {"EXIF_VERSION", 0, "ExifVersion"},
-    {"DATE_TIME_DIGITIZED", 0, "DateTimeDigitized"},
-    {"COMPONENTS_CONFIGURATION", 0, "ComponentsConfiguration"},
-    {"SHUTTER_SPEED", 0, "ShutterSpeedValue"},
-    {"BRIGHTNESS_VALUE", 0, "BrightnessValue"},
-    {"MAX_APERTURE_VALUE", 0, "MaxApertureValue"},
-    {"SUBJECT_DISTANCE", 0, "SubjectDistance"},
-    {"SUBJECT_AREA", 0, "SubjectArea"},
-    {"MAKER_NOTE", 0, "MakerNote"},
-    {"SUBSEC_TIME", 0, "SubsecTime"},
-    {"SUBSEC_TIME_ORIGINAL", 0, "SubsecTimeOriginal"},
-    {"SUBSEC_TIME_DIGITIZED", 0, "SubsecTimeDigitized"},
-    {"FLASHPIX_VERSION", 0, "FlashpixVersion"},
-    {"COLOR_SPACE", 0, "ColorSpace"},
-    {"RELATED_SOUND_FILE", 0, "RelatedSoundFile"},
-    {"FLASH_ENERGY", 0, "FlashEnergy"},
-    {"SPATIAL_FREQUENCY_RESPONSE", 0, "SpatialFrequencyResponse"},
-    {"FOCAL_PLANE_X_RESOLUTION", 0, "FocalPlaneXResolution"},
-    {"FOCAL_PLANE_Y_RESOLUTION", 0, "FocalPlaneYResolution"},
-    {"FOCAL_PLANE_RESOLUTION_UNIT", 0, "FocalPlaneResolutionUnit"},
-    {"SUBJECT_LOCATION", 0, "SubjectLocation"},
-    {"EXPOSURE_INDEX", 0, "ExposureIndex"},
-    {"SENSING_METHOD", 0, "SensingMethod"},
-    {"FILE_SOURCE", 0, "FileSource"},
-    {"CFA_PATTERN", 0, "CFAPattern"},
-    {"CUSTOM_RENDERED", 0, "CustomRendered"},
-    {"EXPOSURE_MODE", 0, "ExposureMode"},
-    {"DIGITAL_ZOOM_RATIO", 0, "DigitalZoomRatio"},
-    {"SCENE_CAPTURE_TYPE", 0, "SceneCaptureType"},
-    {"GAIN_CONTROL", 0, "GainControl"},
-    {"CONTRAST", 0, "Contrast"},
-    {"SATURATION", 0, "Saturation"},
-    {"SHARPNESS", 0, "Sharpness"},
-    {"DEVICE_SETTING_DESCRIPTION", 0, "DeviceSettingDescription"},
-    {"SUBJECT_DISTANCE_RANGE", 0, "SubjectDistanceRange"},
-    {"IMAGE_UNIQUE_ID", 0, "ImageUniqueID"},
-    {"GPS_VERSION_ID", 0, "GPSVersionID"},
-    {"GPS_ALTITUDE_REF", 0, "GPSAltitudeRef"},
-    {"GPS_ALTITUDE", 0, "GPSAltitude"},
-    {"GPS_SATELLITES", 0, "GPSSatellites"},
-    {"GPS_STATUS", 0, "GPSStatus"},
-    {"GPS_MEASURE_MODE", 0, "GPSMeasureMode"},
-    {"GPS_DOP", 0, "GPSDOP"},
-    {"GPS_SPEED_REF", 0, "GPSSpeedRef"},
-    {"GPS_SPEED", 0, "GPSSpeed"},
-    {"GPS_TRACK_REF", 0, "GPSTrackRef"},
-    {"GPS_TRACK", 0, "GPSTrack"},
-    {"GPS_IMG_DIRECTION_REF", 0, "GPSImgDirectionRef"},
-    {"GPS_IMG_DIRECTION", 0, "GPSImgDirection"},
-    {"GPS_MAP_DATUM", 0, "GPSMapDatum"},
-    {"GPS_DEST_LATITUDE_REF", 0, "GPSDestLatitudeRef"},
-    {"GPS_DEST_LATITUDE", 0, "GPSDestLatitude"},
-    {"GPS_DEST_LONGITUDE_REF", 0, "GPSDestLongitudeRef"},
-    {"GPS_DEST_LONGITUDE", 0, "GPSDestLongitude"},
-    {"GPS_DEST_BEARING_REF", 0, "GPSDestBearingRef"},
-    {"GPS_DEST_BEARING", 0, "GPSDestBearing"},
-    {"GPS_DEST_DISTANCE_REF", 0, "GPSDestDistanceRef"},
-    {"GPS_DEST_DISTANCE", 0, "GPSDestDistance"},
-    {"GPS_PROCESSING_METHOD", 0, "GPSProcessingMethod"},
-    {"GPS_AREA_INFORMATION", 0, "GPSAreaInformation"},
-    {"GPS_DIFFERENTIAL", 0, "GPSDifferential"},
-    {"BODY_SERIAL_NUMBER", 0, "BodySerialNumber"},
-    {"CAMERA_OWNER_NAME", 0, "CameraOwnerName"},
-    {"COMPOSITE_IMAGE", 0, "CompositeImage"},
-    {"COMPRESSED_BITS_PER_PIXEL", 0, "CompressedBitsPerPixel"},
-    {"DNG_VERSION", 0, "DNGVersion"},
-    {"DEFAULT_CROP_SIZE", 0, "DefaultCropSize"},
-    {"GAMMA", 0, "Gamma"},
-    {"ISO_SPEED_LATITUDE_YYY", 0, "ISOSpeedLatitudeyyy"},
-    {"ISO_SPEED_LATITUDE_ZZZ", 0, "ISOSpeedLatitudezzz"},
-    {"LENS_MAKE", 0, "LensMake"},
-    {"LENS_MODEL", 0, "LensModel"},
-    {"LENS_SERIAL_NUMBER", 0, "LensSerialNumber"},
-    {"LENS_SPECIFICATION", 0, "LensSpecification"},
-    {"NEW_SUBFILE_TYPE", 0, "NewSubfileType"},
-    {"OFFSET_TIME", 0, "OffsetTime"},
-    {"OFFSET_TIME_DIGITIZED", 0, "OffsetTimeDigitized"},
-    {"OFFSET_TIME_ORIGINAL", 0, "OffsetTimeOriginal"},
-    {"SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE", 0, "SourceExposureTimesOfCompositeImage"},
-    {"SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE", 0, "SourceImageNumberOfCompositeImage"},
-    {"SUBFILE_TYPE", 0, "SubfileType"},
-    {"GPS_H_POSITIONING_ERROR", 0, "GPSHPositioningError"},
-    {"PHOTOGRAPHIC_SENSITIVITY", 0, "PhotographicSensitivity"},
-    {"BURST_NUMBER", 0, "HwMnoteBurstNumber"},
-    {"FACE_CONF", 0, "HwMnoteFaceConf"},
-    {"FACE_LEYE_CENTER", 0, "HwMnoteFaceLeyeCenter"},
-    {"FACE_MOUTH_CENTER", 0, "HwMnoteFaceMouthCenter"},
-    {"FACE_POINTER", 0, "HwMnoteFacePointer"},
-    {"FACE_RECT", 0, "HwMnoteFaceRect"},
-    {"FACE_REYE_CENTER", 0, "HwMnoteFaceReyeCenter"},
-    {"FACE_SMILE_SCORE", 0, "HwMnoteFaceSmileScore"},
-    {"FACE_VERSION", 0, "HwMnoteFaceVersion"},
-    {"FRONT_CAMERA", 0, "HwMnoteFrontCamera"},
-    {"SCENE_POINTER", 0, "HwMnoteScenePointer"},
-    {"SCENE_VERSION", 0, "HwMnoteSceneVersion"},
-    {"IS_XMAGE_SUPPORTED", 0, "HwMnoteIsXmageSupported"},
-    {"XMAGE_MODE", 0, "HwMnoteXmageMode"},
-    {"XMAGE_LEFT", 0, "HwMnoteXmageLeft"},
-    {"XMAGE_TOP", 0, "HwMnoteXmageTop"},
-    {"XMAGE_RIGHT", 0, "HwMnoteXmageRight"},
-    {"XMAGE_BOTTOM", 0, "HwMnoteXmageBottom"},
-    {"CLOUD_ENHANCEMENT_MODE", 0, "HwMnoteCloudEnhancementMode"},
-    {"WIND_SNAPSHOT_MODE", 0, "HwMnoteWindSnapshotMode"},
-    {"GIF_LOOP_COUNT", 0, "GIFLoopCount"},
+    { "BITS_PER_SAMPLE", 0, "BitsPerSample" },
+    { "ORIENTATION", 0, "Orientation" },
+    { "IMAGE_LENGTH", 0, "ImageLength" },
+    { "IMAGE_WIDTH", 0, "ImageWidth" },
+    { "GPS_LATITUDE", 0, "GPSLatitude" },
+    { "GPS_LONGITUDE", 0, "GPSLongitude" },
+    { "GPS_LATITUDE_REF", 0, "GPSLatitudeRef" },
+    { "GPS_LONGITUDE_REF", 0, "GPSLongitudeRef" },
+    { "DATE_TIME_ORIGINAL", 0, "DateTimeOriginal" },
+    { "EXPOSURE_TIME", 0, "ExposureTime" },
+    { "SCENE_TYPE", 0, "SceneType" },
+    { "ISO_SPEED_RATINGS", 0, "ISOSpeedRatings" },
+    { "F_NUMBER", 0, "FNumber" },
+    { "COMPRESSED_BITS_PER_PIXEL", 0, "CompressedBitsPerPixel" },
+    { "DATE_TIME", 0, "DateTime" },
+    { "GPS_TIME_STAMP", 0, "GPSTimeStamp" },
+    { "GPS_DATE_STAMP", 0, "GPSDateStamp" },
+    { "IMAGE_DESCRIPTION", 0, "ImageDescription" },
+    { "MAKE", 0, "Make" },
+    { "MODEL", 0, "Model" },
+    { "PHOTO_MODE", 0, "PhotoMode" },
+    { "SENSITIVITY_TYPE", 0, "SensitivityType" },
+    { "STANDARD_OUTPUT_SENSITIVITY", 0, "StandardOutputSensitivity" },
+    { "RECOMMENDED_EXPOSURE_INDEX", 0, "RecommendedExposureIndex" },
+    { "ISO_SPEED", 0, "ISOSpeedRatings" },
+    { "APERTURE_VALUE", 0, "ApertureValue" },
+    { "EXPOSURE_BIAS_VALUE", 0, "ExposureBiasValue" },
+    { "METERING_MODE", 0, "MeteringMode" },
+    { "LIGHT_SOURCE", 0, "LightSource" },
+    { "FLASH", 0, "Flash" },
+    { "FOCAL_LENGTH", 0, "FocalLength" },
+    { "USER_COMMENT", 0, "UserComment" },
+    { "PIXEL_X_DIMENSION", 0, "PixelXDimension" },
+    { "PIXEL_Y_DIMENSION", 0, "PixelYDimension" },
+    { "WHITE_BALANCE", 0, "WhiteBalance" },
+    { "FOCAL_LENGTH_IN_35_MM_FILM", 0, "FocalLengthIn35mmFilm" },
+    { "CAPTURE_MODE", 0, "HwMnoteCaptureMode" },
+    { "PHYSICAL_APERTURE", 0, "HwMnotePhysicalAperture" },
+    { "ROLL_ANGLE", 0, "HwMnoteRollAngle" },
+    { "PITCH_ANGLE", 0, "HwMnotePitchAngle" },
+    { "SCENE_FOOD_CONF", 0, "HwMnoteSceneFoodConf" },
+    { "SCENE_STAGE_CONF", 0, "HwMnoteSceneStageConf" },
+    { "SCENE_BLUE_SKY_CONF", 0, "HwMnoteSceneBlueSkyConf" },
+    { "SCENE_GREEN_PLANT_CONF", 0, "HwMnoteSceneGreenPlantConf" },
+    { "SCENE_BEACH_CONF", 0, "HwMnoteSceneBeachConf" },
+    { "SCENE_SNOW_CONF", 0, "HwMnoteSceneSnowConf" },
+    { "SCENE_SUNSET_CONF", 0, "HwMnoteSceneSunsetConf" },
+    { "SCENE_FLOWERS_CONF", 0, "HwMnoteSceneFlowersConf" },
+    { "SCENE_NIGHT_CONF", 0, "HwMnoteSceneNightConf" },
+    { "SCENE_TEXT_CONF", 0, "HwMnoteSceneTextConf" },
+    { "FACE_COUNT", 0, "HwMnoteFaceCount" },
+    { "FOCUS_MODE", 0, "HwMnoteFocusMode" },
+    { "COMPRESSION", 0, "Compression" },
+    { "PHOTOMETRIC_INTERPRETATION", 0, "PhotometricInterpretation" },
+    { "STRIP_OFFSETS", 0, "StripOffsets" },
+    { "SAMPLES_PER_PIXEL", 0, "SamplesPerPixel" },
+    { "ROWS_PER_STRIP", 0, "RowsPerStrip" },
+    { "STRIP_BYTE_COUNTS", 0, "StripByteCounts" },
+    { "X_RESOLUTION", 0, "XResolution" },
+    { "Y_RESOLUTION", 0, "YResolution" },
+    { "PLANAR_CONFIGURATION", 0, "PlanarConfiguration" },
+    { "RESOLUTION_UNIT", 0, "ResolutionUnit" },
+    { "TRANSFER_FUNCTION", 0, "TransferFunction" },
+    { "SOFTWARE", 0, "Software" },
+    { "ARTIST", 0, "Artist" },
+    { "WHITE_POINT", 0, "WhitePoint" },
+    { "PRIMARY_CHROMATICITIES", 0, "PrimaryChromaticities" },
+    { "YCBCR_COEFFICIENTS", 0, "YCbCrCoefficients" },
+    { "YCBCR_SUB_SAMPLING", 0, "YCbCrSubSampling" },
+    { "YCBCR_POSITIONING", 0, "YCbCrPositioning" },
+    { "REFERENCE_BLACK_WHITE", 0, "ReferenceBlackWhite" },
+    { "COPYRIGHT", 0, "Copyright" },
+    { "JPEG_INTERCHANGE_FORMAT", 0, "JPEGInterchangeFormat" },
+    { "JPEG_INTERCHANGE_FORMAT_LENGTH", 0, "JPEGInterchangeFormatLength" },
+    { "EXPOSURE_PROGRAM", 0, "ExposureProgram" },
+    { "SPECTRAL_SENSITIVITY", 0, "SpectralSensitivity" },
+    { "OECF", 0, "OECF" },
+    { "EXIF_VERSION", 0, "ExifVersion" },
+    { "DATE_TIME_DIGITIZED", 0, "DateTimeDigitized" },
+    { "COMPONENTS_CONFIGURATION", 0, "ComponentsConfiguration" },
+    { "SHUTTER_SPEED", 0, "ShutterSpeedValue" },
+    { "BRIGHTNESS_VALUE", 0, "BrightnessValue" },
+    { "MAX_APERTURE_VALUE", 0, "MaxApertureValue" },
+    { "SUBJECT_DISTANCE", 0, "SubjectDistance" },
+    { "SUBJECT_AREA", 0, "SubjectArea" },
+    { "MAKER_NOTE", 0, "MakerNote" },
+    { "SUBSEC_TIME", 0, "SubsecTime" },
+    { "SUBSEC_TIME_ORIGINAL", 0, "SubsecTimeOriginal" },
+    { "SUBSEC_TIME_DIGITIZED", 0, "SubsecTimeDigitized" },
+    { "FLASHPIX_VERSION", 0, "FlashpixVersion" },
+    { "COLOR_SPACE", 0, "ColorSpace" },
+    { "RELATED_SOUND_FILE", 0, "RelatedSoundFile" },
+    { "FLASH_ENERGY", 0, "FlashEnergy" },
+    { "SPATIAL_FREQUENCY_RESPONSE", 0, "SpatialFrequencyResponse" },
+    { "FOCAL_PLANE_X_RESOLUTION", 0, "FocalPlaneXResolution" },
+    { "FOCAL_PLANE_Y_RESOLUTION", 0, "FocalPlaneYResolution" },
+    { "FOCAL_PLANE_RESOLUTION_UNIT", 0, "FocalPlaneResolutionUnit" },
+    { "SUBJECT_LOCATION", 0, "SubjectLocation" },
+    { "EXPOSURE_INDEX", 0, "ExposureIndex" },
+    { "SENSING_METHOD", 0, "SensingMethod" },
+    { "FILE_SOURCE", 0, "FileSource" },
+    { "CFA_PATTERN", 0, "CFAPattern" },
+    { "CUSTOM_RENDERED", 0, "CustomRendered" },
+    { "EXPOSURE_MODE", 0, "ExposureMode" },
+    { "DIGITAL_ZOOM_RATIO", 0, "DigitalZoomRatio" },
+    { "SCENE_CAPTURE_TYPE", 0, "SceneCaptureType" },
+    { "GAIN_CONTROL", 0, "GainControl" },
+    { "CONTRAST", 0, "Contrast" },
+    { "SATURATION", 0, "Saturation" },
+    { "SHARPNESS", 0, "Sharpness" },
+    { "DEVICE_SETTING_DESCRIPTION", 0, "DeviceSettingDescription" },
+    { "SUBJECT_DISTANCE_RANGE", 0, "SubjectDistanceRange" },
+    { "IMAGE_UNIQUE_ID", 0, "ImageUniqueID" },
+    { "GPS_VERSION_ID", 0, "GPSVersionID" },
+    { "GPS_ALTITUDE_REF", 0, "GPSAltitudeRef" },
+    { "GPS_ALTITUDE", 0, "GPSAltitude" },
+    { "GPS_SATELLITES", 0, "GPSSatellites" },
+    { "GPS_STATUS", 0, "GPSStatus" },
+    { "GPS_MEASURE_MODE", 0, "GPSMeasureMode" },
+    { "GPS_DOP", 0, "GPSDOP" },
+    { "GPS_SPEED_REF", 0, "GPSSpeedRef" },
+    { "GPS_SPEED", 0, "GPSSpeed" },
+    { "GPS_TRACK_REF", 0, "GPSTrackRef" },
+    { "GPS_TRACK", 0, "GPSTrack" },
+    { "GPS_IMG_DIRECTION_REF", 0, "GPSImgDirectionRef" },
+    { "GPS_IMG_DIRECTION", 0, "GPSImgDirection" },
+    { "GPS_MAP_DATUM", 0, "GPSMapDatum" },
+    { "GPS_DEST_LATITUDE_REF", 0, "GPSDestLatitudeRef" },
+    { "GPS_DEST_LATITUDE", 0, "GPSDestLatitude" },
+    { "GPS_DEST_LONGITUDE_REF", 0, "GPSDestLongitudeRef" },
+    { "GPS_DEST_LONGITUDE", 0, "GPSDestLongitude" },
+    { "GPS_DEST_BEARING_REF", 0, "GPSDestBearingRef" },
+    { "GPS_DEST_BEARING", 0, "GPSDestBearing" },
+    { "GPS_DEST_DISTANCE_REF", 0, "GPSDestDistanceRef" },
+    { "GPS_DEST_DISTANCE", 0, "GPSDestDistance" },
+    { "GPS_PROCESSING_METHOD", 0, "GPSProcessingMethod" },
+    { "GPS_AREA_INFORMATION", 0, "GPSAreaInformation" },
+    { "GPS_DIFFERENTIAL", 0, "GPSDifferential" },
+    { "BODY_SERIAL_NUMBER", 0, "BodySerialNumber" },
+    { "CAMERA_OWNER_NAME", 0, "CameraOwnerName" },
+    { "COMPOSITE_IMAGE", 0, "CompositeImage" },
+    { "COMPRESSED_BITS_PER_PIXEL", 0, "CompressedBitsPerPixel" },
+    { "DNG_VERSION", 0, "DNGVersion" },
+    { "DEFAULT_CROP_SIZE", 0, "DefaultCropSize" },
+    { "GAMMA", 0, "Gamma" },
+    { "ISO_SPEED_LATITUDE_YYY", 0, "ISOSpeedLatitudeyyy" },
+    { "ISO_SPEED_LATITUDE_ZZZ", 0, "ISOSpeedLatitudezzz" },
+    { "LENS_MAKE", 0, "LensMake" },
+    { "LENS_MODEL", 0, "LensModel" },
+    { "LENS_SERIAL_NUMBER", 0, "LensSerialNumber" },
+    { "LENS_SPECIFICATION", 0, "LensSpecification" },
+    { "NEW_SUBFILE_TYPE", 0, "NewSubfileType" },
+    { "OFFSET_TIME", 0, "OffsetTime" },
+    { "OFFSET_TIME_DIGITIZED", 0, "OffsetTimeDigitized" },
+    { "OFFSET_TIME_ORIGINAL", 0, "OffsetTimeOriginal" },
+    { "SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE", 0, "SourceExposureTimesOfCompositeImage" },
+    { "SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE", 0, "SourceImageNumberOfCompositeImage" },
+    { "SUBFILE_TYPE", 0, "SubfileType" },
+    { "GPS_H_POSITIONING_ERROR", 0, "GPSHPositioningError" },
+    { "PHOTOGRAPHIC_SENSITIVITY", 0, "PhotographicSensitivity" },
+    { "BURST_NUMBER", 0, "HwMnoteBurstNumber" },
+    { "FACE_CONF", 0, "HwMnoteFaceConf" },
+    { "FACE_LEYE_CENTER", 0, "HwMnoteFaceLeyeCenter" },
+    { "FACE_MOUTH_CENTER", 0, "HwMnoteFaceMouthCenter" },
+    { "FACE_POINTER", 0, "HwMnoteFacePointer" },
+    { "FACE_RECT", 0, "HwMnoteFaceRect" },
+    { "FACE_REYE_CENTER", 0, "HwMnoteFaceReyeCenter" },
+    { "FACE_SMILE_SCORE", 0, "HwMnoteFaceSmileScore" },
+    { "FACE_VERSION", 0, "HwMnoteFaceVersion" },
+    { "FRONT_CAMERA", 0, "HwMnoteFrontCamera" },
+    { "SCENE_POINTER", 0, "HwMnoteScenePointer" },
+    { "SCENE_VERSION", 0, "HwMnoteSceneVersion" },
+    { "IS_XMAGE_SUPPORTED", 0, "HwMnoteIsXmageSupported" },
+    { "XMAGE_MODE", 0, "HwMnoteXmageMode" },
+    { "XMAGE_LEFT", 0, "HwMnoteXmageLeft" },
+    { "XMAGE_TOP", 0, "HwMnoteXmageTop" },
+    { "XMAGE_RIGHT", 0, "HwMnoteXmageRight" },
+    { "XMAGE_BOTTOM", 0, "HwMnoteXmageBottom" },
+    { "CLOUD_ENHANCEMENT_MODE", 0, "HwMnoteCloudEnhancementMode" },
+    { "WIND_SNAPSHOT_MODE", 0, "HwMnoteWindSnapshotMode" },
+    { "GIF_LOOP_COUNT", 0, "GIFLoopCount" },
 };
 static std::vector<struct ImageEnum> sImageFormatMap = {
-    {"YCBCR_422_SP", 1000, ""},
-    {"JPEG", 2000, ""},
+    { "YCBCR_422_SP", 1000, "" },
+    { "JPEG", 2000, "" },
 };
 static std::vector<struct ImageEnum> sAlphaTypeMap = {
-    {"UNKNOWN", 0, ""},
-    {"OPAQUE", 1, ""},
-    {"PREMUL", 2, ""},
-    {"UNPREMUL", 3, ""},
+    { "UNKNOWN", 0, "" },
+    { "OPAQUE", 1, "" },
+    { "PREMUL", 2, "" },
+    { "UNPREMUL", 3, "" },
 };
 static std::vector<struct ImageEnum> sScaleModeMap = {
-    {"FIT_TARGET_SIZE", 0, ""},
-    {"CENTER_CROP", 1, ""},
+    { "FIT_TARGET_SIZE", 0, "" },
+    { "CENTER_CROP", 1, "" },
 };
 static std::vector<struct ImageEnum> sComponentTypeMap = {
-    {"YUV_Y", 1, ""},
-    {"YUV_U", 2, ""},
-    {"YUV_V", 3, ""},
-    {"JPEG", 4, ""},
+    { "YUV_Y", 1, "" },
+    { "YUV_U", 2, "" },
+    { "YUV_V", 3, "" },
+    { "JPEG", 4, "" },
 };
 static std::vector<struct ImageEnum> sDecodingDynamicRangeMap = {
-    {"AUTO", 0, ""},
-    {"SDR", 1, ""},
-    {"HDR", 2, ""},
+    { "AUTO", 0, "" },
+    { "SDR", 1, "" },
+    { "HDR", 2, "" },
 };
 static std::vector<struct ImageEnum> sDecodingResolutionQualityMap = {
-    {"LOW", 1, ""},
-    {"MEDIUM", 2, ""},
-    {"HIGH", 3, ""},
+    { "LOW", 1, "" },
+    { "MEDIUM", 2, "" },
+    { "HIGH", 3, "" },
 };
 
 static std::string GetStringArgument(napi_env env, napi_value value)
@@ -361,7 +361,7 @@ static std::string GetStringArgument(napi_env env, napi_value value)
     size_t bufLength = 0;
     napi_status status = napi_get_value_string_utf8(env, value, nullptr, NUM_0, &bufLength);
     if (status == napi_ok && bufLength > NUM_0 && bufLength < PATH_MAX) {
-        char *buffer = reinterpret_cast<char *>(malloc((bufLength + NUM_1) * sizeof(char)));
+        char* buffer = reinterpret_cast<char*>(malloc((bufLength + NUM_1) * sizeof(char)));
         if (buffer == nullptr) {
             IMAGE_LOGE("No memory");
             return strValue;
@@ -380,9 +380,9 @@ static std::string GetStringArgument(napi_env env, napi_value value)
     return strValue;
 }
 
-static void ImageSourceCallbackRoutine(napi_env env, ImageSourceAsyncContext* &context, const napi_value &valueParam)
+static void ImageSourceCallbackRoutine(napi_env env, ImageSourceAsyncContext*& context, const napi_value& valueParam)
 {
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -422,10 +422,9 @@ static void ImageSourceCallbackRoutine(napi_env env, ImageSourceAsyncContext* &c
     context = nullptr;
 }
 
-static void ImageSourceCallbackWithErrorObj(napi_env env,
-    ImageSourceAsyncContext* &context, const napi_value &val)
+static void ImageSourceCallbackWithErrorObj(napi_env env, ImageSourceAsyncContext*& context, const napi_value& val)
 {
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
 
     if (context == nullptr) {
         IMAGE_LOGE("context is nullptr");
@@ -437,8 +436,7 @@ static void ImageSourceCallbackWithErrorObj(napi_env env,
         result[NUM_1] = val;
     } else {
         std::string errMsg = (context->errMsg.size() > 0) ? context->errMsg : "error status, no message";
-        IMAGE_LOGD("Operation failed code:%{public}d, msg:%{public}s",
-            context->status, errMsg.c_str());
+        IMAGE_LOGD("Operation failed code:%{public}d, msg:%{public}s", context->status, errMsg.c_str());
         ImageNapiUtils::CreateErrorObj(env, result[NUM_0], context->status, errMsg);
         napi_get_undefined(env, &result[NUM_1]);
     }
@@ -464,8 +462,8 @@ static void ImageSourceCallbackWithErrorObj(napi_env env,
     context = nullptr;
 }
 
-static napi_value CreateEnumTypeObject(napi_env env,
-    napi_valuetype type, napi_ref* ref, std::vector<struct ImageEnum> imageEnumMap)
+static napi_value CreateEnumTypeObject(
+    napi_env env, napi_valuetype type, napi_ref* ref, std::vector<struct ImageEnum> imageEnumMap)
 {
     napi_value result = nullptr;
     napi_status status;
@@ -476,8 +474,7 @@ static napi_value CreateEnumTypeObject(napi_env env,
         for (auto imgEnum : imageEnumMap) {
             napi_value enumNapiValue = nullptr;
             if (type == napi_string) {
-                status = napi_create_string_utf8(env, imgEnum.strVal.c_str(),
-                    NAPI_AUTO_LENGTH, &enumNapiValue);
+                status = napi_create_string_utf8(env, imgEnum.strVal.c_str(), NAPI_AUTO_LENGTH, &enumNapiValue);
             } else if (type == napi_number) {
                 status = napi_create_int32(env, imgEnum.numVal, &enumNapiValue);
             } else {
@@ -563,7 +560,7 @@ std::vector<std::pair<std::string, std::string>> GetRecordArgument(napi_env env,
     return kVStrArray;
 }
 
-napi_status SetValueString(napi_env env, std::string keyStr, std::string valueStr, napi_value &object)
+napi_status SetValueString(napi_env env, std::string keyStr, std::string valueStr, napi_value& object)
 {
     napi_value value = nullptr;
     napi_status status;
@@ -625,19 +622,19 @@ napi_value CreateModifyErrorArray(napi_env env, std::multimap<std::int32_t, std:
         napi_value errMsgVal;
         napi_get_undefined(env, &errMsgVal);
         if (it->first == ERR_MEDIA_WRITE_PARCEL_FAIL) {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first,
-                "Create Fd without write permission! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(
+                env, errMsgVal, it->first, "Create Fd without write permission! exif key: " + it->second);
         } else if (it->first == ERR_MEDIA_OUT_OF_RANGE) {
             ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first,
                 "The given buffer size is too small to add new exif data! exif key: " + it->second);
         } else if (it->first == ERR_IMAGE_DECODE_EXIF_UNSUPPORT) {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first,
-                "The exif data format is not standard! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(
+                env, errMsgVal, it->first, "The exif data format is not standard! exif key: " + it->second);
         } else if (it->first == ERR_MEDIA_VALUE_INVALID) {
             ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first, it->second);
         } else {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, ERROR,
-                "There is generic napi failure! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(
+                env, errMsgVal, ERROR, "There is generic napi failure! exif key: " + it->second);
         }
         status = napi_set_element(env, result, index, errMsgVal);
         if (status != napi_ok) {
@@ -665,17 +662,16 @@ napi_value CreateObtainErrorArray(napi_env env, std::multimap<std::int32_t, std:
         napi_value errMsgVal;
         napi_get_undefined(env, &errMsgVal);
         if (it->first == ERR_IMAGE_DECODE_ABNORMAL) {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first,
-                "The image source data is incorrect! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(
+                env, errMsgVal, it->first, "The image source data is incorrect! exif key: " + it->second);
         } else if (it->first == ERR_IMAGE_UNKNOWN_FORMAT) {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first,
-                "Unknown image format! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first, "Unknown image format! exif key: " + it->second);
         } else if (it->first == ERR_IMAGE_DECODE_FAILED) {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, it->first,
-                "Failed to decode the image! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(
+                env, errMsgVal, it->first, "Failed to decode the image! exif key: " + it->second);
         } else {
-            ImageNapiUtils::CreateErrorObj(env, errMsgVal, ERROR,
-                "There is generic napi failure! exif key: " + it->second);
+            ImageNapiUtils::CreateErrorObj(
+                env, errMsgVal, ERROR, "There is generic napi failure! exif key: " + it->second);
         }
         status = napi_set_element(env, result, index, errMsgVal);
         if (status != napi_ok) {
@@ -689,8 +685,7 @@ napi_value CreateObtainErrorArray(napi_env env, std::multimap<std::int32_t, std:
     return result;
 }
 
-ImageSourceNapi::ImageSourceNapi():env_(nullptr)
-{   }
+ImageSourceNapi::ImageSourceNapi() : env_(nullptr) {}
 
 ImageSourceNapi::~ImageSourceNapi()
 {
@@ -710,8 +705,8 @@ struct ImageConstructorInfo {
 static napi_value DoInit(napi_env env, napi_value exports, struct ImageConstructorInfo info)
 {
     napi_value constructor = nullptr;
-    napi_status status = napi_define_class(env, info.className.c_str(), NAPI_AUTO_LENGTH,
-        info.constructor, nullptr, info.propertyCount, info.property, &constructor);
+    napi_status status = napi_define_class(env, info.className.c_str(), NAPI_AUTO_LENGTH, info.constructor, nullptr,
+        info.propertyCount, info.property, &constructor);
     if (status != napi_ok) {
         IMAGE_LOGE("define class fail");
         return nullptr;
@@ -773,14 +768,14 @@ napi_value ImageSourceNapi::Init(napi_env env, napi_value exports)
     napi_property_descriptor static_prop[] = {
         DECLARE_NAPI_STATIC_FUNCTION("createImageSource", CreateImageSource),
         DECLARE_NAPI_STATIC_FUNCTION("CreateIncrementalSource", CreateIncrementalSource),
-        DECLARE_NAPI_PROPERTY("PixelMapFormat",
-            CreateEnumTypeObject(env, napi_number, &pixelMapFormatRef_, sPixelMapFormatMap)),
+        DECLARE_NAPI_PROPERTY(
+            "PixelMapFormat", CreateEnumTypeObject(env, napi_number, &pixelMapFormatRef_, sPixelMapFormatMap)),
         DECLARE_NAPI_PROPERTY("PropertyKey", CreateEnumTypeObject(env, napi_string, &propertyKeyRef_, sPropertyKeyMap)),
         DECLARE_NAPI_PROPERTY("ImageFormat", CreateEnumTypeObject(env, napi_number, &imageFormatRef_, sImageFormatMap)),
         DECLARE_NAPI_PROPERTY("AlphaType", CreateEnumTypeObject(env, napi_number, &alphaTypeRef_, sAlphaTypeMap)),
         DECLARE_NAPI_PROPERTY("ScaleMode", CreateEnumTypeObject(env, napi_number, &scaleModeRef_, sScaleModeMap)),
-        DECLARE_NAPI_PROPERTY("ComponentType",
-            CreateEnumTypeObject(env, napi_number, &componentTypeRef_, sComponentTypeMap)),
+        DECLARE_NAPI_PROPERTY(
+            "ComponentType", CreateEnumTypeObject(env, napi_number, &componentTypeRef_, sComponentTypeMap)),
         DECLARE_NAPI_PROPERTY("DecodingDynamicRange",
             CreateEnumTypeObject(env, napi_number, &decodingDynamicRangeRef_, sDecodingDynamicRangeMap)),
         DECLARE_NAPI_PROPERTY("ResolutionQuality",
@@ -822,8 +817,8 @@ napi_value ImageSourceNapi::Constructor(napi_env env, napi_callback_info info)
             pImgSrcNapi->navIncPixelMap_ = sIncPixelMap_;
             sIncPixelMap_ = nullptr;
             sImgSrc_ = nullptr;
-            status = napi_wrap(env, thisVar, reinterpret_cast<void *>(pImgSrcNapi.get()),
-                               ImageSourceNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(env, thisVar, reinterpret_cast<void*>(pImgSrcNapi.get()), ImageSourceNapi::Destructor,
+                nullptr, nullptr);
             if (status == napi_ok) {
                 pImgSrcNapi.release();
                 return thisVar;
@@ -836,9 +831,9 @@ napi_value ImageSourceNapi::Constructor(napi_env env, napi_callback_info info)
     return undefineValue;
 }
 
-void ImageSourceNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void ImageSourceNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
-    reinterpret_cast<ImageSourceNapi *>(nativeObject)->nativeImgSrc = nullptr;
+    reinterpret_cast<ImageSourceNapi*>(nativeObject)->nativeImgSrc = nullptr;
     IMAGE_LOGD("ImageSourceNapi::Destructor");
 }
 
@@ -859,17 +854,16 @@ napi_value ImageSourceNapi::GetSupportedFormats(napi_env env, napi_callback_info
     std::unique_ptr<ImageSourceAsyncContext> asyncContext = std::make_unique<ImageSourceAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
     std::set<std::string> formats;
     uint32_t ret = asyncContext->constructor_->nativeImgSrc->GetSupportedFormats(formats);
 
-    IMG_NAPI_CHECK_RET_D((ret == SUCCESS),
-        nullptr, IMAGE_LOGE("fail to get supported formats"));
+    IMG_NAPI_CHECK_RET_D((ret == SUCCESS), nullptr, IMAGE_LOGE("fail to get supported formats"));
 
     napi_create_array(env, &result);
     size_t i = 0;
-    for (const std::string& formatStr: formats) {
+    for (const std::string& formatStr : formats) {
         napi_value format = nullptr;
         napi_create_string_latin1(env, formatStr.c_str(), formatStr.length(), &format);
         napi_set_element(env, result, i, format);
@@ -910,8 +904,7 @@ STATIC_NAPI_VALUE_FUNC(GetImageInfo)
     napi_create_int32(env, static_cast<int32_t>(imageInfo->alphaType), &alphaTypeValue);
     napi_set_named_property(env, result, "alphaType", alphaTypeValue);
     napi_value encodedFormatValue = nullptr;
-    napi_create_string_utf8(env, imageInfo->encodedFormat.c_str(), NAPI_AUTO_LENGTH,
-        &encodedFormatValue);
+    napi_create_string_utf8(env, imageInfo->encodedFormat.c_str(), NAPI_AUTO_LENGTH, &encodedFormatValue);
     napi_set_named_property(env, result, "mimeType", encodedFormatValue);
 
     if (rImageSource != nullptr) {
@@ -993,8 +986,7 @@ static bool ParseRegion(napi_env env, napi_value root, Rect* region)
 
 static bool IsSupportPixelFormat(int32_t val)
 {
-    if (val >= static_cast<int32_t>(PixelFormat::UNKNOWN) &&
-        val < static_cast<int32_t>(PixelFormat::EXTERNAL_MAX)) {
+    if (val >= static_cast<int32_t>(PixelFormat::UNKNOWN) && val < static_cast<int32_t>(PixelFormat::EXTERNAL_MAX)) {
         return true;
     }
 
@@ -1017,8 +1009,8 @@ static ResolutionQuality ParseResolutionQuality(napi_env env, napi_value root)
         IMAGE_LOGD("no resolutionQuality");
         return ResolutionQuality::UNKNOWN;
     }
-    if (resolutionQuality <= static_cast<uint32_t>(ResolutionQuality::HIGH) && (resolutionQuality >=
-        static_cast<uint32_t>(ResolutionQuality::UNKNOWN))) {
+    if (resolutionQuality <= static_cast<uint32_t>(ResolutionQuality::HIGH) &&
+        (resolutionQuality >= static_cast<uint32_t>(ResolutionQuality::UNKNOWN))) {
         return ResolutionQuality(resolutionQuality);
     }
     return ResolutionQuality::UNKNOWN;
@@ -1037,8 +1029,7 @@ static DecodeDynamicRange ParseDynamicRange(napi_env env, napi_value root)
     return DecodeDynamicRange::SDR;
 }
 
-
-static bool ParseDecodeOptions2(napi_env env, napi_value root, DecodeOptions* opts, std::string &error)
+static bool ParseDecodeOptions2(napi_env env, napi_value root, DecodeOptions* opts, std::string& error)
 {
     uint32_t tmpNumber = 0;
     if (!GET_UINT32_BY_NAME(root, "desiredPixelFormat", tmpNumber)) {
@@ -1083,8 +1074,7 @@ static bool ParseDecodeOptions2(napi_env env, napi_value root, DecodeOptions* op
     return true;
 }
 
-static bool ParseDecodeOptions(napi_env env, napi_value root, DecodeOptions* opts,
-    uint32_t* pIndex, std::string &error)
+static bool ParseDecodeOptions(napi_env env, napi_value root, DecodeOptions* opts, uint32_t* pIndex, std::string& error)
 {
     napi_value tmpValue = nullptr;
 
@@ -1104,8 +1094,7 @@ static bool ParseDecodeOptions(napi_env env, napi_value root, DecodeOptions* opt
     if (!GET_UINT32_BY_NAME(root, "rotate", opts->rotateNewDegrees)) {
         IMAGE_LOGD("no rotate");
     } else {
-        if (opts->rotateNewDegrees >= 0 &&
-            opts->rotateNewDegrees <= 360) { // 360 is the maximum rotation angle.
+        if (opts->rotateNewDegrees >= 0 && opts->rotateNewDegrees <= 360) { // 360 is the maximum rotation angle.
             opts->rotateDegrees = static_cast<float>(opts->rotateNewDegrees);
         } else {
             IMAGE_LOGD("Invalid rotate %{public}d", opts->rotateNewDegrees);
@@ -1136,10 +1125,9 @@ static bool ParseDecodeOptions(napi_env env, napi_value root, DecodeOptions* opt
     return ParseDecodeOptions2(env, root, opts, error);
 }
 
-static std::string FileUrlToRawPath(const std::string &path)
+static std::string FileUrlToRawPath(const std::string& path)
 {
-    if (path.size() > FILE_URL_PREFIX.size() &&
-        (path.compare(0, FILE_URL_PREFIX.size(), FILE_URL_PREFIX) == 0)) {
+    if (path.size() > FILE_URL_PREFIX.size() && (path.compare(0, FILE_URL_PREFIX.size(), FILE_URL_PREFIX) == 0)) {
         return path.substr(FILE_URL_PREFIX.size());
     }
     return path;
@@ -1209,8 +1197,7 @@ static bool isRawFileDescriptor(napi_env env, napi_value argValue, ImageSourceAs
         IMAGE_LOGE("isRawFileDescriptor invalid input");
         return false;
     }
-    if (!hasNamedProperty(env, argValue, "fd") ||
-        !hasNamedProperty(env, argValue, "offset") ||
+    if (!hasNamedProperty(env, argValue, "fd") || !hasNamedProperty(env, argValue, "offset") ||
         !hasNamedProperty(env, argValue, "length")) {
         IMAGE_LOGD("RawFileDescriptor mismatch");
         return false;
@@ -1225,8 +1212,8 @@ static bool isRawFileDescriptor(napi_env env, napi_value argValue, ImageSourceAs
     return false;
 }
 
-static std::unique_ptr<ImageSource> CreateNativeImageSource(napi_env env, napi_value argValue,
-    SourceOptions &opts, ImageSourceAsyncContext* context)
+static std::unique_ptr<ImageSource> CreateNativeImageSource(
+    napi_env env, napi_value argValue, SourceOptions& opts, ImageSourceAsyncContext* context)
 {
     std::unique_ptr<ImageSource> imageSource = nullptr;
     uint32_t errorCode = ERR_MEDIA_INVALID_VALUE;
@@ -1246,12 +1233,11 @@ static std::unique_ptr<ImageSource> CreateNativeImageSource(napi_env env, napi_v
         IMAGE_LOGD("CreateImageSource fdIndex is [%{public}d]", context->fdIndex);
         imageSource = ImageSource::CreateImageSource(context->fdIndex, opts, errorCode);
     } else if (isRawFileDescriptor(env, argValue, context)) {
-        IMAGE_LOGE(
-            "CreateImageSource RawFileDescriptor fd: %{public}d, offset: %{public}d, length: %{public}d",
+        IMAGE_LOGE("CreateImageSource RawFileDescriptor fd: %{public}d, offset: %{public}d, length: %{public}d",
             context->rawFileInfo.fd, context->rawFileInfo.offset, context->rawFileInfo.length);
         int32_t fileSize = context->rawFileInfo.offset + context->rawFileInfo.length;
-        imageSource = ImageSource::CreateImageSource(context->rawFileInfo.fd,
-            context->rawFileInfo.offset, fileSize, opts, errorCode);
+        imageSource = ImageSource::CreateImageSource(
+            context->rawFileInfo.fd, context->rawFileInfo.offset, fileSize, opts, errorCode);
     } else { // Input Buffer
         uint32_t refCount = NUM_1;
         napi_ref arrayRef = nullptr;
@@ -1262,8 +1248,8 @@ static std::unique_ptr<ImageSource> CreateNativeImageSource(napi_env env, napi_v
             IMAGE_LOGE("fail to get arraybufferinfo");
             return nullptr;
         }
-        imageSource = ImageSource::CreateImageSource(static_cast<uint8_t *>(context->sourceBuffer),
-            context->sourceBufferSize, opts, errorCode);
+        imageSource = ImageSource::CreateImageSource(
+            static_cast<uint8_t*>(context->sourceBuffer), context->sourceBufferSize, opts, errorCode);
         napi_delete_reference(env, arrayRef);
     }
     return imageSource;
@@ -1276,7 +1262,7 @@ napi_value ImageSourceNapi::CreateImageSource(napi_env env, napi_callback_info i
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = 2;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
@@ -1287,8 +1273,7 @@ napi_value ImageSourceNapi::CreateImageSource(napi_env env, napi_callback_info i
     if (argCount > NUM_1) {
         parseSourceOptions(env, argValue[NUM_1], &opts);
     }
-    std::unique_ptr<ImageSource> imageSource = CreateNativeImageSource(env, argValue[NUM_0],
-        opts, asyncContext.get());
+    std::unique_ptr<ImageSource> imageSource = CreateNativeImageSource(env, argValue[NUM_0], opts, asyncContext.get());
     if (imageSource == nullptr) {
         IMAGE_LOGE("CreateImageSourceExec error");
         napi_get_undefined(env, &result);
@@ -1316,7 +1301,7 @@ napi_value ImageSourceNapi::CreateImageSource(napi_env env, napi_callback_info i
     return result;
 }
 
-napi_value ImageSourceNapi::CreateImageSourceComplete(napi_env env, napi_status status, void *data)
+napi_value ImageSourceNapi::CreateImageSourceComplete(napi_env env, napi_status status, void* data)
 {
     napi_value constructor = nullptr;
     napi_value result = nullptr;
@@ -1360,7 +1345,7 @@ napi_value ImageSourceNapi::CreateIncrementalSource(napi_env env, napi_callback_
     IMAGE_LOGD("CreateIncrementalSource IN");
 
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
@@ -1404,7 +1389,7 @@ napi_value ImageSourceNapi::GetImageInfo(napi_env env, napi_callback_info info)
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = 2;
     IMAGE_LOGD("GetImageInfo IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
@@ -1415,21 +1400,21 @@ napi_value ImageSourceNapi::GetImageInfo(napi_env env, napi_callback_info info)
     std::unique_ptr<ImageSourceAsyncContext> asyncContext = std::make_unique<ImageSourceAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
 
     asyncContext->rImageSource = asyncContext->constructor_->nativeImgSrc;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rImageSource),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->rImageSource), nullptr, IMAGE_LOGE("empty native pixelmap"));
     IMAGE_LOGD("GetImageInfo argCount is [%{public}zu]", argCount);
     if (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_function) {
         IMAGE_LOGD("GetImageInfo arg0 getType is [%{public}u]", ImageNapiUtils::getType(env, argValue[NUM_0]));
         napi_create_reference(env, argValue[NUM_0], refCount, &asyncContext->callbackRef);
     } else if (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_number) {
         napi_get_value_uint32(env, argValue[NUM_0], &asyncContext->index);
-    } else if (argCount == NUM_2 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_number
-                && ImageNapiUtils::getType(env, argValue[NUM_1]) == napi_function) {
+    } else if (argCount == NUM_2 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_number &&
+               ImageNapiUtils::getType(env, argValue[NUM_1]) == napi_function) {
         IMAGE_LOGD("GetImageInfo arg0 getType is [%{public}u]", ImageNapiUtils::getType(env, argValue[NUM_0]));
         IMAGE_LOGD("GetImageInfo arg1 getType is [%{public}u]", ImageNapiUtils::getType(env, argValue[NUM_1]));
         napi_get_value_uint32(env, argValue[NUM_0], &asyncContext->index);
@@ -1442,15 +1427,16 @@ napi_value ImageSourceNapi::GetImageInfo(napi_env env, napi_callback_info info)
         napi_get_undefined(env, &result);
     }
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetImageInfo",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "GetImageInfo",
+        [](napi_env env, void* data) {
             auto context = static_cast<ImageSourceAsyncContext*>(data);
             int index = (context->index >= NUM_0) ? context->index : NUM_0;
             context->status = context->rImageSource->GetImageInfo(index, context->imageInfo);
-        }, GetImageInfoComplete, asyncContext, asyncContext->work);
+        },
+        GetImageInfoComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1460,7 +1446,7 @@ napi_value ImageSourceNapi::GetImageInfoSync(napi_env env, napi_callback_info in
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = NUM_1;
     uint32_t index = 0;
     uint32_t ret = SUCCESS;
@@ -1473,10 +1459,9 @@ napi_value ImageSourceNapi::GetImageInfoSync(napi_env env, napi_callback_info in
     std::unique_ptr<ImageSourceNapi> imageSourceNapi = nullptr;
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&imageSourceNapi));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, imageSourceNapi),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, imageSourceNapi->nativeImgSrc),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, imageSourceNapi), nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, imageSourceNapi->nativeImgSrc), nullptr, IMAGE_LOGE("empty native pixelmap"));
 
     if (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_number) {
         napi_get_value_uint32(env, argValue[NUM_0], &index);
@@ -1495,8 +1480,8 @@ napi_value ImageSourceNapi::GetImageInfoSync(napi_env env, napi_callback_info in
     return result;
 }
 
-static std::shared_ptr<PixelMap> CreatePixelMapInner(ImageSourceNapi *thisPtr,
-    std::shared_ptr<ImageSource> imageSource, uint32_t index, DecodeOptions decodeOpts, uint32_t &status)
+static std::shared_ptr<PixelMap> CreatePixelMapInner(ImageSourceNapi* thisPtr, std::shared_ptr<ImageSource> imageSource,
+    uint32_t index, DecodeOptions decodeOpts, uint32_t& status)
 {
     if (thisPtr == nullptr || imageSource == nullptr) {
         IMAGE_LOGE("Invailed args");
@@ -1510,8 +1495,9 @@ static std::shared_ptr<PixelMap> CreatePixelMapInner(ImageSourceNapi *thisPtr,
         pixelMap = incPixelMap;
     } else {
         decodeOpts.invokeType = JS_INTERFACE;
-        pixelMap = (imageSource == nullptr) ? nullptr : imageSource->CreatePixelMapEx((index >= NUM_0) ? index : NUM_0,
-            decodeOpts, status);
+        pixelMap = (imageSource == nullptr)
+                       ? nullptr
+                       : imageSource->CreatePixelMapEx((index >= NUM_0) ? index : NUM_0, decodeOpts, status);
     }
 
     if (status != SUCCESS || !IMG_NOT_NULL(pixelMap)) {
@@ -1521,7 +1507,7 @@ static std::shared_ptr<PixelMap> CreatePixelMapInner(ImageSourceNapi *thisPtr,
     return pixelMap;
 }
 
-static void CreatePixelMapExecute(napi_env env, void *data)
+static void CreatePixelMapExecute(napi_env env, void* data)
 {
     IMAGE_LOGD("CreatePixelMapExecute IN");
     if (data == nullptr) {
@@ -1540,8 +1526,8 @@ static void CreatePixelMapExecute(napi_env env, void *data)
         return;
     }
 
-    context->rPixelMap = CreatePixelMapInner(context->constructor_, context->rImageSource,
-        context->index, context->decodeOpts, context->status);
+    context->rPixelMap = CreatePixelMapInner(
+        context->constructor_, context->rImageSource, context->index, context->decodeOpts, context->status);
 
     if (context->status != SUCCESS) {
         context->errMsg = "Create PixelMap error";
@@ -1550,7 +1536,7 @@ static void CreatePixelMapExecute(napi_env env, void *data)
     IMAGE_LOGD("CreatePixelMapExecute OUT");
 }
 
-static void CreatePixelMapComplete(napi_env env, napi_status status, void *data)
+static void CreatePixelMapComplete(napi_env env, napi_status status, void* data)
 {
     IMAGE_LOGD("CreatePixelMapComplete IN");
     napi_value result = nullptr;
@@ -1565,7 +1551,7 @@ static void CreatePixelMapComplete(napi_env env, napi_status status, void *data)
     ImageSourceCallbackRoutine(env, context, result);
 }
 
-static napi_value CreatePixelMapCompleteSync(napi_env env, napi_status status, ImageSourceSyncContext *context)
+static napi_value CreatePixelMapCompleteSync(napi_env env, napi_status status, ImageSourceSyncContext* context)
 {
     IMAGE_LOGD("CreatePixelMapCompleteSync IN");
     napi_value result = nullptr;
@@ -1587,7 +1573,7 @@ napi_value ImageSourceNapi::CreatePixelMap(napi_env env, napi_callback_info info
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, thisVar), nullptr, IMAGE_LOGE("fail to get thisVar"));
@@ -1596,20 +1582,20 @@ napi_value ImageSourceNapi::CreatePixelMap(napi_env env, napi_callback_info info
     std::unique_ptr<ImageSourceAsyncContext> asyncContext = std::make_unique<ImageSourceAsyncContext>();
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->constructor_));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_->nativeImgSrc),
-        nullptr, IMAGE_LOGE("fail to unwrap nativeImgSrc"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_->nativeImgSrc), nullptr,
+        IMAGE_LOGE("fail to unwrap nativeImgSrc"));
     asyncContext->rImageSource = asyncContext->constructor_->nativeImgSrc;
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rImageSource),
-        nullptr, IMAGE_LOGE("empty native rImageSource"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->rImageSource), nullptr, IMAGE_LOGE("empty native rImageSource"));
 
     if (argCount == NUM_0) {
         IMAGE_LOGD("CreatePixelMap with no arg");
     } else if (argCount == NUM_1 || argCount == NUM_2) {
         if (ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_object) {
-            if (!ParseDecodeOptions(env, argValue[NUM_0], &(asyncContext->decodeOpts),
-                                    &(asyncContext->index), asyncContext->errMsg)) {
+            if (!ParseDecodeOptions(
+                    env, argValue[NUM_0], &(asyncContext->decodeOpts), &(asyncContext->index), asyncContext->errMsg)) {
                 IMAGE_LOGE("DecodeOptions mismatch");
             }
         }
@@ -1627,11 +1613,10 @@ napi_value ImageSourceNapi::CreatePixelMap(napi_env env, napi_callback_info info
     }
 
     ImageNapiUtils::HicheckerReport();
-    IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "CreatePixelMap", CreatePixelMapExecute,
-        CreatePixelMapComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
+    IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "CreatePixelMap", CreatePixelMapExecute, CreatePixelMapComplete,
+        asyncContext, asyncContext->work, napi_qos_user_initiated);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1642,7 +1627,7 @@ napi_value ImageSourceNapi::CreatePixelMapSync(napi_env env, napi_callback_info 
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = NUM_1;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, thisVar), nullptr, IMAGE_LOGE("fail to get thisVar"));
@@ -1650,17 +1635,17 @@ napi_value ImageSourceNapi::CreatePixelMapSync(napi_env env, napi_callback_info 
 
     std::unique_ptr<ImageSourceSyncContext> syncContext = std::make_unique<ImageSourceSyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&syncContext->constructor_));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, syncContext->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, syncContext->constructor_->nativeImgSrc),
-        nullptr, IMAGE_LOGE("fail to unwrap nativeImgSrc"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, syncContext->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, syncContext->constructor_->nativeImgSrc), nullptr,
+        IMAGE_LOGE("fail to unwrap nativeImgSrc"));
 
     if (argCount == NUM_0) {
         IMAGE_LOGD("CreatePixelMap with no arg");
     } else if (argCount == NUM_1) {
         if (ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_object) {
-            if (!ParseDecodeOptions(env, argValue[NUM_0], &(syncContext->decodeOpts),
-                                    &(syncContext->index), syncContext->errMsg)) {
+            if (!ParseDecodeOptions(
+                    env, argValue[NUM_0], &(syncContext->decodeOpts), &(syncContext->index), syncContext->errMsg)) {
                 IMAGE_LOGE("DecodeOptions mismatch");
                 syncContext->errMsg = "DecodeOptions mismatch";
                 return result;
@@ -1677,8 +1662,7 @@ napi_value ImageSourceNapi::CreatePixelMapSync(napi_env env, napi_callback_info 
     }
     result = CreatePixelMapCompleteSync(env, status, static_cast<ImageSourceSyncContext*>((syncContext).get()));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create PixelMap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create PixelMap"));
     return result;
 }
 
@@ -1699,14 +1683,14 @@ static bool ParsePropertyOptions(napi_env env, napi_value root, ImageSourceAsync
     return true;
 }
 
-static void ModifyImagePropertyComplete(napi_env env, napi_status status, ImageSourceAsyncContext *context)
+static void ModifyImagePropertyComplete(napi_env env, napi_status status, ImageSourceAsyncContext* context)
 {
     if (context == nullptr) {
         IMAGE_LOGE("context is nullptr");
         return;
     }
 
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
     napi_get_undefined(env, &result[NUM_0]);
     napi_get_undefined(env, &result[NUM_1]);
     napi_value retVal;
@@ -1716,18 +1700,18 @@ static void ModifyImagePropertyComplete(napi_env env, napi_status status, ImageS
     } else {
         if (context->status == ERR_MEDIA_WRITE_PARCEL_FAIL) {
             if (context->fdIndex != -1) {
-                ImageNapiUtils::CreateErrorObj(env, result[NUM_0], context->status,
-                    "Create Fd without write permission!");
+                ImageNapiUtils::CreateErrorObj(
+                    env, result[NUM_0], context->status, "Create Fd without write permission!");
             } else {
-                ImageNapiUtils::CreateErrorObj(env, result[0], context->status,
-                    "The EXIF data failed to be written to the file.");
+                ImageNapiUtils::CreateErrorObj(
+                    env, result[0], context->status, "The EXIF data failed to be written to the file.");
             }
         } else if (context->status == ERR_MEDIA_OUT_OF_RANGE) {
-            ImageNapiUtils::CreateErrorObj(env, result[NUM_0], context->status,
-                "The given buffer size is too small to add new exif data!");
+            ImageNapiUtils::CreateErrorObj(
+                env, result[NUM_0], context->status, "The given buffer size is too small to add new exif data!");
         } else if (context->status == ERR_IMAGE_DECODE_EXIF_UNSUPPORT) {
-            ImageNapiUtils::CreateErrorObj(env, result[NUM_0], context->status,
-                "The exif data format is not standard, so modify it failed!");
+            ImageNapiUtils::CreateErrorObj(
+                env, result[NUM_0], context->status, "The exif data format is not standard, so modify it failed!");
         } else if (context->status == ERR_MEDIA_VALUE_INVALID) {
             ImageNapiUtils::CreateErrorObj(env, result[NUM_0], context->status, context->errMsg);
         }
@@ -1752,7 +1736,7 @@ static void ModifyImagePropertyComplete(napi_env env, napi_status status, ImageS
     context = nullptr;
 }
 
-static void GenerateErrMsg(ImageSourceAsyncContext *context, std::string &errMsg)
+static void GenerateErrMsg(ImageSourceAsyncContext* context, std::string& errMsg)
 {
     if (context == nullptr) {
         return;
@@ -1799,14 +1783,14 @@ static void GenerateErrMsg(ImageSourceAsyncContext *context, std::string &errMsg
     }
 }
 
-static void GetImagePropertyComplete(napi_env env, napi_status status, ImageSourceAsyncContext *context)
+static void GetImagePropertyComplete(napi_env env, napi_status status, ImageSourceAsyncContext* context)
 {
     if (context == nullptr) {
         IMAGE_LOGE("context is nullptr");
         return;
     }
 
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -1828,8 +1812,8 @@ static void GetImagePropertyComplete(napi_env env, napi_status status, ImageSour
             ImageNapiUtils::CreateErrorObj(env, result[NUM_0], context->status, errMsg);
 
             if (!context->defaultValueStr.empty()) {
-                napi_create_string_utf8(env, context->defaultValueStr.c_str(),
-                    context->defaultValueStr.length(), &result[NUM_1]);
+                napi_create_string_utf8(
+                    env, context->defaultValueStr.c_str(), context->defaultValueStr.length(), &result[NUM_1]);
                 context->status = SUCCESS;
             }
         }
@@ -1858,7 +1842,7 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContext(napi_env env, napi
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     size_t argCount = NUM_3;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMAGE_LOGD("GetImageProperty argCount is [%{public}zu]", argCount);
@@ -1868,13 +1852,11 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContext(napi_env env, napi
     std::unique_ptr<ImageSourceAsyncContext> context = std::make_unique<ImageSourceAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&context->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
 
     context->rImageSource = context->constructor_->nativeImgSrc;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->rImageSource),
-        nullptr, IMAGE_LOGE("empty native rImageSource"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->rImageSource), nullptr, IMAGE_LOGE("empty native rImageSource"));
 
     if (argCount < NUM_1 || argCount > NUM_3) {
         IMAGE_LOGE("argCount mismatch");
@@ -1884,7 +1866,8 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContext(napi_env env, napi
         context->keyStr = GetStringArgument(env, argValue[NUM_0]);
     } else if (ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_object) {
         context->keyStrArray = GetStringArrayArgument(env, argValue[NUM_0]);
-        if (context->keyStrArray.size() == 0) return nullptr;
+        if (context->keyStrArray.size() == 0)
+            return nullptr;
         context->isBatch = true;
     } else {
         IMAGE_LOGE("arg 0 type mismatch");
@@ -1892,8 +1875,8 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContext(napi_env env, napi
     }
     if (argCount == NUM_2 || argCount == NUM_3) {
         if (ImageNapiUtils::getType(env, argValue[NUM_1]) == napi_object) {
-            IMG_NAPI_CHECK_RET_D(ParsePropertyOptions(env, argValue[NUM_1], context.get()),
-                                 nullptr, IMAGE_LOGE("PropertyOptions mismatch"));
+            IMG_NAPI_CHECK_RET_D(ParsePropertyOptions(env, argValue[NUM_1], context.get()), nullptr,
+                IMAGE_LOGE("PropertyOptions mismatch"));
         }
         if (ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
             napi_create_reference(env, argValue[argCount - 1], refCount, &context->callbackRef);
@@ -1902,7 +1885,7 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContext(napi_env env, napi
     return context;
 }
 
-static uint32_t CheckExifDataValue(const std::string &key, const std::string &value, std::string &errorInfo)
+static uint32_t CheckExifDataValue(const std::string& key, const std::string& value, std::string& errorInfo)
 {
     auto status = static_cast<uint32_t>(ExifMetadatFormatter::Validate(key, value));
     if (status != SUCCESS) {
@@ -1912,7 +1895,7 @@ static uint32_t CheckExifDataValue(const std::string &key, const std::string &va
     return status;
 }
 
-static void ModifyImagePropertiesExecute(napi_env env, void *data)
+static void ModifyImagePropertiesExecute(napi_env env, void* data)
 {
     auto context = static_cast<ImageSourceAsyncContext*>(data);
     if (context == nullptr) {
@@ -1921,7 +1904,7 @@ static void ModifyImagePropertiesExecute(napi_env env, void *data)
     }
     uint32_t status = SUCCESS;
     for (auto recordIterator = context->kVStrArray.begin(); recordIterator != context->kVStrArray.end();
-        ++recordIterator) {
+         ++recordIterator) {
         IMAGE_LOGD("CheckExifDataValue");
         status = CheckExifDataValue(recordIterator->first, recordIterator->second, context->errMsg);
         IMAGE_LOGD("Check ret status: %{public}d", status);
@@ -1931,15 +1914,14 @@ static void ModifyImagePropertiesExecute(napi_env env, void *data)
             continue;
         }
         if (!IsSameTextStr(context->pathName, "")) {
-            status = context->rImageSource->ModifyImageProperty(0, recordIterator->first,
-                recordIterator->second, context->pathName);
+            status = context->rImageSource->ModifyImageProperty(
+                0, recordIterator->first, recordIterator->second, context->pathName);
         } else if (context->fdIndex != -1) {
-            status = context->rImageSource->ModifyImageProperty(0, recordIterator->first,
-                recordIterator->second, context->fdIndex);
+            status = context->rImageSource->ModifyImageProperty(
+                0, recordIterator->first, recordIterator->second, context->fdIndex);
         } else if (context->sourceBuffer != nullptr) {
-            status = context->rImageSource->ModifyImageProperty(0, recordIterator->first,
-                recordIterator->second, static_cast<uint8_t *>(context->sourceBuffer),
-                context->sourceBufferSize);
+            status = context->rImageSource->ModifyImageProperty(0, recordIterator->first, recordIterator->second,
+                static_cast<uint8_t*>(context->sourceBuffer), context->sourceBufferSize);
         } else {
             context->errMsgArray.insert(std::make_pair(ERROR, recordIterator->first));
             IMAGE_LOGE("There is no image source!");
@@ -1952,7 +1934,7 @@ static void ModifyImagePropertiesExecute(napi_env env, void *data)
     context->status = context->errMsgArray.size() > 0 ? ERROR : SUCCESS;
 }
 
-static void ModifyImagePropertyExecute(napi_env env, void *data)
+static void ModifyImagePropertyExecute(napi_env env, void* data)
 {
     auto context = static_cast<ImageSourceAsyncContext*>(data);
     if (context == nullptr) {
@@ -1968,22 +1950,21 @@ static void ModifyImagePropertyExecute(napi_env env, void *data)
         return;
     }
     if (!IsSameTextStr(context->pathName, "")) {
-        context->status = context->rImageSource->ModifyImageProperty(context->index,
-            context->keyStr, context->valueStr, context->pathName);
+        context->status = context->rImageSource->ModifyImageProperty(
+            context->index, context->keyStr, context->valueStr, context->pathName);
     } else if (context->fdIndex != -1) {
-        context->status = context->rImageSource->ModifyImageProperty(context->index,
-            context->keyStr, context->valueStr, context->fdIndex);
+        context->status = context->rImageSource->ModifyImageProperty(
+            context->index, context->keyStr, context->valueStr, context->fdIndex);
     } else if (context->sourceBuffer != nullptr) {
-        context->status = context->rImageSource->ModifyImageProperty(context->index,
-            context->keyStr, context->valueStr, static_cast<uint8_t *>(context->sourceBuffer),
-            context->sourceBufferSize);
+        context->status = context->rImageSource->ModifyImageProperty(context->index, context->keyStr, context->valueStr,
+            static_cast<uint8_t*>(context->sourceBuffer), context->sourceBufferSize);
     } else {
         context->status = ERROR;
         IMAGE_LOGE("There is no image source!");
     }
 }
 
-static void GetImagePropertiesExecute(napi_env env, void *data)
+static void GetImagePropertiesExecute(napi_env env, void* data)
 {
     auto context = static_cast<ImageSourceAsyncContext*>(data);
     if (context == nullptr) {
@@ -2002,7 +1983,7 @@ static void GetImagePropertiesExecute(napi_env env, void *data)
             IMAGE_LOGE("errCode: %{public}u , exif key: %{public}s", status, keyStrIt->c_str());
         }
     }
-     context->status = context->kVStrArray.size() == context->errMsgArray.size() ? ERROR : SUCCESS;
+    context->status = context->kVStrArray.size() == context->errMsgArray.size() ? ERROR : SUCCESS;
 }
 
 static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForModify(napi_env env, napi_callback_info info)
@@ -2010,7 +1991,7 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForModify(napi_env 
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_4] = {0};
+    napi_value argValue[NUM_4] = { 0 };
     size_t argCount = NUM_4;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
@@ -2027,7 +2008,8 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForModify(napi_env 
         context->keyStr = GetStringArgument(env, argValue[NUM_0]);
     } else if (ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_object) {
         context->kVStrArray = GetRecordArgument(env, argValue[NUM_0]);
-        if (context->kVStrArray.size() == 0) return nullptr;
+        if (context->kVStrArray.size() == 0)
+            return nullptr;
         context->isBatch = true;
     } else {
         IMAGE_LOGE("arg 0 type mismatch");
@@ -2043,8 +2025,8 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForModify(napi_env 
     }
     if (argCount == NUM_3 || argCount == NUM_4) {
         if (ImageNapiUtils::getType(env, argValue[NUM_2]) == napi_object) {
-            IMG_NAPI_CHECK_RET_D(ParsePropertyOptions(env, argValue[NUM_2], context.get()),
-                nullptr, IMAGE_LOGE("PropertyOptions mismatch"));
+            IMG_NAPI_CHECK_RET_D(ParsePropertyOptions(env, argValue[NUM_2], context.get()), nullptr,
+                IMAGE_LOGE("PropertyOptions mismatch"));
         }
         if (ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
             napi_create_reference(env, argValue[argCount - 1], refCount, &context->callbackRef);
@@ -2074,21 +2056,16 @@ napi_value ImageSourceNapi::ModifyImageProperty(napi_env env, napi_callback_info
         napi_get_undefined(env, &result);
     }
     if (asyncContext->isBatch) {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ModifyImageProperties",
-            ModifyImagePropertiesExecute,
-            reinterpret_cast<napi_async_complete_callback>(ModifyImagePropertyComplete),
-            asyncContext,
+        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ModifyImageProperties", ModifyImagePropertiesExecute,
+            reinterpret_cast<napi_async_complete_callback>(ModifyImagePropertyComplete), asyncContext,
             asyncContext->work);
     } else {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ModifyImageProperty",
-            ModifyImagePropertyExecute,
-            reinterpret_cast<napi_async_complete_callback>(ModifyImagePropertyComplete),
-            asyncContext,
+        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ModifyImageProperty", ModifyImagePropertyExecute,
+            reinterpret_cast<napi_async_complete_callback>(ModifyImagePropertyComplete), asyncContext,
             asyncContext->work);
     }
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -2111,33 +2088,27 @@ napi_value ImageSourceNapi::GetImageProperty(napi_env env, napi_callback_info in
     }
 
     if (asyncContext->isBatch) {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetImageProperties",
-            GetImagePropertiesExecute,
-            reinterpret_cast<napi_async_complete_callback>(GetImagePropertyComplete),
-            asyncContext,
-            asyncContext->work);
+        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetImageProperties", GetImagePropertiesExecute,
+            reinterpret_cast<napi_async_complete_callback>(GetImagePropertyComplete), asyncContext, asyncContext->work);
     } else {
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetImageProperty",
-            [](napi_env env, void *data) {
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "GetImageProperty",
+            [](napi_env env, void* data) {
                 auto context = static_cast<ImageSourceAsyncContext*>(data);
-                context->status = context->rImageSource->GetImagePropertyString(context->index,
-                                                                                context->keyStr,
-                                                                                context->valueStr);
+                context->status =
+                    context->rImageSource->GetImagePropertyString(context->index, context->keyStr, context->valueStr);
             },
-            reinterpret_cast<napi_async_complete_callback>(GetImagePropertyComplete),
-            asyncContext,
-            asyncContext->work);
+            reinterpret_cast<napi_async_complete_callback>(GetImagePropertyComplete), asyncContext, asyncContext->work);
     }
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
-static void UpdateDataExecute(napi_env env, void *data)
+static void UpdateDataExecute(napi_env env, void* data)
 {
     auto context = static_cast<ImageSourceAsyncContext*>(data);
-    uint8_t *buffer = static_cast<uint8_t*>(context->updataBuffer);
+    uint8_t* buffer = static_cast<uint8_t*>(context->updataBuffer);
     if (context->updataBufferOffset < context->updataBufferSize) {
         buffer = buffer + context->updataBufferOffset;
     }
@@ -2145,8 +2116,7 @@ static void UpdateDataExecute(napi_env env, void *data)
     uint32_t lastSize = context->updataBufferSize - context->updataBufferOffset;
     uint32_t size = context->updataLength < lastSize ? context->updataLength : lastSize;
 
-    uint32_t res = context->rImageSource->UpdateData(buffer, size,
-                                                     context->isCompleted);
+    uint32_t res = context->rImageSource->UpdateData(buffer, size, context->isCompleted);
     context->isSuccess = res == 0;
     if (context->isSuccess && context->constructor_ != nullptr) {
         auto incPixelMap = context->constructor_->GetIncrementalPixelMap();
@@ -2164,7 +2134,7 @@ static void UpdateDataExecute(napi_env env, void *data)
     }
 }
 
-static void UpdateDataComplete(napi_env env, napi_status status, void *data)
+static void UpdateDataComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     napi_create_object(env, &result);
@@ -2191,7 +2161,7 @@ napi_value ImageSourceNapi::UpdateData(napi_env env, napi_callback_info info)
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_5] = {0};
+    napi_value argValue[NUM_5] = { 0 };
     size_t argCount = 5;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMAGE_LOGD("UpdateData argCount is [%{public}zu]", argCount);
@@ -2201,22 +2171,21 @@ napi_value ImageSourceNapi::UpdateData(napi_env env, napi_callback_info info)
     std::unique_ptr<ImageSourceAsyncContext> asyncContext = std::make_unique<ImageSourceAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
 
     asyncContext->rImageSource = asyncContext->constructor_->nativeImgSrc;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rImageSource),
-        nullptr, IMAGE_LOGE("empty native rImageSource"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->rImageSource), nullptr, IMAGE_LOGE("empty native rImageSource"));
     IMAGE_LOGD("UpdateData argCount %{public}zu", argCount);
     if (argCount > NUM_0 && isNapiTypedArray(env, argValue[NUM_0])) {
         IMAGE_LOGI("UpdateData napi_get_arraybuffer_info ");
         napi_typedarray_type type;
         napi_value arraybuffer;
         size_t offset;
-        status = napi_get_typedarray_info(env, argValue[NUM_0], &type,
-            &(asyncContext->updataBufferSize), &(asyncContext->updataBuffer),
-            &arraybuffer, &offset);
+        status = napi_get_typedarray_info(env, argValue[NUM_0], &type, &(asyncContext->updataBufferSize),
+            &(asyncContext->updataBuffer), &arraybuffer, &offset);
     }
 
     if (argCount >= NUM_2 && ImageNapiUtils::getType(env, argValue[NUM_1]) == napi_boolean) {
@@ -2255,15 +2224,14 @@ napi_value ImageSourceNapi::UpdateData(napi_env env, napi_callback_info info)
         napi_get_undefined(env, &result);
     }
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "UpdateData",
-        UpdateDataExecute, UpdateDataComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "UpdateData", UpdateDataExecute, UpdateDataComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
-static void ReleaseComplete(napi_env env, napi_status status, void *data)
+static void ReleaseComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -2283,7 +2251,7 @@ napi_value ImageSourceNapi::Release(napi_env env, napi_callback_info info)
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
 
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
@@ -2293,8 +2261,8 @@ napi_value ImageSourceNapi::Release(napi_env env, napi_callback_info info)
     std::unique_ptr<ImageSourceAsyncContext> asyncContext = std::make_unique<ImageSourceAsyncContext>();
     status = napi_remove_wrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->constructor_), result,
-        IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->constructor_), result, IMAGE_LOGE("fail to unwrap context"));
 
     IMAGE_LOGD("Release argCount is [%{public}zu]", argCount);
     if (argCount == 1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_function) {
@@ -2305,8 +2273,8 @@ napi_value ImageSourceNapi::Release(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(asyncContext->deferred), &result);
     }
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "Release",
-        [](napi_env env, void *data) {}, ReleaseComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "Release", [](napi_env env, void* data) {}, ReleaseComplete, asyncContext, asyncContext->work);
     IMAGE_LOGD("Release exit");
     return result;
 }
@@ -2326,7 +2294,7 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForList(napi_env en
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     size_t argCount = NUM_3;
 
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
@@ -2337,13 +2305,11 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForList(napi_env en
     std::unique_ptr<ImageSourceAsyncContext> context = std::make_unique<ImageSourceAsyncContext>();
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&context->constructor_));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_),
-        nullptr, IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->constructor_), nullptr, IMAGE_LOGE("fail to unwrap context"));
 
     context->rImageSource = context->constructor_->nativeImgSrc;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->rImageSource),
-        nullptr, IMAGE_LOGE("empty native rImageSource"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, context->rImageSource), nullptr, IMAGE_LOGE("empty native rImageSource"));
 
     if (argCount > NUM_2) {
         IMAGE_LOGE("argCount mismatch");
@@ -2353,8 +2319,7 @@ static std::unique_ptr<ImageSourceAsyncContext> UnwrapContextForList(napi_env en
     if (argCount > NUM_0) {
         if (ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_object) {
             IMAGE_LOGD("UnwrapContextForList object");
-            if (!ParseDecodeOptions(env, argValue[NUM_0], &(context->decodeOpts),
-                                    &(context->index), context->errMsg)) {
+            if (!ParseDecodeOptions(env, argValue[NUM_0], &(context->decodeOpts), &(context->index), context->errMsg)) {
                 IMAGE_LOGE("DecodeOptions mismatch");
             }
         }
@@ -2439,7 +2404,7 @@ STATIC_COMPLETE_FUNC(CreatePixelMapList)
         IMAGE_LOGD("CreatePixelMapListComplete array");
         napi_create_array(env, &result);
         size_t i = 0;
-        for (auto &pixelMap : *context->pixelMaps.get()) {
+        for (auto& pixelMap : *context->pixelMaps.get()) {
             auto napiPixelMap = PixelMapNapi::CreatePixelMap(env, std::move(pixelMap));
             napi_set_element(env, result, i, napiPixelMap);
             i++;
@@ -2461,8 +2426,7 @@ napi_value ImageSourceNapi::CreatePixelMapList(napi_env env, napi_callback_info 
 
     auto asyncContext = UnwrapContextForList(env, info);
     if (asyncContext == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL,
-            "async context unwrap failed");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL, "async context unwrap failed");
     }
 
     napi_value result = nullptr;
@@ -2547,8 +2511,7 @@ napi_value ImageSourceNapi::GetDelayTime(napi_env env, napi_callback_info info)
 
     auto asyncContext = UnwrapContextForList(env, info);
     if (asyncContext == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL,
-            "async context unwrap failed");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL, "async context unwrap failed");
     }
 
     napi_value result = nullptr;
@@ -2560,8 +2523,8 @@ napi_value ImageSourceNapi::GetDelayTime(napi_env env, napi_callback_info info)
     }
 
     napi_status status;
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetDelayTime", GetDelayTimeExec,
-        GetDelayTimeComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "GetDelayTime", GetDelayTimeExec, GetDelayTimeComplete, asyncContext, asyncContext->work);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
 
     return result;
@@ -2631,8 +2594,7 @@ napi_value ImageSourceNapi::GetDisposalType(napi_env env, napi_callback_info inf
 
     auto asyncContext = UnwrapContextForList(env, info);
     if (asyncContext == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL,
-            "async context unwrap failed");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL, "async context unwrap failed");
     }
 
     napi_value result = nullptr;
@@ -2644,8 +2606,8 @@ napi_value ImageSourceNapi::GetDisposalType(napi_env env, napi_callback_info inf
     }
 
     napi_status status;
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetDisposalType", GetDisposalTypeExec,
-        GetDisposalTypeComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "GetDisposalType", GetDisposalTypeExec, GetDisposalTypeComplete, asyncContext, asyncContext->work);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
 
     return result;
@@ -2708,8 +2670,7 @@ napi_value ImageSourceNapi::GetFrameCount(napi_env env, napi_callback_info info)
 
     auto asyncContext = UnwrapContextForList(env, info);
     if (asyncContext == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL,
-            "async context unwrap failed");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL, "async context unwrap failed");
     }
 
     napi_value result = nullptr;
@@ -2721,8 +2682,8 @@ napi_value ImageSourceNapi::GetFrameCount(napi_env env, napi_callback_info info)
     }
 
     napi_status status;
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetFrameCount", GetFrameCountExec,
-        GetFrameCountComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "GetFrameCount", GetFrameCountExec, GetFrameCountComplete, asyncContext, asyncContext->work);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
 
     return result;
@@ -2770,5 +2731,5 @@ ImageResource ImageSourceNapi::GetImageResource()
 {
     return resource_;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

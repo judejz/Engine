@@ -135,10 +135,10 @@ public:
     explicit UniError(ELegacy eLegacy);
     explicit UniError(int ePosix);
     explicit UniError(int ePosix, bool throwCode);
-    UniError(const UniError &) = default;
+    UniError(const UniError&) = default;
     ~UniError() = default;
 
-    UniError &operator = (const UniError &) = default;
+    UniError& operator=(const UniError&) = default;
 
     explicit operator bool() const;
 

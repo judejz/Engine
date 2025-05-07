@@ -32,6 +32,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     static sptr<Window> window;
     static std::shared_ptr<RSCanvasNode> canvasNode;

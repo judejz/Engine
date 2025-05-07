@@ -70,7 +70,7 @@ public:
 
     void ReleaseSurface() override;
 
-    void SetSurfaceDelegate(const sptr<OHOS::SurfaceDelegate> &surfaceDelegate)
+    void SetSurfaceDelegate(const sptr<OHOS::SurfaceDelegate>& surfaceDelegate)
     {
         surfaceDelegate_ = surfaceDelegate;
     }
@@ -107,7 +107,7 @@ public:
     explicit SpanstringConvertHtmlImpl(int32_t instanceId) : instanceId_(instanceId) {}
     ~SpanstringConvertHtmlImpl() = default;
 
-    virtual std::string SpanstringConvertHtml(const std::vector<uint8_t> &content) override;
+    virtual std::string SpanstringConvertHtml(const std::vector<uint8_t>& content) override;
 
     void SetWebDelegate(const WeakPtr<WebDelegate>& delegate)
     {
@@ -119,9 +119,7 @@ private:
     int32_t instanceId_ = -1;
 };
 
-class WebClientImpl :
-    public std::enable_shared_from_this<WebClientImpl>,
-    public OHOS::NWeb::NWebHandler {
+class WebClientImpl : public std::enable_shared_from_this<WebClientImpl>, public OHOS::NWeb::NWebHandler {
 public:
     WebClientImpl() = default;
     ~WebClientImpl() = default;
@@ -134,30 +132,25 @@ public:
     void OnPageLoadBegin(const std::string& url) override;
     void OnPageLoadEnd(int httpStatusCode, const std::string& url) override;
     void OnLoadingProgress(int newProgress) override;
-    void OnPageTitle(const std::string &title) override;
+    void OnPageTitle(const std::string& title) override;
     void OnGeolocationHide() override;
     void OnFullScreenExit() override;
     void OnFullScreenEnter(std::shared_ptr<NWeb::NWebFullScreenExitHandler> handler) override;
-    void OnFullScreenEnterWithVideoSize(std::shared_ptr<NWeb::NWebFullScreenExitHandler> handler,
-        int videoNaturalWidth, int videoNaturalHeight) override;
-    void OnGeolocationShow(const std::string& origin,
-        std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface> callback) override;
+    void OnFullScreenEnterWithVideoSize(std::shared_ptr<NWeb::NWebFullScreenExitHandler> handler, int videoNaturalWidth,
+        int videoNaturalHeight) override;
+    void OnGeolocationShow(
+        const std::string& origin, std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface> callback) override;
 
-    bool OnAlertDialogByJS(const std::string &url,
-                           const std::string &message,
-                           std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
-    bool OnBeforeUnloadByJS(const std::string &url,
-                            const std::string &message,
-                            std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
-    bool OnConfirmDialogByJS(const std::string &url,
-                             const std::string &message,
-                             std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
-    bool OnPromptDialogByJS(const std::string &url,
-                             const std::string &message,
-                             const std::string &defaultValue,
-                             std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
+    bool OnAlertDialogByJS(
+        const std::string& url, const std::string& message, std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
+    bool OnBeforeUnloadByJS(
+        const std::string& url, const std::string& message, std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
+    bool OnConfirmDialogByJS(
+        const std::string& url, const std::string& message, std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
+    bool OnPromptDialogByJS(const std::string& url, const std::string& message, const std::string& defaultValue,
+        std::shared_ptr<NWeb::NWebJSDialogResult> result) override;
     bool OnFileSelectorShow(std::shared_ptr<NWeb::NWebStringVectorValueCallback> callback,
-                            std::shared_ptr<NWeb::NWebFileSelectorParams> params) override;
+        std::shared_ptr<NWeb::NWebFileSelectorParams> params) override;
 
     bool OnFocus() override;
     bool OnFocus(OHOS::NWeb::NWebFocusSource source) override;
@@ -168,62 +161,45 @@ public:
     void OnRenderExited(OHOS::NWeb::RenderExitReason reason) override;
     void OnRefreshAccessedHistory(const std::string& url, bool isReload) override;
     bool OnHandleInterceptRequest(std::shared_ptr<OHOS::NWeb::NWebUrlResourceRequest> request,
-                                  std::shared_ptr<OHOS::NWeb::NWebUrlResourceResponse> response) override;
+        std::shared_ptr<OHOS::NWeb::NWebUrlResourceResponse> response) override;
     bool OnHandleInterceptUrlLoading(std::shared_ptr<OHOS::NWeb::NWebUrlResourceRequest> request) override;
     void OnResource(const std::string& url) override;
     void OnScaleChanged(float oldScaleFactor, float newScaleFactor) override;
     void OnScroll(double xOffset, double yOffset) override;
-    bool OnHttpAuthRequestByJS(std::shared_ptr<NWeb::NWebJSHttpAuthResult> result, const std::string &host,
-        const std::string &realm) override;
-    bool OnSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSSslErrorResult> result,
-        OHOS::NWeb::SslError error) override;
-    bool OnAllSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSAllSslErrorResult> result,
-        OHOS::NWeb::SslError error,
-        const std::string& url,
-        const std::string& originalUrl,
-        const std::string& referrer,
-        bool isFatalError,
+    bool OnHttpAuthRequestByJS(
+        std::shared_ptr<NWeb::NWebJSHttpAuthResult> result, const std::string& host, const std::string& realm) override;
+    bool OnSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSSslErrorResult> result, OHOS::NWeb::SslError error) override;
+    bool OnAllSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSAllSslErrorResult> result, OHOS::NWeb::SslError error,
+        const std::string& url, const std::string& originalUrl, const std::string& referrer, bool isFatalError,
         bool isMainFrame) override;
-    bool OnSslSelectCertRequestByJS(
-        std::shared_ptr<NWeb::NWebJSSslSelectCertResult> result,
-        const std::string& host,
-        int32_t port,
-        const std::vector<std::string>& keyTypes,
-        const std::vector<std::string>& issuers) override;
+    bool OnSslSelectCertRequestByJS(std::shared_ptr<NWeb::NWebJSSslSelectCertResult> result, const std::string& host,
+        int32_t port, const std::vector<std::string>& keyTypes, const std::vector<std::string>& issuers) override;
     void OnPermissionRequest(std::shared_ptr<NWeb::NWebAccessRequest> request) override;
     bool RunContextMenu(std::shared_ptr<NWeb::NWebContextMenuParams> params,
         std::shared_ptr<NWeb::NWebContextMenuCallback> callback) override;
     void UpdateClippedSelectionBounds(int x, int y, int w, int h) override;
     bool RunQuickMenu(std::shared_ptr<NWeb::NWebQuickMenuParams> params,
-                      std::shared_ptr<NWeb::NWebQuickMenuCallback> callback) override;
+        std::shared_ptr<NWeb::NWebQuickMenuCallback> callback) override;
     void OnQuickMenuDismissed() override;
     void HideHandleAndQuickMenuIfNecessary(bool hide) override;
-    void OnTouchSelectionChanged(
-        std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+    void OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
         std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle) override;
     bool OnDragAndDropData(const void* data, size_t len, std::shared_ptr<NWeb::NWebImageOptions> opt) override;
     bool OnDragAndDropDataUdmf(std::shared_ptr<NWeb::NWebDragData> dragData) override;
     void UpdateDragCursor(NWeb::NWebDragData::DragOperation op) override;
-    void OnWindowNewByJS(
-        const std::string& targetUrl,
-        bool isAlert,
-        bool isUserTrigger,
+    void OnWindowNewByJS(const std::string& targetUrl, bool isAlert, bool isUserTrigger,
         std::shared_ptr<NWeb::NWebControllerHandler> handler) override;
     void OnWindowExitByJS() override;
     void OnPageVisible(const std::string& url) override;
     void OnDataResubmission(std::shared_ptr<NWeb::NWebDataResubmissionCallback> handler) override;
     void OnNavigationEntryCommitted(std::shared_ptr<NWeb::NWebLoadCommittedDetails> details) override;
-    void OnPageIcon(
-        const void* data,
-        size_t width,
-        size_t height,
-        NWeb::ImageColorType colorType,
+    void OnPageIcon(const void* data, size_t width, size_t height, NWeb::ImageColorType colorType,
         NWeb::ImageAlphaType alphaType) override;
     void OnDesktopIconUrl(const std::string& icon_url, bool precomposed) override;
     bool OnCursorChange(const NWeb::CursorType& type, std::shared_ptr<NWeb::NWebCursorInfo> info) override;
     void OnSelectPopupMenu(std::shared_ptr<NWeb::NWebSelectPopupMenuParam> params,
-                           std::shared_ptr<NWeb::NWebSelectPopupMenuCallback> callback) override;
+        std::shared_ptr<NWeb::NWebSelectPopupMenuCallback> callback) override;
     void OnAudioStateChanged(bool playing) override;
     void OnFirstContentfulPaint(int64_t navigationStartTick, int64_t firstContentfulPaintMs) override;
     void OnFirstMeaningfulPaint(std::shared_ptr<NWeb::NWebFirstMeaningfulPaintDetails> details) override;
@@ -232,8 +208,7 @@ public:
     void OnCompleteSwapWithNewSize() override;
     void OnResizeNotWork() override;
     void OnGetTouchHandleHotZone(std::shared_ptr<NWeb::NWebTouchHandleHotZone> hotZone) override;
-    void OnDateTimeChooserPopup(
-        std::shared_ptr<NWeb::NWebDateTimeChooser> chooser,
+    void OnDateTimeChooserPopup(std::shared_ptr<NWeb::NWebDateTimeChooser> chooser,
         const std::vector<std::shared_ptr<NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback) override;
     void OnDateTimeChooserClose() override;
@@ -247,12 +222,10 @@ public:
     bool FilterScrollEvent(const float x, const float y, const float xVelocity, const float yVelocity) override;
     void OnNativeEmbedLifecycleChange(std::shared_ptr<NWeb::NWebNativeEmbedDataInfo> dataInfo) override;
     void OnNativeEmbedGestureEvent(std::shared_ptr<NWeb::NWebNativeEmbedTouchEvent> event) override;
-    void OnIntelligentTrackingPreventionResult(
-        const std::string& websiteHost, const std::string& trackerHost) override;
+    void OnIntelligentTrackingPreventionResult(const std::string& websiteHost, const std::string& trackerHost) override;
     void OnTooltip(const std::string& tooltip) override;
     bool OnHandleOverrideUrlLoading(std::shared_ptr<OHOS::NWeb::NWebUrlResourceRequest> request) override;
-    bool OnOpenAppLink(const std::string& url,
-                       std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback) override;
+    bool OnOpenAppLink(const std::string& url, std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback) override;
     void OnShowAutofillPopup(
         const float offsetX, const float offsetY, const std::vector<std::string>& menu_items) override;
     void OnHideAutofillPopup() override;
@@ -281,9 +254,8 @@ public:
 
     void OnOverlayStateChanged(int offsetX, int offsetY, int rectWidth, int rectHeight) override;
 
-    void OnInterceptKeyboardAttach(
-        const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
-        const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType) override;
+    void OnInterceptKeyboardAttach(const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
+        const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType) override;
 
     void OnCustomKeyboardAttach() override;
 

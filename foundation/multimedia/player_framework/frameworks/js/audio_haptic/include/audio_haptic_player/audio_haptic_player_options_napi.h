@@ -32,7 +32,7 @@ public:
     static napi_value CreateAudioHapticPlayerOptionsWrapper(napi_env env, bool muteAudio, bool muteHaptics);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value IsAudioMute(napi_env env, napi_callback_info info);
     static napi_value SetAudioMute(napi_env env, napi_callback_info info);

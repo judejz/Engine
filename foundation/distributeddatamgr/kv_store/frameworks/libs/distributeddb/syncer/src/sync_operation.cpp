@@ -20,21 +20,12 @@
 #include "performance_analysis.h"
 
 namespace DistributedDB {
-SyncOperation::SyncOperation(uint32_t syncId, const std::vector<std::string> &devices,
-    int mode, const UserCallback &userCallback, bool isBlockSync)
-    : devices_(devices),
-      syncId_(syncId),
-      mode_(mode),
-      userCallback_(userCallback),
-      isBlockSync_(isBlockSync),
-      isAutoSync_(false),
-      isFinished_(false),
-      semaphore_(nullptr),
-      query_(QuerySyncObject()),
-      isQuerySync_(false),
+SyncOperation::SyncOperation(uint32_t syncId, const std::vector<std::string>& devices, int mode,
+    const UserCallback& userCallback, bool isBlockSync)
+    : devices_(devices), syncId_(syncId), mode_(mode), userCallback_(userCallback), isBlockSync_(isBlockSync),
+      isAutoSync_(false), isFinished_(false), semaphore_(nullptr), query_(QuerySyncObject()), isQuerySync_(false),
       isAutoSubscribe_(false)
-{
-}
+{}
 
 SyncOperation::~SyncOperation()
 {
@@ -47,7 +38,7 @@ int SyncOperation::Initialize()
 {
     LOGD("[SyncOperation] Init SyncOperation id:%d.", syncId_);
     AutoLock lockGuard(this);
-    for (const std::string &deviceId : devices_) {
+    for (const std::string& deviceId : devices_) {
         statuses_.insert(std::pair<std::string, int>(deviceId, OP_WAITING));
     }
 
@@ -68,17 +59,17 @@ int SyncOperation::Initialize()
     return E_OK;
 }
 
-void SyncOperation::SetOnSyncFinalize(const OnSyncFinalize &callback)
+void SyncOperation::SetOnSyncFinalize(const OnSyncFinalize& callback)
 {
     onFinalize_ = callback;
 }
 
-void SyncOperation::SetOnSyncFinished(const OnSyncFinished &callback)
+void SyncOperation::SetOnSyncFinished(const OnSyncFinished& callback)
 {
     onFinished_ = callback;
 }
 
-void SyncOperation::SetStatus(const std::string &deviceId, int status)
+void SyncOperation::SetStatus(const std::string& deviceId, int status)
 {
     LOGD("[SyncOperation] SetStatus dev %s{private} status %d", deviceId.c_str(), status);
     AutoLock lockGuard(this);
@@ -113,7 +104,7 @@ void SyncOperation::SetUnfinishedDevStatus(int status)
         LOGI("[SyncOperation] SetUnfinishedDevStatus already finished");
         return;
     }
-    for (auto &item : statuses_) {
+    for (auto& item : statuses_) {
         if (item.second >= OP_FINISHED_ALL) {
             continue;
         }
@@ -121,7 +112,7 @@ void SyncOperation::SetUnfinishedDevStatus(int status)
     }
 }
 
-int SyncOperation::GetStatus(const std::string &deviceId) const
+int SyncOperation::GetStatus(const std::string& deviceId) const
 {
     AutoLock lockGuard(this);
     auto iter = statuses_.find(deviceId);
@@ -152,7 +143,7 @@ void SyncOperation::Finished()
         isFinished_ = true;
         tmpStatus = statuses_;
     }
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordEnd(PT_TEST_RECORDS::RECORD_ACK_RECV_TO_USER_CALL_BACK);
     }
@@ -179,7 +170,7 @@ void SyncOperation::Finished()
     }
 }
 
-const std::vector<std::string> &SyncOperation::GetDevices() const
+const std::vector<std::string>& SyncOperation::GetDevices() const
 {
     return devices_;
 }
@@ -215,7 +206,7 @@ bool SyncOperation::IsAutoControlCmd() const
     return isAutoSubscribe_;
 }
 
-void SyncOperation::SetSyncContext(RefObject *context)
+void SyncOperation::SetSyncContext(RefObject* context)
 {
     RefObject::DecObjRef(context_);
     context_ = context;
@@ -225,7 +216,7 @@ void SyncOperation::SetSyncContext(RefObject *context)
 bool SyncOperation::CheckIsAllFinished() const
 {
     AutoLock lockGuard(this);
-    for (const auto &iter : statuses_) {
+    for (const auto& iter : statuses_) {
         if (iter.second < OP_FINISHED_ALL) {
             return false;
         }
@@ -241,7 +232,7 @@ void SyncOperation::Finalize()
     }
 }
 
-void SyncOperation::SetQuery(const QuerySyncObject &query)
+void SyncOperation::SetQuery(const QuerySyncObject& query)
 {
     std::lock_guard<std::mutex> lock(queryMutex_);
     query_ = query;
@@ -251,7 +242,7 @@ void SyncOperation::SetQuery(const QuerySyncObject &query)
     }
 }
 
-void SyncOperation::GetQuery(QuerySyncObject &targetObject) const
+void SyncOperation::GetQuery(QuerySyncObject& targetObject) const
 {
     std::lock_guard<std::mutex> lock(queryMutex_);
     targetObject = query_;
@@ -262,7 +253,7 @@ bool SyncOperation::IsQuerySync() const
     return isQuerySync_;
 }
 
-void SyncOperation::SetIdentifier(const std::vector<uint8_t> &identifier)
+void SyncOperation::SetIdentifier(const std::vector<uint8_t>& identifier)
 {
     identifier_.assign(identifier.begin(), identifier.end());
 }
@@ -276,24 +267,22 @@ struct SyncOperationStatusNode {
     int operationStatus = 0;
     DBStatus status = DBStatus::DB_ERROR;
 };
-}
+} // namespace
 
 SyncType SyncOperation::GetSyncType(int mode)
 {
-    static const SyncTypeNode syncTypeNodes[] = {
-        {static_cast<int>(SyncModeType::PUSH), SyncType::MANUAL_FULL_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::PULL), SyncType::MANUAL_FULL_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::PUSH_AND_PULL), SyncType::MANUAL_FULL_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::RESPONSE_PULL), SyncType::MANUAL_FULL_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::AUTO_PULL), SyncType::AUTO_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::AUTO_PUSH), SyncType::AUTO_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::QUERY_PUSH), SyncType::QUERY_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::QUERY_PULL), SyncType::QUERY_SYNC_TYPE},
-        {static_cast<int>(SyncModeType::QUERY_PUSH_PULL), SyncType::QUERY_SYNC_TYPE}
-    };
-    const auto &result = std::find_if(std::begin(syncTypeNodes), std::end(syncTypeNodes), [mode](const auto &node) {
-        return node.mode == mode;
-    });
+    static const SyncTypeNode syncTypeNodes[] = { { static_cast<int>(SyncModeType::PUSH),
+                                                      SyncType::MANUAL_FULL_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::PULL), SyncType::MANUAL_FULL_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::PUSH_AND_PULL), SyncType::MANUAL_FULL_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::RESPONSE_PULL), SyncType::MANUAL_FULL_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::AUTO_PULL), SyncType::AUTO_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::AUTO_PUSH), SyncType::AUTO_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::QUERY_PUSH), SyncType::QUERY_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::QUERY_PULL), SyncType::QUERY_SYNC_TYPE },
+        { static_cast<int>(SyncModeType::QUERY_PUSH_PULL), SyncType::QUERY_SYNC_TYPE } };
+    const auto& result = std::find_if(
+        std::begin(syncTypeNodes), std::end(syncTypeNodes), [mode](const auto& node) { return node.mode == mode; });
     return result == std::end(syncTypeNodes) ? SyncType::INVALID_SYNC_TYPE : result->type;
 }
 
@@ -316,36 +305,34 @@ std::string SyncOperation::GetQueryId() const
 DBStatus SyncOperation::DBStatusTrans(int operationStatus)
 {
     static const SyncOperationStatusNode syncOperationStatusNodes[] = {
-        { static_cast<int>(OP_FINISHED_ALL),                  OK },
-        { static_cast<int>(OP_TIMEOUT),                       TIME_OUT },
-        { static_cast<int>(OP_PERMISSION_CHECK_FAILED),       PERMISSION_CHECK_FORBID_SYNC },
-        { static_cast<int>(OP_COMM_ABNORMAL),                 COMM_FAILURE },
+        { static_cast<int>(OP_FINISHED_ALL), OK },
+        { static_cast<int>(OP_TIMEOUT), TIME_OUT },
+        { static_cast<int>(OP_PERMISSION_CHECK_FAILED), PERMISSION_CHECK_FORBID_SYNC },
+        { static_cast<int>(OP_COMM_ABNORMAL), COMM_FAILURE },
         { static_cast<int>(OP_SECURITY_OPTION_CHECK_FAILURE), SECURITY_OPTION_CHECK_ERROR },
-        { static_cast<int>(OP_EKEYREVOKED_FAILURE),           EKEYREVOKED_ERROR },
-        { static_cast<int>(OP_SCHEMA_INCOMPATIBLE),           SCHEMA_MISMATCH },
-        { static_cast<int>(OP_BUSY_FAILURE),                  BUSY },
-        { static_cast<int>(OP_QUERY_FORMAT_FAILURE),          INVALID_QUERY_FORMAT },
-        { static_cast<int>(OP_QUERY_FIELD_FAILURE),           INVALID_QUERY_FIELD },
-        { static_cast<int>(OP_NOT_SUPPORT),                   NOT_SUPPORT },
-        { static_cast<int>(OP_INTERCEPT_DATA_FAIL),           INTERCEPT_DATA_FAIL },
-        { static_cast<int>(OP_MAX_LIMITS),                    OVER_MAX_LIMITS },
-        { static_cast<int>(OP_SCHEMA_CHANGED),                DISTRIBUTED_SCHEMA_CHANGED },
-        { static_cast<int>(OP_INVALID_ARGS),                  INVALID_ARGS },
-        { static_cast<int>(OP_USER_CHANGED),                  USER_CHANGED },
-        { static_cast<int>(OP_DENIED_SQL),                    NO_PERMISSION },
-        { static_cast<int>(OP_NOTADB_OR_CORRUPTED),           INVALID_PASSWD_OR_CORRUPTED_DB },
+        { static_cast<int>(OP_EKEYREVOKED_FAILURE), EKEYREVOKED_ERROR },
+        { static_cast<int>(OP_SCHEMA_INCOMPATIBLE), SCHEMA_MISMATCH },
+        { static_cast<int>(OP_BUSY_FAILURE), BUSY },
+        { static_cast<int>(OP_QUERY_FORMAT_FAILURE), INVALID_QUERY_FORMAT },
+        { static_cast<int>(OP_QUERY_FIELD_FAILURE), INVALID_QUERY_FIELD },
+        { static_cast<int>(OP_NOT_SUPPORT), NOT_SUPPORT },
+        { static_cast<int>(OP_INTERCEPT_DATA_FAIL), INTERCEPT_DATA_FAIL },
+        { static_cast<int>(OP_MAX_LIMITS), OVER_MAX_LIMITS },
+        { static_cast<int>(OP_SCHEMA_CHANGED), DISTRIBUTED_SCHEMA_CHANGED },
+        { static_cast<int>(OP_INVALID_ARGS), INVALID_ARGS },
+        { static_cast<int>(OP_USER_CHANGED), USER_CHANGED },
+        { static_cast<int>(OP_DENIED_SQL), NO_PERMISSION },
+        { static_cast<int>(OP_NOTADB_OR_CORRUPTED), INVALID_PASSWD_OR_CORRUPTED_DB },
     };
-    const auto &result = std::find_if(std::begin(syncOperationStatusNodes), std::end(syncOperationStatusNodes),
-        [operationStatus](const auto &node) {
-            return node.operationStatus == operationStatus;
-        });
+    const auto& result = std::find_if(std::begin(syncOperationStatusNodes), std::end(syncOperationStatusNodes),
+        [operationStatus](const auto& node) { return node.operationStatus == operationStatus; });
     return result == std::end(syncOperationStatusNodes) ? DB_ERROR : result->status;
 }
 
-std::string SyncOperation::GetFinishDetailMsg(const std::map<std::string, int> &finishStatus)
+std::string SyncOperation::GetFinishDetailMsg(const std::map<std::string, int>& finishStatus)
 {
     std::string msg = "Sync detail is:";
-    for (const auto &[dev, status]: finishStatus) {
+    for (const auto& [dev, status] : finishStatus) {
         msg += "dev=" + DBCommon::StringMasking(dev);
         if (status > static_cast<int>(OP_FINISHED_ALL)) {
             msg += " sync failed, reason is " + std::to_string(status);

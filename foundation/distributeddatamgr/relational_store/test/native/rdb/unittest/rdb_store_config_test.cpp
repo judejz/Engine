@@ -38,8 +38,8 @@ public:
 
 class ConfigTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -48,29 +48,29 @@ const std::string ConfigTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int ConfigTestOpenCallback::OnCreate(RdbStore &store)
+int ConfigTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int ConfigTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int ConfigTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
 class ConfigTestVisitorOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
-int ConfigTestVisitorOpenCallback::OnCreate(RdbStore &store)
+int ConfigTestVisitorOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int ConfigTestVisitorOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int ConfigTestVisitorOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -120,7 +120,7 @@ HWTEST_F(RdbStoreConfigTest, RdbStoreConfig_001, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -164,7 +164,7 @@ HWTEST_F(RdbStoreConfigTest, RdbStoreConfig_002, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -864,7 +864,7 @@ HWTEST_F(RdbStoreConfigTest, RdbStoreConfig_026, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -876,7 +876,7 @@ HWTEST_F(RdbStoreConfigTest, RdbStoreConfig_026, TestSize.Level1)
         EXPECT_EQ(E_OK, resultSet->GoToFirstRow());
         resultSets.push_back(resultSet);
     }
-    for (const auto &resultSet : resultSets) {
+    for (const auto& resultSet : resultSets) {
         EXPECT_EQ(E_OK, resultSet->Close());
     }
     store = nullptr;
@@ -1047,7 +1047,7 @@ HWTEST_F(RdbStoreConfigTest, RdbStoreConfigVisitor_001, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = visitorStore->Insert(id, "test", values);
     EXPECT_NE(ret, E_OK);
 

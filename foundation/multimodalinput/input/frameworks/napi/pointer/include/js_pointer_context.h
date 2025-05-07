@@ -20,9 +20,9 @@
 namespace OHOS {
 namespace MMI {
 class JsPointerContext {
-using SetTouchpadBoolDataFunc = std::function<napi_value (napi_env env, bool data, napi_value handle)>;
-using SetTouchpadInt32DataFunc = std::function<napi_value (napi_env env, int32_t data, napi_value handle)>;
-using GetTouchpadFunc = std::function<napi_value (napi_env env, napi_value handle)>;
+    using SetTouchpadBoolDataFunc = std::function<napi_value(napi_env env, bool data, napi_value handle)>;
+    using SetTouchpadInt32DataFunc = std::function<napi_value(napi_env env, int32_t data, napi_value handle)>;
+    using GetTouchpadFunc = std::function<napi_value(napi_env env, napi_value handle)>;
 
 public:
     JsPointerContext();
@@ -80,8 +80,8 @@ public:
 
 private:
     static napi_value SetTouchpadBoolData(napi_env env, napi_callback_info info, SetTouchpadBoolDataFunc func);
-    static napi_value SetTouchpadInt32Data(napi_env env, napi_callback_info info, SetTouchpadInt32DataFunc func,
-        int32_t dataMax, int32_t dataMin);
+    static napi_value SetTouchpadInt32Data(
+        napi_env env, napi_callback_info info, SetTouchpadInt32DataFunc func, int32_t dataMax, int32_t dataMin);
     static napi_value GetTouchpadData(napi_env env, napi_callback_info info, GetTouchpadFunc func);
     static napi_value CreateInstance(napi_env env);
     static JsPointerContext* GetInstance(napi_env env);

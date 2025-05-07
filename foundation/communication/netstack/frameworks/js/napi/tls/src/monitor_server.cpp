@@ -41,15 +41,15 @@ constexpr std::string_view EVENT_CONNECT = "connect";
 constexpr std::string_view EVENT_CLOSE = "close";
 constexpr std::string_view EVENT_ERROR = "error";
 
-constexpr const char *PROPERTY_ADDRESS = "address";
-constexpr const char *PROPERTY_FAMILY = "family";
-constexpr const char *PROPERTY_PORT = "port";
-constexpr const char *PROPERTY_SIZE = "size";
-constexpr const char *ON_MESSAGE = "message";
-constexpr const char *ON_REMOTE_INFO = "remoteInfo";
+constexpr const char* PROPERTY_ADDRESS = "address";
+constexpr const char* PROPERTY_FAMILY = "family";
+constexpr const char* PROPERTY_PORT = "port";
+constexpr const char* PROPERTY_SIZE = "size";
+constexpr const char* ON_MESSAGE = "message";
+constexpr const char* ON_REMOTE_INFO = "remoteInfo";
 
 napi_value NewInstanceWithConstructor(napi_env env, napi_callback_info info, napi_value jsConstructor, int32_t counter,
-                                      std::shared_ptr<EventManager> eventManager)
+    std::shared_ptr<EventManager> eventManager)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_new_instance(env, jsConstructor, 0, nullptr, &result));
@@ -57,12 +57,12 @@ napi_value NewInstanceWithConstructor(napi_env env, napi_callback_info info, nap
     std::shared_ptr<EventManager> manager = eventManager;
 
     napi_wrap(
-        env, result, reinterpret_cast<void *>(manager.get()),
-        [](napi_env, void *data, void *) {
+        env, result, reinterpret_cast<void*>(manager.get()),
+        [](napi_env, void* data, void*) {
             NETSTACK_LOGI("socket handle is finalized");
-            auto manager = static_cast<EventManager *>(data);
+            auto manager = static_cast<EventManager*>(data);
             if (manager != nullptr) {
-                auto tlsServer = static_cast<TLSSocketServer *>(manager->GetData());
+                auto tlsServer = static_cast<TLSSocketServer*>(manager->GetData());
                 if (tlsServer != nullptr) {
                     tlsServer->CloseConnectionByEventManager(manager);
                     tlsServer->DeleteConnectionByEventManager(manager);
@@ -75,31 +75,31 @@ napi_value NewInstanceWithConstructor(napi_env env, napi_callback_info info, nap
     return result;
 }
 
-napi_value ConstructTLSSocketConnection(napi_env env, napi_callback_info info, int32_t counter,
-                                        std::shared_ptr<EventManager> eventManager)
+napi_value ConstructTLSSocketConnection(
+    napi_env env, napi_callback_info info, int32_t counter, std::shared_ptr<EventManager> eventManager)
 {
     napi_value jsConstructor = nullptr;
     std::initializer_list<napi_property_descriptor> properties = {
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_GET_CERTIFICATE,
-                              TLSSocketServerModuleExports::TLSSocketConnection::GetCertificate),
+            TLSSocketServerModuleExports::TLSSocketConnection::GetCertificate),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_GET_REMOTE_CERTIFICATE,
-                              TlsSocketServer::TLSSocketServerModuleExports::TLSSocketConnection::GetRemoteCertificate),
+            TlsSocketServer::TLSSocketServerModuleExports::TLSSocketConnection::GetRemoteCertificate),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_GET_SIGNATURE_ALGORITHMS,
-                              TLSSocketServerModuleExports::TLSSocketConnection::GetSignatureAlgorithms),
+            TLSSocketServerModuleExports::TLSSocketConnection::GetSignatureAlgorithms),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_GET_CIPHER_SUITE,
-                              TLSSocketServerModuleExports::TLSSocketConnection::GetCipherSuites),
+            TLSSocketServerModuleExports::TLSSocketConnection::GetCipherSuites),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_SEND,
-                              TLSSocketServerModuleExports::TLSSocketConnection::Send),
+            TLSSocketServerModuleExports::TLSSocketConnection::Send),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_CLOSE,
-                              TLSSocketServerModuleExports::TLSSocketConnection::Close),
+            TLSSocketServerModuleExports::TLSSocketConnection::Close),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_GET_REMOTE_ADDRESS,
-                              TLSSocketServerModuleExports::TLSSocketConnection::GetRemoteAddress),
+            TLSSocketServerModuleExports::TLSSocketConnection::GetRemoteAddress),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_GET_LOCAL_ADDRESS,
-                              TLSSocketServerModuleExports::TLSSocketConnection::GetLocalAddress),
+            TLSSocketServerModuleExports::TLSSocketConnection::GetLocalAddress),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_ON,
-                              TLSSocketServerModuleExports::TLSSocketConnection::On),
+            TLSSocketServerModuleExports::TLSSocketConnection::On),
         DECLARE_NAPI_FUNCTION(TLSSocketServerModuleExports::TLSSocketConnection::FUNCTION_OFF,
-                              TLSSocketServerModuleExports::TLSSocketConnection::Off),
+            TLSSocketServerModuleExports::TLSSocketConnection::Off),
     };
 
     auto constructor = [](napi_env env, napi_callback_info info) -> napi_value {
@@ -113,15 +113,14 @@ napi_value ConstructTLSSocketConnection(napi_env env, napi_callback_info info, i
     std::copy(properties.begin(), properties.end(), descriptors);
 
     NAPI_CALL_BASE(env,
-                   napi_define_class(env, TLSSocketServerModuleExports::INTERFACE_TLS_SOCKET_SERVER_CONNECTION,
-                                     NAPI_AUTO_LENGTH, constructor, nullptr, properties.size(), descriptors,
-                                     &jsConstructor),
-                   NapiUtils::GetUndefined(env));
+        napi_define_class(env, TLSSocketServerModuleExports::INTERFACE_TLS_SOCKET_SERVER_CONNECTION, NAPI_AUTO_LENGTH,
+            constructor, nullptr, properties.size(), descriptors, &jsConstructor),
+        NapiUtils::GetUndefined(env));
 
     if (jsConstructor != nullptr) {
         napi_value result = NewInstanceWithConstructor(env, info, jsConstructor, counter, eventManager);
-        NapiUtils::SetInt32Property(env, result, TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID,
-                                    counter);
+        NapiUtils::SetInt32Property(
+            env, result, TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID, counter);
         return result;
     }
     return NapiUtils::GetUndefined(env);
@@ -129,7 +128,7 @@ napi_value ConstructTLSSocketConnection(napi_env env, napi_callback_info info, i
 
 napi_value MakeMessageObj(napi_env env, std::shared_ptr<MonitorServer::MessageRecvParma> MessagePara)
 {
-    void *data = nullptr;
+    void* data = nullptr;
     napi_value arrayBuffer = NapiUtils::CreateArrayBuffer(env, MessagePara->data.size(), &data);
     if (data != nullptr && arrayBuffer != nullptr) {
         if (memcpy_s(data, MessagePara->data.size(), MessagePara->data.c_str(), MessagePara->data.size()) != EOK) {
@@ -159,21 +158,21 @@ napi_value MakeMessageObj(napi_env env, std::shared_ptr<MonitorServer::MessageRe
     return obj;
 }
 
-void EventMessageCallback(uv_work_t *work, int status)
+void EventMessageCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     if (workWrapper == nullptr) {
         NETSTACK_LOGE("workWrapper is nullptr");
         delete work;
         return;
     }
     std::shared_ptr<MonitorServer::MessageRecvParma> ptrMessageRecvParma(
-        static_cast<MonitorServer::MessageRecvParma *>(workWrapper->data));
+        static_cast<MonitorServer::MessageRecvParma*>(workWrapper->data));
     if (ptrMessageRecvParma == nullptr) {
         NETSTACK_LOGE("messageRecvParma is nullptr");
         delete workWrapper;
@@ -202,21 +201,21 @@ void EventMessageCallback(uv_work_t *work, int status)
     delete work;
 }
 
-void EventConnectCallback(uv_work_t *work, int status)
+void EventConnectCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     if (workWrapper == nullptr) {
         NETSTACK_LOGE("workWrapper is nullptr");
         delete work;
         return;
     }
     std::shared_ptr<MonitorServer::MessageParma> messageParma(
-        static_cast<MonitorServer::MessageParma *>(workWrapper->data));
+        static_cast<MonitorServer::MessageParma*>(workWrapper->data));
     if (messageParma == nullptr) {
         NETSTACK_LOGE("messageParma is nullptr");
         delete workWrapper;
@@ -234,20 +233,20 @@ void EventConnectCallback(uv_work_t *work, int status)
     delete work;
 }
 
-void EventCloseCallback(uv_work_t *work, int status)
+void EventCloseCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     if (workWrapper == nullptr) {
         NETSTACK_LOGE("workWrapper is nullptr");
         delete work;
         return;
     }
-    std::shared_ptr<int> ptrClientID(static_cast<int *>(workWrapper->data));
+    std::shared_ptr<int> ptrClientID(static_cast<int*>(workWrapper->data));
     if (ptrClientID == nullptr) {
         NETSTACK_LOGE("ptrClientID == nullptr");
         delete workWrapper;
@@ -268,20 +267,20 @@ void EventCloseCallback(uv_work_t *work, int status)
     delete work;
 }
 
-void EventErrorCallback(uv_work_t *work, int status)
+void EventErrorCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     if (workWrapper == nullptr) {
         NETSTACK_LOGE("workWrapper is nullptr");
         delete work;
         return;
     }
-    auto monitor = static_cast<MonitorServer *>(workWrapper->data);
+    auto monitor = static_cast<MonitorServer*>(workWrapper->data);
     if (monitor == nullptr) {
         NETSTACK_LOGE("monitor is nullptr");
         delete workWrapper;
@@ -300,7 +299,7 @@ void EventErrorCallback(uv_work_t *work, int status)
     napi_value errorString = NapiUtils::CreateStringUtf8(workWrapper->env, monitor->errorString_);
     NapiUtils::SetNamedProperty(workWrapper->env, obj, "errorNumber", errorNumber);
     NapiUtils::SetNamedProperty(workWrapper->env, obj, "errorString", errorString);
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
+    std::pair<napi_value, napi_value> arg = { NapiUtils::GetUndefined(workWrapper->env), obj };
     workWrapper->manager->Emit(workWrapper->type, arg);
     NapiUtils::CloseScope(workWrapper->env, scope);
     delete workWrapper;
@@ -316,7 +315,7 @@ napi_value MonitorServer::On(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != PARAM_OPTION_CALLBACK || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -325,13 +324,13 @@ napi_value MonitorServer::On(napi_env env, napi_callback_info info)
         napi_throw_error(env, std::to_string(PARSE_ERROR_CODE).c_str(), PARSE_ERROR_MSG);
         return NapiUtils::GetUndefined(env);
     }
-    EventManager *manager_ = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager_));
+    EventManager* manager_ = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager_));
     if (manager_ == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager_->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager_->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("tlsSocketServer is null");
         return NapiUtils::GetUndefined(env);
@@ -352,17 +351,17 @@ napi_value MonitorServer::ConnectionOn(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    if (false == NapiUtils::HasNamedProperty(env, thisVal,
-                                             TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID)) {
+    if (false == NapiUtils::HasNamedProperty(
+                     env, thisVal, TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID)) {
         NETSTACK_LOGI("not found Property clientId");
         return NapiUtils::GetUndefined(env);
     }
 
-    int clientid = NapiUtils::GetInt32Property(env, thisVal,
-                                               TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID);
+    int clientid = NapiUtils::GetInt32Property(
+        env, thisVal, TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID);
 
     if (paramsCount != PARAM_OPTION_CALLBACK || NapiUtils::GetValueType(env, params[0]) != napi_string ||
         NapiUtils::GetValueType(env, params[1]) != napi_function) {
@@ -370,13 +369,13 @@ napi_value MonitorServer::ConnectionOn(napi_env env, napi_callback_info info)
         napi_throw_error(env, std::to_string(PARSE_ERROR_CODE).c_str(), PARSE_ERROR_MSG);
         return NapiUtils::GetUndefined(env);
     }
-    EventManager *manager_ = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager_));
+    EventManager* manager_ = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager_));
     if (manager_ == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager_->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager_->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("tlsSocketServer is null");
         return NapiUtils::GetUndefined(env);
@@ -393,7 +392,7 @@ napi_value MonitorServer::Off(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if ((paramsCount != PARAM_OPTION && paramsCount != PARAM_OPTION_CALLBACK) ||
@@ -408,13 +407,13 @@ napi_value MonitorServer::Off(napi_env env, napi_callback_info info)
         napi_throw_error(env, std::to_string(PARSE_ERROR_CODE).c_str(), PARSE_ERROR_MSG);
         return NapiUtils::GetUndefined(env);
     }
-    EventManager *manager_ = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager_));
+    EventManager* manager_ = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager_));
     if (manager_ == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager_->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager_->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("tlsSocketServer is null");
         return NapiUtils::GetUndefined(env);
@@ -449,11 +448,11 @@ napi_value MonitorServer::ConnectionOff(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    int clientid = NapiUtils::GetInt32Property(env, thisVal,
-                                               TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID);
+    int clientid = NapiUtils::GetInt32Property(
+        env, thisVal, TLSSocketServerModuleExports::TLSSocketConnection::PROPERTY_CLIENT_ID);
 
     if ((paramsCount != PARAM_OPTION && paramsCount != PARAM_OPTION_CALLBACK) ||
         NapiUtils::GetValueType(env, params[0]) != napi_string) {
@@ -467,13 +466,13 @@ napi_value MonitorServer::ConnectionOff(napi_env env, napi_callback_info info)
         napi_throw_error(env, std::to_string(PARSE_ERROR_CODE).c_str(), PARSE_ERROR_MSG);
         return NapiUtils::GetUndefined(env);
     }
-    EventManager *manager_ = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager_));
+    EventManager* manager_ = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager_));
     if (manager_ == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    auto tlsSocketServer = reinterpret_cast<TLSSocketServer *>(manager_->GetData());
+    auto tlsSocketServer = reinterpret_cast<TLSSocketServer*>(manager_->GetData());
     if (tlsSocketServer == nullptr) {
         NETSTACK_LOGE("tlsSocketServer is null");
         return NapiUtils::GetUndefined(env);
@@ -496,8 +495,8 @@ napi_value MonitorServer::ConnectionOff(napi_env env, napi_callback_info info)
     return NapiUtils::GetUndefined(env);
 }
 
-void MonitorServer::TLSServerRegEvent(std::string event, TLSSocketServer *tlsSocketServer,
-                                      EventManager *ServerEventManager)
+void MonitorServer::TLSServerRegEvent(
+    std::string event, TLSSocketServer* tlsSocketServer, EventManager* ServerEventManager)
 {
     if (event == EVENT_CONNECT) {
         monitors_.insert(EVENT_CONNECT);
@@ -514,13 +513,13 @@ void MonitorServer::TLSServerRegEvent(std::string event, TLSSocketServer *tlsSoc
         tlsSocketServer->OnError([this, ServerEventManager](auto errorNumber, auto errorString) {
             errorNumber_ = errorNumber;
             errorString_ = errorString;
-            ServerEventManager->EmitByUv(std::string(EVENT_ERROR), static_cast<void *>(this), EventErrorCallback);
+            ServerEventManager->EmitByUv(std::string(EVENT_ERROR), static_cast<void*>(this), EventErrorCallback);
         });
     }
 }
 
-void MonitorServer::TLSConnectionRegEvent(std::string event, TLSSocketServer *tlsSocketServer, int clientId,
-                                          EventManager *eventManager)
+void MonitorServer::TLSConnectionRegEvent(
+    std::string event, TLSSocketServer* tlsSocketServer, int clientId, EventManager* eventManager)
 {
     if (event == EVENT_MESSAGE) {
         monitors_.insert(EVENT_MESSAGE);
@@ -543,7 +542,7 @@ void MonitorServer::TLSConnectionRegEvent(std::string event, TLSSocketServer *tl
         auto ptrConnection = tlsSocketServer->GetConnectionByClientID(clientId);
         if (ptrConnection != nullptr) {
             ptrConnection->OnClose([this, eventManager](auto clientFd) {
-                eventManager->EmitByUv(std::string(EVENT_CLOSE), static_cast<void *>(this), EventCloseCallback);
+                eventManager->EmitByUv(std::string(EVENT_CLOSE), static_cast<void*>(this), EventCloseCallback);
             });
         }
     }
@@ -552,13 +551,13 @@ void MonitorServer::TLSConnectionRegEvent(std::string event, TLSSocketServer *tl
         auto ptrConnection = tlsSocketServer->GetConnectionByClientID(clientId);
         if (ptrConnection != nullptr) {
             ptrConnection->OnError([this, eventManager](auto errorNumber, auto errorString) {
-                eventManager->EmitByUv(std::string(EVENT_ERROR), static_cast<void *>(this), EventErrorCallback);
+                eventManager->EmitByUv(std::string(EVENT_ERROR), static_cast<void*>(this), EventErrorCallback);
             });
         }
     }
 }
 
-void MonitorServer::TLSConnectionUnRegEvent(std::string event, TLSSocketServer *tlsSocketServer, int clientId)
+void MonitorServer::TLSConnectionUnRegEvent(std::string event, TLSSocketServer* tlsSocketServer, int clientId)
 {
     if (event == EVENT_MESSAGE) {
         monitors_.erase(EVENT_MESSAGE);

@@ -24,27 +24,28 @@
 
 namespace OHOS {
 namespace Rosen {
-class WebGL2RenderingContext
-    : public WebGLRenderingContextBasicBase, public WebGLRenderingContextBase, WebGL2RenderingContextBase,
-    public WebGL2RenderingContextOverloads, public NExporter {
+class WebGL2RenderingContext : public WebGLRenderingContextBasicBase,
+                               public WebGLRenderingContextBase,
+                               WebGL2RenderingContextBase,
+                               public WebGL2RenderingContextOverloads,
+                               public NExporter {
 public:
     inline static const std::string className = "WebGL2RenderingContext";
 
     bool Export(napi_env env, napi_value exports) override;
     std::string GetClassName() override;
     WebGL2RenderingContext(napi_env env, napi_value exports)
-        : WebGLRenderingContextBasicBase(),
-        NExporter(env, exports), contextImpl_(WEBGL_2_0, this) {}; // 2 is WebGL2
+        : WebGLRenderingContextBasicBase(), NExporter(env, exports), contextImpl_(WEBGL_2_0, this) {}; // 2 is WebGL2
 
     explicit WebGL2RenderingContext() : WebGLRenderingContextBasicBase(), contextImpl_(WEBGL_2_0, this) {};
     virtual ~WebGL2RenderingContext();
 
-    Impl::WebGL2RenderingContextImpl &GetWebGL2RenderingContextImpl()
+    Impl::WebGL2RenderingContextImpl& GetWebGL2RenderingContextImpl()
     {
         return contextImpl_;
     }
 
-    Impl::WebGLRenderingContextBaseImpl &GetWebGLRenderingContextImpl()
+    Impl::WebGLRenderingContextBaseImpl& GetWebGLRenderingContextImpl()
     {
         return contextImpl_;
     }
@@ -54,6 +55,7 @@ public:
         WebGLRenderingContextBasicBase::Init();
         contextImpl_.Init();
     }
+
 private:
     Impl::WebGL2RenderingContextImpl contextImpl_;
 };

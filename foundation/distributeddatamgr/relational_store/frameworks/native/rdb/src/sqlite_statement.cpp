@@ -59,13 +59,13 @@ SqliteStatement::~SqliteStatement()
     config_ = nullptr;
 }
 
-int SqliteStatement::Prepare(sqlite3 *dbHandle, const std::string &newSql)
+int SqliteStatement::Prepare(sqlite3* dbHandle, const std::string& newSql)
 {
     if (sql_.compare(newSql) == 0) {
         return E_OK;
     }
     // prepare the new sqlite3_stmt
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     SqlStatistic sqlStatistic(newSql, SqlStatistic::Step::STEP_PREPARE, seqId_);
     int errCode = sqlite3_prepare_v2(dbHandle, newSql.c_str(), newSql.length(), &stmt, nullptr);
     if (errCode != SQLITE_OK) {
@@ -112,8 +112,8 @@ void SqliteStatement::ReadFile2Buffer()
     if (SqliteGlobalConfig::GetDbPath(*config_, fileName) != E_OK || access(fileName.c_str(), F_OK) != 0) {
         return;
     }
-    uint64_t buffer[BUFFER_LEN] = {0x0};
-    FILE *file = fopen(fileName.c_str(), "r");
+    uint64_t buffer[BUFFER_LEN] = { 0x0 };
+    FILE* file = fopen(fileName.c_str(), "r");
     if (file == nullptr) {
         LOG_ERROR("open db file failed: %{public}s, errno is %{public}d", fileName.c_str(), errno);
         return;
@@ -126,13 +126,13 @@ void SqliteStatement::ReadFile2Buffer()
     }
     constexpr int bufferSize = 4;
     for (uint32_t i = 0; i < BUFFER_LEN; i += bufferSize) {
-        LOG_WARN("line%{public}d: %{public}" PRIx64 "%{public}" PRIx64 "%{public}" PRIx64 "%{public}" PRIx64,
-            i >> 2, buffer[i], buffer[i + 1], buffer[i + 2], buffer[i + 3]);
+        LOG_WARN("line%{public}d: %{public}" PRIx64 "%{public}" PRIx64 "%{public}" PRIx64 "%{public}" PRIx64, i >> 2,
+            buffer[i], buffer[i + 1], buffer[i + 2], buffer[i + 3]);
     }
     (void)fclose(file);
 }
 
-int SqliteStatement::BindArgs(const std::vector<ValueObject> &bindArgs)
+int SqliteStatement::BindArgs(const std::vector<ValueObject>& bindArgs)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_PREPARE, seqId_);
     if (bound_) {
@@ -141,7 +141,7 @@ int SqliteStatement::BindArgs(const std::vector<ValueObject> &bindArgs)
     }
     bound_ = true;
     int index = 1;
-    for (auto &arg : bindArgs) {
+    for (auto& arg : bindArgs) {
         auto action = ACTIONS[arg.value.index()];
         if (action == nullptr) {
             LOG_ERROR("not support the type %{public}zu", arg.value.index());
@@ -172,7 +172,7 @@ int SqliteStatement::IsValid(int index) const
     return E_OK;
 }
 
-int SqliteStatement::Prepare(const std::string &sql)
+int SqliteStatement::Prepare(const std::string& sql)
 {
     if (stmt_ == nullptr) {
         return E_ERROR;
@@ -193,7 +193,7 @@ int SqliteStatement::Prepare(const std::string &sql)
     return E_OK;
 }
 
-int SqliteStatement::Bind(const std::vector<ValueObject> &args)
+int SqliteStatement::Bind(const std::vector<ValueObject>& args)
 {
     int count = static_cast<int>(args.size());
     std::vector<ValueObject> abindArgs;
@@ -203,7 +203,7 @@ int SqliteStatement::Bind(const std::vector<ValueObject> &args)
     }
     // Obtains the bound parameter set.
     if ((numParameters_ != 0) && (count <= numParameters_)) {
-        for (const auto &i : args) {
+        for (const auto& i : args) {
             abindArgs.push_back(i);
         }
 
@@ -297,7 +297,7 @@ int SqliteStatement::Finalize()
     return E_OK;
 }
 
-int SqliteStatement::Execute(const std::vector<ValueObject> &args)
+int SqliteStatement::Execute(const std::vector<ValueObject>& args)
 {
     int count = static_cast<int>(args.size());
     if (count != numParameters_) {
@@ -337,7 +337,7 @@ int SqliteStatement::Execute(const std::vector<ValueObject> &args)
     return E_OK;
 }
 
-std::pair<int, ValueObject> SqliteStatement::ExecuteForValue(const std::vector<ValueObject> &args)
+std::pair<int, ValueObject> SqliteStatement::ExecuteForValue(const std::vector<ValueObject>& args)
 {
     auto errCode = Execute(args);
     if (errCode == E_OK) {
@@ -376,7 +376,7 @@ std::pair<int32_t, std::string> SqliteStatement::GetColumnName(int index) const
         return { ret, "" };
     }
 
-    const char *name = sqlite3_column_name(stmt_, index);
+    const char* name = sqlite3_column_name(stmt_, index);
     if (name == nullptr) {
         LOG_ERROR("column_name is null.");
         return { E_ERROR, "" };
@@ -417,7 +417,7 @@ std::pair<int32_t, int32_t> SqliteStatement::GetColumnType(int index) const
         return { E_OK, types_[index] };
     }
 
-    const char *decl = sqlite3_column_decltype(stmt_, index);
+    const char* decl = sqlite3_column_decltype(stmt_, index);
     if (decl == nullptr) {
         LOG_ERROR("invalid type %{public}d, errno %{public}d.", type, errno);
         return { E_ERROR, int32_t(ColumnType::TYPE_NULL) };
@@ -468,7 +468,7 @@ std::pair<int32_t, ValueObject> SqliteStatement::GetColumn(int index) const
             return { E_OK, ValueObject(static_cast<int64_t>(sqlite3_column_int64(stmt_, index))) };
         case ColumnType::TYPE_STRING: {
             int size = sqlite3_column_bytes(stmt_, index);
-            auto text = reinterpret_cast<const char *>(sqlite3_column_text(stmt_, index));
+            auto text = reinterpret_cast<const char*>(sqlite3_column_text(stmt_, index));
             return { E_OK, ValueObject(text == nullptr ? std::string("") : std::string(text, size)) };
         }
         case ColumnType::TYPE_NULL:
@@ -482,7 +482,7 @@ std::pair<int32_t, ValueObject> SqliteStatement::GetColumn(int index) const
 ValueObject SqliteStatement::GetValueFromBlob(int32_t index, int32_t type) const
 {
     int size = sqlite3_column_bytes(stmt_, index);
-    auto blob = static_cast<const uint8_t *>(sqlite3_column_blob(stmt_, index));
+    auto blob = static_cast<const uint8_t*>(sqlite3_column_blob(stmt_, index));
     if (blob == nullptr || size <= 0) {
         return ValueObject();
     }
@@ -524,7 +524,7 @@ bool SqliteStatement::SupportBlockInfo() const
     return (sqlite3_db_config(db, SQLITE_USE_SHAREDBLOCK) == SQLITE_OK);
 }
 
-int32_t SqliteStatement::FillBlockInfo(SharedBlockInfo *info) const
+int32_t SqliteStatement::FillBlockInfo(SharedBlockInfo* info) const
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_EXECUTE, seqId_);
     if (info == nullptr) {
@@ -546,12 +546,12 @@ int32_t SqliteStatement::FillBlockInfo(SharedBlockInfo *info) const
     return E_OK;
 }
 
-int32_t SqliteStatement::BindNil(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindNil(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     return sqlite3_bind_null(stat, index);
 }
 
-int32_t SqliteStatement::BindInteger(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindInteger(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<int64_t>(&arg);
     if (val == nullptr) {
@@ -560,7 +560,7 @@ int32_t SqliteStatement::BindInteger(sqlite3_stmt *stat, int index, const ValueO
     return sqlite3_bind_int64(stat, index, *val);
 }
 
-int32_t SqliteStatement::BindDouble(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindDouble(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<double>(&arg);
     if (val == nullptr) {
@@ -569,7 +569,7 @@ int32_t SqliteStatement::BindDouble(sqlite3_stmt *stat, int index, const ValueOb
     return sqlite3_bind_double(stat, index, *val);
 }
 
-int32_t SqliteStatement::BindText(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindText(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<std::string>(&arg);
     if (val == nullptr) {
@@ -578,7 +578,7 @@ int32_t SqliteStatement::BindText(sqlite3_stmt *stat, int index, const ValueObje
     return sqlite3_bind_text(stat, index, val->c_str(), val->length(), SQLITE_TRANSIENT);
 }
 
-int32_t SqliteStatement::BindBool(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindBool(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<bool>(&arg);
     if (val == nullptr) {
@@ -587,57 +587,57 @@ int32_t SqliteStatement::BindBool(sqlite3_stmt *stat, int index, const ValueObje
     return sqlite3_bind_int64(stat, index, *val ? 1 : 0);
 }
 
-int32_t SqliteStatement::BindBlob(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindBlob(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<std::vector<uint8_t>>(&arg);
     if (val == nullptr) {
         return SQLITE_MISMATCH;
     }
-    return sqlite3_bind_blob(stat, index, static_cast<const void *>((*val).data()), (*val).size(), SQLITE_TRANSIENT);
+    return sqlite3_bind_blob(stat, index, static_cast<const void*>((*val).data()), (*val).size(), SQLITE_TRANSIENT);
 }
 
-int32_t SqliteStatement::BindAsset(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindAsset(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<Asset>(&arg);
     if (val == nullptr) {
         return SQLITE_MISMATCH;
     }
     auto rawData = RawDataParser::PackageRawData(*val);
-    return sqlite3_bind_blob(stat, index, static_cast<const void *>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
+    return sqlite3_bind_blob(stat, index, static_cast<const void*>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
 }
 
-int32_t SqliteStatement::BindAssets(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindAssets(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<Assets>(&arg);
     if (val == nullptr) {
         return SQLITE_MISMATCH;
     }
     auto rawData = RawDataParser::PackageRawData(*val);
-    return sqlite3_bind_blob(stat, index, static_cast<const void *>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
+    return sqlite3_bind_blob(stat, index, static_cast<const void*>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
 }
 
-int32_t SqliteStatement::BindFloats(sqlite3_stmt *stat, int index, const ValueObject::Type &object)
+int32_t SqliteStatement::BindFloats(sqlite3_stmt* stat, int index, const ValueObject::Type& object)
 {
     auto val = std::get_if<Floats>(&object);
     if (val == nullptr) {
         return SQLITE_MISMATCH;
     }
     auto rawData = RawDataParser::PackageRawData(*val);
-    return sqlite3_bind_blob(stat, index, static_cast<const void *>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
+    return sqlite3_bind_blob(stat, index, static_cast<const void*>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
 }
 
-int32_t SqliteStatement::BindBigInt(sqlite3_stmt *stat, int index, const ValueObject::Type &arg)
+int32_t SqliteStatement::BindBigInt(sqlite3_stmt* stat, int index, const ValueObject::Type& arg)
 {
     auto val = std::get_if<BigInt>(&arg);
     if (val == nullptr) {
         return SQLITE_MISMATCH;
     }
     auto rawData = RawDataParser::PackageRawData(*val);
-    return sqlite3_bind_blob(stat, index, static_cast<const void *>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
+    return sqlite3_bind_blob(stat, index, static_cast<const void*>(rawData.data()), rawData.size(), SQLITE_TRANSIENT);
 }
 
-int SqliteStatement::ModifyLockStatus(const std::string &table, const std::vector<std::vector<uint8_t>> &hashKeys,
-    bool isLock)
+int SqliteStatement::ModifyLockStatus(
+    const std::string& table, const std::vector<std::vector<uint8_t>>& hashKeys, bool isLock)
 {
     ::DistributedDB::DBStatus ret;
     auto db = sqlite3_db_handle(stmt_);

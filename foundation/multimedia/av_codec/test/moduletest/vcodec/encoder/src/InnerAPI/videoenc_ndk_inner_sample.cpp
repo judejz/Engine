@@ -37,29 +37,26 @@ constexpr uint32_t MAX_PIXEL_FMT = 5;
 constexpr uint32_t IDR_FRAME_INTERVAL = 10;
 std::random_device rd;
 
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
 }
 
-void clearBufferqueue(std::queue<AVCodecBufferInfo> &q)
+void clearBufferqueue(std::queue<AVCodecBufferInfo>& q)
 {
     std::queue<AVCodecBufferInfo> empty;
     swap(empty, q);
 }
 
-void clearFlagqueue(std::queue<AVCodecBufferFlag> &q)
+void clearFlagqueue(std::queue<AVCodecBufferFlag>& q)
 {
     std::queue<AVCodecBufferFlag> empty;
     swap(empty, q);
 }
 } // namespace
 
-VEncNdkInnerSample::VEncNdkInnerSample(std::shared_ptr<VEncInnerSignal> signal)
-    : signal_(signal)
-{
-}
+VEncNdkInnerSample::VEncNdkInnerSample(std::shared_ptr<VEncInnerSignal> signal) : signal_(signal) {}
 
 VEncInnerCallback::VEncInnerCallback(std::shared_ptr<VEncInnerSignal> signal) : innersignal_(signal) {}
 
@@ -85,8 +82,8 @@ void VEncInnerCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<A
     innersignal_->inCond_.notify_all();
 }
 
-void VEncInnerCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info,
-    AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
+void VEncInnerCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     unique_lock<mutex> lock(innersignal_->outMutex_);
     innersignal_->outIdxQueue_.push(index);
@@ -96,23 +93,22 @@ void VEncInnerCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInf
     innersignal_->outCond_.notify_all();
 }
 
-VEncParamWithAttrCallbackTest::VEncParamWithAttrCallbackTest(
-    std::shared_ptr<VEncInnerSignal> signal) : signal_(signal) {}
+VEncParamWithAttrCallbackTest::VEncParamWithAttrCallbackTest(std::shared_ptr<VEncInnerSignal> signal) : signal_(signal)
+{}
 
 VEncParamWithAttrCallbackTest::~VEncParamWithAttrCallbackTest()
 {
     signal_ = nullptr;
 }
 
-void VEncParamWithAttrCallbackTest::OnInputParameterWithAttrAvailable(uint32_t index,
-                                                                      std::shared_ptr<Format> attribute,
-                                                                      std::shared_ptr<Format> parameter)
+void VEncParamWithAttrCallbackTest::OnInputParameterWithAttrAvailable(
+    uint32_t index, std::shared_ptr<Format> attribute, std::shared_ptr<Format> parameter)
 {
     if (signal_ == nullptr) {
         return;
     }
     unique_lock<mutex> lock(signal_->inMutex_);
-    cout << "OnInputParameterWithAttrAvailable" <<endl;
+    cout << "OnInputParameterWithAttrAvailable" << endl;
     signal_->inIdxQueue_.push(index);
     signal_->inAttrQueue_.push(attribute);
     signal_->inFormatQueue_.push(parameter);
@@ -133,13 +129,13 @@ int64_t VEncNdkInnerSample::GetSystemTimeUs()
     return nanoTime / NANOS_IN_MICRO;
 }
 
-int32_t VEncNdkInnerSample::CreateByMime(const std::string &mime)
+int32_t VEncNdkInnerSample::CreateByMime(const std::string& mime)
 {
     venc_ = VideoEncoderFactory::CreateByMime(mime);
     return venc_ == nullptr ? AVCS_ERR_INVALID_OPERATION : AVCS_ERR_OK;
 }
 
-int32_t VEncNdkInnerSample::CreateByName(const std::string &name)
+int32_t VEncNdkInnerSample::CreateByName(const std::string& name)
 {
     venc_ = VideoEncoderFactory::CreateByName(name);
     return venc_ == nullptr ? AVCS_ERR_INVALID_OPERATION : AVCS_ERR_OK;
@@ -285,7 +281,7 @@ int32_t VEncNdkInnerSample::QueueInputBuffer(uint32_t index, AVCodecBufferInfo i
     return venc_->QueueInputBuffer(index, info, flag);
 }
 
-int32_t VEncNdkInnerSample::GetOutputFormat(Format &format)
+int32_t VEncNdkInnerSample::GetOutputFormat(Format& format)
 {
     return venc_->GetOutputFormat(format);
 }
@@ -295,7 +291,7 @@ int32_t VEncNdkInnerSample::ReleaseOutputBuffer(uint32_t index)
     return venc_->ReleaseOutputBuffer(index);
 }
 
-int32_t VEncNdkInnerSample::SetParameter(const Format &format)
+int32_t VEncNdkInnerSample::SetParameter(const Format& format)
 {
     return venc_->SetParameter(format);
 }
@@ -324,8 +320,7 @@ int32_t VEncNdkInnerSample::SetCallback(std::shared_ptr<MediaCodecParameterWithA
     return ret;
 }
 
-
-int32_t VEncNdkInnerSample::GetInputFormat(Format &format)
+int32_t VEncNdkInnerSample::GetInputFormat(Format& format)
 {
     return venc_->GetInputFormat(format);
 }
@@ -362,8 +357,8 @@ int32_t VEncNdkInnerSample::StartVideoEncoder()
 
     if (surfaceInput) {
         inputLoop_ = make_unique<thread>(&VEncNdkInnerSample::InputFuncSurface, this);
-        inputParamLoop_ = isSetParamCallback_ ? make_unique<thread>(&VEncNdkInnerSample::InputParamLoopFunc,
-         this):nullptr;
+        inputParamLoop_ =
+            isSetParamCallback_ ? make_unique<thread>(&VEncNdkInnerSample::InputParamLoopFunc, this) : nullptr;
     } else {
         inputLoop_ = make_unique<thread>(&VEncNdkInnerSample::InputFunc, this);
     }
@@ -374,7 +369,7 @@ int32_t VEncNdkInnerSample::StartVideoEncoder()
         ReleaseInFile();
         return AVCS_ERR_UNKNOWN;
     }
-    
+
     outputLoop_ = make_unique<thread>(&VEncNdkInnerSample::OutputFunc, this);
     if (outputLoop_ == nullptr) {
         isRunning_.store(false);
@@ -410,22 +405,23 @@ int32_t VEncNdkInnerSample::testApi()
     return AVCS_ERR_OK;
 }
 
-int32_t VEncNdkInnerSample::PushData(std::shared_ptr<AVSharedMemory> buffer, uint32_t index, int32_t &result)
+int32_t VEncNdkInnerSample::PushData(std::shared_ptr<AVSharedMemory> buffer, uint32_t index, int32_t& result)
 {
     int32_t res = -2;
     uint32_t yuvSize = DEFAULT_WIDTH * DEFAULT_HEIGHT * 3 / 2;
-    uint8_t *fileBuffer = buffer->GetBase();
+    uint8_t* fileBuffer = buffer->GetBase();
     if (fileBuffer == nullptr) {
         cout << "Fatal: no memory" << endl;
         return -1;
     }
-    (void)inFile_->read((char *)fileBuffer, yuvSize);
+    (void)inFile_->read((char*)fileBuffer, yuvSize);
 
     if (repeatRun && inFile_->eof()) {
         inFile_->clear();
         inFile_->seekg(0, ios::beg);
         encodeCount++;
-        cout << "repeat" << "  encodeCount:" << encodeCount << endl;
+        cout << "repeat"
+             << "  encodeCount:" << encodeCount << endl;
         return -1;
     }
 
@@ -506,11 +502,11 @@ int32_t VEncNdkInnerSample::CheckFlag(AVCodecBufferFlag flag)
     return 0;
 }
 
-int32_t VEncNdkInnerSample::InputProcess(OH_NativeBuffer *nativeBuffer, OHNativeWindowBuffer *ohNativeWindowBuffer)
+int32_t VEncNdkInnerSample::InputProcess(OH_NativeBuffer* nativeBuffer, OHNativeWindowBuffer* ohNativeWindowBuffer)
 {
     int32_t ret = 0;
     struct Region region;
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0;
     rect->y = 0;
     rect->w = DEFAULT_WIDTH;
@@ -560,19 +556,19 @@ uint32_t VEncNdkInnerSample::ReturnZeroIfEOS(uint32_t expectedSize)
     return 1;
 }
 
-uint32_t VEncNdkInnerSample::ReadOneFrameYUV420SP(uint8_t *dst)
+uint32_t VEncNdkInnerSample::ReadOneFrameYUV420SP(uint8_t* dst)
 {
-    uint8_t *start = dst;
+    uint8_t* start = dst;
     // copy Y
     for (uint32_t i = 0; i < DEFAULT_HEIGHT; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), DEFAULT_WIDTH);
+        inFile_->read(reinterpret_cast<char*>(dst), DEFAULT_WIDTH);
         if (!ReturnZeroIfEOS(DEFAULT_WIDTH))
             return 0;
         dst += stride_;
     }
     // copy UV
     for (uint32_t i = 0; i < DEFAULT_HEIGHT / SAMPLE_RATIO; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), DEFAULT_WIDTH);
+        inFile_->read(reinterpret_cast<char*>(dst), DEFAULT_WIDTH);
         if (!ReturnZeroIfEOS(DEFAULT_WIDTH))
             return 0;
         dst += stride_;
@@ -649,7 +645,7 @@ void VEncNdkInnerSample::WaitForEOS()
 void VEncNdkInnerSample::InputFuncSurface()
 {
     while (true) {
-        OHNativeWindowBuffer *ohNativeWindowBuffer;
+        OHNativeWindowBuffer* ohNativeWindowBuffer;
         int fenceFd = -1;
         if (nativeWindow == nullptr) {
             break;
@@ -663,16 +659,16 @@ void VEncNdkInnerSample::InputFuncSurface()
         if (fenceFd > 0) {
             close(fenceFd);
         }
-        OH_NativeBuffer *nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
-        void *virAddr = nullptr;
+        OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
+        void* virAddr = nullptr;
         err = OH_NativeBuffer_Map(nativeBuffer, &virAddr);
         if (err != 0) {
             cout << "OH_NativeBuffer_Map failed, GSError=" << err << endl;
             isRunning_.store(false);
             break;
         }
-        uint8_t *dst = (uint8_t *)virAddr;
-        const SurfaceBuffer *sbuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(nativeBuffer);
+        uint8_t* dst = (uint8_t*)virAddr;
+        const SurfaceBuffer* sbuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(nativeBuffer);
         int32_t stride = sbuffer->GetStride();
         if (dst == nullptr || stride < (int32_t)DEFAULT_WIDTH) {
             cout << "invalid va or stride=" << stride << endl;
@@ -723,11 +719,10 @@ void VEncNdkInnerSample::InputParamLoopFunc()
     if (signal_ == nullptr || venc_ == nullptr) {
         cout << "signal or venc is null" << endl;
     }
-    cout<< "InputParamLoopFunc" <<endl;
+    cout << "InputParamLoopFunc" << endl;
     while (isRunning_.load()) {
         unique_lock<mutex> lock(signal_->inMutex_);
-        signal_->inCond_.wait(
-            lock, [this]() { return (signal_->inIdxQueue_.size() > 0) || (!isRunning_.load()); });
+        signal_->inCond_.wait(lock, [this]() { return (signal_->inIdxQueue_.size() > 0) || (!isRunning_.load()); });
         if (!isRunning_.load()) {
             cout << "InputLoopFunc stop running" << endl;
             break;
@@ -803,7 +798,7 @@ void VEncNdkInnerSample::InputFunc()
 
 void VEncNdkInnerSample::OutputFunc()
 {
-    FILE *outFile = fopen(OUT_DIR, "wb");
+    FILE* outFile = fopen(OUT_DIR, "wb");
 
     while (true) {
         if (!isRunning_.load()) {
@@ -826,7 +821,7 @@ void VEncNdkInnerSample::OutputFunc()
         AVCodecBufferInfo info = signal_->infoQueue_.front();
         AVCodecBufferFlag flag = signal_->flagQueue_.front();
         uint32_t index = signal_->outIdxQueue_.front();
-        
+
         signal_->outBufferQueue_.pop();
         signal_->outIdxQueue_.pop();
         signal_->infoQueue_.pop();
@@ -959,7 +954,7 @@ bool VEncNdkInnerSample::IsFrameDiscard(uint32_t index)
 
 bool VEncNdkInnerSample::CheckOutputFrameCount()
 {
-    cout << "checooutpuframecount" << inputFrameCount << ", " << discardFrameCount<< ", " << outCount << endl;
+    cout << "checooutpuframecount" << inputFrameCount << ", " << discardFrameCount << ", " << outCount << endl;
     if (inputFrameCount - discardFrameCount == outCount) {
         return true;
     }

@@ -21,31 +21,27 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioClientTrackerCallbackStub::AudioClientTrackerCallbackStub()
-{
-}
+AudioClientTrackerCallbackStub::AudioClientTrackerCallbackStub() {}
 
-AudioClientTrackerCallbackStub::~AudioClientTrackerCallbackStub()
-{
-}
+AudioClientTrackerCallbackStub::~AudioClientTrackerCallbackStub() {}
 
 int AudioClientTrackerCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), -1,
-        "AudioClientTrackerCallbackStub: ReadInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(
+        data.ReadInterfaceToken() == GetDescriptor(), -1, "AudioClientTrackerCallbackStub: ReadInterfaceToken failed");
 
     switch (code) {
         case PAUSEDSTREAM: {
             StreamSetStateEventInternal sreamSetStateEventInternal = {};
-            sreamSetStateEventInternal.streamSetState= static_cast<StreamSetState>(data.ReadInt32());
+            sreamSetStateEventInternal.streamSetState = static_cast<StreamSetState>(data.ReadInt32());
             sreamSetStateEventInternal.streamUsage = static_cast<StreamUsage>(data.ReadInt32());
             PausedStreamImpl(sreamSetStateEventInternal);
             return AUDIO_OK;
         }
         case RESUMESTREAM: {
             StreamSetStateEventInternal sreamSetStateEventInternal = {};
-            sreamSetStateEventInternal.streamSetState= static_cast<StreamSetState>(data.ReadInt32());
+            sreamSetStateEventInternal.streamSetState = static_cast<StreamSetState>(data.ReadInt32());
             sreamSetStateEventInternal.streamUsage = static_cast<StreamUsage>(data.ReadInt32());
             ResumeStreamImpl(sreamSetStateEventInternal);
             return AUDIO_OK;
@@ -81,7 +77,7 @@ int AudioClientTrackerCallbackStub::OnRemoteRequest(
 }
 
 int AudioClientTrackerCallbackStub::OffloadRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (code == SETOFFLOADMODE) {
         int32_t state = data.ReadInt32();
@@ -97,14 +93,12 @@ int AudioClientTrackerCallbackStub::OffloadRemoteRequest(
     return 0;
 }
 
-void AudioClientTrackerCallbackStub::SetClientTrackerCallback(
-    const std::weak_ptr<AudioClientTracker> &callback)
+void AudioClientTrackerCallbackStub::SetClientTrackerCallback(const std::weak_ptr<AudioClientTracker>& callback)
 {
     callback_ = callback;
 }
 
-void AudioClientTrackerCallbackStub::PausedStreamImpl(
-    const StreamSetStateEventInternal &streamSetStateEventInternal)
+void AudioClientTrackerCallbackStub::PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     std::shared_ptr<AudioClientTracker> cb = callback_.lock();
     if (cb != nullptr) {
@@ -124,8 +118,7 @@ void AudioClientTrackerCallbackStub::SetLowPowerVolumeImpl(float volume)
     }
 }
 
-void AudioClientTrackerCallbackStub::ResumeStreamImpl(
-    const StreamSetStateEventInternal &streamSetStateEventInternal)
+void AudioClientTrackerCallbackStub::ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     std::shared_ptr<AudioClientTracker> cb = callback_.lock();
     if (cb != nullptr) {
@@ -155,7 +148,7 @@ void AudioClientTrackerCallbackStub::UnsetOffloadModeImpl()
     }
 }
 
-void AudioClientTrackerCallbackStub::GetLowPowerVolumeImpl(float &volume)
+void AudioClientTrackerCallbackStub::GetLowPowerVolumeImpl(float& volume)
 {
     std::shared_ptr<AudioClientTracker> cb = callback_.lock();
     if (cb != nullptr) {
@@ -165,7 +158,7 @@ void AudioClientTrackerCallbackStub::GetLowPowerVolumeImpl(float &volume)
     }
 }
 
-void AudioClientTrackerCallbackStub::GetSingleStreamVolumeImpl(float &volume)
+void AudioClientTrackerCallbackStub::GetSingleStreamVolumeImpl(float& volume)
 {
     std::shared_ptr<AudioClientTracker> cb = callback_.lock();
     if (cb != nullptr) {

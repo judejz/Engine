@@ -71,29 +71,27 @@ int32_t AudioInputThread::AudioPnpInputPollAndRead()
 
     for (num = 0; num < inputNum; num++) {
         if ((uint32_t)g_fdSets[num].revents & POLLIN) {
-            if (read(g_fdSets[num].fd, (void *)&evt, sizeof(evt)) < 0) {
+            if (read(g_fdSets[num].fd, (void*)&evt, sizeof(evt)) < 0) {
                 AUDIO_ERR_LOG("[read] failed, %{public}d", errno);
                 return ERROR;
             }
             switch (evt.type) {
                 case EV_SYN:
-                    AUDIO_DEBUG_LOG("evt.type = EV_SYN code = 0x%{public}d, value = %{public}d",
-                        evt.code, evt.value);
+                    AUDIO_DEBUG_LOG("evt.type = EV_SYN code = 0x%{public}d, value = %{public}d", evt.code, evt.value);
                     break;
                 case EV_SW:
-                    AUDIO_DEBUG_LOG("evt.type = EV_SW5, code = 0x%{public}d, value = %{public}d\n",
-                        evt.code, evt.value);
+                    AUDIO_DEBUG_LOG(
+                        "evt.type = EV_SW5, code = 0x%{public}d, value = %{public}d\n", evt.code, evt.value);
                     AudioAnalogHeadsetDeviceCheck(evt);
                     break;
                 case EV_KEY:
-                    AUDIO_DEBUG_LOG("evt.type = EV_KEY, code = 0x%{public}x, value = %{public}d.",
-                        evt.code, evt.value);
+                    AUDIO_DEBUG_LOG("evt.type = EV_KEY, code = 0x%{public}x, value = %{public}d.", evt.code, evt.value);
                     break;
                 case EV_REL: // mouse move event.
                 case EV_MSC:
                 default:
-                    AUDIO_DEBUG_LOG("evt.type = EV_REL or EV_MSC code = 0x%{public}d, value = %{public}d",
-                        evt.code, evt.value);
+                    AUDIO_DEBUG_LOG(
+                        "evt.type = EV_REL or EV_MSC code = 0x%{public}d, value = %{public}d", evt.code, evt.value);
                     break;
             }
         }
@@ -105,18 +103,14 @@ int32_t AudioInputThread::AudioPnpInputOpen()
 {
     int32_t num;
     int32_t fdNum = 0;
-    const char *devices[INPUT_EVT_MAX_CNT] = {
-        "/dev/input/event1",
-        "/dev/input/event2",
-        "/dev/input/event3",
-        "/dev/input/event4"
-    };
+    const char* devices[INPUT_EVT_MAX_CNT] = { "/dev/input/event1", "/dev/input/event2", "/dev/input/event3",
+        "/dev/input/event4" };
 
     for (num = 0; num < INPUT_EVT_MAX_CNT; num++) {
         g_fdSets[fdNum].fd = open(devices[num], O_RDONLY);
         if (g_fdSets[fdNum].fd < 0) {
-            AUDIO_ERR_LOG("[open] %{public}s failed!, fd %{public}d, errno: %{public}d",
-                devices[num], g_fdSets[fdNum].fd, errno);
+            AUDIO_ERR_LOG(
+                "[open] %{public}s failed!, fd %{public}d, errno: %{public}d", devices[num], g_fdSets[fdNum].fd, errno);
             continue;
         }
         g_fdSets[fdNum].events = POLLIN;

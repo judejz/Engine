@@ -22,13 +22,13 @@
 namespace OHOS {
 namespace ConcurrentTask {
 namespace {
-    bool IsValidToken(MessageParcel& data)
-    {
-        std::u16string descriptor = ConcurrentTaskServiceStub::GetDescriptor();
-        std::u16string remoteDescriptor = data.ReadInterfaceToken();
-        return descriptor == remoteDescriptor;
-    }
+bool IsValidToken(MessageParcel& data)
+{
+    std::u16string descriptor = ConcurrentTaskServiceStub::GetDescriptor();
+    std::u16string remoteDescriptor = data.ReadInterfaceToken();
+    return descriptor == remoteDescriptor;
 }
+} // namespace
 
 ConcurrentTaskServiceStub::ConcurrentTaskServiceStub()
 {
@@ -76,9 +76,8 @@ int32_t ConcurrentTaskServiceStub::QueryIntervalInner(MessageParcel& data, [[may
         return IPC_STUB_ERR;
     }
     QueryInterval(item, queryRs);
-    if (!reply.WriteInt32(queryRs.rtgId) || !reply.WriteInt32(queryRs.tid)
-        || !reply.WriteInt32(queryRs.paramA) || !reply.WriteInt32(queryRs.paramB)
-        || !reply.WriteString(queryRs.bundleName)) {
+    if (!reply.WriteInt32(queryRs.rtgId) || !reply.WriteInt32(queryRs.tid) || !reply.WriteInt32(queryRs.paramA) ||
+        !reply.WriteInt32(queryRs.paramB) || !reply.WriteString(queryRs.bundleName)) {
         CONCUR_LOGE("Write info failed in QueryInterval Stub");
         return IPC_STUB_ERR;
     }
@@ -122,13 +121,14 @@ int32_t ConcurrentTaskServiceStub::RequestAuthInner(MessageParcel& data, [[maybe
     return ERR_OK;
 }
 
-int32_t ConcurrentTaskServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data,
-    MessageParcel& reply, MessageOption& option)
+int32_t ConcurrentTaskServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto uid = IPCSkeleton::GetCallingUid();
     auto pid = IPCSkeleton::GetCallingPid();
     CONCUR_LOGD("ConcurrentTaskServiceStub::OnRemoteRequest, code = %{public}u, flags = %{public}d,"
-        " uid = %{public}d pid = %{public}d", code, option.GetFlags(), uid, pid);
+                " uid = %{public}d pid = %{public}d",
+        code, option.GetFlags(), uid, pid);
 
     auto itFunc = funcMap_.find(code);
     if (itFunc != funcMap_.end()) {
@@ -167,14 +167,14 @@ void ConcurrentTaskServiceStub::Init()
 {
     funcMap_ = {
         { static_cast<uint32_t>(ConcurrentTaskInterfaceCode::REPORT_DATA),
-            [this](auto& data, auto& reply) {return ReportDataInner(data, reply); } },
+            [this](auto& data, auto& reply) { return ReportDataInner(data, reply); } },
         { static_cast<uint32_t>(ConcurrentTaskInterfaceCode::QUERY_INTERVAL),
-            [this](auto& data, auto& reply) {return QueryIntervalInner(data, reply); } },
+            [this](auto& data, auto& reply) { return QueryIntervalInner(data, reply); } },
         { static_cast<uint32_t>(ConcurrentTaskInterfaceCode::QUERY_DEADLINE),
-            [this](auto& data, auto& reply) {return QueryDeadlineInner(data, reply); } },
+            [this](auto& data, auto& reply) { return QueryDeadlineInner(data, reply); } },
         { static_cast<uint32_t>(ConcurrentTaskInterfaceCode::REQUEST_AUTH),
-            [this](auto& data, auto& reply) {return RequestAuthInner(data, reply); } },
+            [this](auto& data, auto& reply) { return RequestAuthInner(data, reply); } },
     };
 }
-} // namespace ResourceSchedule
+} // namespace ConcurrentTask
 } // namespace OHOS

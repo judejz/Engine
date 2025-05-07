@@ -26,12 +26,12 @@ class RunningLockJni final {
 public:
     RunningLockJni() = delete;
     ~RunningLockJni() = delete;
-    static bool Register(void *env);
+    static bool Register(void* env);
     // Called by Java
-    static void NativeInit(JNIEnv *env, jobject jobj);
+    static void NativeInit(JNIEnv* env, jobject jobj);
     // Called by C++
 
-    static void Init(const std::string &name, RunningLockType type, RunningLockAsyncCallbackInfo *ptr);
+    static void Init(const std::string& name, RunningLockType type, RunningLockAsyncCallbackInfo* ptr);
 
     static bool IsUsed();
 
@@ -39,6 +39,6 @@ public:
 
     static void UnLock();
 };
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin
 
-#endif  // PLUGINS_RUNNINGLOCK_ANDROID_JAVA_JNI_RUNNINGLOCK_JNI_H
+#endif // PLUGINS_RUNNINGLOCK_ANDROID_JAVA_JNI_RUNNINGLOCK_JNI_H

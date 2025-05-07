@@ -34,6 +34,7 @@ class EventDispatchHandler final : public IInputEventHandler {
         uint32_t code { PointerEvent::BUTTON_NONE };
         int32_t value { PointerEvent::POINTER_ACTION_UNKNOWN };
     };
+
 public:
     EventDispatchHandler() = default;
     DISALLOW_COPY_AND_MOVE(EventDispatchHandler);
@@ -57,8 +58,7 @@ public:
 
 private:
     void DispatchPointerEventInner(std::shared_ptr<PointerEvent> point, int32_t fd);
-    void HandleMultiWindowPointerEvent(std::shared_ptr<PointerEvent> point,
-        PointerEvent::PointerItem pointerItem);
+    void HandleMultiWindowPointerEvent(std::shared_ptr<PointerEvent> point, PointerEvent::PointerItem pointerItem);
 
     int32_t eventTime_ { 0 };
     int32_t currentTime_ { 0 };

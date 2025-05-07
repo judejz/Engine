@@ -29,17 +29,17 @@ public:
     virtual ~ICloudDb() {};
     /**
      ** param[in & out] extend: will fill gid after insert ok
-    **/
-    virtual DBStatus BatchInsert(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend) = 0;
-    virtual DBStatus BatchUpdate(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend) = 0;
-    virtual DBStatus BatchDelete(const std::string &tableName, std::vector<VBucket> &extend) = 0;
+     **/
+    virtual DBStatus BatchInsert(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend) = 0;
+    virtual DBStatus BatchUpdate(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend) = 0;
+    virtual DBStatus BatchDelete(const std::string& tableName, std::vector<VBucket>& extend) = 0;
     /**
      ** param[out] data: query data
-    **/
-    virtual DBStatus Query(const std::string &tableName, VBucket &extend, std::vector<VBucket> &data) = 0;
-    virtual std::pair<DBStatus, std::string> GetEmptyCursor(const std::string &tableName) = 0;
+     **/
+    virtual DBStatus Query(const std::string& tableName, VBucket& extend, std::vector<VBucket>& data) = 0;
+    virtual std::pair<DBStatus, std::string> GetEmptyCursor(const std::string& tableName) = 0;
     virtual std::pair<DBStatus, uint32_t> Lock() = 0;
     virtual DBStatus UnLock() = 0;
     virtual DBStatus HeartBeat() = 0;

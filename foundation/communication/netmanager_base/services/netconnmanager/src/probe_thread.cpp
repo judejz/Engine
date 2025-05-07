@@ -41,7 +41,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 
-static void NetProbeThread(const std::shared_ptr<ProbeThread> &probeThread)
+static void NetProbeThread(const std::shared_ptr<ProbeThread>& probeThread)
 {
     if (probeThread == nullptr) {
         NETMGR_LOG_E("probeThread is nullptr");
@@ -51,11 +51,11 @@ static void NetProbeThread(const std::shared_ptr<ProbeThread> &probeThread)
     probeThread->SendHttpProbe(type);
 }
 
-ProbeThread::ProbeThread(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo,
-    std::shared_ptr<TinyCountDownLatch> latch, std::shared_ptr<TinyCountDownLatch> latchAll,
-    ProbeType probeType, std::string httpUrl, std::string httpsUrl)
+ProbeThread::ProbeThread(uint32_t netId, NetBearType bearType, const NetLinkInfo& netLinkInfo,
+    std::shared_ptr<TinyCountDownLatch> latch, std::shared_ptr<TinyCountDownLatch> latchAll, ProbeType probeType,
+    std::string httpUrl, std::string httpsUrl)
     : netId_(netId), probeType_(probeType), latch_(latch), latchAll_(latchAll), httpProbeUrl_(httpUrl),
-    httpsProbeUrl_(httpsUrl)
+      httpsProbeUrl_(httpsUrl)
 {
     httpProbe_ = std::make_unique<NetHttpProbe>(netId, bearType, netLinkInfo);
 }
@@ -72,7 +72,7 @@ void ProbeThread::Start()
     NETMGR_LOG_D("Start net[%{public}d] monitor in", netId_);
     isDetecting_ = true;
     std::shared_ptr<ProbeThread> probeThead = shared_from_this();
-    thread_ = std::thread([probeThead] { return NetProbeThread(probeThead);});
+    thread_ = std::thread([probeThead] { return NetProbeThread(probeThead); });
     std::string threadName = "netDetectThread";
     pthread_setname_np(thread_.native_handle(), threadName.c_str());
     thread_.detach();
@@ -137,7 +137,7 @@ bool ProbeThread::IsConclusiveResult()
     return false;
 }
 
-void ProbeThread::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
+void ProbeThread::UpdateGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     if (httpProbe_) {
         httpProbe_->UpdateGlobalHttpProxy(httpProxy);
@@ -169,5 +169,5 @@ ProbeType ProbeThread::GetProbeType()
     return probeType_;
 }
 
-}
-}
+} // namespace NetManagerStandard
+} // namespace OHOS

@@ -35,35 +35,36 @@ public:
     Status GetLatency(uint64_t& nanoSec);
     int64_t CheckBufferLatenessMayWait(const std::shared_ptr<OHOS::Media::AVBuffer>& buffer);
     void SetSyncCenter(std::shared_ptr<MediaSyncManager> syncCenter);
-    void SetEventReceiver(const std::shared_ptr<EventReceiver> &receiver);
+    void SetEventReceiver(const std::shared_ptr<EventReceiver>& receiver);
     void SetFirstPts(int64_t pts);
     void SetSeekFlag();
     void SetLastPts(int64_t lastPts);
     Status SetParameter(const std::shared_ptr<Meta>& meta);
+
 private:
     float GetSpeed(float speed);
-    int64_t refreshTime_ {0};
-    bool isFirstFrame_ {true};
-    uint32_t frameRate_ {0};
-    int64_t firstFramePts_ {0};
-    int64_t firstFrameNowct_ {0};
-    int64_t lastTimeStamp_ {HST_TIME_NONE};
-    int64_t lastBufferTime_ {HST_TIME_NONE};
-    int64_t deltaTimeAccu_ {0};
-    VideoScaleType videoScaleType_ {VideoScaleType::VIDEO_SCALE_TYPE_FIT};
+    int64_t refreshTime_ { 0 };
+    bool isFirstFrame_ { true };
+    uint32_t frameRate_ { 0 };
+    int64_t firstFramePts_ { 0 };
+    int64_t firstFrameNowct_ { 0 };
+    int64_t lastTimeStamp_ { HST_TIME_NONE };
+    int64_t lastBufferTime_ { HST_TIME_NONE };
+    int64_t deltaTimeAccu_ { 0 };
+    VideoScaleType videoScaleType_ { VideoScaleType::VIDEO_SCALE_TYPE_FIT };
 
     void CalcFrameRate();
-    std::shared_ptr<OHOS::Media::Task> frameRateTask_ {nullptr};
-    std::atomic<uint64_t> renderFrameCnt_ {0};
-    std::atomic<uint64_t> discardFrameCnt_ {0};
-    std::shared_ptr<EventReceiver> eventReceiver_ {nullptr};
-    int64_t firstPts_ {HST_TIME_NONE};
-    int64_t fixDelay_ {0};
-    bool seekFlag_{false};
-    std::atomic<bool> lastFrameDropped_ {false};
+    std::shared_ptr<OHOS::Media::Task> frameRateTask_ { nullptr };
+    std::atomic<uint64_t> renderFrameCnt_ { 0 };
+    std::atomic<uint64_t> discardFrameCnt_ { 0 };
+    std::shared_ptr<EventReceiver> eventReceiver_ { nullptr };
+    int64_t firstPts_ { HST_TIME_NONE };
+    int64_t fixDelay_ { 0 };
+    bool seekFlag_ { false };
+    std::atomic<bool> lastFrameDropped_ { false };
     int64_t lastPts_ = -1;
     int64_t lastClockTime_ = -1;
-    std::atomic<bool> isRenderStarted_{false};
+    std::atomic<bool> isRenderStarted_ { false };
 };
 } // namespace Pipeline
 } // namespace Media

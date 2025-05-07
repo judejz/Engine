@@ -18,13 +18,13 @@
 
 namespace OHOS {
 namespace MMI {
-inline constexpr size_t    MAX_N_INPUT_HANDLERS { 16 };
-inline constexpr size_t    MAX_N_INPUT_MONITORS { MAX_N_INPUT_HANDLERS };
-inline constexpr size_t    MAX_N_INPUT_INTERCEPTORS { MAX_N_INPUT_HANDLERS };
-inline constexpr int32_t   MIN_HANDLER_ID { 1 };
-inline constexpr int32_t   INVALID_HANDLER_ID { -1 };
-inline constexpr int32_t   ERROR_EXCEED_MAX_COUNT { -4100001 };
-inline constexpr int32_t   DEFUALT_INTERCEPTOR_PRIORITY { 500 };
+inline constexpr size_t MAX_N_INPUT_HANDLERS { 16 };
+inline constexpr size_t MAX_N_INPUT_MONITORS { MAX_N_INPUT_HANDLERS };
+inline constexpr size_t MAX_N_INPUT_INTERCEPTORS { MAX_N_INPUT_HANDLERS };
+inline constexpr int32_t MIN_HANDLER_ID { 1 };
+inline constexpr int32_t INVALID_HANDLER_ID { -1 };
+inline constexpr int32_t ERROR_EXCEED_MAX_COUNT { -4100001 };
+inline constexpr int32_t DEFUALT_INTERCEPTOR_PRIORITY { 500 };
 
 enum InputHandlerType : int32_t {
     NONE,
@@ -40,8 +40,7 @@ inline constexpr HandleEventType HANDLE_EVENT_TYPE_ALL { HANDLE_EVENT_TYPE_KEY |
 
 inline bool IsValidHandlerType(InputHandlerType handlerType)
 {
-    return ((handlerType == InputHandlerType::INTERCEPTOR) ||
-        (handlerType == InputHandlerType::MONITOR));
+    return ((handlerType == InputHandlerType::INTERCEPTOR) || (handlerType == InputHandlerType::MONITOR));
 }
 
 inline bool IsValidHandlerId(int32_t handlerId)

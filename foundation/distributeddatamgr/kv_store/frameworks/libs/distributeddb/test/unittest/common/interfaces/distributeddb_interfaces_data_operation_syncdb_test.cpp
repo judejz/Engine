@@ -30,59 +30,59 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const bool LOCAL_ONLY = false;
-    const string STORE_ID = STORE_ID_SYNC;
-    const int OBSERVER_SLEEP_TIME = 100;
+string g_testDir;
+const bool LOCAL_ONLY = false;
+const string STORE_ID = STORE_ID_SYNC;
+const int OBSERVER_SLEEP_TIME = 100;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
 
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 
-    // define the g_snapshotDelegateCallback, used to get some information when open a kv snapshot.
-    DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
-    KvStoreSnapshotDelegate *g_snapshotDelegatePtr = nullptr;
-    // the type of g_snapshotDelegateCallback is function<void(DBStatus, KvStoreSnapshotDelegate*)>
-    auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
+// define the g_snapshotDelegateCallback, used to get some information when open a kv snapshot.
+DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
+KvStoreSnapshotDelegate* g_snapshotDelegatePtr = nullptr;
+// the type of g_snapshotDelegateCallback is function<void(DBStatus, KvStoreSnapshotDelegate*)>
+auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
 
-    // define the g_valueCallback, used to query a value object data from the kvdb.
-    DBStatus g_valueStatus = INVALID_ARGS;
-    Value g_value;
-    // the type of g_valueCallback is function<void(DBStatus, Value)>
-    auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_valueStatus), std::ref(g_value));
+// define the g_valueCallback, used to query a value object data from the kvdb.
+DBStatus g_valueStatus = INVALID_ARGS;
+Value g_value;
+// the type of g_valueCallback is function<void(DBStatus, Value)>
+auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_valueStatus), std::ref(g_value));
 
-    // define the g_entryVectorCallback, used to query a vector<Entry> object data from the kvdb.
-    DBStatus g_entryVectorStatus = INVALID_ARGS;
-    unsigned long g_matchSize = 0;
-    std::vector<Entry> g_entriesVector;
-    // the type of g_entryVectorCallback is function<void(DBStatus, vector<Entry>)>
-    auto g_entryVectorCallback = bind(&DistributedDBToolsUnitTest::EntryVectorCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_entryVectorStatus), std::ref(g_matchSize), std::ref(g_entriesVector));
+// define the g_entryVectorCallback, used to query a vector<Entry> object data from the kvdb.
+DBStatus g_entryVectorStatus = INVALID_ARGS;
+unsigned long g_matchSize = 0;
+std::vector<Entry> g_entriesVector;
+// the type of g_entryVectorCallback is function<void(DBStatus, vector<Entry>)>
+auto g_entryVectorCallback = bind(&DistributedDBToolsUnitTest::EntryVectorCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_entryVectorStatus), std::ref(g_matchSize), std::ref(g_entriesVector));
 
-    const uint32_t MAX_KEY_SIZE = 1024;
-    const uint32_t MAX_VAL_SIZE = 4194304;
-    const uint32_t INVALID_KEY_SIZE = 1025;
+const uint32_t MAX_KEY_SIZE = 1024;
+const uint32_t MAX_VAL_SIZE = 4194304;
+const uint32_t INVALID_KEY_SIZE = 1025;
 
-    Entry g_entryA;
-    Entry g_entryB;
-    Entry g_entryC;
-    Entry g_entryD;
+Entry g_entryA;
+Entry g_entryB;
+Entry g_entryC;
+Entry g_entryD;
 
-    void GetSnapshotUnitTest()
-    {
-        g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, g_snapshotDelegateCallback);
-        EXPECT_TRUE(g_snapshotDelegateStatus == OK);
-        ASSERT_TRUE(g_snapshotDelegatePtr != nullptr);
-    }
+void GetSnapshotUnitTest()
+{
+    g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, g_snapshotDelegateCallback);
+    EXPECT_TRUE(g_snapshotDelegateStatus == OK);
+    ASSERT_TRUE(g_snapshotDelegatePtr != nullptr);
 }
+} // namespace
 
 class DistributedDBInterfacesDataOperationSyncDBTest : public testing::Test {
 public:
@@ -120,7 +120,7 @@ void DistributedDBInterfacesDataOperationSyncDBTest::SetUp(void)
      * and it will be closed in TearDown().
      */
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, LOCAL_ONLY, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, LOCAL_ONLY, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore(STORE_ID, option, g_kvDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
@@ -142,12 +142,12 @@ void DistributedDBInterfacesDataOperationSyncDBTest::TearDown(void)
 }
 
 /**
-  * @tc.name: Put001
-  * @tc.desc: Put a data(non-empty key, non-empty value) into an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTM AR000CQS3R
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put001
+ * @tc.desc: Put a data(non-empty key, non-empty value) into an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTM AR000CQS3R
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put001, TestSize.Level1)
 {
     /**
@@ -169,12 +169,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put001, TestSize.Level1
 }
 
 /**
-  * @tc.name: Put002
-  * @tc.desc: Put a data(empty key) into an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put002
+ * @tc.desc: Put a data(empty key) into an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put002, TestSize.Level1)
 {
     /**
@@ -188,12 +188,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put002, TestSize.Level1
 }
 
 /**
-  * @tc.name: Put003
-  * @tc.desc: Put a data(non-empty key, empty value) into an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put003
+ * @tc.desc: Put a data(non-empty key, empty value) into an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put003, TestSize.Level1)
 {
     /**
@@ -208,12 +208,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put003, TestSize.Level1
 }
 
 /**
-  * @tc.name: Put004
-  * @tc.desc: Put data into the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put004
+ * @tc.desc: Put data into the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put004, TestSize.Level1)
 {
     /**
@@ -271,12 +271,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Put004, TestSize.Level1
 }
 
 /**
-  * @tc.name: Clear001
-  * @tc.desc: Clear the data from an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTM AR000CQS3R
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Clear001
+ * @tc.desc: Clear the data from an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTM AR000CQS3R
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Clear001, TestSize.Level1)
 {
     /**
@@ -303,12 +303,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Clear001, TestSize.Leve
 }
 
 /**
-  * @tc.name: PutBatch001
-  * @tc.desc: Putbatch data into the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTM AR000CQS3R
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: PutBatch001
+ * @tc.desc: Putbatch data into the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTM AR000CQS3R
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, PutBatch001, TestSize.Level1)
 {
     /**
@@ -346,12 +346,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, PutBatch001, TestSize.L
 }
 
 /**
-  * @tc.name: PutBatch002
-  * @tc.desc: PutBatch modified data into the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: PutBatch002
+ * @tc.desc: PutBatch modified data into the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, PutBatch002, TestSize.Level1)
 {
     /**
@@ -388,12 +388,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, PutBatch002, TestSize.L
 }
 
 /**
-  * @tc.name: Delete001
-  * @tc.desc: Delete existed data from the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Delete001
+ * @tc.desc: Delete existed data from the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Delete001, TestSize.Level1)
 {
     /**
@@ -419,12 +419,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Delete001, TestSize.Lev
 }
 
 /**
-  * @tc.name: Delete002
-  * @tc.desc: Delete non-existed data from the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Delete002
+ * @tc.desc: Delete non-existed data from the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Delete002, TestSize.Level1)
 {
     /**
@@ -442,12 +442,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, Delete002, TestSize.Lev
 }
 
 /**
-  * @tc.name: DeleteBatch001
-  * @tc.desc: Delete the existed batch data from the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: DeleteBatch001
+ * @tc.desc: Delete the existed batch data from the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, DeleteBatch001, TestSize.Level1)
 {
     /**
@@ -485,12 +485,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, DeleteBatch001, TestSiz
 }
 
 /**
-  * @tc.name: DeleteBatch002
-  * @tc.desc: Delete the non-existed batch data from the multiversion database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: DeleteBatch002
+ * @tc.desc: Delete the non-existed batch data from the multiversion database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, DeleteBatch002, TestSize.Level1)
 {
     /**
@@ -511,12 +511,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, DeleteBatch002, TestSiz
 }
 
 /**
-  * @tc.name: GetEntries001
-  * @tc.desc: Get the batch data from the non-empty database by the prefix key.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetEntries001
+ * @tc.desc: Get the batch data from the non-empty database by the prefix key.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetEntries001, TestSize.Level1)
 {
     /**
@@ -550,12 +550,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetEntries001, TestSize
 }
 
 /**
-  * @tc.name: GetEntries002
-  * @tc.desc: Get all the data(empty prefixkey) from the empty database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetEntries002
+ * @tc.desc: Get all the data(empty prefixkey) from the empty database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetEntries002, TestSize.Level1)
 {
     /**
@@ -575,12 +575,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetEntries002, TestSize
 }
 
 /**
-  * @tc.name: GetEntries003
-  * @tc.desc: Get all the data(empty prefixkey) from the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetEntries003
+ * @tc.desc: Get all the data(empty prefixkey) from the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetEntries003, TestSize.Level1)
 {
     /**
@@ -613,10 +613,10 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetEntries003, TestSize
 static void TestSnapshotCreateAndRelease()
 {
     DBStatus status;
-    KvStoreSnapshotDelegate *snapshot = nullptr;
-    KvStoreObserver *observer = nullptr;
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    KvStoreObserver* observer = nullptr;
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
 
     /**
      * @tc.steps: step1. Obtain the snapshot object snapshot through
@@ -637,12 +637,12 @@ static void TestSnapshotCreateAndRelease()
 }
 
 /**
-  * @tc.name: GetSnapshot001
-  * @tc.desc: Get observer is empty, whether you get the snapshot.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshot001
+ * @tc.desc: Get observer is empty, whether you get the snapshot.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshot001, TestSize.Level1)
 {
     /**
@@ -654,12 +654,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshot001, TestSiz
 }
 
 /**
-  * @tc.name: GetSnapshot002
-  * @tc.desc: Get observer is not empty, whether you get the snapshot.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshot002
+ * @tc.desc: Get observer is not empty, whether you get the snapshot.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshot002, TestSize.Level1)
 {
     /**
@@ -668,11 +668,11 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshot002, TestSiz
      * @tc.expected: step1. The obtained snapshot is not empty.
      */
     DBStatus status;
-    KvStoreSnapshotDelegate *snapshot = nullptr;
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_NE(observer, nullptr);
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
     g_kvDelegatePtr->GetKvStoreSnapshot(observer, snapshotDelegateCallback);
 
     EXPECT_TRUE(status == OK);
@@ -688,12 +688,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshot002, TestSiz
 }
 
 /**
-  * @tc.name: ReleaseSnapshot001
-  * @tc.desc: To test the function of releasing an empty snapshot.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: ReleaseSnapshot001
+ * @tc.desc: To test the function of releasing an empty snapshot.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, ReleaseSnapshot001, TestSize.Level1)
 {
     /**
@@ -701,17 +701,17 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, ReleaseSnapshot001, Tes
      *  the ReleaseKvStoreSnapshot interface of the delegate.
      * @tc.expected: step1. Return ERROR.
      */
-    KvStoreSnapshotDelegate *snapshot = nullptr;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
     EXPECT_EQ(g_kvDelegatePtr->ReleaseKvStoreSnapshot(snapshot), DB_ERROR);
 }
 
 /**
-  * @tc.name: ReleaseSnapshot002
-  * @tc.desc: Release the obtained snapshot object that is not empty.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: ReleaseSnapshot002
+ * @tc.desc: Release the obtained snapshot object that is not empty.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, ReleaseSnapshot002, TestSize.Level1)
 {
     TestSnapshotCreateAndRelease();
@@ -719,11 +719,11 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, ReleaseSnapshot002, Tes
 
 static void TestSnapshotEntryPut()
 {
-    KvStoreObserverUnitTest *observer = nullptr;
+    KvStoreObserverUnitTest* observer = nullptr;
     DBStatus status;
-    KvStoreSnapshotDelegate *snapshotA = nullptr;
-    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotA));
+    KvStoreSnapshotDelegate* snapshotA = nullptr;
+    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotA));
 
     /**
      * @tc.steps: step1.Release the null pointer snapshot through
@@ -752,9 +752,9 @@ static void TestSnapshotEntryPut()
     g_kvDelegatePtr->Put(keyA, valueA);
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
 
-    KvStoreSnapshotDelegate *snapshotB = nullptr;
-    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotB));
+    KvStoreSnapshotDelegate* snapshotB = nullptr;
+    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotB));
 
     /**
      * @tc.steps: step5. Obtain the snapshot object snapshotB through the GetKvStoreSnapshot
@@ -780,9 +780,9 @@ static void TestSnapshotEntryPut()
      */
     g_kvDelegatePtr->Put(keyA, valueB);
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
-    KvStoreSnapshotDelegate *snapshotC = nullptr;
-    auto snapshotDelegateCallbackC = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotC));
+    KvStoreSnapshotDelegate* snapshotC = nullptr;
+    auto snapshotDelegateCallbackC = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotC));
 
     /**
      * @tc.steps: step7. Obtain the snapshotC through the GetKvStoreSnapshot interface
@@ -810,7 +810,7 @@ static void TestSnapshotEntryPut()
 
 static void TestSnapshotEntryDelete()
 {
-    KvStoreObserverUnitTest *observer = nullptr;
+    KvStoreObserverUnitTest* observer = nullptr;
     DBStatus status;
     Key key;
     Value value;
@@ -818,9 +818,9 @@ static void TestSnapshotEntryDelete()
     DistributedDBToolsUnitTest::GetRandomKeyValue(value);
 
     g_kvDelegatePtr->Put(key, value);
-    KvStoreSnapshotDelegate *snapshotA = nullptr;
-    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotA));
+    KvStoreSnapshotDelegate* snapshotA = nullptr;
+    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotA));
     g_kvDelegatePtr->GetKvStoreSnapshot(observer, snapshotDelegateCallbackA);
     ASSERT_NE(snapshotA, nullptr);
     snapshotA->Get(key, g_valueCallback);
@@ -832,9 +832,9 @@ static void TestSnapshotEntryDelete()
      *  the Delete interface of the delegate.
      */
     g_kvDelegatePtr->Delete(key);
-    KvStoreSnapshotDelegate *snapshotB = nullptr;
-    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotB));
+    KvStoreSnapshotDelegate* snapshotB = nullptr;
+    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotB));
 
     /**
      * @tc.steps:step10 Obtain the snapshot object snapshotB through the GetKvStoreSnapshot interface of the delegate.
@@ -862,13 +862,13 @@ static void TestSnapshotEntryDelete()
 }
 
 /**
-  * @tc.name: get_snapshot_entry_001
-  * @tc.desc: Obtain data from the obtained snapshot object and test the impact of the write
-  *  database on the snapshot obtained after the snapshot is obtained.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNH AR000CQDTJ
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: get_snapshot_entry_001
+ * @tc.desc: Obtain data from the obtained snapshot object and test the impact of the write
+ *  database on the snapshot obtained after the snapshot is obtained.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNH AR000CQDTJ
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntry001, TestSize.Level1)
 {
     TestSnapshotEntryPut();
@@ -876,28 +876,28 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntry001, Te
 }
 
 /**
-  * @tc.name: get_snapshot_entry_002
-  * @tc.desc: Read the data of the invalid key from the obtained snapshot object.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNH AR000CQDTJ
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: get_snapshot_entry_002
+ * @tc.desc: Read the data of the invalid key from the obtained snapshot object.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNH AR000CQDTJ
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntry002, TestSize.Level1)
 {
     Key key;
     Value value;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key, MAX_KEY_SIZE); // max key size.
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key, MAX_KEY_SIZE);   // max key size.
     DistributedDBToolsUnitTest::GetRandomKeyValue(value, MAX_VAL_SIZE); // max valueSize;
 
     /**
      * @tc.steps: step1.Insert [keyA, valueA] data through the Put interface of the delegate.
      */
     g_kvDelegatePtr->Put(key, value);
-    KvStoreSnapshotDelegate *snapshot = nullptr;
-    KvStoreObserverUnitTest *observer = nullptr;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    KvStoreObserverUnitTest* observer = nullptr;
     DBStatus status;
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
 
     /**
      * @tc.steps: step2. Obtain the snapshot object snapshotA through
@@ -929,7 +929,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntry002, Te
     g_kvDelegatePtr->ReleaseKvStoreSnapshot(snapshot);
 }
 
-static void SnapshotTestPreEntriesPutInner(KvStoreSnapshotDelegate *snapshotA, KvStoreSnapshotDelegate *&snapshotB)
+static void SnapshotTestPreEntriesPutInner(KvStoreSnapshotDelegate* snapshotA, KvStoreSnapshotDelegate*& snapshotB)
 {
     DistributedDBToolsUnitTest::GetRandomKeyValue(g_entryA.key);
     DistributedDBToolsUnitTest::GetRandomKeyValue(g_entryA.value);
@@ -962,8 +962,8 @@ static void SnapshotTestPreEntriesPutInner(KvStoreSnapshotDelegate *snapshotA, K
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
 
     DBStatus status;
-    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotB));
+    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotB));
     /**
      * @tc.steps: step5. Obtain the snapshot object snapshotB
      *  through the GetKvStoreSnapshot interface of the delegate.
@@ -977,9 +977,9 @@ static void SnapshotTestPreEntriesPutInner(KvStoreSnapshotDelegate *snapshotA, K
 static void SnapshotTestPreEntriesPut()
 {
     DBStatus status;
-    KvStoreSnapshotDelegate *snapshotA = nullptr;
-    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotA));
+    KvStoreSnapshotDelegate* snapshotA = nullptr;
+    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotA));
 
     /**
      * @tc.steps: step1. Obtain the snapshot object snapshotA through
@@ -989,7 +989,7 @@ static void SnapshotTestPreEntriesPut()
     g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallbackA);
     ASSERT_NE(snapshotA, nullptr);
 
-    KvStoreSnapshotDelegate *snapshotB = nullptr;
+    KvStoreSnapshotDelegate* snapshotB = nullptr;
     SnapshotTestPreEntriesPutInner(snapshotA, snapshotB);
 
     snapshotA->GetEntries(g_entryA.key, g_entryVectorCallback);
@@ -1008,9 +1008,9 @@ static void SnapshotTestPreEntriesPut()
      */
     g_kvDelegatePtr->Put(g_entryD.key, g_entryD.value);
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
-    KvStoreSnapshotDelegate *snapshotC = nullptr;
-    auto snapshotDelegateCallbackC = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotC));
+    KvStoreSnapshotDelegate* snapshotC = nullptr;
+    auto snapshotDelegateCallbackC = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotC));
 
     /**
      * @tc.steps: step7. Obtain the snapshot object snapshotC
@@ -1050,9 +1050,9 @@ static void SnapshotTestPreEntriesDelete()
     g_kvDelegatePtr->Put(g_entryB.key, g_entryB.value);
 
     DBStatus status;
-    KvStoreSnapshotDelegate *snapshotA = nullptr;
-    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotA));
+    KvStoreSnapshotDelegate* snapshotA = nullptr;
+    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotA));
     g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallbackA);
     ASSERT_NE(snapshotA, nullptr);
 
@@ -1067,9 +1067,9 @@ static void SnapshotTestPreEntriesDelete()
      */
     g_kvDelegatePtr->Delete(g_entryA.key);
 
-    KvStoreSnapshotDelegate *snapshotB = nullptr;
-    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotB));
+    KvStoreSnapshotDelegate* snapshotB = nullptr;
+    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotB));
 
     /**
      * @tc.steps: step10. Obtain the snapshot object snapshotB
@@ -1097,12 +1097,12 @@ static void SnapshotTestPreEntriesDelete()
 }
 
 /**
-  * @tc.name: GetSnapshotEntries001
-  * @tc.desc: To test the function of obtaining full data when keyPrefix is set to null.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNI AR000CQDTK
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshotEntries001
+ * @tc.desc: To test the function of obtaining full data when keyPrefix is set to null.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNI AR000CQDTK
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntries001, TestSize.Level1)
 {
     std::srand(std::time(nullptr));
@@ -1114,9 +1114,9 @@ static void SnapshotTestEmptyPreEntriesPut()
 {
     DBStatus status;
     Key emptyKey;
-    KvStoreSnapshotDelegate *snapshotA = nullptr;
-    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotA));
+    KvStoreSnapshotDelegate* snapshotA = nullptr;
+    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotA));
 
     /**
      * @tc.steps: step1.Obtain the snapshot object snapshotA
@@ -1141,9 +1141,9 @@ static void SnapshotTestEmptyPreEntriesPut()
     snapshotA->GetEntries(emptyKey, g_entryVectorCallback);
     EXPECT_EQ(g_entryVectorStatus, NOT_FOUND);
 
-    KvStoreSnapshotDelegate *snapshotB = nullptr;
-    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotB));
+    KvStoreSnapshotDelegate* snapshotB = nullptr;
+    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotB));
     g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallbackB);
     ASSERT_NE(snapshotB, nullptr);
     snapshotA->GetEntries(emptyKey, g_entryVectorCallback);
@@ -1162,9 +1162,9 @@ static void SnapshotTestEmptyPreEntriesPut()
      *  and ["CAB", valueD] through the Put interface of the delegate.
      */
     g_kvDelegatePtr->Put(g_entryC.key, g_entryC.value);
-    KvStoreSnapshotDelegate *snapshotC = nullptr;
-    auto snapshotDelegateCallbackC = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotC));
+    KvStoreSnapshotDelegate* snapshotC = nullptr;
+    auto snapshotDelegateCallbackC = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotC));
     g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallbackC);
     ASSERT_NE(snapshotC, nullptr);
 
@@ -1192,9 +1192,9 @@ static void SnapshotTestEmptyPreEntriesDelete()
 {
     DBStatus status;
     Key emptyKey;
-    KvStoreSnapshotDelegate *snapshotA = nullptr;
-    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotA));
+    KvStoreSnapshotDelegate* snapshotA = nullptr;
+    auto snapshotDelegateCallbackA = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotA));
     g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallbackA);
 
     ASSERT_NE(snapshotA, nullptr);
@@ -1211,9 +1211,9 @@ static void SnapshotTestEmptyPreEntriesDelete()
     snapshotA->GetEntries(emptyKey, g_entryVectorCallback);
     EXPECT_EQ(DistributedDBToolsUnitTest::IsEntryExist(g_entryC, g_entriesVector), true);
 
-    KvStoreSnapshotDelegate *snapshotB = nullptr;
-    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshotB));
+    KvStoreSnapshotDelegate* snapshotB = nullptr;
+    auto snapshotDelegateCallbackB = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshotB));
 
     /**
      * @tc.steps: step10.Obtain the snapshot object snapshot through the GetKvStoreSnapshot interface of the delegate.
@@ -1234,12 +1234,12 @@ static void SnapshotTestEmptyPreEntriesDelete()
 }
 
 /**
-  * @tc.name: GetSnapshotEntries002
-  * @tc.desc: To test the function of obtaining the prefix data when keyPrefix is set to a non-empty value.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNI AR000CQDTK
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshotEntries002
+ * @tc.desc: To test the function of obtaining the prefix data when keyPrefix is set to a non-empty value.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNI AR000CQDTK
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntries002, TestSize.Level1)
 {
     std::srand(std::time(nullptr));
@@ -1248,25 +1248,25 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntries002, 
 }
 
 /**
-  * @tc.name: GetSnapshotEntries003
-  * @tc.desc: To test whether data can be obtained when keyPrefix is set to an ultra-long key.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNI AR000CQDTK
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshotEntries003
+ * @tc.desc: To test whether data can be obtained when keyPrefix is set to an ultra-long key.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNI AR000CQDTK
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntries003, TestSize.Level1)
 {
     Key key;
     Value value;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key, MAX_KEY_SIZE); // max key size.
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key, MAX_KEY_SIZE);   // max key size.
     DistributedDBToolsUnitTest::GetRandomKeyValue(value, MAX_VAL_SIZE); // max valueSize;
 
     g_kvDelegatePtr->Put(key, value);
-    KvStoreSnapshotDelegate *snapshot = nullptr;
-    KvStoreObserverUnitTest *observer = nullptr;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    KvStoreObserverUnitTest* observer = nullptr;
     DBStatus status;
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
 
     /**
      * @tc.steps: step1. Obtain the snapshot object snapshot through the GetKvStoreSnapshot interface of the delegate.
@@ -1278,7 +1278,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntries003, 
     snapshot->GetEntries(key, g_entryVectorCallback);
     ASSERT_EQ(g_entryVectorStatus, OK);
     EXPECT_EQ(g_matchSize, 1UL);
-    Entry entry = {key, value};
+    Entry entry = { key, value };
     DistributedDBToolsUnitTest::IsEntryExist(entry, g_entriesVector);
 
     /**
@@ -1294,21 +1294,21 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, GetSnapshotEntries003, 
 }
 
 /**
-  * @tc.name: TestTransactionException001
-  * @tc.desc: An exception occurred while the test transaction was executing.
-  * @tc.type: FUNC
-  * @tc.require: AR000C0F0F AR000CQDTN or SR000BVRNJ
-  * @tc.author: sunpeng
-  */
+ * @tc.name: TestTransactionException001
+ * @tc.desc: An exception occurred while the test transaction was executing.
+ * @tc.type: FUNC
+ * @tc.require: AR000C0F0F AR000CQDTN or SR000BVRNJ
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, TransactionException001, TestSize.Level1)
 {
     // pre-set: create a db for test.
     vector<Entry> entries, entries1;
 
     /**
-      * @tc.steps: step1. Start the transaction, insert the data in bulk, end the transaction,
-      * insert the data of the data of the key1, the value1, the data of the key2, the value2, the transaction.
-      */
+     * @tc.steps: step1. Start the transaction, insert the data in bulk, end the transaction,
+     * insert the data of the data of the key1, the value1, the data of the key2, the value2, the transaction.
+     */
     entries.push_back(ENTRY_1);
     entries.push_back(ENTRY_2);
 
@@ -1338,21 +1338,21 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, TransactionException001
      * read the commit-log database through the sqlite3 interface, delete the latest head node,
      * and set the parent node of the header node as the head node.
      */
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     ASSERT_NE(factory, nullptr);
     if (factory == nullptr) {
         LOGE("failed to get DefaultFactory!");
         return;
     }
     int result = E_OK;
-    IKvDBCommitStorage *commitStorage = factory->CreateMultiVerCommitStorage(result);
+    IKvDBCommitStorage* commitStorage = factory->CreateMultiVerCommitStorage(result);
     ASSERT_EQ(result, E_OK);
     ASSERT_NE(commitStorage, nullptr);
 
     std::string origIdentifier = USER_ID + "-" + APP_ID + "-" + STORE_ID_SYNC;
     std::string hashIdentifier = DBCommon::TransferHashString(origIdentifier);
     std::string hexDir = DBCommon::TransferStringToHex(hashIdentifier);
-    IKvDBCommitStorage::Property property = {g_testDir, hexDir, false};
+    IKvDBCommitStorage::Property property = { g_testDir, hexDir, false };
 
     ASSERT_EQ(commitStorage->Open(property), E_OK);
     int errCode = E_OK;
@@ -1366,7 +1366,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationSyncDBTest, TransactionException001
      * @tc.expected: step5. Data on key3 and key4 could not be obtained.
      */
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, false, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, false, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore(STORE_ID, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);

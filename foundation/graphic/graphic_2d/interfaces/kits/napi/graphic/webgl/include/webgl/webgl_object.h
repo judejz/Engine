@@ -52,11 +52,11 @@ public:
     {
         napi_value obj = NClass::InstantiateClass(env, T::className, {});
         if (obj == nullptr) {
-            return {env, nullptr};
+            return { env, nullptr };
         }
         *instance = NClass::GetEntityOf<T>(env, obj);
         if (*instance == nullptr) {
-            return {env, nullptr};
+            return { env, nullptr };
         }
         return NVal(env, obj);
     }
@@ -68,15 +68,15 @@ public:
             return nullptr;
         }
         NExporter* webGLObj = nullptr;
-        napi_status status = napi_unwrap(env, obj, (void **)&webGLObj);
+        napi_status status = napi_unwrap(env, obj, (void**)&webGLObj);
         if (status != napi_ok) {
             return nullptr;
         }
         if (webGLObj->GetClassName() == T::className) {
-            return static_cast<T *>(webGLObj);
+            return static_cast<T*>(webGLObj);
         }
-        LOGE("Invalid object input object %{public}s real %{public}s",
-            webGLObj->GetClassName().c_str(), T::className.c_str());
+        LOGE("Invalid object input object %{public}s real %{public}s", webGLObj->GetClassName().c_str(),
+            T::className.c_str());
         return nullptr;
     }
 };

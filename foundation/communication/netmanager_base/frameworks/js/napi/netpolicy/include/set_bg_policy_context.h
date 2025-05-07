@@ -27,15 +27,15 @@ namespace NetManagerStandard {
 class SetBackgroundPolicyContext final : public BaseContext {
 public:
     SetBackgroundPolicyContext() = delete;
-    explicit SetBackgroundPolicyContext(napi_env env, EventManager *manager);
+    explicit SetBackgroundPolicyContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     bool isAllowed_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using SetDeviceIdlePolicyContext = SetBackgroundPolicyContext;

@@ -18,48 +18,48 @@
 
 namespace OHOS {
 namespace ColorManager {
-const ColorSpacePrimaries CSP_ADOBE_RGB = {0.640f, 0.330f, 0.210f, 0.710f, 0.150f, 0.060f, 0.3127f, 0.3290f};
-const ColorSpacePrimaries CSP_P3_DCI = {0.680f, 0.320f, 0.265f, 0.690f, 0.150f, 0.060f, 0.314f, 0.351f};
-const ColorSpacePrimaries CSP_P3_D65 = {0.680f, 0.320f, 0.265f, 0.690f, 0.150f, 0.060f, 0.3127f, 0.3290f};
-const ColorSpacePrimaries CSP_BT709 = {0.640f, 0.330f, 0.300f, 0.600f, 0.150f, 0.060f, 0.3127f, 0.3290f};
-const ColorSpacePrimaries CSP_BT601_P = {0.640f, 0.330f, 0.290f, 0.600f, 0.150f, 0.060f, 0.3127f, 0.3290f};
-const ColorSpacePrimaries CSP_BT601_N = {0.630f, 0.340f, 0.310f, 0.595f, 0.155f, 0.070f, 0.3127f, 0.3290f};
-const ColorSpacePrimaries CSP_BT2020 = {0.708f, 0.292f, 0.170f, 0.797f, 0.131f, 0.046f, 0.3127f, 0.3290f};
-const ColorSpacePrimaries CSP_NTSC_1953 = {0.670f, 0.330f, 0.210f, 0.710f, 0.140f, 0.080f, 0.310f, 0.316f};
-const ColorSpacePrimaries CSP_PRO_PHOTO_RGB = {0.7347f, 0.2653f, 0.1596f, 0.8404f, 0.0366f, 0.0001f, 0.34567f,
-    0.35850f};
+const ColorSpacePrimaries CSP_ADOBE_RGB = { 0.640f, 0.330f, 0.210f, 0.710f, 0.150f, 0.060f, 0.3127f, 0.3290f };
+const ColorSpacePrimaries CSP_P3_DCI = { 0.680f, 0.320f, 0.265f, 0.690f, 0.150f, 0.060f, 0.314f, 0.351f };
+const ColorSpacePrimaries CSP_P3_D65 = { 0.680f, 0.320f, 0.265f, 0.690f, 0.150f, 0.060f, 0.3127f, 0.3290f };
+const ColorSpacePrimaries CSP_BT709 = { 0.640f, 0.330f, 0.300f, 0.600f, 0.150f, 0.060f, 0.3127f, 0.3290f };
+const ColorSpacePrimaries CSP_BT601_P = { 0.640f, 0.330f, 0.290f, 0.600f, 0.150f, 0.060f, 0.3127f, 0.3290f };
+const ColorSpacePrimaries CSP_BT601_N = { 0.630f, 0.340f, 0.310f, 0.595f, 0.155f, 0.070f, 0.3127f, 0.3290f };
+const ColorSpacePrimaries CSP_BT2020 = { 0.708f, 0.292f, 0.170f, 0.797f, 0.131f, 0.046f, 0.3127f, 0.3290f };
+const ColorSpacePrimaries CSP_NTSC_1953 = { 0.670f, 0.330f, 0.210f, 0.710f, 0.140f, 0.080f, 0.310f, 0.316f };
+const ColorSpacePrimaries CSP_PRO_PHOTO_RGB = { 0.7347f, 0.2653f, 0.1596f, 0.8404f, 0.0366f, 0.0001f, 0.34567f,
+    0.35850f };
 
 // use unique g value to represent HLG and PG transfer function
 constexpr float HLG_G = -3.0f;
 constexpr float PQ_G = -2.0f;
 
-const TransferFunc TF_ADOBE_RGB = {2.2f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-const TransferFunc TF_GAMMA_2_6 = {2.6f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-const TransferFunc TF_SRGB = {2.4f, 1 / 1.055f, 0.055f / 1.055f, 1 / 12.92f, 0.04045f, 0.0f, 0.0f};
-const TransferFunc TF_BT709 = {1 / 0.45f, 1 / 1.099f, 0.099f / 1.099f, 1 / 4.5f, 0.081f, 0.0f, 0.0f};
-const TransferFunc TF_HLG = {HLG_G, 2.0f, 2.0f, 1 / 0.17883277f, 0.28466892f, 0.55991073f, 0.0f};
-const TransferFunc TF_PQ = {PQ_G, -107 / 128.0f, 1.0f, 32 / 2523.0f, 2413 / 128.0f, -2392 / 128.0f, 8192 / 1305.0f};
-const TransferFunc TF_LINEAR = {1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-const TransferFunc TF_PRO_PHOTO_RGB = {1.8f, 1.0f, 0.0f, 1 / 16.0f, 0.031248f, 0.0f, 0.0f};
+const TransferFunc TF_ADOBE_RGB = { 2.2f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+const TransferFunc TF_GAMMA_2_6 = { 2.6f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+const TransferFunc TF_SRGB = { 2.4f, 1 / 1.055f, 0.055f / 1.055f, 1 / 12.92f, 0.04045f, 0.0f, 0.0f };
+const TransferFunc TF_BT709 = { 1 / 0.45f, 1 / 1.099f, 0.099f / 1.099f, 1 / 4.5f, 0.081f, 0.0f, 0.0f };
+const TransferFunc TF_HLG = { HLG_G, 2.0f, 2.0f, 1 / 0.17883277f, 0.28466892f, 0.55991073f, 0.0f };
+const TransferFunc TF_PQ = { PQ_G, -107 / 128.0f, 1.0f, 32 / 2523.0f, 2413 / 128.0f, -2392 / 128.0f, 8192 / 1305.0f };
+const TransferFunc TF_LINEAR = { 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+const TransferFunc TF_PRO_PHOTO_RGB = { 1.8f, 1.0f, 0.0f, 1 / 16.0f, 0.031248f, 0.0f, 0.0f };
 
-const ColorSpace CS_ADOBE_RGB = {CSP_ADOBE_RGB, TF_ADOBE_RGB};
-const ColorSpace CS_DCI_P3 = {CSP_P3_DCI, TF_GAMMA_2_6};
-const ColorSpace CS_DISPLAY_P3 = {CSP_P3_D65, TF_SRGB};
-const ColorSpace CS_SRGB = {CSP_BT709, TF_SRGB};
-const ColorSpace CS_BT709 = {CSP_BT709, TF_BT709};
-const ColorSpace CS_BT601_EBU = {CSP_BT601_P, TF_BT709};
-const ColorSpace CS_BT601_SMPTE_C = {CSP_BT601_N, TF_BT709};
-const ColorSpace CS_BT2020_HLG = {CSP_BT2020, TF_HLG};
-const ColorSpace CS_BT2020_PQ = {CSP_BT2020, TF_PQ};
-const ColorSpace CS_P3_HLG = {CSP_P3_D65, TF_HLG};
-const ColorSpace CS_P3_PQ = {CSP_P3_D65, TF_PQ};
-const ColorSpace CS_LINEAR_P3 = {CSP_P3_D65, TF_LINEAR};
-const ColorSpace CS_LINEAR_SRGB = {CSP_BT709, TF_LINEAR};
-const ColorSpace CS_LINEAR_BT2020 = {CSP_BT2020, TF_LINEAR};
-const ColorSpace CS_DISPLAY_BT2020_SRGB = {CSP_BT2020, TF_SRGB};
-const ColorSpace CS_BT2020 = {CSP_BT2020, TF_BT709};
-const ColorSpace CS_NTSC_1953 = {CSP_NTSC_1953, TF_BT709};
-const ColorSpace CS_PRO_PHOTO_RGB = {CSP_PRO_PHOTO_RGB, TF_PRO_PHOTO_RGB};
+const ColorSpace CS_ADOBE_RGB = { CSP_ADOBE_RGB, TF_ADOBE_RGB };
+const ColorSpace CS_DCI_P3 = { CSP_P3_DCI, TF_GAMMA_2_6 };
+const ColorSpace CS_DISPLAY_P3 = { CSP_P3_D65, TF_SRGB };
+const ColorSpace CS_SRGB = { CSP_BT709, TF_SRGB };
+const ColorSpace CS_BT709 = { CSP_BT709, TF_BT709 };
+const ColorSpace CS_BT601_EBU = { CSP_BT601_P, TF_BT709 };
+const ColorSpace CS_BT601_SMPTE_C = { CSP_BT601_N, TF_BT709 };
+const ColorSpace CS_BT2020_HLG = { CSP_BT2020, TF_HLG };
+const ColorSpace CS_BT2020_PQ = { CSP_BT2020, TF_PQ };
+const ColorSpace CS_P3_HLG = { CSP_P3_D65, TF_HLG };
+const ColorSpace CS_P3_PQ = { CSP_P3_D65, TF_PQ };
+const ColorSpace CS_LINEAR_P3 = { CSP_P3_D65, TF_LINEAR };
+const ColorSpace CS_LINEAR_SRGB = { CSP_BT709, TF_LINEAR };
+const ColorSpace CS_LINEAR_BT2020 = { CSP_BT2020, TF_LINEAR };
+const ColorSpace CS_DISPLAY_BT2020_SRGB = { CSP_BT2020, TF_SRGB };
+const ColorSpace CS_BT2020 = { CSP_BT2020, TF_BT709 };
+const ColorSpace CS_NTSC_1953 = { CSP_NTSC_1953, TF_BT709 };
+const ColorSpace CS_PRO_PHOTO_RGB = { CSP_PRO_PHOTO_RGB, TF_PRO_PHOTO_RGB };
 
 const std::map<ColorSpaceName, ColorSpace> NamedColorSpace = {
     { ColorSpaceName::ADOBE_RGB, CS_ADOBE_RGB },
@@ -102,7 +102,7 @@ const std::map<ColorSpaceName, ColorSpace> NamedColorSpace = {
 ColorSpace::ColorSpace(ColorSpaceName name)
 {
     if (NamedColorSpace.find(name) != NamedColorSpace.end()) {
-        const ColorSpace &colorSpace = NamedColorSpace.at(name);
+        const ColorSpace& colorSpace = NamedColorSpace.at(name);
         colorSpaceName = name;
         whitePoint = colorSpace.whitePoint;
         toXYZ = colorSpace.toXYZ;
@@ -112,35 +112,29 @@ ColorSpace::ColorSpace(ColorSpaceName name)
     }
 }
 
-ColorSpace::ColorSpace(const ColorSpacePrimaries &primaries, const TransferFunc &transferFunc)
-    : colorSpaceName(ColorSpaceName::CUSTOM),
-      toXYZ(ComputeXYZD50(primaries)),
-      transferFunc(transferFunc)
+ColorSpace::ColorSpace(const ColorSpacePrimaries& primaries, const TransferFunc& transferFunc)
+    : colorSpaceName(ColorSpaceName::CUSTOM), toXYZ(ComputeXYZD50(primaries)), transferFunc(transferFunc)
 {
-    std::array<float, 2> whiteP = {primaries.wX, primaries.wY};  // 2 means two dimension x, y
+    std::array<float, 2> whiteP = { primaries.wX, primaries.wY }; // 2 means two dimension x, y
     whitePoint = whiteP;
 }
 
-ColorSpace::ColorSpace(const ColorSpacePrimaries &primaries, float gamma)
-    : colorSpaceName(ColorSpaceName::CUSTOM),
-      toXYZ(ComputeXYZD50(primaries))
+ColorSpace::ColorSpace(const ColorSpacePrimaries& primaries, float gamma)
+    : colorSpaceName(ColorSpaceName::CUSTOM), toXYZ(ComputeXYZD50(primaries))
 {
-    std::array<float, 2> whiteP = {primaries.wX, primaries.wY};  // 2 means two dimension x, y
+    std::array<float, 2> whiteP = { primaries.wX, primaries.wY }; // 2 means two dimension x, y
     whitePoint = whiteP;
     transferFunc = {};
     transferFunc.g = gamma;
     transferFunc.a = 1.0f;
 }
 
-ColorSpace::ColorSpace(const Matrix3x3& toXYZ, const std::array<float, 2>& whitePoint, const TransferFunc &transferFunc)
-    : colorSpaceName(ColorSpaceName::CUSTOM),
-      toXYZ(DXToD50(toXYZ, whitePoint)),
-      whitePoint(whitePoint),
+ColorSpace::ColorSpace(const Matrix3x3& toXYZ, const std::array<float, 2>& whitePoint, const TransferFunc& transferFunc)
+    : colorSpaceName(ColorSpaceName::CUSTOM), toXYZ(DXToD50(toXYZ, whitePoint)), whitePoint(whitePoint),
       transferFunc(transferFunc)
-{
-}
+{}
 
-ColorSpace::ColorSpace(const Matrix3x3 &toXYZ, const std::array<float, 2>& whitePoint, float gamma)
+ColorSpace::ColorSpace(const Matrix3x3& toXYZ, const std::array<float, 2>& whitePoint, float gamma)
     : colorSpaceName(ColorSpaceName::CUSTOM), toXYZ(DXToD50(toXYZ, whitePoint)), whitePoint(whitePoint)
 {
     transferFunc = {};
@@ -148,13 +142,12 @@ ColorSpace::ColorSpace(const Matrix3x3 &toXYZ, const std::array<float, 2>& white
     transferFunc.a = 1.0f;
 }
 
-ColorSpace::ColorSpace(const sk_sp<SkColorSpace> src, ColorSpaceName name)
-    : colorSpaceName(name)
+ColorSpace::ColorSpace(const sk_sp<SkColorSpace> src, ColorSpaceName name) : colorSpaceName(name)
 {
     if (src) {
         float func[7];
         src->transferFn(func);
-        transferFunc = {func[0], func[1], func[2], func[3], func[4], func[5], func[6]};
+        transferFunc = { func[0], func[1], func[2], func[3], func[4], func[5], func[6] };
         skcms_Matrix3x3 toXYZD50;
         src->toXYZD50(&toXYZD50);
         toXYZ = SkToXYZToMatrix3(toXYZD50);
@@ -162,12 +155,11 @@ ColorSpace::ColorSpace(const sk_sp<SkColorSpace> src, ColorSpaceName name)
     }
 }
 
-ColorSpace::ColorSpace(const skcms_ICCProfile& srcIcc, ColorSpaceName name)
-    : colorSpaceName(name)
+ColorSpace::ColorSpace(const skcms_ICCProfile& srcIcc, ColorSpaceName name) : colorSpaceName(name)
 {
     if (srcIcc.has_toXYZD50 && srcIcc.has_trc) {
         skcms_TransferFunction func = srcIcc.trc[0].parametric;
-        transferFunc = {func.g, func.a, func.b, func.c, func.d, func.e, func.f};
+        transferFunc = { func.g, func.a, func.b, func.c, func.d, func.e, func.f };
         toXYZ = SkToXYZToMatrix3(srcIcc.toXYZD50);
         whitePoint = ComputeWhitePoint(toXYZ);
     }
@@ -230,7 +222,7 @@ Matrix3x3 ComputeXYZD50(const ColorSpacePrimaries& primaries)
     float WxWy = primaries.wX / primaries.wY;
 
     float BY = ((oneWxWy - oneRxRy) * (GxGy - RxRy) - (WxWy - RxRy) * (oneGxGy - oneRxRy)) /
-        ((oneBxBy - oneRxRy) * (GxGy - RxRy) - (BxBy - RxRy) * (oneGxGy - oneRxRy));
+               ((oneBxBy - oneRxRy) * (GxGy - RxRy) - (BxBy - RxRy) * (oneGxGy - oneRxRy));
     float GY = (WxWy - RxRy - BY * (BxBy - RxRy)) / (GxGy - RxRy);
     float RY = 1 - GY - BY;
 
@@ -238,12 +230,10 @@ Matrix3x3 ComputeXYZD50(const ColorSpacePrimaries& primaries)
     float GYGy = GY / primaries.gY;
     float BYBy = BY / primaries.bY;
 
-    Matrix3x3 toXYZ = {{{RYRy * primaries.rX, GYGy * primaries.gX, BYBy * primaries.bX},
-        {RY, GY, BY},
-        {RYRy * (1 - primaries.rX - primaries.rY),
-         GYGy * (1 - primaries.gX - primaries.gY),
-         BYBy * (1 - primaries.bX - primaries.bY)}}};
-    std::array<float, DIMES_2> wp = {primaries.wX, primaries.wY};
+    Matrix3x3 toXYZ = { { { RYRy * primaries.rX, GYGy * primaries.gX, BYBy * primaries.bX }, { RY, GY, BY },
+        { RYRy * (1 - primaries.rX - primaries.rY), GYGy * (1 - primaries.gX - primaries.gY),
+            BYBy * (1 - primaries.bX - primaries.bY) } } };
+    std::array<float, DIMES_2> wp = { primaries.wX, primaries.wY };
 
     return DXToD50(toXYZ, wp);
 }
@@ -255,12 +245,12 @@ static Matrix3x3 AdaptationToD50(const Vector3& srcWhitePoint)
     return BRADFORD_INV * (dstLMS / srcLMS) * BRADFORD;
 }
 
-Matrix3x3 DXToD50(const Matrix3x3 &toXYZ, const std::array<float, DIMES_2> &wp)
+Matrix3x3 DXToD50(const Matrix3x3& toXYZ, const std::array<float, DIMES_2>& wp)
 {
     if ((wp[0] == ILLUMINANT_D50_XY[0]) && (wp[1] == ILLUMINANT_D50_XY[1])) {
         return toXYZ;
     }
-    Vector3 srcXYZ = XYZ(Vector3 {wp[0], wp[1], 1.0f});
+    Vector3 srcXYZ = XYZ(Vector3 { wp[0], wp[1], 1.0f });
     return AdaptationToD50(srcXYZ) * toXYZ;
 }
 
@@ -311,13 +301,13 @@ Matrix3x3 Invert(const Matrix3x3& src)
 
     dst[0][0] = static_cast<float>(a11 * b5 - a12 * b4); // compute dst[0][0] value
     dst[1][0] = static_cast<float>(a02 * b4 - a01 * b5); // compute dst[1][0] value
-    dst[2][0] = static_cast<float>(+b2); // compute dst[2][0] value
+    dst[2][0] = static_cast<float>(+b2);                 // compute dst[2][0] value
     dst[0][1] = static_cast<float>(a12 * b3 - a10 * b5); // compute dst[0][1] value
     dst[1][1] = static_cast<float>(a00 * b5 - a02 * b3); // compute dst[1][1] value
-    dst[2][1] = static_cast<float>(-b1); // compute dst[2][1] value
+    dst[2][1] = static_cast<float>(-b1);                 // compute dst[2][1] value
     dst[0][2] = static_cast<float>(a10 * b4 - a11 * b3); // compute dst[0][2] value
     dst[1][2] = static_cast<float>(a01 * b3 - a00 * b4); // compute dst[1][2] value
-    dst[2][2] = static_cast<float>(+b0); // compute dst[2][2] value
+    dst[2][2] = static_cast<float>(+b0);                 // compute dst[2][2] value
 
     for (size_t r = 0; r < dst.size(); ++r) {
         for (size_t c = 0; c < dst[0].size(); ++c) {
@@ -331,7 +321,7 @@ Matrix3x3 Invert(const Matrix3x3& src)
 
 Vector3 ColorSpace::ToLinear(Vector3 v) const
 {
-    auto &p = transferFunc;
+    auto& p = transferFunc;
     Vector3 res = v;
     for (auto& n : res) {
         if (FloatEqual(p.g, HLG_G)) {
@@ -349,7 +339,7 @@ Vector3 ColorSpace::ToLinear(Vector3 v) const
 
 Vector3 ColorSpace::ToNonLinear(Vector3 v) const
 {
-    auto &p = transferFunc;
+    auto& p = transferFunc;
     Vector3 res = v;
     for (auto& n : res) {
         if (FloatEqual(p.g, HLG_G)) {
@@ -390,5 +380,5 @@ skcms_Matrix3x3 ColorSpace::ToSkiaXYZ() const
     }
     return skToXYZ;
 }
-} //! namespace ColorManager
-} //! namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS

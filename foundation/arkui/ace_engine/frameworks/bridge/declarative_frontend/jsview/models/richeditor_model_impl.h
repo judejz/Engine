@@ -32,7 +32,8 @@ class ACE_EXPORT RichEditorModelImpl : public RichEditorModel {
     void SetCustomKeyboard(std::function<void()>&& func, bool supportAvoidance = false) override {}
     void SetCopyOption(CopyOptions& copyOptions) override {}
     void BindSelectionMenu(NG::TextSpanType& editorType, NG::TextResponseType& responseType,
-        std::function<void()>& buildFunc, NG::SelectMenuParam& menuParam) override {}
+        std::function<void()>& buildFunc, NG::SelectMenuParam& menuParam) override
+    {}
     void SetOnPaste(std::function<void(NG::TextCommonEvent&)>&& func) override {}
     void SetPlaceholder(PlaceholderOptions& options) override {}
     void SetTextDetectEnable(bool value) override {}

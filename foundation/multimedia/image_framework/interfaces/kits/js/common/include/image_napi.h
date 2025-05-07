@@ -37,7 +37,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     static napi_value JSGetClipRect(napi_env env, napi_callback_info info);
     static napi_value JsGetSize(napi_env env, napi_callback_info info);

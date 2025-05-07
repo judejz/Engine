@@ -52,8 +52,8 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    void Create(const WeakPtr<FrameNode>& frameNode,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    void Create(const WeakPtr<FrameNode>& frameNode, bool followWithoutTransition = false,
+        bool doRegisterSharedTransition = true);
 
     RefPtr<FrameNode> CreateHolderNode(const RefPtr<FrameNode>& node);
     RefPtr<GeometryTransition> gt_;
@@ -77,8 +77,8 @@ void GeometryTransitionTestNg::TearDown()
     gt_ = nullptr;
 }
 
-void GeometryTransitionTestNg::Create(const WeakPtr<FrameNode>& node,
-    bool followWithoutTransition, bool doRegisterSharedTransition)
+void GeometryTransitionTestNg::Create(
+    const WeakPtr<FrameNode>& node, bool followWithoutTransition, bool doRegisterSharedTransition)
 {
     gt_ = AceType::MakeRefPtr<GeometryTransition>("test", followWithoutTransition, doRegisterSharedTransition);
     // The constructor has been modified and requires additional assignments
@@ -696,7 +696,6 @@ HWTEST_F(GeometryTransitionTestNg, GeometryTransitionTest011, TestSize.Level1)
     EXPECT_FALSE(gt_->GetFollowWithoutTransition());
     gt_->followWithoutTransition_ = true;
     EXPECT_TRUE(gt_->GetFollowWithoutTransition());
-
 }
 
 /**

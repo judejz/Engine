@@ -19,7 +19,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-void HeifIrefBox::ParseItemRef(HeifStreamReader &reader, Reference& ref)
+void HeifIrefBox::ParseItemRef(HeifStreamReader& reader, Reference& ref)
 {
     if (GetVersion() == HEIF_BOX_VERSION_ZERO) {
         ref.fromItemId = reader.Read16();
@@ -42,7 +42,7 @@ void HeifIrefBox::ParseItemRef(HeifStreamReader &reader, Reference& ref)
     }
 }
 
-heif_error HeifIrefBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIrefBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     while (!reader.IsAtEnd()) {
@@ -61,14 +61,14 @@ heif_error HeifIrefBox::ParseContent(HeifStreamReader &reader)
 void HeifIrefBox::InferFullBoxVersion()
 {
     uint8_t version = 0;
-    for (auto &ref: references_) {
+    for (auto& ref : references_) {
         if ((ref.fromItemId >> TWO_BYTES_SHIFT) > 0) {
             version = HEIF_BOX_VERSION_ONE;
             SetVersion(version);
             return;
         }
 
-        for (auto id: ref.toItemIds) {
+        for (auto id : ref.toItemIds) {
             if ((id >> TWO_BYTES_SHIFT) > 0) {
                 version = HEIF_BOX_VERSION_ONE;
                 SetVersion(version);
@@ -79,14 +79,13 @@ void HeifIrefBox::InferFullBoxVersion()
     SetVersion(version);
 }
 
-
-heif_error HeifIrefBox::Write(HeifStreamWriter &writer) const
+heif_error HeifIrefBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
     int idSize = ((GetVersion() == HEIF_BOX_VERSION_ZERO) ? UINT16_BYTES_NUM : UINT32_BYTES_NUM);
 
-    for (const auto &ref: references_) {
+    for (const auto& ref : references_) {
         auto box_size = uint32_t(UINT32_BYTES_NUM + UINT32_BYTES_NUM + UINT16_BYTES_NUM +
                                  static_cast<size_t>(idSize) * (UINT8_BYTES_NUM + ref.toItemIds.size()));
 
@@ -94,9 +93,9 @@ heif_error HeifIrefBox::Write(HeifStreamWriter &writer) const
         writer.Write32(ref.box.GetBoxType());
 
         writer.Write(idSize, ref.fromItemId);
-        writer.Write16((uint16_t) ref.toItemIds.size());
+        writer.Write16((uint16_t)ref.toItemIds.size());
 
-        for (uint32_t r: ref.toItemIds) {
+        for (uint32_t r : ref.toItemIds) {
             writer.Write(idSize, r);
         }
     }
@@ -107,16 +106,14 @@ heif_error HeifIrefBox::Write(HeifStreamWriter &writer) const
 
 bool HeifIrefBox::HasReferences(heif_item_id itemId) const
 {
-    return std::any_of(references_.begin(), references_.end(), [&itemId](const auto& ref) {
-        return ref.fromItemId == itemId;
-    });
+    return std::any_of(
+        references_.begin(), references_.end(), [&itemId](const auto& ref) { return ref.fromItemId == itemId; });
 }
-
 
 std::vector<HeifIrefBox::Reference> HeifIrefBox::GetReferencesFrom(heif_item_id itemId) const
 {
     std::vector<Reference> references;
-    for (const Reference &ref: references_) {
+    for (const Reference& ref : references_) {
         if (ref.fromItemId == itemId) {
             references.push_back(ref);
         }
@@ -124,18 +121,15 @@ std::vector<HeifIrefBox::Reference> HeifIrefBox::GetReferencesFrom(heif_item_id 
     return references;
 }
 
-
 std::vector<uint32_t> HeifIrefBox::GetReferences(heif_item_id itemId, uint32_t ref_type) const
 {
-    std::vector<uint32_t> res{};
-    auto iter = std::find_if(references_.begin(), references_.end(), [&itemId, &ref_type](const auto& ref) {
-        return ref.fromItemId == itemId && ref.box.GetBoxType() == ref_type;
-    });
+    std::vector<uint32_t> res {};
+    auto iter = std::find_if(references_.begin(), references_.end(),
+        [&itemId, &ref_type](const auto& ref) { return ref.fromItemId == itemId && ref.box.GetBoxType() == ref_type; });
     return iter == references_.end() ? res : iter->toItemIds;
 }
 
-
-void HeifIrefBox::AddReferences(heif_item_id from_id, uint32_t type, const std::vector<heif_item_id> &to_ids)
+void HeifIrefBox::AddReferences(heif_item_id from_id, uint32_t type, const std::vector<heif_item_id>& to_ids)
 {
     Reference ref;
     ref.box.SetBoxType(type);

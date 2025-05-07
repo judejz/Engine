@@ -19,13 +19,12 @@
 #include "player_xcollie.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServiceProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-MediaServiceProxy::MediaServiceProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardMediaService>(impl)
+MediaServiceProxy::MediaServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardMediaService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -35,8 +34,8 @@ MediaServiceProxy::~MediaServiceProxy()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-sptr<IRemoteObject> MediaServiceProxy::GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-    const sptr<IRemoteObject> &listener)
+sptr<IRemoteObject> MediaServiceProxy::GetSubSystemAbility(
+    IStandardMediaService::MediaSystemAbility subSystemId, const sptr<IRemoteObject>& listener)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -50,8 +49,7 @@ sptr<IRemoteObject> MediaServiceProxy::GetSubSystemAbility(IStandardMediaService
     (void)data.WriteRemoteObject(listener);
     int32_t error = -1;
     error = Remote()->SendRequest(MediaServiceMsg::GET_SUBSYSTEM, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr,
-        "Create player proxy failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr, "Create player proxy failed, error: %{public}d", error);
     return reply.ReadRemoteObject();
 }
 } // namespace Media

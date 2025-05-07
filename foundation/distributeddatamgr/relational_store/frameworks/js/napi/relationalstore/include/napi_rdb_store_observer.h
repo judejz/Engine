@@ -19,28 +19,28 @@
 #include "rdb_types.h"
 #include "js_uv_queue.h"
 
-namespace OHOS::RelationalStoreJsKit  {
+namespace OHOS::RelationalStoreJsKit {
 using namespace OHOS::AppDataMgrJsKit;
 
 class NapiRdbStoreObserver : public DistributedRdb::RdbStoreObserver,
-    public std::enable_shared_from_this<NapiRdbStoreObserver> {
+                             public std::enable_shared_from_this<NapiRdbStoreObserver> {
 public:
     using Origin = DistributedRdb::Origin;
     struct JSChangeInfo {
-        JSChangeInfo(const Origin &origin, ChangeInfo::iterator info);
+        JSChangeInfo(const Origin& origin, ChangeInfo::iterator info);
         std::string table;
         int32_t type;
         std::vector<PrimaryKey> inserted;
         std::vector<PrimaryKey> updated;
         std::vector<PrimaryKey> deleted;
     };
-    explicit NapiRdbStoreObserver(napi_value callback, std::shared_ptr<UvQueue> uvQueue,
-        int32_t mode = DistributedRdb::REMOTE);
+    explicit NapiRdbStoreObserver(
+        napi_value callback, std::shared_ptr<UvQueue> uvQueue, int32_t mode = DistributedRdb::REMOTE);
     virtual ~NapiRdbStoreObserver() noexcept;
 
     void OnChange(const std::vector<std::string>& devices) override;
 
-    void OnChange(const Origin &origin, const PrimaryFields &fields, ChangeInfo &&changeInfo) override;
+    void OnChange(const Origin& origin, const PrimaryFields& fields, ChangeInfo&& changeInfo) override;
 
     void OnChange() override;
 

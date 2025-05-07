@@ -167,4 +167,4 @@ void RenderBubbleProgress::OnAppHide()
     AnimationChanged();
 }
 
-}
+} // namespace OHOS::Ace

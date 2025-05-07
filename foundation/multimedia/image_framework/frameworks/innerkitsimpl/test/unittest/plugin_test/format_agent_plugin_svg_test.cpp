@@ -67,7 +67,7 @@ HWTEST_F(FormatAgentPluginSvgTest, SvgCheckFormatTest, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgCheckFormatTest start";
     ImagePlugin::SvgFormatAgent formatAgent;
     auto datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     auto ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgCheckFormatTest end";
@@ -94,7 +94,7 @@ HWTEST_F(FormatAgentPluginSvgTest, SvgCreatePixelMapTest, TestSize.Level3)
     auto pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     auto ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgCreatePixelMapTest end";
@@ -136,7 +136,7 @@ HWTEST_F(FormatAgentPluginSvgTest, SvgGetPixelsTest, TestSize.Level3)
     auto pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     auto ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgGetPixelsTest end";
@@ -152,12 +152,12 @@ HWTEST_F(FormatAgentPluginSvgTest, SvgCheckFormatTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgCheckFormatTest002 start";
     ImagePlugin::SvgFormatAgent formatAgent;
     uint32_t data = 0;
-    void *headerData = &data;
+    void* headerData = &data;
     ASSERT_NE(headerData, nullptr);
     uint32_t dataSize = 4;
     auto ret = formatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginSvgTest: SvgCheckFormatTest002 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

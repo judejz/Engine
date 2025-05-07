@@ -32,15 +32,16 @@ namespace NetStack {
 namespace Http {
 namespace {
 using namespace OHOS::NetStack::HttpClient;
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos = 0;
 constexpr size_t STR_LEN = 255;
 constexpr int32_t TEST_PORT = 8888;
 } // namespace
-template <class T> T GetData()
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseFuzzData == nullptr || g_baseFuzzSize <= g_baseFuzzPos || objectSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -52,7 +53,7 @@ template <class T> T GetData()
     return object;
 }
 
-void SetGlobalFuzzData(const uint8_t *data, size_t size)
+void SetGlobalFuzzData(const uint8_t* data, size_t size)
 {
     g_baseFuzzData = data;
     g_baseFuzzSize = size;
@@ -74,7 +75,7 @@ std::string GetStringFromData(int strlen)
     return str;
 }
 
-void SetCaPathFuzzTest(const uint8_t *data, size_t size)
+void SetCaPathFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -86,7 +87,7 @@ void SetCaPathFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetCaPath(str);
 }
 
-void SetUrlFuzzTest(const uint8_t *data, size_t size)
+void SetUrlFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -97,7 +98,7 @@ void SetUrlFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetUrl(str);
 }
 
-void SetMethodFuzzTest(const uint8_t *data, size_t size)
+void SetMethodFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -108,7 +109,7 @@ void SetMethodFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetMethod(str);
 }
 
-void SetHeaderFuzzTest(const uint8_t *data, size_t size)
+void SetHeaderFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -119,7 +120,7 @@ void SetHeaderFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetHeader(str, str);
 }
 
-void SetReadTimeoutFuzzTest(const uint8_t *data, size_t size)
+void SetReadTimeoutFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -129,7 +130,7 @@ void SetReadTimeoutFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetReadTimeout(size);
 }
 
-void SetConnectTimeoutFuzzTest(const uint8_t *data, size_t size)
+void SetConnectTimeoutFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -139,7 +140,7 @@ void SetConnectTimeoutFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetConnectTimeout(size);
 }
 
-void SetUsingProtocolFuzzTest(const uint8_t *data, size_t size)
+void SetUsingProtocolFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -148,7 +149,7 @@ void SetUsingProtocolFuzzTest(const uint8_t *data, size_t size)
     HttpRequestOptions requestOptions;
 }
 
-void SetHttpDataTypeFuzzTest(const uint8_t *data, size_t size)
+void SetHttpDataTypeFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -159,7 +160,7 @@ void SetHttpDataTypeFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetRequestTime(str);
 }
 
-void SetUsingHttpProxyTypeFuzzTest(const uint8_t *data, size_t size)
+void SetUsingHttpProxyTypeFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -169,7 +170,7 @@ void SetUsingHttpProxyTypeFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetUsingHttpProxyType(UsingHttpProxyType::USE_SPECIFIED);
 }
 
-void SetSpecifiedHttpProxyFuzzTest(const uint8_t *data, size_t size)
+void SetSpecifiedHttpProxyFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -180,7 +181,7 @@ void SetSpecifiedHttpProxyFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetSpecifiedHttpProxy(str, size, str);
 }
 
-void SetDnsServersFuzzTest(const uint8_t *data, size_t size)
+void SetDnsServersFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -192,7 +193,7 @@ void SetDnsServersFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetDnsServers(dnsServers);
 }
 
-void SetDohUrlFuzzTest(const uint8_t *data, size_t size)
+void SetDohUrlFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -204,7 +205,7 @@ void SetDohUrlFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetDohUrl(str);
 }
 
-void SetRangeNumberFuzzTest(const uint8_t *data, size_t size)
+void SetRangeNumberFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -214,7 +215,7 @@ void SetRangeNumberFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetRangeNumber(size, size);
 }
 
-void SetClientCertFuzzTest(const uint8_t *data, size_t size)
+void SetClientCertFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -227,7 +228,7 @@ void SetClientCertFuzzTest(const uint8_t *data, size_t size)
     requestOptions.SetClientCert(str, str, str, pwd);
 }
 
-void AddMultiFormDataFuzzTest(const uint8_t *data, size_t size)
+void AddMultiFormDataFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -252,7 +253,7 @@ HttpClientRequest CreateHttpClientRequest()
     return httpReq;
 }
 
-HttpClientRequest CreateHttpClientRequest(const uint8_t *data, size_t size)
+HttpClientRequest CreateHttpClientRequest(const uint8_t* data, size_t size)
 {
     g_baseFuzzData = data;
     g_baseFuzzSize = size;
@@ -263,7 +264,7 @@ HttpClientRequest CreateHttpClientRequest(const uint8_t *data, size_t size)
     return httpReq;
 }
 
-void HttpSessionCreateTaskFuzzTest(const uint8_t *data, size_t size)
+void HttpSessionCreateTaskFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -277,7 +278,7 @@ void HttpSessionCreateTaskFuzzTest(const uint8_t *data, size_t size)
     testTask->Start();
 }
 
-void HttpClientTaskGetHttpVersionFuzzTest(const uint8_t *data, size_t size)
+void HttpClientTaskGetHttpVersionFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -311,7 +312,7 @@ void HttpClientTaskGetHttpVersionFuzzTest(const uint8_t *data, size_t size)
     task->GetHttpVersion(ptcl);
 }
 
-void HttpClientTaskSetHttpProtocolFuzzTest(const uint8_t *data, size_t size)
+void HttpClientTaskSetHttpProtocolFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -345,7 +346,7 @@ void HttpClientTaskSetHttpProtocolFuzzTest(const uint8_t *data, size_t size)
     NETSTACK_LOGD("ptcl = %{private}d, proType = %{private}d", ptcl, proType);
 }
 
-void HttpClientTaskSetOtherCurlOptionFuzzTest(const uint8_t *data, size_t size)
+void HttpClientTaskSetOtherCurlOptionFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -369,7 +370,7 @@ void HttpClientTaskSetOtherCurlOptionFuzzTest(const uint8_t *data, size_t size)
     task->SetOtherCurlOption(task->curlHandle_);
 }
 
-void HttpClientTaskSetCurlOptionsFuzzTest(const uint8_t *data, size_t size)
+void HttpClientTaskSetCurlOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -388,7 +389,7 @@ void HttpClientTaskSetCurlOptionsFuzzTest(const uint8_t *data, size_t size)
     task->SetCurlOptions();
 }
 
-void HttpClientTaskGetTypeFuzzTest(const uint8_t *data, size_t size)
+void HttpClientTaskGetTypeFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -404,14 +405,14 @@ void HttpClientTaskGetTypeFuzzTest(const uint8_t *data, size_t size)
     status = task->GetStatus();
     NETSTACK_LOGD("type = %{private}d, result = %{private}s, taskId = %{private}d, status = %{private}d", type,
         result.c_str(), taskId, status);
-    task->OnSuccess([task](const HttpClientRequest &request, const HttpClientResponse &response) {});
-    task->OnCancel([](const HttpClientRequest &request, const HttpClientResponse &response) {});
+    task->OnSuccess([task](const HttpClientRequest& request, const HttpClientResponse& response) {});
+    task->OnCancel([](const HttpClientRequest& request, const HttpClientResponse& response) {});
     task->OnFail(
-        [](const HttpClientRequest &request, const HttpClientResponse &response, const HttpClientError &error) {});
-    task->OnDataReceive([](const HttpClientRequest &request, const uint8_t *data, size_t length) {});
+        [](const HttpClientRequest& request, const HttpClientResponse& response, const HttpClientError& error) {});
+    task->OnDataReceive([](const HttpClientRequest& request, const uint8_t* data, size_t length) {});
     task->OnProgress(
-        [](const HttpClientRequest &request, u_long dltotal, u_long dlnow, u_long ultotal, u_long ulnow) {});
-    task->OnDataReceive([](const HttpClientRequest &request, const uint8_t *data, size_t length) {});
+        [](const HttpClientRequest& request, u_long dltotal, u_long dlnow, u_long ultotal, u_long ulnow) {});
+    task->OnDataReceive([](const HttpClientRequest& request, const uint8_t* data, size_t length) {});
     httpReq = CreateHttpClientRequest(data, size);
     task = HttpSession::GetInstance().CreateTask(httpReq);
     type = task->GetType();
@@ -425,7 +426,7 @@ void HttpClientTaskGetTypeFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::Http::SetCaPathFuzzTest(data, size);

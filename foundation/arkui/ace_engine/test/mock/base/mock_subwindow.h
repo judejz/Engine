@@ -41,8 +41,8 @@ public:
     MOCK_METHOD2(HideMenuNG, void(const RefPtr<NG::FrameNode>& menu, int32_t targetId));
     MOCK_METHOD2(HideMenuNG, void(bool showPreviewAnimation, bool startDrag));
     MOCK_METHOD3(UpdateHideMenuOffsetNG, void(const NG::OffsetF& offset, float meunuScale, bool isRedragStart));
-    MOCK_METHOD2(ContextMenuSwitchDragPreviewAnimationtNG, void(const RefPtr<NG::FrameNode>& dragPreviewNode,
-        const NG::OffsetF& offset));
+    MOCK_METHOD2(ContextMenuSwitchDragPreviewAnimationtNG,
+        void(const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset));
     MOCK_METHOD2(ShowPopup, void(const RefPtr<Component>& newComponent, bool disableTouchEvent));
     MOCK_METHOD4(ShowPopupNG, void(int32_t targetId, const NG::PopupInfo& popupInfo,
                                   const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss));
@@ -69,9 +69,9 @@ public:
     MOCK_METHOD6(ShowDialog,
         void(const std::string& title, const std::string& message, const std::vector<ButtonInfo>& buttons,
             bool autoCancel, std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks));
-    MOCK_METHOD4(ShowDialog,
-        void(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
-            std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks));
+    MOCK_METHOD4(
+        ShowDialog, void(const PromptDialogAttr& dialogAttr, const std::vector<ButtonInfo>& buttons,
+                        std::function<void(int32_t, int32_t)>&& callback, const std::set<std::string>& callbacks));
     MOCK_METHOD3(ShowActionMenu, void(const std::string& title, const std::vector<ButtonInfo>& button,
                                      std::function<void(int32_t, int32_t)>&& callback));
     MOCK_METHOD1(CloseDialog, void(int32_t instanceId));
@@ -80,13 +80,13 @@ public:
     MOCK_METHOD0(IsFocused, bool());
     MOCK_METHOD2(OpenCustomDialog, void(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback));
     MOCK_METHOD1(CloseCustomDialog, void(const int32_t dialogId));
-    MOCK_METHOD2(CloseCustomDialog, void(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback));
+    MOCK_METHOD2(CloseCustomDialog, void(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback));
     MOCK_METHOD2(
         OpenCustomDialogNG, void(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback));
     MOCK_METHOD1(CloseCustomDialogNG, void(int32_t dialogId));
     MOCK_METHOD2(CloseCustomDialogNG, void(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback));
     MOCK_METHOD3(UpdateCustomDialogNG, void(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
-        std::function<void(int32_t)>&& callback));
+                                           std::function<void(int32_t)>&& callback));
     MOCK_METHOD0(ResizeWindowForFoldStatus, void());
     MOCK_METHOD1(ResizeWindowForFoldStatus, void(int32_t parentContainerId));
     MOCK_METHOD0(MarkDirtyDialogSafeArea, void());

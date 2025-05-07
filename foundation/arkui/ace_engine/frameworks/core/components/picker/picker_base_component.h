@@ -37,8 +37,8 @@ class ACE_EXPORT DatePickerChangeEvent : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(DatePickerChangeEvent, BaseEventInfo);
 
 public:
-    explicit DatePickerChangeEvent(const std::string& str) : BaseEventInfo
-        ("DatePickerChangeEvent"), selectedStr_(str) {}
+    explicit DatePickerChangeEvent(const std::string& str) : BaseEventInfo("DatePickerChangeEvent"), selectedStr_(str)
+    {}
     ~DatePickerChangeEvent() = default;
 
     const std::string& GetSelectedStr() const
@@ -224,7 +224,6 @@ public:
         theme_ = value;
     }
 
-
     const RefPtr<PickerAnimationController>& GetAnimationController() const
     {
         return animationController_;
@@ -343,8 +342,8 @@ public:
 
     virtual void OnColumnsBuilding() {}
 
-    virtual std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int32_t status = -1) const
+    virtual std::string GetSelectedObject(
+        bool isColumnChange, const std::string& changeColumnTag, int32_t status = -1) const
     {
         return "{}";
     }

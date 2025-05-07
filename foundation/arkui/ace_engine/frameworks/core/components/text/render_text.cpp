@@ -480,7 +480,7 @@ void RenderText::OnLongPress(const LongPressInfo& longPressInfo)
         if (isContainerModal) {
             longPressPosition =
                 longPressPosition + Offset(-(CONTAINER_BORDER_WIDTH.ConvertToPx() + CONTENT_PADDING.ConvertToPx()),
-                                           -CONTAINER_TITLE_HEIGHT.ConvertToPx());
+                                        -CONTAINER_TITLE_HEIGHT.ConvertToPx());
         }
     }
 
@@ -561,8 +561,8 @@ void RenderText::ShowTextOverlay(const Offset& showOffset, bool isUsingMouse)
     textOverlay_->SetWeakText(WeakClaim(this));
     textOverlay_->SetLineHeight(selectHeight_);
     Rect paintRect = { Offset::Zero(), GetLayoutParam().GetMaxSize() };
-    textOverlay_->SetClipRect(paintRect + Size(HANDLE_HOT_ZONE, HANDLE_HOT_ZONE) + GetOffsetToPage() -
-                              Offset(HANDLE_HOT_ZONE / 2.0, 0.0));
+    textOverlay_->SetClipRect(
+        paintRect + Size(HANDLE_HOT_ZONE, HANDLE_HOT_ZONE) + GetOffsetToPage() - Offset(HANDLE_HOT_ZONE / 2.0, 0.0));
     textOverlay_->SetTextDirection(defaultTextDirection_);
     textOverlay_->SetStartHandleOffset(startHandleOffset);
     textOverlay_->SetEndHandleOffset(endHandleOffset);
@@ -1012,8 +1012,7 @@ void RenderText::PanOnActionStart(const GestureEvent& info)
             dragWindow_ = DragWindow::CreateDragWindow("APP_DRAG_WINDOW",
                 static_cast<int32_t>(info.GetGlobalPoint().GetX() + rect.Left()),
                 static_cast<int32_t>(info.GetGlobalPoint().GetY() + rect.Top()),
-                static_cast<int32_t>(GetPaintRect().Width()),
-                static_cast<int32_t>(GetPaintRect().Height()));
+                static_cast<int32_t>(GetPaintRect().Width()), static_cast<int32_t>(GetPaintRect().Height()));
             dragWindow_->SetOffset(static_cast<int32_t>(rect.Left()), static_cast<int32_t>(rect.Top()));
             dragWindow_->DrawText(paragraph_, GetPaintRect().GetOffset(), initRenderNode);
         }
@@ -1149,7 +1148,7 @@ void RenderText::PanOnActionEnd(const GestureEvent& info)
         }
         RestoreCilpboardData(pipelineContext);
     }
-    
+
     if (dragWindow_) {
         dragWindow_->Destroy();
         dragWindow_ = nullptr;

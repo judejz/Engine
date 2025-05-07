@@ -33,13 +33,12 @@ constexpr int32_t MT_TOOL_NONE { -1 };
 constexpr int32_t BTN_DOWN { 1 };
 } // namespace
 
-TouchTransformProcessor::TouchTransformProcessor(int32_t deviceId)
-    : deviceId_(deviceId)
+TouchTransformProcessor::TouchTransformProcessor(int32_t deviceId) : deviceId_(deviceId)
 {
     InitToolTypes();
 }
 
-bool TouchTransformProcessor::OnEventTouchDown(struct libinput_event *event)
+bool TouchTransformProcessor::OnEventTouchDown(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPF(event);
@@ -85,7 +84,7 @@ bool TouchTransformProcessor::OnEventTouchDown(struct libinput_event *event)
     return true;
 }
 
-void TouchTransformProcessor::UpdatePointerItemProperties(PointerEvent::PointerItem &item, EventTouch &touchInfo)
+void TouchTransformProcessor::UpdatePointerItemProperties(PointerEvent::PointerItem& item, EventTouch& touchInfo)
 {
     CALL_DEBUG_ENTER;
     item.SetDisplayX(touchInfo.point.x);
@@ -99,8 +98,8 @@ void TouchTransformProcessor::UpdatePointerItemProperties(PointerEvent::PointerI
 }
 
 #ifdef OHOS_BUILD_ENABLE_FINGERSENSE_WRAPPER
-__attribute__((no_sanitize("cfi")))
-void TouchTransformProcessor::NotifyFingersenseProcess(PointerEvent::PointerItem &pointerItem, int32_t &toolType)
+__attribute__((no_sanitize("cfi"))) void TouchTransformProcessor::NotifyFingersenseProcess(
+    PointerEvent::PointerItem& pointerItem, int32_t& toolType)
 {
     CALL_DEBUG_ENTER;
     TransformTouchProperties(rawTouch_, pointerItem);
@@ -109,7 +108,7 @@ void TouchTransformProcessor::NotifyFingersenseProcess(PointerEvent::PointerItem
         FINGERSENSE_WRAPPER->setCurrentToolType_(rawTouch_, toolType);
     }
 }
-void TouchTransformProcessor::TransformTouchProperties(TouchType &rawTouch, PointerEvent::PointerItem &pointerItem)
+void TouchTransformProcessor::TransformTouchProperties(TouchType& rawTouch, PointerEvent::PointerItem& pointerItem)
 {
     CALL_DEBUG_ENTER;
     rawTouch.id = pointerItem.GetPointerId();
@@ -119,7 +118,7 @@ void TouchTransformProcessor::TransformTouchProperties(TouchType &rawTouch, Poin
 }
 #endif // OHOS_BUILD_ENABLE_FINGERSENSE_WRAPPER
 
-bool TouchTransformProcessor::OnEventTouchMotion(struct libinput_event *event)
+bool TouchTransformProcessor::OnEventTouchMotion(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPF(event);
@@ -158,8 +157,7 @@ bool TouchTransformProcessor::OnEventTouchMotion(struct libinput_event *event)
     pointerEvent_->SetPointerId(seatSlot);
     return true;
 }
-__attribute__((no_sanitize("cfi")))
-bool TouchTransformProcessor::OnEventTouchUp(struct libinput_event *event)
+__attribute__((no_sanitize("cfi"))) bool TouchTransformProcessor::OnEventTouchUp(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPF(event);
@@ -188,7 +186,7 @@ bool TouchTransformProcessor::OnEventTouchUp(struct libinput_event *event)
     return true;
 }
 
-std::shared_ptr<PointerEvent> TouchTransformProcessor::OnEvent(struct libinput_event *event)
+std::shared_ptr<PointerEvent> TouchTransformProcessor::OnEvent(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPP(event);
@@ -230,17 +228,16 @@ std::shared_ptr<PointerEvent> TouchTransformProcessor::OnEvent(struct libinput_e
     pointerEvent_->UpdateId();
     auto device = InputDevMgr->GetInputDevice(pointerEvent_->GetDeviceId());
     CHKPP(device);
-    MMI_HILOGI("InputTracking id:%{public}d event created by:%{public}s", pointerEvent_->GetId(),
-        device->GetName().c_str());
+    MMI_HILOGI(
+        "InputTracking id:%{public}d event created by:%{public}s", pointerEvent_->GetId(), device->GetName().c_str());
     WinMgr->UpdateTargetPointer(pointerEvent_);
-    EventLogHelper::PrintEventData(pointerEvent_, pointerEvent_->GetPointerAction(),
-        pointerEvent_->GetPointerIds().size());
+    EventLogHelper::PrintEventData(
+        pointerEvent_, pointerEvent_->GetPointerAction(), pointerEvent_->GetPointerIds().size());
     WinMgr->DrawTouchGraphic(pointerEvent_);
     return pointerEvent_;
 }
 
-int32_t TouchTransformProcessor::GetTouchToolType(struct libinput_event_touch *data,
-    struct libinput_device *device)
+int32_t TouchTransformProcessor::GetTouchToolType(struct libinput_event_touch* data, struct libinput_device* device)
 {
     int32_t toolType = libinput_event_touch_get_tool_type(data);
     switch (toolType) {
@@ -253,16 +250,16 @@ int32_t TouchTransformProcessor::GetTouchToolType(struct libinput_event_touch *d
         case MT_TOOL_PEN: {
             return PointerEvent::TOOL_TYPE_PEN;
         }
-        default : {
+        default: {
             MMI_HILOGW("Unknown tool type, identified as finger, toolType:%{public}d", toolType);
             return PointerEvent::TOOL_TYPE_FINGER;
         }
     }
 }
 
-int32_t TouchTransformProcessor::GetTouchToolType(struct libinput_device *device)
+int32_t TouchTransformProcessor::GetTouchToolType(struct libinput_device* device)
 {
-    for (const auto &item : vecToolType_) {
+    for (const auto& item : vecToolType_) {
         if (libinput_device_touch_btn_tool_type_down(device, item.first) == BTN_DOWN) {
             return item.second;
         }

@@ -36,13 +36,9 @@ napi_value Fchown::Async(napi_env env, napi_callback_info info)
 {
     NFuncArg funcArg(env, info);
     funcArg.InitArgs(NARG_CNT::THREE, NARG_CNT::FOUR);
-    auto cbExec = [](napi_env env) -> UniError {
-        return UniError(ERRNO_NOERR);
-    };
+    auto cbExec = [](napi_env env) -> UniError { return UniError(ERRNO_NOERR); };
 
-    auto cbComplCallback = [](napi_env env, UniError err) -> NVal {
-        return { NVal::CreateUndefined(env) };
-    };
+    auto cbComplCallback = [](napi_env env, UniError err) -> NVal { return { NVal::CreateUndefined(env) }; };
 
     const string procedureName = "FileIOFchown";
     NVal thisVar(env, funcArg.GetThisVar());

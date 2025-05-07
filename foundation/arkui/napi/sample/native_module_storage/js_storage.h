@@ -25,10 +25,10 @@
 #include <string>
 
 namespace StorageBufferSize {
-    constexpr size_t EVENT_TYPE_SIZE = 32;
-    constexpr size_t KEY_BUFFER_SIZE = 32;
-    constexpr size_t VALUE_BUFFER_SIZE = 128;
-};
+constexpr size_t EVENT_TYPE_SIZE = 32;
+constexpr size_t KEY_BUFFER_SIZE = 32;
+constexpr size_t VALUE_BUFFER_SIZE = 128;
+}; // namespace StorageBufferSize
 
 enum StorageArgIndex {
     FIRST_ARG = 0,
@@ -118,13 +118,13 @@ struct StorageAsyncContext {
  * Method in Storage
  ***********************************************/
 
-bool GetParameOfGet(napi_env env, size_t argc, napi_value *argv, StorageAsyncContext *asyncContext);
-bool JSStorageGetParameterFromArg(napi_env env, size_t argc, napi_value *argv,
-                                  StorageAsyncContext *asyncContext, GetParaType paraType);
+bool GetParameOfGet(napi_env env, size_t argc, napi_value* argv, StorageAsyncContext* asyncContext);
+bool JSStorageGetParameterFromArg(
+    napi_env env, size_t argc, napi_value* argv, StorageAsyncContext* asyncContext, GetParaType paraType);
 
-void CreateAsyncWorkOfGet(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
-void CreateAsyncWorkOfSet(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
-void CreateAsyncWorkOfDelete(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
-void CreateAsyncWorkOfClear(napi_env env, StorageAsyncContext *asyncContext, napi_value resource, napi_value result);
+void CreateAsyncWorkOfGet(napi_env env, StorageAsyncContext* asyncContext, napi_value resource, napi_value result);
+void CreateAsyncWorkOfSet(napi_env env, StorageAsyncContext* asyncContext, napi_value resource, napi_value result);
+void CreateAsyncWorkOfDelete(napi_env env, StorageAsyncContext* asyncContext, napi_value resource, napi_value result);
+void CreateAsyncWorkOfClear(napi_env env, StorageAsyncContext* asyncContext, napi_value resource, napi_value result);
 
 #endif

@@ -32,21 +32,20 @@ namespace SPText {
 
 class SymbolNodeBuild {
 public:
-    SymbolNodeBuild(const RSAnimationSetting &animationSetting, const RSHMSymbolData &symbolData,
-    const RSEffectStrategy &effectStrategy, const std::pair<float, float> &offset);
+    SymbolNodeBuild(const RSAnimationSetting& animationSetting, const RSHMSymbolData& symbolData,
+        const RSEffectStrategy& effectStrategy, const std::pair<float, float>& offset);
 
-    void AddWholeAnimation(const RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
+    void AddWholeAnimation(const RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
         std::shared_ptr<TextEngine::SymbolAnimationConfig> symbolAnimationConfig);
 
-    static void AddHierarchicalAnimation(RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
-        std::vector<RSGroupSetting> &groupSettings,
+    static void AddHierarchicalAnimation(RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
+        std::vector<RSGroupSetting>& groupSettings,
         std::shared_ptr<TextEngine::SymbolAnimationConfig> symbolAnimationConfig);
     ~SymbolNodeBuild() {}
     bool DecomposeSymbolAndDraw();
     void ClearAnimation();
-    void SetAnimation(
-        const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
-        animationFunc)
+    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+            animationFunc)
     {
         animationFunc_ = animationFunc;
     }
@@ -87,12 +86,12 @@ private:
     bool animationStart_ = false;
     Drawing::DrawingCommonSubType commonSubType_ = Drawing::DrawingCommonSubType::DOWN;
 
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>
-        animationFunc_ = nullptr;
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+        nullptr;
     uint64_t symblSpanId_ = 0;
 };
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

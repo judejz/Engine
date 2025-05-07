@@ -27,13 +27,13 @@
 namespace OHOS::DistributedRdb {
 using namespace OHOS::Rdb;
 using namespace OHOS::NativeRdb;
-ConcurrentMap<SqlObserver *, std::shared_ptr<SqlObserver>> SqlStatistic::observers_;
+ConcurrentMap<SqlObserver*, std::shared_ptr<SqlObserver>> SqlStatistic::observers_;
 ConcurrentMap<uint64_t, std::shared_ptr<SqlObserver::SqlExecutionInfo>> SqlStatistic::execInfos_;
 bool SqlStatistic::enabled_ = false;
 std::atomic_uint32_t SqlStatistic::seqId_ = 0;
 int SqlStatistic::Subscribe(std::shared_ptr<SqlObserver> observer)
 {
-    observers_.ComputeIfAbsent(observer.get(), [observer](auto &) {
+    observers_.ComputeIfAbsent(observer.get(), [observer](auto&) {
         enabled_ = true;
         return observer;
     });
@@ -55,7 +55,7 @@ uint32_t SqlStatistic::GenerateId()
     return ++seqId_;
 }
 
-SqlStatistic::SqlStatistic(const std::string &sql, int32_t step, uint32_t seqId)
+SqlStatistic::SqlStatistic(const std::string& sql, int32_t step, uint32_t seqId)
 {
     if (!enabled_) {
         return;
@@ -113,7 +113,7 @@ SqlStatistic::~SqlStatistic()
     }
 }
 
-void SqlStatistic::Release(SqlExecInfo *execInfo)
+void SqlStatistic::Release(SqlExecInfo* execInfo)
 {
     if (execInfo == nullptr) {
         return;
@@ -128,7 +128,7 @@ void SqlStatistic::Release(SqlExecInfo *execInfo)
         return;
     }
     executor->Execute([info = std::move(*execInfo)]() {
-        observers_.ForEachCopies([&info](auto key, std::shared_ptr<SqlObserver> &observer) {
+        observers_.ForEachCopies([&info](auto key, std::shared_ptr<SqlObserver>& observer) {
             if (observer == nullptr) {
                 return false;
             }
@@ -138,4 +138,4 @@ void SqlStatistic::Release(SqlExecInfo *execInfo)
     });
     delete execInfo;
 }
-}
+} // namespace OHOS::DistributedRdb

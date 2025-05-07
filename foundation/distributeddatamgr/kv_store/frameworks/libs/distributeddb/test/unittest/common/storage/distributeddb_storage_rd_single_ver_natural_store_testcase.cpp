@@ -23,19 +23,19 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const int MAX_TEST_KEY_SIZE = 1024;     // 1K
-    const int MAX_TEST_VAL_SIZE = 4194304; // 4M
-}
+const int MAX_TEST_KEY_SIZE = 1024;    // 1K
+const int MAX_TEST_VAL_SIZE = 4194304; // 4M
+} // namespace
 
 /**
-  * @tc.name: SyncDatabaseOperate001
-  * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: huangboxin
-  */
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate001(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate001
+ * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: huangboxin
+ */
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate001(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -43,14 +43,14 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate001
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate003
-  * @tc.desc: test the delete operation in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: huangboxin
-  */
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate003(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate003
+ * @tc.desc: test the delete operation in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: huangboxin
+ */
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate003(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -58,14 +58,14 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate003
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate005
-  * @tc.desc: test the reading for sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: huangboxin
-  */
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate005(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate005
+ * @tc.desc: test the reading for sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: huangboxin
+ */
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate005(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -73,14 +73,14 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate005
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate006
-  * @tc.desc: test the get entries for sync database
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: huangboxin
-  */
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate006(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate006
+ * @tc.desc: test the get entries for sync database
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: huangboxin
+ */
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate006(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -98,9 +98,9 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate006
     key3 = key2 = key1;
     key2.push_back('C');
     key3.pop_back();
-    DistributedDBToolsUnitTest::GetRandomKeyValue(value1, 84); // 84 as random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(value1, 84);  // 84 as random size
     DistributedDBToolsUnitTest::GetRandomKeyValue(value2, 101); // 101 as random size
-    DistributedDBToolsUnitTest::GetRandomKeyValue(value3, 37); // 37 as random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(value3, 37);  // 37 as random size
     EXPECT_EQ(connection->Put(option, key1, value1), E_OK);
     EXPECT_EQ(connection->Put(option, key2, value2), E_OK);
     EXPECT_EQ(connection->Put(option, key3, value3), E_OK);
@@ -131,10 +131,10 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::SyncDatabaseOperate006
 }
 
 // @Real query sync-DATA table by key, judge is exist.
-bool DistributedDBStorageRdSingleVerNaturalStoreTestCase::IsSqlinteExistKey(const std::vector<SyncData> &vecSyncData,
-    const std::vector<uint8_t> &key)
+bool DistributedDBStorageRdSingleVerNaturalStoreTestCase::IsSqlinteExistKey(
+    const std::vector<SyncData>& vecSyncData, const std::vector<uint8_t>& key)
 {
-    for (const auto &iter : vecSyncData) {
+    for (const auto& iter : vecSyncData) {
         if (key == iter.key) {
             return true;
         }
@@ -142,8 +142,8 @@ bool DistributedDBStorageRdSingleVerNaturalStoreTestCase::IsSqlinteExistKey(cons
     return false;
 }
 
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonPutOperate(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection, IOption option)
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonPutOperate(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection, IOption option)
 {
     Key key1;
     Value value1;
@@ -231,8 +231,8 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonPutOpera
     EXPECT_EQ(connection->Put(option, sizeKey, sizeValue), -E_INVALID_ARGS);
 }
 
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonDeleteOperate(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection, IOption option)
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonDeleteOperate(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection, IOption option)
 {
     /**
      * @tc.steps: step2. Set Ioption to the local data and delete the data whose key is key1 (empty).
@@ -275,8 +275,8 @@ void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonDeleteOp
     EXPECT_EQ(connection->Get(option, key1, valueRead), -E_NOT_FOUND);
 }
 
-void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonGetOperate(RdSingleVerNaturalStore *&store,
-    RdSingleVerNaturalStoreConnection *&connection, IOption option)
+void DistributedDBStorageRdSingleVerNaturalStoreTestCase::DataBaseCommonGetOperate(
+    RdSingleVerNaturalStore*& store, RdSingleVerNaturalStoreConnection*& connection, IOption option)
 {
     /**
      * @tc.steps: step2. Set Ioption to the local data and delete the data whose key is key1 (empty).

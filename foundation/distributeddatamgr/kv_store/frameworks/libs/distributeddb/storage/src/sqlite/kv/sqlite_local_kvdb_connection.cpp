@@ -27,15 +27,13 @@
 #include "sqlite_local_storage_executor.h"
 
 namespace DistributedDB {
-SQLiteLocalKvDBConnection::SQLiteLocalKvDBConnection(SQLiteLocalKvDB *kvDB)
-    : GenericKvDBConnection(kvDB),
-      writeHandle_(nullptr)
+SQLiteLocalKvDBConnection::SQLiteLocalKvDBConnection(SQLiteLocalKvDB* kvDB)
+    : GenericKvDBConnection(kvDB), writeHandle_(nullptr)
 {}
 
-SQLiteLocalKvDBConnection::~SQLiteLocalKvDBConnection()
-{}
+SQLiteLocalKvDBConnection::~SQLiteLocalKvDBConnection() {}
 
-int SQLiteLocalKvDBConnection::Get(const IOption &option, const Key &key, Value &value) const
+int SQLiteLocalKvDBConnection::Get(const IOption& option, const Key& key, Value& value) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -50,7 +48,7 @@ int SQLiteLocalKvDBConnection::Get(const IOption &option, const Key &key, Value 
         }
     }
     int errCode = E_OK;
-    SQLiteLocalStorageExecutor *handle = GetDB<SQLiteLocalKvDB>()->GetHandle(false, errCode);
+    SQLiteLocalStorageExecutor* handle = GetDB<SQLiteLocalKvDB>()->GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -60,7 +58,7 @@ int SQLiteLocalKvDBConnection::Get(const IOption &option, const Key &key, Value 
     return errCode;
 }
 
-int SQLiteLocalKvDBConnection::Put(const IOption &option, const Key &key, const Value &value)
+int SQLiteLocalKvDBConnection::Put(const IOption& option, const Key& key, const Value& value)
 {
     int errCode = CheckDataStatus(key, value, false);
     if (errCode != E_OK) {
@@ -93,7 +91,7 @@ int SQLiteLocalKvDBConnection::Put(const IOption &option, const Key &key, const 
     return errCode;
 }
 
-int SQLiteLocalKvDBConnection::Delete(const IOption &option, const Key &key)
+int SQLiteLocalKvDBConnection::Delete(const IOption& option, const Key& key)
 {
     int errCode = CheckDataStatus(key, {}, true);
     if (errCode != E_OK) {
@@ -126,7 +124,7 @@ int SQLiteLocalKvDBConnection::Delete(const IOption &option, const Key &key)
     return E_OK;
 }
 
-int SQLiteLocalKvDBConnection::Clear(const IOption &option)
+int SQLiteLocalKvDBConnection::Clear(const IOption& option)
 {
     std::lock_guard<std::mutex> lock(transactionMutex_);
     bool isAuto = false;
@@ -156,8 +154,8 @@ int SQLiteLocalKvDBConnection::Clear(const IOption &option)
     return E_OK;
 }
 
-int SQLiteLocalKvDBConnection::GetEntries(const IOption &option, const Key &keyPrefix,
-    std::vector<Entry> &entries) const
+int SQLiteLocalKvDBConnection::GetEntries(
+    const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -172,7 +170,7 @@ int SQLiteLocalKvDBConnection::GetEntries(const IOption &option, const Key &keyP
         }
     }
     int errCode = E_OK;
-    SQLiteLocalStorageExecutor *handle = GetDB<SQLiteLocalKvDB>()->GetHandle(false, errCode);
+    SQLiteLocalStorageExecutor* handle = GetDB<SQLiteLocalKvDB>()->GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -181,12 +179,12 @@ int SQLiteLocalKvDBConnection::GetEntries(const IOption &option, const Key &keyP
     return errCode;
 }
 
-int SQLiteLocalKvDBConnection::PutBatch(const IOption &option, const std::vector<Entry> &entries)
+int SQLiteLocalKvDBConnection::PutBatch(const IOption& option, const std::vector<Entry>& entries)
 {
     if (entries.empty() || entries.size() > DBConstant::MAX_BATCH_SIZE) {
         return -E_INVALID_ARGS;
     }
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         if (CheckDataStatus(item.key, item.value, false) != E_OK) {
             return -E_INVALID_ARGS;
         }
@@ -200,7 +198,7 @@ int SQLiteLocalKvDBConnection::PutBatch(const IOption &option, const std::vector
         return errCode;
     }
 
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         // first argument is key and second argument is value.
         errCode = writeHandle_->Put(entry.key, entry.value);
         if (errCode != E_OK) {
@@ -223,13 +221,13 @@ int SQLiteLocalKvDBConnection::PutBatch(const IOption &option, const std::vector
     return E_OK;
 }
 
-int SQLiteLocalKvDBConnection::DeleteBatch(const IOption &option, const std::vector<Key> &keys)
+int SQLiteLocalKvDBConnection::DeleteBatch(const IOption& option, const std::vector<Key>& keys)
 {
     if (keys.empty() || keys.size() > DBConstant::MAX_BATCH_SIZE) {
         LOGE("[Local]DeleteBatch size[%zu]!", keys.size());
         return -E_INVALID_ARGS;
     }
-    for (const auto &item : keys) {
+    for (const auto& item : keys) {
         if (item.empty() || item.size() > DBConstant::MAX_KEY_SIZE) {
             return -E_INVALID_ARGS;
         }
@@ -263,7 +261,7 @@ int SQLiteLocalKvDBConnection::DeleteBatch(const IOption &option, const std::vec
 }
 
 // when GetSnapshot successfully, you must delete snapshot by ReleaseSnapshot
-int SQLiteLocalKvDBConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
+int SQLiteLocalKvDBConnection::GetSnapshot(IKvDBSnapshot*& snapshot) const
 {
     if (kvDB_ == nullptr) {
         snapshot = nullptr;
@@ -271,13 +269,13 @@ int SQLiteLocalKvDBConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
     }
 
     int errCode = E_OK;
-    IKvDBConnection *newConnect = kvDB_->GetDBConnection(errCode);
+    IKvDBConnection* newConnect = kvDB_->GetDBConnection(errCode);
     if (errCode != E_OK) {
         LOGE("failed to get the new connection");
         return errCode;
     }
 
-    SQLiteLocalKvDBSnapshot *dbSnapshot = new (std::nothrow) SQLiteLocalKvDBSnapshot(newConnect);
+    SQLiteLocalKvDBSnapshot* dbSnapshot = new (std::nothrow) SQLiteLocalKvDBSnapshot(newConnect);
     if (dbSnapshot == nullptr) {
         newConnect->Close();
         delete newConnect;
@@ -293,11 +291,11 @@ int SQLiteLocalKvDBConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
     return E_OK;
 }
 
-void SQLiteLocalKvDBConnection::ReleaseSnapshot(IKvDBSnapshot *&snapshot)
+void SQLiteLocalKvDBConnection::ReleaseSnapshot(IKvDBSnapshot*& snapshot)
 {
     if (snapshot != nullptr && kvDB_ != nullptr) {
         std::lock_guard<std::mutex> lock(snapshotMutex_);
-        SQLiteLocalKvDBSnapshot *sqliteSnapshot = static_cast<SQLiteLocalKvDBSnapshot *>(snapshot);
+        SQLiteLocalKvDBSnapshot* sqliteSnapshot = static_cast<SQLiteLocalKvDBSnapshot*>(snapshot);
         sqliteSnapshot->Close();
         snapshots_.erase(snapshot);
         delete snapshot;
@@ -353,13 +351,12 @@ int SQLiteLocalKvDBConnection::PreClose()
     return E_OK;
 }
 
-int SQLiteLocalKvDBConnection::TranslateObserverModeToEventTypes(unsigned mode,
-    std::list<int> &eventTypes) const
+int SQLiteLocalKvDBConnection::TranslateObserverModeToEventTypes(unsigned mode, std::list<int>& eventTypes) const
 {
     return E_OK;
 }
 
-int SQLiteLocalKvDBConnection::StartTransactionInner(bool &isAuto)
+int SQLiteLocalKvDBConnection::StartTransactionInner(bool& isAuto)
 {
     // if the transaction has been started, writeHandle wouldn't be nullptr.
     if (writeHandle_ != nullptr) {
@@ -372,7 +369,7 @@ int SQLiteLocalKvDBConnection::StartTransactionInner(bool &isAuto)
     }
 
     int errCode = E_OK;
-    SQLiteLocalStorageExecutor *handle = GetDB<SQLiteLocalKvDB>()->GetHandle(true, errCode);
+    SQLiteLocalStorageExecutor* handle = GetDB<SQLiteLocalKvDB>()->GetHandle(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -419,7 +416,7 @@ int SQLiteLocalKvDBConnection::RollBackInner()
     return errCode;
 }
 
-int SQLiteLocalKvDBConnection::Rekey(const CipherPassword &passwd)
+int SQLiteLocalKvDBConnection::Rekey(const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -451,7 +448,7 @@ int SQLiteLocalKvDBConnection::Rekey(const CipherPassword &passwd)
     return errCode;
 }
 
-int SQLiteLocalKvDBConnection::Export(const std::string &filePath, const CipherPassword &passwd)
+int SQLiteLocalKvDBConnection::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -459,7 +456,7 @@ int SQLiteLocalKvDBConnection::Export(const std::string &filePath, const CipherP
     return kvDB_->Export(filePath, passwd);
 }
 
-int SQLiteLocalKvDBConnection::Import(const std::string &filePath, const CipherPassword &passwd)
+int SQLiteLocalKvDBConnection::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -489,12 +486,12 @@ int SQLiteLocalKvDBConnection::Import(const std::string &filePath, const CipherP
     return errCode;
 }
 
-int SQLiteLocalKvDBConnection::CheckDataStatus(const Key &key, const Value &value, bool isDeleted) const
+int SQLiteLocalKvDBConnection::CheckDataStatus(const Key& key, const Value& value, bool isDeleted) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    return static_cast<SQLiteLocalKvDB *>(kvDB_)->CheckDataStatus(key, value, isDeleted);
+    return static_cast<SQLiteLocalKvDB*>(kvDB_)->CheckDataStatus(key, value, isDeleted);
 }
 } // namespace DistributedDB
 #endif // OMIT_MULTI_VER

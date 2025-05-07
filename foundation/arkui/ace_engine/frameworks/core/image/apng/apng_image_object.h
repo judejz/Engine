@@ -22,15 +22,12 @@
 namespace OHOS::Ace {
 class ApngImageObject : public ImageObject {
     DECLARE_ACE_TYPE(ApngImageObject, ImageObject);
+
 public:
     using CancelableTask = CancelableCallback<void()>;
 
 #ifndef USE_ROSEN_DRAWING
-    ApngImageObject(
-        ImageSourceInfo source,
-        const Size& imageSize,
-        int32_t frameCount,
-        const sk_sp<SkData>& data,
+    ApngImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const sk_sp<SkData>& data,
         const RefPtr<PNGImageDecoder>& decoder)
         : ImageObject(source, imageSize, frameCount), skData_(data)
     {
@@ -38,12 +35,8 @@ public:
         apngDecoder_ = decoder;
     }
 #else
-    ApngImageObject(
-        ImageSourceInfo source,
-        const Size& imageSize,
-        int32_t frameCount,
-        const std::shared_ptr<RSData>& data,
-        const RefPtr<PNGImageDecoder>& decoder)
+    ApngImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount,
+        const std::shared_ptr<RSData>& data, const RefPtr<PNGImageDecoder>& decoder)
         : ImageObject(source, imageSize, frameCount), drawingData_(data)
     {
         drawingData_ = data;
@@ -51,13 +44,8 @@ public:
     }
 #endif
 
-    void UploadToGpuForRender(
-        const WeakPtr<PipelineBase>& context,
-        const UploadSuccessCallback& successCallback,
-        const FailedCallback& failedCallback,
-        const Size& imageSize,
-        bool forceResize,
-        bool syncMode = false) override;
+    void UploadToGpuForRender(const WeakPtr<PipelineBase>& context, const UploadSuccessCallback& successCallback,
+        const FailedCallback& failedCallback, const Size& imageSize, bool forceResize, bool syncMode = false) override;
 
     bool IsApng();
 

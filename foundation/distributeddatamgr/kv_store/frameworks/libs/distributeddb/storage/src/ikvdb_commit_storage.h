@@ -37,29 +37,29 @@ public:
     };
 
     virtual ~IKvDBCommitStorage() {};
-    virtual int CheckVersion(const Property &property, bool &isDbExist) const = 0;
-    virtual int Open(const Property &property) = 0;
+    virtual int CheckVersion(const Property& property, bool& isDbExist) const = 0;
+    virtual int Open(const Property& property) = 0;
     virtual void Close() = 0;
-    virtual int Remove(const Property &property) = 0;
-    virtual IKvDBCommit *AllocCommit(int &errCode) const = 0;
-    virtual IKvDBCommit *GetCommit(const CommitID &commitId, int &errCode) const = 0;
-    virtual int AddCommit(const IKvDBCommit &commitEntry, bool isHeader) = 0;
-    virtual int RemoveCommit(const CommitID &commitId) = 0;
-    virtual void ReleaseCommit(const IKvDBCommit *commit) const = 0;
-    virtual int SetHeader(const CommitID &commitId) = 0;
-    virtual CommitID GetHeader(int &errCode) const = 0;
-    virtual bool CommitExist(const CommitID &commitId, int &errCode) const = 0;
-    virtual int GetLatestCommits(std::map<DeviceID, IKvDBCommit *> &latestCommits) const = 0;
-    virtual int GetCommitTree(const std::map<DeviceID, CommitID> &latestCommits,
-        std::list<IKvDBCommit *> &commits) const = 0;
-    virtual Version GetMaxCommitVersion(int &errCode) const = 0;
-    virtual int BackupCurrentDatabase(const Property &property, const std::string &dir) = 0;
-    virtual int ImportDatabase(const Property &property, const std::string &dir, const CipherPassword &passwd) = 0;
+    virtual int Remove(const Property& property) = 0;
+    virtual IKvDBCommit* AllocCommit(int& errCode) const = 0;
+    virtual IKvDBCommit* GetCommit(const CommitID& commitId, int& errCode) const = 0;
+    virtual int AddCommit(const IKvDBCommit& commitEntry, bool isHeader) = 0;
+    virtual int RemoveCommit(const CommitID& commitId) = 0;
+    virtual void ReleaseCommit(const IKvDBCommit* commit) const = 0;
+    virtual int SetHeader(const CommitID& commitId) = 0;
+    virtual CommitID GetHeader(int& errCode) const = 0;
+    virtual bool CommitExist(const CommitID& commitId, int& errCode) const = 0;
+    virtual int GetLatestCommits(std::map<DeviceID, IKvDBCommit*>& latestCommits) const = 0;
+    virtual int GetCommitTree(
+        const std::map<DeviceID, CommitID>& latestCommits, std::list<IKvDBCommit*>& commits) const = 0;
+    virtual Version GetMaxCommitVersion(int& errCode) const = 0;
+    virtual int BackupCurrentDatabase(const Property& property, const std::string& dir) = 0;
+    virtual int ImportDatabase(const Property& property, const std::string& dir, const CipherPassword& passwd) = 0;
     virtual int StartVacuum() = 0;
     virtual int CancelVacuum() = 0;
     virtual int FinishVacuum() = 0;
-    virtual int GetAllCommitsInTree(std::list<MultiVerCommitNode> &commits) const = 0;
+    virtual int GetAllCommitsInTree(std::list<MultiVerCommitNode>& commits) const = 0;
 };
 } // namespace DistributedDB
 
-#endif  // I_KV_DB_COMMIT_STORAGE_H
+#endif // I_KV_DB_COMMIT_STORAGE_H

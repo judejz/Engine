@@ -21,11 +21,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-GetCellularRxBytesContext::GetCellularRxBytesContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
-{
-}
+GetCellularRxBytesContext::GetCellularRxBytesContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void GetCellularRxBytesContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetCellularRxBytesContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -37,7 +35,7 @@ void GetCellularRxBytesContext::ParseParams(napi_value *params, size_t paramsCou
     SetParseOK(true);
 }
 
-bool GetCellularRxBytesContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetCellularRxBytesContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         return true;

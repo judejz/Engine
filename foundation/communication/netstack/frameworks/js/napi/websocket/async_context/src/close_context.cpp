@@ -21,17 +21,15 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetStack::Websocket {
-CloseContext::CloseContext(napi_env env, EventManager *manager)
+CloseContext::CloseContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager), code(CLOSE_REASON_NORMAL_CLOSE), reason("CLOSE_NORMAL")
-{
-}
+{}
 
-CloseContext::CloseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager)
+CloseContext::CloseContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager)
     : BaseContext(env, sharedManager), code(CLOSE_REASON_NORMAL_CLOSE), reason("CLOSE_NORMAL")
-{
-}
+{}
 
-void CloseContext::ParseParams(napi_value *params, size_t paramsCount)
+void CloseContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETSTACK_LOGE("CloseContext Parse Failed");
@@ -78,7 +76,7 @@ void CloseContext::ParseParams(napi_value *params, size_t paramsCount)
     return SetParseOK(true);
 }
 
-bool CloseContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool CloseContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == FUNCTION_PARAM_ZERO) {
         return true;

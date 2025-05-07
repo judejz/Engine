@@ -20,16 +20,16 @@
 namespace OHOS::AppDataMgrJsKit {
 namespace JSUtils {
 template<>
-napi_value Convert2Sendable(napi_env env, const Asset &value);
+napi_value Convert2Sendable(napi_env env, const Asset& value);
 
 template<>
-napi_value Convert2Sendable(napi_env env, const RowEntity &rowEntity);
+napi_value Convert2Sendable(napi_env env, const RowEntity& rowEntity);
 
 template<>
-napi_value Convert2Sendable(napi_env env, const ValueObject &value);
+napi_value Convert2Sendable(napi_env env, const ValueObject& value);
 
 template<>
-napi_value Convert2Sendable(napi_env env, const BigInt &value);
+napi_value Convert2Sendable(napi_env env, const BigInt& value);
 } // namespace JSUtils
 } // namespace OHOS::AppDataMgrJsKit
 #endif // RDB_JSKIT_NAPI_RDB_SENDABLE_UTILS_H

@@ -29,9 +29,9 @@ public:
 
     ~SubscribeContext() override;
 
-    explicit SubscribeContext(napi_env env, EventManager *manager);
+    explicit SubscribeContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
     [[nodiscard]] napi_value GetFailCallback() const;
 
@@ -40,7 +40,7 @@ private:
 
     bool SetFailCallback(napi_value options);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
     napi_ref failCallback_;
 };

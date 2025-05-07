@@ -82,8 +82,7 @@ RefPtr<FrameNode> ToastView::CreateToastNode(const ToastInfo& toastInfo)
     return toastNode;
 }
 
-void ToastView::UpdateTextLayoutProperty(
-    const RefPtr<FrameNode>& textNode, const std::string& message,
+void ToastView::UpdateTextLayoutProperty(const RefPtr<FrameNode>& textNode, const std::string& message,
     bool isRightToLeft, const std::optional<Color>& textColor)
 {
     auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();

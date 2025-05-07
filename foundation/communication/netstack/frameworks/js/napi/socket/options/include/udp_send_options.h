@@ -29,11 +29,11 @@ public:
 
     ~UDPSendOptions() = default;
 
-    void SetData(const std::string &data);
+    void SetData(const std::string& data);
 
-    void SetData(void *data, size_t size);
+    void SetData(void* data, size_t size);
 
-    [[nodiscard]] const std::string &GetData() const;
+    [[nodiscard]] const std::string& GetData() const;
 
     NetAddress address;
 

@@ -34,17 +34,17 @@ static const std::string IMAGE_INPUT_HEIF_NO_EXIF_PATH = "/data/local/tmp/image/
 static const std::string IMAGE_INPUT_HEIF_APPEND_EXIF_PATH = "/data/local/tmp/image/test_append_exif.heic";
 static const std::string IMAGE_HEIF_DEST = "/data/local/tmp/image/test_exif_packer.heic";
 static const std::string IMAGE_OUTPUT_WRITE1_HEIF_PATH = "/data/local/tmp/image/test_heif_writemetadata002.heic";
-}
+} // namespace
 
 class HeifExifMetadataAccessorTest : public testing::Test {
 public:
     HeifExifMetadataAccessorTest() {}
     ~HeifExifMetadataAccessorTest() {}
-    std::string GetProperty(const std::shared_ptr<ExifMetadata> &metadata, const std::string &key);
+    std::string GetProperty(const std::shared_ptr<ExifMetadata>& metadata, const std::string& key);
 };
 
-std::string HeifExifMetadataAccessorTest::GetProperty(const std::shared_ptr<ExifMetadata> &metadata,
-    const std::string &key)
+std::string HeifExifMetadataAccessorTest::GetProperty(
+    const std::shared_ptr<ExifMetadata>& metadata, const std::string& key)
 {
     std::string value;
     metadata->GetValue(key, value);
@@ -99,7 +99,6 @@ HWTEST_F(HeifExifMetadataAccessorTest, Read002, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifExifMetadataAccessorTest: Read002 end";
 }
 
-
 /**
  * @tc.name: Read003
  * @tc.desc: test the Heif format get exif HW properties
@@ -143,7 +142,8 @@ HWTEST_F(HeifExifMetadataAccessorTest, Read003, TestSize.Level3)
     ASSERT_EQ(GetProperty(exifMetadata, "HwMnoteSceneSunsetConf"), "8");
     ASSERT_EQ(GetProperty(exifMetadata, "HwMnoteSceneTextConf"), "11");
     ASSERT_EQ(GetProperty(exifMetadata, "HwMnoteSceneVersion"), "1");
-    ASSERT_EQ(GetProperty(exifMetadata, "MakerNote"), "HwMnoteCaptureMode:1,HwMnoteBurstNumber:2,HwMnoteFrontCamera:3,"
+    ASSERT_EQ(GetProperty(exifMetadata, "MakerNote"),
+        "HwMnoteCaptureMode:1,HwMnoteBurstNumber:2,HwMnoteFrontCamera:3,"
         "HwMnoteRollAngle:4,HwMnotePitchAngle:5,HwMnotePhysicalAperture:6,"
         "HwMnoteFocusMode:7,HwMnoteFacePointer:122,HwMnoteFaceVersion:1,"
         "HwMnoteFaceCount:2,HwMnoteFaceConf:3,HwMnoteFaceSmileScore:1 2 3 4 5 6 7 8,"
@@ -243,7 +243,6 @@ HWTEST_F(HeifExifMetadataAccessorTest, Append001, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "HeifExifMetadataAccessorTest: Append001 end";
 }
-
 
 } // namespace Multimedia
 } // namespace OHOS

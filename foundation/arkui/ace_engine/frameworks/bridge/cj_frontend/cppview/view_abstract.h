@@ -64,7 +64,7 @@ enum class CJResponseType : int32_t {
 };
 
 class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+    DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
 public:
     ViewAbstract() : FFIData() {}
 
@@ -91,7 +91,6 @@ public:
 
     static RefPtr<ThemeConstants> GetThemeConstants();
     static void CjEnabled(bool enabled);
-
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H

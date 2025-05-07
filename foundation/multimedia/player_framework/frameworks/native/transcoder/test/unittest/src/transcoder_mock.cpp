@@ -31,7 +31,7 @@ using namespace OHOS::Media;
 using namespace testing::ext;
 using namespace OHOS::Media::TranscoderTestParam;
 
-void TransCoderCallbackTest::OnError(int32_t errorCode, const std::string &errorMsg)
+void TransCoderCallbackTest::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     cout << "Error received, errorType:" << errorCode << " errorCode:" << errorMsg << endl;
 }
@@ -95,7 +95,7 @@ int32_t TranscoderMock::SetOutputFile(int32_t fd)
     return transcoder_->SetOutputFile(fd);
 }
 
-int32_t TranscoderMock::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback)
+int32_t TranscoderMock::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(transcoder_ != nullptr, MSERR_INVALID_OPERATION, "transcoder_ == nullptr");
     return transcoder_->SetTransCoderCallback(callback);

@@ -234,10 +234,10 @@ void GEMagnifierShaderFilter::ConvertToRgba(uint32_t rgba, float* color, int tup
     int16_t green = static_cast<int16_t>((rgba & 0x00FF0000) >> 16); // 0x00ff0000 green mask, 16 green shift
     int16_t blue = static_cast<int16_t>((rgba & 0x0000FF00) >> 8);   // 0x0000ff00 blue mask, 8 blue shift
 
-    color[0] = red * 1.0f / 255.0f;     // 255.0f is the max value, 0 red
-    color[1] = green * 1.0f / 255.0f;   // 255.0f is the max value, 1 green
-    color[2] = blue * 1.0f / 255.0f;    // 255.0f is the max value, 2 blue
-    color[3] = alpha * 1.0f / 255.0f;   // 255.0f is the max value, 3 alpha
+    color[0] = red * 1.0f / 255.0f;   // 255.0f is the max value, 0 red
+    color[1] = green * 1.0f / 255.0f; // 255.0f is the max value, 1 green
+    color[2] = blue * 1.0f / 255.0f;  // 255.0f is the max value, 2 blue
+    color[3] = alpha * 1.0f / 255.0f; // 255.0f is the max value, 3 alpha
 }
 
 const std::string GEMagnifierShaderFilter::GetDescription() const

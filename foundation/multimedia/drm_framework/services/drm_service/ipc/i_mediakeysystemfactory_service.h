@@ -36,17 +36,17 @@ public:
     };
 
     virtual ~IMediaKeySystemFactoryService() = default;
-    virtual int32_t IsMediaKeySystemSupported(std::string &name, bool *isSurpported) = 0;
-    virtual int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, bool *isSurpported) = 0;
-    virtual int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, int32_t securityLevel,
-        bool *isSurpported) = 0;
-    virtual int32_t GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames) = 0;
-    virtual int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid) = 0;
-    virtual int32_t CreateMediaKeySystem(std::string &name, sptr<IMediaKeySystemService> &mediaKeySystemProxy) = 0;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t IsMediaKeySystemSupported(std::string& name, bool* isSurpported) = 0;
+    virtual int32_t IsMediaKeySystemSupported(std::string& name, std::string& mimeType, bool* isSurpported) = 0;
+    virtual int32_t IsMediaKeySystemSupported(
+        std::string& name, std::string& mimeType, int32_t securityLevel, bool* isSurpported) = 0;
+    virtual int32_t GetMediaKeySystems(std::map<std::string, std::string>& keySystemNames) = 0;
+    virtual int32_t GetMediaKeySystemUuid(std::string& name, std::string& uuid) = 0;
+    virtual int32_t CreateMediaKeySystem(std::string& name, sptr<IMediaKeySystemService>& mediaKeySystemProxy) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
 
     DECLARE_INTERFACE_DESCRIPTOR(u"IMediaKeySystemSystemFactoryService");
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_I_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_H

@@ -61,8 +61,8 @@ napi_value TaskSignalNExporter::Constructor(napi_env env, napi_callback_info inf
 bool TaskSignalNExporter::Export()
 {
     vector<napi_property_descriptor> props = {
-            NVal::DeclareNapiFunction("cancel", Cancel),
-            NVal::DeclareNapiFunction("onCancel", OnCancel),
+        NVal::DeclareNapiFunction("cancel", Cancel),
+        NVal::DeclareNapiFunction("onCancel", OnCancel),
     };
     string className = GetClassName();
 

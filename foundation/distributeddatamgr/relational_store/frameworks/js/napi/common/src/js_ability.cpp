@@ -71,7 +71,7 @@ std::string Context::GetDatabaseDir()
     return databaseDir_;
 }
 
-int Context::GetSystemDatabaseDir(const std::string &dataGroupId, std::string &databaseDir)
+int Context::GetSystemDatabaseDir(const std::string& dataGroupId, std::string& databaseDir)
 {
     return stageContext_->GetSystemDatabaseDir(dataGroupId, false, databaseDir);
 }

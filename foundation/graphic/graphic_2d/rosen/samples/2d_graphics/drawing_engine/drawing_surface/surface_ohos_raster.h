@@ -37,6 +37,7 @@ public:
     {
         return nullptr;
     }
+
 private:
     std::unique_ptr<SurfaceFrameOhosRaster> frame_;
 };

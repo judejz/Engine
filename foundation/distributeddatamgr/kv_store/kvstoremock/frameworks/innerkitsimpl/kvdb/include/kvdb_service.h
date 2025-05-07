@@ -35,21 +35,21 @@ public:
 
     API_EXPORT virtual ~KVDBService() = default;
 
-    virtual Status GetStoreIds(const AppId &appId, std::vector<StoreId> &storeIds) = 0;
-    virtual Status BeforeCreate(const AppId &appId, const StoreId &storeId, const Options &options) = 0;
+    virtual Status GetStoreIds(const AppId& appId, std::vector<StoreId>& storeIds) = 0;
+    virtual Status BeforeCreate(const AppId& appId, const StoreId& storeId, const Options& options) = 0;
     virtual Status AfterCreate(
-        const AppId &appId, const StoreId &storeId, const Options &options, const std::vector<uint8_t> &password) = 0;
-    virtual Status Delete(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status Sync(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) = 0;
-    virtual Status UnregisterSyncCallback(const AppId &appId) = 0;
-    virtual Status SetSyncParam(const AppId &appId, const StoreId &storeId, const KvSyncParam &syncParam) = 0;
-    virtual Status GetSyncParam(const AppId &appId, const StoreId &storeId, KvSyncParam &syncParam) = 0;
-    virtual Status EnableCapability(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status DisableCapability(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status SetCapability(const AppId &appId, const StoreId &storeId, const std::vector<std::string> &local,
-        const std::vector<std::string> &remote) = 0;
-    virtual Status AddSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) = 0;
-    virtual Status RmvSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) = 0;
+        const AppId& appId, const StoreId& storeId, const Options& options, const std::vector<uint8_t>& password) = 0;
+    virtual Status Delete(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status Sync(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) = 0;
+    virtual Status UnregisterSyncCallback(const AppId& appId) = 0;
+    virtual Status SetSyncParam(const AppId& appId, const StoreId& storeId, const KvSyncParam& syncParam) = 0;
+    virtual Status GetSyncParam(const AppId& appId, const StoreId& storeId, KvSyncParam& syncParam) = 0;
+    virtual Status EnableCapability(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status DisableCapability(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status SetCapability(const AppId& appId, const StoreId& storeId, const std::vector<std::string>& local,
+        const std::vector<std::string>& remote) = 0;
+    virtual Status AddSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) = 0;
+    virtual Status RmvSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) = 0;
 
 protected:
     enum TransId : int32_t {

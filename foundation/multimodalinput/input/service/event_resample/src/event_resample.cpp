@@ -26,11 +26,11 @@
 
 namespace OHOS {
 namespace MMI {
-EventResample::EventResample(){};
-EventResample::~EventResample(){};
+EventResample::EventResample() {};
+EventResample::~EventResample() {};
 
-std::shared_ptr<PointerEvent> EventResample::OnEventConsume(std::shared_ptr<PointerEvent> pointerEvent,
-                                                            int64_t frameTime, ErrCode &status)
+std::shared_ptr<PointerEvent> EventResample::OnEventConsume(
+    std::shared_ptr<PointerEvent> pointerEvent, int64_t frameTime, ErrCode& status)
 {
     CALL_DEBUG_ENTER;
     MotionEvent* outEvent = nullptr;
@@ -85,14 +85,14 @@ std::shared_ptr<PointerEvent> EventResample::GetPointerEvent()
     return pointerEvent_;
 }
 
-void EventResample::EventDump(const char *msg, MotionEvent &event)
+void EventResample::EventDump(const char* msg, MotionEvent& event)
 {
     MMI_HILOGD("%{public}s: a=%{public}d t=%{public}" PRId64 " c=%{public}d s=%{public}d d=%{public}d e=%{public}d",
-               msg, event.pointerAction, event.actionTime, event.pointerCount,
-               event.sourceType, event.deviceId, event.eventId);
-    for (auto &it : event.pointers) {
-        MMI_HILOGD("ID %{public}d: x=%{public}d y=%{public}d (%{public}d)",
-                   it.second.id, it.second.coordX, it.second.coordY, it.second.toolType);
+        msg, event.pointerAction, event.actionTime, event.pointerCount, event.sourceType, event.deviceId,
+        event.eventId);
+    for (auto& it : event.pointers) {
+        MMI_HILOGD("ID %{public}d: x=%{public}d y=%{public}d (%{public}d)", it.second.id, it.second.coordX,
+            it.second.coordY, it.second.toolType);
     }
 }
 
@@ -119,8 +119,8 @@ ErrCode EventResample::InitializeInputEvent(std::shared_ptr<PointerEvent> pointe
         EventLogHelper::PrintEventData(pointerEvent_);
         PrintfDeviceName();
         pointerAction = pointerEvent->GetPointerAction();
-        MMI_HILOGD("pointerAction:%{public}d %{public}" PRId64 " %{public}" PRId64,
-                   pointerAction, pointerEvent->GetActionTime(), frameTime_);
+        MMI_HILOGD("pointerAction:%{public}d %{public}" PRId64 " %{public}" PRId64, pointerAction,
+            pointerEvent->GetActionTime(), frameTime_);
         switch (pointerAction) {
             case PointerEvent::POINTER_ACTION_DOWN:
             case PointerEvent::POINTER_ACTION_MOVE:
@@ -144,15 +144,15 @@ ErrCode EventResample::InitializeInputEvent(std::shared_ptr<PointerEvent> pointe
     return ERR_OK;
 }
 
-bool EventResample::UpdateBatch(MotionEvent** outEvent, ErrCode &result)
+bool EventResample::UpdateBatch(MotionEvent** outEvent, ErrCode& result)
 {
     ssize_t batchIndex = FindBatch(inputEvent_.deviceId, inputEvent_.sourceType);
     if (batchIndex >= 0) {
         Batch& batch = batches_.at(batchIndex);
         if (CanAddSample(batch, inputEvent_)) {
             batch.samples.push_back(inputEvent_);
-            MMI_HILOGD("Event added to batch:%{public}d %{public}d %{public}d",
-                       inputEvent_.deviceId, inputEvent_.sourceType, inputEvent_.pointerAction);
+            MMI_HILOGD("Event added to batch:%{public}d %{public}d %{public}d", inputEvent_.deviceId,
+                inputEvent_.sourceType, inputEvent_.pointerAction);
             return true;
         }
     }
@@ -176,7 +176,7 @@ void EventResample::UpdatePointerEvent(MotionEvent* outEvent)
     pointerEvent_->SetActionTime(outEvent->actionTime);
     pointerEvent_->SetId(outEvent->eventId);
 
-    for (auto &it : outEvent->pointers) {
+    for (auto& it : outEvent->pointers) {
         PointerEvent::PointerItem item;
         if (pointerEvent_->GetPointerItem(it.first, item)) {
             int32_t toolWindowX = item.GetToolWindowX();
@@ -203,26 +203,26 @@ void EventResample::UpdatePointerEvent(MotionEvent* outEvent)
     }
 }
 
-std::pair<int32_t, int32_t> EventResample::TransformSampleWindowXY(std::shared_ptr<PointerEvent> pointerEvent,
-    PointerEvent::PointerItem &item, int32_t logicX, int32_t logicY)
+std::pair<int32_t, int32_t> EventResample::TransformSampleWindowXY(
+    std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem& item, int32_t logicX, int32_t logicY)
 {
     CALL_DEBUG_ENTER;
     if (pointerEvent == nullptr) {
-        return {logicX + item.GetToolWindowX(), logicY + item.GetToolWindowY()};
+        return { logicX + item.GetToolWindowX(), logicY + item.GetToolWindowY() };
     }
     auto windows = WinMgr->GetWindowGroupInfoByDisplayId(pointerEvent->GetTargetDisplayId());
-    for (const auto &window : windows) {
+    for (const auto& window : windows) {
         if (pointerEvent->GetTargetWindowId() == window.id) {
             if (window.transform.empty()) {
-                return {logicX + item.GetToolWindowX(), logicY + item.GetToolWindowY()};
+                return { logicX + item.GetToolWindowX(), logicY + item.GetToolWindowY() };
             }
             auto windowXY = WinMgr->TransformWindowXY(window, logicX, logicY);
             auto windowX = static_cast<int32_t>(windowXY.first);
             auto windowY = static_cast<int32_t>(windowXY.second);
-            return {windowX, windowY};
+            return { windowX, windowY };
         }
     }
-    return {logicX, logicY};
+    return { logicX, logicY };
 }
 
 ErrCode EventResample::ConsumeBatch(int64_t frameTime, MotionEvent** outEvent)
@@ -286,12 +286,12 @@ ErrCode EventResample::ConsumeSamples(Batch& batch, size_t count, MotionEvent** 
 void EventResample::AddSample(MotionEvent* outEvent, const MotionEvent* event)
 {
     outEvent->actionTime = event->actionTime;
-    for (auto &it : event->pointers) {
+    for (auto& it : event->pointers) {
         outEvent->pointers[it.first] = it.second;
     }
 }
 
-void EventResample::UpdateTouchState(MotionEvent &event)
+void EventResample::UpdateTouchState(MotionEvent& event)
 {
     int32_t deviceId = event.deviceId;
     int32_t source = event.sourceType;
@@ -338,8 +338,8 @@ void EventResample::UpdateTouchState(MotionEvent &event)
 
 void EventResample::ResampleTouchState(int64_t sampleTime, MotionEvent* event, const MotionEvent* next)
 {
-    if (!resampleTouch_ || (PointerEvent::SOURCE_TYPE_TOUCHSCREEN != event->sourceType)
-                        || (PointerEvent::POINTER_ACTION_MOVE != event->pointerAction)) {
+    if (!resampleTouch_ || (PointerEvent::SOURCE_TYPE_TOUCHSCREEN != event->sourceType) ||
+        (PointerEvent::POINTER_ACTION_MOVE != event->pointerAction)) {
         return;
     }
 
@@ -348,14 +348,14 @@ void EventResample::ResampleTouchState(int64_t sampleTime, MotionEvent* event, c
         return;
     }
 
-    TouchState &touchState = touchStates_.at(idx);
+    TouchState& touchState = touchStates_.at(idx);
     if (touchState.historySize < 1) {
         return;
     }
 
     // Ensure that the current sample has all of the pointers that need to be reported.
     const History* current = touchState.GetHistory(0);
-    for (auto &it : event->pointers) {
+    for (auto& it : event->pointers) {
         if (!current->HasPointerId(it.first)) {
             return;
         }
@@ -398,14 +398,14 @@ void EventResample::ResampleTouchState(int64_t sampleTime, MotionEvent* event, c
     ResampleCoordinates(sampleTime, event, touchState, current, other, alpha);
 }
 
-void EventResample::ResampleCoordinates(int64_t sampleTime, MotionEvent* event, TouchState &touchState,
-                                        const History* current, const History* other, float alpha)
+void EventResample::ResampleCoordinates(int64_t sampleTime, MotionEvent* event, TouchState& touchState,
+    const History* current, const History* other, float alpha)
 {
     History oldLastResample;
     oldLastResample.InitializeFrom(touchState.lastResample);
     touchState.lastResample.actionTime = sampleTime;
 
-    for (auto &it : event->pointers) {
+    for (auto& it : event->pointers) {
         uint32_t id = it.first;
         if (oldLastResample.HasPointerId(id) && touchState.RecentCoordinatesAreIdentical(id)) {
             auto lastItem = touchState.lastResample.pointers.find(id);
@@ -456,7 +456,7 @@ ssize_t EventResample::FindTouchState(int32_t deviceId, int32_t source) const
     return -1;
 }
 
-bool EventResample::CanAddSample(const Batch &batch, MotionEvent &event)
+bool EventResample::CanAddSample(const Batch& batch, MotionEvent& event)
 {
     const MotionEvent& head = batch.samples.at(0);
     uint32_t pointerCount = event.pointerCount;
@@ -468,9 +468,9 @@ bool EventResample::CanAddSample(const Batch &batch, MotionEvent &event)
     return true;
 }
 
-void EventResample::RewriteMessage(TouchState& state, MotionEvent &event)
+void EventResample::RewriteMessage(TouchState& state, MotionEvent& event)
 {
-    for (auto &it : event.pointers) {
+    for (auto& it : event.pointers) {
         uint32_t id = it.first;
         if (state.lastResample.HasPointerId(id)) {
             if ((event.actionTime < state.lastResample.actionTime) || state.RecentCoordinatesAreIdentical(id)) {
@@ -512,8 +512,8 @@ void EventResample::PrintfDeviceName()
         MMI_HILOGW("The device is not found");
         return;
     }
-    MMI_HILOGI("InputTracking id:%{public}d event created by:%{public}s", pointerEvent_->GetId(),
-        device->GetName().c_str());
+    MMI_HILOGI(
+        "InputTracking id:%{public}d event created by:%{public}s", pointerEvent_->GetId(), device->GetName().c_str());
 }
 
 } // namespace MMI

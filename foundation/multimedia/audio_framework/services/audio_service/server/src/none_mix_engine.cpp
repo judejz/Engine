@@ -26,7 +26,7 @@ namespace OHOS {
 namespace AudioStandard {
 constexpr int32_t DELTA_TIME = 4000000; // 4ms
 constexpr int32_t PERIOD_NS = 20000000; // 20ms
-constexpr int32_t FADING_MS = 20; // 20ms
+constexpr int32_t FADING_MS = 20;       // 20ms
 constexpr int32_t MAX_ERROR_COUNT = 50;
 constexpr int16_t STEREO_CHANNEL_COUNT = 2;
 constexpr int16_t HDI_STEREO_CHANNEL_LAYOUT = 3;
@@ -35,20 +35,11 @@ constexpr int32_t DIRECT_STOP_TIMEOUT_IN_SEC = 8; // 8S
 const std::string THREAD_NAME = "noneMixThread";
 const std::string VOIP_SINK_NAME = "voip";
 const std::string DIRECT_SINK_NAME = "direct";
-const char *SINK_ADAPTER_NAME = "primary";
+const char* SINK_ADAPTER_NAME = "primary";
 
 NoneMixEngine::NoneMixEngine()
-    : isVoip_(false),
-      isStart_(false),
-      isInit_(false),
-      failedCount_(0),
-      writeCount_(0),
-      fwkSyncTime_(0),
-      stream_(nullptr),
-      startFadein_(false),
-      startFadeout_(false),
-      uChannel_(0),
-      uFormat_(sizeof(int32_t)),
+    : isVoip_(false), isStart_(false), isInit_(false), failedCount_(0), writeCount_(0), fwkSyncTime_(0),
+      stream_(nullptr), startFadein_(false), startFadeout_(false), uChannel_(0), uFormat_(sizeof(int32_t)),
       uSampleRate_(0)
 {
     AUDIO_INFO_LOG("Constructor");
@@ -72,7 +63,7 @@ NoneMixEngine::~NoneMixEngine()
     startFadeout_ = false;
 }
 
-int32_t NoneMixEngine::Init(const DeviceInfo &type, bool isVoip)
+int32_t NoneMixEngine::Init(const DeviceInfo& type, bool isVoip)
 {
     if (!isInit_) {
         isVoip_ = isVoip;
@@ -160,7 +151,7 @@ int32_t NoneMixEngine::SinkStopTimeOut()
     int32_t XcollieFlag = (1 | 2); // flag 1 generate log file,flag 2 die when timeout, restart server
     AudioXCollie audioXCollie(
         "NoneMixEngine::Stop", DIRECT_STOP_TIMEOUT_IN_SEC,
-        [this](void *) { AUDIO_ERR_LOG("%{public}d renderSink_ stop timeout, trigger signal", isVoip_); }, nullptr,
+        [this](void*) { AUDIO_ERR_LOG("%{public}d renderSink_ stop timeout, trigger signal", isVoip_); }, nullptr,
         XcollieFlag);
     if (renderSink_ && renderSink_->IsInited()) {
         ret = renderSink_->Stop();
@@ -194,8 +185,8 @@ int32_t NoneMixEngine::Flush()
     return SUCCESS;
 }
 
-template <typename T, typename = std::enable_if_t<std::is_integral<T>::value>>
-static void DoFadeInOut(T *dest, size_t count, bool isFadeOut, uint32_t channel)
+template<typename T, typename = std::enable_if_t<std::is_integral<T>::value>>
+static void DoFadeInOut(T* dest, size_t count, bool isFadeOut, uint32_t channel)
 {
     if (count <= 0) {
         return;
@@ -214,16 +205,16 @@ static void DoFadeInOut(T *dest, size_t count, bool isFadeOut, uint32_t channel)
     }
 }
 
-void NoneMixEngine::DoFadeinOut(bool isFadeOut, char *pBuffer, size_t bufferSize)
+void NoneMixEngine::DoFadeinOut(bool isFadeOut, char* pBuffer, size_t bufferSize)
 {
     CHECK_AND_RETURN_LOG(pBuffer != nullptr && bufferSize > 0 && uChannel_ > 0, "buffer is null.");
     size_t dataLength = bufferSize / (static_cast<uint32_t>(uFormat_) * uChannel_);
     if (uFormat_ == sizeof(int16_t)) {
         AUDIO_INFO_LOG("int16 fading frame length:%{public}zu", dataLength);
-        DoFadeInOut(reinterpret_cast<int16_t *>(pBuffer), dataLength, isFadeOut, uChannel_);
+        DoFadeInOut(reinterpret_cast<int16_t*>(pBuffer), dataLength, isFadeOut, uChannel_);
     } else if (uFormat_ == sizeof(int32_t)) {
         AUDIO_INFO_LOG("int32 fading frame length:%{public}zu", dataLength);
-        DoFadeInOut(reinterpret_cast<int32_t *>(pBuffer), dataLength, isFadeOut, uChannel_);
+        DoFadeInOut(reinterpret_cast<int32_t*>(pBuffer), dataLength, isFadeOut, uChannel_);
     }
     if (isFadeOut) {
         startFadeout_.store(false);
@@ -269,11 +260,11 @@ void NoneMixEngine::MixStreams()
     }
     renderSink_->RenderFrame(*audioBuffer.data(), audioBuffer.size(), written);
     stream_->ReturnIndex(index);
-    renderSink_->UpdateAppsUid({appUid});
+    renderSink_->UpdateAppsUid({ appUid });
     StandbySleep();
 }
 
-int32_t NoneMixEngine::AddRenderer(const std::shared_ptr<IRendererStream> &stream)
+int32_t NoneMixEngine::AddRenderer(const std::shared_ptr<IRendererStream>& stream)
 {
     AUDIO_INFO_LOG("Enter add");
     if (!stream_) {
@@ -290,7 +281,7 @@ int32_t NoneMixEngine::AddRenderer(const std::shared_ptr<IRendererStream> &strea
     return SUCCESS;
 }
 
-void NoneMixEngine::RemoveRenderer(const std::shared_ptr<IRendererStream> &stream)
+void NoneMixEngine::RemoveRenderer(const std::shared_ptr<IRendererStream>& stream)
 {
     AUDIO_INFO_LOG("step in remove");
     if (stream_ == nullptr) {
@@ -375,7 +366,7 @@ int32_t NoneMixEngine::GetDirectFormatByteSize(HdiAdapterFormat format)
     }
 }
 
-int32_t NoneMixEngine::InitSink(const AudioStreamInfo &streamInfo)
+int32_t NoneMixEngine::InitSink(const AudioStreamInfo& streamInfo)
 {
     uint32_t targetChannel = streamInfo.channels >= STEREO_CHANNEL_COUNT ? STEREO_CHANNEL_COUNT : 1;
     HdiAdapterFormat format = GetDirectDeviceFormate(streamInfo.format);
@@ -426,7 +417,7 @@ int32_t NoneMixEngine::InitSink(uint32_t channel, HdiAdapterFormat format, uint3
     return ret;
 }
 
-int32_t NoneMixEngine::SwitchSink(const AudioStreamInfo &streamInfo, bool isVoip)
+int32_t NoneMixEngine::SwitchSink(const AudioStreamInfo& streamInfo, bool isVoip)
 {
     Stop();
     renderSink_->DeInit();

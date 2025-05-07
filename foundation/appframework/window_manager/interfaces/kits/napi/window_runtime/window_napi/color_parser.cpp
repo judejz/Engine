@@ -31,7 +31,7 @@ bool ColorParser::Parse(const std::string& colorStr, uint32_t& colorValue)
         }
         char* ptr;
         colorValue = std::strtoul(color.c_str(), &ptr, 16); // convert hex string to number
-        if (colorStr.size() == 7) { // #RRGGBB: RRGGBB -> AARRGGBB
+        if (colorStr.size() == 7) {                         // #RRGGBB: RRGGBB -> AARRGGBB
             colorValue |= 0xff000000;
             return true;
         }

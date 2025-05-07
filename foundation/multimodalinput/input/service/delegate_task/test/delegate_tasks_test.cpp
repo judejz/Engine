@@ -79,7 +79,10 @@ HWTEST_F(DelegateTasksTest, DelegateTasksTest_PostSyncTask_003, TestSize.Level1)
 HWTEST_F(DelegateTasksTest, DelegateTasksTest_PostSyncTask_004, TestSize.Level1)
 {
     DelegateTasks delegateTasks;
-    auto callback = []() { std::this_thread::sleep_for(std::chrono::seconds(4)); return 0; };
+    auto callback = []() {
+        std::this_thread::sleep_for(std::chrono::seconds(4));
+        return 0;
+    };
     EXPECT_NE(delegateTasks.PostSyncTask(callback), ETASKS_WAIT_TIMEOUT);
 }
 

@@ -1,4 +1,4 @@
- /*
+/*
  * Copyright (c) 2024-2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,24 +35,24 @@ public:
     ~SeekAgent();
 
     Status Seek(int64_t seekPos);
-    Status OnAudioBufferFilled(std::shared_ptr<AVBuffer>& buffer,
-        sptr<AVBufferQueueProducer> producer, int32_t trackId);
-    Status OnVideoBufferFilled(std::shared_ptr<AVBuffer>& buffer,
-        sptr<AVBufferQueueProducer> producer, int32_t trackId);
+    Status OnAudioBufferFilled(
+        std::shared_ptr<AVBuffer>& buffer, sptr<AVBufferQueueProducer> producer, int32_t trackId);
+    Status OnVideoBufferFilled(
+        std::shared_ptr<AVBuffer>& buffer, sptr<AVBufferQueueProducer> producer, int32_t trackId);
 
 private:
     Status SetBufferFilledListener();
     Status RemoveBufferFilledListener();
-    Status GetAllTrackInfo(uint32_t &videoTrackId, std::vector<uint32_t> &audioTrackIds);
+    Status GetAllTrackInfo(uint32_t& videoTrackId, std::vector<uint32_t>& audioTrackIds);
 
     std::shared_ptr<Pipeline::DemuxerFilter> demuxer_;
     Mutex targetArrivedLock_;
     ConditionVariable targetArrivedCond_;
-    bool isAudioTargetArrived_{true};
-    bool isVideoTargetArrived_{true};
+    bool isAudioTargetArrived_ { true };
+    bool isVideoTargetArrived_ { true };
 
-    int64_t seekTargetPos_{-1};
-    std::atomic<bool> isSeeking_{false};
+    int64_t seekTargetPos_ { -1 };
+    std::atomic<bool> isSeeking_ { false };
     std::map<uint32_t, sptr<AVBufferQueueProducer>> producerMap_;
     std::map<uint32_t, sptr<IBrokerListener>> listenerMap_;
 
@@ -62,8 +62,8 @@ private:
 
 class AudioBufferFilledListener : public IRemoteStub<IBrokerListener> {
 public:
-    AudioBufferFilledListener(std::shared_ptr<SeekAgent> seekAgent,
-        sptr<AVBufferQueueProducer> producer, int32_t trackId);
+    AudioBufferFilledListener(
+        std::shared_ptr<SeekAgent> seekAgent, sptr<AVBufferQueueProducer> producer, int32_t trackId);
     ~AudioBufferFilledListener() = default;
 
     void OnBufferFilled(std::shared_ptr<AVBuffer>& buffer);
@@ -76,8 +76,8 @@ private:
 
 class VideoBufferFilledListener : public IRemoteStub<IBrokerListener> {
 public:
-    VideoBufferFilledListener(std::shared_ptr<SeekAgent> seekAgent,
-        sptr<AVBufferQueueProducer> producer, int32_t trackId);
+    VideoBufferFilledListener(
+        std::shared_ptr<SeekAgent> seekAgent, sptr<AVBufferQueueProducer> producer, int32_t trackId);
     ~VideoBufferFilledListener() = default;
 
     void OnBufferFilled(std::shared_ptr<AVBuffer>& buffer);

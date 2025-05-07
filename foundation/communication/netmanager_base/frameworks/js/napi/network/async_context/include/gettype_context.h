@@ -30,9 +30,9 @@ public:
 
     ~GetTypeContext() override;
 
-    explicit GetTypeContext(napi_env env, EventManager *manager);
+    explicit GetTypeContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
     [[nodiscard]] napi_value GetSuccessCallback() const;
 
@@ -40,7 +40,7 @@ public:
 
     [[nodiscard]] napi_value GetCompleteCallback() const;
 
-    void SetCap(const NetAllCapabilities &cap_);
+    void SetCap(const NetAllCapabilities& cap_);
 
     NetAllCapabilities GetCap();
 
@@ -51,7 +51,7 @@ private:
 
     bool SetCompleteCallback(napi_value options);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
     NetAllCapabilities cap_;
 

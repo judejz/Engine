@@ -19,7 +19,7 @@
 using namespace std;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioRendererInfoNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioRendererInfoNapi" };
 }
 
 namespace OHOS {
@@ -31,10 +31,10 @@ AudioRendererInfoNapi::AudioRendererInfoNapi() : env_(nullptr) {}
 
 AudioRendererInfoNapi::~AudioRendererInfoNapi() = default;
 
-void AudioRendererInfoNapi::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void AudioRendererInfoNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<AudioRendererInfoNapi *>(nativeObject);
+        auto obj = static_cast<AudioRendererInfoNapi*>(nativeObject);
         delete obj;
         obj = nullptr;
     }
@@ -48,14 +48,13 @@ napi_value AudioRendererInfoNapi::Init(napi_env env, napi_value exports)
     napi_get_undefined(env, &result);
     int32_t refCount = 1;
 
-    napi_property_descriptor audio_renderer_info_properties[] = {
-        DECLARE_NAPI_GETTER_SETTER("content", GetContentType, SetContentType),
+    napi_property_descriptor audio_renderer_info_properties[] = { DECLARE_NAPI_GETTER_SETTER(
+                                                                      "content", GetContentType, SetContentType),
         DECLARE_NAPI_GETTER_SETTER("usage", GetStreamUsage, SetStreamUsage),
-        DECLARE_NAPI_GETTER_SETTER("rendererFlags", GetRendererFlags, SetRendererFlags)
-    };
+        DECLARE_NAPI_GETTER_SETTER("rendererFlags", GetRendererFlags, SetRendererFlags) };
 
-    status = napi_define_class(env, AUDIO_RENDERER_INFO_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct,
-        nullptr, sizeof(audio_renderer_info_properties) / sizeof(audio_renderer_info_properties[0]),
+    status = napi_define_class(env, AUDIO_RENDERER_INFO_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct, nullptr,
+        sizeof(audio_renderer_info_properties) / sizeof(audio_renderer_info_properties[0]),
         audio_renderer_info_properties, &constructor);
     if (status != napi_ok) {
         return result;
@@ -63,8 +62,7 @@ napi_value AudioRendererInfoNapi::Init(napi_env env, napi_value exports)
 
     status = napi_create_reference(env, constructor, refCount, &sConstructor_);
     if (status == napi_ok) {
-        status = napi_set_named_property(env, exports, AUDIO_RENDERER_INFO_NAPI_CLASS_NAME.c_str(),
-                                         constructor);
+        status = napi_set_named_property(env, exports, AUDIO_RENDERER_INFO_NAPI_CLASS_NAME.c_str(), constructor);
         if (status == napi_ok) {
             return exports;
         }
@@ -86,8 +84,8 @@ napi_value AudioRendererInfoNapi::Construct(napi_env env, napi_callback_info inf
         if (obj != nullptr) {
             obj->env_ = env;
             obj->audioRendererInfo_ = move(sAudioRendererInfo_);
-            status = napi_wrap(env, jsThis, static_cast<void *>(obj.get()),
-                               AudioRendererInfoNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, jsThis, static_cast<void*>(obj.get()), AudioRendererInfoNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return jsThis;
@@ -100,8 +98,8 @@ napi_value AudioRendererInfoNapi::Construct(napi_env env, napi_callback_info inf
     return jsThis;
 }
 
-napi_value AudioRendererInfoNapi::CreateAudioRendererInfoWrapper(napi_env env,
-    unique_ptr<AudioStandard::AudioRendererInfo> &audioRendererInfo)
+napi_value AudioRendererInfoNapi::CreateAudioRendererInfoWrapper(
+    napi_env env, unique_ptr<AudioStandard::AudioRendererInfo>& audioRendererInfo)
 {
     napi_status status;
     napi_value result = nullptr;
@@ -126,7 +124,7 @@ napi_value AudioRendererInfoNapi::CreateAudioRendererInfoWrapper(napi_env env,
 napi_value AudioRendererInfoNapi::GetContentType(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    AudioRendererInfoNapi *audioRendererInfoNapi = nullptr;
+    AudioRendererInfoNapi* audioRendererInfoNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     AudioStandard::ContentType contentType;
@@ -139,7 +137,7 @@ napi_value AudioRendererInfoNapi::GetContentType(napi_env env, napi_callback_inf
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&audioRendererInfoNapi);
+    status = napi_unwrap(env, jsThis, (void**)&audioRendererInfoNapi);
     if (status == napi_ok) {
         contentType = audioRendererInfoNapi->audioRendererInfo_->contentType;
         status = napi_create_int32(env, contentType, &jsResult);
@@ -154,7 +152,7 @@ napi_value AudioRendererInfoNapi::GetContentType(napi_env env, napi_callback_inf
 napi_value AudioRendererInfoNapi::SetContentType(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    AudioRendererInfoNapi *audioRendererInfoNapi = nullptr;
+    AudioRendererInfoNapi* audioRendererInfoNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -168,7 +166,7 @@ napi_value AudioRendererInfoNapi::SetContentType(napi_env env, napi_callback_inf
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&audioRendererInfoNapi);
+    status = napi_unwrap(env, jsThis, (void**)&audioRendererInfoNapi);
     if (status == napi_ok) {
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_number) {
@@ -188,7 +186,7 @@ napi_value AudioRendererInfoNapi::SetContentType(napi_env env, napi_callback_inf
 napi_value AudioRendererInfoNapi::GetStreamUsage(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    AudioRendererInfoNapi *audioRendererInfoNapi = nullptr;
+    AudioRendererInfoNapi* audioRendererInfoNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     AudioStandard::StreamUsage usage;
@@ -201,7 +199,7 @@ napi_value AudioRendererInfoNapi::GetStreamUsage(napi_env env, napi_callback_inf
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&audioRendererInfoNapi);
+    status = napi_unwrap(env, jsThis, (void**)&audioRendererInfoNapi);
     if (status == napi_ok && audioRendererInfoNapi->audioRendererInfo_ != nullptr) {
         usage = audioRendererInfoNapi->audioRendererInfo_->streamUsage;
         status = napi_create_int32(env, usage, &jsResult);
@@ -216,7 +214,7 @@ napi_value AudioRendererInfoNapi::GetStreamUsage(napi_env env, napi_callback_inf
 napi_value AudioRendererInfoNapi::SetStreamUsage(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    AudioRendererInfoNapi *audioRendererInfoNapi = nullptr;
+    AudioRendererInfoNapi* audioRendererInfoNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -230,7 +228,7 @@ napi_value AudioRendererInfoNapi::SetStreamUsage(napi_env env, napi_callback_inf
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&audioRendererInfoNapi);
+    status = napi_unwrap(env, jsThis, (void**)&audioRendererInfoNapi);
     if (status != napi_ok) {
         MEDIA_LOGE("SetStreamUsage: napi_unwrap failed");
         return jsResult;
@@ -253,7 +251,7 @@ napi_value AudioRendererInfoNapi::SetStreamUsage(napi_env env, napi_callback_inf
 napi_value AudioRendererInfoNapi::GetRendererFlags(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    AudioRendererInfoNapi *audioRendererInfoNapi = nullptr;
+    AudioRendererInfoNapi* audioRendererInfoNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
@@ -265,10 +263,9 @@ napi_value AudioRendererInfoNapi::GetRendererFlags(napi_env env, napi_callback_i
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&audioRendererInfoNapi);
+    status = napi_unwrap(env, jsThis, (void**)&audioRendererInfoNapi);
     if (status == napi_ok) {
-        status = napi_create_int32(env, audioRendererInfoNapi->audioRendererInfo_->rendererFlags,
-                                   &jsResult);
+        status = napi_create_int32(env, audioRendererInfoNapi->audioRendererInfo_->rendererFlags, &jsResult);
         if (status == napi_ok) {
             return jsResult;
         }
@@ -280,7 +277,7 @@ napi_value AudioRendererInfoNapi::GetRendererFlags(napi_env env, napi_callback_i
 napi_value AudioRendererInfoNapi::SetRendererFlags(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    AudioRendererInfoNapi *audioRendererInfoNapi = nullptr;
+    AudioRendererInfoNapi* audioRendererInfoNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -294,7 +291,7 @@ napi_value AudioRendererInfoNapi::SetRendererFlags(napi_env env, napi_callback_i
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&audioRendererInfoNapi);
+    status = napi_unwrap(env, jsThis, (void**)&audioRendererInfoNapi);
     if (status == napi_ok) {
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_number) {
@@ -310,5 +307,5 @@ napi_value AudioRendererInfoNapi::SetRendererFlags(napi_env env, napi_callback_i
 
     return jsResult;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

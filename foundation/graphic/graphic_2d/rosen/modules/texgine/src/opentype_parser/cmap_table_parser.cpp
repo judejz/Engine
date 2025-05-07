@@ -32,7 +32,7 @@ void CmapTableParser::Dump() const
     for (auto i = 0; i < cmapTable->numTables.Get(); ++i) {
         const auto& record = cmapTable->encodingRecords[i];
         LOGSO_FUNC_LINE(INFO) << "platformID: " << record.platformID.Get()
-            << ", encodingID: " << record.encodingID.Get();
+                              << ", encodingID: " << record.encodingID.Get();
     }
 }
 } // namespace TextEngine

@@ -33,7 +33,7 @@ GSError ProducerSurfaceDelegator::QueueBuffer(int32_t slot, int32_t acquireFence
     return GSERROR_OK;
 }
 
-GSError ProducerSurfaceDelegator::ReleaseBuffer(const sptr<SurfaceBuffer> &buffer, const sptr<SyncFence> &fence)
+GSError ProducerSurfaceDelegator::ReleaseBuffer(const sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence)
 {
     return GSERROR_OK;
 }
@@ -77,12 +77,12 @@ GSError ProducerSurfaceDelegator::DetachBuffer(int32_t slot)
     return GSERROR_OK;
 }
 
-int ProducerSurfaceDelegator::OnSetBufferQueueSize(MessageParcel &data, MessageParcel &reply)
+int ProducerSurfaceDelegator::OnSetBufferQueueSize(MessageParcel& data, MessageParcel& reply)
 {
     return ERR_NONE;
 }
 
-int ProducerSurfaceDelegator::OnDequeueBuffer(MessageParcel &data, MessageParcel &reply)
+int ProducerSurfaceDelegator::OnDequeueBuffer(MessageParcel& data, MessageParcel& reply)
 {
     return ERR_NONE;
 }
@@ -93,14 +93,14 @@ int ProducerSurfaceDelegator::OnSetDataspace(MessageParcel& data, MessageParcel&
     return ERR_NONE;
 }
 
-int ProducerSurfaceDelegator::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int ProducerSurfaceDelegator::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     return ERR_NONE;
 }
 
-GSError ProducerSurfaceDelegator::RetryFlushBuffer(sptr<SurfaceBuffer>& buffer, int32_t fence,
-                                                   BufferFlushConfig& config)
+GSError ProducerSurfaceDelegator::RetryFlushBuffer(
+    sptr<SurfaceBuffer>& buffer, int32_t fence, BufferFlushConfig& config)
 {
     return GSERROR_OK;
 }

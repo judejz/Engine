@@ -23,8 +23,8 @@ namespace OHOS {
 namespace MultimediaPlugin {
 constexpr uint32_t BASE_PLUGIN_ERR_OFFSET = ErrCodeOffset(SUBSYS_MULTIMEDIA, MODULE_PLUGIN);
 
-constexpr uint32_t SUCCESS = 0;                                           // Operation succeed
-constexpr uint32_t ERR_GENERAL = BASE_PLUGIN_ERR_OFFSET;                  // General error
+constexpr uint32_t SUCCESS = 0;                          // Operation succeed
+constexpr uint32_t ERR_GENERAL = BASE_PLUGIN_ERR_OFFSET; // General error
 constexpr uint32_t ERR_INTERNAL = BASE_PLUGIN_ERR_OFFSET + 1;
 constexpr uint32_t ERR_INVALID_PARAMETER = BASE_PLUGIN_ERR_OFFSET + 2;
 constexpr uint32_t ERR_UNSUPPORTED = BASE_PLUGIN_ERR_OFFSET + 3;

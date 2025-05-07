@@ -52,12 +52,8 @@ static const std::string ROLE_SOURCE = "source";
 static const std::string ROLE_SINK = "sink";
 static const std::string PORT_NONE = "none";
 
-const std::vector<std::string> SourceNames = {
-    std::string(PRIMARY_MIC),
-    std::string(USB_MIC),
-    std::string(PRIMARY_WAKEUP),
-    std::string(FILE_SOURCE)
-};
+const std::vector<std::string> SourceNames = { std::string(PRIMARY_MIC), std::string(USB_MIC),
+    std::string(PRIMARY_WAKEUP), std::string(FILE_SOURCE) };
 
 enum NodeName {
     DEVICE_CLASS,
@@ -74,15 +70,7 @@ enum NodeName {
     UNKNOWN
 };
 
-enum ClassType {
-    TYPE_PRIMARY,
-    TYPE_A2DP,
-    TYPE_USB,
-    TYPE_FILE_IO,
-    TYPE_REMOTE_AUDIO,
-    TYPE_DP,
-    TYPE_INVALID
-};
+enum ClassType { TYPE_PRIMARY, TYPE_A2DP, TYPE_USB, TYPE_FILE_IO, TYPE_REMOTE_AUDIO, TYPE_DP, TYPE_INVALID };
 
 struct AudioModuleInfo {
 public:

@@ -30,7 +30,7 @@ napi_value JsPathEffect::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsPathEffect::Init failed to define pathEffect class");
         return nullptr;
@@ -76,7 +76,7 @@ napi_value JsPathEffect::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsPathEffect *jsPathEffect = new JsPathEffect();
+    JsPathEffect* jsPathEffect = new JsPathEffect();
     status = napi_wrap(env, jsThis, jsPathEffect, JsPathEffect::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsPathEffect;
@@ -86,18 +86,18 @@ napi_value JsPathEffect::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsPathEffect::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsPathEffect::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsPathEffect *napi = reinterpret_cast<JsPathEffect *>(nativeObject);
+        JsPathEffect* napi = reinterpret_cast<JsPathEffect*>(nativeObject);
         delete napi;
     }
 }
 
 napi_value JsPathEffect::CreateDashPathEffect(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     uint32_t arrayLength = 0;
@@ -106,8 +106,8 @@ napi_value JsPathEffect::CreateDashPathEffect(napi_env env, napi_callback_info i
     }
     if (arrayLength % NUMBER_TWO || arrayLength < NUMBER_TWO) { // arrayLength must be an even number greater than 0
         ROSEN_LOGE("JsPathEffect::CreateDashPathEffect count of intervals is not even : %{public}u", arrayLength);
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "parameter array length verification failed.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "parameter array length verification failed.");
     }
 
     scalar intervals[arrayLength];
@@ -136,7 +136,7 @@ napi_value JsPathEffect::CreateDashPathEffect(napi_env env, napi_callback_info i
 
 napi_value JsPathEffect::CreateCornerPathEffect(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     double radius = 0.0;

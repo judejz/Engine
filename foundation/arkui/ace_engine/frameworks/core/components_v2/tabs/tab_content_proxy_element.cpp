@@ -146,7 +146,7 @@ void TabContentProxyElement::PrepareContent(int32_t index)
 RefPtr<Element> TabContentProxyElement::OnUpdateElement(
     const RefPtr<Element>& element, const RefPtr<Component>& component)
 {
-    bool usePartialUpdate  = Container::IsCurrentUsePartialUpdate();
+    bool usePartialUpdate = Container::IsCurrentUsePartialUpdate();
 
     if (element && !component) {
         auto tabContent = AceType::DynamicCast<RenderTabContent>(renderNode_);

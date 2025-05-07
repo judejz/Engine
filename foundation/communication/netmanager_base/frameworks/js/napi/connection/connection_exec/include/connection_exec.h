@@ -45,95 +45,95 @@ public:
 
     ~ConnectionExec() = delete;
 
-    static napi_value CreateNetHandle(napi_env env, NetHandle *handle);
+    static napi_value CreateNetHandle(napi_env env, NetHandle* handle);
 
-    static napi_value CreateNetCapabilities(napi_env env, NetAllCapabilities *capabilities);
+    static napi_value CreateNetCapabilities(napi_env env, NetAllCapabilities* capabilities);
 
-    static napi_value CreateConnectionProperties(napi_env env, NetLinkInfo *linkInfo);
+    static napi_value CreateConnectionProperties(napi_env env, NetLinkInfo* linkInfo);
 
-    static bool ExecGetDefaultNet(GetDefaultNetContext *context);
+    static bool ExecGetDefaultNet(GetDefaultNetContext* context);
 
-    static napi_value GetDefaultNetCallback(GetDefaultNetContext *context);
+    static napi_value GetDefaultNetCallback(GetDefaultNetContext* context);
 
-    static bool ExecHasDefaultNet(HasDefaultNetContext *context);
+    static bool ExecHasDefaultNet(HasDefaultNetContext* context);
 
-    static napi_value HasDefaultNetCallback(HasDefaultNetContext *context);
+    static napi_value HasDefaultNetCallback(HasDefaultNetContext* context);
 
-    static bool ExecIsDefaultNetMetered(IsDefaultNetMeteredContext *context);
+    static bool ExecIsDefaultNetMetered(IsDefaultNetMeteredContext* context);
 
-    static napi_value IsDefaultNetMeteredCallback(IsDefaultNetMeteredContext *context);
+    static napi_value IsDefaultNetMeteredCallback(IsDefaultNetMeteredContext* context);
 
-    static bool ExecGetNetCapabilities(GetNetCapabilitiesContext *context);
+    static bool ExecGetNetCapabilities(GetNetCapabilitiesContext* context);
 
-    static napi_value GetNetCapabilitiesCallback(GetNetCapabilitiesContext *context);
+    static napi_value GetNetCapabilitiesCallback(GetNetCapabilitiesContext* context);
 
-    static bool ExecGetConnectionProperties(GetConnectionPropertiesContext *context);
+    static bool ExecGetConnectionProperties(GetConnectionPropertiesContext* context);
 
-    static napi_value GetConnectionPropertiesCallback(GetConnectionPropertiesContext *context);
+    static napi_value GetConnectionPropertiesCallback(GetConnectionPropertiesContext* context);
 
-    static bool ExecGetAddressByName(GetAddressByNameContext *context);
+    static bool ExecGetAddressByName(GetAddressByNameContext* context);
 
-    static napi_value GetAddressByNameCallback(GetAddressByNameContext *context);
+    static napi_value GetAddressByNameCallback(GetAddressByNameContext* context);
 
-    static bool ExecGetAllNets(GetAllNetsContext *context);
+    static bool ExecGetAllNets(GetAllNetsContext* context);
 
-    static napi_value GetAllNetsCallback(GetAllNetsContext *context);
+    static napi_value GetAllNetsCallback(GetAllNetsContext* context);
 
-    static bool ExecEnableAirplaneMode(EnableAirplaneModeContext *context);
+    static bool ExecEnableAirplaneMode(EnableAirplaneModeContext* context);
 
-    static napi_value EnableAirplaneModeCallback(EnableAirplaneModeContext *context);
+    static napi_value EnableAirplaneModeCallback(EnableAirplaneModeContext* context);
 
-    static bool ExecDisableAirplaneMode(DisableAirplaneModeContext *context);
+    static bool ExecDisableAirplaneMode(DisableAirplaneModeContext* context);
 
-    static napi_value DisableAirplaneModeCallback(DisableAirplaneModeContext *context);
+    static napi_value DisableAirplaneModeCallback(DisableAirplaneModeContext* context);
 
-    static bool ExecReportNetConnected(ReportNetConnectedContext *context);
+    static bool ExecReportNetConnected(ReportNetConnectedContext* context);
 
-    static napi_value ReportNetConnectedCallback(ReportNetConnectedContext *context);
+    static napi_value ReportNetConnectedCallback(ReportNetConnectedContext* context);
 
-    static bool ExecReportNetDisconnected(ReportNetDisconnectedContext *context);
+    static bool ExecReportNetDisconnected(ReportNetDisconnectedContext* context);
 
-    static napi_value ReportNetDisconnectedCallback(ReportNetDisconnectedContext *context);
+    static napi_value ReportNetDisconnectedCallback(ReportNetDisconnectedContext* context);
 
-    static bool ExecGetDefaultHttpProxy(GetHttpProxyContext *context);
+    static bool ExecGetDefaultHttpProxy(GetHttpProxyContext* context);
 
-    static napi_value GetDefaultHttpProxyCallback(GetHttpProxyContext *context);
+    static napi_value GetDefaultHttpProxyCallback(GetHttpProxyContext* context);
 
-    static bool ExecGetGlobalHttpProxy(GetHttpProxyContext *context);
+    static bool ExecGetGlobalHttpProxy(GetHttpProxyContext* context);
 
-    static napi_value GetGlobalHttpProxyCallback(GetHttpProxyContext *context);
+    static napi_value GetGlobalHttpProxyCallback(GetHttpProxyContext* context);
 
-    static bool ExecSetGlobalHttpProxy(SetGlobalHttpProxyContext *context);
+    static bool ExecSetGlobalHttpProxy(SetGlobalHttpProxyContext* context);
 
-    static napi_value SetGlobalHttpProxyCallback(SetGlobalHttpProxyContext *context);
+    static napi_value SetGlobalHttpProxyCallback(SetGlobalHttpProxyContext* context);
 
-    static bool ExecSetAppHttpProxy(SetAppHttpProxyContext *context);
+    static bool ExecSetAppHttpProxy(SetAppHttpProxyContext* context);
 
-    static napi_value SetAppHttpProxyCallback(SetAppHttpProxyContext *context);
+    static napi_value SetAppHttpProxyCallback(SetAppHttpProxyContext* context);
 
-    static bool ExecGetAppNet(GetAppNetContext *context);
+    static bool ExecGetAppNet(GetAppNetContext* context);
 
-    static napi_value GetAppNetCallback(GetAppNetContext *context);
+    static napi_value GetAppNetCallback(GetAppNetContext* context);
 
-    static bool ExecSetAppNet(SetAppNetContext *context);
+    static bool ExecSetAppNet(SetAppNetContext* context);
 
-    static napi_value SetAppNetCallback(SetAppNetContext *context);
+    static napi_value SetAppNetCallback(SetAppNetContext* context);
 
-    static bool ExecSetCustomDNSRule(SetCustomDNSRuleContext *context);
+    static bool ExecSetCustomDNSRule(SetCustomDNSRuleContext* context);
 
-    static napi_value SetCustomDNSRuleCallback(SetCustomDNSRuleContext *context);
+    static napi_value SetCustomDNSRuleCallback(SetCustomDNSRuleContext* context);
 
-    static bool ExecDeleteCustomDNSRule(DeleteCustomDNSRuleContext *context);
+    static bool ExecDeleteCustomDNSRule(DeleteCustomDNSRuleContext* context);
 
-    static napi_value DeleteCustomDNSRuleCallback(DeleteCustomDNSRuleContext *context);
+    static napi_value DeleteCustomDNSRuleCallback(DeleteCustomDNSRuleContext* context);
 
-    static bool ExecDeleteCustomDNSRules(DeleteCustomDNSRulesContext *context);
+    static bool ExecDeleteCustomDNSRules(DeleteCustomDNSRulesContext* context);
 
-    static napi_value DeleteCustomDNSRulesCallback(DeleteCustomDNSRulesContext *context);
+    static napi_value DeleteCustomDNSRulesCallback(DeleteCustomDNSRulesContext* context);
 
-    static bool ExecFactoryResetNetwork(FactoryResetNetworkContext *context);
+    static bool ExecFactoryResetNetwork(FactoryResetNetworkContext* context);
 
-    static napi_value FactoryResetNetworkCallback(FactoryResetNetworkContext *context);
+    static napi_value FactoryResetNetworkCallback(FactoryResetNetworkContext* context);
 
     class NetHandleExec final {
     public:
@@ -141,22 +141,22 @@ public:
 
         ~NetHandleExec() = delete;
 
-        static bool ExecGetAddressByName(GetAddressByNameContext *context);
+        static bool ExecGetAddressByName(GetAddressByNameContext* context);
 
-        static napi_value GetAddressByNameCallback(GetAddressByNameContext *context);
+        static napi_value GetAddressByNameCallback(GetAddressByNameContext* context);
 
-        static bool ExecGetAddressesByName(GetAddressByNameContext *context);
+        static bool ExecGetAddressesByName(GetAddressByNameContext* context);
 
-        static napi_value GetAddressesByNameCallback(GetAddressByNameContext *context);
+        static napi_value GetAddressesByNameCallback(GetAddressByNameContext* context);
 
-        static bool ExecBindSocket(BindSocketContext *context);
+        static bool ExecBindSocket(BindSocketContext* context);
 
-        static napi_value BindSocketCallback(BindSocketContext *context);
+        static napi_value BindSocketCallback(BindSocketContext* context);
 
     private:
-        static napi_value MakeNetAddressJsValue(napi_env env, const NetAddress &address);
+        static napi_value MakeNetAddressJsValue(napi_env env, const NetAddress& address);
 
-        static void SetAddressInfo(const char *host, addrinfo *info, NetAddress &address);
+        static void SetAddressInfo(const char* host, addrinfo* info, NetAddress& address);
     };
 
     class NetConnectionExec final {
@@ -165,21 +165,21 @@ public:
 
         ~NetConnectionExec() = delete;
 
-        static bool ExecRegister(RegisterContext *context);
+        static bool ExecRegister(RegisterContext* context);
 
-        static napi_value RegisterCallback(RegisterContext *context);
+        static napi_value RegisterCallback(RegisterContext* context);
 
-        static bool ExecUnregister(UnregisterContext *context);
+        static bool ExecUnregister(UnregisterContext* context);
 
-        static napi_value UnregisterCallback(UnregisterContext *context);
+        static napi_value UnregisterCallback(UnregisterContext* context);
     };
 
 private:
-    static void FillLinkAddress(napi_env env, napi_value connectionProperties, NetLinkInfo *linkInfo);
+    static void FillLinkAddress(napi_env env, napi_value connectionProperties, NetLinkInfo* linkInfo);
 
-    static void FillRouoteList(napi_env env, napi_value connectionProperties, NetLinkInfo *linkInfo);
+    static void FillRouoteList(napi_env env, napi_value connectionProperties, NetLinkInfo* linkInfo);
 
-    static void FillDns(napi_env env, napi_value connectionProperties, NetLinkInfo *linkInfo);
+    static void FillDns(napi_env env, napi_value connectionProperties, NetLinkInfo* linkInfo);
 };
 } // namespace OHOS::NetManagerStandard
 

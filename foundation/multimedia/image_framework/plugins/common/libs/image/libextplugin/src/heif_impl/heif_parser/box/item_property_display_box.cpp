@@ -24,7 +24,7 @@
 namespace OHOS {
 namespace ImagePlugin {
 
-heif_error HeifMdcvBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifMdcvBox::ParseContent(HeifStreamReader& reader)
 {
     colourVolume_.red.x = reader.Read16();
     colourVolume_.red.y = reader.Read16();
@@ -39,7 +39,7 @@ heif_error HeifMdcvBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifMdcvBox::Write(HeifStreamWriter &writer) const
+heif_error HeifMdcvBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
@@ -58,14 +58,14 @@ heif_error HeifMdcvBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-heif_error HeifClliBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifClliBox::ParseContent(HeifStreamReader& reader)
 {
     lightLevel_.maxContentLightLevel = reader.Read16();
     lightLevel_.maxPicAverageLightLevel = reader.Read16();
     return reader.GetError();
 }
 
-heif_error HeifClliBox::Write(HeifStreamWriter &writer) const
+heif_error HeifClliBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
@@ -75,5 +75,5 @@ heif_error HeifClliBox::Write(HeifStreamWriter &writer) const
     WriteCalculatedHeader(writer, boxStart);
     return heif_error_ok;
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

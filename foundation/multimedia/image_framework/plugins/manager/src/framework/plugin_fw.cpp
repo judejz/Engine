@@ -35,7 +35,7 @@ using OHOS::Utils::RWLock;
 using OHOS::Utils::UniqueReadGuard;
 using OHOS::Utils::UniqueWriteGuard;
 
-uint32_t PluginFw::Register(const vector<string> &canonicalPaths)
+uint32_t PluginFw::Register(const vector<string>& canonicalPaths)
 {
     IMAGE_LOGD("plugin register.");
     // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
@@ -44,7 +44,7 @@ uint32_t PluginFw::Register(const vector<string> &canonicalPaths)
     return pluginMgr_.Register(canonicalPaths);
 }
 
-PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID, const string &className, uint32_t &errorCode)
+PluginClassBase* PluginFw::CreateObject(uint16_t interfaceID, const string& className, uint32_t& errorCode)
 {
     // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
     // where CreateObject() plays the read role.
@@ -52,9 +52,8 @@ PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID, const string &clas
     return implClassMgr_.CreateObject(interfaceID, className, errorCode);
 }
 
-PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                        const map<string, AttrData> &capabilities,
-                                        const PriorityScheme &priorityScheme, uint32_t &errorCode)
+PluginClassBase* PluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceType,
+    const map<string, AttrData>& capabilities, const PriorityScheme& priorityScheme, uint32_t& errorCode)
 {
     // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
     // where CreateObject() plays the read role.
@@ -63,8 +62,7 @@ PluginClassBase *PluginFw::CreateObject(uint16_t interfaceID, uint16_t serviceTy
 }
 
 uint32_t PluginFw::PluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                                        const map<std::string, AttrData> &capabilities,
-                                        vector<ClassInfo> &classesInfo)
+    const map<std::string, AttrData>& capabilities, vector<ClassInfo>& classesInfo)
 {
     // Use the read-write lock to mutually exclusive write plugin information and read plugin information operations,
     // where GetClassInfo() plays the read role.
@@ -75,7 +73,8 @@ uint32_t PluginFw::PluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceTy
 // ------------------------------- private method -------------------------------
 PluginFw::PluginFw()
     : pluginMgr_(DelayedRefSingleton<PluginMgr>::GetInstance()),
-      implClassMgr_(DelayedRefSingleton<ImplClassMgr>::GetInstance()) {}
+      implClassMgr_(DelayedRefSingleton<ImplClassMgr>::GetInstance())
+{}
 
 PluginFw::~PluginFw() {}
 } // namespace MultimediaPlugin

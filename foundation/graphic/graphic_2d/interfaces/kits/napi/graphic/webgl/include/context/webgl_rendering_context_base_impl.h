@@ -65,31 +65,13 @@ enum BoundBufferType : uint32_t {
     BUFFER_MAX
 };
 
-enum BoundFrameBufferType : uint32_t {
-    FRAMEBUFFER,
-    DRAW_FRAMEBUFFER,
-    READ_FRAMEBUFFER,
-    FRAMEBUFFER_MAX
-};
+enum BoundFrameBufferType : uint32_t { FRAMEBUFFER, DRAW_FRAMEBUFFER, READ_FRAMEBUFFER, FRAMEBUFFER_MAX };
 
-enum BoundRenderBufferType : uint32_t {
-    RENDERBUFFER,
-    RENDERBUFFER_MAX
-};
+enum BoundRenderBufferType : uint32_t { RENDERBUFFER, RENDERBUFFER_MAX };
 
-enum BoundTextureType : uint32_t {
-    TEXTURE_2D,
-    TEXTURE_CUBE_MAP,
-    TEXTURE_3D,
-    TEXTURE_2D_ARRAY,
-    TEXTURE_MAX
-};
+enum BoundTextureType : uint32_t { TEXTURE_2D, TEXTURE_CUBE_MAP, TEXTURE_3D, TEXTURE_2D_ARRAY, TEXTURE_MAX };
 
-enum BoundShaderType : uint32_t {
-    VERTEX_SHADER,
-    FRAGMENT_SHADER,
-    SHADER_MAX
-};
+enum BoundShaderType : uint32_t { VERTEX_SHADER, FRAGMENT_SHADER, SHADER_MAX };
 
 class WebGLRenderingContextBaseImpl {
 public:
@@ -100,8 +82,9 @@ public:
     static const int32_t PARAMETERS_NUM_3 = 3;
     static const int32_t PARAMETERS_NUM_4 = 4;
 
-    explicit WebGLRenderingContextBaseImpl(int32_t version, WebGLRenderingContextBasicBase *base)
-        : version_(version), webGLRenderingContext_(base) {}
+    explicit WebGLRenderingContextBaseImpl(int32_t version, WebGLRenderingContextBasicBase* base)
+        : version_(version), webGLRenderingContext_(base)
+    {}
     virtual ~WebGLRenderingContextBaseImpl();
 
     virtual void Init();
@@ -136,10 +119,10 @@ public:
     napi_value CompressedTexImage2D(napi_env env, const TexImageArg& arg, GLsizei imageSize, GLintptr offset);
     napi_value CompressedTexImage2D(
         napi_env env, const TexImageArg& arg, napi_value srcData, GLuint srcOffset, GLuint srcLengthOverride);
-    napi_value CompressedTexSubImage2D(napi_env env, const TexSubImage2DArg& imgArg,
-        napi_value srcData, GLuint srcOffset, GLuint srcLengthOverride);
-    napi_value CompressedTexSubImage2D(napi_env env, const TexSubImage2DArg& imgArg,
-        GLsizei imageSize, GLintptr offset);
+    napi_value CompressedTexSubImage2D(
+        napi_env env, const TexSubImage2DArg& imgArg, napi_value srcData, GLuint srcOffset, GLuint srcLengthOverride);
+    napi_value CompressedTexSubImage2D(
+        napi_env env, const TexSubImage2DArg& imgArg, GLsizei imageSize, GLintptr offset);
 
     napi_value CopyTexImage2D(napi_env env, const CopyTexImage2DArg& imgArg);
     napi_value CopyTexSubImage2D(napi_env env, const CopyTexSubImageArg& imgArg);
@@ -256,7 +239,7 @@ public:
     virtual napi_value GetTexParameter(napi_env env, GLenum target, GLenum pname);
     virtual napi_value GetFrameBufferAttachmentParameter(napi_env env, GLenum target, GLenum attachment, GLenum pname);
     virtual napi_value GetParameter(napi_env env, GLenum pname);
-    virtual void DoObjectDelete(int32_t type, WebGLObject *obj) {}
+    virtual void DoObjectDelete(int32_t type, WebGLObject* obj) {}
 
     // object mananger
     template<class T>
@@ -273,6 +256,7 @@ public:
     WebGLFramebuffer* GetValidFrameBuffer(napi_env env, napi_value object);
     WebGLRenderbuffer* GetValidRenderBuffer(napi_env env, napi_value object);
     bool CheckGLenum(GLenum type, const std::vector<GLenum>& glSupport, const std::vector<GLenum>& g2Support);
+
 protected:
     VertexAttribInfo* GetVertexAttribInfo(GLint index);
     // private interface
@@ -324,7 +308,7 @@ protected:
     GLenum CheckDrawArrays(napi_env env, GLenum mode, GLint first, GLsizei count);
     GLenum CheckVertexAttribPointer(napi_env env, const VertexAttribArg& vertexInfo);
     GLenum CheckCopyTexSubImage(napi_env env, const CopyTexSubImageArg& imgArg);
-    GLenum CheckTextureDataBuffer(const TexImageArg& info, const WebGLReadBufferArg *bufferData);
+    GLenum CheckTextureDataBuffer(const TexImageArg& info, const WebGLReadBufferArg* bufferData);
     GLenum GetBoundFrameBufferColorFormat(napi_env env);
     GLenum CheckReadBufferAndGetInfo(napi_env env, GLuint* frameBufferId, GLenum* format, GLenum* type);
     GLenum CheckReadPixelsArg(napi_env env, const PixelsArg& arg, uint64_t bufferSize);
@@ -336,13 +320,13 @@ protected:
     const UniformTypeMap* GetUniformTypeMap(GLenum type);
     GLenum GetUniformType(napi_env env, GLuint programId, GLint locationId);
 
-    template <class T>
+    template<class T>
     napi_value GetObjectParameter(napi_env env, GLenum pname);
-    template <class T>
+    template<class T>
     napi_value GetIntegerVectorParameter(napi_env env, GLenum pname, GLuint count, BufferDataType dstDataType);
     napi_value GetFloatVectorParameter(napi_env env, GLenum pname, GLuint count, BufferDataType dstDataType);
     napi_value GetBoolVectorParameter(napi_env env, GLenum pname, GLuint count, BufferDataType dstDataType);
-    const std::vector<GLenum> &GetTexImageInternalFormat();
+    const std::vector<GLenum>& GetTexImageInternalFormat();
     const std::vector<GLenum>& GetExtentionAstcTexImageInternal();
     const std::vector<GLenum>& GetIntegerParaName();
     const std::vector<GLenum>& GetBoolParaName();
@@ -391,7 +375,8 @@ protected:
     bool depthMask_ { false };
 
     std::map<uint64_t, napi_ref> objects_[WebGLObject::WEBGL_OBJECT_MAX] {};
-    WebGLRenderingContextBasicBase *webGLRenderingContext_ { nullptr };
+    WebGLRenderingContextBasicBase* webGLRenderingContext_ { nullptr };
+
 private:
     WebGLRenderingContextBaseImpl(const WebGLRenderingContextBaseImpl&) = delete;
     WebGLRenderingContextBaseImpl& operator=(const WebGLRenderingContextBaseImpl&) = delete;

@@ -47,6 +47,6 @@ private:
     napi_value OnGetSubWindow(napi_env env, napi_callback_info info);
     std::weak_ptr<Rosen::WindowStage> windowStage_;
 };
-}  // namespace Rosen
-}  // namespace OHOS
-#endif  // OHOS_JS_WINDOW_STAGE_H
+} // namespace Rosen
+} // namespace OHOS
+#endif // OHOS_JS_WINDOW_STAGE_H

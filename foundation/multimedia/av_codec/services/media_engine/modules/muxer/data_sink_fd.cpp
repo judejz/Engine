@@ -46,7 +46,7 @@ DataSinkFd::~DataSinkFd()
     }
 }
 
-int32_t DataSinkFd::Read(uint8_t *buf, int32_t bufSize)
+int32_t DataSinkFd::Read(uint8_t* buf, int32_t bufSize)
 {
     FALSE_RETURN_V_MSG_E(fd_ > 0, -1, "failed to read, fd is  %{public}d", fd_);
     if (pos_ >= end_) {
@@ -59,7 +59,7 @@ int32_t DataSinkFd::Read(uint8_t *buf, int32_t bufSize)
     return size;
 }
 
-int32_t DataSinkFd::Write(const uint8_t *buf, int32_t bufSize)
+int32_t DataSinkFd::Write(const uint8_t* buf, int32_t bufSize)
 {
     FALSE_RETURN_V_MSG_E(fd_ > 0, -1, "failed to write, fd is  %{public}d", fd_);
     FALSE_RETURN_V_MSG_E(lseek(fd_, pos_, SEEK_SET) >= 0, -1, "failed to seek, %{public}s", strerror(errno));

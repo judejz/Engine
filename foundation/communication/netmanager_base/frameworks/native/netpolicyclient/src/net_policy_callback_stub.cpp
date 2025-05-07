@@ -38,8 +38,8 @@ NetPolicyCallbackStub::NetPolicyCallbackStub()
 
 NetPolicyCallbackStub::~NetPolicyCallbackStub() {}
 
-int32_t NetPolicyCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                               MessageOption &option)
+int32_t NetPolicyCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     std::u16string myDescriptor = NetPolicyCallbackStub::GetDescriptor();
     std::u16string remoteDescriptor = data.ReadInterfaceToken();
@@ -59,7 +59,7 @@ int32_t NetPolicyCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &dat
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetPolicyCallbackStub::OnNetUidPolicyChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetPolicyCallbackStub::OnNetUidPolicyChange(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = 0;
     if (!data.ReadUint32(uid)) {
@@ -87,7 +87,7 @@ int32_t NetPolicyCallbackStub::NetUidRuleChange(uint32_t uid, uint32_t rule)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::OnNetUidRuleChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetPolicyCallbackStub::OnNetUidRuleChange(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = 0;
     if (!data.ReadUint32(uid)) {
@@ -115,7 +115,7 @@ int32_t NetPolicyCallbackStub::NetUidPolicyChange(uint32_t uid, uint32_t policy)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::OnNetBackgroundPolicyChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetPolicyCallbackStub::OnNetBackgroundPolicyChange(MessageParcel& data, MessageParcel& reply)
 {
     bool isBackgroundPolicyAllow = false;
     if (!data.ReadBool(isBackgroundPolicyAllow)) {
@@ -137,7 +137,7 @@ int32_t NetPolicyCallbackStub::NetBackgroundPolicyChange(bool isBackgroundPolicy
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::OnNetQuotaPolicyChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetPolicyCallbackStub::OnNetQuotaPolicyChange(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<NetQuotaPolicy> cellularPolicies;
     if (!NetQuotaPolicy::Unmarshalling(data, cellularPolicies)) {
@@ -154,12 +154,12 @@ int32_t NetPolicyCallbackStub::OnNetQuotaPolicyChange(MessageParcel &data, Messa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &cellularPolicies)
+int32_t NetPolicyCallbackStub::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& cellularPolicies)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::OnNetMeteredIfacesChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetPolicyCallbackStub::OnNetMeteredIfacesChange(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t size;
     std::vector<std::string> ifaces;
@@ -185,12 +185,12 @@ int32_t NetPolicyCallbackStub::OnNetMeteredIfacesChange(MessageParcel &data, Mes
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::NetMeteredIfacesChange(std::vector<std::string> &ifaces)
+int32_t NetPolicyCallbackStub::NetMeteredIfacesChange(std::vector<std::string>& ifaces)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::OnNetStrategySwitch(MessageParcel &data, MessageParcel &reply)
+int32_t NetPolicyCallbackStub::OnNetStrategySwitch(MessageParcel& data, MessageParcel& reply)
 {
     std::string simId;
     if (!data.ReadString(simId)) {
@@ -212,7 +212,7 @@ int32_t NetPolicyCallbackStub::OnNetStrategySwitch(MessageParcel &data, MessageP
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackStub::NetStrategySwitch(const std::string &simId, bool enable)
+int32_t NetPolicyCallbackStub::NetStrategySwitch(const std::string& simId, bool enable)
 {
     return NETMANAGER_SUCCESS;
 }

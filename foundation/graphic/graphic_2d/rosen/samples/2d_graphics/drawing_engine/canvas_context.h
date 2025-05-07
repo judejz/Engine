@@ -33,10 +33,11 @@ public:
     void MakeCurrent();
     void* CreateSurface(void* window);
     void SwapBuffers();
+
 private:
     explicit CanvasContext(std::unique_ptr<IRenderBackend> renderBackend);
     std::unique_ptr<IRenderBackend> renderBackend_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

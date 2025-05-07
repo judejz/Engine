@@ -60,10 +60,9 @@ public:
     OH_AVErrCode NativeSetRotation(OH_AVMuxer* muxer, int32_t rotation);
     OH_AVErrCode NativeAddTrack(OH_AVMuxer* muxer, int32_t* trackIndex, OH_AVFormat* trackFormat);
     OH_AVErrCode NativeStart(OH_AVMuxer* muxer);
-    OH_AVErrCode NativeWriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex,
-        OH_AVMemory* sample, OH_AVCodecBufferAttr info);
-    OH_AVErrCode NativeWriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex,
-        OH_AVBuffer* sample);
+    OH_AVErrCode NativeWriteSampleBuffer(
+        OH_AVMuxer* muxer, uint32_t trackIndex, OH_AVMemory* sample, OH_AVCodecBufferAttr info);
+    OH_AVErrCode NativeWriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex, OH_AVBuffer* sample);
     OH_AVErrCode NativeStop(OH_AVMuxer* muxer);
     OH_AVErrCode NativeDestroy(OH_AVMuxer* muxer);
 
@@ -75,10 +74,11 @@ public:
     int32_t InnerWriteSample(uint32_t trackIndex, std::shared_ptr<AVBuffer> sample);
     int32_t InnerStop();
     int32_t InnerDestroy();
+
 private:
     std::string filename = "";
     std::shared_ptr<AVMuxer> avmuxer_;
 };
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVMUXER_DEMO_COMMON_H

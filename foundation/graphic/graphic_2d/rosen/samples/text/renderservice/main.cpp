@@ -62,10 +62,10 @@ std::u16string TextToUtf16(std::string str)
     return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(str);
 }
 
-void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
+void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
     Bitmap bitmapCache;
-    BitmapFormat format {COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE};
+    BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bitmapCache.Build(width, height, format);
 
     Canvas canvas;
@@ -77,8 +77,8 @@ void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
     typoStype.maxLines_ = 1000; // maxLines 1000
     typoStype.locale_ = "en";
     typoStype.wordBreakType_ = WordBreakType::WordBreakTypeBreakWord;
-    std::unique_ptr<TypographyCreate> builder = TypographyCreate::CreateRosenBuilder(
-        typoStype, FontCollection::GetInstance());
+    std::unique_ptr<TypographyCreate> builder =
+        TypographyCreate::CreateRosenBuilder(typoStype, FontCollection::GetInstance());
     TextStyle textStyle;
 
     textStyle.fontFamilies_ = std::vector<std::string>(1, "Roboto");
@@ -136,7 +136,7 @@ void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int3
         return;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     LOGD("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(), buffer->GetHeight());
 
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
@@ -164,12 +164,12 @@ int main(int argc, char** argv)
     RSDisplayNodeConfig config;
     RSDisplayNode::SharedPtr displayNode = RSDisplayNode::Create(config);
     for (size_t i = 0; i < 5; i++) { // Draw 5 times
-        sleep(2); // delay 2 second
+        sleep(2);                    // delay 2 second
         displayNode->AddChild(surfaceNode, -1);
         surfaceNode->SetBounds(0, 0, 2560, 1600); // Draw Range 2560, 1600
         RSTransactionProxy::GetInstance()->FlushImplicitTransaction();
         DrawSurface(surfaceNode, 2560, 1600, i); // Draw Range 2560, 1600
-        sleep(4); // delay 4 second
+        sleep(4);                                // delay 4 second
         displayNode->RemoveChild(surfaceNode);
         RSTransactionProxy::GetInstance()->FlushImplicitTransaction();
     }

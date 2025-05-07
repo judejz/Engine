@@ -34,62 +34,63 @@ public:
     using DBValue = DistributedDB::Value;
     using DBQuery = DistributedDB::Query;
     using SyncInfo = KVDBService::SyncInfo;
-    using Convert = std::function<Key(const DBKey &key, std::string &deviceId)>;
-    SingleStoreImpl(std::shared_ptr<DBStore> dbStore, const AppId &appId, const Options &options, const Convertor &cvt);
+    using Convert = std::function<Key(const DBKey& key, std::string& deviceId)>;
+    SingleStoreImpl(std::shared_ptr<DBStore> dbStore, const AppId& appId, const Options& options, const Convertor& cvt);
     ~SingleStoreImpl() = default;
     StoreId GetStoreId() const override;
-    Status Put(const Key &key, const Value &value) override;
-    Status PutBatch(const std::vector<Entry> &entries) override;
-    Status Delete(const Key &key) override;
-    Status DeleteBatch(const std::vector<Key> &keys) override;
+    Status Put(const Key& key, const Value& value) override;
+    Status PutBatch(const std::vector<Entry>& entries) override;
+    Status Delete(const Key& key) override;
+    Status DeleteBatch(const std::vector<Key>& keys) override;
     Status StartTransaction() override;
     Status Commit() override;
     Status Rollback() override;
     Status SubscribeKvStore(SubscribeType type, std::shared_ptr<Observer> observer) override;
     Status UnSubscribeKvStore(SubscribeType type, std::shared_ptr<Observer> observer) override;
-    Status Get(const Key &key, Value &value) override;
-    void Get(const Key &key, const std::string &networkId,
-        const std::function<void(Status, Value &&)> &onResult) override;
-    void GetEntries(const Key &prefix, const std::string &networkId,
-        const std::function<void(Status, std::vector<Entry> &&)> &onResult) override;
-    Status GetEntries(const Key &prefix, std::vector<Entry> &entries) const override;
-    Status GetEntries(const DataQuery &query, std::vector<Entry> &entries) const override;
-    Status GetDeviceEntries(const std::string &device, std::vector<Entry> &entries) const override;
-    Status GetResultSet(const Key &prefix, std::shared_ptr<ResultSet> &resultSet) const override;
-    Status GetResultSet(const DataQuery &query, std::shared_ptr<ResultSet> &resultSet) const override;
-    Status CloseResultSet(std::shared_ptr<ResultSet> &resultSet) override;
-    Status GetCount(const DataQuery &query, int &count) const override;
-    Status GetSecurityLevel(SecurityLevel &secLevel) const override;
-    Status RemoveDeviceData(const std::string &device) override;
+    Status Get(const Key& key, Value& value) override;
+    void Get(
+        const Key& key, const std::string& networkId, const std::function<void(Status, Value&&)>& onResult) override;
+    void GetEntries(const Key& prefix, const std::string& networkId,
+        const std::function<void(Status, std::vector<Entry>&&)>& onResult) override;
+    Status GetEntries(const Key& prefix, std::vector<Entry>& entries) const override;
+    Status GetEntries(const DataQuery& query, std::vector<Entry>& entries) const override;
+    Status GetDeviceEntries(const std::string& device, std::vector<Entry>& entries) const override;
+    Status GetResultSet(const Key& prefix, std::shared_ptr<ResultSet>& resultSet) const override;
+    Status GetResultSet(const DataQuery& query, std::shared_ptr<ResultSet>& resultSet) const override;
+    Status CloseResultSet(std::shared_ptr<ResultSet>& resultSet) override;
+    Status GetCount(const DataQuery& query, int& count) const override;
+    Status GetSecurityLevel(SecurityLevel& secLevel) const override;
+    Status RemoveDeviceData(const std::string& device) override;
     int32_t Close(bool isForce = false);
     int32_t AddRef();
-    Status Backup(const std::string &file, const std::string &baseDir) override;
-    Status Restore(const std::string &file, const std::string &baseDir) override;
-    Status DeleteBackup(const std::vector<std::string> &files, const std::string &baseDir,
-        std::map<std::string, DistributedKv::Status> &status) override;
-   // IPC interface
-    Status Sync(const std::vector<std::string> &devices, SyncMode mode, uint32_t delay) override;
-    Status Sync(const std::vector<std::string> &devices, SyncMode mode, const DataQuery &query,
+    Status Backup(const std::string& file, const std::string& baseDir) override;
+    Status Restore(const std::string& file, const std::string& baseDir) override;
+    Status DeleteBackup(const std::vector<std::string>& files, const std::string& baseDir,
+        std::map<std::string, DistributedKv::Status>& status) override;
+    // IPC interface
+    Status Sync(const std::vector<std::string>& devices, SyncMode mode, uint32_t delay) override;
+    Status Sync(const std::vector<std::string>& devices, SyncMode mode, const DataQuery& query,
         std::shared_ptr<SyncCallback> syncCallback, uint32_t delay) override;
     Status RegisterSyncCallback(std::shared_ptr<SyncCallback> callback) override;
     Status UnRegisterSyncCallback() override;
-    Status SetSyncParam(const KvSyncParam &syncParam) override;
-    Status GetSyncParam(KvSyncParam &syncParam) override;
+    Status SetSyncParam(const KvSyncParam& syncParam) override;
+    Status GetSyncParam(KvSyncParam& syncParam) override;
 
     Status SetCapabilityEnabled(bool enabled) const override;
-    Status SetCapabilityRange(const std::vector<std::string> &local,
-        const std::vector<std::string> &remote) const override;
-    Status SubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query) override;
-    Status UnsubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query) override;
-    Status SetIdentifier(const std::string &accountId, const std::string &appId,
-        const std::string &storeId, const std::vector<std::string> &tagretDev) override;
+    Status SetCapabilityRange(
+        const std::vector<std::string>& local, const std::vector<std::string>& remote) const override;
+    Status SubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query) override;
+    Status UnsubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query) override;
+    Status SetIdentifier(const std::string& accountId, const std::string& appId, const std::string& storeId,
+        const std::vector<std::string>& tagretDev) override;
+
 private:
     static constexpr size_t MAX_VALUE_LENGTH = 4 * 1024 * 1024;
     static constexpr size_t MAX_OBSERVER_SIZE = 8;
-    Status GetResultSet(const DBQuery &query, std::shared_ptr<ResultSet> &resultSet) const;
-    Status GetEntries(const DBQuery &query, std::vector<Entry> &entries) const;
+    Status GetResultSet(const DBQuery& query, std::shared_ptr<ResultSet>& resultSet) const;
+    Status GetEntries(const DBQuery& query, std::vector<Entry>& entries) const;
 
-    const Convertor &convertor_;
+    const Convertor& convertor_;
     std::string appId_;
     std::string storeId_;
     bool autoSync_ = false;

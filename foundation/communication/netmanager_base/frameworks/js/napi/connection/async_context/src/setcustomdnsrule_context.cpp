@@ -21,9 +21,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetCustomDNSRuleContext::SetCustomDNSRuleContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+SetCustomDNSRuleContext::SetCustomDNSRuleContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-bool SetCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool SetCustomDNSRuleContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
@@ -43,7 +43,7 @@ bool SetCustomDNSRuleContext::CheckParamsType(napi_value *params, size_t paramsC
     return false;
 }
 
-void SetCustomDNSRuleContext::ParseParams(napi_value *params, size_t paramsCount)
+void SetCustomDNSRuleContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("check params type failed");

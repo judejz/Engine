@@ -33,8 +33,8 @@ enum class AllocatorType : int32_t {
     DEFAULT = 0,
     HEAP_ALLOC = 1,
     SHARE_MEM_ALLOC = 2,
-    CUSTOM_ALLOC = 3,  // external
-    DMA_ALLOC = 4, // SurfaceBuffer
+    CUSTOM_ALLOC = 3, // external
+    DMA_ALLOC = 4,    // SurfaceBuffer
 };
 
 enum class ColorSpace : int32_t {
@@ -90,31 +90,23 @@ enum class ColorSpace : int32_t {
     SMPTE_C = 16,
 };
 
-enum class EncodedFormat : int32_t {
-    UNKNOWN = 0,
-    JPEG = 1,
-    PNG = 2,
-    GIF = 3,
-    HEIF = 4,
-    WEBP = 5,
-    DNG = 6
-};
+enum class EncodedFormat : int32_t { UNKNOWN = 0, JPEG = 1, PNG = 2, GIF = 3, HEIF = 4, WEBP = 5, DNG = 6 };
 
 enum class PixelFormat : int32_t {
     UNKNOWN = 0,
-    ARGB_8888 = 1,  // Each pixel is stored on 4 bytes.
-    RGB_565 = 2,    // Each pixel is stored on 2 bytes
+    ARGB_8888 = 1, // Each pixel is stored on 4 bytes.
+    RGB_565 = 2,   // Each pixel is stored on 2 bytes
     RGBA_8888 = 3,
     BGRA_8888 = 4,
     RGB_888 = 5,
     ALPHA_8 = 6,
     RGBA_F16 = 7,
-    NV21 = 8,  // Each pixel is sorted on 3/2 bytes.
+    NV21 = 8, // Each pixel is sorted on 3/2 bytes.
     NV12 = 9,
     RGBA_1010102 = 10,
     YCBCR_P010 = 11, // NV12_P010
     YCRCB_P010 = 12, // NV21_P010
-    RGBA_U16 = 13, // Interim format for ffmpeg and skia conversion
+    RGBA_U16 = 13,   // Interim format for ffmpeg and skia conversion
     EXTERNAL_MAX,
     INTERNAL_START = 100,
     CMYK = INTERNAL_START + 1,
@@ -130,7 +122,7 @@ enum class DecodeDynamicRange : int32_t {
 };
 
 enum class EncodeDynamicRange : int32_t {
-    AUTO = 0, //10bit jpeg will be encode as HDR_VIVID_DUAL, others will be encode as SDR
+    AUTO = 0, // 10bit jpeg will be encode as HDR_VIVID_DUAL, others will be encode as SDR
     SDR,
     HDR_VIVID_DUAL,
     HDR_VIVID_SINGLE,
@@ -145,7 +137,7 @@ enum class AlphaType : int32_t {
 
 enum class MemoryUsagePreference : int32_t {
     DEFAULT = 0,
-    LOW_RAM = 1,  // low memory
+    LOW_RAM = 1, // low memory
 };
 
 enum class FinalOutputStep : int32_t {
@@ -156,12 +148,7 @@ enum class FinalOutputStep : int32_t {
     DENSITY_CHANGE = 4
 };
 
-enum class ResolutionQuality : int32_t {
-    UNKNOWN = 0,
-    LOW = 1,
-    MEDIUM,
-    HIGH
-};
+enum class ResolutionQuality : int32_t { UNKNOWN = 0, LOW = 1, MEDIUM, HIGH };
 
 struct ColorYuv420 {
     uint8_t colorY = 0;
@@ -196,7 +183,7 @@ struct ImageInfo {
 };
 
 struct YUVDataInfo {
-    Size imageSize = {0, 0};
+    Size imageSize = { 0, 0 };
     uint32_t yWidth = 0;
     uint32_t yHeight = 0;
     uint32_t uvWidth = 0;
@@ -236,24 +223,24 @@ struct DestConvertInfo {
     uint32_t height = 0;
     PixelFormat format = PixelFormat::UNKNOWN;
     AllocatorType allocType = AllocatorType::SHARE_MEM_ALLOC;
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     uint32_t bufferSize = 0;
     uint32_t yStride = 0;
     uint32_t uvStride = 0;
     uint32_t yOffset = 0;
     uint32_t uvOffset = 0;
-    void *context = nullptr;
+    void* context = nullptr;
 };
 
 struct SrcConvertParam {
     uint32_t width = 0;
     uint32_t height = 0;
-    AllocatorType allocType = AllocatorType::SHARE_MEM_ALLOC ;
+    AllocatorType allocType = AllocatorType::SHARE_MEM_ALLOC;
     PixelFormat format = PixelFormat::UNKNOWN;
-    const uint8_t *buffer = nullptr;
+    const uint8_t* buffer = nullptr;
     uint32_t bufferSize = 0;
-    int stride[4] = {0, 0, 0, 0};
-    const uint8_t *slice[4] = {nullptr, nullptr, nullptr, nullptr};
+    int stride[4] = { 0, 0, 0, 0 };
+    const uint8_t* slice[4] = { nullptr, nullptr, nullptr, nullptr };
 };
 
 struct DestConvertParam {
@@ -261,10 +248,10 @@ struct DestConvertParam {
     uint32_t height = 0;
     AllocatorType allocType = AllocatorType::SHARE_MEM_ALLOC;
     PixelFormat format = PixelFormat::UNKNOWN;
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     uint32_t bufferSize = 0;
-    int stride[4] = {0, 0, 0, 0};
-    uint8_t *slice[4] = {nullptr, nullptr, nullptr, nullptr};
+    int stride[4] = { 0, 0, 0, 0 };
+    uint8_t* slice[4] = { nullptr, nullptr, nullptr, nullptr };
 };
 
 struct FillColor {
@@ -321,16 +308,16 @@ enum class IncrementalMode { FULL_DATA = 0, INCREMENTAL_DATA = 1 };
 
 // used in ScalePixelMapEx
 enum class AntiAliasingOption : int32_t {
-    NONE = 0, // SWS_POINT_NEAREST
-    LOW = 1, // SWS_BILINEAR
-    MEDIUM = 2, // SWS_BICUBIC
-    HIGH = 3, // SWS_AREA
+    NONE = 0,           // SWS_POINT_NEAREST
+    LOW = 1,            // SWS_BILINEAR
+    MEDIUM = 2,         // SWS_BICUBIC
+    HIGH = 3,           // SWS_AREA
     FAST_BILINEAER = 4, // SWS_FAST_BILINEAER
-    BICUBLIN = 5, // SWS_AREA
-    GAUSS = 6, // SWS_GAUSS
-    SINC = 7, // SWS_SINC
-    LANCZOS = 8, // SWS_LANCZOS
-    SPLINE = 9, // SWS_SPLINE
+    BICUBLIN = 5,       // SWS_AREA
+    GAUSS = 6,          // SWS_GAUSS
+    SINC = 7,           // SWS_SINC
+    LANCZOS = 8,        // SWS_LANCZOS
+    SPLINE = 9,         // SWS_SPLINE
 };
 } // namespace Media
 } // namespace OHOS

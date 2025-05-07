@@ -25,6 +25,7 @@ class HCodecList : public CodecListBase {
 public:
     HCodecList() = default;
     int32_t GetCapabilityList(std::vector<CapabilityData>& caps) override;
+
 private:
     CapabilityData HdiCapToUserCap(const CodecHDI::CodecCompCapability& hdiCap);
     std::vector<int32_t> GetSupportedBitrateMode(const CodecHDI::CodecVideoPortCap& hdiVideoCap);
@@ -32,12 +33,11 @@ private:
     std::map<ImgSize, Range> GetMeasuredFrameRate(const CodecHDI::CodecVideoPortCap& hdiVideoCap);
     void GetCodecProfileLevels(const CodecHDI::CodecCompCapability& hdiCap, CapabilityData& userCap);
     bool IsSupportedVideoCodec(const CodecHDI::CodecCompCapability& hdiCap);
-    void GetSupportedFeatureParam(const CodecHDI::CodecVideoPortCap& hdiVideoCap,
-                                  CapabilityData& userCap);
+    void GetSupportedFeatureParam(const CodecHDI::CodecVideoPortCap& hdiVideoCap, CapabilityData& userCap);
 };
 
 sptr<CodecHDI::ICodecComponentManager> GetManager(bool getCap, bool supportPassthrough = false);
 std::vector<CodecHDI::CodecCompCapability> GetCapList();
-}
+} // namespace OHOS::MediaAVCodec
 
 #endif

@@ -23,9 +23,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-IsUidNetAllowedContext::IsUidNetAllowedContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+IsUidNetAllowedContext::IsUidNetAllowedContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void IsUidNetAllowedContext::ParseParams(napi_value *params, size_t paramsCount)
+void IsUidNetAllowedContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("Check params failed");
@@ -56,7 +56,7 @@ void IsUidNetAllowedContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool IsUidNetAllowedContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool IsUidNetAllowedContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_number) {
@@ -64,7 +64,7 @@ bool IsUidNetAllowedContext::CheckParamsType(napi_value *params, size_t paramsCo
             return false;
         }
         if (!(NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_string ||
-              NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_boolean)) {
+                NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_boolean)) {
             NETMANAGER_BASE_LOGE("IsUidNetAllowedContext second param is not string or boolean");
             return false;
         }
@@ -77,7 +77,7 @@ bool IsUidNetAllowedContext::CheckParamsType(napi_value *params, size_t paramsCo
             return false;
         }
         if (!(NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_string ||
-              NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_boolean)) {
+                NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) != napi_boolean)) {
             NETMANAGER_BASE_LOGE("IsUidNetAllowedContext second param is not string or boolean");
             return false;
         }

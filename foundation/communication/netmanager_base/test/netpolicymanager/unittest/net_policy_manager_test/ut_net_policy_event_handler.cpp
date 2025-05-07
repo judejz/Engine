@@ -23,8 +23,8 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *NET_POLICY_WORK_TEST_THREAD = "NET_POLICY_WORK_TEST_THREAD";
-constexpr const char *NET_POLICY_STUB_QUEUE = "NET_POLICY_STUB_QUEUE";
+constexpr const char* NET_POLICY_WORK_TEST_THREAD = "NET_POLICY_WORK_TEST_THREAD";
+constexpr const char* NET_POLICY_STUB_QUEUE = "NET_POLICY_STUB_QUEUE";
 std::shared_ptr<AppExecFwk::EventRunner> g_runner = nullptr;
 std::shared_ptr<NetPolicyCore> g_netPolicyCore = nullptr;
 ffrt::queue ffrtQueue_ = NET_POLICY_STUB_QUEUE;

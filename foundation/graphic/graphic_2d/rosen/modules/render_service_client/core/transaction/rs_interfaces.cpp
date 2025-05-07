@@ -29,19 +29,15 @@
 
 namespace OHOS {
 namespace Rosen {
-RSInterfaces &RSInterfaces::GetInstance()
+RSInterfaces& RSInterfaces::GetInstance()
 {
     static RSInterfaces instance;
     return instance;
 }
 
-RSInterfaces::RSInterfaces() : renderServiceClient_(std::make_unique<RSRenderServiceClient>())
-{
-}
+RSInterfaces::RSInterfaces() : renderServiceClient_(std::make_unique<RSRenderServiceClient>()) {}
 
-RSInterfaces::~RSInterfaces() noexcept
-{
-}
+RSInterfaces::~RSInterfaces() noexcept {}
 
 int32_t RSInterfaces::SetFocusAppInfo(FocusAppInfo& info)
 {
@@ -69,14 +65,8 @@ std::vector<ScreenId> RSInterfaces::GetAllScreenIds()
 }
 
 #ifndef ROSEN_CROSS_PLATFORM
-ScreenId RSInterfaces::CreateVirtualScreen(
-    const std::string &name,
-    uint32_t width,
-    uint32_t height,
-    sptr<Surface> surface,
-    ScreenId mirrorId,
-    int flags,
-    std::vector<NodeId> whiteList)
+ScreenId RSInterfaces::CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+    sptr<Surface> surface, ScreenId mirrorId, int flags, std::vector<NodeId> whiteList)
 {
     return renderServiceClient_->CreateVirtualScreen(name, width, height, surface, mirrorId, flags, whiteList);
 }
@@ -87,8 +77,7 @@ int32_t RSInterfaces::SetVirtualScreenBlackList(ScreenId id, std::vector<NodeId>
 }
 
 int32_t RSInterfaces::SetVirtualScreenSecurityExemptionList(
-    ScreenId id,
-    const std::vector<NodeId>& securityExemptionList)
+    ScreenId id, const std::vector<NodeId>& securityExemptionList)
 {
     return renderServiceClient_->SetVirtualScreenSecurityExemptionList(id, securityExemptionList);
 }
@@ -109,7 +98,7 @@ void RSInterfaces::RemoveVirtualScreen(ScreenId id)
     renderServiceClient_->RemoveVirtualScreen(id);
 }
 
-int32_t RSInterfaces::SetScreenChangeCallback(const ScreenChangeCallback &callback)
+int32_t RSInterfaces::SetScreenChangeCallback(const ScreenChangeCallback& callback)
 {
     return renderServiceClient_->SetScreenChangeCallback(callback);
 }
@@ -134,8 +123,8 @@ bool RSInterfaces::TakeSurfaceCapture(std::shared_ptr<RSDisplayNode> node,
     return renderServiceClient_->TakeSurfaceCapture(node->GetId(), callback, captureConfig);
 }
 
-bool RSInterfaces::TakeSurfaceCapture(NodeId id,
-    std::shared_ptr<SurfaceCaptureCallback> callback, RSSurfaceCaptureConfig captureConfig)
+bool RSInterfaces::TakeSurfaceCapture(
+    NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, RSSurfaceCaptureConfig captureConfig)
 {
     return renderServiceClient_->TakeSurfaceCapture(id, callback, captureConfig);
 }
@@ -156,8 +145,8 @@ void RSInterfaces::SetRefreshRateMode(int32_t refreshRateMode)
     renderServiceClient_->SetRefreshRateMode(refreshRateMode);
 }
 
-void RSInterfaces::SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range,
-    int32_t animatorExpectedFrameRate)
+void RSInterfaces::SyncFrameRateRange(
+    FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate)
 {
     renderServiceClient_->SyncFrameRateRange(id, range, animatorExpectedFrameRate);
 }
@@ -199,10 +188,9 @@ bool RSInterfaces::TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node,
         ROSEN_LOGW("RSInterfaces::TakeSurfaceCaptureForUI rsnode is nullpter return");
         return false;
     }
-    if (!((node->GetType() == RSUINodeType::ROOT_NODE) ||
-          (node->GetType() == RSUINodeType::CANVAS_NODE) ||
-          (node->GetType() == RSUINodeType::CANVAS_DRAWING_NODE) ||
-          (node->GetType() == RSUINodeType::SURFACE_NODE))) {
+    if (!((node->GetType() == RSUINodeType::ROOT_NODE) || (node->GetType() == RSUINodeType::CANVAS_NODE) ||
+            (node->GetType() == RSUINodeType::CANVAS_DRAWING_NODE) ||
+            (node->GetType() == RSUINodeType::SURFACE_NODE))) {
         ROSEN_LOGE("RSInterfaces::TakeSurfaceCaptureForUI unsupported node type return");
         return false;
     }
@@ -223,29 +211,25 @@ bool RSInterfaces::TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node,
 
 bool RSInterfaces::RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface)
 {
-    static std::function<std::shared_ptr<Drawing::Typeface> (uint64_t)> customTypefaceQueryfunc =
-            [](uint64_t globalUniqueId) -> std::shared_ptr<Drawing::Typeface> {
+    static std::function<std::shared_ptr<Drawing::Typeface>(uint64_t)> customTypefaceQueryfunc =
+        [](uint64_t globalUniqueId) -> std::shared_ptr<Drawing::Typeface> {
         return RSTypefaceCache::Instance().GetDrawingTypefaceCache(globalUniqueId);
     };
 
     static std::once_flag onceFlag;
-    std::call_once(onceFlag, []() {
-        Drawing::DrawOpItem::SetTypefaceQueryCallBack(customTypefaceQueryfunc);
-    });
+    std::call_once(onceFlag, []() { Drawing::DrawOpItem::SetTypefaceQueryCallBack(customTypefaceQueryfunc); });
 
     if (RSSystemProperties::GetUniRenderEnabled()) {
         bool result = renderServiceClient_->RegisterTypeface(typeface);
         if (result) {
-            RS_LOGD("RSInterfaces::RegisterTypeface: register typeface[%{public}u]",
-                    typeface->GetUniqueID());
+            RS_LOGD("RSInterfaces::RegisterTypeface: register typeface[%{public}u]", typeface->GetUniqueID());
             uint64_t globalUniqueId = RSTypefaceCache::GenGlobalUniqueId(typeface->GetUniqueID());
             RSTypefaceCache::Instance().CacheDrawingTypeface(globalUniqueId, typeface);
         }
         return result;
     }
 
-    RS_LOGD("RSInterfaces::RegisterTypeface: register typeface[%{public}u]",
-        typeface->GetUniqueID());
+    RS_LOGD("RSInterfaces::RegisterTypeface: register typeface[%{public}u]", typeface->GetUniqueID());
     uint64_t globalUniqueId = RSTypefaceCache::GenGlobalUniqueId(typeface->GetUniqueID());
     RSTypefaceCache::Instance().CacheDrawingTypeface(globalUniqueId, typeface);
     return true;
@@ -262,8 +246,7 @@ bool RSInterfaces::UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typefa
         return result;
     }
 
-    RS_LOGD("RSInterfaces::UnRegisterTypeface: unregister typeface[%{public}u]",
-        typeface->GetUniqueID());
+    RS_LOGD("RSInterfaces::UnRegisterTypeface: unregister typeface[%{public}u]", typeface->GetUniqueID());
     uint64_t globalUniqueId = RSTypefaceCache::GenGlobalUniqueId(typeface->GetUniqueID());
     RSTypefaceCache::Instance().AddDelayDestroyQueue(globalUniqueId);
     return true;
@@ -316,13 +299,13 @@ void RSInterfaces::SetScreenPowerStatus(ScreenId id, ScreenPowerStatus status)
     renderServiceClient_->SetScreenPowerStatus(id, status);
 }
 #endif // !ROSEN_ARKUI_X
-bool RSInterfaces::TakeSurfaceCaptureForUIWithoutUni(NodeId id,
-    std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX, float scaleY)
+bool RSInterfaces::TakeSurfaceCaptureForUIWithoutUni(
+    NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX, float scaleY)
 {
     std::function<void()> offscreenRenderTask = [scaleX, scaleY, callback, id, this]() -> void {
-        ROSEN_LOGD(
-            "RSInterfaces::TakeSurfaceCaptureForUIWithoutUni callback->OnOffscreenRender nodeId:"
-            "[%{public}" PRIu64 "]", id);
+        ROSEN_LOGD("RSInterfaces::TakeSurfaceCaptureForUIWithoutUni callback->OnOffscreenRender nodeId:"
+                   "[%{public}" PRIu64 "]",
+            id);
         ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderThread::TakeSurfaceCaptureForUIWithoutUni");
         std::shared_ptr<RSDividedUICapture> rsDividedUICapture =
             std::make_shared<RSDividedUICapture>(id, scaleX, scaleY);
@@ -407,22 +390,18 @@ int32_t RSInterfaces::GetScreenGamutMap(ScreenId id, ScreenGamutMap& mode)
 }
 
 std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(
-    const std::string& name,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper)
+    const std::string& name, const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper)
 {
     return renderServiceClient_->CreateVSyncReceiver(name, looper);
 }
 
-std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(
-    const std::string& name,
-    uint64_t id,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper,
-    NodeId windowNodeId)
+std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(const std::string& name, uint64_t id,
+    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, NodeId windowNodeId)
 {
     return renderServiceClient_->CreateVSyncReceiver(name, looper, id, windowNodeId);
 }
 
-std::shared_ptr<Media::PixelMap> RSInterfaces::CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect &srcRect)
+std::shared_ptr<Media::PixelMap> RSInterfaces::CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect& srcRect)
 {
     return renderServiceClient_->CreatePixelMapFromSurfaceId(surfaceId, srcRect);
 }
@@ -528,7 +507,7 @@ void RSInterfaces::SetAppWindowNum(uint32_t num)
     renderServiceClient_->SetAppWindowNum(num);
 }
 
-void RSInterfaces::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
+void RSInterfaces::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow)
 {
     renderServiceClient_->ShowWatermark(watermarkImg, isShow);
 }
@@ -675,8 +654,8 @@ int32_t RSInterfaces::RegisterUIExtensionCallback(uint64_t userId, const UIExten
     return renderServiceClient_->RegisterUIExtensionCallback(userId, callback);
 }
 
-bool RSInterfaces::RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-    std::shared_ptr<SurfaceBufferCallback> callback)
+bool RSInterfaces::RegisterSurfaceBufferCallback(
+    pid_t pid, uint64_t uid, std::shared_ptr<SurfaceBufferCallback> callback)
 {
     if (callback == nullptr) {
         ROSEN_LOGE("RSInterfaces::RegisterSurfaceBufferCallback callback == nullptr.");

@@ -36,7 +36,7 @@ const std::string STATE_PAUSED = "paused";
 const std::string STATE_STOPPED = "stopped";
 const std::string STATE_RELEASED = "released";
 const std::string STATE_ERROR = "error";
-}
+} // namespace AVRecorderState
 
 namespace AVRecordergOpt {
 const std::string PREPARE = "Prepare";
@@ -55,7 +55,7 @@ const std::string GET_AV_RECORDER_CONFIG = "GetAVRecorderConfig";
 const std::string GET_CURRENT_AUDIO_CAPTURER_INFO = "GetCurrentAudioCapturerInfo";
 const std::string GET_MAX_AMPLITUDE = "GetMaxAmplitude";
 const std::string GET_ENCODER_INFO = "GetEncoderInfo";
-}
+} // namespace AVRecordergOpt
 
 constexpr int32_t AVRECORDER_DEFAULT_AUDIO_BIT_RATE = 48000;
 constexpr int32_t AVRECORDER_DEFAULT_AUDIO_CHANNELS = 2;
@@ -66,64 +66,28 @@ constexpr int32_t AVRECORDER_DEFAULT_FRAME_WIDTH = -1;
 constexpr int32_t AVRECORDER_DEFAULT_FRAME_RATE = 30;
 
 const std::map<std::string, std::vector<std::string>> stateCtrlList = {
-    {AVRecorderState::STATE_IDLE, {
-        AVRecordergOpt::PREPARE,
-        AVRecordergOpt::RESET,
-        AVRecordergOpt::RELEASE,
-        AVRecordergOpt::GET_AV_RECORDER_PROFILE,
-        AVRecordergOpt::SET_AV_RECORDER_CONFIG,
-        AVRecordergOpt::GET_ENCODER_INFO
-    }},
-    {AVRecorderState::STATE_PREPARED, {
-        AVRecordergOpt::SET_ORIENTATION_HINT,
-        AVRecordergOpt::GETINPUTSURFACE,
-        AVRecordergOpt::GETINPUTMETASURFACE,
-        AVRecordergOpt::START,
-        AVRecordergOpt::RESET,
-        AVRecordergOpt::RELEASE,
-        AVRecordergOpt::GET_CURRENT_AUDIO_CAPTURER_INFO,
-        AVRecordergOpt::GET_MAX_AMPLITUDE,
-        AVRecordergOpt::GET_ENCODER_INFO,
-        AVRecordergOpt::GET_AV_RECORDER_CONFIG
-    }},
-    {AVRecorderState::STATE_STARTED, {
-        AVRecordergOpt::START,
-        AVRecordergOpt::RESUME,
-        AVRecordergOpt::PAUSE,
-        AVRecordergOpt::STOP,
-        AVRecordergOpt::RESET,
-        AVRecordergOpt::RELEASE,
-        AVRecordergOpt::GET_CURRENT_AUDIO_CAPTURER_INFO,
-        AVRecordergOpt::GET_MAX_AMPLITUDE,
-        AVRecordergOpt::GET_ENCODER_INFO,
-        AVRecordergOpt::GET_AV_RECORDER_CONFIG
-    }},
-    {AVRecorderState::STATE_PAUSED, {
-        AVRecordergOpt::PAUSE,
-        AVRecordergOpt::RESUME,
-        AVRecordergOpt::STOP,
-        AVRecordergOpt::RESET,
-        AVRecordergOpt::RELEASE,
-        AVRecordergOpt::GET_CURRENT_AUDIO_CAPTURER_INFO,
-        AVRecordergOpt::GET_MAX_AMPLITUDE,
-        AVRecordergOpt::GET_ENCODER_INFO,
-        AVRecordergOpt::GET_AV_RECORDER_CONFIG
-    }},
-    {AVRecorderState::STATE_STOPPED, {
-        AVRecordergOpt::STOP,
-        AVRecordergOpt::PREPARE,
-        AVRecordergOpt::RESET,
-        AVRecordergOpt::RELEASE,
-        AVRecordergOpt::GET_ENCODER_INFO,
-        AVRecordergOpt::GET_AV_RECORDER_CONFIG
-    }},
-    {AVRecorderState::STATE_RELEASED, {
-        AVRecordergOpt::RELEASE
-    }},
-    {AVRecorderState::STATE_ERROR, {
-        AVRecordergOpt::RESET,
-        AVRecordergOpt::RELEASE
-    }},
+    { AVRecorderState::STATE_IDLE, { AVRecordergOpt::PREPARE, AVRecordergOpt::RESET, AVRecordergOpt::RELEASE,
+                                       AVRecordergOpt::GET_AV_RECORDER_PROFILE, AVRecordergOpt::SET_AV_RECORDER_CONFIG,
+                                       AVRecordergOpt::GET_ENCODER_INFO } },
+    { AVRecorderState::STATE_PREPARED,
+        { AVRecordergOpt::SET_ORIENTATION_HINT, AVRecordergOpt::GETINPUTSURFACE, AVRecordergOpt::GETINPUTMETASURFACE,
+            AVRecordergOpt::START, AVRecordergOpt::RESET, AVRecordergOpt::RELEASE,
+            AVRecordergOpt::GET_CURRENT_AUDIO_CAPTURER_INFO, AVRecordergOpt::GET_MAX_AMPLITUDE,
+            AVRecordergOpt::GET_ENCODER_INFO, AVRecordergOpt::GET_AV_RECORDER_CONFIG } },
+    { AVRecorderState::STATE_STARTED,
+        { AVRecordergOpt::START, AVRecordergOpt::RESUME, AVRecordergOpt::PAUSE, AVRecordergOpt::STOP,
+            AVRecordergOpt::RESET, AVRecordergOpt::RELEASE, AVRecordergOpt::GET_CURRENT_AUDIO_CAPTURER_INFO,
+            AVRecordergOpt::GET_MAX_AMPLITUDE, AVRecordergOpt::GET_ENCODER_INFO,
+            AVRecordergOpt::GET_AV_RECORDER_CONFIG } },
+    { AVRecorderState::STATE_PAUSED,
+        { AVRecordergOpt::PAUSE, AVRecordergOpt::RESUME, AVRecordergOpt::STOP, AVRecordergOpt::RESET,
+            AVRecordergOpt::RELEASE, AVRecordergOpt::GET_CURRENT_AUDIO_CAPTURER_INFO, AVRecordergOpt::GET_MAX_AMPLITUDE,
+            AVRecordergOpt::GET_ENCODER_INFO, AVRecordergOpt::GET_AV_RECORDER_CONFIG } },
+    { AVRecorderState::STATE_STOPPED,
+        { AVRecordergOpt::STOP, AVRecordergOpt::PREPARE, AVRecordergOpt::RESET, AVRecordergOpt::RELEASE,
+            AVRecordergOpt::GET_ENCODER_INFO, AVRecordergOpt::GET_AV_RECORDER_CONFIG } },
+    { AVRecorderState::STATE_RELEASED, { AVRecordergOpt::RELEASE } },
+    { AVRecorderState::STATE_ERROR, { AVRecordergOpt::RESET, AVRecordergOpt::RELEASE } },
 };
 
 /**
@@ -137,7 +101,7 @@ const std::string EVENT_STATE_CHANGE = "stateChange";
 const std::string EVENT_ERROR = "error";
 const std::string EVENT_AUDIO_CAPTURE_CHANGE = "audioCapturerChange";
 const std::string EVENT_PHOTO_ASSET_AVAILABLE = "photoAssetAvailable";
-}
+} // namespace AVRecorderEvent
 
 struct AVRecorderAsyncContext;
 struct AVRecorderProfile {
@@ -164,8 +128,8 @@ struct AVRecorderConfig {
     AVRecorderProfile profile;
     std::string url;
     int32_t rotation = 0; // Optional
-    Location location; // Optional
-    AVMetadata metadata; // Optional
+    Location location;    // Optional
+    AVMetadata metadata;  // Optional
     FileGenerationMode fileGenerationMode = FileGenerationMode::APP_CREATE;
     bool withVideo = false;
     bool withAudio = false;
@@ -182,7 +146,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     /**
      * createAVRecorder(callback: AsyncCallback<VideoPlayer>): void
      * createAVRecorder(): Promise<VideoPlayer>
@@ -260,67 +224,67 @@ private:
      * getVideoRecorderProfile(sourceId: number, qualityLevel: VideoRecorderQualityLevel,
      *     callback: AsyncCallback<AVRecorderProfile>);
      * getVideoRecorderProfile(sourceId: number, qualityLevel: VideoRecorderQualityLevel): Promise<AVRecorderProfile>;
-    */
+     */
     static napi_value JsGetAVRecorderProfile(napi_env env, napi_callback_info info);
     /**
      * setAVRecorderConfig(config: AVRecorderConfig, callback: AsyncCallback<void>): void;
      * setAVRecorderConfig(config: AVRecorderConfig): Promise<void>;
-    */
+     */
     static napi_value JsSetAVRecorderConfig(napi_env env, napi_callback_info info);
     /**
      * getAVRecorderConfig(callback: AsyncCallback<AVRecorderConfig>);
      * getAVRecorderConfig(): Promise<AVRecorderConfig>;
-    */
+     */
     static napi_value JsGetAVRecorderConfig(napi_env env, napi_callback_info info);
     /**
      * getCurrentAudioCapturerInfo(callback: AsyncCallback<audio.AudioCapturerChangeInfo>): void;
      * getCurrentAudioCapturerInfo(): Promise<audio.AudioCapturerChangeInfo>;
-    */
+     */
     static napi_value JsGetCurrentAudioCapturerInfo(napi_env env, napi_callback_info info);
     /**
      * getAudioCapturerMaxAmplitude(callback: AsyncCallback<number>): void;
      * getAudioCapturerMaxAmplitude(): Promise<number>;
-    */
-    static napi_value JsGetAudioCapturerMaxAmplitude(napi_env env,  napi_callback_info info);
+     */
+    static napi_value JsGetAudioCapturerMaxAmplitude(napi_env env, napi_callback_info info);
     /**
      * getAvailableEncoder(callback: AsyncCallback<Array<EncoderInfo>>): void;
      * getAvailableEncoder(): Promise<Array<EncoderInfo>>;
-    */
-    static napi_value JsGetAvailableEncoder(napi_env env,  napi_callback_info info);
+     */
+    static napi_value JsGetAvailableEncoder(napi_env env, napi_callback_info info);
 
-    static AVRecorderNapi* GetJsInstanceAndArgs(napi_env env, napi_callback_info info,
-        size_t &argCount, napi_value *args);
-    static std::shared_ptr<TaskHandler<RetInfo>> GetPrepareTask(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
+    static AVRecorderNapi* GetJsInstanceAndArgs(
+        napi_env env, napi_callback_info info, size_t& argCount, napi_value* args);
+    static std::shared_ptr<TaskHandler<RetInfo>> GetPrepareTask(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> GetSetOrientationHintTask(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> GetInputMetaSurface(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
-    static std::shared_ptr<TaskHandler<RetInfo>> GetPromiseTask(AVRecorderNapi *avnapi, const std::string &opt);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
+    static std::shared_ptr<TaskHandler<RetInfo>> GetPromiseTask(AVRecorderNapi* avnapi, const std::string& opt);
     static std::shared_ptr<TaskHandler<RetInfo>> GetAVRecorderProfileTask(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> SetAVRecorderConfigTask(
-        std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
-    static napi_value ExecuteByPromise(napi_env env, napi_callback_info info, const std::string &opt);
+        std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
+    static napi_value ExecuteByPromise(napi_env env, napi_callback_info info, const std::string& opt);
     static std::shared_ptr<TaskHandler<RetInfo>> GetAVRecorderConfigTask(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> GetCurrentCapturerChangeInfoTask(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> GetMaxAmplitudeTask(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> GetEncoderInfoTask(
-        const std::unique_ptr<AVRecorderAsyncContext> &asyncCtx);
-    static int32_t GetAudioCodecFormat(const std::string &mime, AudioCodecFormat &codecFormat);
-    static int32_t GetVideoCodecFormat(const std::string &mime, VideoCodecFormat &codecFormat);
-    static int32_t GetOutputFormat(const std::string &extension, OutputFormatType &type);
+        const std::unique_ptr<AVRecorderAsyncContext>& asyncCtx);
+    static int32_t GetAudioCodecFormat(const std::string& mime, AudioCodecFormat& codecFormat);
+    static int32_t GetVideoCodecFormat(const std::string& mime, VideoCodecFormat& codecFormat);
+    static int32_t GetOutputFormat(const std::string& extension, OutputFormatType& type);
 
-    static int32_t GetPropertyInt32(napi_env env, napi_value configObj, const std::string &type, int32_t &result,
-        bool &getValue);
-    static int32_t GetPropertyInt32Vec(napi_env env, napi_value configObj, const std::string &type,
-    std::vector<int32_t> &result, bool &getValue);
+    static int32_t GetPropertyInt32(
+        napi_env env, napi_value configObj, const std::string& type, int32_t& result, bool& getValue);
+    static int32_t GetPropertyInt32Vec(
+        napi_env env, napi_value configObj, const std::string& type, std::vector<int32_t>& result, bool& getValue);
 
-    static int32_t GetAVRecorderProfile(std::shared_ptr<AVRecorderProfile> &profile,
-        const int32_t sourceId, const int32_t qualityLevel);
-    static void MediaProfileLog(bool isVideo, AVRecorderProfile &profile);
+    static int32_t GetAVRecorderProfile(
+        std::shared_ptr<AVRecorderProfile>& profile, const int32_t sourceId, const int32_t qualityLevel);
+    static void MediaProfileLog(bool isVideo, AVRecorderProfile& profile);
 
     AVRecorderNapi();
     ~AVRecorderNapi();
@@ -334,34 +298,34 @@ private:
     RetInfo Release();
     RetInfo GetVideoRecorderProfile();
 
-    int32_t GetAVRecorderConfig(std::shared_ptr<AVRecorderConfig> &config);
-    int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo);
-    int32_t GetMaxAmplitude(int32_t &maxAmplitude);
-    int32_t GetEncoderInfo(std::vector<EncoderCapabilityData> &encoderInfo);
+    int32_t GetAVRecorderConfig(std::shared_ptr<AVRecorderConfig>& config);
+    int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo);
+    int32_t GetMaxAmplitude(int32_t& maxAmplitude);
+    int32_t GetEncoderInfo(std::vector<EncoderCapabilityData>& encoderInfo);
 
-    void ErrorCallback(int32_t errCode, const std::string &operate, const std::string &add = "");
-    void StateCallback(const std::string &state);
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &callbackName);
+    void ErrorCallback(int32_t errCode, const std::string& operate, const std::string& add = "");
+    void StateCallback(const std::string& state);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& callbackName);
     void CancelCallback();
     void RemoveSurface();
 
-    int32_t CheckStateMachine(const std::string &opt);
-    int32_t CheckRepeatOperation(const std::string &opt);
-    int32_t GetSourceType(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetAudioProfile(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value item,
-        AVRecorderProfile &profile);
-    int32_t GetVideoProfile(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value item,
-        AVRecorderProfile &profile);
-    int32_t GetProfile(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetModeAndUrl(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetConfig(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetRotation(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetMetaType(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetAVMetaData(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    bool GetLocation(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetSourceIdAndQuality(std::unique_ptr<AVRecorderAsyncContext> &asyncCtx, napi_env env,
-        napi_value sourceIdArgs, napi_value qualityArgs, const std::string &opt);
+    int32_t CheckStateMachine(const std::string& opt);
+    int32_t CheckRepeatOperation(const std::string& opt);
+    int32_t GetSourceType(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetAudioProfile(
+        std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value item, AVRecorderProfile& profile);
+    int32_t GetVideoProfile(
+        std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value item, AVRecorderProfile& profile);
+    int32_t GetProfile(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetModeAndUrl(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetConfig(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetRotation(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetMetaType(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetAVMetaData(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    bool GetLocation(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetSourceIdAndQuality(std::unique_ptr<AVRecorderAsyncContext>& asyncCtx, napi_env env,
+        napi_value sourceIdArgs, napi_value qualityArgs, const std::string& opt);
     RetInfo SetProfile(std::shared_ptr<AVRecorderConfig> config);
     RetInfo Configure(std::shared_ptr<AVRecorderConfig> config);
     RetInfo ConfigureUrl(std::shared_ptr<AVRecorderConfig> config);
@@ -391,10 +355,10 @@ struct AVRecorderAsyncContext : public MediaAsyncContext {
     explicit AVRecorderAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~AVRecorderAsyncContext() = default;
 
-    void AVRecorderSignError(int32_t errCode, const std::string &operate,
-        const std::string &param, const std::string &add = "");
+    void AVRecorderSignError(
+        int32_t errCode, const std::string& operate, const std::string& param, const std::string& add = "");
 
-    AVRecorderNapi *napi = nullptr;
+    AVRecorderNapi* napi = nullptr;
     std::shared_ptr<AVRecorderConfig> config_ = nullptr;
     std::string opt_ = "";
     std::shared_ptr<TaskHandler<RetInfo>> task_ = nullptr;
@@ -407,49 +371,41 @@ struct AVRecorderAsyncContext : public MediaAsyncContext {
 
 class MediaJsResultExtensionMethod {
 public:
-    static int32_t SetAudioCodecFormat(AudioCodecFormat &codecFormat, std::string &mime);
-    static int32_t SetVideoCodecFormat(VideoCodecFormat &codecFormat, std::string &mime);
-    static int32_t SetFileFormat(OutputFormatType &type, std::string &extension);
+    static int32_t SetAudioCodecFormat(AudioCodecFormat& codecFormat, std::string& mime);
+    static int32_t SetVideoCodecFormat(VideoCodecFormat& codecFormat, std::string& mime);
+    static int32_t SetFileFormat(OutputFormatType& type, std::string& extension);
 };
 class MediaJsAVRecorderProfile : public MediaJsResult {
 public:
-    explicit MediaJsAVRecorderProfile(std::shared_ptr<AVRecorderProfile> value)
-        : value_(value)
-    {
-    }
+    explicit MediaJsAVRecorderProfile(std::shared_ptr<AVRecorderProfile> value) : value_(value) {}
     ~MediaJsAVRecorderProfile() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result) override;
+    napi_status GetJsResult(napi_env env, napi_value& result) override;
 
 private:
     std::shared_ptr<AVRecorderProfile> value_ = nullptr;
 };
 class MediaJsAVRecorderConfig : public MediaJsResult {
 public:
-    explicit MediaJsAVRecorderConfig(std::shared_ptr<AVRecorderConfig> value)
-        : value_(value)
-    {
-    }
+    explicit MediaJsAVRecorderConfig(std::shared_ptr<AVRecorderConfig> value) : value_(value) {}
     ~MediaJsAVRecorderConfig() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result) override;
-    napi_status audioToSet(napi_env env, napi_value &profile, napi_value &result);
-    napi_status videoToSet(napi_env env, napi_value &profile, napi_value &result);
-    napi_status locationToSet(napi_env env, napi_value &location, napi_value &result);
+    napi_status GetJsResult(napi_env env, napi_value& result) override;
+    napi_status audioToSet(napi_env env, napi_value& profile, napi_value& result);
+    napi_status videoToSet(napi_env env, napi_value& profile, napi_value& result);
+    napi_status locationToSet(napi_env env, napi_value& location, napi_value& result);
 
 private:
     std::shared_ptr<AVRecorderConfig> value_ = nullptr;
 };
 class MediaJsEncoderInfo : public MediaJsResult {
 public:
-    explicit MediaJsEncoderInfo(const std::vector<EncoderCapabilityData> encoderInfo)
-        : encoderInfo_(encoderInfo)
-    {
-    }
+    explicit MediaJsEncoderInfo(const std::vector<EncoderCapabilityData> encoderInfo) : encoderInfo_(encoderInfo) {}
     ~MediaJsEncoderInfo() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result) override;
+    napi_status GetJsResult(napi_env env, napi_value& result) override;
     napi_status GetAudioEncoderInfo(
-        napi_env env, EncoderCapabilityData encoderCapData, napi_value &result, uint32_t position);
+        napi_env env, EncoderCapabilityData encoderCapData, napi_value& result, uint32_t position);
     napi_status GetVideoEncoderInfo(
-        napi_env env, EncoderCapabilityData encoderCapData, napi_value &result, uint32_t position);
+        napi_env env, EncoderCapabilityData encoderCapData, napi_value& result, uint32_t position);
+
 private:
     std::vector<EncoderCapabilityData> encoderInfo_;
 };

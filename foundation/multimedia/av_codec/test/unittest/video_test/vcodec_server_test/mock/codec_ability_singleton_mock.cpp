@@ -23,14 +23,14 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-CodecAbilitySingleton &CodecAbilitySingleton::GetInstance()
+CodecAbilitySingleton& CodecAbilitySingleton::GetInstance()
 {
     static std::shared_ptr<CodecAbilitySingleton> instance = nullptr;
     instance = std::make_shared<CodecAbilitySingleton>();
     return *instance;
 }
 
-void CodecAbilitySingleton::RegisterCapabilityArray(std::vector<CapabilityData> &capaArray, CodecType codecType)
+void CodecAbilitySingleton::RegisterCapabilityArray(std::vector<CapabilityData>& capaArray, CodecType codecType)
 {
     CodecAbilitySingletonImpl::RegisterCapabilityArray(capaArray, codecType);
 }
@@ -40,7 +40,7 @@ std::vector<CapabilityData> CodecAbilitySingleton::GetCapabilityArray()
     return CodecAbilitySingletonImpl::GetCapabilityArray();
 }
 
-std::optional<CapabilityData> CodecAbilitySingleton::GetCapabilityByName(const std::string &name)
+std::optional<CapabilityData> CodecAbilitySingleton::GetCapabilityByName(const std::string& name)
 {
     return CodecAbilitySingletonImpl::GetCapabilityByName(name);
 }

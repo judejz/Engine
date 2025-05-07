@@ -36,22 +36,21 @@ public:
 
     static RSSymbolLayers GetSymbolLayers(uint16_t glyphId, const HMSymbolTxt& symbolText);
 
-    static void SetSymbolRenderColor(const RSSymbolRenderingStrategy& renderMode,
-        const std::vector<RSSColor>& colors, RSSymbolLayers& symbolInfo);
+    static void SetSymbolRenderColor(
+        const RSSymbolRenderingStrategy& renderMode, const std::vector<RSSColor>& colors, RSSymbolLayers& symbolInfo);
 
-    static bool GetAnimationGroups(uint16_t glyphid, const RSEffectStrategy effectStrategy,
-        RSAnimationSetting& animationOut);
+    static bool GetAnimationGroups(
+        uint16_t glyphid, const RSEffectStrategy effectStrategy, RSAnimationSetting& animationOut);
 
-    bool SymbolAnimation(const RSHMSymbolData& symbol, uint16_t glyphid,
-        const std::pair<float, float>& offset, const HMSymbolTxt& symbolTxt);
+    bool SymbolAnimation(const RSHMSymbolData& symbol, uint16_t glyphid, const std::pair<float, float>& offset,
+        const HMSymbolTxt& symbolTxt);
 
     void ClearSymbolAnimation(const RSHMSymbolData& symbol, const std::pair<float, float>& offset);
 
     void DrawSymbol(RSCanvas* canvas, RSTextBlob* blob, const RSPoint& offset, const HMSymbolTxt& symbolTxt);
 
-    void SetAnimation(
-        const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
-        animationFunc)
+    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+            animationFunc)
     {
         if (animationFunc) {
             animationFunc_ = animationFunc;
@@ -64,12 +63,12 @@ public:
     }
 
 private:
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>
-        animationFunc_ = nullptr;
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+        nullptr;
 
     uint64_t symbolId_ = 0;
 };
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 #endif

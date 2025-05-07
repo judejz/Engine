@@ -485,5 +485,5 @@ HWTEST_F(SvgDecoderTest, DoDecode001, TestSize.Level3)
     ASSERT_EQ(ret, Media::ERROR);
     GTEST_LOG_(INFO) << "SvgDecoderTest: DoDecode001 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

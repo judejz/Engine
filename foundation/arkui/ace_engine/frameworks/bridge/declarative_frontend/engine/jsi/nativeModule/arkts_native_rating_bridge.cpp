@@ -160,18 +160,15 @@ ArkUINativeModuleValue RatingBridge::SetContentModifierBuilder(ArkUIRuntimeCallI
     }
     panda::CopyableGlobal<panda::ObjectRef> obj(vm, secondArg);
     auto containerId = Container::CurrentId();
-    RatingModelNG::SetBuilderFunc(frameNode,
-        [vm, frameNode, obj = std::move(obj), containerId](
-            RatingConfiguration config) -> RefPtr<FrameNode> {
+    RatingModelNG::SetBuilderFunc(
+        frameNode, [vm, frameNode, obj = std::move(obj), containerId](RatingConfiguration config) -> RefPtr<FrameNode> {
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
             const char* keys[] = { "stars", "indicator", "rating", "stepSize", "enabled", "triggerChange" };
             Local<JSValueRef> values[] = { panda::NumberRef::New(vm, config.starNum_),
-                panda::BooleanRef::New(vm, config.isIndicator_),
-                panda::NumberRef::New(vm, config.rating_),
-                panda::NumberRef::New(vm, config.stepSize_),
-                panda::BooleanRef::New(vm, config.enabled_),
+                panda::BooleanRef::New(vm, config.isIndicator_), panda::NumberRef::New(vm, config.rating_),
+                panda::NumberRef::New(vm, config.stepSize_), panda::BooleanRef::New(vm, config.enabled_),
                 panda::FunctionRef::New(vm, JsRatingChangeCallback) };
             auto rating = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
             rating->SetNativePointerFieldCount(vm, 1);

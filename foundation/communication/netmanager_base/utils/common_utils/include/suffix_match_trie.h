@@ -22,17 +22,18 @@
 #include <securec.h>
 
 namespace OHOS::NetManagerStandard {
-static constexpr const int DOMAIN_NUM_SIZE = 10;     // [0-9]
-static constexpr const int DOMAIN_DOT_INDEX = 36;    // [.]
-static constexpr const int DOMAIN_DASH_INDEX = 37;   // [-]
-static constexpr const int DOMAIN_CHAR_RANGE = 38;   // [a-z][0-9][-][.]
+static constexpr const int DOMAIN_NUM_SIZE = 10;   // [0-9]
+static constexpr const int DOMAIN_DOT_INDEX = 36;  // [.]
+static constexpr const int DOMAIN_DASH_INDEX = 37; // [-]
+static constexpr const int DOMAIN_CHAR_RANGE = 38; // [a-z][0-9][-][.]
 
 /**
  * @brief Longest suffix match trie
  *
  * @tparam T trie node value type
  */
-template <class T> class SuffixMatchTrie {
+template<class T>
+class SuffixMatchTrie {
 private:
     /**
      * @brief TrieNode define
@@ -41,7 +42,7 @@ private:
         // suffix terminal flag
         bool terminal;
         // children pointers
-        struct TrieNode *children[DOMAIN_CHAR_RANGE];
+        struct TrieNode* children[DOMAIN_CHAR_RANGE];
         // node value
         T val;
     };
@@ -74,12 +75,12 @@ public:
      * @param val tire node value
      * @return true if success, otherwise false
      */
-    bool Insert(const std::string &key, const T &val)
+    bool Insert(const std::string& key, const T& val)
     {
         if (key.empty()) {
             return false;
         }
-        TrieNode *pCrawl = root_;
+        TrieNode* pCrawl = root_;
         for (auto it = key.rbegin(); it != key.rend(); it++) {
             int i = GetChildIndex(*it);
             if (i < 0) {
@@ -102,13 +103,13 @@ public:
      * @param val tire node value to be update
      * @return true if success, otherwise false
      */
-    bool Update(const std::string &key, const T &val)
+    bool Update(const std::string& key, const T& val)
     {
         if (key.empty()) {
             return false;
         }
-        TrieNode *pCrawl = root_;
-        TrieNode *found = nullptr;
+        TrieNode* pCrawl = root_;
+        TrieNode* found = nullptr;
         for (auto it = key.rbegin(); pCrawl && it != key.rend(); it++) {
             int i = GetChildIndex(*it);
             if (i < 0) {
@@ -133,13 +134,13 @@ public:
      * @param out tire node value
      * @return >0 if success, otherwise =0
      */
-    int LongestSuffixMatch(const std::string &key, T &out)
+    int LongestSuffixMatch(const std::string& key, T& out)
     {
         if (key.empty()) {
             return 0;
         }
-        TrieNode *pCrawl = root_;
-        TrieNode *found = nullptr;
+        TrieNode* pCrawl = root_;
+        TrieNode* found = nullptr;
         int index = 0;
         int matchLen = 0;
         for (auto it = key.rbegin(); pCrawl && it != key.rend(); it++) {
@@ -162,15 +163,15 @@ public:
     }
 
 private:
-    TrieNode *root_;
+    TrieNode* root_;
     uint32_t size_ = 0;
-    TrieNode *CreateNode()
+    TrieNode* CreateNode()
     {
-        TrieNode *node = new TrieNode;
+        TrieNode* node = new TrieNode;
         memset_s(node, sizeof(TrieNode), 0, sizeof(TrieNode));
         return node;
     }
-    void FreeTrie(TrieNode *root)
+    void FreeTrie(TrieNode* root)
     {
         if (root) {
             for (int i = 0; i < DOMAIN_CHAR_RANGE; i++) {

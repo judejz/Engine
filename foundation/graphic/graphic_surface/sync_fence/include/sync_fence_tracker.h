@@ -48,7 +48,7 @@ private:
     std::atomic<uint32_t> fencesSignaled_;
     int32_t gpuSubhealthEventNum = 0;
     int32_t gpuSubhealthEventDay = 0;
-    std::queue<int32_t> *frameStartTimes = new std::queue<int32_t>;
+    std::queue<int32_t>* frameStartTimes = new std::queue<int32_t>;
     int processedNodeNum_ = 0;
     void Loop(const sptr<SyncFence>& fence, bool traceTag);
     int32_t WaitFence(const sptr<SyncFence>& fence);
@@ -57,5 +57,5 @@ private:
     inline void UpdateFrameQueue(int32_t startTime);
     int32_t GetFrameRate();
 };
-}
+} // namespace OHOS
 #endif // UTILS_INCLUDE_SYNC_FENCE_TRACKER_H

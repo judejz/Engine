@@ -30,10 +30,10 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(IEventLoop);
 
     // Add an event object to the loop.
-    virtual int Add(IEvent *event) = 0;
+    virtual int Add(IEvent* event) = 0;
 
     // Remove an event object from the loop.
-    virtual int Remove(IEvent *event) = 0;
+    virtual int Remove(IEvent* event) = 0;
 
     // Run the loop.
     virtual int Run() = 0;
@@ -41,11 +41,11 @@ public:
     virtual int Stop() = 0;
 
     // Create a loop object.
-    static IEventLoop *CreateEventLoop(int &errCode);
+    static IEventLoop* CreateEventLoop(int& errCode);
 
 protected:
     virtual ~IEventLoop() {};
 };
-}
+} // namespace DistributedDB
 
 #endif // IEVENT_LOOP_H

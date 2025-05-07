@@ -38,7 +38,7 @@ bool CompareFunctionTable(const Any::FunctionTable* ft1, const Any::FunctionTabl
 #endif
 }
 
-template <typename T, template <class> class U>
+template<typename T, template<class> class U>
 bool UseStorage()
 {
     auto ft1 = Any::GetFunctionTable<T>();
@@ -59,12 +59,8 @@ bool UseStorage()
 
 class NonTrivialCopyable {
 public:
-   explicit NonTrivialCopyable(uint8_t a) : a_(a)
-    {
-    }
-    NonTrivialCopyable(const NonTrivialCopyable& a) : a_(a.a_)
-    {
-    }
+    explicit NonTrivialCopyable(uint8_t a) : a_(a) {}
+    NonTrivialCopyable(const NonTrivialCopyable& a) : a_(a.a_) {}
     NonTrivialCopyable& operator=(const NonTrivialCopyable& other)
     {
         if (this != &other) {
@@ -77,12 +73,8 @@ public:
 
 class NonTrivialNonThrowMove {
 public:
-    explicit NonTrivialNonThrowMove(uint8_t a) : a_(a)
-    {
-    }
-    explicit NonTrivialNonThrowMove(const NonTrivialNonThrowMove& a) : a_(a.a_)
-    {
-    }
+    explicit NonTrivialNonThrowMove(uint8_t a) : a_(a) {}
+    explicit NonTrivialNonThrowMove(const NonTrivialNonThrowMove& a) : a_(a.a_) {}
     NonTrivialNonThrowMove& operator=(const NonTrivialNonThrowMove& other)
     {
         if (this != &other) {
@@ -165,9 +157,7 @@ class Star {
     int id_;
 
 public:
-    Star(std::string name, int id) : name_ {std::move(name)}, id_ {id}
-    {
-    }
+    Star(std::string name, int id) : name_ { std::move(name) }, id_ { id } {}
 
     bool operator==(const Star& other) const
     {
@@ -184,9 +174,9 @@ HWTEST(AnyTest, testAnyEmplace, TestSize.Level1)
     ASSERT_TRUE(star1 == (*star));
 
     Any av;
-    av.Emplace<std::vector<char>>({'C', '+', '+', '1', '7'});
+    av.Emplace<std::vector<char>>({ 'C', '+', '+', '1', '7' });
     const auto* va = AnyCast<std::vector<char>>(&av);
-    std::vector<char> vector1({'C', '+', '+', '1', '7'});
+    std::vector<char> vector1({ 'C', '+', '+', '1', '7' });
     ASSERT_TRUE(vector1 == (*va));
 }
 
@@ -196,8 +186,8 @@ HWTEST(AnyTest, testMakeAny, TestSize.Level1)
     Any celestial = MakeAny<Star, std::string, int32_t>("Procyon", 2943);
     ASSERT_TRUE(AnyCast<Star>(celestial) == star1);
 
-    std::vector<char> vector1({'C', '+', '+', '1', '7'});
-    Any av = MakeAny<std::vector<char>>({'C', '+', '+', '1', '7'});
+    std::vector<char> vector1({ 'C', '+', '+', '1', '7' });
+    Any av = MakeAny<std::vector<char>>({ 'C', '+', '+', '1', '7' });
     ASSERT_TRUE(AnyCast<std::vector<char>>(av) == vector1);
 }
 

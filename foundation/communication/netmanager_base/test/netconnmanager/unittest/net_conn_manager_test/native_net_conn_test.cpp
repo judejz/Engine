@@ -29,11 +29,11 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *LONG_HOST =
+constexpr const char* LONG_HOST =
     "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
     "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
     "1111111111111111111111111111";
-constexpr const char *HOST_NAME = "127.0.0.1";
+constexpr const char* HOST_NAME = "127.0.0.1";
 constexpr uint16_t PORT = 8080;
 } // namespace
 
@@ -123,7 +123,7 @@ sptr<NetLinkInfo> NativeNetConnTest::GetNetLinkInfoSample() const
 int32_t NativeNetConnTest::AddNetwork(const std::string ident) const
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
     uint32_t supplierId = 0;
     return NetConnClient::GetInstance().RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
 }
@@ -230,7 +230,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest002, TestSize.Level1)
  */
 HWTEST_F(NativeNetConnTest, NativeNetConnTest003, TestSize.Level1)
 {
-    int32_t *flag = nullptr;
+    int32_t* flag = nullptr;
     int32_t ret = OH_NetConn_HasDefaultNet(flag);
     ASSERT_EQ(ret, NETMANAGER_ERR_INVALID_PARAMETER);
 }
@@ -260,7 +260,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest004, TestSize.Level1)
  */
 HWTEST_F(NativeNetConnTest, NativeNetConnTest005, TestSize.Level1)
 {
-    OH_NetConn_NetHandle *netHandle = nullptr;
+    OH_NetConn_NetHandle* netHandle = nullptr;
     int32_t ret = OH_NetConn_GetDefaultNet(netHandle);
     ASSERT_EQ(ret, NETMANAGER_ERR_INVALID_PARAMETER);
 }
@@ -288,7 +288,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest006, TestSize.Level1)
  */
 HWTEST_F(NativeNetConnTest, NativeNetConnTest007, TestSize.Level1)
 {
-    int *flag = nullptr;
+    int* flag = nullptr;
     int32_t ret = OH_NetConn_HasDefaultNet(flag);
     ASSERT_EQ(ret, NETMANAGER_ERR_INVALID_PARAMETER);
 }
@@ -318,7 +318,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest008, TestSize.Level1)
  */
 HWTEST_F(NativeNetConnTest, NativeNetConnTest009, TestSize.Level1)
 {
-    OH_NetConn_NetHandleList *netHandleList = nullptr;
+    OH_NetConn_NetHandleList* netHandleList = nullptr;
     int32_t ret = OH_NetConn_GetAllNets(netHandleList);
     ASSERT_EQ(ret, NETMANAGER_ERR_INVALID_PARAMETER);
 }
@@ -376,7 +376,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest011, TestSize.Level1)
 HWTEST_F(NativeNetConnTest, NativeNetConnTest012, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    OH_NetConn_NetHandle *netHandle = nullptr;
+    OH_NetConn_NetHandle* netHandle = nullptr;
     OH_NetConn_NetLinkInfo info = OH_NetConn_NetLinkInfo();
     int32_t ret = OH_NetConn_GetConnectionProperties(netHandle, &info);
     ASSERT_EQ(ret, NETMANAGER_ERR_INVALID_PARAMETER);
@@ -481,7 +481,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest016, TestSize.Level1)
  */
 HWTEST_F(NativeNetConnTest, NativeNetConnTest017, TestSize.Level1)
 {
-    OH_NetConn_NetHandle *netHandle = nullptr;
+    OH_NetConn_NetHandle* netHandle = nullptr;
     OH_NetConn_NetAllCapabilities netAllCaps = OH_NetConn_NetAllCapabilities();
     int32_t ret = OH_NetConn_GetNetCapabilities(netHandle, &netAllCaps);
     ASSERT_TRUE(ret == NETMANAGER_ERR_INVALID_PARAMETER);
@@ -495,7 +495,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest017, TestSize.Level1)
  */
 HWTEST_F(NativeNetConnTest, NativeNetConnTest018, TestSize.Level1)
 {
-    OH_NetConn_HttpProxy *httpProxy = nullptr;
+    OH_NetConn_HttpProxy* httpProxy = nullptr;
     int32_t ret = OH_NetConn_GetDefaultHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_ERR_INVALID_PARAMETER);
 }
@@ -508,7 +508,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest018, TestSize.Level1)
 HWTEST_F(NativeNetConnTest, NativeNetConnTest019, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy validHttpProxy = {HOST_NAME, PORT, {}};
+    HttpProxy validHttpProxy = { HOST_NAME, PORT, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(validHttpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
     OH_NetConn_HttpProxy httpProxy = OH_NetConn_HttpProxy();
@@ -526,7 +526,7 @@ HWTEST_F(NativeNetConnTest, NativeNetConnTest019, TestSize.Level1)
 HWTEST_F(NativeNetConnTest, NativeNetConnTest020, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy validHttpProxy = {LONG_HOST, PORT, {}};
+    HttpProxy validHttpProxy = { LONG_HOST, PORT, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(validHttpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
     OH_NetConn_HttpProxy httpProxy = OH_NetConn_HttpProxy();

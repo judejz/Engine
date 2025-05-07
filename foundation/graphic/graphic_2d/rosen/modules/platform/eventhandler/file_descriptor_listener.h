@@ -80,7 +80,7 @@ public:
      *
      * @param owner Owner for the event.
      */
-    inline void SetOwner(const std::shared_ptr<EventHandler> &owner)
+    inline void SetOwner(const std::shared_ptr<EventHandler>& owner)
     {
         owner_ = owner;
     }
@@ -92,7 +92,7 @@ protected:
 private:
     std::weak_ptr<EventHandler> owner_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_FILE_DESCRIPTOR_LISTENER_H
+#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_FILE_DESCRIPTOR_LISTENER_H

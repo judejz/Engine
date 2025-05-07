@@ -54,7 +54,7 @@ HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest001, TestSize
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
-    
+
     auto finishedCallbackStub = std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
     int res = finishedCallbackStub->OnRemoteRequest(
         RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED, data, reply, option);
@@ -93,7 +93,7 @@ HWTEST_F(RSWindowAnimationFinishedCallbackStubTest, OnRemoteRequest003, TestSize
     MessageParcel reply;
     MessageOption option;
     data.WriteInterfaceToken(RSIWindowAnimationFinishedCallback::GetDescriptor());
-    
+
     auto finishedCallbackStub = std::make_shared<RSWindowAnimationFinishedCallbackStubMock>();
     int res = finishedCallbackStub->OnRemoteRequest(
         RSIWindowAnimationFinishedCallback::ON_ANIMATION_FINISHED, data, reply, option);

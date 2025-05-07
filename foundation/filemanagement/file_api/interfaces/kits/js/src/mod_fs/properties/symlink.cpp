@@ -29,7 +29,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static tuple<bool, string, string> GetSymlinkArg(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, string, string> GetSymlinkArg(napi_env env, const NFuncArg& funcArg)
 {
     auto [resGetFirstArg, src, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!resGetFirstArg) {
@@ -60,8 +60,8 @@ napi_value Symlink::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> symlink_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> symlink_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!symlink_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -94,8 +94,8 @@ napi_value Symlink::Async(napi_env env, napi_callback_info info)
     }
 
     auto cbExec = [oldPath = move(oldPath), newPath = move(newPath)]() -> NError {
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> symlink_req = {
-            new uv_fs_t, CommonFunc::fs_req_cleanup };
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> symlink_req = { new uv_fs_t,
+            CommonFunc::fs_req_cleanup };
         if (!symlink_req) {
             HILOGE("Failed to request heap memory.");
             return NError(ENOMEM);

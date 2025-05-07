@@ -82,10 +82,10 @@ public:
     static uint64_t Release();
 
     void Register(NativeModule* nativeModule);
-    void SetAppLibPath(const std::string& moduleName, const std::vector<std::string>& appLibPath,
-                       const bool& isSystemApp = false);
-    NativeModule* LoadNativeModule(const char* moduleName, const char* path, bool isAppModule,
-        std::string& errInfo, bool internal = false, const char* relativePath = "");
+    void SetAppLibPath(
+        const std::string& moduleName, const std::vector<std::string>& appLibPath, const bool& isSystemApp = false);
+    NativeModule* LoadNativeModule(const char* moduleName, const char* path, bool isAppModule, std::string& errInfo,
+        bool internal = false, const char* relativePath = "");
     void SetNativeEngine(std::string moduleName, NativeEngine* nativeEngine);
     bool UnloadNativeModule(const std::string& moduleKey);
     std::string GetModuleFileName(const char* moduleName, bool isAppModule);
@@ -124,19 +124,17 @@ private:
     NativeModuleManager();
     virtual ~NativeModuleManager();
 
-    bool GetNativeModulePath(const char* moduleName, const char* path, const char* relativePath,
-        bool isAppModule, char nativeModulePath[][NAPI_PATH_MAX], int32_t pathLength);
+    bool GetNativeModulePath(const char* moduleName, const char* path, const char* relativePath, bool isAppModule,
+        char nativeModulePath[][NAPI_PATH_MAX], int32_t pathLength);
     NativeModule* FindNativeModuleByDisk(const char* moduleName, const char* path, const char* relativePath,
         bool internal, const bool isAppModule, std::string& errInfo, char nativeModulePath[][NAPI_PATH_MAX],
         NativeModule* cacheNativeModule);
-    NativeModule* FindNativeModuleByCache(const char* moduleName,
-                                          char nativeModulePath[][NAPI_PATH_MAX],
-                                          NativeModule*& cacheNativeModule,
-                                          NativeModuleHeadTailStruct& cacheHeadTailStruct);
+    NativeModule* FindNativeModuleByCache(const char* moduleName, char nativeModulePath[][NAPI_PATH_MAX],
+        NativeModule*& cacheNativeModule, NativeModuleHeadTailStruct& cacheHeadTailStruct);
     bool CheckModuleExist(const char* modulePath);
-    LIBHANDLE LoadModuleLibrary(std::string& moduleKey, const char* path, const char* pathKey,
-        const bool isAppModule, std::string& errInfo, uint32_t& errReason);
-    const uint8_t* GetFileBuffer(const std::string& filePath, const std::string& moduleKey, size_t &len);
+    LIBHANDLE LoadModuleLibrary(std::string& moduleKey, const char* path, const char* pathKey, const bool isAppModule,
+        std::string& errInfo, uint32_t& errReason);
+    const uint8_t* GetFileBuffer(const std::string& filePath, const std::string& moduleKey, size_t& len);
     bool UnloadModuleLibrary(LIBHANDLE handle);
     bool CloseModuleLibrary(LIBHANDLE handle);
     void CreateLdNamespace(const std::string moduleName, const char* lib_ld_path, const bool& isSystemApp);
@@ -167,7 +165,7 @@ private:
     NativeModule* headNativeModule_ = nullptr;
     NativeModule* tailNativeModule_ = nullptr;
 
-    static NativeModuleManager *instance_;
+    static NativeModuleManager* instance_;
     pthread_mutex_t mutex_;
     std::string prefix_;
     bool isAppModule_ = false;

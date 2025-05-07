@@ -44,7 +44,8 @@ public:
         : ForEachBaseNode(V2::JS_LAZY_FOR_EACH_ETS_TAG, nodeId, false), builder_(forEachBuilder)
     {}
 
-    ~LazyForEachNode() {
+    ~LazyForEachNode()
+    {
         CHECK_NULL_VOID(builder_);
         builder_->UnregisterDataChangeListener(this);
         builder_->ClearAllOffscreenNode();
@@ -109,8 +110,8 @@ public:
     void MarkNeedSyncRenderTree(bool needRebuild = false) override;
 
     void BuildAllChildren();
-    RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache = false,
-        bool addToRenderTree = false) override;
+    RefPtr<UINode> GetFrameChildByIndex(
+        uint32_t index, bool needBuild, bool isCache = false, bool addToRenderTree = false) override;
     void DoRemoveChildInRenderTree(uint32_t index, bool isAll) override;
     void DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd) override;
 
@@ -150,7 +151,8 @@ public:
         return builder_;
     }
 
-    void RegisterBuilderListener() {
+    void RegisterBuilderListener()
+    {
         CHECK_NULL_VOID(builder_);
         if (!isRegisterListener_) {
             builder_->RegisterDataChangeListener(Claim(this));
@@ -181,8 +183,10 @@ public:
      * @param dataOperations bulk change operations.
      */
     void ParseOperations(const std::list<V2::Operation>& dataOperations);
+
 protected:
     void UpdateChildrenFreezeState(bool isFreeze) override;
+
 private:
     void OnAttachToMainTree(bool recursive) override
     {

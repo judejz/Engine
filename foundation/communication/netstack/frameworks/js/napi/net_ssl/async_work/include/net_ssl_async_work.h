@@ -23,9 +23,9 @@
 namespace OHOS::NetStack::Ssl {
 class NetSslAsyncWork final {
 public:
-    static void ExecVerify(napi_env env, void *data);
+    static void ExecVerify(napi_env env, void* data);
 
-    static void VerifyCallback(napi_env env, napi_status status, void *data);
+    static void VerifyCallback(napi_env env, napi_status status, void* data);
 };
 } // namespace OHOS::NetStack::Ssl
 

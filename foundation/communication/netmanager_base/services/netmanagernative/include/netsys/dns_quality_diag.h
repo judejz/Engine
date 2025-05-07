@@ -41,23 +41,23 @@ class DnsQualityDiag {
 public:
     ~DnsQualityDiag() = default;
 
-    static DnsQualityDiag &GetInstance();
+    static DnsQualityDiag& GetInstance();
 
     // for net_conn_service
-    int32_t ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime, char* name,
-                            uint32_t size, int32_t failreason, QueryParam param, AddrInfo* addrinfo);
+    int32_t ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime, char* name, uint32_t size,
+        int32_t failreason, QueryParam param, AddrInfo* addrinfo);
 
-    int32_t RegisterResultListener(const sptr<NetsysNative::INetDnsResultCallback> &callback, uint32_t timeStep);
+    int32_t RegisterResultListener(const sptr<NetsysNative::INetDnsResultCallback>& callback, uint32_t timeStep);
 
-    int32_t UnregisterResultListener(const sptr<NetsysNative::INetDnsResultCallback> &callback);
+    int32_t UnregisterResultListener(const sptr<NetsysNative::INetDnsResultCallback>& callback);
 
-    int32_t RegisterHealthListener(const sptr<NetsysNative::INetDnsHealthCallback> &callback);
+    int32_t RegisterHealthListener(const sptr<NetsysNative::INetDnsHealthCallback>& callback);
 
-    int32_t UnregisterHealthListener(const sptr<NetsysNative::INetDnsHealthCallback> &callback);
+    int32_t UnregisterHealthListener(const sptr<NetsysNative::INetDnsHealthCallback>& callback);
 
     int32_t SetLoopDelay(int32_t delay);
 
-    int32_t HandleEvent(const AppExecFwk::InnerEvent::Pointer &event);
+    int32_t HandleEvent(const AppExecFwk::InnerEvent::Pointer& event);
 
 private:
     DnsQualityDiag();
@@ -92,7 +92,7 @@ private:
     int32_t send_dns_report();
     int32_t add_dns_report(std::shared_ptr<NetsysNative::NetDnsResultReport> report);
     int32_t load_query_addr(const char* defaultAddr);
-    int32_t ParseReportAddr(uint32_t size, AddrInfo* addrinfo, NetsysNative::NetDnsResultReport &report);
+    int32_t ParseReportAddr(uint32_t size, AddrInfo* addrinfo, NetsysNative::NetDnsResultReport& report);
 };
 } // namespace OHOS::nmd
 #endif // NETSYS_DNS_QUALITY_DIAG_H

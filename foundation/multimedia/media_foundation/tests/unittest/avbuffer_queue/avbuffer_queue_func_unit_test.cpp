@@ -47,7 +47,7 @@ public:
         return nullptr;
     }
 
-    void OnBufferFilled(std::shared_ptr<AVBuffer> &avBuffer) override
+    void OnBufferFilled(std::shared_ptr<AVBuffer>& avBuffer) override
     {
         ASSERT_NE(avBuffer, nullptr);
     }
@@ -348,8 +348,8 @@ HWTEST_F(AVBufferQueueInnerUnitTest, ReturnBufferTest, TestSize.Level1)
  */
 HWTEST_F(AVBufferQueueInnerUnitTest, RemoveBrokerListenerTest, TestSize.Level1)
 {
-    avBufferQueueImpl_ = std::make_shared<AVBufferQueueImpl>(AVBUFFER_QUEUE_MAX_QUEUE_SIZE + 1,
-        MemoryType::SHARED_MEMORY, "RemoveBrokerListenerTest");
+    avBufferQueueImpl_ = std::make_shared<AVBufferQueueImpl>(
+        AVBUFFER_QUEUE_MAX_QUEUE_SIZE + 1, MemoryType::SHARED_MEMORY, "RemoveBrokerListenerTest");
     sptr<IBrokerListener> listener1 = new BrokerListener();
     sptr<IBrokerListener> listener2 = new BrokerListener();
     sptr<IBrokerListener> listener3 = new BrokerListener();

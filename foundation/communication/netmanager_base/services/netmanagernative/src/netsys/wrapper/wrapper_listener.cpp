@@ -55,8 +55,8 @@ int32_t WrapperListener::Start()
 
     int pipeRet = pipe2(pipe_, O_CLOEXEC);
     if (pipeRet != 0) {
-        NETNATIVE_LOGE("pipeRes = %{public}d, pipe create failed errno = %{public}d, %{public}s", pipeRet, errno,
-                       strerror(errno));
+        NETNATIVE_LOGE(
+            "pipeRes = %{public}d, pipe create failed errno = %{public}d, %{public}s", pipeRet, errno, strerror(errno));
         return NetlinkResult::ERROR;
     }
     ffrt::submit([this]() { WrapperListener::ListenThread(this); }, {}, {}, ffrt::task_attr().name("WrapListen"));
@@ -72,7 +72,7 @@ int32_t WrapperListener::Stop()
         return NetlinkResult::ERROR;
     }
 
-    for (auto &pi : pipe_) {
+    for (auto& pi : pipe_) {
         if (pi > 0) {
             close(pi);
         }
@@ -85,7 +85,7 @@ int32_t WrapperListener::Stop()
     return NetlinkResult::OK;
 }
 
-void WrapperListener::ListenThread(WrapperListener *listener)
+void WrapperListener::ListenThread(WrapperListener* listener)
 {
     listener->Listen();
 }

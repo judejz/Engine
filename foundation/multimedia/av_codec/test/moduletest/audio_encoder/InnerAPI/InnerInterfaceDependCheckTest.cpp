@@ -45,16 +45,16 @@ void InnerInterfaceDependCheckTest::TearDownTestCase() {}
 void InnerInterfaceDependCheckTest::SetUp() {}
 void InnerInterfaceDependCheckTest::TearDown() {}
 
-int32_t Create(AudioEncoderDemo *encoderDemo)
+int32_t Create(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
 }
 
-int32_t SetCallback(AudioEncoderDemo *encoderDemo, const std::shared_ptr<AVCodecCallback> &cb_)
+int32_t SetCallback(AudioEncoderDemo* encoderDemo, const std::shared_ptr<AVCodecCallback>& cb_)
 {
     return encoderDemo->InnerSetCallback(cb_);
 }
-int32_t Configure(AudioEncoderDemo *encoderDemo)
+int32_t Configure(AudioEncoderDemo* encoderDemo)
 {
     Format format;
 
@@ -67,29 +67,29 @@ int32_t Configure(AudioEncoderDemo *encoderDemo)
     return encoderDemo->InnerConfigure(format);
 }
 
-int32_t Prepare(AudioEncoderDemo *encoderDemo)
+int32_t Prepare(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->InnerPrepare();
 }
 
-int32_t Start(AudioEncoderDemo *encoderDemo)
+int32_t Start(AudioEncoderDemo* encoderDemo)
 {
     int32_t ret = encoderDemo->InnerStartWithThread();
     sleep(1);
     return ret;
 }
 
-int32_t Flush(AudioEncoderDemo *encoderDemo)
+int32_t Flush(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->InnerFlush();
 }
 
-int32_t Reset(AudioEncoderDemo *encoderDemo)
+int32_t Reset(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->InnerReset();
 }
 
-int32_t QueueInputBuffer(AudioEncoderDemo *encoderDemo, uint32_t index)
+int32_t QueueInputBuffer(AudioEncoderDemo* encoderDemo, uint32_t index)
 {
     AVCodecBufferInfo info;
     AVCodecBufferFlag flag;
@@ -100,12 +100,12 @@ int32_t QueueInputBuffer(AudioEncoderDemo *encoderDemo, uint32_t index)
     return encoderDemo->InnerQueueInputBuffer(index, info, flag);
 }
 
-int32_t Stop(AudioEncoderDemo *encoderDemo)
+int32_t Stop(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->InnerStop();
 }
 
-int32_t Destroy(AudioEncoderDemo *encoderDemo)
+int32_t Destroy(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->InnerDestroy();
 }
@@ -118,7 +118,7 @@ int32_t Destroy(AudioEncoderDemo *encoderDemo)
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_001, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -142,7 +142,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_002, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -169,7 +169,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_003, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -199,7 +199,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_004, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -232,7 +232,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_005, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -270,7 +270,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_006, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -306,7 +306,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_007, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -342,7 +342,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_008, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -381,7 +381,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_009, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -406,7 +406,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_010, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -436,7 +436,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_011, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -469,7 +469,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_012, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -507,7 +507,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_013, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -543,7 +543,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_014, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -579,7 +579,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_015, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -618,7 +618,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_016, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -642,7 +642,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_017, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -672,7 +672,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_018, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -710,7 +710,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_019, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -746,7 +746,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_020, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -782,7 +782,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_021, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -821,7 +821,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_022, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -845,7 +845,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_023, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -875,7 +875,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_024, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -913,7 +913,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_025, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -949,7 +949,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_026, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -985,7 +985,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_027, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1024,7 +1024,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_028, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1048,7 +1048,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_029, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1078,7 +1078,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_030, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1111,7 +1111,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_031, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1147,7 +1147,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_032, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1185,7 +1185,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_033, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1221,7 +1221,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_034, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1260,7 +1260,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_035, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1283,7 +1283,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_036, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1312,7 +1312,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_037, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1343,7 +1343,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_038, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1379,7 +1379,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_039, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1413,7 +1413,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_040, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1447,7 +1447,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_041, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1484,7 +1484,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_042, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1509,7 +1509,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_043, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1540,7 +1540,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_044, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1574,7 +1574,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_045, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1612,7 +1612,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_046, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1649,7 +1649,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_047, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1689,7 +1689,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_048, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1726,7 +1726,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_049, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = Create(encoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 

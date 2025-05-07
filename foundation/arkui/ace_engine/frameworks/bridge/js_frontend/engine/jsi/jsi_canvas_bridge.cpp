@@ -69,8 +69,7 @@ RefPtr<PixelMap> CreatePixelMapFromNapiValue(const shared_ptr<JsRuntime>& runtim
         LOGE("pixelMapNapiEntry is null");
         return nullptr;
     }
-    void* pixmapPtrAddr = pixelMapNapiEntry(
-        reinterpret_cast<napi_env>(nativeEngine), napiValue);
+    void* pixmapPtrAddr = pixelMapNapiEntry(reinterpret_cast<napi_env>(nativeEngine), napiValue);
     if (pixmapPtrAddr == nullptr) {
         LOGE(" Failed to get pixmap pointer");
         return nullptr;
@@ -95,8 +94,8 @@ const LinearMapNode<TextBaseline> BASELINE_TABLE[] = {
     { "top", TextBaseline::TOP },
 };
 
-const std::set<std::string> FONT_WEIGHTS = { "normal", "bold", "lighter", "bolder",
-    "100", "200", "300", "400", "500", "600", "700", "800", "900" };
+const std::set<std::string> FONT_WEIGHTS = { "normal", "bold", "lighter", "bolder", "100", "200", "300", "400", "500",
+    "600", "700", "800", "900" };
 const std::set<std::string> FONT_STYLES = { "italic", "oblique", "normal" };
 const std::set<std::string> FONT_FAMILIES = { "sans-serif", "serif", "monospace" };
 const std::set<std::string> QUALITY_TYPE = { "low", "medium", "high" }; // Default value is low.
@@ -325,14 +324,10 @@ void JsiCanvasBridge::HandleJsContext(const shared_ptr<JsRuntime>& runtime, Node
     }
     static const std::vector<std::tuple<std::string, RegisterFunctionType, RegisterFunctionType>> animationFuncs = {
         { "fillStyle", JsFillStyleGetter, JsFillStyleSetter },
-        { "strokeStyle", JsStrokeStyleGetter, JsStrokeStyleSetter },
-        { "lineCap", JsLineCapGetter, JsLineCapSetter },
-        { "lineJoin", JsLineJoinGetter, JsLineJoinSetter },
-        { "miterLimit", JsMiterLimitGetter, JsMiterLimitSetter },
-        { "lineWidth", JsLineWidthGetter, JsLineWidthSetter },
-        { "textAlign", JsTextAlignGetter, JsTextAlignSetter },
-        { "textBaseline", JsTextBaselineGetter, JsTextBaselineSetter },
-        { "font", JsFontGetter, JsFontSetter },
+        { "strokeStyle", JsStrokeStyleGetter, JsStrokeStyleSetter }, { "lineCap", JsLineCapGetter, JsLineCapSetter },
+        { "lineJoin", JsLineJoinGetter, JsLineJoinSetter }, { "miterLimit", JsMiterLimitGetter, JsMiterLimitSetter },
+        { "lineWidth", JsLineWidthGetter, JsLineWidthSetter }, { "textAlign", JsTextAlignGetter, JsTextAlignSetter },
+        { "textBaseline", JsTextBaselineGetter, JsTextBaselineSetter }, { "font", JsFontGetter, JsFontSetter },
         { "globalAlpha", JsAlphaGetter, JsAlphaSetter },
         { "globalCompositeOperation", JsCompositeOperationGetter, JsCompositeOperationSetter },
         { "lineDashOffset", JsLineDashOffsetGetter, JsLineDashOffsetSetter },
@@ -342,8 +337,7 @@ void JsiCanvasBridge::HandleJsContext(const shared_ptr<JsRuntime>& runtime, Node
         { "shadowOffsetY", JsShadowOffsetYGetter, JsShadowOffsetYSetter },
         { "imageSmoothingEnabled", JsSmoothingEnabledGetter, JsSmoothingEnabledSetter },
         { "imageSmoothingQuality", JsSmoothingQualityGetter, JsSmoothingQualitySetter },
-        { "width", JsWidthGetter, nullptr },
-        { "height", JsHeightGetter, nullptr }
+        { "width", JsWidthGetter, nullptr }, { "height", JsHeightGetter, nullptr }
     };
     for (const auto& item : animationFuncs) {
         auto getterTempl = runtime->NewFunction(std::get<1>(item));
@@ -356,12 +350,12 @@ void JsiCanvasBridge::HandleJsContext(const shared_ptr<JsRuntime>& runtime, Node
     JsSetAntiAlias(runtime, id, args);
 }
 
-void JsiCanvasBridge::HandleWebglContext(const shared_ptr<JsRuntime>& runtime,
-    NodeId id, const std::string& args, CanvasRenderContextBase*& canvasRenderContext)
+void JsiCanvasBridge::HandleWebglContext(const shared_ptr<JsRuntime>& runtime, NodeId id, const std::string& args,
+    CanvasRenderContextBase*& canvasRenderContext)
 {
 #ifdef PREVIEW
     LOGW("[Engine Log] Unable to use Webgl in the previewer. Perform this operation on the "
-    "emulator or a real device instead.");
+         "emulator or a real device instead.");
     renderContext_ = runtime->NewUndefined();
     return;
 #endif
@@ -1248,8 +1242,8 @@ shared_ptr<JsValue> JsiCanvasBridge::JsPath2DSetTransform(const shared_ptr<JsRun
         return runtime->NewUndefined();
     }
     holderPath->SetTransform(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                             GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                             GetJsDoubleVal(runtime, argv[4]), GetJsDoubleVal(runtime, argv[5]));
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        GetJsDoubleVal(runtime, argv[5]));
     return runtime->NewUndefined();
 }
 
@@ -1330,8 +1324,8 @@ shared_ptr<JsValue> JsiCanvasBridge::JsPath2DArc(const shared_ptr<JsRuntime>& ru
         anticlockwise = (anti == 1);
     }
     holderPath->Arc(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                    GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                    GetJsDoubleVal(runtime, argv[4]), anticlockwise);
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        anticlockwise);
     return runtime->NewUndefined();
 }
 
@@ -1383,7 +1377,7 @@ shared_ptr<JsValue> JsiCanvasBridge::JsPath2DQuadraticCurveTo(const shared_ptr<J
         return runtime->NewUndefined();
     }
     holderPath->QuadraticCurveTo(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                                 GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]));
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]));
     return runtime->NewUndefined();
 }
 
@@ -1409,8 +1403,8 @@ shared_ptr<JsValue> JsiCanvasBridge::JsPath2DBezierCurveTo(const shared_ptr<JsRu
         return runtime->NewUndefined();
     }
     holderPath->BezierCurveTo(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                              GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                              GetJsDoubleVal(runtime, argv[4]), GetJsDoubleVal(runtime, argv[5]));
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        GetJsDoubleVal(runtime, argv[5]));
     return runtime->NewUndefined();
 }
 
@@ -1441,9 +1435,8 @@ shared_ptr<JsValue> JsiCanvasBridge::JsPath2DEllipse(const shared_ptr<JsRuntime>
         anticlockwise = (anti == 1);
     }
     holderPath->Ellipse(GetJsDoubleVal(runtime, argv[0]), GetJsDoubleVal(runtime, argv[1]),
-                        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]),
-                        GetJsDoubleVal(runtime, argv[4]), GetJsDoubleVal(runtime, argv[5]),
-                        GetJsDoubleVal(runtime, argv[6]), anticlockwise);
+        GetJsDoubleVal(runtime, argv[2]), GetJsDoubleVal(runtime, argv[3]), GetJsDoubleVal(runtime, argv[4]),
+        GetJsDoubleVal(runtime, argv[5]), GetJsDoubleVal(runtime, argv[6]), anticlockwise);
     return runtime->NewUndefined();
 }
 
@@ -1751,7 +1744,7 @@ shared_ptr<JsValue> JsiCanvasBridge::JsGetImageData(const shared_ptr<JsRuntime>&
     return imageData;
 }
 
-shared_ptr<JsValue>  JsiCanvasBridge::JsGetPixelMap(const shared_ptr<JsRuntime>& runtime,
+shared_ptr<JsValue> JsiCanvasBridge::JsGetPixelMap(const shared_ptr<JsRuntime>& runtime,
     const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
 {
 #ifdef PIXEL_MAP_SUPPORTED
@@ -1910,13 +1903,12 @@ shared_ptr<JsValue> JsiCanvasBridge::JsTransferFromImageBitmap(const shared_ptr<
     }
     auto page = engine->GetRunningPage();
     if (page) {
-        RefPtr<JsiOffscreenCanvasBridge> bridge = AceType::DynamicCast<JsiOffscreenCanvasBridge>(
-            page->GetOffscreenCanvasBridgeById(bridgeId));
+        RefPtr<JsiOffscreenCanvasBridge> bridge =
+            AceType::DynamicCast<JsiOffscreenCanvasBridge>(page->GetOffscreenCanvasBridgeById(bridgeId));
         if (bridge) {
             auto offscreenCanvas = bridge->GetOffscreenCanvas();
-            auto task = [offscreenCanvas](const RefPtr<CanvasTaskPool>& pool) {
-                pool->TransferFromImageBitmap(offscreenCanvas);
-            };
+            auto task = [offscreenCanvas](
+                            const RefPtr<CanvasTaskPool>& pool) { pool->TransferFromImageBitmap(offscreenCanvas); };
             PushTaskToPage(runtime, value, task);
         }
     }
@@ -1945,8 +1937,8 @@ shared_ptr<JsValue> JsiCanvasBridge::JsDrawBitmapMesh(const shared_ptr<JsRuntime
     }
     auto page = engine->GetRunningPage();
     if (page) {
-        RefPtr<JsiOffscreenCanvasBridge> bridge = AceType::DynamicCast<JsiOffscreenCanvasBridge>(
-            page->GetOffscreenCanvasBridgeById(bridgeId));
+        RefPtr<JsiOffscreenCanvasBridge> bridge =
+            AceType::DynamicCast<JsiOffscreenCanvasBridge>(page->GetOffscreenCanvasBridgeById(bridgeId));
         if (bridge) {
             auto offscreenCanvas = bridge->GetOffscreenCanvas();
             auto task = [offscreenCanvas, mesh, column, row](const RefPtr<CanvasTaskPool>& pool) {

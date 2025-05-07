@@ -44,8 +44,8 @@
 namespace OHOS {
 namespace nmd {
 using namespace OHOS::NetManagerStandard;
-Clatd::Clatd(int tunFd, int readSock6, int writeSock6, const std::string &v6Iface, const std::string &prefixAddrStr,
-             const std::string &v4AddrStr, const std::string &v6AddrStr)
+Clatd::Clatd(int tunFd, int readSock6, int writeSock6, const std::string& v6Iface, const std::string& prefixAddrStr,
+    const std::string& v4AddrStr, const std::string& v6AddrStr)
     : tunFd_(tunFd), readSock6_(readSock6), writeSock6_(writeSock6), v6Iface_(v6Iface)
 {
     stopFd_ = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
@@ -118,16 +118,15 @@ void Clatd::SendDadPacket()
     dstAddr.sin6_addr = dadPacket.v6Header.ip6_dst;
     dstAddr.sin6_scope_id = if_nametoindex(v6Iface_.c_str());
 
-    sendto(writeSock6_, &dadPacket, sizeof(dadPacket), 0, reinterpret_cast<const sockaddr *>(&dstAddr),
-           sizeof(dstAddr));
+    sendto(writeSock6_, &dadPacket, sizeof(dadPacket), 0, reinterpret_cast<const sockaddr*>(&dstAddr), sizeof(dstAddr));
 }
 
 void Clatd::RunLoop()
 {
     pollfd fds[] = {
-        {stopFd_, POLLIN, 0},
-        {readSock6_, POLLIN, 0},
-        {tunFd_, POLLIN, 0},
+        { stopFd_, POLLIN, 0 },
+        { readSock6_, POLLIN, 0 },
+        { tunFd_, POLLIN, 0 },
     };
     enum clatdFds {
         EVENT_STOP,
@@ -161,7 +160,7 @@ void Clatd::RunLoop()
     timerClatdRunning.Stop();
 }
 
-int32_t Clatd::MaybeCalculateL4Checksum(int packetLen, ClatdReadV6Buf &readBuf)
+int32_t Clatd::MaybeCalculateL4Checksum(int packetLen, ClatdReadV6Buf& readBuf)
 {
     const int csumStart = readBuf.vnet.csumStart;
     const int csumOffset = csumStart + readBuf.vnet.csumOffset;
@@ -199,9 +198,9 @@ void Clatd::ProcessV6Packet()
 
     uint32_t tpStatus = 0;
     uint16_t tpNet = 0;
-    for (cmsghdr *cmsgHdr = CMSG_FIRSTHDR(&msgHdr); cmsgHdr != NULL; cmsgHdr = CMSG_NXTHDR(&msgHdr, cmsgHdr)) {
+    for (cmsghdr* cmsgHdr = CMSG_FIRSTHDR(&msgHdr); cmsgHdr != NULL; cmsgHdr = CMSG_NXTHDR(&msgHdr, cmsgHdr)) {
         if (cmsgHdr->cmsg_level == SOL_PACKET && cmsgHdr->cmsg_type == PACKET_AUXDATA) {
-            tpacket_auxdata *auxData = reinterpret_cast<tpacket_auxdata *>(CMSG_DATA(cmsgHdr));
+            tpacket_auxdata* auxData = reinterpret_cast<tpacket_auxdata*>(CMSG_DATA(cmsgHdr));
             tpStatus = auxData->tp_status;
             tpNet = auxData->tp_net;
             break;
@@ -220,8 +219,8 @@ void Clatd::ProcessV6Packet()
         skip_csum = true;
     }
 
-    ClatdPacketConverter converter = ClatdPacketConverter(readBuf.payload + tpNet, packetLen - tpNet,
-                                                          CONVERT_FROM_V6_TO_V4, v4Addr_, v6Addr_, prefixAddr_);
+    ClatdPacketConverter converter = ClatdPacketConverter(
+        readBuf.payload + tpNet, packetLen - tpNet, CONVERT_FROM_V6_TO_V4, v4Addr_, v6Addr_, prefixAddr_);
     if (converter.ConvertPacket(skip_csum) != NETMANAGER_SUCCESS) {
         return;
     }
@@ -273,7 +272,7 @@ void Clatd::ProcessV4Packet()
     }
 }
 
-int32_t Clatd::ReadV6Packet(msghdr &msgHdr, ssize_t &readLen)
+int32_t Clatd::ReadV6Packet(msghdr& msgHdr, ssize_t& readLen)
 {
     readLen = recvmsg(readSock6_, &msgHdr, 0);
     if (readLen < 0) {
@@ -287,15 +286,15 @@ int32_t Clatd::ReadV6Packet(msghdr &msgHdr, ssize_t &readLen)
         return NETMANAGER_ERR_OPERATION_FAILED;
     } else if (static_cast<size_t>(readLen) >= sizeof(ClatdReadV6Buf)) {
         NETNATIVE_LOGW("recvmsg failed: packet oversize, readLen: %{public}zu, sizeof(ClatdReadV6Buf): %{public}zu",
-                       static_cast<size_t>(readLen), sizeof(ClatdReadV6Buf));
+            static_cast<size_t>(readLen), sizeof(ClatdReadV6Buf));
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
     return NETMANAGER_SUCCESS;
 }
 
-int32_t Clatd::ReadV4Packet(ClatdReadTunBuf &readBuf, ssize_t &readLen)
+int32_t Clatd::ReadV4Packet(ClatdReadTunBuf& readBuf, ssize_t& readLen)
 {
-    readLen = read(tunFd_, reinterpret_cast<iovec *>(&readBuf), sizeof(readBuf));
+    readLen = read(tunFd_, reinterpret_cast<iovec*>(&readBuf), sizeof(readBuf));
     if (readLen < 0) {
         NETNATIVE_LOGW("read failed: %{public}s", strerror(errno));
         return NETMANAGER_ERR_OPERATION_FAILED;
@@ -310,16 +309,16 @@ int32_t Clatd::ReadV4Packet(ClatdReadTunBuf &readBuf, ssize_t &readLen)
     return NETMANAGER_SUCCESS;
 }
 
-void Clatd::SendV6OnRawSocket(int fd, std::vector<iovec> &iovPackets, int effectivePos)
+void Clatd::SendV6OnRawSocket(int fd, std::vector<iovec>& iovPackets, int effectivePos)
 {
-    static sockaddr_in6 sin6 = {AF_INET6, 0, 0, {{{0, 0, 0, 0}}}, 0};
+    static sockaddr_in6 sin6 = { AF_INET6, 0, 0, { { { 0, 0, 0, 0 } } }, 0 };
     static msghdr msgHeader;
     msgHeader.msg_name = &sin6;
     msgHeader.msg_namelen = sizeof(sin6);
 
     msgHeader.msg_iov = &iovPackets[0];
     msgHeader.msg_iovlen = effectivePos;
-    sin6.sin6_addr = reinterpret_cast<struct ip6_hdr *>(iovPackets[CLATD_TPHDR].iov_base)->ip6_dst;
+    sin6.sin6_addr = reinterpret_cast<struct ip6_hdr*>(iovPackets[CLATD_TPHDR].iov_base)->ip6_dst;
     sendmsg(fd, &msgHeader, 0);
 }
 

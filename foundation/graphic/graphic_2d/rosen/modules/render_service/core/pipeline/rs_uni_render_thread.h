@@ -34,7 +34,7 @@ namespace Rosen {
 namespace DrawableV2 {
 class RSRenderNodeDrawable;
 class RSDisplayRenderNodeDrawable;
-}
+} // namespace DrawableV2
 
 class RSUniRenderThread {
 public:
@@ -94,7 +94,7 @@ public:
         frameCount_++;
     }
     bool GetWatermarkFlag() const;
-    
+
     bool IsCurtainScreenOn() const;
 
     static void SetCaptureParam(const CaptureParam& param);

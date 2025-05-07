@@ -22,7 +22,8 @@
 
 namespace OHOS {
 namespace MMI {
-template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
+template<class T>
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -35,7 +36,7 @@ template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
     return objectSize;
 }
 
-void FunctionkeyStateFuzzTest(const uint8_t *data, size_t size)
+void FunctionkeyStateFuzzTest(const uint8_t* data, size_t size)
 {
     int32_t funcKey;
     size_t startPos = 0;
@@ -47,11 +48,11 @@ void FunctionkeyStateFuzzTest(const uint8_t *data, size_t size)
 
     InputManager::GetInstance()->GetFunctionKeyState(funcKey);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::MMI::FunctionkeyStateFuzzTest(data, size);

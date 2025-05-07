@@ -35,7 +35,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t Configure(const Format &format) = 0;
+    virtual int32_t Configure(const Format& format) = 0;
 
     /**
      * @brief Prepare for decoding.
@@ -119,7 +119,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t GetOutputFormat(Format &format) = 0;
+    virtual int32_t GetOutputFormat(Format& format) = 0;
 
     /**
      * @brief Returns the output buffer to the encoder.
@@ -143,7 +143,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t SetParameter(const Format &format) = 0;
+    virtual int32_t SetParameter(const Format& format) = 0;
 
     /**
      * @brief Registers a encoder listener.
@@ -155,19 +155,19 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback) = 0;
 };
 
 class __attribute__((visibility("default"))) AudioEncoderFactory {
 public:
 #ifdef UNSUPPORT_CODEC
-    static std::shared_ptr<AVCodecAudioEncoder> CreateByMime(const std::string &mime)
+    static std::shared_ptr<AVCodecAudioEncoder> CreateByMime(const std::string& mime)
     {
         (void)mime;
         return nullptr;
     }
 
-    static std::shared_ptr<AVCodecAudioEncoder> CreateByName(const std::string &name)
+    static std::shared_ptr<AVCodecAudioEncoder> CreateByName(const std::string& name)
     {
         (void)name;
         return nullptr;
@@ -181,7 +181,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    static std::shared_ptr<AVCodecAudioEncoder> CreateByMime(const std::string &mime);
+    static std::shared_ptr<AVCodecAudioEncoder> CreateByMime(const std::string& mime);
 
     /**
      * @brief Instantiates the designated encoder.
@@ -191,7 +191,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    static std::shared_ptr<AVCodecAudioEncoder> CreateByName(const std::string &name);
+    static std::shared_ptr<AVCodecAudioEncoder> CreateByName(const std::string& name);
 #endif
 private:
     AudioEncoderFactory() = default;

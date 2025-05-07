@@ -35,7 +35,7 @@ using namespace std;
 static tuple<bool, unique_ptr<char[]>> ParseJsPath(napi_env env, napi_value pathFromJs)
 {
     auto [succ, path, ignore] = NVal(env, pathFromJs).ToUTF8StringPath();
-    return {succ, move(path)};
+    return { succ, move(path) };
 }
 
 static bool VerifyFilePath(char* path)
@@ -54,7 +54,7 @@ napi_value ReadDir::Sync(napi_env env, napi_callback_info info)
         UniError(EINVAL).ThrowErr(env, "Invalid path");
         return nullptr;
     }
-    unique_ptr<DIR, function<void(DIR *)>> dir = { opendir(path.get()), closedir };
+    unique_ptr<DIR, function<void(DIR*)>> dir = { opendir(path.get()), closedir };
     if (!dir) {
         UniError(errno).ThrowErr(env);
         return nullptr;
@@ -95,7 +95,7 @@ napi_value ReadDir::Async(napi_env env, napi_callback_info info)
     path = tmp.get();
     auto arg = make_shared<ReadDirArgs>();
     auto cbExec = [arg, path](napi_env env) -> UniError {
-        unique_ptr<DIR, function<void(DIR *)>> dir = { opendir(path.c_str()), closedir };
+        unique_ptr<DIR, function<void(DIR*)>> dir = { opendir(path.c_str()), closedir };
         if (!dir) {
             return UniError(errno);
         }

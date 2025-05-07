@@ -24,7 +24,7 @@ const char LINECAP_ROUND[] = "round";
 const char LINECAP_SQUARE[] = "square";
 const char LINEJOIN_BEVEL[] = "bevel";
 const char LINEJOIN_ROUND[] = "round";
-}
+} // namespace
 
 LineCapStyle SvgAttributesParser::GetLineCapStyle(const std::string& val)
 {

@@ -61,15 +61,15 @@ bool NetLinkSocketDiag::CreateNetlinkSocket()
 
     destroySock_ = socket(PF_NETLINK, SOCK_DGRAM | SOCK_CLOEXEC, NETLINK_INET_DIAG);
     if (destroySock_ < 0) {
-        NETNATIVE_LOGE("Create netlink socket for destroy failed, error[%{public}d]: %{public}s", errno,
-                       strerror(errno));
+        NETNATIVE_LOGE(
+            "Create netlink socket for destroy failed, error[%{public}d]: %{public}s", errno, strerror(errno));
         close(dumpSock_);
         return false;
     }
 
-    sockaddr_nl nl = {.nl_family = AF_NETLINK};
-    if ((connect(dumpSock_, reinterpret_cast<sockaddr *>(&nl), sizeof(nl)) < 0) ||
-        (connect(destroySock_, reinterpret_cast<sockaddr *>(&nl), sizeof(nl)) < 0)) {
+    sockaddr_nl nl = { .nl_family = AF_NETLINK };
+    if ((connect(dumpSock_, reinterpret_cast<sockaddr*>(&nl), sizeof(nl)) < 0) ||
+        (connect(destroySock_, reinterpret_cast<sockaddr*>(&nl), sizeof(nl)) < 0)) {
         NETNATIVE_LOGE("Connect to netlink socket failed, error[%{public}d]: %{public}s", errno, strerror(errno));
         CloseNetlinkSocket();
         return false;
@@ -85,7 +85,7 @@ void NetLinkSocketDiag::CloseNetlinkSocket()
     destroySock_ = -1;
 }
 
-int32_t NetLinkSocketDiag::ExecuteDestroySocket(uint8_t proto, const inet_diag_msg *msg)
+int32_t NetLinkSocketDiag::ExecuteDestroySocket(uint8_t proto, const inet_diag_msg* msg)
 {
     if (msg == nullptr) {
         NETNATIVE_LOGE("inet_diag_msg is nullptr");
@@ -97,14 +97,14 @@ int32_t NetLinkSocketDiag::ExecuteDestroySocket(uint8_t proto, const inet_diag_m
     request.nlh_.nlmsg_flags = NLM_F_REQUEST;
     request.nlh_.nlmsg_len = sizeof(request);
 
-    request.req_ = {.sdiag_family = msg->idiag_family,
-                    .sdiag_protocol = proto,
-                    .idiag_states = static_cast<uint32_t>(1 << msg->idiag_state),
-                    .id = msg->id};
+    request.req_ = { .sdiag_family = msg->idiag_family,
+        .sdiag_protocol = proto,
+        .idiag_states = static_cast<uint32_t>(1 << msg->idiag_state),
+        .id = msg->id };
     ssize_t writeLen = write(destroySock_, &request, sizeof(request));
     if (writeLen < static_cast<ssize_t>(sizeof(request))) {
-        NETNATIVE_LOGE("Write destroy request to socket failed errno[%{public}d]: strerror:%{public}s", errno,
-                       strerror(errno));
+        NETNATIVE_LOGE(
+            "Write destroy request to socket failed errno[%{public}d]: strerror:%{public}s", errno, strerror(errno));
         return NETMANAGER_ERR_INTERNAL;
     }
 
@@ -120,8 +120,8 @@ int32_t NetLinkSocketDiag::GetErrorFromKernel(int32_t fd)
     Ack ack;
     ssize_t bytesread = recv(fd, &ack, sizeof(ack), MSG_DONTWAIT | MSG_PEEK);
     if (bytesread < 0) {
-        NETNATIVE_LOGE("Get error info from kernel failed errno[%{public}d]: strerror:%{public}s", errno,
-                       strerror(errno));
+        NETNATIVE_LOGE(
+            "Get error info from kernel failed errno[%{public}d]: strerror:%{public}s", errno, strerror(errno));
         return (errno == EAGAIN) ? NETMANAGER_SUCCESS : -errno;
     }
     if (bytesread == static_cast<ssize_t>(sizeof(ack)) && ack.hdr_.nlmsg_type == NLMSG_ERROR) {
@@ -132,15 +132,15 @@ int32_t NetLinkSocketDiag::GetErrorFromKernel(int32_t fd)
     return NETMANAGER_SUCCESS;
 }
 
-bool NetLinkSocketDiag::IsLoopbackSocket(const inet_diag_msg *msg)
+bool NetLinkSocketDiag::IsLoopbackSocket(const inet_diag_msg* msg)
 {
     if (msg->idiag_family == AF_INET) {
         return InLookBack(htonl(msg->id.idiag_src[0])) || InLookBack(htonl(msg->id.idiag_dst[0]));
     }
 
     if (msg->idiag_family == AF_INET6) {
-        const struct in6_addr *src = (const struct in6_addr *)&msg->id.idiag_src;
-        const struct in6_addr *dst = (const struct in6_addr *)&msg->id.idiag_dst;
+        const struct in6_addr* src = (const struct in6_addr*)&msg->id.idiag_src;
+        const struct in6_addr* dst = (const struct in6_addr*)&msg->id.idiag_dst;
         return (IN6_IS_ADDR_V4MAPPED(src) && InLookBack(src->s6_addr32[ADDR_POSITION])) ||
                (IN6_IS_ADDR_V4MAPPED(dst) && InLookBack(dst->s6_addr32[ADDR_POSITION])) || IN6_IS_ADDR_LOOPBACK(src) ||
                IN6_IS_ADDR_LOOPBACK(dst);
@@ -148,7 +148,7 @@ bool NetLinkSocketDiag::IsLoopbackSocket(const inet_diag_msg *msg)
     return false;
 }
 
-bool NetLinkSocketDiag::IsMatchNetwork(const inet_diag_msg *msg, const std::string &ipAddr)
+bool NetLinkSocketDiag::IsMatchNetwork(const inet_diag_msg* msg, const std::string& ipAddr)
 {
     if (msg->idiag_family == AF_INET) {
         if (CommonUtils::GetAddrFamily(ipAddr) != AF_INET) {
@@ -166,8 +166,8 @@ bool NetLinkSocketDiag::IsMatchNetwork(const inet_diag_msg *msg, const std::stri
             return false;
         }
 
-        char src[DOMAIN_IP_ADDR_MAX_LEN] = {0};
-        char dst[DOMAIN_IP_ADDR_MAX_LEN] = {0};
+        char src[DOMAIN_IP_ADDR_MAX_LEN] = { 0 };
+        char dst[DOMAIN_IP_ADDR_MAX_LEN] = { 0 };
         inet_ntop(AF_INET6, msg->id.idiag_src, src, sizeof(src));
         inet_ntop(AF_INET6, msg->id.idiag_dst, dst, sizeof(dst));
         if (src == ipAddr || dst == ipAddr) {
@@ -177,9 +177,9 @@ bool NetLinkSocketDiag::IsMatchNetwork(const inet_diag_msg *msg, const std::stri
     return false;
 }
 
-int32_t NetLinkSocketDiag::ProcessSockDiagDumpResponse(uint8_t proto, const std::string &ipAddr, bool excludeLoopback)
+int32_t NetLinkSocketDiag::ProcessSockDiagDumpResponse(uint8_t proto, const std::string& ipAddr, bool excludeLoopback)
 {
-    char buf[KERNEL_BUFFER_SIZE] = {0};
+    char buf[KERNEL_BUFFER_SIZE] = { 0 };
     ssize_t readBytes = read(dumpSock_, buf, sizeof(buf));
     if (readBytes < 0) {
         NETNATIVE_LOGE("Failed to read socket, errno:%{public}d, strerror:%{public}s", errno, strerror(errno));
@@ -187,16 +187,16 @@ int32_t NetLinkSocketDiag::ProcessSockDiagDumpResponse(uint8_t proto, const std:
     }
     while (readBytes > 0) {
         uint32_t len = static_cast<uint32_t>(readBytes);
-        for (nlmsghdr *nlh = reinterpret_cast<nlmsghdr *>(buf); NLMSG_OK(nlh, len); nlh = NLMSG_NEXT(nlh, len)) {
+        for (nlmsghdr* nlh = reinterpret_cast<nlmsghdr*>(buf); NLMSG_OK(nlh, len); nlh = NLMSG_NEXT(nlh, len)) {
             if (nlh->nlmsg_type == NLMSG_ERROR) {
-                nlmsgerr *err = reinterpret_cast<nlmsgerr *>(NLMSG_DATA(nlh));
-                NETNATIVE_LOGE("Error netlink msg, errno:%{public}d, strerror:%{public}s", -err->error,
-                               strerror(-err->error));
+                nlmsgerr* err = reinterpret_cast<nlmsgerr*>(NLMSG_DATA(nlh));
+                NETNATIVE_LOGE(
+                    "Error netlink msg, errno:%{public}d, strerror:%{public}s", -err->error, strerror(-err->error));
                 return err->error;
             } else if (nlh->nlmsg_type == NLMSG_DONE) {
                 return NETMANAGER_SUCCESS;
             } else {
-                const auto *msg = reinterpret_cast<inet_diag_msg *>(NLMSG_DATA(nlh));
+                const auto* msg = reinterpret_cast<inet_diag_msg*>(NLMSG_DATA(nlh));
                 SockDiagDumpCallback(proto, msg, ipAddr, excludeLoopback);
             }
         }
@@ -219,7 +219,7 @@ int32_t NetLinkSocketDiag::SendSockDiagDumpRequest(uint8_t proto, uint8_t family
     request.nlh_.nlmsg_flags = (NLM_F_REQUEST | NLM_F_DUMP);
     request.nlh_.nlmsg_len = len;
 
-    request.req_ = {.sdiag_family = family, .sdiag_protocol = proto, .idiag_states = states};
+    request.req_ = { .sdiag_family = family, .sdiag_protocol = proto, .idiag_states = states };
 
     ssize_t writeLen = writev(dumpSock_, &iov, (sizeof(iov) / sizeof(iovec)));
     if (writeLen != static_cast<ssize_t>(len)) {
@@ -230,8 +230,8 @@ int32_t NetLinkSocketDiag::SendSockDiagDumpRequest(uint8_t proto, uint8_t family
     return GetErrorFromKernel(dumpSock_);
 }
 
-void NetLinkSocketDiag::SockDiagDumpCallback(uint8_t proto, const inet_diag_msg *msg, const std::string &ipAddr,
-                                             bool excludeLoopback)
+void NetLinkSocketDiag::SockDiagDumpCallback(
+    uint8_t proto, const inet_diag_msg* msg, const std::string& ipAddr, bool excludeLoopback)
 {
     if (msg == nullptr) {
         NETNATIVE_LOGE("msg is nullptr");
@@ -259,7 +259,7 @@ void NetLinkSocketDiag::SockDiagDumpCallback(uint8_t proto, const inet_diag_msg 
     ExecuteDestroySocket(proto, msg);
 }
 
-void NetLinkSocketDiag::DestroyLiveSockets(const char *ipAddr, bool excludeLoopback)
+void NetLinkSocketDiag::DestroyLiveSockets(const char* ipAddr, bool excludeLoopback)
 {
     NETNATIVE_LOG_D("DestroySocketsLackingNetwork in");
     if (ipAddr == nullptr) {
@@ -275,7 +275,7 @@ void NetLinkSocketDiag::DestroyLiveSockets(const char *ipAddr, bool excludeLoopb
     const int32_t proto = IPPROTO_TCP;
     const uint32_t states = (1 << TCP_ESTABLISHED) | (1 << TCP_SYN_SENT) | (1 << TCP_SYN_RECV);
 
-    for (const int family : {AF_INET, AF_INET6}) {
+    for (const int family : { AF_INET, AF_INET6 }) {
         int32_t ret = SendSockDiagDumpRequest(proto, family, states);
         if (ret != NETMANAGER_SUCCESS) {
             NETNATIVE_LOGE("Failed to dump %{public}s sockets", family == AF_INET ? "IPv4" : "IPv6");
@@ -291,7 +291,7 @@ void NetLinkSocketDiag::DestroyLiveSockets(const char *ipAddr, bool excludeLoopb
     NETNATIVE_LOG_D("Destroyed %{public}d sockets", socketsDestroyed_);
 }
 
-int32_t NetLinkSocketDiag::SetSocketDestroyType(const std::string &netCapabilities)
+int32_t NetLinkSocketDiag::SetSocketDestroyType(const std::string& netCapabilities)
 {
     const std::string capSpecialCellularStr = "NET_CAPABILITY_INTERNAL_DEFAULT";
     const std::string bearerCellularStr = "BEARER_CELLULAR";

@@ -42,8 +42,7 @@ sptr<IConsumerSurface> IConsumerSurface::Create(std::string name, bool isShared)
     return surf;
 }
 
-ConsumerSurface::ConsumerSurface(const std::string& name, bool isShared)
-    : name_(name), isShared_(isShared)
+ConsumerSurface::ConsumerSurface(const std::string& name, bool isShared) : name_(name), isShared_(isShared)
 {
     BLOGND("ConsumerSurface ctor, name: %{public}s", name.c_str());
     consumer_ = nullptr;
@@ -57,8 +56,8 @@ ConsumerSurface::~ConsumerSurface()
         consumer_->SetStatus(false);
     }
     if (producer_ != nullptr) {
-        BLOGNI("~ConsumerSurface queueId: %{public}" PRIu64 "producer_: %{public}d",
-            producer_->GetUniqueId(), producer_->GetSptrRefCount());
+        BLOGNI("~ConsumerSurface queueId: %{public}" PRIu64 "producer_: %{public}d", producer_->GetUniqueId(),
+            producer_->GetSptrRefCount());
     }
     consumer_ = nullptr;
     producer_ = nullptr;
@@ -87,44 +86,43 @@ GSError ConsumerSurface::GetProducerInitInfo(ProducerInitInfo& info)
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer,
-                                       sptr<SyncFence>& fence, BufferRequestConfig &config)
+GSError ConsumerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, BufferRequestConfig& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::RequestBuffers(std::vector<sptr<SurfaceBuffer>> &buffers,
-    std::vector<sptr<SyncFence>> &fences, BufferRequestConfig &config)
+GSError ConsumerSurface::RequestBuffers(
+    std::vector<sptr<SurfaceBuffer>>& buffers, std::vector<sptr<SyncFence>>& fences, BufferRequestConfig& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer,
-                                     const sptr<SyncFence>& fence, BufferFlushConfig &config)
+GSError ConsumerSurface::FlushBuffer(
+    sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence, BufferFlushConfig& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence,
-                                     BufferFlushConfigWithDamages &config)
+GSError ConsumerSurface::FlushBuffer(
+    sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence, BufferFlushConfigWithDamages& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::FlushBuffers(const std::vector<sptr<SurfaceBuffer>> &buffers,
-    const std::vector<sptr<SyncFence>> &fences, const std::vector<BufferFlushConfigWithDamages> &config)
+GSError ConsumerSurface::FlushBuffers(const std::vector<sptr<SurfaceBuffer>>& buffers,
+    const std::vector<sptr<SyncFence>>& fences, const std::vector<BufferFlushConfigWithDamages>& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
-    sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix)
+GSError ConsumerSurface::GetLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-                                       int64_t& timestamp, Rect& damage)
+GSError ConsumerSurface::AcquireBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, Rect& damage)
 {
     std::vector<Rect> damages;
     GSError ret = AcquireBuffer(buffer, fence, timestamp, damages);
@@ -140,8 +138,8 @@ GSError ConsumerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFen
     return GSERROR_INVALID_ARGUMENTS;
 }
 
-GSError ConsumerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-                                       int64_t& timestamp, std::vector<Rect>& damages)
+GSError ConsumerSurface::AcquireBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, std::vector<Rect>& damages)
 {
     if (consumer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -156,8 +154,7 @@ GSError ConsumerSurface::ReleaseBuffer(sptr<SurfaceBuffer>& buffer, const sptr<S
     }
     return consumer_->ReleaseBuffer(buffer, fence);
 }
-GSError ConsumerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer,
-                                       int32_t &fence, BufferRequestConfig &config)
+GSError ConsumerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence, BufferRequestConfig& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -167,14 +164,12 @@ GSError ConsumerSurface::CancelBuffer(sptr<SurfaceBuffer>& buffer)
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer,
-                                     int32_t fence, BufferFlushConfig &config)
+GSError ConsumerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer, int32_t fence, BufferFlushConfig& config)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ConsumerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence,
-                                       int64_t& timestamp, Rect& damage)
+GSError ConsumerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence, int64_t& timestamp, Rect& damage)
 {
     sptr<SyncFence> syncFence = SyncFence::INVALID_FENCE;
     auto ret = AcquireBuffer(buffer, syncFence, timestamp, damage);
@@ -355,7 +350,7 @@ GSError ConsumerSurface::RegisterConsumerListener(sptr<IBufferConsumerListener>&
     return consumer_->RegisterConsumerListener(listener);
 }
 
-GSError ConsumerSurface::RegisterConsumerListener(IBufferConsumerListenerClazz *listener)
+GSError ConsumerSurface::RegisterConsumerListener(IBufferConsumerListenerClazz* listener)
 {
     if (listener == nullptr || consumer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -407,7 +402,7 @@ GSError ConsumerSurface::RegisterUserDataChangeListener(const std::string& funcN
         BLOGND("func already register");
         return GSERROR_INVALID_ARGUMENTS;
     }
-    
+
     onUserDataChange_[funcName] = func;
     return GSERROR_OK;
 }
@@ -479,8 +474,8 @@ GraphicTransformType ConsumerSurface::GetTransform() const
     return consumer_->GetTransform();
 }
 
-GSError ConsumerSurface::IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos,
-                                          std::vector<bool> &supporteds)
+GSError ConsumerSurface::IsSupportedAlloc(
+    const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds)
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -529,8 +524,8 @@ GSError ConsumerSurface::SetMetaData(uint32_t sequence, const std::vector<Graphi
     return producer_->SetMetaData(sequence, metaData);
 }
 
-GSError ConsumerSurface::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                                        const std::vector<uint8_t>& metaData)
+GSError ConsumerSurface::SetMetaDataSet(
+    uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData)
 {
     if (producer_ == nullptr || key < GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X ||
         key > GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR_VIVID || metaData.size() == 0) {
@@ -555,8 +550,8 @@ GSError ConsumerSurface::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMe
     return consumer_->GetMetaData(sequence, metaData);
 }
 
-GSError ConsumerSurface::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey& key,
-                                        std::vector<uint8_t>& metaData) const
+GSError ConsumerSurface::GetMetaDataSet(
+    uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData) const
 {
     if (consumer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -564,7 +559,7 @@ GSError ConsumerSurface::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey
     return consumer_->GetMetaDataSet(sequence, key, metaData);
 }
 
-GSError ConsumerSurface::SetTunnelHandle(const GraphicExtDataHandle *handle)
+GSError ConsumerSurface::SetTunnelHandle(const GraphicExtDataHandle* handle)
 {
     if (producer_ == nullptr || handle == nullptr || handle->reserveInts == 0) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -596,8 +591,7 @@ GSError ConsumerSurface::SetPresentTimestamp(uint32_t sequence, const GraphicPre
     return consumer_->SetPresentTimestamp(sequence, timestamp);
 }
 
-GSError ConsumerSurface::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type,
-                                             int64_t &time) const
+GSError ConsumerSurface::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time) const
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -752,8 +746,7 @@ float ConsumerSurface::GetSdrWhitePointBrightness() const
     return consumer_->GetSdrWhitePointBrightness();
 }
 
-GSError ConsumerSurface::GetSurfaceBufferTransformType(sptr<SurfaceBuffer> buffer,
-    GraphicTransformType *transformType)
+GSError ConsumerSurface::GetSurfaceBufferTransformType(sptr<SurfaceBuffer> buffer, GraphicTransformType* transformType)
 {
     if (buffer == nullptr || transformType == nullptr) {
         return SURFACE_ERROR_INVALID_PARAM;
@@ -770,8 +763,8 @@ GSError ConsumerSurface::IsSurfaceBufferInCache(uint32_t seqNum, bool& isInCache
     return consumer_->IsSurfaceBufferInCache(seqNum, isInCache);
 }
 
-GSError ConsumerSurface::AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-    float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
+GSError ConsumerSurface::AcquireLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
 {
     return GSERROR_NOT_SUPPORT;
 }

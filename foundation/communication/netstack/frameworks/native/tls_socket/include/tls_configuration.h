@@ -30,26 +30,26 @@ namespace TlsSocket {
 class TLSConfiguration {
 public:
     TLSConfiguration() = default;
-    explicit TLSConfiguration(TLSConfiguration *tlsConfiguration);
+    explicit TLSConfiguration(TLSConfiguration* tlsConfiguration);
     ~TLSConfiguration() = default;
-    TLSConfiguration(const TLSConfiguration &other);
-    TLSConfiguration &operator=(const TLSConfiguration &other);
+    TLSConfiguration(const TLSConfiguration& other);
+    TLSConfiguration& operator=(const TLSConfiguration& other);
 
-    void SetLocalCertificate(const TLSCertificate &certificate);
-    void SetLocalCertificate(const std::string &certificate);
+    void SetLocalCertificate(const TLSCertificate& certificate);
+    void SetLocalCertificate(const std::string& certificate);
     [[nodiscard]] TLSCertificate GetLocalCertificate() const;
 
-    void SetCaCertificate(const TLSCertificate &certificate);
-    void SetCaCertificate(const std::vector<std::string> &certificate);
+    void SetCaCertificate(const TLSCertificate& certificate);
+    void SetCaCertificate(const std::vector<std::string>& certificate);
     [[nodiscard]] std::vector<std::string> GetCaCertificate() const;
 
-    [[nodiscard]] const TLSKey &PrivateKey() const;
-    void SetPrivateKey(const TLSKey &key);
-    void SetPrivateKey(const SecureData &key, const SecureData &keyPass);
+    [[nodiscard]] const TLSKey& PrivateKey() const;
+    void SetPrivateKey(const TLSKey& key);
+    void SetPrivateKey(const SecureData& key, const SecureData& keyPass);
     [[nodiscard]] TLSKey GetPrivateKey() const;
 
-    void SetProtocol(const std::string &Protocol);
-    void SetProtocol(const std::vector<std::string> &Protocol);
+    void SetProtocol(const std::string& Protocol);
+    void SetProtocol(const std::vector<std::string>& Protocol);
     [[nodiscard]] TLSProtocol GetMinProtocol() const;
     [[nodiscard]] TLSProtocol GetMaxProtocol() const;
     [[nodiscard]] TLSProtocol GetProtocol() const;
@@ -57,12 +57,12 @@ public:
     void SetUseRemoteCipherPrefer(bool useRemoteCipherPrefer);
     [[nodiscard]] bool GetUseRemoteCipherPrefer() const;
 
-    void SetCipherSuite(const std::string &cipherSuite);
+    void SetCipherSuite(const std::string& cipherSuite);
     [[nodiscard]] std::string GetCipherSuite() const;
 
-    [[nodiscard]] const X509CertRawData &GetCertificate() const;
-    void SetSignatureAlgorithms(const std::string &signatureAlgorithms);
-    [[nodiscard]] const std::string &GetSignatureAlgorithms() const;
+    [[nodiscard]] const X509CertRawData& GetCertificate() const;
+    void SetSignatureAlgorithms(const std::string& signatureAlgorithms);
+    [[nodiscard]] const std::string& GetSignatureAlgorithms() const;
     [[nodiscard]] std::vector<CipherSuite> GetCipherSuiteVec() const;
 
     void SetVerifyMode(VerifyMode verifyMode);

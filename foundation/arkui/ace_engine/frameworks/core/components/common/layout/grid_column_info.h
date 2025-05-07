@@ -66,11 +66,11 @@ public:
 
         void SetSmSizeMaxColumn(uint32_t smSizeMaxColumn)
         {
-            columnInfo_->maxColumns_[ScreenSizeType::SM]  = static_cast<int32_t>(smSizeMaxColumn);
+            columnInfo_->maxColumns_[ScreenSizeType::SM] = static_cast<int32_t>(smSizeMaxColumn);
         }
         void SetMdSizeMaxColumn(uint32_t mdSizeMaxColumn)
         {
-            columnInfo_->maxColumns_[ScreenSizeType::MD]  = static_cast<int32_t>(mdSizeMaxColumn);
+            columnInfo_->maxColumns_[ScreenSizeType::MD] = static_cast<int32_t>(mdSizeMaxColumn);
         }
         void SetLgSizeMaxColumn(uint32_t lgSizeMaxColumn)
         {
@@ -130,10 +130,10 @@ private:
     }
 
     bool hasColumnOffset_ = false;
-    ArrayByScreenType<int32_t> columns_ {0};
-    ArrayByScreenType<int32_t> maxColumns_ {0};
-    ArrayByScreenType<Dimension> dimOffsets_ {UNDEFINED_DIMENSION};
-    ArrayByScreenType<int32_t> offsets_ {INVALID_OFFSET};
+    ArrayByScreenType<int32_t> columns_ { 0 };
+    ArrayByScreenType<int32_t> maxColumns_ { 0 };
+    ArrayByScreenType<Dimension> dimOffsets_ { UNDEFINED_DIMENSION };
+    ArrayByScreenType<int32_t> offsets_ { INVALID_OFFSET };
     // parent container grid infos
     RefPtr<GridContainerInfo> parent_;
 };

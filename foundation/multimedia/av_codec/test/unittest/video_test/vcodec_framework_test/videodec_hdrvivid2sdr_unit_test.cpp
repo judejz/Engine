@@ -44,13 +44,14 @@ public:
     void SetUp(void);
     void TearDown(void);
 
-    bool CreateVideoCodecByName(const std::string &decName);
-    bool CreateVideoCodecByMime(const std::string &decMime);
+    bool CreateVideoCodecByName(const std::string& decName);
+    bool CreateVideoCodecByMime(const std::string& decMime);
     void CreateByNameWithParam(int32_t param);
     void SetFormatWithParam(int32_t param);
     void SetHDRFormat();
     void SetAVCFormat();
     void PrepareSource(int32_t param);
+
 protected:
     std::shared_ptr<CodecListMock> capability_ = nullptr;
     std::shared_ptr<VideoDecSample> videoDec_ = nullptr;
@@ -61,8 +62,8 @@ protected:
 
 void TEST_SUIT::SetUpTestCase(void)
 {
-    auto capability = CodecListMockFactory::GetCapabilityByCategory((CodecMimeType::VIDEO_AVC).data(), false,
-                                                                    AVCodecCategory::AVCODEC_HARDWARE);
+    auto capability = CodecListMockFactory::GetCapabilityByCategory(
+        (CodecMimeType::VIDEO_AVC).data(), false, AVCodecCategory::AVCODEC_HARDWARE);
     ASSERT_NE(nullptr, capability) << (CodecMimeType::VIDEO_AVC).data() << " can not found!" << std::endl;
     g_vdecName = capability->GetName();
 }
@@ -93,7 +94,7 @@ void TEST_SUIT::TearDown(void)
     videoDec_ = nullptr;
 }
 
-bool TEST_SUIT::CreateVideoCodecByMime(const std::string &decMime)
+bool TEST_SUIT::CreateVideoCodecByMime(const std::string& decMime)
 {
     if (videoDec_->CreateVideoDecMockByMime(decMime) == false || videoDec_->SetCallback(vdecCallback_) != AV_ERR_OK) {
         return false;
@@ -101,7 +102,7 @@ bool TEST_SUIT::CreateVideoCodecByMime(const std::string &decMime)
     return true;
 }
 
-bool TEST_SUIT::CreateVideoCodecByName(const std::string &decName)
+bool TEST_SUIT::CreateVideoCodecByName(const std::string& decName)
 {
     if (videoDec_->isAVBufferMode_) {
         if (videoDec_->CreateVideoDecMockByName(decName) == false ||
@@ -122,24 +123,24 @@ void TEST_SUIT::CreateByNameWithParam(int32_t param)
     std::string codecName = "";
     switch (param) {
         case VCodecTestCode::SW_AVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_SOFTWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), false, AVCodecCategory::AVCODEC_SOFTWARE);
             break;
         case VCodecTestCode::HW_AVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), false, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         case VCodecTestCode::HW_HEVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_HEVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_HEVC.data(), false, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         case VCodecTestCode::HW_HDR:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_HEVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_HEVC.data(), false, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         default:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_SOFTWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), false, AVCodecCategory::AVCODEC_SOFTWARE);
             break;
     }
     codecName = capability_->GetName();
@@ -156,7 +157,7 @@ void TEST_SUIT::PrepareSource(int32_t param)
     videoDec_->testParam_ = param;
     std::cout << "SourcePath: " << sourcePath << std::endl;
     videoDec_->SetSource(sourcePath);
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     string prefix = "/data/test/media/";
     string fileName = testInfo_->name();
     auto check = [](char it) { return it == '/'; };
@@ -267,8 +268,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_003, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(testCode);
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR || testCode == VCodecTestCode::HW_HEVC) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format));
@@ -292,8 +293,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_004, TestSize.Level1)
     CreateByNameWithParam(testCode);
     SetFormatWithParam(testCode);
     PrepareSource(testCode);
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR || testCode == VCodecTestCode::HW_HEVC) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
@@ -319,8 +320,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_005, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(testCode);
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR || testCode == VCodecTestCode::HW_HEVC) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format));
@@ -345,8 +346,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_006, TestSize.Level1)
     CreateByNameWithParam(testCode);
     SetFormatWithParam(testCode);
     PrepareSource(testCode);
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR || testCode == VCodecTestCode::HW_HEVC) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
@@ -373,8 +374,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_007, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(testCode);
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR || testCode == VCodecTestCode::HW_HEVC) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format));
@@ -398,8 +399,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_008, TestSize.Level1)
     CreateByNameWithParam(testCode);
     SetFormatWithParam(testCode);
     PrepareSource(testCode);
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR || testCode == VCodecTestCode::HW_HEVC) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
@@ -425,8 +426,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_009, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(testCode);
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format));
@@ -454,8 +455,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_010, TestSize.Level1)
     CreateByNameWithParam(testCode);
     SetFormatWithParam(testCode);
     PrepareSource(testCode);
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     if (testCode == VCodecTestCode::HW_HDR) {
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
@@ -480,8 +481,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_011, TestSize.Level1)
     CreateByNameWithParam(GetParam());
     SetFormatWithParam(GetParam());
     PrepareSource(GetParam());
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format_));
 }
@@ -499,8 +500,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_012, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(GetParam());
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format));
 }
@@ -520,8 +521,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_013, TestSize.Level1)
         CreateByNameWithParam(testCode);
         SetHDRFormat();
         PrepareSource(testCode);
-        format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-            OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+        format_->PutIntValue(
+            OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
         ASSERT_EQ(AV_ERR_OPERATE_NOT_PERMIT, videoDec_->Start());
@@ -543,8 +544,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_014, TestSize.Level1)
         CreateByNameWithParam(testCode);
         SetHDRFormat();
         PrepareSource(testCode);
-        format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-            OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+        format_->PutIntValue(
+            OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
         ASSERT_EQ(AV_ERR_OK, videoDec_->SetOutputSurface());
@@ -567,8 +568,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_015, TestSize.Level1)
         CreateByNameWithParam(testCode);
         SetHDRFormat();
         PrepareSource(testCode);
-        format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-            OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+        format_->PutIntValue(
+            OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
         ASSERT_EQ(AV_ERR_OPERATE_NOT_PERMIT, videoDec_->Prepare());
@@ -590,8 +591,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_016, TestSize.Level1)
         CreateByNameWithParam(testCode);
         SetHDRFormat();
         PrepareSource(testCode);
-        format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-            OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+        format_->PutIntValue(
+            OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
         ASSERT_EQ(AV_ERR_OK, videoDec_->SetOutputSurface());
@@ -615,8 +616,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_017, TestSize.Level1)
         CreateByNameWithParam(testCode);
         SetHDRFormat();
         PrepareSource(testCode);
-        format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-            OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
+        format_->PutIntValue(
+            OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
 
         ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format_));
     }
@@ -638,8 +639,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_024, TestSize.Level1)
         CreateByNameWithParam(testCode);
         SetFormatWithParam(testCode);
         PrepareSource(testCode);
-        format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-            OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+        format_->PutIntValue(
+            OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
         ASSERT_EQ(AV_ERR_OK, videoDec_->Configure(format_));
         ASSERT_EQ(AV_ERR_OK, videoDec_->SetOutputSurface());
@@ -661,8 +662,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_018, TestSize.Level1)
     CreateByNameWithParam(GetParam());
     SetAVCFormat();
     PrepareSource(GetParam());
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format_));
 }
@@ -680,8 +681,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_019, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(GetParam());
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format));
 }
@@ -697,8 +698,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_020, TestSize.Level1)
     CreateByNameWithParam(GetParam());
     SetFormatWithParam(GetParam());
     PrepareSource(GetParam());
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT709_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format_));
 }
@@ -714,8 +715,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_021, TestSize.Level1)
     CreateByNameWithParam(GetParam());
     SetAVCFormat();
     PrepareSource(GetParam());
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format_));
 }
@@ -733,8 +734,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_022, TestSize.Level1)
     format->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_WIDTH);
     format->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     PrepareSource(GetParam());
-    format->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
+    format->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format));
 }
@@ -750,8 +751,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Capi_023, TestSize.Level1)
     CreateByNameWithParam(GetParam());
     SetFormatWithParam(GetParam());
     PrepareSource(GetParam());
-    format_->PutIntValue(OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE,
-        OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
+    format_->PutIntValue(
+        OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, OH_NativeBuffer_ColorSpace::OH_COLORSPACE_BT2020_HLG_LIMIT);
 
     ASSERT_EQ(AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION, videoDec_->Configure(format_));
 }
@@ -1138,7 +1139,6 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Inner_016, TestSize.Level1)
     }
 }
 
-
 /**
  * @tc.name: VideoDecoder_HRDVivid2SDR_Inner_017
  * @tc.desc: 1. key pixel format is NV21;
@@ -1296,7 +1296,7 @@ HWTEST_P(TEST_SUIT, VideoDecoder_HRDVivid2SDR_Inner_023, TestSize.Level1)
 #endif // VIDEODEC_HDRVIVID2SDR_CAPI_UNIT_TEST
 } // namespace
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     testing::GTEST_FLAG(output) = "xml:./";
     for (int i = 0; i < argc; ++i) {

@@ -25,7 +25,7 @@
 
 namespace OHOS {
 namespace {
-    const std::string BOOT_CUSTOM_CONFIG_PATH_SUFFIX = "etc/bootanimation/bootanimation_custom_config.json";
+const std::string BOOT_CUSTOM_CONFIG_PATH_SUFFIX = "etc/bootanimation/bootanimation_custom_config.json";
 }
 
 void BootAnimationController::Start()
@@ -69,8 +69,8 @@ void BootAnimationController::WaitRenderServiceInit() const
 
 std::string BootAnimationController::GetConfigFilePath()
 {
-    char buf[MAX_PATH_LEN] = {0};
-    char *path = GetOneCfgFile(BOOT_CUSTOM_CONFIG_PATH_SUFFIX.c_str(), buf, MAX_PATH_LEN);
+    char buf[MAX_PATH_LEN] = { 0 };
+    char* path = GetOneCfgFile(BOOT_CUSTOM_CONFIG_PATH_SUFFIX.c_str(), buf, MAX_PATH_LEN);
     if (path != nullptr) {
         LOGI("boot config path: %{public}s", path);
         return path;

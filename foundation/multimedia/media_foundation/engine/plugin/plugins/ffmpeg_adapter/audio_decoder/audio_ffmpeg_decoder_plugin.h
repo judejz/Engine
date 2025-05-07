@@ -88,7 +88,7 @@ private:
 
     Status DeInitLocked();
 
-    template <typename T>
+    template<typename T>
     Status FindInParameterMapThenAssignLocked(Tag tag, T& assign);
 
     Status SendBufferLocked(const std::shared_ptr<Buffer>& inputBuffer);
@@ -111,16 +111,16 @@ private:
     std::shared_ptr<AVPacket> avPacket_ {};
 
     std::vector<uint8_t> paddedBuffer_ {};
-    size_t paddedBufferSize_ {0};
-    std::shared_ptr<Buffer> outBuffer_ {nullptr};
-    DataCallback* dataCallback_ {nullptr};
-    int64_t preBufferGroupPts_ {0};
-    int64_t curBufferGroupPts_ {0};
-    int32_t bufferNum_ {1};
-    int32_t bufferIndex_ {1};
-    int64_t bufferGroupPtsDistance {0};
+    size_t paddedBufferSize_ { 0 };
+    std::shared_ptr<Buffer> outBuffer_ { nullptr };
+    DataCallback* dataCallback_ { nullptr };
+    int64_t preBufferGroupPts_ { 0 };
+    int64_t curBufferGroupPts_ { 0 };
+    int32_t bufferNum_ { 1 };
+    int32_t bufferIndex_ { 1 };
+    int64_t bufferGroupPtsDistance { 0 };
     mutable OSAL::Mutex bufferMetaMutex_ {};
-    std::shared_ptr<BufferMeta> bufferMeta_ {nullptr};
+    std::shared_ptr<BufferMeta> bufferMeta_ { nullptr };
 };
 } // namespace Ffmpeg
 } // namespace Plugin

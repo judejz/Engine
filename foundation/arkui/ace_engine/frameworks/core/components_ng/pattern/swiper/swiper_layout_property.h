@@ -114,38 +114,38 @@ public:
             return;
         }
         json->PutExtAttr("index", std::to_string(propIndex_.value_or(0)).c_str(), filter);
-        json->PutExtAttr("vertical",
-            propDirection_.value_or(Axis::HORIZONTAL) == Axis::VERTICAL ? "true" : "false", filter);
+        json->PutExtAttr(
+            "vertical", propDirection_.value_or(Axis::HORIZONTAL) == Axis::VERTICAL ? "true" : "false", filter);
         json->PutExtAttr("indicator", propShowIndicator_.value_or(true) ? "true" : "false", filter);
-        json->PutExtAttr("itemSpace",
-            propItemSpace_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "itemSpace", propItemSpace_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("cachedCount", propCachedCount_.value_or(1), filter);
         json->PutExtAttr("displayMode",
-            propDisplayMode_.value_or(SwiperDisplayMode::STRETCH) == SwiperDisplayMode::AUTO_LINEAR ?
-            "SwiperDisplayMode.AutoLinear" : "SwiperDisplayMode.Stretch", filter);
+            propDisplayMode_.value_or(SwiperDisplayMode::STRETCH) == SwiperDisplayMode::AUTO_LINEAR
+                ? "SwiperDisplayMode.AutoLinear"
+                : "SwiperDisplayMode.Stretch",
+            filter);
         json->PutExtAttr("displayCount", propDisplayCount_.value_or(1), filter);
-        json->PutExtAttr("minSize",
-            propMinSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("prevMargin",
-            propPrevMargin_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("prevMarginIgnoreBlank",
-            propPrevMarginIgnoreBlank_.value_or(false) ? "true" : "false", filter);
-        json->PutExtAttr("nextMargin",
-            propNextMargin_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("nextMarginIgnoreBlank",
-            propNextMarginIgnoreBlank_.value_or(false) ? "true" : "false", filter);
+        json->PutExtAttr("minSize", propMinSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "prevMargin", propPrevMargin_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "prevMarginIgnoreBlank", propPrevMarginIgnoreBlank_.value_or(false) ? "true" : "false", filter);
+        json->PutExtAttr(
+            "nextMargin", propNextMargin_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "nextMarginIgnoreBlank", propNextMarginIgnoreBlank_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("displayArrow", propDisplayArrow_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("hoverShow", propHoverShow_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("showBackground", propIsShowBackground_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("isSidebarMiddle", propIsSidebarMiddle_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("arrowBackgroundSize",
             propBackgroundSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("arrowSize",
-            propArrowSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("arrowBackgroundColor",
-            propBackgroundColor_.value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
-        json->PutExtAttr("arrowColor",
-            propArrowColor_.value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "arrowSize", propArrowSize_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "arrowBackgroundColor", propBackgroundColor_.value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
+        json->PutExtAttr("arrowColor", propArrowColor_.value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
         json->PutExtAttr("loop", propLoop_.value_or(true) ? "true" : "false", filter);
         json->PutExtAttr("indicatorInteractive", propIndicatorInteractive_.value_or(true) ? "true" : "false", filter);
         json->PutExtAttr("disableSwipe", GetDisableSwipe().value_or(false) ? "true" : "false", filter);

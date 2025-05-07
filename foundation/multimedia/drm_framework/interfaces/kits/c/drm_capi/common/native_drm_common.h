@@ -44,11 +44,11 @@ extern "C" {
 #endif
 
 /**
-  *
-  * @brief Enumerates event types of listener.
-  * @since 11
-  * @version 1.0
-*/
+ *
+ * @brief Enumerates event types of listener.
+ * @since 11
+ * @version 1.0
+ */
 typedef enum DRM_EventType {
     /**
      * DRM event base.
@@ -74,7 +74,7 @@ typedef enum DRM_EventType {
      * Expiration update event.
      */
     EVENT_EXPIRATION_UPDATE = 206,
-  } DRM_EventType;
+} DRM_EventType;
 
 /**
  * @brief Content potection level.
@@ -487,11 +487,11 @@ typedef struct DRM_MediaKeySystemInfo {
 } DRM_MediaKeySystemInfo;
 
 /**
-* @brief Callback for getting media key system information from media source.
-* @since 11
-* @version 1.0
-*/
-typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo *mediaKeySystemInfo);
+ * @brief Callback for getting media key system information from media source.
+ * @since 11
+ * @version 1.0
+ */
+typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo* mediaKeySystemInfo);
 
 /**
  * @brief Media key system struct.

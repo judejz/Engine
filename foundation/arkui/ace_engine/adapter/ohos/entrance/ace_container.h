@@ -100,8 +100,8 @@ public:
 
     ~AceContainer() override;
 
-    bool UpdatePopupUIExtension(const RefPtr<NG::FrameNode>& node,
-        uint32_t autoFillSessionId, bool isNative = true) override;
+    bool UpdatePopupUIExtension(
+        const RefPtr<NG::FrameNode>& node, uint32_t autoFillSessionId, bool isNative = true) override;
 
     bool ClosePopupUIExtension(uint32_t autoFillSessionId) override;
 
@@ -512,7 +512,7 @@ public:
     void NotifyConfigurationChange(
         bool needReloadTransition, const ConfigurationChange& configurationChange = { false, false }) override;
 
-    void AddOnConfigurationChange(int32_t instanceId, ConfigurationChangedCallback &&callback)
+    void AddOnConfigurationChange(int32_t instanceId, ConfigurationChangedCallback&& callback)
     {
         configurationChangedCallbacks_.emplace(instanceId, std::move(callback));
     }
@@ -582,8 +582,8 @@ public:
 
     bool GetCurPointerEventSourceType(int32_t& sourceType) override;
 
-    bool RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType,
-        bool isNewPassWord, bool& isPopup, uint32_t& autoFillSessionId, bool isNative = true) override;
+    bool RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType, bool isNewPassWord,
+        bool& isPopup, uint32_t& autoFillSessionId, bool isNative = true) override;
     bool IsNeedToCreatePopupWindow(const AceAutoFillType& autoFillType) override;
     bool RequestAutoSave(const RefPtr<NG::FrameNode>& node, const std::function<void()>& onFinish,
         const std::function<void()>& onUIExtNodeBindingCompleted, bool isNative = true,
@@ -593,28 +593,23 @@ public:
     bool ChangeType(AbilityBase::ViewData& viewData);
     HintToTypeWrap PlaceHolderToType(const std::string& onePlaceHolder) override;
 
-    void SearchElementInfoByAccessibilityIdNG(
-        int64_t elementId, int32_t mode, int64_t baseParent,
+    void SearchElementInfoByAccessibilityIdNG(int64_t elementId, int32_t mode, int64_t baseParent,
         std::list<Accessibility::AccessibilityElementInfo>& output);
 
-    void SearchElementInfosByTextNG(
-        int64_t elementId, const std::string& text, int64_t baseParent,
+    void SearchElementInfosByTextNG(int64_t elementId, const std::string& text, int64_t baseParent,
         std::list<Accessibility::AccessibilityElementInfo>& output);
 
     void FindFocusedElementInfoNG(
-        int64_t elementId, int32_t focusType, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output);
+        int64_t elementId, int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output);
 
     void FocusMoveSearchNG(
-        int64_t elementId, int32_t direction, int64_t baseParent,
-        Accessibility::AccessibilityElementInfo& output);
+        int64_t elementId, int32_t direction, int64_t baseParent, Accessibility::AccessibilityElementInfo& output);
 
     bool NotifyExecuteAction(
-        int64_t elementId, const std::map<std::string, std::string>& actionArguments,
-        int32_t action, int64_t offset);
+        int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset);
 
-    void HandleAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs);
+    void HandleAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs);
 
     void TerminateUIExtension() override;
 
@@ -655,8 +650,7 @@ public:
 
     std::vector<Ace::RectF> GetOverlayNodePositions();
 
-    void RegisterOverlayNodePositionsUpdateCallback(
-        const std::function<void(std::vector<Ace::RectF>)>&& callback);
+    void RegisterOverlayNodePositionsUpdateCallback(const std::function<void(std::vector<Ace::RectF>)>&& callback);
 
     OHOS::Rosen::WMError RegisterAvoidAreaChangeListener(sptr<OHOS::Rosen::IAvoidAreaChangedListener>& listener);
     OHOS::Rosen::WMError UnregisterAvoidAreaChangeListener(sptr<OHOS::Rosen::IAvoidAreaChangedListener>& listener);
@@ -677,6 +671,7 @@ public:
 
     void UpdateResourceOrientation(int32_t orientation);
     void UpdateResourceDensity(double density);
+
 private:
     virtual bool MaybeRelease() override;
     void InitializeFrontend();
@@ -697,7 +692,7 @@ private:
     void RegisterStopDragCallback(int32_t pointerId, StopDragCallback&& stopDragCallback);
     void SetFontScaleAndWeightScale(const ParsedConfig& parsedConfig, ConfigurationChange& configurationChange);
     void ReleaseResourceAdapter();
-    void FillAutoFillViewData(const RefPtr<NG::FrameNode> &node, RefPtr<ViewDataWrap> &viewDataWrap);
+    void FillAutoFillViewData(const RefPtr<NG::FrameNode>& node, RefPtr<ViewDataWrap>& viewDataWrap);
 
     void NotifyConfigToSubContainers(const ParsedConfig& parsedConfig, const std::string& configuration);
 

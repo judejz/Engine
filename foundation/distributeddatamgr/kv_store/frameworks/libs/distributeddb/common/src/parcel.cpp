@@ -24,10 +24,7 @@
 #include "securec.h"
 
 namespace DistributedDB {
-Parcel::Parcel(uint8_t *inBuf, uint32_t len)
-    : buf_(inBuf),
-      bufPtr_(inBuf),
-      totalLen_(len)
+Parcel::Parcel(uint8_t* inBuf, uint32_t len) : buf_(inBuf), bufPtr_(inBuf), totalLen_(len)
 {
     if (inBuf == nullptr || len == 0) {
         isError_ = true;
@@ -51,7 +48,7 @@ int Parcel::WriteBool(bool data)
     return WriteUInt8(value);
 }
 
-uint32_t Parcel::ReadBool(bool &val)
+uint32_t Parcel::ReadBool(bool& val)
 {
     uint8_t intVal = 0;
     uint32_t len = ReadUInt8(intVal);
@@ -64,7 +61,7 @@ int Parcel::WriteInt(int32_t data)
     return WriteInteger(data);
 }
 
-uint32_t Parcel::ReadInt(int32_t &val)
+uint32_t Parcel::ReadInt(int32_t& val)
 {
     return ReadInteger(val);
 }
@@ -74,7 +71,7 @@ int Parcel::WriteUInt8(uint8_t data)
     return WriteInteger(data);
 }
 
-uint32_t Parcel::ReadUInt8(uint8_t &val)
+uint32_t Parcel::ReadUInt8(uint8_t& val)
 {
     return ReadInteger(val);
 }
@@ -96,13 +93,13 @@ int Parcel::WriteDouble(double data)
     return E_OK;
 }
 
-uint32_t Parcel::ReadDouble(double &val)
+uint32_t Parcel::ReadDouble(double& val)
 {
     if (isError_ || bufPtr_ == nullptr || parcelLen_ + sizeof(double) > totalLen_) {
         isError_ = true;
         return 0;
     }
-    val = *(reinterpret_cast<double *>(bufPtr_));
+    val = *(reinterpret_cast<double*>(bufPtr_));
     bufPtr_ += sizeof(double);
     parcelLen_ += sizeof(double);
     val = NetToHost(val);
@@ -114,7 +111,7 @@ int Parcel::WriteInt64(int64_t data)
     return WriteInteger(data);
 }
 
-uint32_t Parcel::ReadInt64(int64_t &val)
+uint32_t Parcel::ReadInt64(int64_t& val)
 {
     return ReadInteger(val);
 }
@@ -124,7 +121,7 @@ int Parcel::WriteUInt32(uint32_t data)
     return WriteInteger(data);
 }
 
-uint32_t Parcel::ReadUInt32(uint32_t &val)
+uint32_t Parcel::ReadUInt32(uint32_t& val)
 {
     return ReadInteger(val);
 }
@@ -134,7 +131,7 @@ int Parcel::WriteUInt64(uint64_t data)
     return WriteInteger(data);
 }
 
-uint32_t Parcel::ReadUInt64(uint64_t &val)
+uint32_t Parcel::ReadUInt64(uint64_t& val)
 {
     return ReadInteger(val);
 }
@@ -149,7 +146,7 @@ uint32_t Parcel::ReadVectorChar(std::vector<uint8_t>& val)
     return ReadVector<uint8_t>(val);
 }
 
-int Parcel::WriteString(const std::string &inVal)
+int Parcel::WriteString(const std::string& inVal)
 {
     if (inVal.size() > INT32_MAX) {
         LOGE("[WriteString] Invalid string, size:%zu.", inVal.size());
@@ -183,8 +180,8 @@ int Parcel::WriteString(const std::string &inVal)
     }
     errCode = memcpy_s(bufPtr_, totalLen_ - parcelLen_ - sizeof(uint32_t), inVal.c_str(), inVal.size());
     if (errCode != EOK) {
-        LOGE("[WriteString] totalLen:%" PRIu64 ", parcelLen:%" PRIu64 ", inVal.size:%zu.",
-            totalLen_, parcelLen_, inVal.size());
+        LOGE("[WriteString] totalLen:%" PRIu64 ", parcelLen:%" PRIu64 ", inVal.size:%zu.", totalLen_, parcelLen_,
+            inVal.size());
         isError_ = true;
         return -E_SECUREC_ERROR;
     }
@@ -194,7 +191,7 @@ int Parcel::WriteString(const std::string &inVal)
     return E_OK;
 }
 
-uint32_t Parcel::ReadString(std::string &outVal)
+uint32_t Parcel::ReadString(std::string& outVal)
 {
     if (IsError()) {
         return 0;
@@ -205,7 +202,7 @@ uint32_t Parcel::ReadString(std::string &outVal)
         isError_ = true;
         return 0;
     }
-    uint32_t len = *(reinterpret_cast<uint32_t *>(bufPtr_));
+    uint32_t len = *(reinterpret_cast<uint32_t*>(bufPtr_));
     len = NetToHost(len);
     uint64_t stepLen = static_cast<uint64_t>(len) + sizeof(uint32_t);
     if (stepLen > INT32_MAX || parcelLen_ + BYTE_8_ALIGN(stepLen) > totalLen_) {
@@ -228,7 +225,7 @@ bool Parcel::IsContinueRead()
 }
 
 #ifndef OMIT_MULTI_VER
-int Parcel::WriteMultiVerCommit(const MultiVerCommitNode &commit)
+int Parcel::WriteMultiVerCommit(const MultiVerCommitNode& commit)
 {
     int errCode = WriteVectorChar(commit.commitId);
     if (errCode != E_OK) {
@@ -268,7 +265,7 @@ int Parcel::WriteMultiVerCommit(const MultiVerCommitNode &commit)
     return errCode;
 }
 
-uint32_t Parcel::ReadMultiVerCommit(MultiVerCommitNode &commit)
+uint32_t Parcel::ReadMultiVerCommit(MultiVerCommitNode& commit)
 {
     if (isError_) {
         return 0;
@@ -286,7 +283,7 @@ uint32_t Parcel::ReadMultiVerCommit(MultiVerCommitNode &commit)
     }
     return static_cast<uint32_t>(len);
 }
-int Parcel::WriteMultiVerCommits(const std::vector<MultiVerCommitNode> &commits)
+int Parcel::WriteMultiVerCommits(const std::vector<MultiVerCommitNode>& commits)
 {
     uint64_t len = commits.size();
     int errCode = WriteUInt64(len);
@@ -295,7 +292,7 @@ int Parcel::WriteMultiVerCommits(const std::vector<MultiVerCommitNode> &commits)
         isError_ = true;
         return errCode;
     }
-    for (auto &iter : commits) {
+    for (auto& iter : commits) {
         errCode = WriteVectorChar(iter.commitId);
         if (errCode != E_OK) {
             LOGE("Parcel::WriteMultiVerCommit write commitId err!");
@@ -337,7 +334,7 @@ int Parcel::WriteMultiVerCommits(const std::vector<MultiVerCommitNode> &commits)
     return errCode;
 }
 
-uint32_t Parcel::ReadMultiVerCommits(std::vector<MultiVerCommitNode> &commits)
+uint32_t Parcel::ReadMultiVerCommits(std::vector<MultiVerCommitNode>& commits)
 {
     uint64_t len = 0;
     uint64_t size = 0;
@@ -373,7 +370,7 @@ uint32_t Parcel::ReadMultiVerCommits(std::vector<MultiVerCommitNode> &commits)
 }
 #endif
 
-int Parcel::WriteBlob(const char *buffer, uint32_t bufLen)
+int Parcel::WriteBlob(const char* buffer, uint32_t bufLen)
 {
     if (buffer == nullptr) {
         LOGE("[WriteBlob] Invalid buffer.");
@@ -400,7 +397,7 @@ int Parcel::WriteBlob(const char *buffer, uint32_t bufLen)
     parcelLen_ += length;
     return E_OK;
 }
-uint32_t Parcel::ReadBlob(char *buffer, uint32_t bufLen)
+uint32_t Parcel::ReadBlob(char* buffer, uint32_t bufLen)
 {
     if (buffer == nullptr) {
         LOGE("[ReadBlob] Invalid buffer.");
@@ -463,12 +460,12 @@ uint32_t Parcel::GetDoubleLen()
     return sizeof(double);
 }
 
-uint32_t Parcel::GetVectorCharLen(const std::vector<uint8_t> &data)
+uint32_t Parcel::GetVectorCharLen(const std::vector<uint8_t>& data)
 {
     return GetVectorLen<uint8_t>(data);
 }
 
-uint32_t Parcel::GetStringLen(const std::string &data)
+uint32_t Parcel::GetStringLen(const std::string& data)
 {
     if (data.size() > INT32_MAX) {
         return 0;
@@ -482,7 +479,7 @@ uint32_t Parcel::GetStringLen(const std::string &data)
 }
 
 #ifndef OMIT_MULTI_VER
-uint32_t Parcel::GetMultiVerCommitLen(const MultiVerCommitNode &commit)
+uint32_t Parcel::GetMultiVerCommitLen(const MultiVerCommitNode& commit)
 {
     uint64_t len = GetVectorCharLen(commit.commitId);
     len += GetVectorCharLen(commit.leftParent);
@@ -497,10 +494,10 @@ uint32_t Parcel::GetMultiVerCommitLen(const MultiVerCommitNode &commit)
     return static_cast<uint32_t>(len);
 }
 
-uint32_t Parcel::GetMultiVerCommitsLen(const std::vector<MultiVerCommitNode> &commits)
+uint32_t Parcel::GetMultiVerCommitsLen(const std::vector<MultiVerCommitNode>& commits)
 {
     uint64_t len = GetUInt64Len();
-    for (auto &iter : commits) {
+    for (auto& iter : commits) {
         len += GetVectorCharLen(iter.commitId);
         len += GetVectorCharLen(iter.leftParent);
         len += GetVectorCharLen(iter.rightParent);

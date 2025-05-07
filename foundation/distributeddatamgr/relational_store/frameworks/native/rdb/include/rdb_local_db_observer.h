@@ -25,16 +25,16 @@ namespace NativeRdb {
 using namespace OHOS::DistributedRdb;
 class RdbStoreLocalDbObserver : public DistributedDB::StoreObserver {
 public:
-    explicit RdbStoreLocalDbObserver(const std::shared_ptr<RdbStoreObserver> &observer) : observer_(observer) {};
+    explicit RdbStoreLocalDbObserver(const std::shared_ptr<RdbStoreObserver>& observer) : observer_(observer) {};
     virtual ~RdbStoreLocalDbObserver() {};
-    void OnChange(DistributedDB::StoreObserver::StoreChangedInfo &&data) override;
+    void OnChange(DistributedDB::StoreObserver::StoreChangedInfo&& data) override;
     std::shared_ptr<RdbStoreObserver> GetObserver()
     {
         return observer_;
     }
 
 private:
-    void Convert(const DistributedDB::ChangedData &dataInfo, RdbStoreObserver::ChangeInfo &changeInfo,
+    void Convert(const DistributedDB::ChangedData& dataInfo, RdbStoreObserver::ChangeInfo& changeInfo,
         RdbStoreObserver::ChangeType changeType);
     std::shared_ptr<RdbStoreObserver> observer_ = nullptr;
 };

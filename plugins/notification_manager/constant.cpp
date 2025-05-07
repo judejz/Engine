@@ -19,7 +19,7 @@ namespace OHOS {
 namespace NotificationNapi {
 using namespace OHOS::Notification;
 
-void SetNamedPropertyByInteger(napi_env env, napi_value dstObj, int32_t objName, const char *propName)
+void SetNamedPropertyByInteger(napi_env env, napi_value dstObj, int32_t objName, const char* propName)
 {
     napi_value prop = nullptr;
     if (napi_create_int32(env, objName, &prop) == napi_ok) {
@@ -62,5 +62,5 @@ napi_value ConstantInit(napi_env env, napi_value exports)
     ContentTypeInit(env, exports);
     return exports;
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

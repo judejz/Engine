@@ -58,8 +58,7 @@ void XComponentTaskPool::SetRenderNode(const WeakPtr<RenderXComponent>& renderNo
 }
 
 void XComponentTaskPool::NativeXComponentInit(
-    OH_NativeXComponent* nativeXComponent,
-    WeakPtr<NativeXComponentImpl> nativeXComponentImpl)
+    OH_NativeXComponent* nativeXComponent, WeakPtr<NativeXComponentImpl> nativeXComponentImpl)
 {
     auto renderNode = renderNode_.Upgrade();
     if (!renderNode) {

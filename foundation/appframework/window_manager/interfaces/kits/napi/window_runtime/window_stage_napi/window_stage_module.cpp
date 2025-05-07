@@ -26,9 +26,8 @@ extern const char* _binary_window_stage_js_end;
 extern const char* _binary_window_stage_abc_end;
 #endif
 
-
 extern "C" __attribute__((visibility("default"))) void NAPI_application_WindowStage_GetJSCode(
-    const char **buf, int *bufLen)
+    const char** buf, int* bufLen)
 {
     if (buf != nullptr) {
         *buf = _binary_window_stage_js_start;
@@ -41,7 +40,7 @@ extern "C" __attribute__((visibility("default"))) void NAPI_application_WindowSt
 
 // window_stage JS register
 extern "C" __attribute__((visibility("default"))) void NAPI_application_WindowStage_GetABCCode(
-    const char **buf, int *buflen)
+    const char** buf, int* buflen)
 {
     if (buf != nullptr) {
         *buf = _binary_window_stage_abc_start;

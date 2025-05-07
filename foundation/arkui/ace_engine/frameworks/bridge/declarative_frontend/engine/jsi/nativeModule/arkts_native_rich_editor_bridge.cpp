@@ -32,7 +32,7 @@ constexpr int NUM_4 = 4;
 constexpr int NUM_5 = 5;
 constexpr int NUM_6 = 6;
 const std::vector<std::string> TEXT_DETECT_TYPES = { "phoneNum", "url", "email", "location", "datetime" };
-}
+} // namespace
 
 ArkUINativeModuleValue RichEditorBridge::SetEnableDataDetector(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
@@ -61,7 +61,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetEnableDataDetector(ArkUIRuntimeCal
     return panda::JSValueRef::Undefined(vm);
 }
 
-Local<panda::ObjectRef> CreateParagraphStyle(EcmaVM *vm, const TextStyleResult& textStyleResult)
+Local<panda::ObjectRef> CreateParagraphStyle(EcmaVM* vm, const TextStyleResult& textStyleResult)
 {
     auto leadingMarginArray = panda::ArrayRef::New(vm);
     panda::ArrayRef::SetValueAt(vm, leadingMarginArray, NUM_0,
@@ -72,8 +72,8 @@ Local<panda::ObjectRef> CreateParagraphStyle(EcmaVM *vm, const TextStyleResult& 
     Local<JSValueRef> values[] = { panda::NumberRef::New(vm, textStyleResult.textAlign), leadingMarginArray };
     auto returnObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
     if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        returnObject->Set(vm, panda::StringRef::NewFromUtf8(vm, "wordBreak"),
-            panda::NumberRef::New(vm, textStyleResult.wordBreak));
+        returnObject->Set(
+            vm, panda::StringRef::NewFromUtf8(vm, "wordBreak"), panda::NumberRef::New(vm, textStyleResult.wordBreak));
         returnObject->Set(vm, panda::StringRef::NewFromUtf8(vm, "lineBreakStrategy"),
             panda::NumberRef::New(vm, textStyleResult.lineBreakStrategy));
     }
@@ -91,8 +91,7 @@ ArkUINativeModuleValue RichEditorBridge::SetDataDetectorConfig(ArkUIRuntimeCallI
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     if (!typesArg->IsArray(vm)) {
-        GetArkUINodeModifiers()->getRichEditorModifier()->
-            resetRichEditorDataDetectorConfigWithEvent(nativeNode);
+        GetArkUINodeModifiers()->getRichEditorModifier()->resetRichEditorDataDetectorConfigWithEvent(nativeNode);
         return panda::JSValueRef::Undefined(vm);
     }
 
@@ -118,15 +117,14 @@ ArkUINativeModuleValue RichEditorBridge::SetDataDetectorConfig(ArkUIRuntimeCallI
             panda::LocalScope pandaScope(vm);
             panda::TryCatch trycatch(vm);
             PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-            panda::Local<panda::JSValueRef> params[NUM_1] = {
-                panda::StringRef::NewFromUtf8(vm, info.c_str()) };
+            panda::Local<panda::JSValueRef> params[NUM_1] = { panda::StringRef::NewFromUtf8(vm, info.c_str()) };
             func->Call(vm, func.ToLocal(), params, NUM_1);
         };
         arkUITextDetectConfig.onResult = reinterpret_cast<void*>(&callback);
     }
     ParseAIEntityColor(runtimeCallInfo, arkUITextDetectConfig);
-    GetArkUINodeModifiers()->getRichEditorModifier()->
-        setRichEditorDataDetectorConfigWithEvent(nativeNode, &arkUITextDetectConfig);
+    GetArkUINodeModifiers()->getRichEditorModifier()->setRichEditorDataDetectorConfigWithEvent(
+        nativeNode, &arkUITextDetectConfig);
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -164,57 +162,50 @@ ArkUINativeModuleValue RichEditorBridge::ResetDataDetectorConfig(ArkUIRuntimeCal
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    GetArkUINodeModifiers()->getRichEditorModifier()->
-        resetRichEditorDataDetectorConfigWithEvent(nativeNode);
+    GetArkUINodeModifiers()->getRichEditorModifier()->resetRichEditorDataDetectorConfigWithEvent(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
 
-Local<panda::ObjectRef> CreateAbstractSpanResult(EcmaVM *vm, RichEditorAbstractSpanResult& event)
+Local<panda::ObjectRef> CreateAbstractSpanResult(EcmaVM* vm, RichEditorAbstractSpanResult& event)
 {
     const char* spanPositionObjKeys[] = { "spanRange", "spanIndex" };
     auto spanRange = panda::ArrayRef::New(vm);
     panda::ArrayRef::SetValueAt(vm, spanRange, NUM_0, panda::NumberRef::New(vm, event.GetSpanRangeStart()));
     panda::ArrayRef::SetValueAt(vm, spanRange, NUM_1, panda::NumberRef::New(vm, event.GetSpanRangeEnd()));
     Local<JSValueRef> spanPositionObjValues[] = { spanRange, panda::NumberRef::New(vm, event.GetSpanIndex()) };
-    auto spanPositionObj = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(spanPositionObjKeys),
-        spanPositionObjKeys, spanPositionObjValues);
+    auto spanPositionObj = panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(spanPositionObjKeys), spanPositionObjKeys, spanPositionObjValues);
     const char* decorationObjKeys[] = { "type", "color" };
-    Local<JSValueRef> decorationObjValues[] = {
-        panda::NumberRef::New(vm, static_cast<int32_t>(event.GetTextDecoration())),
-        panda::StringRef::NewFromUtf8(vm, event.GetColor().c_str())
-    };
-    auto decorationObj = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(decorationObjKeys),
-        decorationObjKeys, decorationObjValues);
+    Local<JSValueRef> decorationObjValues[] = { panda::NumberRef::New(
+                                                    vm, static_cast<int32_t>(event.GetTextDecoration())),
+        panda::StringRef::NewFromUtf8(vm, event.GetColor().c_str()) };
+    auto decorationObj = panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(decorationObjKeys), decorationObjKeys, decorationObjValues);
 
-    const char* textStyleObjKeys[] = { "fontColor", "fontFeature", "fontSize", "lineHeight",
-        "letterSpacing", "fontStyle", "fontWeight", "fontFamily", "decoration"};
-    Local<JSValueRef> textStyleObjValues[] = {
-        panda::StringRef::NewFromUtf8(vm, event.GetFontColor().c_str()),
+    const char* textStyleObjKeys[] = { "fontColor", "fontFeature", "fontSize", "lineHeight", "letterSpacing",
+        "fontStyle", "fontWeight", "fontFamily", "decoration" };
+    Local<JSValueRef> textStyleObjValues[] = { panda::StringRef::NewFromUtf8(vm, event.GetFontColor().c_str()),
         panda::StringRef::NewFromUtf8(vm, UnParseFontFeatureSetting(event.GetFontFeatures()).c_str()),
-        panda::NumberRef::New(vm, event.GetFontSize()),
-        panda::NumberRef::New(vm, event.GetTextStyle().lineHeight),
+        panda::NumberRef::New(vm, event.GetFontSize()), panda::NumberRef::New(vm, event.GetTextStyle().lineHeight),
         panda::NumberRef::New(vm, event.GetTextStyle().letterSpacing),
         panda::NumberRef::New(vm, static_cast<int32_t>(event.GetFontStyle())),
         panda::NumberRef::New(vm, event.GetFontWeight()),
-        panda::StringRef::NewFromUtf8(vm, event.GetFontFamily().c_str()), decorationObj
-    };
-    auto textStyleObj = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(textStyleObjKeys),
-        textStyleObjKeys, textStyleObjValues);
+        panda::StringRef::NewFromUtf8(vm, event.GetFontFamily().c_str()), decorationObj };
+    auto textStyleObj =
+        panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(textStyleObjKeys), textStyleObjKeys, textStyleObjValues);
     auto offsetInSpan = panda::ArrayRef::New(vm);
     panda::ArrayRef::SetValueAt(vm, offsetInSpan, NUM_0, panda::NumberRef::New(vm, event.OffsetInSpan()));
-    panda::ArrayRef::SetValueAt(vm, offsetInSpan, NUM_1,
-        panda::NumberRef::New(vm, event.OffsetInSpan() + event.GetEraseLength()));
+    panda::ArrayRef::SetValueAt(
+        vm, offsetInSpan, NUM_1, panda::NumberRef::New(vm, event.OffsetInSpan() + event.GetEraseLength()));
 
-    const char* onIMEInputCompleteObjKeys[] = { "spanPosition", "value", "previewText", "textStyle",
-        "offsetInSpan", "paragraphStyle" };
-    Local<JSValueRef> onIMEInputCompleteObjValues[] = {
-        spanPositionObj, panda::StringRef::NewFromUtf8(vm, event.GetValue().c_str()),
-        panda::StringRef::NewFromUtf8(vm, event.GetPreviewText().c_str()),
-        textStyleObj, offsetInSpan,
-        CreateParagraphStyle(vm, event.GetTextStyle())
-    };
-    return panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(onIMEInputCompleteObjKeys),
-        onIMEInputCompleteObjKeys, onIMEInputCompleteObjValues);
+    const char* onIMEInputCompleteObjKeys[] = { "spanPosition", "value", "previewText", "textStyle", "offsetInSpan",
+        "paragraphStyle" };
+    Local<JSValueRef> onIMEInputCompleteObjValues[] = { spanPositionObj,
+        panda::StringRef::NewFromUtf8(vm, event.GetValue().c_str()),
+        panda::StringRef::NewFromUtf8(vm, event.GetPreviewText().c_str()), textStyleObj, offsetInSpan,
+        CreateParagraphStyle(vm, event.GetTextStyle()) };
+    return panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(onIMEInputCompleteObjKeys), onIMEInputCompleteObjKeys, onIMEInputCompleteObjValues);
 }
 
 ArkUINativeModuleValue RichEditorBridge::SetOnIMEInputComplete(ArkUIRuntimeCallInfo* runtimeCallInfo)
@@ -231,17 +222,17 @@ ArkUINativeModuleValue RichEditorBridge::SetOnIMEInputComplete(ArkUIRuntimeCallI
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(RichEditorAbstractSpanResult&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](RichEditorAbstractSpanResult& event) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        auto onIMEInputCompleteObj = CreateAbstractSpanResult(vm, event);
-        onIMEInputCompleteObj->SetNativePointerFieldCount(vm, NUM_1);
-        onIMEInputCompleteObj->SetNativePointerField(vm, NUM_0, static_cast<void*>(&event));
-        panda::Local<panda::JSValueRef> params[NUM_1] = { onIMEInputCompleteObj };
-        func->Call(vm, func.ToLocal(), params, NUM_1);
-    };
+    std::function<void(RichEditorAbstractSpanResult&)> callback =
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](RichEditorAbstractSpanResult& event) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            auto onIMEInputCompleteObj = CreateAbstractSpanResult(vm, event);
+            onIMEInputCompleteObj->SetNativePointerFieldCount(vm, NUM_1);
+            onIMEInputCompleteObj->SetNativePointerField(vm, NUM_0, static_cast<void*>(&event));
+            panda::Local<panda::JSValueRef> params[NUM_1] = { onIMEInputCompleteObj };
+            func->Call(vm, func.ToLocal(), params, NUM_1);
+        };
     GetArkUINodeModifiers()->getRichEditorModifier()->setRichEditorOnIMEInputComplete(
         nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
@@ -286,7 +277,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetCopyOptions(ArkUIRuntimeCallInfo* 
 
 ArkUINativeModuleValue RichEditorBridge::SetOnSelectionChange(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -298,8 +289,8 @@ ArkUINativeModuleValue RichEditorBridge::SetOnSelectionChange(ArkUIRuntimeCallIn
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(const BaseEventInfo* info)> callback =
-        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](const BaseEventInfo* info) {
+    std::function<void(const BaseEventInfo* info)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                                  const BaseEventInfo* info) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
@@ -356,15 +347,14 @@ ArkUINativeModuleValue RichEditorBridge::ResetCaretColor(ArkUIRuntimeCallInfo* r
     return panda::JSValueRef::Undefined(vm);
 }
 
-Local<panda::ObjectRef> CreateTextStyleResult(EcmaVM *vm, const TextStyleResult& textStyleResult)
+Local<panda::ObjectRef> CreateTextStyleResult(EcmaVM* vm, const TextStyleResult& textStyleResult)
 {
     const char* decorationObjKeys[] = { "type", "color" };
-    Local<JSValueRef> decorationObjValues[] = {
-        panda::NumberRef::New(vm, static_cast<int32_t>(textStyleResult.decorationType)),
-        panda::StringRef::NewFromUtf8(vm, textStyleResult.decorationColor.c_str())
-    };
-    auto decorationObj = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(decorationObjKeys),
-        decorationObjKeys, decorationObjValues);
+    Local<JSValueRef> decorationObjValues[] = { panda::NumberRef::New(
+                                                    vm, static_cast<int32_t>(textStyleResult.decorationType)),
+        panda::StringRef::NewFromUtf8(vm, textStyleResult.decorationColor.c_str()) };
+    auto decorationObj = panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(decorationObjKeys), decorationObjKeys, decorationObjValues);
 
     auto leadingMarginArray = panda::ArrayRef::New(vm);
     panda::ArrayRef::SetValueAt(vm, leadingMarginArray, NUM_0,
@@ -372,42 +362,35 @@ Local<panda::ObjectRef> CreateTextStyleResult(EcmaVM *vm, const TextStyleResult&
     panda::ArrayRef::SetValueAt(vm, leadingMarginArray, NUM_1,
         panda::StringRef::NewFromUtf8(vm, textStyleResult.leadingMarginSize[NUM_1].c_str()));
 
-    const char* textStyleObjKeys[] = { "fontColor", "fontFeature", "fontSize", "fontStyle",
-        "lineHeight", "letterSpacing", "fontWeight", "fontFamily", "decoration", "textAlign", "leadingMarginSize" };
-    Local<JSValueRef> textStyleObjValues[] = {
-        panda::StringRef::NewFromUtf8(vm, textStyleResult.fontColor.c_str()),
+    const char* textStyleObjKeys[] = { "fontColor", "fontFeature", "fontSize", "fontStyle", "lineHeight",
+        "letterSpacing", "fontWeight", "fontFamily", "decoration", "textAlign", "leadingMarginSize" };
+    Local<JSValueRef> textStyleObjValues[] = { panda::StringRef::NewFromUtf8(vm, textStyleResult.fontColor.c_str()),
         panda::StringRef::NewFromUtf8(vm, UnParseFontFeatureSetting(textStyleResult.fontFeature).c_str()),
-        panda::NumberRef::New(vm, textStyleResult.fontSize),
-        panda::NumberRef::New(vm, textStyleResult.fontStyle),
-        panda::NumberRef::New(vm, textStyleResult.lineHeight),
-        panda::NumberRef::New(vm, textStyleResult.letterSpacing),
+        panda::NumberRef::New(vm, textStyleResult.fontSize), panda::NumberRef::New(vm, textStyleResult.fontStyle),
+        panda::NumberRef::New(vm, textStyleResult.lineHeight), panda::NumberRef::New(vm, textStyleResult.letterSpacing),
         panda::NumberRef::New(vm, textStyleResult.fontWeight),
         panda::StringRef::NewFromUtf8(vm, textStyleResult.fontFamily.c_str()), decorationObj,
-        panda::NumberRef::New(vm, textStyleResult.textAlign), leadingMarginArray
-    };
-    return panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(textStyleObjKeys),
-        textStyleObjKeys, textStyleObjValues);
+        panda::NumberRef::New(vm, textStyleResult.textAlign), leadingMarginArray };
+    return panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(textStyleObjKeys), textStyleObjKeys, textStyleObjValues);
 }
 
-Local<panda::ObjectRef> CreateSymbolSpanStyleResult(EcmaVM *vm, const SymbolSpanStyle& symbolSpanStyle)
+Local<panda::ObjectRef> CreateSymbolSpanStyleResult(EcmaVM* vm, const SymbolSpanStyle& symbolSpanStyle)
 {
-    const char* symbolSpanStyleObjKeys[] = { "fontColor", "fontFeature", "fontSize", "lineHeight",
-        "letterSpacing", "fontWeight", "renderingStrategy", "effectStrategy" };
-    Local<JSValueRef> symbolSpanStyleObjValues[] = {
-        panda::StringRef::NewFromUtf8(vm, symbolSpanStyle.symbolColor.c_str()),
+    const char* symbolSpanStyleObjKeys[] = { "fontColor", "fontFeature", "fontSize", "lineHeight", "letterSpacing",
+        "fontWeight", "renderingStrategy", "effectStrategy" };
+    Local<JSValueRef> symbolSpanStyleObjValues[] = { panda::StringRef::NewFromUtf8(
+                                                         vm, symbolSpanStyle.symbolColor.c_str()),
         panda::StringRef::NewFromUtf8(vm, UnParseFontFeatureSetting(symbolSpanStyle.fontFeature).c_str()),
-        panda::NumberRef::New(vm, symbolSpanStyle.fontSize),
-        panda::NumberRef::New(vm, symbolSpanStyle.lineHeight),
-        panda::NumberRef::New(vm, symbolSpanStyle.letterSpacing),
-        panda::NumberRef::New(vm, symbolSpanStyle.fontWeight),
+        panda::NumberRef::New(vm, symbolSpanStyle.fontSize), panda::NumberRef::New(vm, symbolSpanStyle.lineHeight),
+        panda::NumberRef::New(vm, symbolSpanStyle.letterSpacing), panda::NumberRef::New(vm, symbolSpanStyle.fontWeight),
         panda::NumberRef::New(vm, symbolSpanStyle.renderingStrategy),
-        panda::NumberRef::New(vm, symbolSpanStyle.effectStrategy)
-    };
-    return panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(symbolSpanStyleObjKeys),
-        symbolSpanStyleObjKeys, symbolSpanStyleObjValues);
+        panda::NumberRef::New(vm, symbolSpanStyle.effectStrategy) };
+    return panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(symbolSpanStyleObjKeys), symbolSpanStyleObjKeys, symbolSpanStyleObjValues);
 }
 
-Local<panda::ArrayRef> CreateResourceObjectParam(EcmaVM *vm, const std::vector<ResourceObjectParams>& params)
+Local<panda::ArrayRef> CreateResourceObjectParam(EcmaVM* vm, const std::vector<ResourceObjectParams>& params)
 {
     auto size = static_cast<int32_t>(params.size());
     auto valueResourceObj = panda::ArrayRef::New(vm, size);
@@ -424,68 +407,62 @@ Local<panda::ArrayRef> CreateResourceObjectParam(EcmaVM *vm, const std::vector<R
             type = panda::StringRef::NewFromUtf8(vm, "ResourceObjectParamType::NONE");
         }
         Local<JSValueRef> valueResourceItemValues[] = { type,
-            panda::StringRef::NewFromUtf8(vm, params[i].value->c_str())
-        };
-        auto valueResourceItem = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(valueResourceItemKeys),
-            valueResourceItemKeys, valueResourceItemValues);
+            panda::StringRef::NewFromUtf8(vm, params[i].value->c_str()) };
+        auto valueResourceItem = panda::ObjectRef::NewWithNamedProperties(
+            vm, ArraySize(valueResourceItemKeys), valueResourceItemKeys, valueResourceItemValues);
         panda::ArrayRef::SetValueAt(vm, valueResourceObj, i, valueResourceItem);
     }
     return valueResourceObj;
 }
 
-Local<panda::ObjectRef> CreateValueResource(EcmaVM *vm, const RefPtr<ResourceObject>& valueResource)
+Local<panda::ObjectRef> CreateValueResource(EcmaVM* vm, const RefPtr<ResourceObject>& valueResource)
 {
     const char* valueResourceKeys[] = { "bundleName", "moduleName", "id", "params", "type" };
-    Local<JSValueRef> valueResourceValues[] = {
-        panda::StringRef::NewFromUtf8(vm, valueResource->GetBundleName().c_str()),
+    Local<JSValueRef> valueResourceValues[] = { panda::StringRef::NewFromUtf8(
+                                                    vm, valueResource->GetBundleName().c_str()),
         panda::StringRef::NewFromUtf8(vm, valueResource->GetModuleName().c_str()),
-        panda::NumberRef::New(vm, valueResource->GetId()),
-        CreateResourceObjectParam(vm, valueResource->GetParams()),
-        panda::NumberRef::New(vm, valueResource->GetType())
-    };
-    return panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(valueResourceKeys),
-        valueResourceKeys, valueResourceValues);
+        panda::NumberRef::New(vm, valueResource->GetId()), CreateResourceObjectParam(vm, valueResource->GetParams()),
+        panda::NumberRef::New(vm, valueResource->GetType()) };
+    return panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(valueResourceKeys), valueResourceKeys, valueResourceValues);
 }
 
-Local<panda::ObjectRef> CreateImageStyleResult(EcmaVM *vm, const ImageStyleResult& imageStyleResult)
+Local<panda::ObjectRef> CreateImageStyleResult(EcmaVM* vm, const ImageStyleResult& imageStyleResult)
 {
     const char* layoutStyleObjKeys[] = { "borderRadius", "margin" };
-    Local<JSValueRef> layoutStyleObjValues[] = {
-        panda::StringRef::NewFromUtf8(vm, imageStyleResult.borderRadius.c_str()),
-        panda::StringRef::NewFromUtf8(vm, imageStyleResult.margin.c_str())
-    };
-    auto layoutStyleObj = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(layoutStyleObjKeys),
-        layoutStyleObjKeys, layoutStyleObjValues);
+    Local<JSValueRef> layoutStyleObjValues[] = { panda::StringRef::NewFromUtf8(
+                                                     vm, imageStyleResult.borderRadius.c_str()),
+        panda::StringRef::NewFromUtf8(vm, imageStyleResult.margin.c_str()) };
+    auto layoutStyleObj = panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(layoutStyleObjKeys), layoutStyleObjKeys, layoutStyleObjValues);
 
     auto sizeArray = panda::ArrayRef::New(vm);
     panda::ArrayRef::SetValueAt(vm, sizeArray, NUM_0, panda::NumberRef::New(vm, imageStyleResult.size[NUM_0]));
     panda::ArrayRef::SetValueAt(vm, sizeArray, NUM_1, panda::NumberRef::New(vm, imageStyleResult.size[NUM_1]));
 
     const char* imageSpanStyleObjKeys[] = { "size", "verticalAlign", "objectFit", "layoutStyle" };
-    Local<JSValueRef> imageSpanStyleObjValues[] = {
-        sizeArray, panda::NumberRef::New(vm, imageStyleResult.verticalAlign),
-        panda::NumberRef::New(vm, imageStyleResult.objectFit), layoutStyleObj
-    };
-    return panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(imageSpanStyleObjKeys),
-        imageSpanStyleObjKeys, imageSpanStyleObjValues);
+    Local<JSValueRef> imageSpanStyleObjValues[] = { sizeArray,
+        panda::NumberRef::New(vm, imageStyleResult.verticalAlign),
+        panda::NumberRef::New(vm, imageStyleResult.objectFit), layoutStyleObj };
+    return panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(imageSpanStyleObjKeys), imageSpanStyleObjKeys, imageSpanStyleObjValues);
 }
 
-Local<panda::ObjectRef> CreateSpanResultObject(EcmaVM *vm, const ResultObject& resultObject)
+Local<panda::ObjectRef> CreateSpanResultObject(EcmaVM* vm, const ResultObject& resultObject)
 {
     auto offsetArray = panda::ArrayRef::New(vm);
     panda::ArrayRef::SetValueAt(vm, offsetArray, NUM_0, panda::NumberRef::New(vm, resultObject.offsetInSpan[NUM_0]));
     panda::ArrayRef::SetValueAt(vm, offsetArray, NUM_1, panda::NumberRef::New(vm, resultObject.offsetInSpan[NUM_1]));
     auto spanRangeArray = panda::ArrayRef::New(vm);
-    panda::ArrayRef::SetValueAt(vm, spanRangeArray, NUM_0,
-        panda::NumberRef::New(vm, resultObject.spanPosition.spanRange[NUM_0]));
-    panda::ArrayRef::SetValueAt(vm, spanRangeArray, NUM_1,
-        panda::NumberRef::New(vm, resultObject.spanPosition.spanRange[NUM_1]));
+    panda::ArrayRef::SetValueAt(
+        vm, spanRangeArray, NUM_0, panda::NumberRef::New(vm, resultObject.spanPosition.spanRange[NUM_0]));
+    panda::ArrayRef::SetValueAt(
+        vm, spanRangeArray, NUM_1, panda::NumberRef::New(vm, resultObject.spanPosition.spanRange[NUM_1]));
     const char* spanPositionObjKeys[] = { "spanIndex", "spanRange" };
-    Local<JSValueRef> spanPositionObjValues[] = {
-        panda::NumberRef::New(vm, resultObject.spanPosition.spanIndex), spanRangeArray
-    };
-    auto spanPositionObj = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(spanPositionObjKeys),
-        spanPositionObjKeys, spanPositionObjValues);
+    Local<JSValueRef> spanPositionObjValues[] = { panda::NumberRef::New(vm, resultObject.spanPosition.spanIndex),
+        spanRangeArray };
+    auto spanPositionObj = panda::ObjectRef::NewWithNamedProperties(
+        vm, ArraySize(spanPositionObjKeys), spanPositionObjKeys, spanPositionObjValues);
 
     auto resultObj = panda::ObjectRef::New(vm);
     resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "offsetInSpan"), offsetArray);
@@ -493,10 +470,10 @@ Local<panda::ObjectRef> CreateSpanResultObject(EcmaVM *vm, const ResultObject& r
     if (resultObject.type == SelectSpanType::TYPESPAN) {
         resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "value"),
             panda::StringRef::NewFromUtf8(vm, resultObject.valueString.c_str()));
-        resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "textStyle"),
-            CreateTextStyleResult(vm, resultObject.textStyle));
-        resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "paragraphStyle"),
-            CreateParagraphStyle(vm, resultObject.textStyle));
+        resultObj->Set(
+            vm, panda::StringRef::NewFromUtf8(vm, "textStyle"), CreateTextStyleResult(vm, resultObject.textStyle));
+        resultObj->Set(
+            vm, panda::StringRef::NewFromUtf8(vm, "paragraphStyle"), CreateParagraphStyle(vm, resultObject.textStyle));
     } else if (resultObject.type == SelectSpanType::TYPESYMBOLSPAN) {
         resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "value"),
             panda::StringRef::NewFromUtf8(vm, resultObject.valueString.c_str()));
@@ -506,7 +483,7 @@ Local<panda::ObjectRef> CreateSpanResultObject(EcmaVM *vm, const ResultObject& r
             CreateValueResource(vm, resultObject.valueResource));
     } else if (resultObject.type == SelectSpanType::TYPEIMAGE) {
         if (resultObject.valuePixelMap) {
-#if defined (PIXEL_MAP_SUPPORTED)
+#if defined(PIXEL_MAP_SUPPORTED)
             auto jsPixmap = Framework::ConvertPixmap(resultObject.valuePixelMap);
             if (!jsPixmap->IsUndefined()) {
                 resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "valuePixelMap"),
@@ -517,14 +494,14 @@ Local<panda::ObjectRef> CreateSpanResultObject(EcmaVM *vm, const ResultObject& r
             resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "valueResourceStr"),
                 panda::StringRef::NewFromUtf8(vm, resultObject.valueString.c_str()));
         }
-        resultObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "imageStyle"),
-            CreateImageStyleResult(vm, resultObject.imageStyle));
+        resultObj->Set(
+            vm, panda::StringRef::NewFromUtf8(vm, "imageStyle"), CreateImageStyleResult(vm, resultObject.imageStyle));
     }
 
     return resultObj;
 }
 
-void CreatSelectEvent(EcmaVM *vm, const BaseEventInfo* info, panda::Local<panda::JSValueRef> params[])
+void CreatSelectEvent(EcmaVM* vm, const BaseEventInfo* info, panda::Local<panda::JSValueRef> params[])
 {
     const auto* selectInfo = TypeInfoHelper::DynamicCast<SelectionInfo>(info);
     if (!selectInfo) {
@@ -534,10 +511,10 @@ void CreatSelectEvent(EcmaVM *vm, const BaseEventInfo* info, panda::Local<panda:
     const char* keys[] = { "selection", "spans" };
     auto selectionArray = panda::ArrayRef::New(vm, NUM_2);
     auto selectionObjValue = selectInfo->GetSelection();
-    panda::ArrayRef::SetValueAt(vm, selectionArray, NUM_0,
-        panda::NumberRef::New(vm, selectionObjValue.selection[NUM_0]));
-    panda::ArrayRef::SetValueAt(vm, selectionArray, NUM_1,
-        panda::NumberRef::New(vm, selectionObjValue.selection[NUM_1]));
+    panda::ArrayRef::SetValueAt(
+        vm, selectionArray, NUM_0, panda::NumberRef::New(vm, selectionObjValue.selection[NUM_0]));
+    panda::ArrayRef::SetValueAt(
+        vm, selectionArray, NUM_1, panda::NumberRef::New(vm, selectionObjValue.selection[NUM_1]));
 
     auto spanObjectArray = panda::ArrayRef::New(vm);
     auto idx = 0;
@@ -551,7 +528,7 @@ void CreatSelectEvent(EcmaVM *vm, const BaseEventInfo* info, panda::Local<panda:
 
 ArkUINativeModuleValue RichEditorBridge::SetOnSelect(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -563,8 +540,8 @@ ArkUINativeModuleValue RichEditorBridge::SetOnSelect(ArkUIRuntimeCallInfo* runti
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(const BaseEventInfo* info)> callback =
-        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](const BaseEventInfo* info) {
+    std::function<void(const BaseEventInfo* info)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                                  const BaseEventInfo* info) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
@@ -589,7 +566,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetOnSelect(ArkUIRuntimeCallInfo* run
 
 ArkUINativeModuleValue RichEditorBridge::SetOnSubmit(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -601,21 +578,20 @@ ArkUINativeModuleValue RichEditorBridge::SetOnSubmit(ArkUIRuntimeCallInfo* runti
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(int32_t, NG::TextFieldCommonEvent&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](int32_t key, NG::TextFieldCommonEvent& event) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        const char* keys[] = { "text", "keepEditableState" };
-        Local<JSValueRef> values[] = { panda::StringRef::NewFromUtf8(vm, event.GetText().c_str()),
-            panda::FunctionRef::New(vm, Framework::JSRichEditor::JsKeepEditableState) };
-        auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
-        eventObject->SetNativePointerFieldCount(vm, NUM_1);
-        eventObject->SetNativePointerField(vm, 0, static_cast<void*>(&event));
-        panda::Local<panda::JSValueRef> params[NUM_2] = {
-            panda::IntegerRef::New(vm, key), eventObject };
-        func->Call(vm, func.ToLocal(), params, NUM_2);
-    };
+    std::function<void(int32_t, NG::TextFieldCommonEvent&)> callback =
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](int32_t key, NG::TextFieldCommonEvent& event) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            const char* keys[] = { "text", "keepEditableState" };
+            Local<JSValueRef> values[] = { panda::StringRef::NewFromUtf8(vm, event.GetText().c_str()),
+                panda::FunctionRef::New(vm, Framework::JSRichEditor::JsKeepEditableState) };
+            auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
+            eventObject->SetNativePointerFieldCount(vm, NUM_1);
+            eventObject->SetNativePointerField(vm, 0, static_cast<void*>(&event));
+            panda::Local<panda::JSValueRef> params[NUM_2] = { panda::IntegerRef::New(vm, key), eventObject };
+            func->Call(vm, func.ToLocal(), params, NUM_2);
+        };
     GetArkUINodeModifiers()->getRichEditorModifier()->setRichEditorOnSubmit(
         nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
@@ -633,7 +609,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetOnSubmit(ArkUIRuntimeCallInfo* run
 
 ArkUINativeModuleValue RichEditorBridge::SetAboutToIMEInput(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -647,21 +623,21 @@ ArkUINativeModuleValue RichEditorBridge::SetAboutToIMEInput(ArkUIRuntimeCallInfo
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
     std::function<bool(const RichEditorInsertValue&)> callback =
         [vm, frameNode, func = panda::CopyableGlobal(vm, func)](const RichEditorInsertValue& insertValue) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        const char* keys[] = { "insertOffset", "insertValue", "previewText" };
-        Local<JSValueRef> values[] = { panda::NumberRef::New(vm, insertValue.GetInsertOffset()),
-            panda::StringRef::NewFromUtf8(vm, insertValue.GetInsertValue().c_str()),
-            panda::StringRef::NewFromUtf8(vm, insertValue.GetPreviewText().c_str()) };
-        auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
-        panda::Local<panda::JSValueRef> params[NUM_1] = { eventObject };
-        auto ret = func->Call(vm, func.ToLocal(), params, NUM_1);
-        if (ret->IsBoolean()) {
-            return ret->ToBoolean(vm)->Value();
-        }
-        return true;
-    };
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            const char* keys[] = { "insertOffset", "insertValue", "previewText" };
+            Local<JSValueRef> values[] = { panda::NumberRef::New(vm, insertValue.GetInsertOffset()),
+                panda::StringRef::NewFromUtf8(vm, insertValue.GetInsertValue().c_str()),
+                panda::StringRef::NewFromUtf8(vm, insertValue.GetPreviewText().c_str()) };
+            auto eventObject = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keys), keys, values);
+            panda::Local<panda::JSValueRef> params[NUM_1] = { eventObject };
+            auto ret = func->Call(vm, func.ToLocal(), params, NUM_1);
+            if (ret->IsBoolean()) {
+                return ret->ToBoolean(vm)->Value();
+            }
+            return true;
+        };
     GetArkUINodeModifiers()->getRichEditorModifier()->setRichEditorAboutToIMEInput(
         nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
@@ -760,13 +736,11 @@ ArkUINativeModuleValue RichEditorBridge::SetOnEditingChange(ArkUIRuntimeCallInfo
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(bool)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](bool isInEditStatus) {
+    std::function<void(bool)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](bool isInEditStatus) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
-        panda::Local<panda::JSValueRef> params[NUM_1] = {
-            panda::BooleanRef::New(vm, isInEditStatus) };
+        panda::Local<panda::JSValueRef> params[NUM_1] = { panda::BooleanRef::New(vm, isInEditStatus) };
         func->Call(vm, func.ToLocal(), params, NUM_1);
     };
     GetArkUINodeModifiers()->getRichEditorModifier()->setOnEditingChange(
@@ -811,7 +785,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetSelectedBackgroundColor(ArkUIRunti
     return panda::JSValueRef::Undefined(vm);
 }
 
-void CreateCommonEvent(EcmaVM *vm, TextCommonEvent& event, panda::Local<panda::JSValueRef> params[])
+void CreateCommonEvent(EcmaVM* vm, TextCommonEvent& event, panda::Local<panda::JSValueRef> params[])
 {
     auto eventObject = panda::ObjectRef::New(vm);
     eventObject->SetNativePointerFieldCount(vm, NUM_1);
@@ -823,7 +797,7 @@ void CreateCommonEvent(EcmaVM *vm, TextCommonEvent& event, panda::Local<panda::J
 
 ArkUINativeModuleValue RichEditorBridge::SetOnPaste(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -835,8 +809,8 @@ ArkUINativeModuleValue RichEditorBridge::SetOnPaste(ArkUIRuntimeCallInfo* runtim
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(TextCommonEvent&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](TextCommonEvent& event) {
+    std::function<void(TextCommonEvent&)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                         TextCommonEvent& event) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
@@ -861,7 +835,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetOnPaste(ArkUIRuntimeCallInfo* runt
 
 ArkUINativeModuleValue RichEditorBridge::SetOnCut(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -873,8 +847,8 @@ ArkUINativeModuleValue RichEditorBridge::SetOnCut(ArkUIRuntimeCallInfo* runtimeC
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(TextCommonEvent&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](TextCommonEvent& event) {
+    std::function<void(TextCommonEvent&)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                         TextCommonEvent& event) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
@@ -899,7 +873,7 @@ ArkUINativeModuleValue RichEditorBridge::ResetOnCut(ArkUIRuntimeCallInfo* runtim
 
 ArkUINativeModuleValue RichEditorBridge::SetOnCopy(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(NUM_0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(NUM_1);
@@ -911,8 +885,8 @@ ArkUINativeModuleValue RichEditorBridge::SetOnCopy(ArkUIRuntimeCallInfo* runtime
         return panda::JSValueRef::Undefined(vm);
     }
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(TextCommonEvent&)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](TextCommonEvent& event) {
+    std::function<void(TextCommonEvent&)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                         TextCommonEvent& event) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
@@ -961,4 +935,4 @@ ArkUINativeModuleValue RichEditorBridge::ResetEnterKeyType(ArkUIRuntimeCallInfo*
     GetArkUINodeModifiers()->getRichEditorModifier()->resetRichEditorEnterKeyType(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

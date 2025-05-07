@@ -31,7 +31,7 @@ namespace HttpPlugin {
 namespace {
 constexpr int DEFAULT_BUFFER_SIZE = 200 * 1024;
 constexpr int ERROR_COUNT = 5;
-}
+} // namespace
 
 std::shared_ptr<SourcePlugin> HttpSourcePluginCreater(const std::string& name)
 {
@@ -45,19 +45,16 @@ Status HttpSourceRegister(std::shared_ptr<Register> reg)
     definition.description = "Http source";
     definition.rank = 100; // 100
     Capability capability;
-    capability.AppendFixedKey<std::vector<ProtocolType>>(Tag::MEDIA_PROTOCOL_TYPE,
-        {ProtocolType::HTTP, ProtocolType::HTTPS});
+    capability.AppendFixedKey<std::vector<ProtocolType>>(
+        Tag::MEDIA_PROTOCOL_TYPE, { ProtocolType::HTTP, ProtocolType::HTTPS });
     definition.AddInCaps(capability);
     definition.SetCreator(HttpSourcePluginCreater);
     return reg->AddPlugin(definition);
 }
 PLUGIN_DEFINITION(HttpSource, LicenseType::APACHE_V2, HttpSourceRegister, [] {});
 
-HttpSourcePlugin::HttpSourcePlugin(const std::string &name) noexcept
-    : SourcePlugin(std::move(name)),
-      bufferSize_(DEFAULT_BUFFER_SIZE),
-      waterline_(0),
-      downloader_(nullptr)
+HttpSourcePlugin::HttpSourcePlugin(const std::string& name) noexcept
+    : SourcePlugin(std::move(name)), bufferSize_(DEFAULT_BUFFER_SIZE), waterline_(0), downloader_(nullptr)
 {
     MEDIA_LOG_D("HttpSourcePlugin enter.");
 }
@@ -154,13 +151,13 @@ Status HttpSourcePlugin::Resume()
 
 #undef ERROR_INVALID_PARAMETER
 
-Status HttpSourcePlugin::GetParameter(std::shared_ptr<Meta> &meta)
+Status HttpSourcePlugin::GetParameter(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("GetParameter enter.");
     return Status::OK;
 }
 
-Status HttpSourcePlugin::SetParameter(const std::shared_ptr<Meta> &meta)
+Status HttpSourcePlugin::SetParameter(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("SetParameter enter.");
     meta->GetData(Tag::BUFFERING_SIZE, bufferSize_);
@@ -222,14 +219,14 @@ void HttpSourcePlugin::SetDownloaderBySource(std::shared_ptr<MediaSource> source
     } else if (uri_.compare(0, 4, "http") == 0) { // 0 : position, 4: count
         if (playStrategy != nullptr && playStrategy->duration > 0) {
             uint32_t expectDuration = playStrategy->duration;
-            downloader_ = std::make_shared<DownloadMonitor>(std::make_shared<HttpMediaDownloader>
-                                                            (source->GetSourceUri(), expectDuration));
+            downloader_ = std::make_shared<DownloadMonitor>(
+                std::make_shared<HttpMediaDownloader>(source->GetSourceUri(), expectDuration));
         } else {
-            downloader_ = std::make_shared<DownloadMonitor>(std::make_shared<HttpMediaDownloader>
-                                                            (source->GetSourceUri()));
+            downloader_ =
+                std::make_shared<DownloadMonitor>(std::make_shared<HttpMediaDownloader>(source->GetSourceUri()));
         }
     }
-    if (mimeType_== AVMimeTypes::APPLICATION_M3U8) {
+    if (mimeType_ == AVMimeTypes::APPLICATION_M3U8) {
         downloader_ = std::make_shared<DownloadMonitor>(std::make_shared<HlsMediaDownloader>(mimeType_));
     }
     if (downloader_ != nullptr) {
@@ -261,7 +258,7 @@ Status HttpSourcePlugin::Read(int32_t streamId, std::shared_ptr<Buffer>& buffer,
         buffer = std::make_shared<Buffer>();
     }
 
-    std::shared_ptr<Memory>bufData;
+    std::shared_ptr<Memory> bufData;
     if (buffer->IsEmpty()) {
         MEDIA_LOG_W("buffer is empty.");
         bufData = buffer->AllocMemory(nullptr, expectedLen);
@@ -282,12 +279,9 @@ Status HttpSourcePlugin::Read(int32_t streamId, std::shared_ptr<Buffer>& buffer,
     buffer->streamID = readDataInfo.nextStreamId_;
 
     bufData->UpdateDataSize(readDataInfo.realReadLength_);
-    MEDIA_LOG_D("Read finished, read size = "
-    PUBLIC_LOG_ZU
-    ", nextStreamId = "
-    PUBLIC_LOG_D32
-    ", isDownloadDone "
-    PUBLIC_LOG_D32, bufData->GetSize(), readDataInfo.nextStreamId_, readDataInfo.isEos_);
+    MEDIA_LOG_D("Read finished, read size = " PUBLIC_LOG_ZU ", nextStreamId = " PUBLIC_LOG_D32
+                ", isDownloadDone " PUBLIC_LOG_D32,
+        bufData->GetSize(), readDataInfo.nextStreamId_, readDataInfo.isEos_);
     return result;
 }
 
@@ -330,7 +324,8 @@ Status HttpSourcePlugin::SeekTo(uint64_t offset)
         MEDIA_LOG_I("SeekTo enter fail, content = " PUBLIC_LOG_ZU, downloader_->GetContentLength());
         seekErrorCount_++;
         if (seekErrorCount_ > ERROR_COUNT) {
-            callback_->OnEvent({PluginEventType::CLIENT_ERROR, {NetworkClientErrorCode::ERROR_TIME_OUT}, "seek error"});
+            callback_->OnEvent(
+                { PluginEventType::CLIENT_ERROR, { NetworkClientErrorCode::ERROR_TIME_OUT }, "seek error" });
         }
         FALSE_RETURN_V(offset <= downloader_->GetContentLength(), Status::ERROR_INVALID_PARAMETER);
     }
@@ -348,7 +343,6 @@ Status HttpSourcePlugin::SeekToTime(int64_t seekTime, SeekMode mode)
     FALSE_RETURN_V(downloader->SeekToTime(seekTime, mode), Status::ERROR_UNKNOWN);
     return Status::OK;
 }
-
 
 void HttpSourcePlugin::CloseUri(bool isAsync)
 {
@@ -413,9 +407,7 @@ void HttpSourcePlugin::SetDemuxerState(int32_t streamId)
     }
 }
 
-void HttpSourcePlugin::SetDownloadErrorState()
-{
-}
+void HttpSourcePlugin::SetDownloadErrorState() {}
 
 Status HttpSourcePlugin::SetCurrentBitRate(int32_t bitRate, int32_t streamID)
 {
@@ -426,7 +418,7 @@ Status HttpSourcePlugin::SetCurrentBitRate(int32_t bitRate, int32_t streamID)
     }
     return downloader_->SetCurrentBitRate(bitRate, streamID);
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

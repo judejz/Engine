@@ -27,8 +27,8 @@ namespace OHOS {
 namespace Rosen {
 using namespace AbilityRuntime;
 
-napi_value RSWindowAnimationUtils::CreateJsWindowAnimationTarget(napi_env env,
-    const sptr<RSWindowAnimationTarget>& target)
+napi_value RSWindowAnimationUtils::CreateJsWindowAnimationTarget(
+    napi_env env, const sptr<RSWindowAnimationTarget>& target)
 {
     WALOGD("Create!");
     if (target == nullptr) {
@@ -63,8 +63,8 @@ napi_value RSWindowAnimationUtils::CreateJsWindowAnimationTarget(napi_env env,
     return objValue;
 }
 
-napi_value RSWindowAnimationUtils::CreateJsWindowAnimationTargetArray(napi_env env,
-    const std::vector<sptr<RSWindowAnimationTarget>>& targets)
+napi_value RSWindowAnimationUtils::CreateJsWindowAnimationTargetArray(
+    napi_env env, const std::vector<sptr<RSWindowAnimationTarget>>& targets)
 {
     WALOGD("Create!");
     napi_value array = nullptr;
@@ -117,7 +117,7 @@ napi_value RSWindowAnimationUtils::CreateJsWindowAnimationFinishedCallback(
         nativeFinishedCallback->OnAnimationFinished();
         return CreateUndefined(env);
     };
-    const char *moduleName = "RSWindowAnimationUtils";
+    const char* moduleName = "RSWindowAnimationUtils";
     BindNativeFunction(env, object, "onAnimationFinish", moduleName, jsFinishedCallback);
     return objValue;
 }

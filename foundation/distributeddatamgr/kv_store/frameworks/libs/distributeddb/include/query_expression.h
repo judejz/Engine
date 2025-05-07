@@ -24,7 +24,7 @@
 #include "types_export.h"
 
 namespace DistributedDB {
-enum class QueryValueType: int32_t {
+enum class QueryValueType : int32_t {
     VALUE_TYPE_INVALID = -1,
     VALUE_TYPE_NULL,
     VALUE_TYPE_BOOL,
@@ -69,45 +69,41 @@ struct QueryObjNode {
     std::vector<FieldValue> fieldValue = {};
     bool IsValid()
     {
-        return operFlag != QueryObjType::OPER_ILLEGAL &&
-            type != QueryValueType::VALUE_TYPE_INVALID;
+        return operFlag != QueryObjType::OPER_ILLEGAL && type != QueryValueType::VALUE_TYPE_INVALID;
     }
 };
 
-enum class WriteTimeSort : int32_t {
-    TIMESTAMP_ASC = 1,
-    TIMESTAMP_DESC
-};
+enum class WriteTimeSort : int32_t { TIMESTAMP_ASC = 1, TIMESTAMP_DESC };
 
 class QueryExpression final {
 public:
     DB_SYMBOL QueryExpression();
     DB_SYMBOL ~QueryExpression() {};
 
-    void EqualTo(const std::string &field, const QueryValueType type, const FieldValue &value);
+    void EqualTo(const std::string& field, const QueryValueType type, const FieldValue& value);
 
-    void NotEqualTo(const std::string &field, const QueryValueType type, const FieldValue &value);
+    void NotEqualTo(const std::string& field, const QueryValueType type, const FieldValue& value);
 
-    void GreaterThan(const std::string &field, const QueryValueType type, const FieldValue &value);
+    void GreaterThan(const std::string& field, const QueryValueType type, const FieldValue& value);
 
-    void LessThan(const std::string &field, const QueryValueType type, const FieldValue &value);
+    void LessThan(const std::string& field, const QueryValueType type, const FieldValue& value);
 
-    void GreaterThanOrEqualTo(const std::string &field, const QueryValueType type, const FieldValue &value);
+    void GreaterThanOrEqualTo(const std::string& field, const QueryValueType type, const FieldValue& value);
 
-    void LessThanOrEqualTo(const std::string &field, const QueryValueType type, const FieldValue &value);
+    void LessThanOrEqualTo(const std::string& field, const QueryValueType type, const FieldValue& value);
 
-    void OrderBy(const std::string &field, bool isAsc);
+    void OrderBy(const std::string& field, bool isAsc);
 
     void Limit(int number, int offset);
 
-    void Like(const std::string &field, const std::string &value);
-    void NotLike(const std::string &field, const std::string &value);
+    void Like(const std::string& field, const std::string& value);
+    void NotLike(const std::string& field, const std::string& value);
 
-    void In(const std::string &field, const QueryValueType type, const std::vector<FieldValue> &values);
-    void NotIn(const std::string &field, const QueryValueType type, const std::vector<FieldValue> &values);
+    void In(const std::string& field, const QueryValueType type, const std::vector<FieldValue>& values);
+    void NotIn(const std::string& field, const QueryValueType type, const std::vector<FieldValue>& values);
 
-    void IsNull(const std::string &field);
-    void IsNotNull(const std::string &field);
+    void IsNull(const std::string& field);
+    void IsNotNull(const std::string& field);
 
     void And();
 
@@ -119,11 +115,11 @@ public:
 
     void Reset();
 
-    void QueryByPrefixKey(const std::vector<uint8_t> &key);
+    void QueryByPrefixKey(const std::vector<uint8_t>& key);
 
-    void QueryBySuggestIndex(const std::string &indexName);
+    void QueryBySuggestIndex(const std::string& indexName);
 
-    void QueryByKeyRange(const std::vector<uint8_t> &keyBegin, const std::vector<uint8_t> &keyEnd);
+    void QueryByKeyRange(const std::vector<uint8_t>& keyBegin, const std::vector<uint8_t>& keyEnd);
 
     std::vector<uint8_t> GetPreFixKey() const;
 
@@ -131,16 +127,16 @@ public:
 
     std::vector<uint8_t> GetEndKey() const;
 
-    void SetTableName(const std::string &tableName);
-    const std::string &GetTableName();
+    void SetTableName(const std::string& tableName);
+    const std::string& GetTableName();
     bool IsTableNameSpecified() const;
 
     std::string GetSuggestIndex() const;
 
-    const std::set<Key> &GetKeys() const;
-    void InKeys(const std::set<Key> &keys);
+    const std::set<Key>& GetKeys() const;
+    void InKeys(const std::set<Key>& keys);
 
-    const std::list<QueryObjNode> &GetQueryExpression();
+    const std::list<QueryObjNode>& GetQueryExpression();
 
     void SetErrFlag(bool flag);
     bool GetErrFlag();
@@ -149,15 +145,16 @@ public:
     void SetSortType(bool isAsc);
 
     std::vector<std::string> GetTables();
-    void SetTables(const std::vector<std::string> &tableNames);
+    void SetTables(const std::vector<std::string>& tableNames);
 
-    void From(const std::string &tableName);
+    void From(const std::string& tableName);
     int GetExpressionStatus() const;
     std::vector<QueryExpression> GetQueryExpressions() const;
     int RangeParamCheck() const;
+
 private:
-    void AssemblyQueryInfo(const QueryObjType queryOperType, const std::string &field,
-        const QueryValueType type, const std::vector<FieldValue> &value, bool isNeedFieldPath);
+    void AssemblyQueryInfo(const QueryObjType queryOperType, const std::string& field, const QueryValueType type,
+        const std::vector<FieldValue>& value, bool isNeedFieldPath);
 
     void SetNotSupportIfFromTables();
 
@@ -187,32 +184,32 @@ private:
 // specialize for double
 class GetQueryValueType {
 public:
-    static QueryValueType GetFieldTypeAndValue(const double &queryValue, FieldValue &fieldValue)
+    static QueryValueType GetFieldTypeAndValue(const double& queryValue, FieldValue& fieldValue)
     {
         fieldValue.doubleValue = queryValue;
         return QueryValueType::VALUE_TYPE_DOUBLE;
     }
-    static QueryValueType GetFieldTypeAndValue(const int &queryValue, FieldValue &fieldValue)
+    static QueryValueType GetFieldTypeAndValue(const int& queryValue, FieldValue& fieldValue)
     {
         fieldValue.integerValue = queryValue;
         return QueryValueType::VALUE_TYPE_INTEGER;
     }
-    static QueryValueType GetFieldTypeAndValue(const int64_t &queryValue, FieldValue &fieldValue)
+    static QueryValueType GetFieldTypeAndValue(const int64_t& queryValue, FieldValue& fieldValue)
     {
         fieldValue.longValue = queryValue;
         return QueryValueType::VALUE_TYPE_LONG;
     }
-    static QueryValueType GetFieldTypeAndValue(const bool &queryValue, FieldValue &fieldValue)
+    static QueryValueType GetFieldTypeAndValue(const bool& queryValue, FieldValue& fieldValue)
     {
         fieldValue.boolValue = queryValue;
         return QueryValueType::VALUE_TYPE_BOOL;
     }
-    static QueryValueType GetFieldTypeAndValue(const std::string &queryValue, FieldValue &fieldValue)
+    static QueryValueType GetFieldTypeAndValue(const std::string& queryValue, FieldValue& fieldValue)
     {
         fieldValue.stringValue = queryValue;
         return QueryValueType::VALUE_TYPE_STRING;
     }
-    static QueryValueType GetFieldTypeAndValue(const char *queryValue, FieldValue &fieldValue)
+    static QueryValueType GetFieldTypeAndValue(const char* queryValue, FieldValue& fieldValue)
     {
         if (queryValue == nullptr) {
             return QueryValueType::VALUE_TYPE_STRING;
@@ -221,5 +218,5 @@ public:
         return QueryValueType::VALUE_TYPE_STRING;
     }
 };
-} // DistributedDB
+} // namespace DistributedDB
 #endif // DISTRIBUTEDDB_QUERY_EXPRESSION_H

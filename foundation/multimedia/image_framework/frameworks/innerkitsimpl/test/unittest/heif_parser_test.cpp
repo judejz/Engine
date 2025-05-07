@@ -38,7 +38,7 @@ HWTEST_F(HeifParserTest, ReadTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "HeifParserTest: ReadTest001 start";
     HeifBufferInputStream heifBuffer(nullptr, 0, true);
-    void *data = nullptr;
+    void* data = nullptr;
     size_t size = 0;
     heifBuffer.pos_ = 1;
     heifBuffer.copied_ = true;
@@ -300,7 +300,7 @@ HWTEST_F(HeifParserTest, GetItemDataTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserTest: GetItemDataTest001 start";
     HeifParser heifParser;
     heif_item_id itemId = 1;
-    std::vector<uint8_t> *out = nullptr;
+    std::vector<uint8_t>* out = nullptr;
     heif_header_option option = heif_header_option::heif_header_data;
     heifParser.infeBoxes_.clear();
     heif_error ret = heifParser.GetItemData(itemId, out, option);
@@ -345,7 +345,9 @@ HWTEST_F(HeifParserTest, ExtractDerivedImagePropertiesTest001, TestSize.Level3)
     heifBox->itemType_ = "grid";
     heifParser.infeBoxes_.insert(std::make_pair(0, heifBox));
     heifParser.irefBox_ = std::make_shared<HeifIrefBox>();
-    struct HeifIrefBox::Reference ref {.fromItemId = 1};
+    struct HeifIrefBox::Reference ref {
+        .fromItemId = 1
+    };
     heifParser.irefBox_->references_.push_back(ref);
     heifParser.ExtractDerivedImageProperties();
     GTEST_LOG_(INFO) << "HeifParserTest: ExtractDerivedImagePropertiesTest001 end";
@@ -391,8 +393,7 @@ HWTEST_F(HeifParserTest, ExtractMetadataTest001, TestSize.Level3)
     allItemIds.push_back(0);
     heifParser.irefBox_ = std::make_shared<HeifIrefBox>();
     struct HeifIrefBox::Reference ref {
-        .fromItemId = 1,
-        .box.boxType_ = BOX_TYPE_CDSC,
+        .fromItemId = 1, .box.boxType_ = BOX_TYPE_CDSC,
     };
     ref.toItemIds.push_back(0);
     ASSERT_EQ(ref.toItemIds[0], 0);
@@ -504,5 +505,5 @@ HWTEST_F(HeifParserTest, SetPrimaryImageTest001, TestSize.Level3)
     heifParser.SetPrimaryImage(image);
     GTEST_LOG_(INFO) << "HeifParserTest: SetPrimaryImageTest001 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

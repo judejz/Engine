@@ -45,11 +45,11 @@ const int CRC_NUM = 24;
 class BlobCache {
 public:
     struct Blob {
-        Blob(const void *dataIn, size_t size);
+        Blob(const void* dataIn, size_t size);
         ~Blob();
         std::shared_ptr<Blob> prev_;
         std::shared_ptr<Blob> next_;
-        void *data;
+        void* data;
         size_t dataSize;
     };
 
@@ -58,12 +58,12 @@ public:
         size_t valueSize;
         uint8_t mData[];
     };
-    
-    //BLobByteHash is the basic hash algorithm to caculate shader.
+
+    // BLobByteHash is the basic hash algorithm to caculate shader.
     struct BlobByteHash {
         size_t operator()(std::shared_ptr<Blob> ptr) const
         {
-            const unsigned char *bytes = static_cast<const unsigned char *>(ptr->data);
+            const unsigned char* bytes = static_cast<const unsigned char*>(ptr->data);
             size_t hash = 0;
             for (size_t i = 0; i < ptr->dataSize; ++i) {
                 hash = hash * HASH_NUM + bytes[i];
@@ -72,7 +72,7 @@ public:
         }
     };
 
-    //use memcmp to avoid hash collisions
+    // use memcmp to avoid hash collisions
     struct BlobByteEqual {
         bool operator()(std::shared_ptr<Blob> lhs, std::shared_ptr<Blob> rhs) const
         {
@@ -83,38 +83,33 @@ public:
             }
         }
     };
-    
+
     BlobCache();
     ~BlobCache();
 
-    //Singoton achievement
+    // Singoton achievement
     static BlobCache* Get();
 
-    //used by ddk
-    static void SetBlobFunc(const void* key, EGLsizeiANDROID keySize, const void* value,
-                            EGLsizeiANDROID valueSize);
+    // used by ddk
+    static void SetBlobFunc(const void* key, EGLsizeiANDROID keySize, const void* value, EGLsizeiANDROID valueSize);
 
-    //used by ddk
-    static EGLsizeiANDROID GetBlobFunc(const void *key, EGLsizeiANDROID keySize, void *value,
-                            EGLsizeiANDROID valueSize);
+    // used by ddk
+    static EGLsizeiANDROID GetBlobFunc(
+        const void* key, EGLsizeiANDROID keySize, void* value, EGLsizeiANDROID valueSize);
 
-    //inner set func
-    void SetBlobLock(const void *key, EGLsizeiANDROID keySize, const void *value,
-                EGLsizeiANDROID valueSize);
+    // inner set func
+    void SetBlobLock(const void* key, EGLsizeiANDROID keySize, const void* value, EGLsizeiANDROID valueSize);
 
-    //inner get func
-    EGLsizeiANDROID GetBlobLock(const void *key, EGLsizeiANDROID keySize, void *value,
-                            EGLsizeiANDROID valueSize);
+    // inner get func
+    EGLsizeiANDROID GetBlobLock(const void* key, EGLsizeiANDROID keySize, void* value, EGLsizeiANDROID valueSize);
 
-    void SetBlob(const void *key, EGLsizeiANDROID keySize, const void *value,
-                EGLsizeiANDROID valueSize);
+    void SetBlob(const void* key, EGLsizeiANDROID keySize, const void* value, EGLsizeiANDROID valueSize);
 
-    EGLsizeiANDROID GetBlob(const void *key, EGLsizeiANDROID keySize, void *value,
-                            EGLsizeiANDROID valueSize);
+    EGLsizeiANDROID GetBlob(const void* key, EGLsizeiANDROID keySize, void* value, EGLsizeiANDROID valueSize);
 
     void Init(EglWrapperDisplay* display);
 
-    //get cache dir from upper layer
+    // get cache dir from upper layer
     void SetCacheDir(const std::string dir);
 
     void SetCacheShaderSize(int shadermax);
@@ -129,13 +124,14 @@ public:
 
     int GetMapSize() const;
 
-    bool ValidFile(uint8_t *buf, size_t len);
+    bool ValidFile(uint8_t* buf, size_t len);
 
-    uint32_t CrcGen(const uint8_t *buf, size_t len);
+    uint32_t CrcGen(const uint8_t* buf, size_t len);
 
     void MoveToFront(std::shared_ptr<Blob>& cur);
+
 private:
-    static BlobCache *blobCache_;
+    static BlobCache* blobCache_;
     size_t maxShaderSize_;
     std::unordered_map<std::shared_ptr<Blob>, std::shared_ptr<Blob>, BlobByteHash, BlobByteEqual> mBlobMap_;
     int blobSize_;
@@ -151,6 +147,6 @@ private:
     std::mutex blobmutex_;
 };
 
-}
+} // namespace OHOS
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_BLOB_H

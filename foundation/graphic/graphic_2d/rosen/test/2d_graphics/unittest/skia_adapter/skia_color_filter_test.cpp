@@ -101,12 +101,8 @@ HWTEST_F(SkiaColorFilterTest, InitWithColorMatrix001, TestSize.Level1)
  */
 HWTEST_F(SkiaColorFilterTest, InitWithColorFloat001, TestSize.Level1)
 {
-    static const float colorMatrixArray[20] = {
-        0.402,  -1.174, -0.228, 1.0, 0.0,
-        -0.598, -0.174, -0.228, 1.0, 0.0,
-        -0.599, -1.175, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
+    static const float colorMatrixArray[20] = { 0.402, -1.174, -0.228, 1.0, 0.0, -0.598, -0.174, -0.228, 1.0, 0.0,
+        -0.599, -1.175, 0.772, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
     SkiaColorFilter skiaColorFilter;
     skiaColorFilter.InitWithColorFloat(colorMatrixArray);
 }
@@ -157,12 +153,8 @@ HWTEST_F(SkiaColorFilterTest, Serialize001, TestSize.Level1)
 HWTEST_F(SkiaColorFilterTest, AsAColorMatrix001, TestSize.Level1)
 {
     SkiaColorFilter skiaColorFilter;
-    scalar colorMatrixArray[20] = {
-        0.402,  -1.174, -0.228, 1.0, 0.0,
-        -0.598, -0.174, -0.228, 1.0, 0.0,
-        -0.599, -1.175, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
+    scalar colorMatrixArray[20] = { 0.402, -1.174, -0.228, 1.0, 0.0, -0.598, -0.174, -0.228, 1.0, 0.0, -0.599, -1.175,
+        0.772, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
     skiaColorFilter.AsAColorMatrix(colorMatrixArray);
     skiaColorFilter.InitWithLuma();
     skiaColorFilter.AsAColorMatrix(colorMatrixArray);

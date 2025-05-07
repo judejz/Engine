@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef DRM_MEDIAKEYSESSIONNDK_FUZZER_H
 #define DRM_MEDIAKEYSESSIONNDK_FUZZER_H
 
@@ -32,9 +31,9 @@ private:
 public:
     MediaKeysessionNdkFuzzer();
     ~MediaKeysessionNdkFuzzer();
-    bool FuzzTestMediaKeySessionGenerateLicenseNdk(uint8_t *rawData, size_t size);
-    bool FuzzTestMediaKeySessionLicenseOperationNdk(uint8_t *rawData, size_t size);
-    bool FuzzTestMediaKeySessionsSetUpLicenseNdk(uint8_t *rawData, size_t size);
+    bool FuzzTestMediaKeySessionGenerateLicenseNdk(uint8_t* rawData, size_t size);
+    bool FuzzTestMediaKeySessionLicenseOperationNdk(uint8_t* rawData, size_t size);
+    bool FuzzTestMediaKeySessionsSetUpLicenseNdk(uint8_t* rawData, size_t size);
     void GetUuid();
     void Init();
     void Deinitialize();
@@ -42,13 +41,13 @@ public:
     void GenerateDeviceCertificate();
     void GenerateLicense();
     void DestroySession();
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     std::string uuid;
     DRM_ContentProtectionLevel ContentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
 };
 } // namespace DrmStandard
-bool FuzzMediaKeysessionNdk(uint8_t *data, size_t size);
-} // namesapce OHOS
+bool FuzzMediaKeysessionNdk(uint8_t* data, size_t size);
+} // namespace OHOS
 
 #endif // DRM_MEDIAKEYSESSIONNDK_FUZZER_H

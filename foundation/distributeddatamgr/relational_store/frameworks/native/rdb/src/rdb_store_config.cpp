@@ -23,10 +23,10 @@
 namespace OHOS::NativeRdb {
 using namespace OHOS::Rdb;
 
-RdbStoreConfig::RdbStoreConfig(const std::string &name, StorageMode storageMode, bool isReadOnly,
-    const std::vector<uint8_t> &encryptKey, const std::string &journalMode, const std::string &syncMode,
-    const std::string &databaseFileType, SecurityLevel securityLevel, bool isCreateNecessary, bool autoCheck,
-    int journalSize, int pageSize, const std::string &encryptAlgo)
+RdbStoreConfig::RdbStoreConfig(const std::string& name, StorageMode storageMode, bool isReadOnly,
+    const std::vector<uint8_t>& encryptKey, const std::string& journalMode, const std::string& syncMode,
+    const std::string& databaseFileType, SecurityLevel securityLevel, bool isCreateNecessary, bool autoCheck,
+    int journalSize, int pageSize, const std::string& encryptAlgo)
     : readOnly_(isReadOnly), isCreateNecessary_(isCreateNecessary), autoCheck_(autoCheck), journalSize_(journalSize),
       pageSize_(pageSize), securityLevel_(securityLevel), storageMode_(storageMode), path_(name),
       journalMode_(journalMode), syncMode_(syncMode), databaseFileType(databaseFileType), encryptAlgo_(encryptAlgo),
@@ -117,7 +117,7 @@ void RdbStoreConfig::SetJournalMode(JournalMode journalMode)
     this->journalMode_ = GetJournalModeValue(journalMode);
 }
 
-void RdbStoreConfig::SetJournalMode(const std::string &journalMode)
+void RdbStoreConfig::SetJournalMode(const std::string& journalMode)
 {
     this->journalMode_ = journalMode;
 }
@@ -168,7 +168,7 @@ const std::string RdbStoreConfig::GetEncryptAlgo() const
 {
     return encryptAlgo_;
 }
-void RdbStoreConfig::SetEncryptAlgo(const std::string &encryptAlgo)
+void RdbStoreConfig::SetEncryptAlgo(const std::string& encryptAlgo)
 {
     this->encryptAlgo_ = encryptAlgo;
 }
@@ -193,7 +193,7 @@ DistributedType RdbStoreConfig::GetDistributedType() const
     return distributedType_;
 }
 
-int RdbStoreConfig::SetBundleName(const std::string &bundleName)
+int RdbStoreConfig::SetBundleName(const std::string& bundleName)
 {
     if (bundleName.empty()) {
         LOG_ERROR("bundleName is empty.");
@@ -208,7 +208,7 @@ std::string RdbStoreConfig::GetBundleName() const
     return bundleName_;
 }
 
-void RdbStoreConfig::SetModuleName(const std::string &moduleName)
+void RdbStoreConfig::SetModuleName(const std::string& moduleName)
 {
     moduleName_ = moduleName;
 }
@@ -218,7 +218,7 @@ std::string RdbStoreConfig::GetModuleName() const
     return moduleName_;
 }
 
-void RdbStoreConfig::SetServiceName(const std::string &serviceName)
+void RdbStoreConfig::SetServiceName(const std::string& serviceName)
 {
     SetBundleName(serviceName);
 }
@@ -243,7 +243,7 @@ std::string RdbStoreConfig::GetJournalModeValue(JournalMode journalMode)
         case JournalMode::MODE_TRUNCATE:
             return "TRUNCATE";
         case JournalMode::MODE_PERSIST:
-            return  "PERSIST";
+            return "PERSIST";
         case JournalMode::MODE_MEMORY:
             return "MEMORY";
         case JournalMode::MODE_WAL:
@@ -329,10 +329,10 @@ int RdbStoreConfig::GetReadConSize() const
 
 void RdbStoreConfig::SetReadConSize(int readConSize)
 {
-    readConSize_= readConSize;
+    readConSize_ = readConSize;
 }
 
-void RdbStoreConfig::SetEncryptKey(const std::vector<uint8_t> &encryptKey)
+void RdbStoreConfig::SetEncryptKey(const std::vector<uint8_t>& encryptKey)
 {
     encryptKey_ = encryptKey;
 }
@@ -342,7 +342,7 @@ void RdbStoreConfig::SetNewEncryptKey(const std::vector<uint8_t> newEncryptKey)
     newEncryptKey_ = newEncryptKey;
 }
 
-void RdbStoreConfig::RestoreEncryptKey(const std::vector<uint8_t> &encryptKey) const
+void RdbStoreConfig::RestoreEncryptKey(const std::vector<uint8_t>& encryptKey) const
 {
     RdbSecurityManager::GetInstance().RestoreKeyFile(GetPath(), encryptKey);
     encryptKey_.assign(encryptKey_.size(), 0);
@@ -418,7 +418,7 @@ void RdbStoreConfig::ClearEncryptKey()
     newEncryptKey_.assign(newEncryptKey_.size(), 0);
 }
 
-void RdbStoreConfig::SetScalarFunction(const std::string &functionName, int argc, ScalarFunction function)
+void RdbStoreConfig::SetScalarFunction(const std::string& functionName, int argc, ScalarFunction function)
 {
     customScalarFunctions.try_emplace(functionName, ScalarFunctionInfo(function, argc));
 }
@@ -433,7 +433,7 @@ std::map<std::string, ScalarFunctionInfo> RdbStoreConfig::GetScalarFunctions() c
     return customScalarFunctions;
 }
 
-void RdbStoreConfig::SetDataGroupId(const std::string &DataGroupId)
+void RdbStoreConfig::SetDataGroupId(const std::string& DataGroupId)
 {
     dataGroupId_ = DataGroupId;
 }
@@ -464,7 +464,7 @@ bool RdbStoreConfig::IsVector() const
     return isVector_;
 }
 
-void RdbStoreConfig::SetCustomDir(const std::string &customDir)
+void RdbStoreConfig::SetCustomDir(const std::string& customDir)
 {
     customDir_ = customDir;
 }
@@ -474,7 +474,7 @@ std::string RdbStoreConfig::GetCustomDir() const
     return customDir_;
 }
 
-void RdbStoreConfig::SetVisitorDir(const std::string &visitorDir)
+void RdbStoreConfig::SetVisitorDir(const std::string& visitorDir)
 {
     visitorDir_ = visitorDir;
 }
@@ -564,7 +564,7 @@ void RdbStoreConfig::SetIter(int32_t iter) const
     iter_ = iter;
 }
 
-void RdbStoreConfig::SetPluginLibs(const std::vector<std::string> &pluginLibs)
+void RdbStoreConfig::SetPluginLibs(const std::vector<std::string>& pluginLibs)
 {
     pluginLibs_ = pluginLibs;
 }

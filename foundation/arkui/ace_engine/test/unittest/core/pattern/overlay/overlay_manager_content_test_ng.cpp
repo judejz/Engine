@@ -151,8 +151,7 @@ void OverlayManagerContentTestNg::TearDownTestCase()
 
 RefPtr<FrameNode> OverlayManagerContentTestNg::CreateTargetNode()
 {
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
-    ElementRegister::GetInstance()->MakeUniqueId(),
+    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     return frameNode;
 }
@@ -171,8 +170,7 @@ void OverlayManagerContentTestNg::CreateSheetBuilder()
 {
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -181,8 +179,7 @@ void OverlayManagerContentTestNg::CreateSheetBuilder()
     };
     auto buildTitleNodeFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextPattern>(); });
@@ -239,8 +236,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover006, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -303,8 +299,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover007, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -369,8 +364,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover008, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -433,8 +427,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover009, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -498,10 +491,9 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover010, TestSize.Level1)
      * @tc.steps: step2. create modal page node.
      */
     auto builderFunc = []() -> RefPtr<UINode> {
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
+        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
             ElementRegister::GetInstance()->MakeUniqueId(),
-                []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
         frameNode->AddChild(childFrameNode);
@@ -562,10 +554,9 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover011, TestSize.Level1)
      * @tc.steps: step2. create modal page node.
      */
     auto builderFunc = []() -> RefPtr<UINode> {
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
+        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
             ElementRegister::GetInstance()->MakeUniqueId(),
-                []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
         frameNode->AddChild(childFrameNode);
@@ -629,8 +620,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover012, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_COMPONENT_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -693,8 +683,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover013, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_COMPONENT_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -759,8 +748,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover014, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_COMPONENT_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -823,8 +811,7 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover015, TestSize.Level1)
      */
     auto builderFunc = []() -> RefPtr<UINode> {
         auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
+            FrameNode::GetOrCreateFrameNode(V2::COLUMN_COMPONENT_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_COMPONENT_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
@@ -888,10 +875,9 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover016, TestSize.Level1)
      * @tc.steps: step2. create modal page node.
      */
     auto builderFunc = []() -> RefPtr<UINode> {
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
+        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
             ElementRegister::GetInstance()->MakeUniqueId(),
-                []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_COMPONENT_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
         frameNode->AddChild(childFrameNode);
@@ -952,10 +938,9 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover017, TestSize.Level1)
      * @tc.steps: step2. create modal page node.
      */
     auto builderFunc = []() -> RefPtr<UINode> {
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
+        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
             ElementRegister::GetInstance()->MakeUniqueId(),
-                []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::BUTTON_COMPONENT_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
         frameNode->AddChild(childFrameNode);
@@ -1018,10 +1003,9 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover018, TestSize.Level1)
      * @tc.steps: step2. create modal page node.
      */
     auto builderFunc = []() -> RefPtr<UINode> {
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
+        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
             ElementRegister::GetInstance()->MakeUniqueId(),
-                []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
         frameNode->AddChild(childFrameNode);
@@ -1082,10 +1066,9 @@ HWTEST_F(OverlayManagerContentTestNg, OnBindContentCover019, TestSize.Level1)
      * @tc.steps: step2. create modal page node.
      */
     auto builderFunc = []() -> RefPtr<UINode> {
-        auto frameNode =
-            FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
-                ElementRegister::GetInstance()->MakeUniqueId(),
-                []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
+        auto frameNode = FrameNode::GetOrCreateFrameNode(V2::COLUMN_ATTRS_ALIGN_ITEMS,
+            ElementRegister::GetInstance()->MakeUniqueId(),
+            []() { return AceType::MakeRefPtr<LinearLayoutPattern>(true); });
         auto childFrameNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG,
             ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
         frameNode->AddChild(childFrameNode);

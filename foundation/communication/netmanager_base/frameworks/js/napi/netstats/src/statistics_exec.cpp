@@ -35,109 +35,108 @@ const std::string END_TIME = "endTime";
 const std::string NET_STATS_INFO = "info";
 } // namespace
 
-bool StatisticsExec::ExecGetCellularRxBytes(GetCellularRxBytesContext *context)
+bool StatisticsExec::ExecGetCellularRxBytes(GetCellularRxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetCellularRxBytes(context->bytes64_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetCellularTxBytes(GetCellularTxBytesContext *context)
+bool StatisticsExec::ExecGetCellularTxBytes(GetCellularTxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetCellularTxBytes(context->bytes64_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetAllRxBytes(GetAllRxBytesContext *context)
+bool StatisticsExec::ExecGetAllRxBytes(GetAllRxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetAllRxBytes(context->bytes64_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetAllTxBytes(GetAllTxBytesContext *context)
+bool StatisticsExec::ExecGetAllTxBytes(GetAllTxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetAllTxBytes(context->bytes64_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetUidRxBytes(GetUidRxBytesContext *context)
+bool StatisticsExec::ExecGetUidRxBytes(GetUidRxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetUidRxBytes(context->bytes64_, context->uid_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetUidTxBytes(GetUidTxBytesContext *context)
+bool StatisticsExec::ExecGetUidTxBytes(GetUidTxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetUidTxBytes(context->bytes64_, context->uid_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetIfaceRxBytes(GetIfaceRxBytesContext *context)
+bool StatisticsExec::ExecGetIfaceRxBytes(GetIfaceRxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetIfaceRxBytes(context->bytes64_, context->interfaceName_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetIfaceTxBytes(GetIfaceTxBytesContext *context)
+bool StatisticsExec::ExecGetIfaceTxBytes(GetIfaceTxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetIfaceTxBytes(context->bytes64_, context->interfaceName_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetIfaceStats(GetIfaceStatsContext *context)
+bool StatisticsExec::ExecGetIfaceStats(GetIfaceStatsContext* context)
 {
-    int32_t result = NetStatsClient::GetInstance().GetIfaceStatsDetail(context->GetInterfaceName(), context->GetStart(),
-                                                                       context->GetEnd(), context->GetStatsInfo());
+    int32_t result = NetStatsClient::GetInstance().GetIfaceStatsDetail(
+        context->GetInterfaceName(), context->GetStart(), context->GetEnd(), context->GetStatsInfo());
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetIfaceUidStats(GetIfaceUidStatsContext *context)
+bool StatisticsExec::ExecGetIfaceUidStats(GetIfaceUidStatsContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetUidStatsDetail(context->GetInterfaceName(), context->GetUid(),
-                                                                     context->GetStart(), context->GetEnd(),
-                                                                     context->GetStatsInfo());
+        context->GetStart(), context->GetEnd(), context->GetStatsInfo());
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecUpdateIfacesStats(UpdateIfacesStatsContext *context)
+bool StatisticsExec::ExecUpdateIfacesStats(UpdateIfacesStatsContext* context)
 {
-    int32_t result = NetStatsClient::GetInstance().UpdateIfacesStats(context->GetInterfaceName(), context->GetStart(),
-                                                                     context->GetEnd(), context->GetStatsInfo());
+    int32_t result = NetStatsClient::GetInstance().UpdateIfacesStats(
+        context->GetInterfaceName(), context->GetStart(), context->GetEnd(), context->GetStatsInfo());
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecUpdateStatsData(UpdateStatsDataContext *context)
+bool StatisticsExec::ExecUpdateStatsData(UpdateStatsDataContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().UpdateStatsData();
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetSockfdRxBytes(GetSockfdRxBytesContext *context)
+bool StatisticsExec::ExecGetSockfdRxBytes(GetSockfdRxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetSockfdRxBytes(context->bytes64_, context->sockfd_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetSockfdTxBytes(GetSockfdTxBytesContext *context)
+bool StatisticsExec::ExecGetSockfdTxBytes(GetSockfdTxBytesContext* context)
 {
     int32_t result = NetStatsClient::GetInstance().GetSockfdTxBytes(context->bytes64_, context->sockfd_);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetTrafficStatsByNetwork(GetTrafficStatsByNetworkContext *context)
+bool StatisticsExec::ExecGetTrafficStatsByNetwork(GetTrafficStatsByNetworkContext* context)
 {
     sptr<NetStatsNetwork> network = new (std::nothrow) NetStatsNetwork();
     if (network == nullptr) {
@@ -153,7 +152,7 @@ bool StatisticsExec::ExecGetTrafficStatsByNetwork(GetTrafficStatsByNetworkContex
     return result == NETMANAGER_SUCCESS;
 }
 
-bool StatisticsExec::ExecGetTrafficStatsByUidNetwork(GetTrafficStatsByUidNetworkContext *context)
+bool StatisticsExec::ExecGetTrafficStatsByUidNetwork(GetTrafficStatsByUidNetworkContext* context)
 {
     sptr<NetStatsNetwork> network = new (std::nothrow) NetStatsNetwork();
     if (network == nullptr) {
@@ -164,53 +163,53 @@ bool StatisticsExec::ExecGetTrafficStatsByUidNetwork(GetTrafficStatsByUidNetwork
     network->startTime_ = context->GetStartTime();
     network->endTime_ = context->GetEndTime();
     network->type_ = context->GetNetBearType();
-    int32_t result = NetStatsClient::GetInstance().GetTrafficStatsByUidNetwork(context->GetNetStatsInfoSequence(),
-                                                                               context->GetUid(), network);
+    int32_t result = NetStatsClient::GetInstance().GetTrafficStatsByUidNetwork(
+        context->GetNetStatsInfoSequence(), context->GetUid(), network);
     context->SetErrorCode(result);
     return result == NETMANAGER_SUCCESS;
 }
 
-napi_value StatisticsExec::GetCellularRxBytesCallback(GetCellularRxBytesContext *context)
+napi_value StatisticsExec::GetCellularRxBytesCallback(GetCellularRxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetCellularTxBytesCallback(GetCellularTxBytesContext *context)
+napi_value StatisticsExec::GetCellularTxBytesCallback(GetCellularTxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetAllRxBytesCallback(GetAllRxBytesContext *context)
+napi_value StatisticsExec::GetAllRxBytesCallback(GetAllRxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetAllTxBytesCallback(GetAllTxBytesContext *context)
+napi_value StatisticsExec::GetAllTxBytesCallback(GetAllTxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetUidRxBytesCallback(GetUidRxBytesContext *context)
+napi_value StatisticsExec::GetUidRxBytesCallback(GetUidRxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetUidTxBytesCallback(GetUidTxBytesContext *context)
+napi_value StatisticsExec::GetUidTxBytesCallback(GetUidTxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetIfaceRxBytesCallback(GetIfaceRxBytesContext *context)
+napi_value StatisticsExec::GetIfaceRxBytesCallback(GetIfaceRxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetIfaceTxBytesCallback(GetIfaceTxBytesContext *context)
+napi_value StatisticsExec::GetIfaceTxBytesCallback(GetIfaceTxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetIfaceStatsCallback(GetIfaceStatsContext *context)
+napi_value StatisticsExec::GetIfaceStatsCallback(GetIfaceStatsContext* context)
 {
     napi_value netStatsInfo = NapiUtils::CreateObject(context->GetEnv());
     NapiUtils::SetInt64Property(context->GetEnv(), netStatsInfo, RX_BYTES, context->GetStatsInfo().rxBytes_);
@@ -220,7 +219,7 @@ napi_value StatisticsExec::GetIfaceStatsCallback(GetIfaceStatsContext *context)
     return netStatsInfo;
 }
 
-napi_value StatisticsExec::GetIfaceUidStatsCallback(GetIfaceUidStatsContext *context)
+napi_value StatisticsExec::GetIfaceUidStatsCallback(GetIfaceUidStatsContext* context)
 {
     napi_value netStatsInfo = NapiUtils::CreateObject(context->GetEnv());
     NapiUtils::SetInt64Property(context->GetEnv(), netStatsInfo, RX_BYTES, context->GetStatsInfo().rxBytes_);
@@ -230,11 +229,11 @@ napi_value StatisticsExec::GetIfaceUidStatsCallback(GetIfaceUidStatsContext *con
     return netStatsInfo;
 }
 
-napi_value StatisticsExec::GetGetTrafficStatsByNetworkCallback(GetTrafficStatsByNetworkContext *context)
+napi_value StatisticsExec::GetGetTrafficStatsByNetworkCallback(GetTrafficStatsByNetworkContext* context)
 {
     napi_value infos = NapiUtils::CreateObject(context->GetEnv());
     auto data = context->GetNetStatsInfo();
-    for (const auto &item : data) {
+    for (const auto& item : data) {
         napi_value tmp = NapiUtils::CreateObject(context->GetEnv());
         NapiUtils::SetInt64Property(context->GetEnv(), tmp, RX_BYTES, item.second.rxBytes_);
         NapiUtils::SetInt64Property(context->GetEnv(), tmp, TX_BYTES, item.second.txBytes_);
@@ -246,12 +245,12 @@ napi_value StatisticsExec::GetGetTrafficStatsByNetworkCallback(GetTrafficStatsBy
     return infos;
 }
 
-napi_value StatisticsExec::GetGetTrafficStatsByUidNetworkCallback(GetTrafficStatsByUidNetworkContext *context)
+napi_value StatisticsExec::GetGetTrafficStatsByUidNetworkCallback(GetTrafficStatsByUidNetworkContext* context)
 {
     auto list = context->GetNetStatsInfoSequence();
     napi_value stats = NapiUtils::CreateArray(context->GetEnv(), list.size());
     size_t index = 0;
-    for (const auto &item : list) {
+    for (const auto& item : list) {
         napi_value info = NapiUtils::CreateObject(context->GetEnv());
         NapiUtils::SetInt64Property(context->GetEnv(), info, RX_BYTES, item.info_.rxBytes_);
         NapiUtils::SetInt64Property(context->GetEnv(), info, TX_BYTES, item.info_.txBytes_);
@@ -268,22 +267,22 @@ napi_value StatisticsExec::GetGetTrafficStatsByUidNetworkCallback(GetTrafficStat
     return stats;
 }
 
-napi_value StatisticsExec::UpdateIfacesStatsCallback(UpdateIfacesStatsContext *context)
+napi_value StatisticsExec::UpdateIfacesStatsCallback(UpdateIfacesStatsContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value StatisticsExec::UpdateStatsDataCallback(UpdateStatsDataContext *context)
+napi_value StatisticsExec::UpdateStatsDataCallback(UpdateStatsDataContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value StatisticsExec::GetSockfdRxBytesCallback(GetSockfdRxBytesContext *context)
+napi_value StatisticsExec::GetSockfdRxBytesCallback(GetSockfdRxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }
 
-napi_value StatisticsExec::GetSockfdTxBytesCallback(GetSockfdTxBytesContext *context)
+napi_value StatisticsExec::GetSockfdTxBytesCallback(GetSockfdTxBytesContext* context)
 {
     return NapiUtils::CreateInt64(context->GetEnv(), context->bytes64_);
 }

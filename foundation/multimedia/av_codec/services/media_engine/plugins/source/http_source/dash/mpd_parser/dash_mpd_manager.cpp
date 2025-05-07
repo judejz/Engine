@@ -20,7 +20,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-DashMpdManager::DashMpdManager(DashMpdInfo *mpdInfomation, const std::string &mpdUrlStr)
+DashMpdManager::DashMpdManager(DashMpdInfo* mpdInfomation, const std::string& mpdUrlStr)
     : mpdInfo_(nullptr), mpdUrl_(mpdUrlStr)
 {
     SetMpdInfo(mpdInfomation, mpdUrlStr);
@@ -32,18 +32,18 @@ void DashMpdManager::Reset()
     this->mpdUrl_ = "";
 }
 
-void DashMpdManager::SetMpdInfo(DashMpdInfo *mpdInfomation, const std::string &mpdUrlStr)
+void DashMpdManager::SetMpdInfo(DashMpdInfo* mpdInfomation, const std::string& mpdUrlStr)
 {
     this->mpdInfo_ = mpdInfomation;
     this->mpdUrl_ = mpdUrlStr;
 }
 
-const DashList<DashPeriodInfo *> &DashMpdManager::GetPeriods() const
+const DashList<DashPeriodInfo*>& DashMpdManager::GetPeriods() const
 {
     return this->mpdInfo_->periodInfoList_;
 }
 
-DashPeriodInfo *DashMpdManager::GetFirstPeriod()
+DashPeriodInfo* DashMpdManager::GetFirstPeriod()
 {
     if (this->mpdInfo_ == nullptr || this->mpdInfo_->periodInfoList_.size() == 0) {
         return nullptr;
@@ -52,14 +52,14 @@ DashPeriodInfo *DashMpdManager::GetFirstPeriod()
     return *(this->mpdInfo_->periodInfoList_.begin());
 }
 
-DashPeriodInfo *DashMpdManager::GetNextPeriod(const DashPeriodInfo *period)
+DashPeriodInfo* DashMpdManager::GetNextPeriod(const DashPeriodInfo* period)
 {
     if (this->mpdInfo_ == nullptr || this->mpdInfo_->periodInfoList_.size() == 0) {
         return nullptr;
     }
 
-    DashList<DashPeriodInfo *> periods = this->mpdInfo_->periodInfoList_;
-    for (DashList<DashPeriodInfo *>::iterator it = periods.begin(); it != periods.end(); ++it) {
+    DashList<DashPeriodInfo*> periods = this->mpdInfo_->periodInfoList_;
+    for (DashList<DashPeriodInfo*>::iterator it = periods.begin(); it != periods.end(); ++it) {
         if ((*it) == period) {
             ++it;
             return (it != periods.end() ? *it : nullptr);
@@ -69,7 +69,7 @@ DashPeriodInfo *DashMpdManager::GetNextPeriod(const DashPeriodInfo *period)
     return nullptr;
 }
 
-void DashMpdManager::GetBaseUrlList(std::list<std::string> &baseUrlList)
+void DashMpdManager::GetBaseUrlList(std::list<std::string>& baseUrlList)
 {
     // if no BaseUrl in MPD Element, get base url from mpd url
     if (this->mpdInfo_ == nullptr) {
@@ -118,7 +118,7 @@ std::string DashMpdManager::GetBaseUrl()
     return urlSchem.append(mpdUrlBase);
 }
 
-void DashMpdManager::MakeBaseUrl(std::string &mpdUrlBase, std::string &urlSchem)
+void DashMpdManager::MakeBaseUrl(std::string& mpdUrlBase, std::string& urlSchem)
 {
     if (mpdInfo_->baseUrl_.empty()) {
         return;
@@ -141,17 +141,17 @@ void DashMpdManager::MakeBaseUrl(std::string &mpdUrlBase, std::string &urlSchem)
     }
 }
 
-DashMpdInfo *DashMpdManager::GetMpdInfo()
+DashMpdInfo* DashMpdManager::GetMpdInfo()
 {
     return this->mpdInfo_;
 }
 
-void DashMpdManager::Update(DashMpdInfo *newMpdInfo)
+void DashMpdManager::Update(DashMpdInfo* newMpdInfo)
 {
     SetMpdInfo(newMpdInfo, this->mpdUrl_);
 }
 
-void DashMpdManager::GetDuration(uint32_t *duration)
+void DashMpdManager::GetDuration(uint32_t* duration)
 {
     if (duration == nullptr || this->mpdInfo_ == nullptr) {
         return;
@@ -166,7 +166,7 @@ void DashMpdManager::GetDuration(uint32_t *duration)
     }
 
     // get duration from Period
-    for (DashList<DashPeriodInfo *>::iterator it = this->mpdInfo_->periodInfoList_.begin();
+    for (DashList<DashPeriodInfo*>::iterator it = this->mpdInfo_->periodInfoList_.begin();
          it != this->mpdInfo_->periodInfoList_.end(); ++it) {
         dur += (*it)->duration_;
     }
@@ -175,7 +175,7 @@ void DashMpdManager::GetDuration(uint32_t *duration)
     *duration = dur;
     return;
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

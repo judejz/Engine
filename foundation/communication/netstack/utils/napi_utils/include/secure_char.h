@@ -25,12 +25,12 @@ class SecureChar {
 public:
     SecureChar();
     ~SecureChar();
-    explicit SecureChar(const std::string &SecureChar);
-    SecureChar(const uint8_t *SecureChar, size_t length);
-    SecureChar(const SecureChar &SecureChar);
-    SecureChar &operator=(const SecureChar &SecureChar);
+    explicit SecureChar(const std::string& SecureChar);
+    SecureChar(const uint8_t* SecureChar, size_t length);
+    SecureChar(const SecureChar& SecureChar);
+    SecureChar& operator=(const SecureChar& SecureChar);
 
-    const char *Data() const;
+    const char* Data() const;
     size_t Length() const;
 
 private:

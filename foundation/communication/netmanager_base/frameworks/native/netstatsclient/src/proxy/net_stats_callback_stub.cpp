@@ -30,8 +30,8 @@ NetStatsCallbackStub::NetStatsCallbackStub()
 
 NetStatsCallbackStub::~NetStatsCallbackStub() = default;
 
-int32_t NetStatsCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                              MessageOption &option)
+int32_t NetStatsCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     std::u16string myDescripters = NetStatsCallbackStub::GetDescriptor();
     std::u16string remoteDescripters = data.ReadInterfaceToken();
@@ -51,7 +51,7 @@ int32_t NetStatsCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetStatsCallbackStub::OnNetIfaceStatsChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsCallbackStub::OnNetIfaceStatsChanged(MessageParcel& data, MessageParcel& reply)
 {
     std::string iface;
     if (!data.ReadString(iface)) {
@@ -67,7 +67,7 @@ int32_t NetStatsCallbackStub::OnNetIfaceStatsChanged(MessageParcel &data, Messag
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsCallbackStub::OnNetUidStatsChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsCallbackStub::OnNetUidStatsChanged(MessageParcel& data, MessageParcel& reply)
 {
     std::string iface;
     if (!data.ReadString(iface)) {

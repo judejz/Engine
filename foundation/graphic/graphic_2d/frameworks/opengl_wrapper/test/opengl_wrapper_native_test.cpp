@@ -27,21 +27,17 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 
-#define LOGD(fmt, ...)                                                                  \
-    ::OHOS::HiviewDFX::HiLog::Debug(                                                    \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" },    \
+#define LOGD(fmt, ...)                                                                                           \
+    ::OHOS::HiviewDFX::HiLog::Debug(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
-#define LOGI(fmt, ...)                                                                  \
-    ::OHOS::HiviewDFX::HiLog::Info(                                                     \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" },    \
+#define LOGI(fmt, ...)                                                                                          \
+    ::OHOS::HiviewDFX::HiLog::Info(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
-#define LOGW(fmt, ...)                                                                  \
-    ::OHOS::HiviewDFX::HiLog::Warn(                                                     \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" },    \
+#define LOGW(fmt, ...)                                                                                          \
+    ::OHOS::HiviewDFX::HiLog::Warn(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
-#define LOGE(fmt, ...)                                                                  \
-    ::OHOS::HiviewDFX::HiLog::Error(                                                    \
-        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" },    \
+#define LOGE(fmt, ...)                                                                                           \
+    ::OHOS::HiviewDFX::HiLog::Error(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "opengl_wrapper_native_test" }, \
         "%{public}s:%{public}d " fmt, __func__, __LINE__, ##__VA_ARGS__)
 
 using namespace OHOS;
@@ -59,30 +55,28 @@ static EGLDisplay gEglDisplay = EGL_NO_DISPLAY;
 static EGLContext gEglContext = EGL_NO_CONTEXT;
 static EGLSurface gEglSurface = EGL_NO_SURFACE;
 static EGLConfig gConfig;
-static struct NativeWindow *gWindow = nullptr;
+static struct NativeWindow* gWindow = nullptr;
 static GLuint gProgram;
 static GLuint gPos;
 static GLuint gColor;
 static GLuint gOffsetUniform;
 
-static const char *gFragShaderText =
-    "precision mediump float;\n"
-    "varying vec4 v_color;\n"
-    "void main() {\n"
-    "  gl_FragColor = v_color + 0.1;\n"
-    "}\n";
+static const char* gFragShaderText = "precision mediump float;\n"
+                                     "varying vec4 v_color;\n"
+                                     "void main() {\n"
+                                     "  gl_FragColor = v_color + 0.1;\n"
+                                     "}\n";
 
-static const char *gVertShaderText =
-    "uniform float offset;\n"
-    "attribute vec4 pos;\n"
-    "attribute vec4 color;\n"
-    "varying vec4 v_color;\n"
-    "void main() {\n"
-    "  gl_Position = pos + vec4(offset, offset, 0.1, 0.1);\n"
-    "  v_color = color;\n"
-    "}\n";
+static const char* gVertShaderText = "uniform float offset;\n"
+                                     "attribute vec4 pos;\n"
+                                     "attribute vec4 color;\n"
+                                     "varying vec4 v_color;\n"
+                                     "void main() {\n"
+                                     "  gl_Position = pos + vec4(offset, offset, 0.1, 0.1);\n"
+                                     "  v_color = color;\n"
+                                     "}\n";
 
-static GLuint CreateShader(const char *source, GLenum shaderType)
+static GLuint CreateShader(const char* source, GLenum shaderType)
 {
     GLuint shader;
     GLint status;
@@ -93,7 +87,7 @@ static GLuint CreateShader(const char *source, GLenum shaderType)
         return 0;
     }
 
-    glShaderSource(shader, 1, (const char **) &source, NULL);
+    glShaderSource(shader, 1, (const char**)&source, NULL);
     glCompileShader(shader);
 
     glGetShaderiv(shader, GL_COMPILE_STATUS, &status);
@@ -147,18 +141,8 @@ static void render()
 {
     /* Complete a movement iteration in 5000 ms. */
     static const uint64_t iterationMs = 5000;
-    static const GLfloat verts[4][2] = {
-        { -0.5, -0.5 },
-        { -0.5,  0.5 },
-        {  0.5, -0.5 },
-        {  0.5,  0.5 }
-    };
-    static const GLfloat colors[4][3] = {
-        { 1, 0, 0 },
-        { 0, 1, 0 },
-        { 0, 0, 1 },
-        { 1, 1, 0 }
-    };
+    static const GLfloat verts[4][2] = { { -0.5, -0.5 }, { -0.5, 0.5 }, { 0.5, -0.5 }, { 0.5, 0.5 } };
+    static const GLfloat colors[4][3] = { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 }, { 1, 1, 0 } };
     GLfloat offset;
     struct timeval tv;
     uint64_t timeMs;
@@ -170,7 +154,7 @@ static void render()
     /* Split timeMs in repeating windows of [0, iterationMs) and map them
      * to offsets in the [-0.5, 0.5) range. */
     const float range = 0.5;
-    offset = (timeMs % iterationMs) / (float) iterationMs - range;
+    offset = (timeMs % iterationMs) / (float)iterationMs - range;
 
     glUniform1f(gOffsetUniform, offset);
 

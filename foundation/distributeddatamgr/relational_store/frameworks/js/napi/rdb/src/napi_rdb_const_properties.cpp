@@ -63,10 +63,10 @@ static napi_value ExportSecurityLevel(napi_env env)
     napi_value securityLevel = nullptr;
     napi_create_object(env, &securityLevel);
 
-    (void) SetNamedProperty(env, securityLevel, "S1", (int32_t)NativeRdb::SecurityLevel::S1);
-    (void) SetNamedProperty(env, securityLevel, "S2", (int32_t)NativeRdb::SecurityLevel::S2);
-    (void) SetNamedProperty(env, securityLevel, "S3", (int32_t)NativeRdb::SecurityLevel::S3);
-    (void) SetNamedProperty(env, securityLevel, "S4", (int32_t)NativeRdb::SecurityLevel::S4);
+    (void)SetNamedProperty(env, securityLevel, "S1", (int32_t)NativeRdb::SecurityLevel::S1);
+    (void)SetNamedProperty(env, securityLevel, "S2", (int32_t)NativeRdb::SecurityLevel::S2);
+    (void)SetNamedProperty(env, securityLevel, "S3", (int32_t)NativeRdb::SecurityLevel::S3);
+    (void)SetNamedProperty(env, securityLevel, "S4", (int32_t)NativeRdb::SecurityLevel::S4);
     napi_object_freeze(env, securityLevel);
     return securityLevel;
 }

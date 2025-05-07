@@ -29,6 +29,7 @@ public:
     static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNode();
     static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNodeWithBuffer();
     static void InitRenderNodeGC();
+
 private:
     static inline BufferRequestConfig requestConfig = {
         .width = 0x100,
@@ -46,6 +47,6 @@ private:
     static inline sptr<Surface> psurf = nullptr;
     static NodeId id;
 };
-} // namespace ROSEN
+} // namespace Rosen
 } // namespace OHOS
 #endif // RS_TEST_UTIL_H

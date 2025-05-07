@@ -29,7 +29,7 @@ public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetFirewallCallback");
 
 public:
-    virtual int32_t OnIntercept(sptr<NetManagerStandard::InterceptRecord> &record) = 0;
+    virtual int32_t OnIntercept(sptr<NetManagerStandard::InterceptRecord>& record) = 0;
 };
 } // namespace NetsysNative
 } // namespace OHOS

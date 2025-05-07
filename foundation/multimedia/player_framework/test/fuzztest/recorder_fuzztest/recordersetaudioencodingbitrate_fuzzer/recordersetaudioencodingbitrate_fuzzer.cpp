@@ -30,15 +30,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetAudioEncodingBitRateFuzzer::RecorderSetAudioEncodingBitRateFuzzer()
-{
-}
+RecorderSetAudioEncodingBitRateFuzzer::RecorderSetAudioEncodingBitRateFuzzer() {}
 
-RecorderSetAudioEncodingBitRateFuzzer::~RecorderSetAudioEncodingBitRateFuzzer()
-{
-}
+RecorderSetAudioEncodingBitRateFuzzer::~RecorderSetAudioEncodingBitRateFuzzer() {}
 
-bool RecorderSetAudioEncodingBitRateFuzzer::FuzzRecorderSetAudioEncodingBitRate(uint8_t *data, size_t size)
+bool RecorderSetAudioEncodingBitRateFuzzer::FuzzRecorderSetAudioEncodingBitRate(uint8_t* data, size_t size)
 {
     constexpr uint32_t recorderTime = 5;
     RETURN_IF(TestRecorder::CreateRecorder(), false);
@@ -47,7 +43,7 @@ bool RecorderSetAudioEncodingBitRateFuzzer::FuzzRecorderSetAudioEncodingBitRate(
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetAudioEncodingBitRate.mp4", O_RDWR);
-    
+
     if (g_videoRecorderConfig.outputFd >= 0) {
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetAudioSource(g_videoRecorderConfig);
@@ -60,7 +56,7 @@ bool RecorderSetAudioEncodingBitRateFuzzer::FuzzRecorderSetAudioEncodingBitRate(
         TestRecorder::SetAudioSampleRate(g_videoRecorderConfig);
         TestRecorder::SetAudioChannels(g_videoRecorderConfig);
 
-        g_videoRecorderConfig.audioSourceId = *reinterpret_cast<int32_t *>(data);
+        g_videoRecorderConfig.audioSourceId = *reinterpret_cast<int32_t*>(data);
 
         TestRecorder::SetAudioEncodingBitRate(g_videoRecorderConfig);
         TestRecorder::SetMaxDuration(g_videoRecorderConfig);
@@ -78,9 +74,9 @@ bool RecorderSetAudioEncodingBitRateFuzzer::FuzzRecorderSetAudioEncodingBitRate(
     close(g_videoRecorderConfig.outputFd);
     return false;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetAudioEncodingBitRate(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetAudioEncodingBitRate(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -92,10 +88,10 @@ bool FuzzTestRecorderSetAudioEncodingBitRate(uint8_t *data, size_t size)
     RecorderSetAudioEncodingBitRateFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetAudioEncodingBitRate(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetAudioEncodingBitRate(data, size);

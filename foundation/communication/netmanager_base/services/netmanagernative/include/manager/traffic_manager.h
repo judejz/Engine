@@ -30,7 +30,7 @@ typedef struct TrafficStatsParcel {
     long txBytes;
     long txPackets;
 
-    friend std::ostream &operator<<(std::ostream &os, const TrafficStatsParcel &parcel)
+    friend std::ostream& operator<<(std::ostream& os, const TrafficStatsParcel& parcel)
     {
         os << "iface: " << parcel.iface << "ifIndex: " << parcel.ifIndex << "rxBytes: " << parcel.rxBytes
            << "rxPackets: " << parcel.rxPackets << "txBytes: " << parcel.txBytes << "txPackets: " << parcel.txPackets;
@@ -43,7 +43,7 @@ public:
     TrafficManager();
     ~TrafficManager();
 
-    static TrafficStatsParcel GetInterfaceTraffic(const std::string &ifName);
+    static TrafficStatsParcel GetInterfaceTraffic(const std::string& ifName);
     static long GetAllRxTraffic();
     static long GetAllTxTraffic();
     static void TrafficManagerLog();

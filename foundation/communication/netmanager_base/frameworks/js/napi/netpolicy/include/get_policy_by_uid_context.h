@@ -29,9 +29,9 @@ namespace NetManagerStandard {
 class GetPolicyByUidContext final : public BaseContext {
 public:
     GetPolicyByUidContext() = delete;
-    explicit GetPolicyByUidContext(napi_env env, EventManager *manager);
+    explicit GetPolicyByUidContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     uint32_t policy_ = 0;
@@ -40,7 +40,7 @@ public:
     bool backgroundPolicy_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using GetBackgroundPolicyByUidContext = GetPolicyByUidContext;

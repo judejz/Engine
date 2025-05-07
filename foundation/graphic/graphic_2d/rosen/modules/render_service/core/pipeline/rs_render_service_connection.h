@@ -34,13 +34,8 @@ namespace Rosen {
 class HgmFrameRateManager;
 class RSRenderServiceConnection : public RSRenderServiceConnectionStub {
 public:
-    RSRenderServiceConnection(
-        pid_t remotePid,
-        wptr<RSRenderService> renderService,
-        RSMainThread* mainThread,
-        sptr<RSScreenManager> screenManager,
-        sptr<IRemoteObject> token,
-        sptr<VSyncDistributor> distributor);
+    RSRenderServiceConnection(pid_t remotePid, wptr<RSRenderService> renderService, RSMainThread* mainThread,
+        sptr<RSScreenManager> screenManager, sptr<IRemoteObject> token, sptr<VSyncDistributor> distributor);
     ~RSRenderServiceConnection() noexcept;
     RSRenderServiceConnection(const RSRenderServiceConnection&) = delete;
     RSRenderServiceConnection& operator=(const RSRenderServiceConnection&) = delete;
@@ -67,15 +62,12 @@ private:
     bool CreateNode(const RSSurfaceRenderNodeConfig& config) override;
     sptr<Surface> CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config) override;
 
-    sptr<IVSyncConnection> CreateVSyncConnection(const std::string& name,
-                                                 const sptr<VSyncIConnectionToken>& token,
-                                                 uint64_t id,
-                                                 NodeId windowNodeId = 0) override;
+    sptr<IVSyncConnection> CreateVSyncConnection(const std::string& name, const sptr<VSyncIConnectionToken>& token,
+        uint64_t id, NodeId windowNodeId = 0) override;
 
-    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurface(sptr<Surface> surface, const Rect &srcRect) override;
+    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurface(sptr<Surface> surface, const Rect& srcRect) override;
 
-    int32_t SetFocusAppInfo(
-        int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName,
+    int32_t SetFocusAppInfo(int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName,
         uint64_t focusNodeId) override;
 
     ScreenId GetDefaultScreenId() override;
@@ -84,14 +76,8 @@ private:
 
     std::vector<ScreenId> GetAllScreenIds() override;
 
-    ScreenId CreateVirtualScreen(
-        const std::string &name,
-        uint32_t width,
-        uint32_t height,
-        sptr<Surface> surface,
-        ScreenId mirrorId = 0,
-        int32_t flags = 0,
-        std::vector<NodeId> whiteList = {}) override;
+    ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height, sptr<Surface> surface,
+        ScreenId mirrorId = 0, int32_t flags = 0, std::vector<NodeId> whiteList = {}) override;
 
     int32_t SetVirtualScreenBlackList(ScreenId id, std::vector<NodeId>& blackListVector) override;
 
@@ -99,7 +85,7 @@ private:
         ScreenId id, const std::vector<NodeId>& securityExemptionList) override;
 
     int32_t SetCastScreenEnableSkipWindow(ScreenId id, bool enable) override;
-    
+
     int32_t SetVirtualScreenSurface(ScreenId id, sptr<Surface> surface) override;
 
     void RemoveVirtualScreen(ScreenId id) override;
@@ -112,8 +98,8 @@ private:
 
     void SetRefreshRateMode(int32_t refreshRateMode) override;
 
-    void SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range,
-        int32_t animatorExpectedFrameRate) override;
+    void SyncFrameRateRange(
+        FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate) override;
 
     uint32_t GetScreenCurrentRefreshRate(ScreenId id) override;
 
@@ -162,8 +148,7 @@ private:
     void RegisterBufferAvailableListener(
         NodeId id, sptr<RSIBufferAvailableCallback> callback, bool isFromRenderThread) override;
 
-    void RegisterBufferClearListener(
-        NodeId id, sptr<RSIBufferClearCallback> callback) override;
+    void RegisterBufferClearListener(NodeId id, sptr<RSIBufferClearCallback> callback) override;
 
     int32_t GetScreenSupportedColorGamuts(ScreenId id, std::vector<ScreenColorGamut>& mode) override;
 
@@ -206,8 +191,8 @@ private:
     int32_t GetScreenType(ScreenId id, RSScreenType& screenType) override;
 
     bool GetBitmap(NodeId id, Drawing::Bitmap& bitmap) override;
-    bool GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap,
-        const Drawing::Rect* rect, std::shared_ptr<Drawing::DrawCmdList> drawCmdList) override;
+    bool GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap, const Drawing::Rect* rect,
+        std::shared_ptr<Drawing::DrawCmdList> drawCmdList) override;
     bool RegisterTypeface(uint64_t globalUniqueId, std::shared_ptr<Drawing::Typeface>& typeface) override;
     bool UnRegisterTypeface(uint64_t globalUniqueId) override;
 
@@ -230,7 +215,7 @@ private:
 
     bool SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes) override;
 
-    void ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow) override;
+    void ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow) override;
 
     int32_t ResizeVirtualScreen(ScreenId id, uint32_t width, uint32_t height) override;
 
@@ -279,8 +264,7 @@ private:
     void SetVirtualScreenUsingStatus(bool isVirtualScreenUsingStatus) override;
     void SetCurtainScreenUsingStatus(bool isCurtainScreenOn) override;
 
-    void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-        sptr<RSISurfaceBufferCallback> callback) override;
+    void RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid, sptr<RSISurfaceBufferCallback> callback) override;
     void UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid) override;
 
     pid_t remotePid_;

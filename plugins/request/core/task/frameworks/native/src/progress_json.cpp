@@ -25,18 +25,14 @@ const std::string JSON_SIZES = "sizes";
 const std::string JSON_EXTRAS = "extras";
 const std::string JSON_BODY_BYTES = "bodyBytes";
 
-void to_json(Json &json, const Progress &progress)
+void to_json(Json& json, const Progress& progress)
 {
-    json = Json({{JSON_STATE, progress.state},
-                {JSON_INDEX, progress.index},
-                {JSON_PROCESSED, progress.processed},
-                {JSON_TOTAL_PROCESSED, progress.totalProcessed},
-                {JSON_SIZES, progress.sizes},
-                {JSON_EXTRAS, progress.extras},
-                {JSON_BODY_BYTES, progress.bodyBytes}});
+    json = Json({ { JSON_STATE, progress.state }, { JSON_INDEX, progress.index },
+        { JSON_PROCESSED, progress.processed }, { JSON_TOTAL_PROCESSED, progress.totalProcessed },
+        { JSON_SIZES, progress.sizes }, { JSON_EXTRAS, progress.extras }, { JSON_BODY_BYTES, progress.bodyBytes } });
 }
 
-void from_json(const Json &json, Progress &progress)
+void from_json(const Json& json, Progress& progress)
 {
     if (json.find(JSON_STATE) != json.end() && json[JSON_STATE].is_number()) {
         json.at(JSON_STATE).get_to(progress.state);

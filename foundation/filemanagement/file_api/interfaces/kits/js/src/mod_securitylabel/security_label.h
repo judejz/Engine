@@ -26,13 +26,13 @@
 namespace OHOS {
 namespace FileManagement {
 namespace ModuleSecurityLabel {
-const char XATTR_KEY[] = {"user.security"};
+const char XATTR_KEY[] = { "user.security" };
 const std::string DEFAULT_DATA_LEVEL = "s3";
 const int DEFAULT_DATA_LENGTH = 2;
-const std::set<std::string> DATA_LEVEL = {"s0", "s1", "s2", "s3", "s4"};
+const std::set<std::string> DATA_LEVEL = { "s0", "s1", "s2", "s3", "s4" };
 class SecurityLabel {
 public:
-    static bool SetSecurityLabel(const std::string &path, const std::string &dataLevel)
+    static bool SetSecurityLabel(const std::string& path, const std::string& dataLevel)
     {
         if (DATA_LEVEL.count(dataLevel) != 1) {
             errno = EINVAL;
@@ -66,7 +66,7 @@ public:
         return true;
     }
 
-    static std::string GetSecurityLabel(const std::string &path)
+    static std::string GetSecurityLabel(const std::string& path)
     {
 #ifdef IOS_PLATFORM
         auto xattrValueSize = getxattr(path.c_str(), XATTR_KEY, nullptr, 0, 0, 0);

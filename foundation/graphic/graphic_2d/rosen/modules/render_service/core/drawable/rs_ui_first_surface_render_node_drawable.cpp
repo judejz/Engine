@@ -64,8 +64,8 @@ uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties)
     return UINT32_MAX;
 }
 
-void SetVkImageInfo(std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImageInfo,
-    const VkImageCreateInfo& imageInfo)
+void SetVkImageInfo(
+    std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImageInfo, const VkImageCreateInfo& imageInfo)
 {
     vkImageInfo->imageTiling = imageInfo.tiling;
     vkImageInfo->imageLayout = imageInfo.initialLayout;
@@ -77,27 +77,25 @@ void SetVkImageInfo(std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImage
     vkImageInfo->sharingMode = imageInfo.sharingMode;
 }
 
-OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(uint32_t width, uint32_t height,
-    VkFormat format = VK_FORMAT_R8G8B8A8_UNORM)
+OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(
+    uint32_t width, uint32_t height, VkFormat format = VK_FORMAT_R8G8B8A8_UNORM)
 {
     VkImageTiling tiling = VK_IMAGE_TILING_OPTIMAL;
     VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
-        VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
-    VkImageCreateInfo imageInfo {
-        .sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
+                              VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    VkImageCreateInfo imageInfo { .sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0,
         .imageType = VK_IMAGE_TYPE_2D,
         .format = format,
-        .extent = {width, height, 1},
+        .extent = { width, height, 1 },
         .mipLevels = 1,
         .arrayLayers = 1,
         .samples = VK_SAMPLE_COUNT_1_BIT,
         .tiling = tiling,
         .usage = usage,
         .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
-        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED
-    };
+        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED };
 
     auto& vkContext = OHOS::Rosen::RsVulkanContext::GetSingleton().GetRsVulkanInterface();
     VkDevice device = vkContext.GetDevice();
@@ -118,7 +116,7 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(uint32_t width, uint32_t
     VkMemoryRequirements memRequirements;
     vkContext.vkGetImageMemoryRequirements(device, image, &memRequirements);
 
-    VkMemoryAllocateInfo allocInfo{};
+    VkMemoryAllocateInfo allocInfo {};
     allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
     allocInfo.allocationSize = memRequirements.size;
     allocInfo.memoryTypeIndex = findMemoryType(memRequirements.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
@@ -148,15 +146,13 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(uint32_t width, uint32_t
     backendTexture.SetTextureInfo(textureInfo);
     return backendTexture;
 }
-} // un-named
+} // namespace
 #endif // RS_ENABLE_VK
 
 namespace {
 static const OHOS::Rosen::Drawing::Matrix IDENTITY_MATRIX = []() {
     OHOS::Rosen::Drawing::Matrix matrix;
-    matrix.SetMatrix(1.0f, 0.0f, 0.0f,
-                     0.0f, 1.0f, 0.0f,
-                     0.0f, 0.0f, 1.0f);
+    matrix.SetMatrix(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
     return matrix;
 }();
 }
@@ -175,8 +171,8 @@ void RSSurfaceRenderNodeDrawable::SetCacheSurfaceProcessedStatus(CacheProcessSta
     }
 }
 
-std::shared_ptr<Drawing::Surface> RSSurfaceRenderNodeDrawable::GetCacheSurface(uint32_t threadIndex,
-    bool needCheckThread, bool releaseAfterGet)
+std::shared_ptr<Drawing::Surface> RSSurfaceRenderNodeDrawable::GetCacheSurface(
+    uint32_t threadIndex, bool needCheckThread, bool releaseAfterGet)
 {
     {
         if (releaseAfterGet) {
@@ -222,19 +218,18 @@ void RSSurfaceRenderNodeDrawable::ClearCacheSurfaceOnly()
 
 Vector2f RSSurfaceRenderNodeDrawable::GetGravityTranslate(float imgWidth, float imgHeight)
 {
-    auto surfaceParams = GetRenderParams() ?
-        static_cast<RSSurfaceRenderParams*>(GetRenderParams().get()) : nullptr;
+    auto surfaceParams = GetRenderParams() ? static_cast<RSSurfaceRenderParams*>(GetRenderParams().get()) : nullptr;
     if (!surfaceParams) {
         RS_LOGE("RSSurfaceRenderNodeDrawable::GetGravityTranslate surfaceParams is nullptr");
-        return Vector2f{};
+        return Vector2f {};
     }
     auto gravity = surfaceParams->GetUIFirstFrameGravity();
     float boundsWidth = surfaceParams->GetCacheSize().x_;
     float boundsHeight = surfaceParams->GetCacheSize().y_;
     Drawing::Matrix gravityMatrix;
-    RSPropertiesPainter::GetGravityMatrix(gravity, RectF {0.0f, 0.0f, boundsWidth, boundsHeight},
-        imgWidth, imgHeight, gravityMatrix);
-    return {gravityMatrix.Get(Drawing::Matrix::TRANS_X), gravityMatrix.Get(Drawing::Matrix::TRANS_Y)};
+    RSPropertiesPainter::GetGravityMatrix(
+        gravity, RectF { 0.0f, 0.0f, boundsWidth, boundsHeight }, imgWidth, imgHeight, gravityMatrix);
+    return { gravityMatrix.Get(Drawing::Matrix::TRANS_X), gravityMatrix.Get(Drawing::Matrix::TRANS_Y) };
 }
 
 std::shared_ptr<Drawing::Image> RSSurfaceRenderNodeDrawable::GetCompletedImage(
@@ -264,21 +259,18 @@ std::shared_ptr<Drawing::Image> RSSurfaceRenderNodeDrawable::GetCompletedImage(
 #endif
         auto image = std::make_shared<Drawing::Image>();
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-        Drawing::BitmapFormat info = Drawing::BitmapFormat{ Drawing::COLORTYPE_RGBA_8888,
-            Drawing::ALPHATYPE_PREMUL };
+        Drawing::BitmapFormat info = Drawing::BitmapFormat { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
 #ifdef RS_ENABLE_GL
         if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::VULKAN &&
             OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::DDGR) {
-            image->BuildFromTexture(*gpuContext, cacheCompletedBackendTexture_.GetTextureInfo(),
-                origin, info, nullptr);
+            image->BuildFromTexture(*gpuContext, cacheCompletedBackendTexture_.GetTextureInfo(), origin, info, nullptr);
         }
 #endif
 
 #ifdef RS_ENABLE_VK
         if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
             OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
-            image->BuildFromTexture(*gpuContext, cacheCompletedBackendTexture_.GetTextureInfo(),
-                origin, info, nullptr,
+            image->BuildFromTexture(*gpuContext, cacheCompletedBackendTexture_.GetTextureInfo(), origin, info, nullptr,
                 NativeBufferUtils::DeleteVkImage, cacheCompletedCleanupHelper_->Ref());
         }
 #endif
@@ -307,10 +299,9 @@ std::shared_ptr<Drawing::Image> RSSurfaceRenderNodeDrawable::GetCompletedImage(
     }
     SharedTextureContext* sharedContext = new SharedTextureContext(completeImage);
     auto cacheImage = std::make_shared<Drawing::Image>();
-    Drawing::BitmapFormat info =
-        Drawing::BitmapFormat{ completeImage->GetColorType(), completeImage->GetAlphaType() };
-    bool ret = cacheImage->BuildFromTexture(*gpuContext, backendTexture.GetTextureInfo(),
-        origin, info, nullptr, SKResourceManager::DeleteSharedTextureContext, sharedContext);
+    Drawing::BitmapFormat info = Drawing::BitmapFormat { completeImage->GetColorType(), completeImage->GetAlphaType() };
+    bool ret = cacheImage->BuildFromTexture(*gpuContext, backendTexture.GetTextureInfo(), origin, info, nullptr,
+        SKResourceManager::DeleteSharedTextureContext, sharedContext);
     if (!ret) {
         RS_LOGE("RSSurfaceRenderNodeDrawable::GetCompletedImage image BuildFromTexture failed");
         return nullptr;
@@ -321,8 +312,8 @@ std::shared_ptr<Drawing::Image> RSSurfaceRenderNodeDrawable::GetCompletedImage(
 #endif
 }
 
-bool RSSurfaceRenderNodeDrawable::DrawCacheSurface(RSPaintFilterCanvas& canvas, const Vector2f& boundSize,
-    uint32_t threadIndex, bool isUIFirst)
+bool RSSurfaceRenderNodeDrawable::DrawCacheSurface(
+    RSPaintFilterCanvas& canvas, const Vector2f& boundSize, uint32_t threadIndex, bool isUIFirst)
 {
     if (ROSEN_EQ(boundsWidth_, 0.f) || ROSEN_EQ(boundsHeight_, 0.f)) {
         RS_LOGE("RSSurfaceRenderNodeDrawable::DrawCacheSurface return %d", __LINE__);
@@ -358,8 +349,8 @@ bool RSSurfaceRenderNodeDrawable::DrawCacheSurface(RSPaintFilterCanvas& canvas, 
     return true;
 }
 
-void RSSurfaceRenderNodeDrawable::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheSurfaceFunc func,
-    uint32_t threadIndex)
+void RSSurfaceRenderNodeDrawable::InitCacheSurface(
+    Drawing::GPUContext* gpuContext, ClearCacheSurfaceFunc func, uint32_t threadIndex)
 {
     if (func) {
         cacheSurfaceThreadIndex_ = threadIndex;
@@ -367,8 +358,7 @@ void RSSurfaceRenderNodeDrawable::InitCacheSurface(Drawing::GPUContext* gpuConte
             clearCacheSurfaceFunc_ = func;
         }
         if (cacheSurface_) {
-            func(std::move(cacheSurface_), nullptr,
-                cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
+            func(std::move(cacheSurface_), nullptr, cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
             cacheSurface_ = nullptr;
         }
     } else {
@@ -388,12 +378,12 @@ void RSSurfaceRenderNodeDrawable::InitCacheSurface(Drawing::GPUContext* gpuConte
     width = boundsWidth_;
     height = boundsHeight_;
 
-#if (defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
+#if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
     if (gpuContext == nullptr) {
         if (func) {
             std::scoped_lock<std::recursive_mutex> lock(completeResourceMutex_);
-            func(std::move(cacheSurface_), std::move(cacheCompletedSurface_),
-                cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
+            func(std::move(cacheSurface_), std::move(cacheCompletedSurface_), cacheSurfaceThreadIndex_,
+                completedSurfaceThreadIndex_);
             ClearCacheSurface();
         }
         RS_LOGE("RSSurfaceRenderNodeDrawable::InitCacheSurface gpuContext == nullptr");
@@ -414,18 +404,17 @@ void RSSurfaceRenderNodeDrawable::InitCacheSurface(Drawing::GPUContext* gpuConte
         if (!cacheBackendTexture_.IsValid() || !vkTextureInfo) {
             if (func) {
                 std::scoped_lock<std::recursive_mutex> lock(completeResourceMutex_);
-                func(std::move(cacheSurface_), std::move(cacheCompletedSurface_),
-                    cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
+                func(std::move(cacheSurface_), std::move(cacheCompletedSurface_), cacheSurfaceThreadIndex_,
+                    completedSurfaceThreadIndex_);
                 ClearCacheSurface();
             }
             RS_LOGE("RSSurfaceRenderNodeDrawable::InitCacheSurface !cacheBackendTexture_.IsValid() || !vkTextureInfo");
             return;
         }
-        cacheCleanupHelper_ = new NativeBufferUtils::VulkanCleanupHelper(RsVulkanContext::GetSingleton(),
-            vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
-        cacheSurface_ = Drawing::Surface::MakeFromBackendTexture(
-            gpuContext, cacheBackendTexture_.GetTextureInfo(), Drawing::TextureOrigin::BOTTOM_LEFT,
-            1, Drawing::ColorType::COLORTYPE_RGBA_8888, nullptr,
+        cacheCleanupHelper_ = new NativeBufferUtils::VulkanCleanupHelper(
+            RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
+        cacheSurface_ = Drawing::Surface::MakeFromBackendTexture(gpuContext, cacheBackendTexture_.GetTextureInfo(),
+            Drawing::TextureOrigin::BOTTOM_LEFT, 1, Drawing::ColorType::COLORTYPE_RGBA_8888, nullptr,
             NativeBufferUtils::DeleteVkImage, cacheCleanupHelper_);
     }
 #endif
@@ -449,7 +438,7 @@ bool RSSurfaceRenderNodeDrawable::NeedInitCacheSurface()
 
     if (const auto& params = GetRenderParams()) {
         auto size = params->GetCacheSize();
-        width =  size.x_;
+        width = size.x_;
         height = size.y_;
     }
 
@@ -550,8 +539,8 @@ void RSSurfaceRenderNodeDrawable::SubDraw(Drawing::Canvas& canvas)
 {
     const auto& uifirstParams = GetUifirstRenderParams();
     auto debugSize = uifirstParams ? uifirstParams->GetCacheSize() : Vector2f(0.f, 0.f);
-    RS_TRACE_NAME_FMT("RSSurfaceRenderNodeDrawable::SubDraw[%s] w%.1f h%.1f",
-        name_.c_str(), debugSize.x_, debugSize.y_);
+    RS_TRACE_NAME_FMT(
+        "RSSurfaceRenderNodeDrawable::SubDraw[%s] w%.1f h%.1f", name_.c_str(), debugSize.x_, debugSize.y_);
 
     auto rscanvas = reinterpret_cast<RSPaintFilterCanvas*>(&canvas);
     if (!rscanvas) {
@@ -630,4 +619,4 @@ void RSSurfaceRenderNodeDrawable::SetSubThreadSkip(bool isSubThreadSkip)
 {
     isSubThreadSkip_ = isSubThreadSkip;
 }
-} // namespace OHOS::Rosen
+} // namespace OHOS::Rosen::DrawableV2

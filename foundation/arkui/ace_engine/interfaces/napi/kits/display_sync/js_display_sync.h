@@ -34,8 +34,7 @@ enum class CallbackType {
 class DisplaySync final {
 public:
     DisplaySync() = delete;
-    explicit DisplaySync(RefPtr<UIDisplaySync>& uiDisplaySync)
-        : uiDisplaySync_(uiDisplaySync) {}
+    explicit DisplaySync(RefPtr<UIDisplaySync>& uiDisplaySync) : uiDisplaySync_(uiDisplaySync) {}
 
     ~DisplaySync()
     {

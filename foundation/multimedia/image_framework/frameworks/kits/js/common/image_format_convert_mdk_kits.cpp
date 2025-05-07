@@ -25,9 +25,9 @@
 namespace OHOS {
 namespace Media {
 using OHOS::HiviewDFX::HiLog;
-static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageFormatConvertMdk"};
+static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageFormatConvertMdk" };
 
-using ImageConvertFunc = int32_t(*)(ImageFormatConvertArgs*);
+using ImageConvertFunc = int32_t (*)(ImageFormatConvertArgs*);
 
 #ifdef __cplusplus
 extern "C" {
@@ -38,10 +38,10 @@ static bool IsMatchType(int32_t type, PixelFormat format)
     if (type == YUV_TYPE) {
         switch (format) {
             case PixelFormat::NV21:
-            case PixelFormat::NV12:{
+            case PixelFormat::NV12: {
                 return true;
             }
-            default:{
+            default: {
                 return false;
             }
         }
@@ -52,10 +52,10 @@ static bool IsMatchType(int32_t type, PixelFormat format)
             case PixelFormat::RGBA_8888:
             case PixelFormat::BGRA_8888:
             case PixelFormat::RGB_888:
-            case PixelFormat::RGBA_F16:{
+            case PixelFormat::RGBA_F16: {
                 return true;
             }
-            default:{
+            default: {
                 return false;
             }
         }
@@ -64,7 +64,7 @@ static bool IsMatchType(int32_t type, PixelFormat format)
     }
 }
 
-static int32_t ImageConvertExec(ImageFormatConvertArgs *args)
+static int32_t ImageConvertExec(ImageFormatConvertArgs* args)
 {
     if (args == nullptr || args->srcPixelMap == nullptr) {
         HiLog::Error(LABEL, "parameter is invalid!");
@@ -86,7 +86,7 @@ static int32_t ImageConvertExec(ImageFormatConvertArgs *args)
     return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t ImageConvertJsToCPixelMap(ImageFormatConvertArgs *args)
+static int32_t ImageConvertJsToCPixelMap(ImageFormatConvertArgs* args)
 {
     if (args == nullptr) {
         HiLog::Error(LABEL, "parameter is invalid!");
@@ -100,7 +100,7 @@ static int32_t ImageConvertJsToCPixelMap(ImageFormatConvertArgs *args)
     return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t ImageConvertCToJsPixelMap(ImageFormatConvertArgs *args)
+static int32_t ImageConvertCToJsPixelMap(ImageFormatConvertArgs* args)
 {
     if (args == nullptr || args->destPixelMap == nullptr || args->result == nullptr) {
         HiLog::Error(LABEL, "parameter is invalid!");
@@ -117,14 +117,12 @@ static int32_t ImageConvertCToJsPixelMap(ImageFormatConvertArgs *args)
     return IMAGE_RESULT_SUCCESS;
 }
 
-static const std::map<int32_t, ImageConvertFunc> g_Functions = {
-    {CTX_FUNC_IMAGE_CONVERT_EXEC, ImageConvertExec},
-    {CTX_FUNC_IMAGE_CONVERT_JS_TO_C_PIXEL_MAP, ImageConvertJsToCPixelMap},
-    {CTX_FUNC_IMAGE_CONVERT_C_TO_JS_PIXEL_MAP, ImageConvertCToJsPixelMap}
-};
+static const std::map<int32_t, ImageConvertFunc> g_Functions = { { CTX_FUNC_IMAGE_CONVERT_EXEC, ImageConvertExec },
+    { CTX_FUNC_IMAGE_CONVERT_JS_TO_C_PIXEL_MAP, ImageConvertJsToCPixelMap },
+    { CTX_FUNC_IMAGE_CONVERT_C_TO_JS_PIXEL_MAP, ImageConvertCToJsPixelMap } };
 
 MIDK_EXPORT
-int32_t ImageConvertNativeCall(int32_t mode, ImageFormatConvertArgs *args)
+int32_t ImageConvertNativeCall(int32_t mode, ImageFormatConvertArgs* args)
 {
     auto funcSearch = g_Functions.find(mode);
     if (funcSearch == g_Functions.end()) {
@@ -136,5 +134,5 @@ int32_t ImageConvertNativeCall(int32_t mode, ImageFormatConvertArgs *args)
 #ifdef __cplusplus
 };
 #endif
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

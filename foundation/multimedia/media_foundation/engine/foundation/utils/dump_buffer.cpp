@@ -13,7 +13,10 @@
  * limitations under the License.
  */
 #define HST_LOG_TAG "DumpBuffer"
-#define ALL_DUMP_FILES { DEMUXER_INPUT_PEEK, DEMUXER_INPUT_GET, DEMUXER_OUTPUT, DECODER_OUTPUT }
+#define ALL_DUMP_FILES                                                        \
+    {                                                                         \
+        DEMUXER_INPUT_PEEK, DEMUXER_INPUT_GET, DEMUXER_OUTPUT, DECODER_OUTPUT \
+    }
 
 #include "foundation/utils/dump_buffer.h"
 #include <cstdio>
@@ -60,8 +63,7 @@ void DumpBufferToFile(const std::string& fileName, const std::shared_ptr<Plugin:
         MEDIA_LOG_E("Get address failed: nullptr");
         return;
     }
-    (void)fwrite(addr,
-                 1, bufferSize, allDumpFileFds[fileName]);
+    (void)fwrite(addr, 1, bufferSize, allDumpFileFds[fileName]);
 }
 
 void PrepareDumpDir()
@@ -75,7 +77,7 @@ void PrepareDumpDir()
         if (isFileExist) { // 文件存在
             OSAL::FileSystem::ClearFileContent(fullPath);
         }
-        char path[PATH_MAX] = {0};
+        char path[PATH_MAX] = { 0 };
         auto realPath = realpath(fullPath.c_str(), path);
         FALSE_RETURN(realPath != nullptr);
         allDumpFileFds[iter] = fopen(realPath, "ab+");
@@ -98,11 +100,11 @@ void EndDumpFile()
 
 void DumpBufferToLog(const char* desc, const std::shared_ptr<Plugin::Buffer>& buffer, uint64_t offset, size_t dumpSize)
 {
-    FALSE_RETURN_MSG(buffer && (!buffer->IsEmpty()),  PUBLIC_LOG_S " Buffer(null or empty)", desc);
+    FALSE_RETURN_MSG(buffer && (!buffer->IsEmpty()), PUBLIC_LOG_S " Buffer(null or empty)", desc);
     size_t bufferSize = buffer->GetMemory()->GetSize();
     size_t realDumpSize = std::min(dumpSize, bufferSize);
     realDumpSize = std::min(realDumpSize, static_cast<size_t>(DUMP_BUFFER2LOG_SIZE)); // max DUMP_BUFFER2LOG_SIZE bytes
-    char tmpStr[2 * DUMP_BUFFER2LOG_SIZE + 10] = {0}; // 字符串长度是打印的buffer长度的2倍 + 1 (字符串结束符)
+    char tmpStr[2 * DUMP_BUFFER2LOG_SIZE + 10] = { 0 }; // 字符串长度是打印的buffer长度的2倍 + 1 (字符串结束符)
     char* dstPtr = tmpStr;
     int len;
     const uint8_t* p = buffer->GetMemory()->GetReadOnlyData();
@@ -111,9 +113,10 @@ void DumpBufferToLog(const char* desc, const std::shared_ptr<Plugin::Buffer>& bu
         FALSE_RETURN_MSG(len > 0 && len <= 2, "snprintf_s returned unexpected value " PUBLIC_LOG_D32, len); // max len 2
         dstPtr += len;
     }
-    MEDIA_LOG_I(PUBLIC_LOG_S " Buffer(offset " PUBLIC_LOG_D64 ", size " PUBLIC_LOG_ZU ", capacity "
-        PUBLIC_LOG_ZU ") : " PUBLIC_LOG_S, desc, offset, bufferSize, buffer->GetMemory()->GetCapacity(), tmpStr);
+    MEDIA_LOG_I(PUBLIC_LOG_S " Buffer(offset " PUBLIC_LOG_D64 ", size " PUBLIC_LOG_ZU ", capacity " PUBLIC_LOG_ZU
+                             ") : " PUBLIC_LOG_S,
+        desc, offset, bufferSize, buffer->GetMemory()->GetCapacity(), tmpStr);
 }
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS

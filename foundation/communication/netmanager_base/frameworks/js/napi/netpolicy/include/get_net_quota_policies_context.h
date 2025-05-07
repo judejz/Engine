@@ -31,9 +31,9 @@ namespace NetManagerStandard {
 class GetNetQuotaPoliciesContext final : public BaseContext {
 public:
     GetNetQuotaPoliciesContext() = delete;
-    explicit GetNetQuotaPoliciesContext(napi_env env, EventManager *manager);
+    explicit GetNetQuotaPoliciesContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     std::vector<NetQuotaPolicy> quotaPolicys_;
@@ -42,7 +42,7 @@ public:
     bool backgroundPolicy_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using GetBackgroundPolicyContext = GetNetQuotaPoliciesContext;

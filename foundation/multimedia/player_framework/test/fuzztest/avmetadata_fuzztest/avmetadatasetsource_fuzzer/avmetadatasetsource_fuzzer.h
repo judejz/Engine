@@ -25,9 +25,9 @@ class AVMetadataSetSourceFuzzer : public TestMetadata {
 public:
     AVMetadataSetSourceFuzzer();
     ~AVMetadataSetSourceFuzzer();
-    bool FuzzAVMetadataSetSource(uint8_t *data, size_t size);
+    bool FuzzAVMetadataSetSource(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestAVMetadataSetSource(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestAVMetadataSetSource(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

@@ -57,10 +57,10 @@ void ChkConfig(int32_t fd)
     mprintf(fd, "EXP_SOPATH: %s\n", DEF_EXP_SOPATH);
 }
 
-void EventDump::CheckCount(int32_t fd, const std::vector<std::string> &args, int32_t &count)
+void EventDump::CheckCount(int32_t fd, const std::vector<std::string>& args, int32_t& count)
 {
     CALL_DEBUG_ENTER;
-    for (const auto &str : args) {
+    for (const auto& str : args) {
         if (str.find("--") == 0) {
             ++count;
             continue;
@@ -72,7 +72,7 @@ void EventDump::CheckCount(int32_t fd, const std::vector<std::string> &args, int
     }
 }
 
-void EventDump::ParseCommand(int32_t fd, const std::vector<std::string> &args)
+void EventDump::ParseCommand(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     int32_t count = 0;
@@ -83,24 +83,16 @@ void EventDump::ParseCommand(int32_t fd, const std::vector<std::string> &args)
         return;
     }
     int32_t optionIndex = 0;
-    struct option dumpOptions[] = {
-        { "help", no_argument, 0, 'h' },
-        { "device", no_argument, 0, 'd' },
-        { "devicelist", no_argument, 0, 'l' },
-        { "windows", no_argument, 0, 'w' },
-        { "udsserver", no_argument, 0, 'u' },
-        { "subscriber", no_argument, 0, 's' },
-        { "monitor", no_argument, 0, 'o' },
-        { "interceptor", no_argument, 0, 'i' },
-        { "filter", no_argument, 0, 'f' },
-        { "mouse", no_argument, 0, 'm' },
-        { nullptr, 0, 0, 0 }
-    };
+    struct option dumpOptions[] = { { "help", no_argument, 0, 'h' }, { "device", no_argument, 0, 'd' },
+        { "devicelist", no_argument, 0, 'l' }, { "windows", no_argument, 0, 'w' }, { "udsserver", no_argument, 0, 'u' },
+        { "subscriber", no_argument, 0, 's' }, { "monitor", no_argument, 0, 'o' },
+        { "interceptor", no_argument, 0, 'i' }, { "filter", no_argument, 0, 'f' }, { "mouse", no_argument, 0, 'm' },
+        { nullptr, 0, 0, 0 } };
     if (args.empty()) {
         MMI_HILOGE("size of args can't be zero");
         return;
     }
-    char **argv = new (std::nothrow) char *[args.size()];
+    char** argv = new (std::nothrow) char*[args.size()];
     CHKPV(argv);
     if (memset_s(argv, args.size() * sizeof(char*), 0, args.size() * sizeof(char*)) != EOK) {
         MMI_HILOGE("Call memset_s failed");
@@ -120,7 +112,7 @@ void EventDump::ParseCommand(int32_t fd, const std::vector<std::string> &args)
     }
     optind = 1;
     int32_t c;
-    while ((c = getopt_long (args.size(), argv, "hdlwusoifmc", dumpOptions, &optionIndex)) != -1) {
+    while ((c = getopt_long(args.size(), argv, "hdlwusoifmc", dumpOptions, &optionIndex)) != -1) {
         switch (c) {
             case 'h': {
                 DumpEventHelp(fd, args);
@@ -195,7 +187,7 @@ void EventDump::ParseCommand(int32_t fd, const std::vector<std::string> &args)
             }
         }
     }
-    RELEASE_RES:
+RELEASE_RES:
     for (size_t i = 0; i < args.size(); ++i) {
         if (argv[i] != nullptr) {
             delete[] argv[i];
@@ -204,7 +196,7 @@ void EventDump::ParseCommand(int32_t fd, const std::vector<std::string> &args)
     delete[] argv;
 }
 
-void EventDump::DumpEventHelp(int32_t fd, const std::vector<std::string> &args)
+void EventDump::DumpEventHelp(int32_t fd, const std::vector<std::string>& args)
 {
     DumpHelp(fd);
 }

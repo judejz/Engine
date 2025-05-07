@@ -23,27 +23,24 @@
 
 namespace OHOS {
 namespace Media {
-const int32_t  NAPI_ERR_INPUT_INVALID = 401;
-const int32_t  NAPI_ERR_OPERATE_NOT_ALLOWED = 5400102;
-const int32_t  NAPI_ERR_IO_ERROR = 5400103;
-const int32_t  NAPI_ERR_SERVICE_DIED = 5400105;
-const int32_t  NAPI_ERR_UNSUPPORTED_FORMAT = 5400106;
+const int32_t NAPI_ERR_INPUT_INVALID = 401;
+const int32_t NAPI_ERR_OPERATE_NOT_ALLOWED = 5400102;
+const int32_t NAPI_ERR_IO_ERROR = 5400103;
+const int32_t NAPI_ERR_SERVICE_DIED = 5400105;
+const int32_t NAPI_ERR_UNSUPPORTED_FORMAT = 5400106;
 
 class AudioHapticCommonNapi {
 public:
     AudioHapticCommonNapi() = delete;
     ~AudioHapticCommonNapi() = delete;
     static void ThrowError(napi_env env, int32_t code);
-    static void ThrowError(napi_env env, int32_t code, const std::string &errMessage);
-    static std::string GetMessageByCode(int32_t &code);
+    static void ThrowError(napi_env env, int32_t code, const std::string& errMessage);
+    static std::string GetMessageByCode(int32_t& code);
     static std::string GetStringArgument(napi_env env, napi_value value);
 };
 
 struct AutoRef {
-    AutoRef(napi_env env, napi_ref cb)
-        : env_(env), cb_(cb)
-    {
-    }
+    AutoRef(napi_env env, napi_ref cb) : env_(env), cb_(cb) {}
     ~AutoRef()
     {
         if (env_ != nullptr && cb_ != nullptr) {

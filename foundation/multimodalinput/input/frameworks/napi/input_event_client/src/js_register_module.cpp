@@ -32,8 +32,8 @@ namespace {
 constexpr int32_t JS_CALLBACK_MOUSE_BUTTON_MIDDLE = 1;
 constexpr int32_t JS_CALLBACK_MOUSE_BUTTON_RIGHT = 2;
 
-std::map<JsJoystickEvent::Axis, PointerEvent::AxisType> g_joystickAxisType = {
-    { JsJoystickEvent::Axis::ABS_X, PointerEvent::AXIS_TYPE_ABS_X },
+std::map<JsJoystickEvent::Axis, PointerEvent::AxisType> g_joystickAxisType = { { JsJoystickEvent::Axis::ABS_X,
+                                                                                   PointerEvent::AXIS_TYPE_ABS_X },
     { JsJoystickEvent::Axis::ABS_Y, PointerEvent::AXIS_TYPE_ABS_Y },
     { JsJoystickEvent::Axis::ABS_Z, PointerEvent::AXIS_TYPE_ABS_Z },
     { JsJoystickEvent::Axis::ABS_RZ, PointerEvent::AXIS_TYPE_ABS_RZ },
@@ -41,11 +41,10 @@ std::map<JsJoystickEvent::Axis, PointerEvent::AxisType> g_joystickAxisType = {
     { JsJoystickEvent::Axis::ABS_BRAKE, PointerEvent::AXIS_TYPE_ABS_BRAKE },
     { JsJoystickEvent::Axis::ABS_HAT0X, PointerEvent::AXIS_TYPE_ABS_HAT0X },
     { JsJoystickEvent::Axis::ABS_HAT0Y, PointerEvent::AXIS_TYPE_ABS_HAT0Y },
-    { JsJoystickEvent::Axis::ABS_THROTTLE, PointerEvent::AXIS_TYPE_ABS_THROTTLE }
-};
+    { JsJoystickEvent::Axis::ABS_THROTTLE, PointerEvent::AXIS_TYPE_ABS_THROTTLE } };
 
-std::map<JsJoystickEvent::Button, int32_t> g_joystickButtonType = {
-    { JsJoystickEvent::Button::BUTTON_TL2, PointerEvent::JOYSTICK_BUTTON_TL2 },
+std::map<JsJoystickEvent::Button, int32_t> g_joystickButtonType = { { JsJoystickEvent::Button::BUTTON_TL2,
+                                                                        PointerEvent::JOYSTICK_BUTTON_TL2 },
     { JsJoystickEvent::Button::BUTTON_TR2, PointerEvent::JOYSTICK_BUTTON_TR2 },
     { JsJoystickEvent::Button::BUTTON_TL, PointerEvent::JOYSTICK_BUTTON_TL },
     { JsJoystickEvent::Button::BUTTON_TR, PointerEvent::JOYSTICK_BUTTON_TR },
@@ -73,8 +72,7 @@ std::map<JsJoystickEvent::Button, int32_t> g_joystickButtonType = {
     { JsJoystickEvent::Button::BUTTON_DEAD, PointerEvent::JOYSTICK_BUTTON_DEAD },
     { JsJoystickEvent::Button::BUTTON_C, PointerEvent::JOYSTICK_BUTTON_C },
     { JsJoystickEvent::Button::BUTTON_Z, PointerEvent::JOYSTICK_BUTTON_Z },
-    { JsJoystickEvent::Button::BUTTON_MODE, PointerEvent::JOYSTICK_BUTTON_MODE }
-};
+    { JsJoystickEvent::Button::BUTTON_MODE, PointerEvent::JOYSTICK_BUTTON_MODE } };
 } // namespace
 
 static void GetInjectionEventData(napi_env env, std::shared_ptr<KeyEvent> keyEvent, napi_value keyHandle)
@@ -221,8 +219,8 @@ static void HandleMouseButton(napi_env env, napi_value mouseHandle, std::shared_
     pointerEvent->SetButtonPressed(button);
 }
 
-static void HandleMouseAction(napi_env env, napi_value mouseHandle,
-    std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem &item)
+static void HandleMouseAction(
+    napi_env env, napi_value mouseHandle, std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem& item)
 {
     int32_t action;
     if (GetNamedPropertyInt32(env, mouseHandle, "action", action) != RET_OK) {
@@ -258,8 +256,8 @@ static void HandleMouseAction(napi_env env, napi_value mouseHandle,
     }
 }
 
-static void HandleMousePropertyInt32(napi_env env, napi_value mouseHandle,
-    std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem &item)
+static void HandleMousePropertyInt32(
+    napi_env env, napi_value mouseHandle, std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem& item)
 {
     int32_t screenX;
     if (GetNamedPropertyInt32(env, mouseHandle, "screenX", screenX) != RET_OK) {
@@ -328,8 +326,8 @@ static napi_value InjectMouseEvent(napi_env env, napi_callback_info info)
     return result;
 }
 
-static int32_t HandleTouchAction(napi_env env, napi_value touchHandle,
-    std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem &item)
+static int32_t HandleTouchAction(
+    napi_env env, napi_value touchHandle, std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem& item)
 {
     int32_t action;
     if (GetNamedPropertyInt32(env, touchHandle, "action", action) != RET_OK) {
@@ -380,8 +378,8 @@ static napi_value HandleTouchProperty(napi_env env, napi_value touchHandle)
     return touchProperty;
 }
 
-static void HandleTouchPropertyInt32(napi_env env, napi_value touchHandle,
-    std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem &item, int32_t action)
+static void HandleTouchPropertyInt32(napi_env env, napi_value touchHandle, std::shared_ptr<PointerEvent> pointerEvent,
+    PointerEvent::PointerItem& item, int32_t action)
 {
     int32_t sourceType;
     if (GetNamedPropertyInt32(env, touchHandle, "sourceType", sourceType) != RET_OK) {
@@ -483,7 +481,7 @@ static int32_t HandleJoystickButton(napi_env env, napi_value joystickHandle, std
         return RET_ERR;
     }
 
-    for (const auto &item : g_joystickButtonType) {
+    for (const auto& item : g_joystickButtonType) {
         if (button == static_cast<int32_t>(item.first)) {
             pointerEvent->SetButtonId(item.second);
             break;
@@ -566,7 +564,7 @@ static int32_t HandleJoystickAxes(napi_env env, napi_value joystickHandle, std::
             MMI_HILOGE("Get axisValue failed");
             return RET_ERR;
         }
-        for (const auto &item : g_joystickAxisType) {
+        for (const auto& item : g_joystickAxisType) {
             if (axis == static_cast<int32_t>(item.first)) {
                 pointerEvent->SetAxisValue(item.second, axisValue);
             }
@@ -640,7 +638,7 @@ static napi_value PermitInjection(napi_env env, napi_callback_info info)
 
     CHKRP(napi_get_value_bool(env, argv[0], &bResult), GET_VALUE_BOOL);
     MMI_HILOGI("Parameter bResult:%{public}d ok", bResult);
-    
+
     InputManager::GetInstance()->Authorize(bResult);
     CHKRP(napi_create_int32(env, 0, &result), CREATE_INT32);
     return result;

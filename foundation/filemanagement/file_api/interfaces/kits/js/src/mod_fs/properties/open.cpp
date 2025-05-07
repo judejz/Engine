@@ -66,7 +66,7 @@ const std::string SCHEME_BROKER = "content";
 constexpr uint32_t MAX_WANT_FLAG = 4;
 #endif
 
-static tuple<bool, unsigned int> GetJsFlags(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, unsigned int> GetJsFlags(napi_env env, const NFuncArg& funcArg)
 {
     unsigned int flags = O_RDONLY;
     if (funcArg.GetArgc() >= NARG_CNT::TWO) {
@@ -124,22 +124,20 @@ static NVal InstantiateFile(napi_env env, int fd, string pathOrUri, bool isUri)
     return { env, objFile };
 }
 
-static int OpenFileByPath(const string &path, unsigned int mode)
+static int OpenFileByPath(const string& path, unsigned int mode)
 {
-    unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new uv_fs_t, CommonFunc::fs_req_cleanup };
     if (!open_req) {
         HILOGE("Failed to request heap memory.");
         return -ENOMEM;
     }
-    int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), mode, S_IRUSR |
-        S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+    int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), mode, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
     return ret;
 }
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
 
-static int OpenFileByDatashare(const string &path, unsigned int flags)
+static int OpenFileByDatashare(const string& path, unsigned int flags)
 {
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = nullptr;
     sptr<FileIoToken> remote = new (std::nothrow) IRemoteStub<FileIoToken>();
@@ -158,7 +156,7 @@ static int OpenFileByDatashare(const string &path, unsigned int flags)
     return fd;
 }
 
-static tuple<int, string> OpenByFileDataUri(Uri &uri, const string &uriStr, unsigned int mode)
+static tuple<int, string> OpenByFileDataUri(Uri& uri, const string& uriStr, unsigned int mode)
 {
     string bundleName = uri.GetAuthority();
     AppFileService::ModuleFileUri::FileUri fileUri(uriStr);
@@ -184,11 +182,10 @@ static tuple<int, string> OpenByFileDataUri(Uri &uri, const string &uriStr, unsi
     return { ret, uriStr };
 }
 
-static tuple<int, string> OpenFileByBroker(const Uri &uri, uint32_t mode)
+static tuple<int, string> OpenFileByBroker(const Uri& uri, uint32_t mode)
 {
-    uint32_t flag = (mode % MAX_WANT_FLAG) > 0 ?
-        AAFwk::Want::FLAG_AUTH_WRITE_URI_PERMISSION :
-        AAFwk::Want::FLAG_AUTH_READ_URI_PERMISSION;
+    uint32_t flag = (mode % MAX_WANT_FLAG) > 0 ? AAFwk::Want::FLAG_AUTH_WRITE_URI_PERMISSION
+                                               : AAFwk::Want::FLAG_AUTH_READ_URI_PERMISSION;
     int ret = AAFwk::AbilityManagerClient::GetInstance()->OpenFile(uri, flag);
     if (ret < 0) {
         HILOGE("Failed to open file by Broker error %{public}d", ret);
@@ -196,7 +193,7 @@ static tuple<int, string> OpenFileByBroker(const Uri &uri, uint32_t mode)
     return { ret, uri.ToString() };
 }
 
-static tuple<int, string> OpenFileByUri(const string &path, unsigned int mode)
+static tuple<int, string> OpenFileByUri(const string& path, unsigned int mode)
 {
     Uri uri(path);
     string uriType = uri.GetScheme();
@@ -266,7 +263,7 @@ struct AsyncOpenFileArg {
     string uri;
 };
 
-static NError AsyncCbExec(shared_ptr<AsyncOpenFileArg> arg, const string &path, unsigned int mode)
+static NError AsyncCbExec(shared_ptr<AsyncOpenFileArg> arg, const string& path, unsigned int mode)
 {
     string pathStr(path);
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
@@ -319,9 +316,7 @@ napi_value Open::Async(napi_env env, napi_callback_info info)
         NError(ENOMEM).ThrowErr(env);
         return nullptr;
     }
-    auto cbExec = [arg, path = string(path.get()), mode = mode]() -> NError {
-        return AsyncCbExec(arg, path, mode);
-    };
+    auto cbExec = [arg, path = string(path.get()), mode = mode]() -> NError { return AsyncCbExec(arg, path, mode); };
     auto cbCompl = [arg](napi_env env, NError err) -> NVal {
         if (err) {
             return { env, err.GetNapiErr(env) };
@@ -332,8 +327,8 @@ napi_value Open::Async(napi_env env, napi_callback_info info)
         return InstantiateFile(env, arg->fd, arg->path, false);
     };
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_OPEN_NAME, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::SECOND);

@@ -57,27 +57,27 @@ public:
      * Set the URL for the HTTP request.
      * @param url The URL to be set.
      */
-    void SetURL(const std::string &url);
+    void SetURL(const std::string& url);
 
     /**
      * Set the method for the HTTP request.
      * @param method The method to be set.
      */
-    void SetMethod(const std::string &method);
+    void SetMethod(const std::string& method);
 
     /**
      * Set the body data for the HTTP request.
      * @param data Pointer to the data.
      * @param length Length of the data.
      */
-    void SetBody(const void *data, size_t length);
+    void SetBody(const void* data, size_t length);
 
     /**
      * Set a header field for the HTTP request.
      * @param key The header field key.
      * @param val The header field value.
      */
-    void SetHeader(const std::string &key, const std::string &val);
+    void SetHeader(const std::string& key, const std::string& val);
 
     /**
      * Set the timeout for the HTTP request.
@@ -101,7 +101,7 @@ public:
      * Set the HTTP proxy for the request.
      * @param proxy The HTTP proxy to be set.
      */
-    void SetHttpProxy(const HttpProxy &proxy);
+    void SetHttpProxy(const HttpProxy& proxy);
 
     /**
      * Set the HTTP proxy type for the request.
@@ -113,7 +113,7 @@ public:
      * Set the CA certificate path for the HTTPS request.
      * @param path The CA certificate path to be set.
      */
-    void SetCaPath(const std::string &path);
+    void SetCaPath(const std::string& path);
 
     /**
      * Set the priority for the HTTP request.
@@ -125,25 +125,25 @@ public:
      * Get the URL of the HTTP request.
      * @return The URL of the request.
      */
-    [[nodiscard]] const std::string &GetURL() const;
+    [[nodiscard]] const std::string& GetURL() const;
 
     /**
      * Get the method of the HTTP request.
      * @return The method of the request.
      */
-    [[nodiscard]] const std::string &GetMethod() const;
+    [[nodiscard]] const std::string& GetMethod() const;
 
     /**
      * Get the body data of the HTTP request.
      * @return The body data of the request.
      */
-    [[nodiscard]] const std::string &GetBody() const;
+    [[nodiscard]] const std::string& GetBody() const;
 
     /**
      * Get the header fields of the HTTP request.
      * @return A map of header field key-value pairs.
      */
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeaders() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeaders() const;
 
     /**
      * Get the timeout of the HTTP request.
@@ -167,7 +167,7 @@ public:
      * Get the HTTP proxy of the request.
      * @return The HTTP proxy of the request.
      */
-    [[nodiscard]] const HttpProxy &GetHttpProxy() const;
+    [[nodiscard]] const HttpProxy& GetHttpProxy() const;
 
     /**
      * Get the HTTP proxy type of the request.
@@ -179,7 +179,7 @@ public:
      * Get the CA certificate path of the HTTPS request.
      * @return The CA certificate path of the request.
      */
-    [[nodiscard]] const std::string &GetCaPath();
+    [[nodiscard]] const std::string& GetCaPath();
 
     /**
      * Get the priority of the HTTP request.
@@ -192,26 +192,26 @@ public:
      * @param method The method to check.
      * @return True if the method is suitable for a GET request, false otherwise.
      */
-    bool MethodForGet(const std::string &method);
+    bool MethodForGet(const std::string& method);
 
     /**
      * Check if the specified method is suitable for a POST request.
      * @param method The method to check.
      * @return True if the method is suitable for a POST request, false otherwise.
      */
-    bool MethodForPost(const std::string &method);
+    bool MethodForPost(const std::string& method);
 
     /**
      * Sets the request time for the object.
      * @param time The request time to be set.
      */
-    void SetRequestTime(const std::string &time);
+    void SetRequestTime(const std::string& time);
 
     /**
      * Retrieves the request time from the object.
      * @return The request time.
      */
-    const std::string &GetRequestTime() const;
+    const std::string& GetRequestTime() const;
 
 private:
     std::string url_;

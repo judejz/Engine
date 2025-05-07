@@ -32,7 +32,7 @@ public:
 
     ~NetAddress() = default;
 
-    void SetAddress(const std::string &address);
+    void SetAddress(const std::string& address);
 
     void SetFamilyByJsValue(uint32_t family);
 
@@ -40,7 +40,7 @@ public:
 
     void SetPort(uint16_t port);
 
-    [[nodiscard]] const std::string &GetAddress() const;
+    [[nodiscard]] const std::string& GetAddress() const;
 
     [[nodiscard]] uint32_t GetJsValueFamily() const;
 

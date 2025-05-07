@@ -137,7 +137,7 @@ public:
     }
 
 protected:
-    uint64_t startTime_ = 0;     // The start time when the node starts to move
+    uint64_t startTime_ = 0; // The start time when the node starts to move
     bool isRunning_ = false; // Whether the node is moving
     RefPtr<SpringAdapter> adapter_;
     int32_t index_ = 0; // Node's index

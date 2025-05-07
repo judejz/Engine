@@ -30,7 +30,7 @@ public:
     static napi_value Init(napi_env env, napi_value exportObj);
     static void Finalizer(napi_env env, void* data, void* hint);
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     static napi_value CreateBlurMaskFilter(napi_env env, napi_callback_info info);
     std::shared_ptr<MaskFilter> GetMaskFilter();

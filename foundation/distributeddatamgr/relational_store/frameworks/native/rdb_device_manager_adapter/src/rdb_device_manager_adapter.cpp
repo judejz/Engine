@@ -22,8 +22,7 @@ namespace DeviceManagerAdaptor {
 using namespace OHOS::DistributedHardware;
 constexpr int32_t DM_OK = 0;
 constexpr int32_t DM_ERROR = -1;
-RdbDeviceManagerAdaptor::RdbDeviceManagerAdaptor(const std::string &packageName)
-    :packageName_(packageName)
+RdbDeviceManagerAdaptor::RdbDeviceManagerAdaptor(const std::string& packageName) : packageName_(packageName)
 {
     Init();
 }
@@ -33,7 +32,7 @@ RdbDeviceManagerAdaptor::~RdbDeviceManagerAdaptor()
     UnInit();
 }
 
-RdbDeviceManagerAdaptor& RdbDeviceManagerAdaptor::GetInstance(const std::string &packageName)
+RdbDeviceManagerAdaptor& RdbDeviceManagerAdaptor::GetInstance(const std::string& packageName)
 {
     static RdbDeviceManagerAdaptor instance(packageName);
     return instance;
@@ -50,7 +49,7 @@ void RdbDeviceManagerAdaptor::UnInit()
     DeviceManager::GetInstance().UnInitDeviceManager(packageName_);
 }
 
-int RdbDeviceManagerAdaptor::GetEncryptedUuidByNetworkId(const std::string &networkId, std::string &uuid)
+int RdbDeviceManagerAdaptor::GetEncryptedUuidByNetworkId(const std::string& networkId, std::string& uuid)
 {
     int ret = DeviceManager::GetInstance().GetEncryptedUuidByNetworkId(packageName_, networkId, uuid);
     if (ret != DM_OK) {

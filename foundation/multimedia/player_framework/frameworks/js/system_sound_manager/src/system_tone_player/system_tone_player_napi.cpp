@@ -27,8 +27,8 @@ const int32_t PARAM1 = 1;
 const int32_t ARGS_ONE = 1;
 const int32_t ARGS_TWO = 2;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemTonePlayerNapi"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemTonePlayerNapi" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -105,14 +105,14 @@ napi_value SystemTonePlayerNapi::SystemTonePlayerNapiConstructor(napi_env env, n
 
 void SystemTonePlayerNapi::SystemTonePlayerNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    SystemTonePlayerNapi *systemTonePlayerHelper = reinterpret_cast<SystemTonePlayerNapi*>(nativeObject);
+    SystemTonePlayerNapi* systemTonePlayerHelper = reinterpret_cast<SystemTonePlayerNapi*>(nativeObject);
     if (systemTonePlayerHelper != nullptr) {
         ObjectRefMap<SystemTonePlayerNapi>::DecreaseRef(systemTonePlayerHelper);
     }
 }
 
-napi_value SystemTonePlayerNapi::GetSystemTonePlayerInstance(napi_env env,
-    std::shared_ptr<SystemTonePlayer> &systemTonePlayer)
+napi_value SystemTonePlayerNapi::GetSystemTonePlayerInstance(
+    napi_env env, std::shared_ptr<SystemTonePlayer>& systemTonePlayer)
 {
     napi_status status;
     napi_value result = nullptr;
@@ -135,7 +135,7 @@ napi_value SystemTonePlayerNapi::GetSystemTonePlayerInstance(napi_env env,
 
 void SystemTonePlayerNapi::CommonAsyncCallbackComplete(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemTonePlayerAsyncContext *>(data);
+    auto context = static_cast<SystemTonePlayerAsyncContext*>(data);
     napi_value callback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -166,9 +166,9 @@ void SystemTonePlayerNapi::CommonAsyncCallbackComplete(napi_env env, napi_status
     context = nullptr;
 }
 
-void SystemTonePlayerNapi::GetTitleAsyncCallbackComplete(napi_env env, napi_status status, void *data)
+void SystemTonePlayerNapi::GetTitleAsyncCallbackComplete(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemTonePlayerAsyncContext *>(data);
+    auto context = static_cast<SystemTonePlayerAsyncContext*>(data);
     napi_value getTitleCallback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -178,8 +178,8 @@ void SystemTonePlayerNapi::GetTitleAsyncCallbackComplete(napi_env env, napi_stat
         napi_create_string_utf8(env, context->title.c_str(), NAPI_AUTO_LENGTH, &result[PARAM1]);
     } else {
         napi_value message = nullptr;
-        napi_create_string_utf8(env, "GetTitle Error: Operation is not supported or failed",
-            NAPI_AUTO_LENGTH, &message);
+        napi_create_string_utf8(
+            env, "GetTitle Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
         napi_create_error(env, nullptr, message, &result[PARAM0]);
         napi_get_undefined(env, &result[PARAM1]);
     }
@@ -206,7 +206,7 @@ napi_value SystemTonePlayerNapi::GetTitle(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -216,25 +216,26 @@ napi_value SystemTonePlayerNapi::GetTitle(napi_env env, napi_callback_info info)
 
     NAPI_ASSERT(env, argc <= ARGS_ONE, "GetTitle: requires 1 parameter maximum");
     std::unique_ptr<SystemTonePlayerAsyncContext> asyncContext = std::make_unique<SystemTonePlayerAsyncContext>();
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&asyncContext->objectInfo));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->objectInfo));
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
         if (argc == ARGS_ONE) {
             napi_valuetype valueType = napi_undefined;
             napi_typeof(env, argv[PARAM0], &valueType);
-            CHECK_AND_RETURN_RET_LOG(valueType == napi_function, result,
-                "GetTitle: the param type is not napi_function");
+            CHECK_AND_RETURN_RET_LOG(
+                valueType == napi_function, result, "GetTitle: the param type is not napi_function");
             napi_create_reference(env, argv[PARAM0], refCount, &asyncContext->callbackRef);
         } else {
             napi_create_promise(env, &asyncContext->deferred, &result);
         }
 
         napi_create_string_utf8(env, "GetTitle", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource,
-            [](napi_env env, void *data) {
-                SystemTonePlayerAsyncContext *context = static_cast<SystemTonePlayerAsyncContext *>(data);
+        status = napi_create_async_work(
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
+                SystemTonePlayerAsyncContext* context = static_cast<SystemTonePlayerAsyncContext*>(data);
                 auto obj = reinterpret_cast<SystemTonePlayerNapi*>(context->objectInfo);
                 ObjectRefMap objectGuard(obj);
-                auto *napiSystemTonePlayer = objectGuard.GetPtr();
+                auto* napiSystemTonePlayer = objectGuard.GetPtr();
                 if (napiSystemTonePlayer == nullptr || napiSystemTonePlayer->systemTonePlayer_ == nullptr) {
                     MEDIA_LOGE("The system tone player is nullptr!");
                     context->status = MSERR_INVALID_STATE;
@@ -243,7 +244,7 @@ napi_value SystemTonePlayerNapi::GetTitle(napi_env env, napi_callback_info info)
                 context->title = napiSystemTonePlayer->systemTonePlayer_->GetTitle();
                 context->status = MSERR_OK;
             },
-            GetTitleAsyncCallbackComplete, static_cast<void *>(asyncContext.get()), &asyncContext->work);
+            GetTitleAsyncCallbackComplete, static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             MEDIA_LOGE("GetTitle: Failed to get create async work");
             napi_get_undefined(env, &result);
@@ -262,14 +263,14 @@ napi_value SystemTonePlayerNapi::Prepare(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
     status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && thisVar != nullptr, result,
-        "Prepare: Failed to retrieve details about the callback");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && thisVar != nullptr, result, "Prepare: Failed to retrieve details about the callback");
 
     NAPI_ASSERT(env, argc <= ARGS_ONE, "Prepare: requires 1 parameter maximum");
     std::unique_ptr<SystemTonePlayerAsyncContext> asyncContext = std::make_unique<SystemTonePlayerAsyncContext>();
@@ -278,20 +279,21 @@ napi_value SystemTonePlayerNapi::Prepare(napi_env env, napi_callback_info info)
         if (argc == ARGS_ONE) {
             napi_valuetype valueType = napi_undefined;
             napi_typeof(env, argv[PARAM0], &valueType);
-            CHECK_AND_RETURN_RET_LOG(valueType == napi_function, result,
-                "Prepare: the param type is not napi_function");
+            CHECK_AND_RETURN_RET_LOG(
+                valueType == napi_function, result, "Prepare: the param type is not napi_function");
             napi_create_reference(env, argv[PARAM0], refCount, &asyncContext->callbackRef);
         } else {
             napi_create_promise(env, &asyncContext->deferred, &result);
         }
 
         napi_create_string_utf8(env, "Prepare", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource,
+        status = napi_create_async_work(
+            env, nullptr, resource,
             [](napi_env env, void* data) {
-                SystemTonePlayerAsyncContext *context = static_cast<SystemTonePlayerAsyncContext *>(data);
-                auto obj = reinterpret_cast<SystemTonePlayerNapi *>(context->objectInfo);
+                SystemTonePlayerAsyncContext* context = static_cast<SystemTonePlayerAsyncContext*>(data);
+                auto obj = reinterpret_cast<SystemTonePlayerNapi*>(context->objectInfo);
                 ObjectRefMap objectGuard(obj);
-                auto *napiSystemTonePlayer = objectGuard.GetPtr();
+                auto* napiSystemTonePlayer = objectGuard.GetPtr();
                 if (napiSystemTonePlayer == nullptr || napiSystemTonePlayer->systemTonePlayer_ == nullptr) {
                     MEDIA_LOGE("The system tone player is nullptr!");
                     context->status = MSERR_INVALID_STATE;
@@ -312,9 +314,9 @@ napi_value SystemTonePlayerNapi::Prepare(napi_env env, napi_callback_info info)
     return result;
 }
 
-void SystemTonePlayerNapi::StartAsyncCallbackComplete(napi_env env, napi_status status, void *data)
+void SystemTonePlayerNapi::StartAsyncCallbackComplete(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<SystemTonePlayerAsyncContext *>(data);
+    auto context = static_cast<SystemTonePlayerAsyncContext*>(data);
     napi_value getTitleCallback = nullptr;
     napi_value retVal = nullptr;
     napi_value result[2] = {};
@@ -324,8 +326,8 @@ void SystemTonePlayerNapi::StartAsyncCallbackComplete(napi_env env, napi_status 
         napi_create_int32(env, context->streamID, &result[PARAM1]);
     } else {
         napi_value message = nullptr;
-        napi_create_string_utf8(env, "GetTitle Error: Operation is not supported or failed",
-            NAPI_AUTO_LENGTH, &message);
+        napi_create_string_utf8(
+            env, "GetTitle Error: Operation is not supported or failed", NAPI_AUTO_LENGTH, &message);
         napi_create_error(env, nullptr, message, &result[PARAM0]);
         napi_get_undefined(env, &result[PARAM1]);
     }
@@ -353,7 +355,7 @@ napi_value SystemTonePlayerNapi::Start(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     napi_value property = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     napi_get_undefined(env, &result);
@@ -389,8 +391,8 @@ napi_value SystemTonePlayerNapi::Start(napi_env env, napi_callback_info info)
     }
 
     napi_create_string_utf8(env, "Start", NAPI_AUTO_LENGTH, &resource);
-    status = napi_create_async_work(env, nullptr, resource, AsyncStart,
-        StartAsyncCallbackComplete, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+    status = napi_create_async_work(env, nullptr, resource, AsyncStart, StartAsyncCallbackComplete,
+        static_cast<void*>(asyncContext.get()), &asyncContext->work);
     if (status != napi_ok) {
         napi_get_undefined(env, &result);
     } else {
@@ -400,12 +402,12 @@ napi_value SystemTonePlayerNapi::Start(napi_env env, napi_callback_info info)
     return result;
 }
 
-void SystemTonePlayerNapi::AsyncStart(napi_env env, void *data)
+void SystemTonePlayerNapi::AsyncStart(napi_env env, void* data)
 {
-    SystemTonePlayerAsyncContext *context = static_cast<SystemTonePlayerAsyncContext *>(data);
-    auto obj = reinterpret_cast<SystemTonePlayerNapi *>(context->objectInfo);
+    SystemTonePlayerAsyncContext* context = static_cast<SystemTonePlayerAsyncContext*>(data);
+    auto obj = reinterpret_cast<SystemTonePlayerNapi*>(context->objectInfo);
     ObjectRefMap objectGuard(obj);
-    auto *napiSystemTonePlayer = objectGuard.GetPtr();
+    auto* napiSystemTonePlayer = objectGuard.GetPtr();
     if (napiSystemTonePlayer == nullptr || napiSystemTonePlayer->systemTonePlayer_ == nullptr) {
         MEDIA_LOGE("The system tone player is nullptr!");
         context->status = MSERR_INVALID_STATE;
@@ -421,7 +423,7 @@ napi_value SystemTonePlayerNapi::Stop(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -453,8 +455,8 @@ napi_value SystemTonePlayerNapi::Stop(napi_env env, napi_callback_info info)
         }
 
         napi_create_string_utf8(env, "Stop", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource, AsyncStop,
-            CommonAsyncCallbackComplete, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+        status = napi_create_async_work(env, nullptr, resource, AsyncStop, CommonAsyncCallbackComplete,
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             MEDIA_LOGE("Stop: Failed to get create async work");
             napi_get_undefined(env, &result);
@@ -467,12 +469,12 @@ napi_value SystemTonePlayerNapi::Stop(napi_env env, napi_callback_info info)
     return result;
 }
 
-void SystemTonePlayerNapi::AsyncStop(napi_env env, void *data)
+void SystemTonePlayerNapi::AsyncStop(napi_env env, void* data)
 {
-    SystemTonePlayerAsyncContext *context = static_cast<SystemTonePlayerAsyncContext *>(data);
-    auto obj = reinterpret_cast<SystemTonePlayerNapi *>(context->objectInfo);
+    SystemTonePlayerAsyncContext* context = static_cast<SystemTonePlayerAsyncContext*>(data);
+    auto obj = reinterpret_cast<SystemTonePlayerNapi*>(context->objectInfo);
     ObjectRefMap objectGuard(obj);
-    auto *napiSystemTonePlayer = objectGuard.GetPtr();
+    auto* napiSystemTonePlayer = objectGuard.GetPtr();
     if (napiSystemTonePlayer == nullptr || napiSystemTonePlayer->systemTonePlayer_ == nullptr) {
         MEDIA_LOGE("The system tone player is nullptr!");
         context->status = MSERR_INVALID_STATE;
@@ -487,7 +489,7 @@ napi_value SystemTonePlayerNapi::Release(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     const int32_t refCount = 1;
 
@@ -505,16 +507,16 @@ napi_value SystemTonePlayerNapi::Release(napi_env env, napi_callback_info info)
         if (argc == ARGS_ONE) {
             napi_valuetype valueType = napi_undefined;
             napi_typeof(env, argv[PARAM0], &valueType);
-            CHECK_AND_RETURN_RET_LOG(valueType == napi_function, result,
-                "Release: the param type is not napi_function");
+            CHECK_AND_RETURN_RET_LOG(
+                valueType == napi_function, result, "Release: the param type is not napi_function");
             napi_create_reference(env, argv[PARAM0], refCount, &asyncContext->callbackRef);
         } else {
             napi_create_promise(env, &asyncContext->deferred, &result);
         }
 
         napi_create_string_utf8(env, "Release", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource, AsyncRelease,
-            CommonAsyncCallbackComplete, static_cast<void*>(asyncContext.get()), &asyncContext->work);
+        status = napi_create_async_work(env, nullptr, resource, AsyncRelease, CommonAsyncCallbackComplete,
+            static_cast<void*>(asyncContext.get()), &asyncContext->work);
         if (status != napi_ok) {
             MEDIA_LOGE("Release: Failed to get create async work");
             napi_get_undefined(env, &result);
@@ -527,12 +529,12 @@ napi_value SystemTonePlayerNapi::Release(napi_env env, napi_callback_info info)
     return result;
 }
 
-void SystemTonePlayerNapi::AsyncRelease(napi_env env, void *data)
+void SystemTonePlayerNapi::AsyncRelease(napi_env env, void* data)
 {
-    SystemTonePlayerAsyncContext *context = static_cast<SystemTonePlayerAsyncContext *>(data);
-    auto obj = reinterpret_cast<SystemTonePlayerNapi *>(context->objectInfo);
+    SystemTonePlayerAsyncContext* context = static_cast<SystemTonePlayerAsyncContext*>(data);
+    auto obj = reinterpret_cast<SystemTonePlayerNapi*>(context->objectInfo);
     ObjectRefMap objectGuard(obj);
-    auto *napiSystemTonePlayer = objectGuard.GetPtr();
+    auto* napiSystemTonePlayer = objectGuard.GetPtr();
     if (napiSystemTonePlayer == nullptr || napiSystemTonePlayer->systemTonePlayer_ == nullptr) {
         MEDIA_LOGE("The system tone player is nullptr!");
         context->status = MSERR_INVALID_STATE;

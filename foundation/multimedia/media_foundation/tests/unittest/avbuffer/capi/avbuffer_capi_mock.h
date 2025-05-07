@@ -25,20 +25,20 @@ namespace OHOS {
 namespace Media {
 class AVBufferCapiMock : public AVBufferMock {
 public:
-    explicit AVBufferCapiMock(OH_AVBuffer *buffer) : buffer_(buffer) {}
+    explicit AVBufferCapiMock(OH_AVBuffer* buffer) : buffer_(buffer) {}
     ~AVBufferCapiMock() = default;
-    uint8_t *GetAddr() override;
+    uint8_t* GetAddr() override;
     int32_t GetCapacity() override;
-    int32_t GetBufferAttr(OH_AVCodecBufferAttr &attr) override;
-    int32_t SetBufferAttr(const OH_AVCodecBufferAttr &attr) override;
+    int32_t GetBufferAttr(OH_AVCodecBufferAttr& attr) override;
+    int32_t SetBufferAttr(const OH_AVCodecBufferAttr& attr) override;
     std::shared_ptr<FormatMock> GetParameter() override;
-    int32_t SetParameter(const std::shared_ptr<FormatMock> &format) override;
+    int32_t SetParameter(const std::shared_ptr<FormatMock>& format) override;
     sptr<SurfaceBuffer> GetNativeBuffer() override;
     int32_t Destroy() override;
-    OH_AVBuffer *GetAVBuffer();
+    OH_AVBuffer* GetAVBuffer();
 
 private:
-    OH_AVBuffer *buffer_;
+    OH_AVBuffer* buffer_;
 };
 } // namespace Media
 } // namespace OHOS

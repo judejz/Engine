@@ -35,7 +35,7 @@ public:
     virtual ~ICapturerFilterListener() = default;
 
     // This will be called when a filter is first enabled or changed.
-    virtual int32_t OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig &newConfig) = 0;
+    virtual int32_t OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig& newConfig) = 0;
 
     // This will be called when a filter released.
     virtual int32_t OnCapturerFilterRemove(uint32_t sessionId) = 0;
@@ -45,7 +45,7 @@ class PlaybackCapturerManager {
 public:
     PlaybackCapturerManager();
     ~PlaybackCapturerManager();
-    static PlaybackCapturerManager *GetInstance();
+    static PlaybackCapturerManager* GetInstance();
     void SetSupportStreamUsage(std::vector<int32_t> usage);
     bool IsStreamSupportInnerCapturer(int32_t streamUsage);
     bool IsPrivacySupportInnerCapturer(int32_t privacyType);
@@ -56,9 +56,10 @@ public:
 
     // add for new playback-capturer
     std::vector<StreamUsage> GetDefaultUsages();
-    bool RegisterCapturerFilterListener(ICapturerFilterListener *listener);
-    int32_t SetPlaybackCapturerFilterInfo(uint32_t sessionId, const AudioPlaybackCaptureConfig &config);
+    bool RegisterCapturerFilterListener(ICapturerFilterListener* listener);
+    int32_t SetPlaybackCapturerFilterInfo(uint32_t sessionId, const AudioPlaybackCaptureConfig& config);
     int32_t RemovePlaybackCapturerFilterInfo(uint32_t sessionId);
+
 private:
     std::mutex setMutex_;
     std::unordered_set<int32_t> supportStreamUsageSet_;
@@ -66,9 +67,9 @@ private:
         STREAM_USAGE_GAME, STREAM_USAGE_AUDIOBOOK };
     bool isCaptureSilently_ = false;
     bool isInnerCapturerRunning_ = false;
-    ICapturerFilterListener *listener_ = nullptr;
+    ICapturerFilterListener* listener_ = nullptr;
 };
 
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // PLAYBACK_CAPTURER_MANAGER_H

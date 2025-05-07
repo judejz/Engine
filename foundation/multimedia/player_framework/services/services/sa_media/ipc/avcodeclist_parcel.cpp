@@ -17,12 +17,12 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AVCodecListParcel"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVCodecListParcel" };
 }
 
 namespace OHOS {
 namespace Media {
-bool AVCodecListParcel::Marshalling(MessageParcel &parcel, const std::vector<CapabilityData> &capabilityDataArray)
+bool AVCodecListParcel::Marshalling(MessageParcel& parcel, const std::vector<CapabilityData>& capabilityDataArray)
 {
     parcel.WriteUint32(capabilityDataArray.size());
     for (auto it = capabilityDataArray.begin(); it != capabilityDataArray.end(); it++) {
@@ -67,7 +67,7 @@ bool AVCodecListParcel::Marshalling(MessageParcel &parcel, const std::vector<Cap
     return true;
 }
 
-bool AVCodecListParcel::Marshalling(MessageParcel &parcel, const std::map<ImgSize, Range> &mapSizeToRange)
+bool AVCodecListParcel::Marshalling(MessageParcel& parcel, const std::map<ImgSize, Range>& mapSizeToRange)
 {
     parcel.WriteUint32(mapSizeToRange.size());
     for (auto it = mapSizeToRange.begin(); it != mapSizeToRange.end(); it++) {
@@ -79,7 +79,7 @@ bool AVCodecListParcel::Marshalling(MessageParcel &parcel, const std::map<ImgSiz
     return true;
 }
 
-bool AVCodecListParcel::Marshalling(MessageParcel &parcel, const std::map<int32_t, std::vector<int32_t>> &mapIntToVec)
+bool AVCodecListParcel::Marshalling(MessageParcel& parcel, const std::map<int32_t, std::vector<int32_t>>& mapIntToVec)
 {
     parcel.WriteUint32(mapIntToVec.size());
     for (auto it = mapIntToVec.begin(); it != mapIntToVec.end(); it++) {
@@ -89,7 +89,7 @@ bool AVCodecListParcel::Marshalling(MessageParcel &parcel, const std::map<int32_
     return true;
 }
 
-bool AVCodecListParcel::Unmarshalling(MessageParcel &parcel, std::vector<CapabilityData> &capabilityDataArray)
+bool AVCodecListParcel::Unmarshalling(MessageParcel& parcel, std::vector<CapabilityData>& capabilityDataArray)
 {
     uint32_t size = parcel.ReadUint32();
     constexpr uint32_t MAX_PARCEL_SIZE = 256;
@@ -138,7 +138,7 @@ bool AVCodecListParcel::Unmarshalling(MessageParcel &parcel, std::vector<Capabil
     return true;
 }
 
-bool AVCodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<ImgSize, Range> &mapSizeToRange)
+bool AVCodecListParcel::Unmarshalling(MessageParcel& parcel, std::map<ImgSize, Range>& mapSizeToRange)
 {
     uint32_t size = parcel.ReadUint32();
     constexpr uint32_t MAX_PARCEL_SIZE = 256;
@@ -155,7 +155,7 @@ bool AVCodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<ImgSize, R
     return true;
 }
 
-bool AVCodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<int32_t, std::vector<int32_t>> &mapIntToVec)
+bool AVCodecListParcel::Unmarshalling(MessageParcel& parcel, std::map<int32_t, std::vector<int32_t>>& mapIntToVec)
 {
     uint32_t size = parcel.ReadUint32();
     constexpr uint32_t MAX_PARCEL_SIZE = 256;

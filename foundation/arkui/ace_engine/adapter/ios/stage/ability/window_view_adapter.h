@@ -22,7 +22,6 @@
 #include <vector>
 #include <unordered_map>
 
-
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {

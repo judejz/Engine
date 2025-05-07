@@ -22,32 +22,30 @@
 
 namespace OHOS {
 namespace nmd {
-static constexpr const char *DEFAULT_STR_SUBNET = "255.255.255.0";
-static constexpr const char *DEFAULT_STR_STARTIP = ".3";
-static constexpr const char *DEFAULT_STR_ENDIP = ".254";
-DhcpController *DhcpController::DhcpControllerResultNotify::dhcpController_ = nullptr;
+static constexpr const char* DEFAULT_STR_SUBNET = "255.255.255.0";
+static constexpr const char* DEFAULT_STR_STARTIP = ".3";
+static constexpr const char* DEFAULT_STR_ENDIP = ".254";
+DhcpController* DhcpController::DhcpControllerResultNotify::dhcpController_ = nullptr;
 
 DhcpController::DhcpControllerResultNotify::DhcpControllerResultNotify() {}
 
 DhcpController::DhcpControllerResultNotify::~DhcpControllerResultNotify() {}
 
-void DhcpController::DhcpControllerResultNotify::SetDhcpController(DhcpController *dhcpController)
+void DhcpController::DhcpControllerResultNotify::SetDhcpController(DhcpController* dhcpController)
 {
     dhcpController_ = dhcpController;
 }
 
-void DhcpController::DhcpControllerResultNotify::OnSuccess(int status, const char *ifname,
-                                                           DhcpResult *result)
+void DhcpController::DhcpControllerResultNotify::OnSuccess(int status, const char* ifname, DhcpResult* result)
 {
     if (ifname == nullptr || result == nullptr) {
         NETNATIVE_LOGE("ifname or result is nullptr!");
         return;
     }
-    NETNATIVE_LOGI(
-        "Enter DhcpController::DhcpControllerResultNotify::OnSuccess "
-        "ifname=[%{public}s], iptype=[%{public}d], strYourCli=[%{public}s], "
-        "strServer=[%{public}s], strSubnet=[%{public}s], strDns1=[%{public}s], "
-        "strDns2=[%{public}s] strRouter1=[%{public}s] strRouter2=[%{public}s]",
+    NETNATIVE_LOGI("Enter DhcpController::DhcpControllerResultNotify::OnSuccess "
+                   "ifname=[%{public}s], iptype=[%{public}d], strYourCli=[%{public}s], "
+                   "strServer=[%{public}s], strSubnet=[%{public}s], strDns1=[%{public}s], "
+                   "strDns2=[%{public}s] strRouter1=[%{public}s] strRouter2=[%{public}s]",
         ifname, result->iptype, result->strOptClientId,
         NetManagerStandard::CommonUtils::ToAnonymousIp(result->strOptServerId).c_str(),
         NetManagerStandard::CommonUtils::ToAnonymousIp(result->strOptSubnet).c_str(),
@@ -58,8 +56,7 @@ void DhcpController::DhcpControllerResultNotify::OnSuccess(int status, const cha
     dhcpController_->Process(ifname, result);
 }
 
-void DhcpController::DhcpControllerResultNotify::OnFailed(int status, const char *ifname,
-                                                          const char *reason)
+void DhcpController::DhcpControllerResultNotify::OnFailed(int status, const char* ifname, const char* reason)
 {
     NETNATIVE_LOGE("Enter DhcpController::DhcpControllerResultNotify::OnFailed");
 }
@@ -71,14 +68,14 @@ DhcpController::DhcpController()
 
 DhcpController::~DhcpController() {}
 
-int32_t DhcpController::RegisterNotifyCallback(sptr<OHOS::NetsysNative::INotifyCallback> &callback)
+int32_t DhcpController::RegisterNotifyCallback(sptr<OHOS::NetsysNative::INotifyCallback>& callback)
 {
     NETNATIVE_LOGI("DhcpController RegisterNotifyCallback");
     callback_ = callback;
     return 0;
 }
 
-void DhcpController::StartClient(const std::string &iface, bool bIpv6)
+void DhcpController::StartClient(const std::string& iface, bool bIpv6)
 {
     clientEvent.OnIpSuccessChanged = DhcpControllerResultNotify::OnSuccess;
     clientEvent.OnIpFailChanged = DhcpControllerResultNotify::OnFailed;
@@ -94,7 +91,7 @@ void DhcpController::StartClient(const std::string &iface, bool bIpv6)
     }
 }
 
-void DhcpController::StopClient(const std::string &iface, bool bIpv6)
+void DhcpController::StopClient(const std::string& iface, bool bIpv6)
 {
     NETNATIVE_LOGI("DhcpController StopDhcpClient iface[%{public}s] ipv6[%{public}d]", iface.c_str(), bIpv6);
     if (StopDhcpClient(iface.c_str(), bIpv6) != DHCP_SUCCESS) {
@@ -102,7 +99,7 @@ void DhcpController::StopClient(const std::string &iface, bool bIpv6)
     }
 }
 
-void DhcpController::Process(const std::string &iface, DhcpResult *result)
+void DhcpController::Process(const std::string& iface, DhcpResult* result)
 {
     NETNATIVE_LOGI("DhcpController Process");
     sptr<OHOS::NetsysNative::DhcpResultParcel> ptr = new (std::nothrow) OHOS::NetsysNative::DhcpResultParcel();
@@ -121,7 +118,7 @@ void DhcpController::Process(const std::string &iface, DhcpResult *result)
     callback_->OnDhcpSuccess(ptr);
 }
 
-bool DhcpController::StartDhcpService(const std::string &iface, const std::string &ipv4addr)
+bool DhcpController::StartDhcpService(const std::string& iface, const std::string& ipv4addr)
 {
     constexpr int32_t IP_V4 = 0;
     std::string ipAddr = ipv4addr;
@@ -161,8 +158,7 @@ bool DhcpController::StartDhcpService(const std::string &iface, const std::strin
         NETNATIVE_LOGE("SetDhcpRange failed!");
         return false;
     }
-    NETNATIVE_LOGI(
-        "Set dhcp range : ifaceName[%{public}s] TagName[%{public}s] start ip[%{public}s] end ip[%{public}s]",
+    NETNATIVE_LOGI("Set dhcp range : ifaceName[%{public}s] TagName[%{public}s] start ip[%{public}s] end ip[%{public}s]",
         iface.c_str(), range.strTagName, range.strStartip, range.strEndip);
     if (StartDhcpServer(iface.c_str()) != DHCP_SUCCESS) {
         NETNATIVE_LOGE("Start dhcp server failed!, iface:[%{public}s]", iface.c_str());
@@ -171,7 +167,7 @@ bool DhcpController::StartDhcpService(const std::string &iface, const std::strin
     return true;
 }
 
-bool DhcpController::StopDhcpService(const std::string &iface)
+bool DhcpController::StopDhcpService(const std::string& iface)
 {
     if (RemoveAllDhcpRange(iface.c_str()) != DHCP_SUCCESS) {
         NETNATIVE_LOGE("failed to remove [%{public}s] dhcp range.", iface.c_str());

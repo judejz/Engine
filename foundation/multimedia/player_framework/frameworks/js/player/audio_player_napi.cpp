@@ -25,7 +25,7 @@
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AudioPlayerNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AudioPlayerNapi" };
 }
 
 namespace OHOS {
@@ -54,26 +54,19 @@ AudioPlayerNapi::~AudioPlayerNapi()
 
 napi_value AudioPlayerNapi::Init(napi_env env, napi_value exports)
 {
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("play", Play),
-        DECLARE_NAPI_FUNCTION("pause", Pause),
-        DECLARE_NAPI_FUNCTION("stop", Stop),
-        DECLARE_NAPI_FUNCTION("reset", Reset),
-        DECLARE_NAPI_FUNCTION("release", Release),
-        DECLARE_NAPI_FUNCTION("seek", Seek),
-        DECLARE_NAPI_FUNCTION("on", On),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("play", Play),
+        DECLARE_NAPI_FUNCTION("pause", Pause), DECLARE_NAPI_FUNCTION("stop", Stop),
+        DECLARE_NAPI_FUNCTION("reset", Reset), DECLARE_NAPI_FUNCTION("release", Release),
+        DECLARE_NAPI_FUNCTION("seek", Seek), DECLARE_NAPI_FUNCTION("on", On),
         DECLARE_NAPI_FUNCTION("setVolume", SetVolume),
         DECLARE_NAPI_FUNCTION("getTrackDescription", GetTrackDescription),
 
-        DECLARE_NAPI_GETTER_SETTER("src", GetSrc, SetSrc),
-        DECLARE_NAPI_GETTER_SETTER("fdSrc", GetFdSrc, SetFdSrc),
+        DECLARE_NAPI_GETTER_SETTER("src", GetSrc, SetSrc), DECLARE_NAPI_GETTER_SETTER("fdSrc", GetFdSrc, SetFdSrc),
         DECLARE_NAPI_GETTER_SETTER("loop", GetLoop, SetLoop),
         DECLARE_NAPI_GETTER_SETTER("audioInterruptMode", GetAudioInterruptMode, SetAudioInterruptMode),
 
-        DECLARE_NAPI_GETTER("currentTime", GetCurrentTime),
-        DECLARE_NAPI_GETTER("duration", GetDuration),
-        DECLARE_NAPI_GETTER("state", GetState)
-    };
+        DECLARE_NAPI_GETTER("currentTime", GetCurrentTime), DECLARE_NAPI_GETTER("duration", GetDuration),
+        DECLARE_NAPI_GETTER("state", GetState) };
 
     napi_property_descriptor staticProperty[] = {
         DECLARE_NAPI_STATIC_FUNCTION("createAudioPlayer", CreateAudioPlayer),
@@ -109,7 +102,7 @@ napi_value AudioPlayerNapi::Constructor(napi_env env, napi_callback_info info)
         return result;
     }
 
-    AudioPlayerNapi *playerNapi = new(std::nothrow) AudioPlayerNapi();
+    AudioPlayerNapi* playerNapi = new (std::nothrow) AudioPlayerNapi();
     CHECK_AND_RETURN_RET_LOG(playerNapi != nullptr, nullptr, "No memory");
 
     playerNapi->env_ = env;
@@ -123,8 +116,7 @@ napi_value AudioPlayerNapi::Constructor(napi_env env, napi_callback_info info)
         (void)playerNapi->nativePlayer_->SetPlayerCallback(playerNapi->callbackNapi_);
     }
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(playerNapi),
-        AudioPlayerNapi::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, reinterpret_cast<void*>(playerNapi), AudioPlayerNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         napi_get_undefined(env, &result);
         delete playerNapi;
@@ -136,12 +128,12 @@ napi_value AudioPlayerNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void AudioPlayerNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void AudioPlayerNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        delete reinterpret_cast<AudioPlayerNapi *>(nativeObject);
+        delete reinterpret_cast<AudioPlayerNapi*>(nativeObject);
     }
     MEDIA_LOGD("Destructor success");
 }
@@ -190,8 +182,9 @@ napi_value AudioPlayerNapi::CreateAudioPlayerAsync(napi_env env, napi_callback_i
     asyncContext->JsResult = std::make_unique<MediaJsResultInstance>(constructor_);
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "CreateAudioPlayerAsync", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
 
@@ -212,8 +205,8 @@ napi_value AudioPlayerNapi::SetSrc(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -270,7 +263,7 @@ napi_value AudioPlayerNapi::GetSrc(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &undefinedResult);
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
-    AudioPlayerNapi *player = nullptr;
+    AudioPlayerNapi* player = nullptr;
     size_t argCount = 0;
 
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
@@ -279,7 +272,7 @@ napi_value AudioPlayerNapi::GetSrc(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     status = napi_create_string_utf8(env, player->uri_.c_str(), NAPI_AUTO_LENGTH, &jsResult);
@@ -298,11 +291,11 @@ napi_value AudioPlayerNapi::SetFdSrc(napi_env env, napi_callback_info info)
 
     size_t argCount = 1;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr && argCount > 0,
-        undefinedResult, "Failed to retrieve details about the callback");
+    CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr && argCount > 0, undefinedResult,
+        "Failed to retrieve details about the callback");
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
     if (player->nativePlayer_ == nullptr) {
         player->ErrorCallback(MSERR_EXT_NO_MEMORY, "player is released(null), please create player again");
@@ -343,7 +336,7 @@ napi_value AudioPlayerNapi::GetFdSrc(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &undefinedResult);
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
-    AudioPlayerNapi *player = nullptr;
+    AudioPlayerNapi* player = nullptr;
     size_t argCount = 0;
 
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
@@ -352,17 +345,17 @@ napi_value AudioPlayerNapi::GetFdSrc(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     status = napi_create_object(env, &jsResult);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "create jsResult object error");
 
     CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt32(env, jsResult, "fd", player->rawFd_.fd) == true, nullptr);
-    CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt64(env, jsResult, "offset", player->rawFd_.offset) == true,
-        nullptr);
-    CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt64(env, jsResult, "length", player->rawFd_.length) == true,
-        nullptr);
+    CHECK_AND_RETURN_RET(
+        CommonNapi::AddNumberPropInt64(env, jsResult, "offset", player->rawFd_.offset) == true, nullptr);
+    CHECK_AND_RETURN_RET(
+        CommonNapi::AddNumberPropInt64(env, jsResult, "length", player->rawFd_.length) == true, nullptr);
 
     MEDIA_LOGD("GetFdSrc success");
     return jsResult;
@@ -381,8 +374,8 @@ napi_value AudioPlayerNapi::Play(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     if (player->nativePlayer_ == nullptr) {
@@ -414,8 +407,8 @@ napi_value AudioPlayerNapi::Pause(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     if (player->nativePlayer_ == nullptr) {
@@ -444,8 +437,8 @@ napi_value AudioPlayerNapi::Stop(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     if (player->nativePlayer_ == nullptr) {
@@ -475,8 +468,8 @@ napi_value AudioPlayerNapi::Reset(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     if (player->nativePlayer_ == nullptr) {
@@ -506,8 +499,8 @@ napi_value AudioPlayerNapi::Release(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "get player napi error");
 
     if (player->nativePlayer_ == nullptr) {
@@ -539,8 +532,8 @@ napi_value AudioPlayerNapi::Seek(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
     if (player->nativePlayer_ == nullptr) {
         player->ErrorCallback(MSERR_EXT_NO_MEMORY, "player is released(null), please create player again");
@@ -585,8 +578,8 @@ napi_value AudioPlayerNapi::SetVolume(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -633,8 +626,8 @@ napi_value AudioPlayerNapi::On(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -671,8 +664,8 @@ napi_value AudioPlayerNapi::SetLoop(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -700,7 +693,6 @@ napi_value AudioPlayerNapi::SetLoop(napi_env env, napi_callback_info info)
     return undefinedResult;
 }
 
-
 napi_value AudioPlayerNapi::GetLoop(napi_env env, napi_callback_info info)
 {
     napi_value jsThis = nullptr;
@@ -715,8 +707,8 @@ napi_value AudioPlayerNapi::GetLoop(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -745,8 +737,8 @@ napi_value AudioPlayerNapi::GetCurrentTime(napi_env env, napi_callback_info info
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -778,8 +770,8 @@ napi_value AudioPlayerNapi::GetDuration(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -839,8 +831,8 @@ napi_value AudioPlayerNapi::GetState(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "Failed to retrieve details about the callback");
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "Failed to retrieve instance");
 
     if (player->callbackNapi_ == nullptr) {
@@ -863,9 +855,9 @@ void AudioPlayerNapi::ErrorCallback(MediaServiceExtErrCode errCode, std::string 
     }
 }
 
-void AudioPlayerNapi::AsyncGetTrackDescription(napi_env env, void *data)
+void AudioPlayerNapi::AsyncGetTrackDescription(napi_env env, void* data)
 {
-    auto asyncContext = reinterpret_cast<AudioPlayerAsyncContext *>(data);
+    auto asyncContext = reinterpret_cast<AudioPlayerAsyncContext*>(data);
     CHECK_AND_RETURN_LOG(asyncContext != nullptr, "AudioPlayerAsyncContext is nullptr!");
 
     if (asyncContext->jsPlayer == nullptr) {
@@ -879,12 +871,12 @@ void AudioPlayerNapi::AsyncGetTrackDescription(napi_env env, void *data)
     }
 
     auto player = asyncContext->jsPlayer->nativePlayer_;
-    std::vector<Format> &audioInfo = asyncContext->jsPlayer->audioTrackInfoVec_;
+    std::vector<Format>& audioInfo = asyncContext->jsPlayer->audioTrackInfoVec_;
     audioInfo.clear();
     int32_t ret = player->GetAudioTrackInfo(audioInfo);
     if (ret != MSERR_OK) {
-        asyncContext->SignError(MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)),
-            "failed to GetAudioTrackInfo");
+        asyncContext->SignError(
+            MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)), "failed to GetAudioTrackInfo");
         return;
     }
 
@@ -917,12 +909,13 @@ napi_value AudioPlayerNapi::GetTrackDescription(napi_env env, napi_callback_info
     asyncContext->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "GetTrackDescription", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, AudioPlayerNapi::AsyncGetTrackDescription,
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(
+        env, napi_create_async_work(env, nullptr, resource, AudioPlayerNapi::AsyncGetTrackDescription,
+                 MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -943,8 +936,8 @@ napi_value AudioPlayerNapi::SetAudioInterruptMode(napi_env env, napi_callback_in
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (player->nativePlayer_ == nullptr) {
@@ -995,20 +988,20 @@ napi_value AudioPlayerNapi::GetAudioInterruptMode(napi_env env, napi_callback_in
         return undefinedResult;
     }
 
-    AudioPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    AudioPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     status = napi_create_object(env, &jsResult);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "create jsresult object error");
 
-    CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt32(env, jsResult, "InterruptMode",
-        player->interruptMode_) == true, nullptr);
+    CHECK_AND_RETURN_RET(
+        CommonNapi::AddNumberPropInt32(env, jsResult, "InterruptMode", player->interruptMode_) == true, nullptr);
     MEDIA_LOGD("GetAudioInterruptMode success");
     return jsResult;
 }
 
-void AudioPlayerNapi::SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void AudioPlayerNapi::SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     refMap_[callbackName] = ref;
     if (callbackNapi_ != nullptr) {

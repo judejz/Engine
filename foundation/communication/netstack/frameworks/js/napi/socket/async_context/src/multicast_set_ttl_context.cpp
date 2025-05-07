@@ -22,9 +22,9 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-MulticastSetTTLContext::MulticastSetTTLContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+MulticastSetTTLContext::MulticastSetTTLContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void MulticastSetTTLContext::ParseParams(napi_value *params, size_t paramsCount)
+void MulticastSetTTLContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -39,7 +39,7 @@ void MulticastSetTTLContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool MulticastSetTTLContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool MulticastSetTTLContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_number) {
@@ -113,7 +113,7 @@ std::string MulticastSetTTLContext::GetErrorMessage() const
     ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
     return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 #endif

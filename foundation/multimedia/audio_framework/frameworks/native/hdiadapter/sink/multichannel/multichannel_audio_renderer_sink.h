@@ -26,11 +26,11 @@ namespace OHOS {
 namespace AudioStandard {
 class MultiChannelRendererSink : public IAudioRendererSink {
 public:
-    static MultiChannelRendererSink *GetInstance(const std::string &halName);
+    static MultiChannelRendererSink* GetInstance(const std::string& halName);
 
     MultiChannelRendererSink() = default;
     ~MultiChannelRendererSink() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // MULTICHANNEL_RENDERER_SINK_H

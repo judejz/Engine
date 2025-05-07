@@ -21,8 +21,8 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioAdapterManagerHandler::AudioAdapterManagerHandler() : AppExecFwk::EventHandler(
-    AppExecFwk::EventRunner::Create("OS_APAdapterAsyncRunner"))
+AudioAdapterManagerHandler::AudioAdapterManagerHandler()
+    : AppExecFwk::EventHandler(AppExecFwk::EventRunner::Create("OS_APAdapterAsyncRunner"))
 {
     AUDIO_DEBUG_LOG("ctor");
 }
@@ -32,7 +32,7 @@ AudioAdapterManagerHandler::~AudioAdapterManagerHandler()
     AUDIO_WARNING_LOG("dtor should not happen");
 };
 
-bool AudioAdapterManagerHandler::SendKvDataUpdate(const bool &isFirstBoot)
+bool AudioAdapterManagerHandler::SendKvDataUpdate(const bool& isFirstBoot)
 {
     auto eventContextObj = std::make_shared<bool>(isFirstBoot);
     lock_guard<mutex> runnerlock(runnerMutex_);
@@ -47,8 +47,8 @@ bool AudioAdapterManagerHandler::SendKvDataUpdate(const bool &isFirstBoot)
     return ret;
 }
 
-bool AudioAdapterManagerHandler::SendSaveVolume(const DeviceType &deviceType,
-    const AudioStreamType &streamType, const int32_t &volumeLevel)
+bool AudioAdapterManagerHandler::SendSaveVolume(
+    const DeviceType& deviceType, const AudioStreamType& streamType, const int32_t& volumeLevel)
 {
     auto eventContextObj = std::make_shared<VolumeDataEvent>(deviceType, streamType, volumeLevel);
     lock_guard<mutex> runnerlock(runnerMutex_);
@@ -58,19 +58,19 @@ bool AudioAdapterManagerHandler::SendSaveVolume(const DeviceType &deviceType,
     return ret;
 }
 
-bool AudioAdapterManagerHandler::SendStreamMuteStatusUpdate(const AudioStreamType &streamType, const bool &mute,
-    const StreamUsage &streamUsage)
+bool AudioAdapterManagerHandler::SendStreamMuteStatusUpdate(
+    const AudioStreamType& streamType, const bool& mute, const StreamUsage& streamUsage)
 {
     auto eventContextObj = std::make_shared<StreamMuteStatusEvent>(streamType, mute, streamUsage);
     lock_guard<mutex> runnerlock(runnerMutex_);
     bool ret = true;
-    ret = SendEvent(AppExecFwk::InnerEvent::Get(EventAdapterManagerServerCmd::STREAM_MUTE_STATUS_UPDATE,
-        eventContextObj));
+    ret = SendEvent(
+        AppExecFwk::InnerEvent::Get(EventAdapterManagerServerCmd::STREAM_MUTE_STATUS_UPDATE, eventContextObj));
     CHECK_AND_RETURN_RET_LOG(ret, ret, "SendStreamMuteStatusUpdate event failed");
     return ret;
 }
 
-bool AudioAdapterManagerHandler::SendRingerModeUpdate(const AudioRingerMode &ringerMode)
+bool AudioAdapterManagerHandler::SendRingerModeUpdate(const AudioRingerMode& ringerMode)
 {
     auto eventContextObj = std::make_shared<RingerModeEvent>(ringerMode);
     lock_guard<mutex> runnerlock(runnerMutex_);
@@ -80,7 +80,7 @@ bool AudioAdapterManagerHandler::SendRingerModeUpdate(const AudioRingerMode &rin
     return ret;
 }
 
-void AudioAdapterManagerHandler::HandleUpdateKvDataEvent(const AppExecFwk::InnerEvent::Pointer &event)
+void AudioAdapterManagerHandler::HandleUpdateKvDataEvent(const AppExecFwk::InnerEvent::Pointer& event)
 {
     std::shared_ptr<bool> eventContextObj = event->GetSharedObject<bool>();
     CHECK_AND_RETURN_LOG(eventContextObj != nullptr, "EventContextObj get nullptr");
@@ -88,30 +88,30 @@ void AudioAdapterManagerHandler::HandleUpdateKvDataEvent(const AppExecFwk::Inner
     AudioPolicyManagerFactory::GetAudioPolicyManager().HandleKvData(isFristBoot);
 }
 
-void AudioAdapterManagerHandler::HandleVolumeDataBaseSave(const AppExecFwk::InnerEvent::Pointer &event)
+void AudioAdapterManagerHandler::HandleVolumeDataBaseSave(const AppExecFwk::InnerEvent::Pointer& event)
 {
     std::shared_ptr<VolumeDataEvent> eventContextObj = event->GetSharedObject<VolumeDataEvent>();
     CHECK_AND_RETURN_LOG(eventContextObj != nullptr, "EventContextObj get nullptr");
-    AudioPolicyManagerFactory::GetAudioPolicyManager().HandleSaveVolume(eventContextObj->deviceType_,
-        eventContextObj->streamType_, eventContextObj->volumeLevel_);
+    AudioPolicyManagerFactory::GetAudioPolicyManager().HandleSaveVolume(
+        eventContextObj->deviceType_, eventContextObj->streamType_, eventContextObj->volumeLevel_);
 }
 
-void AudioAdapterManagerHandler::HandleUpdateStreamMuteStatus(const AppExecFwk::InnerEvent::Pointer &event)
+void AudioAdapterManagerHandler::HandleUpdateStreamMuteStatus(const AppExecFwk::InnerEvent::Pointer& event)
 {
     std::shared_ptr<StreamMuteStatusEvent> eventContextObj = event->GetSharedObject<StreamMuteStatusEvent>();
     CHECK_AND_RETURN_LOG(eventContextObj != nullptr, "EventContextObj get nullptr");
-    AudioPolicyManagerFactory::GetAudioPolicyManager().HandleStreamMuteStatus(eventContextObj->streamType_,
-        eventContextObj->mute_, eventContextObj->streamUsage_);
+    AudioPolicyManagerFactory::GetAudioPolicyManager().HandleStreamMuteStatus(
+        eventContextObj->streamType_, eventContextObj->mute_, eventContextObj->streamUsage_);
 }
 
-void AudioAdapterManagerHandler::HandleUpdateRingerMode(const AppExecFwk::InnerEvent::Pointer &event)
+void AudioAdapterManagerHandler::HandleUpdateRingerMode(const AppExecFwk::InnerEvent::Pointer& event)
 {
     std::shared_ptr<RingerModeEvent> eventContextObj = event->GetSharedObject<RingerModeEvent>();
     CHECK_AND_RETURN_LOG(eventContextObj != nullptr, "EventContextObj get nullptr");
     AudioPolicyManagerFactory::GetAudioPolicyManager().HandleRingerMode(eventContextObj->ringerMode_);
 }
 
-void AudioAdapterManagerHandler::ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event)
+void AudioAdapterManagerHandler::ProcessEvent(const AppExecFwk::InnerEvent::Pointer& event)
 {
     uint32_t eventId = event->GetInnerEventId();
     AUDIO_DEBUG_LOG("handler process eventId:%{public}u", eventId);

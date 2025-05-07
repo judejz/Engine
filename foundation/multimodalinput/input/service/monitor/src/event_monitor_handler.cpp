@@ -79,8 +79,8 @@ void EventMonitorHandler::HandleTouchEvent(const std::shared_ptr<PointerEvent> p
 }
 #endif // OHOS_BUILD_ENABLE_TOUCH
 
-int32_t EventMonitorHandler::AddInputHandler(InputHandlerType handlerType,
-    HandleEventType eventType, SessionPtr session)
+int32_t EventMonitorHandler::AddInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, SessionPtr session)
 {
     CALL_INFO_TRACE;
     CHKPR(session, RET_ERR);
@@ -93,8 +93,8 @@ int32_t EventMonitorHandler::AddInputHandler(InputHandlerType handlerType,
     return monitors_.AddMonitor(mon);
 }
 
-void EventMonitorHandler::RemoveInputHandler(InputHandlerType handlerType, HandleEventType eventType,
-    SessionPtr session)
+void EventMonitorHandler::RemoveInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, SessionPtr session)
 {
     CALL_INFO_TRACE;
     if (handlerType == InputHandlerType::MONITOR) {
@@ -144,13 +144,13 @@ bool EventMonitorHandler::OnHandleEvent(std::shared_ptr<PointerEvent> pointerEve
 
 void EventMonitorHandler::InitSessionLostCallback()
 {
-    if (sessionLostCallbackInitialized_)  {
+    if (sessionLostCallbackInitialized_) {
         return;
     }
     auto udsServerPtr = InputHandler->GetUDSServer();
     CHKPV(udsServerPtr);
-    udsServerPtr->AddSessionDeletedCallback(std::bind(
-        &EventMonitorHandler::OnSessionLost, this, std::placeholders::_1));
+    udsServerPtr->AddSessionDeletedCallback(
+        std::bind(&EventMonitorHandler::OnSessionLost, this, std::placeholders::_1));
     sessionLostCallbackInitialized_ = true;
     MMI_HILOGD("The callback on session deleted is registered successfully");
 }
@@ -184,8 +184,8 @@ void EventMonitorHandler::SessionHandler::SendToClient(std::shared_ptr<PointerEv
     CHKPV(pointerEvent);
     CHKPV(session_);
     NetPacket pkt(MmiMessageId::REPORT_POINTER_EVENT);
-    MMI_HILOGD("Service SendToClient InputHandlerType:%{public}d,TokenType:%{public}d, pid:%{public}d",
-        handlerType_, session_->GetTokenType(), session_->GetPid());
+    MMI_HILOGD("Service SendToClient InputHandlerType:%{public}d,TokenType:%{public}d, pid:%{public}d", handlerType_,
+        session_->GetTokenType(), session_->GetPid());
     auto currentTime = GetSysClockTime();
     if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_TOUCHSCREEN) {
         if (ANRMgr->TriggerANR(ANR_MONITOR, currentTime, session_)) {
@@ -217,7 +217,7 @@ int32_t EventMonitorHandler::MonitorCollection::AddMonitor(const SessionHandler&
 {
     if (monitors_.size() >= MAX_N_INPUT_MONITORS) {
         MMI_HILOGE("The number of monitors exceeds the maximum:%{public}zu,monitors,errCode:%{public}d",
-                   monitors_.size(), INVALID_MONITOR_MON);
+            monitors_.size(), INVALID_MONITOR_MON);
         return RET_ERR;
     }
     bool isFound = false;
@@ -279,7 +279,7 @@ void EventMonitorHandler::MonitorCollection::MarkConsumed(int32_t eventId, Sessi
     }
     auto tIter = states_.begin();
     for (; tIter != states_.end(); ++tIter) {
-        const auto &eventIds = tIter->second.eventIds_;
+        const auto& eventIds = tIter->second.eventIds_;
         if (eventIds.find(eventId) != eventIds.cend()) {
             break;
         }
@@ -288,7 +288,7 @@ void EventMonitorHandler::MonitorCollection::MarkConsumed(int32_t eventId, Sessi
         MMI_HILOGE("No operation corresponding to this event");
         return;
     }
-    ConsumptionState &state = tIter->second;
+    ConsumptionState& state = tIter->second;
 
     if (state.isMonitorConsumed_) {
         MMI_HILOGE("Corresponding operation has been marked as consumed");
@@ -317,14 +317,14 @@ bool EventMonitorHandler::MonitorCollection::HandleEvent(std::shared_ptr<KeyEven
 {
     CHKPF(keyEvent);
     MMI_HILOGD("There are currently %{public}zu monitors", monitors_.size());
-    for (const auto &mon : monitors_) {
+    for (const auto& mon : monitors_) {
         if ((mon.eventType_ & HANDLE_EVENT_TYPE_KEY) == HANDLE_EVENT_TYPE_KEY) {
             mon.SendToClient(keyEvent);
         }
     }
     if (NapProcess::GetInstance()->GetNapClientPid() != REMOVE_OBSERVER &&
         NapProcess::GetInstance()->GetNapClientPid() != UNOBSERVED) {
-        for (const auto &mon : monitors_) {
+        for (const auto& mon : monitors_) {
             OHOS::MMI::NapProcess::NapStatusData napData;
             auto sess = mon.session_;
             napData.pid = sess->GetPid();
@@ -383,7 +383,7 @@ void EventMonitorHandler::MonitorCollection::UpdateConsumptionState(std::shared_
         }
         sIter = tIter;
     }
-    ConsumptionState &state = sIter->second;
+    ConsumptionState& state = sIter->second;
     if (state.eventIds_.size() >= MAX_EVENTIDS_SIZE) {
         auto iter = state.eventIds_.begin();
         state.eventIds_.erase(iter);
@@ -409,8 +409,8 @@ void EventMonitorHandler::MonitorCollection::UpdateConsumptionState(std::shared_
         }
         state.isMonitorConsumed_ = false;
     } else if (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_UP ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_END ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_SWIPE_END) {
+               pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_END ||
+               pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_SWIPE_END) {
         MMI_HILOGD("Last lift up");
         state.eventIds_.clear();
     }
@@ -422,14 +422,14 @@ void EventMonitorHandler::MonitorCollection::Monitor(std::shared_ptr<PointerEven
 {
     CHKPV(pointerEvent);
     MMI_HILOGD("There are currently %{public}zu monitors", monitors_.size());
-    for (const auto &monitor : monitors_) {
+    for (const auto& monitor : monitors_) {
         if ((monitor.eventType_ & HANDLE_EVENT_TYPE_POINTER) == HANDLE_EVENT_TYPE_POINTER) {
             monitor.SendToClient(pointerEvent);
         }
     }
     if (NapProcess::GetInstance()->GetNapClientPid() != REMOVE_OBSERVER &&
         NapProcess::GetInstance()->GetNapClientPid() != UNOBSERVED) {
-        for (const auto &mon : monitors_) {
+        for (const auto& mon : monitors_) {
             OHOS::MMI::NapProcess::NapStatusData napData;
             auto sess = mon.session_;
             napData.pid = sess->GetPid();
@@ -458,25 +458,24 @@ void EventMonitorHandler::MonitorCollection::OnSessionLost(SessionPtr session)
     }
 }
 
-void EventMonitorHandler::Dump(int32_t fd, const std::vector<std::string> &args)
+void EventMonitorHandler::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     return monitors_.Dump(fd, args);
 }
 
-void EventMonitorHandler::MonitorCollection::Dump(int32_t fd, const std::vector<std::string> &args)
+void EventMonitorHandler::MonitorCollection::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Monitor information:\t");
     mprintf(fd, "monitors: count=%d", monitors_.size());
-    for (const auto &item : monitors_) {
+    for (const auto& item : monitors_) {
         SessionPtr session = item.session_;
         CHKPV(session);
         mprintf(fd,
-                "handlerType:%d | Pid:%d | Uid:%d | Fd:%d "
-                "| EarliestEventTime:%" PRId64 " | Descript:%s \t",
-                item.handlerType_, session->GetPid(),
-                session->GetUid(), session->GetFd(),
-                session->GetEarliestEventTime(), session->GetDescript().c_str());
+            "handlerType:%d | Pid:%d | Uid:%d | Fd:%d "
+            "| EarliestEventTime:%" PRId64 " | Descript:%s \t",
+            item.handlerType_, session->GetPid(), session->GetUid(), session->GetFd(), session->GetEarliestEventTime(),
+            session->GetDescript().c_str());
     }
 }
 } // namespace MMI

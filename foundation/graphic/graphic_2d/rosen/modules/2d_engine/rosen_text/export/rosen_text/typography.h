@@ -67,8 +67,7 @@ class RunMetrics {
 public:
     explicit RunMetrics(const TextStyle* style) : textStyle(style) {}
 
-    RunMetrics(const TextStyle* style, const Drawing::FontMetrics& metrics)
-        : textStyle(style), fontMetrics(metrics) {}
+    RunMetrics(const TextStyle* style, const Drawing::FontMetrics& metrics) : textStyle(style), fontMetrics(metrics) {}
 
     const TextStyle* textStyle;
     Drawing::FontMetrics fontMetrics;
@@ -135,12 +134,12 @@ public:
     virtual void SetIndents(const std::vector<float>& indents) = 0;
     virtual float DetectIndents(size_t index) = 0;
     virtual void Layout(double width) = 0;
-    virtual void Paint(SkCanvas *canvas, double x, double y) = 0; // SKIA
-    virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0; // DRAWING
+    virtual void Paint(SkCanvas* canvas, double x, double y) = 0;                                         // SKIA
+    virtual void Paint(Drawing::Canvas* canvas, double x, double y) = 0;                                  // DRAWING
     virtual void Paint(Drawing::Canvas* canvas, Drawing::Path* path, double hOffset, double vOffset) = 0; // DRAWING
 
-    virtual std::vector<TextRect> GetTextRectsByBoundary(size_t left, size_t right,
-        TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) = 0;
+    virtual std::vector<TextRect> GetTextRectsByBoundary(
+        size_t left, size_t right, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) = 0;
     virtual std::vector<TextRect> GetTextRectsOfPlaceholders() = 0;
     virtual IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) = 0;
     virtual Boundary GetWordBoundaryByIndex(size_t index) = 0;
@@ -148,15 +147,15 @@ public:
     virtual double GetLineHeight(int lineNumber) = 0;
     virtual double GetLineWidth(int lineNumber) = 0;
     virtual void SetAnimation(
-        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc)= 0;
+        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc) = 0;
     virtual void SetParagraghId(uint32_t id) = 0;
     virtual Drawing::FontMetrics MeasureText() = 0;
     virtual bool GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespace, LineMetrics* lineMetrics) = 0;
     virtual std::vector<LineMetrics> GetLineMetrics() = 0;
     virtual bool GetLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) = 0;
     virtual Drawing::FontMetrics GetFontMetrics(const OHOS::Rosen::TextStyle& textStyle) = 0;
-    virtual bool GetLineFontMetrics(const size_t lineNumber,
-        size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) = 0;
+    virtual bool GetLineFontMetrics(
+        const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) = 0;
     virtual std::vector<std::unique_ptr<TextLineBase>> GetTextLines() const = 0;
     virtual std::unique_ptr<Typography> CloneSelf() = 0;
     virtual void UpdateColor(size_t from, size_t to, const Drawing::Color& color) = 0;

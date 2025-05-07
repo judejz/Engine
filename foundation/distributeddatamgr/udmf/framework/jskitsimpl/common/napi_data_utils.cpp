@@ -21,46 +21,46 @@ constexpr int32_t STR_MAX_LENGTH = 4096;
 constexpr size_t STR_TAIL_LENGTH = 1;
 
 /* napi_value <-> bool */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, bool &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, bool& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- bool");
     return napi_get_value_bool(env, in, &out);
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const bool &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const bool& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> bool");
     return napi_get_boolean(env, in, &out);
 }
 
 /* napi_value <-> int32_t */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, int32_t &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, int32_t& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> int32_t");
     return napi_get_value_int32(env, in, &out);
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const int32_t &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const int32_t& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- int32_t");
     return napi_create_int32(env, in, &out);
 }
 
 /* napi_value <-> int64_t */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, int64_t &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, int64_t& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> int64_t");
     return napi_get_value_int64(env, in, &out);
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const int64_t &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const int64_t& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- int64_t");
     return napi_create_int64(env, in, &out);
 }
 
 /* napi_value <-> float */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, float &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, float& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> float");
     double tmp;
@@ -69,7 +69,7 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, float &out)
     return status;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const float &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const float& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- float");
     double tmp = in;
@@ -77,20 +77,20 @@ napi_status NapiDataUtils::SetValue(napi_env env, const float &in, napi_value &o
 }
 
 /* napi_value <-> double */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, double &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, double& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> double");
     return napi_get_value_double(env, in, &out);
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const double &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const double& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- double");
     return napi_create_double(env, in, &out);
 }
 
 /* napi_value <-> std::string */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::string &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::string& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- string");
     napi_valuetype type = napi_undefined;
@@ -102,7 +102,7 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::string &ou
     if (maxLen == 0) {
         return status;
     }
-    char *buf = new (std::nothrow) char[maxLen + STR_TAIL_LENGTH];
+    char* buf = new (std::nothrow) char[maxLen + STR_TAIL_LENGTH];
     if (buf != nullptr) {
         size_t len = 0;
         status = napi_get_value_string_utf8(env, in, buf, maxLen + STR_TAIL_LENGTH, &len);
@@ -117,14 +117,14 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::string &ou
     return status;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::string &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::string& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::string %{public}d", (int)in.length());
     return napi_create_string_utf8(env, in.c_str(), in.size(), &out);
 }
 
 /* napi_value <-> std::vector<std::string> */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::vector<std::string> &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::vector<std::string>& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::vector<std::string>");
     bool isArray = false;
@@ -146,13 +146,13 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::vector<std
     return status;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::vector<std::string> &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::vector<std::string>& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::vector<std::string>");
     napi_status status = napi_create_array_with_length(env, in.size(), &out);
     LOG_ERROR_RETURN(status == napi_ok, "create array failed!", status);
     int index = 0;
-    for (auto &item : in) {
+    for (auto& item : in) {
         napi_value element = nullptr;
         SetValue(env, item, element);
         status = napi_set_element(env, out, index++, element);
@@ -162,7 +162,7 @@ napi_status NapiDataUtils::SetValue(napi_env env, const std::vector<std::string>
 }
 
 /* napi_value <-> std::vector<uint8_t> */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::vector<uint8_t> &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::vector<uint8_t>& out)
 {
     out.clear();
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::vector<uint8_t> ");
@@ -170,22 +170,22 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::vector<uin
     size_t length = 0;
     napi_value buffer = nullptr;
     size_t offset = 0;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_typedarray_info(env, in, &type, &length, &data, &buffer, &offset);
-    LOG_DEBUG(UDMF_KITS_NAPI, "array type=%{public}d length=%{public}d offset=%{public}d  status=%{public}d",
-        (int)type, (int)length, (int)offset, status);
+    LOG_DEBUG(UDMF_KITS_NAPI, "array type=%{public}d length=%{public}d offset=%{public}d  status=%{public}d", (int)type,
+        (int)length, (int)offset, status);
     LOG_ERROR_RETURN(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     LOG_ERROR_RETURN(type == napi_uint8_array, "is not Uint8Array!", napi_invalid_arg);
     LOG_ERROR_RETURN((length > 0) && (data != nullptr), "invalid data!", napi_invalid_arg);
-    out.assign(reinterpret_cast<uint8_t *>(data), reinterpret_cast<uint8_t *>(data) + length);
+    out.assign(reinterpret_cast<uint8_t*>(data), reinterpret_cast<uint8_t*>(data) + length);
     return status;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::vector<uint8_t> &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::vector<uint8_t>& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::vector<uint8_t> ");
     LOG_ERROR_RETURN(in.size() > 0, "invalid std::vector<uint8_t>", napi_invalid_arg);
-    void *data = nullptr;
+    void* data = nullptr;
     napi_value buffer = nullptr;
     napi_status status = napi_create_arraybuffer(env, in.size(), &data, &buffer);
     LOG_ERROR_RETURN((status == napi_ok), "create array buffer failed!", status);
@@ -200,7 +200,7 @@ napi_status NapiDataUtils::SetValue(napi_env env, const std::vector<uint8_t> &in
 }
 
 /* napi_value <-> std::map<std::string, int32_t> */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::map<std::string, int32_t> &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::map<std::string, int32_t>& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::map<std::string, int32_t> ");
     (void)(env);
@@ -210,13 +210,13 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::map<std::s
     return napi_invalid_arg;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::map<std::string, int32_t> &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::map<std::string, int32_t>& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::map<std::string, int32_t> ");
     napi_status status = napi_create_array_with_length(env, in.size(), &out);
     LOG_ERROR_RETURN((status == napi_ok), "invalid object", status);
     int index = 0;
-    for (const auto &[key, value] : in) {
+    for (const auto& [key, value] : in) {
         napi_value element = nullptr;
         napi_create_array_with_length(env, TUPLE_SIZE, &element);
         napi_value jsKey = nullptr;
@@ -231,7 +231,7 @@ napi_status NapiDataUtils::SetValue(napi_env env, const std::map<std::string, in
 }
 
 /* napi_value <-> std::map<std::string, int64_t> */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::map<std::string, int64_t> &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::map<std::string, int64_t>& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::map<std::string, int64_t> ");
     (void)(env);
@@ -241,13 +241,13 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::map<std::s
     return napi_invalid_arg;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::map<std::string, int64_t> &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::map<std::string, int64_t>& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::map<std::string, int64_t> ");
     napi_status status = napi_create_array_with_length(env, in.size(), &out);
     LOG_ERROR_RETURN((status == napi_ok), "invalid object", status);
     int index = 0;
-    for (const auto &[key, value] : in) {
+    for (const auto& [key, value] : in) {
         napi_value element = nullptr;
         napi_create_array_with_length(env, TUPLE_SIZE, &element);
         napi_value jsKey = nullptr;
@@ -262,7 +262,7 @@ napi_status NapiDataUtils::SetValue(napi_env env, const std::map<std::string, in
 }
 
 /* napi_value <-> UDVariant */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, UDVariant &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, UDVariant& out)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, in, &type);
@@ -301,7 +301,7 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, UDVariant &out)
     return status;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const UDVariant &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const UDVariant& in, napi_value& out)
 {
     auto strValue = std::get_if<std::string>(&in);
     if (strValue != nullptr) {
@@ -329,7 +329,7 @@ napi_status NapiDataUtils::SetValue(napi_env env, const UDVariant &in, napi_valu
 }
 
 /* napi_value <-> UDDetails */
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, UDDetails &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, UDDetails& out)
 {
     if (!IsTypeForNapiValue(env, in, napi_object)) {
         return napi_invalid_arg;
@@ -358,7 +358,7 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, UDDetails &out)
     return napi_ok;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const UDDetails &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const UDDetails& in, napi_value& out)
 {
     NAPI_CALL_BASE(env, napi_create_object(env, &out), napi_invalid_arg);
     for (std::pair<std::string, UDVariant> prop : in) {
@@ -369,14 +369,14 @@ napi_status NapiDataUtils::SetValue(napi_env env, const UDDetails &in, napi_valu
     return napi_ok;
 }
 
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<TypeDescriptor> &descriptor)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<TypeDescriptor>& descriptor)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::GetValue TypeDescriptor");
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, in, &type);
     LOG_ERROR_RETURN((status == napi_ok) && (type == napi_object), "invalid type", napi_invalid_arg);
-    TypeDescriptorNapi *descriptorNapi = nullptr;
-    napi_unwrap(env, in, reinterpret_cast<void **>(&descriptorNapi));
+    TypeDescriptorNapi* descriptorNapi = nullptr;
+    napi_unwrap(env, in, reinterpret_cast<void**>(&descriptorNapi));
     LOG_ERROR_RETURN((descriptorNapi != nullptr), "invalid type", napi_invalid_arg);
     descriptor = descriptorNapi->value_;
     if (descriptor == nullptr) {
@@ -385,21 +385,21 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr
     return napi_ok;
 }
 
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<OHOS::Media::PixelMap> &pixelMap)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<OHOS::Media::PixelMap>& pixelMap)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::shared_ptr<OHOS::Media::PixelMap>");
     pixelMap = OHOS::Media::PixelMapNapi::GetPixelMap(env, in);
     return napi_ok;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::shared_ptr<OHOS::Media::PixelMap> &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::shared_ptr<OHOS::Media::PixelMap>& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::shared_ptr<OHOS::Media::PixelMap>");
     out = OHOS::Media::PixelMapNapi::CreatePixelMap(env, in);
     return napi_ok;
 }
 
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<OHOS::AAFwk::Want> &wantPtr)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<OHOS::AAFwk::Want>& wantPtr)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::shared_ptr<OHOS::AAFwk::Want>");
     OHOS::AAFwk::Want want;
@@ -408,14 +408,14 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr
     return napi_ok;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::shared_ptr<OHOS::AAFwk::Want> &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::shared_ptr<OHOS::AAFwk::Want>& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::shared_ptr<OHOS::AAFwk::Want>");
     out = OHOS::AppExecFwk::WrapWant(env, *in);
     return napi_ok;
 }
 
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<Object> &object)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr<Object>& object)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::GetValue Object");
     napi_value attributeNames = nullptr;
@@ -427,8 +427,8 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr
         NAPI_CALL_BASE(env, napi_get_element(env, attributeNames, i, &attributeNameNapi), napi_invalid_arg);
         size_t len = 0;
         char str[STR_MAX_SIZE] = { 0 };
-        NAPI_CALL_BASE(env, napi_get_value_string_utf8(
-            env, attributeNameNapi, str, STR_MAX_SIZE, &len), napi_invalid_arg);
+        NAPI_CALL_BASE(
+            env, napi_get_value_string_utf8(env, attributeNameNapi, str, STR_MAX_SIZE, &len), napi_invalid_arg);
         std::string attributeName = str;
         napi_value attributeValueNapi = nullptr;
         NAPI_CALL_BASE(env, napi_get_named_property(env, in, str, &attributeValueNapi), napi_invalid_arg);
@@ -436,11 +436,11 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr
         bool isArrayBuffer = false;
         NAPI_CALL_BASE(env, napi_is_arraybuffer(env, attributeValueNapi, &isArrayBuffer), napi_invalid_arg);
         if (isArrayBuffer) {
-            void *data = nullptr;
+            void* data = nullptr;
             size_t dataLen = 0;
             NAPI_CALL_BASE(env, napi_get_arraybuffer_info(env, attributeValueNapi, &data, &dataLen), napi_invalid_arg);
-            object->value_[attributeName] = std::vector<uint8_t>(
-                reinterpret_cast<uint8_t *>(data), reinterpret_cast<uint8_t *>(data) + dataLen);
+            object->value_[attributeName] =
+                std::vector<uint8_t>(reinterpret_cast<uint8_t*>(data), reinterpret_cast<uint8_t*>(data) + dataLen);
             continue;
         }
         napi_valuetype valueType = napi_undefined;
@@ -468,7 +468,7 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr
                 return napi_invalid_arg;
         }
         napi_status status = napi_ok;
-        std::visit([&](auto &value) {status = NapiDataUtils::GetValue(env, attributeValueNapi, value);},
+        std::visit([&](auto& value) { status = NapiDataUtils::GetValue(env, attributeValueNapi, value); },
             object->value_[attributeName]);
         if (status != napi_ok) {
             return status;
@@ -477,50 +477,50 @@ napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::shared_ptr
     return napi_ok;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::shared_ptr<Object> &object, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::shared_ptr<Object>& object, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::GetValue Object");
     napi_create_object(env, &out);
-    for (auto &[key, value] : object->value_) {
+    for (auto& [key, value] : object->value_) {
         napi_value valueNapi = nullptr;
         if (std::holds_alternative<std::vector<uint8_t>>(value)) {
             auto array = std::get<std::vector<uint8_t>>(value);
-            void *data = nullptr;
+            void* data = nullptr;
             size_t len = array.size();
             NAPI_CALL_BASE(env, napi_create_arraybuffer(env, len, &data, &valueNapi), napi_generic_failure);
-            if (memcpy_s(data, len, reinterpret_cast<const void *>(array.data()), len) != 0) {
+            if (memcpy_s(data, len, reinterpret_cast<const void*>(array.data()), len) != 0) {
                 LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s failed");
                 return napi_generic_failure;
             }
         } else {
-            std::visit([&](const auto &value) {NapiDataUtils::SetValue(env, value, valueNapi);}, value);
+            std::visit([&](const auto& value) { NapiDataUtils::SetValue(env, value, valueNapi); }, value);
         }
         napi_set_named_property(env, out, key.c_str(), valueNapi);
     }
     return napi_ok;
 }
 
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::monostate &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, std::monostate& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> std::monostate");
-    out = std::monostate{};
+    out = std::monostate {};
     return napi_ok;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const std::monostate &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const std::monostate& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- std::monostate");
     return napi_get_undefined(env, &out);
 }
 
-napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, nullptr_t &out)
+napi_status NapiDataUtils::GetValue(napi_env env, napi_value in, nullptr_t& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value -> null");
     out = nullptr;
     return napi_ok;
 }
 
-napi_status NapiDataUtils::SetValue(napi_env env, const nullptr_t &in, napi_value &out)
+napi_status NapiDataUtils::SetValue(napi_env env, const nullptr_t& in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "napi_value <- null");
     return napi_get_null(env, &out);
@@ -556,11 +556,11 @@ bool NapiDataUtils::IsNull(napi_env env, napi_value value)
     return false;
 }
 
-napi_value NapiDataUtils::DefineClass(napi_env env, const std::string &name,
-    const napi_property_descriptor *properties, size_t count, napi_callback newcb)
+napi_value NapiDataUtils::DefineClass(napi_env env, const std::string& name, const napi_property_descriptor* properties,
+    size_t count, napi_callback newcb)
 {
     // base64("data.udmf") as rootPropName, i.e. global.<root>
-    constexpr const char *rootPropName = "ZGF0YS51ZG1m";
+    constexpr const char* rootPropName = "ZGF0YS51ZG1m";
     napi_value root = nullptr;
     bool hasRoot = false;
     napi_value global = nullptr;
@@ -587,8 +587,7 @@ napi_value NapiDataUtils::DefineClass(napi_env env, const std::string &name,
     }
 
     NAPI_CALL_BASE(env,
-        napi_define_class(env, name.c_str(), name.size(), newcb, nullptr, count, properties, &constructor),
-        nullptr);
+        napi_define_class(env, name.c_str(), name.size(), newcb, nullptr, count, properties, &constructor), nullptr);
     NAPI_ASSERT(env, constructor != nullptr, "napi_define_class failed!");
 
     if (!hasProp) {

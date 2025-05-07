@@ -28,16 +28,16 @@ namespace NetManagerStandard {
 class SetPolicyByUidContext final : public BaseContext {
 public:
     SetPolicyByUidContext() = delete;
-    explicit SetPolicyByUidContext(napi_env env, EventManager *manager);
+    explicit SetPolicyByUidContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     uint32_t policy_ = 0;
     int32_t uid_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

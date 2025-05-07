@@ -23,8 +23,7 @@ namespace OHOS::NetStack::Http {
 LRUCacheDiskHandler::LRUCacheDiskHandler(std::string fileName, size_t capacity)
     : diskHandler_(std::move(fileName)),
       capacity_(std::max<size_t>(std::min<size_t>(MAX_DISK_CACHE_SIZE, capacity), MIN_DISK_CACHE_SIZE))
-{
-}
+{}
 
 void LRUCacheDiskHandler::SetCapacity(size_t capacity)
 {
@@ -41,7 +40,7 @@ void LRUCacheDiskHandler::Delete()
 cJSON* LRUCacheDiskHandler::ReadJsonValueFromFile()
 {
     std::string jsonStr = diskHandler_.Read();
-    cJSON *root = cJSON_Parse(jsonStr.c_str());
+    cJSON* root = cJSON_Parse(jsonStr.c_str());
     if (root == nullptr) {
         NETSTACK_LOGE("parse json not success, maybe file is broken");
         return nullptr;
@@ -49,9 +48,9 @@ cJSON* LRUCacheDiskHandler::ReadJsonValueFromFile()
     return root;
 }
 
-void LRUCacheDiskHandler::WriteJsonValueToFile(const cJSON *root)
+void LRUCacheDiskHandler::WriteJsonValueToFile(const cJSON* root)
 {
-    char *jsonStr = cJSON_Print(root);
+    char* jsonStr = cJSON_Print(root);
     if (jsonStr == nullptr) {
         NETSTACK_LOGE("write json failed");
         return;
@@ -64,11 +63,11 @@ void LRUCacheDiskHandler::WriteJsonValueToFile(const cJSON *root)
 void LRUCacheDiskHandler::WriteCacheToJsonFile()
 {
     LRUCache oldCache(capacity_);
-    cJSON *readRoot = ReadJsonValueFromFile();
+    cJSON* readRoot = ReadJsonValueFromFile();
     oldCache.ReadCacheFromJsonValue(readRoot);
     cJSON_Delete(readRoot);
     oldCache.MergeOtherCache(cache_);
-    cJSON *writeRoot = oldCache.WriteCacheToJsonValue();
+    cJSON* writeRoot = oldCache.WriteCacheToJsonValue();
     WriteJsonValueToFile(writeRoot);
     cJSON_Delete(writeRoot);
     cache_.Clear();
@@ -76,12 +75,12 @@ void LRUCacheDiskHandler::WriteCacheToJsonFile()
 
 void LRUCacheDiskHandler::ReadCacheFromJsonFile()
 {
-    cJSON *root = ReadJsonValueFromFile();
+    cJSON* root = ReadJsonValueFromFile();
     cache_.ReadCacheFromJsonValue(root);
     cJSON_Delete(root);
 }
 
-std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std::string &key)
+std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std::string& key)
 {
     auto valueFromMemory = cache_.Get(key);
     if (!valueFromMemory.empty()) {
@@ -89,7 +88,7 @@ std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std:
     }
 
     LRUCache diskCache(capacity_);
-    cJSON *root = ReadJsonValueFromFile();
+    cJSON* root = ReadJsonValueFromFile();
     diskCache.ReadCacheFromJsonValue(root);
     cJSON_Delete(root);
     auto valueFromDisk = diskCache.Get(key);
@@ -97,7 +96,7 @@ std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std:
     return valueFromDisk;
 }
 
-void LRUCacheDiskHandler::Put(const std::string &key, const std::unordered_map<std::string, std::string> &value)
+void LRUCacheDiskHandler::Put(const std::string& key, const std::unordered_map<std::string, std::string>& value)
 {
     cache_.Put(key, value);
 }

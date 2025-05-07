@@ -26,8 +26,8 @@ public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetAdjCallback");
     ~INetAdjCallback() override = default;
 
-    virtual int32_t NetAdjAdd(const sptr<NetAdjInfo> &adjInfo) = 0;
-    virtual int32_t NetAdjRemove(const sptr<NetAdjInfo> &adjInfo) = 0;
+    virtual int32_t NetAdjAdd(const sptr<NetAdjInfo>& adjInfo) = 0;
+    virtual int32_t NetAdjRemove(const sptr<NetAdjInfo>& adjInfo) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

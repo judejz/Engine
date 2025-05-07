@@ -92,8 +92,8 @@ ArkUINativeModuleValue TimepickerBridge::SetTextStyle(ArkUIRuntimeCallInfo* runt
         styleVal = fontStyleArg->Int32Value(vm);
     }
     std::string fontSizeStr = size.ToString();
-    std::string fontInfo = StringUtils::FormatString(
-        FORMAT_FONT.c_str(), fontSizeStr.c_str(), weight.c_str(), fontFamily.c_str());
+    std::string fontInfo =
+        StringUtils::FormatString(FORMAT_FONT.c_str(), fontSizeStr.c_str(), weight.c_str(), fontFamily.c_str());
     GetArkUINodeModifiers()->getTimepickerModifier()->setTimepickerTextStyle(
         nativeNode, color.GetValue(), fontInfo.c_str(), styleVal);
     return panda::JSValueRef::Undefined(vm);
@@ -141,8 +141,8 @@ ArkUINativeModuleValue TimepickerBridge::SetSelectedTextStyle(ArkUIRuntimeCallIn
         styleVal = fontStyleArg->Int32Value(vm);
     }
     std::string fontSizeStr = size.ToString();
-    std::string fontInfo = StringUtils::FormatString(
-        FORMAT_FONT.c_str(), fontSizeStr.c_str(), weight.c_str(), fontFamily.c_str());
+    std::string fontInfo =
+        StringUtils::FormatString(FORMAT_FONT.c_str(), fontSizeStr.c_str(), weight.c_str(), fontFamily.c_str());
     GetArkUINodeModifiers()->getTimepickerModifier()->setTimepickerSelectedTextStyle(
         nativeNode, color.GetValue(), fontInfo.c_str(), styleVal);
     return panda::JSValueRef::Undefined(vm);
@@ -190,8 +190,8 @@ ArkUINativeModuleValue TimepickerBridge::SetDisappearTextStyle(ArkUIRuntimeCallI
         styleVal = fontStyleArg->Int32Value(vm);
     }
     std::string fontSizeStr = size.ToString();
-    std::string fontInfo = StringUtils::FormatString(
-        FORMAT_FONT.c_str(), fontSizeStr.c_str(), weight.c_str(), fontFamily.c_str());
+    std::string fontInfo =
+        StringUtils::FormatString(FORMAT_FONT.c_str(), fontSizeStr.c_str(), weight.c_str(), fontFamily.c_str());
     GetArkUINodeModifiers()->getTimepickerModifier()->setTimepickerDisappearTextStyle(
         nativeNode, color.GetValue(), fontInfo.c_str(), styleVal);
     return panda::JSValueRef::Undefined(vm);
@@ -316,9 +316,8 @@ ArkUINativeModuleValue TimepickerBridge::SetTimepickerDateTimeOptions(ArkUIRunti
             secondType = ZeroPrefixType::HIDE;
         }
     }
-    GetArkUINodeModifiers()->getTimepickerModifier()->setTimepickerDateTimeOptions(
-        nativeNode, static_cast<ArkUI_Int32>(hourType), static_cast<ArkUI_Int32>(minuteType),
-        static_cast<ArkUI_Int32>(secondType));
+    GetArkUINodeModifiers()->getTimepickerModifier()->setTimepickerDateTimeOptions(nativeNode,
+        static_cast<ArkUI_Int32>(hourType), static_cast<ArkUI_Int32>(minuteType), static_cast<ArkUI_Int32>(secondType));
     return panda::JSValueRef::Undefined(vm);
 }
 

@@ -44,9 +44,10 @@ public:
         return navIncPixelMap_;
     }
     static napi_value Init(napi_env env, napi_value exports);
+
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     static napi_value CreateImageSource(napi_env env, napi_callback_info info);
     static napi_value CreatePixelMap(napi_env env, napi_callback_info info);
@@ -69,7 +70,7 @@ private:
     napi_env env_ = nullptr;
     bool isRelease = false;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif

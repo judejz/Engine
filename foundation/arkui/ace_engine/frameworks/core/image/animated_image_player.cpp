@@ -189,8 +189,7 @@ std::shared_ptr<RSImage> AnimatedImagePlayer::DecodeFrameImage(const int32_t& in
         } else if (requiredFrame != lastRequiredFrameIndex_) {
             // find requiredFrame in cached frame.
             auto iter = cachedFrame_.find(requiredFrame);
-            if (iter != cachedFrame_.end() && iter->second != nullptr &&
-                CopyTo(&bitmap, *iter->second)) {
+            if (iter != cachedFrame_.end() && iter->second != nullptr && CopyTo(&bitmap, *iter->second)) {
                 options.fPriorFrame = requiredFrame;
             }
         }

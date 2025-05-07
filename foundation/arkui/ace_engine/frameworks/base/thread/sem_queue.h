@@ -24,20 +24,18 @@ namespace OHOS::Ace {
 template<class T>
 class SemQueue {
 public:
-    void PopFront(T &t)
+    void PopFront(T& t)
     {
         std::unique_lock lock(mutex_);
         if (queue_.empty()) {
-            const auto &func = [this]() {
-                return !queue_.empty();
-            };
+            const auto& func = [this]() { return !queue_.empty(); };
             cv_.wait(lock, func);
         }
         t = queue_.front();
         queue_.pop();
     }
 
-    void Push(const T &t)
+    void Push(const T& t)
     {
         std::unique_lock lock(mutex_);
         queue_.push(std::move(t));

@@ -37,16 +37,16 @@ static constexpr JSUtil::JsFeatureSpace FEATURE_NAME_SPACES[] = {
     { "ohos.data.relationalStore", "ZGF0YS5yZWxhdGlvbmFsU3RvcmU=", false },
 };
 
-const std::optional<JSUtil::JsFeatureSpace> JSUtil::GetJsFeatureSpace(const std::string &name)
+const std::optional<JSUtil::JsFeatureSpace> JSUtil::GetJsFeatureSpace(const std::string& name)
 {
-    auto jsFeature = JsFeatureSpace{ name.data(), "", false };
+    auto jsFeature = JsFeatureSpace { name.data(), "", false };
     auto iter = std::lower_bound(FEATURE_NAME_SPACES,
         FEATURE_NAME_SPACES + sizeof(FEATURE_NAME_SPACES) / sizeof(FEATURE_NAME_SPACES[0]), jsFeature,
-        [](const JsFeatureSpace &JsFeatureSpace1, const JsFeatureSpace &JsFeatureSpace2) {
+        [](const JsFeatureSpace& JsFeatureSpace1, const JsFeatureSpace& JsFeatureSpace2) {
             return strcmp(JsFeatureSpace1.spaceName, JsFeatureSpace2.spaceName) < 0;
         });
-    if (iter < FEATURE_NAME_SPACES + sizeof(FEATURE_NAME_SPACES) / sizeof(FEATURE_NAME_SPACES[0])
-        && strcmp(iter->spaceName, name.data()) == 0) {
+    if (iter < FEATURE_NAME_SPACES + sizeof(FEATURE_NAME_SPACES) / sizeof(FEATURE_NAME_SPACES[0]) &&
+        strcmp(iter->spaceName, name.data()) == 0) {
         return *iter;
     }
     return std::nullopt;
@@ -244,7 +244,7 @@ DistributedKv::Blob JSUtil::VariantValue2Blob(const JSUtil::KvStoreVariant& valu
         data.push_back(JSUtil::BOOLEAN);
         data.push_back(static_cast<uint8_t>(*boolValue));
     }
-    uint8_t *res = nullptr;
+    uint8_t* res = nullptr;
     auto intValue = std::get_if<int32_t>(&value);
     if (intValue != nullptr) {
         int32_t tmp = *intValue; // copy value, and make it available in stack space.
@@ -434,7 +434,7 @@ JSUtil::StatusMsg JSUtil::SetValue(napi_env env, const std::vector<uint8_t>& in,
     return statusMsg;
 }
 
-template <typename T>
+template<typename T>
 void TypedArray2Vector(uint8_t* data, size_t length, napi_typedarray_type type, std::vector<T>& out)
 {
     auto convert = [&out](auto* data, size_t elements) {
@@ -492,8 +492,8 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<int3
     napi_value buffer = nullptr;
     size_t offset = 0;
     uint8_t* data = nullptr;
-    napi_status status = napi_get_typedarray_info(env, in, &type, &length,
-                                                  reinterpret_cast<void**>(&data), &buffer, &offset);
+    napi_status status =
+        napi_get_typedarray_info(env, in, &type, &length, reinterpret_cast<void**>(&data), &buffer, &offset);
     ZLOGD("array type=%{public}d length=%{public}d offset=%{public}d", (int)type, (int)length, (int)offset);
     ASSERT(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     ASSERT(type <= napi_int32_array, "is not int32 supported typed array!", napi_invalid_arg);
@@ -531,8 +531,8 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<uint
     napi_value buffer = nullptr;
     size_t offset = 0;
     uint8_t* data = nullptr;
-    napi_status status = napi_get_typedarray_info(env, in, &type, &length,
-                                                  reinterpret_cast<void**>(&data), &buffer, &offset);
+    napi_status status =
+        napi_get_typedarray_info(env, in, &type, &length, reinterpret_cast<void**>(&data), &buffer, &offset);
     ZLOGD("napi_get_typedarray_info type=%{public}d", (int)type);
     ASSERT(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     ASSERT((type <= napi_uint16_array) || (type == napi_uint32_array), "invalid type!", napi_invalid_arg);
@@ -570,8 +570,8 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<int6
     napi_value buffer = nullptr;
     size_t offset = 0;
     uint8_t* data = nullptr;
-    napi_status status = napi_get_typedarray_info(env, in, &type, &length,
-                                                  reinterpret_cast<void**>(&data), &buffer, &offset);
+    napi_status status =
+        napi_get_typedarray_info(env, in, &type, &length, reinterpret_cast<void**>(&data), &buffer, &offset);
     ZLOGD("array type=%{public}d length=%{public}d offset=%{public}d", (int)type, (int)length, (int)offset);
     ASSERT(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     ASSERT((type <= napi_uint32_array) || (type == napi_bigint64_array), "invalid type!", napi_invalid_arg);
@@ -805,7 +805,7 @@ JSUtil::StatusMsg JSUtil::SetValue(
     return status;
 }
 
-JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value jsValue, ValueObject::Type &valueObject)
+JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value jsValue, ValueObject::Type& valueObject)
 {
     napi_valuetype type = napi_undefined;
     napi_typeof(env, jsValue, &type);
@@ -829,7 +829,7 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value jsValue, ValueObject
     return napi_ok;
 }
 
-JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value jsValue, ValuesBucket &valuesBucket)
+JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value jsValue, ValuesBucket& valuesBucket)
 {
     napi_value keys = 0;
     napi_get_property_names(env, jsValue, &keys);
@@ -852,7 +852,7 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value jsValue, ValuesBucke
 }
 
 /* napi_value <-> std::vector<DistributedKv::Entry> */
-JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<DistributedKv::Entry> &out, bool hasSchema)
+JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<DistributedKv::Entry>& out, bool hasSchema)
 {
     out.clear();
     ZLOGD("napi_value -> std::vector<DistributedKv::Entry> ");
@@ -972,8 +972,8 @@ JSUtil::StatusMsg JSUtil::SetValue(
 {
     ZLOGD("napi_value <- DistributedKv::ChangeNotification ");
     JSUtil::StatusMsg statusMsg = napi_create_object(env, &out);
-    ASSERT((statusMsg.status == napi_ok),
-        "napi_create_object for DistributedKv::ChangeNotification failed!", statusMsg);
+    ASSERT(
+        (statusMsg.status == napi_ok), "napi_create_object for DistributedKv::ChangeNotification failed!", statusMsg);
     napi_value deviceId = nullptr;
     statusMsg = SetValue(env, in.GetDeviceId(), deviceId);
     ASSERT((statusMsg.status == napi_ok) || (deviceId == nullptr), "GetDeviceId failed!", statusMsg);
@@ -1020,7 +1020,7 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, DistributedKv::O
     ASSERT(statusMsg.status == napi_ok, "get kvStoreType param failed", statusMsg);
     options.kvStoreType = static_cast<DistributedKv::KvStoreType>(kvStoreType);
 
-    JsSchema *jsSchema = nullptr;
+    JsSchema* jsSchema = nullptr;
     std::string strSchema;
     statusMsg = GetNamedProperty(env, in, "schema", jsSchema, true);
     ASSERT((statusMsg.status == napi_ok || GetNamedProperty(env, in, "schema", strSchema, true) == napi_ok),
@@ -1037,7 +1037,7 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, DistributedKv::O
     return napi_ok;
 }
 
-napi_status JSUtil::GetLevel(int32_t level, int32_t &out)
+napi_status JSUtil::GetLevel(int32_t level, int32_t& out)
 {
     switch (level) {
         case OHOS::DistributedKv::SecurityLevel::S1:
@@ -1065,9 +1065,8 @@ JSUtil::StatusMsg JSUtil::SetValue(napi_env env, const DistributedKv::Options& i
     return napi_invalid_arg;
 }
 
-
-napi_value JSUtil::DefineClass(napi_env env, const std::string &spaceName, const std::string &className,
-    const Descriptor &descriptor, napi_callback ctor)
+napi_value JSUtil::DefineClass(napi_env env, const std::string& spaceName, const std::string& className,
+    const Descriptor& descriptor, napi_callback ctor)
 {
     auto featureSpace = GetJsFeatureSpace(spaceName);
     if (!featureSpace.has_value() || !featureSpace->isComponent) {
@@ -1114,7 +1113,7 @@ napi_value JSUtil::DefineClass(napi_env env, const std::string &spaceName, const
     return constructor;
 }
 
-napi_value JSUtil::GetClass(napi_env env, const std::string &spaceName, const std::string &className)
+napi_value JSUtil::GetClass(napi_env env, const std::string& spaceName, const std::string& className)
 {
     auto featureSpace = GetJsFeatureSpace(spaceName);
     if (!featureSpace.has_value()) {
@@ -1191,15 +1190,15 @@ bool JSUtil::Equals(napi_env env, napi_value value, napi_ref copy)
     return isEquals;
 }
 
-JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<Blob> &out)
+JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<Blob>& out)
 {
     ZLOGD("napi_value -> std::GetValue Blob");
     out.clear();
     napi_valuetype type = napi_undefined;
     JSUtil::StatusMsg statusMsg = napi_typeof(env, in, &type);
     ASSERT((statusMsg.status == napi_ok) && (type == napi_object), "invalid type", napi_invalid_arg);
-    JSProxy::JSProxy<DataShare::DataShareAbsPredicates> *jsProxy = nullptr;
-    napi_unwrap(env, in, reinterpret_cast<void **>(&jsProxy));
+    JSProxy::JSProxy<DataShare::DataShareAbsPredicates>* jsProxy = nullptr;
+    napi_unwrap(env, in, reinterpret_cast<void**>(&jsProxy));
     ASSERT((jsProxy != nullptr && jsProxy->GetInstance() != nullptr), "invalid type", napi_invalid_arg);
     std::vector<OHOS::DistributedKv::Key> keys;
     statusMsg.status = napi_invalid_arg;
@@ -1213,14 +1212,14 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, std::vector<Blob
     return statusMsg;
 }
 
-JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, DataQuery &query)
+JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, DataQuery& query)
 {
     ZLOGD("napi_value -> std::GetValue DataQuery");
     napi_valuetype type = napi_undefined;
     napi_status nstatus = napi_typeof(env, in, &type);
     ASSERT((nstatus == napi_ok) && (type == napi_object), "invalid type", napi_invalid_arg);
-    JSProxy::JSProxy<DataShare::DataShareAbsPredicates> *jsProxy = nullptr;
-    napi_unwrap(env, in, reinterpret_cast<void **>(&jsProxy));
+    JSProxy::JSProxy<DataShare::DataShareAbsPredicates>* jsProxy = nullptr;
+    napi_unwrap(env, in, reinterpret_cast<void**>(&jsProxy));
     ASSERT((jsProxy != nullptr && jsProxy->GetInstance() != nullptr), "invalid type", napi_invalid_arg);
     Status status = OHOS::DistributedKv::KvUtils::ToQuery(*(jsProxy->GetInstance()), query);
     if (status != Status::SUCCESS) {
@@ -1229,7 +1228,7 @@ JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, DataQuery &query
     return nstatus;
 }
 
-JSUtil::StatusMsg JSUtil::GetCurrentAbilityParam(napi_env env, ContextParam &param)
+JSUtil::StatusMsg JSUtil::GetCurrentAbilityParam(napi_env env, ContextParam& param)
 {
     auto ability = AbilityRuntime::GetCurrentAbility(env);
     if (ability == nullptr) {
@@ -1254,7 +1253,7 @@ JSUtil::StatusMsg JSUtil::GetCurrentAbilityParam(napi_env env, ContextParam &par
     return napi_ok;
 }
 
-JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, ContextParam &param)
+JSUtil::StatusMsg JSUtil::GetValue(napi_env env, napi_value in, ContextParam& param)
 {
     if (in == nullptr) {
         ZLOGD("hasProp is false -> fa stage");

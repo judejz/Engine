@@ -27,13 +27,12 @@ namespace {
 const int32_t HOURS_PER_DAY = 24;
 const int32_t DAYS_PER_YEAR = 365;
 const int32_t HOURS_PER_YEAR = HOURS_PER_DAY * DAYS_PER_YEAR;
-}  // unnamed namespace
+} // unnamed namespace
 
 // Nothing to do, but used to fix a codex warning.
-NoneIoWaiter::~NoneIoWaiter()
-{}
+NoneIoWaiter::~NoneIoWaiter() {}
 
-bool NoneIoWaiter::WaitFor(std::unique_lock<std::mutex> &lock, int64_t nanoseconds)
+bool NoneIoWaiter::WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds)
 {
     ++waitingCount_;
     if (nanoseconds < 0) {
@@ -85,9 +84,9 @@ void NoneIoWaiter::RemoveFileDescriptor(int32_t)
     HILOGW("RemoveFileDescriptor: Function is not supported !!!");
 }
 
-void NoneIoWaiter::SetFileDescriptorEventCallback(const IoWaiter::FileDescriptorEventCallback &)
+void NoneIoWaiter::SetFileDescriptorEventCallback(const IoWaiter::FileDescriptorEventCallback&)
 {
     HILOGW("SetFileDescriptorEventCallback: Function is not supported !!!");
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

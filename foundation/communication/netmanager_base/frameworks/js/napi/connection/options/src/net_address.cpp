@@ -21,7 +21,7 @@
 namespace OHOS::NetManagerStandard {
 NetAddress::NetAddress() : family_(Family::IPv4), port_(0) {}
 
-void NetAddress::SetAddress(const std::string &address)
+void NetAddress::SetAddress(const std::string& address)
 {
     address_ = address;
 }
@@ -45,7 +45,7 @@ void NetAddress::SetPort(uint16_t port)
     port_ = port;
 }
 
-const std::string &NetAddress::GetAddress() const
+const std::string& NetAddress::GetAddress() const
 {
     return address_;
 }

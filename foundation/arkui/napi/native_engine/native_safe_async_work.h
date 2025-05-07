@@ -29,7 +29,7 @@
 
 #if defined(ENABLE_EVENT_HANDLER)
 namespace OHOS::AppExecFwk {
-    class EventHandler;
+class EventHandler;
 }
 #endif
 
@@ -58,16 +58,9 @@ public:
     static void AsyncCallback(uv_async_t* asyncHandler);
     static void CallJs(NativeEngine* engine, napi_value js_call_func, void* context, void* data);
 
-    NativeSafeAsyncWork(NativeEngine* engine,
-                        napi_value func,
-                        napi_value asyncResource,
-                        napi_value asyncResourceName,
-                        size_t maxQueueSize,
-                        size_t threadCount,
-                        void* finalizeData,
-                        NativeFinalize finalizeCallback,
-                        void* context,
-                        NativeThreadSafeFunctionCallJs callJsCallback);
+    NativeSafeAsyncWork(NativeEngine* engine, napi_value func, napi_value asyncResource, napi_value asyncResourceName,
+        size_t maxQueueSize, size_t threadCount, void* finalizeData, NativeFinalize finalizeCallback, void* context,
+        NativeThreadSafeFunctionCallJs callJsCallback);
 
     virtual ~NativeSafeAsyncWork();
     virtual bool Init();
@@ -77,8 +70,8 @@ public:
     virtual bool Ref();
     virtual bool Unref();
     virtual void* GetContext();
-    virtual napi_status PostTask(void *data, int32_t priority, bool isTail);
-    virtual napi_status SendEvent(const std::function<void()> &cb, napi_event_priority priority);
+    virtual napi_status PostTask(void* data, int32_t priority, bool isTail);
+    virtual napi_status SendEvent(const std::function<void()>& cb, napi_event_priority priority);
 
 private:
     void ProcessAsyncHandle();

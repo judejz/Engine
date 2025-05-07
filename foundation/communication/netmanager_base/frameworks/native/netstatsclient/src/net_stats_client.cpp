@@ -32,7 +32,7 @@ NetStatsClient::NetStatsClient() : netStatsService_(nullptr), deathRecipient_(nu
 
 NetStatsClient::~NetStatsClient() = default;
 
-int32_t NetStatsClient::RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback)
+int32_t NetStatsClient::RegisterNetStatsCallback(const sptr<INetStatsCallback>& callback)
 {
     NETMGR_LOG_D("RegisterNetStatsCallback client in");
     sptr<INetStatsService> proxy = GetProxy();
@@ -49,7 +49,7 @@ int32_t NetStatsClient::RegisterNetStatsCallback(const sptr<INetStatsCallback> &
     return ret;
 }
 
-int32_t NetStatsClient::UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback)
+int32_t NetStatsClient::UnregisterNetStatsCallback(const sptr<INetStatsCallback>& callback)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -120,7 +120,7 @@ void NetStatsClient::RecoverCallback()
     }
 }
 
-void NetStatsClient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void NetStatsClient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     NETMGR_LOG_D("on remote died");
     if (remote == nullptr) {
@@ -147,16 +147,14 @@ void NetStatsClient::OnRemoteDied(const wptr<IRemoteObject> &remote)
 
     if (callback_ != nullptr) {
         NETMGR_LOG_D("on remote died recover callback");
-        std::thread t([this]() {
-            RecoverCallback();
-        });
+        std::thread t([this]() { RecoverCallback(); });
         std::string threadName = "nestatsRecoverCallback";
         pthread_setname_np(t.native_handle(), threadName.c_str());
         t.detach();
     }
 }
 
-int32_t NetStatsClient::GetIfaceRxBytes(uint64_t &stats, const std::string &interfaceName)
+int32_t NetStatsClient::GetIfaceRxBytes(uint64_t& stats, const std::string& interfaceName)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -166,7 +164,7 @@ int32_t NetStatsClient::GetIfaceRxBytes(uint64_t &stats, const std::string &inte
     return proxy->GetIfaceRxBytes(stats, interfaceName);
 }
 
-int32_t NetStatsClient::GetIfaceTxBytes(uint64_t &stats, const std::string &interfaceName)
+int32_t NetStatsClient::GetIfaceTxBytes(uint64_t& stats, const std::string& interfaceName)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -176,7 +174,7 @@ int32_t NetStatsClient::GetIfaceTxBytes(uint64_t &stats, const std::string &inte
     return proxy->GetIfaceTxBytes(stats, interfaceName);
 }
 
-int32_t NetStatsClient::GetCellularRxBytes(uint64_t &stats)
+int32_t NetStatsClient::GetCellularRxBytes(uint64_t& stats)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -186,7 +184,7 @@ int32_t NetStatsClient::GetCellularRxBytes(uint64_t &stats)
     return proxy->GetCellularRxBytes(stats);
 }
 
-int32_t NetStatsClient::GetCellularTxBytes(uint64_t &stats)
+int32_t NetStatsClient::GetCellularTxBytes(uint64_t& stats)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -196,7 +194,7 @@ int32_t NetStatsClient::GetCellularTxBytes(uint64_t &stats)
     return proxy->GetCellularTxBytes(stats);
 }
 
-int32_t NetStatsClient::GetAllRxBytes(uint64_t &stats)
+int32_t NetStatsClient::GetAllRxBytes(uint64_t& stats)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -206,7 +204,7 @@ int32_t NetStatsClient::GetAllRxBytes(uint64_t &stats)
     return proxy->GetAllRxBytes(stats);
 }
 
-int32_t NetStatsClient::GetAllTxBytes(uint64_t &stats)
+int32_t NetStatsClient::GetAllTxBytes(uint64_t& stats)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -216,7 +214,7 @@ int32_t NetStatsClient::GetAllTxBytes(uint64_t &stats)
     return proxy->GetAllTxBytes(stats);
 }
 
-int32_t NetStatsClient::GetUidRxBytes(uint64_t &stats, uint32_t uid)
+int32_t NetStatsClient::GetUidRxBytes(uint64_t& stats, uint32_t uid)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -226,7 +224,7 @@ int32_t NetStatsClient::GetUidRxBytes(uint64_t &stats, uint32_t uid)
     return proxy->GetUidRxBytes(stats, uid);
 }
 
-int32_t NetStatsClient::GetUidTxBytes(uint64_t &stats, uint32_t uid)
+int32_t NetStatsClient::GetUidTxBytes(uint64_t& stats, uint32_t uid)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -236,8 +234,8 @@ int32_t NetStatsClient::GetUidTxBytes(uint64_t &stats, uint32_t uid)
     return proxy->GetUidTxBytes(stats, uid);
 }
 
-int32_t NetStatsClient::GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                            NetStatsInfo &statsInfo)
+int32_t NetStatsClient::GetIfaceStatsDetail(
+    const std::string& iface, uint64_t start, uint64_t end, NetStatsInfo& statsInfo)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -247,8 +245,8 @@ int32_t NetStatsClient::GetIfaceStatsDetail(const std::string &iface, uint64_t s
     return proxy->GetIfaceStatsDetail(iface, start, end, statsInfo);
 }
 
-int32_t NetStatsClient::GetUidStatsDetail(const std::string &iface, uint32_t uid, uint64_t start, uint64_t end,
-                                          NetStatsInfo &statsInfo)
+int32_t NetStatsClient::GetUidStatsDetail(
+    const std::string& iface, uint32_t uid, uint64_t start, uint64_t end, NetStatsInfo& statsInfo)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -258,8 +256,8 @@ int32_t NetStatsClient::GetUidStatsDetail(const std::string &iface, uint32_t uid
     return proxy->GetUidStatsDetail(iface, uid, start, end, statsInfo);
 }
 
-int32_t NetStatsClient::UpdateIfacesStats(const std::string &iface, uint64_t start, uint64_t end,
-                                          const NetStatsInfo &stats)
+int32_t NetStatsClient::UpdateIfacesStats(
+    const std::string& iface, uint64_t start, uint64_t end, const NetStatsInfo& stats)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -289,7 +287,7 @@ int32_t NetStatsClient::ResetFactory()
     return proxy->ResetFactory();
 }
 
-int32_t NetStatsClient::GetAllStatsInfo(std::vector<NetStatsInfo> &infos)
+int32_t NetStatsClient::GetAllStatsInfo(std::vector<NetStatsInfo>& infos)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -299,7 +297,7 @@ int32_t NetStatsClient::GetAllStatsInfo(std::vector<NetStatsInfo> &infos)
     return proxy->GetAllStatsInfo(infos);
 }
 
-int32_t NetStatsClient::GetAllContainerStatsInfo(std::vector<NetStatsInfo> &infos)
+int32_t NetStatsClient::GetAllContainerStatsInfo(std::vector<NetStatsInfo>& infos)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -309,8 +307,8 @@ int32_t NetStatsClient::GetAllContainerStatsInfo(std::vector<NetStatsInfo> &info
     return proxy->GetAllSimStatsInfo(infos);
 }
 
-int32_t NetStatsClient::GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
-                                                 const sptr<NetStatsNetwork> &network)
+int32_t NetStatsClient::GetTrafficStatsByNetwork(
+    std::unordered_map<uint32_t, NetStatsInfo>& infos, const sptr<NetStatsNetwork>& network)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -328,8 +326,8 @@ int32_t NetStatsClient::GetTrafficStatsByNetwork(std::unordered_map<uint32_t, Ne
     return proxy->GetTrafficStatsByNetwork(infos, network);
 }
 
-int32_t NetStatsClient::GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos, uint32_t uid,
-                                                    const sptr<NetStatsNetwork> &network)
+int32_t NetStatsClient::GetTrafficStatsByUidNetwork(
+    std::vector<NetStatsInfoSequence>& infos, uint32_t uid, const sptr<NetStatsNetwork>& network)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -347,7 +345,7 @@ int32_t NetStatsClient::GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequ
     return proxy->GetTrafficStatsByUidNetwork(infos, uid, network);
 }
 
-int32_t NetStatsClient::SetAppStats(const PushStatsInfo &info)
+int32_t NetStatsClient::SetAppStats(const PushStatsInfo& info)
 {
     sptr<INetStatsService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -357,7 +355,7 @@ int32_t NetStatsClient::SetAppStats(const PushStatsInfo &info)
     return proxy->SetAppStats(info);
 }
 
-int32_t NetStatsClient::GetSockfdRxBytes(uint64_t &stats, int32_t sockfd)
+int32_t NetStatsClient::GetSockfdRxBytes(uint64_t& stats, int32_t sockfd)
 {
     if (sockfd <= 0) {
         NETMGR_LOG_E("sockfd is invalid");
@@ -380,7 +378,7 @@ int32_t NetStatsClient::GetSockfdRxBytes(uint64_t &stats, int32_t sockfd)
     return proxy->GetCookieRxBytes(stats, optrval);
 }
 
-int32_t NetStatsClient::GetSockfdTxBytes(uint64_t &stats, int32_t sockfd)
+int32_t NetStatsClient::GetSockfdTxBytes(uint64_t& stats, int32_t sockfd)
 {
     if (sockfd <= 0) {
         NETMGR_LOG_E("sockfd is invalid");
@@ -403,7 +401,7 @@ int32_t NetStatsClient::GetSockfdTxBytes(uint64_t &stats, int32_t sockfd)
     return proxy->GetCookieTxBytes(stats, optrval);
 }
 
-extern "C" int32_t GetUidTxBytesEx(uint64_t *stats, uint32_t uid)
+extern "C" int32_t GetUidTxBytesEx(uint64_t* stats, uint32_t uid)
 {
     NETMGR_LOG_D("GetUidTxBytesEx in");
     if (!stats) {
@@ -413,7 +411,7 @@ extern "C" int32_t GetUidTxBytesEx(uint64_t *stats, uint32_t uid)
     return DelayedSingleton<NetManagerStandard::NetStatsClient>::GetInstance()->GetUidTxBytes(*stats, uid);
 }
 
-extern "C" int32_t GetUidRxBytesEx(uint64_t *stats, uint32_t uid)
+extern "C" int32_t GetUidRxBytesEx(uint64_t* stats, uint32_t uid)
 {
     NETMGR_LOG_D("GetUidRxBytesEx in");
     if (!stats) {

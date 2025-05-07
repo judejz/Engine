@@ -24,7 +24,10 @@ namespace OHOS {
 namespace Media {
 namespace AVMetadataTestParam {
 inline constexpr int32_t PARA_MAX_LEN = 256;
-#define AVMETA_KEY_TO_STRING_MAP_ITEM(key) { key, #key }
+#define AVMETA_KEY_TO_STRING_MAP_ITEM(key) \
+    {                                      \
+        key, #key                          \
+    }
 static const std::unordered_map<int32_t, std::string_view> AVMETA_KEY_TO_STRING_MAP = {
     AVMETA_KEY_TO_STRING_MAP_ITEM(AV_KEY_ALBUM),
     AVMETA_KEY_TO_STRING_MAP_ITEM(AV_KEY_ALBUM_ARTIST),
@@ -46,22 +49,22 @@ static const std::unordered_map<int32_t, std::string_view> AVMETA_KEY_TO_STRING_
 };
 
 static std::unordered_map<int32_t, std::string> EXPECT_META = {
-    {AV_KEY_ALBUM, "media"},
-    {AV_KEY_ALBUM_ARTIST, "media_test"},
-    {AV_KEY_ARTIST, "元数据测试"},
-    {AV_KEY_AUTHOR, ""},
-    {AV_KEY_COMPOSER, "测试"},
-    {AV_KEY_DURATION, "10030"},
-    {AV_KEY_GENRE, "Lyrical"},
-    {AV_KEY_HAS_AUDIO, "yes"},
-    {AV_KEY_HAS_VIDEO, "yes"},
-    {AV_KEY_MIME_TYPE, "video/mp4"},
-    {AV_KEY_NUM_TRACKS, "2"},
-    {AV_KEY_SAMPLE_RATE, "44100"},
-    {AV_KEY_TITLE, "test"},
-    {AV_KEY_VIDEO_HEIGHT, "480"},
-    {AV_KEY_VIDEO_WIDTH, "720"},
-    {AV_KEY_DATE_TIME, "2022"},
+    { AV_KEY_ALBUM, "media" },
+    { AV_KEY_ALBUM_ARTIST, "media_test" },
+    { AV_KEY_ARTIST, "元数据测试" },
+    { AV_KEY_AUTHOR, "" },
+    { AV_KEY_COMPOSER, "测试" },
+    { AV_KEY_DURATION, "10030" },
+    { AV_KEY_GENRE, "Lyrical" },
+    { AV_KEY_HAS_AUDIO, "yes" },
+    { AV_KEY_HAS_VIDEO, "yes" },
+    { AV_KEY_MIME_TYPE, "video/mp4" },
+    { AV_KEY_NUM_TRACKS, "2" },
+    { AV_KEY_SAMPLE_RATE, "44100" },
+    { AV_KEY_TITLE, "test" },
+    { AV_KEY_VIDEO_HEIGHT, "480" },
+    { AV_KEY_VIDEO_WIDTH, "720" },
+    { AV_KEY_DATE_TIME, "2022" },
 };
 } // namespace AVMetadataTestParam
 
@@ -89,8 +92,8 @@ public:
     ~AVMetadataMock();
     DISALLOW_COPY_AND_MOVE(AVMetadataMock);
     bool CreateAVMetadataHelper();
-    int32_t SetSource(const std::string &uri, int32_t usage);
-    int32_t SetSource(const std::string &path, int64_t offset, int64_t size, int32_t usage);
+    int32_t SetSource(const std::string& uri, int32_t usage);
+    int32_t SetSource(const std::string& path, int64_t offset, int64_t size, int32_t usage);
     void PrintMetadata();
     std::string ResolveMetadata(int32_t key);
     std::unordered_map<int32_t, std::string> ResolveMetadata();
@@ -98,17 +101,18 @@ public:
     std::shared_ptr<PixelMap> FetchFrameYuv(int64_t timeUs, int32_t option, PixelMapParams param);
     std::shared_ptr<AVSharedMemory> FetchArtPicture();
     void Release();
-    void FrameToFile(std::shared_ptr<PixelMap> frame, const char *fileName, int64_t timeUs, int32_t queryOption);
-    void SurfaceToFile(std::shared_ptr<AVSharedMemory> frame, const char *fileName);
-    void FrameToJpeg(std::shared_ptr<PixelMap> frame, const char *fileName, int64_t timeUs, int32_t queryOption);
-    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time);
-    int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index);
+    void FrameToFile(std::shared_ptr<PixelMap> frame, const char* fileName, int64_t timeUs, int32_t queryOption);
+    void SurfaceToFile(std::shared_ptr<AVSharedMemory> frame, const char* fileName);
+    void FrameToJpeg(std::shared_ptr<PixelMap> frame, const char* fileName, int64_t timeUs, int32_t queryOption);
+    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t& time);
+    int32_t GetFrameIndexByTime(uint64_t time, uint32_t& index);
+
 private:
-    int32_t RGB565ToRGB888(const unsigned short *rgb565Buf, int rgb565Size, unsigned char *rgb888Buf, int rgb888Size);
+    int32_t RGB565ToRGB888(const unsigned short* rgb565Buf, int rgb565Size, unsigned char* rgb888Buf, int rgb888Size);
 };
 class AVMetadataTestBase {
 public:
-    static AVMetadataTestBase &GetInstance()
+    static AVMetadataTestBase& GetInstance()
     {
         static AVMetadataTestBase config;
         return config;
@@ -121,16 +125,17 @@ public:
     {
         mountPath_ = mountPath;
     }
-    bool StrToInt64(const std::string &str, int64_t &value);
+    bool StrToInt64(const std::string& str, int64_t& value);
     std::string GetPrettyDuration(int64_t duration);
-    bool CompareMetadata(int32_t key, const std::string &result, const std::string &expected);
-    bool CompareMetadata(const std::unordered_map<int32_t, std::string> &result,
-                         const std::unordered_map<int32_t, std::string> &expected);
+    bool CompareMetadata(int32_t key, const std::string& result, const std::string& expected);
+    bool CompareMetadata(const std::unordered_map<int32_t, std::string>& result,
+        const std::unordered_map<int32_t, std::string>& expected);
+
 private:
     AVMetadataTestBase();
     ~AVMetadataTestBase();
     std::string mountPath_ = "file:///data/test/";
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

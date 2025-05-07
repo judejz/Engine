@@ -48,11 +48,8 @@ class HiTraceId;
 
 class NativeAsyncWork {
 public:
-    NativeAsyncWork(NativeEngine* engine,
-                    NativeAsyncExecuteCallback execute,
-                    NativeAsyncCompleteCallback complete,
-                    const std::string &asyncResourceName,
-                    void* data);
+    NativeAsyncWork(NativeEngine* engine, NativeAsyncExecuteCallback execute, NativeAsyncCompleteCallback complete,
+        const std::string& asyncResourceName, void* data);
 
     virtual ~NativeAsyncWork();
     virtual bool Queue();

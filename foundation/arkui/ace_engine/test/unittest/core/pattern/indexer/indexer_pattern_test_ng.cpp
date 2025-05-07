@@ -175,17 +175,17 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg001, TestSize.Level1)
             model.SetPopupBackground(Color(0x00000000));
             model.SetUsingPopup(true);
             model.SetAlignStyle(0);
-            model.SetPopupHorizontalSpace(Dimension(50)); //50 is the horizontal space of popupNode
+            model.SetPopupHorizontalSpace(Dimension(50)); // 50 is the horizontal space of popupNode
             model.SetSelected(0);
             model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP)); //-96.f is the left space of popupNode
-            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  //48.f is the top space of popupNode
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  // 48.f is the top space of popupNode
             model.SetPopupItemBackground(Color(0x00000000));
             model.SetPopupSelectedColor(Color(0x00000000));
             model.SetPopupUnselectedColor(Color(0x00000000));
-            model.SetFontSize(Dimension(24)); //24 is the fontSize of item
+            model.SetFontSize(Dimension(24)); // 24 is the fontSize of item
             model.SetFontWeight(FontWeight::MEDIUM);
             model.SetAdaptiveWidth(true);
-            model.SetItemSize(20.0_vp); //20.0_vp is the width of item
+            model.SetItemSize(20.0_vp); // 20.0_vp is the width of item
         },
         CREATE_ARRAY, 0);
 
@@ -216,8 +216,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg001, TestSize.Level1)
     auto childNode = AceType::DynamicCast<FrameNode>(frameNode_->GetFirstChild());
     auto geometryNode = childNode->GetGeometryNode();
     auto size = geometryNode->GetFrameSize();
-    EXPECT_EQ(size.Width(), 20);  //20 is the width of item
-    EXPECT_EQ(size.Height(), 20); //20 is the height of item
+    EXPECT_EQ(size.Width(), 20);  // 20 is the width of item
+    EXPECT_EQ(size.Height(), 20); // 20 is the height of item
 }
 
 /**
@@ -239,17 +239,17 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg002, TestSize.Level1)
             model.SetPopupBackground(Color(0x00000000));
             model.SetUsingPopup(true);
             model.SetAlignStyle(0);
-            model.SetPopupHorizontalSpace(Dimension(50));                 //50 is the horizontal space of popupNode
-            model.SetSelected(5);                                         //5 is the index of item
+            model.SetPopupHorizontalSpace(Dimension(50));                 // 50 is the horizontal space of popupNode
+            model.SetSelected(5);                                         // 5 is the index of item
             model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP)); //-96.f is the left space of popupNode
-            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  //48.f is the top space of popupNode
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  // 48.f is the top space of popupNode
             model.SetPopupItemBackground(Color(0x00000000));
             model.SetPopupSelectedColor(Color(0x00000000));
             model.SetPopupUnselectedColor(Color(0x00000000));
-            model.SetFontSize(Dimension(24)); //24 is the fontSize of item
+            model.SetFontSize(Dimension(24)); // 24 is the fontSize of item
             model.SetFontWeight(FontWeight::MEDIUM);
             model.SetAdaptiveWidth(true);
-            model.SetItemSize(28.0_vp); //28.0_vp is the itemSize of indexer
+            model.SetItemSize(28.0_vp); // 28.0_vp is the itemSize of indexer
         },
         CREATE_ARRAY, 0);
 
@@ -280,8 +280,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg002, TestSize.Level1)
     auto childNode = AceType::DynamicCast<FrameNode>(frameNode_->GetFirstChild());
     auto geometryNode = childNode->GetGeometryNode();
     auto size = geometryNode->GetFrameSize();
-    EXPECT_EQ(size.Width(), 28);  //28 is the width of item
-    EXPECT_EQ(size.Height(), 28); //28 is the height of item
+    EXPECT_EQ(size.Width(), 28);  // 28 is the width of item
+    EXPECT_EQ(size.Height(), 28); // 28 is the height of item
 }
 
 /**
@@ -303,17 +303,17 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg003, TestSize.Level1)
             model.SetPopupBackground(Color(0x00000000));
             model.SetUsingPopup(false);
             model.SetAlignStyle(0);
-            model.SetPopupHorizontalSpace(Dimension(50));                 //50 is the horizontal space of popupNode
-            model.SetSelected(10);                                        //10 is the index of item
+            model.SetPopupHorizontalSpace(Dimension(50));                 // 50 is the horizontal space of popupNode
+            model.SetSelected(10);                                        // 10 is the index of item
             model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP)); //-96.f is the left space of popupNode
-            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  //48.f is the top space of popupNode
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  // 48.f is the top space of popupNode
             model.SetPopupItemBackground(Color::BLACK);
             model.SetPopupSelectedColor(Color::RED);
             model.SetPopupUnselectedColor(Color(0x00000000));
-            model.SetFontSize(Dimension(24)); //24 is the fontSize of item
+            model.SetFontSize(Dimension(24)); // 24 is the fontSize of item
             model.SetFontWeight(FontWeight::MEDIUM);
             model.SetAdaptiveWidth(true);
-            model.SetItemSize(28.0_vp); //28.0_vp is the itemSize of indexer
+            model.SetItemSize(28.0_vp); // 28.0_vp is the itemSize of indexer
         },
         CREATE_ARRAY, 0);
 
@@ -334,7 +334,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg003, TestSize.Level1)
     auto accessibilityProperty = frameNode_->GetAccessibilityProperty<IndexerAccessibilityProperty>();
     EXPECT_EQ(accessibilityProperty->GetText(), "K");
 
-    pattern_->selected_ = 12; //12 is the index of item
+    pattern_->selected_ = 12; // 12 is the index of item
     EXPECT_EQ(accessibilityProperty->GetText(), "MMMMMMMM");
 
     /**
@@ -344,8 +344,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg003, TestSize.Level1)
     auto childNode = AceType::DynamicCast<FrameNode>(frameNode_->GetFirstChild());
     auto geometryNode = childNode->GetGeometryNode();
     auto size = geometryNode->GetFrameSize();
-    EXPECT_EQ(size.Width(), 28);  //28 is the width of item
-    EXPECT_EQ(size.Height(), 28); //28 is the height of item
+    EXPECT_EQ(size.Width(), 28);  // 28 is the width of item
+    EXPECT_EQ(size.Height(), 28); // 28 is the height of item
 }
 
 /**
@@ -367,17 +367,17 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg004, TestSize.Level1)
             model.SetPopupBackground(Color(0x00000000));
             model.SetUsingPopup(false);
             model.SetAlignStyle(0);
-            model.SetPopupHorizontalSpace(Dimension(50));                 //50 is the horizontal space of popupNode
-            model.SetSelected(25);                                        //25 is the index of item
+            model.SetPopupHorizontalSpace(Dimension(50));                 // 50 is the horizontal space of popupNode
+            model.SetSelected(25);                                        // 25 is the index of item
             model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP)); //-96.f is the left space of popupNode
-            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  //48.f is the top space of popupNode
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  // 48.f is the top space of popupNode
             model.SetPopupItemBackground(Color::BLACK);
             model.SetPopupSelectedColor(Color::RED);
             model.SetPopupUnselectedColor(Color(0x00000000));
-            model.SetFontSize(Dimension(24)); //24 is the fontSize of item
+            model.SetFontSize(Dimension(24)); // 24 is the fontSize of item
             model.SetFontWeight(FontWeight::MEDIUM);
             model.SetAdaptiveWidth(true);
-            model.SetItemSize(5.0_vp); //5.0_vp is the itemSize of indexer
+            model.SetItemSize(5.0_vp); // 5.0_vp is the itemSize of indexer
         },
         CREATE_ARRAY, 0);
 
@@ -398,7 +398,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg004, TestSize.Level1)
     auto accessibilityProperty = frameNode_->GetAccessibilityProperty<IndexerAccessibilityProperty>();
     EXPECT_EQ(accessibilityProperty->GetText(), "Z");
 
-    pattern_->selected_ = 8; //8 is the index of item
+    pattern_->selected_ = 8; // 8 is the index of item
     EXPECT_EQ(accessibilityProperty->GetText(), "I");
 
     /**
@@ -408,8 +408,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg004, TestSize.Level1)
     auto childNode = AceType::DynamicCast<FrameNode>(frameNode_->GetFirstChild());
     auto geometryNode = childNode->GetGeometryNode();
     auto size = geometryNode->GetFrameSize();
-    EXPECT_EQ(size.Width(), 5);  //5 is the width of item
-    EXPECT_EQ(size.Height(), 5); //5 is the height of item
+    EXPECT_EQ(size.Width(), 5);  // 5 is the width of item
+    EXPECT_EQ(size.Height(), 5); // 5 is the height of item
 }
 
 /**
@@ -431,17 +431,17 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg005, TestSize.Level1)
             model.SetPopupBackground(Color(0x00000000));
             model.SetUsingPopup(false);
             model.SetAlignStyle(0);
-            model.SetPopupHorizontalSpace(Dimension(50));                 //50 is the horizontal space of popupNode
-            model.SetSelected(2);                                         //25 is the index of item
+            model.SetPopupHorizontalSpace(Dimension(50));                 // 50 is the horizontal space of popupNode
+            model.SetSelected(2);                                         // 25 is the index of item
             model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP)); //-96.f is the left space of popupNode
-            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  //48.f is the top space of popupNode
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  // 48.f is the top space of popupNode
             model.SetPopupItemBackground(Color::BLACK);
             model.SetPopupSelectedColor(Color::RED);
             model.SetPopupUnselectedColor(Color(0x00000000));
-            model.SetFontSize(Dimension(24)); //24 is the fontSize of item
+            model.SetFontSize(Dimension(24)); // 24 is the fontSize of item
             model.SetFontWeight(FontWeight::MEDIUM);
             model.SetAdaptiveWidth(true);
-            model.SetItemSize(15.0_vp); //15.0_vp is the itemSize of indexer
+            model.SetItemSize(15.0_vp); // 15.0_vp is the itemSize of indexer
         },
         CREATE_ARRAY_1, 0);
 
@@ -462,7 +462,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg005, TestSize.Level1)
     auto accessibilityProperty = frameNode_->GetAccessibilityProperty<IndexerAccessibilityProperty>();
     EXPECT_EQ(accessibilityProperty->GetText(), "C");
 
-    pattern_->selected_ = 8; //8 is the index of item
+    pattern_->selected_ = 8; // 8 is the index of item
     EXPECT_EQ(accessibilityProperty->GetText(), "I");
 
     /**
@@ -472,8 +472,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg005, TestSize.Level1)
     auto childNode = AceType::DynamicCast<FrameNode>(frameNode_->GetFirstChild());
     auto geometryNode = childNode->GetGeometryNode();
     auto size = geometryNode->GetFrameSize();
-    EXPECT_EQ(size.Width(), 15);  //15 is the width of item
-    EXPECT_EQ(size.Height(), 15); //15 is the height of item
+    EXPECT_EQ(size.Width(), 15);  // 15 is the width of item
+    EXPECT_EQ(size.Height(), 15); // 15 is the height of item
 }
 
 /**
@@ -495,17 +495,17 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg006, TestSize.Level1)
             model.SetPopupBackground(Color(0x00000000));
             model.SetUsingPopup(false);
             model.SetAlignStyle(0);
-            model.SetPopupHorizontalSpace(Dimension(50));                 //50 is the horizontal space of popupNode
-            model.SetSelected(10);                                        //10 is the index of item
+            model.SetPopupHorizontalSpace(Dimension(50));                 // 50 is the horizontal space of popupNode
+            model.SetSelected(10);                                        // 10 is the index of item
             model.SetPopupPositionX(Dimension(-96.f, DimensionUnit::VP)); //-96.f is the left space of popupNode
-            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  //48.f is the top space of popupNode
+            model.SetPopupPositionY(Dimension(48.f, DimensionUnit::VP));  // 48.f is the top space of popupNode
             model.SetPopupItemBackground(Color::BLACK);
             model.SetPopupSelectedColor(Color::BLACK);
             model.SetPopupUnselectedColor(Color(0x00000000));
-            model.SetFontSize(Dimension(14)); //14 is the fontSize of item
+            model.SetFontSize(Dimension(14)); // 14 is the fontSize of item
             model.SetFontWeight(FontWeight::MEDIUM);
             model.SetAdaptiveWidth(true);
-            model.SetItemSize(2.0_vp); //2.0_vp is the itemSize of indexer
+            model.SetItemSize(2.0_vp); // 2.0_vp is the itemSize of indexer
         },
         CREATE_ARRAY_2, 0);
 
@@ -536,8 +536,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg006, TestSize.Level1)
     auto childNode = AceType::DynamicCast<FrameNode>(frameNode_->GetFirstChild());
     auto geometryNode = childNode->GetGeometryNode();
     auto size = geometryNode->GetFrameSize();
-    EXPECT_EQ(size.Width(), 2);  //2 is the width of item
-    EXPECT_EQ(size.Height(), 2); //2 is the height of item
+    EXPECT_EQ(size.Width(), 2);  // 2 is the width of item
+    EXPECT_EQ(size.Height(), 2); // 2 is the height of item
 }
 
 /**
@@ -556,7 +556,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg007, TestSize.Level1)
     Create(
         [](IndexerModelNG model) {
             model.SetUsingPopup(true);
-            model.SetIndexerBorderRadius(Dimension(5)); //5 is the radius of item
+            model.SetIndexerBorderRadius(Dimension(5)); // 5 is the radius of item
         },
         CREATE_ARRAY_2, 0);
     auto definedRadius = paintProperty_->GetIndexerBorderRadiusValue();
@@ -564,7 +564,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg007, TestSize.Level1)
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
     auto indexerRenderContext = frameNode_->GetRenderContext();
-    auto indexerRadius = Dimension(5); //5 is the radius of item
+    auto indexerRadius = Dimension(5); // 5 is the radius of item
     BorderRadiusProperty expectValue = { indexerRadius, indexerRadius, indexerRadius, indexerRadius };
     EXPECT_TRUE(indexerRenderContext->HasBorderRadius());
     EXPECT_EQ(indexerRenderContext->GetBorderRadiusValue(expectValue), expectValue);
@@ -573,10 +573,10 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg007, TestSize.Level1)
      * @tc.steps: step2. UpdateIndexerBorderRadius
      * @tc.expected: indexerRenderContext BorderRadiusValue is Dimension(16)
      */
-    paintProperty_->UpdateIndexerBorderRadius(Dimension(16)); //16 is the radius of item
+    paintProperty_->UpdateIndexerBorderRadius(Dimension(16)); // 16 is the radius of item
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(16), Dimension(16), Dimension(16), Dimension(16) }; //16 is the radius of item
+    expectValue = { Dimension(16), Dimension(16), Dimension(16), Dimension(16) }; // 16 is the radius of item
     EXPECT_TRUE(indexerRenderContext->HasBorderRadius());
     EXPECT_EQ(indexerRenderContext->GetBorderRadiusValue(expectValue), expectValue);
     auto radius = Dimension(BUBBLE_RADIUS, DimensionUnit::VP);
@@ -593,11 +593,11 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg007, TestSize.Level1)
      * @tc.expected: columnRenderContext BorderRadiusValue is Dimension(28)
      */
     styleOption.blurStyle = BlurStyle::REGULAR;
-    paintProperty_->UpdatePopupBorderRadius(Dimension(28)); //28 is the radius of item
+    paintProperty_->UpdatePopupBorderRadius(Dimension(28)); // 28 is the radius of item
     paintProperty_->UpdatePopupBackgroundBlurStyle(styleOption);
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(28), Dimension(28), Dimension(28), Dimension(28) }; //28 is the radius of item
+    expectValue = { Dimension(28), Dimension(28), Dimension(28), Dimension(28) }; // 28 is the radius of item
     EXPECT_TRUE(columnRenderContext->HasBorderRadius());
     EXPECT_EQ(columnRenderContext->GetBorderRadiusValue(expectValue), expectValue);
     EXPECT_EQ(columnRenderContext->GetBackBlurStyle().value(), styleOption);
@@ -620,10 +620,10 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg008, TestSize.Level1)
     Create(
         [](IndexerModelNG model) {
             model.SetUsingPopup(true);
-            model.SetItemBorderRadius(Dimension(5));       //5 is the radius of item
-            model.SetIndexerBorderRadius(Dimension(5));    //5 is the radius of indexer
-            model.SetPopupItemBorderRadius(Dimension(10)); //10 is the radius of popup item
-            model.SetPopupBorderRadius(Dimension(20));     //20 is the radius of popup
+            model.SetItemBorderRadius(Dimension(5));       // 5 is the radius of item
+            model.SetIndexerBorderRadius(Dimension(5));    // 5 is the radius of indexer
+            model.SetPopupItemBorderRadius(Dimension(10)); // 10 is the radius of popup item
+            model.SetPopupBorderRadius(Dimension(20));     // 20 is the radius of popup
         },
         CREATE_ARRAY_2, 0);
     auto definedRadius = paintProperty_->GetIndexerBorderRadiusValue();
@@ -633,7 +633,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg008, TestSize.Level1)
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
     auto indexerRenderContext = frameNode_->GetRenderContext();
-    auto indexerRadius = Dimension(5); //5 is the radius of item
+    auto indexerRadius = Dimension(5); // 5 is the radius of item
     BorderRadiusProperty expectValue = { indexerRadius, indexerRadius, indexerRadius, indexerRadius };
     EXPECT_TRUE(indexerRenderContext->HasBorderRadius());
     EXPECT_EQ(indexerRenderContext->GetBorderRadiusValue(expectValue), expectValue);
@@ -642,13 +642,13 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg008, TestSize.Level1)
      * @tc.steps: step2. UpdateIndexerBorderRadius
      * @tc.expected: indexerRenderContext BorderRadiusValue is Dimension(16)
      */
-    paintProperty_->UpdateIndexerBorderRadius(Dimension(16)); //16 is the radius of item
+    paintProperty_->UpdateIndexerBorderRadius(Dimension(16)); // 16 is the radius of item
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(16), Dimension(16), Dimension(16), Dimension(16) }; //16 is the radius of item
+    expectValue = { Dimension(16), Dimension(16), Dimension(16), Dimension(16) }; // 16 is the radius of item
     EXPECT_TRUE(indexerRenderContext->HasBorderRadius());
     EXPECT_EQ(indexerRenderContext->GetBorderRadiusValue(expectValue), expectValue);
-    auto radius = Dimension(20); //20 is the radius of popup
+    auto radius = Dimension(20); // 20 is the radius of popup
     auto columnRenderContext = pattern_->popupNode_->GetRenderContext();
     expectValue = { radius, radius, radius, radius };
     EXPECT_TRUE(columnRenderContext->HasBorderRadius());
@@ -662,11 +662,11 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg008, TestSize.Level1)
      * @tc.expected: columnRenderContext BorderRadiusValue is Dimension(28)
      */
     styleOption.blurStyle = BlurStyle::REGULAR;
-    paintProperty_->UpdatePopupBorderRadius(Dimension(28)); //28 is the radius of item
+    paintProperty_->UpdatePopupBorderRadius(Dimension(28)); // 28 is the radius of item
     paintProperty_->UpdatePopupBackgroundBlurStyle(styleOption);
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(28), Dimension(28), Dimension(28), Dimension(28) }; //28 is the radius of item
+    expectValue = { Dimension(28), Dimension(28), Dimension(28), Dimension(28) }; // 28 is the radius of item
     EXPECT_TRUE(columnRenderContext->HasBorderRadius());
     EXPECT_EQ(columnRenderContext->GetBorderRadiusValue(expectValue), expectValue);
     EXPECT_EQ(columnRenderContext->GetBackBlurStyle().value(), styleOption);
@@ -691,8 +691,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg009, TestSize.Level1)
     Create(
         [&indexerBlurStyle](IndexerModelNG model) {
             model.SetUsingPopup(true);
-            model.SetIndexerBorderRadius(Dimension(10)); //10 is the radius of indexer
-            model.SetPopupBorderRadius(Dimension(30));   //30 is the radius of popup
+            model.SetIndexerBorderRadius(Dimension(10)); // 10 is the radius of indexer
+            model.SetPopupBorderRadius(Dimension(30));   // 30 is the radius of popup
             model.SetPopupBackgroundBlurStyle(indexerBlurStyle);
         },
         CREATE_ARRAY_2, 0);
@@ -705,7 +705,7 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg009, TestSize.Level1)
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
     auto indexerRenderContext = frameNode_->GetRenderContext();
-    auto indexerRadius = Dimension(10); //10 is the radius of item
+    auto indexerRadius = Dimension(10); // 10 is the radius of item
     BorderRadiusProperty expectValue = { indexerRadius, indexerRadius, indexerRadius, indexerRadius };
     EXPECT_TRUE(indexerRenderContext->HasBorderRadius());
     EXPECT_EQ(indexerRenderContext->GetBorderRadiusValue(expectValue), expectValue);
@@ -714,13 +714,13 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg009, TestSize.Level1)
      * @tc.steps: step2. UpdateIndexerBorderRadius
      * @tc.expected: indexerRenderContext BorderRadiusValue is Dimension(33)
      */
-    paintProperty_->UpdateIndexerBorderRadius(Dimension(33)); //33 is the radius of item
+    paintProperty_->UpdateIndexerBorderRadius(Dimension(33)); // 33 is the radius of item
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(33), Dimension(33), Dimension(33), Dimension(33) }; //33 is the radius of item
+    expectValue = { Dimension(33), Dimension(33), Dimension(33), Dimension(33) }; // 33 is the radius of item
     EXPECT_TRUE(indexerRenderContext->HasBorderRadius());
     EXPECT_EQ(indexerRenderContext->GetBorderRadiusValue(expectValue), expectValue);
-    auto radius = Dimension(30); //30 is the radius of popup
+    auto radius = Dimension(30); // 30 is the radius of popup
     auto columnRenderContext = pattern_->popupNode_->GetRenderContext();
     expectValue = { radius, radius, radius, radius };
     EXPECT_EQ(columnRenderContext->GetBorderRadiusValue(expectValue), expectValue);
@@ -733,11 +733,11 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg009, TestSize.Level1)
      * @tc.expected: columnRenderContext BorderRadiusValue is Dimension(8)
      */
     styleOption.blurStyle = BlurStyle::REGULAR;
-    paintProperty_->UpdatePopupBorderRadius(Dimension(8)); //8 is the radius of item
+    paintProperty_->UpdatePopupBorderRadius(Dimension(8)); // 8 is the radius of item
     paintProperty_->UpdatePopupBackgroundBlurStyle(styleOption);
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(8), Dimension(8), Dimension(8), Dimension(8) }; //8 is the radius of item
+    expectValue = { Dimension(8), Dimension(8), Dimension(8), Dimension(8) }; // 8 is the radius of item
     EXPECT_EQ(columnRenderContext->GetBorderRadiusValue(expectValue), expectValue);
     EXPECT_EQ(columnRenderContext->GetBackBlurStyle().value(), styleOption);
     Container::Current()->SetApiTargetVersion(apiTargetVersion);
@@ -803,11 +803,11 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg010, TestSize.Level1)
      * @tc.expected: columnRenderContext BorderRadiusValue is Dimension(8)
      */
     styleOption.blurStyle = BlurStyle::REGULAR;
-    paintProperty_->UpdatePopupBorderRadius(Dimension(8)); //8 is the radius of item
+    paintProperty_->UpdatePopupBorderRadius(Dimension(8)); // 8 is the radius of item
     paintProperty_->UpdatePopupBackgroundBlurStyle(styleOption);
     pattern_->OnChildHover(1, true);
     FlushLayoutTask(frameNode_);
-    expectValue = { Dimension(8), Dimension(8), Dimension(8), Dimension(8) }; //8 is the radius of item
+    expectValue = { Dimension(8), Dimension(8), Dimension(8), Dimension(8) }; // 8 is the radius of item
     EXPECT_EQ(columnRenderContext->GetBorderRadiusValue(expectValue), expectValue);
     EXPECT_EQ(columnRenderContext->GetBackBlurStyle().value(), styleOption);
     Container::Current()->SetApiTargetVersion(apiTargetVersion);
@@ -906,7 +906,8 @@ HWTEST_F(IndexerPatternTestNg, IndexerPatternNg012, TestSize.Level1)
             model.SetPopupBorderRadius(Dimension(0));
             model.SetPopupBackgroundBlurStyle(indexerBlurStyle);
             model.SetPopupTitleBackground(Color::GRAY);
-        }, CREATE_ARRAY_1, 0);
+        },
+        CREATE_ARRAY_1, 0);
     pattern_->autoCollapse_ = false;
     auto definedRadius = paintProperty_->GetIndexerBorderRadiusValue();
     auto definedPopupRadius = paintProperty_->GetPopupBorderRadiusValue();

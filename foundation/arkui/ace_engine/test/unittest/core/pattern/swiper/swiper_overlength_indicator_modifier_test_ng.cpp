@@ -196,11 +196,11 @@ HWTEST_F(SwiperOverLengthIndicatorModifierTestNg, OverlengthDotIndicatorModifier
 {
     OverlengthDotIndicatorModifier dotIndicatorModifier;
     dotIndicatorModifier.animationEndIndex_ = 1;
-    dotIndicatorModifier.turnPageRate_= 0.f;
+    dotIndicatorModifier.turnPageRate_ = 0.f;
     auto animationEndIndex = dotIndicatorModifier.CalcTargetIndexOnDrag();
     EXPECT_EQ(animationEndIndex, 1);
 
-    dotIndicatorModifier.turnPageRate_= 0.5f;
+    dotIndicatorModifier.turnPageRate_ = 0.5f;
     animationEndIndex = dotIndicatorModifier.CalcTargetIndexOnDrag();
     EXPECT_EQ(animationEndIndex, 1);
 
@@ -325,4 +325,4 @@ HWTEST_F(SwiperOverLengthIndicatorModifierTestNg, OverlengthDotIndicatorModifier
     EXPECT_EQ(dotIndicatorModifier.targetSelectedIndex_, 8);
 }
 
-}
+} // namespace OHOS::Ace::NG

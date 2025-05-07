@@ -26,8 +26,7 @@ namespace Rosen {
 napi_value JsDisplayManagerInit(napi_env env, napi_value exportObj);
 class JsDisplayManager {
 public:
-    explicit JsDisplayManager(napi_env env) {
-    }
+    explicit JsDisplayManager(napi_env env) {}
 
     ~JsDisplayManager() = default;
 
@@ -37,7 +36,7 @@ public:
 private:
     napi_value OnGetDefaultDisplaySync(napi_env env, napi_callback_info info);
 };
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

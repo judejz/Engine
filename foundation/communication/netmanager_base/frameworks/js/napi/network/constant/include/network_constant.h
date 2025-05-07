@@ -16,19 +16,19 @@
 #ifndef NETMANAGER_BASE_CONSTANT_H
 #define NETMANAGER_BASE_CONSTANT_H
 
-static constexpr const char *KEY_SUCCESS = "success";
+static constexpr const char* KEY_SUCCESS = "success";
 
-static constexpr const char *KEY_FAIL = "fail";
+static constexpr const char* KEY_FAIL = "fail";
 
-static constexpr const char *KEY_COMPLETE = "complete";
+static constexpr const char* KEY_COMPLETE = "complete";
 
-static constexpr const char *KEY_DATA = "data";
+static constexpr const char* KEY_DATA = "data";
 
-static constexpr const char *KEY_CODE = "code";
+static constexpr const char* KEY_CODE = "code";
 
-static constexpr const char *KEY_TYPE = "type";
+static constexpr const char* KEY_TYPE = "type";
 
-static constexpr const char *KEY_METERED = "metered";
+static constexpr const char* KEY_METERED = "metered";
 
-static constexpr const char *EVENT_SUBSCRIBE = "subscribe";
+static constexpr const char* EVENT_SUBSCRIBE = "subscribe";
 #endif /* NETMANAGER_BASE_CONSTANT_H */

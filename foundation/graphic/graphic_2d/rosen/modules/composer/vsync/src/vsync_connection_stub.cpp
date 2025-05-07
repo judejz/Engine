@@ -23,11 +23,11 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const std::string RSS_PROCESS_NAME = "resource_schedule_service";
+const std::string RSS_PROCESS_NAME = "resource_schedule_service";
 }
 
-int32_t VSyncConnectionStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+int32_t VSyncConnectionStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (GetDescriptor() != remoteDescriptor) {

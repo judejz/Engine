@@ -38,14 +38,14 @@ RSPointerRenderManager& RSPointerRenderManager::GetInstance()
     return *g_pointerRenderManagerInstance;
 }
 
-#if defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_VK)
 void RSPointerRenderManager::InitInstance(const std::shared_ptr<RSVkImageManager>& vkImageManager)
 {
     g_pointerRenderManagerInstance->vkImageManager_ = vkImageManager;
 }
 #endif
 
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
 void RSPointerRenderManager::InitInstance(const std::shared_ptr<RSEglImageManager>& eglImageManager)
 {
     g_pointerRenderManagerInstance->eglImageManager_ = eglImageManager;
@@ -58,8 +58,8 @@ int64_t RSPointerRenderManager::GetCurrentTime()
     return std::chrono::duration_cast<std::chrono::milliseconds>(timeNow.time_since_epoch()).count();
 }
 
-void RSPointerRenderManager::SetPointerColorInversionConfig(float darkBuffer, float brightBuffer,
-    int64_t interval, int32_t rangeSize)
+void RSPointerRenderManager::SetPointerColorInversionConfig(
+    float darkBuffer, float brightBuffer, int64_t interval, int32_t rangeSize)
 {
     std::lock_guard<std::mutex> lock(cursorInvertMutex_);
     darkBuffer_ = darkBuffer;
@@ -67,26 +67,26 @@ void RSPointerRenderManager::SetPointerColorInversionConfig(float darkBuffer, fl
     colorSamplingInterval_ = interval;
     rangeSize_ = rangeSize;
 }
- 
+
 void RSPointerRenderManager::SetPointerColorInversionEnabled(bool enable)
 {
     std::lock_guard<std::mutex> lock(cursorInvertMutex_);
     isEnableCursorInversion_ = enable;
 }
- 
-void RSPointerRenderManager::RegisterPointerLuminanceChangeCallback(pid_t pid,
-    sptr<RSIPointerLuminanceChangeCallback> callback)
+
+void RSPointerRenderManager::RegisterPointerLuminanceChangeCallback(
+    pid_t pid, sptr<RSIPointerLuminanceChangeCallback> callback)
 {
     std::lock_guard<std::mutex> lock(cursorInvertMutex_);
     colorChangeListeners_[pid] = callback;
 }
- 
+
 void RSPointerRenderManager::UnRegisterPointerLuminanceChangeCallback(pid_t pid)
 {
     std::lock_guard<std::mutex> lock(cursorInvertMutex_);
     colorChangeListeners_.erase(pid);
 }
- 
+
 void RSPointerRenderManager::ExecutePointerLuminanceChangeCallback(int32_t brightness)
 {
     std::lock_guard<std::mutex> lock(cursorInvertMutex_);
@@ -102,8 +102,8 @@ void RSPointerRenderManager::CallPointerLuminanceChange(int32_t brightness)
 {
     RS_LOGD("RSPointerRenderManager::CallPointerLuminanceChange luminance_:%{public}d.", luminance_);
     if (brightnessMode_ == CursorBrightness::NONE) {
-        brightnessMode_ = brightness < static_cast<int32_t>(RGB * HALF) ?
-            CursorBrightness::DARK : CursorBrightness::BRIGHT;
+        brightnessMode_ =
+            brightness < static_cast<int32_t>(RGB * HALF) ? CursorBrightness::DARK : CursorBrightness::BRIGHT;
         ExecutePointerLuminanceChangeCallback(brightness);
     } else if (brightnessMode_ == CursorBrightness::DARK) {
         // Dark cursor to light cursor buffer
@@ -150,8 +150,8 @@ bool RSPointerRenderManager::CheckColorPickerEnabled()
     return exists;
 }
 
-void RSPointerRenderManager::ProcessColorPicker(std::shared_ptr<RSProcessor> processor,
-    std::shared_ptr<Drawing::GPUContext> gpuContext)
+void RSPointerRenderManager::ProcessColorPicker(
+    std::shared_ptr<RSProcessor> processor, std::shared_ptr<Drawing::GPUContext> gpuContext)
 {
     if (!CheckColorPickerEnabled()) {
         ROSEN_LOGD("RSPointerRenderManager::CheckColorPickerEnabled is false!");
@@ -191,13 +191,13 @@ bool RSPointerRenderManager::GetIntersectImageBySubset(std::shared_ptr<Drawing::
         image_ = std::make_shared<Drawing::Image>();
         RectI pointerRect = surfaceDrawable->GetRenderParams()->GetAbsDrawRect();
         CalculateColorRange(pointerRect);
-        Drawing::RectI drawingPointerRect = Drawing::RectI(pointerRect.GetLeft(), pointerRect.GetTop(),
-            pointerRect.GetRight(), pointerRect.GetBottom());
+        Drawing::RectI drawingPointerRect = Drawing::RectI(
+            pointerRect.GetLeft(), pointerRect.GetTop(), pointerRect.GetRight(), pointerRect.GetBottom());
         image_->BuildSubset(cacheImgForPointer_, drawingPointerRect, *gpuContext);
 
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
         backendTexture_ = image_->GetBackendTexture(false, &origin);
-        bitmapFormat_ = Drawing::BitmapFormat{ image_->GetColorType(), image_->GetAlphaType() };
+        bitmapFormat_ = Drawing::BitmapFormat { image_->GetColorType(), image_->GetAlphaType() };
         return true;
     }
     return false;
@@ -213,9 +213,8 @@ bool RSPointerRenderManager::CalculateTargetLayer(std::shared_ptr<RSProcessor> p
     std::vector<LayerInfoPtr> layers = uniRenderProcessor->GetLayers();
     forceCPU_ = RSBaseRenderEngine::NeedForceCPU(layers);
 
-    std::sort(layers.begin(), layers.end(), [](LayerInfoPtr a, LayerInfoPtr b) {
-        return a->GetZorder() < b->GetZorder();
-    });
+    std::sort(
+        layers.begin(), layers.end(), [](LayerInfoPtr a, LayerInfoPtr b) { return a->GetZorder() < b->GetZorder(); });
     // get pointer and display node layer
     bool find = false;
     RectI pRect;
@@ -254,8 +253,8 @@ void RSPointerRenderManager::CalculateColorRange(RectI& pRect)
     }
 }
 
-void RSPointerRenderManager::GetRectAndTargetLayer(std::vector<LayerInfoPtr>& layers, RectI& pRect,
-    int displayNodeIndex)
+void RSPointerRenderManager::GetRectAndTargetLayer(
+    std::vector<LayerInfoPtr>& layers, RectI& pRect, int displayNodeIndex)
 {
     target_ = nullptr;
     rect_.Clear();
@@ -291,20 +290,20 @@ int16_t RSPointerRenderManager::CalcAverageLuminance(std::shared_ptr<Drawing::Im
 {
     // create a 1x1 SkPixmap
     uint32_t pixel[1] = { 0 };
-    Drawing::ImageInfo single_pixel_info(1, 1, Drawing::ColorType::COLORTYPE_RGBA_8888,
-        Drawing::AlphaType::ALPHATYPE_PREMUL);
+    Drawing::ImageInfo single_pixel_info(
+        1, 1, Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL);
     Drawing::Bitmap single_pixel;
     single_pixel.Build(single_pixel_info, single_pixel_info.GetBytesPerPixel());
     single_pixel.SetPixels(pixel);
 
     // resize image to 1x1 to calculate average color
     // kMedium_SkFilterQuality will do bilerp + mipmaps for down-scaling, we can easily get average color
-    image->ScalePixels(single_pixel,
-        Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR));
+    image->ScalePixels(
+        single_pixel, Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR));
     // convert color format and return average luminance
     auto color = SkColor4f::FromBytes_RGBA(pixel[0]).toSkColor();
     return Drawing::Color::ColorQuadGetR(color) * 0.2126f + Drawing::Color::ColorQuadGetG(color) * 0.7152f +
-        Drawing::Color::ColorQuadGetB(color) * 0.0722f;
+           Drawing::Color::ColorQuadGetB(color) * 0.0722f;
 }
 
 void RSPointerRenderManager::RunColorPickerTaskBackground(const BufferDrawParam& param)
@@ -316,9 +315,9 @@ void RSPointerRenderManager::RunColorPickerTaskBackground(const BufferDrawParam&
     if (backendTexturePre_.IsValid()) {
         image = std::make_shared<Drawing::Image>();
         SharedTextureContext* sharedContext = new SharedTextureContext(image_);
-        bool ret = image->BuildFromTexture(*context, backendTexturePre_.GetTextureInfo(),
-            Drawing::TextureOrigin::BOTTOM_LEFT, bitmapFormat_, nullptr,
-            SKResourceManager::DeleteSharedTextureContext, sharedContext);
+        bool ret =
+            image->BuildFromTexture(*context, backendTexturePre_.GetTextureInfo(), Drawing::TextureOrigin::BOTTOM_LEFT,
+                bitmapFormat_, nullptr, SKResourceManager::DeleteSharedTextureContext, sharedContext);
         if (!ret) {
             RS_LOGE("RSPointerRenderManager::RunColorPickerTaskBackground BuildFromTexture failed.");
             return;
@@ -348,7 +347,7 @@ void RSPointerRenderManager::RunColorPickerTask()
     if (!image_) {
         param = RSUniRenderUtil::CreateLayerBufferDrawParam(target_, forceCPU_);
     }
-    RSBackgroundThread::Instance().PostTask([this, param] () {
+    RSBackgroundThread::Instance().PostTask([this, param]() {
         taskDoing_ = true;
         this->RunColorPickerTaskBackground(param);
         taskDoing_ = false;
@@ -372,10 +371,10 @@ std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageByLayer
         return nullptr;
     }
 #ifdef RS_ENABLE_VK
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN
-        || RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
         return GetIntersectImageFromVK(imgCutRect, context, param);
-        }
+    }
 #endif
 #if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
@@ -387,8 +386,8 @@ std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageByLayer
 }
 
 #ifdef RS_ENABLE_VK
-std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromVK(Drawing::RectI& imgCutRect,
-    std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param)
+std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromVK(
+    Drawing::RectI& imgCutRect, std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param)
 {
     if (vkImageManager_ == nullptr) {
         RS_LOGE("RSPointerRenderManager::GetIntersectImageFromVK vkImageManager_ == nullptr");
@@ -403,9 +402,8 @@ std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromVK(
     Drawing::BitmapFormat bitmapFormat = RSBaseRenderUtil::GenerateDrawingBitmapFormat(param.buffer);
 
     std::shared_ptr<Drawing::Image> layerImage = std::make_shared<Drawing::Image>();
-    if (!layerImage->BuildFromTexture(*context, backendTexture.GetTextureInfo(),
-        Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr,
-        NativeBufferUtils::DeleteVkImage, imageCache->RefCleanupHelper())) {
+    if (!layerImage->BuildFromTexture(*context, backendTexture.GetTextureInfo(), Drawing::TextureOrigin::TOP_LEFT,
+            bitmapFormat, nullptr, NativeBufferUtils::DeleteVkImage, imageCache->RefCleanupHelper())) {
         ROSEN_LOGE("RSPointerRenderManager::GetIntersectImageFromVK image BuildFromTexture failed.");
         return nullptr;
     }
@@ -416,16 +414,16 @@ std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromVK(
 }
 #endif
 
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
-std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromGL(Drawing::RectI& imgCutRect,
-    std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param)
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
+std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromGL(
+    Drawing::RectI& imgCutRect, std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param)
 {
     if (eglImageManager_ == nullptr) {
         RS_LOGE("RSPointerRenderManager::GetIntersectImageFromGL eglImageManager_ == nullptr");
         return nullptr;
     }
-    auto eglTextureId = eglImageManager_->MapEglImageFromSurfaceBuffer(param.buffer,
-        param.acquireFence, param.threadIndex);
+    auto eglTextureId =
+        eglImageManager_->MapEglImageFromSurfaceBuffer(param.buffer, param.acquireFence, param.threadIndex);
     if (eglTextureId == 0) {
         RS_LOGE("RSPointerRenderManager::GetIntersectImageFromGL invalid texture ID");
         return nullptr;
@@ -448,16 +446,16 @@ std::shared_ptr<Drawing::Image> RSPointerRenderManager::GetIntersectImageFromGL(
     externalTextureInfo.SetFormat(glType);
 
     std::shared_ptr<Drawing::Image> layerImage = std::make_shared<Drawing::Image>();
-    if (!layerImage->BuildFromTexture(*context, externalTextureInfo,
-        Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr)) {
+    if (!layerImage->BuildFromTexture(
+            *context, externalTextureInfo, Drawing::TextureOrigin::TOP_LEFT, bitmapFormat, nullptr)) {
         RS_LOGE("RSPointerRenderManager::GetIntersectImageFromGL image BuildFromTexture failed");
         return nullptr;
     }
 
     std::shared_ptr<Drawing::Image> cutDownImage = std::make_shared<Drawing::Image>();
     cutDownImage->BuildSubset(layerImage, imgCutRect, *context);
-    Drawing::ImageInfo info = Drawing::ImageInfo(imgCutRect.GetWidth(), imgCutRect.GetHeight(),
-        Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL);
+    Drawing::ImageInfo info = Drawing::ImageInfo(
+        imgCutRect.GetWidth(), imgCutRect.GetHeight(), Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL);
 
     std::shared_ptr<Drawing::Surface> surface = Drawing::Surface::MakeRenderTarget(context.get(), false, info);
     if (surface == nullptr) {

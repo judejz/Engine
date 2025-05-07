@@ -52,11 +52,11 @@ napi_value UnifiedDataNapi::Constructor(napi_env env)
 napi_value UnifiedDataNapi::New(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
-    UnifiedRecordNapi *uRecord = nullptr;
+    UnifiedRecordNapi* uRecord = nullptr;
     auto ctxt = std::make_shared<ContextBase>();
-    auto input = [env, info, ctxt, &uRecord](size_t argc, napi_value *argv) {
+    auto input = [env, info, ctxt, &uRecord](size_t argc, napi_value* argv) {
         if (argc == 1) {
-            ctxt->status = napi_unwrap(env, *argv, reinterpret_cast<void **>(&uRecord));
+            ctxt->status = napi_unwrap(env, *argv, reinterpret_cast<void**>(&uRecord));
             ASSERT_BUSINESS_ERR(ctxt, (ctxt->status == napi_ok && uRecord != nullptr && uRecord->value_ != nullptr),
                 Status::E_INVALID_PARAMETERS, "Parameter error: parameter record type must be UnifiedRecord");
             ctxt->status = UnifiedDataUtils::IsValidType(uRecord->value_->GetType()) ? napi_ok : napi_invalid_arg;
@@ -67,15 +67,15 @@ napi_value UnifiedDataNapi::New(napi_env env, napi_callback_info info)
     // Parsing input parameters
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto *uData = new (std::nothrow) UnifiedDataNapi();
+    auto* uData = new (std::nothrow) UnifiedDataNapi();
     ASSERT_ERR(ctxt->env, uData != nullptr, Status::E_ERROR, "no memory for unified data!");
 
     // Create and bind UnifiedDataPropertiesNapi
     int argc = 0;
     napi_value argv[0] = {};
     UnifiedDataPropertiesNapi* propertiesNapi = nullptr;
-    uData->propertyRef_ = NewWithRef(env, argc, argv, reinterpret_cast<void **>(&propertiesNapi),
-        UnifiedDataPropertiesNapi::Constructor(env));
+    uData->propertyRef_ = NewWithRef(
+        env, argc, argv, reinterpret_cast<void**>(&propertiesNapi), UnifiedDataPropertiesNapi::Constructor(env));
     uData->value_ = std::make_shared<UnifiedData>(propertiesNapi->value_);
     if (uRecord) {
         uData->value_->AddRecord(uRecord->value_);
@@ -84,43 +84,43 @@ napi_value UnifiedDataNapi::New(napi_env env, napi_callback_info info)
     return ctxt->self;
 }
 
-void UnifiedDataNapi::Destructor(napi_env env, void *data, void *hint)
+void UnifiedDataNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi finalize.");
-    auto *uData = static_cast<UnifiedDataNapi *>(data);
+    auto* uData = static_cast<UnifiedDataNapi*>(data);
     ASSERT_VOID(uData != nullptr, "finalize null!");
     delete uData;
 }
 
-napi_status UnifiedDataNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedData> in, napi_value &out)
+napi_status UnifiedDataNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedData> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
     ASSERT_CALL_STATUS(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *unifiedData = new (std::nothrow) UnifiedDataNapi();
+    auto* unifiedData = new (std::nothrow) UnifiedDataNapi();
     ASSERT_ERR_STATUS(env, unifiedData != nullptr, Status::E_ERROR, "no memory for unified data!");
     unifiedData->value_ = in;
     ASSERT_CALL_DELETE_STATUS(env, napi_wrap(env, out, unifiedData, Destructor, nullptr, nullptr), unifiedData);
     return napi_ok;
 }
 
-UnifiedDataNapi *UnifiedDataNapi::GetUnifiedData(napi_env env, napi_callback_info info)
+UnifiedDataNapi* UnifiedDataNapi::GetUnifiedData(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
     auto ctxt = std::make_shared<ContextBase>();
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<UnifiedDataNapi *>(ctxt->native);
+    return static_cast<UnifiedDataNapi*>(ctxt->native);
 }
 
 napi_value UnifiedDataNapi::AddRecord(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
-    UnifiedRecordNapi *uRecord = nullptr;
+    UnifiedRecordNapi* uRecord = nullptr;
     auto ctxt = std::make_shared<ContextBase>();
-    auto input = [env, info, ctxt, &uRecord](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
-        ctxt->status = napi_unwrap(env, *argv, reinterpret_cast<void **>(&uRecord));
+    auto input = [env, info, ctxt, &uRecord](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
+        ctxt->status = napi_unwrap(env, *argv, reinterpret_cast<void**>(&uRecord));
         ASSERT_BUSINESS_ERR(ctxt, (ctxt->status == napi_ok && uRecord != nullptr && uRecord->value_ != nullptr),
             Status::E_INVALID_PARAMETERS, "Parameter error: parameter record type must be UnifiedRecord");
         ctxt->status = UnifiedDataUtils::IsValidType(uRecord->value_->GetType()) ? napi_ok : napi_invalid_arg;
@@ -128,9 +128,8 @@ napi_value UnifiedDataNapi::AddRecord(napi_env env, napi_callback_info info)
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto *uData = static_cast<UnifiedDataNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (uData != nullptr && uData->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto* uData = static_cast<UnifiedDataNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (uData != nullptr && uData->value_ != nullptr), Status::E_ERROR, "invalid object!");
     uData->value_->AddRecord(uRecord->value_);
     return nullptr;
 }
@@ -140,13 +139,12 @@ napi_value UnifiedDataNapi::GetRecords(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto uData = GetUnifiedData(env, info);
-    ASSERT_ERR(
-        ctxt->env, (uData != nullptr && uData->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (uData != nullptr && uData->value_ != nullptr), Status::E_ERROR, "invalid object!");
     std::vector<std::shared_ptr<UnifiedRecord>> records = uData->value_->GetRecords();
     napi_status status = napi_create_array_with_length(env, records.size(), &ctxt->output);
     ASSERT_ERR(ctxt->env, status == napi_ok, Status::E_ERROR, "init array failed!");
     int index = 0;
-    for (const std::shared_ptr<UnifiedRecord> &recordPtr : records) {
+    for (const std::shared_ptr<UnifiedRecord>& recordPtr : records) {
         napi_value recordNapi = nullptr;
         GetRecord(env, recordPtr, recordNapi);
         ctxt->status = napi_set_element(env, ctxt->output, index++, recordNapi);
@@ -155,7 +153,7 @@ napi_value UnifiedDataNapi::GetRecords(napi_env env, napi_callback_info info)
     return ctxt->output;
 }
 
-void UnifiedDataNapi::GetRecord(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void UnifiedDataNapi::GetRecord(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     switch (in->GetType()) {
         case TEXT: {
@@ -231,18 +229,17 @@ napi_value UnifiedDataNapi::HasType(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
     std::string type;
     auto ctxt = std::make_shared<ContextBase>();
-    auto input = [env, info, ctxt, &type](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, info, ctxt, &type](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], type);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter type type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter type type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto *uData = static_cast<UnifiedDataNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (uData != nullptr && uData->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto* uData = static_cast<UnifiedDataNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (uData != nullptr && uData->value_ != nullptr), Status::E_ERROR, "invalid object!");
     bool ret = uData->value_->HasType(type);
     napi_value result = nullptr;
     napi_get_boolean(env, ret, &result);
@@ -295,21 +292,21 @@ napi_value UnifiedDataNapi::SetProperties(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         UnifiedDataPropertiesNapi* propertiesNapi = nullptr;
-        ctxt->status = Unwrap(env, argv[0], reinterpret_cast<void**>(&propertiesNapi),
-            UnifiedDataPropertiesNapi::Constructor(env));
-        ASSERT_BUSINESS_ERR(ctxt, propertiesNapi != nullptr,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter properties type must be UnifiedDataProperties");
+        ctxt->status = Unwrap(
+            env, argv[0], reinterpret_cast<void**>(&propertiesNapi), UnifiedDataPropertiesNapi::Constructor(env));
+        ASSERT_BUSINESS_ERR(ctxt, propertiesNapi != nullptr, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter properties type must be UnifiedDataProperties");
 
         auto uData = static_cast<UnifiedDataNapi*>(ctxt->native);
         if (uData->propertyRef_ != nullptr) {
             napi_delete_reference(env, uData->propertyRef_);
         }
         ctxt->status = napi_create_reference(env, argv[0], 1, &uData->propertyRef_);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_ERROR, "napi_create_reference to properties failed!");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::E_ERROR, "napi_create_reference to properties failed!");
         uData->value_->SetProperties(propertiesNapi->value_);
     };
     ctxt->GetCbInfoSync(env, info, input);
@@ -317,7 +314,7 @@ napi_value UnifiedDataNapi::SetProperties(napi_env env, napi_callback_info info)
     return ctxt->self;
 }
 
-napi_ref UnifiedDataNapi::NewWithRef(napi_env env, size_t argc, napi_value *argv, void **out, napi_value constructor)
+napi_ref UnifiedDataNapi::NewWithRef(napi_env env, size_t argc, napi_value* argv, void** out, napi_value constructor)
 {
     napi_value object = nullptr;
     napi_status status = napi_new_instance(env, constructor, argc, argv, &object);
@@ -332,7 +329,7 @@ napi_ref UnifiedDataNapi::NewWithRef(napi_env env, size_t argc, napi_value *argv
     return ref;
 }
 
-napi_status UnifiedDataNapi::Unwrap(napi_env env, napi_value in, void **out, napi_value constructor)
+napi_status UnifiedDataNapi::Unwrap(napi_env env, napi_value in, void** out, napi_value constructor)
 {
     if (constructor != nullptr) {
         bool isInstance = false;

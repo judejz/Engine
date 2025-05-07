@@ -48,13 +48,11 @@ public:
         updateSwitchMask_ = switchMask;
     }
 
-    explicit SwitchEvent(int32_t value)
-        : InputEvent(value),
-        switchValue_(value),
-        updateSwitchMask_(0) {}
+    explicit SwitchEvent(int32_t value) : InputEvent(value), switchValue_(value), updateSwitchMask_(0) {}
+
 private:
-        int32_t switchValue_ { 0 };
-        int32_t updateSwitchMask_ { 0 };
+    int32_t switchValue_ { 0 };
+    int32_t updateSwitchMask_ { 0 };
 };
 } // namespace MMI
 } // namespace OHOS

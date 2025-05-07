@@ -24,16 +24,16 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *IFACE_INFO = "ifaceInfo";
-constexpr const char *UID = "uid";
-constexpr const char *IFACE = "iface";
-constexpr const char *START_TIME = "startTime";
-constexpr const char *END_TIME = "endTime";
+constexpr const char* IFACE_INFO = "ifaceInfo";
+constexpr const char* UID = "uid";
+constexpr const char* IFACE = "iface";
+constexpr const char* START_TIME = "startTime";
+constexpr const char* END_TIME = "endTime";
 } // namespace
 
-GetIfaceUidStatsContext::GetIfaceUidStatsContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+GetIfaceUidStatsContext::GetIfaceUidStatsContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void GetIfaceUidStatsContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetIfaceUidStatsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -47,16 +47,15 @@ void GetIfaceUidStatsContext::ParseParams(napi_value *params, size_t paramsCount
     bool hasStart = NapiUtils::HasNamedProperty(GetEnv(), ifaceInfo, START_TIME);
     bool hasEnd = NapiUtils::HasNamedProperty(GetEnv(), ifaceInfo, END_TIME);
     if (!(hasUid && hasIface && hasStart && hasEnd)) {
-        NETMANAGER_BASE_LOGE(
-            "param error hasIface is %{public}d, hasStart is %{public}d, hasEnd is %{public}d"
-            "hasUid is %{public}d",
+        NETMANAGER_BASE_LOGE("param error hasIface is %{public}d, hasStart is %{public}d, hasEnd is %{public}d"
+                             "hasUid is %{public}d",
             hasIface, hasStart, hasEnd, hasUid);
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
         SetNeedThrowException(true);
         return;
     }
     bool checkUidType = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], UID)) == napi_number;
+                            GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], UID)) == napi_number;
     bool checkIfaceType =
         NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), ifaceInfo, IFACE)) == napi_string;
     bool checkStartType =
@@ -81,7 +80,7 @@ void GetIfaceUidStatsContext::ParseParams(napi_value *params, size_t paramsCount
     SetParseOK(true);
 }
 
-bool GetIfaceUidStatsContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetIfaceUidStatsContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object;
@@ -127,7 +126,7 @@ std::string GetIfaceUidStatsContext::GetInterfaceName() const
     return interfaceName_;
 }
 
-NetStatsInfo &GetIfaceUidStatsContext::GetStatsInfo()
+NetStatsInfo& GetIfaceUidStatsContext::GetStatsInfo()
 {
     return statsInfo_;
 }

@@ -33,7 +33,7 @@ napi_value JsTypeface::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("Failed to define Typeface class");
         return nullptr;
@@ -64,7 +64,7 @@ napi_value JsTypeface::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsTypeface *jsTypeface = new JsTypeface(JsTypeface::LoadZhCnTypeface());
+    JsTypeface* jsTypeface = new JsTypeface(JsTypeface::LoadZhCnTypeface());
 
     status = napi_wrap(env, jsThis, jsTypeface, JsTypeface::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
@@ -75,11 +75,11 @@ napi_value JsTypeface::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsTypeface::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsTypeface::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsTypeface *napi = reinterpret_cast<JsTypeface *>(nativeObject);
+        JsTypeface* napi = reinterpret_cast<JsTypeface*>(nativeObject);
         delete napi;
     }
 }
@@ -151,7 +151,7 @@ napi_value JsTypeface::OnGetFamilyName(napi_env env, napi_callback_info info)
 napi_value JsTypeface::MakeFromFile(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_ONE, ARGC_ONE);
 
     std::string text = "";

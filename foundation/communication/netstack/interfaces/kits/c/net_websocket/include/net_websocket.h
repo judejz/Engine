@@ -59,8 +59,8 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-struct WebSocket *OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen, WebSocket_OnMessageCallback onMessage,
-                                                 WebSocket_OnErrorCallback onError, WebSocket_OnCloseCallback onclose);
+struct WebSocket* OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen, WebSocket_OnMessageCallback onMessage,
+    WebSocket_OnErrorCallback onError, WebSocket_OnCloseCallback onclose);
 
 /**
  * @brief Adds the header information to the client request.
@@ -72,7 +72,7 @@ struct WebSocket *OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Header header);
+int OH_WebSocketClient_AddHeader(struct WebSocket* client, struct WebSocket_Header header);
 
 /**
  * @brief Connects the client to the server.
@@ -86,7 +86,7 @@ int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Head
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct WebSocket_RequestOptions options);
+int OH_WebSocketClient_Connect(struct WebSocket* client, const char* url, struct WebSocket_RequestOptions options);
 
 /**
  * @brief Sends data from the client to the server.
@@ -100,7 +100,7 @@ int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Send(struct WebSocket *client, char *data, size_t length);
+int OH_WebSocketClient_Send(struct WebSocket* client, char* data, size_t length);
 
 /**
  * @brief Closes a WebSocket connection.
@@ -114,7 +114,7 @@ int OH_WebSocketClient_Send(struct WebSocket *client, char *data, size_t length)
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Close(struct WebSocket *client, struct WebSocket_CloseOption options);
+int OH_WebSocketClient_Close(struct WebSocket* client, struct WebSocket_CloseOption options);
 
 /**
  * @brief Releases the context and resources of the WebSocket connection.
@@ -126,7 +126,7 @@ int OH_WebSocketClient_Close(struct WebSocket *client, struct WebSocket_CloseOpt
  * @since 11
  * @version 1.0
  */
-int OH_WebSocketClient_Destroy(struct WebSocket *client);
+int OH_WebSocketClient_Destroy(struct WebSocket* client);
 
 #ifdef __cplusplus
 }

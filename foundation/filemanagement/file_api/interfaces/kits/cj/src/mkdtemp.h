@@ -26,8 +26,7 @@ public:
     static RetDataCString Mkdtemp(const std::string& prefix);
 };
 
-}
-}
-
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_MKDTEMP_H

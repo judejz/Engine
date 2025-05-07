@@ -37,6 +37,6 @@ public:
     virtual SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
     virtual Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

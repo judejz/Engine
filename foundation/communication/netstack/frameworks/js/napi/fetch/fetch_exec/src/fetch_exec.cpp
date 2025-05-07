@@ -29,29 +29,28 @@
     do {                                                                                                 \
         CURLcode result = curl_easy_setopt(handle, opt, data);                                           \
         if (result != CURLE_OK) {                                                                        \
-            const char *err = curl_easy_strerror(result);                                                \
+            const char* err = curl_easy_strerror(result);                                                \
             NETSTACK_LOGE("Failed to set option: %{public}s, %{public}s %{public}d", #opt, err, result); \
             (asyncContext)->SetErrorCode(result);                                                        \
             return false;                                                                                \
         }                                                                                                \
     } while (0)
 
-#define NETSTACK_CURL_EASY_PERFORM(handle, asyncContext)                                                 \
-    do {                                                                                                 \
-        CURLcode result = curl_easy_perform(handle);                                                     \
-        if (result != CURLE_OK) {                                                                        \
-            NETSTACK_LOGE("request fail, err: %{public}s, result: %{public}d",                         \
-                          curl_easy_strerror(result), result); \
-            (asyncContext)->SetErrorCode(result);                                                        \
-            return false;                                                                                \
-        }                                                                                                \
+#define NETSTACK_CURL_EASY_PERFORM(handle, asyncContext)                                                            \
+    do {                                                                                                            \
+        CURLcode result = curl_easy_perform(handle);                                                                \
+        if (result != CURLE_OK) {                                                                                   \
+            NETSTACK_LOGE("request fail, err: %{public}s, result: %{public}d", curl_easy_strerror(result), result); \
+            (asyncContext)->SetErrorCode(result);                                                                   \
+            return false;                                                                                           \
+        }                                                                                                           \
     } while (0)
 
 #define NETSTACK_CURL_EASY_GET_INFO(handle, opt, data, asyncContext)                                   \
     do {                                                                                               \
         CURLcode result = curl_easy_getinfo(handle, opt, data);                                        \
         if (result != CURLE_OK) {                                                                      \
-            const char *err = curl_easy_strerror(result);                                              \
+            const char* err = curl_easy_strerror(result);                                              \
             NETSTACK_LOGE("Failed to get info: %{public}s, %{public}s %{public}d", #opt, err, result); \
             (asyncContext)->SetErrorCode(result);                                                      \
             return false;                                                                              \
@@ -65,7 +64,7 @@ std::mutex FetchExec::mutex_;
 
 bool FetchExec::initialized_ = false;
 
-bool FetchExec::ExecFetch(FetchContext *context)
+bool FetchExec::ExecFetch(FetchContext* context)
 {
     if (!initialized_) {
         NETSTACK_LOGE("curl not init");
@@ -81,9 +80,9 @@ bool FetchExec::ExecFetch(FetchContext *context)
 
     std::vector<std::string> vec;
     std::for_each(context->request.GetHeader().begin(), context->request.GetHeader().end(),
-                  [&vec](const std::pair<std::string, std::string> &p) {
-                      vec.emplace_back(p.first + FetchConstant::HTTP_HEADER_SEPARATOR + p.second);
-                  });
+        [&vec](const std::pair<std::string, std::string>& p) {
+            vec.emplace_back(p.first + FetchConstant::HTTP_HEADER_SEPARATOR + p.second);
+        });
     std::unique_ptr<struct curl_slist, decltype(&curl_slist_free_all)> header(MakeHeaders(vec), curl_slist_free_all);
 
     if (!SetOption(handle.get(), context, header.get())) {
@@ -103,7 +102,7 @@ bool FetchExec::ExecFetch(FetchContext *context)
     return true;
 }
 
-napi_value FetchExec::FetchCallback(FetchContext *context)
+napi_value FetchExec::FetchCallback(FetchContext* context)
 {
     if (context->IsExecOK()) {
         NETSTACK_LOGI("Fetch execute success");
@@ -111,7 +110,7 @@ napi_value FetchExec::FetchCallback(FetchContext *context)
         if (NapiUtils::GetValueType(context->GetEnv(), success) == napi_function) {
             napi_value response = MakeResponse(context);
             napi_value undefined = NapiUtils::GetUndefined(context->GetEnv());
-            napi_value argv[1] = {response};
+            napi_value argv[1] = { response };
             (void)NapiUtils::CallFunction(context->GetEnv(), undefined, success, 1, argv);
         }
     } else {
@@ -121,7 +120,7 @@ napi_value FetchExec::FetchCallback(FetchContext *context)
             napi_value errData = NapiUtils::GetUndefined(context->GetEnv());
             napi_value errCode = NapiUtils::CreateUint32(context->GetEnv(), context->GetErrorCode());
             napi_value undefined = NapiUtils::GetUndefined(context->GetEnv());
-            napi_value argv[FAIL_CALLBACK_PARAM] = {errData, errCode};
+            napi_value argv[FAIL_CALLBACK_PARAM] = { errData, errCode };
             (void)NapiUtils::CallFunction(context->GetEnv(), undefined, fail, FAIL_CALLBACK_PARAM, argv);
         }
     }
@@ -136,15 +135,15 @@ napi_value FetchExec::FetchCallback(FetchContext *context)
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value FetchExec::MakeResponse(FetchContext *context)
+napi_value FetchExec::MakeResponse(FetchContext* context)
 {
     napi_value object = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), object) != napi_object) {
         return nullptr;
     }
 
-    NapiUtils::SetUint32Property(context->GetEnv(), object, FetchConstant::RESPONSE_KEY_CODE,
-                                 context->response.GetResponseCode());
+    NapiUtils::SetUint32Property(
+        context->GetEnv(), object, FetchConstant::RESPONSE_KEY_CODE, context->response.GetResponseCode());
 
     napi_value header = MakeResponseHeader(context);
     if (NapiUtils::GetValueType(context->GetEnv(), header) == napi_object) {
@@ -158,12 +157,12 @@ napi_value FetchExec::MakeResponse(FetchContext *context)
     }
 
     /* now just support utf8 */
-    NapiUtils::SetStringPropertyUtf8(context->GetEnv(), object, FetchConstant::RESPONSE_KEY_DATA,
-                                     context->response.GetData());
+    NapiUtils::SetStringPropertyUtf8(
+        context->GetEnv(), object, FetchConstant::RESPONSE_KEY_DATA, context->response.GetData());
     return object;
 }
 
-std::string FetchExec::MakeUrl(const std::string &url, std::string param, const std::string &extraParam)
+std::string FetchExec::MakeUrl(const std::string& url, std::string param, const std::string& extraParam)
 {
     if (param.empty()) {
         param += extraParam;
@@ -179,19 +178,19 @@ std::string FetchExec::MakeUrl(const std::string &url, std::string param, const 
     return url + FetchConstant::HTTP_URL_PARAM_START + param;
 }
 
-bool FetchExec::MethodForGet(const std::string &method)
+bool FetchExec::MethodForGet(const std::string& method)
 {
     return (method == FetchConstant::HTTP_METHOD_HEAD || method == FetchConstant::HTTP_METHOD_OPTIONS ||
             method == FetchConstant::HTTP_METHOD_DELETE || method == FetchConstant::HTTP_METHOD_TRACE ||
             method == FetchConstant::HTTP_METHOD_GET || method == FetchConstant::HTTP_METHOD_CONNECT);
 }
 
-bool FetchExec::MethodForPost(const std::string &method)
+bool FetchExec::MethodForPost(const std::string& method)
 {
     return (method == FetchConstant::HTTP_METHOD_POST || method == FetchConstant::HTTP_METHOD_PUT);
 }
 
-bool FetchExec::EncodeUrlParam(std::string &str)
+bool FetchExec::EncodeUrlParam(std::string& str)
 {
     char encoded[4];
     std::string encodeOut;
@@ -229,9 +228,9 @@ bool FetchExec::Initialize()
     return initialized_;
 }
 
-bool FetchExec::SetOption(CURL *curl, FetchContext *context, struct curl_slist *requestHeader)
+bool FetchExec::SetOption(CURL* curl, FetchContext* context, struct curl_slist* requestHeader)
 {
-    const std::string &method = context->request.GetMethod();
+    const std::string& method = context->request.GetMethod();
     if (!MethodForGet(method) && !MethodForPost(method)) {
         NETSTACK_LOGE("method %{public}s not supported", method.c_str());
         return false;
@@ -293,24 +292,24 @@ bool FetchExec::SetOption(CURL *curl, FetchContext *context, struct curl_slist *
     return true;
 }
 
-size_t FetchExec::OnWritingMemoryBody(const void *data, size_t size, size_t memBytes, void *userData)
+size_t FetchExec::OnWritingMemoryBody(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    auto context = static_cast<FetchContext *>(userData);
+    auto context = static_cast<FetchContext*>(userData);
     context->response.AppendData(data, size * memBytes);
     return size * memBytes;
 }
 
-size_t FetchExec::OnWritingMemoryHeader(const void *data, size_t size, size_t memBytes, void *userData)
+size_t FetchExec::OnWritingMemoryHeader(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    auto context = static_cast<FetchContext *>(userData);
+    auto context = static_cast<FetchContext*>(userData);
     context->response.AppendRawHeader(data, size * memBytes);
     return size * memBytes;
 }
 
-struct curl_slist *FetchExec::MakeHeaders(const std::vector<std::string> &vec)
+struct curl_slist* FetchExec::MakeHeaders(const std::vector<std::string>& vec)
 {
-    struct curl_slist *header = nullptr;
-    std::for_each(vec.begin(), vec.end(), [&header](const std::string &s) {
+    struct curl_slist* header = nullptr;
+    std::for_each(vec.begin(), vec.end(), [&header](const std::string& s) {
         if (!s.empty()) {
             header = curl_slist_append(header, s.c_str());
         }
@@ -318,16 +317,16 @@ struct curl_slist *FetchExec::MakeHeaders(const std::vector<std::string> &vec)
     return header;
 }
 
-napi_value FetchExec::MakeResponseHeader(FetchContext *context)
+napi_value FetchExec::MakeResponseHeader(FetchContext* context)
 {
     napi_value header = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), header) == napi_object) {
         std::for_each(context->response.GetHeader().begin(), context->response.GetHeader().end(),
-                      [context, header](const std::pair<std::string, std::string> &p) {
-                          if (!p.first.empty() && !p.second.empty()) {
-                              NapiUtils::SetStringPropertyUtf8(context->GetEnv(), header, p.first, p.second);
-                          }
-                      });
+            [context, header](const std::pair<std::string, std::string>& p) {
+                if (!p.first.empty() && !p.second.empty()) {
+                    NapiUtils::SetStringPropertyUtf8(context->GetEnv(), header, p.first, p.second);
+                }
+            });
     }
     return header;
 }

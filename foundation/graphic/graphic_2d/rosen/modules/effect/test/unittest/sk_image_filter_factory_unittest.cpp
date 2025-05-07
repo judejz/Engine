@@ -183,12 +183,8 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest002, TestSize.Level1)
     // grayscale matrix
     // [0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0, 0, 0, 1, 0]
     // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        0.2126, 0.7152, 0.0722, 0, 0,
-        0.2126, 0.7152, 0.0722, 0, 0,
-        0.2126, 0.7152, 0.0722, 0, 0,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { 0.2126, 0.7152, 0.0722, 0, 0, 0.2126, 0.7152, 0.0722, 0, 0, 0.2126,
+        0.7152, 0.0722, 0, 0, 0, 0, 0, 1, 0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }
@@ -210,12 +206,8 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest003, TestSize.Level1)
     float degree = 0.5;
     struct PixelColorMatrix colorMatrix;
     // brightness matrix for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { 1, 0, 0, 0, degree, 0, 1, 0, 0, degree, 0, 0, 1, 0, degree, 0, 0, 0, 1,
+        0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }
@@ -237,12 +229,8 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest004, TestSize.Level1)
     float degree = -1.0;
     struct PixelColorMatrix colorMatrix;
     // brightness matrix for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { 1, 0, 0, 0, degree, 0, 1, 0, 0, degree, 0, 0, 1, 0, degree, 0, 0, 0, 1,
+        0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }
@@ -264,12 +252,8 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest005, TestSize.Level1)
     float degree = 1.0;
     struct PixelColorMatrix colorMatrix;
     // brightness matrix for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1, 0, 0, 0, degree,
-        0, 1, 0, 0, degree,
-        0, 0, 1, 0, degree,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { 1, 0, 0, 0, degree, 0, 1, 0, 0, degree, 0, 0, 1, 0, degree, 0, 0, 0, 1,
+        0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }
@@ -291,12 +275,7 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest006, TestSize.Level1)
     // invert matrix
     // [-1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0]
     // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        -1.0, 0, 0, 0, 1,
-        0, -1.0, 0, 0, 1,
-        0, 0, -1.0, 0, 1,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { -1.0, 0, 0, 0, 1, 0, -1.0, 0, 0, 1, 0, 0, -1.0, 0, 1, 0, 0, 0, 1, 0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }
@@ -318,12 +297,8 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest007, TestSize.Level1)
     // increase matrix
     // [1.5, 0, 0, 0, -0.25, 0, 1.5, 0, 0, -0.25, 0, 0, 1.5, 0, -0.25, 0, 0, 0, 1, 0]
     // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        1.5, 0, 0, 0, -0.25,
-        0, 1.5, 0, 0, -0.25,
-        0, 0, 1.5, 0, -0.25,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { 1.5, 0, 0, 0, -0.25, 0, 1.5, 0, 0, -0.25, 0, 0, 1.5, 0, -0.25, 0, 0, 0, 1,
+        0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }
@@ -345,12 +320,8 @@ HWTEST_F(SKImageFilterFactoryUnittest, ApplyColorMatrixTest008, TestSize.Level1)
     // decrease matrix
     // [0.6065, 0.3575, 0.036, 0, 0, 0.1065, 0.8575, 0.036, 0, 0, 0.1065, 0.3575, 0.536, 0, 0, 0, 0, 0, 1, 0]
     // for test
-    float matrix[colorMatrix.MATRIX_SIZE] = {
-        0.6065, 0.3575, 0.036, 0, 0,
-        0.1065, 0.8575, 0.036, 0, 0,
-        0.1065, 0.3575, 0.536, 0, 0,
-        0, 0, 0, 1, 0
-    };
+    float matrix[colorMatrix.MATRIX_SIZE] = { 0.6065, 0.3575, 0.036, 0, 0, 0.1065, 0.8575, 0.036, 0, 0, 0.1065, 0.3575,
+        0.536, 0, 0, 0, 0, 0, 1, 0 };
     for (int i = 0; i < colorMatrix.MATRIX_SIZE; ++i) {
         colorMatrix.val[i] = matrix[i];
     }

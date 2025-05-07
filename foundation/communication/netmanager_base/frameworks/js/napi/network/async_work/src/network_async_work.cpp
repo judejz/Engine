@@ -19,32 +19,32 @@
 #include "network_exec.h"
 
 namespace OHOS::NetManagerStandard {
-void NetworkAsyncWork::ExecGetType(napi_env env, void *data)
+void NetworkAsyncWork::ExecGetType(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<GetTypeContext, NetworkExec::ExecGetType>(env, data);
 }
 
-void NetworkAsyncWork::GetTypeCallback(napi_env env, napi_status status, void *data)
+void NetworkAsyncWork::GetTypeCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallbackForSystem<GetTypeContext, NetworkExec::GetTypeCallback>(env, status, data);
 }
 
-void NetworkAsyncWork::ExecSubscribe(napi_env env, void *data)
+void NetworkAsyncWork::ExecSubscribe(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<SubscribeContext, NetworkExec::ExecSubscribe>(env, data);
 }
 
-void NetworkAsyncWork::SubscribeCallback(napi_env env, napi_status status, void *data)
+void NetworkAsyncWork::SubscribeCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallbackForSystem<SubscribeContext, NetworkExec::SubscribeCallback>(env, status, data);
 }
 
-void NetworkAsyncWork::ExecUnsubscribe(napi_env env, void *data)
+void NetworkAsyncWork::ExecUnsubscribe(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<UnsubscribeContext, NetworkExec::ExecUnsubscribe>(env, data);
 }
 
-void NetworkAsyncWork::UnsubscribeCallback(napi_env env, napi_status status, void *data)
+void NetworkAsyncWork::UnsubscribeCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallbackForSystem<UnsubscribeContext, NetworkExec::UnsubscribeCallback>(env, status, data);
 }

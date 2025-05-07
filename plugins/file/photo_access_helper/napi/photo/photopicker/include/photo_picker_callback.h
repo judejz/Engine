@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 struct PickerCallBack {
     bool ready = false;
     bool isOrigin;

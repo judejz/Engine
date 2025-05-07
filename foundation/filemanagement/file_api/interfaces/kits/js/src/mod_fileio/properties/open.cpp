@@ -89,8 +89,8 @@ napi_value Open::Sync(napi_env env, napi_callback_info info)
     return NVal::CreateInt64(env, fd).val_;
 }
 
-static UniError DoOpenExec(const std::string& path, const unsigned int flags, const int32_t mode,
-    shared_ptr<int32_t> arg)
+static UniError DoOpenExec(
+    const std::string& path, const unsigned int flags, const int32_t mode, shared_ptr<int32_t> arg)
 {
     int fd = -1;
     if (!ModuleRemoteUri::RemoteUri::IsRemoteUri(path, fd, flags)) {
@@ -144,22 +144,21 @@ napi_value Open::Async(napi_env env, napi_callback_info info)
         }
     }
     auto arg = make_shared<int32_t>();
-    auto cbExec = [path = string(path.get()), flags, mode, arg](napi_env env) -> UniError {
-        return DoOpenExec(path, flags, mode, arg);
-    };
+    auto cbExec = [path = string(path.get()), flags, mode, arg](
+                      napi_env env) -> UniError { return DoOpenExec(path, flags, mode, arg); };
     auto cbComplCallback = [arg](napi_env env, UniError err) -> NVal {
         if (err) {
             if (err.GetErrno(ERR_CODE_SYSTEM_POSIX) == ENAMETOOLONG) {
-                return {env, err.GetNapiErr(env, "Filename too long")};
+                return { env, err.GetNapiErr(env, "Filename too long") };
             }
             return { env, err.GetNapiErr(env) };
         }
         return { NVal::CreateInt64(env, *arg) };
     };
     NVal thisVar(env, funcArg.GetThisVar());
-    if (argc == NARG_CNT::ONE || (argc == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function)) || (argc == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (argc == NARG_CNT::ONE ||
+        (argc == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function)) ||
+        (argc == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule("FileIOOpen", cbExec, cbComplCallback).val_;
     } else {
         NVal cb(env, funcArg[argc - 1]);

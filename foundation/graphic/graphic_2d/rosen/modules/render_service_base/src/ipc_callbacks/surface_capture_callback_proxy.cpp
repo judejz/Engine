@@ -22,8 +22,7 @@ namespace OHOS {
 namespace Rosen {
 RSSurfaceCaptureCallbackProxy::RSSurfaceCaptureCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSISurfaceCaptureCallback>(impl)
-{
-}
+{}
 
 void RSSurfaceCaptureCallbackProxy::OnSurfaceCapture(NodeId id, Media::PixelMap* pixelmap)
 {

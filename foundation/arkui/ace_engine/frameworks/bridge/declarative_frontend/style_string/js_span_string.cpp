@@ -41,11 +41,10 @@ struct HtmlConverterAsyncCtx {
     int32_t instanceId = -1;
 };
 
-std::unordered_map<int32_t, std::string> FROM_HTML_ERROR_MAP = {
-    { ERROR_CODE_FROM_HTML_CONVERT_ERROR, "Convert error." },
+std::unordered_map<int32_t, std::string> FROM_HTML_ERROR_MAP = { { ERROR_CODE_FROM_HTML_CONVERT_ERROR,
+                                                                     "Convert error." },
     { ERROR_CODE_PARAM_INVALID, "Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;"
-        "2. Incorrect parameter types; 3. Parameter verification failed." }
-};
+                                "2. Incorrect parameter types; 3. Parameter verification failed." } };
 
 napi_value CreateErrorValue(napi_env env, int32_t errCode, const std::string& errMsg = "")
 {
@@ -59,8 +58,8 @@ napi_value CreateErrorValue(napi_env env, int32_t errCode, const std::string& er
     return error;
 }
 
-void ProcessPromiseCallback(std::shared_ptr<HtmlConverterAsyncCtx> asyncContext,
-    int32_t callbackCode, napi_value spanStr = nullptr)
+void ProcessPromiseCallback(
+    std::shared_ptr<HtmlConverterAsyncCtx> asyncContext, int32_t callbackCode, napi_value spanStr = nullptr)
 {
     CHECK_NULL_VOID(asyncContext);
     CHECK_NULL_VOID(asyncContext->env);
@@ -109,14 +108,15 @@ void ReturnPromise(const JSCallbackInfo& info, int32_t errCode)
 
 static std::atomic<int32_t> gestureStyleStoreIndex_;
 static std::atomic<int32_t> spanStringStoreIndex_;
-};
+}; // namespace
 
 const std::unordered_set<SpanType> types = { SpanType::Font, SpanType::Gesture, SpanType::BaselineOffset,
     SpanType::Decoration, SpanType::LetterSpacing, SpanType::TextShadow, SpanType::LineHeight, SpanType::Image,
     SpanType::CustomSpan, SpanType::ParagraphStyle, SpanType::ExtSpan };
 
 const std::unordered_map<SpanType, std::function<JSRef<JSObject>(const RefPtr<SpanBase>&)>> spanCreators = {
-    { SpanType::Font, JSSpanString::CreateJsFontSpan }, { SpanType::Decoration, JSSpanString::CreateJsDecorationSpan },
+    { SpanType::Font, JSSpanString::CreateJsFontSpan },
+    { SpanType::Decoration, JSSpanString::CreateJsDecorationSpan },
     { SpanType::BaselineOffset, JSSpanString::CreateJsBaselineOffsetSpan },
     { SpanType::LetterSpacing, JSSpanString::CreateJsLetterSpacingSpan },
     { SpanType::Gesture, JSSpanString::CreateJsGestureSpan },
@@ -140,8 +140,8 @@ void JSSpanString::Constructor(const JSCallbackInfo& args)
             spanString = AceType::MakeRefPtr<SpanString>(data);
             if (args.Length() > 1) {
                 auto thisObj = args.This();
-                auto spanBases = JSSpanString::ParseJsSpanBaseVector(args[1], StringUtils::ToWstring(data).length(),
-                    thisObj);
+                auto spanBases =
+                    JSSpanString::ParseJsSpanBaseVector(args[1], StringUtils::ToWstring(data).length(), thisObj);
                 spanString->BindWithSpans(spanBases);
             }
         } else {
@@ -580,8 +580,8 @@ bool JSSpanString::CheckParameters(int32_t start, int32_t length)
     return true;
 }
 
-std::vector<RefPtr<SpanBase>> JSSpanString::ParseJsSpanBaseVector(const JSRef<JSObject>& obj, int32_t maxLength,
-    JsiRef<JsiObject> thisObj)
+std::vector<RefPtr<SpanBase>> JSSpanString::ParseJsSpanBaseVector(
+    const JSRef<JSObject>& obj, int32_t maxLength, JsiRef<JsiObject> thisObj)
 {
     std::vector<RefPtr<SpanBase>> spanBaseVector;
     auto arrays = JSRef<JSArray>::Cast(obj);
@@ -725,8 +725,8 @@ void JSMutableSpanString::Constructor(const JSCallbackInfo& args)
             spanString = AceType::MakeRefPtr<MutableSpanString>(data);
             if (args.Length() > 1) {
                 auto thisObj = args.This();
-                auto spanBases = JSSpanString::ParseJsSpanBaseVector(args[1],
-                    StringUtils::ToWstring(data).length(), thisObj);
+                auto spanBases =
+                    JSSpanString::ParseJsSpanBaseVector(args[1], StringUtils::ToWstring(data).length(), thisObj);
                 spanString->BindWithSpans(spanBases);
             }
         } else {
@@ -809,8 +809,8 @@ void JSMutableSpanString::InsertString(const JSCallbackInfo& info)
     // The input parameter must not cross the boundary.
     auto characterLength = controller->GetLength();
     if (start < 0 || start > characterLength) {
-        JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s start: %d StyledStringLength: %d",
-            "Out of bounds", start, characterLength);
+        JSException::Throw(
+            ERROR_CODE_PARAM_INVALID, "%s start: %d StyledStringLength: %d", "Out of bounds", start, characterLength);
         return;
     }
     controller->InsertString(start, data);
@@ -905,8 +905,8 @@ void JSMutableSpanString::ReplaceSpan(const JSCallbackInfo& info)
     }
     auto spanBase = ParseJsSpanBaseWithoutSpecialSpan(start, length, type, JSRef<JSObject>::Cast(styleValueObj), info);
     if (!spanBase) {
-        JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s",
-            "ReplaceSpan failed: maybe styledKey & corresponding value not match");
+        JSException::Throw(
+            ERROR_CODE_PARAM_INVALID, "%s", "ReplaceSpan failed: maybe styledKey & corresponding value not match");
         return;
     }
     auto controller = GetMutableController().Upgrade();
@@ -952,8 +952,8 @@ void JSMutableSpanString::AddSpan(const JSCallbackInfo& info)
     CHECK_NULL_VOID(styleValueObj->IsObject());
     auto spanBase = ParseJsSpanBaseWithoutSpecialSpan(start, length, type, JSRef<JSObject>::Cast(styleValueObj), info);
     if (!spanBase) {
-        JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s",
-            "AddSpan failed: maybe styledKey & corresponding value not match");
+        JSException::Throw(
+            ERROR_CODE_PARAM_INVALID, "%s", "AddSpan failed: maybe styledKey & corresponding value not match");
         return;
     }
     auto controller = GetMutableController().Upgrade();
@@ -1064,8 +1064,8 @@ void JSMutableSpanString::InsertSpanString(const JSCallbackInfo& info)
     // The input parameter must not cross the boundary.
     auto characterLength = controller->GetLength();
     if (start < 0 || start > characterLength) {
-        JSException::Throw(ERROR_CODE_PARAM_INVALID, "%s start: %d StyledStringLength: %d",
-            "Out of bounds", start, characterLength);
+        JSException::Throw(
+            ERROR_CODE_PARAM_INVALID, "%s start: %d StyledStringLength: %d", "Out of bounds", start, characterLength);
         return;
     }
     auto thisObj = info.This();

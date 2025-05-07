@@ -36,12 +36,12 @@ namespace Rosen {
 namespace Drawing {
 class StaticFactory {
 public:
-    static std::shared_ptr<TextBlob> MakeFromText(const void* text, size_t byteLength,
-        const Font& font, TextEncoding encoding);
-    static std::shared_ptr<TextBlob> MakeFromPosText(const void* text, size_t byteLength,
-        const Point pos[], const Font& font, TextEncoding encoding);
-    static std::shared_ptr<TextBlob> MakeFromRSXform(const void* text, size_t byteLength,
-        const RSXform xform[], const Font& font, TextEncoding encoding);
+    static std::shared_ptr<TextBlob> MakeFromText(
+        const void* text, size_t byteLength, const Font& font, TextEncoding encoding);
+    static std::shared_ptr<TextBlob> MakeFromPosText(
+        const void* text, size_t byteLength, const Point pos[], const Font& font, TextEncoding encoding);
+    static std::shared_ptr<TextBlob> MakeFromRSXform(
+        const void* text, size_t byteLength, const RSXform xform[], const Font& font, TextEncoding encoding);
     static std::shared_ptr<Typeface> MakeDefault();
     static std::shared_ptr<Typeface> MakeFromFile(const char path[], int index);
     static std::shared_ptr<Typeface> MakeFromStream(std::unique_ptr<MemoryStream> memoryStream, int32_t index);
@@ -49,22 +49,21 @@ public:
 #ifdef ACE_ENABLE_GPU
 #ifdef RS_ENABLE_VK
     static std::shared_ptr<Surface> MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-        void (*deleteVkImage)(void *), void* cleanHelper);
+        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void*),
+        void* cleanHelper);
 #endif
     static std::shared_ptr<Surface> MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, int sampleCnt, ColorType colorType,
-        std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper);
+        TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+        void (*deleteVkImage)(void*), void* cleanHelper);
     static std::shared_ptr<Surface> MakeRenderTarget(GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo);
     static std::shared_ptr<Image> MakeFromYUVAPixmaps(GPUContext& gpuContext, const YUVInfo& info, void* memory);
 #endif
     static std::shared_ptr<Surface> MakeRaster(const ImageInfo& imageInfo);
     static std::shared_ptr<Surface> MakeRasterDirect(const ImageInfo& imageInfo, void* pixels, size_t rowBytes);
     static std::shared_ptr<Surface> MakeRasterN32Premul(int32_t width, int32_t height);
-    static std::shared_ptr<Image> MakeFromRaster(const Pixmap& pixmap,
-        RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext);
-    static std::shared_ptr<Image> MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-        size_t rowBytes);
+    static std::shared_ptr<Image> MakeFromRaster(
+        const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext);
+    static std::shared_ptr<Image> MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes);
     static std::shared_ptr<TextBlob> DeserializeTextBlob(const void* data, size_t size, void* ctx);
     static std::shared_ptr<Typeface> DeserializeTypeface(const void* data, size_t size);
     static bool GetFillPath(const Pen& pen, const Path& src, Path& dst, const Rect* rect, const Matrix& matrix);
@@ -73,15 +72,14 @@ public:
     static bool AsBlendMode(const Brush& brush);
     static std::shared_ptr<Data> MakeDataFromFileName(const char path[]);
     static void PathOutlineDecompose(const Path& path, std::vector<Path>& paths);
-    static void MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-        const std::vector<Path>& paths, std::vector<Path>& multPaths);
+    static void MultilayerPath(
+        const std::vector<std::vector<size_t>>& multMap, const std::vector<Path>& paths, std::vector<Path>& multPaths);
     static void GetDrawingGlyphIDforTextBlob(const TextBlob* blob, std::vector<uint16_t>& glyphIds);
     static Path GetDrawingPathforTextBlob(uint16_t glyphId, const TextBlob* blob);
     static void GetDrawingPointsForTextBlob(const TextBlob* blob, std::vector<Point>& points);
     static DrawingSymbolLayersGroups GetSymbolLayersGroups(uint16_t glyphId);
-    static std::vector<std::vector<DrawingPiecewiseParameter>> GetGroupParameters(
-        DrawingAnimationType type, uint16_t groupSum, uint16_t animationMode = 0,
-        DrawingCommonSubType commonSubType = DrawingCommonSubType::DOWN);
+    static std::vector<std::vector<DrawingPiecewiseParameter>> GetGroupParameters(DrawingAnimationType type,
+        uint16_t groupSum, uint16_t animationMode = 0, DrawingCommonSubType commonSubType = DrawingCommonSubType::DOWN);
     static std::shared_ptr<Blender> CreateWithBlendMode(BlendMode mode);
     static void SetVmaCacheStatus(bool flag);
 };

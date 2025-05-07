@@ -48,7 +48,7 @@ int RSApplicationAgentStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSApplicationAgentStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSApplicationAgentStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<IApplicationAgentInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

@@ -107,9 +107,8 @@ void JsiXComponentBridge::HandleContext(const shared_ptr<JsRuntime>& runtime, No
         return;
     }
 
-    auto arkObjectRef = nativeEngine->LoadModuleByName(xcomponent->GetLibraryName(), true,
-                                                       args, OH_NATIVE_XCOMPONENT_OBJ,
-                                                       reinterpret_cast<void*>(nativeXComponent_));
+    auto arkObjectRef = nativeEngine->LoadModuleByName(
+        xcomponent->GetLibraryName(), true, args, OH_NATIVE_XCOMPONENT_OBJ, reinterpret_cast<void*>(nativeXComponent_));
 
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     if (arkObjectRef.IsEmpty() || pandaRuntime->HasPendingException()) {
@@ -135,8 +134,7 @@ void JsiXComponentBridge::HandleContext(const shared_ptr<JsRuntime>& runtime, No
         auto bridge = weak.Upgrade();
         if (bridge) {
             pool->NativeXComponentInit(
-                bridge->nativeXComponent_,
-                AceType::WeakClaim(AceType::RawPtr(bridge->nativeXcomponentImpl_)));
+                bridge->nativeXComponent_, AceType::WeakClaim(AceType::RawPtr(bridge->nativeXcomponentImpl_)));
         }
     };
 

@@ -35,8 +35,8 @@ class RSDrawingFilter : public RSFilter {
 public:
     RSDrawingFilter(std::shared_ptr<Drawing::ImageFilter> imageFilter, uint32_t hash);
     RSDrawingFilter(std::shared_ptr<RSShaderFilter> shaderFilter);
-    RSDrawingFilter(std::shared_ptr<Drawing::ImageFilter> imageFilter,
-        std::shared_ptr<RSShaderFilter> shaderFilter, uint32_t hash);
+    RSDrawingFilter(
+        std::shared_ptr<Drawing::ImageFilter> imageFilter, std::shared_ptr<RSShaderFilter> shaderFilter, uint32_t hash);
     RSDrawingFilter(std::shared_ptr<Drawing::ImageFilter> imageFilter,
         std::vector<std::shared_ptr<RSShaderFilter>> shaderFilters, uint32_t hash);
     ~RSDrawingFilter() override;
@@ -44,8 +44,8 @@ public:
     std::string GetDescription() override;
     std::string GetDetailedDescription() override;
     Drawing::Brush GetBrush() const;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image> image,
-        const Drawing::Rect& src, const Drawing::Rect& dst);
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image> image, const Drawing::Rect& src,
+        const Drawing::Rect& dst);
     std::vector<std::shared_ptr<RSShaderFilter>> GetShaderFilters() const;
     void InsertShaderFilter(std::shared_ptr<RSShaderFilter> shaderFilter);
     std::shared_ptr<Drawing::ImageFilter> GetImageFilter() const;

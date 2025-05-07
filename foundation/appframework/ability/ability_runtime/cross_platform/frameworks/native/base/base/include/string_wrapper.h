@@ -22,25 +22,23 @@ namespace OHOS {
 namespace AAFwk {
 class String final : public Object, public IString {
 public:
-    inline String(const std::string &str) : string_(str)
-    {}
+    inline String(const std::string& str) : string_(str) {}
 
-    inline ~String()
-    {}
+    inline ~String() {}
 
     IINTERFACE_DECL();
 
-    ErrCode GetString(std::string &str) override; /* [out] */
+    ErrCode GetString(std::string& str) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+    bool Equals(IObject& other) override; /* [in] */
 
     std::string ToString() override;
 
-    static sptr<IString> Box(const std::string &str); /* [in] */
+    static sptr<IString> Box(const std::string& str); /* [in] */
 
-    static std::string Unbox(IString *object); /* [in] */
+    static std::string Unbox(IString* object); /* [in] */
 
-    static sptr<IString> Parse(const std::string &str); /* [in] */
+    static sptr<IString> Parse(const std::string& str); /* [in] */
 
 public:
     static constexpr char SIGNATURE = 'T';
@@ -48,6 +46,6 @@ public:
 private:
     std::string string_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_STRING_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_STRING_WRAPPER_H

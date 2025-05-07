@@ -26,7 +26,7 @@ public:
     explicit AudioServerDeathRecipient(pid_t pid) : pid_(pid) {}
     virtual ~AudioServerDeathRecipient() = default;
     DISALLOW_COPY_AND_MOVE(AudioServerDeathRecipient);
-    void OnRemoteDied(const wptr<IRemoteObject> &remote)
+    void OnRemoteDied(const wptr<IRemoteObject>& remote)
     {
         (void)remote;
         if (diedCb_ != nullptr) {

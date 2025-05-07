@@ -30,13 +30,8 @@
 #endif
 
 namespace DistributedDB {
-SingleVerDataSync::SingleVerDataSync()
-    : mtuSize_(0),
-      storage_(nullptr),
-      communicateHandle_(nullptr),
-      metadata_(nullptr)
-{
-}
+SingleVerDataSync::SingleVerDataSync() : mtuSize_(0), storage_(nullptr), communicateHandle_(nullptr), metadata_(nullptr)
+{}
 
 SingleVerDataSync::~SingleVerDataSync()
 {
@@ -45,13 +40,13 @@ SingleVerDataSync::~SingleVerDataSync()
     metadata_ = nullptr;
 }
 
-int SingleVerDataSync::Initialize(ISyncInterface *inStorage, ICommunicator *inCommunicateHandle,
-    const std::shared_ptr<Metadata> &inMetadata, const std::string &deviceId)
+int SingleVerDataSync::Initialize(ISyncInterface* inStorage, ICommunicator* inCommunicateHandle,
+    const std::shared_ptr<Metadata>& inMetadata, const std::string& deviceId)
 {
     if ((inStorage == nullptr) || (inCommunicateHandle == nullptr) || (inMetadata == nullptr)) {
         return -E_INVALID_ARGS;
     }
-    storage_ = static_cast<SyncGenericInterface *>(inStorage);
+    storage_ = static_cast<SyncGenericInterface*>(inStorage);
     communicateHandle_ = inCommunicateHandle;
     metadata_ = inMetadata;
     mtuSize_ = DBConstant::MIN_MTU_SIZE; // default size is 1K, it will update when need sync data.
@@ -63,7 +58,7 @@ int SingleVerDataSync::Initialize(ISyncInterface *inStorage, ICommunicator *inCo
     return E_OK;
 }
 
-int SingleVerDataSync::SyncStart(int mode, SingleVerSyncTaskContext *context)
+int SingleVerDataSync::SyncStart(int mode, SingleVerSyncTaskContext* context)
 {
     std::lock_guard<std::mutex> lock(lock_);
     int errCode = CheckPermitSendData(mode, context);
@@ -101,7 +96,7 @@ int SingleVerDataSync::SyncStart(int mode, SingleVerSyncTaskContext *context)
     return InnerSyncStart(context);
 }
 
-int SingleVerDataSync::InnerSyncStart(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::InnerSyncStart(SingleVerSyncTaskContext* context)
 {
     int errCode = CheckPermitSendData(mode_, context);
     if (errCode != E_OK) {
@@ -151,13 +146,13 @@ void SingleVerDataSync::InnerClearSyncStatus()
     isAllDataHasSent_ = false;
 }
 
-int SingleVerDataSync::TryContinueSync(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::TryContinueSync(SingleVerSyncTaskContext* context, const Message* message)
 {
     if (message == nullptr) {
         LOGE("[DataSync] AckRecv message nullptr");
         return -E_INVALID_ARGS;
     }
-    const DataAckPacket *packet = message->GetObject<DataAckPacket>();
+    const DataAckPacket* packet = message->GetObject<DataAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -207,7 +202,7 @@ void SingleVerDataSync::ClearSyncStatus()
     InnerClearSyncStatus();
 }
 
-int SingleVerDataSync::ReSendData(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::ReSendData(SingleVerSyncTaskContext* context)
 {
     if (reSendMap_.empty()) {
         LOGI("[DataSync] ReSend map empty");
@@ -216,11 +211,11 @@ int SingleVerDataSync::ReSendData(SingleVerSyncTaskContext *context)
     uint32_t sequenceId = reSendMap_.begin()->first;
     ReSendInfo reSendInfo = reSendMap_.begin()->second;
     LOGI("[DataSync] ReSend mode=%d,start=%" PRIu64 ",end=%" PRIu64 ",delStart=%" PRIu64 ",delEnd=%" PRIu64 ","
-        "seqId=%" PRIu32 ",packetId=%" PRIu64 ",windowsize=%d,label=%s,deviceId=%s", mode_, reSendInfo.start,
-        reSendInfo.end, reSendInfo.deleteBeginTime, reSendInfo.deleteEndTime, sequenceId, reSendInfo.packetId,
-        windowSize_, label_.c_str(), STR_MASK(deviceId_));
-    DataSyncReSendInfo dataReSendInfo = {sessionId_, sequenceId, reSendInfo.start, reSendInfo.end,
-        reSendInfo.deleteBeginTime, reSendInfo.deleteEndTime, reSendInfo.packetId};
+         "seqId=%" PRIu32 ",packetId=%" PRIu64 ",windowsize=%d,label=%s,deviceId=%s",
+        mode_, reSendInfo.start, reSendInfo.end, reSendInfo.deleteBeginTime, reSendInfo.deleteEndTime, sequenceId,
+        reSendInfo.packetId, windowSize_, label_.c_str(), STR_MASK(deviceId_));
+    DataSyncReSendInfo dataReSendInfo = { sessionId_, sequenceId, reSendInfo.start, reSendInfo.end,
+        reSendInfo.deleteBeginTime, reSendInfo.deleteEndTime, reSendInfo.packetId };
     return ReSend(context, dataReSendInfo);
 }
 
@@ -233,13 +228,14 @@ std::string SingleVerDataSync::GetLocalDeviceName()
     return deviceInfo;
 }
 
-int SingleVerDataSync::Send(SingleVerSyncTaskContext *context, const Message *message, const CommErrHandler &handler,
-    uint32_t packetLen)
+int SingleVerDataSync::Send(
+    SingleVerSyncTaskContext* context, const Message* message, const CommErrHandler& handler, uint32_t packetLen)
 {
     bool startFeedDogRet = false;
     if (packetLen > mtuSize_ && mtuSize_ > NOTIFY_MIN_MTU_SIZE) {
-        uint32_t time = static_cast<uint32_t>(static_cast<uint64_t>(packetLen) *
-            static_cast<uint64_t>(context->GetTimeoutTime()) / mtuSize_); // no overflow
+        uint32_t time =
+            static_cast<uint32_t>(static_cast<uint64_t>(packetLen) * static_cast<uint64_t>(context->GetTimeoutTime()) /
+                                  mtuSize_); // no overflow
         startFeedDogRet = context->StartFeedDogForSync(time, SyncDirectionFlag::SEND);
     }
     SendConfig sendConfig;
@@ -254,10 +250,10 @@ int SingleVerDataSync::Send(SingleVerSyncTaskContext *context, const Message *me
     return errCode;
 }
 
-int SingleVerDataSync::GetDataWithPerformanceRecord(SingleVerSyncTaskContext *context,
-    std::vector<SendDataItem> &outData, size_t packetSize)
+int SingleVerDataSync::GetDataWithPerformanceRecord(
+    SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData, size_t packetSize)
 {
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_READ_DATA);
     }
@@ -275,7 +271,7 @@ int SingleVerDataSync::GetDataWithPerformanceRecord(SingleVerSyncTaskContext *co
     return errCode;
 }
 
-int SingleVerDataSync::GetData(SingleVerSyncTaskContext *context, size_t packetSize, std::vector<SendDataItem> &outData)
+int SingleVerDataSync::GetData(SingleVerSyncTaskContext* context, size_t packetSize, std::vector<SendDataItem>& outData)
 {
     int errCode;
     UpdateMtuSize();
@@ -304,11 +300,11 @@ int SingleVerDataSync::GetData(SingleVerSyncTaskContext *context, size_t packetS
     return errCode;
 }
 
-int SingleVerDataSync::GetMatchData(SingleVerSyncTaskContext *context, SyncEntry &syncOutData)
+int SingleVerDataSync::GetMatchData(SingleVerSyncTaskContext* context, SyncEntry& syncOutData)
 {
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
-    size_t packetSize = (version > SOFTWARE_VERSION_RELEASE_2_0) ?
-        DBConstant::MAX_HPMODE_PACK_ITEM_SIZE : DBConstant::MAX_NORMAL_PACK_ITEM_SIZE;
+    size_t packetSize = (version > SOFTWARE_VERSION_RELEASE_2_0) ? DBConstant::MAX_HPMODE_PACK_ITEM_SIZE
+                                                                 : DBConstant::MAX_NORMAL_PACK_ITEM_SIZE;
     bool needCompressOnSync = false;
     uint8_t compressionRate = DBConstant::DEFAULT_COMPTRESS_RATE;
     (void)storage_->GetCompressionOption(needCompressOnSync, compressionRate);
@@ -326,8 +322,8 @@ int SingleVerDataSync::GetMatchData(SingleVerSyncTaskContext *context, SyncEntry
 
     CompressAlgorithm remoteAlgo = context->ChooseCompressAlgo();
     if (needCompressOnSync && remoteAlgo != CompressAlgorithm::NONE) {
-        int compressCode = GenericSingleVerKvEntry::Compress(syncOutData.entries, syncOutData.compressedEntries,
-            { remoteAlgo, version });
+        int compressCode = GenericSingleVerKvEntry::Compress(
+            syncOutData.entries, syncOutData.compressedEntries, { remoteAlgo, version });
         if (compressCode != E_OK) {
             return compressCode;
         }
@@ -335,8 +331,8 @@ int SingleVerDataSync::GetMatchData(SingleVerSyncTaskContext *context, SyncEntry
     return errCode;
 }
 
-int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData,
-    size_t packetSize)
+int SingleVerDataSync::GetUnsyncData(
+    SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData, size_t packetSize)
 {
     SyncTimeRange waterRange;
     DataSizeSpecInfo syncDataSizeInfo = GetDataSizeSpecInfo(packetSize);
@@ -351,8 +347,8 @@ int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext *context, std::vec
         WaterMark deletedStartMark = 0;
         GetLocalDeleteSyncWaterMark(context, deletedStartMark);
         Timestamp lastQueryTimestamp = 0;
-        int errCode = metadata_->GetLastQueryTime(context->GetQuerySyncId(), context->GetDeviceId(),
-            lastQueryTimestamp);
+        int errCode =
+            metadata_->GetLastQueryTime(context->GetQuerySyncId(), context->GetDeviceId(), lastQueryTimestamp);
         if (errCode != E_OK) {
             return errCode;
         }
@@ -362,8 +358,8 @@ int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext *context, std::vec
     return GetUnsyncData(context, outData, syncDataSizeInfo, waterRange);
 }
 
-int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData,
-    DataSizeSpecInfo syncDataSizeInfo, SyncTimeRange &waterMarkInfo)
+int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData,
+    DataSizeSpecInfo syncDataSizeInfo, SyncTimeRange& waterMarkInfo)
 {
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
     ContinueToken token = nullptr;
@@ -373,8 +369,8 @@ int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext *context, std::vec
     }
     int errCode;
     if (curType != SyncType::QUERY_SYNC_TYPE) {
-        errCode = storage_->GetSyncData(waterMarkInfo.beginTime, waterMarkInfo.endTime, outData, token,
-            syncDataSizeInfo);
+        errCode =
+            storage_->GetSyncData(waterMarkInfo.beginTime, waterMarkInfo.endTime, outData, token, syncDataSizeInfo);
     } else {
         QuerySyncObject queryObj = context->GetQuery();
         errCode = storage_->GetSyncData(queryObj, waterMarkInfo, syncDataSizeInfo, token, outData);
@@ -386,8 +382,8 @@ int SingleVerDataSync::GetUnsyncData(SingleVerSyncTaskContext *context, std::vec
     return errCode;
 }
 
-int SingleVerDataSync::GetNextUnsyncData(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData,
-    size_t packetSize)
+int SingleVerDataSync::GetNextUnsyncData(
+    SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData, size_t packetSize)
 {
     ContinueToken token;
     context->GetContinueToken(token);
@@ -400,14 +396,14 @@ int SingleVerDataSync::GetNextUnsyncData(SingleVerSyncTaskContext *context, std:
     return errCode;
 }
 
-int SingleVerDataSync::SaveData(const SingleVerSyncTaskContext *context, const std::vector<SendDataItem> &inData,
-    SyncType curType, const QuerySyncObject &query)
+int SingleVerDataSync::SaveData(const SingleVerSyncTaskContext* context, const std::vector<SendDataItem>& inData,
+    SyncType curType, const QuerySyncObject& query)
 {
     if (inData.empty()) {
         return E_OK;
     }
     SingleVerDataSyncUtils::RecordClientId(*context, *storage_, metadata_);
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_SAVE_DATA);
     }
@@ -431,7 +427,7 @@ int SingleVerDataSync::SaveData(const SingleVerSyncTaskContext *context, const s
     return errCode;
 }
 
-void SingleVerDataSync::ResetSyncStatus(int inMode, SingleVerSyncTaskContext *context)
+void SingleVerDataSync::ResetSyncStatus(int inMode, SingleVerSyncTaskContext* context)
 {
     mode_ = inMode;
     maxSequenceIdHasSent_ = 0;
@@ -451,8 +447,8 @@ void SingleVerDataSync::ResetSyncStatus(int inMode, SingleVerSyncTaskContext *co
     }
 }
 
-SyncTimeRange SingleVerDataSync::GetSyncDataTimeRange(SyncType syncType, SingleVerSyncTaskContext *context,
-    const std::vector<SendDataItem> &inData, UpdateWaterMark &isUpdate)
+SyncTimeRange SingleVerDataSync::GetSyncDataTimeRange(SyncType syncType, SingleVerSyncTaskContext* context,
+    const std::vector<SendDataItem>& inData, UpdateWaterMark& isUpdate)
 {
     WaterMark localMark = 0;
     WaterMark deleteMark = 0;
@@ -461,12 +457,12 @@ SyncTimeRange SingleVerDataSync::GetSyncDataTimeRange(SyncType syncType, SingleV
     return SingleVerDataSyncUtils::GetSyncDataTimeRange(syncType, localMark, deleteMark, inData, isUpdate);
 }
 
-int SingleVerDataSync::SaveLocalWaterMark(SyncType syncType, const SingleVerSyncTaskContext *context,
+int SingleVerDataSync::SaveLocalWaterMark(SyncType syncType, const SingleVerSyncTaskContext* context,
     SyncTimeRange dataTimeRange, bool isCheckBeforUpdate) const
 {
     WaterMark localMark = 0;
     int errCode = E_OK;
-    const std::string &deviceId = context->GetDeviceId();
+    const std::string& deviceId = context->GetDeviceId();
     std::string queryId = context->GetQuerySyncId();
     if (syncType != SyncType::QUERY_SYNC_TYPE) {
         if (isCheckBeforUpdate) {
@@ -510,8 +506,8 @@ int SingleVerDataSync::SaveLocalWaterMark(SyncType syncType, const SingleVerSync
     return errCode;
 }
 
-void SingleVerDataSync::GetPeerWaterMark(SyncType syncType, const std::string &queryIdentify,
-    const DeviceID &deviceId, WaterMark &waterMark) const
+void SingleVerDataSync::GetPeerWaterMark(
+    SyncType syncType, const std::string& queryIdentify, const DeviceID& deviceId, WaterMark& waterMark) const
 {
     if (syncType != SyncType::QUERY_SYNC_TYPE) {
         metadata_->GetPeerWaterMark(deviceId, waterMark);
@@ -520,30 +516,28 @@ void SingleVerDataSync::GetPeerWaterMark(SyncType syncType, const std::string &q
     metadata_->GetRecvQueryWaterMark(queryIdentify, deviceId, waterMark);
 }
 
-void SingleVerDataSync::GetPeerDeleteSyncWaterMark(const DeviceID &deviceId, WaterMark &waterMark)
+void SingleVerDataSync::GetPeerDeleteSyncWaterMark(const DeviceID& deviceId, WaterMark& waterMark)
 {
     metadata_->GetRecvDeleteSyncWaterMark(deviceId, waterMark);
 }
 
-void SingleVerDataSync::GetLocalDeleteSyncWaterMark(const SingleVerSyncTaskContext *context,
-    WaterMark &waterMark) const
+void SingleVerDataSync::GetLocalDeleteSyncWaterMark(const SingleVerSyncTaskContext* context, WaterMark& waterMark) const
 {
     metadata_->GetSendDeleteSyncWaterMark(context->GetDeleteSyncId(), waterMark, context->IsAutoLiftWaterMark());
 }
 
-void SingleVerDataSync::GetLocalWaterMark(SyncType syncType, const std::string &queryIdentify,
-    const SingleVerSyncTaskContext *context, WaterMark &waterMark) const
+void SingleVerDataSync::GetLocalWaterMark(SyncType syncType, const std::string& queryIdentify,
+    const SingleVerSyncTaskContext* context, WaterMark& waterMark) const
 {
     if (syncType != SyncType::QUERY_SYNC_TYPE) {
         metadata_->GetLocalWaterMark(context->GetDeviceId(), waterMark);
         return;
     }
-    metadata_->GetSendQueryWaterMark(queryIdentify, context->GetDeviceId(),
-        waterMark, context->IsAutoLiftWaterMark());
+    metadata_->GetSendQueryWaterMark(queryIdentify, context->GetDeviceId(), waterMark, context->IsAutoLiftWaterMark());
 }
 
-int SingleVerDataSync::RemoveDeviceDataHandle(SingleVerSyncTaskContext *context, const Message *message,
-    WaterMark maxSendDataTime)
+int SingleVerDataSync::RemoveDeviceDataHandle(
+    SingleVerSyncTaskContext* context, const Message* message, WaterMark maxSendDataTime)
 {
     bool isNeedClearRemoteData = false;
     std::lock_guard<std::mutex> autoLock(removeDeviceDataLock_);
@@ -552,7 +546,7 @@ int SingleVerDataSync::RemoveDeviceDataHandle(SingleVerSyncTaskContext *context,
         metadata_->GetRemoveDataMark(context->GetDeviceId(), clearDeviceDataMark);
         isNeedClearRemoteData = (clearDeviceDataMark == REMOVE_DEVICE_DATA_MARK);
     } else {
-        const DataRequestPacket *packet = message->GetObject<DataRequestPacket>();
+        const DataRequestPacket* packet = message->GetObject<DataRequestPacket>();
         if (packet == nullptr) {
             LOGE("[RemoveDeviceDataHandle] get packet object failed");
             return -E_INVALID_ARGS;
@@ -589,8 +583,8 @@ int SingleVerDataSync::RemoveDeviceDataHandle(SingleVerSyncTaskContext *context,
     return E_OK;
 }
 
-int SingleVerDataSync::DealRemoveDeviceDataByAck(SingleVerSyncTaskContext *context, WaterMark ackWaterMark,
-    const std::vector<uint64_t> &reserved)
+int SingleVerDataSync::DealRemoveDeviceDataByAck(
+    SingleVerSyncTaskContext* context, WaterMark ackWaterMark, const std::vector<uint64_t>& reserved)
 {
     bool isNeedClearRemoteData = false;
     std::lock_guard<std::mutex> autoLock(removeDeviceDataLock_);
@@ -605,8 +599,7 @@ int SingleVerDataSync::DealRemoveDeviceDataByAck(SingleVerSyncTaskContext *conte
         isNeedClearRemoteData = ((localMark != 0) && (ackWaterMark == 0));
     } else {
         WaterMark peerMark = 0;
-        GetPeerWaterMark(curType, context->GetQuerySyncId(),
-            context->GetDeviceId(), peerMark);
+        GetPeerWaterMark(curType, context->GetQuerySyncId(), context->GetDeviceId(), peerMark);
         isNeedClearRemoteData = ((reserved[ACK_PACKET_RESERVED_INDEX_LOCAL_WATER_MARK] == 0) && (peerMark != 0));
     }
     if (!isNeedClearRemoteData) {
@@ -635,7 +628,7 @@ Timestamp SingleVerDataSync::GetSessionEndTimestamp() const
     return sessionEndTimestamp_;
 }
 
-void SingleVerDataSync::UpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext *context)
+void SingleVerDataSync::UpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext* context)
 {
     ReSendInfo reSendInfo;
     reSendInfo.start = dataTimeRange.beginTime;
@@ -652,13 +645,14 @@ void SingleVerDataSync::UpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyn
         isAllDataHasSent_ = true;
     }
     LOGI("[DataSync] mode=%d,start=%" PRIu64 ",end=%" PRIu64 ",deleteStart=%" PRIu64 ",deleteEnd=%" PRIu64 ","
-        "seqId=%" PRIu32 ",packetId=%" PRIu64 ",window_size=%d,isAllSend=%d,label=%s,device=%s", mode_,
-        reSendInfo.start, reSendInfo.end, reSendInfo.deleteBeginTime, reSendInfo.deleteEndTime, maxSequenceIdHasSent_,
-        reSendInfo.packetId, windowSize_, isAllDataHasSent_, label_.c_str(), STR_MASK(deviceId_));
+         "seqId=%" PRIu32 ",packetId=%" PRIu64 ",window_size=%d,isAllSend=%d,label=%s,device=%s",
+        mode_, reSendInfo.start, reSendInfo.end, reSendInfo.deleteBeginTime, reSendInfo.deleteEndTime,
+        maxSequenceIdHasSent_, reSendInfo.packetId, windowSize_, isAllDataHasSent_, label_.c_str(),
+        STR_MASK(deviceId_));
 }
 
-void SingleVerDataSync::FillDataRequestPacket(DataRequestPacket *packet, SingleVerSyncTaskContext *context,
-    SyncEntry &syncData, int sendCode, int mode)
+void SingleVerDataSync::FillDataRequestPacket(
+    DataRequestPacket* packet, SingleVerSyncTaskContext* context, SyncEntry& syncData, int sendCode, int mode)
 {
     SingleVerDataSyncUtils::SetDataRequestCommonInfo(*context, *storage_, *packet, metadata_);
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
@@ -699,16 +693,16 @@ void SingleVerDataSync::FillDataRequestPacket(DataRequestPacket *packet, SingleV
         packet->SetCompressAlgo(curAlgo);
     }
     SingleVerDataSyncUtils::SetPacketId(packet, context, version);
-    if (curType == SyncType::QUERY_SYNC_TYPE && (context->GetQuery().HasLimit() ||
-        context->GetQuery().HasOrderBy())) {
+    if (curType == SyncType::QUERY_SYNC_TYPE && (context->GetQuery().HasLimit() || context->GetQuery().HasOrderBy())) {
         packet->SetUpdateWaterMark();
     }
     LOGD("[DataSync] curType=%d,local=%" PRIu64 ",del=%" PRIu64 ",end=%" PRIu64 ",label=%s,dev=%s,queryId=%s,"
-        "isCompress=%d", static_cast<int>(curType), localMark, deleteMark, context->GetEndMark(), label_.c_str(),
+         "isCompress=%d",
+        static_cast<int>(curType), localMark, deleteMark, context->GetEndMark(), label_.c_str(),
         STR_MASK(GetDeviceId()), STR_MASK(context->GetQuery().GetIdentify()), packet->IsCompressData());
 }
 
-int SingleVerDataSync::RequestStart(SingleVerSyncTaskContext *context, int mode)
+int SingleVerDataSync::RequestStart(SingleVerSyncTaskContext* context, int mode)
 {
     int errCode = QuerySyncCheck(context);
     if (errCode != E_OK) {
@@ -730,7 +724,7 @@ int SingleVerDataSync::RequestStart(SingleVerSyncTaskContext *context, int mode)
         return errCode;
     }
 
-    DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+    DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
     if (packet == nullptr) {
         LOGE("[DataSync][PushStart] new DataRequestPacket error");
         return -E_OUT_OF_MEMORY;
@@ -743,7 +737,7 @@ int SingleVerDataSync::RequestStart(SingleVerSyncTaskContext *context, int mode)
     }
     FillDataRequestPacket(packet, context, syncData, errCode, mode);
     errCode = SendDataPacket(curType, packet, context);
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordEnd(PT_TEST_RECORDS::RECORD_MACHINE_START_TO_PUSH_SEND);
     }
@@ -751,8 +745,8 @@ int SingleVerDataSync::RequestStart(SingleVerSyncTaskContext *context, int mode)
         UpdateSendInfo(dataTime, context);
     }
     if (errCode == E_OK) {
-        if (curType == SyncType::QUERY_SYNC_TYPE && (context->GetQuery().HasLimit() ||
-            context->GetQuery().HasOrderBy())) {
+        if (curType == SyncType::QUERY_SYNC_TYPE &&
+            (context->GetQuery().HasLimit() || context->GetQuery().HasOrderBy())) {
             LOGI("[DataSync][RequestStart] query contain limit/offset/orderby, no need to update watermark.");
             return E_OK;
         }
@@ -762,17 +756,17 @@ int SingleVerDataSync::RequestStart(SingleVerSyncTaskContext *context, int mode)
     return errCode;
 }
 
-int SingleVerDataSync::PushStart(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::PushStart(SingleVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
     }
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
-    return RequestStart(context,
-        (curType == SyncType::QUERY_SYNC_TYPE) ? SyncModeType::QUERY_PUSH : SyncModeType::PUSH);
+    return RequestStart(
+        context, (curType == SyncType::QUERY_SYNC_TYPE) ? SyncModeType::QUERY_PUSH : SyncModeType::PUSH);
 }
 
-int SingleVerDataSync::PushPullStart(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::PushPullStart(SingleVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -780,7 +774,7 @@ int SingleVerDataSync::PushPullStart(SingleVerSyncTaskContext *context)
     return RequestStart(context, context->GetMode());
 }
 
-int SingleVerDataSync::PullRequestStart(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::PullRequestStart(SingleVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -794,7 +788,7 @@ int SingleVerDataSync::PullRequestStart(SingleVerSyncTaskContext *context)
         context->SetTaskErrCode(errCode);
         return errCode;
     }
-    DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+    DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
     if (packet == nullptr) {
         LOGE("[DataSync][PullRequest]new DataRequestPacket error");
         return -E_OUT_OF_MEMORY;
@@ -803,13 +797,12 @@ int SingleVerDataSync::PullRequestStart(SingleVerSyncTaskContext *context)
     WaterMark peerMark = 0;
     WaterMark localMark = 0;
     WaterMark deleteMark = 0;
-    GetPeerWaterMark(syncType, context->GetQuerySyncId(),
-        context->GetDeviceId(), peerMark);
+    GetPeerWaterMark(syncType, context->GetQuerySyncId(), context->GetDeviceId(), peerMark);
     GetLocalWaterMark(syncType, context->GetQuerySyncId(), context, localMark);
     GetLocalDeleteSyncWaterMark(context, deleteMark);
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
     WaterMark endMark = context->GetEndMark();
-    SyncTimeRange dataTime = {localMark, deleteMark, localMark, deleteMark};
+    SyncTimeRange dataTime = { localMark, deleteMark, localMark, deleteMark };
     SingleVerDataSyncUtils::SetDataRequestCommonInfo(*context, *storage_, *packet, metadata_);
     packet->SetBasicInfo(E_OK, version, context->GetMode());
     packet->SetExtraConditions(RuntimeContext::GetInstance()->GetPermissionCheckParam(storage_->GetDbProperties()));
@@ -822,13 +815,13 @@ int SingleVerDataSync::PullRequestStart(SingleVerSyncTaskContext *context)
     SingleVerDataSyncUtils::SetPacketId(packet, context, version);
     context->SetRetryStatus(SyncTaskContext::NO_NEED_RETRY);
     LOGD("[DataSync][Pull] curType=%d,local=%" PRIu64 ",del=%" PRIu64 ",end=%" PRIu64 ",peer=%" PRIu64 ",label=%s,"
-        "dev=%s", static_cast<int>(syncType), localMark, deleteMark, endMark, peerMark,
-        label_.c_str(), STR_MASK(GetDeviceId()));
+         "dev=%s",
+        static_cast<int>(syncType), localMark, deleteMark, endMark, peerMark, label_.c_str(), STR_MASK(GetDeviceId()));
     UpdateSendInfo(dataTime, context);
     return SendDataPacket(syncType, packet, context);
 }
 
-int SingleVerDataSync::PullResponseStart(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::PullResponseStart(SingleVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -861,8 +854,8 @@ int SingleVerDataSync::PullResponseStart(SingleVerSyncTaskContext *context)
         UpdateSendInfo(dataTime, context);
     }
     if (errCode == E_OK) {
-        if (curType == SyncType::QUERY_SYNC_TYPE && (context->GetQuery().HasLimit() ||
-            context->GetQuery().HasOrderBy())) {
+        if (curType == SyncType::QUERY_SYNC_TYPE &&
+            (context->GetQuery().HasLimit() || context->GetQuery().HasOrderBy())) {
             LOGI("[DataSync][PullResponseStart] query contain limit/offset/orderby, no need to update watermark.");
             return E_OK;
         }
@@ -872,8 +865,8 @@ int SingleVerDataSync::PullResponseStart(SingleVerSyncTaskContext *context)
     return errCode;
 }
 
-void SingleVerDataSync::UpdateQueryPeerWaterMark(SyncType syncType, const std::string &queryId,
-    const SyncTimeRange &dataTime, const SingleVerSyncTaskContext *context, UpdateWaterMark isUpdateWaterMark)
+void SingleVerDataSync::UpdateQueryPeerWaterMark(SyncType syncType, const std::string& queryId,
+    const SyncTimeRange& dataTime, const SingleVerSyncTaskContext* context, UpdateWaterMark isUpdateWaterMark)
 {
     WaterMark tmpPeerWatermark = dataTime.endTime;
     WaterMark tmpPeerDeletedWatermark = dataTime.deleteEndTime;
@@ -886,8 +879,8 @@ void SingleVerDataSync::UpdateQueryPeerWaterMark(SyncType syncType, const std::s
     UpdatePeerWaterMark(syncType, queryId, context, tmpPeerWatermark, tmpPeerDeletedWatermark);
 }
 
-void SingleVerDataSync::UpdatePeerWaterMark(SyncType syncType, const std::string &queryId,
-    const SingleVerSyncTaskContext *context, WaterMark peerWatermark, WaterMark peerDeletedWatermark)
+void SingleVerDataSync::UpdatePeerWaterMark(SyncType syncType, const std::string& queryId,
+    const SingleVerSyncTaskContext* context, WaterMark peerWatermark, WaterMark peerDeletedWatermark)
 {
     if (peerWatermark == 0 && peerDeletedWatermark == 0) {
         return;
@@ -904,8 +897,8 @@ void SingleVerDataSync::UpdatePeerWaterMark(SyncType syncType, const std::string
             }
         }
         if (peerDeletedWatermark != 0) {
-            LOGD("label=%s,dev=%s,peerDeletedTime=%" PRIu64,
-                label_.c_str(), STR_MASK(GetDeviceId()), peerDeletedWatermark);
+            LOGD("label=%s,dev=%s,peerDeletedTime=%" PRIu64, label_.c_str(), STR_MASK(GetDeviceId()),
+                peerDeletedWatermark);
             errCode = metadata_->SetRecvDeleteSyncWaterMark(context->GetDeleteSyncId(), peerDeletedWatermark);
         }
     }
@@ -914,7 +907,7 @@ void SingleVerDataSync::UpdatePeerWaterMark(SyncType syncType, const std::string
     }
 }
 
-int SingleVerDataSync::DoAbilitySyncIfNeed(SingleVerSyncTaskContext *context, const Message *message, bool isControlMsg)
+int SingleVerDataSync::DoAbilitySyncIfNeed(SingleVerSyncTaskContext* context, const Message* message, bool isControlMsg)
 {
     uint16_t remoteCommunicatorVersion = 0;
     if (communicateHandle_->GetRemoteCommunicatorVersion(context->GetDeviceId(), remoteCommunicatorVersion) ==
@@ -938,12 +931,12 @@ int SingleVerDataSync::DoAbilitySyncIfNeed(SingleVerSyncTaskContext *context, co
     }
 }
 
-int SingleVerDataSync::DataRequestRecvPre(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::DataRequestRecvPre(SingleVerSyncTaskContext* context, const Message* message)
 {
     if (context == nullptr || message == nullptr) {
         return -E_INVALID_ARGS;
     }
-    auto *packet = message->GetObject<DataRequestPacket>();
+    auto* packet = message->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -983,18 +976,19 @@ int SingleVerDataSync::DataRequestRecvPre(SingleVerSyncTaskContext *context, con
     return errCode;
 }
 
-int SingleVerDataSync::DataRequestRecv(SingleVerSyncTaskContext *context, const Message *message,
-    WaterMark &pullEndWatermark)
+int SingleVerDataSync::DataRequestRecv(
+    SingleVerSyncTaskContext* context, const Message* message, WaterMark& pullEndWatermark)
 {
     int errCode = DataRequestRecvPre(context, message);
     if (errCode != E_OK) {
         return errCode;
     }
-    const DataRequestPacket *packet = message->GetObject<DataRequestPacket>();
-    const std::vector<SendDataItem> &data = packet->GetData();
+    const DataRequestPacket* packet = message->GetObject<DataRequestPacket>();
+    const std::vector<SendDataItem>& data = packet->GetData();
     SyncType curType = SyncOperation::GetSyncType(packet->GetMode());
     LOGI("[DataSync][DataRequestRecv] curType=%d, remote ver=%" PRIu32 ", size=%zu, errCode=%d, queryId=%s,"
-        " Label=%s, dev=%s", static_cast<int>(curType), packet->GetVersion(), data.size(), packet->GetSendCode(),
+         " Label=%s, dev=%s",
+        static_cast<int>(curType), packet->GetVersion(), data.size(), packet->GetSendCode(),
         STR_MASK(packet->GetQueryId()), label_.c_str(), STR_MASK(GetDeviceId()));
     context->SetReceiveWaterMarkErr(false);
     UpdateWaterMark isUpdateWaterMark;
@@ -1021,8 +1015,8 @@ int SingleVerDataSync::DataRequestRecv(SingleVerSyncTaskContext *context, const 
         // if data is empty, we don't know the max timestap of this packet.
         errCode = SendDataAck(context, message, !data.empty() ? E_OK : WATER_MARK_INVALID, dataTime.endTime);
     }
-    RemotePushFinished(packet->GetSendCode(), packet->GetMode(), message->GetSessionId(),
-        context->GetRequestSessionId());
+    RemotePushFinished(
+        packet->GetSendCode(), packet->GetMode(), message->GetSessionId(), context->GetRequestSessionId());
     if (curType != SyncType::QUERY_SYNC_TYPE && isUpdateWaterMark.normalUpdateMark) {
         UpdatePeerWaterMark(curType, "", context, dataTime.endTime + 1, 0);
     } else if (curType == SyncType::QUERY_SYNC_TYPE && packet->IsNeedUpdateWaterMark()) {
@@ -1037,10 +1031,9 @@ int SingleVerDataSync::DataRequestRecv(SingleVerSyncTaskContext *context, const 
     return errCode;
 }
 
-int SingleVerDataSync::SendDataPacket(SyncType syncType, DataRequestPacket *packet,
-    SingleVerSyncTaskContext *context)
+int SingleVerDataSync::SendDataPacket(SyncType syncType, DataRequestPacket* packet, SingleVerSyncTaskContext* context)
 {
-    Message *message = new (std::nothrow) Message(SingleVerDataSyncUtils::GetMessageId(syncType));
+    Message* message = new (std::nothrow) Message(SingleVerDataSyncUtils::GetMessageId(syncType));
     if (message == nullptr) {
         LOGE("[DataSync][SendDataPacket] new message error");
         delete packet;
@@ -1057,15 +1050,14 @@ int SingleVerDataSync::SendDataPacket(SyncType syncType, DataRequestPacket *pack
         LOGE("[DataSync][SendDataPacket] set external object failed errCode=%d", errCode);
         return errCode;
     }
-    SingleVerDataSyncUtils::SetMessageHeadInfo(*message, TYPE_REQUEST, context->GetDeviceId(),
-        context->GetSequenceId(), context->GetRequestSessionId());
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    SingleVerDataSyncUtils::SetMessageHeadInfo(
+        *message, TYPE_REQUEST, context->GetDeviceId(), context->GetSequenceId(), context->GetRequestSessionId());
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_DATA_SEND_REQUEST_TO_ACK_RECV);
     }
-    CommErrHandler handler = [this, context, sessionId = message->GetSessionId()](int ret) {
-        SyncTaskContext::CommErrHandlerFunc(ret, context, sessionId);
-    };
+    CommErrHandler handler = [this, context, sessionId = message->GetSessionId()](
+                                 int ret) { SyncTaskContext::CommErrHandlerFunc(ret, context, sessionId); };
     errCode = Send(context, message, handler, packetLen);
     if (errCode != E_OK) {
         delete message;
@@ -1075,10 +1067,9 @@ int SingleVerDataSync::SendDataPacket(SyncType syncType, DataRequestPacket *pack
     return errCode;
 }
 
-int SingleVerDataSync::SendPullResponseDataPkt(int ackCode, SyncEntry &syncOutData,
-    SingleVerSyncTaskContext *context)
+int SingleVerDataSync::SendPullResponseDataPkt(int ackCode, SyncEntry& syncOutData, SingleVerSyncTaskContext* context)
 {
-    DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+    DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
     if (packet == nullptr) {
         LOGE("[DataSync][SendPullResponseDataPkt] new data request packet error");
         return -E_OUT_OF_MEMORY;
@@ -1086,7 +1077,7 @@ int SingleVerDataSync::SendPullResponseDataPkt(int ackCode, SyncEntry &syncOutDa
     SyncType syncType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
     FillDataRequestPacket(packet, context, syncOutData, ackCode, SyncModeType::RESPONSE_PULL);
     uint32_t packetLen = packet->CalculateLen(SingleVerDataSyncUtils::GetMessageId(syncType));
-    Message *message = new (std::nothrow) Message(SingleVerDataSyncUtils::GetMessageId(syncType));
+    Message* message = new (std::nothrow) Message(SingleVerDataSyncUtils::GetMessageId(syncType));
     if (message == nullptr) {
         LOGE("[DataSync][SendPullResponseDataPkt] new message error");
         delete packet;
@@ -1102,8 +1093,8 @@ int SingleVerDataSync::SendPullResponseDataPkt(int ackCode, SyncEntry &syncOutDa
         LOGE("[SendPullResponseDataPkt] set external object failed, errCode=%d", errCode);
         return errCode;
     }
-    SingleVerDataSyncUtils::SetMessageHeadInfo(*message, TYPE_REQUEST, context->GetDeviceId(),
-        context->GetSequenceId(), context->GetResponseSessionId());
+    SingleVerDataSyncUtils::SetMessageHeadInfo(
+        *message, TYPE_REQUEST, context->GetDeviceId(), context->GetSequenceId(), context->GetResponseSessionId());
     SendResetWatchDogPacket(context, packetLen);
     errCode = Send(context, message, nullptr, packetLen);
     if (errCode != E_OK) {
@@ -1113,19 +1104,19 @@ int SingleVerDataSync::SendPullResponseDataPkt(int ackCode, SyncEntry &syncOutDa
     return errCode;
 }
 
-void SingleVerDataSync::SendFinishedDataAck(SingleVerSyncTaskContext *context, const Message *message)
+void SingleVerDataSync::SendFinishedDataAck(SingleVerSyncTaskContext* context, const Message* message)
 {
     (void)SendDataAck(context, message, E_OK, 0);
 }
 
-int SingleVerDataSync::SendDataAck(SingleVerSyncTaskContext *context, const Message *message, int32_t recvCode,
-    WaterMark maxSendDataTime)
+int SingleVerDataSync::SendDataAck(
+    SingleVerSyncTaskContext* context, const Message* message, int32_t recvCode, WaterMark maxSendDataTime)
 {
-    const DataRequestPacket *packet = message->GetObject<DataRequestPacket>();
+    const DataRequestPacket* packet = message->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
-    Message *ackMessage = new (std::nothrow) Message(message->GetMessageId());
+    Message* ackMessage = new (std::nothrow) Message(message->GetMessageId());
     if (ackMessage == nullptr) {
         LOGE("[DataSync][SendDataAck] new message error");
         return -E_OUT_OF_MEMORY;
@@ -1139,8 +1130,8 @@ int SingleVerDataSync::SendDataAck(SingleVerSyncTaskContext *context, const Mess
         LOGE("[DataSync][SendDataAck] set copied object failed, errcode=%d", errCode);
         return errCode;
     }
-    SingleVerDataSyncUtils::SetMessageHeadInfo(*ackMessage, TYPE_RESPONSE, context->GetDeviceId(),
-        message->GetSequenceId(), message->GetSessionId());
+    SingleVerDataSyncUtils::SetMessageHeadInfo(
+        *ackMessage, TYPE_RESPONSE, context->GetDeviceId(), message->GetSequenceId(), message->GetSessionId());
 
     errCode = Send(context, ackMessage, nullptr, 0);
     if (errCode != E_OK) {
@@ -1150,7 +1141,7 @@ int SingleVerDataSync::SendDataAck(SingleVerSyncTaskContext *context, const Mess
     return errCode;
 }
 
-bool SingleVerDataSync::AckPacketIdCheck(const Message *message)
+bool SingleVerDataSync::AckPacketIdCheck(const Message* message)
 {
     if (message == nullptr) {
         LOGE("[DataSync] AckRecv message nullptr");
@@ -1159,7 +1150,7 @@ bool SingleVerDataSync::AckPacketIdCheck(const Message *message)
     if (message->GetMessageType() == TYPE_NOTIFY || message->IsFeedbackError()) {
         return true;
     }
-    const DataAckPacket *packet = message->GetObject<DataAckPacket>();
+    const DataAckPacket* packet = message->GetObject<DataAckPacket>();
     if (packet == nullptr) {
         return false;
     }
@@ -1169,21 +1160,21 @@ bool SingleVerDataSync::AckPacketIdCheck(const Message *message)
     if (reSendMap_.count(sequenceId) != 0) {
         uint64_t originalPacketId = reSendMap_[sequenceId].packetId;
         if (DataAckPacket::IsPacketIdValid(packetId) && packetId != originalPacketId) {
-            LOGE("[DataSync] packetId[%" PRIu64 "] is not match with original[%" PRIu64 "]", packetId,
-                originalPacketId);
+            LOGE(
+                "[DataSync] packetId[%" PRIu64 "] is not match with original[%" PRIu64 "]", packetId, originalPacketId);
             return false;
         }
     }
     return true;
 }
 
-int SingleVerDataSync::AckRecv(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::AckRecv(SingleVerSyncTaskContext* context, const Message* message)
 {
     int errCode = SingleVerDataSyncUtils::AckMsgErrnoCheck(context, message);
     if (errCode != E_OK) {
         return errCode;
     }
-    const DataAckPacket *packet = message->GetObject<DataAckPacket>();
+    const DataAckPacket* packet = message->GetObject<DataAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1215,8 +1206,8 @@ int SingleVerDataSync::AckRecv(SingleVerSyncTaskContext *context, const Message 
     }
 
     if (recvCode != E_OK && recvCode != WATER_MARK_INVALID) {
-        LOGW("[DataSync][AckRecv] Received a uncatched recvCode=%d,label=%s,dev=%s", recvCode,
-            label_.c_str(), STR_MASK(GetDeviceId()));
+        LOGW("[DataSync][AckRecv] Received a uncatched recvCode=%d,label=%s,dev=%s", recvCode, label_.c_str(),
+            STR_MASK(GetDeviceId()));
         return recvCode;
     }
 
@@ -1224,7 +1215,8 @@ int SingleVerDataSync::AckRecv(SingleVerSyncTaskContext *context, const Message 
     ContinueToken token;
     context->GetContinueToken(token);
     if (((message->GetSessionId() == context->GetResponseSessionId()) ||
-        (message->GetSessionId() == context->GetRequestSessionId())) && (token == nullptr)) {
+            (message->GetSessionId() == context->GetRequestSessionId())) &&
+        (token == nullptr)) {
         return -E_NO_DATA_SEND;
     }
 
@@ -1232,14 +1224,14 @@ int SingleVerDataSync::AckRecv(SingleVerSyncTaskContext *context, const Message 
     return -E_SEND_DATA;
 }
 
-void SingleVerDataSync::SendSaveDataNotifyPacket(SingleVerSyncTaskContext *context, uint32_t pktVersion,
-    uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId)
+void SingleVerDataSync::SendSaveDataNotifyPacket(
+    SingleVerSyncTaskContext* context, uint32_t pktVersion, uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId)
 {
     if (inMsgId != DATA_SYNC_MESSAGE && inMsgId != QUERY_SYNC_MESSAGE) {
         LOGE("[SingleVerDataSync] messageId not available.");
         return;
     }
-    Message *ackMessage = new (std::nothrow) Message(inMsgId);
+    Message* ackMessage = new (std::nothrow) Message(inMsgId);
     if (ackMessage == nullptr) {
         LOGE("[DataSync][SaveDataNotify] new message failed");
         return;
@@ -1262,12 +1254,12 @@ void SingleVerDataSync::SendSaveDataNotifyPacket(SingleVerSyncTaskContext *conte
         delete ackMessage;
         ackMessage = nullptr;
     }
-    LOGD("[DataSync][SaveDataNotify] Send SaveDataNotify packet Finished,errcode=%d,label=%s,dev=%s",
-        errCode, label_.c_str(), STR_MASK(GetDeviceId()));
+    LOGD("[DataSync][SaveDataNotify] Send SaveDataNotify packet Finished,errcode=%d,label=%s,dev=%s", errCode,
+        label_.c_str(), STR_MASK(GetDeviceId()));
 }
 
-void SingleVerDataSync::GetPullEndWatermark(const SingleVerSyncTaskContext *context, const DataRequestPacket *packet,
-    WaterMark &pullEndWatermark) const
+void SingleVerDataSync::GetPullEndWatermark(
+    const SingleVerSyncTaskContext* context, const DataRequestPacket* packet, WaterMark& pullEndWatermark) const
 {
     if (packet == nullptr) {
         return;
@@ -1279,12 +1271,13 @@ void SingleVerDataSync::GetPullEndWatermark(const SingleVerSyncTaskContext *cont
         metadata_->GetTimeOffset(context->GetDeviceId(), offset);
         pullEndWatermark = endMark - static_cast<WaterMark>(offset);
         LOGD("[DataSync][PullEndWatermark] packetEndMark=%" PRIu64 ",offset=%" PRId64 ",endWaterMark=%" PRIu64 ","
-            "label=%s,dev=%s", endMark, offset, pullEndWatermark, label_.c_str(), STR_MASK(GetDeviceId()));
+             "label=%s,dev=%s",
+            endMark, offset, pullEndWatermark, label_.c_str(), STR_MASK(GetDeviceId()));
     }
 }
 
-int SingleVerDataSync::DealWaterMarkException(SingleVerSyncTaskContext *context, WaterMark ackWaterMark,
-    const std::vector<uint64_t> &reserved)
+int SingleVerDataSync::DealWaterMarkException(
+    SingleVerSyncTaskContext* context, WaterMark ackWaterMark, const std::vector<uint64_t>& reserved)
 {
     WaterMark deletedWaterMark = 0;
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
@@ -1296,9 +1289,9 @@ int SingleVerDataSync::DealWaterMarkException(SingleVerSyncTaskContext *context,
         deletedWaterMark = reserved[ACK_PACKET_RESERVED_INDEX_DELETE_WATER_MARK];
     }
     LOGI("[DataSync][WaterMarkException] AckRecv water error, mark=%" PRIu64 ",deleteMark=%" PRIu64 ","
-        "label=%s,dev=%s", ackWaterMark, deletedWaterMark, label_.c_str(), STR_MASK(GetDeviceId()));
-    int errCode = SaveLocalWaterMark(curType, context,
-        {0, 0, ackWaterMark, deletedWaterMark});
+         "label=%s,dev=%s",
+        ackWaterMark, deletedWaterMark, label_.c_str(), STR_MASK(GetDeviceId()));
+    int errCode = SaveLocalWaterMark(curType, context, { 0, 0, ackWaterMark, deletedWaterMark });
     if (errCode != E_OK) {
         return errCode;
     }
@@ -1315,8 +1308,8 @@ int SingleVerDataSync::DealWaterMarkException(SingleVerSyncTaskContext *context,
     return -E_RE_SEND_DATA;
 }
 
-int SingleVerDataSync::RunPermissionCheck(SingleVerSyncTaskContext *context, const Message *message,
-    const DataRequestPacket *packet)
+int SingleVerDataSync::RunPermissionCheck(
+    SingleVerSyncTaskContext* context, const Message* message, const DataRequestPacket* packet)
 {
     int mode = SyncOperation::TransferSyncMode(packet->GetMode());
     int errCode = SingleVerDataSyncUtils::RunPermissionCheck(context, storage_, label_, packet);
@@ -1326,7 +1319,7 @@ int SingleVerDataSync::RunPermissionCheck(SingleVerSyncTaskContext *context, con
         }
         return -E_NOT_PERMIT;
     }
-    const std::vector<SendDataItem> &data = packet->GetData();
+    const std::vector<SendDataItem>& data = packet->GetData();
     WaterMark maxSendDataTime = SingleVerDataSyncUtils::GetMaxSendDataTime(data);
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
     auto securityOption = packet->GetSecurityOption();
@@ -1334,8 +1327,7 @@ int SingleVerDataSync::RunPermissionCheck(SingleVerSyncTaskContext *context, con
         securityOption.securityLabel != SecurityLabel::NOT_SET) {
         context->SetRemoteSeccurityOption(packet->GetSecurityOption());
     }
-    if (version > SOFTWARE_VERSION_RELEASE_2_0 && (mode != SyncModeType::PULL) &&
-        !context->GetReceivcPermitCheck()) {
+    if (version > SOFTWARE_VERSION_RELEASE_2_0 && (mode != SyncModeType::PULL) && !context->GetReceivcPermitCheck()) {
         bool permitReceive = SingleVerDataSyncUtils::CheckPermitReceiveData(context, communicateHandle_, storage_);
         if (permitReceive) {
             context->SetReceivcPermitCheck(true);
@@ -1348,7 +1340,7 @@ int SingleVerDataSync::RunPermissionCheck(SingleVerSyncTaskContext *context, con
 }
 
 // used in pull response
-void SingleVerDataSync::SendResetWatchDogPacket(SingleVerSyncTaskContext *context, uint32_t packetLen)
+void SingleVerDataSync::SendResetWatchDogPacket(SingleVerSyncTaskContext* context, uint32_t packetLen)
 {
     // When mtu less than 30k, we send data with bluetooth
     // In order not to block the bluetooth channel, we don't send notify packet here
@@ -1357,7 +1349,7 @@ void SingleVerDataSync::SendResetWatchDogPacket(SingleVerSyncTaskContext *contex
     }
     uint64_t data = static_cast<uint64_t>(packetLen) * static_cast<uint64_t>(context->GetTimeoutTime()) / mtuSize_;
 
-    Message *ackMessage = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
+    Message* ackMessage = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
     if (ackMessage == nullptr) {
         LOGE("[DataSync][ResetWatchDog] new message failed");
         return;
@@ -1374,8 +1366,8 @@ void SingleVerDataSync::SendResetWatchDogPacket(SingleVerSyncTaskContext *contex
         LOGE("[DataSync][ResetWatchDog] set copied object failed, errcode=%d", errCode);
         return;
     }
-    SingleVerDataSyncUtils::SetMessageHeadInfo(*ackMessage, TYPE_NOTIFY, context->GetDeviceId(),
-        context->GetSequenceId(), context->GetResponseSessionId());
+    SingleVerDataSyncUtils::SetMessageHeadInfo(
+        *ackMessage, TYPE_NOTIFY, context->GetDeviceId(), context->GetSequenceId(), context->GetResponseSessionId());
 
     errCode = Send(context, ackMessage, nullptr, 0);
     if (errCode != E_OK) {
@@ -1389,7 +1381,7 @@ void SingleVerDataSync::SendResetWatchDogPacket(SingleVerSyncTaskContext *contex
     }
 }
 
-int32_t SingleVerDataSync::ReSend(SingleVerSyncTaskContext *context, DataSyncReSendInfo reSendInfo)
+int32_t SingleVerDataSync::ReSend(SingleVerSyncTaskContext* context, DataSyncReSendInfo reSendInfo)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -1400,7 +1392,7 @@ int32_t SingleVerDataSync::ReSend(SingleVerSyncTaskContext *context, DataSyncReS
         return errCode;
     }
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
-    DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+    DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
     if (packet == nullptr) {
         LOGE("[DataSync][ReSend] new DataRequestPacket error");
         return -E_OUT_OF_MEMORY;
@@ -1413,7 +1405,8 @@ int32_t SingleVerDataSync::ReSend(SingleVerSyncTaskContext *context, DataSyncReS
     }
     if (errCode == E_OK && SyncOperation::TransferSyncMode(context->GetMode()) != SyncModeType::PULL) {
         // resend.end may not update in localwatermark while E_TIMEOUT occurred in send message last time.
-        SyncTimeRange dataTime {reSendInfo.start, reSendInfo.deleteDataStart, reSendInfo.end, reSendInfo.deleteDataEnd};
+        SyncTimeRange dataTime { reSendInfo.start, reSendInfo.deleteDataStart, reSendInfo.end,
+            reSendInfo.deleteDataEnd };
         if (reSendInfo.deleteDataEnd > reSendInfo.deleteDataStart && curType == SyncType::QUERY_SYNC_TYPE) {
             dataTime.deleteEndTime += 1;
         }
@@ -1428,11 +1421,11 @@ int32_t SingleVerDataSync::ReSend(SingleVerSyncTaskContext *context, DataSyncReS
     return errCode;
 }
 
-int SingleVerDataSync::SendReSendPacket(DataRequestPacket *packet, SingleVerSyncTaskContext *context,
-    uint32_t sessionId, uint32_t sequenceId)
+int SingleVerDataSync::SendReSendPacket(
+    DataRequestPacket* packet, SingleVerSyncTaskContext* context, uint32_t sessionId, uint32_t sequenceId)
 {
     SyncType syncType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
-    Message *message = new (std::nothrow) Message(SingleVerDataSyncUtils::GetMessageId(syncType));
+    Message* message = new (std::nothrow) Message(SingleVerDataSyncUtils::GetMessageId(syncType));
     if (message == nullptr) {
         LOGE("[DataSync][SendDataPacket] new message error");
         delete packet;
@@ -1450,9 +1443,8 @@ int SingleVerDataSync::SendReSendPacket(DataRequestPacket *packet, SingleVerSync
         return errCode;
     }
     SingleVerDataSyncUtils::SetMessageHeadInfo(*message, TYPE_REQUEST, context->GetDeviceId(), sequenceId, sessionId);
-    CommErrHandler handler = [this, context, sessionId = message->GetSessionId()](int ret) {
-        SyncTaskContext::CommErrHandlerFunc(ret, context, sessionId);
-    };
+    CommErrHandler handler = [this, context, sessionId = message->GetSessionId()](
+                                 int ret) { SyncTaskContext::CommErrHandlerFunc(ret, context, sessionId); };
     errCode = Send(context, message, handler, packetLen);
     if (errCode != E_OK) {
         delete message;
@@ -1461,7 +1453,7 @@ int SingleVerDataSync::SendReSendPacket(DataRequestPacket *packet, SingleVerSync
     return errCode;
 }
 
-int SingleVerDataSync::CheckPermitSendData(int inMode, SingleVerSyncTaskContext *context)
+int SingleVerDataSync::CheckPermitSendData(int inMode, SingleVerSyncTaskContext* context)
 {
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
     int mode = SyncOperation::TransferSyncMode(inMode);
@@ -1509,9 +1501,9 @@ std::string SingleVerDataSync::GetDeviceId() const
     return deviceId_;
 }
 
-bool SingleVerDataSync::WaterMarkErrHandle(SyncType syncType, SingleVerSyncTaskContext *context, const Message *message)
+bool SingleVerDataSync::WaterMarkErrHandle(SyncType syncType, SingleVerSyncTaskContext* context, const Message* message)
 {
-    const DataRequestPacket *packet = message->GetObject<DataRequestPacket>();
+    const DataRequestPacket* packet = message->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         LOGE("[WaterMarkErrHandle] get packet object failed");
         return -E_INVALID_ARGS;
@@ -1532,8 +1524,8 @@ bool SingleVerDataSync::WaterMarkErrHandle(SyncType syncType, SingleVerSyncTaskC
     }
     if (syncType == SyncType::QUERY_SYNC_TYPE && (packetLocalMark > peerMark || packetDeletedMark > deletedMark)) {
         LOGI("[DataSync][DataRequestRecv] packetDeletedMark=%" PRIu64 ",deletedMark=%" PRIu64 ","
-            "packetLocalMark=%" PRIu64 ",peerMark=%" PRIu64, packetDeletedMark, deletedMark, packetLocalMark,
-            peerMark);
+             "packetLocalMark=%" PRIu64 ",peerMark=%" PRIu64,
+            packetDeletedMark, deletedMark, packetLocalMark, peerMark);
         context->SetReceiveWaterMarkErr(true);
         (void)SendDataAck(context, message, LOCAL_WATER_MARK_NOT_INIT, 0);
         return true;
@@ -1541,9 +1533,9 @@ bool SingleVerDataSync::WaterMarkErrHandle(SyncType syncType, SingleVerSyncTaskC
     return false;
 }
 
-int SingleVerDataSync::CheckSchemaStrategy(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::CheckSchemaStrategy(SingleVerSyncTaskContext* context, const Message* message)
 {
-    auto *packet = message->GetObject<DataRequestPacket>();
+    auto* packet = message->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1573,13 +1565,13 @@ void SingleVerDataSync::RemotePushFinished(int sendCode, int inMode, uint32_t ms
         return;
     }
 
-    if ((sendCode == E_OK) && (msgSessionId != 0) && (msgSessionId != contextSessionId))  {
+    if ((sendCode == E_OK) && (msgSessionId != 0) && (msgSessionId != contextSessionId)) {
         storage_->NotifyRemotePushFinished(deviceId_);
     }
 }
 
-void SingleVerDataSync::SetAckPacket(DataAckPacket &ackPacket, SingleVerSyncTaskContext *context,
-    const DataRequestPacket *packet, int32_t recvCode, WaterMark maxSendDataTime)
+void SingleVerDataSync::SetAckPacket(DataAckPacket& ackPacket, SingleVerSyncTaskContext* context,
+    const DataRequestPacket* packet, int32_t recvCode, WaterMark maxSendDataTime)
 {
     SyncType curType = SyncOperation::GetSyncType(packet->GetMode());
     WaterMark localMark = 0;
@@ -1593,7 +1585,7 @@ void SingleVerDataSync::SetAckPacket(DataAckPacket &ackPacket, SingleVerSyncTask
         GetPeerWaterMark(curType, packet->GetQueryId(), context->GetDeviceId(), mark);
         ackPacket.SetData(mark);
     }
-    std::vector<uint64_t> reserved {localMark};
+    std::vector<uint64_t> reserved { localMark };
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
     uint64_t packetId = 0;
     if (version > SOFTWARE_VERSION_RELEASE_2_0) {
@@ -1612,8 +1604,8 @@ void SingleVerDataSync::SetAckPacket(DataAckPacket &ackPacket, SingleVerSyncTask
     ackPacket.SetVersion(version);
 }
 
-int SingleVerDataSync::GetReSendData(SyncEntry &syncData, SingleVerSyncTaskContext *context,
-    DataSyncReSendInfo reSendInfo)
+int SingleVerDataSync::GetReSendData(
+    SyncEntry& syncData, SingleVerSyncTaskContext* context, DataSyncReSendInfo reSendInfo)
 {
     int mode = SyncOperation::TransferSyncMode(context->GetMode());
     if (mode == SyncModeType::PULL) {
@@ -1621,18 +1613,20 @@ int SingleVerDataSync::GetReSendData(SyncEntry &syncData, SingleVerSyncTaskConte
     }
     ContinueToken token = nullptr;
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
-    size_t packetSize = (version > SOFTWARE_VERSION_RELEASE_2_0) ?
-        DBConstant::MAX_HPMODE_PACK_ITEM_SIZE : DBConstant::MAX_NORMAL_PACK_ITEM_SIZE;
+    size_t packetSize = (version > SOFTWARE_VERSION_RELEASE_2_0) ? DBConstant::MAX_HPMODE_PACK_ITEM_SIZE
+                                                                 : DBConstant::MAX_NORMAL_PACK_ITEM_SIZE;
     DataSizeSpecInfo reSendDataSizeInfo = GetDataSizeSpecInfo(packetSize);
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
     int errCode;
     if (curType != SyncType::QUERY_SYNC_TYPE) {
-        errCode = storage_->GetSyncData(reSendInfo.start, reSendInfo.end + 1, syncData.entries, token,
-            reSendDataSizeInfo);
+        errCode =
+            storage_->GetSyncData(reSendInfo.start, reSendInfo.end + 1, syncData.entries, token, reSendDataSizeInfo);
     } else {
         QuerySyncObject queryObj = context->GetQuery();
-        errCode = storage_->GetSyncData(queryObj, SyncTimeRange { reSendInfo.start, reSendInfo.deleteDataStart,
-            reSendInfo.end + 1, reSendInfo.deleteDataEnd + 1 }, reSendDataSizeInfo, token, syncData.entries);
+        errCode = storage_->GetSyncData(queryObj,
+            SyncTimeRange {
+                reSendInfo.start, reSendInfo.deleteDataStart, reSendInfo.end + 1, reSendInfo.deleteDataEnd + 1 },
+            reSendDataSizeInfo, token, syncData.entries);
     }
     if (token != nullptr) {
         storage_->ReleaseContinueToken(token);
@@ -1658,8 +1652,8 @@ int SingleVerDataSync::GetReSendData(SyncEntry &syncData, SingleVerSyncTaskConte
     (void)storage_->GetCompressionOption(needCompressOnSync, compressionRate);
     CompressAlgorithm remoteAlgo = context->ChooseCompressAlgo();
     if (needCompressOnSync && remoteAlgo != CompressAlgorithm::NONE) {
-        int compressCode = GenericSingleVerKvEntry::Compress(syncData.entries, syncData.compressedEntries,
-            { remoteAlgo, version });
+        int compressCode =
+            GenericSingleVerKvEntry::Compress(syncData.entries, syncData.compressedEntries, { remoteAlgo, version });
         if (compressCode != E_OK) {
             return compressCode;
         }
@@ -1667,7 +1661,7 @@ int SingleVerDataSync::GetReSendData(SyncEntry &syncData, SingleVerSyncTaskConte
     return errCode;
 }
 
-int SingleVerDataSync::RemoveDeviceDataIfNeed(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::RemoveDeviceDataIfNeed(SingleVerSyncTaskContext* context)
 {
     if (context->GetRemoteSoftwareVersion() <= SOFTWARE_VERSION_RELEASE_3_0) {
         return E_OK;
@@ -1701,14 +1695,13 @@ void SingleVerDataSync::UpdateMtuSize()
     mtuSize_ = communicateHandle_->GetCommunicatorMtuSize(deviceId_) * 9 / 10; // get the 9/10 of the size
 }
 
-void SingleVerDataSync::FillRequestReSendPacket(const SingleVerSyncTaskContext *context, DataRequestPacket *packet,
-    DataSyncReSendInfo reSendInfo, SyncEntry &syncData, int sendCode)
+void SingleVerDataSync::FillRequestReSendPacket(const SingleVerSyncTaskContext* context, DataRequestPacket* packet,
+    DataSyncReSendInfo reSendInfo, SyncEntry& syncData, int sendCode)
 {
     SingleVerDataSyncUtils::SetDataRequestCommonInfo(*context, *storage_, *packet, metadata_);
     SyncType curType = (context->IsQuerySync()) ? SyncType::QUERY_SYNC_TYPE : SyncType::MANUAL_FULL_SYNC_TYPE;
     WaterMark peerMark = 0;
-    GetPeerWaterMark(curType, context->GetQuerySyncId(), context->GetDeviceId(),
-        peerMark);
+    GetPeerWaterMark(curType, context->GetQuerySyncId(), context->GetDeviceId(), peerMark);
     uint32_t version = std::min(context->GetRemoteSoftwareVersion(), SOFTWARE_VERSION_CURRENT);
     // transfer reSend mode, RESPONSE_PULL transfer to push or query push
     // PUSH_AND_PULL mode which sequenceId lager than first transfer to push or query push
@@ -1733,7 +1726,7 @@ void SingleVerDataSync::FillRequestReSendPacket(const SingleVerSyncTaskContext *
     }
     packet->SetQueryId(context->GetQuerySyncId());
     if (version > SOFTWARE_VERSION_RELEASE_2_0) {
-        std::vector<uint64_t> reserved {reSendInfo.packetId};
+        std::vector<uint64_t> reserved { reSendInfo.packetId };
         packet->SetReserved(reserved);
     }
     if (reSendMode == SyncModeType::PULL || reSendMode == SyncModeType::QUERY_PULL) {
@@ -1756,11 +1749,11 @@ DataSizeSpecInfo SingleVerDataSync::GetDataSizeSpecInfo(size_t packetSize)
     uint8_t compressionRate = DBConstant::DEFAULT_COMPTRESS_RATE;
     (void)storage_->GetCompressionOption(needCompressOnSync, compressionRate);
     uint32_t blockSize = std::min(static_cast<uint32_t>(DBConstant::MAX_SYNC_BLOCK_SIZE),
-        mtuSize_ * 100 / compressionRate);  // compressionRate max is 100
-    return {blockSize, packetSize};
+        mtuSize_ * 100 / compressionRate); // compressionRate max is 100
+    return { blockSize, packetSize };
 }
 
-int SingleVerDataSync::InterceptData(SyncEntry &syncEntry)
+int SingleVerDataSync::InterceptData(SyncEntry& syncEntry)
 {
     if (storage_ == nullptr) {
         LOGE("Invalid DB. Can not intercept data.");
@@ -1773,7 +1766,7 @@ int SingleVerDataSync::InterceptData(SyncEntry &syncEntry)
     return storage_->InterceptData(syncEntry.entries, GetLocalDeviceName(), GetDeviceId(), true);
 }
 
-int SingleVerDataSync::ControlCmdStart(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::ControlCmdStart(SingleVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -1808,9 +1801,9 @@ int SingleVerDataSync::ControlCmdStart(SingleVerSyncTaskContext *context)
     return errCode;
 }
 
-int SingleVerDataSync::ControlCmdRequestRecv(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::ControlCmdRequestRecv(SingleVerSyncTaskContext* context, const Message* message)
 {
-    const ControlRequestPacket *packet = message->GetObject<ControlRequestPacket>();
+    const ControlRequestPacket* packet = message->GetObject<ControlRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1828,7 +1821,7 @@ int SingleVerDataSync::ControlCmdRequestRecv(SingleVerSyncTaskContext *context, 
     return errCode;
 }
 
-int SingleVerDataSync::ControlCmdAckRecv(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::ControlCmdAckRecv(SingleVerSyncTaskContext* context, const Message* message)
 {
     std::shared_ptr<SubscribeManager> subManager = context->GetSubscribeManager();
     if (subManager == nullptr) {
@@ -1839,7 +1832,7 @@ int SingleVerDataSync::ControlCmdAckRecv(SingleVerSyncTaskContext *context, cons
         SingleVerDataSyncUtils::ControlAckErrorHandle(context, subManager);
         return errCode;
     }
-    const ControlAckPacket *packet = message->GetObject<ControlAckPacket>();
+    const ControlAckPacket* packet = message->GetObject<ControlAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1864,15 +1857,14 @@ int SingleVerDataSync::ControlCmdAckRecv(SingleVerSyncTaskContext *context, cons
     return -E_NO_DATA_SEND; // means control msg send finished
 }
 
-int SingleVerDataSync::ControlCmdStartCheck(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::ControlCmdStartCheck(SingleVerSyncTaskContext* context)
 {
     if ((context->GetMode() != SyncModeType::SUBSCRIBE_QUERY) &&
         (context->GetMode() != SyncModeType::UNSUBSCRIBE_QUERY)) {
         LOGE("[ControlCmdStartCheck] not support controlCmd");
         return -E_INVALID_ARGS;
     }
-    if (context->GetMode() == SyncModeType::SUBSCRIBE_QUERY &&
-        context->GetQuery().HasInKeys() &&
+    if (context->GetMode() == SyncModeType::SUBSCRIBE_QUERY && context->GetQuery().HasInKeys() &&
         context->IsNotSupportAbility(SyncConfig::INKEYS_QUERY)) {
         return -E_NOT_SUPPORT;
     }
@@ -1888,9 +1880,9 @@ int SingleVerDataSync::ControlCmdStartCheck(SingleVerSyncTaskContext *context)
     return E_OK;
 }
 
-int SingleVerDataSync::SendControlPacket(ControlRequestPacket *packet, SingleVerSyncTaskContext *context)
+int SingleVerDataSync::SendControlPacket(ControlRequestPacket* packet, SingleVerSyncTaskContext* context)
 {
-    Message *message = new (std::nothrow) Message(CONTROL_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(CONTROL_SYNC_MESSAGE);
     if (message == nullptr) {
         LOGE("[DataSync][SendControlPacket] new message error");
         delete packet;
@@ -1907,11 +1899,10 @@ int SingleVerDataSync::SendControlPacket(ControlRequestPacket *packet, SingleVer
         LOGE("[DataSync][SendControlPacket] set external object failed errCode=%d", errCode);
         return errCode;
     }
-    SingleVerDataSyncUtils::SetMessageHeadInfo(*message, TYPE_REQUEST, context->GetDeviceId(),
-        context->GetSequenceId(), context->GetRequestSessionId());
-    CommErrHandler handler = [this, context, sessionId = message->GetSessionId()](int ret) {
-        SyncTaskContext::CommErrHandlerFunc(ret, context, sessionId);
-    };
+    SingleVerDataSyncUtils::SetMessageHeadInfo(
+        *message, TYPE_REQUEST, context->GetDeviceId(), context->GetSequenceId(), context->GetRequestSessionId());
+    CommErrHandler handler = [this, context, sessionId = message->GetSessionId()](
+                                 int ret) { SyncTaskContext::CommErrHandlerFunc(ret, context, sessionId); };
     errCode = Send(context, message, handler, packetLen);
     if (errCode != E_OK) {
         delete message;
@@ -1920,10 +1911,10 @@ int SingleVerDataSync::SendControlPacket(ControlRequestPacket *packet, SingleVer
     return errCode;
 }
 
-int SingleVerDataSync::SendControlAck(SingleVerSyncTaskContext *context, const Message *message, int32_t recvCode,
-    uint32_t controlCmdType, const CommErrHandler &handler)
+int SingleVerDataSync::SendControlAck(SingleVerSyncTaskContext* context, const Message* message, int32_t recvCode,
+    uint32_t controlCmdType, const CommErrHandler& handler)
 {
-    Message *ackMessage = new (std::nothrow) Message(message->GetMessageId());
+    Message* ackMessage = new (std::nothrow) Message(message->GetMessageId());
     if (ackMessage == nullptr) {
         LOGE("[DataSync][SendControlAck] new message error");
         return -E_OUT_OF_MEMORY;
@@ -1938,8 +1929,8 @@ int SingleVerDataSync::SendControlAck(SingleVerSyncTaskContext *context, const M
         LOGE("[DataSync][SendControlAck] set copied object failed, errcode=%d", errCode);
         return errCode;
     }
-    SingleVerDataSyncUtils::SetMessageHeadInfo(*ackMessage, TYPE_RESPONSE, context->GetDeviceId(),
-        message->GetSequenceId(), message->GetSessionId());
+    SingleVerDataSyncUtils::SetMessageHeadInfo(
+        *ackMessage, TYPE_RESPONSE, context->GetDeviceId(), message->GetSequenceId(), message->GetSessionId());
     errCode = Send(context, ackMessage, handler, 0);
     if (errCode != E_OK) {
         delete ackMessage;
@@ -1948,12 +1939,12 @@ int SingleVerDataSync::SendControlAck(SingleVerSyncTaskContext *context, const M
     return errCode;
 }
 
-int SingleVerDataSync::ControlCmdRequestRecvPre(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::ControlCmdRequestRecvPre(SingleVerSyncTaskContext* context, const Message* message)
 {
     if (context == nullptr || message == nullptr) {
         return -E_INVALID_ARGS;
     }
-    const ControlRequestPacket *packet = message->GetObject<ControlRequestPacket>();
+    const ControlRequestPacket* packet = message->GetObject<ControlRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1968,8 +1959,8 @@ int SingleVerDataSync::ControlCmdRequestRecvPre(SingleVerSyncTaskContext *contex
     return E_OK;
 }
 
-int SingleVerDataSync::SubscribeRequestRecvPre(SingleVerSyncTaskContext *context, const SubscribeRequest *packet,
-    const Message *message)
+int SingleVerDataSync::SubscribeRequestRecvPre(
+    SingleVerSyncTaskContext* context, const SubscribeRequest* packet, const Message* message)
 {
     uint32_t controlCmdType = packet->GetcontrolCmdType();
     if (controlCmdType != ControlCmdType::SUBSCRIBE_QUERY_CMD) {
@@ -1985,8 +1976,8 @@ int SingleVerDataSync::SubscribeRequestRecvPre(SingleVerSyncTaskContext *context
             return -E_WAIT_NEXT_MESSAGE;
         }
     }
-    int mode = SingleVerDataSyncUtils::GetModeByControlCmdType(
-        static_cast<ControlCmdType>(packet->GetcontrolCmdType()));
+    int mode =
+        SingleVerDataSyncUtils::GetModeByControlCmdType(static_cast<ControlCmdType>(packet->GetcontrolCmdType()));
     if (mode >= SyncModeType::INVALID_MODE) {
         LOGE("[SingleVerDataSync] invalid mode");
         SendControlAck(context, message, -E_INVALID_ARGS, controlCmdType);
@@ -2000,9 +1991,9 @@ int SingleVerDataSync::SubscribeRequestRecvPre(SingleVerSyncTaskContext *context
     return errCode;
 }
 
-int SingleVerDataSync::SubscribeRequestRecv(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::SubscribeRequestRecv(SingleVerSyncTaskContext* context, const Message* message)
 {
-    const SubscribeRequest *packet = message->GetObject<SubscribeRequest>();
+    const SubscribeRequest* packet = message->GetObject<SubscribeRequest>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -2047,9 +2038,9 @@ int SingleVerDataSync::SubscribeRequestRecv(SingleVerSyncTaskContext *context, c
     return errCode;
 }
 
-int SingleVerDataSync::UnsubscribeRequestRecv(SingleVerSyncTaskContext *context, const Message *message)
+int SingleVerDataSync::UnsubscribeRequestRecv(SingleVerSyncTaskContext* context, const Message* message)
 {
-    const SubscribeRequest *packet = message->GetObject<SubscribeRequest>();
+    const SubscribeRequest* packet = message->GetObject<SubscribeRequest>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -2085,13 +2076,12 @@ int SingleVerDataSync::UnsubscribeRequestRecv(SingleVerSyncTaskContext *context,
     return errCode;
 }
 
-void SingleVerDataSync::PutDataMsg(Message *message)
+void SingleVerDataSync::PutDataMsg(Message* message)
 {
     return msgSchedule_.PutMsg(message);
 }
 
-Message *SingleVerDataSync::MoveNextDataMsg(SingleVerSyncTaskContext *context, bool &isNeedHandle,
-    bool &isNeedContinue)
+Message* SingleVerDataSync::MoveNextDataMsg(SingleVerSyncTaskContext* context, bool& isNeedHandle, bool& isNeedContinue)
 {
     return msgSchedule_.MoveNextMsg(context, isNeedHandle, isNeedContinue);
 }
@@ -2101,7 +2091,7 @@ bool SingleVerDataSync::IsNeedReloadQueue()
     return msgSchedule_.IsNeedReloadQueue();
 }
 
-void SingleVerDataSync::ScheduleInfoHandle(bool isNeedHandleStatus, bool isNeedClearMap, const Message *message)
+void SingleVerDataSync::ScheduleInfoHandle(bool isNeedHandleStatus, bool isNeedClearMap, const Message* message)
 {
     msgSchedule_.ScheduleInfoHandle(isNeedHandleStatus, isNeedClearMap, message);
 }
@@ -2111,7 +2101,7 @@ void SingleVerDataSync::ClearDataMsg()
     msgSchedule_.ClearMsg();
 }
 
-int SingleVerDataSync::QuerySyncCheck(SingleVerSyncTaskContext *context)
+int SingleVerDataSync::QuerySyncCheck(SingleVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -2128,8 +2118,8 @@ int SingleVerDataSync::QuerySyncCheck(SingleVerSyncTaskContext *context)
     return E_OK;
 }
 
-void SingleVerDataSync::RemoveSubscribeIfNeed(const std::string &queryId,
-    const std::shared_ptr<SubscribeManager> &subscribeManager)
+void SingleVerDataSync::RemoveSubscribeIfNeed(
+    const std::string& queryId, const std::shared_ptr<SubscribeManager>& subscribeManager)
 {
     if (!subscribeManager->IsQueryExistSubscribe(queryId)) {
         storage_->RemoveSubscribe(queryId);

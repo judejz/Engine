@@ -43,14 +43,11 @@ public:
         RsVulkanInterface& mVkContext;
         VkSemaphore mSemaphore;
         int mFenceFd;
-        
+
         int mRefs = 2; // 2 : both skia and rs hold fence fd
         CallbackSemaphoreInfo(RsVulkanInterface& vkContext, VkSemaphore semaphore, int fenceFd)
-            : mVkContext(vkContext),
-            mSemaphore(semaphore),
-            mFenceFd(fenceFd)
-        {
-        }
+            : mVkContext(vkContext), mSemaphore(semaphore), mFenceFd(fenceFd)
+        {}
 
         static void DestroyCallbackRefs(void* context)
         {
@@ -65,12 +62,15 @@ public:
             }
         }
     };
-    template <class T>
+    template<class T>
     class Func {
     public:
         using Proto = T;
         explicit Func(T proc = nullptr) : func_(proc) {}
-        ~Func() { func_ = nullptr; }
+        ~Func()
+        {
+            func_ = nullptr;
+        }
 
         Func operator=(T proc)
         {
@@ -84,8 +84,15 @@ public:
             return *this;
         }
 
-        operator bool() const { return func_ != nullptr; }
-        operator T() const { return func_; }
+        operator bool() const
+        {
+            return func_ != nullptr;
+        }
+        operator T() const
+        {
+            return func_;
+        }
+
     private:
         T func_;
     };
@@ -187,8 +194,7 @@ public:
         return backendContext_.fQueue;
     }
 
-    inline const GrVkBackendContext& GetGrVkBackendContext(
-        bool useHBackendContext = false) const noexcept
+    inline const GrVkBackendContext& GetGrVkBackendContext(bool useHBackendContext = false) const noexcept
     {
         return useHBackendContext ? hbackendContext_ : backendContext_;
     }
@@ -198,8 +204,8 @@ public:
         return std::to_string(VK_API_VERSION_1_2);
     }
 
-    std::shared_ptr<Drawing::GPUContext> CreateDrawingContext(bool independentContext = false,
-        bool isProtected = false);
+    std::shared_ptr<Drawing::GPUContext> CreateDrawingContext(
+        bool independentContext = false, bool isProtected = false);
     std::shared_ptr<Drawing::GPUContext> GetDrawingContext();
 
     std::shared_ptr<Drawing::GPUContext> GetHardWareGrContext() const
@@ -216,7 +222,8 @@ public:
     void SendSemaphoreWithFd(VkSemaphore semaphore, int fenceFd);
     void DestroyAllSemaphoreFence();
 
-friend class RsVulkanContext;
+    friend class RsVulkanContext;
+
 private:
     std::mutex vkMutex_;
     std::mutex graphicsQueueMutex_;
@@ -234,25 +241,23 @@ private:
     VkPhysicalDeviceSamplerYcbcrConversionFeatures ycbcrFeature_;
     GrVkExtensions skVkExtensions_;
     RsVulkanMemStat mVkMemStat;
-    
+
     std::shared_ptr<Drawing::GPUContext> hcontext_ = nullptr;
     // static thread_local GrVkBackendContext backendContext_;
     GrVkBackendContext backendContext_;
     GrVkBackendContext hbackendContext_;
 
-    RsVulkanInterface(const RsVulkanInterface &) = delete;
-    RsVulkanInterface &operator=(const RsVulkanInterface &) = delete;
+    RsVulkanInterface(const RsVulkanInterface&) = delete;
+    RsVulkanInterface& operator=(const RsVulkanInterface&) = delete;
 
-    RsVulkanInterface(RsVulkanInterface &&) = delete;
-    RsVulkanInterface &operator=(RsVulkanInterface &&) = delete;
+    RsVulkanInterface(RsVulkanInterface&&) = delete;
+    RsVulkanInterface& operator=(RsVulkanInterface&&) = delete;
 
     bool OpenLibraryHandle();
     bool SetupLoaderProcAddresses();
     bool CloseLibraryHandle();
     bool SetupDeviceProcAddresses(VkDevice device);
-    PFN_vkVoidFunction AcquireProc(
-        const char* proc_name,
-        const VkInstance& instance) const;
+    PFN_vkVoidFunction AcquireProc(const char* proc_name, const VkInstance& instance) const;
     PFN_vkVoidFunction AcquireProc(const char* proc_name, const VkDevice& device) const;
     std::shared_ptr<Drawing::GPUContext> CreateNewDrawingContext(bool isProtected = false);
     std::shared_ptr<MemoryHandler> memHandler_;
@@ -272,10 +277,10 @@ public:
     ~RsVulkanContext() {};
 
     RsVulkanContext(const RsVulkanContext&) = delete;
-    RsVulkanContext &operator=(const RsVulkanContext&) = delete;
+    RsVulkanContext& operator=(const RsVulkanContext&) = delete;
 
     RsVulkanContext(const RsVulkanContext&&) = delete;
-    RsVulkanContext &operator=(const RsVulkanContext&&) = delete;
+    RsVulkanContext& operator=(const RsVulkanContext&&) = delete;
 
     void SetIsProtected(bool isProtected);
 
@@ -311,8 +316,7 @@ public:
         return GetRsVulkanInterface().GetQueue();
     }
 
-    inline const GrVkBackendContext& GetGrVkBackendContext(
-        bool useHBackendContext = false) noexcept
+    inline const GrVkBackendContext& GetGrVkBackendContext(bool useHBackendContext = false) noexcept
     {
         return GetRsVulkanInterface().GetGrVkBackendContext(useHBackendContext);
     }
@@ -327,8 +331,8 @@ public:
 
     void ClearGrContext(bool isProtected = false);
 
-    static VKAPI_ATTR VkResult HookedVkQueueSubmit(VkQueue queue, uint32_t submitCount,
-        VkSubmitInfo* pSubmits, VkFence fence);
+    static VKAPI_ATTR VkResult HookedVkQueueSubmit(
+        VkQueue queue, uint32_t submitCount, VkSubmitInfo* pSubmits, VkFence fence);
 
     static VKAPI_ATTR VkResult HookedVkQueueSignalReleaseImageOHOS(VkQueue queue, uint32_t waitSemaphoreCount,
         const VkSemaphore* pWaitSemaphores, VkImage image, int32_t* pNativeFenceFd);

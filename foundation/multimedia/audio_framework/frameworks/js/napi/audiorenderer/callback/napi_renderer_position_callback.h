@@ -29,8 +29,8 @@ class NapiRendererPositionCallback : public RendererPositionCallback {
 public:
     explicit NapiRendererPositionCallback(napi_env env);
     virtual ~NapiRendererPositionCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void OnMarkReached(const int64_t &framePosition) override;
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
+    void OnMarkReached(const int64_t& framePosition) override;
 
 private:
     struct RendererPositionJsCallback {
@@ -39,13 +39,13 @@ private:
         int64_t position = 0;
     };
 
-    static void WorkCallbackRendererPositionDone(uv_work_t *work, int status);
-    void OnJsRendererPositionCallback(std::unique_ptr<RendererPositionJsCallback> &jsCb);
+    static void WorkCallbackRendererPositionDone(uv_work_t* work, int status);
+    void OnJsRendererPositionCallback(std::unique_ptr<RendererPositionJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     std::shared_ptr<AutoRef> renderPositionCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // NAPI_RENDERER_POSITION_CALLBACK_H

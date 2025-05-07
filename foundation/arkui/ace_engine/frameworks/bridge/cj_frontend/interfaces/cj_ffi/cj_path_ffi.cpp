@@ -20,7 +20,6 @@
 #include "core/common/container.h"
 #include "core/components_ng/pattern/shape/path_model_ng.h"
 
-
 using namespace OHOS::Ace;
 
 extern "C" {

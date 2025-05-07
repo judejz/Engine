@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace DistributedFS {
 struct AbilityHelper {
-    static AppExecFwk::Ability *GetJsAbility(napi_env env);
+    static AppExecFwk::Ability* GetJsAbility(napi_env env);
 };
 } // namespace DistributedFS
 } // namespace OHOS

@@ -237,8 +237,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest001, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -275,8 +275,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest002, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -320,8 +320,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest003, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -371,8 +371,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest004, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -427,8 +427,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest005, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -483,8 +483,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest006, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -539,8 +539,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest007, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -596,8 +596,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest008, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -636,7 +636,6 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest008, TestSize.Level1
     ASSERT_NE(checkboxContent, "");
 }
 
-
 /**
  * @tc.name: DialogTransitionTest009
  * @tc.desc: Test OverlayManager::ShowDialog->Set the dialog Id of the dialog box
@@ -653,8 +652,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest009, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -715,8 +714,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest010, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -774,8 +773,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest011, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -839,8 +838,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest012, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -890,8 +889,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest013, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.
@@ -959,8 +958,8 @@ HWTEST_F(OverlayDialogTransitionTestNg, DialogTransitionTest014, TestSize.Level1
     auto appearOpacityTransition = AceType::MakeRefPtr<NG::ChainedOpacityEffect>(opacity);
     NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
     auto disappearScaleTransition = AceType::MakeRefPtr<NG::ChainedScaleEffect>(scale);
-    dialogProperties.transitionEffect = AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition,
-        disappearScaleTransition);
+    dialogProperties.transitionEffect =
+        AceType::MakeRefPtr<NG::ChainedAsymmetricEffect>(appearOpacityTransition, disappearScaleTransition);
 
     /**
      * @tc.steps: step2. create overlayManager and call ShowDialog.

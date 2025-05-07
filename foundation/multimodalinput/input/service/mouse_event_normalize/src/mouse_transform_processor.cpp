@@ -85,8 +85,8 @@ int32_t MouseTransformProcessor::HandleMotionInner(struct libinput_event_pointer
         return RET_ERR;
     }
 
-    Offset offset = {libinput_event_pointer_get_dx_unaccelerated(data),
-        libinput_event_pointer_get_dy_unaccelerated(data)};
+    Offset offset = { libinput_event_pointer_get_dx_unaccelerated(data),
+        libinput_event_pointer_get_dy_unaccelerated(data) };
     auto displayInfo = WinMgr->GetPhysicalDisplay(cursorPos.displayId);
     CHKPR(displayInfo, ERROR_NULL_POINTER);
 #ifndef OHOS_BUILD_EMULATOR
@@ -100,11 +100,11 @@ int32_t MouseTransformProcessor::HandleMotionInner(struct libinput_event_pointer
     accelerated_.dy = cursorPos.cursorPos.y;
 
     if (type == LIBINPUT_EVENT_POINTER_MOTION_TOUCHPAD) {
-        ret = HandleMotionAccelerateTouchpad(&offset, WinMgr->GetMouseIsCaptureMode(),
-            &cursorPos.cursorPos.x, &cursorPos.cursorPos.y, GetTouchpadSpeed());
+        ret = HandleMotionAccelerateTouchpad(&offset, WinMgr->GetMouseIsCaptureMode(), &cursorPos.cursorPos.x,
+            &cursorPos.cursorPos.y, GetTouchpadSpeed());
     } else {
-        ret = HandleMotionAccelerate(&offset, WinMgr->GetMouseIsCaptureMode(),
-            &cursorPos.cursorPos.x, &cursorPos.cursorPos.y, globalPointerSpeed_);
+        ret = HandleMotionAccelerate(&offset, WinMgr->GetMouseIsCaptureMode(), &cursorPos.cursorPos.x,
+            &cursorPos.cursorPos.y, globalPointerSpeed_);
     }
     if (ret != RET_OK) {
         MMI_HILOGE("Failed to handle motion correction");
@@ -118,12 +118,12 @@ int32_t MouseTransformProcessor::HandleMotionInner(struct libinput_event_pointer
 #endif // OHOS_BUILD_EMULATOR
     WinMgr->UpdateAndAdjustMouseLocation(cursorPos.displayId, cursorPos.cursorPos.x, cursorPos.cursorPos.y);
     pointerEvent_->SetTargetDisplayId(cursorPos.displayId);
-    MMI_HILOGD("Change coordinate: x:%{public}.2f, y:%{public}.2f, currentDisplayId:%{public}d",
-        cursorPos.cursorPos.x, cursorPos.cursorPos.y, cursorPos.displayId);
+    MMI_HILOGD("Change coordinate: x:%{public}.2f, y:%{public}.2f, currentDisplayId:%{public}d", cursorPos.cursorPos.x,
+        cursorPos.cursorPos.y, cursorPos.displayId);
     return RET_OK;
 }
 
-void MouseTransformProcessor::CalculateOffset(Direction direction, Offset &offset)
+void MouseTransformProcessor::CalculateOffset(Direction direction, Offset& offset)
 {
     std::negate<double> neg;
     if (direction == DIRECTION90) {
@@ -195,8 +195,8 @@ int32_t MouseTransformProcessor::HandleButtonInner(struct libinput_event_pointer
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::HandleButtonValueInner(struct libinput_event_pointer *data, uint32_t button,
-    int32_t type)
+int32_t MouseTransformProcessor::HandleButtonValueInner(
+    struct libinput_event_pointer* data, uint32_t button, int32_t type)
 {
     CALL_DEBUG_ENTER;
     CHKPR(data, ERROR_NULL_POINTER);
@@ -247,8 +247,8 @@ int32_t MouseTransformProcessor::GetMouseScrollRows()
     return rows;
 }
 
-void MouseTransformProcessor::HandleTouchPadAxisState(libinput_pointer_axis_source source,
-    int32_t& direction, bool& tpScrollSwitch)
+void MouseTransformProcessor::HandleTouchPadAxisState(
+    libinput_pointer_axis_source source, int32_t& direction, bool& tpScrollSwitch)
 {
     bool scrollDirectionState = true;
 
@@ -329,7 +329,7 @@ int32_t MouseTransformProcessor::HandleAxisInner(struct libinput_event_pointer* 
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::HandleAxisBeginEndInner(struct libinput_event *event)
+int32_t MouseTransformProcessor::HandleAxisBeginEndInner(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, ERROR_NULL_POINTER);
@@ -363,7 +363,7 @@ int32_t MouseTransformProcessor::HandleAxisBeginEndInner(struct libinput_event *
     return RET_ERR;
 }
 
-void MouseTransformProcessor::HandleAxisPostInner(PointerEvent::PointerItem &pointerItem)
+void MouseTransformProcessor::HandleAxisPostInner(PointerEvent::PointerItem& pointerItem)
 {
     CALL_DEBUG_ENTER;
     CHKPV(pointerEvent_);
@@ -396,8 +396,8 @@ void MouseTransformProcessor::HandleAxisPostInner(PointerEvent::PointerItem &poi
     pointerEvent_->SetAgentWindowId(-1);
 }
 
-bool MouseTransformProcessor::HandlePostInner(struct libinput_event_pointer* data,
-    PointerEvent::PointerItem &pointerItem)
+bool MouseTransformProcessor::HandlePostInner(
+    struct libinput_event_pointer* data, PointerEvent::PointerItem& pointerItem)
 {
     CALL_DEBUG_ENTER;
     CHKPF(data);
@@ -439,7 +439,7 @@ bool MouseTransformProcessor::HandlePostInner(struct libinput_event_pointer* dat
     return true;
 }
 
-int32_t MouseTransformProcessor::Normalize(struct libinput_event *event)
+int32_t MouseTransformProcessor::Normalize(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, ERROR_NULL_POINTER);
@@ -493,7 +493,7 @@ int32_t MouseTransformProcessor::Normalize(struct libinput_event *event)
     return result;
 }
 
-int32_t MouseTransformProcessor::NormalizeRotateEvent(struct libinput_event *event, int32_t type, double angle)
+int32_t MouseTransformProcessor::NormalizeRotateEvent(struct libinput_event* event, int32_t type, double angle)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, ERROR_NULL_POINTER);
@@ -597,11 +597,11 @@ void MouseTransformProcessor::DumpInner()
     EventLogHelper::PrintEventData(pointerEvent_);
     auto device = InputDevMgr->GetInputDevice(pointerEvent_->GetDeviceId());
     CHKPV(device);
-    MMI_HILOGI("InputTracking id:%{public}d event created by:%{public}s", pointerEvent_->GetId(),
-        device->GetName().c_str());
+    MMI_HILOGI(
+        "InputTracking id:%{public}d event created by:%{public}s", pointerEvent_->GetId(), device->GetName().c_str());
 }
 
-void MouseTransformProcessor::Dump(int32_t fd, const std::vector<std::string> &args)
+void MouseTransformProcessor::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     PointerEvent::PointerItem item;
@@ -609,11 +609,11 @@ void MouseTransformProcessor::Dump(int32_t fd, const std::vector<std::string> &a
     pointerEvent_->GetPointerItem(pointerEvent_->GetPointerId(), item);
     mprintf(fd, "Mouse device state information:\t");
     mprintf(fd,
-            "PointerId:%d | SourceType:%s | PointerAction:%s | WindowX:%d | WindowY:%d | ButtonId:%d "
-            "| AgentWindowId:%d | TargetWindowId:%d | DownTime:%" PRId64 " | IsPressed:%s \t",
-            pointerEvent_->GetPointerId(), pointerEvent_->DumpSourceType(), pointerEvent_->DumpPointerAction(),
-            item.GetWindowX(), item.GetWindowY(), pointerEvent_->GetButtonId(), pointerEvent_->GetAgentWindowId(),
-            pointerEvent_->GetTargetWindowId(), item.GetDownTime(), item.IsPressed() ? "true" : "false");
+        "PointerId:%d | SourceType:%s | PointerAction:%s | WindowX:%d | WindowY:%d | ButtonId:%d "
+        "| AgentWindowId:%d | TargetWindowId:%d | DownTime:%" PRId64 " | IsPressed:%s \t",
+        pointerEvent_->GetPointerId(), pointerEvent_->DumpSourceType(), pointerEvent_->DumpPointerAction(),
+        item.GetWindowX(), item.GetWindowY(), pointerEvent_->GetButtonId(), pointerEvent_->GetAgentWindowId(),
+        pointerEvent_->GetTargetWindowId(), item.GetDownTime(), item.IsPressed() ? "true" : "false");
 }
 
 int32_t MouseTransformProcessor::SetMousePrimaryButton(int32_t primaryButton)
@@ -686,8 +686,8 @@ int32_t MouseTransformProcessor::SetPointerLocation(int32_t x, int32_t y)
     return RET_OK;
 }
 
-void MouseTransformProcessor::HandleTouchpadRightButton(struct libinput_event_pointer *data, const int32_t evenType,
-    uint32_t &button)
+void MouseTransformProcessor::HandleTouchpadRightButton(
+    struct libinput_event_pointer* data, const int32_t evenType, uint32_t& button)
 {
     // touchpad left click 280 -> 272
     if (button == BTN_RIGHT_MENUE_CODE) {
@@ -709,8 +709,8 @@ void MouseTransformProcessor::HandleTouchpadRightButton(struct libinput_event_po
     }
 }
 
-void MouseTransformProcessor::HandleTouchpadLeftButton(struct libinput_event_pointer *data, const int32_t evenType,
-    uint32_t &button)
+void MouseTransformProcessor::HandleTouchpadLeftButton(
+    struct libinput_event_pointer* data, const int32_t evenType, uint32_t& button)
 {
     // touchpad left click 280 -> 273
     if (button == BTN_RIGHT_MENUE_CODE) {
@@ -739,8 +739,8 @@ void MouseTransformProcessor::HandleTouchpadLeftButton(struct libinput_event_poi
     }
 }
 
-void MouseTransformProcessor::HandleTouchpadTwoFingerButton(struct libinput_event_pointer *data, const int32_t evenType,
-    uint32_t &button)
+void MouseTransformProcessor::HandleTouchpadTwoFingerButton(
+    struct libinput_event_pointer* data, const int32_t evenType, uint32_t& button)
 {
     // touchpad right click 273 -> 272
     if (button == MouseDeviceState::LIBINPUT_BUTTON_CODE::LIBINPUT_RIGHT_BUTTON_CODE &&
@@ -766,8 +766,8 @@ void MouseTransformProcessor::HandleTouchpadTwoFingerButton(struct libinput_even
     }
 }
 
-void MouseTransformProcessor::TransTouchpadRightButton(struct libinput_event_pointer *data, const int32_t evenType,
-    uint32_t &button)
+void MouseTransformProcessor::TransTouchpadRightButton(
+    struct libinput_event_pointer* data, const int32_t evenType, uint32_t& button)
 {
     int32_t switchTypeData = RIGHT_CLICK_TYPE_MIN;
     if (GetTouchpadRightClickType(switchTypeData) != RET_OK) {
@@ -805,13 +805,13 @@ int32_t MouseTransformProcessor::SetTouchpadScrollSwitch(bool switchFlag)
         MMI_HILOGE("Failed to set scroll switch flag to mem.");
         return RET_ERR;
     }
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_SCROLL_SETTING,
-        switchFlag);
+    DfxHisysevent::ReportTouchpadSettingState(
+        DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_SCROLL_SETTING, switchFlag);
 
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::GetTouchpadScrollSwitch(bool &switchFlag)
+int32_t MouseTransformProcessor::GetTouchpadScrollSwitch(bool& switchFlag)
 {
     std::string name = "scrollSwitch";
     if (GetConfigDataFromDatabase(name, switchFlag) != RET_OK) {
@@ -830,13 +830,12 @@ int32_t MouseTransformProcessor::SetTouchpadScrollDirection(bool state)
         return RET_ERR;
     }
 
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_SCROLL_DIR_SETTING,
-        state);
+    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_SCROLL_DIR_SETTING, state);
 
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::GetTouchpadScrollDirection(bool &state)
+int32_t MouseTransformProcessor::GetTouchpadScrollDirection(bool& state)
 {
     std::string name = "scrollDirection";
     if (GetConfigDataFromDatabase(name, state) != RET_OK) {
@@ -855,13 +854,12 @@ int32_t MouseTransformProcessor::SetTouchpadTapSwitch(bool switchFlag)
         return RET_ERR;
     }
 
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_TAP_SETTING,
-        switchFlag);
+    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_TAP_SETTING, switchFlag);
 
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::GetTouchpadTapSwitch(bool &switchFlag)
+int32_t MouseTransformProcessor::GetTouchpadTapSwitch(bool& switchFlag)
 {
     std::string name = "touchpadTap";
     if (GetConfigDataFromDatabase(name, switchFlag) != RET_OK) {
@@ -880,13 +878,13 @@ int32_t MouseTransformProcessor::SetTouchpadPointerSpeed(int32_t speed)
         return RET_ERR;
     }
 
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_POINTER_SPEED_SETTING,
-        speed);
+    DfxHisysevent::ReportTouchpadSettingState(
+        DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_POINTER_SPEED_SETTING, speed);
 
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::GetTouchpadPointerSpeed(int32_t &speed)
+int32_t MouseTransformProcessor::GetTouchpadPointerSpeed(int32_t& speed)
 {
     std::string name = "touchPadPointerSpeed";
     if (GetConfigDataFromDatabase(name, speed) != RET_OK) {
@@ -917,12 +915,11 @@ int32_t MouseTransformProcessor::SetTouchpadRightClickType(int32_t type)
         MMI_HILOGE("Failed to set right click type to mem.");
         return RET_ERR;
     }
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_RIGHT_CLICK_SETTING,
-        type);
+    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_RIGHT_CLICK_SETTING, type);
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::GetTouchpadRightClickType(int32_t &type)
+int32_t MouseTransformProcessor::GetTouchpadRightClickType(int32_t& type)
 {
     std::string name = "rightMenuSwitch";
     if (GetConfigDataFromDatabase(name, type) != RET_OK) {
@@ -938,23 +935,23 @@ int32_t MouseTransformProcessor::GetTouchpadRightClickType(int32_t &type)
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::PutConfigDataToDatabase(std::string &key, bool value)
+int32_t MouseTransformProcessor::PutConfigDataToDatabase(std::string& key, bool value)
 {
     return PREFERENCES_MGR->SetBoolValue(key, mouseFileName, value);
 }
 
-int32_t MouseTransformProcessor::GetConfigDataFromDatabase(std::string &key, bool &value)
+int32_t MouseTransformProcessor::GetConfigDataFromDatabase(std::string& key, bool& value)
 {
     value = PREFERENCES_MGR->GetBoolValue(key, true);
     return RET_OK;
 }
 
-int32_t MouseTransformProcessor::PutConfigDataToDatabase(std::string &key, int32_t value)
+int32_t MouseTransformProcessor::PutConfigDataToDatabase(std::string& key, int32_t value)
 {
     return PREFERENCES_MGR->SetIntValue(key, mouseFileName, value);
 }
 
-int32_t MouseTransformProcessor::GetConfigDataFromDatabase(std::string &key, int32_t &value)
+int32_t MouseTransformProcessor::GetConfigDataFromDatabase(std::string& key, int32_t& value)
 {
     int32_t defaultValue = value;
     value = PREFERENCES_MGR->GetIntValue(key, defaultValue);

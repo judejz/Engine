@@ -29,7 +29,7 @@ public:
 
     ~SocketRemoteInfo() = default;
 
-    void SetAddress(const std::string &address);
+    void SetAddress(const std::string& address);
 
     void SetFamily(sa_family_t family);
 
@@ -38,9 +38,9 @@ public:
     void SetSize(uint32_t size);
 
     void SetFamilyByStr(const std::string family);
-    [[nodiscard]] const std::string &GetAddress() const;
+    [[nodiscard]] const std::string& GetAddress() const;
 
-    [[nodiscard]] const std::string &GetFamily() const;
+    [[nodiscard]] const std::string& GetFamily() const;
 
     [[nodiscard]] uint16_t GetPort() const;
 

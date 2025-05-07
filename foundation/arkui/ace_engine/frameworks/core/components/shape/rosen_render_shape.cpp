@@ -80,8 +80,7 @@ Size RosenRenderShape::CreateRect()
     SkRect rect =
         SkRect::MakeLTRB(0.0f, 0.0f, NormalizePercentToPx(width_, false), NormalizePercentToPx(height_, true));
 #else
-    RSRect rect =
-        RSRect(0.0f, 0.0f, NormalizePercentToPx(width_, false), NormalizePercentToPx(height_, true));
+    RSRect rect = RSRect(0.0f, 0.0f, NormalizePercentToPx(width_, false), NormalizePercentToPx(height_, true));
 #endif
     float topLeftRadiusX = GetFloatRadiusValue(topLeftRadius_.GetX(), topLeftRadius_.GetY(), false);
     float topLeftRadiusY = GetFloatRadiusValue(topLeftRadius_.GetY(), topLeftRadius_.GetX(), true);
@@ -314,8 +313,8 @@ void RosenRenderShape::DrawStroke(RSCanvas* canvas, const RSPath& path)
                 intervals[i] = static_cast<RSScalar>(NormalizePercentToPx(lineDashState[i], false));
             }
             RSScalar phase = static_cast<RSScalar>(NormalizePercentToPx(strokeState_.GetStrokeDashOffset(), false));
-            strokePen.SetPathEffect(RSRecordingPathEffect::CreateDashPathEffect(intervals,
-                lineDashState.size(), phase));
+            strokePen.SetPathEffect(
+                RSRecordingPathEffect::CreateDashPathEffect(intervals, lineDashState.size(), phase));
         }
         canvas->AttachPen(strokePen);
         canvas->DrawPath(path);

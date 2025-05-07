@@ -34,17 +34,17 @@ public:
 
     ~NetworkExec() = delete;
 
-    static bool ExecGetType(GetTypeContext *context);
+    static bool ExecGetType(GetTypeContext* context);
 
-    static napi_value GetTypeCallback(GetTypeContext *context);
+    static napi_value GetTypeCallback(GetTypeContext* context);
 
-    static bool ExecSubscribe(SubscribeContext *context);
+    static bool ExecSubscribe(SubscribeContext* context);
 
-    static napi_value SubscribeCallback(SubscribeContext *context);
+    static napi_value SubscribeCallback(SubscribeContext* context);
 
-    static bool ExecUnsubscribe(UnsubscribeContext *context);
+    static bool ExecUnsubscribe(UnsubscribeContext* context);
 
-    static napi_value UnsubscribeCallback(UnsubscribeContext *context);
+    static napi_value UnsubscribeCallback(UnsubscribeContext* context);
 };
 } // namespace OHOS::NetManagerStandard
 

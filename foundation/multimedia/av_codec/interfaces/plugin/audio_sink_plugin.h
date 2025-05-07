@@ -35,7 +35,7 @@ namespace Plugins {
  */
 struct AudioSinkPlugin : public Plugins::PluginBase {
     /// constructor
-    explicit AudioSinkPlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit AudioSinkPlugin(std::string name) : PluginBase(std::move(name)) {}
     /**
      * @brief Get the mute operation set for the audio.
      *
@@ -116,7 +116,7 @@ struct AudioSinkPlugin : public Plugins::PluginBase {
      * @retval OK: Plugin GetAudioEffectMode succeeded.
      * @retval ERROR_INVALID_DATA: The value is not in the valid range.
      */
-    virtual Status GetAudioEffectMode(int32_t &effectMode) = 0;
+    virtual Status GetAudioEffectMode(int32_t& effectMode) = 0;
 
     /**
      * @brief Set the audio audioeffect mode.
@@ -229,7 +229,7 @@ struct AudioSinkPlugin : public Plugins::PluginBase {
 
     virtual int64_t GetPlayedOutDurationUs(int64_t nowUs) = 0;
 
-    virtual Status GetFramePosition(int32_t &framePosition) = 0;
+    virtual Status GetFramePosition(int32_t& framePosition) = 0;
 
     virtual void SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver>& receiver) = 0;
 
@@ -256,11 +256,11 @@ struct AudioSinkPlugin : public Plugins::PluginBase {
 struct AudioSinkPluginDef : public Plugins::PluginDefBase {
     AudioSinkPluginDef()
     {
-        apiVersion = AUDIO_SINK_API_VERSION; ///< Audio sink plugin version.
+        apiVersion = AUDIO_SINK_API_VERSION;          ///< Audio sink plugin version.
         pluginType = Plugins::PluginType::AUDIO_SINK; ///< Plugin type, MUST be AUDIO_SINK.
     }
 };
-} // namespace Plugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_PLUGIN_INTF_AUDIO_SINK_PLUGIN_H

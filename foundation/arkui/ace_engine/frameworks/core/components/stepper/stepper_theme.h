@@ -48,7 +48,7 @@ public:
             if (!themeConstants) {
                 return theme;
             }
-            
+
             auto themeStyle = themeConstants->GetThemeStyle();
             if (themeStyle) {
                 auto pattern = themeStyle->GetAttr<RefPtr<ThemeStyle>>("stepper_pattern", nullptr);
@@ -70,8 +70,8 @@ public:
                     theme->focusBorderWidth_ = STEPPER_FOCUSED_BORDER_WIDTH;
                     theme->controlMargin_ = STEPPER_SCREEN_MARGIN;
 
-                    theme->textStyle_.SetFontWeight(FontWeight(pattern->GetAttr<int>("stepper_text_fontweight",
-                        static_cast<int32_t>(FontWeight::W500))));
+                    theme->textStyle_.SetFontWeight(FontWeight(
+                        pattern->GetAttr<int>("stepper_text_fontweight", static_cast<int32_t>(FontWeight::W500))));
                     theme->textStyle_.SetFontStyle(FontStyle::NORMAL);
                     theme->textStyle_.SetTextDecoration(TextDecoration::NONE);
                     std::vector<std::string> families;

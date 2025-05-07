@@ -32,7 +32,7 @@ public:
         return SyncStateMachine::ExecNextTask();
     }
 
-    int CallTimeMarkSyncRecv(const Message *inMsg)
+    int CallTimeMarkSyncRecv(const Message* inMsg)
     {
         return SingleVerSyncStateMachine::TimeMarkSyncRecv(inMsg);
     }
@@ -96,4 +96,4 @@ public:
     MOCK_METHOD0(DoTimeSync, Event());
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SINGLE_VER_STATE_MACHINE_H
+#endif // #define MOCK_SINGLE_VER_STATE_MACHINE_H

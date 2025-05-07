@@ -22,9 +22,9 @@
 using namespace OHOS::Media;
 namespace OHOS {
 namespace MediaAVCodec {
-int32_t CodecClient::Create(const sptr<IStandardCodecService> &ipcProxy, std::shared_ptr<ICodecService> &codec)
+int32_t CodecClient::Create(const sptr<IStandardCodecService>& ipcProxy, std::shared_ptr<ICodecService>& codec)
 {
-    OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecClient"};
+    OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecClient" };
     CHECK_AND_RETURN_RET_LOG(ipcProxy != nullptr, AVCS_ERR_INVALID_VAL, "Ipc proxy is nullptr.");
 
     codec = std::make_shared<CodecClient>(ipcProxy);
@@ -38,7 +38,7 @@ int32_t CodecClient::Create(const sptr<IStandardCodecService> &ipcProxy, std::sh
     return AVCS_ERR_OK;
 }
 
-CodecClient::CodecClient(const sptr<IStandardCodecService> &ipcProxy)
+CodecClient::CodecClient(const sptr<IStandardCodecService>& ipcProxy)
     : codecProxy_(ipcProxy), syncMutex_(std::make_shared<std::recursive_mutex>())
 {
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -81,7 +81,7 @@ int32_t CodecClient::CreateListenerObject()
         UpdateGeneration();
         AVCODEC_LOGI("Succeed");
     }
-    static_cast<CodecServiceProxy *>(codecProxy_.GetRefPtr())->SetListener(listenerStub_);
+    static_cast<CodecServiceProxy*>(codecProxy_.GetRefPtr())->SetListener(listenerStub_);
     return ret;
 }
 
@@ -93,7 +93,7 @@ void CodecClient::InitLabel(AVCodecType type)
         std::lock_guard<std::mutex> lock(g_mutex);
         uid_ = ++g_uid;
     }
-    auto &label = const_cast<OHOS::HiviewDFX::HiLogLabel &>(LABEL);
+    auto& label = const_cast<OHOS::HiviewDFX::HiLogLabel&>(LABEL);
     switch (type) {
         case AVCODEC_TYPE_VIDEO_ENCODER:
             tag_ = "EncClient[";
@@ -108,7 +108,7 @@ void CodecClient::InitLabel(AVCodecType type)
     tag_ += std::to_string(uid_) + "]";
     label.tag = tag_.c_str();
     if (codecProxy_ != nullptr) {
-        static_cast<CodecServiceProxy *>(codecProxy_.GetRefPtr())->InitLabel(uid_);
+        static_cast<CodecServiceProxy*>(codecProxy_.GetRefPtr())->InitLabel(uid_);
     }
     if (listenerStub_ != nullptr) {
         listenerStub_->InitLabel(uid_);
@@ -116,8 +116,8 @@ void CodecClient::InitLabel(AVCodecType type)
     type_ = type;
 }
 
-int32_t CodecClient::Init(AVCodecType type, bool isMimeType, const std::string &name,
-                          Meta &callerInfo, API_VERSION apiVersion)
+int32_t CodecClient::Init(
+    AVCodecType type, bool isMimeType, const std::string& name, Meta& callerInfo, API_VERSION apiVersion)
 {
     (void)apiVersion;
     using namespace OHOS::Media;
@@ -139,13 +139,13 @@ int32_t CodecClient::Init(AVCodecType type, bool isMimeType, const std::string &
     return ret;
 }
 
-int32_t CodecClient::Configure(const Format &format)
+int32_t CodecClient::Configure(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
 
     int32_t isSetParameterCb = (codecMode_ & CODEC_SET_PARAMETER_CALLBACK) != 0;
-    const_cast<Format &>(format).PutIntValue(Tag::VIDEO_ENCODER_ENABLE_SURFACE_INPUT_CALLBACK, isSetParameterCb);
+    const_cast<Format&>(format).PutIntValue(Tag::VIDEO_ENCODER_ENABLE_SURFACE_INPUT_CALLBACK, isSetParameterCb);
 
     int32_t ret = codecProxy_->Configure(format);
     EXPECT_AND_LOGI(ret == AVCS_ERR_OK, "Succeed");
@@ -181,8 +181,8 @@ int32_t CodecClient::Start()
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
-    CHECK_AND_RETURN_RET_LOG(codecMode_ != CODEC_SET_PARAMETER_CALLBACK, AVCS_ERR_INVALID_STATE,
-                             "Not get input surface.");
+    CHECK_AND_RETURN_RET_LOG(
+        codecMode_ != CODEC_SET_PARAMETER_CALLBACK, AVCS_ERR_INVALID_STATE, "Not get input surface.");
 
     SetNeedListen(true);
     int32_t ret = codecProxy_->Start();
@@ -297,8 +297,8 @@ int32_t CodecClient::QueueInputBuffer(uint32_t index, AVCodecBufferInfo info, AV
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
-    CHECK_AND_RETURN_RET_LOG(callbackMode_ == MEMORY_CALLBACK, AVCS_ERR_INVALID_STATE,
-                             "The callback of AVSharedMemory is invalid!");
+    CHECK_AND_RETURN_RET_LOG(
+        callbackMode_ == MEMORY_CALLBACK, AVCS_ERR_INVALID_STATE, "The callback of AVSharedMemory is invalid!");
     int32_t ret = codecProxy_->QueueInputBuffer(index, info, flag);
     EXPECT_AND_LOGD(ret == AVCS_ERR_OK, "Succeed. index:%{public}u", index);
     return ret;
@@ -308,8 +308,8 @@ int32_t CodecClient::QueueInputBuffer(uint32_t index)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
-    CHECK_AND_RETURN_RET_LOG(callbackMode_ == BUFFER_CALLBACK, AVCS_ERR_INVALID_STATE,
-                             "The callback of AVBuffer is invalid!");
+    CHECK_AND_RETURN_RET_LOG(
+        callbackMode_ == BUFFER_CALLBACK, AVCS_ERR_INVALID_STATE, "The callback of AVBuffer is invalid!");
 
     int32_t ret = codecProxy_->QueueInputBuffer(index);
     EXPECT_AND_LOGD(ret == AVCS_ERR_OK, "Succeed. index:%{public}u", index);
@@ -320,15 +320,15 @@ int32_t CodecClient::QueueInputParameter(uint32_t index)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
-    CHECK_AND_RETURN_RET_LOG(codecMode_ == CODEC_SURFACE_MODE_WITH_SETPARAMETER, AVCS_ERR_INVALID_STATE,
-                             "Is in invalid state!");
+    CHECK_AND_RETURN_RET_LOG(
+        codecMode_ == CODEC_SURFACE_MODE_WITH_SETPARAMETER, AVCS_ERR_INVALID_STATE, "Is in invalid state!");
 
     int32_t ret = codecProxy_->QueueInputParameter(index);
     EXPECT_AND_LOGD(ret == AVCS_ERR_OK, "Succeed. index:%{public}u", index);
     return ret;
 }
 
-int32_t CodecClient::GetOutputFormat(Format &format)
+int32_t CodecClient::GetOutputFormat(Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
@@ -345,7 +345,7 @@ int32_t CodecClient::GetOutputFormat(Format &format)
 }
 
 #ifdef SUPPORT_DRM
-int32_t CodecClient::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession, const bool svpFlag)
+int32_t CodecClient::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Server not exist");
@@ -374,15 +374,15 @@ int32_t CodecClient::RenderOutputBufferAtTime(uint32_t index, int64_t renderTime
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
     CHECK_AND_RETURN_RET_LOG(callbackMode_ != INVALID_CALLBACK, AVCS_ERR_INVALID_STATE, "The callback is invalid!");
     CHECK_AND_RETURN_RET_LOG(renderTimestampNs >= 0, AVCS_ERR_INVALID_VAL,
-                             "The renderTimestamp:%{public}" PRId64 " value error", renderTimestampNs);
+        "The renderTimestamp:%{public}" PRId64 " value error", renderTimestampNs);
 
     int32_t ret = codecProxy_->RenderOutputBufferAtTime(index, renderTimestampNs);
-    EXPECT_AND_LOGD(ret == AVCS_ERR_OK, "Succeed. index:%{public}u, renderTimestamp:%{public}" PRId64, index,
-                    renderTimestampNs);
+    EXPECT_AND_LOGD(
+        ret == AVCS_ERR_OK, "Succeed. index:%{public}u, renderTimestamp:%{public}" PRId64, index, renderTimestampNs);
     return ret;
 }
 
-int32_t CodecClient::SetParameter(const Format &format)
+int32_t CodecClient::SetParameter(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
@@ -392,56 +392,56 @@ int32_t CodecClient::SetParameter(const Format &format)
     return ret;
 }
 
-int32_t CodecClient::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t CodecClient::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_NO_MEMORY, "Callback is nullptr.");
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, AVCS_ERR_NO_MEMORY, "Listener stub is nullptr.");
     CHECK_AND_RETURN_RET_LOG(callbackMode_ == MEMORY_CALLBACK || callbackMode_ == INVALID_CALLBACK,
-                             AVCS_ERR_INVALID_STATE, "The callback of AVBuffer is already set!");
+        AVCS_ERR_INVALID_STATE, "The callback of AVBuffer is already set!");
     callbackMode_ = MEMORY_CALLBACK;
 
     callback_ = callback;
-    const std::shared_ptr<AVCodecCallback> &stubCallback = shared_from_this();
+    const std::shared_ptr<AVCodecCallback>& stubCallback = shared_from_this();
     listenerStub_->SetCallback(stubCallback);
     AVCODEC_LOGI("AVSharedMemory callback");
     return AVCS_ERR_OK;
 }
 
-int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_NO_MEMORY, "Callback is nullptr.");
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, AVCS_ERR_NO_MEMORY, "Listener stub is nullptr.");
     CHECK_AND_RETURN_RET_LOG(callbackMode_ == BUFFER_CALLBACK || callbackMode_ == INVALID_CALLBACK,
-                             AVCS_ERR_INVALID_STATE, "The callback of AVSharedMemory is already set!");
+        AVCS_ERR_INVALID_STATE, "The callback of AVSharedMemory is already set!");
     callbackMode_ = BUFFER_CALLBACK;
 
     videoCallback_ = callback;
-    const std::shared_ptr<MediaCodecCallback> &stubCallback = shared_from_this();
+    const std::shared_ptr<MediaCodecCallback>& stubCallback = shared_from_this();
     listenerStub_->SetCallback(stubCallback);
     AVCODEC_LOGI("AVBuffer callback");
     return AVCS_ERR_OK;
 }
 
-int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback)
+int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_NO_MEMORY, "Callback is nullptr.");
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, AVCS_ERR_NO_MEMORY, "Listener stub is nullptr.");
     CHECK_AND_RETURN_RET_LOG(!hasOnceConfigured_, AVCS_ERR_INVALID_STATE, "Need to configure encoder!");
-    CHECK_AND_RETURN_RET_LOG(paramWithAttrCallback_ == nullptr, AVCS_ERR_INVALID_STATE,
-                             "Already set parameter with atrribute callback!");
+    CHECK_AND_RETURN_RET_LOG(
+        paramWithAttrCallback_ == nullptr, AVCS_ERR_INVALID_STATE, "Already set parameter with atrribute callback!");
     codecMode_ |= CODEC_SET_PARAMETER_CALLBACK;
 
     paramCallback_ = callback;
-    const std::shared_ptr<MediaCodecParameterCallback> &stubCallback = shared_from_this();
+    const std::shared_ptr<MediaCodecParameterCallback>& stubCallback = shared_from_this();
     listenerStub_->SetCallback(stubCallback);
     AVCODEC_LOGI("Parameter callback");
     return AVCS_ERR_OK;
 }
 
-int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback)
+int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_NO_MEMORY, "Callback is nullptr.");
@@ -451,13 +451,13 @@ int32_t CodecClient::SetCallback(const std::shared_ptr<MediaCodecParameterWithAt
     codecMode_ |= CODEC_SET_PARAMETER_CALLBACK;
 
     paramWithAttrCallback_ = callback;
-    const std::shared_ptr<MediaCodecParameterWithAttrCallback> &stubCallback = shared_from_this();
+    const std::shared_ptr<MediaCodecParameterWithAttrCallback>& stubCallback = shared_from_this();
     listenerStub_->SetCallback(stubCallback);
     AVCODEC_LOGI("Parameter callback");
     return AVCS_ERR_OK;
 }
 
-int32_t CodecClient::GetInputFormat(Format &format)
+int32_t CodecClient::GetInputFormat(Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecProxy_ != nullptr, AVCS_ERR_NO_MEMORY, "Server not exist");
@@ -481,7 +481,7 @@ void CodecClient::UpdateGeneration()
     }
 }
 
-void CodecClient::UpdateFormat(Format &format)
+void CodecClient::UpdateFormat(Format& format)
 {
     if (format.ContainKey(Tag::VIDEO_STRIDE) || format.ContainKey(Tag::VIDEO_SLICE_HEIGHT)) {
         int32_t width = 0;
@@ -523,16 +523,16 @@ void CodecClient::OnError(AVCodecErrorType errorType, int32_t errorCode)
     }
 }
 
-void CodecClient::OnOutputFormatChanged(const Format &format)
+void CodecClient::OnOutputFormatChanged(const Format& format)
 {
     if (callback_ != nullptr) {
         if (converter_ != nullptr) {
             converter_->SetFormat(format);
-            converter_->GetFormat(const_cast<Format &>(format));
+            converter_->GetFormat(const_cast<Format&>(format));
         }
         callback_->OnOutputFormatChanged(format);
     } else if (videoCallback_ != nullptr) {
-        UpdateFormat(const_cast<Format &>(format));
+        UpdateFormat(const_cast<Format&>(format));
         videoCallback_->OnOutputFormatChanged(format);
     }
 }
@@ -543,8 +543,8 @@ void CodecClient::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVShare
     callback_->OnInputBufferAvailable(index, buffer);
 }
 
-void CodecClient::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                          std::shared_ptr<AVSharedMemory> buffer)
+void CodecClient::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     AVCODEC_LOGD("index:%{public}u", index);
     callback_->OnOutputBufferAvailable(index, info, flag, buffer);
@@ -568,8 +568,8 @@ void CodecClient::OnInputParameterAvailable(uint32_t index, std::shared_ptr<Form
     paramCallback_->OnInputParameterAvailable(index, parameter);
 }
 
-void CodecClient::OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> attribute,
-                                                    std::shared_ptr<Format> parameter)
+void CodecClient::OnInputParameterWithAttrAvailable(
+    uint32_t index, std::shared_ptr<Format> attribute, std::shared_ptr<Format> parameter)
 {
     AVCODEC_LOGD("index:%{public}u", index);
     paramWithAttrCallback_->OnInputParameterWithAttrAvailable(index, attribute, parameter);

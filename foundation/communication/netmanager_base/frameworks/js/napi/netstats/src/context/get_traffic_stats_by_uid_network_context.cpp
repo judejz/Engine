@@ -22,16 +22,17 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *NET_BEAR_TYPE = "type";
-constexpr const char *START_TIME = "startTime";
-constexpr const char *END_TIME = "endTime";
-constexpr const char *SIM_ID = "simId";
+constexpr const char* NET_BEAR_TYPE = "type";
+constexpr const char* START_TIME = "startTime";
+constexpr const char* END_TIME = "endTime";
+constexpr const char* SIM_ID = "simId";
 } // namespace
 
-GetTrafficStatsByUidNetworkContext::GetTrafficStatsByUidNetworkContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
+GetTrafficStatsByUidNetworkContext::GetTrafficStatsByUidNetworkContext(napi_env env, EventManager* manager)
+    : BaseContext(env, manager)
+{}
 
-void GetTrafficStatsByUidNetworkContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetTrafficStatsByUidNetworkContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("checkParamsType false");
@@ -65,7 +66,7 @@ void GetTrafficStatsByUidNetworkContext::ParseParams(napi_value *params, size_t 
     SetParseOK(true);
 }
 
-bool GetTrafficStatsByUidNetworkContext::CheckNetworkParams(napi_value *params, size_t paramsCount)
+bool GetTrafficStatsByUidNetworkContext::CheckNetworkParams(napi_value* params, size_t paramsCount)
 {
     bool hasNetBearType = NapiUtils::HasNamedProperty(GetEnv(), params[ARG_INDEX_1], NET_BEAR_TYPE);
     bool hasStartTime = NapiUtils::HasNamedProperty(GetEnv(), params[ARG_INDEX_1], START_TIME);
@@ -73,26 +74,25 @@ bool GetTrafficStatsByUidNetworkContext::CheckNetworkParams(napi_value *params, 
     bool hasSimId = NapiUtils::HasNamedProperty(GetEnv(), params[ARG_INDEX_1], SIM_ID);
     if (!(hasNetBearType && hasStartTime && hasEndTime)) {
         NETMANAGER_BASE_LOGE("param error hasNetBearType=%{public}d, hasStartTime=%{public}d, hasEndTime=%{public}d",
-                             hasNetBearType, hasStartTime, hasEndTime);
+            hasNetBearType, hasStartTime, hasEndTime);
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
         SetNeedThrowException(true);
         return false;
     }
-    bool checkNetBearType = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], NET_BEAR_TYPE)) == napi_number;
-    bool checkStartTime = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], START_TIME)) == napi_number;
-    bool checkEndTime = NapiUtils::GetValueType(
-        GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], END_TIME)) == napi_number;
+    bool checkNetBearType = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1],
+                                                                  NET_BEAR_TYPE)) == napi_number;
+    bool checkStartTime = NapiUtils::GetValueType(GetEnv(),
+                              NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], START_TIME)) == napi_number;
+    bool checkEndTime = NapiUtils::GetValueType(GetEnv(),
+                            NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], END_TIME)) == napi_number;
     bool checkSimId = true;
     if (hasSimId) {
         checkSimId = NapiUtils::GetValueType(
-            GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], SIM_ID)) == napi_number;
+                         GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_1], SIM_ID)) == napi_number;
     }
     if (!(checkNetBearType && checkStartTime && checkEndTime && checkSimId)) {
-        NETMANAGER_BASE_LOGE(
-            "param check checkType=%{public}d, checkStartTime=%{public}d, checkEndTime=%{public}d, "
-            "checkSimId=%{public}d",
+        NETMANAGER_BASE_LOGE("param check checkType=%{public}d, checkStartTime=%{public}d, checkEndTime=%{public}d, "
+                             "checkSimId=%{public}d",
             checkNetBearType, checkStartTime, checkEndTime, checkSimId);
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
         SetNeedThrowException(true);
@@ -101,7 +101,7 @@ bool GetTrafficStatsByUidNetworkContext::CheckNetworkParams(napi_value *params, 
     return true;
 }
 
-bool GetTrafficStatsByUidNetworkContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetTrafficStatsByUidNetworkContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number &&
@@ -165,7 +165,7 @@ uint32_t GetTrafficStatsByUidNetworkContext::GetSimId() const
     return simId_;
 }
 
-std::vector<NetStatsInfoSequence> &GetTrafficStatsByUidNetworkContext::GetNetStatsInfoSequence()
+std::vector<NetStatsInfoSequence>& GetTrafficStatsByUidNetworkContext::GetNetStatsInfoSequence()
 {
     return stats_;
 }

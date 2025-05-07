@@ -27,17 +27,17 @@
 
 namespace OHOS::NetStack::ModuleTemplate {
 static constexpr const int EVENT_PARAM_NUM = 2;
-static constexpr const char *INTERFACE_LOCAL_SOCKET = "LocalSocket";
-static constexpr const char *INTERFACE_TLS_SOCKET = "TLSSocket";
-static constexpr const char *INTERFACE_WEB_SOCKET = "WebSocket";
-static constexpr const char *INTERFACE_HTTP_REQUEST = "OHOS_NET_HTTP_HttpRequest";
+static constexpr const char* INTERFACE_LOCAL_SOCKET = "LocalSocket";
+static constexpr const char* INTERFACE_TLS_SOCKET = "TLSSocket";
+static constexpr const char* INTERFACE_WEB_SOCKET = "WebSocket";
+static constexpr const char* INTERFACE_HTTP_REQUEST = "OHOS_NET_HTTP_HttpRequest";
 
-napi_value OnManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                            bool asyncCallback)
+napi_value OnManagerWrapper(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -52,8 +52,8 @@ napi_value OnManagerWrapper(napi_env env, napi_callback_info info, const std::in
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManagerWrapper *wrapper = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&wrapper));
+    EventManagerWrapper* wrapper = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&wrapper));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -74,12 +74,12 @@ napi_value OnManagerWrapper(napi_env env, napi_callback_info info, const std::in
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value OnceManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                              bool asyncCallback)
+napi_value OnceManagerWrapper(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -93,8 +93,8 @@ napi_value OnceManagerWrapper(napi_env env, napi_callback_info info, const std::
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManagerWrapper *wrapper = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&wrapper));
+    EventManagerWrapper* wrapper = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&wrapper));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -111,11 +111,11 @@ napi_value OnceManagerWrapper(napi_env env, napi_callback_info info, const std::
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value OffManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events)
+napi_value OffManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if ((paramsCount != 1 && paramsCount != EVENT_PARAM_NUM) ||
@@ -136,8 +136,8 @@ napi_value OffManagerWrapper(napi_env env, napi_callback_info info, const std::i
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManagerWrapper *wrapper = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&wrapper));
+    EventManagerWrapper* wrapper = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&wrapper));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -162,12 +162,12 @@ napi_value OffManagerWrapper(napi_env env, napi_callback_info info, const std::i
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value OnSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                           bool asyncCallback)
+napi_value OnSharedManager(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -182,8 +182,8 @@ napi_value OnSharedManager(napi_env env, napi_callback_info info, const std::ini
         return NapiUtils::GetUndefined(env);
     }
 
-    std::shared_ptr<EventManager> *sharedManager = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&sharedManager));
+    std::shared_ptr<EventManager>* sharedManager = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&sharedManager));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -204,12 +204,12 @@ napi_value OnSharedManager(napi_env env, napi_callback_info info, const std::ini
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value OnceSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                             bool asyncCallback)
+napi_value OnceSharedManager(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -223,8 +223,8 @@ napi_value OnceSharedManager(napi_env env, napi_callback_info info, const std::i
         return NapiUtils::GetUndefined(env);
     }
 
-    std::shared_ptr<EventManager> *sharedManager = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&sharedManager));
+    std::shared_ptr<EventManager>* sharedManager = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&sharedManager));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -241,11 +241,11 @@ napi_value OnceSharedManager(napi_env env, napi_callback_info info, const std::i
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value OffSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events)
+napi_value OffSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if ((paramsCount != 1 && paramsCount != EVENT_PARAM_NUM) ||
@@ -266,8 +266,8 @@ napi_value OffSharedManager(napi_env env, napi_callback_info info, const std::in
         return NapiUtils::GetUndefined(env);
     }
 
-    std::shared_ptr<EventManager> *sharedManager = nullptr;
-    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&sharedManager));
+    std::shared_ptr<EventManager>* sharedManager = nullptr;
+    auto napiRet = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&sharedManager));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return NapiUtils::GetUndefined(env);
@@ -292,12 +292,12 @@ napi_value OffSharedManager(napi_env env, napi_callback_info info, const std::in
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value On(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-              bool asyncCallback)
+napi_value On(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -312,8 +312,8 @@ napi_value On(napi_env env, napi_callback_info info, const std::initializer_list
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager != nullptr) {
         manager->AddListener(env, event, params[1], false, asyncCallback);
     }
@@ -321,12 +321,12 @@ napi_value On(napi_env env, napi_callback_info info, const std::initializer_list
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value Once(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                bool asyncCallback)
+napi_value Once(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -340,8 +340,8 @@ napi_value Once(napi_env env, napi_callback_info info, const std::initializer_li
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager != nullptr) {
         manager->AddListener(env, event, params[1], true, asyncCallback);
     }
@@ -349,11 +349,11 @@ napi_value Once(napi_env env, napi_callback_info info, const std::initializer_li
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events)
+napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if ((paramsCount != 1 && paramsCount != EVENT_PARAM_NUM) ||
@@ -374,8 +374,8 @@ napi_value Off(napi_env env, napi_callback_info info, const std::initializer_lis
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager != nullptr) {
         if (paramsCount == EVENT_PARAM_NUM) {
             manager->DeleteListener(event, params[1]);
@@ -387,8 +387,8 @@ napi_value Off(napi_env env, napi_callback_info info, const std::initializer_lis
     return NapiUtils::GetUndefined(env);
 }
 
-void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor> &properties,
-                 const std::string &className)
+void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor>& properties,
+    const std::string& className)
 {
     auto constructor = [](napi_env env, napi_callback_info info) -> napi_value {
         napi_value thisVal = nullptr;
@@ -403,14 +403,14 @@ void DefineClass(napi_env env, napi_value exports, const std::initializer_list<n
     std::copy(properties.begin(), properties.end(), descriptors);
 
     NAPI_CALL_RETURN_VOID(env, napi_define_class(env, className.c_str(), NAPI_AUTO_LENGTH, constructor, nullptr,
-                                                 properties.size(), descriptors, &jsConstructor));
+                                   properties.size(), descriptors, &jsConstructor));
     (void)exports;
     auto global = NapiUtils::GetGlobal(env);
     NapiUtils::SetNamedProperty(env, global, className, jsConstructor);
 }
 
-napi_value NewInstanceWithManagerWrapper(napi_env env, napi_callback_info info, const std::string &className,
-                                         Finalizer finalizer)
+napi_value NewInstanceWithManagerWrapper(
+    napi_env env, napi_callback_info info, const std::string& className, Finalizer finalizer)
 {
     NETSTACK_LOGD("create new instance for %{public}s", className.c_str());
     napi_value thisVal = nullptr;
@@ -433,13 +433,13 @@ napi_value NewInstanceWithManagerWrapper(napi_env env, napi_callback_info info, 
         NETSTACK_LOGD("create reference for %{public}s", className.c_str());
         manager->CreateEventReference(env, thisVal);
     }
-    napi_wrap(env, result, reinterpret_cast<void *>(wrapper), finalizer, nullptr, nullptr);
+    napi_wrap(env, result, reinterpret_cast<void*>(wrapper), finalizer, nullptr, nullptr);
 
     return result;
 }
 
-napi_value NewInstanceWithSharedManager(napi_env env, napi_callback_info info, const std::string &className,
-                                        Finalizer finalizer)
+napi_value NewInstanceWithSharedManager(
+    napi_env env, napi_callback_info info, const std::string& className, Finalizer finalizer)
 {
     NETSTACK_LOGD("create new instance for %{public}s", className.c_str());
     napi_value thisVal = nullptr;
@@ -465,12 +465,12 @@ napi_value NewInstanceWithSharedManager(napi_env env, napi_callback_info info, c
         NETSTACK_LOGD("create reference for %{public}s", className.c_str());
         manager->CreateEventReference(env, thisVal);
     }
-    napi_wrap(env, result, reinterpret_cast<void *>(sharedManager), finalizer, nullptr, nullptr);
+    napi_wrap(env, result, reinterpret_cast<void*>(sharedManager), finalizer, nullptr, nullptr);
 
     return result;
 }
 
-napi_value NewInstance(napi_env env, napi_callback_info info, const std::string &className, Finalizer finalizer)
+napi_value NewInstance(napi_env env, napi_callback_info info, const std::string& className, Finalizer finalizer)
 {
     NETSTACK_LOGD("create new instance for %{public}s", className.c_str());
     napi_value thisVal = nullptr;
@@ -492,12 +492,12 @@ napi_value NewInstance(napi_env env, napi_callback_info info, const std::string 
         NETSTACK_LOGD("create reference for %{public}s", className.c_str());
         manager->CreateEventReference(env, thisVal);
     }
-    napi_wrap(env, result, reinterpret_cast<void *>(manager), finalizer, nullptr, nullptr);
+    napi_wrap(env, result, reinterpret_cast<void*>(manager), finalizer, nullptr, nullptr);
 
     return result;
 }
 
-napi_value NewInstanceNoManager(napi_env env, napi_callback_info info, const std::string &name, Finalizer finalizer)
+napi_value NewInstanceNoManager(napi_env env, napi_callback_info info, const std::string& name, Finalizer finalizer)
 {
     napi_value thisVal = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thisVal, nullptr));

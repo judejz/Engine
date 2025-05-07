@@ -34,7 +34,6 @@
 #include "native_engine/native_engine.h"
 #include "ark_idle_monitor.h"
 
-
 namespace panda::ecmascript {
 struct JsHeapDumpWork;
 struct JsFrameInfo {
@@ -50,7 +49,7 @@ struct ApiCheckContext {
     panda::Local<panda::ObjectRef>& exportObj;
     panda::EscapeLocalScope& scope;
 };
-}
+} // namespace panda::ecmascript
 using JsFrameInfo = panda::ecmascript::JsFrameInfo;
 using DFXJSNApi = panda::DFXJSNApi;
 using LocalScope = panda::LocalScope;
@@ -67,38 +66,27 @@ using ArkIdleMonitor = panda::ecmascript::ArkIdleMonitor;
 // indirect used by ace_engine and(or) ability_runtime
 using panda::Local;
 
-template <bool changeState = true>
-panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo *runtimeInfo);
-void NapiDefinePropertyInner(napi_env env,
-                             Local<panda::ObjectRef> &obj,
-                             NapiPropertyDescriptor &propertyDescriptor,
-                             Local<panda::JSValueRef> &propertyName,
-                             bool &result);
-bool NapiDefineProperty(napi_env env, panda::Local<panda::ObjectRef> &obj, NapiPropertyDescriptor propertyDescriptor);
+template<bool changeState = true>
+panda::JSValueRef ArkNativeFunctionCallBack(JsiRuntimeCallInfo* runtimeInfo);
+void NapiDefinePropertyInner(napi_env env, Local<panda::ObjectRef>& obj, NapiPropertyDescriptor& propertyDescriptor,
+    Local<panda::JSValueRef>& propertyName, bool& result);
+bool NapiDefineProperty(napi_env env, panda::Local<panda::ObjectRef>& obj, NapiPropertyDescriptor propertyDescriptor);
 NAPI_EXPORT panda::Local<panda::JSValueRef> NapiValueToLocalValue(napi_value v);
 NAPI_EXPORT napi_value LocalValueToLocalNapiValue(panda::Local<panda::JSValueRef> local);
 #ifdef ENABLE_CONTAINER_SCOPE
-void FunctionSetContainerId(const EcmaVM *vm, panda::Local<panda::JSValueRef> &local);
+void FunctionSetContainerId(const EcmaVM* vm, panda::Local<panda::JSValueRef>& local);
 #endif
 #if !defined(is_arkui_x) && defined(OHOS_PLATFORM)
 std::string DumpHybridStack(const EcmaVM* vm);
 #endif
-panda::Local<panda::JSValueRef> NapiDefineClass(napi_env env, const char* name, NapiNativeCallback callback,
-                                                void* data, const NapiPropertyDescriptor* properties, size_t length);
-Local<JSValueRef> NapiDefineSendableClass(napi_env env,
-                                          const char* name,
-                                          NapiNativeCallback callback,
-                                          void* data,
-                                          const NapiPropertyDescriptor* properties,
-                                          size_t propertiesLength,
-                                          napi_value parent);
-panda::Local<panda::ObjectRef> NapiCreateSObjectWithProperties(napi_env env,
-                                                               size_t propertyCount,
-                                                               const NapiPropertyDescriptor* properties);
+panda::Local<panda::JSValueRef> NapiDefineClass(napi_env env, const char* name, NapiNativeCallback callback, void* data,
+    const NapiPropertyDescriptor* properties, size_t length);
+Local<JSValueRef> NapiDefineSendableClass(napi_env env, const char* name, NapiNativeCallback callback, void* data,
+    const NapiPropertyDescriptor* properties, size_t propertiesLength, napi_value parent);
+panda::Local<panda::ObjectRef> NapiCreateSObjectWithProperties(
+    napi_env env, size_t propertyCount, const NapiPropertyDescriptor* properties);
 panda::Local<panda::ObjectRef> NapiCreateObjectWithProperties(napi_env env, size_t propertyCount,
-                                                              const napi_property_descriptor *properties,
-                                                              Local<panda::JSValueRef> *keys,
-                                                              panda::PropertyAttribute *attrs);
+    const napi_property_descriptor* properties, Local<panda::JSValueRef>* keys, panda::PropertyAttribute* attrs);
 
 enum class ForceExpandState : int32_t {
     FINISH_COLD_START = 0,
@@ -106,11 +94,7 @@ enum class ForceExpandState : int32_t {
     FINISH_HIGH_SENSITIVE,
 };
 
-enum class ModuleTypes : uint8_t {
-    NATIVE_MODULE = 0x01,
-    MODULE_INNER_FILE,
-    UNKNOWN
-};
+enum class ModuleTypes : uint8_t { NATIVE_MODULE = 0x01, MODULE_INNER_FILE, UNKNOWN };
 
 class SerializationData {
 public:
@@ -139,7 +123,8 @@ private:
 };
 
 class NAPI_EXPORT ArkNativeEngine : public NativeEngine {
-friend struct MoudleNameLocker;
+    friend struct MoudleNameLocker;
+
 public:
     // ArkNativeEngine constructor
     ArkNativeEngine(EcmaVM* vm, void* jsEngine, bool isLimitedWorker = false);
@@ -167,19 +152,14 @@ public:
     void NotifyTaskFinished() const override;
 
     // judge_typedarray
-    bool NapiNewTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                           Local<panda::ArrayBufferRef> arrayBuf,
-                           size_t byte_offset, size_t length, napi_value* result) override;
+    bool NapiNewTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType, Local<panda::ArrayBufferRef> arrayBuf,
+        size_t byte_offset, size_t length, napi_value* result) override;
     bool NapiNewSendableTypedArray(const EcmaVM* vm, NativeTypedArrayType typedArrayType,
-                                   Local<panda::SendableArrayBufferRef> arrayBuf,
-                                   size_t byte_offset, size_t length, napi_value* result) override;
+        Local<panda::SendableArrayBufferRef> arrayBuf, size_t byte_offset, size_t length, napi_value* result) override;
     NativeTypedArrayType GetTypedArrayType(panda::Local<panda::TypedArrayRef> typedArray) override;
     NativeTypedArrayType GetSendableTypedArrayType(panda::Local<panda::SendableTypedArrayRef> typedArray) override;
     // Call function
-    napi_value CallFunction(napi_value thisVar,
-                            napi_value function,
-                            napi_value const* argv,
-                            size_t argc) override;
+    napi_value CallFunction(napi_value thisVar, napi_value function, napi_value const* argv, size_t argc) override;
     bool RunScriptPath(const char* path, bool checkPath = false) override;
 
     napi_value RunScriptBuffer(const char* path, std::vector<uint8_t>& buffer, bool isBundle) override;
@@ -187,8 +167,8 @@ public:
 
     // Run buffer script
     napi_value RunBufferScript(std::vector<uint8_t>& buffer) override;
-    napi_value RunActor(uint8_t* buffer, size_t size, const char* descriptor,
-        char* entryPoint = nullptr, bool checkPath = false) override;
+    napi_value RunActor(uint8_t* buffer, size_t size, const char* descriptor, char* entryPoint = nullptr,
+        bool checkPath = false) override;
     // Set lib path
     NAPI_EXPORT void SetPackagePath(const std::string appLinPathKey, const std::vector<std::string>& packagePath);
     napi_value CreateInstance(napi_value constructor, napi_value const* argv, size_t argc) override;
@@ -235,16 +215,15 @@ public:
 
     // isVmMode means the internal class in vm is visible.
     // isPrivate means the number and string is not visible.
-    void DumpHeapSnapshot(const std::string& path, bool isVmMode = true,
-        DumpFormat dumpFormat = DumpFormat::JSON, bool isPrivate = false, bool captureNumericValue = false) override;
+    void DumpHeapSnapshot(const std::string& path, bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON,
+        bool isPrivate = false, bool captureNumericValue = false) override;
     void DumpCpuProfile() override;
     // Dump the file into faultlog for heap leak.
-    void DumpHeapSnapshot(bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON,
-        bool isPrivate = false, bool isFullGC = true) override;
+    void DumpHeapSnapshot(bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON, bool isPrivate = false,
+        bool isFullGC = true) override;
     bool BuildNativeAndJsStackTrace(std::string& stackTraceStr) override;
     bool BuildJsStackTrace(std::string& stackTraceStr) override;
-    bool BuildJsStackInfoListWithCustomDepth(std::vector<JsFrameInfo>& jsFrames)
-        override;
+    bool BuildJsStackInfoListWithCustomDepth(std::vector<JsFrameInfo>& jsFrames) override;
 
     bool DeleteWorker(NativeEngine* workerEngine) override;
     bool StartHeapTracking(double timeInterval, bool isVmMode = true) override;
@@ -273,7 +252,7 @@ public:
     void AllowCrossThreadExecution() const override;
     static void PromiseRejectCallback(void* values);
 
-    void SetMockModuleList(const std::map<std::string, std::string> &list) override;
+    void SetMockModuleList(const std::map<std::string, std::string>& list) override;
     int32_t GetObjectHash(napi_env env, napi_value src) override;
 
     // debugger
@@ -282,18 +261,18 @@ public:
     uint64_t GetCurrentTickMillseconds();
     bool JudgmentDumpExecuteTask(int pid);
     void JudgmentDump(size_t limitSize);
-    void NotifyNativeCalling(const void *nativeAddress);
+    void NotifyNativeCalling(const void* nativeAddress);
 
     void PostFinalizeTasks();
-    void PostAsyncTask(AsyncNativeCallbacksPack *callbacksPack);
+    void PostAsyncTask(AsyncNativeCallbacksPack* callbacksPack);
     void PostTriggerGCTask(TriggerGCData& data);
 
-    ArkFinalizersPack &GetArkFinalizersPack()
+    ArkFinalizersPack& GetArkFinalizersPack()
     {
         return arkFinalizersPack_;
     }
 
-    std::vector<RefFinalizer> &GetPendingAsyncFinalizers()
+    std::vector<RefFinalizer>& GetPendingAsyncFinalizers()
     {
         return pendingAsyncFinalizers_;
     }
@@ -305,15 +284,14 @@ public:
     bool ExecutePermissionCheck() override;
     void RegisterTranslateBySourceMap(SourceMapCallback callback) override;
     std::string ExecuteTranslateBySourceMap(const std::string& rawStack) override;
-        void RegisterSourceMapTranslateCallback(SourceMapTranslateCallback callback) override;
-    panda::Local<panda::ObjectRef> GetModuleFromName(
-        const std::string& moduleName, bool isAppModule, const std::string& id, const std::string& param,
-        const std::string& instanceName, void** instance);
+    void RegisterSourceMapTranslateCallback(SourceMapTranslateCallback callback) override;
+    panda::Local<panda::ObjectRef> GetModuleFromName(const std::string& moduleName, bool isAppModule,
+        const std::string& id, const std::string& param, const std::string& instanceName, void** instance);
     napi_value NapiLoadModule(const char* path, const char* module_info) override;
     napi_value NapiLoadModuleWithInfo(const char* path, const char* module_info) override;
     std::string GetOhmurl(std::string str);
     Local<JSValueRef> NapiLoadNativeModule(std::string path);
-    ModuleTypes CheckLoadType(const std::string &path);
+    ModuleTypes CheckLoadType(const std::string& path);
     NativeReference* GetPromiseRejectCallBackRef()
     {
         return promiseRejectCallbackRef_;
@@ -349,13 +327,13 @@ public:
         return reinterpret_cast<void*>(PromiseRejectCallback);
     }
 
-    void SetModuleName(panda::Local<panda::ObjectRef> &nativeObj, std::string moduleName);
+    void SetModuleName(panda::Local<panda::ObjectRef>& nativeObj, std::string moduleName);
     void GetCurrentModuleInfo(std::string& moduleName, std::string& fileName, bool needRecordName) override;
     bool GetIsBundle() override;
     bool GetIsNormalizedOhmUrlPack() override;
     bool GetIsDebugModeEnabled() override;
     std::string GetBundleName() override;
-    std::string GetPkgName(const std::string &moduleName) override;
+    std::string GetPkgName(const std::string& moduleName) override;
     bool IsExecuteModuleInAbcFile(std::string bundleName, std::string moduleName, std::string ohmurl) override;
     int GetProcessStartRealTime() override;
     void PostLooperTriggerIdleGCTask();
@@ -368,13 +346,13 @@ public:
         const EcmaVM* ecmaVm, const panda::Local<panda::ObjectRef> exportObj,
         panda::Local<panda::ObjectRef>& exportCopy, const std::string& apiPath);
 
-    static constexpr size_t FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD = 500 * 1024 * 1024;  // 500 MB
+    static constexpr size_t FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD = 500 * 1024 * 1024; // 500 MB
 private:
-    static void RunCallbacks(ArkFinalizersPack *finalizersPack);
-    static void RunAsyncCallbacks(std::vector<RefFinalizer> *finalizers);
-    static void RunCallbacks(AsyncNativeCallbacksPack *callbacks);
-    static void RunCallbacks(TriggerGCData *triggerGCData);
-    static void SetAttribute(bool isLimitedWorker, panda::RuntimeOption &option);
+    static void RunCallbacks(ArkFinalizersPack* finalizersPack);
+    static void RunAsyncCallbacks(std::vector<RefFinalizer>* finalizers);
+    static void RunCallbacks(AsyncNativeCallbacksPack* callbacks);
+    static void RunCallbacks(TriggerGCData* triggerGCData);
+    static void SetAttribute(bool isLimitedWorker, panda::RuntimeOption& option);
     static NativeEngine* CreateRuntimeFunc(NativeEngine* engine, void* jsEngine, bool isLimitedWorker = false);
     static bool CheckArkApiAllowList(
         NativeModule* module, panda::ecmascript::ApiCheckContext context, panda::Local<panda::ObjectRef>& exportCopy);
@@ -398,9 +376,9 @@ private:
     SourceMapCallback SourceMapCallback_ { nullptr };
     static bool napiProfilerParamReaded;
     bool isLimitedWorker_ = false;
-    size_t pendingFinalizersPackNativeBindingSize_ {0};
+    size_t pendingFinalizersPackNativeBindingSize_ { 0 };
     ArkFinalizersPack arkFinalizersPack_ {};
     std::vector<RefFinalizer> pendingAsyncFinalizers_ {};
-    ArkIdleMonitor *arkIdleMonitor_ {nullptr};
+    ArkIdleMonitor* arkIdleMonitor_ { nullptr };
 };
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_IMPL_ARK_ARK_NATIVE_ENGINE_H */

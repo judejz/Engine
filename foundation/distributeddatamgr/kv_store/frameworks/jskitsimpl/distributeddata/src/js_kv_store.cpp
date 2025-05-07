@@ -29,15 +29,11 @@ using namespace OHOS::DataShare;
 
 namespace OHOS::DistributedData {
 inline static uint8_t UNVALID_SUBSCRIBE_TYPE = 255;
-std::map<std::string, JsKVStore::Exec> JsKVStore::onEventHandlers_ = {
-    { "dataChange", JsKVStore::OnDataChange },
-    { "syncComplete", JsKVStore::OnSyncComplete }
-};
+std::map<std::string, JsKVStore::Exec> JsKVStore::onEventHandlers_ = { { "dataChange", JsKVStore::OnDataChange },
+    { "syncComplete", JsKVStore::OnSyncComplete } };
 
-std::map<std::string, JsKVStore::Exec> JsKVStore::offEventHandlers_ = {
-    { "dataChange", JsKVStore::OffDataChange },
-    { "syncComplete", JsKVStore::OffSyncComplete }
-};
+std::map<std::string, JsKVStore::Exec> JsKVStore::offEventHandlers_ = { { "dataChange", JsKVStore::OffDataChange },
+    { "syncComplete", JsKVStore::OffSyncComplete } };
 
 static bool ValidSubscribeType(uint8_t type)
 {
@@ -47,21 +43,18 @@ static bool ValidSubscribeType(uint8_t type)
 static SubscribeType ToSubscribeType(uint8_t type)
 {
     switch (type) {
-        case 0:  // 0 means SUBSCRIBE_TYPE_LOCAL
+        case 0: // 0 means SUBSCRIBE_TYPE_LOCAL
             return SubscribeType::SUBSCRIBE_TYPE_LOCAL;
-        case 1:  // 1 means SUBSCRIBE_TYPE_REMOTE
+        case 1: // 1 means SUBSCRIBE_TYPE_REMOTE
             return SubscribeType::SUBSCRIBE_TYPE_REMOTE;
-        case 2:  // 2 means SUBSCRIBE_TYPE_ALL
+        case 2: // 2 means SUBSCRIBE_TYPE_ALL
             return SubscribeType::SUBSCRIBE_TYPE_ALL;
         default:
             return static_cast<SubscribeType>(UNVALID_SUBSCRIBE_TYPE);
     }
 }
 
-JsKVStore::JsKVStore(const std::string& storeId)
-    : storeId_(storeId)
-{
-}
+JsKVStore::JsKVStore(const std::string& storeId) : storeId_(storeId) {}
 
 JsKVStore::~JsKVStore()
 {
@@ -81,7 +74,7 @@ JsKVStore::~JsKVStore()
     }
 
     kvStore_->UnRegisterSyncCallback();
-    for (auto &syncObserver : syncObservers_) {
+    for (auto& syncObserver : syncObservers_) {
         syncObserver->Clear();
     }
     syncObservers_.clear();
@@ -141,8 +134,8 @@ napi_value JsKVStore::Put(napi_env env, napi_callback_info info)
 
     auto execute = [ctxt]() {
         DistributedKv::Key key(ctxt->key);
-        bool isSchemaStore = reinterpret_cast<JsKVStore *>(ctxt->native)->IsSchemaStore();
-        auto &kvStore = reinterpret_cast<JsKVStore *>(ctxt->native)->kvStore_;
+        bool isSchemaStore = reinterpret_cast<JsKVStore*>(ctxt->native)->IsSchemaStore();
+        auto& kvStore = reinterpret_cast<JsKVStore*>(ctxt->native)->kvStore_;
         DistributedKv::Value value = isSchemaStore ? DistributedKv::Blob(std::get<std::string>(ctxt->value))
                                                    : JSUtil::VariantValue2Blob(ctxt->value);
         Status status = kvStore->Put(key, value);
@@ -490,7 +483,7 @@ void JsKVStore::OffDataChange(napi_env env, size_t argc, napi_value* argv, std::
         CHECK_STATUS_RETURN_VOID(ctxt, "napi_typeof failed!");
         CHECK_ARGS_RETURN_VOID(ctxt, valueType == napi_function, "invalid arg[1], i.e. invalid callback");
     }
-    ZLOGI("unsubscribe dataChange, %{public}s specified observer.", (argc == 0) ? "without": "with");
+    ZLOGI("unsubscribe dataChange, %{public}s specified observer.", (argc == 0) ? "without" : "with");
 
     auto proxy = reinterpret_cast<JsKVStore*>(ctxt->native);
     bool found = false;
@@ -567,7 +560,7 @@ void JsKVStore::OffSyncComplete(napi_env env, size_t argc, napi_value* argv, std
         }
         ctxt->status = napi_ok;
     }
-    ZLOGI("unsubscribe syncComplete, %{public}s specified observer.", (argc == 0) ? "without": "with");
+    ZLOGI("unsubscribe syncComplete, %{public}s specified observer.", (argc == 0) ? "without" : "with");
     if (argc == 0 || proxy->syncObservers_.empty()) {
         ctxt->status = proxy->UnRegisterSyncCallback();
     }
@@ -596,7 +589,7 @@ napi_status JsKVStore::UnRegisterSyncCallback()
         return napi_generic_failure;
     }
     std::lock_guard<std::mutex> lck(listMutex_);
-    for (auto &syncObserver : syncObservers_) {
+    for (auto& syncObserver : syncObservers_) {
         syncObserver->Clear();
     }
     syncObservers_.clear();

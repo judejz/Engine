@@ -49,7 +49,7 @@ constexpr int64_t ASSET_FILE_MAX_SIZE = 32 * 1024 * 1024;
 const std::string BUNDLE_NAME_FLAG = "@bundle:";
 const std::string CACHE_DIRECTORY = "el2";
 #if defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-    constexpr char ARK_DEBUGGER_LIB_PATH[] = "libark_debugger.z.so";
+constexpr char ARK_DEBUGGER_LIB_PATH[] = "libark_debugger.z.so";
 #else
 #ifdef APP_USE_ARM
 constexpr char ARK_DEBUGGER_LIB_PATH[] = "/system/lib/libark_debugger.z.so";
@@ -77,25 +77,25 @@ void InitWorkerFunc(NativeEngine* nativeEngine)
 
     InitConsoleLogModule(reinterpret_cast<napi_env>(nativeEngine), globalObj);
 
-//     if (g_debugMode) {
-// #ifdef DEBUG_MODE
-//         uint64_t instanceId;
-// #if !defined(IOS_PLATFORM)
-//         instanceId = gettid();
-// #else
-//         pthread_threadid_np(0, &instanceId);
-// #endif
-//         std::string instanceName = "workerThread_" + std::to_string(instanceId);
-//         bool needBreakPoint = ConnectServerManager::Get().AddInstance(instanceId, instanceName);
-//         auto arkNativeEngine = static_cast<ArkNativeEngine*>(nativeEngine);
-//         auto vm = const_cast<EcmaVM*>(arkNativeEngine->GetEcmaVm());
-//         auto workerPostTask = [nativeEngine](std::function<void()>&& callback) {
-//             nativeEngine->CallDebuggerPostTaskFunc(std::move(callback));
-//         };
-//         panda::JSNApi::DebugOption debugOption = {ARK_DEBUGGER_LIB_PATH, needBreakPoint};
-//         panda::JSNApi::StartDebugger(vm, debugOption, instanceId, workerPostTask);
-// #endif
-//     }
+    //     if (g_debugMode) {
+    // #ifdef DEBUG_MODE
+    //         uint64_t instanceId;
+    // #if !defined(IOS_PLATFORM)
+    //         instanceId = gettid();
+    // #else
+    //         pthread_threadid_np(0, &instanceId);
+    // #endif
+    //         std::string instanceName = "workerThread_" + std::to_string(instanceId);
+    //         bool needBreakPoint = ConnectServerManager::Get().AddInstance(instanceId, instanceName);
+    //         auto arkNativeEngine = static_cast<ArkNativeEngine*>(nativeEngine);
+    //         auto vm = const_cast<EcmaVM*>(arkNativeEngine->GetEcmaVm());
+    //         auto workerPostTask = [nativeEngine](std::function<void()>&& callback) {
+    //             nativeEngine->CallDebuggerPostTaskFunc(std::move(callback));
+    //         };
+    //         panda::JSNApi::DebugOption debugOption = {ARK_DEBUGGER_LIB_PATH, needBreakPoint};
+    //         panda::JSNApi::StartDebugger(vm, debugOption, instanceId, workerPostTask);
+    // #endif
+    //     }
 }
 
 void OffWorkerFunc(NativeEngine* nativeEngine)
@@ -107,15 +107,15 @@ void OffWorkerFunc(NativeEngine* nativeEngine)
     }
 
     if (g_debugMode) {
-// #ifdef DEBUG_MODE
-//         uint64_t instanceId;
-// #if !defined(IOS_PLATFORM)
-//         instanceId = gettid();
-// #else
-//         pthread_threadid_np(0, &instanceId);
-// #endif
-//         ConnectServerManager::Get().RemoveInstance(instanceId);
-// #endif
+        // #ifdef DEBUG_MODE
+        //         uint64_t instanceId;
+        // #if !defined(IOS_PLATFORM)
+        //         instanceId = gettid();
+        // #else
+        //         pthread_threadid_np(0, &instanceId);
+        // #endif
+        //         ConnectServerManager::Get().RemoveInstance(instanceId);
+        // #endif
         auto arkNativeEngine = static_cast<ArkNativeEngine*>(nativeEngine);
         auto vm = const_cast<EcmaVM*>(arkNativeEngine->GetEcmaVm());
         panda::JSNApi::StopDebugger(vm);
@@ -179,7 +179,7 @@ struct AssetHelper final {
     }
 
     void operator()(const std::string& uri, uint8_t** buff, size_t* buffSize, std::vector<uint8_t>& content,
-        std::string &ami, bool& useSecureMem, bool isRestricted = false) const
+        std::string& ami, bool& useSecureMem, bool isRestricted = false) const
     {
         if (uri.empty()) {
             HILOG_ERROR("Uri is empty.");
@@ -267,16 +267,16 @@ int32_t GetContainerId()
 void UpdateContainerScope(int32_t id)
 {
 #ifdef SUPPORT_GRAPHICS
-ContainerScope::UpdateCurrent(id);
+    ContainerScope::UpdateCurrent(id);
 #endif
 }
 void RestoreContainerScope(int32_t id)
 {
 #ifdef SUPPORT_GRAPHICS
-ContainerScope::UpdateCurrent(-1);
+    ContainerScope::UpdateCurrent(-1);
 #endif
 }
-}
+} // namespace
 
 void InitWorkerModule(NativeEngine& engine, const std::string& codePath, bool isDebugVersion, bool isBundle)
 {

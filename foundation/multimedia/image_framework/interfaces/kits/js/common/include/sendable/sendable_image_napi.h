@@ -34,9 +34,10 @@ public:
 
     NativeImage* GetNative();
     void NativeRelease();
+
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     static napi_value JSGetClipRect(napi_env env, napi_callback_info info);
     static napi_value JsGetSize(napi_env env, napi_callback_info info);
@@ -54,4 +55,4 @@ private:
 } // namespace Media
 } // namespace OHOS
 
-#endif //INTERFACES_KITS_JS_COMMON_INCLUDE_IMAGE_SENDABLE_NAPI_H
+#endif // INTERFACES_KITS_JS_COMMON_INCLUDE_IMAGE_SENDABLE_NAPI_H

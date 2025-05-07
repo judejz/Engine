@@ -23,9 +23,9 @@
 namespace OHOS {
 namespace MultimediaPlugin {
 template<class ImplClassType>
-PluginClassBase *CreatePluginObject()
+PluginClassBase* CreatePluginObject()
 {
-    return static_cast<PluginClassBase *>(new (std::nothrow) ImplClassType());  // upward conversion.
+    return static_cast<PluginClassBase*>(new (std::nothrow) ImplClassType()); // upward conversion.
 }
 } // namespace MultimediaPlugin
 } // namespace OHOS
@@ -34,35 +34,35 @@ PluginClassBase *CreatePluginObject()
 
 #define IMPL_CLASS_NAME_STRING(ImplClassType) (#ImplClassType)
 
-using PluginObjectCreatorFunc = OHOS::MultimediaPlugin::PluginClassBase *(*)();
+using PluginObjectCreatorFunc = OHOS::MultimediaPlugin::PluginClassBase* (*)();
 
 // --------- a set of code fragments that helps define a simple plugin_export.cpp file ----------
 #define PLUGIN_EXPORT_REGISTER_PACKAGE(packageName) \
-namespace { \
+    namespace {                                     \
     const std::string PACKAGE_NAME = (packageName); \
-}
+    }
 
-#define PLUGIN_EXPORT_REGISTER_CLASS_BEGIN \
-using ImplClassMap = std::map<const std::string, PluginObjectCreatorFunc>; \
-static ImplClassMap implClassMap = {
-
+#define PLUGIN_EXPORT_REGISTER_CLASS_BEGIN                                     \
+    using ImplClassMap = std::map<const std::string, PluginObjectCreatorFunc>; \
+    static ImplClassMap implClassMap = {
 #define PLUGIN_EXPORT_REGISTER_CLASS(ImplClassType) \
-{ IMPL_CLASS_NAME_STRING(ImplClassType), PLUGIN_OBJECT_CREATOR(ImplClassType) },
+    { IMPL_CLASS_NAME_STRING(ImplClassType), PLUGIN_OBJECT_CREATOR(ImplClassType) },
 
 #define PLUGIN_EXPORT_REGISTER_CLASS_END \
-};
+    }                                    \
+    ;
 
-#define PLUGIN_EXPORT_DEFAULT_EXTERNAL_START() \
-bool PluginExternalStart() \
-{                                                               \
-    IMAGE_LOGD("call PluginExternalStart() in package: %{public}s.", PACKAGE_NAME.c_str()); \
-    return true;                                             \
-}
+#define PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()                                                  \
+    bool PluginExternalStart()                                                                  \
+    {                                                                                           \
+        IMAGE_LOGD("call PluginExternalStart() in package: %{public}s.", PACKAGE_NAME.c_str()); \
+        return true;                                                                            \
+    }
 
-#define PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP() \
-void PluginExternalStop() \
-{                                                              \
-    IMAGE_LOGD("call PluginExternalStop() in package: %{public}s.", PACKAGE_NAME.c_str()); \
-    return;                                                    \
-}
+#define PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()                                                  \
+    void PluginExternalStop()                                                                  \
+    {                                                                                          \
+        IMAGE_LOGD("call PluginExternalStop() in package: %{public}s.", PACKAGE_NAME.c_str()); \
+        return;                                                                                \
+    }
 #endif // PLUGIN_UTILS_H

@@ -118,14 +118,14 @@ enum class HttpDataType {
 class HttpConstant final {
 public:
     /* Http Method */
-    static const char *const HTTP_METHOD_GET;
-    static const char *const HTTP_METHOD_HEAD;
-    static const char *const HTTP_METHOD_OPTIONS;
-    static const char *const HTTP_METHOD_TRACE;
-    static const char *const HTTP_METHOD_DELETE;
-    static const char *const HTTP_METHOD_POST;
-    static const char *const HTTP_METHOD_PUT;
-    static const char *const HTTP_METHOD_CONNECT;
+    static const char* const HTTP_METHOD_GET;
+    static const char* const HTTP_METHOD_HEAD;
+    static const char* const HTTP_METHOD_OPTIONS;
+    static const char* const HTTP_METHOD_TRACE;
+    static const char* const HTTP_METHOD_DELETE;
+    static const char* const HTTP_METHOD_POST;
+    static const char* const HTTP_METHOD_PUT;
+    static const char* const HTTP_METHOD_CONNECT;
 
     /* default options */
     static const uint32_t DEFAULT_MAX_LIMIT;
@@ -136,92 +136,92 @@ public:
     static const size_t MAX_JSON_PARSE_SIZE;
 
     /* options key */
-    static const char *const PARAM_KEY_METHOD;
-    static const char *const PARAM_KEY_EXTRA_DATA;
-    static const char *const PARAM_KEY_HEADER;
-    static const char *const PARAM_KEY_MAX_LIMIT;
-    static const char *const PARAM_KEY_READ_TIMEOUT;
-    static const char *const PARAM_KEY_DNS_SERVERS;
-    static const char *const PARAM_KEY_RESUME_FROM;
-    static const char *const PARAM_KEY_RESUME_TO;
-    static const char *const PARAM_KEY_CONNECT_TIMEOUT;
-    static const char *const PARAM_KEY_USING_PROTOCOL;
-    static const char *const PARAM_KEY_USING_CACHE;
-    static const char *const PARAM_KEY_EXPECT_DATA_TYPE;
-    static const char *const PARAM_KEY_PRIORITY;
-    static const char *const PARAM_KEY_CA_PATH;
-    static const char *const PARAM_KEY_DOH_URL;
+    static const char* const PARAM_KEY_METHOD;
+    static const char* const PARAM_KEY_EXTRA_DATA;
+    static const char* const PARAM_KEY_HEADER;
+    static const char* const PARAM_KEY_MAX_LIMIT;
+    static const char* const PARAM_KEY_READ_TIMEOUT;
+    static const char* const PARAM_KEY_DNS_SERVERS;
+    static const char* const PARAM_KEY_RESUME_FROM;
+    static const char* const PARAM_KEY_RESUME_TO;
+    static const char* const PARAM_KEY_CONNECT_TIMEOUT;
+    static const char* const PARAM_KEY_USING_PROTOCOL;
+    static const char* const PARAM_KEY_USING_CACHE;
+    static const char* const PARAM_KEY_EXPECT_DATA_TYPE;
+    static const char* const PARAM_KEY_PRIORITY;
+    static const char* const PARAM_KEY_CA_PATH;
+    static const char* const PARAM_KEY_DOH_URL;
 
-    static const char *const PARAM_KEY_USING_HTTP_PROXY;
-    static const char *const PARAM_KEY_CLIENT_CERT;
-    static const char *const PARAM_KEY_MULTI_FORM_DATA_LIST;
-    static const char *const PARAM_KEY_CERTIFICATE_PINNING;
+    static const char* const PARAM_KEY_USING_HTTP_PROXY;
+    static const char* const PARAM_KEY_CLIENT_CERT;
+    static const char* const PARAM_KEY_MULTI_FORM_DATA_LIST;
+    static const char* const PARAM_KEY_CERTIFICATE_PINNING;
 
-    static const char *const HTTP_PROXY_KEY_HOST;
-    static const char *const HTTP_PROXY_KEY_PORT;
-    static const char *const HTTP_PROXY_KEY_EXCLUSION_LIST;
-    static const char *const HTTP_PROXY_EXCLUSIONS_SEPARATOR;
+    static const char* const HTTP_PROXY_KEY_HOST;
+    static const char* const HTTP_PROXY_KEY_PORT;
+    static const char* const HTTP_PROXY_KEY_EXCLUSION_LIST;
+    static const char* const HTTP_PROXY_EXCLUSIONS_SEPARATOR;
 
-    static const char *const HTTP_CLIENT_CERT;
-    static const char *const HTTP_CLIENT_CERT_TYPE;
-    static const char *const HTTP_CLIENT_KEY;
-    static const char *const HTTP_CLIENT_KEY_PASSWD;
+    static const char* const HTTP_CLIENT_CERT;
+    static const char* const HTTP_CLIENT_CERT_TYPE;
+    static const char* const HTTP_CLIENT_KEY;
+    static const char* const HTTP_CLIENT_KEY_PASSWD;
 
-    static const char *const HTTP_HASH_ALGORITHM;
-    static const char *const HTTP_PUBLIC_KEY_HASH;
+    static const char* const HTTP_HASH_ALGORITHM;
+    static const char* const HTTP_PUBLIC_KEY_HASH;
 
-    static const char *const HTTP_CERT_TYPE_PEM;
-    static const char *const HTTP_CERT_TYPE_DER;
-    static const char *const HTTP_CERT_TYPE_P12;
+    static const char* const HTTP_CERT_TYPE_PEM;
+    static const char* const HTTP_CERT_TYPE_DER;
+    static const char* const HTTP_CERT_TYPE_P12;
 
-    static const char *const HTTP_MULTI_FORM_DATA_NAME;
-    static const char *const HTTP_MULTI_FORM_DATA_CONTENT_TYPE;
-    static const char *const HTTP_MULTI_FORM_DATA_REMOTE_FILE_NAME;
-    static const char *const HTTP_MULTI_FORM_DATA_DATA;
-    static const char *const HTTP_MULTI_FORM_DATA_FILE_PATH;
+    static const char* const HTTP_MULTI_FORM_DATA_NAME;
+    static const char* const HTTP_MULTI_FORM_DATA_CONTENT_TYPE;
+    static const char* const HTTP_MULTI_FORM_DATA_REMOTE_FILE_NAME;
+    static const char* const HTTP_MULTI_FORM_DATA_DATA;
+    static const char* const HTTP_MULTI_FORM_DATA_FILE_PATH;
 
-    static const char *const RESPONSE_KEY_RESULT;
-    static const char *const RESPONSE_KEY_RESPONSE_CODE;
-    static const char *const RESPONSE_KEY_HEADER;
-    static const char *const RESPONSE_KEY_COOKIES;
-    static const char *const RESPONSE_KEY_RESULT_TYPE;
-    static const char *const RESPONSE_KEY_SET_COOKIE;
-    static const char *const RESPONSE_KEY_SET_COOKIE_SEPARATOR;
+    static const char* const RESPONSE_KEY_RESULT;
+    static const char* const RESPONSE_KEY_RESPONSE_CODE;
+    static const char* const RESPONSE_KEY_HEADER;
+    static const char* const RESPONSE_KEY_COOKIES;
+    static const char* const RESPONSE_KEY_RESULT_TYPE;
+    static const char* const RESPONSE_KEY_SET_COOKIE;
+    static const char* const RESPONSE_KEY_SET_COOKIE_SEPARATOR;
 
-    static const char *const RESPONSE_PERFORMANCE_TIMING;
-    static const char *const RESPONSE_DNS_TIMING;
-    static const char *const RESPONSE_TCP_TIMING;
-    static const char *const RESPONSE_TLS_TIMING;
-    static const char *const RESPONSE_FIRST_SEND_TIMING;
-    static const char *const RESPONSE_FIRST_RECEIVE_TIMING;
-    static const char *const RESPONSE_TOTAL_FINISH_TIMING;
-    static const char *const RESPONSE_REDIRECT_TIMING;
-    static const char *const RESPONSE_HEADER_TIMING;
-    static const char *const RESPONSE_BODY_TIMING;
-    static const char *const RESPONSE_TOTAL_TIMING;
+    static const char* const RESPONSE_PERFORMANCE_TIMING;
+    static const char* const RESPONSE_DNS_TIMING;
+    static const char* const RESPONSE_TCP_TIMING;
+    static const char* const RESPONSE_TLS_TIMING;
+    static const char* const RESPONSE_FIRST_SEND_TIMING;
+    static const char* const RESPONSE_FIRST_RECEIVE_TIMING;
+    static const char* const RESPONSE_TOTAL_FINISH_TIMING;
+    static const char* const RESPONSE_REDIRECT_TIMING;
+    static const char* const RESPONSE_HEADER_TIMING;
+    static const char* const RESPONSE_BODY_TIMING;
+    static const char* const RESPONSE_TOTAL_TIMING;
 
-    static const char *const HTTP_URL_PARAM_START;
-    static const char *const HTTP_URL_PARAM_SEPARATOR;
-    static const char *const HTTP_URL_NAME_VALUE_SEPARATOR;
-    static const char *const HTTP_HEADER_SEPARATOR;
-    static const char *const HTTP_HEADER_BLANK_SEPARATOR;
-    static const char *const HTTP_LINE_SEPARATOR;
-    static const char *const HTTP_RESPONSE_HEADER_SEPARATOR;
+    static const char* const HTTP_URL_PARAM_START;
+    static const char* const HTTP_URL_PARAM_SEPARATOR;
+    static const char* const HTTP_URL_NAME_VALUE_SEPARATOR;
+    static const char* const HTTP_HEADER_SEPARATOR;
+    static const char* const HTTP_HEADER_BLANK_SEPARATOR;
+    static const char* const HTTP_LINE_SEPARATOR;
+    static const char* const HTTP_RESPONSE_HEADER_SEPARATOR;
 
-    static const char *const HTTP_DEFAULT_USER_AGENT;
-    static const char *const HTTP_PREPARE_CA_PATH;
+    static const char* const HTTP_DEFAULT_USER_AGENT;
+    static const char* const HTTP_PREPARE_CA_PATH;
 
-    static const char *const HTTP_CONTENT_TYPE;
-    static const char *const HTTP_CONTENT_TYPE_URL_ENCODE;
-    static const char *const HTTP_CONTENT_TYPE_JSON;
-    static const char *const HTTP_CONTENT_TYPE_OCTET_STREAM;
-    static const char *const HTTP_CONTENT_TYPE_IMAGE;
-    static const char *const HTTP_CONTENT_TYPE_MULTIPART;
+    static const char* const HTTP_CONTENT_TYPE;
+    static const char* const HTTP_CONTENT_TYPE_URL_ENCODE;
+    static const char* const HTTP_CONTENT_TYPE_JSON;
+    static const char* const HTTP_CONTENT_TYPE_OCTET_STREAM;
+    static const char* const HTTP_CONTENT_TYPE_IMAGE;
+    static const char* const HTTP_CONTENT_TYPE_MULTIPART;
 
-    static const char *const HTTP_CONTENT_ENCODING_GZIP;
+    static const char* const HTTP_CONTENT_ENCODING_GZIP;
 
-    static const char *const REQUEST_TIME;
-    static const char *const RESPONSE_TIME;
+    static const char* const REQUEST_TIME;
+    static const char* const RESPONSE_TIME;
 };
 } // namespace OHOS::NetStack::Http
 

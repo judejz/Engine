@@ -29,10 +29,10 @@ using namespace OHOS::Media;
 namespace OHOS {
 namespace ImagePlugin {
 constexpr unsigned char HW_MNOTE_HEADER[] = { 'H', 'U', 'A', 'W', 'E', 'I', '\0', '\0' };
-constexpr unsigned char EXIF_HEADER[] = {'E', 'x', 'i', 'f', '\0', '\0'};
-constexpr unsigned char EXIF_TAIL[] = {'e', 'x', 'p', 'o', 'r', 't', 's', 'c', 't', 'e', 's', 't', '\0'};
-constexpr unsigned char EXIF_TCL[] = {'f', 'd', 'e', 'b'};
-constexpr unsigned char EXIF_TCB[] = {'f', 'd'};
+constexpr unsigned char EXIF_HEADER[] = { 'E', 'x', 'i', 'f', '\0', '\0' };
+constexpr unsigned char EXIF_TAIL[] = { 'e', 'x', 'p', 'o', 'r', 't', 's', 'c', 't', 'e', 's', 't', '\0' };
+constexpr unsigned char EXIF_TCL[] = { 'f', 'd', 'e', 'b' };
+constexpr unsigned char EXIF_TCB[] = { 'f', 'd' };
 class ExifMakerNoteTest : public testing::Test {
 public:
     ExifMakerNoteTest() {}
@@ -82,7 +82,7 @@ HWTEST_F(ExifMakerNoteTest, GetValueTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: GetValueTest002 start";
     auto ExifMakerNote = std::make_shared<ExifMakerNote::ExifItem>();
     std::string value = "111";
-    ExifData *exifData = nullptr;
+    ExifData* exifData = nullptr;
     bool mock = true;
     bool ret = ExifMakerNote->GetValue(value, exifData, mock);
     ASSERT_EQ(ret, true);
@@ -101,7 +101,7 @@ HWTEST_F(ExifMakerNoteTest, DumpTest001, TestSize.Level3)
     std::string info = "nihao";
     ExifByteOrder order = ExifByteOrder::EXIF_BYTE_ORDER_INTEL;
     ExifMakerNote::ExifItem item;
-    item.tag =2;
+    item.tag = 2;
     ExifMakerNote->Dump(info, order);
     ASSERT_EQ(item.tag, 2);
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: DumpTest001 end";
@@ -135,7 +135,7 @@ HWTEST_F(ExifMakerNoteTest, GetValueTest004, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: GetValueTest004 start";
     auto ExifMakerNote = std::make_shared<ExifMakerNote::ExifItem>();
     std::string value = "111";
-    ExifData *exifData = nullptr;
+    ExifData* exifData = nullptr;
     ExifMakerNote::ExifItem item;
     bool mock = true;
     bool ret = ExifMakerNote->GetValue(value, exifData, item, mock);
@@ -153,7 +153,7 @@ HWTEST_F(ExifMakerNoteTest, GetValueTest005, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: GetValueTest005 start";
     auto ExifMakerNote = std::make_shared<ExifMakerNote::ExifItem>();
     std::string value = "111";
-    ExifContent *exifContent = nullptr;
+    ExifContent* exifContent = nullptr;
     ExifMakerNote::ExifItem item;
     bool mock = true;
     bool ret = ExifMakerNote->GetValue(value, exifContent, item, mock);
@@ -188,7 +188,7 @@ HWTEST_F(ExifMakerNoteTest, ParserTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: ParserTest001 start";
     ExifMakerNote exifMakerNote;
-    ExifData *exif = nullptr;
+    ExifData* exif = nullptr;
     unsigned char* data = nullptr;
     uint32_t size = 11;
     uint32_t ret = exifMakerNote.Parser(exif, data, size);
@@ -205,9 +205,9 @@ HWTEST_F(ExifMakerNoteTest, FindExifLocationTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindExifLocationTest001 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = nullptr;
+    const unsigned char* data = nullptr;
     uint32_t size = 3;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 7;
     bool result = exifMakerNote.FindExifLocation(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -223,9 +223,9 @@ HWTEST_F(ExifMakerNoteTest, FindExifLocationTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindExifLocationTest002 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = EXIF_HEADER;
+    const unsigned char* data = EXIF_HEADER;
     uint32_t size = 6;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 7;
     bool result = exifMakerNote.FindExifLocation(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -241,9 +241,9 @@ HWTEST_F(ExifMakerNoteTest, FindExifLocationTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindExifLocationTest003 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = EXIF_TAIL;
+    const unsigned char* data = EXIF_TAIL;
     uint32_t size = 13;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 7;
     bool result = exifMakerNote.FindExifLocation(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -259,9 +259,9 @@ HWTEST_F(ExifMakerNoteTest, FindJpegAPP1Test001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindJpegAPP1Test001 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = EXIF_TCL;
+    const unsigned char* data = EXIF_TCL;
     uint32_t size = 4;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 7;
     bool result = exifMakerNote.FindJpegAPP1(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -277,9 +277,9 @@ HWTEST_F(ExifMakerNoteTest, FindJpegAPP1Test002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindJpegAPP1Test002 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = EXIF_TCB;
+    const unsigned char* data = EXIF_TCB;
     uint32_t size = 2;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 7;
     bool result = exifMakerNote.FindJpegAPP1(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -309,7 +309,7 @@ HWTEST_F(ExifMakerNoteTest, ParserMakerNoteTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: ParserMakerNoteTest001 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = nullptr;
+    const unsigned char* data = nullptr;
     uint32_t size = 0;
     uint32_t result = exifMakerNote.ParserMakerNote(data, size);
     ASSERT_EQ(result, Media::ERROR);
@@ -325,7 +325,7 @@ HWTEST_F(ExifMakerNoteTest, IsHwMakerNoteTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: IsHwMakerNoteTest001 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = nullptr;
+    const unsigned char* data = nullptr;
     uint32_t size = 0;
     bool result = exifMakerNote.IsHwMakerNote(data, size);
     ASSERT_EQ(result, false);
@@ -679,9 +679,9 @@ HWTEST_F(ExifMakerNoteTest, FindExifLocationTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindExifLocationTest004 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = EXIF_HEADER;
+    const unsigned char* data = EXIF_HEADER;
     uint32_t size = 15;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 6;
     bool result = exifMakerNote.FindExifLocation(data, size, newData, newSize);
     ASSERT_EQ(result, true);
@@ -697,10 +697,10 @@ HWTEST_F(ExifMakerNoteTest, FindJpegAPP1Test003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindJpegAPP1Test003 start";
     ExifMakerNote exifMakerNote;
-    unsigned char array[] = {0xff, 0xd8, 0xe1, 0xe1};
-    const unsigned char *data = array;
+    unsigned char array[] = { 0xff, 0xd8, 0xe1, 0xe1 };
+    const unsigned char* data = array;
     uint32_t size = 5;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 0;
     bool result = exifMakerNote.FindJpegAPP1(data, size, newData, newSize);
     ASSERT_EQ(result, true);
@@ -716,10 +716,10 @@ HWTEST_F(ExifMakerNoteTest, FindJpegAPP1Test004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindJpegAPP1Test004 start";
     ExifMakerNote exifMakerNote;
-    unsigned char array[] = {0xff, 0xd8, 0xef, 0x00, 0xff};
-    const unsigned char *data = array;
+    unsigned char array[] = { 0xff, 0xd8, 0xef, 0x00, 0xff };
+    const unsigned char* data = array;
     uint32_t size = 5;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 0;
     bool result = exifMakerNote.FindJpegAPP1(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -735,10 +735,10 @@ HWTEST_F(ExifMakerNoteTest, FindJpegAPP1Test005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: FindJpegAPP1Test005 start";
     ExifMakerNote exifMakerNote;
-    unsigned char array[] = {0xff, 0xd8, 0xef, 0x00, 0x00};
-    const unsigned char *data = array;
+    unsigned char array[] = { 0xff, 0xd8, 0xef, 0x00, 0x00 };
+    const unsigned char* data = array;
     uint32_t size = 5;
-    const unsigned char *&newData = data;
+    const unsigned char*& newData = data;
     uint32_t newSize = 0;
     bool result = exifMakerNote.FindJpegAPP1(data, size, newData, newSize);
     ASSERT_EQ(result, false);
@@ -754,7 +754,7 @@ HWTEST_F(ExifMakerNoteTest, IsHwMakerNoteTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: IsHwMakerNoteTest005 start";
     ExifMakerNote exifMakerNote;
-    const unsigned char *data = HW_MNOTE_HEADER;
+    const unsigned char* data = HW_MNOTE_HEADER;
     uint32_t size = 20;
     bool result = exifMakerNote.IsHwMakerNote(data, size);
     ASSERT_EQ(result, false);
@@ -771,7 +771,7 @@ HWTEST_F(ExifMakerNoteTest, IsHwMakerNoteTest006, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: IsHwMakerNoteTest006 start";
     ExifMakerNote exifMakerNote;
     unsigned char array[] = { 'H', 'U', 'A', 'W', 'E', 'I', '\0', '\0', 'I', 'I', 0x2A, 0x00, 0x08, 0x00, 0x00, 0x00 };
-    const unsigned char *data = array;
+    const unsigned char* data = array;
     uint32_t size = 20;
     bool result = exifMakerNote.IsHwMakerNote(data, size);
     ASSERT_EQ(result, true);
@@ -788,7 +788,7 @@ HWTEST_F(ExifMakerNoteTest, IsHwMakerNoteTest007, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: IsHwMakerNoteTest007 start";
     ExifMakerNote exifMakerNote;
     unsigned char array[] = { 'H', 'U', 'A', 'W', 'E', 'I', '\0', '\0', 'M', 'M', 0x00, 0x2A, 0x00, 0x00, 0x00, 0x80 };
-    const unsigned char *data = array;
+    const unsigned char* data = array;
     uint32_t size = 20;
     bool result = exifMakerNote.IsHwMakerNote(data, size);
     ASSERT_EQ(result, true);
@@ -823,9 +823,9 @@ HWTEST_F(ExifMakerNoteTest, ParserMakerNoteTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: ParserMakerNoteTest002 start";
     ExifMakerNote exifMakerNote;
-    unsigned char array[] = { 'H', 'U', 'A', 'W', 'E', 'I', '\0', '\0',
-        'M', 'M', 0x00, 0x2A, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00 };
-    const unsigned char *data = array;
+    unsigned char array[] = { 'H', 'U', 'A', 'W', 'E', 'I', '\0', '\0', 'M', 'M', 0x00, 0x2A, 0x00, 0x00, 0x00, 0x80,
+        0x00, 0x00, 0x00, 0x00 };
+    const unsigned char* data = array;
     uint32_t size = 20;
     uint32_t result = exifMakerNote.ParserMakerNote(data, size);
     ASSERT_EQ(result, Media::SUCCESS);
@@ -991,5 +991,5 @@ HWTEST_F(ExifMakerNoteTest, ParserIFDTest002, TestSize.Level3)
     ASSERT_EQ(result, false);
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: ParserIFDTest002 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

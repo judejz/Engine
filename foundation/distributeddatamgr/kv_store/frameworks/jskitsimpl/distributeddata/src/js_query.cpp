@@ -29,34 +29,25 @@ const DataQuery& JsQuery::GetNative() const
 
 napi_value JsQuery::Constructor(napi_env env)
 {
-    const napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("reset", JsQuery::Reset),
-        DECLARE_NAPI_FUNCTION("equalTo", JsQuery::EqualTo),
-        DECLARE_NAPI_FUNCTION("notEqualTo", JsQuery::NotEqualTo),
+    const napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("reset", JsQuery::Reset),
+        DECLARE_NAPI_FUNCTION("equalTo", JsQuery::EqualTo), DECLARE_NAPI_FUNCTION("notEqualTo", JsQuery::NotEqualTo),
         DECLARE_NAPI_FUNCTION("greaterThan", JsQuery::GreaterThan),
         DECLARE_NAPI_FUNCTION("lessThan", JsQuery::LessThan),
         DECLARE_NAPI_FUNCTION("greaterThanOrEqualTo", JsQuery::GreaterThanOrEqualTo),
         DECLARE_NAPI_FUNCTION("lessThanOrEqualTo", JsQuery::LessThanOrEqualTo),
-        DECLARE_NAPI_FUNCTION("isNull", JsQuery::IsNull),
-        DECLARE_NAPI_FUNCTION("inNumber", JsQuery::InNumber),
+        DECLARE_NAPI_FUNCTION("isNull", JsQuery::IsNull), DECLARE_NAPI_FUNCTION("inNumber", JsQuery::InNumber),
         DECLARE_NAPI_FUNCTION("inString", JsQuery::InString),
         DECLARE_NAPI_FUNCTION("notInNumber", JsQuery::NotInNumber),
-        DECLARE_NAPI_FUNCTION("notInString", JsQuery::NotInString),
-        DECLARE_NAPI_FUNCTION("like", JsQuery::Like),
-        DECLARE_NAPI_FUNCTION("unlike", JsQuery::Unlike),
-        DECLARE_NAPI_FUNCTION("and", JsQuery::And),
-        DECLARE_NAPI_FUNCTION("or", JsQuery::Or),
-        DECLARE_NAPI_FUNCTION("orderByAsc", JsQuery::OrderByAsc),
-        DECLARE_NAPI_FUNCTION("orderByDesc", JsQuery::OrderByDesc),
-        DECLARE_NAPI_FUNCTION("limit", JsQuery::Limit),
+        DECLARE_NAPI_FUNCTION("notInString", JsQuery::NotInString), DECLARE_NAPI_FUNCTION("like", JsQuery::Like),
+        DECLARE_NAPI_FUNCTION("unlike", JsQuery::Unlike), DECLARE_NAPI_FUNCTION("and", JsQuery::And),
+        DECLARE_NAPI_FUNCTION("or", JsQuery::Or), DECLARE_NAPI_FUNCTION("orderByAsc", JsQuery::OrderByAsc),
+        DECLARE_NAPI_FUNCTION("orderByDesc", JsQuery::OrderByDesc), DECLARE_NAPI_FUNCTION("limit", JsQuery::Limit),
         DECLARE_NAPI_FUNCTION("isNotNull", JsQuery::IsNotNull),
-        DECLARE_NAPI_FUNCTION("beginGroup", JsQuery::BeginGroup),
-        DECLARE_NAPI_FUNCTION("endGroup", JsQuery::EndGroup),
+        DECLARE_NAPI_FUNCTION("beginGroup", JsQuery::BeginGroup), DECLARE_NAPI_FUNCTION("endGroup", JsQuery::EndGroup),
         DECLARE_NAPI_FUNCTION("prefixKey", JsQuery::PrefixKey),
         DECLARE_NAPI_FUNCTION("setSuggestIndex", JsQuery::SetSuggestIndex),
         DECLARE_NAPI_FUNCTION("deviceId", JsQuery::DeviceId),
-        DECLARE_NAPI_FUNCTION("getSqlLike", JsQuery::GetSqlLike)
-    };
+        DECLARE_NAPI_FUNCTION("getSqlLike", JsQuery::GetSqlLike) };
     size_t count = sizeof(properties) / sizeof(properties[0]);
     return JSUtil::DefineClass(env, "Query", properties, count, JsQuery::New);
 }
@@ -72,7 +63,7 @@ napi_value JsQuery::New(napi_env env, napi_callback_info info)
     NAPI_ASSERT(env, ctxt->status == napi_ok, "invalid arguments!");
 
     JsQuery* query = new (std::nothrow) JsQuery();
-    NAPI_ASSERT(env, query !=nullptr, "no memory for query");
+    NAPI_ASSERT(env, query != nullptr, "no memory for query");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGD("query finalize.");
@@ -287,12 +278,7 @@ napi_value JsQuery::IsNull(napi_env env, napi_callback_info info)
  * InNumber / NotInNumber
  * [NOTES] Recommended to use the napi_typedarray_type
  */
-enum class NumberType : uint8_t {
-    NUMBER_INT,
-    NUMBER_LONG,
-    NUMBER_DOUBLE,
-    NUMBER_INVALID = 255
-};
+enum class NumberType : uint8_t { NUMBER_INT, NUMBER_LONG, NUMBER_DOUBLE, NUMBER_INVALID = 255 };
 struct NumbersContext : public ContextBase {
     std::string field;
     std::vector<int> intList;

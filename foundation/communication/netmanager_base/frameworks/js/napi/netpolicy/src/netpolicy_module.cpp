@@ -47,9 +47,9 @@
 #define DEFINE_NET_UID_RULE(RULE) \
     DECLARE_NAPI_STATIC_PROPERTY(#RULE, NapiUtils::CreateInt32(env, static_cast<int32_t>(NetUidRule::RULE)))
 
-#define DEFINE_METERING_MODE(METERING_MODE)      \
-    DECLARE_NAPI_STATIC_PROPERTY(#METERING_MODE, \
-                                 NapiUtils::CreateInt32(env, static_cast<int32_t>(MeteringMode::METERING_MODE)))
+#define DEFINE_METERING_MODE(METERING_MODE) \
+    DECLARE_NAPI_STATIC_PROPERTY(           \
+        #METERING_MODE, NapiUtils::CreateInt32(env, static_cast<int32_t>(MeteringMode::METERING_MODE)))
 
 #define DEFINE_BACKGROUND_POLICY(BACKGROUND_POLICY) \
     DECLARE_NAPI_STATIC_PROPERTY(                   \
@@ -61,34 +61,34 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *NETPOLICY_MODULE_NAME = "net.policy";
+constexpr const char* NETPOLICY_MODULE_NAME = "net.policy";
 
-constexpr const char *FUNCTION_SET_POLICY_BY_UID = "setPolicyByUid";
-constexpr const char *FUNCTION_GET_POLICY_BY_UID = "getPolicyByUid";
-constexpr const char *FUNCTION_GET_UID_BY_POLICY = "getUidsByPolicy";
-constexpr const char *FUNCTION_SET_NET_QUOTA_POLICIES = "setNetQuotaPolicies";
-constexpr const char *FUNCTION_GET_NET_QUOTA_POLICIES = "getNetQuotaPolicies";
-constexpr const char *FUNCTION_RESTORE_ALL_POLICIES = "restoreAllPolicies";
-constexpr const char *FUNCTION_SET_BACKGROUND_POLICY = "setBackgroundAllowed";
-constexpr const char *FUNCTION_GET_BACKGROUND_POLICY = "isBackgroundAllowed";
-constexpr const char *FUNCTION_IS_UID_NET_ACCESS = "isUidNetAllowed";
-constexpr const char *FUNCTION_SET_DEVICE_IDLE_ALLOWLIST = "setDeviceIdleTrustlist";
-constexpr const char *FUNCTION_GET_DEVICE_IDLE_ALLOWLIST = "getDeviceIdleTrustlist";
-constexpr const char *FUNCTION_GET_BACKGROUND_POLICY_BY_UID = "getBackgroundPolicyByUid";
-constexpr const char *FUNCTION_RESET_POLICIES = "resetPolicies";
-constexpr const char *FUNCTION_UPDATE_REMIND_POLICY = "updateRemindPolicy";
-constexpr const char *FUNCTION_SET_POWER_SAVE_ALLOWLIST = "setPowerSaveTrustlist";
-constexpr const char *FUNCTION_GET_POWER_SAVE_ALLOWLIST = "getPowerSaveTrustlist";
-constexpr const char *FUNCTION_ON = "on";
-constexpr const char *FUNCTION_OFF = "off";
-constexpr const char *REMIND_TYPE = "RemindType";
-constexpr const char *METERING_MODE = "MeteringMode";
-constexpr const char *NET_UID_RULE = "NetUidRule";
-constexpr const char *NET_UID_POLICY = "NetUidPolicy";
-constexpr const char *NET_LIMIT_ACTION = "LimitAction";
-constexpr const char *NET_BACKGROUND_POLICY = "NetBackgroundPolicy";
-constexpr const char *FUNCTION_SET_NETWORK_ACCESS_POLICY = "setNetworkAccessPolicy";
-constexpr const char *FUNCTION_GET_NETWORK_ACCESS_POLICY = "getNetworkAccessPolicy";
+constexpr const char* FUNCTION_SET_POLICY_BY_UID = "setPolicyByUid";
+constexpr const char* FUNCTION_GET_POLICY_BY_UID = "getPolicyByUid";
+constexpr const char* FUNCTION_GET_UID_BY_POLICY = "getUidsByPolicy";
+constexpr const char* FUNCTION_SET_NET_QUOTA_POLICIES = "setNetQuotaPolicies";
+constexpr const char* FUNCTION_GET_NET_QUOTA_POLICIES = "getNetQuotaPolicies";
+constexpr const char* FUNCTION_RESTORE_ALL_POLICIES = "restoreAllPolicies";
+constexpr const char* FUNCTION_SET_BACKGROUND_POLICY = "setBackgroundAllowed";
+constexpr const char* FUNCTION_GET_BACKGROUND_POLICY = "isBackgroundAllowed";
+constexpr const char* FUNCTION_IS_UID_NET_ACCESS = "isUidNetAllowed";
+constexpr const char* FUNCTION_SET_DEVICE_IDLE_ALLOWLIST = "setDeviceIdleTrustlist";
+constexpr const char* FUNCTION_GET_DEVICE_IDLE_ALLOWLIST = "getDeviceIdleTrustlist";
+constexpr const char* FUNCTION_GET_BACKGROUND_POLICY_BY_UID = "getBackgroundPolicyByUid";
+constexpr const char* FUNCTION_RESET_POLICIES = "resetPolicies";
+constexpr const char* FUNCTION_UPDATE_REMIND_POLICY = "updateRemindPolicy";
+constexpr const char* FUNCTION_SET_POWER_SAVE_ALLOWLIST = "setPowerSaveTrustlist";
+constexpr const char* FUNCTION_GET_POWER_SAVE_ALLOWLIST = "getPowerSaveTrustlist";
+constexpr const char* FUNCTION_ON = "on";
+constexpr const char* FUNCTION_OFF = "off";
+constexpr const char* REMIND_TYPE = "RemindType";
+constexpr const char* METERING_MODE = "MeteringMode";
+constexpr const char* NET_UID_RULE = "NetUidRule";
+constexpr const char* NET_UID_POLICY = "NetUidPolicy";
+constexpr const char* NET_LIMIT_ACTION = "LimitAction";
+constexpr const char* NET_BACKGROUND_POLICY = "NetBackgroundPolicy";
+constexpr const char* FUNCTION_SET_NETWORK_ACCESS_POLICY = "setNetworkAccessPolicy";
+constexpr const char* FUNCTION_GET_NETWORK_ACCESS_POLICY = "getNetworkAccessPolicy";
 
 enum MeteringMode {
     /* non metering */
@@ -108,157 +108,138 @@ enum ApplicationType {
 napi_value SetPolicyByUid(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<SetPolicyByUidContext>(env, info, FUNCTION_SET_POLICY_BY_UID, nullptr,
-                                                            NetPolicyAsyncWork::ExecSetPolicyByUid,
-                                                            NetPolicyAsyncWork::SetPolicyByUidCallback);
+        NetPolicyAsyncWork::ExecSetPolicyByUid, NetPolicyAsyncWork::SetPolicyByUidCallback);
 }
 
 napi_value GetPolicyByUid(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetPolicyByUidContext>(env, info, FUNCTION_GET_POLICY_BY_UID, nullptr,
-                                                            NetPolicyAsyncWork::ExecGetPolicyByUid,
-                                                            NetPolicyAsyncWork::GetPolicyByUidCallback);
+        NetPolicyAsyncWork::ExecGetPolicyByUid, NetPolicyAsyncWork::GetPolicyByUidCallback);
 }
 
 napi_value GetUidsByPolicy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetUidsByPolicyContext>(env, info, FUNCTION_GET_UID_BY_POLICY, nullptr,
-                                                             NetPolicyAsyncWork::ExecGetUidsByPolicy,
-                                                             NetPolicyAsyncWork::GetUidsByPolicyCallback);
+        NetPolicyAsyncWork::ExecGetUidsByPolicy, NetPolicyAsyncWork::GetUidsByPolicyCallback);
 }
 
 napi_value SetNetQuotaPolicies(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<SetNetQuotaPoliciesContext>(env, info, FUNCTION_SET_NET_QUOTA_POLICIES, nullptr,
-                                                                 NetPolicyAsyncWork::ExecSetNetQuotaPolicies,
-                                                                 NetPolicyAsyncWork::SetNetQuotaPoliciesCallback);
+        NetPolicyAsyncWork::ExecSetNetQuotaPolicies, NetPolicyAsyncWork::SetNetQuotaPoliciesCallback);
 }
 
 napi_value GetNetQuotaPolicies(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetNetQuotaPoliciesContext>(env, info, FUNCTION_GET_NET_QUOTA_POLICIES, nullptr,
-                                                                 NetPolicyAsyncWork::ExecGetNetQuotaPolicies,
-                                                                 NetPolicyAsyncWork::GetNetQuotaPoliciesCallback);
+        NetPolicyAsyncWork::ExecGetNetQuotaPolicies, NetPolicyAsyncWork::GetNetQuotaPoliciesCallback);
 }
 
 napi_value RestoreAllPolicies(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<RestoreAllPoliciesContext>(env, info, FUNCTION_RESTORE_ALL_POLICIES, nullptr,
-                                                                NetPolicyAsyncWork::ExecRestoreAllPolicies,
-                                                                NetPolicyAsyncWork::RestoreAllPoliciesCallback);
+        NetPolicyAsyncWork::ExecRestoreAllPolicies, NetPolicyAsyncWork::RestoreAllPoliciesCallback);
 }
 
 napi_value SetBackgroundPolicy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<SetBackgroundPolicyContext>(env, info, FUNCTION_SET_BACKGROUND_POLICY, nullptr,
-                                                                 NetPolicyAsyncWork::ExecSetBackgroundPolicy,
-                                                                 NetPolicyAsyncWork::SetBackgroundPolicyCallback);
+        NetPolicyAsyncWork::ExecSetBackgroundPolicy, NetPolicyAsyncWork::SetBackgroundPolicyCallback);
 }
 
 napi_value GetBackgroundPolicy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetBackgroundPolicyContext>(env, info, FUNCTION_GET_BACKGROUND_POLICY, nullptr,
-                                                                 NetPolicyAsyncWork::ExecGetBackgroundPolicy,
-                                                                 NetPolicyAsyncWork::GetBackgroundPolicyCallback);
+        NetPolicyAsyncWork::ExecGetBackgroundPolicy, NetPolicyAsyncWork::GetBackgroundPolicyCallback);
 }
 
 napi_value IsUidNetAllowed(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<IsUidNetAllowedContext>(env, info, FUNCTION_IS_UID_NET_ACCESS, nullptr,
-                                                             NetPolicyAsyncWork::ExecIsUidNetAllowed,
-                                                             NetPolicyAsyncWork::IsUidNetAllowedCallback);
+        NetPolicyAsyncWork::ExecIsUidNetAllowed, NetPolicyAsyncWork::IsUidNetAllowedCallback);
 }
 
 napi_value SetDeviceIdleTrustlist(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<SetDeviceIdleTrustlistContext>(
-        env, info, FUNCTION_SET_DEVICE_IDLE_ALLOWLIST, nullptr, NetPolicyAsyncWork::ExecSetDeviceIdleTrustlist,
-        NetPolicyAsyncWork::SetDeviceIdleTrustlistCallback);
+    return ModuleTemplate::Interface<SetDeviceIdleTrustlistContext>(env, info, FUNCTION_SET_DEVICE_IDLE_ALLOWLIST,
+        nullptr, NetPolicyAsyncWork::ExecSetDeviceIdleTrustlist, NetPolicyAsyncWork::SetDeviceIdleTrustlistCallback);
 }
 
 napi_value GetDeviceIdleTrustlist(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetDeviceIdleTrustlistContext>(
-        env, info, FUNCTION_GET_DEVICE_IDLE_ALLOWLIST, nullptr, NetPolicyAsyncWork::ExecGetDeviceIdleTrustlist,
-        NetPolicyAsyncWork::GetDeviceIdleTrustlistCallback);
+    return ModuleTemplate::Interface<GetDeviceIdleTrustlistContext>(env, info, FUNCTION_GET_DEVICE_IDLE_ALLOWLIST,
+        nullptr, NetPolicyAsyncWork::ExecGetDeviceIdleTrustlist, NetPolicyAsyncWork::GetDeviceIdleTrustlistCallback);
 }
 
 napi_value GetBackgroundPolicyByUid(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetBackgroundPolicyByUidContext>(
-        env, info, FUNCTION_GET_BACKGROUND_POLICY_BY_UID, nullptr, NetPolicyAsyncWork::ExecGetBackgroundPolicyByUid,
+    return ModuleTemplate::Interface<GetBackgroundPolicyByUidContext>(env, info, FUNCTION_GET_BACKGROUND_POLICY_BY_UID,
+        nullptr, NetPolicyAsyncWork::ExecGetBackgroundPolicyByUid,
         NetPolicyAsyncWork::GetBackgroundPolicyByUidCallback);
 }
 
 napi_value ResetPolicies(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<ResetPoliciesContext>(env, info, FUNCTION_RESET_POLICIES, nullptr,
-                                                           NetPolicyAsyncWork::ExecResetPolicies,
-                                                           NetPolicyAsyncWork::ResetPoliciesCallback);
+        NetPolicyAsyncWork::ExecResetPolicies, NetPolicyAsyncWork::ResetPoliciesCallback);
 }
 
 napi_value UpdateRemindPolicy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<UpdateRemindPolicyContext>(env, info, FUNCTION_UPDATE_REMIND_POLICY, nullptr,
-                                                                NetPolicyAsyncWork::ExecUpdateRemindPolicy,
-                                                                NetPolicyAsyncWork::UpdateRemindPolicyCallback);
+        NetPolicyAsyncWork::ExecUpdateRemindPolicy, NetPolicyAsyncWork::UpdateRemindPolicyCallback);
 }
 
 napi_value SetPowerSaveTrustlist(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<SetPowerSaveTrustlistContext>(
-        env, info, FUNCTION_SET_POWER_SAVE_ALLOWLIST, nullptr, NetPolicyAsyncWork::ExecSetPowerSaveTrustlist,
-        NetPolicyAsyncWork::SetPowerSaveTrustlistCallback);
+    return ModuleTemplate::Interface<SetPowerSaveTrustlistContext>(env, info, FUNCTION_SET_POWER_SAVE_ALLOWLIST,
+        nullptr, NetPolicyAsyncWork::ExecSetPowerSaveTrustlist, NetPolicyAsyncWork::SetPowerSaveTrustlistCallback);
 }
 
 napi_value GetPowerSaveTrustlist(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetPowerSaveTrustlistContext>(
-        env, info, FUNCTION_GET_POWER_SAVE_ALLOWLIST, nullptr, NetPolicyAsyncWork::ExecGetPowerSaveTrustlist,
-        NetPolicyAsyncWork::GetPowerSaveTrustlistCallback);
+    return ModuleTemplate::Interface<GetPowerSaveTrustlistContext>(env, info, FUNCTION_GET_POWER_SAVE_ALLOWLIST,
+        nullptr, NetPolicyAsyncWork::ExecGetPowerSaveTrustlist, NetPolicyAsyncWork::GetPowerSaveTrustlistCallback);
 }
 
 napi_value SetNetworkAccessPolicy(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<SetNetworkAccessPolicyContext>(
-        env, info, FUNCTION_SET_NETWORK_ACCESS_POLICY, nullptr, NetPolicyAsyncWork::ExecSetNetworkAccessPolicy,
-        NetPolicyAsyncWork::SetNetworkAccessPolicyCallback);
+    return ModuleTemplate::Interface<SetNetworkAccessPolicyContext>(env, info, FUNCTION_SET_NETWORK_ACCESS_POLICY,
+        nullptr, NetPolicyAsyncWork::ExecSetNetworkAccessPolicy, NetPolicyAsyncWork::SetNetworkAccessPolicyCallback);
 }
 
 napi_value GetNetworkAccessPolicy(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetNetworkAccessPolicyContext>(
-        env, info, FUNCTION_GET_NETWORK_ACCESS_POLICY, nullptr, NetPolicyAsyncWork::ExecGetNetworkAccessPolicy,
-        NetPolicyAsyncWork::GetNetworkAccessPolicyCallback);
+    return ModuleTemplate::Interface<GetNetworkAccessPolicyContext>(env, info, FUNCTION_GET_NETWORK_ACCESS_POLICY,
+        nullptr, NetPolicyAsyncWork::ExecGetNetworkAccessPolicy, NetPolicyAsyncWork::GetNetworkAccessPolicyCallback);
 }
 
 napi_value On(napi_env env, napi_callback_info info)
 {
     return PolicyObserverWrapper::GetInstance().On(env, info,
-                                                   {EVENT_POLICY_UID_POLICY, EVENT_POLICY_UID_RULE,
-                                                    EVENT_POLICY_METERED_IFACES, EVENT_POLICY_QUOTA_POLICY,
-                                                    EVENT_POLICY_BACKGROUND_POLICY, EVENT_POLICY_STRATEGY_SWITCH},
-                                                   false);
+        { EVENT_POLICY_UID_POLICY, EVENT_POLICY_UID_RULE, EVENT_POLICY_METERED_IFACES, EVENT_POLICY_QUOTA_POLICY,
+            EVENT_POLICY_BACKGROUND_POLICY, EVENT_POLICY_STRATEGY_SWITCH },
+        false);
 }
 
 napi_value Off(napi_env env, napi_callback_info info)
 {
     return PolicyObserverWrapper::GetInstance().Off(env, info,
-                                                    {EVENT_POLICY_UID_POLICY, EVENT_POLICY_UID_RULE,
-                                                     EVENT_POLICY_METERED_IFACES, EVENT_POLICY_QUOTA_POLICY,
-                                                     EVENT_POLICY_BACKGROUND_POLICY, EVENT_POLICY_STRATEGY_SWITCH},
-                                                    false);
+        { EVENT_POLICY_UID_POLICY, EVENT_POLICY_UID_RULE, EVENT_POLICY_METERED_IFACES, EVENT_POLICY_QUOTA_POLICY,
+            EVENT_POLICY_BACKGROUND_POLICY, EVENT_POLICY_STRATEGY_SWITCH },
+        false);
 }
 
 static void CreateBackgroundPolicy(napi_env env, napi_value exports)
 {
     napi_value result = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, result,
-                                {
-                                    DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_NONE),
-                                    DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_ENABLE),
-                                    DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_DISABLE),
-                                    DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_TRUSTLIST),
-                                });
+        {
+            DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_NONE),
+            DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_ENABLE),
+            DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_DISABLE),
+            DEFINE_BACKGROUND_POLICY(NET_BACKGROUND_POLICY_TRUSTLIST),
+        });
     NapiUtils::SetNamedProperty(env, exports, NET_BACKGROUND_POLICY, result);
 }
 
@@ -266,10 +247,10 @@ static void CreateMeteringMode(napi_env env, napi_value exports)
 {
     napi_value result = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, result,
-                                {
-                                    DEFINE_METERING_MODE(UN_METERED),
-                                    DEFINE_METERING_MODE(METERED),
-                                });
+        {
+            DEFINE_METERING_MODE(UN_METERED),
+            DEFINE_METERING_MODE(METERED),
+        });
     NapiUtils::SetNamedProperty(env, exports, METERING_MODE, result);
 }
 
@@ -277,10 +258,10 @@ static void CreateRemindType(napi_env env, napi_value exports)
 {
     napi_value type = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, type,
-                                {
-                                    DEFINE_REMIND(REMIND_TYPE_WARNING),
-                                    DEFINE_REMIND(REMIND_TYPE_LIMIT),
-                                });
+        {
+            DEFINE_REMIND(REMIND_TYPE_WARNING),
+            DEFINE_REMIND(REMIND_TYPE_LIMIT),
+        });
     NapiUtils::SetNamedProperty(env, exports, REMIND_TYPE, type);
 }
 
@@ -288,14 +269,14 @@ static void CreateNetUidRule(napi_env env, napi_value exports)
 {
     napi_value result = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, result,
-                                {
-                                    DEFINE_NET_UID_RULE(NET_RULE_NONE),
-                                    DEFINE_NET_UID_RULE(NET_RULE_ALLOW_METERED_FOREGROUND),
-                                    DEFINE_NET_UID_RULE(NET_RULE_ALLOW_METERED),
-                                    DEFINE_NET_UID_RULE(NET_RULE_REJECT_METERED),
-                                    DEFINE_NET_UID_RULE(NET_RULE_ALLOW_ALL),
-                                    DEFINE_NET_UID_RULE(NET_RULE_REJECT_ALL),
-                                });
+        {
+            DEFINE_NET_UID_RULE(NET_RULE_NONE),
+            DEFINE_NET_UID_RULE(NET_RULE_ALLOW_METERED_FOREGROUND),
+            DEFINE_NET_UID_RULE(NET_RULE_ALLOW_METERED),
+            DEFINE_NET_UID_RULE(NET_RULE_REJECT_METERED),
+            DEFINE_NET_UID_RULE(NET_RULE_ALLOW_ALL),
+            DEFINE_NET_UID_RULE(NET_RULE_REJECT_ALL),
+        });
     NapiUtils::SetNamedProperty(env, exports, NET_UID_RULE, result);
 }
 
@@ -303,11 +284,11 @@ static void CreateNetUidPolicy(napi_env env, napi_value exports)
 {
     napi_value result = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, result,
-                                {
-                                    DEFINE_UID_POLICY(NET_POLICY_NONE),
-                                    DEFINE_UID_POLICY(NET_POLICY_ALLOW_METERED_BACKGROUND),
-                                    DEFINE_UID_POLICY(NET_POLICY_REJECT_METERED_BACKGROUND),
-                                });
+        {
+            DEFINE_UID_POLICY(NET_POLICY_NONE),
+            DEFINE_UID_POLICY(NET_POLICY_ALLOW_METERED_BACKGROUND),
+            DEFINE_UID_POLICY(NET_POLICY_REJECT_METERED_BACKGROUND),
+        });
     NapiUtils::SetNamedProperty(env, exports, NET_UID_POLICY, result);
 }
 
@@ -315,18 +296,17 @@ static void CreateLimitAction(napi_env env, napi_value exports)
 {
     napi_value result = NapiUtils::CreateObject(env);
     NapiUtils::DefineProperties(env, result,
-                                {
-                                    DEFINE_LIMIT_ACTION(LIMIT_ACTION_NONE),
-                                    DEFINE_LIMIT_ACTION(LIMIT_ACTION_ACCESS_DISABLED),
-                                    DEFINE_LIMIT_ACTION(LIMIT_ACTION_ALERT_ONLY),
-                                });
+        {
+            DEFINE_LIMIT_ACTION(LIMIT_ACTION_NONE),
+            DEFINE_LIMIT_ACTION(LIMIT_ACTION_ACCESS_DISABLED),
+            DEFINE_LIMIT_ACTION(LIMIT_ACTION_ALERT_ONLY),
+        });
     NapiUtils::SetNamedProperty(env, exports, NET_LIMIT_ACTION, result);
 }
 
 napi_value InitPolicyModule(napi_env env, napi_value exports)
 {
-    NapiUtils::DefineProperties(
-        env, exports,
+    NapiUtils::DefineProperties(env, exports,
         {
             DECLARE_NAPI_FUNCTION(FUNCTION_SET_POLICY_BY_UID, SetPolicyByUid),
             DECLARE_NAPI_FUNCTION(FUNCTION_GET_POLICY_BY_UID, GetPolicyByUid),
@@ -369,7 +349,7 @@ static napi_module g_policyModule = {
     .nm_register_func = InitPolicyModule,
     .nm_modname = NETPOLICY_MODULE_NAME,
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 
 extern "C" __attribute__((constructor)) void RegisterNetPolicyModule(void)

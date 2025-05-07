@@ -28,7 +28,7 @@ const std::string MAGIC = "remote query";
 const int MAX_VALUE_SIZE = 128;
 const int MAX_QUERY_NODE_SIZE = 256;
 
-int SerializeDataObjNode(Parcel &parcel, const QueryObjNode &objNode)
+int SerializeDataObjNode(Parcel& parcel, const QueryObjNode& objNode)
 {
     if (objNode.operFlag == QueryObjType::OPER_ILLEGAL) {
         return -E_INVALID_QUERY_FORMAT;
@@ -39,7 +39,7 @@ int SerializeDataObjNode(Parcel &parcel, const QueryObjNode &objNode)
     (void)parcel.WriteInt(static_cast<int32_t>(objNode.type));
     (void)parcel.WriteUInt32(objNode.fieldValue.size());
 
-    for (const FieldValue &value : objNode.fieldValue) {
+    for (const FieldValue& value : objNode.fieldValue) {
         (void)parcel.WriteString(value.stringValue);
 
         // string may not closely arranged continuously
@@ -52,7 +52,7 @@ int SerializeDataObjNode(Parcel &parcel, const QueryObjNode &objNode)
     return E_OK;
 }
 
-int DeSerializeDataObjNode(Parcel &parcel, QueryObjNode &objNode)
+int DeSerializeDataObjNode(Parcel& parcel, QueryObjNode& objNode)
 {
     uint32_t readOperFlag = 0;
     (void)parcel.ReadUInt32(readOperFlag);
@@ -83,26 +83,20 @@ int DeSerializeDataObjNode(Parcel &parcel, QueryObjNode &objNode)
     }
     return E_OK;
 }
-}
+} // namespace
 
-QuerySyncObject::QuerySyncObject()
-{}
+QuerySyncObject::QuerySyncObject() {}
 
-QuerySyncObject::QuerySyncObject(const std::list<QueryObjNode> &queryObjNodes, const std::vector<uint8_t> &prefixKey,
-    const std::set<Key> &keys)
+QuerySyncObject::QuerySyncObject(
+    const std::list<QueryObjNode>& queryObjNodes, const std::vector<uint8_t>& prefixKey, const std::set<Key>& keys)
     : QueryObject(queryObjNodes, prefixKey, keys)
 {}
 
-QuerySyncObject::QuerySyncObject(const Query &query)
-    : QueryObject(query)
-{}
+QuerySyncObject::QuerySyncObject(const Query& query) : QueryObject(query) {}
 
-QuerySyncObject::QuerySyncObject(const DistributedDB::QueryExpression &expression)
-    : QueryObject(expression)
-{}
+QuerySyncObject::QuerySyncObject(const DistributedDB::QueryExpression& expression) : QueryObject(expression) {}
 
-QuerySyncObject::~QuerySyncObject()
-{}
+QuerySyncObject::~QuerySyncObject() {}
 
 uint32_t QuerySyncObject::GetVersion() const
 {
@@ -113,7 +107,7 @@ uint32_t QuerySyncObject::GetVersion() const
     return version;
 }
 
-int QuerySyncObject::GetObjContext(ObjContext &objContext) const
+int QuerySyncObject::GetObjContext(ObjContext& objContext) const
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -128,23 +122,23 @@ int QuerySyncObject::GetObjContext(ObjContext &objContext) const
 uint32_t QuerySyncObject::CalculateIdentifyLen() const
 {
     uint64_t len = Parcel::GetVectorCharLen(prefixKey_);
-    for (const QueryObjNode &node : queryObjNodes_) {
+    for (const QueryObjNode& node : queryObjNodes_) {
         if (node.operFlag == QueryObjType::LIMIT || node.operFlag == QueryObjType::ORDERBY ||
             node.operFlag == QueryObjType::SUGGEST_INDEX) {
             continue;
         }
         // operFlag and valueType is int
         len += Parcel::GetUInt32Len() + Parcel::GetIntLen() + Parcel::GetStringLen(node.fieldName);
-        for (const FieldValue &value : node.fieldValue) {
+        for (const FieldValue& value : node.fieldValue) {
             len += Parcel::GetStringLen(value.stringValue) + Parcel::GetInt64Len();
         }
     }
 
     // QUERY_SYNC_OBJECT_VERSION_1 added.
     len += isTableNameSpecified_ ? Parcel::GetStringLen(tableName_) : 0;
-    for (const auto &key : keys_) {
+    for (const auto& key : keys_) {
         len += Parcel::GetVectorCharLen(key);
-    }  // QUERY_SYNC_OBJECT_VERSION_1 end.
+    } // QUERY_SYNC_OBJECT_VERSION_1 end.
     return len;
 }
 
@@ -163,7 +157,7 @@ std::string QuerySyncObject::GetIdentify() const
 
     // The order needs to be consistent, otherwise it will affect the hash result
     (void)parcel.WriteVectorChar(prefixKey_);
-    for (const QueryObjNode &node : queryObjNodes_) {
+    for (const QueryObjNode& node : queryObjNodes_) {
         if (node.operFlag == QueryObjType::LIMIT || node.operFlag == QueryObjType::ORDERBY ||
             node.operFlag == QueryObjType::SUGGEST_INDEX) {
             continue;
@@ -171,7 +165,7 @@ std::string QuerySyncObject::GetIdentify() const
         (void)parcel.WriteUInt32(static_cast<uint32_t>(node.operFlag));
         (void)parcel.WriteInt(static_cast<int32_t>(node.type));
         (void)parcel.WriteString(node.fieldName);
-        for (const FieldValue &value : node.fieldValue) {
+        for (const FieldValue& value : node.fieldValue) {
             (void)parcel.WriteInt64(value.longValue);
             (void)parcel.WriteString(value.stringValue);
         }
@@ -181,9 +175,9 @@ std::string QuerySyncObject::GetIdentify() const
     if (isTableNameSpecified_) {
         (void)parcel.WriteString(tableName_);
     }
-    for (const auto &key : keys_) {
+    for (const auto& key : keys_) {
         (void)parcel.WriteVectorChar(key);
-    }  // QUERY_SYNC_OBJECT_VERSION_1 end.
+    } // QUERY_SYNC_OBJECT_VERSION_1 end.
 
     std::vector<uint8_t> hashBuff;
     if (parcel.IsError() || DBCommon::CalcValueHash(buff, hashBuff) != E_OK) {
@@ -202,7 +196,7 @@ uint32_t QuerySyncObject::CalculateParcelLen(uint32_t softWareVersion) const
     return 0;
 }
 
-int QuerySyncObject::SerializeData(Parcel &parcel, uint32_t softWareVersion)
+int QuerySyncObject::SerializeData(Parcel& parcel, uint32_t softWareVersion)
 {
     ObjContext context;
     int errCode = GetObjContext(context);
@@ -218,7 +212,7 @@ int QuerySyncObject::SerializeData(Parcel &parcel, uint32_t softWareVersion)
     if (parcel.IsError()) {
         return -E_INVALID_ARGS;
     }
-    for (const QueryObjNode &node : context.queryObjNodes) {
+    for (const QueryObjNode& node : context.queryObjNodes) {
         errCode = SerializeDataObjNode(parcel, node);
         if (errCode != E_OK) {
             return errCode;
@@ -232,10 +226,10 @@ int QuerySyncObject::SerializeData(Parcel &parcel, uint32_t softWareVersion)
             (void)parcel.WriteString(tableName_);
         }
         (void)parcel.WriteUInt32(keys_.size());
-        for (const auto &key : keys_) {
+        for (const auto& key : keys_) {
             (void)parcel.WriteVectorChar(key);
         }
-    }  // QUERY_SYNC_OBJECT_VERSION_1 end.
+    } // QUERY_SYNC_OBJECT_VERSION_1 end.
     parcel.EightByteAlign();
     if (parcel.IsError()) { // parcel almost success
         return -E_INVALID_ARGS;
@@ -243,7 +237,7 @@ int QuerySyncObject::SerializeData(Parcel &parcel, uint32_t softWareVersion)
     return E_OK;
 }
 
-void QuerySyncObject::SetCloudGid(const std::vector<std::string> &cloudGid)
+void QuerySyncObject::SetCloudGid(const std::vector<std::string>& cloudGid)
 {
     QueryObjNode objNode;
     objNode.operFlag = QueryObjType::OR;
@@ -252,7 +246,7 @@ void QuerySyncObject::SetCloudGid(const std::vector<std::string> &cloudGid)
     objNode.operFlag = QueryObjType::IN;
     objNode.fieldName = CloudDbConstant::GID_FIELD;
     objNode.type = QueryValueType::VALUE_TYPE_STRING;
-    for (const auto &gid : cloudGid) {
+    for (const auto& gid : cloudGid) {
         FieldValue fieldValue;
         fieldValue.stringValue = gid;
         objNode.fieldValue.emplace_back(fieldValue);
@@ -261,7 +255,7 @@ void QuerySyncObject::SetCloudGid(const std::vector<std::string> &cloudGid)
 }
 
 namespace {
-int DeSerializeVersion1Data(uint32_t version, Parcel &parcel, std::string &tableName, std::set<Key> &keys)
+int DeSerializeVersion1Data(uint32_t version, Parcel& parcel, std::string& tableName, std::set<Key>& keys)
 {
     if (version >= QUERY_SYNC_OBJECT_VERSION_1) {
         uint32_t isTblNameExist = 0;
@@ -282,9 +276,9 @@ int DeSerializeVersion1Data(uint32_t version, Parcel &parcel, std::string &table
     }
     return E_OK;
 }
-}
+} // namespace
 
-int QuerySyncObject::DeSerializeData(Parcel &parcel, QuerySyncObject &queryObj)
+int QuerySyncObject::DeSerializeData(Parcel& parcel, QuerySyncObject& queryObj)
 {
     std::string magic;
     (void)parcel.ReadString(magic);
@@ -324,7 +318,7 @@ int QuerySyncObject::DeSerializeData(Parcel &parcel, QuerySyncObject &queryObj)
     int errCode = DeSerializeVersion1Data(context.version, parcel, tableName, keys);
     if (errCode != E_OK) {
         return errCode;
-    }  // QUERY_SYNC_OBJECT_VERSION_1 end.
+    } // QUERY_SYNC_OBJECT_VERSION_1 end.
 
     if (parcel.IsError()) { // almost success
         return -E_INVALID_ARGS;
@@ -344,7 +338,7 @@ uint32_t QuerySyncObject::CalculateLen() const
     len += Parcel::GetStringLen(suggestIndex_);
     len += Parcel::GetUInt32Len(); // nodes size
     len = Parcel::GetEightByteAlign(len);
-    for (const QueryObjNode &node : queryObjNodes_) {
+    for (const QueryObjNode& node : queryObjNodes_) {
         if (node.operFlag == QueryObjType::OPER_ILLEGAL) {
             LOGE("contain illegal operator for query sync!");
             return 0;
@@ -352,8 +346,7 @@ uint32_t QuerySyncObject::CalculateLen() const
         // operflag, fieldName, query value type, value size, union max size, string value
         len += Parcel::GetUInt32Len();
         len = Parcel::GetEightByteAlign(len);
-        len += Parcel::GetStringLen(node.fieldName) +
-            Parcel::GetIntLen() + Parcel::GetUInt32Len();
+        len += Parcel::GetStringLen(node.fieldName) + Parcel::GetIntLen() + Parcel::GetUInt32Len();
         for (size_t i = 0; i < node.fieldValue.size(); i++) {
             len += Parcel::GetInt64Len() + Parcel::GetStringLen(node.fieldValue[i].stringValue);
         }
@@ -365,9 +358,9 @@ uint32_t QuerySyncObject::CalculateLen() const
         len += Parcel::GetStringLen(tableName_);
     }
     len += Parcel::GetUInt32Len(); // size of keys_
-    for (const auto &key : keys_) {
+    for (const auto& key : keys_) {
         len += Parcel::GetVectorCharLen(key);
-    }  // QUERY_SYNC_OBJECT_VERSION_1 end.
+    } // QUERY_SYNC_OBJECT_VERSION_1 end.
 
     len = Parcel::GetEightByteAlign(len);
     if (len > INT32_MAX) {
@@ -401,7 +394,7 @@ bool QuerySyncObject::IsContainQueryNodes() const
 
 bool QuerySyncObject::IsInValueOutOfLimit() const
 {
-    for (const auto &queryObjNode : queryObjNodes_) {
+    for (const auto& queryObjNode : queryObjNodes_) {
         if ((queryObjNode.operFlag == QueryObjType::IN) &&
             (queryObjNode.fieldValue.size() > DBConstant::MAX_IN_COUNT)) {
             return false;
@@ -410,17 +403,17 @@ bool QuerySyncObject::IsInValueOutOfLimit() const
     return true;
 }
 
-std::vector<QuerySyncObject> QuerySyncObject::GetQuerySyncObject(const DistributedDB::Query &query)
+std::vector<QuerySyncObject> QuerySyncObject::GetQuerySyncObject(const DistributedDB::Query& query)
 {
     std::vector<QuerySyncObject> res;
-    const auto &expressions = QueryObject::GetQueryExpressions(query);
-    for (const auto &item : expressions) {
+    const auto& expressions = QueryObject::GetQueryExpressions(query);
+    for (const auto& item : expressions) {
         res.push_back(QuerySyncObject(item));
     }
     return res;
 }
 
-int QuerySyncObject::ParserQueryNodes(const Bytes &bytes, std::vector<QueryNode> &queryNodes)
+int QuerySyncObject::ParserQueryNodes(const Bytes& bytes, std::vector<QueryNode>& queryNodes)
 {
     QuerySyncObject tmp;
     Bytes parcelBytes = bytes;
@@ -429,7 +422,7 @@ int QuerySyncObject::ParserQueryNodes(const Bytes &bytes, std::vector<QueryNode>
     if (errCode != E_OK) {
         return errCode;
     }
-    for (const auto &objNode: tmp.queryObjNodes_) {
+    for (const auto& objNode : tmp.queryObjNodes_) {
         QueryNode node;
         errCode = TransformToQueryNode(objNode, node);
         if (errCode != E_OK) {
@@ -440,7 +433,7 @@ int QuerySyncObject::ParserQueryNodes(const Bytes &bytes, std::vector<QueryNode>
     return E_OK;
 }
 
-int QuerySyncObject::TransformToQueryNode(const QueryObjNode &objNode, QueryNode &node)
+int QuerySyncObject::TransformToQueryNode(const QueryObjNode& objNode, QueryNode& node)
 {
     int errCode = TransformValueToType(objNode, node.fieldValue);
     if (errCode != E_OK) {
@@ -451,9 +444,9 @@ int QuerySyncObject::TransformToQueryNode(const QueryObjNode &objNode, QueryNode
     return TransformNodeType(objNode, node);
 }
 
-int QuerySyncObject::TransformValueToType(const QueryObjNode &objNode, std::vector<Type> &types)
+int QuerySyncObject::TransformValueToType(const QueryObjNode& objNode, std::vector<Type>& types)
 {
-    for (const auto &value: objNode.fieldValue) {
+    for (const auto& value : objNode.fieldValue) {
         switch (objNode.type) {
             case QueryValueType::VALUE_TYPE_STRING:
                 types.emplace_back(value.stringValue);
@@ -478,7 +471,7 @@ int QuerySyncObject::TransformValueToType(const QueryObjNode &objNode, std::vect
     return E_OK;
 }
 
-int QuerySyncObject::TransformNodeType(const QueryObjNode &objNode, QueryNode &node)
+int QuerySyncObject::TransformNodeType(const QueryObjNode& objNode, QueryNode& node)
 {
     int errCode = E_OK;
     switch (objNode.operFlag) {

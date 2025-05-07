@@ -29,9 +29,9 @@ class JsValue;
 class JsRuntime;
 
 using std::shared_ptr;
-using RegisterFunctionType = std::function<shared_ptr<JsValue>(shared_ptr<JsRuntime>, shared_ptr<JsValue>,
-                                                               const std::vector<shared_ptr<JsValue>> &, int32_t)>;
-using LOG_PRINT = int (*)(int id, int level, const char *tag, const char *fmt, const char *message);
+using RegisterFunctionType = std::function<shared_ptr<JsValue>(
+    shared_ptr<JsRuntime>, shared_ptr<JsValue>, const std::vector<shared_ptr<JsValue>>&, int32_t)>;
+using LOG_PRINT = int (*)(int id, int level, const char* tag, const char* fmt, const char* message);
 using UncaughtExceptionCallback = std::function<void(shared_ptr<JsValue>, std::shared_ptr<JsRuntime>)>;
 
 // NOLINTNEXTLINE(cppcoreguidelines-special-member-functions, hicpp-special-member-functions)
@@ -40,18 +40,18 @@ public:
     virtual ~JsRuntime() = default;
 
     // Prepare js environment, returns true if success.
-    virtual bool Initialize(const std::string &libraryPath, bool isDebugMode, int32_t instanceId = 0) = 0;
+    virtual bool Initialize(const std::string& libraryPath, bool isDebugMode, int32_t instanceId = 0) = 0;
     virtual void Reset() = 0;
     virtual void SetLogPrint(LOG_PRINT out) = 0;
     virtual bool StartDebugger() = 0;
 
     // Evaluate a piece of js code, returns true if success.
     // If exception occurs during execution, it is handled inside this interface.
-    virtual shared_ptr<JsValue> EvaluateJsCode(const std::string &src) = 0;
+    virtual shared_ptr<JsValue> EvaluateJsCode(const std::string& src) = 0;
     virtual bool EvaluateJsCode(
         const uint8_t* buffer, int32_t size, const std::string& filePath = "", bool needUpdate = false) = 0;
 
-    virtual bool ExecuteJsBin([[maybe_unused]] const std::string &fileName,
+    virtual bool ExecuteJsBin([[maybe_unused]] const std::string& fileName,
         const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr)
     {
         return true;
@@ -73,41 +73,43 @@ public:
     virtual shared_ptr<JsValue> NewBoolean(bool value) = 0;
     virtual shared_ptr<JsValue> NewNull() = 0;
     virtual shared_ptr<JsValue> NewUndefined() = 0;
-    virtual shared_ptr<JsValue> NewString(const std::string &str) = 0;
-    virtual shared_ptr<JsValue> ParseJson(const std::string &str) = 0;
+    virtual shared_ptr<JsValue> NewString(const std::string& str) = 0;
+    virtual shared_ptr<JsValue> ParseJson(const std::string& str) = 0;
     virtual shared_ptr<JsValue> NewObject() = 0;
     virtual shared_ptr<JsValue> NewArray() = 0;
     virtual shared_ptr<JsValue> NewFunction(RegisterFunctionType func) = 0;
-    virtual shared_ptr<JsValue> NewNativePointer(void *ptr) = 0;
+    virtual shared_ptr<JsValue> NewNativePointer(void* ptr) = 0;
     virtual void ThrowError(const std::string& msg, int32_t code) = 0;
     virtual void RegisterUncaughtExceptionHandler(UncaughtExceptionCallback callback) = 0;
-    virtual void HandleUncaughtException(panda::TryCatch& tryCatch,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) = 0;
-    virtual void HandleUncaughtExceptionWithoutNativeEngine(panda::TryCatch& tryCatch,
-        const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) = 0;
+    virtual void HandleUncaughtException(
+        panda::TryCatch& tryCatch, const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) = 0;
+    virtual void HandleUncaughtExceptionWithoutNativeEngine(
+        panda::TryCatch& tryCatch, const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr) = 0;
     virtual bool HasPendingException() = 0;
     virtual void ExecutePendingJob() = 0;
     virtual void DumpHeapSnapshot(bool isPrivate) {}
-    virtual const panda::EcmaVM* GetEcmaVm() const { return nullptr; }
+    virtual const panda::EcmaVM* GetEcmaVm() const
+    {
+        return nullptr;
+    }
     virtual void DestroyHeapProfiler() {}
     virtual void ForceFullGC() {}
     virtual void NotifyUIIdle() {}
-    virtual void SetErrorEventHandler(
-        std::function<void(const std::string&, const std::string&)>&& errorCallback) {}
+    virtual void SetErrorEventHandler(std::function<void(const std::string&, const std::string&)>&& errorCallback) {}
 
     // Set c++ data to js environment.
-    void SetEmbedderData(void *data)
+    void SetEmbedderData(void* data)
     {
         embedderData_ = data;
     }
     // Get c++ data from js environment.
-    void *GetEmbedderData() const
+    void* GetEmbedderData() const
     {
         return embedderData_;
     }
 
 private:
-    void *embedderData_ = nullptr;
+    void* embedderData_ = nullptr;
 };
-}  // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_ENGINE_JSI_JS_RUNTIME_H

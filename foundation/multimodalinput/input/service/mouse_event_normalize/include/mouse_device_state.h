@@ -29,6 +29,7 @@ namespace OHOS {
 namespace MMI {
 class MouseDeviceState final {
     DECLARE_DELAYED_SINGLETON(MouseDeviceState);
+
 public:
     const int32_t mouseBtnMax = 8;
     enum LIBINPUT_BUTTON_CODE {
@@ -55,6 +56,7 @@ public:
         { LIBINPUT_BACK_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_BACK },
         { LIBINPUT_TASK_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_TASK },
     };
+
 public:
     DISALLOW_COPY_AND_MOVE(MouseDeviceState);
     int32_t GetMouseCoordsX() const;

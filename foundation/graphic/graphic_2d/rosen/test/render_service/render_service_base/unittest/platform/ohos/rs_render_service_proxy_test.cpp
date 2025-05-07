@@ -78,7 +78,7 @@ HWTEST_F(RSProxyTest, CreateConnection, TestSize.Level1)
     ASSERT_NE(renderService, nullptr);
     MessageParcel data;
     auto remoteObj = data.ReadRemoteObject();
-    sptr<RSIConnectionToken>  token = new IRemoteStub<RSIConnectionToken>();
+    sptr<RSIConnectionToken> token = new IRemoteStub<RSIConnectionToken>();
     ASSERT_NE(token, nullptr);
     sptr<RSIRenderServiceConnection> conn = renderService->CreateConnection(token);
     ASSERT_NE(conn, nullptr);

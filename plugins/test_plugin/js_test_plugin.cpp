@@ -47,7 +47,7 @@ static napi_value JSTestPluginGetFilesDir(napi_env env, napi_callback_info info)
         return nullptr;
     }
     std::string filesPath = plugin->GetFilesDir();
-    const char *filesPathStr = filesPath.c_str();
+    const char* filesPathStr = filesPath.c_str();
     napi_value result = nullptr;
     napi_status status = napi_create_string_utf8(env, filesPathStr, strlen(filesPathStr), &result);
     if (status != napi_ok) {

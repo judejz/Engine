@@ -27,13 +27,15 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    std::string g_networkId = "LocalDevice";
+std::string g_networkId = "LocalDevice";
 }
 void AudioRendererStateCallbackFuzz::OnRendererStateChange(
-    const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) {}
+    const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
+{}
 
 void AudioCapturerStateCallbackFuzz::OnCapturerStateChange(
-    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) {}
+    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
+{}
 const int32_t LIMITSIZE = 4;
 void AudioManagerFuzzTest(const uint8_t* data, size_t size)
 {
@@ -41,16 +43,16 @@ void AudioManagerFuzzTest(const uint8_t* data, size_t size)
         return;
     }
 
-    AudioVolumeType type = *reinterpret_cast<const AudioVolumeType *>(data);
-    int32_t volume = *reinterpret_cast<const int32_t *>(data);
+    AudioVolumeType type = *reinterpret_cast<const AudioVolumeType*>(data);
+    int32_t volume = *reinterpret_cast<const int32_t*>(data);
     AudioSystemManager::GetInstance()->SetVolume(type, volume);
     AudioSystemManager::GetInstance()->GetVolume(type);
     AudioSystemManager::GetInstance()->GetMinVolume(type);
     AudioSystemManager::GetInstance()->GetMaxVolume(type);
     AudioSystemManager::GetInstance()->SetMute(type, true);
     AudioSystemManager::GetInstance()->IsStreamMute(type);
-    AudioSystemManager::GetInstance()->SetRingerMode(*reinterpret_cast<const AudioRingerMode *>(data));
-    AudioSystemManager::GetInstance()->SetAudioScene(*reinterpret_cast<const AudioScene *>(data));
+    AudioSystemManager::GetInstance()->SetRingerMode(*reinterpret_cast<const AudioRingerMode*>(data));
+    AudioSystemManager::GetInstance()->SetAudioScene(*reinterpret_cast<const AudioScene*>(data));
 
     std::string key(reinterpret_cast<const char*>(data), size);
     std::string value(reinterpret_cast<const char*>(data), size);
@@ -58,16 +60,16 @@ void AudioManagerFuzzTest(const uint8_t* data, size_t size)
 
     std::list<std::pair<AudioInterrupt, AudioFocuState>> focusInfoList = {};
     std::pair<AudioInterrupt, AudioFocuState> focusInfo = {};
-    focusInfo.first.streamUsage = *reinterpret_cast<const StreamUsage *>(data);
-    focusInfo.first.contentType = *reinterpret_cast<const ContentType *>(data);
-    focusInfo.first.audioFocusType.streamType = *reinterpret_cast<const AudioStreamType *>(data);
-    focusInfo.first.audioFocusType.sourceType = *reinterpret_cast<const SourceType *>(data);
-    focusInfo.first.audioFocusType.isPlay = *reinterpret_cast<const bool *>(data);
-    focusInfo.first.sessionId = *reinterpret_cast<const int32_t *>(data);
-    focusInfo.first.pauseWhenDucked = *reinterpret_cast<const bool *>(data);
-    focusInfo.first.pid = *reinterpret_cast<const int32_t *>(data);
-    focusInfo.first.mode = *reinterpret_cast<const InterruptMode *>(data);
-    focusInfo.second = *reinterpret_cast<const AudioFocuState *>(data);
+    focusInfo.first.streamUsage = *reinterpret_cast<const StreamUsage*>(data);
+    focusInfo.first.contentType = *reinterpret_cast<const ContentType*>(data);
+    focusInfo.first.audioFocusType.streamType = *reinterpret_cast<const AudioStreamType*>(data);
+    focusInfo.first.audioFocusType.sourceType = *reinterpret_cast<const SourceType*>(data);
+    focusInfo.first.audioFocusType.isPlay = *reinterpret_cast<const bool*>(data);
+    focusInfo.first.sessionId = *reinterpret_cast<const int32_t*>(data);
+    focusInfo.first.pauseWhenDucked = *reinterpret_cast<const bool*>(data);
+    focusInfo.first.pid = *reinterpret_cast<const int32_t*>(data);
+    focusInfo.first.mode = *reinterpret_cast<const InterruptMode*>(data);
+    focusInfo.second = *reinterpret_cast<const AudioFocuState*>(data);
     focusInfoList.push_back(focusInfo);
     AudioSystemManager::GetInstance()->GetAudioFocusInfoList(focusInfoList);
 
@@ -84,21 +86,21 @@ void AudioRoutingManagerFuzzTest(const uint8_t* data, size_t size)
     }
 
     AudioRendererInfo rendererInfo = {};
-    rendererInfo.contentType = *reinterpret_cast<const ContentType *>(data);
-    rendererInfo.streamUsage = *reinterpret_cast<const StreamUsage *>(data);
-    rendererInfo.rendererFlags = *reinterpret_cast<const int32_t *>(data);
+    rendererInfo.contentType = *reinterpret_cast<const ContentType*>(data);
+    rendererInfo.streamUsage = *reinterpret_cast<const StreamUsage*>(data);
+    rendererInfo.rendererFlags = *reinterpret_cast<const int32_t*>(data);
     std::vector<sptr<AudioDeviceDescriptor>> desc;
 
     shared_ptr<AudioPreferredOutputDeviceChangeCallbackFuzz> preferredOutputCallbackFuzz =
         std::make_shared<AudioPreferredOutputDeviceChangeCallbackFuzz>();
     AudioRoutingManager::GetInstance()->GetPreferredOutputDeviceForRendererInfo(rendererInfo, desc);
-    AudioRoutingManager::GetInstance()->SetPreferredOutputDeviceChangeCallback(rendererInfo,
-        preferredOutputCallbackFuzz);
+    AudioRoutingManager::GetInstance()->SetPreferredOutputDeviceChangeCallback(
+        rendererInfo, preferredOutputCallbackFuzz);
     AudioRoutingManager::GetInstance()->UnsetPreferredOutputDeviceChangeCallback();
 
     AudioCapturerInfo capturerInfo = {};
-    capturerInfo.sourceType = *reinterpret_cast<const SourceType *>(data);
-    capturerInfo.capturerFlags = *reinterpret_cast<const int32_t *>(data);
+    capturerInfo.sourceType = *reinterpret_cast<const SourceType*>(data);
+    capturerInfo.capturerFlags = *reinterpret_cast<const int32_t*>(data);
     shared_ptr<AudioPreferredInputDeviceChangeCallbackFuzz> preferredInputCallbackFuzz =
         std::make_shared<AudioPreferredInputDeviceChangeCallbackFuzz>();
     AudioRoutingManager::GetInstance()->GetPreferredInputDeviceForCapturerInfo(capturerInfo, desc);
@@ -113,7 +115,7 @@ void AudioStreamManagerFuzzTest(const uint8_t* data, size_t size)
         return;
     }
 
-    int32_t clientPid = *reinterpret_cast<const int32_t *>(data);
+    int32_t clientPid = *reinterpret_cast<const int32_t*>(data);
     shared_ptr<AudioRendererStateCallbackFuzz> audioRendererStateCallbackFuzz =
         std::make_shared<AudioRendererStateCallbackFuzz>();
     shared_ptr<AudioCapturerStateCallbackFuzz> audioCapturerStateCallbackFuzz =
@@ -130,18 +132,18 @@ void AudioStreamManagerFuzzTest(const uint8_t* data, size_t size)
     AudioStreamManager::GetInstance()->GetCurrentCapturerChangeInfos(audioCapturerChangeInfos);
 
     sptr<AudioStandard::AudioDeviceDescriptor> deviceDescriptor = new AudioStandard::AudioDeviceDescriptor();
-    deviceDescriptor->deviceType_ = *reinterpret_cast<const DeviceType *>(data);
-    deviceDescriptor->deviceRole_ = *reinterpret_cast<const DeviceRole *>(data);
+    deviceDescriptor->deviceType_ = *reinterpret_cast<const DeviceType*>(data);
+    deviceDescriptor->deviceRole_ = *reinterpret_cast<const DeviceRole*>(data);
     AudioStreamManager::GetInstance()->GetHardwareOutputSamplingRate(deviceDescriptor);
 
     AudioStreamInfo audioStreamInfo = {};
-    audioStreamInfo.samplingRate = *reinterpret_cast<const AudioSamplingRate *>(data);
-    audioStreamInfo.channels = *reinterpret_cast<const AudioChannel *>(data);
-    audioStreamInfo.format = *reinterpret_cast<const AudioSampleFormat *>(data);
-    audioStreamInfo.encoding = *reinterpret_cast<const AudioEncodingType *>(data);
+    audioStreamInfo.samplingRate = *reinterpret_cast<const AudioSamplingRate*>(data);
+    audioStreamInfo.channels = *reinterpret_cast<const AudioChannel*>(data);
+    audioStreamInfo.format = *reinterpret_cast<const AudioSampleFormat*>(data);
+    audioStreamInfo.encoding = *reinterpret_cast<const AudioEncodingType*>(data);
     AudioStreamManager::GetInstance()->IsAudioRendererLowLatencySupported(audioStreamInfo);
 
-    AudioVolumeType volumeType = *reinterpret_cast<const AudioVolumeType *>(data);
+    AudioVolumeType volumeType = *reinterpret_cast<const AudioVolumeType*>(data);
     AudioStreamManager::GetInstance()->IsStreamActive(volumeType);
 }
 
@@ -151,15 +153,14 @@ void AudioGroupManagerFuzzTest(const uint8_t* data, size_t size)
         return;
     }
 
-    int32_t volume = *reinterpret_cast<const int32_t *>(data);
-    AudioVolumeType type = *reinterpret_cast<const AudioVolumeType *>(data);
-    VolumeAdjustType adjustType = *reinterpret_cast<const VolumeAdjustType *>(data);
-    DeviceType device = *reinterpret_cast<const DeviceType *>(data);
-    int32_t clientld = *reinterpret_cast<const int32_t *>(data);
-    int32_t deviceId = *reinterpret_cast<const int32_t *>(data);
-    AudioRingerMode ringMode = *reinterpret_cast<const AudioRingerMode *>(data);
-    shared_ptr<AudioRingerModeCallbackFuzz> ringerModeCallbackFuzz =
-        std::make_shared<AudioRingerModeCallbackFuzz>();
+    int32_t volume = *reinterpret_cast<const int32_t*>(data);
+    AudioVolumeType type = *reinterpret_cast<const AudioVolumeType*>(data);
+    VolumeAdjustType adjustType = *reinterpret_cast<const VolumeAdjustType*>(data);
+    DeviceType device = *reinterpret_cast<const DeviceType*>(data);
+    int32_t clientld = *reinterpret_cast<const int32_t*>(data);
+    int32_t deviceId = *reinterpret_cast<const int32_t*>(data);
+    AudioRingerMode ringMode = *reinterpret_cast<const AudioRingerMode*>(data);
+    shared_ptr<AudioRingerModeCallbackFuzz> ringerModeCallbackFuzz = std::make_shared<AudioRingerModeCallbackFuzz>();
     std::vector<sptr<VolumeGroupInfo>> infos;
     AudioSystemManager::GetInstance()->GetVolumeGroups(g_networkId, infos);
     if (infos.empty() || infos[0] == nullptr) {
@@ -179,7 +180,7 @@ void AudioGroupManagerFuzzTest(const uint8_t* data, size_t size)
     audioGroupMngr_->UnsetRingerModeCallback(clientld);
 }
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

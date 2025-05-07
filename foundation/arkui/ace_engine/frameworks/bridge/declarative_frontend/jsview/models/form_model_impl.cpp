@@ -119,8 +119,7 @@ void FormModelImpl::SetObscured(const std::vector<ObscuredReasons>& reasons)
     LOGE("Not support SetObscured in old pipeline");
 }
 
-int32_t FormModelImpl::RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-    const std::string& formBindingDataStr,
+int32_t FormModelImpl::RequestPublishFormWithSnapshot(const AAFwk::Want& want, const std::string& formBindingDataStr,
     std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
 {
     LOGE("Not support RequestPublishFormWithSnapshot in old pipeline");

@@ -22,8 +22,7 @@ namespace OHOS {
 namespace Rosen {
 RSSurfaceBufferCallbackProxy::RSSurfaceBufferCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSISurfaceBufferCallback>(impl)
-{
-}
+{}
 
 void RSSurfaceBufferCallbackProxy::OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds)
 {

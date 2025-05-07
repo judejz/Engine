@@ -27,7 +27,6 @@ namespace Plugins {
 namespace HttpPlugin {
 class HttpMediaDownloaderUnitTest : public testing::Test {
 public:
-
     static void SetUpTestCase(void);
 
     static void TearDownTestCase(void);
@@ -36,9 +35,9 @@ public:
 
     void TearDown(void);
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 
 #endif

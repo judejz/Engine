@@ -50,8 +50,9 @@ public:
     ~NapiWebviewController() = default;
 
     static napi_value Init(napi_env env, napi_value exports);
-    
+
     static std::string appHapPath_;
+
 private:
     static napi_value JsConstructor(napi_env env, napi_callback_info info);
 
@@ -164,8 +165,8 @@ private:
     static void CreateCookieAsyncWork(napi_env env, const std::string& taskName,
         const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>& callbackInfo);
 
-    static void CreateFetchCookieAsyncWork(napi_env env,
-        const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>& callbackInfo);
+    static void CreateFetchCookieAsyncWork(
+        napi_env env, const std::shared_ptr<AsyncCookieManagerResultCallbackInfo>& callbackInfo);
 };
 
 class NapiWebHistoryList {
@@ -191,5 +192,5 @@ public:
 
     static napi_value OnMessageEvent(napi_env env, napi_callback_info info);
 };
-}
+} // namespace OHOS::Plugin
 #endif

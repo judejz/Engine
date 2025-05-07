@@ -16,17 +16,13 @@
 #include "parcel.h"
 
 namespace OHOS {
-Parcelable::Parcelable() : Parcelable(false)
-{}
+Parcelable::Parcelable() : Parcelable(false) {}
 
-Parcelable::Parcelable(bool asRemote)
-{}
+Parcelable::Parcelable(bool asRemote) {}
 
-Parcel::Parcel(Allocator *allocator)
-{}
+Parcel::Parcel(Allocator* allocator) {}
 
-Parcel::~Parcel()
-{}
+Parcel::~Parcel() {}
 
 size_t Parcel::GetDataCapacity() const
 {
@@ -35,14 +31,14 @@ size_t Parcel::GetDataCapacity() const
 
 bool Parcel::SetDataCapacity(size_t newCapacity)
 {
-    (void) newCapacity;
+    (void)newCapacity;
     return false;
 }
 
-bool Parcel::WriteUnpadBuffer(const void *data, size_t size)
+bool Parcel::WriteUnpadBuffer(const void* data, size_t size)
 {
-    (void) data;
-    (void) size;
+    (void)data;
+    (void)size;
     return false;
 }
 
@@ -51,9 +47,9 @@ bool Parcel::WriteInt32(int32_t value)
     return Write<int32_t>(value);
 }
 
-const uint8_t *Parcel::ReadBuffer(size_t length)
+const uint8_t* Parcel::ReadBuffer(size_t length)
 {
-    (void) length;
+    (void)length;
     return nullptr;
 }
-}  // namespace OHOS
+} // namespace OHOS

@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSKeyframeAnimationTest : public RSAnimationBaseTest {
-};
+class RSKeyframeAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: AddKeyFrameTest001
@@ -260,7 +259,6 @@ HWTEST_F(RSKeyframeAnimationTest, AddKeyFramesTest003, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSKeyframeAnimationTest AddKeyFramesTest003 end";
 }
 
-
 /**
  * @tc.name: RSNodeAnimateTest001
  * @tc.desc: Verify the RSNodeAnimate of KeyframeAnimation
@@ -281,15 +279,11 @@ HWTEST_F(RSKeyframeAnimationTest, RSNodeAnimateTest001, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
     auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        RSNode::AddKeyFrame(0.1f, RSAnimationTimingCurve::EASE, [&property]() {
-            property->Set(ANIMATION_TENTH_SCALE);
-        });
-        RSNode::AddKeyFrame(0.5f, RSAnimationTimingCurve::EASE, [&property]() {
-            property->Set(ANIMATION_HALF_SCALE);
-        });
-        RSNode::AddKeyFrame(1.0f, RSAnimationTimingCurve::EASE, [&property]() {
-            property->Set(ANIMATION_NORMAL_SCALE);
-        });
+        RSNode::AddKeyFrame(
+            0.1f, RSAnimationTimingCurve::EASE, [&property]() { property->Set(ANIMATION_TENTH_SCALE); });
+        RSNode::AddKeyFrame(0.5f, RSAnimationTimingCurve::EASE, [&property]() { property->Set(ANIMATION_HALF_SCALE); });
+        RSNode::AddKeyFrame(
+            1.0f, RSAnimationTimingCurve::EASE, [&property]() { property->Set(ANIMATION_NORMAL_SCALE); });
     });
     /**
      * @tc.steps: step2. start GetTimingCurve test

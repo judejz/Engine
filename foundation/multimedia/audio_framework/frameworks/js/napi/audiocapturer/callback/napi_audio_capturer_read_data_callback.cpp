@@ -23,7 +23,7 @@ namespace OHOS {
 namespace AudioStandard {
 static const int32_t READ_CALLBACK_TIMEOUT_IN_MS = 1000; // 1s
 
-NapiCapturerReadDataCallback::NapiCapturerReadDataCallback(napi_env env, NapiAudioCapturer *napiCapturer)
+NapiCapturerReadDataCallback::NapiCapturerReadDataCallback(napi_env env, NapiAudioCapturer* napiCapturer)
     : env_(env), napiCapturer_(napiCapturer)
 {
     AUDIO_DEBUG_LOG("instance create");
@@ -37,7 +37,7 @@ NapiCapturerReadDataCallback::~NapiCapturerReadDataCallback()
     }
 }
 
-void NapiCapturerReadDataCallback::AddCallbackReference(const std::string &callbackName, napi_value args)
+void NapiCapturerReadDataCallback::AddCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
@@ -72,8 +72,8 @@ void NapiCapturerReadDataCallback::RemoveCallbackReference(napi_env env, napi_va
 
     napi_get_reference_value(env, callback_, &copyValue);
     CHECK_AND_RETURN_LOG(copyValue != nullptr, "copyValue is nullptr");
-    CHECK_AND_RETURN_LOG(napi_strict_equals(env, callback, copyValue, &isEquals) == napi_ok,
-        "get napi_strict_equals failed");
+    CHECK_AND_RETURN_LOG(
+        napi_strict_equals(env, callback, copyValue, &isEquals) == napi_ok, "get napi_strict_equals failed");
     if (isEquals) {
         AUDIO_INFO_LOG("found JS Callback, delete it!");
         napi_status status = napi_delete_reference(env, capturerReadDataCallback_->cb_);
@@ -108,13 +108,13 @@ void NapiCapturerReadDataCallback::OnReadData(size_t length)
     return OnJsCapturerReadDataCallback(cb);
 }
 
-void NapiCapturerReadDataCallback::OnJsCapturerReadDataCallback(std::unique_ptr<CapturerReadDataJsCallback> &jsCb)
+void NapiCapturerReadDataCallback::OnJsCapturerReadDataCallback(std::unique_ptr<CapturerReadDataJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "readData Js Callback: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -123,10 +123,10 @@ void NapiCapturerReadDataCallback::OnJsCapturerReadDataCallback(std::unique_ptr<
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {},
-        WorkCallbackCapturerReadData, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackCapturerReadData, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute uv work queue");
         delete work;
@@ -138,36 +138,35 @@ void NapiCapturerReadDataCallback::OnJsCapturerReadDataCallback(std::unique_ptr<
         return;
     }
     std::unique_lock<std::mutex> readCallbackLock(napiCapturer_->readCallbackMutex_);
-    std::cv_status cvStatus = napiCapturer_->readCallbackCv_.wait_for(readCallbackLock,
-        std::chrono::milliseconds(READ_CALLBACK_TIMEOUT_IN_MS));
+    std::cv_status cvStatus = napiCapturer_->readCallbackCv_.wait_for(
+        readCallbackLock, std::chrono::milliseconds(READ_CALLBACK_TIMEOUT_IN_MS));
     if (cvStatus == std::cv_status::timeout) {
         AUDIO_ERR_LOG("Client OnReadData operation timed out");
     }
     readCallbackLock.unlock();
 }
 
-void NapiCapturerReadDataCallback::WorkCallbackCapturerReadData(uv_work_t *work, int status)
+void NapiCapturerReadDataCallback::WorkCallbackCapturerReadData(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<CapturerReadDataJsCallback> context(
-        static_cast<CapturerReadDataJsCallback*>(work->data),
-        [work](CapturerReadDataJsCallback* ptr) {
+        static_cast<CapturerReadDataJsCallback*>(work->data), [work](CapturerReadDataJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     WorkCallbackCapturerReadDataInner(work, status);
 
     CHECK_AND_RETURN_LOG(work != nullptr, "capturer read data work is nullptr");
-    CapturerReadDataJsCallback *event = reinterpret_cast<CapturerReadDataJsCallback *>(work->data);
+    CapturerReadDataJsCallback* event = reinterpret_cast<CapturerReadDataJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "capturer read data event is nullptr");
     CHECK_AND_RETURN_LOG(event->capturerNapiObj != nullptr, "NapiAudioCapturer object is nullptr");
     event->capturerNapiObj->readCallbackCv_.notify_all();
 }
 
-void NapiCapturerReadDataCallback::WorkCallbackCapturerReadDataInner(uv_work_t *work, int status)
+void NapiCapturerReadDataCallback::WorkCallbackCapturerReadDataInner(uv_work_t* work, int status)
 {
     CHECK_AND_RETURN_LOG(work != nullptr, "capture read data work is nullptr");
-    CapturerReadDataJsCallback *event = reinterpret_cast<CapturerReadDataJsCallback *>(work->data);
+    CapturerReadDataJsCallback* event = reinterpret_cast<CapturerReadDataJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "capture read data event is nullptr");
     CHECK_AND_RETURN_LOG(event->readDataCallbackPtr != nullptr, "CapturerReadDataCallback is already released");
     CHECK_AND_RETURN_LOG(event->readDataCallbackPtr->isCallbackInited_, "the callback has been dereferenced");
@@ -184,13 +183,14 @@ void NapiCapturerReadDataCallback::WorkCallbackCapturerReadDataInner(uv_work_t *
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value failed",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value failed", request.c_str());
         napi_value args[ARGS_ONE] = { nullptr };
-        nstatus = napi_create_external_arraybuffer(env, event->bufDesc.buffer, event->bufDesc.dataLength,
-            [](napi_env env, void *data, void *hint) {}, nullptr, &args[PARAM0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
-            "%{public}s callback fail to create buffer", request.c_str());
+        nstatus = napi_create_external_arraybuffer(
+            env, event->bufDesc.buffer, event->bufDesc.dataLength, [](napi_env env, void* data, void* hint) {}, nullptr,
+            &args[PARAM0]);
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr, "%{public}s callback fail to create buffer",
+            request.c_str());
         const size_t argCount = 1;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);

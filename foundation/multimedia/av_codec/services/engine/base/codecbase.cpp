@@ -18,25 +18,25 @@
 #include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecBase"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecBase" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
-int32_t CodecBase::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t CodecBase::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     (void)callback;
     AVCODEC_LOGD("SetCallback of AVCodecCallback is not supported");
     return AVCS_ERR_OK;
 }
-int32_t CodecBase::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t CodecBase::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     (void)callback;
     AVCODEC_LOGD("SetCallback of MediaCodecCallback is not supported");
     return AVCS_ERR_OK;
 }
 
-int32_t CodecBase::QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info, AVCodecBufferFlag flag)
+int32_t CodecBase::QueueInputBuffer(uint32_t index, const AVCodecBufferInfo& info, AVCodecBufferFlag flag)
 {
     (void)index;
     (void)info;

@@ -27,8 +27,8 @@ void UploadTextureWithDrawing(bool paraUpload, const std::shared_ptr<Drawing::Im
     auto& instance = RSUploadResourceThread::Instance();
     if (paraUpload && instance.IsEnable() && imageUp &&
         (instance.ImageSupportParallelUpload(imageUp->GetWidth(), imageUp->GetHeight()))) {
-        std::function<void()> uploadTexturetask =
-            [image = imageUp, pixelMap = pixelMapUp, count = instance.GetFrameCount()]() -> void {
+        std::function<void()> uploadTexturetask = [image = imageUp, pixelMap = pixelMapUp,
+                                                      count = instance.GetFrameCount()]() -> void {
             auto& instance = RSUploadResourceThread::Instance();
             auto grContext = instance.GetShareGrContext();
             if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
@@ -47,4 +47,4 @@ void UploadTextureWithDrawing(bool paraUpload, const std::shared_ptr<Drawing::Im
         RSUploadResourceThread::Instance().PostTask(uploadTexturetask, std::to_string(uniqueId));
     }
 }
-}
+} // namespace OHOS::Rosen

@@ -39,7 +39,7 @@ static napi_module _module = { .nm_version = 1,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "data.preferences",
-    .nm_priv = ((void *)0),
+    .nm_priv = ((void*)0),
     .reserved = { 0 } };
 /*
  * Module register function

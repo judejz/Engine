@@ -25,11 +25,10 @@ namespace OHOS::NetStack::Socket {
 
 NetAddress::NetAddress() : family_(Family::IPv4), port_(0) {}
 
-NetAddress::NetAddress(const NetAddress &other) : address_(other.address_), family_(other.family_), port_(other.port_)
-{
-}
+NetAddress::NetAddress(const NetAddress& other) : address_(other.address_), family_(other.family_), port_(other.port_)
+{}
 
-void NetAddress::SetIpAddress(const std::string &address)
+void NetAddress::SetIpAddress(const std::string& address)
 {
     if (address.empty()) {
         return;
@@ -43,25 +42,25 @@ void NetAddress::SetIpAddress(const std::string &address)
         return;
     }
     if (family_ == Family::IPv4) {
-        in6_addr ipv6{};
+        in6_addr ipv6 {};
         if (inet_pton(AF_INET6, address.c_str(), &ipv6) > 0) {
             return;
         }
         auto pos = address.find('%');
         if (pos != std::string::npos) {
             auto subAddr = address.substr(0, pos);
-            in6_addr newIpv6{};
+            in6_addr newIpv6 {};
             if (inet_pton(AF_INET6, subAddr.c_str(), &newIpv6) > 0) {
                 return;
             }
         }
-        in_addr ipv4{};
+        in_addr ipv4 {};
         if (inet_pton(AF_INET, address.c_str(), &(ipv4.s_addr)) > 0) {
             address_ = address;
             return;
         }
     } else {
-        in6_addr ipv6{};
+        in6_addr ipv6 {};
         if (inet_pton(AF_INET6, address.c_str(), &ipv6) > 0) {
             address_ = address;
             return;
@@ -70,14 +69,14 @@ void NetAddress::SetIpAddress(const std::string &address)
     SetIpAddressInner(address);
 }
 
-void NetAddress::SetIpAddressInner(const std::string &address)
+void NetAddress::SetIpAddressInner(const std::string& address)
 {
     if (family_ == Family::IPv4) {
         constexpr int LONG_BASE = 10;
-        char *error = nullptr;
+        char* error = nullptr;
         auto inet = std::strtol(address.c_str(), &error, LONG_BASE);
         if (error && *error == '\0' && inet >= 0 && inet <= UINT32_MAX) {
-            in_addr addr{};
+            in_addr addr {};
             addr.s_addr = static_cast<in_addr_t>(inet);
             address_ = inet_ntoa(addr);
         }
@@ -87,7 +86,7 @@ void NetAddress::SetIpAddressInner(const std::string &address)
             return;
         }
         auto subAddr = address.substr(0, pos);
-        in6_addr ipv6{};
+        in6_addr ipv6 {};
         if (inet_pton(AF_INET6, subAddr.c_str(), &ipv6) > 0) {
             address_ = subAddr;
             return;
@@ -95,12 +94,12 @@ void NetAddress::SetIpAddressInner(const std::string &address)
     }
 }
 
-void NetAddress::SetRawAddress(const std::string &address)
+void NetAddress::SetRawAddress(const std::string& address)
 {
     address_ = address;
 }
 
-void NetAddress::SetAddress(const std::string &address)
+void NetAddress::SetAddress(const std::string& address)
 {
     if (family_ == Family::IPv4) {
         struct in_addr ipv4;
@@ -123,19 +122,19 @@ void NetAddress::SetAddress(const std::string &address)
     }
     hints.ai_family = saFamily;
     char ipStr[INET6_ADDRSTRLEN];
-    struct addrinfo *res = nullptr;
+    struct addrinfo* res = nullptr;
     int status = getaddrinfo(address.c_str(), nullptr, &hints, &res);
     if (status != 0 || res == nullptr) {
         NETSTACK_LOGE("getaddrinfo status is %{public}d, error is %{public}s", status, gai_strerror(status));
         return;
     }
 
-    void *addr = nullptr;
+    void* addr = nullptr;
     if (res->ai_family == AF_INET) {
-        auto *ipv4 = reinterpret_cast<struct sockaddr_in *>(res->ai_addr);
+        auto* ipv4 = reinterpret_cast<struct sockaddr_in*>(res->ai_addr);
         addr = &(ipv4->sin_addr);
     } else {
-        struct sockaddr_in6 *ipv6 = reinterpret_cast<struct sockaddr_in6 *>(res->ai_addr);
+        struct sockaddr_in6* ipv6 = reinterpret_cast<struct sockaddr_in6*>(res->ai_addr);
         addr = &(ipv6->sin6_addr);
     }
     inet_ntop(res->ai_family, addr, ipStr, sizeof ipStr);
@@ -162,7 +161,7 @@ void NetAddress::SetPort(uint16_t port)
     port_ = port;
 }
 
-const std::string &NetAddress::GetAddress() const
+const std::string& NetAddress::GetAddress() const
 {
     return address_;
 }
@@ -190,7 +189,7 @@ NetAddress::Family NetAddress::GetFamily() const
     return family_;
 }
 
-NetAddress &NetAddress::operator=(const NetAddress &other)
+NetAddress& NetAddress::operator=(const NetAddress& other)
 {
     address_ = other.GetAddress();
     family_ = other.GetFamily();

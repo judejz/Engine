@@ -58,12 +58,11 @@ namespace Media {
 #define DUMP_BUFFER2LOG(desc, buffer, offset)
 #endif
 
-void DumpAVBufferToFile(const std::string& para, const std::string& fileName,
-    const std::shared_ptr<AVBuffer>& buffer);
+void DumpAVBufferToFile(const std::string& para, const std::string& fileName, const std::shared_ptr<AVBuffer>& buffer);
 void PrepareDumpDir();
 void EndDumpFile();
-void DumpBufferToLog(const char* desc, const std::shared_ptr<Plugins::Buffer>& buffer, uint64_t offset,
-    size_t dumpSize);
-} // Media
-} // OHOS
+void DumpBufferToLog(
+    const char* desc, const std::shared_ptr<Plugins::Buffer>& buffer, uint64_t offset, size_t dumpSize);
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_DUMP_BUFFER_H

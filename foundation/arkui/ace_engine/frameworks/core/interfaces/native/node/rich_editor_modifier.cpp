@@ -347,16 +347,15 @@ const ArkUIRichEditorModifier* GetRichEditorModifier()
 {
     static const ArkUIRichEditorModifier modifier = { SetRichEditorDetectEnable, ResetRichEditorDetectEnable,
         SetRichEditorDataDetectorConfigWithEvent, ResetRichEditorDataDetectorConfigWithEvent,
-        SetRichEditorOnIMEInputComplete, ResetRichEditorOnIMEInputComplete,
-        SetRichEditorCopyOptions, ResetRichEditorCopyOptions, SetRichEditorOnSelectionChange,
-        ResetRichEditorOnSelectionChange, SetRichEditorCaretColor, ResetRichEditorCaretColor,
-        SetRichEditorOnSelect, ResetRichEditorOnSelect,
+        SetRichEditorOnIMEInputComplete, ResetRichEditorOnIMEInputComplete, SetRichEditorCopyOptions,
+        ResetRichEditorCopyOptions, SetRichEditorOnSelectionChange, ResetRichEditorOnSelectionChange,
+        SetRichEditorCaretColor, ResetRichEditorCaretColor, SetRichEditorOnSelect, ResetRichEditorOnSelect,
         SetRichEditorOnSubmit, ResetRichEditorOnSubmit, SetRichEditorAboutToIMEInput, ResetRichEditorAboutToIMEInput,
         SetRichEditorOnReady, ResetRichEditorOnReady, SetRichEditorOnDeleteComplete, ResetRichEditorOnDeleteComplete,
-        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange,
-        SetRichEditorSelectedBackgroundColor, ResetRichEditorSelectedBackgroundColor, SetRichEditorOnPaste,
-        ResetRichEditorOnPaste, SetRichEditorOnCut, ResetRichEditorOnCut, SetRichEditorOnCopy, ResetRichEditorOnCopy,
-        SetRichEditorEnterKeyType, ResetRichEditorEnterKeyType };
+        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange, SetRichEditorSelectedBackgroundColor,
+        ResetRichEditorSelectedBackgroundColor, SetRichEditorOnPaste, ResetRichEditorOnPaste, SetRichEditorOnCut,
+        ResetRichEditorOnCut, SetRichEditorOnCopy, ResetRichEditorOnCopy, SetRichEditorEnterKeyType,
+        ResetRichEditorEnterKeyType };
     return &modifier;
 }
 
@@ -365,10 +364,9 @@ const CJUIRichEditorModifier* GetCJUIRichEditorModifier()
     static const CJUIRichEditorModifier modifier = { SetRichEditorDetectEnable, ResetRichEditorDetectEnable,
         SetRichEditorCopyOptions, ResetRichEditorCopyOptions, SetRichEditorCaretColor, ResetRichEditorCaretColor,
         SetRichEditorOnReady, ResetRichEditorOnReady, SetRichEditorOnDeleteComplete, ResetRichEditorOnDeleteComplete,
-        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange,
-        SetRichEditorSelectedBackgroundColor, ResetRichEditorSelectedBackgroundColor, SetRichEditorEnterKeyType,
-        ResetRichEditorEnterKeyType };
+        SetRichEditorOnEditingChange, ResetRichEditorOnEditingChange, SetRichEditorSelectedBackgroundColor,
+        ResetRichEditorSelectedBackgroundColor, SetRichEditorEnterKeyType, ResetRichEditorEnterKeyType };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

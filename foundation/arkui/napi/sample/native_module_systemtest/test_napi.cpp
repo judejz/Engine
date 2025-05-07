@@ -91,12 +91,12 @@ static int HOOK_TAGCP = 0;
 static constexpr int32_t CALL_JS_CB_DATA_TEST_ID = 101;
 static constexpr int32_t FINAL_CB_DATA_TEST_ID = 201;
 
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
-    // jerryscript 2.4 or quickjs or V8
-    static constexpr int UINT64_VALUE = 100;
-    static constexpr int INT64_VALUE = 100;
+// jerryscript 2.4 or quickjs or V8
+static constexpr int UINT64_VALUE = 100;
+static constexpr int INT64_VALUE = 100;
 #endif
 
 static constexpr int INT_ZERO = 0;
@@ -104,12 +104,11 @@ static constexpr int INT_ONE = 1;
 static constexpr int INT_TWO = 2;
 static constexpr int INT_THREE = 3;
 static constexpr int INT_FIVE = 5;
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
-    static constexpr int INT_FOUR = 4;
+static constexpr int INT_FOUR = 4;
 #endif
-
 
 static constexpr size_t ARRAYBUFFER_SIZE_NULL = 0;
 static constexpr size_t ARRAYBUFFER_SIZE = 1024;
@@ -298,8 +297,7 @@ static void OtherFinalizeThreadCallBack(napi_env env, void* finalizeData, void* 
 
     g_callFinalizeEnd = true;
 }
-static void BufferFinalizer(napi_env env, void* data, void* hint)
-{}
+static void BufferFinalizer(napi_env env, void* data, void* hint) {}
 
 static void ExpectCheckCall(napi_status call)
 {
@@ -969,8 +967,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Get_Value_String_Utf16_0800, testing::ext::T
     GTEST_LOG_(INFO) << "NativeEngineTest ACE_Napi_Get_Value_String_Utf16_0800 end";
 }
 
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
 // jerryscript 2.4 or quickjs or V8
 /*
@@ -2892,7 +2890,6 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_Date_0100, testing::ext::TestSize.Lev
     GTEST_LOG_(INFO) << "ACE_Napi_Create_Date_0100 end";
 }
 
-
 /**
  * @tc.number    : ACE_Napi_Create_Date_0200
  * @tc.name      : The parameter is invalid. Enter a double value for the time parameter to confirm the test.
@@ -3171,8 +3168,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Get_Date_Value_0500, testing::ext::TestSize.
 
     GTEST_LOG_(INFO) << "ACE_Napi_Get_Date_Value_0500 end";
 }
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
 // jerryscript 2.4 or quickjs or V8
 /**
@@ -3576,9 +3573,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Add_Finalizer_0100, testing::ext::TestSize.L
     EXPECT_EQ(verification, napi_ok);
 
     napi_ref result = nullptr;
-    napi_status ret = napi_add_finalizer(env, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) {
-        testValue = true;
-    }, &finalizeHine, &result);
+    napi_status ret = napi_add_finalizer(
+        env, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) { testValue = true; }, &finalizeHine, &result);
 
     EXPECT_EQ(ret, napi_ok);
 
@@ -3609,9 +3605,9 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Add_Finalizer_0200, testing::ext::TestSize.L
     static bool testValue = false;
 
     napi_ref result = nullptr;
-    napi_status ret = napi_add_finalizer(env, nullptr, &nativeObj, [](napi_env env, void* data, void* hint) {
-        testValue = true;
-    }, &finalizeHine, &result);
+    napi_status ret = napi_add_finalizer(
+        env, nullptr, &nativeObj, [](napi_env env, void* data, void* hint) { testValue = true; }, &finalizeHine,
+        &result);
 
     EXPECT_EQ(ret, napi_invalid_arg);
     EXPECT_FALSE(testValue);
@@ -3679,9 +3675,9 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Add_Finalizer_0400, testing::ext::TestSize.L
     EXPECT_EQ(verification, napi_ok);
 
     napi_ref result = nullptr;
-    napi_status ret = napi_add_finalizer(nullptr, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) {
-        testValue = true;
-    }, &finalizeHine, &result);
+    napi_status ret = napi_add_finalizer(
+        nullptr, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) { testValue = true; }, &finalizeHine,
+        &result);
 
     EXPECT_EQ(ret, napi_invalid_arg);
     EXPECT_FALSE(testValue);
@@ -3715,9 +3711,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Add_Finalizer_0500, testing::ext::TestSize.L
 
     EXPECT_EQ(verification, napi_ok);
 
-    napi_status ret = napi_add_finalizer(env, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) {
-        testValue = true;
-    }, &finalizeHine, nullptr);
+    napi_status ret = napi_add_finalizer(
+        env, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) { testValue = true; }, &finalizeHine, nullptr);
 
     EXPECT_EQ(ret, napi_ok);
     EXPECT_FALSE(testValue);
@@ -3747,9 +3742,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Add_Finalizer_0600, testing::ext::TestSize.L
 
     EXPECT_EQ(verification, napi_ok);
 
-    napi_status ret = napi_add_finalizer(env, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) {
-        testValue = true;
-    }, nullptr, nullptr);
+    napi_status ret = napi_add_finalizer(
+        env, jsObj, &nativeObj, [](napi_env env, void* data, void* hint) { testValue = true; }, nullptr, nullptr);
 
     EXPECT_EQ(ret, napi_ok);
     EXPECT_FALSE(testValue);
@@ -3808,9 +3802,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Add_Finalizer_0800, testing::ext::TestSize.L
     EXPECT_EQ(verification, napi_ok);
 
     napi_ref result = nullptr;
-    napi_status ret = napi_add_finalizer(env, jsObj, nullptr, [](napi_env env, void* data, void* hint) {
-        testValue = true;
-    }, &finalizeHine, &result);
+    napi_status ret = napi_add_finalizer(
+        env, jsObj, nullptr, [](napi_env env, void* data, void* hint) { testValue = true; }, &finalizeHine, &result);
 
     EXPECT_EQ(ret, napi_ok);
 
@@ -3920,8 +3913,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Adjust_External_Memory_0300, testing::ext::T
 
     GTEST_LOG_(INFO) << "ACE_Napi_Adjust_External_Memory_0300 end";
 }
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
 // jerryscript 2.4 or quickjs or V8
 /**
@@ -4252,8 +4245,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Get_All_Property_Names_0800, testing::ext::T
 
     napi_env env = (napi_env)engine_;
     napi_value result = nullptr;
-    napi_status verification = napi_create_string_utf8(env, "napi_get_all_property_namesTest",
-        NAPI_AUTO_LENGTH, &result);
+    napi_status verification =
+        napi_create_string_utf8(env, "napi_get_all_property_namesTest", NAPI_AUTO_LENGTH, &result);
 
     EXPECT_EQ(verification, napi_ok);
 
@@ -4639,7 +4632,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Get_Buffer_Info_0100, testing::ext::TestSize
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
     EXPECT_EQ(BufferPtr, tmpBufferPtr);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, ""), 0);
     EXPECT_EQ(BufferSize, BufferLength);
 
@@ -4670,7 +4663,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Get_Buffer_Info_0200, testing::ext::TestSize
     size_t BufferLength = 0;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, "hello world"), 0);
     EXPECT_EQ(result_data, tmpBufferPtr);
     EXPECT_EQ(BufferSize, BufferLength);
@@ -4751,7 +4744,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Get_Buffer_Info_0500, testing::ext::TestSize
     EXPECT_EQ(creatresult, napi_status::napi_ok);
     void* tmpBufferPtr = nullptr;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, nullptr);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, ""), 0);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
     EXPECT_EQ(tmpBufferPtr, BufferPtr);
@@ -4953,13 +4946,13 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_Buffer_Copy_0600, testing::ext::TestS
     size_t BufferSize = sizeof(Text) - 2;
 
     napi_status creatresult = napi_create_buffer_copy(env, BufferSize, Text, &Bufferptr, &Buffer);
-    GTEST_LOG_(INFO) << "*Bufferptr"<<(char*)Bufferptr;
+    GTEST_LOG_(INFO) << "*Bufferptr" << (char*)Bufferptr;
     EXPECT_EQ(creatresult, napi_status::napi_ok);
     void* tmpBufferPtr = nullptr;
     size_t BufferLength = 0;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(memcmp((char*)tmpBufferPtr, "hello worl", 10), 0);
     EXPECT_EQ(tmpBufferPtr, Bufferptr);
     EXPECT_EQ(BufferLength, sizeof(Text) - 2);
@@ -4993,7 +4986,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_Buffer_Copy_0700, testing::ext::TestS
     size_t BufferLength = 0;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, "hello world"), 0);
     EXPECT_NE(tmpBufferPtr, nullptr);
     EXPECT_EQ(BufferLength, BufferSize);
@@ -5091,7 +5084,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_Buffer_Copy_1000, testing::ext::TestS
     size_t BufferLength = 0;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, "hello world"), 0);
     EXPECT_NE(tmpBufferPtr, nullptr);
     EXPECT_EQ(BufferLength, (size_t)1024);
@@ -5124,7 +5117,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_External_Buffer_0100, testing::ext::T
     size_t BufferLength = 0;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, "hello world"), 0);
     EXPECT_NE(tmpBufferPtr, nullptr);
     EXPECT_EQ(BufferLength, BufferSize);
@@ -5203,7 +5196,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_External_Buffer_0400, testing::ext::T
     size_t BufferLength = 0;
     napi_status getinforesult = napi_get_buffer_info(env, Buffer, &tmpBufferPtr, &BufferLength);
     EXPECT_EQ(getinforesult, napi_status::napi_ok);
-    GTEST_LOG_(INFO) << "*tmpBufferPtr"<<(char*)tmpBufferPtr;
+    GTEST_LOG_(INFO) << "*tmpBufferPtr" << (char*)tmpBufferPtr;
     EXPECT_EQ(strcmp((char*)tmpBufferPtr, "hello world"), 0);
     EXPECT_NE(tmpBufferPtr, nullptr);
     EXPECT_EQ(BufferLength, size_t(12));
@@ -5257,8 +5250,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_External_Buffer_0600, testing::ext::T
     GTEST_LOG_(INFO) << "NativeEngineTest ACE_Napi_Create_External_Buffer_0600 end";
 }
 
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
 // jerryscript 2.4 or quickjs or V8
 /*
@@ -6538,7 +6531,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_0800, testing::ext:
  *                 2.napi_create_threadsafe_function creates a queue.
  *                 3.In the test thread, calls the napi_call_threadsafe_function function [block call 10 times,
  *                   nonblock call 10 times, block call 10 times].
- *                 4.In the first child thread created, calls the napi_call_threadsafe_function 
+ *                 4.In the first child thread created, calls the napi_call_threadsafe_function
  *                   function[nonblock call 10 times, block call 10 times, nonblock call 10 times].
  *                 5.In the second child thread created, calls the napi_call_threadsafe_function
  *                   function[block call 10 times, nonblock call 10 times, block call 10 times].
@@ -6608,7 +6601,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_0900, testing::ext:
  * @tc.desc      : 1.The environment engine is created.
  *                 2.napi_create_threadsafe_function creates a queue.
  *                 3.In the test thread, calls the napi_call_threadsafe_function function [nonblock call 30 times].
- *                 4.In the one child thread created, calls the napi_call_threadsafe_function 
+ *                 4.In the one child thread created, calls the napi_call_threadsafe_function
  *                   function[nonblock call 30 times].
  */
 HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_1000, testing::ext::TestSize.Level1)
@@ -6691,7 +6684,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_1100, testing::ext:
     if (uv_thread_create(&newChildTid, MutiModeCallFour, (void*)&threadData) != 0) {
         GTEST_LOG_(INFO) << "NewChildThreadMuti Failed to create uv thread!";
     }
-    if (uv_thread_join(&newChildTid)!= 0) {
+    if (uv_thread_join(&newChildTid) != 0) {
         GTEST_LOG_(INFO) << "uv_thread_join(&newChildTid) Failed!";
     }
     if (uv_thread_create(&newChildTid2, MutiModeCallFour, (void*)&threadData) != 0) {
@@ -6723,7 +6716,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_1100, testing::ext:
  * @tc.desc      :1.The environment engine is created.
  *                2.napi_create_threadsafe_function creates a queue with size 10.
  *                3.In the child thread, calls the napi_call_threadsafe_function function in non-blocking modes for 30
- *                  times. 
+ *                  times.
  *                4.Normally for each CallJSSlowCallBack takes at least 1 second,
  *                  the created queue would be full quickly.
  *                5.Check if napi_call_threadsafe_function failure happens.
@@ -6745,8 +6738,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_1200, testing::ext:
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 10, 1, &g_finalData,
-        FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 10, 1, &g_finalData, FinalCallBack,
+        &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     uv_thread_t newChildTid;
@@ -6771,7 +6764,7 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_1200, testing::ext:
  *                 test napi_call_threadsafe_function blocking mode with the queue full.
  * @tc.desc      :1.The environment engine is created.
  *                2.napi_create_threadsafe_function creates a queue with size 10.
- *                3.In the child thread, calls the napi_call_threadsafe_function 
+ *                3.In the child thread, calls the napi_call_threadsafe_function
  *                  function in blocking mode for 20 times.
  *                4.Normally for each CallJSSlowCallBack takes at least 1 second, the created queue would be full
  *                  quickly. 5.Check if napi_call_threadsafe_function failure happens.
@@ -6792,8 +6785,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Call_Threadsafe_Function_1300, testing::ext:
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 10, 1, &g_finalData,
-        FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 10, 1, &g_finalData, FinalCallBack,
+        &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     uv_thread_t newChildTid;
@@ -6866,8 +6859,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Create_Threadsafe_Function_0200, testing::ex
     jsData.id = CALL_JSCB_DATA;
     finalData.id = FINAL_CB_DATA;
     napi_create_string_utf8(env, "JSstringTest", strsize, &resource_name);
-    napi_status threadresult = napi_create_threadsafe_function(env, nullptr, nullptr, resource_name,
-        0, MAX_COUNT, &finalData, Threadfinalcb, &jsData, ThreadSafeCallJs, &result);
+    napi_status threadresult = napi_create_threadsafe_function(env, nullptr, nullptr, resource_name, 0, MAX_COUNT,
+        &finalData, Threadfinalcb, &jsData, ThreadSafeCallJs, &result);
     GTEST_LOG_(INFO) << "threadresult is " << threadresult;
     EXPECT_EQ(threadresult, napi_status::napi_ok);
     EXPECT_NE(result, nullptr);
@@ -8471,8 +8464,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Async_Destroy_0100, testing::ext::TestSize.L
     napi_value asyncResourceName = nullptr;
     napi_async_context result = nullptr;
 
-    napi_status status = napi_create_string_utf8(env, "ACE_Napi_Async_Destroy_0100",
-        NAPI_AUTO_LENGTH, &asyncResourceName);
+    napi_status status =
+        napi_create_string_utf8(env, "ACE_Napi_Async_Destroy_0100", NAPI_AUTO_LENGTH, &asyncResourceName);
     EXPECT_EQ(status, napi_ok);
 
     napi_status verification = napi_create_arraybuffer(env, arrayBufferSize, &arrayBufferPtr, &arrayBuffer);
@@ -8526,8 +8519,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Async_Destroy_0300, testing::ext::TestSize.L
     napi_value asyncResourceName = nullptr;
     napi_async_context result = nullptr;
 
-    napi_status status = napi_create_string_utf8(env, "ACE_Napi_Async_Destroy_0300",
-        NAPI_AUTO_LENGTH, &asyncResourceName);
+    napi_status status =
+        napi_create_string_utf8(env, "ACE_Napi_Async_Destroy_0300", NAPI_AUTO_LENGTH, &asyncResourceName);
     EXPECT_EQ(status, napi_ok);
 
     GTEST_LOG_(INFO) << "NativeEngineTest ACE_Napi_Async_Destroy_0300 napi_create_string_utf8 successful";
@@ -8960,8 +8953,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Ref_Threadsafe_Function_0100, testing::ext::
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_ref_threadsafe_function(env, tsFunc);
@@ -9000,8 +8993,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Ref_Threadsafe_Function_0200, testing::ext::
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr,
-        resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_ref_threadsafe_function(env, nullptr);
@@ -9035,8 +9028,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Ref_Threadsafe_Function_0300, testing::ext::
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr,
-        resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_unref_threadsafe_function(env, tsFunc);
@@ -9083,8 +9076,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Ref_Threadsafe_Function_0400, testing::ext::
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr,
-        resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     auto safeAsyncWork = reinterpret_cast<NativeSafeAsyncWork*>(tsFunc);
@@ -9119,8 +9112,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Unref_Threadsafe_Function_0100, testing::ext
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr,
-       resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_unref_threadsafe_function(env, tsFunc);
@@ -9159,8 +9152,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Unref_Threadsafe_Function_0200, testing::ext
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr,
-        resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_unref_threadsafe_function(env, nullptr);
@@ -9194,8 +9187,8 @@ HWTEST_F(NativeEngineTest, ACE_Napi_Unref_Threadsafe_Function_0300, testing::ext
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
     g_bIsFinish = false;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr,
-        resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, FinalCallBack, &g_jsData, CallJSSlowCallBack, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     uv_thread_t newChildTid;

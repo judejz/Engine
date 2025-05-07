@@ -34,11 +34,11 @@ public:
     // TearDown: Called after each test cases
     void TearDown(void);
     // Init Renderer
-    static int32_t InitializeRenderer(std::unique_ptr<AudioRenderer> &audioRenderer);
+    static int32_t InitializeRenderer(std::unique_ptr<AudioRenderer>& audioRenderer);
     // Init Renderer Options
-    static void InitializeRendererOptions(AudioRendererOptions &rendererOptions);
+    static void InitializeRendererOptions(AudioRendererOptions& rendererOptions);
 
-    static void Write(std::unique_ptr<AudioRenderer> &audioRenderer);
+    static void Write(std::unique_ptr<AudioRenderer>& audioRenderer);
 };
 } // namespace AudioStandard
 } // namespace OHOS

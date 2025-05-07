@@ -79,7 +79,7 @@ namespace {
 constexpr double ICON_SIZE = 24;
 constexpr double ICON_HOT_ZONE_SIZE = 40;
 constexpr double FONT_SIZE = 16;
-const Dimension STROKE_DASH_1 {1.0, DimensionUnit::PX};
+const Dimension STROKE_DASH_1 { 1.0, DimensionUnit::PX };
 constexpr int32_t DEFAULT_NODE_ID = 1;
 constexpr int32_t MIN_PLATFORM_VERSION = 10;
 constexpr int32_t DEFAULT_VALUE = 0;
@@ -370,9 +370,7 @@ HWTEST_F(TextFieldModifyTest, OnCursorTwinkling001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::VISIBLE_PASSWORD); });
     pattern_->OnCursorTwinkling();
     FlushLayoutTask(frameNode_);
     GetFocus();
@@ -430,7 +428,7 @@ HWTEST_F(TextFieldModifyTest, UpdateSecondHandleInfo002, TestSize.Level1)
      */
     CreateTextField(DEFAULT_TEXT);
     GetFocus();
-                                                                  /**
+    /**
      * @tc.steps: step2. Set secondhandle. Call function GetSelectHandleInfo.
      * @tc.expected: Check if return true.
      */
@@ -1153,8 +1151,7 @@ HWTEST_F(TextFieldModifyTest, OnHandleMove001, TestSize.Level1)
 
     RectF handleRect;
     pattern_->selectOverlay_->OnHandleMove(handleRect, false);
-    EXPECT_EQ(pattern_->selectController_->
-        firstHandleInfo_.rect.GetOffset(), OffsetF(0.0f, 0.0f));
+    EXPECT_EQ(pattern_->selectController_->firstHandleInfo_.rect.GetOffset(), OffsetF(0.0f, 0.0f));
 }
 
 /**
@@ -1583,16 +1580,14 @@ HWTEST_F(TextFieldModifyTest, SetBackgroundColor001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBackgroundColor(BUBBLE_PAINT_PROPERTY_MASK_COLOR, true);
-    });
+    CreateTextField(DEFAULT_TEXT, "",
+        [](TextFieldModelNG model) { model.SetBackgroundColor(BUBBLE_PAINT_PROPERTY_MASK_COLOR, true); });
     /**
      * @tc.steps: step2. Set CustomerDraggable true. Call function OnModifyDone.
      * @tc.expected: Check if the text draggable.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBackgroundColor(BUBBLE_PAINT_PROPERTY_MASK_COLOR, false);
-    });
+    CreateTextField(DEFAULT_TEXT, "",
+        [](TextFieldModelNG model) { model.SetBackgroundColor(BUBBLE_PAINT_PROPERTY_MASK_COLOR, false); });
 }
 
 /**
@@ -1804,16 +1799,12 @@ HWTEST_F(TextFieldModifyTest, SetShowCounter001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowCounter(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowCounter(true); });
     /**
      * @tc.steps: step2. Set CustomerDraggable true. Call function OnModifyDone.
      * @tc.expected: Check if the text draggable.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowCounter(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowCounter(false); });
 }
 
 /**

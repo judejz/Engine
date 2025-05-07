@@ -44,38 +44,38 @@ napi_value SystemDefinedPixelMapNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *sdPixelMap = new (std::nothrow) SystemDefinedPixelMapNapi();
+    auto* sdPixelMap = new (std::nothrow) SystemDefinedPixelMapNapi();
     ASSERT_ERR(ctxt->env, sdPixelMap != nullptr, Status::E_ERROR, "no memory for system defined pixel map!");
     sdPixelMap->value_ = std::make_shared<SystemDefinedPixelMap>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, sdPixelMap, Destructor, nullptr, nullptr), sdPixelMap);
     return ctxt->self;
 }
 
-void SystemDefinedPixelMapNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void SystemDefinedPixelMapNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedPixelMapNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *sdPixelMap = new (std::nothrow) SystemDefinedPixelMapNapi();
+    auto* sdPixelMap = new (std::nothrow) SystemDefinedPixelMapNapi();
     ASSERT_ERR_VOID(env, sdPixelMap != nullptr, Status::E_ERROR, "no memory for system defined pixel map!");
     sdPixelMap->value_ = std::static_pointer_cast<SystemDefinedPixelMap>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, sdPixelMap, Destructor, nullptr, nullptr), sdPixelMap);
 }
 
-void SystemDefinedPixelMapNapi::Destructor(napi_env env, void *data, void *hint)
+void SystemDefinedPixelMapNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedPixelMapNapi finalize.");
-    auto *sdPixelMap = static_cast<SystemDefinedPixelMapNapi *>(data);
+    auto* sdPixelMap = static_cast<SystemDefinedPixelMapNapi*>(data);
     ASSERT_VOID(sdPixelMap != nullptr, "finalize null!");
     delete sdPixelMap;
 }
 
-SystemDefinedPixelMapNapi *SystemDefinedPixelMapNapi::GetSystemDefinedPixelMap(
+SystemDefinedPixelMapNapi* SystemDefinedPixelMapNapi::GetSystemDefinedPixelMap(
     napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedPixelMapNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<SystemDefinedPixelMapNapi *>(ctxt->native);
+    return static_cast<SystemDefinedPixelMapNapi*>(ctxt->native);
 }
 
 napi_value SystemDefinedPixelMapNapi::GetRawData(napi_env env, napi_callback_info info)
@@ -83,8 +83,7 @@ napi_value SystemDefinedPixelMapNapi::GetRawData(napi_env env, napi_callback_inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedPixelMapNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdPixelMap = GetSystemDefinedPixelMap(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (sdPixelMap != nullptr && sdPixelMap->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdPixelMap != nullptr && sdPixelMap->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdPixelMap->value_->GetRawData(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set raw data failed!");
     return ctxt->output;
@@ -95,18 +94,17 @@ napi_value SystemDefinedPixelMapNapi::SetRawData(napi_env env, napi_callback_inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedPixelMapNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::vector<uint8_t> pixelMap;
-    auto input = [env, ctxt, &pixelMap](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &pixelMap](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], pixelMap);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter rawData type must be Uint8Array");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter rawData type must be Uint8Array");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdPixelMap = static_cast<SystemDefinedPixelMapNapi *>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (sdPixelMap != nullptr && sdPixelMap->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    auto sdPixelMap = static_cast<SystemDefinedPixelMapNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdPixelMap != nullptr && sdPixelMap->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdPixelMap->value_->SetRawData(pixelMap);
     return nullptr;
 }

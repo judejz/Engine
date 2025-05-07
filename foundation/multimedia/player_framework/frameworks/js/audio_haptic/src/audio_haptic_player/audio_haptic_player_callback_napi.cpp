@@ -24,13 +24,12 @@ namespace {
 const std::string AUDIO_INTERRUPT_CALLBACK_NAME = "audioInterrupt";
 const std::string END_OF_STREAM_CALLBACK_NAME = "endOfStream";
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticPlayerCallbackNapi"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticPlayerCallbackNapi" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
-AudioHapticPlayerCallbackNapi::AudioHapticPlayerCallbackNapi(napi_env env)
-    : env_(env)
+AudioHapticPlayerCallbackNapi::AudioHapticPlayerCallbackNapi(napi_env env) : env_(env)
 {
     MEDIA_LOGI("AudioHapticPlayerCallbackNapi: instance create");
 }
@@ -40,15 +39,15 @@ AudioHapticPlayerCallbackNapi::~AudioHapticPlayerCallbackNapi()
     MEDIA_LOGI("~AudioHapticPlayerCallbackNapi: instance destroy");
 }
 
-void AudioHapticPlayerCallbackNapi::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void AudioHapticPlayerCallbackNapi::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(cbMutex_);
 
     napi_ref callback = nullptr;
     const int32_t refCount = 1;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "SaveCallbackReference: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "SaveCallbackReference: creating reference for callback fail");
 
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     if (callbackName == AUDIO_INTERRUPT_CALLBACK_NAME) {
@@ -60,7 +59,7 @@ void AudioHapticPlayerCallbackNapi::SaveCallbackReference(const std::string &cal
     }
 }
 
-void AudioHapticPlayerCallbackNapi::RemoveCallbackReference(const std::string &callbackName)
+void AudioHapticPlayerCallbackNapi::RemoveCallbackReference(const std::string& callbackName)
 {
     std::lock_guard<std::mutex> lock(cbMutex_);
 
@@ -85,8 +84,8 @@ static void SetValueInt32(const napi_env& env, const std::string& fieldStr, cons
     napi_close_handle_scope(env, scope);
 }
 
-static void NativeInterruptEventToJsObj(const napi_env& env, napi_value& jsObj,
-    const AudioStandard::InterruptEvent& interruptEvent)
+static void NativeInterruptEventToJsObj(
+    const napi_env& env, napi_value& jsObj, const AudioStandard::InterruptEvent& interruptEvent)
 {
     napi_create_object(env, &jsObj);
     SetValueInt32(env, "eventType", static_cast<int32_t>(interruptEvent.eventType), jsObj);
@@ -94,7 +93,7 @@ static void NativeInterruptEventToJsObj(const napi_env& env, napi_value& jsObj,
     SetValueInt32(env, "hintType", static_cast<int32_t>(interruptEvent.hintType), jsObj);
 }
 
-void AudioHapticPlayerCallbackNapi::OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent)
+void AudioHapticPlayerCallbackNapi::OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent)
 {
     std::lock_guard<std::mutex> lock(cbMutex_);
     MEDIA_LOGI("OnInterrupt: hintType: %{public}d for js", interruptEvent.hintType);
@@ -108,53 +107,56 @@ void AudioHapticPlayerCallbackNapi::OnInterrupt(const AudioStandard::InterruptEv
     return OnInterruptJsCallback(cb);
 }
 
-void AudioHapticPlayerCallbackNapi::OnInterruptJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb)
+void AudioHapticPlayerCallbackNapi::OnInterruptJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN(loop != nullptr);
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnInterruptJsCallback: No memory");
     if (jsCb.get() == nullptr) {
         MEDIA_LOGE("OnInterruptJsCallback: jsCb.get() is null");
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        AudioHapticPlayerJsCallback *event = reinterpret_cast<AudioHapticPlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        napi_env env = event->callback->env_;
-        napi_ref callback = event->callback->cb_;
-        napi_handle_scope scope = nullptr;
-        napi_open_handle_scope(env, &scope);
-        MEDIA_LOGI("OnInterruptJsCallback: %{public}s JsCallBack, uv_queue_work start", request.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s cancelled", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            AudioHapticPlayerJsCallback* event = reinterpret_cast<AudioHapticPlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            napi_env env = event->callback->env_;
+            napi_ref callback = event->callback->cb_;
+            napi_handle_scope scope = nullptr;
+            napi_open_handle_scope(env, &scope);
+            MEDIA_LOGI("OnInterruptJsCallback: %{public}s JsCallBack, uv_queue_work start", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s cancelled", request.c_str());
 
-            napi_value jsCallback = nullptr;
-            napi_status napiStatus = napi_get_reference_value(env, callback, &jsCallback);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok && jsCallback != nullptr,
-                "%{public}s get reference value fail", request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status napiStatus = napi_get_reference_value(env, callback, &jsCallback);
+                CHECK_AND_BREAK_LOG(napiStatus == napi_ok && jsCallback != nullptr,
+                    "%{public}s get reference value fail", request.c_str());
 
-            // Call back function
-            napi_value args[1] = { nullptr };
-            NativeInterruptEventToJsObj(env, args[0], event->interruptEvent);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok && args[0] != nullptr,
-                "%{public}s fail to create Interrupt callback", request.c_str());
+                // Call back function
+                napi_value args[1] = { nullptr };
+                NativeInterruptEventToJsObj(env, args[0], event->interruptEvent);
+                CHECK_AND_BREAK_LOG(napiStatus == napi_ok && args[0] != nullptr,
+                    "%{public}s fail to create Interrupt callback", request.c_str());
 
-            const size_t argCount = 1;
-            napi_value result = nullptr;
-            napiStatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok, "%{public}s fail to send interrupt callback", request.c_str());
-        } while (0);
-        napi_close_handle_scope(env, scope);
-        delete event;
-        delete work;
-    });
+                const size_t argCount = 1;
+                napi_value result = nullptr;
+                napiStatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
+                CHECK_AND_BREAK_LOG(
+                    napiStatus == napi_ok, "%{public}s fail to send interrupt callback", request.c_str());
+            } while (0);
+            napi_close_handle_scope(env, scope);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("OnInterruptJsCallback: Failed to execute libuv work queue");
         delete work;
@@ -181,47 +183,50 @@ void AudioHapticPlayerCallbackNapi::OnError(int32_t errorCode)
     MEDIA_LOGI("OnError from audio haptic player. errorCode %{public}d", errorCode);
 }
 
-void AudioHapticPlayerCallbackNapi::OnEndOfStreamJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb)
+void AudioHapticPlayerCallbackNapi::OnEndOfStreamJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN(loop != nullptr);
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnEndOfStreamJsCallback: No memory");
     if (jsCb.get() == nullptr) {
         MEDIA_LOGE("OnEndOfStreamJsCallback: jsCb.get() is null");
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        AudioHapticPlayerJsCallback *event = reinterpret_cast<AudioHapticPlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        napi_env env = event->callback->env_;
-        napi_ref callback = event->callback->cb_;
-        napi_handle_scope scope = nullptr;
-        napi_open_handle_scope(env, &scope);
-        MEDIA_LOGI("OnEndOfStreamJsCallback: %{public}s JsCallBack, uv_queue_work start", request.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s cancelled", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            AudioHapticPlayerJsCallback* event = reinterpret_cast<AudioHapticPlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            napi_env env = event->callback->env_;
+            napi_ref callback = event->callback->cb_;
+            napi_handle_scope scope = nullptr;
+            napi_open_handle_scope(env, &scope);
+            MEDIA_LOGI("OnEndOfStreamJsCallback: %{public}s JsCallBack, uv_queue_work start", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s cancelled", request.c_str());
 
-            napi_value jsCallback = nullptr;
-            napi_status napiStatus = napi_get_reference_value(env, callback, &jsCallback);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok && jsCallback != nullptr,
-                "%{public}s get reference value fail", request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status napiStatus = napi_get_reference_value(env, callback, &jsCallback);
+                CHECK_AND_BREAK_LOG(napiStatus == napi_ok && jsCallback != nullptr,
+                    "%{public}s get reference value fail", request.c_str());
 
-            // Call back function
-            napi_value result = nullptr;
-            napiStatus = napi_call_function(env, nullptr, jsCallback, 0, nullptr, &result);
-            CHECK_AND_BREAK_LOG(napiStatus == napi_ok, "%{public}s fail to send interrupt callback", request.c_str());
-        } while (0);
-        napi_close_handle_scope(env, scope);
-        delete event;
-        delete work;
-    });
+                // Call back function
+                napi_value result = nullptr;
+                napiStatus = napi_call_function(env, nullptr, jsCallback, 0, nullptr, &result);
+                CHECK_AND_BREAK_LOG(
+                    napiStatus == napi_ok, "%{public}s fail to send interrupt callback", request.c_str());
+            } while (0);
+            napi_close_handle_scope(env, scope);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("OnEndOfStreamJsCallback: Failed to execute libuv work queue");
         delete work;
@@ -229,5 +234,5 @@ void AudioHapticPlayerCallbackNapi::OnEndOfStreamJsCallback(std::unique_ptr<Audi
         jsCb.release();
     }
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

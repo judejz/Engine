@@ -87,33 +87,33 @@ public:
     static constexpr const char MEDIA_PLAYBACK_SPEED[] = "media.playback.speed"; ///< double, playback speed
     static constexpr const char MEDIA_TYPE[] =
         "track_type"; ///< enum MediaType: Audio Video Subtitle... int32_t, see {link @MediaTrackType}
-    static constexpr const char MEDIA_TRACK_COUNT[] = "track_count";           ///< track count in file
-    static constexpr const char MEDIA_FILE_TYPE[] = "file_type";               ///< @see FileType, track type
-    static constexpr const char MEDIA_STREAM_TYPE[] = "media.stream.type";     ///< stream type of track data
-    static constexpr const char MEDIA_HAS_VIDEO[] = "has_video";               ///< has video track in file
-    static constexpr const char MEDIA_HAS_AUDIO[] = "has_audio";               ///< has audio track in file
-    static constexpr const char MEDIA_HAS_SUBTITLE[] = "has_subtitle";         ///< has subtitle track in file
-    static constexpr const char MEDIA_HAS_TIMEDMETA[] = "has_timed_meta";      ///< has timed metadata track in file
-    static constexpr const char MEDIA_COVER[] = "cover";                       ///< cover in file
-    static constexpr const char MEDIA_PROTOCOL_TYPE[] = "media.protocol.type"; ///< Source protocol type
-    static constexpr const char MEDIA_PROFILE[] = "codec_profile";             ///< codec profile, Compatible 4.0
-    static constexpr const char MEDIA_LEVEL[] = "codec_level";                 ///< codec level, Compatible 4.0
-    static constexpr const char MEDIA_TIME_STAMP[] = "timeStamp";              ///< time stamp
-    static constexpr const char MEDIA_END_OF_STREAM[] = "endOfStream";         ///< end of stream
-    static constexpr const char MEDIA_AVAILABLE_BITRATES[] = "available_bitRates";         ///< available bit ates
+    static constexpr const char MEDIA_TRACK_COUNT[] = "track_count";               ///< track count in file
+    static constexpr const char MEDIA_FILE_TYPE[] = "file_type";                   ///< @see FileType, track type
+    static constexpr const char MEDIA_STREAM_TYPE[] = "media.stream.type";         ///< stream type of track data
+    static constexpr const char MEDIA_HAS_VIDEO[] = "has_video";                   ///< has video track in file
+    static constexpr const char MEDIA_HAS_AUDIO[] = "has_audio";                   ///< has audio track in file
+    static constexpr const char MEDIA_HAS_SUBTITLE[] = "has_subtitle";             ///< has subtitle track in file
+    static constexpr const char MEDIA_HAS_TIMEDMETA[] = "has_timed_meta";          ///< has timed metadata track in file
+    static constexpr const char MEDIA_COVER[] = "cover";                           ///< cover in file
+    static constexpr const char MEDIA_PROTOCOL_TYPE[] = "media.protocol.type";     ///< Source protocol type
+    static constexpr const char MEDIA_PROFILE[] = "codec_profile";                 ///< codec profile, Compatible 4.0
+    static constexpr const char MEDIA_LEVEL[] = "codec_level";                     ///< codec level, Compatible 4.0
+    static constexpr const char MEDIA_TIME_STAMP[] = "timeStamp";                  ///< time stamp
+    static constexpr const char MEDIA_END_OF_STREAM[] = "endOfStream";             ///< end of stream
+    static constexpr const char MEDIA_AVAILABLE_BITRATES[] = "available_bitRates"; ///< available bit ates
 
     /* -------------------- buffer meta tag -------------------- */
-    static constexpr const char BUFFER_DECODING_TIMESTAMP[] = "decoding_timestamp";  ///< int64_t, decoding timestamp.
-    static constexpr const char BUFFER_DURATION[] = "buffer_duration";               ///< int64_t, buffer duration
+    static constexpr const char BUFFER_DECODING_TIMESTAMP[] = "decoding_timestamp"; ///< int64_t, decoding timestamp.
+    static constexpr const char BUFFER_DURATION[] = "buffer_duration";              ///< int64_t, buffer duration
 
     /* -------------------- timed metadata tag -------------------- */
     static constexpr const char TIMED_METADATA_SRC_TRACK_MIME[] =
-        "timed_metadata_src_track_mime";   ///< source track mime of timed metadata
+        "timed_metadata_src_track_mime"; ///< source track mime of timed metadata
     static constexpr const char TIMED_METADATA_SRC_TRACK[] =
-        "timed_metadata_track_id";   ///< source track of timed metadata
-    static constexpr const char TIMED_METADATA_KEY[] = "timed_metadata_key";         ///< key of timed metadata
-    static constexpr const char TIMED_METADATA_LOCALE[] = "locale_timed_metadata";   ///< locale of timed metadata
-    static constexpr const char TIMED_METADATA_SETUP[] = "setup_of_timed_metadata";  ///< set up info of timed metadata
+        "timed_metadata_track_id";                                                  ///< source track of timed metadata
+    static constexpr const char TIMED_METADATA_KEY[] = "timed_metadata_key";        ///< key of timed metadata
+    static constexpr const char TIMED_METADATA_LOCALE[] = "locale_timed_metadata";  ///< locale of timed metadata
+    static constexpr const char TIMED_METADATA_SETUP[] = "setup_of_timed_metadata"; ///< set up info of timed metadata
 
     /* -------------------- audio universal tag -------------------- */
     static constexpr const char AUDIO_CHANNEL_COUNT[] = "channel_count"; ///< audio channel count
@@ -125,11 +125,11 @@ public:
     static constexpr const char AUDIO_OUTPUT_CHANNELS[] = "audio.output.channels";    ///< sink output channel num
     static constexpr const char AUDIO_OUTPUT_CHANNEL_LAYOUT[] =
         "audio.output.channel.layout"; ///< @see AudioChannelLayout, sink output channel layout
-    static constexpr const char AUDIO_COMPRESSION_LEVEL[] = "audio_compression_level";         ///< compression level
+    static constexpr const char AUDIO_COMPRESSION_LEVEL[] = "audio_compression_level";   ///< compression level
     static constexpr const char AUDIO_MAX_INPUT_SIZE[] = "audio.max.input.size";         ///< max input size
     static constexpr const char AUDIO_MAX_OUTPUT_SIZE[] = "audio.max.output.size";       ///< max output size
     static constexpr const char AUDIO_BITS_PER_CODED_SAMPLE[] = "bits_per_coded_sample"; ///< bits per coded sample
-    static constexpr const char AUDIO_BITS_PER_RAW_SAMPLE[] = "bits_per_raw_sample"; ///< bits per raw sample
+    static constexpr const char AUDIO_BITS_PER_RAW_SAMPLE[] = "bits_per_raw_sample";     ///< bits per raw sample
 
     /* -------------------- audio specific tag -------------------- */
     static constexpr const char AUDIO_MPEG_VERSION[] = "audio.mpeg.version"; ///< mpeg version
@@ -168,11 +168,11 @@ public:
     static constexpr const char VIDEO_COLOR_RANGE[] = "range_flag";                    ///< bool, video color range
     static constexpr const char VIDEO_IS_HDR_VIVID[] = "video_is_hdr_vivid";           ///< bool, video is hdr vivid
     static constexpr const char VIDEO_STRIDE[] = "stride";                             ///< int32_t, video stride
-    static constexpr const char VIDEO_DISPLAY_WIDTH[] = "display_width";            ///< int32_t, video display width
-    static constexpr const char VIDEO_DISPLAY_HEIGHT[] = "display_height";          ///< int32_t, video display height
-    static constexpr const char VIDEO_PIC_WIDTH[] = "video_picture_width";          ///< int32_t, video picture width
-    static constexpr const char VIDEO_PIC_HEIGHT[] = "video_picture_height";        ///< int32_t, video picture height
-    static constexpr const char VIDEO_SAR[] = "video_sar";                             ///< double, sample aspect ratio
+    static constexpr const char VIDEO_DISPLAY_WIDTH[] = "display_width";               ///< int32_t, video display width
+    static constexpr const char VIDEO_DISPLAY_HEIGHT[] = "display_height";   ///< int32_t, video display height
+    static constexpr const char VIDEO_PIC_WIDTH[] = "video_picture_width";   ///< int32_t, video picture width
+    static constexpr const char VIDEO_PIC_HEIGHT[] = "video_picture_height"; ///< int32_t, video picture height
+    static constexpr const char VIDEO_SAR[] = "video_sar";                   ///< double, sample aspect ratio
     static constexpr const char VIDEO_FRAME_RATE_ADAPTIVE_MODE[] =
         "frame_rate_adaptive_mode";                            ///< bool, video is framerate adaptive mode
     static constexpr const char VIDEO_DELAY[] = "video_delay"; ///< video delay
@@ -201,9 +201,9 @@ public:
                                                      ///< used in configure.
     static constexpr const char VIDEO_ENCODER_LTR_FRAME_COUNT[] =
         "video_encoder_ltr_frame_count"; ///< int32_t, key for describing the count of used long-term reference frames,
-                                       ///< must be within the supported range. To get supported range, you should query
-                                       ///< wthether the capability is supported. This is an optional key that applies
-                                       ///< only to video encoder. It is used in configure.
+                                         ///< must be within the supported range. To get supported range, you should
+                                         ///< query wthether the capability is supported. This is an optional key that
+                                         ///< applies only to video encoder. It is used in configure.
     static constexpr const char VIDEO_ENCODER_ENABLE_PARAMS_FEEDBACK[] =
         "video_encoder_enable_params_feedback"; ///< int32_t, key for describing enable statistics params feedback with
                                                 ///< frame, This is an optional key that applies only to video encoder.
@@ -357,35 +357,35 @@ public:
     static constexpr const char USER_PUSH_DATA_TIME[] = "user.push.data.time"; ///< The user push data time
 
     /* -------------------- drm tag -------------------- */
-    static constexpr const char DRM_CENC_INFO[] = "drm_cenc_info"; ///< drm cenc info
-    static constexpr const char DRM_APP_NAME[] = "APP_NAME"; ///< drm app name
-    static constexpr const char DRM_INSTANCE_ID[] = "INSTANCE_ID"; ///< drm instance id
-    static constexpr const char DRM_DECRYPT_AVG_SIZE[] = "DECRYPT_AVG_SIZE"; ///< drm decrypt avg size
+    static constexpr const char DRM_CENC_INFO[] = "drm_cenc_info";                   ///< drm cenc info
+    static constexpr const char DRM_APP_NAME[] = "APP_NAME";                         ///< drm app name
+    static constexpr const char DRM_INSTANCE_ID[] = "INSTANCE_ID";                   ///< drm instance id
+    static constexpr const char DRM_DECRYPT_AVG_SIZE[] = "DECRYPT_AVG_SIZE";         ///< drm decrypt avg size
     static constexpr const char DRM_DECRYPT_AVG_DURATION[] = "DECRYPT_AVG_DURATION"; ///< drm decrypt avg duration
-    static constexpr const char DRM_DECRYPT_MAX_SIZE[] = "DECRYPT_MAX_SIZE"; ///< drm decrypt max size
+    static constexpr const char DRM_DECRYPT_MAX_SIZE[] = "DECRYPT_MAX_SIZE";         ///< drm decrypt max size
     static constexpr const char DRM_DECRYPT_MAX_DURATION[] = "DECRYPT_MAX_DURATION"; ///< drm decrypt max duration
-    static constexpr const char DRM_DECRYPT_TIMES[] = "DECRYPT_TIMES"; ///< drm decrypt times
-    static constexpr const char DRM_ERROR_CODE[] = "ERROR_CODE"; ///< drm error code
-    static constexpr const char DRM_ERROR_MESG[] = "ERROR_MESG"; ///< drm error message
+    static constexpr const char DRM_DECRYPT_TIMES[] = "DECRYPT_TIMES";               ///< drm decrypt times
+    static constexpr const char DRM_ERROR_CODE[] = "ERROR_CODE";                     ///< drm error code
+    static constexpr const char DRM_ERROR_MESG[] = "ERROR_MESG";                     ///< drm error message
 
     /* -------------------- avcapability tag -------------------- */
     static constexpr const char FEATURE_PROPERTY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT[] =
         "feature_property_video_encoder_max_ltr_frame_count"; ///< int32_t, the key for querying the maximum long
-                                                            ///< term reference count
+                                                              ///< term reference count
 
     /* -------------------- AVCodec tag -------------------- */
     // Pid is int32_t and process name is string, to describe AVCodec's forward caller info.
     // For example, camera recording, forward caller is camera.
-    static constexpr const char AV_CODEC_FORWARD_CALLER_PID[]           = "av_codec_forward_caller_pid";
-    static constexpr const char AV_CODEC_FORWARD_CALLER_UID[]           = "av_codec_forward_caller_uid";
-    static constexpr const char AV_CODEC_FORWARD_CALLER_PROCESS_NAME[]  = "av_codec_forward_caller_process_name";
+    static constexpr const char AV_CODEC_FORWARD_CALLER_PID[] = "av_codec_forward_caller_pid";
+    static constexpr const char AV_CODEC_FORWARD_CALLER_UID[] = "av_codec_forward_caller_uid";
+    static constexpr const char AV_CODEC_FORWARD_CALLER_PROCESS_NAME[] = "av_codec_forward_caller_process_name";
 
     // Pid is int32_t and process name is string, to describe AVCodec's caller info.
     // For example, camera recording, caller is media_service.
-    static constexpr const char AV_CODEC_CALLER_PID[]                   = "av_codec_caller_pid";
-    static constexpr const char AV_CODEC_CALLER_UID[]                   = "av_codec_caller_uid";
-    static constexpr const char AV_CODEC_CALLER_PROCESS_NAME[]          = "av_codec_caller_process_name";
-/* -------------------- screen captrue tag -------------------- */
+    static constexpr const char AV_CODEC_CALLER_PID[] = "av_codec_caller_pid";
+    static constexpr const char AV_CODEC_CALLER_UID[] = "av_codec_caller_uid";
+    static constexpr const char AV_CODEC_CALLER_PROCESS_NAME[] = "av_codec_caller_process_name";
+    /* -------------------- screen captrue tag -------------------- */
     static constexpr const char SCREEN_CAPTURE_ERR_CODE[] = "errCode";
     static constexpr const char SCREEN_CAPTURE_ERR_MSG[] = "errMsg";
     static constexpr const char SCREEN_CAPTURE_DURATION[] = "captureDuration";
@@ -398,7 +398,7 @@ public:
     static constexpr const char SCREEN_CAPTURE_STOP_REASON[] = "stopReason";
     static constexpr const char SCREEN_CAPTURE_START_LATENCY[] = "startLatency";
 
-/* -------------------- recorder tag -------------------- */
+    /* -------------------- recorder tag -------------------- */
     static constexpr const char RECORDER_ERR_CODE[] = "errCode";
     static constexpr const char RECORDER_ERR_MSG[] = "errMsg";
     static constexpr const char RECORDER_DURATION[] = "recordDuration";
@@ -416,7 +416,7 @@ public:
     static constexpr const char SUBTITLE_TEXT[] = "subtitle_text";
     static constexpr const char SUBTITLE_PTS[] = "subtitle_pts";
     static constexpr const char SUBTITLE_DURATION[] = "subtitle_duration";
-/* -------------------- av player tag -------------------- */
+    /* -------------------- av player tag -------------------- */
     static constexpr const char AV_PLAYER_ERR_CODE[] = "av_player_errCode";
     static constexpr const char AV_PLAYER_ERR_MSG[] = "av_player_errMsg";
     static constexpr const char AV_PLAYER_PLAY_DURATION[] = "av_player_play_duration";
@@ -444,7 +444,7 @@ public:
     static constexpr const char AV_PLAYER_DOWNLOAD_TIME_OUT[] = "av_player_download_time_out";
 };
 
-using TagTypeCharSeq = const char *;
+using TagTypeCharSeq = const char*;
 using TagType = std::string;
 } // namespace Media
 } // namespace OHOS

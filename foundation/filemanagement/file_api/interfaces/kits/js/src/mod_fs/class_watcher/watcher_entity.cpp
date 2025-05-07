@@ -54,18 +54,18 @@ bool FileWatcher::InitNotify()
     return true;
 }
 
-tuple<bool, int> FileWatcher::CheckEventWatched(const string &fileName, const uint32_t &event)
+tuple<bool, int> FileWatcher::CheckEventWatched(const string& fileName, const uint32_t& event)
 {
     int wd = -1;
     auto iter = wdFileNameMap_.find(fileName);
     if (iter == wdFileNameMap_.end()) {
-        return {false, wd};
+        return { false, wd };
     }
     wd = iter->second.first;
     if ((iter->second.second & event) == event) {
-        return {true, wd};
+        return { true, wd };
     }
-    return {false, wd};
+    return { false, wd };
 }
 
 int FileWatcher::StartNotify(shared_ptr<WatcherInfoArg> arg)
@@ -98,7 +98,7 @@ int FileWatcher::StartNotify(shared_ptr<WatcherInfoArg> arg)
     return ERRNO_NOERR;
 }
 
-int FileWatcher::NotifyToWatchNewEvents(const string &fileName, const int &wd, const uint32_t &watchEvents)
+int FileWatcher::NotifyToWatchNewEvents(const string& fileName, const int& wd, const uint32_t& watchEvents)
 {
     int newWd = inotify_add_watch(notifyFd_, fileName.c_str(), watchEvents);
     if (newWd < 0) {
@@ -166,11 +166,12 @@ void FileWatcher::ReadNotifyEvent(WatcherCallback callback)
 {
     int len = 0;
     int index = 0;
-    char buf[BUF_SIZE] = {0};
-    struct inotify_event *event = nullptr;
-    while (((len = read(notifyFd_, &buf, sizeof(buf))) < 0) && (errno == EINTR)) {};
+    char buf[BUF_SIZE] = { 0 };
+    struct inotify_event* event = nullptr;
+    while (((len = read(notifyFd_, &buf, sizeof(buf))) < 0) && (errno == EINTR)) {
+    };
     while (index < len) {
-        event = reinterpret_cast<inotify_event *>(buf + index);
+        event = reinterpret_cast<inotify_event*>(buf + index);
         NotifyEvent(event, callback);
         index += sizeof(struct inotify_event) + static_cast<int>(event->len);
     }
@@ -208,9 +209,9 @@ void FileWatcher::GetNotifyEvent(WatcherCallback callback)
     }
 }
 
-bool FileWatcher::AddWatcherInfo(const string &fileName, shared_ptr<WatcherInfoArg> arg)
+bool FileWatcher::AddWatcherInfo(const string& fileName, shared_ptr<WatcherInfoArg> arg)
 {
-    for (auto &iter : watcherInfoSet_) {
+    for (auto& iter : watcherInfoSet_) {
         if (iter->fileName == arg->fileName && iter->events == arg->events) {
             bool isSame = false;
             napi_strict_equals(iter->env, iter->nRef.Deref(iter->env).val_, arg->nRef.Deref(arg->env).val_, &isSame);
@@ -228,7 +229,7 @@ uint32_t FileWatcher::RemoveWatcherInfo(shared_ptr<WatcherInfoArg> arg)
 {
     watcherInfoSet_.erase(arg);
     uint32_t otherEvents = 0;
-    for (const auto &iter : watcherInfoSet_) {
+    for (const auto& iter : watcherInfoSet_) {
         if (iter->fileName == arg->fileName && iter->wd > 0) {
             otherEvents |= iter->events;
         }
@@ -236,7 +237,7 @@ uint32_t FileWatcher::RemoveWatcherInfo(shared_ptr<WatcherInfoArg> arg)
     return otherEvents;
 }
 
-bool CheckIncludeEvent(const uint32_t &mask, const uint32_t &event)
+bool CheckIncludeEvent(const uint32_t& mask, const uint32_t& event)
 {
     if ((mask & event) > 0) {
         return true;
@@ -244,19 +245,17 @@ bool CheckIncludeEvent(const uint32_t &mask, const uint32_t &event)
     return false;
 }
 
-void FileWatcher::NotifyEvent(const struct inotify_event *event, WatcherCallback callback)
+void FileWatcher::NotifyEvent(const struct inotify_event* event, WatcherCallback callback)
 {
     lock_guard<mutex> lock(watchMutex_);
     string tempFileName;
     auto found = find_if(wdFileNameMap_.begin(), wdFileNameMap_.end(),
-        [event](const pair<std::string, std::pair<int, uint32_t>> &iter) {
-            return iter.second.first == event->wd;
-    });
+        [event](const pair<std::string, std::pair<int, uint32_t>>& iter) { return iter.second.first == event->wd; });
     if (found != wdFileNameMap_.end()) {
         tempFileName = found->first;
     }
 
-    for (const auto &iter : watcherInfoSet_) {
+    for (const auto& iter : watcherInfoSet_) {
         string fileName = tempFileName;
         uint32_t watchEvent = 0;
         if ((iter->fileName == fileName) && (iter->wd > 0)) {
@@ -272,7 +271,7 @@ void FileWatcher::NotifyEvent(const struct inotify_event *event, WatcherCallback
     }
 }
 
-bool FileWatcher::CheckEventValid(const uint32_t &event)
+bool FileWatcher::CheckEventValid(const uint32_t& event)
 {
     if ((event & IN_ALL_EVENTS) == event) {
         return true;

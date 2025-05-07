@@ -20,7 +20,7 @@
 #include "scope_guard.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerCallbackNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerCallbackNapi" };
 const std::string PLAY_CALLBACK_NAME = "play";
 const std::string PAUSE_CALLBACK_NAME = "pause";
 const std::string STOP_CALLBACK_NAME = "stop";
@@ -32,12 +32,11 @@ const std::string ERROR_CALLBACK_NAME = "error";
 const std::string VOL_CHANGE_CALLBACK_NAME = "volumeChange";
 const std::string BUFFERING_UPDATE_CALLBACK_NAME = "bufferingUpdate";
 const std::string AUDIO_INTERRUPT_CALLBACK_NAME = "audioInterrupt";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
-PlayerCallbackNapi::PlayerCallbackNapi(napi_env env)
-    : env_(env)
+PlayerCallbackNapi::PlayerCallbackNapi(napi_env env) : env_(env)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -47,7 +46,7 @@ PlayerCallbackNapi::~PlayerCallbackNapi()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void PlayerCallbackNapi::SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref)
+void PlayerCallbackNapi::SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[name] = ref;
@@ -59,7 +58,7 @@ void PlayerCallbackNapi::ClearCallbackReference()
     refMap_.clear();
 }
 
-void PlayerCallbackNapi::SendErrorCallback(MediaServiceExtErrCode errCode, const std::string &info)
+void PlayerCallbackNapi::SendErrorCallback(MediaServiceExtErrCode errCode, const std::string& info)
 {
     MEDIA_LOGE("in ErrorCallback: %{public}s", info.c_str());
     std::lock_guard<std::mutex> lock(mutex_);
@@ -68,7 +67,7 @@ void PlayerCallbackNapi::SendErrorCallback(MediaServiceExtErrCode errCode, const
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "cb is nullptr");
 
     cb->callback = refMap_.at(ERROR_CALLBACK_NAME);
@@ -83,14 +82,14 @@ PlayerStates PlayerCallbackNapi::GetCurrentState() const
     return currentState_;
 }
 
-void PlayerCallbackNapi::OnError(int32_t errorCode, const std::string &errorMsg)
+void PlayerCallbackNapi::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MEDIA_LOGE("OnErrorCb:errorCode %{public}d, errorMsg %{public}s", errorCode, errorMsg.c_str());
     MediaServiceExtErrCode err = MSErrorToExtError(static_cast<MediaServiceErrCode>(errorCode));
     return SendErrorCallback(err, errorMsg);
 }
 
-void PlayerCallbackNapi::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerCallbackNapi::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MEDIA_LOGI("OnInfo is called, PlayerOnInfoType: %{public}d", type);
@@ -130,14 +129,14 @@ void PlayerCallbackNapi::OnSeekDoneCb(int32_t currentPositon) const
     MEDIA_LOGD("OnSeekDone is called, currentPositon: %{public}d", currentPositon);
 }
 
-void PlayerCallbackNapi::OnBufferingUpdateCb(const Format &infoBody) const
+void PlayerCallbackNapi::OnBufferingUpdateCb(const Format& infoBody) const
 {
     if (refMap_.find(BUFFERING_UPDATE_CALLBACK_NAME) == refMap_.end()) {
         MEDIA_LOGW("can not find buffering update callback!");
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(BUFFERING_UPDATE_CALLBACK_NAME);
     cb->callbackName = BUFFERING_UPDATE_CALLBACK_NAME;
@@ -207,7 +206,7 @@ void PlayerCallbackNapi::OnStateChangeCb(PlayerStates state)
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(callbackName);
     cb->callbackName = callbackName;
@@ -222,7 +221,7 @@ void PlayerCallbackNapi::OnPositionUpdateCb(int32_t position) const
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(TIME_UPDATE_CALLBACK_NAME);
     cb->callbackName = TIME_UPDATE_CALLBACK_NAME;
@@ -242,14 +241,14 @@ void PlayerCallbackNapi::OnVolumeChangeCb()
         MEDIA_LOGW("can not find vol change callback!");
         return;
     }
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(VOL_CHANGE_CALLBACK_NAME);
     cb->callbackName = VOL_CHANGE_CALLBACK_NAME;
     return OnJsCallBack(cb);
 }
 
-void PlayerCallbackNapi::OnAudioInterruptCb(const Format &infoBody) const
+void PlayerCallbackNapi::OnAudioInterruptCb(const Format& infoBody) const
 {
     MEDIA_LOGD("OnAudioInterruptCb in");
     if (refMap_.find(AUDIO_INTERRUPT_CALLBACK_NAME) == refMap_.end()) {
@@ -257,7 +256,7 @@ void PlayerCallbackNapi::OnAudioInterruptCb(const Format &infoBody) const
         return;
     }
 
-    PlayerJsCallback *cb = new(std::nothrow) PlayerJsCallback();
+    PlayerJsCallback* cb = new (std::nothrow) PlayerJsCallback();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = refMap_.at(AUDIO_INTERRUPT_CALLBACK_NAME);
     cb->callbackName = AUDIO_INTERRUPT_CALLBACK_NAME;
@@ -273,54 +272,57 @@ void PlayerCallbackNapi::OnAudioInterruptCb(const Format &infoBody) const
     return OnJsCallBackInterrupt(cb);
 }
 
-void PlayerCallbackNapi::OnJsCallBack(PlayerJsCallback *jsCb) const
+void PlayerCallbackNapi::OnJsCallBack(PlayerJsCallback* jsCb) const
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         delete jsCb;
         return;
     }
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         MEDIA_LOGE("No memory");
         delete jsCb;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        PlayerJsCallback *event = reinterpret_cast<PlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->callback.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            PlayerJsCallback* event = reinterpret_cast<PlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->callback.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr,
-                "%{public}s get reference value fail", request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
 
-            // Call back function
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 0, nullptr, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    });
+                // Call back function
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 0, nullptr, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("Failed to execute libuv work queue");
         delete jsCb;
@@ -328,62 +330,66 @@ void PlayerCallbackNapi::OnJsCallBack(PlayerJsCallback *jsCb) const
     }
 }
 
-void PlayerCallbackNapi::OnJsCallBackError(PlayerJsCallback *jsCb) const
+void PlayerCallbackNapi::OnJsCallBackError(PlayerJsCallback* jsCb) const
 {
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete jsCb;
     };
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to napi_get_uv_event_loop");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "Fail to new uv_work_t");
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        PlayerJsCallback *event = reinterpret_cast<PlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->callback.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            PlayerJsCallback* event = reinterpret_cast<PlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->callback.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
 
-            napi_value msgValStr = nullptr;
-            nstatus = napi_create_string_utf8(ref->env_, event->errorMsg.c_str(), NAPI_AUTO_LENGTH, &msgValStr);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && msgValStr != nullptr, "create error message str fail");
+                napi_value msgValStr = nullptr;
+                nstatus = napi_create_string_utf8(ref->env_, event->errorMsg.c_str(), NAPI_AUTO_LENGTH, &msgValStr);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && msgValStr != nullptr, "create error message str fail");
 
-            napi_value args[1] = { nullptr };
-            nstatus = napi_create_error(ref->env_, nullptr, msgValStr, &args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr, "create error callback fail");
+                napi_value args[1] = { nullptr };
+                nstatus = napi_create_error(ref->env_, nullptr, msgValStr, &args[0]);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr, "create error callback fail");
 
-            nstatus = CommonNapi::FillErrorArgs(ref->env_, static_cast<int32_t>(event->errorCode), args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "create error callback fail");
+                nstatus = CommonNapi::FillErrorArgs(ref->env_, static_cast<int32_t>(event->errorCode), args[0]);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "create error callback fail");
 
-            // Call back function
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    });
+                // Call back function
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to napi call function", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("Failed to execute libuv work queue");
         delete jsCb;
@@ -392,58 +398,64 @@ void PlayerCallbackNapi::OnJsCallBackError(PlayerJsCallback *jsCb) const
     CANCEL_SCOPE_EXIT_GUARD(0);
 }
 
-void PlayerCallbackNapi::OnJsCallBackInt(PlayerJsCallback *jsCb) const
+void PlayerCallbackNapi::OnJsCallBackInt(PlayerJsCallback* jsCb) const
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         delete jsCb;
         return;
     }
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         MEDIA_LOGE("No memory");
         delete jsCb;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        PlayerJsCallback *event = reinterpret_cast<PlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->callback.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            PlayerJsCallback* event = reinterpret_cast<PlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->callback.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) { napi_close_handle_scope(ref->env_, scope); };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
 
-            CHECK_AND_BREAK_LOG(event->valueVec.size() == 1, "%{public}s get reference value fail", request.c_str());
-            // Call back function
-            napi_value args[1] = { nullptr };
-            nstatus = napi_create_int32(ref->env_, event->valueVec[0], &args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr,
-                "%{public}s fail to create callback", request.c_str());
+                CHECK_AND_BREAK_LOG(
+                    event->valueVec.size() == 1, "%{public}s get reference value fail", request.c_str());
+                // Call back function
+                napi_value args[1] = { nullptr };
+                nstatus = napi_create_int32(ref->env_, event->valueVec[0], &args[0]);
+                CHECK_AND_BREAK_LOG(
+                    nstatus == napi_ok && args[0] != nullptr, "%{public}s fail to create callback", request.c_str());
 
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call seekDone callback", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    });
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call seekDone callback", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("Failed to execute libuv work queue");
         delete jsCb;
@@ -451,62 +463,67 @@ void PlayerCallbackNapi::OnJsCallBackInt(PlayerJsCallback *jsCb) const
     }
 }
 
-void PlayerCallbackNapi::OnJsCallBackIntVec(PlayerJsCallback *jsCb) const
+void PlayerCallbackNapi::OnJsCallBackIntVec(PlayerJsCallback* jsCb) const
 {
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete jsCb;
     };
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to napi_get_uv_event_loop");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "Fail to new uv_work_t");
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        PlayerJsCallback *event = reinterpret_cast<PlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->callback.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            PlayerJsCallback* event = reinterpret_cast<PlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work start", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->callback.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
+                    request.c_str());
 
-            CHECK_AND_BREAK_LOG(event->valueVec.size() == 2, "%{public}s get reference value fail", request.c_str());
-            // Call back function
-            napi_value args[2] = { nullptr };
-            nstatus = napi_create_int32(ref->env_, event->valueVec[0], &args[0]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr,
-                "%{public}s fail to create callback", request.c_str());
+                CHECK_AND_BREAK_LOG(
+                    event->valueVec.size() == 2, "%{public}s get reference value fail", request.c_str());
+                // Call back function
+                napi_value args[2] = { nullptr };
+                nstatus = napi_create_int32(ref->env_, event->valueVec[0], &args[0]);
+                CHECK_AND_BREAK_LOG(
+                    nstatus == napi_ok && args[0] != nullptr, "%{public}s fail to create callback", request.c_str());
 
-            nstatus = napi_create_int32(ref->env_, event->valueVec[1], &args[1]);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[1] != nullptr,
-                "%{public}s fail to create callback", request.c_str());
+                nstatus = napi_create_int32(ref->env_, event->valueVec[1], &args[1]);
+                CHECK_AND_BREAK_LOG(
+                    nstatus == napi_ok && args[1] != nullptr, "%{public}s fail to create callback", request.c_str());
 
-            const size_t argCount = 2;
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call callback", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    });
+                const size_t argCount = 2;
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, argCount, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call callback", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("Failed to execute libuv work queue");
         delete jsCb;
@@ -515,59 +532,62 @@ void PlayerCallbackNapi::OnJsCallBackIntVec(PlayerJsCallback *jsCb) const
     CANCEL_SCOPE_EXIT_GUARD(0);
 }
 
-void PlayerCallbackNapi::OnJsCallBackIntArray(PlayerJsCallback *jsCb) const
+void PlayerCallbackNapi::OnJsCallBackIntArray(PlayerJsCallback* jsCb) const
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     if (loop == nullptr) {
         delete jsCb;
         return;
     }
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         MEDIA_LOGE("No memory");
         delete jsCb;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        // Js Thread
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        PlayerJsCallback *event = reinterpret_cast<PlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGD("JsCallBack %{public}s, size = %{public}zu", request.c_str(), event->valueVec.size());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            // Js Thread
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            PlayerJsCallback* event = reinterpret_cast<PlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGD("JsCallBack %{public}s, size = %{public}zu", request.c_str(), event->valueVec.size());
 
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->callback.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->callback.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr,
-                "%{public}s failed call callback", request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(
+                    nstatus == napi_ok && jsCallback != nullptr, "%{public}s failed call callback", request.c_str());
 
-            napi_value array = nullptr;
-            bool ret = CommonNapi::AddArrayInt(ref->env_, array, event->valueVec);
-            CHECK_AND_BREAK_LOG(ret == true, "%{public}s failed call callback", request.c_str());
+                napi_value array = nullptr;
+                bool ret = CommonNapi::AddArrayInt(ref->env_, array, event->valueVec);
+                CHECK_AND_BREAK_LOG(ret == true, "%{public}s failed call callback", request.c_str());
 
-            napi_value result = nullptr;
-            napi_value args[1] = {array};
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call callback", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    });
+                napi_value result = nullptr;
+                napi_value args[1] = { array };
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call callback", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("Failed to execute libuv work queue");
         delete jsCb;
@@ -575,59 +595,63 @@ void PlayerCallbackNapi::OnJsCallBackIntArray(PlayerJsCallback *jsCb) const
     }
 }
 
-void PlayerCallbackNapi::OnJsCallBackInterrupt(PlayerJsCallback *jsCb) const
+void PlayerCallbackNapi::OnJsCallBackInterrupt(PlayerJsCallback* jsCb) const
 {
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete jsCb;
     };
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to napi_get_uv_event_loop");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "Fail to new uv_work_t");
-    work->data = reinterpret_cast<void *>(jsCb);
+    work->data = reinterpret_cast<void*>(jsCb);
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-        PlayerJsCallback *event = reinterpret_cast<PlayerJsCallback *>(work->data);
-        std::string request = event->callbackName;
-        MEDIA_LOGD("JsCallBack %{public}s", request.c_str());
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
+            PlayerJsCallback* event = reinterpret_cast<PlayerJsCallback*>(work->data);
+            std::string request = event->callbackName;
+            MEDIA_LOGD("JsCallBack %{public}s", request.c_str());
 
-        do {
-            CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
-            std::shared_ptr<AutoRef> ref = event->callback.lock();
-            CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
+            do {
+                CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
+                std::shared_ptr<AutoRef> ref = event->callback.lock();
+                CHECK_AND_BREAK_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", request.c_str());
 
-            napi_handle_scope scope = nullptr;
-            napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
-            ON_SCOPE_EXIT(0) {
-                napi_close_handle_scope(ref->env_, scope);
-            };
+                napi_handle_scope scope = nullptr;
+                napi_open_handle_scope(ref->env_, &scope);
+                CHECK_AND_BREAK_LOG(scope != nullptr, "%{public}s scope is nullptr", request.c_str());
+                ON_SCOPE_EXIT(0)
+                {
+                    napi_close_handle_scope(ref->env_, scope);
+                };
 
-            napi_value jsCallback = nullptr;
-            napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr,
-                "%{public}s failed call callback", request.c_str());
+                napi_value jsCallback = nullptr;
+                napi_status nstatus = napi_get_reference_value(ref->env_, ref->cb_, &jsCallback);
+                CHECK_AND_BREAK_LOG(
+                    nstatus == napi_ok && jsCallback != nullptr, "%{public}s failed call callback", request.c_str());
 
-            napi_value args[1] = {nullptr};
-            napi_create_object(ref->env_, &args[0]);
-            CommonNapi::SetPropertyInt32(ref->env_, args[0], "eventType",
-                static_cast<int32_t>(event->interruptEvent.eventType));
-            CommonNapi::SetPropertyInt32(ref->env_, args[0], "forceType",
-                static_cast<int32_t>(event->interruptEvent.forceType));
-            CommonNapi::SetPropertyInt32(ref->env_, args[0], "hintType",
-                static_cast<int32_t>(event->interruptEvent.hintType));
+                napi_value args[1] = { nullptr };
+                napi_create_object(ref->env_, &args[0]);
+                CommonNapi::SetPropertyInt32(
+                    ref->env_, args[0], "eventType", static_cast<int32_t>(event->interruptEvent.eventType));
+                CommonNapi::SetPropertyInt32(
+                    ref->env_, args[0], "forceType", static_cast<int32_t>(event->interruptEvent.forceType));
+                CommonNapi::SetPropertyInt32(
+                    ref->env_, args[0], "hintType", static_cast<int32_t>(event->interruptEvent.hintType));
 
-            napi_value result = nullptr;
-            nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call callback", request.c_str());
-        } while (0);
-        delete event;
-        delete work;
-    });
+                napi_value result = nullptr;
+                nstatus = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
+                CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call callback", request.c_str());
+            } while (0);
+            delete event;
+            delete work;
+        });
     if (ret != 0) {
         MEDIA_LOGE("Failed to execute libuv work queue");
         delete jsCb;

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef MINIMP4_DEMUXER_PLUGIN_H
 #define MINIMP4_DEMUXER_PLUGIN_H
 
@@ -53,22 +53,23 @@ public:
     Status AudioAdapterForDecoder();
     Status DoReadFromSource(uint32_t readSize);
     Status GetDataFromSource();
+
 private:
-    void FillADTSHead(std::shared_ptr<Memory> &data, unsigned int frameSize);
+    void FillADTSHead(std::shared_ptr<Memory>& data, unsigned int frameSize);
     static int ReadCallback(int64_t offset, void* buffer, size_t size, void* token);
     struct IOContext {
-        std::shared_ptr<DataSource> dataSource {nullptr};
-        int64_t offset {0};
-        bool eos {false};
+        std::shared_ptr<DataSource> dataSource { nullptr };
+        int64_t offset { 0 };
+        bool eos { false };
     };
     IOContext ioContext_;
-    std::shared_ptr<Callback> callback_ {nullptr};
+    std::shared_ptr<Callback> callback_ { nullptr };
     MP4D_demux_t miniMP4_;
     uint64_t fileSize_;
     std::unique_ptr<MediaInfo> mediaInfo_;
-    unsigned char *inIoBuffer_;
-    unsigned int  ioDataRemainSize_;
-    int           inIoBufferSize_;
+    unsigned char* inIoBuffer_;
+    unsigned int ioDataRemainSize_;
+    int inIoBufferSize_;
     unsigned int sampleIndex_;
 };
 } // namespace Minimp4
@@ -76,4 +77,3 @@ private:
 } // namespace Media
 } // namespace OHOS
 #endif
-

@@ -63,18 +63,17 @@ struct CurrentDayStyle {
         json->PutExtAttr("dayColor", propDayColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("lunarColor", propLunarColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("markLunarColor", propMarkLunarColor.value_or(Color()).ColorToString().c_str(), filter);
-        json->PutExtAttr("dayFontSize",
-            propDayFontSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "dayFontSize", propDayFontSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("lunarDayFontSize",
             propLunarDayFontSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("dayHeight",
-            propDayHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("dayWidth",
-            propDayWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "dayHeight", propDayHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr("dayWidth", propDayWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("gregorianCalendarHeight",
             propGregorianCalendarHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("dayYAxisOffset",
-            propDayYAxisOffset.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "dayYAxisOffset", propDayYAxisOffset.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("lunarDayYAxisOffset",
             propLunarDayYAxisOffset.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("underscoreXAxisOffset",
@@ -85,14 +84,13 @@ struct CurrentDayStyle {
             propScheduleMarkerXAxisOffset.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("scheduleMarkerYAxisOffset",
             propScheduleMarkerYAxisOffset.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("colSpace",
-            propColSpace.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr("colSpace", propColSpace.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("dailyFiveRowSpace",
             propDailyFiveRowSpace.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("dailySixRowSpace",
             propDailySixRowSpace.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("lunarHeight",
-            propLunarHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "lunarHeight", propLunarHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("underscoreWidth",
             propUnderscoreWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("underscoreLength",
@@ -118,8 +116,8 @@ struct NonCurrentDayStyle {
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("nonCurrentMonthDayColor",
-            propNonCurrentMonthDayColor.value_or(Color()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "nonCurrentMonthDayColor", propNonCurrentMonthDayColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("nonCurrentMonthLunarColor",
             propNonCurrentMonthLunarColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("nonCurrentMonthWorkDayMarkColor",
@@ -142,8 +140,7 @@ struct TodayStyle {
             return;
         }
         json->PutExtAttr("focusedDayColor", propFocusedDayColor.value_or(Color()).ColorToString().c_str(), filter);
-        json->PutExtAttr("focusedLunarColor",
-            propFocusedLunarColor.value_or(Color()).ColorToString().c_str(), filter);
+        json->PutExtAttr("focusedLunarColor", propFocusedLunarColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("focusedAreaBackgroundColor",
             propFocusedAreaBackgroundColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("focusedAreaRadius",
@@ -168,14 +165,13 @@ struct WeekStyle {
         }
         json->PutExtAttr("weekColor", propWeekColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("weekendDayColor", propWeekendDayColor.value_or(Color()).ColorToString().c_str(), filter);
-        json->PutExtAttr("weekendLunarColor",
-            propWeekendLunarColor.value_or(Color()).ColorToString().c_str(), filter);
-        json->PutExtAttr("weekFontSize",
-            propWeekFontSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("weekHeight",
-            propWeekHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("weekWidth",
-            propWeekWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr("weekendLunarColor", propWeekendLunarColor.value_or(Color()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "weekFontSize", propWeekFontSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "weekHeight", propWeekHeight.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "weekWidth", propWeekWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
         json->PutExtAttr("weekAndDayRowSpace",
             propWeekAndDayRowSpace.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
     }
@@ -196,19 +192,18 @@ struct WorkStateStyle {
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("workDayMarkColor",
-            propWorkDayMarkColor.value_or(Color()).ColorToString().c_str(), filter);
+        json->PutExtAttr("workDayMarkColor", propWorkDayMarkColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("offDayMarkColor", propOffDayMarkColor.value_or(Color()).ColorToString().c_str(), filter);
         json->PutExtAttr("workDayMarkSize",
             propWorkDayMarkSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("offDayMarkSize",
-            propOffDayMarkSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("workStateWidth",
-            propWorkStateWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("workStateHorizontalMovingDistance", propWorkStateHorizontalMovingDistance.value_or(
-            Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("workStateVerticalMovingDistance", propWorkStateVerticalMovingDistance.value_or(
-            Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "offDayMarkSize", propOffDayMarkSize.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "workStateWidth", propWorkStateWidth.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr("workStateHorizontalMovingDistance",
+            propWorkStateHorizontalMovingDistance.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr("workStateVerticalMovingDistance",
+            propWorkStateVerticalMovingDistance.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
     }
 };
 

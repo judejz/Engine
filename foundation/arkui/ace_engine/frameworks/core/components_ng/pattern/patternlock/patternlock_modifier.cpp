@@ -352,9 +352,9 @@ void PatternLockModifier::AddCanceledLineToPath(RSPath& path, const OffsetF& off
     OffsetF pointBegin =
         GetCircleCenterByXY(offset, choosePoint_[count - 1].GetColumn(), choosePoint_[count - 1].GetRow());
     OffsetF pointEnd = GetCanceledLineTailPoint();
-    if ((!NearEqual(pointBegin.GetX(), pointEnd.GetX(), EPSILON)
-        || !NearEqual(pointBegin.GetY(), pointEnd.GetY(), EPSILON))
-        && GreatOrEqual(pointEnd.GetY(), CANCELED_LINE_MIN_POINT)) {
+    if ((!NearEqual(pointBegin.GetX(), pointEnd.GetX(), EPSILON) ||
+            !NearEqual(pointBegin.GetY(), pointEnd.GetY(), EPSILON)) &&
+        GreatOrEqual(pointEnd.GetY(), CANCELED_LINE_MIN_POINT)) {
         path.MoveTo(pointBegin.GetX(), pointBegin.GetY());
         path.LineTo(pointEnd.GetX(), pointEnd.GetY());
     }
@@ -707,8 +707,7 @@ void PatternLockModifier::SetBackgroundCircleRadius(int32_t index)
             auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(
                 BACKGROUND_RADIUS_SPRING_RESPONSE, BACKGROUND_RADIUS_SPRING_DAMPING);
             option.SetCurve(curve);
-            AnimationUtils::Animate(option,
-                [&]() { backgroundCircleRadius_.at(index)->Set(backgroundCircleRadius); });
+            AnimationUtils::Animate(option, [&]() { backgroundCircleRadius_.at(index)->Set(backgroundCircleRadius); });
         } else {
             backgroundCircleRadius_.at(index)->Set(backgroundCircleRadius);
         }
@@ -721,8 +720,8 @@ float PatternLockModifier::GetBackgroundCircleRadius(int32_t index) const
         return 0;
     }
     auto activeBackgroundRadius = activeBackgroundRadius_->Get();
-    float handleCircleRadius = std::min(activeBackgroundRadius,
-        sideLength_->Get() / PATTERN_LOCK_COL_COUNT * DIAMETER_TO_RADIUS);
+    float handleCircleRadius =
+        std::min(activeBackgroundRadius, sideLength_->Get() / PATTERN_LOCK_COL_COUNT * DIAMETER_TO_RADIUS);
     activeBackgroundRadius = std::max(handleCircleRadius, 0.0f);
     if (Positive(activeBackgroundRadius)) {
         backgroundCircleRadius_.at(index)->Set(activeBackgroundRadius);

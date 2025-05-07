@@ -42,7 +42,7 @@ private:
     SoundPoolNapi() {}
     ~SoundPoolNapi();
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     /**
      * createSoundPool(maxStreams: number, audioRenderInfo: audio.AudioRendererInfo,
@@ -127,22 +127,20 @@ private:
     static napi_value JsSetOnCallback(napi_env env, napi_callback_info info);
     static napi_value JsClearOnCallback(napi_env env, napi_callback_info info);
     // Use to get soundpool instance.
-    static SoundPoolNapi* GetJsInstanceAndArgs(napi_env env, napi_callback_info info,
-        size_t &argCount, napi_value *args);
-    static napi_status GetJsInstanceWithParameter(napi_env env, napi_value *argv);
-    int32_t ParserLoadOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-        napi_env env, napi_value *argv, size_t argCount);
-    int32_t ParserPlayOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-        napi_env env, napi_value *argv, size_t argCount);
-    int32_t ParserRateOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-    napi_env env, napi_value *argv);
-    int32_t ParserVolumeOptionFromJs(std::unique_ptr<SoundPoolAsyncContext> &asyncCtx,
-    napi_env env, napi_value *argv);
-    bool GetPropertyBool(napi_env env, napi_value configObj, const std::string &type, bool &result);
+    static SoundPoolNapi* GetJsInstanceAndArgs(
+        napi_env env, napi_callback_info info, size_t& argCount, napi_value* args);
+    static napi_status GetJsInstanceWithParameter(napi_env env, napi_value* argv);
+    int32_t ParserLoadOptionFromJs(
+        std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv, size_t argCount);
+    int32_t ParserPlayOptionFromJs(
+        std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv, size_t argCount);
+    int32_t ParserRateOptionFromJs(std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv);
+    int32_t ParserVolumeOptionFromJs(std::unique_ptr<SoundPoolAsyncContext>& asyncCtx, napi_env env, napi_value* argv);
+    bool GetPropertyBool(napi_env env, napi_value configObj, const std::string& type, bool& result);
 
-    void ErrorCallback(int32_t errCode, const std::string &operate, const std::string &add = "");
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &callbackName);
+    void ErrorCallback(int32_t errCode, const std::string& operate, const std::string& add = "");
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& callbackName);
     void CancelCallback();
 
     static thread_local napi_ref constructor_;
@@ -158,9 +156,9 @@ private:
 struct SoundPoolAsyncContext : public MediaAsyncContext {
     explicit SoundPoolAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~SoundPoolAsyncContext() = default;
-    void SoundPoolAsyncSignError(int32_t errCode, const std::string &operate,
-        const std::string &param, const std::string &add = "");
-    SoundPoolNapi *napi = nullptr;
+    void SoundPoolAsyncSignError(
+        int32_t errCode, const std::string& operate, const std::string& param, const std::string& add = "");
+    SoundPoolNapi* napi = nullptr;
     std::shared_ptr<ISoundPool> soundPool_;
     std::string url_ = "";
     int32_t fd_ = 0;

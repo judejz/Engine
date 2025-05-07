@@ -19,9 +19,7 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-MediaSink::MediaSink(ProtocolType protocolType) : protocolType_(std::move(protocolType))
-{
-}
+MediaSink::MediaSink(ProtocolType protocolType) : protocolType_(std::move(protocolType)) {}
 std::string MediaSink::GetPath() const
 {
     return path_;

@@ -27,8 +27,8 @@
 
 namespace OHOS::Ace {
 
-RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key) : RenderSceneViewer(key),
-    textureLayer_(std::make_shared<OHOS::Render3D::TextureLayer>())
+RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key)
+    : RenderSceneViewer(key), textureLayer_(std::make_shared<OHOS::Render3D::TextureLayer>())
 {
     auto pipelineContext = GetContext().Upgrade();
     if (pipelineContext == nullptr) {
@@ -36,7 +36,7 @@ RosenRenderSceneViewer::RosenRenderSceneViewer(uint32_t key) : RenderSceneViewer
         return;
     }
 
-    const auto &rsUIDirector = pipelineContext->GetRSUIDirector();
+    const auto& rsUIDirector = pipelineContext->GetRSUIDirector();
     if (rsUIDirector == nullptr) {
         LOGE("SceneView RosenRender RSUIDirector null");
         return;

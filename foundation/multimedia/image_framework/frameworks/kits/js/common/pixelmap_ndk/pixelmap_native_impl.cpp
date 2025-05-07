@@ -30,10 +30,9 @@ OH_PixelmapNative::OH_PixelmapNative(std::shared_ptr<PixelMap> pixelmap)
     pixelmap_ = pixelmap;
 }
 
-OH_PixelmapNative::OH_PixelmapNative(const uint32_t *colors, uint32_t colorLength, const InitializationOptions &opts)
+OH_PixelmapNative::OH_PixelmapNative(const uint32_t* colors, uint32_t colorLength, const InitializationOptions& opts)
 {
-    if (opts.pixelFormat == PixelFormat::RGBA_1010102 ||
-        opts.pixelFormat == PixelFormat::YCBCR_P010 ||
+    if (opts.pixelFormat == PixelFormat::RGBA_1010102 || opts.pixelFormat == PixelFormat::YCBCR_P010 ||
         opts.pixelFormat == PixelFormat::YCRCB_P010) {
         pixelmap_ = nullptr;
     } else {
@@ -42,10 +41,9 @@ OH_PixelmapNative::OH_PixelmapNative(const uint32_t *colors, uint32_t colorLengt
     }
 }
 
-OH_PixelmapNative::OH_PixelmapNative(const InitializationOptions &opts)
+OH_PixelmapNative::OH_PixelmapNative(const InitializationOptions& opts)
 {
-    if (opts.pixelFormat == PixelFormat::RGBA_1010102 ||
-        opts.pixelFormat == PixelFormat::YCBCR_P010 ||
+    if (opts.pixelFormat == PixelFormat::RGBA_1010102 || opts.pixelFormat == PixelFormat::YCBCR_P010 ||
         opts.pixelFormat == PixelFormat::YCRCB_P010) {
         pixelmap_ = nullptr;
     } else {
@@ -54,7 +52,7 @@ OH_PixelmapNative::OH_PixelmapNative(const InitializationOptions &opts)
     }
 }
 
-OH_PixelmapNative::OH_PixelmapNative(OH_PixelmapNative *OH_PixelmapNative, const InitializationOptions &opts)
+OH_PixelmapNative::OH_PixelmapNative(OH_PixelmapNative* OH_PixelmapNative, const InitializationOptions& opts)
 {
     if (OH_PixelmapNative == nullptr) {
         pixelmap_ = nullptr;

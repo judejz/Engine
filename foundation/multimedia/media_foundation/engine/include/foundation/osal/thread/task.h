@@ -62,11 +62,11 @@ private:
 
     const std::string name_;
     const ThreadPriority priority_;
-    std::atomic<RunningState> runningState_{RunningState::PAUSED};
+    std::atomic<RunningState> runningState_ { RunningState::PAUSED };
     std::function<void()> handler_ = [this] { DoTask(); };
     std::unique_ptr<OSAL::Thread> loop_;
-    OSAL::Mutex stateMutex_{};
-    OSAL::ConditionVariable syncCond_{};
+    OSAL::Mutex stateMutex_ {};
+    OSAL::ConditionVariable syncCond_ {};
 };
 } // namespace OSAL
 } // namespace Media

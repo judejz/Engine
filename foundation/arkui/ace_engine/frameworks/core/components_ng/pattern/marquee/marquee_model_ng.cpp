@@ -182,8 +182,7 @@ void MarqueeModelNG::SetAllowScale(FrameNode* frameNode, const bool allowScale)
     if (allowScale) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(MarqueeLayoutProperty, AllowScale, allowScale, frameNode);
     } else {
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, AllowScale,
-            PROPERTY_UPDATE_MEASURE, frameNode);
+        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, AllowScale, PROPERTY_UPDATE_MEASURE, frameNode);
     }
 }
 
@@ -193,8 +192,7 @@ void MarqueeModelNG::SetFontWeight(FrameNode* frameNode, const std::optional<Fon
     if (fontWeight.has_value()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(MarqueeLayoutProperty, FontWeight, fontWeight.value(), frameNode);
     } else {
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, FontWeight,
-            PROPERTY_UPDATE_MEASURE, frameNode);
+        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, FontWeight, PROPERTY_UPDATE_MEASURE, frameNode);
     }
 }
 
@@ -204,8 +202,7 @@ void MarqueeModelNG::SetFontFamily(FrameNode* frameNode, const std::optional<std
     if (fontFamilies.has_value()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(MarqueeLayoutProperty, FontFamily, fontFamilies.value(), frameNode);
     } else {
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, FontFamily,
-            PROPERTY_UPDATE_MEASURE, frameNode);
+        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, FontFamily, PROPERTY_UPDATE_MEASURE, frameNode);
     }
 }
 
@@ -214,8 +211,7 @@ void MarqueeModelNG::SetFontSize(FrameNode* frameNode, const std::optional<Dimen
     if (fontSize.has_value()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(MarqueeLayoutProperty, FontSize, fontSize.value(), frameNode);
     } else {
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(
-            MarqueeLayoutProperty, FontSize, PROPERTY_UPDATE_MEASURE, frameNode);
+        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, FontSize, PROPERTY_UPDATE_MEASURE, frameNode);
     }
 }
 
@@ -227,8 +223,7 @@ void MarqueeModelNG::SetTextColor(FrameNode* frameNode, const std::optional<Colo
     if (textColor.has_value()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(MarqueeLayoutProperty, FontColor, textColor.value(), frameNode);
     } else {
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(
-            MarqueeLayoutProperty, FontColor, PROPERTY_UPDATE_MEASURE, frameNode);
+        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(MarqueeLayoutProperty, FontColor, PROPERTY_UPDATE_MEASURE, frameNode);
     }
 }
 

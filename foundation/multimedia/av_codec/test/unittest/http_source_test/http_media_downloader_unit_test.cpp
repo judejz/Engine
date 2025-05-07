@@ -36,7 +36,7 @@ void HttpMediaDownloaderUnitTest::SetUpTestCase(void)
     g_server->StartServer();
     MP4httpMediaDownloader = std::make_shared<HttpMediaDownloader>(MP4_SEGMENT_BASE);
     FLVhttpMediaDownloader = std::make_shared<HttpMediaDownloader>(FLV_SEGMENT_BASE);
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     MP4httpMediaDownloader->SetStatusCallback(statusCallback);
     FLVhttpMediaDownloader->SetStatusCallback(statusCallback);
@@ -55,13 +55,9 @@ void HttpMediaDownloaderUnitTest::TearDownTestCase(void)
     g_server = nullptr;
 }
 
-void HttpMediaDownloaderUnitTest::SetUp()
-{
-}
+void HttpMediaDownloaderUnitTest::SetUp() {}
 
-void HttpMediaDownloaderUnitTest::TearDown()
-{
-}
+void HttpMediaDownloaderUnitTest::TearDown() {}
 
 HWTEST_F(HttpMediaDownloaderUnitTest, GetStartedStatus, TestSize.Level1)
 {
@@ -99,8 +95,8 @@ HWTEST_F(HttpMediaDownloaderUnitTest, GET_PLAYBACK_INFO_001, TestSize.Level1)
 {
     std::shared_ptr<HttpMediaDownloader> httpMediaDownloader =
         std::make_shared<HttpMediaDownloader>(MP4_SEGMENT_BASE, 5);
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     httpMediaDownloader->SetStatusCallback(statusCallback);
     std::map<std::string, std::string> httpHeader;
     httpMediaDownloader->Open(MP4_SEGMENT_BASE, httpHeader);
@@ -117,8 +113,8 @@ HWTEST_F(HttpMediaDownloaderUnitTest, GET_PLAYBACK_INFO_002, TestSize.Level1)
 {
     std::shared_ptr<HttpMediaDownloader> httpMediaDownloader =
         std::make_shared<HttpMediaDownloader>(MP4_SEGMENT_BASE, 5);
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     httpMediaDownloader->SetStatusCallback(statusCallback);
     std::map<std::string, std::string> httpHeader;
     httpMediaDownloader->Open(MP4_SEGMENT_BASE, httpHeader);
@@ -136,4 +132,4 @@ HWTEST_F(HttpMediaDownloaderUnitTest, GET_PLAYBACK_INFO_002, TestSize.Level1)
     EXPECT_EQ(playbackInfo.bufferDuration, 0);
 }
 
-}
+} // namespace OHOS::Media::Plugins::HttpPlugin

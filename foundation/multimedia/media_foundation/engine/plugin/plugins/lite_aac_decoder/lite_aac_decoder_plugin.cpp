@@ -47,10 +47,10 @@ Status RegisterDecoderPlugin(const std::shared_ptr<Register>& reg)
     }
 
     CodecPluginDef definition;
-    definition.name      = "LiteAACDecoderPlugin";
+    definition.name = "LiteAACDecoderPlugin";
     definition.pluginType = PluginType::AUDIO_DECODER;
-    definition.rank      = RANK_MAX;
-    definition.creator   = LiteAACDecoderCreator;
+    definition.rank = RANK_MAX;
+    definition.creator = LiteAACDecoderCreator;
     UpdatePluginDefinition(definition);
     if (reg->AddPlugin(definition) != Status::OK) {
         MEDIA_LOG_W("register lite aac decoder plugin failed");
@@ -62,13 +62,12 @@ void UpdateInCaps(CodecPluginDef& definition)
 {
     CapabilityBuilder capBuilder;
     capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_AAC);
-    capBuilder.SetAudioSampleRateList({96000, 88200, 64000, 48000, 44100, 32000, 24000,
-                                        22050, 16000, 12000, 11025, 8000, 7350});
-    capBuilder.SetAudioChannelLayoutList({AudioChannelLayout::MONO,
-                                          AudioChannelLayout::STEREO});
-    capBuilder.SetAudioSampleFormatList({AudioSampleFormat::S16});
-    capBuilder.SetAudioAacProfileList({AudioAacProfile::LC});
-    capBuilder.SetAudioAacStreamFormatList({AudioAacStreamFormat::MP4ADTS});
+    capBuilder.SetAudioSampleRateList(
+        { 96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350 });
+    capBuilder.SetAudioChannelLayoutList({ AudioChannelLayout::MONO, AudioChannelLayout::STEREO });
+    capBuilder.SetAudioSampleFormatList({ AudioSampleFormat::S16 });
+    capBuilder.SetAudioAacProfileList({ AudioAacProfile::LC });
+    capBuilder.SetAudioAacStreamFormatList({ AudioAacStreamFormat::MP4ADTS });
     definition.inCaps.push_back(capBuilder.Build());
 }
 
@@ -76,7 +75,7 @@ void UpdateOutCaps(CodecPluginDef& definition)
 {
     CapabilityBuilder capBuilder;
     capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_RAW);
-    capBuilder.SetAudioSampleFormatList({AudioSampleFormat::S16});
+    capBuilder.SetAudioSampleFormatList({ AudioSampleFormat::S16 });
     definition.outCaps.emplace_back(capBuilder.Build());
 }
 
@@ -85,7 +84,7 @@ void UpdatePluginDefinition(CodecPluginDef& definition)
     UpdateInCaps(definition);
     UpdateOutCaps(definition);
 }
-}
+} // namespace
 
 PLUGIN_DEFINITION(LiteAACDecoder, LicenseType::APACHE_V2, RegisterDecoderPlugin, [] {});
 
@@ -98,10 +97,8 @@ constexpr unsigned int PCM_SIZE = 2048 * AAC_DECODER_SAMPLE_SIZE;
 constexpr unsigned int FRAME_MAX_COUNT = 16 * 1024;
 
 LiteAACDecoderPlugin::LiteAACDecoderPlugin(std::string name)
-    : CodecPlugin(std::move(name)),
-      audioParameter_{ { Tag::REQUIRED_OUT_BUFFER_CNT, (unsigned int)BUFFER_ITEM_CNT } },
-      inBuffer_ {nullptr},
-      outBuffer_ {nullptr}
+    : CodecPlugin(std::move(name)), audioParameter_ { { Tag::REQUIRED_OUT_BUFFER_CNT, (unsigned int)BUFFER_ITEM_CNT } },
+      inBuffer_ { nullptr }, outBuffer_ { nullptr }
 {
     MEDIA_LOG_I("LiteAACDecoderPlugin, plugin name: " PUBLIC_LOG_S, pluginName_.c_str());
 }
@@ -189,7 +186,7 @@ Status LiteAACDecoderPlugin::SetDataCallback(DataCallback* dataCallback)
     return Status::OK;
 }
 
-Status LiteAACDecoderPlugin::QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer, int32_t timeoutMs)
+Status LiteAACDecoderPlugin::QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs)
 {
     MEDIA_LOG_DD("queue input buffer");
     if (inBuffer_ != nullptr) {
@@ -233,7 +230,7 @@ Status LiteAACDecoderPlugin::SendOutputBuffer()
     return status;
 }
 
-Status LiteAACDecoderPlugin::ReceiveBufferLocked(const std::shared_ptr<Buffer> &ioInfo)
+Status LiteAACDecoderPlugin::ReceiveBufferLocked(const std::shared_ptr<Buffer>& ioInfo)
 {
     Status status;
     if (inBuffer_->IsEmpty() && (inBuffer_->flag & BUFFER_FLAG_EOS) != 0) {
@@ -283,38 +280,38 @@ void LiteAACDecoderPlugin::AudioDecoderAACMp4Close()
     aac_decoder_close();
 }
 
-Status LiteAACDecoderPlugin::AudioDecoderAACMp4Process(std::shared_ptr<Buffer> inBuffer,
-    std::shared_ptr<Buffer> outBuffer)
+Status LiteAACDecoderPlugin::AudioDecoderAACMp4Process(
+    std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer)
 {
     if (inBuffer == nullptr || outBuffer == nullptr) {
         return Status::ERROR_UNKNOWN;
     }
-    auto inData  = inBuffer->GetMemory();
+    auto inData = inBuffer->GetMemory();
     auto outData = outBuffer->GetMemory();
-    const uint8_t *FramePtr = const_cast<uint8_t *>(inData->GetReadOnlyData());
+    const uint8_t* FramePtr = const_cast<uint8_t*>(inData->GetReadOnlyData());
     size_t inputLength = inData->GetSize();
     unsigned int remain_size = inputLength;
     int err;
 
-    err = aac_decoder_input_data(const_cast<unsigned char**>(&FramePtr),
-        static_cast<size_t *>(&inputLength), &remain_size);
+    err = aac_decoder_input_data(
+        const_cast<unsigned char**>(&FramePtr), static_cast<size_t*>(&inputLength), &remain_size);
     if (err != 0) {
         MEDIA_LOG_E("aac_decoder_input_data error is " PUBLIC_LOG_D32, err);
         return Status::ERROR_UNKNOWN;
     }
-    aac_stream_info_t  *aacInfo_ = aac_decoder_get_meida_info();
+    aac_stream_info_t* aacInfo_ = aac_decoder_get_meida_info();
     if (aacInfo_ == NULL) {
         MEDIA_LOG_E("aacInfo_ get error");
         return Status::ERROR_UNKNOWN;
     }
     unsigned int packet_length = static_cast<unsigned int>(aacInfo_->frame_size) *
-        static_cast<unsigned int>(aacInfo_->channel_num) * AAC_DECODER_SAMPLE_SIZE;
+                                 static_cast<unsigned int>(aacInfo_->channel_num) * AAC_DECODER_SAMPLE_SIZE;
     if ((outData->GetCapacity() >= packet_length) && (packet_length <= PCM_SIZE)) {
-        err = aac_decoder_get_frame(reinterpret_cast<signed short *>(outData->GetWritableAddr(packet_length, 0)),
-            PCM_SIZE / 2, 0); // 2
+        err = aac_decoder_get_frame(
+            reinterpret_cast<signed short*>(outData->GetWritableAddr(packet_length, 0)), PCM_SIZE / 2, 0); // 2
         if (err != 0) {
-            MEDIA_LOG_E("aac_decoder_get_frame error is " PUBLIC_LOG_D32 " remain_size " PUBLIC_LOG_D32, err,
-                remain_size);
+            MEDIA_LOG_E(
+                "aac_decoder_get_frame error is " PUBLIC_LOG_D32 " remain_size " PUBLIC_LOG_D32, err, remain_size);
             return Status::ERROR_UNKNOWN;
         }
     } else {
@@ -323,7 +320,7 @@ Status LiteAACDecoderPlugin::AudioDecoderAACMp4Process(std::shared_ptr<Buffer> i
     }
     return Status::OK;
 }
-} // LiteAacPlugin
+} // namespace LiteAacPlugin
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

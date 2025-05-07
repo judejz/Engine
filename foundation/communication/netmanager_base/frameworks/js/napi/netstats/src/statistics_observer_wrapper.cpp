@@ -26,22 +26,20 @@ namespace OHOS {
 namespace NetManagerStandard {
 StatisticsObserverWrapper::StatisticsObserverWrapper()
     : observer_(new StatisticsCallbackObserver()), manager_(new EventManager()), registered_(false)
-{
-}
+{}
 
 StatisticsObserverWrapper::~StatisticsObserverWrapper()
 {
     delete manager_;
 }
 
-napi_value StatisticsObserverWrapper::On(napi_env env, napi_callback_info info,
-                                         const std::initializer_list<std::string> &events, bool asyncCallback)
+napi_value StatisticsObserverWrapper::On(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, nullptr, nullptr));
-    if (paramsCount != PARAM_OPTIONS_AND_CALLBACK ||
-        NapiUtils::GetValueType(env, params[ARG_INDEX_0]) != napi_string ||
+    if (paramsCount != PARAM_OPTIONS_AND_CALLBACK || NapiUtils::GetValueType(env, params[ARG_INDEX_0]) != napi_string ||
         NapiUtils::GetValueType(env, params[ARG_INDEX_1]) != napi_function) {
         NETMANAGER_BASE_LOGE("on off once interface para: [string, function]");
         napi_throw_error(env, std::to_string(NETMANAGER_ERR_PARAMETER_ERROR).c_str(), "Parameter error");
@@ -69,12 +67,12 @@ napi_value StatisticsObserverWrapper::On(napi_env env, napi_callback_info info,
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value StatisticsObserverWrapper::Off(napi_env env, napi_callback_info info,
-                                          const std::initializer_list<std::string> &events, bool asyncCallback)
+napi_value StatisticsObserverWrapper::Off(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (!(paramsCount == PARAM_JUST_OPTIONS || paramsCount == PARAM_OPTIONS_AND_CALLBACK) ||

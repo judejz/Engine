@@ -63,17 +63,18 @@ public:
     ErrorCode LinkPorts(std::shared_ptr<OutPort> port1, std::shared_ptr<InPort> port2) override;
 
     void InitFilters(const std::vector<Filter*>& filters);
+
 private:
     void ReorderFilters();
 
     void NotifyEvent(const Event& event);
 
-    size_t readyEventCnt_ {0};
-    FilterState state_ {FilterState::CREATED};
+    size_t readyEventCnt_ { 0 };
+    FilterState state_ { FilterState::CREATED };
     OSAL::Mutex mutex_ {};
     std::vector<Filter*> filters_ {};
-    EventReceiver* eventReceiver_ {nullptr};
-    FilterCallback* filterCallback_ {nullptr};
+    EventReceiver* eventReceiver_ { nullptr };
+    FilterCallback* filterCallback_ { nullptr };
     std::vector<Filter*> filtersToRemove_ {};
 };
 } // namespace Pipeline

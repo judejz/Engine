@@ -24,13 +24,9 @@
 namespace OHOS {
 namespace Rosen {
 EGLManager::EGLManager() noexcept
-    : nativeWindow_(nullptr),
-      eglDisplay_(EGL_NO_DISPLAY),
-      eglContext_(EGL_NO_CONTEXT),
-      eglSurface_(EGL_NO_SURFACE),
+    : nativeWindow_(nullptr), eglDisplay_(EGL_NO_DISPLAY), eglContext_(EGL_NO_CONTEXT), eglSurface_(EGL_NO_SURFACE),
       eglConfig_(nullptr)
-{
-}
+{}
 
 EGLManager::~EGLManager()
 {
@@ -85,9 +81,8 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, void* native_display, 
 
     if (!eglGetPlatformDisplayExt) {
         const char* extensions = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
-        if (extensions &&
-            (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
-                CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
+        if (extensions && (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
+                              CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
             eglGetPlatformDisplayExt = (GetPlatformDisplayExt)eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT);
         }
     }
@@ -199,8 +194,6 @@ void EGLManager::SwapBuffers()
     }
 }
 
-void EGLManager::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
-}
-}
+void EGLManager::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) {}
+} // namespace Rosen
+} // namespace OHOS

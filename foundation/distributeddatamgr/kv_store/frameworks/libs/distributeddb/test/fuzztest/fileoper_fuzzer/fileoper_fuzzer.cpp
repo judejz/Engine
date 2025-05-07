@@ -29,8 +29,8 @@ std::vector<Entry> CreateEntries(const uint8_t* data, size_t size)
     auto count = static_cast<int>(std::min(size, size_t(1024)));
     for (int i = 1; i < count; i++) {
         Entry entry;
-        entry.key = std::vector<uint8_t> (data, data + i);
-        entry.value = std::vector<uint8_t> (data, data + size);
+        entry.key = std::vector<uint8_t>(data, data + i);
+        entry.value = std::vector<uint8_t>(data, data + size);
         entries.push_back(entry);
     }
     return entries;
@@ -38,11 +38,11 @@ std::vector<Entry> CreateEntries(const uint8_t* data, size_t size)
 
 void SingerVerExportAndImport(const uint8_t* data, size_t size, const std::string& testDir)
 {
-    KvStoreNbDelegate::Option nbOption = {true, false, true};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate::Option nbOption = { true, false, true };
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
 
-    g_kvManager.GetKvStore("distributed_file_oper_single", nbOption,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+    g_kvManager.GetKvStore(
+        "distributed_file_oper_single", nbOption, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -52,8 +52,8 @@ void SingerVerExportAndImport(const uint8_t* data, size_t size, const std::strin
     }
     kvNbDelegatePtr->PutBatch(CreateEntries(data, size));
 
-    std::string rawString(reinterpret_cast<const char *>(data), size);
-    std::string  singleExportFileName = testDir + "/" + rawString;
+    std::string rawString(reinterpret_cast<const char*>(data), size);
+    std::string singleExportFileName = testDir + "/" + rawString;
 
     CipherPassword passwd;
     passwd.SetValue(data, size);
@@ -68,10 +68,10 @@ void MultiVerExportAndImport(const uint8_t* data, size_t size, const std::string
 {
     CipherPassword passwd;
     passwd.SetValue(data, size);
-    KvStoreDelegate::Option option = {true, false, true, CipherType::DEFAULT, passwd};
-    KvStoreDelegate *kvDelegatePtr = nullptr;
-    g_kvManager.GetKvStore("distributed_file_oper_multi", option,
-        [&kvDelegatePtr](DBStatus status, KvStoreDelegate* kvStoreDelegate) {
+    KvStoreDelegate::Option option = { true, false, true, CipherType::DEFAULT, passwd };
+    KvStoreDelegate* kvDelegatePtr = nullptr;
+    g_kvManager.GetKvStore(
+        "distributed_file_oper_multi", option, [&kvDelegatePtr](DBStatus status, KvStoreDelegate* kvStoreDelegate) {
             if (status == DBStatus::OK) {
                 kvDelegatePtr = kvStoreDelegate;
             }
@@ -80,14 +80,14 @@ void MultiVerExportAndImport(const uint8_t* data, size_t size, const std::string
         return;
     }
     kvDelegatePtr->PutBatch(CreateEntries(data, size));
-    std::string rawString(reinterpret_cast<const char *>(data), size);
-    std::string  multiExportFileName = testDir + "/" + rawString;
+    std::string rawString(reinterpret_cast<const char*>(data), size);
+    std::string multiExportFileName = testDir + "/" + rawString;
     kvDelegatePtr->Export(multiExportFileName, passwd);
     kvDelegatePtr->Import(multiExportFileName, passwd);
     g_kvManager.CloseKvStore(kvDelegatePtr);
     g_kvManager.DeleteKvStore("distributed_file_oper_multi");
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -102,4 +102,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
     return 0;
 }
-

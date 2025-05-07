@@ -72,8 +72,8 @@ void RSRenderContent::DrawPropertyDrawableRange(
     }
 
     auto castRecordingCanvas = static_cast<ExtendRecordingCanvas*>(canvas.GetRecordingCanvas());
-    auto drawFunc =
-        [sharedPtr = shared_from_this(), begin, end](Drawing::Canvas* canvas, const Drawing::Rect* rect) -> void {
+    auto drawFunc = [sharedPtr = shared_from_this(), begin, end](
+                        Drawing::Canvas* canvas, const Drawing::Rect* rect) -> void {
         if (auto canvasPtr = static_cast<RSPaintFilterCanvas*>(canvas)) {
             sharedPtr->DrawPropertyDrawableRange(begin, end, *canvasPtr);
         }

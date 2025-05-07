@@ -46,8 +46,8 @@ public:
     ~SyncStateMachine() override;
 
     // Init the SingleVerSyncStateMachine
-    int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface, const std::shared_ptr<Metadata> &metadata,
-        ICommunicator *communicator) override;
+    int Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface, const std::shared_ptr<Metadata>& metadata,
+        ICommunicator* communicator) override;
 
     // start a sync step
     int StartSync() override;
@@ -84,8 +84,8 @@ public:
     void SchemaChange() override;
 
     void TimeChange() override;
-protected:
 
+protected:
     // SyncOperation is timeout, step to timeout state
     virtual void StepToTimeout(TimerId timerId) = 0;
 
@@ -108,7 +108,7 @@ protected:
     virtual void SetCurStateErrStatus();
 
     // Used to get instance class' stateSwitchTables
-    virtual const std::vector<StateSwitchTable> &GetStateSwitchTables() const = 0;
+    virtual const std::vector<StateSwitchTable>& GetStateSwitchTables() const = 0;
 
     // Called by ExecNextTask, Sub class should realize this function to do some thing for run next sync task
     virtual int PrepareNextSyncTask() = 0;
@@ -158,9 +158,9 @@ protected:
 
     DISABLE_COPY_ASSIGN_MOVE(SyncStateMachine);
 
-    ISyncTaskContext *syncContext_;
-    ISyncInterface *storageInterface_;
-    ICommunicator *communicator_;
+    ISyncTaskContext* syncContext_;
+    ISyncInterface* storageInterface_;
+    ICommunicator* communicator_;
     std::shared_ptr<Metadata> metadata_;
     std::mutex stateMachineLock_;
     uint8_t currentState_;
@@ -169,8 +169,8 @@ protected:
 
     // For save data notify
     static const int DATA_NOTIFY_INTERVAL = 2000; // 2s for save/get data notify
-    static const int MAX_DATA_NOTIFY_COUNT = 15; // only notify 15 times
-    static const int SYNC_DIRECTION_NUM = 2; // send receive
+    static const int MAX_DATA_NOTIFY_COUNT = 15;  // only notify 15 times
+    static const int SYNC_DIRECTION_NUM = 2;      // send receive
     std::mutex saveDataNotifyLock_;
     TimerId saveDataNotifyTimerId_;
     volatile uint8_t saveDataNotifyCount_;
@@ -183,7 +183,7 @@ protected:
 
     // used for one (key,value) bigger than mtu size, in this case, send packet need more longger time
     std::mutex feedDogLock_[SYNC_DIRECTION_NUM];
-    WatchDogController watchDogController_[SYNC_DIRECTION_NUM] = {{0}, {0}};
+    WatchDogController watchDogController_[SYNC_DIRECTION_NUM] = { { 0 }, { 0 } };
 };
 } // namespace DistributedDB
 #endif // SYNC_STATE_MACHINE_H

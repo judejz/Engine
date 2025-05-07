@@ -32,13 +32,13 @@ HeifParser::HeifParser() = default;
 
 HeifParser::~HeifParser() = default;
 
-heif_error HeifParser::MakeFromMemory(const void *data, size_t size, bool isNeedCopy, std::shared_ptr<HeifParser> *out)
+heif_error HeifParser::MakeFromMemory(const void* data, size_t size, bool isNeedCopy, std::shared_ptr<HeifParser>* out)
 {
-    auto input_stream = std::make_shared<HeifBufferInputStream>((const uint8_t *) data, size, isNeedCopy);
+    auto input_stream = std::make_shared<HeifBufferInputStream>((const uint8_t*)data, size, isNeedCopy);
     return MakeFromStream(input_stream, out);
 }
 
-heif_error HeifParser::MakeFromStream(const std::shared_ptr<HeifInputStream> &stream, std::shared_ptr<HeifParser> *out)
+heif_error HeifParser::MakeFromStream(const std::shared_ptr<HeifInputStream>& stream, std::shared_ptr<HeifParser>* out)
 {
     std::shared_ptr<HeifParser> file = std::make_shared<HeifParser>(stream);
 
@@ -59,10 +59,10 @@ heif_error HeifParser::MakeFromStream(const std::shared_ptr<HeifInputStream> &st
     return errorBox;
 }
 
-void HeifParser::Write(HeifStreamWriter &writer)
+void HeifParser::Write(HeifStreamWriter& writer)
 {
     CheckExtentData();
-    for (auto &box: topBoxes_) {
+    for (auto& box : topBoxes_) {
         box->InferAllFullBoxVersion();
         box->Write(writer);
     }
@@ -75,14 +75,14 @@ heif_item_id HeifParser::GetPrimaryItemId() const
     return pitmBox_->GetItemId();
 }
 
-void HeifParser::GetAllItemId(std::vector<heif_item_id> &itemIdList) const
+void HeifParser::GetAllItemId(std::vector<heif_item_id>& itemIdList) const
 {
-    for (const auto &infeBox: infeBoxes_) {
+    for (const auto& infeBox : infeBoxes_) {
         itemIdList.push_back(infeBox.second->GetItemId());
     }
 }
 
-heif_error HeifParser::AssembleBoxes(HeifStreamReader &reader)
+heif_error HeifParser::AssembleBoxes(HeifStreamReader& reader)
 {
     while (true) {
         std::shared_ptr<HeifBox> box;
@@ -125,7 +125,7 @@ heif_error HeifParser::AssembleBoxes(HeifStreamReader &reader)
         return heif_error_no_iinf;
     }
     std::vector<std::shared_ptr<HeifInfeBox>> infes = iinfBox_->GetChildren<HeifInfeBox>(BOX_TYPE_INFE);
-    for (auto &infe: infes) {
+    for (auto& infe : infes) {
         infeBoxes_.insert(std::make_pair(infe->GetItemId(), infe));
     }
 
@@ -146,7 +146,7 @@ heif_error HeifParser::AssembleBoxes(HeifStreamReader &reader)
         return heif_error_no_ipma;
     }
     ipmaBox_ = std::make_shared<HeifIpmaBox>();
-    for (auto &ipma : ipmas) {
+    for (auto& ipma : ipmas) {
         ipmaBox_->MergeImpaBoxes(*ipma);
     }
     idatBox_ = metaBox_->GetChild<HeifIdatBox>(BOX_TYPE_IDAT);
@@ -190,8 +190,7 @@ std::string HeifParser::GetItemUriType(heif_item_id itemId) const
     return infe_box->GetItemUriType();
 }
 
-
-heif_error HeifParser::GetAllProperties(heif_item_id itemId, std::vector<std::shared_ptr<HeifBox>> &properties) const
+heif_error HeifParser::GetAllProperties(heif_item_id itemId, std::vector<std::shared_ptr<HeifBox>>& properties) const
 {
     if (!ipcoBox_) {
         return heif_error_no_ipco;
@@ -202,7 +201,7 @@ heif_error HeifParser::GetAllProperties(heif_item_id itemId, std::vector<std::sh
     return ipcoBox_->GetProperties(itemId, ipmaBox_, properties);
 }
 
-heif_error HeifParser::GetItemData(heif_item_id itemId, std::vector<uint8_t> *out, heif_header_option option) const
+heif_error HeifParser::GetItemData(heif_item_id itemId, std::vector<uint8_t>* out, heif_header_option option) const
 {
     if (!HasItemId(itemId)) {
         return heif_error_item_not_found;
@@ -215,8 +214,8 @@ heif_error HeifParser::GetItemData(heif_item_id itemId, std::vector<uint8_t> *ou
 
     std::string item_type = infe_box->GetItemType();
     auto items = ilocBox_->GetItems();
-    const HeifIlocBox::Item *ilocItem = nullptr;
-    for (const auto &item: items) {
+    const HeifIlocBox::Item* ilocItem = nullptr;
+    for (const auto& item : items) {
         if (item.itemId == itemId) {
             ilocItem = &item;
             break;
@@ -247,14 +246,14 @@ heif_error HeifParser::GetItemData(heif_item_id itemId, std::vector<uint8_t> *ou
     return error;
 }
 
-void HeifParser::GetTileImages(heif_item_id gridItemId, std::vector<std::shared_ptr<HeifImage>> &out)
+void HeifParser::GetTileImages(heif_item_id gridItemId, std::vector<std::shared_ptr<HeifImage>>& out)
 {
     auto infe = GetInfeBox(gridItemId);
     if (!infe || infe->GetItemType() != "grid") {
         return;
     }
     auto toItemIds = irefBox_->GetReferences(gridItemId, BOX_TYPE_DIMG);
-    for (heif_item_id toItemId: toItemIds) {
+    for (heif_item_id toItemId : toItemIds) {
         auto tileImage = GetImage(toItemId);
         if (tileImage) {
             out.push_back(tileImage);
@@ -262,14 +261,14 @@ void HeifParser::GetTileImages(heif_item_id gridItemId, std::vector<std::shared_
     }
 }
 
-void HeifParser::GetIdenImage(heif_item_id itemId, std::shared_ptr<HeifImage> &out)
+void HeifParser::GetIdenImage(heif_item_id itemId, std::shared_ptr<HeifImage>& out)
 {
     auto infe = GetInfeBox(itemId);
     if (!infe || infe->GetItemType() != "iden") {
         return;
     }
     auto toItemIds = irefBox_->GetReferences(itemId, BOX_TYPE_DIMG);
-    for (heif_item_id toItemId: toItemIds) {
+    for (heif_item_id toItemId : toItemIds) {
         auto idenImage = GetImage(toItemId);
         if (idenImage) {
             out = idenImage;
@@ -295,7 +294,7 @@ heif_error HeifParser::AssembleImages()
     std::vector<heif_item_id> allItemIds;
     GetAllItemId(allItemIds);
 
-    for (heif_item_id itemId: allItemIds) {
+    for (heif_item_id itemId : allItemIds) {
         // extract Image Item
         auto infe = GetInfeBox(itemId);
         if (!infe) {
@@ -352,7 +351,7 @@ void HeifParser::ExtractISOMetadata(const heif_item_id& itemId)
     std::vector<uint8_t> extendInfo;
     heif_error err = GetItemData(itemId, &extendInfo);
     if (err != heif_error_ok || extendInfo.empty()) {
-        return ;
+        return;
     }
     primaryImage_->SetISOMetadata(extendInfo);
 }
@@ -364,8 +363,8 @@ void HeifParser::ExtractDisplayData(std::shared_ptr<HeifImage>& image, heif_item
     if (mdcv == nullptr && clli == nullptr) {
         return;
     }
-    DisplayColourVolume displayColourVolume{};
-    ContentLightLevelInfo lightInfo{};
+    DisplayColourVolume displayColourVolume {};
+    ContentLightLevelInfo lightInfo {};
     uint32_t displaySize = sizeof(DisplayColourVolume);
     std::vector<uint8_t> displayVec(displaySize);
     if (mdcv) {
@@ -389,7 +388,7 @@ void HeifParser::ExtractDisplayData(std::shared_ptr<HeifImage>& image, heif_item
 
 void HeifParser::ExtractGainmap(const std::vector<heif_item_id>& allItemIds)
 {
-    for (heif_item_id itemId: allItemIds) {
+    for (heif_item_id itemId : allItemIds) {
         // extract Image Item
         auto infe = GetInfeBox(itemId);
         if (!infe) {
@@ -406,7 +405,7 @@ void HeifParser::ExtractGainmap(const std::vector<heif_item_id>& allItemIds)
     }
 }
 
-void HeifParser::ExtractImageProperties(std::shared_ptr<HeifImage> &image)
+void HeifParser::ExtractImageProperties(std::shared_ptr<HeifImage>& image)
 {
     heif_item_id itemId = image->GetItemId();
 
@@ -447,20 +446,20 @@ void HeifParser::ExtractImageProperties(std::shared_ptr<HeifImage> &image)
         auto hvccConfig = hvcc->GetConfig();
         image->SetLumaBitNum(hvccConfig.bitDepthLuma);
         image->SetChromaBitNum(hvccConfig.bitDepthChroma);
-        image->SetDefaultPixelFormat((HeifPixelFormat) hvccConfig.chromaFormat);
+        image->SetDefaultPixelFormat((HeifPixelFormat)hvccConfig.chromaFormat);
     }
     ExtractDisplayData(image, itemId);
 }
 
 void HeifParser::ExtractDerivedImageProperties()
 {
-    for (auto &pair: images_) {
+    for (auto& pair : images_) {
         heif_item_id itemId = pair.first;
         auto infe = GetInfeBox(itemId);
         if (!infe || (infe->GetItemType() != "grid" && infe->GetItemType() != "iden")) {
             continue;
         }
-        auto &image = pair.second;
+        auto& image = pair.second;
         auto tileItemIds = irefBox_->GetReferences(itemId, BOX_TYPE_DIMG);
         if (tileItemIds.empty()) {
             continue;
@@ -484,7 +483,7 @@ void HeifParser::ExtractDerivedImageProperties()
     }
 }
 
-void HeifParser::ExtractThumbnailImage(std::shared_ptr<HeifImage> &thumbnailImage, const HeifIrefBox::Reference &ref)
+void HeifParser::ExtractThumbnailImage(std::shared_ptr<HeifImage>& thumbnailImage, const HeifIrefBox::Reference& ref)
 {
     std::vector<heif_item_id> toItemIds = ref.toItemIds;
     if (toItemIds.empty()) {
@@ -503,7 +502,7 @@ void HeifParser::ExtractThumbnailImage(std::shared_ptr<HeifImage> &thumbnailImag
     masterImage->AddThumbnailImage(thumbnailImage);
 }
 
-void HeifParser::ExtractAuxImage(std::shared_ptr<HeifImage> &auxImage, const HeifIrefBox::Reference &ref)
+void HeifParser::ExtractAuxImage(std::shared_ptr<HeifImage>& auxImage, const HeifIrefBox::Reference& ref)
 {
     std::vector<heif_item_id> toItemIds = ref.toItemIds;
     if (toItemIds.empty()) {
@@ -530,7 +529,7 @@ void HeifParser::ExtractAuxImage(std::shared_ptr<HeifImage> &auxImage, const Hei
 void HeifParser::ExtractGainmapImage(const heif_item_id& tmapId)
 {
     std::vector<HeifIrefBox::Reference> references = irefBox_->GetReferencesFrom(tmapId);
-    for (const HeifIrefBox::Reference &ref : references) {
+    for (const HeifIrefBox::Reference& ref : references) {
         uint32_t type = ref.box.GetBoxType();
         if (type != BOX_TYPE_DIMG) {
             continue;
@@ -571,10 +570,10 @@ void HeifParser::ExtractNonMasterImages()
     if (!irefBox_) {
         return;
     }
-    for (auto &pair: images_) {
-        auto &image = pair.second;
+    for (auto& pair : images_) {
+        auto& image = pair.second;
         std::vector<HeifIrefBox::Reference> references = irefBox_->GetReferencesFrom(image->GetItemId());
-        for (const HeifIrefBox::Reference &ref: references) {
+        for (const HeifIrefBox::Reference& ref : references) {
             uint32_t type = ref.box.GetBoxType();
             if (type == BOX_TYPE_THMB) {
                 ExtractThumbnailImage(image, ref);
@@ -585,13 +584,13 @@ void HeifParser::ExtractNonMasterImages()
     }
 }
 
-void HeifParser::ExtractMetadata(const std::vector<heif_item_id> &allItemIds)
+void HeifParser::ExtractMetadata(const std::vector<heif_item_id>& allItemIds)
 {
     if (!irefBox_) {
         return;
     }
 
-    for (heif_item_id metadataItemId: allItemIds) {
+    for (heif_item_id metadataItemId : allItemIds) {
         std::vector<heif_item_id> toItemIds = irefBox_->GetReferences(metadataItemId, BOX_TYPE_CDSC);
         if (toItemIds.empty()) {
             continue;
@@ -646,13 +645,13 @@ std::shared_ptr<HeifImage> HeifParser::GetTmapImage()
 heif_item_id HeifParser::GetNextItemId() const
 {
     heif_item_id max_id = 0;
-    for (const auto& infe: infeBoxes_) {
+    for (const auto& infe : infeBoxes_) {
         max_id = std::max(max_id, infe.second->GetItemId());
     }
     return max_id + 1;
 }
 
-std::shared_ptr<HeifInfeBox> HeifParser::AddItem(const char *itemType, bool hidden)
+std::shared_ptr<HeifInfeBox> HeifParser::AddItem(const char* itemType, bool hidden)
 {
     heif_item_id newItemId = GetNextItemId();
     auto newInfe = std::make_shared<HeifInfeBox>(newItemId, itemType, false);
@@ -675,7 +674,7 @@ void HeifParser::AddIspeProperty(heif_item_id itemId, uint32_t width, uint32_t h
 heif_property_id HeifParser::AddProperty(heif_item_id itemId, const std::shared_ptr<HeifBox>& property, bool essential)
 {
     int index = ipcoBox_->AddChild(property);
-    ipmaBox_->AddProperty(itemId, PropertyAssociation{essential, uint16_t(index + 1)});
+    ipmaBox_->AddProperty(itemId, PropertyAssociation { essential, uint16_t(index + 1) });
     return index + 1;
 }
 
@@ -688,14 +687,13 @@ void HeifParser::AddPixiProperty(heif_item_id itemId, uint8_t c1, uint8_t c2, ui
     AddProperty(itemId, pixi, false);
 }
 
-
 void HeifParser::AddHvccProperty(heif_item_id itemId)
 {
     auto hvcC = std::make_shared<HeifHvccBox>();
     AddProperty(itemId, hvcC, true);
 }
 
-heif_error HeifParser::AppendHvccNalData(heif_item_id itemId, const std::vector<uint8_t> &data)
+heif_error HeifParser::AppendHvccNalData(heif_item_id itemId, const std::vector<uint8_t>& data)
 {
     auto hvcc = GetProperty<HeifHvccBox>(itemId);
     if (!hvcc) {
@@ -705,7 +703,7 @@ heif_error HeifParser::AppendHvccNalData(heif_item_id itemId, const std::vector<
     return heif_error_ok;
 }
 
-heif_error HeifParser::SetHvccConfig(heif_item_id itemId, const HvccConfig &config)
+heif_error HeifParser::SetHvccConfig(heif_item_id itemId, const HvccConfig& config)
 {
     auto hvcc = GetProperty<HeifHvccBox>(itemId);
     if (!hvcc) {
@@ -715,7 +713,7 @@ heif_error HeifParser::SetHvccConfig(heif_item_id itemId, const HvccConfig &conf
     return heif_error_ok;
 }
 
-void HeifParser::AppendIlocData(heif_item_id itemId, const std::vector<uint8_t> &data, uint8_t construction_method)
+void HeifParser::AppendIlocData(heif_item_id itemId, const std::vector<uint8_t>& data, uint8_t construction_method)
 {
     if (!ilocBox_) {
         return;
@@ -731,7 +729,7 @@ void HeifParser::SetPrimaryItemId(heif_item_id itemId)
     pitmBox_->SetItemId(itemId);
 }
 
-void HeifParser::AddReference(heif_item_id fromItemId, uint32_t type, const std::vector<heif_item_id> &toItemIds)
+void HeifParser::AddReference(heif_item_id fromItemId, uint32_t type, const std::vector<heif_item_id>& toItemIds)
 {
     if (!irefBox_) {
         irefBox_ = std::make_shared<HeifIrefBox>();
@@ -740,14 +738,14 @@ void HeifParser::AddReference(heif_item_id fromItemId, uint32_t type, const std:
     irefBox_->AddReferences(fromItemId, type, toItemIds);
 }
 
-void HeifParser::SetAuxcProperty(heif_item_id itemId, const std::string &type)
+void HeifParser::SetAuxcProperty(heif_item_id itemId, const std::string& type)
 {
     auto auxC = std::make_shared<HeifAuxcBox>();
     auxC->SetAuxType(type);
     AddProperty(itemId, auxC, true);
 }
 
-void HeifParser::SetColorProfile(heif_item_id itemId, const std::shared_ptr<const HeifColorProfile> &profile)
+void HeifParser::SetColorProfile(heif_item_id itemId, const std::shared_ptr<const HeifColorProfile>& profile)
 {
     auto colr = std::make_shared<HeifColrBox>();
     colr->SetColorProfile(profile);
@@ -757,12 +755,12 @@ void HeifParser::SetColorProfile(heif_item_id itemId, const std::shared_ptr<cons
 void HeifParser::CheckExtentData()
 {
     const std::vector<HeifIlocBox::Item>& items = ilocBox_->GetItems();
-    for (const HeifIlocBox::Item& item: items) {
-        ilocBox_->ReadToExtentData(const_cast<HeifIlocBox::Item &>(item), inputStream_, idatBox_);
+    for (const HeifIlocBox::Item& item : items) {
+        ilocBox_->ReadToExtentData(const_cast<HeifIlocBox::Item&>(item), inputStream_, idatBox_);
     }
 }
 
-void HeifParser::SetPrimaryImage(const std::shared_ptr<HeifImage> &image)
+void HeifParser::SetPrimaryImage(const std::shared_ptr<HeifImage>& image)
 {
     if (primaryImage_) {
         if (primaryImage_->GetItemId() == image->GetItemId()) {
@@ -775,11 +773,11 @@ void HeifParser::SetPrimaryImage(const std::shared_ptr<HeifImage> &image)
     SetPrimaryItemId(image->GetItemId());
 }
 
-uint32_t HeifParser::GetExifHeaderOffset(const uint8_t *data, uint32_t size)
+uint32_t HeifParser::GetExifHeaderOffset(const uint8_t* data, uint32_t size)
 {
     uint32_t offset = 0;
     const int endianSize = 4;
-    while (offset + endianSize < (unsigned int) size) {
+    while (offset + endianSize < (unsigned int)size) {
         if (!memcmp(data + offset, "MM\0*", endianSize) || !memcmp(data + offset, "II*\0", endianSize)) {
             return offset;
         }
@@ -788,7 +786,7 @@ uint32_t HeifParser::GetExifHeaderOffset(const uint8_t *data, uint32_t size)
     return offset;
 }
 
-heif_error HeifParser::SetExifMetadata(const std::shared_ptr<HeifImage> &image, const uint8_t *data, uint32_t size)
+heif_error HeifParser::SetExifMetadata(const std::shared_ptr<HeifImage>& image, const uint8_t* data, uint32_t size)
 {
     uint32_t offset = GetExifHeaderOffset(data, size);
     if (offset >= size) {
@@ -805,11 +803,11 @@ heif_error HeifParser::SetExifMetadata(const std::shared_ptr<HeifImage> &image, 
     return SetMetadata(image, content, "Exif", nullptr);
 }
 
-heif_error HeifParser::UpdateExifMetadata(const std::shared_ptr<HeifImage> &master_image, const uint8_t *data,
-                                          uint32_t size, heif_item_id itemId)
+heif_error HeifParser::UpdateExifMetadata(
+    const std::shared_ptr<HeifImage>& master_image, const uint8_t* data, uint32_t size, heif_item_id itemId)
 {
     uint32_t offset = GetExifHeaderOffset(data, size);
-    if (offset >= (unsigned int) size) {
+    if (offset >= (unsigned int)size) {
         return heif_invalid_exif_data;
     }
 
@@ -829,8 +827,8 @@ heif_error HeifParser::UpdateExifMetadata(const std::shared_ptr<HeifImage> &mast
     return ilocBox_->UpdateData(itemId, content, construction_method);
 }
 
-heif_error HeifParser::SetMetadata(const std::shared_ptr<HeifImage> &image, const std::vector<uint8_t> &data,
-                                   const char *item_type, const char *content_type)
+heif_error HeifParser::SetMetadata(const std::shared_ptr<HeifImage>& image, const std::vector<uint8_t>& data,
+    const char* item_type, const char* content_type)
 {
     auto metadataInfe = AddItem(item_type, true);
     if (content_type != nullptr) {
@@ -839,17 +837,17 @@ heif_error HeifParser::SetMetadata(const std::shared_ptr<HeifImage> &image, cons
 
     heif_item_id metadataItemId = metadataInfe->GetItemId();
     heif_item_id imageItemId = image->GetItemId();
-    AddReference(metadataItemId, BOX_TYPE_CDSC, {imageItemId});
+    AddReference(metadataItemId, BOX_TYPE_CDSC, { imageItemId });
 
     // store metadata in mdat
     AppendIlocData(metadataItemId, data, 0);
     return heif_error_ok;
 }
 
-uint8_t HeifParser::GetConstructMethod(const heif_item_id &id)
+uint8_t HeifParser::GetConstructMethod(const heif_item_id& id)
 {
     auto items = ilocBox_->GetItems();
-    for (const auto &item: items) {
+    for (const auto& item : items) {
         if (item.itemId == id) {
             return item.constructionMethod;
         }
@@ -881,8 +879,8 @@ void HeifParser::SetTiffOffset()
     }
 
     auto items = ilocBox_->GetItems();
-    const HeifIlocBox::Item *ilocItem = nullptr;
-    for (const auto &item: items) {
+    const HeifIlocBox::Item* ilocItem = nullptr;
+    for (const auto& item : items) {
         if (item.itemId == exifId) {
             ilocItem = &item;
             break;

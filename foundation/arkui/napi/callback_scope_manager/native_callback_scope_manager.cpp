@@ -16,11 +16,10 @@
 #include "native_callback_scope_manager.h"
 #include "native_engine/native_engine.h"
 
-NativeCallbackScope::NativeCallbackScope(NativeEngine* env,
-                                         panda::Local<panda::ObjectRef> object,
-                                         const AsyncIdInfo& asyncIdInfo,
-                                         int flags) : env_(env), asyncIdInfo_(asyncIdInfo),
-    object_(object), skipHooks_(flags & SKIP_ASYNC_HOOKS), skipTaskQueues_(flags & SKIP_TASK_QUEUES)
+NativeCallbackScope::NativeCallbackScope(
+    NativeEngine* env, panda::Local<panda::ObjectRef> object, const AsyncIdInfo& asyncIdInfo, int flags)
+    : env_(env), asyncIdInfo_(asyncIdInfo), object_(object), skipHooks_(flags & SKIP_ASYNC_HOOKS),
+      skipTaskQueues_(flags & SKIP_TASK_QUEUES)
 {
     [[maybe_unused]] panda::LocalScope scope(env_->GetEcmaVm());
 
@@ -79,11 +78,10 @@ NativeCallbackScopeManager::NativeCallbackScopeManager() {}
 
 NativeCallbackScopeManager::~NativeCallbackScopeManager() {}
 
-NativeCallbackScope* NativeCallbackScopeManager::Open(NativeEngine* env,
-                                                      panda::Local<panda::ObjectRef> object,
-                                                      AsyncIdInfo asyncIdInfo)
+NativeCallbackScope* NativeCallbackScopeManager::Open(
+    NativeEngine* env, panda::Local<panda::ObjectRef> object, AsyncIdInfo asyncIdInfo)
 {
-    NativeCallbackScope* scope = new (std::nothrow)NativeCallbackScope(env, object, asyncIdInfo);
+    NativeCallbackScope* scope = new (std::nothrow) NativeCallbackScope(env, object, asyncIdInfo);
 
     if (scope) {
         asyncCallbackScopeDepth_++;

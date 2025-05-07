@@ -124,10 +124,10 @@ static void TestDrawPathPro(OH_Drawing_Canvas* cCanvas, uint32_t width, uint32_t
     LOGI("+++++++ TestDrawPathPro");
 }
 
-static void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
+static void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
     OH_Drawing_Bitmap* cBitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat {COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     OH_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
 
     OH_Drawing_Canvas* cCanvas = OH_Drawing_CanvasCreate();
@@ -175,7 +175,7 @@ static void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t widt
         return;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     LOGI("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(), buffer->GetHeight());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
 

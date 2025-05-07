@@ -35,6 +35,7 @@ public:
     {
         return buffer_;
     }
+
 private:
     sptr<SurfaceBuffer> buffer_;
     BufferRequestConfig requestConfig_ = {

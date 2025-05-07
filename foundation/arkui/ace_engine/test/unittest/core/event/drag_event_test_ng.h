@@ -45,10 +45,8 @@ constexpr double GESTURE_EVENT_PROPERTY_DEFAULT_VALUE = 0.0;
 constexpr double GESTURE_EVENT_PROPERTY_VALUE = 10.0;
 const PanDirection DRAG_DIRECTION = { PanDirection::LEFT };
 const TouchRestrict DRAG_TOUCH_RESTRICT = { TouchRestrict::CLICK };
-const TouchRestrict DRAG_TOUCH_RESTRICT_MOUSE = {
-    .forbiddenType = TouchRestrict::CLICK,
-    .sourceType = SourceType::MOUSE
-};
+const TouchRestrict DRAG_TOUCH_RESTRICT_MOUSE = { .forbiddenType = TouchRestrict::CLICK,
+    .sourceType = SourceType::MOUSE };
 constexpr int32_t UNKNOWN = 1;
 constexpr int32_t FINGERS_NUMBER = 2;
 constexpr int32_t TOUCH_TEST_RESULT_SIZE = 1;
@@ -78,4 +76,4 @@ public:
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_EVENT_DRAG_EVENT_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_EVENT_DRAG_EVENT_TEST_NG_H

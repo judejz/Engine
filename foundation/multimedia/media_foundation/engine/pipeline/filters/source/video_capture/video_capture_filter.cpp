@@ -31,11 +31,7 @@ using namespace Plugin;
 static AutoRegisterFilter<VideoCaptureFilter> g_registerFilterHelper("builtin.recorder.videocapture");
 
 VideoCaptureFilter::VideoCaptureFilter(const std::string& name)
-    : FilterBase(name),
-      taskPtr_(nullptr),
-      plugin_(nullptr),
-      pluginAllocator_(nullptr),
-      pluginInfo_(nullptr)
+    : FilterBase(name), taskPtr_(nullptr), plugin_(nullptr), pluginAllocator_(nullptr), pluginInfo_(nullptr)
 {
     filterType_ = FilterType::CAPTURE_SOURCE;
     MEDIA_LOG_D("ctor called");
@@ -54,7 +50,7 @@ VideoCaptureFilter::~VideoCaptureFilter()
 
 std::vector<WorkMode> VideoCaptureFilter::GetWorkModes()
 {
-    return {WorkMode::PUSH};
+    return { WorkMode::PUSH };
 }
 
 ErrorCode VideoCaptureFilter::InitAndConfigPlugin(const std::shared_ptr<Plugin::Meta>& videoMeta)
@@ -197,7 +193,7 @@ ErrorCode VideoCaptureFilter::Prepare()
     err = TranslatePluginStatus(plugin_->Prepare());
     if (err == ErrorCode::SUCCESS) {
         MEDIA_LOG_D("media source send EVENT_READY");
-        OnEvent(Event{name_, EventType::EVENT_READY, {}});
+        OnEvent(Event { name_, EventType::EVENT_READY, {} });
     }
     return err;
 }
@@ -285,8 +281,8 @@ void VideoCaptureFilter::ReadLoop()
     OSAL::SleepFor(10); // 10: sleep 10ms when read one frame
 }
 
-ErrorCode VideoCaptureFilter::CreatePlugin(const std::shared_ptr<PluginInfo>& info, const std::string& name,
-                                           PluginManager& manager)
+ErrorCode VideoCaptureFilter::CreatePlugin(
+    const std::shared_ptr<PluginInfo>& info, const std::string& name, PluginManager& manager)
 {
     if ((plugin_ != nullptr) && (pluginInfo_ != nullptr)) {
         if (info->name == pluginInfo_->name && TranslatePluginStatus(plugin_->Reset()) == ErrorCode::SUCCESS) {
@@ -307,7 +303,7 @@ ErrorCode VideoCaptureFilter::CreatePlugin(const std::shared_ptr<PluginInfo>& in
     return ErrorCode::SUCCESS;
 }
 
-bool VideoCaptureFilter::DoNegotiate(const CapabilitySet &outCaps)
+bool VideoCaptureFilter::DoNegotiate(const CapabilitySet& outCaps)
 {
     if (outCaps.empty()) {
         MEDIA_LOG_E("audio capture plugin must have out caps");

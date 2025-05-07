@@ -19,8 +19,8 @@
 #include <string>
 
 namespace OHOS::NetStack::Base64 {
-std::string Encode(const std::string &source);
-std::string Decode(const std::string &encoded);
+std::string Encode(const std::string& source);
+std::string Decode(const std::string& encoded);
 } // namespace OHOS::NetStack::Base64
 
 #endif /* COMMUNICATIONNETSTACK_BASE64_H */

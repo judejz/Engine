@@ -29,16 +29,16 @@ namespace NetManagerStandard {
 class SetNetQuotaPoliciesContext final : public BaseContext {
 public:
     SetNetQuotaPoliciesContext() = delete;
-    explicit SetNetQuotaPoliciesContext(napi_env env, EventManager *manager);
+    explicit SetNetQuotaPoliciesContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     std::vector<NetQuotaPolicy> quotaPolicys_;
     NetQuotaPolicy quotaPolicy_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

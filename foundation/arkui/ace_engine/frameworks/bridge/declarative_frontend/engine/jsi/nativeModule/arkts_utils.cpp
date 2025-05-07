@@ -48,7 +48,7 @@ std::string GetModuleNameFromContainer()
     CHECK_NULL_RETURN(container, "");
     return container->GetModuleName();
 }
-}
+} // namespace
 constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
 constexpr int NUM_2 = 2;
@@ -66,7 +66,7 @@ constexpr uint32_t RES_TYPE_INDEX = 2;
 constexpr int32_t UNKNOWN_RESOURCE_ID = -1;
 constexpr int32_t UNKNOWN_RESOURCE_TYPE = -1;
 const std::string DEFAULT_STR = "-1";
-constexpr  int32_t REPLACEHOLDER_INDEX = 2;
+constexpr int32_t REPLACEHOLDER_INDEX = 2;
 const Color DEFAULT_TEXT_SHADOW_COLOR = Color::BLACK;
 constexpr bool DEFAULT_TEXT_SHADOW_FILL = false;
 constexpr ShadowType DEFAULT_TEXT_SHADOW_TYPE = ShadowType::COLOR;
@@ -161,7 +161,7 @@ bool ArkTSUtils::ParseJsColorAlpha(
     return ParseJsColorFromResource(vm, value, result);
 }
 
-std::string ToString(const EcmaVM* vm,  Local<JSValueRef>& jsVal)
+std::string ToString(const EcmaVM* vm, Local<JSValueRef>& jsVal)
 {
     panda::LocalScope scope(vm);
     if (jsVal->IsObject(vm)) {
@@ -173,19 +173,21 @@ std::string ToString(const EcmaVM* vm,  Local<JSValueRef>& jsVal)
 RefPtr<ResourceObject> GetResourceObject(const EcmaVM* vm, const Local<JSValueRef>& jsObj)
 {
     auto obj = jsObj->ToObject(vm);
-    auto id = obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-        static_cast<int32_t>(Framework::ArkUIIndex::ID)))->Int32Value(vm);
-    auto type = obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-        static_cast<int32_t>(Framework::ArkUIIndex::TYPE)))->Int32Value(vm);
-    auto args = obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-        static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
+    auto id =
+        obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)))
+            ->Int32Value(vm);
+    auto type =
+        obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)))
+            ->Int32Value(vm);
+    auto args = obj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
 
     std::string bundleName;
     std::string moduleName;
-    auto bundle = obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-        static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)));
-    auto module = obj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-        static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)));
+    auto bundle = obj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)));
+    auto module = obj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)));
     if (bundle->IsString(vm) && module->IsString(vm)) {
         bundleName = bundle->ToString(vm)->ToString(vm);
         moduleName = module->ToString(vm)->ToString(vm);
@@ -249,8 +251,8 @@ RefPtr<OHOS::Ace::ThemeConstants> GetThemeConstants(const EcmaVM* vm, const Loca
     return themeManager->GetThemeConstants(bundleName, moduleName);
 }
 
-RefPtr<ResourceWrapper> CreateResourceWrapper(const EcmaVM* vm, const Local<JSValueRef>& jsObj,
-    RefPtr<ResourceObject>& resourceObject)
+RefPtr<ResourceWrapper> CreateResourceWrapper(
+    const EcmaVM* vm, const Local<JSValueRef>& jsObj, RefPtr<ResourceObject>& resourceObject)
 {
     RefPtr<ResourceAdapter> resourceAdapter = nullptr;
     RefPtr<ThemeConstants> themeConstants = nullptr;
@@ -310,8 +312,7 @@ bool ConvertResourceType(const std::string& typeName, ResourceType& resType)
     return true;
 }
 
-bool ParseDollarResource(std::string& targetModule, ResourceType& resType,
-    std::string& resName, bool isParseType)
+bool ParseDollarResource(std::string& targetModule, ResourceType& resType, std::string& resName, bool isParseType)
 {
     std::smatch results;
     std::regex tokenRegex(RESOURCE_TOKEN_PATTERN);
@@ -325,23 +326,23 @@ bool ParseDollarResource(std::string& targetModule, ResourceType& resType,
     return true;
 }
 
-void CompleteResourceObjectFromParams(const EcmaVM* vm, Local<panda::ObjectRef>& jsObj,
-    std::string& targetModule, ResourceType& resType, std::string& resName)
+void CompleteResourceObjectFromParams(const EcmaVM* vm, Local<panda::ObjectRef>& jsObj, std::string& targetModule,
+    ResourceType& resType, std::string& resName)
 {
-    auto type = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
+    auto type = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
     int32_t typeNum = -1;
     if (type->IsNumber()) {
         typeNum = type->Int32Value(vm);
     }
-    auto resId = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
+    auto resId = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
     int32_t resIdValue = resId->Int32Value(vm);
     if (resIdValue != UNKNOWN_RESOURCE_ID) {
         return;
     }
-    auto args = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
+    auto args = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
     Local<panda::ArrayRef> params = static_cast<Local<panda::ArrayRef>>(args);
     auto identity = panda::ArrayRef::GetValueAt(vm, params, 0);
     if (!identity->IsString(vm)) {
@@ -354,27 +355,26 @@ void CompleteResourceObjectFromParams(const EcmaVM* vm, Local<panda::ObjectRef>&
         return;
     }
 
-    auto moduleName = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm,
-            static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)));
+    auto moduleName = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)));
     if (moduleName->IsString(vm) && moduleName->ToString(vm)->ToString(vm).empty()) {
         std::regex resNameRegex(RESOURCE_NAME_PATTERN);
         std::smatch resNameResults;
         if (std::regex_match(targetModule, resNameResults, resNameRegex)) {
             jsObj->Set(vm,
-                panda::ExternalStringCache::GetCachedString(vm,
-                    static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)),
+                panda::ExternalStringCache::GetCachedString(
+                    vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)),
                 panda::StringRef::NewFromUtf8(vm, resNameResults.str(1).c_str()));
         } else {
             jsObj->Set(vm,
-                panda::ExternalStringCache::GetCachedString(vm,
-                    static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)),
+                panda::ExternalStringCache::GetCachedString(
+                    vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)),
                 panda::StringRef::NewFromUtf8(vm, ""));
         }
     }
     if (typeNum == UNKNOWN_RESOURCE_TYPE) {
-        jsObj->Set(vm, panda::ExternalStringCache::GetCachedString(vm,
-            static_cast<int32_t>(Framework::ArkUIIndex::TYPE)),
+        jsObj->Set(vm,
+            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)),
             panda::NumberRef::New(vm, static_cast<int32_t>(resType)));
     }
 }
@@ -382,8 +382,8 @@ void CompleteResourceObjectFromParams(const EcmaVM* vm, Local<panda::ObjectRef>&
 void CompleteResourceObjectFromId(const EcmaVM* vm, const Local<JSValueRef>& type, Local<panda::ObjectRef>& jsObj,
     ResourceType& resType, const std::string& resName)
 {
-    auto args = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
+    auto args = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
     if (!args->IsArray(vm)) {
         return;
     }
@@ -398,8 +398,8 @@ void CompleteResourceObjectFromId(const EcmaVM* vm, const Local<JSValueRef>& typ
         }
         panda::ArrayRef::SetValueAt(vm, params, 0, name);
         uint32_t paramIndex = 1;
-        auto firstParam = jsObj->Get(vm,
-            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
+        auto firstParam = jsObj->Get(
+            vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
         if (!firstParam->IsNull()) {
             panda::ArrayRef::SetValueAt(vm, params, paramIndex, firstParam);
             paramIndex++;
@@ -412,17 +412,17 @@ void CompleteResourceObjectFromId(const EcmaVM* vm, const Local<JSValueRef>& typ
         panda::ArrayRef::SetValueAt(vm, params, 0, name);
     }
     jsObj->Set(vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)),
-                panda::NumberRef::New(vm, UNKNOWN_RESOURCE_ID));
+        panda::NumberRef::New(vm, UNKNOWN_RESOURCE_ID));
     jsObj->Set(vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)),
-            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(resType)));
-    if (!jsObj->Has(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)))) {
+        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(resType)));
+    if (!jsObj->Has(vm, panda::ExternalStringCache::GetCachedString(
+                            vm, static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)))) {
         jsObj->Set(vm,
             panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)),
             panda::StringRef::NewFromUtf8(vm, ""));
     }
-    if (!jsObj->Has(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)))) {
+    if (!jsObj->Has(vm, panda::ExternalStringCache::GetCachedString(
+                            vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)))) {
         jsObj->Set(vm,
             panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)),
             panda::StringRef::NewFromUtf8(vm, ""));
@@ -433,14 +433,14 @@ void CompleteResourceObject(const EcmaVM* vm, Local<panda::ObjectRef>& jsObj)
 {
     // dynamic $r raw input format is
     // {"id":"app.xxx.xxx", "params":[], "bundleName":"xxx", "moduleName":"xxx"}
-    auto resId = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
+    auto resId = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
     ResourceType resType = ResourceType::NONE;
     std::string targetModule;
     std::string resName;
     if (resId->IsString(vm)) {
-        auto type = jsObj->Get(vm,
-            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
+        auto type = jsObj->Get(
+            vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
         int32_t typeNum = -1;
         if (type->IsNumber()) {
             typeNum = type->Int32Value(vm);
@@ -474,10 +474,9 @@ void CompleteResourceObject(const EcmaVM* vm, Local<panda::ObjectRef>& jsObj)
     }
 }
 
-
 bool ArkTSUtils::ParseJsColorFromResource(const EcmaVM* vm, const Local<JSValueRef>& jsObj, Color& result)
 {
-    auto obj = jsObj ->ToObject(vm);
+    auto obj = jsObj->ToObject(vm);
     auto resId = obj->Get(vm, panda::StringRef::NewFromUtf8(vm, "id"));
     if (!resId->IsNumber()) {
         return false;
@@ -524,8 +523,8 @@ bool ArkTSUtils::ParseJsColorFromResource(const EcmaVM* vm, const Local<JSValueR
     return false;
 }
 
-bool ArkTSUtils::ParseJsDimensionFromResource(const EcmaVM* vm, const Local<JSValueRef>& jsObj,
-    DimensionUnit dimensionUnit, CalcDimension& result)
+bool ArkTSUtils::ParseJsDimensionFromResource(
+    const EcmaVM* vm, const Local<JSValueRef>& jsObj, DimensionUnit dimensionUnit, CalcDimension& result)
 {
     auto obj = jsObj->ToObject(vm);
     auto resId = obj->Get(vm, panda::StringRef::NewFromUtf8(vm, "id"));
@@ -572,8 +571,8 @@ bool ArkTSUtils::ParseJsDimensionFromResource(const EcmaVM* vm, const Local<JSVa
     return true;
 }
 
-bool ArkTSUtils::ParseJsDimensionFromResourceNG(const EcmaVM* vm, const Local<JSValueRef>& jsObj,
-    DimensionUnit dimensionUnit, CalcDimension& result)
+bool ArkTSUtils::ParseJsDimensionFromResourceNG(
+    const EcmaVM* vm, const Local<JSValueRef>& jsObj, DimensionUnit dimensionUnit, CalcDimension& result)
 {
     auto obj = jsObj->ToObject(vm);
     auto resId = obj->Get(vm, panda::StringRef::NewFromUtf8(vm, "id"));
@@ -623,8 +622,8 @@ bool ArkTSUtils::ParseJsDimensionFromResourceNG(const EcmaVM* vm, const Local<JS
     return false;
 }
 
-bool ArkTSUtils::ParseStringArray(const EcmaVM* vm, const Local<JSValueRef>& arg,
-    std::string* array, int32_t defaultLength)
+bool ArkTSUtils::ParseStringArray(
+    const EcmaVM* vm, const Local<JSValueRef>& arg, std::string* array, int32_t defaultLength)
 {
     CHECK_NULL_RETURN(vm, false);
     CHECK_NULL_RETURN(array, false);
@@ -654,7 +653,7 @@ bool ArkTSUtils::ParseJsDimensionVp(
     return ArkTSUtils::ParseJsDimension(vm, value, result, DimensionUnit::VP, true, enableCheckInvalidvalue);
 }
 
-bool ArkTSUtils::ParseJsInteger(const EcmaVM *vm, const Local<JSValueRef> &value, int32_t &result)
+bool ArkTSUtils::ParseJsInteger(const EcmaVM* vm, const Local<JSValueRef>& value, int32_t& result)
 {
     if (value->IsNumber()) {
         result = value->Int32Value(vm);
@@ -663,7 +662,7 @@ bool ArkTSUtils::ParseJsInteger(const EcmaVM *vm, const Local<JSValueRef> &value
     return false;
 }
 
-bool ArkTSUtils::ParseJsInteger(const EcmaVM *vm, const Local<JSValueRef> &value, uint32_t &result)
+bool ArkTSUtils::ParseJsInteger(const EcmaVM* vm, const Local<JSValueRef>& value, uint32_t& result)
 {
     if (value->IsNumber()) {
         result = value->Uint32Value(vm);
@@ -785,7 +784,7 @@ bool ArkTSUtils::ParseResourceToDouble(const EcmaVM* vm, const Local<JSValueRef>
     return false;
 }
 
-bool ArkTSUtils::ParseJsDouble(const EcmaVM *vm, const Local<JSValueRef> &value, double &result)
+bool ArkTSUtils::ParseJsDouble(const EcmaVM* vm, const Local<JSValueRef>& value, double& result)
 {
     if (value->IsNumber()) {
         result = value->ToNumber(vm)->Value();
@@ -824,7 +823,7 @@ bool ArkTSUtils::ParseAllRadius(const EcmaVM* vm, const Local<JSValueRef>& args,
     }
 }
 
-bool ArkTSUtils::ParseJsDimensionNG(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
+bool ArkTSUtils::ParseJsDimensionNG(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result,
     DimensionUnit defaultUnit, bool isSupportPercent)
 {
     if (!jsValue->IsNumber() && !jsValue->IsString(vm) && !jsValue->IsObject(vm)) {
@@ -847,13 +846,13 @@ bool ArkTSUtils::ParseJsDimensionNG(const EcmaVM *vm, const Local<JSValueRef> &j
     return false;
 }
 
-bool ArkTSUtils::ParseJsDimensionVpNG(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
-    bool isSupportPercent)
+bool ArkTSUtils::ParseJsDimensionVpNG(
+    const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result, bool isSupportPercent)
 {
     return ArkTSUtils::ParseJsDimensionNG(vm, jsValue, result, DimensionUnit::VP, isSupportPercent);
 }
 
-bool ArkTSUtils::ParseJsDimension(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
+bool ArkTSUtils::ParseJsDimension(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result,
     DimensionUnit defaultUnit, bool isSupportPercent, bool enableCheckInvalidvalue)
 {
     if (!jsValue->IsNumber() && !jsValue->IsString(vm) && !jsValue->IsObject(vm)) {
@@ -894,8 +893,8 @@ bool ArkTSUtils::ParseJsDimensionFp(const EcmaVM* vm, const Local<JSValueRef>& j
         vm, jsValue, result, DimensionUnit::FP, isSupportPercent, enableCheckInvalidvalue);
 }
 
-bool ArkTSUtils::ParseJsDimensionFpNG(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result,
-    bool isSupportPercent)
+bool ArkTSUtils::ParseJsDimensionFpNG(
+    const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result, bool isSupportPercent)
 {
     return ArkTSUtils::ParseJsDimensionNG(vm, jsValue, result, DimensionUnit::FP, isSupportPercent);
 }
@@ -929,7 +928,7 @@ bool ArkTSUtils::ParseJsFontFamiliesToString(const EcmaVM* vm, const Local<JSVal
 }
 
 bool ArkTSUtils::ParseJsFontFamilies(
-    const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::vector<std::string> &result)
+    const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::vector<std::string>& result)
 {
     result.clear();
     if (!jsValue->IsString(vm) && !jsValue->IsObject(vm)) {
@@ -951,7 +950,7 @@ bool ArkTSUtils::ParseJsFontFamilies(
 }
 
 bool ArkTSUtils::ParseJsFontFamiliesFromResource(
-    const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::vector<std::string> &result)
+    const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::vector<std::string>& result)
 {
     auto jsObj = jsValue->ToObject(vm);
     auto resId = jsObj->Get(vm, panda::StringRef::NewFromUtf8(vm, "id"));
@@ -1004,7 +1003,7 @@ bool ArkTSUtils::ParseJsLengthMetrics(const EcmaVM* vm, const Local<JSValueRef>&
     return true;
 }
 
-bool ArkTSUtils::ParseJsMedia(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::string& result)
+bool ArkTSUtils::ParseJsMedia(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& result)
 {
     if (!jsValue->IsObject(vm) && !jsValue->IsString(vm)) {
         return false;
@@ -1016,8 +1015,8 @@ bool ArkTSUtils::ParseJsMedia(const EcmaVM *vm, const Local<JSValueRef> &jsValue
     if (jsValue->IsObject(vm)) {
         auto obj = jsValue->ToObject(vm);
         CompleteResourceObject(vm, obj);
-        auto resId = obj->Get(vm,
-            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
+        auto resId = obj->Get(
+            vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
         if (!resId->IsNumber()) {
             return false;
         }
@@ -1026,13 +1025,13 @@ bool ArkTSUtils::ParseJsMedia(const EcmaVM *vm, const Local<JSValueRef> &jsValue
     return false;
 }
 
-bool ArkTSUtils::ParseJsMediaFromResource(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::string& result)
+bool ArkTSUtils::ParseJsMediaFromResource(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::string& result)
 {
     auto jsObj = jsValue->ToObject(vm);
-    auto type = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
-    auto resId = jsObj->Get(vm,
-        panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
+    auto type = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::TYPE)));
+    auto resId = jsObj->Get(
+        vm, panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::ID)));
     if (!resId->IsNull() && !type->IsNull() && type->IsNumber() && resId->IsNumber()) {
         auto resourceObject = GetResourceObject(vm, jsValue);
         auto resourceWrapper = CreateResourceWrapper(vm, jsValue, resourceObject);
@@ -1041,8 +1040,8 @@ bool ArkTSUtils::ParseJsMediaFromResource(const EcmaVM *vm, const Local<JSValueR
         }
 
         if (resourceObject->GetType() == static_cast<int32_t>(ResourceType::RAWFILE)) {
-            auto args = jsObj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-                static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
+            auto args = jsObj->Get(vm,
+                panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
             if (!args->IsArray(vm)) {
                 return false;
             }
@@ -1059,8 +1058,8 @@ bool ArkTSUtils::ParseJsMediaFromResource(const EcmaVM *vm, const Local<JSValueR
             if (!IsGetResourceByName(vm, jsValue)) {
                 return false;
             }
-            auto args = jsObj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-                static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
+            auto args = jsObj->Get(vm,
+                panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::PARAMS)));
             if (!args->IsArray(vm)) {
                 return false;
             }
@@ -1081,7 +1080,7 @@ bool ArkTSUtils::ParseJsMediaFromResource(const EcmaVM *vm, const Local<JSValueR
     return false;
 }
 
-void ArkTSUtils::GetStringFromJS(const EcmaVM *vm, const Local<JSValueRef> &value, std::string& result)
+void ArkTSUtils::GetStringFromJS(const EcmaVM* vm, const Local<JSValueRef>& value, std::string& result)
 {
     result = DEFAULT_STR;
     if (!value->IsNull() && value->IsString(vm)) {
@@ -1267,7 +1266,7 @@ bool ArkTSUtils::ParseJsStringFromResource(const EcmaVM* vm, const Local<JSValue
     return true;
 }
 
-bool ArkTSUtils::ParseJsResource(const EcmaVM *vm, const Local<JSValueRef> &jsValue, CalcDimension &result)
+bool ArkTSUtils::ParseJsResource(const EcmaVM* vm, const Local<JSValueRef>& jsValue, CalcDimension& result)
 {
     if (!jsValue->IsObject(vm)) {
         return false;
@@ -1277,7 +1276,7 @@ bool ArkTSUtils::ParseJsResource(const EcmaVM *vm, const Local<JSValueRef> &jsVa
     auto resourceObject = GetResourceObject(vm, jsValue);
     auto resourceWrapper = CreateResourceWrapper(vm, jsValue, resourceObject);
     CHECK_NULL_RETURN(resourceWrapper, false);
-    
+
     auto type = jsObj->Get(vm, panda::StringRef::NewFromUtf8(vm, "type"));
     auto id = jsObj->Get(vm, panda::StringRef::NewFromUtf8(vm, "id"));
     uint32_t resourceType = 0;
@@ -1311,10 +1310,10 @@ void ArkTSUtils::GetJsMediaBundleInfo(
     }
     auto jsObj = jsValue->ToObject(vm);
     if (!jsObj->IsUndefined()) {
-        auto bundle = jsObj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-            static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)));
-        auto module = jsObj->Get(vm, panda::ExternalStringCache::GetCachedString(vm,
-            static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)));
+        auto bundle = jsObj->Get(vm,
+            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::BUNDLE_NAME)));
+        auto module = jsObj->Get(vm,
+            panda::ExternalStringCache::GetCachedString(vm, static_cast<int32_t>(Framework::ArkUIIndex::MODULE_NAME)));
         if (bundle->IsString(vm) && module->IsString(vm)) {
             bundleName = bundle->ToString(vm)->ToString(vm);
             moduleName = module->ToString(vm)->ToString(vm);
@@ -1335,8 +1334,8 @@ bool ArkTSUtils::ParseJsColorStrategy(
     return false;
 }
 
-bool ArkTSUtils::GetJsPasswordIcon(const EcmaVM *vm, const Local<JSValueRef> &jsOnIconSrc,
-    const Local<JSValueRef> &jsOffIconSrc, PasswordIcon& result)
+bool ArkTSUtils::GetJsPasswordIcon(
+    const EcmaVM* vm, const Local<JSValueRef>& jsOnIconSrc, const Local<JSValueRef>& jsOffIconSrc, PasswordIcon& result)
 {
     result.showResult = "";
     result.hideResult = "";
@@ -1345,8 +1344,8 @@ bool ArkTSUtils::GetJsPasswordIcon(const EcmaVM *vm, const Local<JSValueRef> &js
     result.showModuleName = "";
     result.hideModuleName = "";
 
-    if (!jsOnIconSrc->IsString(vm) && !jsOnIconSrc->IsObject(vm)
-        && !jsOffIconSrc->IsString(vm) && !jsOffIconSrc->IsObject(vm)) {
+    if (!jsOnIconSrc->IsString(vm) && !jsOnIconSrc->IsObject(vm) && !jsOffIconSrc->IsString(vm) &&
+        !jsOffIconSrc->IsObject(vm)) {
         return false;
     }
 
@@ -1412,8 +1411,7 @@ panda::Local<panda::ObjectRef> ArkTSUtils::GetContext(EcmaVM* vm)
     return NapiValueToLocalValue(frontend->GetContextValue());
 }
 
-bool ArkTSUtils::ParseResponseRegion(
-    const EcmaVM* vm, const Local<JSValueRef>& jsValue, ArkUI_Float32* regionValues,
+bool ArkTSUtils::ParseResponseRegion(const EcmaVM* vm, const Local<JSValueRef>& jsValue, ArkUI_Float32* regionValues,
     int32_t* regionUnits, uint32_t length)
 {
     if (jsValue->IsUndefined() || !jsValue->IsArray(vm)) {
@@ -1424,7 +1422,7 @@ bool ArkTSUtils::ParseResponseRegion(
     for (uint32_t i = 0; i < length; i = i + 4) { // 4: dimension length
         Local<JSValueRef> x = transArray->GetValueAt(vm, jsValue, i);
         Local<JSValueRef> y = transArray->GetValueAt(vm, jsValue, i + 1);
-        Local<JSValueRef> width = transArray->GetValueAt(vm, jsValue, i + 2); // 2: width value
+        Local<JSValueRef> width = transArray->GetValueAt(vm, jsValue, i + 2);  // 2: width value
         Local<JSValueRef> height = transArray->GetValueAt(vm, jsValue, i + 3); // 3: height value
         CalcDimension xDimen = CalcDimension(0.0, DimensionUnit::VP);
         CalcDimension yDimen = CalcDimension(0.0, DimensionUnit::VP);
@@ -1454,10 +1452,10 @@ bool ArkTSUtils::ParseResponseRegion(
         regionUnits[i] = static_cast<int32_t>(xDimen.Unit());
         regionValues[i + 1] = static_cast<ArkUI_Float32>(yDimen.Value());
         regionUnits[i + 1] = static_cast<int32_t>(yDimen.Unit());
-        regionValues[i + 2] = static_cast<ArkUI_Float32>(widthDimen.Value()); // 2: width value
-        regionUnits[i + 2] = static_cast<int32_t>(widthDimen.Unit()); // 2: width Unit
+        regionValues[i + 2] = static_cast<ArkUI_Float32>(widthDimen.Value());  // 2: width value
+        regionUnits[i + 2] = static_cast<int32_t>(widthDimen.Unit());          // 2: width Unit
         regionValues[i + 3] = static_cast<ArkUI_Float32>(heightDimen.Value()); // 3: height value
-        regionUnits[i + 3] = static_cast<int32_t>(heightDimen.Unit()); // 3: height Unit
+        regionUnits[i + 3] = static_cast<int32_t>(heightDimen.Unit());         // 3: height Unit
     }
     return true;
 }
@@ -1551,7 +1549,7 @@ void ArkTSUtils::PushOuterBorderDimensionVector(
     }
 }
 
-bool ArkTSUtils::ParseJsSymbolId(const EcmaVM *vm, const Local<JSValueRef> &jsValue, std::uint32_t& symbolId)
+bool ArkTSUtils::ParseJsSymbolId(const EcmaVM* vm, const Local<JSValueRef>& jsValue, std::uint32_t& symbolId)
 {
     if (jsValue->IsNull() || jsValue->IsUndefined()) {
         symbolId = 0;
@@ -1589,7 +1587,7 @@ bool ArkTSUtils::ParseJsSymbolId(const EcmaVM *vm, const Local<JSValueRef> &jsVa
         symbolId = symbol;
         return true;
     }
- 
+
     auto symbol = resourceWrapper->GetSymbolById(resId->Uint32Value(vm));
     if (!symbol) {
         return false;
@@ -1607,8 +1605,8 @@ BorderStyle ArkTSUtils::ConvertBorderStyle(int32_t value)
     return style;
 }
 
-void ArkTSUtils::PushOuterBorderDimensionVector(const std::optional<CalcDimension>& valueDim,
-    std::vector<ArkUI_Float32> &options)
+void ArkTSUtils::PushOuterBorderDimensionVector(
+    const std::optional<CalcDimension>& valueDim, std::vector<ArkUI_Float32>& options)
 {
     options.push_back(static_cast<ArkUI_Float32>(valueDim.has_value()));
     if (valueDim.has_value()) {
@@ -1621,7 +1619,7 @@ void ArkTSUtils::PushOuterBorderDimensionVector(const std::optional<CalcDimensio
 }
 
 void ArkTSUtils::ParseOuterBorderWidth(
-    ArkUIRuntimeCallInfo *runtimeCallInfo, EcmaVM *vm, std::vector<ArkUI_Float32> &values)
+    ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm, std::vector<ArkUI_Float32>& values)
 {
     Local<JSValueRef> leftArgs = runtimeCallInfo->GetCallArgRef(NUM_1);
     Local<JSValueRef> rightArgs = runtimeCallInfo->GetCallArgRef(NUM_2);
@@ -1643,7 +1641,7 @@ void ArkTSUtils::ParseOuterBorderWidth(
     PushOuterBorderDimensionVector(bottomDim, values);
 }
 
-void ArkTSUtils::PushOuterBorderColorVector(const std::optional<Color>& valueColor, std::vector<uint32_t> &options)
+void ArkTSUtils::PushOuterBorderColorVector(const std::optional<Color>& valueColor, std::vector<uint32_t>& options)
 {
     options.push_back(static_cast<uint32_t>(valueColor.has_value()));
     if (valueColor.has_value()) {
@@ -1713,8 +1711,8 @@ void ArkTSUtils::ParseOuterBorderRadius(
     PushOuterBorderDimensionVector(bottomRightOptional, values);
 }
 
-void ArkTSUtils::ParseOuterBorderRadius(ArkUIRuntimeCallInfo* runtimeCallInfo,
-    EcmaVM* vm, std::vector<ArkUI_Float32>& values, std::vector<ArkUI_Int32>& units, int32_t argsIndex)
+void ArkTSUtils::ParseOuterBorderRadius(ArkUIRuntimeCallInfo* runtimeCallInfo, EcmaVM* vm,
+    std::vector<ArkUI_Float32>& values, std::vector<ArkUI_Int32>& units, int32_t argsIndex)
 {
     Local<JSValueRef> topLeftArgs = runtimeCallInfo->GetCallArgRef(argsIndex);
     Local<JSValueRef> topRightArgs = runtimeCallInfo->GetCallArgRef(argsIndex + NUM_1);
@@ -1737,7 +1735,7 @@ void ArkTSUtils::ParseOuterBorderRadius(ArkUIRuntimeCallInfo* runtimeCallInfo,
     PushOuterBorderDimensionVector(bottomRightOptional, values, units);
 }
 
-void ArkTSUtils::PushOuterBorderStyleVector(const std::optional<BorderStyle>& value, std::vector<uint32_t> &options)
+void ArkTSUtils::PushOuterBorderStyleVector(const std::optional<BorderStyle>& value, std::vector<uint32_t>& options)
 {
     options.push_back(static_cast<uint32_t>(value.has_value()));
     if (value.has_value()) {
@@ -1779,8 +1777,8 @@ void ArkTSUtils::ParseOuterBorderStyle(
     PushOuterBorderStyleVector(styleBottom, values);
 }
 
-void ArkTSUtils::SetBorderWidthArray(const EcmaVM* vm, const Local<JSValueRef>& args, ArkUI_Float32 values[],
-    int units[], int index)
+void ArkTSUtils::SetBorderWidthArray(
+    const EcmaVM* vm, const Local<JSValueRef>& args, ArkUI_Float32 values[], int units[], int index)
 {
     CalcDimension borderDimension;
     if (!args->IsUndefined()) {
@@ -1797,7 +1795,7 @@ void ArkTSUtils::SetBorderWidthArray(const EcmaVM* vm, const Local<JSValueRef>& 
     }
 }
 
-ArkUISizeType ArkTSUtils::ParseJsToArkUISize(const EcmaVM *vm, const Local<JSValueRef> &arg)
+ArkUISizeType ArkTSUtils::ParseJsToArkUISize(const EcmaVM* vm, const Local<JSValueRef>& arg)
 {
     ArkUISizeType size = { 0.0, static_cast<int8_t>(DimensionUnit::VP), nullptr };
     CalcDimension dimen(0, DimensionUnit::VP);
@@ -2155,8 +2153,8 @@ Local<JSValueRef> ArkTSUtils::GetModifierKeyState(
 Local<JSValueRef> ArkTSUtils::JsGetModifierKeyState(ArkUIRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo = static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        info->GetVM(), 0));
+    auto eventInfo =
+        static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (!eventInfo) {
         return JSValueRef::Undefined(info->GetVM());
     }

@@ -21,15 +21,11 @@ using namespace std;
 using namespace OHOS;
 using namespace Media;
 
-TestMetadata::TestMetadata()
-{
-}
+TestMetadata::TestMetadata() {}
 
-TestMetadata::~TestMetadata()
-{
-}
+TestMetadata::~TestMetadata() {}
 
-int32_t TestMetadata::MetaDataSetSource(const string &path, std::shared_ptr<AVMetadataHelper> avmetadata)
+int32_t TestMetadata::MetaDataSetSource(const string& path, std::shared_ptr<AVMetadataHelper> avmetadata)
 {
     int32_t fdMetaDataSetSource = open(path.c_str(), O_RDONLY);
     if (fdMetaDataSetSource < 0) {
@@ -44,8 +40,8 @@ int32_t TestMetadata::MetaDataSetSource(const string &path, std::shared_ptr<AVMe
     }
     int64_t sizeMetaDataSetSource = static_cast<int64_t>(buffer.st_size);
     int32_t usageMetaDataSetSource = AVMetadataUsage::AV_META_USAGE_PIXEL_MAP;
-    int32_t retSetSource = avmetadata -> SetSource(fdMetaDataSetSource,
-        offsetMetaDataSetSource, sizeMetaDataSetSource, usageMetaDataSetSource);
+    int32_t retSetSource = avmetadata->SetSource(
+        fdMetaDataSetSource, offsetMetaDataSetSource, sizeMetaDataSetSource, usageMetaDataSetSource);
     if (retSetSource != 0) {
         (void)close(fdMetaDataSetSource);
         return -1;

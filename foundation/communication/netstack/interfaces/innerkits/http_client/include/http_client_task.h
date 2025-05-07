@@ -50,7 +50,7 @@ public:
      * Constructs an HttpClientTask object with the specified request.
      * @param request The HTTP request object.
      */
-    HttpClientTask(const HttpClientRequest &request);
+    HttpClientTask(const HttpClientRequest& request);
 
     /**
      * Constructs an HttpClientTask object with the specified request, type, and file path.
@@ -58,7 +58,7 @@ public:
      * @param type The task type.
      * @param filePath The file path to save the response content.
      */
-    HttpClientTask(const HttpClientRequest &request, TaskType type, const std::string &filePath);
+    HttpClientTask(const HttpClientRequest& request, TaskType type, const std::string& filePath);
 
     /**
      * Destructor that releases any allocated resources.
@@ -98,13 +98,13 @@ public:
      * Gets the file path to save the response content.
      * @return The file path.
      */
-    [[nodiscard]] const std::string &GetFilePath();
+    [[nodiscard]] const std::string& GetFilePath();
 
     /**
      * Gets the HTTP request object associated with this task.
      * @return A reference to the HTTP request object.
      */
-    [[nodiscard]] HttpClientRequest &GetRequest()
+    [[nodiscard]] HttpClientRequest& GetRequest()
     {
         return request_;
     }
@@ -113,7 +113,7 @@ public:
      * Gets the HTTP response object associated with this task.
      * @return A reference to the HTTP response object.
      */
-    [[nodiscard]] HttpClientResponse &GetResponse()
+    [[nodiscard]] HttpClientResponse& GetResponse()
     {
         return response_;
     }
@@ -122,7 +122,7 @@ public:
      * Gets the HTTP error object associated with this task.
      * @return A reference to the HTTP error object.
      */
-    [[nodiscard]] HttpClientError &GetError()
+    [[nodiscard]] HttpClientError& GetError()
     {
         return error_;
     }
@@ -131,7 +131,7 @@ public:
      * Gets the handle for interacting with the CURL library.
      * @return The CURL handle.
      */
-    [[nodiscard]] CURL *GetCurlHandle()
+    [[nodiscard]] CURL* GetCurlHandle()
     {
         return curlHandle_;
     }
@@ -142,7 +142,7 @@ public:
      *                    It takes the HttpClientRequest object and the HttpClientResponse object as parameters.
      */
     void OnSuccess(
-        const std::function<void(const HttpClientRequest &request, const HttpClientResponse &response)> &onSucceeded);
+        const std::function<void(const HttpClientRequest& request, const HttpClientResponse& response)>& onSucceeded);
 
     /**
      * Sets a callback function to be called when the HTTP request is canceled.
@@ -150,7 +150,7 @@ public:
      *                   It takes the HttpClientRequest object and the HttpClientResponse object as parameters.
      */
     void OnCancel(
-        const std::function<void(const HttpClientRequest &request, const HttpClientResponse &response)> &onCanceled);
+        const std::function<void(const HttpClientRequest& request, const HttpClientResponse& response)>& onCanceled);
 
     /**
      * Sets a callback function to be called when the HTTP request fails.
@@ -158,8 +158,8 @@ public:
      *                 It takes the HttpClientRequest object, the HttpClientResponse object,
      *                 and the HttpClientError object as parameters.
      */
-    void OnFail(const std::function<void(const HttpClientRequest &request, const HttpClientResponse &response,
-                                         const HttpClientError &error)> &onFailed);
+    void OnFail(const std::function<void(const HttpClientRequest& request, const HttpClientResponse& response,
+            const HttpClientError& error)>& onFailed);
 
     /**
      * Sets a callback function to be called when data is received in the HTTP response.
@@ -168,7 +168,7 @@ public:
      *                      and the length of the received data as parameters.
      */
     void OnDataReceive(
-        const std::function<void(const HttpClientRequest &request, const uint8_t *data, size_t length)> &onDataReceive);
+        const std::function<void(const HttpClientRequest& request, const uint8_t* data, size_t length)>& onDataReceive);
 
     /**
      * Sets a callback function to be called to report the progress of the HTTP request.
@@ -177,13 +177,13 @@ public:
      *                   the number of bytes downloaded, the total number of bytes to upload,
      *                   and the number of bytes uploaded as parameters.
      */
-    void OnProgress(const std::function<void(const HttpClientRequest &request, u_long dlTotal, u_long dlNow,
-                                             u_long ulTotal, u_long ulNow)> &onProgress);
+    void OnProgress(const std::function<void(
+            const HttpClientRequest& request, u_long dlTotal, u_long dlNow, u_long ulTotal, u_long ulNow)>& onProgress);
     /**
      * Sets the response received from the server for this HTTP request.
      * @param response The HttpClientResponse object representing the response from the server.
      */
-    void SetResponse(const HttpClientResponse &response);
+    void SetResponse(const HttpClientResponse& response);
 
 private:
     friend class HttpSession;
@@ -205,21 +205,21 @@ private:
      * @param handle The Curl handle.
      * @return Returns true if the Curl options are set successfully, false otherwise.
      */
-    bool SetOtherCurlOption(CURL *handle);
+    bool SetOtherCurlOption(CURL* handle);
 
     /**
      * Sets the server ssl cert options for the HTTP request.
      * @param handle The Curl handle.
      * @return Returns true if the set options are set successfully, false otherwise.
      */
-    bool SetServerSSLCertOption(CURL *curl);
+    bool SetServerSSLCertOption(CURL* curl);
 
     /**
      * Sets the ssl cert options for the HTTP request.
      * @param handle The Curl handle.
      * @return Returns true if the set options are set successfully, false otherwise.
      */
-    bool SetSSLCertOption(CURL *curl);
+    bool SetSSLCertOption(CURL* curl);
 
     /**
      * Ssl verify function for the HTTP request.
@@ -227,14 +227,14 @@ private:
      * @param sslCtl The SSL handle.
      * @return Returns CURLM_OK if the set options are set successfully, error code otherwise.
      */
-    CURLcode SslCtxFunction(CURL *curl, void *sslCtx);
+    CURLcode SslCtxFunction(CURL* curl, void* sslCtx);
 
     /**
      * Sets the upload options for the HTTP request.
      * @param handle The Curl handle.
      * @return Returns true if the upload options are set successfully, false otherwise.
      */
-    bool SetUploadOptions(CURL *handle);
+    bool SetUploadOptions(CURL* handle);
 
     /**
      * Converts the HttpProtocol enum value to the corresponding Http version.
@@ -250,8 +250,7 @@ private:
      * @param exclusions The output string to store the proxy exclusions.
      * @param tunnel The output bool to indicate if the proxy uses tunneling.
      */
-    void GetHttpProxyInfo(std::string &host, int32_t &port, std::string &exclusions,
-                          bool &tunnel);
+    void GetHttpProxyInfo(std::string& host, int32_t& port, std::string& exclusions, bool& tunnel);
 
     /**
      * Callback function used to report the progress of the HTTP request.
@@ -262,8 +261,8 @@ private:
      * @param ulnow The number of bytes uploaded so far.
      * @return Returns 0 to continue the transfer, or a non-zero value to abort the transfer.
      */
-    static int ProgressCallback(void *userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal,
-                                curl_off_t ulnow);
+    static int ProgressCallback(
+        void* userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow);
 
     /**
      * Callback function used to receive data in the HTTP response.
@@ -273,7 +272,7 @@ private:
      * @param userData User-defined data passed to the callback function.
      * @return The number of bytes processed by the callback function.
      */
-    static size_t DataReceiveCallback(const void *data, size_t size, size_t memBytes, void *userData);
+    static size_t DataReceiveCallback(const void* data, size_t size, size_t memBytes, void* userData);
 
     /**
      * Callback function used to receive header data in the HTTP response.
@@ -283,13 +282,13 @@ private:
      * @param userData User-defined data passed to the callback function.
      * @return The number of bytes processed by the callback function.
      */
-    static size_t HeaderReceiveCallback(const void *data, size_t size, size_t memBytes, void *userData);
+    static size_t HeaderReceiveCallback(const void* data, size_t size, size_t memBytes, void* userData);
 
     /**
      * Processes the Curl response message and updates the task status.
      * @param msg The Curl message.
      */
-    void ProcessResponse(CURLMsg *msg);
+    void ProcessResponse(CURLMsg* msg);
 
     /**
      * Processes the response code in the HTTP response.
@@ -301,32 +300,32 @@ private:
      * Get the timing from curl handle
      * @return Returns timing, unit is seconds.
      */
-    double GetTimingFromCurl(CURL *handle, CURLINFO info) const;
+    double GetTimingFromCurl(CURL* handle, CURLINFO info) const;
 
     /**
      * Processes the cookie in the HTTP response.
      * @param handle The Curl handle.
      */
-    void ProcessCookie(CURL *handle);
+    void ProcessCookie(CURL* handle);
 
     /**
      * Get download or uploader size from curl handle
      * @return Returns size, unit is bytes.
      */
-    curl_off_t GetSizeFromCurl(CURL *handle) const;
+    curl_off_t GetSizeFromCurl(CURL* handle) const;
 
     /**
      * dump http informations from curl
      */
     void DumpHttpPerformance() const;
 
-    std::function<void(const HttpClientRequest &request, const HttpClientResponse &response)> onSucceeded_;
-    std::function<void(const HttpClientRequest &request, const HttpClientResponse &response)> onCanceled_;
-    std::function<void(const HttpClientRequest &request, const HttpClientResponse &response,
-                       const HttpClientError &error)>
+    std::function<void(const HttpClientRequest& request, const HttpClientResponse& response)> onSucceeded_;
+    std::function<void(const HttpClientRequest& request, const HttpClientResponse& response)> onCanceled_;
+    std::function<void(
+        const HttpClientRequest& request, const HttpClientResponse& response, const HttpClientError& error)>
         onFailed_;
-    std::function<void(const HttpClientRequest &request, const uint8_t *data, size_t length)> onDataReceive_;
-    std::function<void(const HttpClientRequest &request, u_long dlTotal, u_long dlNow, u_long ulTotal, u_long ulNow)>
+    std::function<void(const HttpClientRequest& request, const uint8_t* data, size_t length)> onDataReceive_;
+    std::function<void(const HttpClientRequest& request, u_long dlTotal, u_long dlNow, u_long ulTotal, u_long ulNow)>
         onProgress_;
 
     HttpClientRequest request_;
@@ -336,14 +335,14 @@ private:
     TaskType type_;
     TaskStatus status_;
     unsigned int taskId_;
-    struct curl_slist *curlHeaderList_;
+    struct curl_slist* curlHeaderList_;
     bool canceled_;
 
     std::mutex mutex_;
-    CURL *curlHandle_;
+    CURL* curlHandle_;
     static std::atomic<unsigned int> nextTaskId_;
     std::string filePath_;
-    FILE *file_ = nullptr;
+    FILE* file_ = nullptr;
 #if HAS_NETMANAGER_BASE
     std::unique_ptr<NetworkProfilerUtils> networkProfilerUtils_;
 #endif

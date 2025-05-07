@@ -19,10 +19,10 @@
 
 namespace OHOS::NetStack::Http {
 
-void HttpCacheRequest::ParseCacheControl(const std::string &cacheControl)
+void HttpCacheRequest::ParseCacheControl(const std::string& cacheControl)
 {
     auto vec = CommonUtils::Split(cacheControl, SPLIT);
-    for (const auto &str : vec) {
+    for (const auto& str : vec) {
         if (str == NO_CACHE) {
             noCache_ = true;
         } else if (str == NO_STORE) {
@@ -47,13 +47,13 @@ void HttpCacheRequest::ParseCacheControl(const std::string &cacheControl)
     }
 }
 
-void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::string> &requestHeader)
+void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::string>& requestHeader)
 {
     if (requestHeader.empty()) {
         return;
     }
 
-    for (const auto &iterRequest : requestHeader) {
+    for (const auto& iterRequest : requestHeader) {
         std::string key = CommonUtils::ToLower(iterRequest.first);
         std::string value = iterRequest.second;
 
@@ -67,7 +67,7 @@ void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::strin
     }
 }
 
-void HttpCacheRequest::SetRequestTime(const std::string &requestTime)
+void HttpCacheRequest::SetRequestTime(const std::string& requestTime)
 {
     requestTime_ = requestTime;
 }
@@ -143,11 +143,11 @@ HttpCacheRequest::HttpCacheRequest() : noCache_(false), noStore_(false), noTrans
 
 HttpCacheRequest::~HttpCacheRequest() = default;
 
-void HttpCacheResponse::ParseCacheControl(const std::string &cacheControl)
+void HttpCacheResponse::ParseCacheControl(const std::string& cacheControl)
 {
     auto vec = CommonUtils::Split(cacheControl, SPLIT);
 
-    for (const auto &str : vec) {
+    for (const auto& str : vec) {
         if (str == NO_CACHE) {
             noCache_ = true;
         } else if (str == NO_STORE) {
@@ -176,12 +176,12 @@ void HttpCacheResponse::ParseCacheControl(const std::string &cacheControl)
     }
 }
 
-void HttpCacheResponse::ParseCacheResponseHeader(const std::map<std::string, std::string> &cacheResponseHeader)
+void HttpCacheResponse::ParseCacheResponseHeader(const std::map<std::string, std::string>& cacheResponseHeader)
 {
     if (cacheResponseHeader.empty()) {
         return;
     }
-    for (const auto &iterCacheResponse : cacheResponseHeader) {
+    for (const auto& iterCacheResponse : cacheResponseHeader) {
         std::string key = CommonUtils::ToLower(iterCacheResponse.first);
         std::string value = iterCacheResponse.second;
 
@@ -320,7 +320,7 @@ ResponseCode HttpCacheResponse::GetRespCode() const
     return respCode_;
 }
 
-void HttpCacheResponse::SetResponseTime(const std::string &responseTime)
+void HttpCacheResponse::SetResponseTime(const std::string& responseTime)
 {
     responseTime_ = responseTime;
 }
@@ -330,7 +330,7 @@ void HttpCacheResponse::SetRespCode(ResponseCode respCode)
     respCode_ = respCode;
 }
 
-void HttpCacheResponse::SetRequestTime(const std::string &requestTime)
+void HttpCacheResponse::SetRequestTime(const std::string& requestTime)
 {
     requestTime_ = requestTime;
 }
@@ -344,16 +344,9 @@ time_t HttpCacheResponse::GetRequestTime() const
 }
 
 HttpCacheResponse::HttpCacheResponse()
-    : mustRevalidate_(false),
-      noCache_(false),
-      noStore_(false),
-      publicCache_(false),
-      privateCache_(false),
-      proxyRevalidate_(false),
-      noTransform_(false),
-      respCode_(static_cast<ResponseCode>(0))
-{
-}
+    : mustRevalidate_(false), noCache_(false), noStore_(false), publicCache_(false), privateCache_(false),
+      proxyRevalidate_(false), noTransform_(false), respCode_(static_cast<ResponseCode>(0))
+{}
 
 HttpCacheResponse::~HttpCacheResponse() = default;
 } // namespace OHOS::NetStack::Http

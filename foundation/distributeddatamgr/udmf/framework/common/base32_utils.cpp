@@ -22,7 +22,7 @@ static char BASE32_CHARS[33] = "abcdefghijklmnopqrstuvwxyz234567";
 static constexpr const uint32_t CHAR_ARRAY_LENGTH = 5;
 static constexpr const uint32_t ASCII_CHAR_LENGTH = 8;
 
-std::string Base32::Encode(const std::string &input)
+std::string Base32::Encode(const std::string& input)
 {
     std::string result;
     uint32_t val = 0;
@@ -32,19 +32,19 @@ std::string Base32::Encode(const std::string &input)
         valbits += ASCII_CHAR_LENGTH;
         while (valbits >= CHAR_ARRAY_LENGTH) {
             valbits -= CHAR_ARRAY_LENGTH;
-            uint32_t index = (val >> valbits) & 0x1f;  // the 31st place.
+            uint32_t index = (val >> valbits) & 0x1f; // the 31st place.
             result += BASE32_CHARS[index];
         }
     }
     if (valbits > 0) {
         val <<= (CHAR_ARRAY_LENGTH - valbits);
-        uint32_t index = val & 0x1f;  // the 31st place.
+        uint32_t index = val & 0x1f; // the 31st place.
         result += BASE32_CHARS[index];
     }
     return result;
 }
 
-std::string Base32::Decode(const std::string &input)
+std::string Base32::Decode(const std::string& input)
 {
     std::string result;
     uint32_t val = 0;
@@ -68,4 +68,3 @@ std::string Base32::Decode(const std::string &input)
 
 } // namespace UDMF
 } // namespace OHOS
-

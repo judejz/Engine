@@ -24,11 +24,9 @@
 #include "db_common.h"
 #include "db_errno.h"
 namespace DistributedDB {
-SchemaMgr::SchemaMgr()
-{
-}
+SchemaMgr::SchemaMgr() {}
 
-int SchemaMgr::ChkSchema(const TableName &tableName, RelationalSchemaObject &localSchema)
+int SchemaMgr::ChkSchema(const TableName& tableName, RelationalSchemaObject& localSchema)
 {
     if (cloudSchema_ == nullptr) {
         LOGE("Cloud schema has not been set");
@@ -54,11 +52,11 @@ int SchemaMgr::ChkSchema(const TableName &tableName, RelationalSchemaObject &loc
     return CompareFieldSchema(primaryKeys, localFields, cloudTableSchema.fields);
 }
 
-int SchemaMgr::CompareFieldSchema(std::map<int, FieldName> &primaryKeys, FieldInfoMap &localFields,
-    std::vector<Field> &cloudFields)
+int SchemaMgr::CompareFieldSchema(
+    std::map<int, FieldName>& primaryKeys, FieldInfoMap& localFields, std::vector<Field>& cloudFields)
 {
     std::unordered_set<std::string> cloudColNames;
-    for (const Field &cloudField : cloudFields) {
+    for (const Field& cloudField : cloudFields) {
         if (localFields.find(cloudField.colName) == localFields.end()) {
             LOGE("Column name mismatch between local and cloud schema");
             return -E_SCHEMA_MISMATCH;
@@ -67,7 +65,7 @@ int SchemaMgr::CompareFieldSchema(std::map<int, FieldName> &primaryKeys, FieldIn
             LOGE("Asset type can not be primary field");
             return -E_SCHEMA_MISMATCH;
         }
-        FieldInfo &localField = localFields[cloudField.colName];
+        FieldInfo& localField = localFields[cloudField.colName];
         if (!CompareType(localField, cloudField)) {
             LOGE("Type mismatch between local and cloud schema");
             return -E_SCHEMA_MISMATCH;
@@ -86,9 +84,8 @@ int SchemaMgr::CompareFieldSchema(std::map<int, FieldName> &primaryKeys, FieldIn
         LOGE("Local schema contain extra primary key:%d", -E_SCHEMA_MISMATCH);
         return -E_SCHEMA_MISMATCH;
     }
-    for (const auto &[fieldName, fieldInfo] : localFields) {
-        if (!fieldInfo.HasDefaultValue() &&
-            fieldInfo.IsNotNull() &&
+    for (const auto& [fieldName, fieldInfo] : localFields) {
+        if (!fieldInfo.HasDefaultValue() && fieldInfo.IsNotNull() &&
             cloudColNames.find(fieldName) == cloudColNames.end()) {
             LOGE("Column from local schema is not within cloud schema but doesn't have default value");
             return -E_SCHEMA_MISMATCH;
@@ -97,12 +94,12 @@ int SchemaMgr::CompareFieldSchema(std::map<int, FieldName> &primaryKeys, FieldIn
     return E_OK;
 }
 
-bool SchemaMgr::IsAssetPrimaryField(const Field &cloudField)
+bool SchemaMgr::IsAssetPrimaryField(const Field& cloudField)
 {
     return cloudField.primary && (cloudField.type == TYPE_INDEX<Assets> || cloudField.type == TYPE_INDEX<Asset>);
 }
 
-bool SchemaMgr::CompareType(const FieldInfo &localField, const Field &cloudField)
+bool SchemaMgr::CompareType(const FieldInfo& localField, const Field& cloudField)
 {
     StorageType localType = localField.GetStorageType();
     switch (cloudField.type) {
@@ -126,16 +123,16 @@ bool SchemaMgr::CompareType(const FieldInfo &localField, const Field &cloudField
     }
 }
 
-bool SchemaMgr::CompareNullable(const FieldInfo &localField, const Field &cloudField)
+bool SchemaMgr::CompareNullable(const FieldInfo& localField, const Field& cloudField)
 {
     return localField.IsNotNull() == !cloudField.nullable;
 }
 
-bool SchemaMgr::ComparePrimaryField(std::map<int, FieldName> &localPrimaryKeys, const Field &cloudField)
+bool SchemaMgr::ComparePrimaryField(std::map<int, FieldName>& localPrimaryKeys, const Field& cloudField)
 {
     // whether the corresponding field in local schema is primary key
     bool isLocalFieldPrimary = false;
-    for (const auto &kvPair : localPrimaryKeys) {
+    for (const auto& kvPair : localPrimaryKeys) {
         if (DBCommon::CaseInsensitiveCompare(kvPair.second, cloudField.colName)) {
             isLocalFieldPrimary = true;
             localPrimaryKeys.erase(kvPair.first);
@@ -145,11 +142,11 @@ bool SchemaMgr::ComparePrimaryField(std::map<int, FieldName> &localPrimaryKeys, 
     return isLocalFieldPrimary == cloudField.primary;
 }
 
-void SchemaMgr::SetCloudDbSchema(const DataBaseSchema &schema)
+void SchemaMgr::SetCloudDbSchema(const DataBaseSchema& schema)
 {
     DataBaseSchema cloudSchema = schema;
     DataBaseSchema cloudSharedSchema;
-    for (const auto &tableSchema : cloudSchema.tables) {
+    for (const auto& tableSchema : cloudSchema.tables) {
         if (tableSchema.name.empty() || tableSchema.sharedTableName.empty()) {
             continue;
         }
@@ -162,7 +159,7 @@ void SchemaMgr::SetCloudDbSchema(const DataBaseSchema &schema)
         TableSchema sharedTableSchema = { tableSchema.sharedTableName, tableSchema.sharedTableName, sharedTableFields };
         cloudSharedSchema.tables.push_back(sharedTableSchema);
     }
-    for (const auto &sharedTableSchema : cloudSharedSchema.tables) {
+    for (const auto& sharedTableSchema : cloudSharedSchema.tables) {
         cloudSchema.tables.push_back(sharedTableSchema);
     }
     cloudSchema_ = std::make_shared<DataBaseSchema>(cloudSchema);
@@ -173,12 +170,12 @@ std::shared_ptr<DataBaseSchema> SchemaMgr::GetCloudDbSchema()
     return cloudSchema_;
 }
 
-int SchemaMgr::GetCloudTableSchema(const TableName &tableName, TableSchema &retSchema)
+int SchemaMgr::GetCloudTableSchema(const TableName& tableName, TableSchema& retSchema)
 {
     if (cloudSchema_ == nullptr) {
         return -E_SCHEMA_MISMATCH;
     }
-    for (const TableSchema &tableSchema : cloudSchema_->tables) {
+    for (const TableSchema& tableSchema : cloudSchema_->tables) {
         if (DBCommon::CaseInsensitiveCompare(tableSchema.name, tableName)) {
             retSchema = tableSchema;
             return E_OK;
@@ -187,7 +184,7 @@ int SchemaMgr::GetCloudTableSchema(const TableName &tableName, TableSchema &retS
     return -E_NOT_FOUND;
 }
 
-bool SchemaMgr::IsSharedTable(const std::string &tableName)
+bool SchemaMgr::IsSharedTable(const std::string& tableName)
 {
     if (cloudSchema_ == nullptr) {
         return false;
@@ -195,7 +192,7 @@ bool SchemaMgr::IsSharedTable(const std::string &tableName)
     if (sharedTableMap_.find(tableName) != sharedTableMap_.end()) {
         return sharedTableMap_[tableName];
     }
-    for (const auto &tableSchema : (*cloudSchema_).tables) {
+    for (const auto& tableSchema : (*cloudSchema_).tables) {
         if (DBCommon::CaseInsensitiveCompare(tableName, tableSchema.sharedTableName)) {
             sharedTableMap_[tableName] = true;
             return true;
@@ -212,7 +209,7 @@ std::map<std::string, std::string> SchemaMgr::GetSharedTableOriginNames()
         return {};
     }
     std::map<std::string, std::string> res;
-    for (const auto &item : cloudSchema_->tables) {
+    for (const auto& item : cloudSchema_->tables) {
         if (item.sharedTableName.empty() || CloudStorageUtils::IsSharedTable(item)) {
             continue;
         }

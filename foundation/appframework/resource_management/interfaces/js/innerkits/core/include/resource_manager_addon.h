@@ -29,25 +29,23 @@ namespace OHOS {
 namespace Global {
 namespace Resource {
 class ResourceManagerAddon {
-#define GET_PARAMS(env, info, num)    \
-    size_t argc = num;                \
-    napi_value argv[num] = {nullptr}; \
-    napi_value thisVar = nullptr;     \
-    void *data = nullptr;             \
+#define GET_PARAMS(env, info, num)      \
+    size_t argc = num;                  \
+    napi_value argv[num] = { nullptr }; \
+    napi_value thisVar = nullptr;       \
+    void* data = nullptr;               \
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data)
 public:
 #if defined(__ARKUI_CROSS__)
-    static napi_value Create(
-        napi_env env, const std::string& bundleName,
-            const std::shared_ptr<ResourceManager>& resMgr, std::shared_ptr<AbilityRuntime::Platform::Context> context);
+    static napi_value Create(napi_env env, const std::string& bundleName,
+        const std::shared_ptr<ResourceManager>& resMgr, std::shared_ptr<AbilityRuntime::Platform::Context> context);
 #else
-    static napi_value Create(
-        napi_env env, const std::string& bundleName,
-            const std::shared_ptr<ResourceManager>& resMgr, std::shared_ptr<AbilityRuntime::Context> context);
+    static napi_value Create(napi_env env, const std::string& bundleName,
+        const std::shared_ptr<ResourceManager>& resMgr, std::shared_ptr<AbilityRuntime::Context> context);
 #endif
     static bool Init(napi_env env);
 
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
 #if defined(__ARKUI_CROSS__)
     ResourceManagerAddon(const std::string& bundleName, const std::shared_ptr<ResourceManager>& resMgr,
@@ -90,8 +88,8 @@ public:
     }
 
 private:
-    static napi_value AddonGetResource(napi_env env, napi_callback_info info, const std::string& name,
-        FunctionType type);
+    static napi_value AddonGetResource(
+        napi_env env, napi_callback_info info, const std::string& name, FunctionType type);
 
     static napi_value GetString(napi_env env, napi_callback_info info);
 
@@ -101,8 +99,8 @@ private:
 
     static napi_value GetMediaBase64(napi_env env, napi_callback_info info);
 
-    static napi_value ProcessNoParam(napi_env env, napi_callback_info info, const std::string &name,
-        napi_async_execute_callback execute);
+    static napi_value ProcessNoParam(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
 
     static napi_value GetConfiguration(napi_env env, napi_callback_info info);
 
@@ -114,7 +112,7 @@ private:
 
     static napi_value GetRawFile(napi_env env, napi_callback_info info);
 
-    static std::string GetResNameOrPath(napi_env env, size_t argc, napi_value *argv);
+    static std::string GetResNameOrPath(napi_env env, size_t argc, napi_value* argv);
 
     static napi_value GetRawFileDescriptor(napi_env env, napi_callback_info info);
 
@@ -122,7 +120,7 @@ private:
 
     static napi_value Release(napi_env env, napi_callback_info info);
 
-    static std::string GetResName(napi_env env, size_t argc, napi_value *argv);
+    static std::string GetResName(napi_env env, size_t argc, napi_value* argv);
 
     static napi_value GetMediaByName(napi_env env, napi_callback_info info);
 
@@ -176,7 +174,7 @@ private:
 
     static napi_value GetColorByName(napi_env env, napi_callback_info info);
 
-    static napi_value WrapResourceManager(napi_env env, std::shared_ptr<ResourceManagerAddon> &addon);
+    static napi_value WrapResourceManager(napi_env env, std::shared_ptr<ResourceManagerAddon>& addon);
 
     static napi_value AddResource(napi_env env, napi_callback_info info);
 

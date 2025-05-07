@@ -38,16 +38,16 @@ constexpr std::string_view EVENT_MESSAGE = "message";
 constexpr std::string_view EVENT_CONNECT = "connect";
 constexpr std::string_view EVENT_CLOSE = "close";
 constexpr std::string_view EVENT_ERROR = "error";
-constexpr std::initializer_list<std::string_view> EVENTS = {EVENT_MESSAGE, EVENT_CONNECT, EVENT_CLOSE, EVENT_ERROR};
+constexpr std::initializer_list<std::string_view> EVENTS = { EVENT_MESSAGE, EVENT_CONNECT, EVENT_CLOSE, EVENT_ERROR };
 
-constexpr const char *PROPERTY_ADDRESS = "address";
-constexpr const char *PROPERTY_FAMILY = "family";
-constexpr const char *PROPERTY_PORT = "port";
-constexpr const char *PROPERTY_SIZE = "size";
-constexpr const char *ON_MESSAGE = "message";
-constexpr const char *ON_REMOTE_INFO = "remoteInfo";
+constexpr const char* PROPERTY_ADDRESS = "address";
+constexpr const char* PROPERTY_FAMILY = "family";
+constexpr const char* PROPERTY_PORT = "port";
+constexpr const char* PROPERTY_SIZE = "size";
+constexpr const char* ON_MESSAGE = "message";
+constexpr const char* ON_REMOTE_INFO = "remoteInfo";
 
-void ParserNullBranch(const std::string &errMessage, uv_work_t *&work, UvWorkWrapper *&workWrapper)
+void ParserNullBranch(const std::string& errMessage, uv_work_t*& work, UvWorkWrapper*& workWrapper)
 {
     NETSTACK_LOGE("%{public}s", errMessage.c_str());
     if (workWrapper != nullptr) {
@@ -61,12 +61,12 @@ void ParserNullBranch(const std::string &errMessage, uv_work_t *&work, UvWorkWra
     }
 }
 
-void SetPropertyForWorkWrapper(UvWorkWrapper *workWrapper, Monitor::MessageRecvParma *messageRecvParma,
-                               napi_value arrayBuffer, napi_value remoteInfo, napi_value obj)
+void SetPropertyForWorkWrapper(UvWorkWrapper* workWrapper, Monitor::MessageRecvParma* messageRecvParma,
+    napi_value arrayBuffer, napi_value remoteInfo, napi_value obj)
 {
     napi_value message = nullptr;
-    napi_create_typedarray(workWrapper->env, napi_uint8_array, messageRecvParma->data_.size(), arrayBuffer, 0,
-                           &message);
+    napi_create_typedarray(
+        workWrapper->env, napi_uint8_array, messageRecvParma->data_.size(), arrayBuffer, 0, &message);
     napi_value address = NapiUtils::CreateStringUtf8(workWrapper->env, messageRecvParma->remoteInfo_.GetAddress());
     napi_value family = NapiUtils::CreateStringUtf8(workWrapper->env, messageRecvParma->remoteInfo_.GetFamily());
     napi_value port = NapiUtils::CreateInt32(workWrapper->env, messageRecvParma->remoteInfo_.GetPort());
@@ -79,16 +79,16 @@ void SetPropertyForWorkWrapper(UvWorkWrapper *workWrapper, Monitor::MessageRecvP
     NapiUtils::SetNamedProperty(workWrapper->env, obj, ON_REMOTE_INFO, remoteInfo);
 }
 
-void EventMessageCallback(uv_work_t *work, int status)
+void EventMessageCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
-    auto eventManager = reinterpret_cast<EventManager *>(workWrapper->data);
-    auto messageRecvParam = reinterpret_cast<Monitor::MessageRecvParma *>(eventManager->GetQueueData());
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
+    auto eventManager = reinterpret_cast<EventManager*>(workWrapper->data);
+    auto messageRecvParam = reinterpret_cast<Monitor::MessageRecvParma*>(eventManager->GetQueueData());
     if (!messageRecvParam) {
         NETSTACK_LOGE("messageRecvParam is nullptr");
         return;
@@ -100,11 +100,11 @@ void EventMessageCallback(uv_work_t *work, int status)
 
     napi_value obj = NapiUtils::CreateObject(workWrapper->env);
     napi_value remoteInfo = NapiUtils::CreateObject(workWrapper->env);
-    void *data = nullptr;
+    void* data = nullptr;
     napi_value arrayBuffer = NapiUtils::CreateArrayBuffer(workWrapper->env, messageRecvParam->data_.size(), &data);
     if (data != nullptr && NapiUtils::ValueIsArrayBuffer(env, arrayBuffer) &&
         memcpy_s(data, messageRecvParam->data_.size(), messageRecvParam->data_.c_str(),
-                 messageRecvParam->data_.size()) != EOK) {
+            messageRecvParam->data_.size()) != EOK) {
         delete messageRecvParam;
         ParserNullBranch("", work, workWrapper);
         return;
@@ -121,14 +121,14 @@ void EventMessageCallback(uv_work_t *work, int status)
     ParserNullBranch("event message callback success", work, workWrapper);
 }
 
-void EventConnectCloseCallback(uv_work_t *work, int status)
+void EventConnectCloseCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     if (workWrapper == nullptr) {
         NETSTACK_LOGE("workWrapper is nullptr");
         delete work;
@@ -141,28 +141,28 @@ void EventConnectCloseCallback(uv_work_t *work, int status)
         return;
     }
     napi_handle_scope scope = NapiUtils::OpenScope(workWrapper->env);
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env),
-                                             NapiUtils::GetUndefined(workWrapper->env)};
+    std::pair<napi_value, napi_value> arg = { NapiUtils::GetUndefined(workWrapper->env),
+        NapiUtils::GetUndefined(workWrapper->env) };
     workWrapper->manager->Emit(workWrapper->type, arg);
     NapiUtils::CloseScope(workWrapper->env, scope);
     delete workWrapper;
     delete work;
 }
 
-void EventErrorCallback(uv_work_t *work, int status)
+void EventErrorCallback(uv_work_t* work, int status)
 {
     (void)status;
     if (work == nullptr) {
         NETSTACK_LOGE("work is nullptr");
         return;
     }
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     if (workWrapper == nullptr) {
         NETSTACK_LOGE("workWrapper is nullptr");
         delete work;
         return;
     }
-    std::shared_ptr<Monitor::ErrorRecvParma> errorRecvParma(static_cast<Monitor::ErrorRecvParma *>(workWrapper->data));
+    std::shared_ptr<Monitor::ErrorRecvParma> errorRecvParma(static_cast<Monitor::ErrorRecvParma*>(workWrapper->data));
     if (errorRecvParma == nullptr) {
         NETSTACK_LOGE("monitor is nullptr");
         delete workWrapper;
@@ -181,7 +181,7 @@ void EventErrorCallback(uv_work_t *work, int status)
     napi_value errorString = NapiUtils::CreateStringUtf8(workWrapper->env, errorRecvParma->errorString_);
     NapiUtils::SetNamedProperty(workWrapper->env, obj, "errorNumber", errorNumber);
     NapiUtils::SetNamedProperty(workWrapper->env, obj, "errorString", errorString);
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
+    std::pair<napi_value, napi_value> arg = { NapiUtils::GetUndefined(workWrapper->env), obj };
     workWrapper->manager->Emit(workWrapper->type, arg);
     NapiUtils::CloseScope(workWrapper->env, scope);
     delete workWrapper;
@@ -193,16 +193,16 @@ Monitor::Monitor() {}
 
 Monitor::~Monitor() {}
 
-void Monitor::ParserEventForOn(const std::string event, TlsSocket::TLSSocket *tlsSocket, EventManager *manager)
+void Monitor::ParserEventForOn(const std::string event, TlsSocket::TLSSocket* tlsSocket, EventManager* manager)
 {
     if (event == EVENT_MESSAGE) {
         tlsSocket->OnMessage([this, manager](auto data, auto remoteInfo) {
-            MessageRecvParma *messageRecvParma = new MessageRecvParma();
+            MessageRecvParma* messageRecvParma = new MessageRecvParma();
             messageRecvParma->data_ = data;
             messageRecvParma->remoteInfo_ = remoteInfo;
             if (EventManager::IsManagerValid(manager)) {
-                manager->SetQueueData(reinterpret_cast<void *>(messageRecvParma));
-                manager->EmitByUv(std::string(EVENT_MESSAGE), reinterpret_cast<void *>(manager), EventMessageCallback);
+                manager->SetQueueData(reinterpret_cast<void*>(messageRecvParma));
+                manager->EmitByUv(std::string(EVENT_MESSAGE), reinterpret_cast<void*>(manager), EventMessageCallback);
             }
         });
     }
@@ -222,11 +222,11 @@ void Monitor::ParserEventForOn(const std::string event, TlsSocket::TLSSocket *tl
     }
     if (event == EVENT_ERROR) {
         tlsSocket->OnError([this, manager](auto errorNumber, auto errorString) {
-            ErrorRecvParma *errorRecvParma = new ErrorRecvParma();
+            ErrorRecvParma* errorRecvParma = new ErrorRecvParma();
             errorRecvParma->errorNumber_ = errorNumber;
             errorRecvParma->errorString_ = errorString;
             if (EventManager::IsManagerValid(manager)) {
-                manager->EmitByUv(std::string(EVENT_ERROR), static_cast<void *>(errorRecvParma), EventErrorCallback);
+                manager->EmitByUv(std::string(EVENT_ERROR), static_cast<void*>(errorRecvParma), EventErrorCallback);
             }
         });
     }
@@ -236,7 +236,7 @@ napi_value Monitor::On(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
     if (paramsCount == PARAM_OPTION) {
         return NapiUtils::GetUndefined(env);
@@ -249,13 +249,13 @@ napi_value Monitor::On(napi_env env, napi_callback_info info)
             return NapiUtils::GetUndefined(env);
         }
     }
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    auto tlsSocket = reinterpret_cast<TLSSocket *>(manager->GetData());
+    auto tlsSocket = reinterpret_cast<TLSSocket*>(manager->GetData());
     if (tlsSocket == nullptr) {
         NETSTACK_LOGE("tlsSocket is null");
         return NapiUtils::GetUndefined(env);
@@ -271,7 +271,7 @@ napi_value Monitor::On(napi_env env, napi_callback_info info)
     return NapiUtils::GetUndefined(env);
 }
 
-void Monitor::ParserEventForOff(const std::string event, TLSSocket *tlsSocket)
+void Monitor::ParserEventForOff(const std::string event, TLSSocket* tlsSocket)
 {
     if (event == EVENT_MESSAGE) {
         tlsSocket->OffMessage();
@@ -291,7 +291,7 @@ napi_value Monitor::Off(napi_env env, napi_callback_info info)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
     if (paramsCount == PARAM_OPTION) {
         return NapiUtils::GetUndefined(env);
@@ -305,13 +305,13 @@ napi_value Monitor::Off(napi_env env, napi_callback_info info)
             return NapiUtils::GetUndefined(env);
         }
     }
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager == nullptr) {
         NETSTACK_LOGE("manager is nullptr");
         return NapiUtils::GetUndefined(env);
     }
-    auto tlsSocket = reinterpret_cast<TLSSocket *>(manager->GetData());
+    auto tlsSocket = reinterpret_cast<TLSSocket*>(manager->GetData());
     if (tlsSocket == nullptr) {
         NETSTACK_LOGE("tlsSocket is null");
         return NapiUtils::GetUndefined(env);

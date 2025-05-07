@@ -33,6 +33,7 @@ using UpdateCardDataCallback = std::function<void(const std::string&)>;
 
 class ACE_EXPORT FormFrontendDelegateDeclarative : public FrontendDelegateDeclarative {
     DECLARE_ACE_TYPE(FormFrontendDelegateDeclarative, FrontendDelegateDeclarative);
+
 public:
     FormFrontendDelegateDeclarative(const RefPtr<TaskExecutor>& taskExecutor, const LoadJsCallback& loadCallback,
         const JsMessageDispatcherSetterCallback& transferCallback, const EventCallback& asyncEventCallback,
@@ -41,8 +42,7 @@ public:
         const DestroyApplicationCallback& destroyApplicationCallback,
         const UpdateApplicationStateCallback& updateApplicationStateCallback, const TimerCallback& timerCallback,
         const MediaQueryCallback& mediaQueryCallback, const LayoutInspectorCallback& layoutInspectorCallback,
-        const DrawInspectorCallback& drawInspectorCallback,
-		const RequestAnimationCallback& requestAnimationCallback,
+        const DrawInspectorCallback& drawInspectorCallback, const RequestAnimationCallback& requestAnimationCallback,
         const JsCallback& jsCallback, const OnWindowDisplayModeChangedCallBack& onWindowDisplayModeChangedCallBack,
         const OnConfigurationUpdatedCallBack& onConfigurationUpdatedCallBack,
         const OnSaveAbilityStateCallBack& onSaveAbilityStateCallBack,
@@ -51,24 +51,15 @@ public:
         const OnStartContinuationCallBack& onStartContinuationCallBack,
         const OnCompleteContinuationCallBack& onCompleteContinuationCallBack,
         const OnRemoteTerminatedCallBack& onRemoteTerminatedCallBack, const OnSaveDataCallBack& onSaveDataCallBack,
-        const OnRestoreDataCallBack& onRestoreDataCallBack, const ExternalEventCallback& externalEventCallback) :
-            FrontendDelegateDeclarative(taskExecutor, loadCallback, transferCallback, asyncEventCallback,
-              syncEventCallback, updatePageCallback,
-                resetLoadingPageCallback, destroyPageCallback,
-              destroyApplicationCallback,
-                updateApplicationStateCallback, timerCallback,
-                mediaQueryCallback, layoutInspectorCallback,
-				drawInspectorCallback,
-				requestAnimationCallback,
-                jsCallback, onWindowDisplayModeChangedCallBack,
-                onConfigurationUpdatedCallBack,
-                onSaveAbilityStateCallBack,
-              onRestoreAbilityStateCallBack, onNewWantCallBack,
-                onMemoryLevelCallBack,
-                onStartContinuationCallBack,
-              onCompleteContinuationCallBack,
-                onRemoteTerminatedCallBack, onSaveDataCallBack,
-                onRestoreDataCallBack, externalEventCallback)
+        const OnRestoreDataCallBack& onRestoreDataCallBack, const ExternalEventCallback& externalEventCallback)
+        : FrontendDelegateDeclarative(taskExecutor, loadCallback, transferCallback, asyncEventCallback,
+              syncEventCallback, updatePageCallback, resetLoadingPageCallback, destroyPageCallback,
+              destroyApplicationCallback, updateApplicationStateCallback, timerCallback, mediaQueryCallback,
+              layoutInspectorCallback, drawInspectorCallback, requestAnimationCallback, jsCallback,
+              onWindowDisplayModeChangedCallBack, onConfigurationUpdatedCallBack, onSaveAbilityStateCallBack,
+              onRestoreAbilityStateCallBack, onNewWantCallBack, onMemoryLevelCallBack, onStartContinuationCallBack,
+              onCompleteContinuationCallBack, onRemoteTerminatedCallBack, onSaveDataCallBack, onRestoreDataCallBack,
+              externalEventCallback)
     {}
 
     ~FormFrontendDelegateDeclarative() override;

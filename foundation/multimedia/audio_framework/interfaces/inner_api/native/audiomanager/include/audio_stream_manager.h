@@ -32,7 +32,7 @@ public:
      * @param rendererChangeInfo Contains the renderer state information.
      */
     virtual void OnRendererStateChange(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) = 0;
+        const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) = 0;
 };
 
 class DeviceChangeWithInfoCallback {
@@ -40,10 +40,10 @@ public:
     virtual ~DeviceChangeWithInfoCallback() = default;
 
     virtual void OnDeviceChangeWithInfo(
-        const uint32_t sessionId, const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReasonExt reason) = 0;
+        const uint32_t sessionId, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReasonExt reason) = 0;
 
-    virtual void OnRecreateStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason) = 0;
+    virtual void OnRecreateStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason) = 0;
 };
 
 class AudioCapturerStateChangeCallback {
@@ -55,7 +55,7 @@ public:
      * @param capturerChangeInfo Contains the renderer state information.
      */
     virtual void OnCapturerStateChange(
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) = 0;
+        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) = 0;
     std::mutex cbMutex_;
 };
 
@@ -68,14 +68,14 @@ public:
      *
      * @param streamSetStateEventInternal Contains the set even information.
      */
-    virtual void PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) = 0;
+    virtual void PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal) = 0;
 
-     /**
+    /**
      * Resumed Stream was controlled by system application
      *
      * @param streamSetStateEventInternal Contains the set even information.
      */
-    virtual void ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) = 0;
+    virtual void ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal) = 0;
 
     /**
      * Set low power volume was controlled by system application
@@ -89,7 +89,7 @@ public:
      *
      * @param volume volume value.
      */
-    virtual void GetLowPowerVolumeImpl(float &volume) = 0;
+    virtual void GetLowPowerVolumeImpl(float& volume) = 0;
 
     /**
      * Set Stream into a specified Offload state
@@ -110,7 +110,7 @@ public:
      *
      * @param volume volume value.
      */
-    virtual void GetSingleStreamVolumeImpl(float &volume) = 0;
+    virtual void GetSingleStreamVolumeImpl(float& volume) = 0;
 };
 
 class AudioStreamManager {
@@ -118,7 +118,7 @@ public:
     AudioStreamManager() = default;
     virtual ~AudioStreamManager() = default;
 
-    static AudioStreamManager *GetInstance();
+    static AudioStreamManager* GetInstance();
 
     /**
      * @brief Registers the renderer event callback listener.
@@ -129,8 +129,8 @@ public:
      * @since 9
      * @deprecated since 12
      */
-    int32_t RegisterAudioRendererEventListener(const int32_t clientPid,
-                                              const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
+    int32_t RegisterAudioRendererEventListener(
+        const int32_t clientPid, const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
 
     /**
      * @brief Unregisters the renderer event callback listener.
@@ -151,7 +151,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t RegisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
+    int32_t RegisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
 
     /**
      * @brief Unregisters the renderer event callback listener.
@@ -161,7 +161,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t UnregisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
+    int32_t UnregisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
 
     /**
      * @brief Registers the capturer event callback listener.
@@ -171,8 +171,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 9
      */
-    int32_t RegisterAudioCapturerEventListener(const int32_t clientPid,
-        const std::shared_ptr<AudioCapturerStateChangeCallback> &callback);
+    int32_t RegisterAudioCapturerEventListener(
+        const int32_t clientPid, const std::shared_ptr<AudioCapturerStateChangeCallback>& callback);
 
     /**
      * @brief Unregisters the capturer event callback listener.
@@ -193,7 +193,7 @@ public:
      * @since 9
      */
     int32_t GetCurrentRendererChangeInfos(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
 
     /**
      * @brief Get current capturer change Infos.
@@ -204,7 +204,7 @@ public:
      * @since 9
      */
     int32_t GetCurrentCapturerChangeInfos(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos);
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos);
 
     /**
      * @brief Is audio renderer low latency supported.
@@ -213,7 +213,7 @@ public:
      * @return Returns <b>true</b> if the timestamp is successfully obtained; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool IsAudioRendererLowLatencySupported(const AudioStreamInfo &audioStreamInfo);
+    bool IsAudioRendererLowLatencySupported(const AudioStreamInfo& audioStreamInfo);
 
     /**
      * @brief Get Audio Effect Infos.
@@ -223,7 +223,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 9
      */
-    int32_t GetEffectInfoArray(AudioSceneEffectInfo &audioSceneEffectInfo, StreamUsage streamUsage);
+    int32_t GetEffectInfoArray(AudioSceneEffectInfo& audioSceneEffectInfo, StreamUsage streamUsage);
 
     /**
      * @brief Is stream active.
@@ -241,17 +241,15 @@ public:
      * @return The sampling rate for output.
      * @since 11
      */
-    int32_t GetHardwareOutputSamplingRate(sptr<AudioDeviceDescriptor> &desc);
+    int32_t GetHardwareOutputSamplingRate(sptr<AudioDeviceDescriptor>& desc);
 
 private:
     std::mutex rendererStateChangeCallbacksMutex_;
     std::vector<std::shared_ptr<AudioRendererStateChangeCallback>> rendererStateChangeCallbacks_;
 };
 
-static const std::map<std::string, AudioEffectMode> effectModeMap = {
-    {"EFFECT_NONE", EFFECT_NONE},
-    {"EFFECT_DEFAULT", EFFECT_DEFAULT}
-};
+static const std::map<std::string, AudioEffectMode> effectModeMap = { { "EFFECT_NONE", EFFECT_NONE },
+    { "EFFECT_DEFAULT", EFFECT_DEFAULT } };
 } // namespace AudioStandard
 } // namespace OHOS
 #endif // ST_AUDIO_STREAM_MANAGER_H

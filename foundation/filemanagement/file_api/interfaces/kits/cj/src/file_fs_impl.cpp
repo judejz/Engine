@@ -50,7 +50,7 @@ std::tuple<int, FileInfo> ParseFile(std::string file)
     return { SUCCESS_CODE, FileInfo { true, move(filePath), {} } };
 };
 
-int CheckFsStat(const FileInfo &fileInfo, uv_fs_t* req)
+int CheckFsStat(const FileInfo& fileInfo, uv_fs_t* req)
 {
     if (fileInfo.isPath) {
         int ret = uv_fs_stat(nullptr, req, fileInfo.path.get(), nullptr);
@@ -70,11 +70,11 @@ int CheckFsStat(const FileInfo &fileInfo, uv_fs_t* req)
 
 std::tuple<int, uv_stat_t*> GetUvStat(const FileInfo& fileInfo)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!stat_req) {
         LOGE("Failed to request heap memory.");
-        return {ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
     auto state = CheckFsStat(fileInfo, stat_req.get());
     if (state != SUCCESS_CODE) {
@@ -82,9 +82,9 @@ std::tuple<int, uv_stat_t*> GetUvStat(const FileInfo& fileInfo)
     }
     uv_stat_t* tempBuf = new (std::nothrow) uv_stat_t(stat_req->statbuf);
     if (!tempBuf) {
-        return {ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
-    return {SUCCESS_CODE, tempBuf};
+    return { SUCCESS_CODE, tempBuf };
 }
 
 std::tuple<bool, FileInfo, int> ParseRandomFile(std::string file)
@@ -106,26 +106,26 @@ std::tuple<bool, FileInfo, int> ParseRandomFile(std::string file)
     return { true, FileInfo { true, move(filePath), move(fdg) }, ERRNO_NOERR };
 }
 
-std::tuple<int, bool> GetFsAccess(const FileInfo &fileInfo)
+std::tuple<int, bool> GetFsAccess(const FileInfo& fileInfo)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!stat_req) {
         LOGE("Failed to request heap memory.");
-        return {ENOMEM, false};
+        return { ENOMEM, false };
     }
     bool isAccess = false;
     int ret = uv_fs_access(nullptr, stat_req.get(), fileInfo.path.get(), 0, nullptr);
     if (ret < 0 && (std::string_view(uv_err_name(ret)) != "ENOENT")) {
         LOGE("Failed to access file by path");
-        return {ret, false};
+        return { ret, false };
     }
     if (ret == 0) {
         isAccess = true;
     }
-    return {SUCCESS_CODE, isAccess};
+    return { SUCCESS_CODE, isAccess };
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace CJSystemapi {
@@ -135,19 +135,19 @@ std::tuple<int, sptr<StatImpl>> FileFsImpl::Stat(int32_t file)
     auto [fileState, fileInfo] = ParseFile(file);
 
     if (fileState != SUCCESS_CODE) {
-        return {GetErrorCode(fileState), nullptr};
+        return { GetErrorCode(fileState), nullptr };
     }
     auto [statState, stat] = GetUvStat(fileInfo);
     if (statState != SUCCESS_CODE) {
-        return {GetErrorCode(statState), nullptr};
+        return { GetErrorCode(statState), nullptr };
     }
     auto nativeStat = FFIData::Create<StatImpl>(*stat);
-    delete(stat);
+    delete (stat);
     stat = nullptr;
     if (!nativeStat) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, nativeStat};
+    return { SUCCESS_CODE, nativeStat };
 }
 
 std::tuple<int32_t, sptr<StatImpl>> FileFsImpl::Stat(std::string file)
@@ -156,20 +156,20 @@ std::tuple<int32_t, sptr<StatImpl>> FileFsImpl::Stat(std::string file)
 
     if (fileState != SUCCESS_CODE) {
         LOGE("ParseFile false, please check the file path!");
-        return {GetErrorCode(fileState), nullptr};
+        return { GetErrorCode(fileState), nullptr };
     }
     auto [statState, stat] = GetUvStat(fileInfo);
     if (statState != SUCCESS_CODE) {
         LOGE("Failed to getUvStat file by fileInfo");
-        return {GetErrorCode(statState), nullptr};
+        return { GetErrorCode(statState), nullptr };
     }
     auto nativeStat = FFIData::Create<StatImpl>(*stat);
-    delete(stat);
+    delete (stat);
     stat = nullptr;
     if (!nativeStat) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, nativeStat};
+    return { SUCCESS_CODE, nativeStat };
 }
 
 std::tuple<int32_t, sptr<StreamImpl>> FileFsImpl::CreateStream(std::string path, std::string mode)
@@ -177,13 +177,13 @@ std::tuple<int32_t, sptr<StreamImpl>> FileFsImpl::CreateStream(std::string path,
     std::unique_ptr<FILE, decltype(&fclose)> fp = { fopen(path.c_str(), mode.c_str()), fclose };
     if (!fp) {
         LOGE("Failed to fdopen file by path");
-        return {GetErrorCode(errno), nullptr};
+        return { GetErrorCode(errno), nullptr };
     }
     auto nativeStream = FFIData::Create<StreamImpl>(std::move(fp));
     if (!nativeStream) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, nativeStream};
+    return { SUCCESS_CODE, nativeStream };
 }
 
 std::tuple<int32_t, sptr<StreamImpl>> FileFsImpl::FdopenStream(int32_t fd, std::string mode)
@@ -191,86 +191,86 @@ std::tuple<int32_t, sptr<StreamImpl>> FileFsImpl::FdopenStream(int32_t fd, std::
     LOGI("FS_TEST::FileFsImpl::FdopenStream start");
     if (fd < 0) {
         LOGE("Invalid fd");
-        return {GetErrorCode(EINVAL), nullptr};
+        return { GetErrorCode(EINVAL), nullptr };
     }
     unique_ptr<FILE, decltype(&fclose)> fp = { fdopen(fd, mode.c_str()), fclose };
     if (!fp) {
         LOGE("Failed to fdopen file by fd:%{public}d", fd);
-        return {GetErrorCode(errno), nullptr};
+        return { GetErrorCode(errno), nullptr };
     }
     auto nativeStream = FFIData::Create<StreamImpl>(std::move(fp));
     if (!nativeStream) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, nativeStream};
+    return { SUCCESS_CODE, nativeStream };
 }
 
 std::tuple<int32_t, sptr<StatImpl>> FileFsImpl::Lstat(std::string path)
 {
     LOGI("FS_TEST::FileFsImpl::Lstat start");
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> lstat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> lstat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!lstat_req) {
         LOGE("Failed to request heap memory.");
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
     int ret = uv_fs_lstat(nullptr, lstat_req.get(), path.c_str(), nullptr);
     if (ret < 0) {
         LOGE("Failed to get stat of file, ret: %{public}d", ret);
-        return {GetErrorCode(ret), nullptr};
+        return { GetErrorCode(ret), nullptr };
     }
     auto nativeStat = FFIData::Create<StatImpl>(lstat_req->statbuf);
     if (!nativeStat) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, nativeStat};
+    return { SUCCESS_CODE, nativeStat };
 }
 
-std::tuple<int32_t, sptr<RandomAccessFileImpl>> FileFsImpl::CreateRandomAccessFileSync(std::string file,
-    unsigned int mode)
+std::tuple<int32_t, sptr<RandomAccessFileImpl>> FileFsImpl::CreateRandomAccessFileSync(
+    std::string file, unsigned int mode)
 {
     auto [succ, fileInfo, err] = ParseRandomFile(file);
     if (!succ) {
         LOGE("Error because %{public}d", err);
-        return {GetErrorCode(err), nullptr};
+        return { GetErrorCode(err), nullptr };
     }
- 
+
     if (fileInfo.isPath) {
         if (mode < 0) {
             LOGE("Invalid flags");
-            return {GetErrorCode(EINVAL), nullptr};
+            return { GetErrorCode(EINVAL), nullptr };
         }
         unsigned int flags = static_cast<unsigned int>(mode);
         CommonFunc::ConvertCjFlags(flags);
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = { new (std::nothrow) uv_fs_t,
+            CommonFunc::FsReqCleanup };
         if (!open_req) {
             LOGE("Failed to request heap memory.");
-            return {GetErrorCode(ENOMEM), nullptr};
+            return { GetErrorCode(ENOMEM), nullptr };
         }
- 
-        int ret = uv_fs_open(nullptr, open_req.get(), fileInfo.path.get(), flags, S_IRUSR |
-            S_IWUSR | S_IRGRP | S_IWGRP, NULL);
+
+        int ret = uv_fs_open(
+            nullptr, open_req.get(), fileInfo.path.get(), flags, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, NULL);
         if (ret < 0) {
             LOGE("Faile in fs_open %{public}d", ret);
-            return {GetErrorCode(ret), nullptr};
+            return { GetErrorCode(ret), nullptr };
         }
         fileInfo.fdg->SetFD(open_req.get()->result, false);
     }
     std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> ptr =
-            std::make_shared<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity>();
+        std::make_shared<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity>();
     ptr->fd.swap(fileInfo.fdg);
     ptr->filePointer = 0;
     auto randomAccessFileImpl = FFIData::Create<RandomAccessFileImpl>(std::move(ptr));
     if (!randomAccessFileImpl) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, randomAccessFileImpl};
+    return { SUCCESS_CODE, randomAccessFileImpl };
 }
 
-std::tuple<int32_t, sptr<RandomAccessFileImpl>> FileFsImpl::CreateRandomAccessFileSync(sptr<FileEntity> entity,
-    unsigned int mode)
+std::tuple<int32_t, sptr<RandomAccessFileImpl>> FileFsImpl::CreateRandomAccessFileSync(
+    sptr<FileEntity> entity, unsigned int mode)
 {
     auto fd = entity->fd_.get()->GetFD();
     FileInfo fileInfo;
@@ -281,12 +281,12 @@ std::tuple<int32_t, sptr<RandomAccessFileImpl>> FileFsImpl::CreateRandomAccessFi
     auto dupFd = dup(fd);
     if (dupFd < 0) {
         HILOGE("Failed to get valid fd, fail reason: %{public}s, fd: %{public}d", strerror(errno), fd);
-        return { GetErrorCode(EINVAL), nullptr};
+        return { GetErrorCode(EINVAL), nullptr };
     }
     auto fdg = CreateUniquePtr<DistributedFS::FDGuard>(dupFd, false);
     if (fdg == nullptr) {
         HILOGE("Failed to request heap memory.");
-        return { GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
     fileInfo = FileInfo { false, nullptr, move(fdg) };
     std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> ptr =
@@ -295,9 +295,9 @@ std::tuple<int32_t, sptr<RandomAccessFileImpl>> FileFsImpl::CreateRandomAccessFi
     ptr->filePointer = 0;
     auto randomAccessFileImpl = FFIData::Create<RandomAccessFileImpl>(std::move(ptr));
     if (!randomAccessFileImpl) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, randomAccessFileImpl};
+    return { SUCCESS_CODE, randomAccessFileImpl };
 }
 
 int FileFsImpl::Mkdir(std::string path, bool recursion, bool isTwoArgs)
@@ -313,8 +313,8 @@ int FileFsImpl::Mkdir(std::string path, bool recursion, bool isTwoArgs)
         return SUCCESS_CODE;
     }
 #endif
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> mkdir_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> mkdir_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!mkdir_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -326,11 +326,11 @@ int FileFsImpl::Mkdir(std::string path, bool recursion, bool isTwoArgs)
     }
     return SUCCESS_CODE;
 }
- 
+
 int FileFsImpl::Rmdir(std::string path)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> scandir_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> scandir_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!scandir_req) {
         return GetErrorCode(ENOMEM);
     }
@@ -344,8 +344,8 @@ int FileFsImpl::Rmdir(std::string path)
     while (uv_fs_scandir_next(scandir_req.get(), &dent) != UV_EOF) {
         string filePath = path + "/" + string(dent.name);
         if (dent.type == UV_DIRENT_FILE) {
-            std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> unlink_req = {
-                new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+            std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> unlink_req = { new (std::nothrow) uv_fs_t,
+                CommonFunc::FsReqCleanup };
             if (!unlink_req) {
                 HILOGE("Failed to request heap memory.");
                 return GetErrorCode(ENOMEM);
@@ -362,8 +362,8 @@ int FileFsImpl::Rmdir(std::string path)
             }
         }
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> rmdir_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> rmdir_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!rmdir_req) {
         LOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -375,11 +375,11 @@ int FileFsImpl::Rmdir(std::string path)
     }
     return SUCCESS_CODE;
 }
- 
+
 int FileFsImpl::Rename(std::string oldPath, std::string newPath)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> rename_req = {
-        new uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> rename_req = { new uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!rename_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -391,11 +391,11 @@ int FileFsImpl::Rename(std::string oldPath, std::string newPath)
     }
     return SUCCESS_CODE;
 }
- 
+
 int FileFsImpl::Unlink(std::string path)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> unlink_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> unlink_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!unlink_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -408,10 +408,10 @@ int FileFsImpl::Unlink(std::string path)
     return SUCCESS_CODE;
 }
 
-static int RecurMoveDir(const string &srcPath, const string &destPath, const int mode,
-    deque<struct ConflictFiles> &errfiles);
+static int RecurMoveDir(
+    const string& srcPath, const string& destPath, const int mode, deque<struct ConflictFiles>& errfiles);
 
-static tuple<bool, bool> JudgeExistAndEmpty(const string &path)
+static tuple<bool, bool> JudgeExistAndEmpty(const string& path)
 {
     filesystem::path pathName(path);
     if (filesystem::exists(pathName)) {
@@ -423,7 +423,7 @@ static tuple<bool, bool> JudgeExistAndEmpty(const string &path)
     return { false, false };
 }
 
-static int RmDirectory(const string &path)
+static int RmDirectory(const string& path)
 {
     filesystem::path pathName(path);
     if (filesystem::exists(pathName)) {
@@ -437,10 +437,10 @@ static int RmDirectory(const string &path)
     return ERRNO_NOERR;
 }
 
-static int RestoreTime(const string &srcPath, const string &destPath)
+static int RestoreTime(const string& srcPath, const string& destPath)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -451,11 +451,11 @@ static int RestoreTime(const string &srcPath, const string &destPath)
         return ret;
     }
     double atime = static_cast<double>(stat_req->statbuf.st_atim.tv_sec) +
-        static_cast<double>(stat_req->statbuf.st_atim.tv_nsec) / NS;
+                   static_cast<double>(stat_req->statbuf.st_atim.tv_nsec) / NS;
     double mtime = static_cast<double>(stat_req->statbuf.st_mtim.tv_sec) +
-        static_cast<double>(stat_req->statbuf.st_mtim.tv_nsec) / NS;
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> utime_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+                   static_cast<double>(stat_req->statbuf.st_mtim.tv_nsec) / NS;
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> utime_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!utime_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -473,7 +473,7 @@ struct NameListArg {
     int num;
 };
 
-static void Deleter(struct NameListArg *arg)
+static void Deleter(struct NameListArg* arg)
 {
     for (int i = 0; i < arg->num; i++) {
         delete (arg->namelist)[i];
@@ -483,7 +483,7 @@ static void Deleter(struct NameListArg *arg)
     arg->namelist = nullptr;
 }
 
-static int32_t FilterFunc(const struct dirent *filename)
+static int32_t FilterFunc(const struct dirent* filename)
 {
     if (string_view(filename->d_name) == "." || string_view(filename->d_name) == "..") {
         return FILE_DISMATCH;
@@ -502,8 +502,7 @@ static int RemovePath(const string& pathStr)
     return ERRNO_NOERR;
 }
 
-
-static int RenameDir(const string &src, const string &dest, const int mode, deque<struct ConflictFiles> &errfiles)
+static int RenameDir(const string& src, const string& dest, const int mode, deque<struct ConflictFiles>& errfiles)
 {
     filesystem::path destPath(dest);
     if (filesystem::exists(destPath)) {
@@ -532,7 +531,7 @@ static int RenameDir(const string &src, const string &dest, const int mode, dequ
     return ERRNO_NOERR;
 }
 
-static int CopyAndDeleteFile(const string &src, const string &dest)
+static int CopyAndDeleteFile(const string& src, const string& dest)
 {
     filesystem::path dstPath(dest);
     if (filesystem::exists(dstPath)) {
@@ -556,7 +555,7 @@ static int CopyAndDeleteFile(const string &src, const string &dest)
     return RemovePath(src);
 }
 
-static int RenameFile(const string &src, const string &dest, const int mode, deque<struct ConflictFiles> &errfiles)
+static int RenameFile(const string& src, const string& dest, const int mode, deque<struct ConflictFiles>& errfiles)
 {
     filesystem::path dstPath(dest);
     if (filesystem::exists(dstPath)) {
@@ -579,8 +578,8 @@ static int RenameFile(const string &src, const string &dest, const int mode, deq
     return errCode.value();
 }
 
-static int RecurMoveDir(const string &srcPath, const string &destPath, const int mode,
-    deque<struct ConflictFiles> &errfiles)
+static int RecurMoveDir(
+    const string& srcPath, const string& destPath, const int mode, deque<struct ConflictFiles>& errfiles)
 {
     filesystem::path dpath(destPath);
     if (!filesystem::is_directory(dpath)) {
@@ -588,7 +587,7 @@ static int RecurMoveDir(const string &srcPath, const string &destPath, const int
         return ERRNO_NOERR;
     }
 
-    unique_ptr<struct NameListArg, decltype(Deleter)*> ptr = {new struct NameListArg, Deleter};
+    unique_ptr<struct NameListArg, decltype(Deleter)*> ptr = { new struct NameListArg, Deleter };
     if (!ptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -625,8 +624,8 @@ static int RecurMoveDir(const string &srcPath, const string &destPath, const int
     return ERRNO_NOERR;
 }
 
-static int MoveDirFunc(const string &src, const string &dest, const int mode,
-    std::deque<struct ConflictFiles> &errfiles)
+static int MoveDirFunc(
+    const string& src, const string& dest, const int mode, std::deque<struct ConflictFiles>& errfiles)
 {
     size_t found = string(src).rfind('/');
     if (found == std::string::npos) {
@@ -669,7 +668,7 @@ static int MoveDirFunc(const string &src, const string &dest, const int mode,
 
 static CConflictFiles* DequeToCConflict(std::deque<struct ConflictFiles> errfiles)
 {
-    CConflictFiles* result = new(std::nothrow) CConflictFiles[errfiles.size()];
+    CConflictFiles* result = new (std::nothrow) CConflictFiles[errfiles.size()];
     if (result == nullptr) {
         return nullptr;
     }
@@ -784,13 +783,13 @@ RetDataI64 FileFsImpl::Read(int32_t fd, char* buf, int64_t bufLen, size_t length
     auto [state, buff, len, offsetResult] = GetReadArg(static_cast<size_t>(bufLen), length, offset);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {GetErrorCode(state), 0};
+        return { GetErrorCode(state), 0 };
     }
 
-    uv_buf_t buffer = uv_buf_init(static_cast<char *>(buf), static_cast<unsigned int>(len));
+    uv_buf_t buffer = uv_buf_init(static_cast<char*>(buf), static_cast<unsigned int>(len));
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!read_req) {
         LOGE("Failed to request heap memory.");
         ret.code = ENOMEM;
@@ -811,7 +810,7 @@ RetDataI64 FileFsImpl::ReadCur(int32_t fd, char* buf, int64_t bufLen, size_t len
 {
     LOGI("FS_TEST::FileFsImpl::Read start");
     RetDataI64 ret = { .code = EINVAL, .data = 0 };
-    
+
     if (!CheckReadArgs(fd, buf, bufLen, length, 0)) {
         return ret;
     }
@@ -819,13 +818,13 @@ RetDataI64 FileFsImpl::ReadCur(int32_t fd, char* buf, int64_t bufLen, size_t len
     auto [state, buff, len, offsetResult] = GetReadArg(static_cast<size_t>(bufLen), length, 0);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {GetErrorCode(state), 0};
+        return { GetErrorCode(state), 0 };
     }
 
-    uv_buf_t buffer = uv_buf_init(static_cast<char *>(buf), static_cast<unsigned int>(len));
+    uv_buf_t buffer = uv_buf_init(static_cast<char*>(buf), static_cast<unsigned int>(len));
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!read_req) {
         LOGE("Failed to request heap memory.");
         ret.code = ENOMEM;
@@ -859,16 +858,15 @@ RetDataI64 FileFsImpl::Write(int32_t fd, char* buf, size_t length, int64_t offse
         return ret;
     }
 
-    auto [state, bufGuard, buff, len, offsetResult] =
-        FileFs::GetWriteArg(buf, length, offset, encode);
+    auto [state, bufGuard, buff, len, offsetResult] = FileFs::GetWriteArg(buf, length, offset, encode);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {state, 0};
+        return { state, 0 };
     }
 
-    uv_buf_t buffer = uv_buf_init(static_cast<char *>(buff), static_cast<unsigned int>(len));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> write_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    uv_buf_t buffer = uv_buf_init(static_cast<char*>(buff), static_cast<unsigned int>(len));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> write_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!write_req) {
         LOGE("Failed to request heap memory.");
         ret.code = ENOMEM;
@@ -898,16 +896,15 @@ RetDataI64 FileFsImpl::WriteCur(int32_t fd, char* buf, size_t length, std::strin
         return ret;
     }
 
-    auto [state, bufGuard, buff, len, offsetResult] =
-        FileFs::GetWriteArg(buf, length, 0, encode);
+    auto [state, bufGuard, buff, len, offsetResult] = FileFs::GetWriteArg(buf, length, 0, encode);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {state, 0};
+        return { state, 0 };
     }
-    
-    uv_buf_t buffer = uv_buf_init(static_cast<char *>(buff), static_cast<unsigned int>(len));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> write_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+
+    uv_buf_t buffer = uv_buf_init(static_cast<char*>(buff), static_cast<unsigned int>(len));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> write_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!write_req) {
         LOGE("Failed to request heap memory.");
         ret.code = ENOMEM;
@@ -927,15 +924,15 @@ RetDataI64 FileFsImpl::WriteCur(int32_t fd, char* buf, size_t length, std::strin
 std::tuple<int32_t, bool> FileFsImpl::Access(std::string path)
 {
     auto [fileState, fileInfo] = ParseFile(path);
- 
+
     if (fileState != SUCCESS_CODE) {
-        return {GetErrorCode(ENOMEM), false};
+        return { GetErrorCode(ENOMEM), false };
     }
     auto [accessState, access] = GetFsAccess(fileInfo);
     if (accessState < 0) {
-        return {GetErrorCode(accessState), false};
+        return { GetErrorCode(accessState), false };
     }
-    return {SUCCESS_CODE, access};
+    return { SUCCESS_CODE, access };
 }
 
 int FileFsImpl::Truncate(std::string file, int64_t len)
@@ -947,19 +944,19 @@ int FileFsImpl::Truncate(std::string file, int64_t len)
     if (len < 0) {
         return GetErrorCode(EINVAL);
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!open_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
     }
-    int ret = uv_fs_open(nullptr, open_req.get(), fileInfo.path.get(), O_RDWR,
-        S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+    int ret = uv_fs_open(
+        nullptr, open_req.get(), fileInfo.path.get(), O_RDWR, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
     if (ret < 0) {
         return GetErrorCode(ret);
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> ftruncate_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> ftruncate_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!ftruncate_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -981,8 +978,8 @@ int FileFsImpl::Truncate(int32_t fd, int64_t len)
     if (len < 0) {
         return GetErrorCode(EINVAL);
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> ftruncate_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> ftruncate_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!ftruncate_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -997,8 +994,8 @@ int FileFsImpl::Truncate(int32_t fd, int64_t len)
 
 static int CloseFd(int fd)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> close_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> close_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!close_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -1035,7 +1032,7 @@ int FileFsImpl::Close(int32_t file)
     } else {
         return GetErrorCode(EINVAL);
     }
-    
+
     return CloseCore(fileStruct);
 }
 
@@ -1045,10 +1042,10 @@ int FileFsImpl::Close(sptr<OHOS::CJSystemapi::FileFs::FileEntity> file)
     return CloseCore(fileStruct);
 }
 
-static int GetFileSize(const string &path, int64_t &offset)
+static int GetFileSize(const string& path, int64_t& offset)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -1067,18 +1064,18 @@ static int GetFileSize(const string &path, int64_t &offset)
 std::tuple<int32_t, sptr<ReadIteratorImpl>> FileFsImpl::ReadLines(char* file, std::string encoding)
 {
     if (encoding != "utf-8") {
-        return { GetErrorCode(EINVAL), nullptr};
+        return { GetErrorCode(EINVAL), nullptr };
     }
     auto iterator = ::ReaderIterator(file);
     if (iterator == nullptr) {
         HILOGE("Failed to read lines of the file, error: %{public}d", errno);
-        return { GetErrorCode(errno), nullptr};
+        return { GetErrorCode(errno), nullptr };
     }
     int64_t offset = 0;
     int ret = GetFileSize(file, offset);
     if (ret != 0) {
         HILOGE("Failed to get size of the file");
-        return { GetErrorCode(ret), nullptr};
+        return { GetErrorCode(ret), nullptr };
     }
     std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity> ptr =
         std::make_shared<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity>();
@@ -1086,9 +1083,9 @@ std::tuple<int32_t, sptr<ReadIteratorImpl>> FileFsImpl::ReadLines(char* file, st
     ptr->offset = offset;
     auto readIteratorImpl = FFIData::Create<ReadIteratorImpl>(std::move(ptr));
     if (!readIteratorImpl) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
-    return {SUCCESS_CODE, readIteratorImpl};
+    return { SUCCESS_CODE, readIteratorImpl };
 }
 
 static int ReadTextCheckArgs(int64_t offset, int64_t len, char* encoding)
@@ -1110,23 +1107,21 @@ static int ReadTextCheckArgs(int64_t offset, int64_t len, char* encoding)
 
 static int ReadTextOpenFile(const std::string& path)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup
-    };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (open_req == nullptr) {
         HILOGE("Failed to request heap memory.");
         return -ENOMEM;
     }
 
-    return uv_fs_open(nullptr, open_req.get(), path.c_str(), O_RDONLY,
-        S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+    return uv_fs_open(nullptr, open_req.get(), path.c_str(), O_RDONLY, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
 }
 
 static int ReadFromFile(int fd, int64_t offset, string& buffer)
 {
-    uv_buf_t readbuf = uv_buf_init(const_cast<char *>(buffer.c_str()), static_cast<unsigned int>(buffer.size()));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    uv_buf_t readbuf = uv_buf_init(const_cast<char*>(buffer.c_str()), static_cast<unsigned int>(buffer.size()));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (read_req == nullptr) {
         HILOGE("Failed to request heap memory.");
         return -ENOMEM;
@@ -1147,20 +1142,20 @@ RetDataCString FileFsImpl::ReadText(char* path, int64_t offset, bool hasLen, int
     int fd = ReadTextOpenFile(path);
     if (fd < 0) {
         HILOGE("Failed to open file by ret: %{public}d", fd);
-        retData.code =  GetErrorCode(errno);
+        retData.code = GetErrorCode(errno);
         return retData;
     }
     sfd.SetFD(fd);
     struct stat statbf;
     if ((!sfd) || (fstat(sfd.GetFD(), &statbf) < 0)) {
         HILOGE("Failed to get stat of file by fd: %{public}d", sfd.GetFD());
-        retData.code =  GetErrorCode(errno);
+        retData.code = GetErrorCode(errno);
         return retData;
     }
 
     if (offset > statbf.st_size) {
         HILOGE("Invalid offset: %{public}" PRIu64, offset);
-        retData.code =  GetErrorCode(EINVAL);
+        retData.code = GetErrorCode(EINVAL);
         return retData;
     }
 
@@ -1169,10 +1164,10 @@ RetDataCString FileFsImpl::ReadText(char* path, int64_t offset, bool hasLen, int
     int readRet = ReadFromFile(sfd.GetFD(), offset, buffer);
     if (readRet < 0) {
         HILOGE("Failed to read file by fd: %{public}d", sfd.GetFD());
-        retData.code =  GetErrorCode(errno);
+        retData.code = GetErrorCode(errno);
         return retData;
     }
-    char *value = static_cast<char*>(malloc((len + 1) * sizeof(char)));
+    char* value = static_cast<char*>(malloc((len + 1) * sizeof(char)));
     if (value == nullptr) {
         return retData;
     }
@@ -1189,8 +1184,8 @@ int FileFsImpl::Utimes(std::string path, double mtime)
         return GetErrorCode(EINVAL);
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
@@ -1202,15 +1197,15 @@ int FileFsImpl::Utimes(std::string path, double mtime)
         return GetErrorCode(ret);
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> utimes_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> utimes_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!utimes_req) {
         HILOGE("Failed to request heap memory.");
         return GetErrorCode(ENOMEM);
     }
 
     double atime = static_cast<double>(stat_req->statbuf.st_atim.tv_sec) +
-        static_cast<double>(stat_req->statbuf.st_atim.tv_nsec) / NS;
+                   static_cast<double>(stat_req->statbuf.st_atim.tv_nsec) / NS;
     ret = uv_fs_utime(nullptr, utimes_req.get(), path.c_str(), atime, mtime / MS, nullptr);
     if (ret < 0) {
         HILOGE("Failed to chang mtime of the file for %{public}d", ret);
@@ -1219,8 +1214,8 @@ int FileFsImpl::Utimes(std::string path, double mtime)
     return SUCCESS_CODE;
 }
 
-std::tuple<int32_t, sptr<WatcherImpl>> FileFsImpl::CreateWatcher(std::string path, uint32_t events,
-    void (*callback)(CWatchEvent))
+std::tuple<int32_t, sptr<WatcherImpl>> FileFsImpl::CreateWatcher(
+    std::string path, uint32_t events, void (*callback)(CWatchEvent))
 {
     std::shared_ptr<WatcherInfoArg> infoArg = std::make_shared<WatcherInfoArg>(callback);
     if (!WatcherImpl::GetInstance().CheckEventValid(events)) {
@@ -1231,7 +1226,7 @@ std::tuple<int32_t, sptr<WatcherImpl>> FileFsImpl::CreateWatcher(std::string pat
 
     auto watcherImpl = FFIData::Create<WatcherImpl>();
     if (!watcherImpl) {
-        return {GetErrorCode(ENOMEM), nullptr};
+        return { GetErrorCode(ENOMEM), nullptr };
     }
     watcherImpl->data_ = infoArg;
 
@@ -1243,10 +1238,10 @@ std::tuple<int32_t, sptr<WatcherImpl>> FileFsImpl::CreateWatcher(std::string pat
     bool ret = watcherImpl->AddWatcherInfo(infoArg->fileName, infoArg);
     if (!ret) {
         HILOGE("Failed to add watcher info.");
-        return {GetErrorCode(EINVAL), nullptr};
+        return { GetErrorCode(EINVAL), nullptr };
     }
-    return {SUCCESS_CODE, watcherImpl};
+    return { SUCCESS_CODE, watcherImpl };
 }
 
-} // CJSystemapi
+} // namespace CJSystemapi
 } // namespace OHOS

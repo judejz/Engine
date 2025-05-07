@@ -32,13 +32,15 @@ public:
     DECLARE_ACE_TYPE(WebObject, AceType)
 
 public:
-    WebObject(void* object) :
-        object_(Platform::JniEnvironment::MakeJavaGlobalRef(
-            Platform::JniEnvironment::GetInstance().GetJniEnv(), *(jobject *)object)) {}
+    WebObject(void* object)
+        : object_(Platform::JniEnvironment::MakeJavaGlobalRef(
+              Platform::JniEnvironment::GetInstance().GetJniEnv(), *(jobject*)object))
+    {}
     Platform::JniEnvironment::JavaGlobalRef& Get()
     {
         return object_;
     }
+
 private:
     Platform::JniEnvironment::JavaGlobalRef object_;
 };
@@ -65,7 +67,7 @@ std::string GetStringFromJNI(const jobject& obj, std::string funcName)
         return "";
     }
     jstring jsReturnString = (jstring)env->CallObjectMethod(obj, method);
-    const char *cReturnString = env->GetStringUTFChars(jsReturnString, JNI_FALSE);
+    const char* cReturnString = env->GetStringUTFChars(jsReturnString, JNI_FALSE);
     std::string returnString(cReturnString);
     env->ReleaseStringUTFChars(jsReturnString, cReturnString);
     return returnString;
@@ -243,7 +245,7 @@ std::vector<std::string> GetStringVectorFromJNI(const jobject& obj, std::string 
     }
     std::vector<std::string> strVector;
     jstring jstr = nullptr;
-    const char *str = nullptr;
+    const char* str = nullptr;
     jobjectArray jsReturnObjectArray = (jobjectArray)env->CallObjectMethod(obj, method);
     jsize arrayLength = env->GetArrayLength(jsReturnObjectArray);
     for (int index = 0; index < arrayLength; index++) {
@@ -274,62 +276,62 @@ void CallVoidMethodFromJNI(const jobject& obj, std::string funcName)
     }
     env->CallVoidMethod(obj, method);
 }
-}
+} // namespace JNI_TOOL
 
 class JniWebResourceRequestObject final : public WebResourceRequestObject {
 public:
-    std::map<std::string, std::string> GetRequestHeader(void *object);
-    std::string GetRequestUrl(void *object);
-    std::string GetMethod(void *object);
-    bool IsRequestGesture(void *object);
-    bool IsMainFrame(void *object);
-    bool IsRedirect(void *object);
+    std::map<std::string, std::string> GetRequestHeader(void* object);
+    std::string GetRequestUrl(void* object);
+    std::string GetMethod(void* object);
+    bool IsRequestGesture(void* object);
+    bool IsMainFrame(void* object);
+    bool IsRedirect(void* object);
 };
 
-std::map<std::string, std::string> JniWebResourceRequestObject::GetRequestHeader(void *object)
+std::map<std::string, std::string> JniWebResourceRequestObject::GetRequestHeader(void* object)
 {
-    return GetStringMapFromJNI(*(jobject *)object, "getRequestHeader");
+    return GetStringMapFromJNI(*(jobject*)object, "getRequestHeader");
 }
 
-std::string JniWebResourceRequestObject::GetRequestUrl(void *object)
+std::string JniWebResourceRequestObject::GetRequestUrl(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getRequestUrl");
+    return GetStringFromJNI(*(jobject*)object, "getRequestUrl");
 }
 
-std::string JniWebResourceRequestObject::GetMethod(void *object)
+std::string JniWebResourceRequestObject::GetMethod(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getMethod");
+    return GetStringFromJNI(*(jobject*)object, "getMethod");
 }
 
-bool JniWebResourceRequestObject::IsRequestGesture(void *object)
+bool JniWebResourceRequestObject::IsRequestGesture(void* object)
 {
-    return GetBoolFromJNI(*(jobject *)object, "isRequestGesture");
+    return GetBoolFromJNI(*(jobject*)object, "isRequestGesture");
 }
 
-bool JniWebResourceRequestObject::IsMainFrame(void *object)
+bool JniWebResourceRequestObject::IsMainFrame(void* object)
 {
-    return GetBoolFromJNI(*(jobject *)object, "isMainFrame");
+    return GetBoolFromJNI(*(jobject*)object, "isMainFrame");
 }
 
-bool JniWebResourceRequestObject::IsRedirect(void *object)
+bool JniWebResourceRequestObject::IsRedirect(void* object)
 {
-    return GetBoolFromJNI(*(jobject *)object, "isRedirect");
+    return GetBoolFromJNI(*(jobject*)object, "isRedirect");
 }
 
 class JniWebResourceErrorObject final : public WebResourceErrorObject {
 public:
-    std::string GetErrorInfo(void *object);
-    int GetErrorCode(void *object);
+    std::string GetErrorInfo(void* object);
+    int GetErrorCode(void* object);
 };
 
-std::string JniWebResourceErrorObject::GetErrorInfo(void *object)
+std::string JniWebResourceErrorObject::GetErrorInfo(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getErrorInfo");
+    return GetStringFromJNI(*(jobject*)object, "getErrorInfo");
 }
 
-int JniWebResourceErrorObject::GetErrorCode(void *object)
+int JniWebResourceErrorObject::GetErrorCode(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getErrorCode");
+    return GetIntFromJNI(*(jobject*)object, "getErrorCode");
 }
 
 class JniWebResourceResponseObject final : public WebResourceResponseObject {
@@ -342,34 +344,34 @@ public:
     int GetStatusCode(void* object);
 };
 
-std::map<std::string, std::string> JniWebResourceResponseObject::GetResponseHeader(void *object)
+std::map<std::string, std::string> JniWebResourceResponseObject::GetResponseHeader(void* object)
 {
-    return GetStringMapFromJNI(*(jobject *)object, "getResponseHeader");
+    return GetStringMapFromJNI(*(jobject*)object, "getResponseHeader");
 }
 
-std::string JniWebResourceResponseObject::GetResponseData(void *object)
+std::string JniWebResourceResponseObject::GetResponseData(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getResponseData");
+    return GetStringFromJNI(*(jobject*)object, "getResponseData");
 }
 
-std::string JniWebResourceResponseObject::GetEncoding(void *object)
+std::string JniWebResourceResponseObject::GetEncoding(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getResponseEncoding");
+    return GetStringFromJNI(*(jobject*)object, "getResponseEncoding");
 }
 
-std::string JniWebResourceResponseObject::GetMimeType(void *object)
+std::string JniWebResourceResponseObject::GetMimeType(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getResponseMimeType");
+    return GetStringFromJNI(*(jobject*)object, "getResponseMimeType");
 }
 
-std::string JniWebResourceResponseObject::GetReason(void *object)
+std::string JniWebResourceResponseObject::GetReason(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getReason");
+    return GetStringFromJNI(*(jobject*)object, "getReason");
 }
 
-int JniWebResourceResponseObject::GetStatusCode(void *object)
+int JniWebResourceResponseObject::GetStatusCode(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getResponseCode");
+    return GetIntFromJNI(*(jobject*)object, "getResponseCode");
 }
 
 class JniWebScrollObjectWrapper final : public WebScrollObject {
@@ -380,12 +382,12 @@ public:
 
 float JniWebScrollObjectWrapper::GetX(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getX");
+    return GetIntFromJNI(*(jobject*)object, "getX");
 }
 
 float JniWebScrollObjectWrapper::GetY(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getY");
+    return GetIntFromJNI(*(jobject*)object, "getY");
 }
 
 class JniWebScaleChangeObjectWrapper final : public WebScaleChangeObject {
@@ -396,40 +398,40 @@ public:
 
 float JniWebScaleChangeObjectWrapper::GetNewScale(void* object)
 {
-    return GetFloatFromJNI(*(jobject *)object, "getNewScale");
+    return GetFloatFromJNI(*(jobject*)object, "getNewScale");
 }
 
 float JniWebScaleChangeObjectWrapper::GetOldScale(void* object)
 {
-    return GetFloatFromJNI(*(jobject *)object, "getOldScale");
+    return GetFloatFromJNI(*(jobject*)object, "getOldScale");
 }
 
 class JniWebConsoleMessageObject final : public WebConsoleMessageObject {
 public:
-    std::string GetMessage(void *object);
-    int GetMessageLevel(void *object);
-    std::string GetSourceId(void *object);
-    int GetLineNumber(void *object);
+    std::string GetMessage(void* object);
+    int GetMessageLevel(void* object);
+    std::string GetSourceId(void* object);
+    int GetLineNumber(void* object);
 };
 
-std::string JniWebConsoleMessageObject::GetMessage(void *object)
+std::string JniWebConsoleMessageObject::GetMessage(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getMessage");
+    return GetStringFromJNI(*(jobject*)object, "getMessage");
 }
 
-int JniWebConsoleMessageObject::GetMessageLevel(void *object)
+int JniWebConsoleMessageObject::GetMessageLevel(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getMessageLevel");
+    return GetIntFromJNI(*(jobject*)object, "getMessageLevel");
 }
 
-std::string JniWebConsoleMessageObject::GetSourceId(void *object)
+std::string JniWebConsoleMessageObject::GetSourceId(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getSourceId");
+    return GetStringFromJNI(*(jobject*)object, "getSourceId");
 }
 
-int JniWebConsoleMessageObject::GetLineNumber(void *object)
+int JniWebConsoleMessageObject::GetLineNumber(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getLineNumber");
+    return GetIntFromJNI(*(jobject*)object, "getLineNumber");
 }
 
 class JniWebFileChooserObject final : public WebFileChooserObject {
@@ -454,22 +456,22 @@ private:
 
 std::string JniWebFileChooserObject::GetTitle(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getTitle");
+    return GetStringFromJNI(*(jobject*)object, "getTitle");
 }
 
 int JniWebFileChooserObject::GetMode(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getMode");
+    return GetIntFromJNI(*(jobject*)object, "getMode");
 }
 
 std::vector<std::string> JniWebFileChooserObject::GetAcceptType(void* object)
 {
-    return GetStringVectorFromJNI(*(jobject *)object, "getAcceptType");
+    return GetStringVectorFromJNI(*(jobject*)object, "getAcceptType");
 }
 
 bool JniWebFileChooserObject::IsCapture(void* object)
 {
-    return GetBoolFromJNI(*(jobject *)object, "isCapture");
+    return GetBoolFromJNI(*(jobject*)object, "isCapture");
 }
 
 int JniWebFileChooserObject::AddObject(void* object)
@@ -556,7 +558,7 @@ private:
 
 std::string JniWebGeolocationObject::GetOrigin(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getOrigin");
+    return GetStringFromJNI(*(jobject*)object, "getOrigin");
 }
 
 int JniWebGeolocationObject::AddObject(void* object)
@@ -618,33 +620,33 @@ public:
     std::string GetUrl(void* object);
     std::string GetMimetype(void* object);
     long GetContentLength(void* object);
-    std::string GetContentDisposition(void *object);
-    std::string GetUserAgent(void *object);
+    std::string GetContentDisposition(void* object);
+    std::string GetUserAgent(void* object);
 };
 
 std::string JniWebDownloadResponseObject::GetUrl(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getUrl");
+    return GetStringFromJNI(*(jobject*)object, "getUrl");
 }
 
 std::string JniWebDownloadResponseObject::GetMimetype(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getMimetype");
+    return GetStringFromJNI(*(jobject*)object, "getMimetype");
 }
 
 long JniWebDownloadResponseObject::GetContentLength(void* object)
 {
-    return GetLongFromJNI(*(jobject *)object, "getContentLength");
+    return GetLongFromJNI(*(jobject*)object, "getContentLength");
 }
 
 std::string JniWebDownloadResponseObject::GetContentDisposition(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getContentDisposition");
+    return GetStringFromJNI(*(jobject*)object, "getContentDisposition");
 }
 
 std::string JniWebDownloadResponseObject::GetUserAgent(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getUserAgent");
+    return GetStringFromJNI(*(jobject*)object, "getUserAgent");
 }
 
 class JniWebHttpAuthRequestObject final : public WebHttpAuthRequestObject {
@@ -669,12 +671,12 @@ private:
 
 std::string JniWebHttpAuthRequestObject::GetHost(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getHost");
+    return GetStringFromJNI(*(jobject*)object, "getHost");
 }
 
 std::string JniWebHttpAuthRequestObject::GetRealm(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getRealm");
+    return GetStringFromJNI(*(jobject*)object, "getRealm");
 }
 
 int JniWebHttpAuthRequestObject::AddObject(void* object)
@@ -798,12 +800,12 @@ Platform::JniEnvironment::JavaGlobalRef& JniWebPermissionRequestObject::GetGeolo
 
 std::string JniWebPermissionRequestObject::GetOrigin(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getOrigin");
+    return GetStringFromJNI(*(jobject*)object, "getOrigin");
 }
 
 int JniWebPermissionRequestObject::GetResourcesId(void* object)
 {
-    return GetIntFromJNI(*(jobject *)object, "getResources");
+    return GetIntFromJNI(*(jobject*)object, "getResources");
 }
 
 void JniWebPermissionRequestObject::Grant(void* object, const int resourcesId, int index)
@@ -864,17 +866,17 @@ private:
 
 std::string JniWebCommonDialogObject::GetUrl(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getUrl");
+    return GetStringFromJNI(*(jobject*)object, "getUrl");
 }
 
 std::string JniWebCommonDialogObject::GetMessage(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getMessage");
+    return GetStringFromJNI(*(jobject*)object, "getMessage");
 }
 
 std::string JniWebCommonDialogObject::GetValue(void* object)
 {
-    return GetStringFromJNI(*(jobject *)object, "getDefaultValue");
+    return GetStringFromJNI(*(jobject*)object, "getDefaultValue");
 }
 
 int JniWebCommonDialogObject::AddObject(void* object)
@@ -979,14 +981,12 @@ bool WebAdapterJni::Register(const std::shared_ptr<JNIEnv>& env)
     static const JNINativeMethod methods[] = {
         {
             .name = "nativeOnObjectEvent",
-            .signature =
-                "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V",
+            .signature = "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V",
             .fnPtr = reinterpret_cast<void*>(&NativeOnObjectEvent),
         },
         {
             .name = "nativeOnObjectEventWithBoolReturn",
-            .signature =
-                "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Z",
+            .signature = "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Z",
             .fnPtr = reinterpret_cast<void*>(&NativeOnObjectEventWithBoolReturn),
         },
     };
@@ -1025,7 +1025,7 @@ void WebAdapterJni::NativeOnObjectEvent(JNIEnv* env, jobject clazz, jstring id, 
         eventParam = paramStr;
         env->ReleaseStringUTFChars(param, paramStr);
     }
-    WebObjectEventManager::GetInstance().OnObjectEvent(eventId, eventParam, (void *)&object);
+    WebObjectEventManager::GetInstance().OnObjectEvent(eventId, eventParam, (void*)&object);
 }
 
 bool WebAdapterJni::NativeOnObjectEventWithBoolReturn(
@@ -1049,4 +1049,4 @@ bool WebAdapterJni::NativeOnObjectEventWithBoolReturn(
     }
     return WebObjectEventManager::GetInstance().OnObjectEventWithBoolReturn(eventId, eventParam, (void*)&object);
 }
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::Platform

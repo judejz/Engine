@@ -97,7 +97,7 @@ struct DashBufferSegment {
         return *this;
     }
 
-    explicit DashBufferSegment(const std::shared_ptr<DashSegment> &dashSegment)
+    explicit DashBufferSegment(const std::shared_ptr<DashSegment>& dashSegment)
     {
         streamId_ = dashSegment->streamId_;
         duration_ = dashSegment->duration_;
@@ -135,15 +135,15 @@ using SegmentDownloadDoneCbFunc = std::function<void(int streamId)>;
 
 class DashSegmentDownloader {
 public:
-    DashSegmentDownloader(Callback *callback, int streamId, MediaAVCodec::MediaType streamType,
-                          uint64_t expectDuration);
+    DashSegmentDownloader(
+        Callback* callback, int streamId, MediaAVCodec::MediaType streamType, uint64_t expectDuration);
     virtual ~DashSegmentDownloader();
 
-    bool Open(const std::shared_ptr<DashSegment> &dashSegment);
+    bool Open(const std::shared_ptr<DashSegment>& dashSegment);
     void Close(bool isAsync, bool isClean);
     void Pause();
     void Resume();
-    DashReadRet Read(uint8_t *buff, ReadDataInfo &readDataInfo, const std::atomic<bool> &isInterruptNeeded);
+    DashReadRet Read(uint8_t* buff, ReadDataInfo& readDataInfo, const std::atomic<bool>& isInterruptNeeded);
     void SetStatusCallback(StatusCallbackFunc statusCallbackFunc);
     void SetDownloadDoneCallback(SegmentDownloadDoneCbFunc doneCbFunc);
     bool CleanSegmentBuffer(bool isCleanAll, int64_t& remainLastNumberSeq);
@@ -169,7 +169,7 @@ public:
 
 private:
     bool SaveData(uint8_t* data, uint32_t len);
-    void PutRequestIntoDownloader(unsigned int duration, int64_t startPos, int64_t endPos, const std::string &url);
+    void PutRequestIntoDownloader(unsigned int duration, int64_t startPos, int64_t endPos, const std::string& url);
     void UpdateDownloadFinished(const std::string& url, const std::string& location);
     uint32_t GetSegmentRemainDuration(const std::shared_ptr<DashBufferSegment>& currentSegment);
     std::shared_ptr<DashInitSegment> GetDashInitSegment(int32_t streamId);
@@ -177,24 +177,23 @@ private:
     void CleanByTimeInternal(int64_t& remainLastNumberSeq, size_t& clearTail, bool& isEnd);
     void ClearReadSegmentList();
     void UpdateInitSegmentState(int32_t currentStreamId);
-    bool ReadInitSegment(uint8_t *buff, uint32_t wantReadLength, uint32_t &realReadLength,
-                         int32_t currentStreamId);
+    bool ReadInitSegment(uint8_t* buff, uint32_t wantReadLength, uint32_t& realReadLength, int32_t currentStreamId);
     std::shared_ptr<DashBufferSegment> GetCurrentSegment();
-    bool IsSegmentFinished(uint32_t &realReadLength, DashReadRet &readRet);
-    bool CheckReadInterrupt(uint32_t &realReadLength, uint32_t wantReadLength, DashReadRet &readRet,
-                            const std::atomic<bool> &isInterruptNeeded);
-    uint32_t GetMaxReadLength(uint32_t wantReadLength, const std::shared_ptr<DashBufferSegment> &currentSegment,
-                              int32_t currentStreamId) const;
+    bool IsSegmentFinished(uint32_t& realReadLength, DashReadRet& readRet);
+    bool CheckReadInterrupt(uint32_t& realReadLength, uint32_t wantReadLength, DashReadRet& readRet,
+        const std::atomic<bool>& isInterruptNeeded);
+    uint32_t GetMaxReadLength(uint32_t wantReadLength, const std::shared_ptr<DashBufferSegment>& currentSegment,
+        int32_t currentStreamId) const;
     size_t GetRingBufferInitSize(MediaAVCodec::MediaType streamType) const;
     void OnWriteRingBuffer(uint32_t len);
-    bool HandleBuffering(const std::atomic<bool> &isInterruptNeeded);
+    bool HandleBuffering(const std::atomic<bool>& isInterruptNeeded);
     void SaveDataHandleBuffering();
     bool HandleCache();
     void HandleCachedDuration();
     int32_t GetWaterLineAbove();
     void CalculateBitRate(size_t fragmentSize, double duration);
     void UpdateCachedPercent(BufferingInfoType infoType);
-    void UpdateBufferSegment(const std::shared_ptr<DashBufferSegment> &mediaSegment, uint32_t len);
+    void UpdateBufferSegment(const std::shared_ptr<DashBufferSegment>& mediaSegment, uint32_t len);
 
 private:
     static constexpr uint32_t MIN_RETENTION_DURATION_MS = 5 * 1000;
@@ -208,44 +207,44 @@ private:
     DataSaveFunc dataSave_;
     StatusCallbackFunc statusCallback_;
     SegmentDownloadDoneCbFunc downloadDoneCbFunc_;
-    bool startedPlayStatus_{false};
-    int streamId_{0};
+    bool startedPlayStatus_ { false };
+    int streamId_ { 0 };
     MediaAVCodec::MediaType streamType_;
-    std::atomic<bool> isCleaningBuffer_{false};
+    std::atomic<bool> isCleaningBuffer_ { false };
 
     // support ringbuffer size of duration
-    uint64_t currentBitrate_{1 * 1024 * 1024};
-    bool userDefinedBufferDuration_{false};
-    uint64_t expectDuration_{0};
+    uint64_t currentBitrate_ { 1 * 1024 * 1024 };
+    bool userDefinedBufferDuration_ { false };
+    uint64_t expectDuration_ { 0 };
 
-    uint32_t ringBufferCapcity_ {0};
-    uint64_t lastCheckTime_ {0};
-    uint64_t totalBits_ {0};
-    uint64_t lastBits_ {0};
-    double downloadSpeed_ {0};
-    uint64_t downloadDuringTime_ {0};
-    uint64_t downloadBits_ {0};
-    uint64_t totalDownloadDuringTime_ {0};
+    uint32_t ringBufferCapcity_ { 0 };
+    uint64_t lastCheckTime_ { 0 };
+    uint64_t totalBits_ { 0 };
+    uint64_t lastBits_ { 0 };
+    double downloadSpeed_ { 0 };
+    uint64_t downloadDuringTime_ { 0 };
+    uint64_t downloadBits_ { 0 };
+    uint64_t totalDownloadDuringTime_ { 0 };
     struct RecordData {
-        double downloadRate {0};
-        uint64_t bufferDuring {0};
+        double downloadRate { 0 };
+        uint64_t bufferDuring { 0 };
     };
     std::shared_ptr<RecordData> recordData_;
     SteadyClock steadyClock_;
 
     // play water line
-    Callback* callback_{nullptr};
-    uint32_t waterLineAbove_{0};
-    std::atomic<bool> isBuffering_{false};
-    uint32_t downloadBiteRate_{0};
-    int64_t realTimeBitBate_{0};
-    uint64_t lastDurationRecord_{0};
-    uint32_t lastCachedSize_{0};
-    bool isFirstFrameArrived_{false};
-    std::atomic<bool> isAllSegmentFinished_{false};
+    Callback* callback_ { nullptr };
+    uint32_t waterLineAbove_ { 0 };
+    std::atomic<bool> isBuffering_ { false };
+    uint32_t downloadBiteRate_ { 0 };
+    int64_t realTimeBitBate_ { 0 };
+    uint64_t lastDurationRecord_ { 0 };
+    uint32_t lastCachedSize_ { 0 };
+    bool isFirstFrameArrived_ { false };
+    std::atomic<bool> isAllSegmentFinished_ { false };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

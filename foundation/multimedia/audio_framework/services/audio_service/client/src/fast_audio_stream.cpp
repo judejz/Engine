@@ -31,10 +31,7 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 FastAudioStream::FastAudioStream(AudioStreamType eStreamType, AudioMode eMode, int32_t appUid)
-    : eStreamType_(eStreamType),
-      eMode_(eMode),
-      state_(NEW),
-      renderMode_(RENDER_MODE_CALLBACK),
+    : eStreamType_(eStreamType), eMode_(eMode), state_(NEW), renderMode_(RENDER_MODE_CALLBACK),
       captureMode_(CAPTURE_MODE_CALLBACK)
 {
     AUDIO_INFO_LOG("FastAudioStream ctor, appUID = %{public}d", appUid);
@@ -58,29 +55,30 @@ void FastAudioStream::SetClientID(int32_t clientPid, int32_t clientUid, uint32_t
     fullTokenId_ = fullTokenId;
 }
 
-int32_t FastAudioStream::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
+int32_t FastAudioStream::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config)
 {
     AUDIO_ERR_LOG("Unsupported operation!");
     return ERR_NOT_SUPPORTED;
 }
 
-void FastAudioStream::SetRendererInfo(const AudioRendererInfo &rendererInfo)
+void FastAudioStream::SetRendererInfo(const AudioRendererInfo& rendererInfo)
 {
     rendererInfo_ = rendererInfo;
     rendererInfo_.samplingRate = static_cast<AudioSamplingRate>(streamInfo_.samplingRate);
 }
 
-void FastAudioStream::SetCapturerInfo(const AudioCapturerInfo &capturerInfo)
+void FastAudioStream::SetCapturerInfo(const AudioCapturerInfo& capturerInfo)
 {
     capturerInfo_ = capturerInfo;
     capturerInfo_.samplingRate = static_cast<AudioSamplingRate>(streamInfo_.samplingRate);
 }
 
-int32_t FastAudioStream::SetAudioStreamInfo(const AudioStreamParams info,
-    const std::shared_ptr<AudioClientTracker> &proxyObj)
+int32_t FastAudioStream::SetAudioStreamInfo(
+    const AudioStreamParams info, const std::shared_ptr<AudioClientTracker>& proxyObj)
 {
     AUDIO_INFO_LOG("FastAudioStreamInfo, Sampling rate: %{public}d, channels: %{public}d, format: %{public}d,"
-        " stream type: %{public}d", info.samplingRate, info.channels, info.format, eStreamType_);
+                   " stream type: %{public}d",
+        info.samplingRate, info.channels, info.format, eStreamType_);
     CHECK_AND_RETURN_RET_LOG(processClient_ == nullptr, ERR_INVALID_OPERATION,
         "Process is already inited, reset stream info is not supported.");
     streamInfo_ = info;
@@ -112,12 +110,11 @@ int32_t FastAudioStream::SetAudioStreamInfo(const AudioStreamParams info,
     } else {
         return ERR_INVALID_OPERATION;
     }
-    CHECK_AND_RETURN_RET_LOG(AudioProcessInClient::CheckIfSupport(config), ERR_INVALID_PARAM,
-        "Stream is not supported.");
+    CHECK_AND_RETURN_RET_LOG(
+        AudioProcessInClient::CheckIfSupport(config), ERR_INVALID_PARAM, "Stream is not supported.");
     processconfig_ = config;
     processClient_ = AudioProcessInClient::Create(config);
-    CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_INVALID_PARAM,
-        "Client test creat process client fail.");
+    CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_INVALID_PARAM, "Client test creat process client fail.");
     state_ = PREPARED;
     proxyObj_ = proxyObj;
 
@@ -131,37 +128,36 @@ int32_t FastAudioStream::SetAudioStreamInfo(const AudioStreamParams info,
     return SUCCESS;
 }
 
-int32_t FastAudioStream::GetAudioStreamInfo(AudioStreamParams &audioStreamInfo)
+int32_t FastAudioStream::GetAudioStreamInfo(AudioStreamParams& audioStreamInfo)
 {
     AUDIO_INFO_LOG("GetAudioStreamInfo enter.");
     audioStreamInfo = streamInfo_;
     return SUCCESS;
 }
 
-bool FastAudioStream::CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-    SourceType sourceType)
+bool FastAudioStream::CheckRecordingCreate(
+    uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType)
 {
     AUDIO_ERR_LOG("Not supported operation");
     return false;
 }
 
-bool FastAudioStream::CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-    AudioPermissionState state)
+bool FastAudioStream::CheckRecordingStateChange(
+    uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state)
 {
     AUDIO_ERR_LOG("Not supported operation");
     return false;
 }
 
-int32_t FastAudioStream::GetAudioSessionID(uint32_t &sessionID)
+int32_t FastAudioStream::GetAudioSessionID(uint32_t& sessionID)
 {
-    CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_OPERATION_FAILED,
-        "GetAudioSessionID failed: null process");
+    CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_OPERATION_FAILED, "GetAudioSessionID failed: null process");
     int32_t ret = processClient_->GetSessionID(sessionID);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "GetSessionID error.");
     return ret;
 }
 
-void FastAudioStream::GetAudioPipeType(AudioPipeType &pipeType)
+void FastAudioStream::GetAudioPipeType(AudioPipeType& pipeType)
 {
     pipeType = eMode_ == AUDIO_MODE_PLAYBACK ? rendererInfo_.pipeType : capturerInfo_.pipeType;
 }
@@ -171,7 +167,7 @@ State FastAudioStream::GetState()
     return state_;
 }
 
-bool FastAudioStream::GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base)
+bool FastAudioStream::GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base)
 {
     CHECK_AND_RETURN_RET_LOG(base == Timestamp::MONOTONIC, false, "GetAudioTime failed: invalid base");
 
@@ -185,12 +181,12 @@ bool FastAudioStream::GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbas
     return true;
 }
 
-bool FastAudioStream::GetAudioPosition(Timestamp &timestamp, Timestamp::Timestampbase base)
+bool FastAudioStream::GetAudioPosition(Timestamp& timestamp, Timestamp::Timestampbase base)
 {
     return GetAudioTime(timestamp, base);
 }
 
-int32_t FastAudioStream::GetBufferSize(size_t &bufferSize)
+int32_t FastAudioStream::GetBufferSize(size_t& bufferSize)
 {
     CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_OPERATION_FAILED, "GetBufferSize failed: null process");
     int32_t ret = processClient_->GetBufferSize(bufferSize);
@@ -198,7 +194,7 @@ int32_t FastAudioStream::GetBufferSize(size_t &bufferSize)
     return ret;
 }
 
-int32_t FastAudioStream::GetFrameCount(uint32_t &frameCount)
+int32_t FastAudioStream::GetFrameCount(uint32_t& frameCount)
 {
     CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_OPERATION_FAILED, "GetFrameCount failed: null process");
     int32_t ret = processClient_->GetFrameCount(frameCount);
@@ -206,7 +202,7 @@ int32_t FastAudioStream::GetFrameCount(uint32_t &frameCount)
     return ret;
 }
 
-int32_t FastAudioStream::GetLatency(uint64_t &latency)
+int32_t FastAudioStream::GetLatency(uint64_t& latency)
 {
     CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, ERR_OPERATION_FAILED, "GetLatency failed: null process");
     int32_t ret = processClient_->GetLatency(latency);
@@ -278,7 +274,7 @@ AudioRendererRate FastAudioStream::GetRenderRate()
     return renderRate_;
 }
 
-int32_t FastAudioStream::SetStreamCallback(const std::shared_ptr<AudioStreamCallback> &callback)
+int32_t FastAudioStream::SetStreamCallback(const std::shared_ptr<AudioStreamCallback>& callback)
 {
     AUDIO_INFO_LOG("SetStreamCallback enter.");
     // note: need add support
@@ -287,8 +283,8 @@ int32_t FastAudioStream::SetStreamCallback(const std::shared_ptr<AudioStreamCall
 
 int32_t FastAudioStream::SetRenderMode(AudioRenderMode renderMode)
 {
-    CHECK_AND_RETURN_RET_LOG(renderMode == RENDER_MODE_CALLBACK && eMode_ == AUDIO_MODE_PLAYBACK,
-        ERR_INVALID_OPERATION, "SetRenderMode is not supported.");
+    CHECK_AND_RETURN_RET_LOG(renderMode == RENDER_MODE_CALLBACK && eMode_ == AUDIO_MODE_PLAYBACK, ERR_INVALID_OPERATION,
+        "SetRenderMode is not supported.");
     return SUCCESS;
 }
 
@@ -298,11 +294,11 @@ AudioRenderMode FastAudioStream::GetRenderMode()
     return renderMode_;
 }
 
-int32_t FastAudioStream::SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback> &callback)
+int32_t FastAudioStream::SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback>& callback)
 {
     AUDIO_INFO_LOG("SetRendererWriteCallback enter.");
-    CHECK_AND_RETURN_RET_LOG(callback && processClient_ && eMode_ == AUDIO_MODE_PLAYBACK,
-        ERR_INVALID_PARAM, "callback is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        callback && processClient_ && eMode_ == AUDIO_MODE_PLAYBACK, ERR_INVALID_PARAM, "callback is nullptr");
     spkProcClientCb_ = std::make_shared<FastAudioStreamRenderCallback>(callback, *this);
     int32_t ret = processClient_->SaveDataCallback(spkProcClientCb_);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "Client test save data callback fail, ret %{public}d.", ret);
@@ -310,7 +306,7 @@ int32_t FastAudioStream::SetRendererWriteCallback(const std::shared_ptr<AudioRen
 }
 
 int32_t FastAudioStream::SetRendererFirstFrameWritingCallback(
-    const std::shared_ptr<AudioRendererFirstFrameWritingCallback> &callback)
+    const std::shared_ptr<AudioRendererFirstFrameWritingCallback>& callback)
 {
     AUDIO_INFO_LOG("SetRendererFirstFrameWritingCallback in.");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is nullptr");
@@ -320,8 +316,8 @@ int32_t FastAudioStream::SetRendererFirstFrameWritingCallback(
 
 int32_t FastAudioStream::SetCaptureMode(AudioCaptureMode captureMode)
 {
-    CHECK_AND_RETURN_RET_LOG(captureMode == CAPTURE_MODE_CALLBACK && eMode_ == AUDIO_MODE_RECORD,
-        ERR_INVALID_OPERATION, "SetCaptureMode is not supported.");
+    CHECK_AND_RETURN_RET_LOG(captureMode == CAPTURE_MODE_CALLBACK && eMode_ == AUDIO_MODE_RECORD, ERR_INVALID_OPERATION,
+        "SetCaptureMode is not supported.");
     return SUCCESS;
 }
 
@@ -330,39 +326,38 @@ AudioCaptureMode FastAudioStream::GetCaptureMode()
     return captureMode_;
 }
 
-int32_t FastAudioStream::SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback> &callback)
+int32_t FastAudioStream::SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback>& callback)
 {
     AUDIO_INFO_LOG("SetCapturerReadCallback enter.");
-    CHECK_AND_RETURN_RET_LOG(callback && processClient_ && eMode_ == AUDIO_MODE_RECORD,
-        ERR_INVALID_PARAM, "callback or client is nullptr or mode is not record.");
+    CHECK_AND_RETURN_RET_LOG(callback && processClient_ && eMode_ == AUDIO_MODE_RECORD, ERR_INVALID_PARAM,
+        "callback or client is nullptr or mode is not record.");
     micProcClientCb_ = std::make_shared<FastAudioStreamCaptureCallback>(callback);
     int32_t ret = processClient_->SaveDataCallback(micProcClientCb_);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "Client save data callback fail, ret %{public}d.", ret);
     return SUCCESS;
 }
 
-int32_t FastAudioStream::GetBufferDesc(BufferDesc &bufDesc)
+int32_t FastAudioStream::GetBufferDesc(BufferDesc& bufDesc)
 {
     AUDIO_DEBUG_LOG("GetBufferDesc enter.");
     CHECK_AND_RETURN_RET_LOG(processClient_, ERR_INVALID_OPERATION, "spkClient is null.");
     int32_t ret = processClient_->GetBufferDesc(bufDesc);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && bufDesc.buffer != nullptr && bufDesc.bufLength != 0,
-        -1, "GetBufferDesc failed.");
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS && bufDesc.buffer != nullptr && bufDesc.bufLength != 0, -1, "GetBufferDesc failed.");
     return SUCCESS;
 }
 
-int32_t FastAudioStream::GetBufQueueState(BufferQueueState &bufState)
+int32_t FastAudioStream::GetBufQueueState(BufferQueueState& bufState)
 {
     AUDIO_INFO_LOG("GetBufQueueState enter.");
     // note: add support
     return SUCCESS;
 }
 
-int32_t FastAudioStream::Enqueue(const BufferDesc &bufDesc)
+int32_t FastAudioStream::Enqueue(const BufferDesc& bufDesc)
 {
     AUDIO_DEBUG_LOG("Enqueue enter.");
-    CHECK_AND_RETURN_RET_LOG(processClient_, ERR_INVALID_OPERATION,
-        "spkClient is null.");
+    CHECK_AND_RETURN_RET_LOG(processClient_, ERR_INVALID_OPERATION, "spkClient is null.");
     int32_t ret = processClient_->Enqueue(bufDesc);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, -1, "Enqueue failed.");
     return SUCCESS;
@@ -374,7 +369,7 @@ void FastAudioStream::SetPreferredFrameSize(int32_t frameSize)
     processClient_->SetPreferredFrameSize(frameSize);
 }
 
-void FastAudioStream::UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer)
+void FastAudioStream::UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer)
 {
     CHECK_AND_RETURN_LOG(processClient_ != nullptr, "process client is null.");
     processClient_->UpdateLatencyTimestamp(timestamp, isRenderer);
@@ -457,19 +452,18 @@ float FastAudioStream::GetSpeed()
     return static_cast<float>(ERROR);
 }
 
-int32_t FastAudioStream::ChangeSpeed(uint8_t *buffer, int32_t bufferSize,
-    std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize)
+int32_t FastAudioStream::ChangeSpeed(
+    uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize)
 {
     AUDIO_ERR_LOG("ChangeSpeed is not supported");
     return ERR_OPERATION_FAILED;
 }
 
-bool FastAudioStream::StartAudioStream(StateChangeCmdType cmdType,
-    AudioStreamDeviceChangeReasonExt reason)
+bool FastAudioStream::StartAudioStream(StateChangeCmdType cmdType, AudioStreamDeviceChangeReasonExt reason)
 {
     AUDIO_INFO_LOG("StartAudioStream enter.");
-    CHECK_AND_RETURN_RET_LOG((state_ == PREPARED) || (state_ == STOPPED) || (state_ == PAUSED),
-        false, "Illegal state:%{public}u", state_);
+    CHECK_AND_RETURN_RET_LOG(
+        (state_ == PREPARED) || (state_ == STOPPED) || (state_ == PAUSED), false, "Illegal state:%{public}u", state_);
 
     CHECK_AND_RETURN_RET_LOG(processClient_ != nullptr, false, "Start failed, process is null.");
     if (spkProcClientCb_ != nullptr) {
@@ -502,8 +496,7 @@ bool FastAudioStream::StartAudioStream(StateChangeCmdType cmdType,
 bool FastAudioStream::PauseAudioStream(StateChangeCmdType cmdType)
 {
     AUDIO_INFO_LOG("PauseAudioStream enter.");
-    CHECK_AND_RETURN_RET_LOG(state_ == RUNNING, false,
-        "state is not RUNNING. Illegal state:%{public}u", state_);
+    CHECK_AND_RETURN_RET_LOG(state_ == RUNNING, false, "state is not RUNNING. Illegal state:%{public}u", state_);
     State oldState = state_;
 
     state_ = PAUSED;
@@ -525,8 +518,8 @@ bool FastAudioStream::PauseAudioStream(StateChangeCmdType cmdType)
 
 bool FastAudioStream::StopAudioStream()
 {
-    CHECK_AND_RETURN_RET_LOG((state_ == RUNNING) || (state_ == PAUSED), false,
-        "State is not RUNNING. Illegal state:%{public}u", state_);
+    CHECK_AND_RETURN_RET_LOG(
+        (state_ == RUNNING) || (state_ == PAUSED), false, "State is not RUNNING. Illegal state:%{public}u", state_);
     State oldState = state_;
     state_ = STOPPED; // Set it before stopping as Read/Write and Stop can be called from different threads
 
@@ -560,8 +553,7 @@ bool FastAudioStream::DrainAudioStream(bool stopFlag)
 
 bool FastAudioStream::ReleaseAudioStream(bool releaseRunner)
 {
-    CHECK_AND_RETURN_RET_LOG(state_ != RELEASED && state_ != NEW,
-        false, "Illegal state: state = %{public}u", state_);
+    CHECK_AND_RETURN_RET_LOG(state_ != RELEASED && state_ != NEW, false, "Illegal state: state = %{public}u", state_);
     // If state_ is RUNNING try to Stop it first and Release
     if (state_ == RUNNING) {
         StopAudioStream();
@@ -578,19 +570,19 @@ bool FastAudioStream::ReleaseAudioStream(bool releaseRunner)
     return true;
 }
 
-int32_t FastAudioStream::Read(uint8_t &buffer, size_t userSize, bool isBlockingRead)
+int32_t FastAudioStream::Read(uint8_t& buffer, size_t userSize, bool isBlockingRead)
 {
     AUDIO_ERR_LOG("Unsupported operation: read");
     return ERR_INVALID_OPERATION;
 }
 
-int32_t FastAudioStream::Write(uint8_t *buffer, size_t buffer_size)
+int32_t FastAudioStream::Write(uint8_t* buffer, size_t buffer_size)
 {
     AUDIO_ERR_LOG("Unsupported operation: Write");
     return ERR_INVALID_OPERATION;
 }
 
-int32_t FastAudioStream::Write(uint8_t *pcmBuffer, size_t pcmBufferSize, uint8_t *metaBuffer, size_t metaBufferSize)
+int32_t FastAudioStream::Write(uint8_t* pcmBuffer, size_t pcmBufferSize, uint8_t* metaBuffer, size_t metaBufferSize)
 {
     AUDIO_ERR_LOG("Unsupported operation: Write");
     return ERR_INVALID_OPERATION;
@@ -624,8 +616,8 @@ void FastAudioStream::SetOverflowCount(uint32_t overflowCount)
     processClient_->SetOverflowCount(overflowCount);
 }
 
-void FastAudioStream::SetRendererPositionCallback(int64_t markPosition,
-    const std::shared_ptr<RendererPositionCallback> &callback)
+void FastAudioStream::SetRendererPositionCallback(
+    int64_t markPosition, const std::shared_ptr<RendererPositionCallback>& callback)
 {
     AUDIO_INFO_LOG("Registering render frame position callback mark position");
     // note: need support
@@ -637,8 +629,8 @@ void FastAudioStream::UnsetRendererPositionCallback()
     // note: need support
 }
 
-void FastAudioStream::SetRendererPeriodPositionCallback(int64_t periodPosition,
-    const std::shared_ptr<RendererPeriodPositionCallback> &callback)
+void FastAudioStream::SetRendererPeriodPositionCallback(
+    int64_t periodPosition, const std::shared_ptr<RendererPeriodPositionCallback>& callback)
 {
     AUDIO_INFO_LOG("Registering render period position callback");
 }
@@ -648,8 +640,8 @@ void FastAudioStream::UnsetRendererPeriodPositionCallback()
     AUDIO_INFO_LOG("Unregistering render period position callback");
 }
 
-void FastAudioStream::SetCapturerPositionCallback(int64_t markPosition,
-    const std::shared_ptr<CapturerPositionCallback> &callback)
+void FastAudioStream::SetCapturerPositionCallback(
+    int64_t markPosition, const std::shared_ptr<CapturerPositionCallback>& callback)
 {
     AUDIO_INFO_LOG("Registering capture frame position callback, mark position");
 }
@@ -659,8 +651,8 @@ void FastAudioStream::UnsetCapturerPositionCallback()
     AUDIO_INFO_LOG("Unregistering capture frame position callback");
 }
 
-void FastAudioStream::SetCapturerPeriodPositionCallback(int64_t periodPosition,
-    const std::shared_ptr<CapturerPeriodPositionCallback> &callback)
+void FastAudioStream::SetCapturerPeriodPositionCallback(
+    int64_t periodPosition, const std::shared_ptr<CapturerPeriodPositionCallback>& callback)
 {
     AUDIO_INFO_LOG("Registering period position callback");
 }
@@ -761,7 +753,7 @@ void FastAudioStream::GetSwitchInfo(IAudioStream::SwitchInfo& info)
 
 void FastAudioStream::OnFirstFrameWriting()
 {
-    CHECK_AND_RETURN_LOG(firstFrameWritingCb_!= nullptr, "firstFrameWritingCb_ is null.");
+    CHECK_AND_RETURN_LOG(firstFrameWritingCb_ != nullptr, "firstFrameWritingCb_ is null.");
     uint64_t latency = 0;
     this->GetLatency(latency);
     firstFrameWritingCb_->OnFirstFrameWriting(latency);
@@ -769,7 +761,7 @@ void FastAudioStream::OnFirstFrameWriting()
 
 void FastAudioStreamRenderCallback::OnHandleData(size_t length)
 {
-    CHECK_AND_RETURN_LOG(rendererWriteCallback_!= nullptr, "OnHandleData failed: rendererWriteCallback_ is null.");
+    CHECK_AND_RETURN_LOG(rendererWriteCallback_ != nullptr, "OnHandleData failed: rendererWriteCallback_ is null.");
     if (!hasFirstFrameWrited_) {
         AUDIO_DEBUG_LOG("OnHandleData: send the first frame writing event to audio haptic player");
         audioStreamImpl_.OnFirstFrameWriting();
@@ -796,7 +788,7 @@ std::shared_ptr<AudioCapturerReadCallback> FastAudioStreamCaptureCallback::GetCa
 
 void FastAudioStreamCaptureCallback::OnHandleData(size_t length)
 {
-    CHECK_AND_RETURN_LOG(captureCallback_!= nullptr, "OnHandleData failed: captureCallback_ is null.");
+    CHECK_AND_RETURN_LOG(captureCallback_ != nullptr, "OnHandleData failed: captureCallback_ is null.");
     captureCallback_->OnReadData(length);
 }
 
@@ -812,7 +804,7 @@ int32_t FastAudioStream::SetVolumeWithRamp(float volume, int32_t duration)
     return SUCCESS;
 }
 
-void FastAudioStream::UpdateRegisterTrackerInfo(AudioRegisterTrackerInfo &registerTrackerInfo)
+void FastAudioStream::UpdateRegisterTrackerInfo(AudioRegisterTrackerInfo& registerTrackerInfo)
 {
     rendererInfo_.samplingRate = static_cast<AudioSamplingRate>(streamInfo_.samplingRate);
     capturerInfo_.samplingRate = static_cast<AudioSamplingRate>(streamInfo_.samplingRate);
@@ -827,12 +819,12 @@ void FastAudioStream::UpdateRegisterTrackerInfo(AudioRegisterTrackerInfo &regist
 int32_t FastAudioStream::RegisterAudioStreamPolicyServerDiedCb()
 {
     AUDIO_DEBUG_LOG("RegisterAudioStreamPolicyServerDiedCb enter");
-    CHECK_AND_RETURN_RET_LOG(audioStreamPolicyServiceDiedCB_ == nullptr,
-        ERROR, "audioStreamPolicyServiceDiedCB_ existence, do not create duplicate");
+    CHECK_AND_RETURN_RET_LOG(audioStreamPolicyServiceDiedCB_ == nullptr, ERROR,
+        "audioStreamPolicyServiceDiedCB_ existence, do not create duplicate");
 
     audioStreamPolicyServiceDiedCB_ = std::make_shared<FastPolicyServiceDiedCallbackImpl>();
-    CHECK_AND_RETURN_RET_LOG(audioStreamPolicyServiceDiedCB_ != nullptr,
-        ERROR, "create audioStreamPolicyServiceDiedCB_ failed");
+    CHECK_AND_RETURN_RET_LOG(
+        audioStreamPolicyServiceDiedCB_ != nullptr, ERROR, "create audioStreamPolicyServiceDiedCB_ failed");
 
     return AudioPolicyManager::GetInstance().RegisterAudioStreamPolicyServerDiedCb(audioStreamPolicyServiceDiedCB_);
 }
@@ -840,13 +832,13 @@ int32_t FastAudioStream::RegisterAudioStreamPolicyServerDiedCb()
 int32_t FastAudioStream::UnregisterAudioStreamPolicyServerDiedCb()
 {
     AUDIO_DEBUG_LOG("AudioRendererPrivate:: UnregisterAudioStreamPolicyServerDiedCb enter");
-    CHECK_AND_RETURN_RET_LOG(audioStreamPolicyServiceDiedCB_ != nullptr,
-        ERROR, "audioStreamPolicyServiceDiedCB_ is null");
+    CHECK_AND_RETURN_RET_LOG(
+        audioStreamPolicyServiceDiedCB_ != nullptr, ERROR, "audioStreamPolicyServiceDiedCB_ is null");
     return AudioPolicyManager::GetInstance().UnregisterAudioStreamPolicyServerDiedCb(audioStreamPolicyServiceDiedCB_);
 }
 
 int32_t FastAudioStream::RegisterRendererOrCapturerPolicyServiceDiedCB(
-    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> &callback)
+    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERROR, "Callback is null");
 
@@ -854,16 +846,16 @@ int32_t FastAudioStream::RegisterRendererOrCapturerPolicyServiceDiedCB(
         return ERROR;
     }
 
-    CHECK_AND_RETURN_RET_LOG(audioStreamPolicyServiceDiedCB_ != nullptr,
-        ERROR, "audioStreamPolicyServiceDiedCB_ is null");
+    CHECK_AND_RETURN_RET_LOG(
+        audioStreamPolicyServiceDiedCB_ != nullptr, ERROR, "audioStreamPolicyServiceDiedCB_ is null");
     audioStreamPolicyServiceDiedCB_->SaveRendererOrCapturerPolicyServiceDiedCB(callback);
     return SUCCESS;
 }
 
 int32_t FastAudioStream::RemoveRendererOrCapturerPolicyServiceDiedCB()
 {
-    CHECK_AND_RETURN_RET_LOG(audioStreamPolicyServiceDiedCB_ != nullptr,
-        ERROR, "audioStreamPolicyServiceDiedCB_ is null");
+    CHECK_AND_RETURN_RET_LOG(
+        audioStreamPolicyServiceDiedCB_ != nullptr, ERROR, "audioStreamPolicyServiceDiedCB_ is null");
 
     audioStreamPolicyServiceDiedCB_->RemoveRendererOrCapturerPolicyServiceDiedCB();
     if (UnregisterAudioStreamPolicyServerDiedCb() != SUCCESS) {
@@ -875,8 +867,7 @@ int32_t FastAudioStream::RemoveRendererOrCapturerPolicyServiceDiedCB()
 bool FastAudioStream::RestoreAudioStream()
 {
     CHECK_AND_RETURN_RET_LOG(proxyObj_ != nullptr, false, "proxyObj_ is null");
-    CHECK_AND_RETURN_RET_LOG(state_ != NEW && state_ != INVALID, true,
-        "state_ is NEW/INVALID, no need for restore");
+    CHECK_AND_RETURN_RET_LOG(state_ != NEW && state_ != INVALID, true, "state_ is NEW/INVALID, no need for restore");
     bool result = false;
     State oldState = state_;
     state_ = NEW;
@@ -960,7 +951,7 @@ void FastPolicyServiceDiedCallbackImpl::OnAudioPolicyServiceDied()
 }
 
 void FastPolicyServiceDiedCallbackImpl::SaveRendererOrCapturerPolicyServiceDiedCB(
-    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> &callback)
+    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (callback != nullptr) {

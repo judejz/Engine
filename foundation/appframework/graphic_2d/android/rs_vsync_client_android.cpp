@@ -63,7 +63,7 @@ void RSVsyncClientAndroid::RequestNextVsync()
     if (!running_) {
         return;
     }
-#if defined(__ANDROID_API__ ) && __ANDROID_API__ >= 24
+#if defined(__ANDROID_API__) && __ANDROID_API__ >= 24
     if (!having_ && grapher_) {
         having_ = true;
         AChoreographer_postFrameCallback(grapher_, OnVsync, this);
@@ -84,7 +84,7 @@ void RSVsyncClientAndroid::SetVsyncCallback(VsyncCallback callback)
 void RSVsyncClientAndroid::VsyncThreadMain()
 {
     prctl(PR_SET_NAME, "RSVsyncClientAndroid");
-#if defined(__ANDROID_API__ ) && __ANDROID_API__ >= 24
+#if defined(__ANDROID_API__) && __ANDROID_API__ >= 24
     ROSEN_LOGD("VsyncThreadMain Aosp");
     looper_ = ALooper_prepare(0);
     grapher_ = AChoreographer_getInstance();

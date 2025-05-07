@@ -45,12 +45,12 @@ public:
     void TearDown(void);
 
 protected:
-    const ::testing::TestInfo *testInfo_ = nullptr;
+    const ::testing::TestInfo* testInfo_ = nullptr;
     bool createCodecSuccess_ = false;
 };
 
 string g_codecName;
-OH_AVCapability *cap = nullptr;
+OH_AVCapability* cap = nullptr;
 
 void HwdecNdkTest::SetUpTestCase(void)
 {

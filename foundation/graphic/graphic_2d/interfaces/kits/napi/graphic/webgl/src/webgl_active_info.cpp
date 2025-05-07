@@ -96,11 +96,9 @@ napi_value WebGLActiveInfo::Constructor(napi_env env, napi_callback_info info)
 
 bool WebGLActiveInfo::Export(napi_env env, napi_value exports)
 {
-    vector<napi_property_descriptor> props = {
-        NVal::DeclareNapiGetter("name", WebGLActiveInfo::GetActiveName),
+    vector<napi_property_descriptor> props = { NVal::DeclareNapiGetter("name", WebGLActiveInfo::GetActiveName),
         NVal::DeclareNapiGetter("size", WebGLActiveInfo::GetActiveSize),
-        NVal::DeclareNapiGetter("type", WebGLActiveInfo::GetActiveType)
-    };
+        NVal::DeclareNapiGetter("type", WebGLActiveInfo::GetActiveType) };
 
     string className = GetClassName();
     bool succ = false;

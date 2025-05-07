@@ -31,14 +31,14 @@ enum ProbeType : uint32_t { PROBE_HTTP = 1, PROBE_HTTPS = 2, PROBE_HTTP_HTTPS = 
 
 class NetHttpProbe {
 public:
-    NetHttpProbe(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo);
+    NetHttpProbe(uint32_t netId, NetBearType bearType, const NetLinkInfo& netLinkInfo);
     ~NetHttpProbe();
 
-    int32_t SendProbe(ProbeType probeType, const std::string &httpUrl, const std::string &httpsUrl);
+    int32_t SendProbe(ProbeType probeType, const std::string& httpUrl, const std::string& httpsUrl);
     NetHttpProbeResult GetHttpProbeResult() const;
     NetHttpProbeResult GetHttpsProbeResult() const;
-    void UpdateNetLinkInfo(const NetLinkInfo &netLinkInfo);
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
+    void UpdateNetLinkInfo(const NetLinkInfo& netLinkInfo);
+    void UpdateGlobalHttpProxy(const HttpProxy& httpProxy);
     bool HasProbeType(ProbeType inputProbeType, ProbeType hasProbeType);
     void ProbeWithoutGlobalHttpProxy();
 
@@ -49,20 +49,20 @@ private:
     bool CheckCurlGlobalInitState();
     void CleanHttpCurl();
     void ClearProbeResult();
-    std::string ExtractDomainFormUrl(const std::string &url);
-    std::string GetAddrInfo(const std::string &domain);
+    std::string ExtractDomainFormUrl(const std::string& url);
+    std::string GetAddrInfo(const std::string& domain);
     bool InitHttpCurl(ProbeType probeType);
-    bool SetCurlOptions(ProbeType probeType, const std::string &httpUrl, const std::string &httpsUrl);
-    bool SetHttpOptions(ProbeType probeType, CURL *curl, const std::string &url);
-    bool SetProxyOption(ProbeType probeType, bool &useProxy);
-    bool SetResolveOption(ProbeType probeType, const std::string &domain, const std::string &ipAddress, int32_t port);
-    bool SendDnsProbe(ProbeType probeType, const std::string &httpUrl, const std::string &httpsUrl,
-                      const bool useProxy);
+    bool SetCurlOptions(ProbeType probeType, const std::string& httpUrl, const std::string& httpsUrl);
+    bool SetHttpOptions(ProbeType probeType, CURL* curl, const std::string& url);
+    bool SetProxyOption(ProbeType probeType, bool& useProxy);
+    bool SetResolveOption(ProbeType probeType, const std::string& domain, const std::string& ipAddress, int32_t port);
+    bool SendDnsProbe(
+        ProbeType probeType, const std::string& httpUrl, const std::string& httpsUrl, const bool useProxy);
     void SendHttpProbeRequest();
     void RecvHttpProbeResponse();
-    int32_t LoadProxy(std::string &proxyHost, int32_t &proxyPort);
-    bool SetUserInfo(CURL *curlHandler);
-    bool SetProxyInfo(CURL *curlHandler, const std::string &proxyHost, int32_t proxyPort);
+    int32_t LoadProxy(std::string& proxyHost, int32_t& proxyPort);
+    bool SetUserInfo(CURL* curlHandler);
+    bool SetProxyInfo(CURL* curlHandler, const std::string& proxyHost, int32_t proxyPort);
 
 private:
     static std::mutex initCurlMutex_;
@@ -75,11 +75,11 @@ private:
     NetBearType netBearType_ = BEARER_DEFAULT;
     NetLinkInfo netLinkInfo_;
     HttpProxy globalHttpProxy_;
-    CURLM *curlMulti_ = nullptr;
-    CURL *httpCurl_ = nullptr;
-    CURL *httpsCurl_ = nullptr;
-    curl_slist *httpResolveList_ = nullptr;
-    curl_slist *httpsResolveList_ = nullptr;
+    CURLM* curlMulti_ = nullptr;
+    CURL* httpCurl_ = nullptr;
+    CURL* httpsCurl_ = nullptr;
+    curl_slist* httpResolveList_ = nullptr;
+    curl_slist* httpsResolveList_ = nullptr;
     NetHttpProbeResult httpProbeResult_;
     NetHttpProbeResult httpsProbeResult_;
 };

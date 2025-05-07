@@ -24,10 +24,9 @@ static constexpr const int PARAM_NO_OPTIONS = 0;
 static constexpr const int PARAM_HAS_OPTIONS = 1;
 
 namespace OHOS::NetManagerStandard {
-GetTypeContext::GetTypeContext(napi_env env, EventManager *manager)
+GetTypeContext::GetTypeContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager), successCallback_(nullptr), failCallback_(nullptr), completeCallback_(nullptr)
-{
-}
+{}
 
 GetTypeContext::~GetTypeContext()
 {
@@ -42,7 +41,7 @@ GetTypeContext::~GetTypeContext()
     }
 }
 
-void GetTypeContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetTypeContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -58,7 +57,7 @@ void GetTypeContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool GetTypeContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetTypeContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NO_OPTIONS) {
         return true;
@@ -151,7 +150,7 @@ napi_value GetTypeContext::GetCompleteCallback() const
     return callback;
 }
 
-void GetTypeContext::SetCap(const NetAllCapabilities &cap)
+void GetTypeContext::SetCap(const NetAllCapabilities& cap)
 {
     cap_ = cap;
 }

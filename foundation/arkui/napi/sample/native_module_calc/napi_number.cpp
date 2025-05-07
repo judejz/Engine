@@ -18,12 +18,7 @@
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 
-enum TestEnum {
-    ONE = 1,
-    TWO,
-    THREE,
-    FOUR
-};
+enum TestEnum { ONE = 1, TWO, THREE, FOUR };
 
 /*
  * Constructor

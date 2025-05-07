@@ -34,7 +34,7 @@ AudioSpatializationStateChangeListenerStub::~AudioSpatializationStateChangeListe
 }
 
 int AudioSpatializationStateChangeListenerStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (data.ReadInterfaceToken() != GetDescriptor()) {
         AUDIO_ERR_LOG("AudioSpatializationStateChangeListenerStub: ReadInterfaceToken failed");
@@ -57,7 +57,7 @@ int AudioSpatializationStateChangeListenerStub::OnRemoteRequest(
 }
 
 void AudioSpatializationStateChangeListenerStub::OnSpatializationStateChange(
-    const AudioSpatializationState &spatializationState)
+    const AudioSpatializationState& spatializationState)
 {
     AUDIO_DEBUG_LOG("AudioSpatializationStateChangeListenerStub OnSpatializationStateChange");
 
@@ -72,7 +72,7 @@ void AudioSpatializationStateChangeListenerStub::OnSpatializationStateChange(
 }
 
 void AudioSpatializationStateChangeListenerStub::SetCallback(
-    const weak_ptr<AudioSpatializationStateChangeCallback> &callback)
+    const weak_ptr<AudioSpatializationStateChangeCallback>& callback)
 {
     AUDIO_DEBUG_LOG("AudioSpatializationStateChangeListenerStub SetCallback");
     callback_ = callback;

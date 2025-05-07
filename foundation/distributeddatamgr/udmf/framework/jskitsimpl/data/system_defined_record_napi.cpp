@@ -11,7 +11,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
-*/
+ */
 #define LOG_TAG "SystemDefinedRecordNapi"
 #include "system_defined_record_napi.h"
 
@@ -41,38 +41,38 @@ napi_value SystemDefinedRecordNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *sdRecord = new (std::nothrow) SystemDefinedRecordNapi();
+    auto* sdRecord = new (std::nothrow) SystemDefinedRecordNapi();
     ASSERT_ERR(ctxt->env, sdRecord != nullptr, Status::E_ERROR, "no memory for system defined record!");
     sdRecord->value_ = std::make_shared<SystemDefinedRecord>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, sdRecord, Destructor, nullptr, nullptr), sdRecord);
     return ctxt->self;
 }
 
-void SystemDefinedRecordNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void SystemDefinedRecordNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedRecordNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *sdRecord = new (std::nothrow) SystemDefinedRecordNapi();
+    auto* sdRecord = new (std::nothrow) SystemDefinedRecordNapi();
     ASSERT_ERR_VOID(env, sdRecord != nullptr, Status::E_ERROR, "no memory for system defined record!");
     sdRecord->value_ = std::static_pointer_cast<SystemDefinedRecord>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, sdRecord, Destructor, nullptr, nullptr), sdRecord);
 }
 
-void SystemDefinedRecordNapi::Destructor(napi_env env, void *data, void *hint)
+void SystemDefinedRecordNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedRecordNapi finalize.");
-    auto *sdRecord = static_cast<SystemDefinedRecordNapi *>(data);
+    auto* sdRecord = static_cast<SystemDefinedRecordNapi*>(data);
     ASSERT_VOID(sdRecord != nullptr, "finalize null!");
     delete sdRecord;
 }
 
-SystemDefinedRecordNapi *SystemDefinedRecordNapi::GetSystemDefinedRecord(
+SystemDefinedRecordNapi* SystemDefinedRecordNapi::GetSystemDefinedRecord(
     napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedRecordNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<SystemDefinedRecordNapi *>(ctxt->native);
+    return static_cast<SystemDefinedRecordNapi*>(ctxt->native);
 }
 
 napi_value SystemDefinedRecordNapi::GetDetails(napi_env env, napi_callback_info info)
@@ -80,8 +80,7 @@ napi_value SystemDefinedRecordNapi::GetDetails(napi_env env, napi_callback_info 
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedRecordNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdRecord = GetSystemDefinedRecord(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (sdRecord != nullptr && sdRecord->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdRecord != nullptr && sdRecord->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdRecord->value_->GetDetails(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set details failed!");
     return ctxt->output;
@@ -93,19 +92,17 @@ napi_value SystemDefinedRecordNapi::SetDetails(napi_env env, napi_callback_info 
     auto ctxt = std::make_shared<ContextBase>();
 
     UDDetails details;
-    auto input = [env, ctxt, &details](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &details](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], details);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
             "Parameter error: parameter details type must be Record<string, number | string | Uint8Array>");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdRecord = static_cast<SystemDefinedRecordNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (sdRecord != nullptr && sdRecord->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    auto sdRecord = static_cast<SystemDefinedRecordNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdRecord != nullptr && sdRecord->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdRecord->value_->SetDetails(details);
     return nullptr;
 }

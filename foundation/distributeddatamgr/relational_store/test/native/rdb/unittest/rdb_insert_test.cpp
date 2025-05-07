@@ -32,10 +32,10 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    void CheckResultSet(std::shared_ptr<RdbStore> &store);
-    void CheckAge(std::shared_ptr<ResultSet> &resultSet);
-    void CheckSalary(std::shared_ptr<ResultSet> &resultSet);
-    void CheckBlob(std::shared_ptr<ResultSet> &resultSet);
+    void CheckResultSet(std::shared_ptr<RdbStore>& store);
+    void CheckAge(std::shared_ptr<ResultSet>& resultSet);
+    void CheckSalary(std::shared_ptr<ResultSet>& resultSet);
+    void CheckBlob(std::shared_ptr<ResultSet>& resultSet);
 
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store;
@@ -46,8 +46,8 @@ std::shared_ptr<RdbStore> RdbStoreInsertTest::store = nullptr;
 
 class InsertTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -56,12 +56,12 @@ const std::string InsertTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int InsertTestOpenCallback::OnCreate(RdbStore &store)
+int InsertTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int InsertTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int InsertTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -85,9 +85,7 @@ void RdbStoreInsertTest::SetUp(void)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbStoreInsertTest::TearDown(void)
-{
-}
+void RdbStoreInsertTest::TearDown(void) {}
 
 /**
  * @tc.name: RdbStore_Insert_001
@@ -96,7 +94,7 @@ void RdbStoreInsertTest::TearDown(void)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -105,7 +103,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_001, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -115,7 +113,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_001, TestSize.Level1)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, id);
@@ -125,7 +123,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_001, TestSize.Level1)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 20L);
     values.PutDouble("salary", 100.5f);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, id);
@@ -133,10 +131,10 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_001, TestSize.Level1)
     RdbStoreInsertTest::CheckResultSet(store);
 }
 
-void RdbStoreInsertTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
+void RdbStoreInsertTest::CheckResultSet(std::shared_ptr<RdbStore>& store)
 {
     std::shared_ptr<ResultSet> resultSet =
-        store->QuerySql("SELECT * FROM test WHERE name = ?", std::vector<std::string>{ "zhangsan" });
+        store->QuerySql("SELECT * FROM test WHERE name = ?", std::vector<std::string> { "zhangsan" });
     EXPECT_NE(resultSet, nullptr);
 
     int columnIndex;
@@ -187,7 +185,7 @@ void RdbStoreInsertTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
     EXPECT_EQ(ret, E_OK);
 }
 
-void RdbStoreInsertTest::CheckAge(std::shared_ptr<ResultSet> &resultSet)
+void RdbStoreInsertTest::CheckAge(std::shared_ptr<ResultSet>& resultSet)
 {
     int columnIndex;
     int intVal;
@@ -202,7 +200,7 @@ void RdbStoreInsertTest::CheckAge(std::shared_ptr<ResultSet> &resultSet)
     EXPECT_EQ(18, intVal);
 }
 
-void RdbStoreInsertTest::CheckSalary(std::shared_ptr<ResultSet> &resultSet)
+void RdbStoreInsertTest::CheckSalary(std::shared_ptr<ResultSet>& resultSet)
 {
     int columnIndex;
     double dVal;
@@ -217,7 +215,7 @@ void RdbStoreInsertTest::CheckSalary(std::shared_ptr<ResultSet> &resultSet)
     EXPECT_EQ(100.5, dVal);
 }
 
-void RdbStoreInsertTest::CheckBlob(std::shared_ptr<ResultSet> &resultSet)
+void RdbStoreInsertTest::CheckBlob(std::shared_ptr<ResultSet>& resultSet)
 {
     int columnIndex;
     std::vector<uint8_t> blob;
@@ -242,7 +240,7 @@ void RdbStoreInsertTest::CheckBlob(std::shared_ptr<ResultSet> &resultSet)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -250,7 +248,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_002, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "", values); // empty table name
     EXPECT_EQ(ret, E_EMPTY_TABLE_NAME);
 
@@ -265,7 +263,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_002, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket emptyBucket;
@@ -277,7 +275,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_003, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("wrongColumn", 100.5); // no such column
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_SQLITE_ERROR);
 }
@@ -289,7 +287,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Insert_003, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -340,7 +338,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_001, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -354,7 +352,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_002, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Replace(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -401,7 +399,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_002, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -409,7 +407,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_003, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Replace(id, "", values); // empty table name
     EXPECT_EQ(ret, E_EMPTY_TABLE_NAME);
 
@@ -424,7 +422,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_003, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_004, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket emptyBucket;
@@ -436,7 +434,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_004, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("wrongColumn", 100.5); // no such column
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Replace(id, "test", values);
     EXPECT_EQ(ret, E_SQLITE_ERROR);
 }
@@ -448,7 +446,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_004, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_005, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
 
@@ -495,7 +493,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_005, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_006, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -509,7 +507,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_006, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Replace(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -553,7 +551,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_Replace_006, TestSize.Level1)
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_001_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -562,7 +560,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_001_002, Test
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
 
     // default is ConflictResolution::ON_CONFLICT_NONE
     int ret = store->InsertWithConflictResolution(id, "test", values);
@@ -574,7 +572,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_001_002, Test
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->InsertWithConflictResolution(id, "test", values);
     EXPECT_EQ(ret, E_SQLITE_CONSTRAINT);
 }
@@ -586,7 +584,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_001_002, Test
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_003_004, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -595,7 +593,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_003_004, Test
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->InsertWithConflictResolution(id, "test", values, ConflictResolution::ON_CONFLICT_ROLLBACK);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -605,7 +603,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_003_004, Test
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->InsertWithConflictResolution(id, "test", values, ConflictResolution::ON_CONFLICT_ROLLBACK);
     EXPECT_EQ(ret, E_SQLITE_CONSTRAINT);
 }
@@ -617,7 +615,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_003_004, Test
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_005, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -626,7 +624,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_005, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->InsertWithConflictResolution(id, "test", values, ConflictResolution::ON_CONFLICT_IGNORE);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -636,7 +634,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_005, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->InsertWithConflictResolution(id, "test", values, ConflictResolution::ON_CONFLICT_IGNORE);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(id, -1);
@@ -649,7 +647,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_005, TestSize
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_006, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -664,7 +662,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_006, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     ret = store->InsertWithConflictResolution(id, "test", values, ConflictResolution::ON_CONFLICT_REPLACE);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(id, 1);
@@ -711,7 +709,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_006, TestSize
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_007, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -726,7 +724,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_007, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     ret = store->InsertWithConflictResolution(id, "test", values, ConflictResolution::ON_CONFLICT_REPLACE);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(id, 1);
@@ -770,7 +768,7 @@ HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_007, TestSize
  */
 HWTEST_F(RdbStoreInsertTest, RdbStore_InsertWithConflictResolution_008, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreInsertTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreInsertTest::store;
 
     int64_t id = 0;
     ValuesBucket values;

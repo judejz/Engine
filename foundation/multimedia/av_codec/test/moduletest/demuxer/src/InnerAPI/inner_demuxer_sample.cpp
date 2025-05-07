@@ -40,9 +40,7 @@ using namespace OHOS::MediaAVCodec;
 using namespace OHOS::Media;
 namespace OHOS {
 namespace MediaAVCodec {
-InnerDemuxerSample::InnerDemuxerSample()
-{
-}
+InnerDemuxerSample::InnerDemuxerSample() {}
 
 InnerDemuxerSample::~InnerDemuxerSample()
 {
@@ -52,7 +50,7 @@ InnerDemuxerSample::~InnerDemuxerSample()
     }
 }
 
-int32_t InnerDemuxerSample::InitWithFile(const std::string &path, bool local)
+int32_t InnerDemuxerSample::InitWithFile(const std::string& path, bool local)
 {
     if (local) {
         fd = open(path.c_str(), O_RDONLY);
@@ -131,10 +129,10 @@ void InnerDemuxerSample::CheckLoopForSave()
         }
         if (i == videoTrackIdx) {
             videoIndexPtsMap.emplace(videoIndex, avBuffer->pts_);
-            videoIndex ++;
+            videoIndex++;
         } else {
             audioIndexPtsMap.emplace(audioIndex, avBuffer->pts_);
-            audioIndex ++;
+            audioIndex++;
         }
     }
 }
@@ -171,7 +169,7 @@ void InnerDemuxerSample::CheckLoopForPts(int32_t i)
     int32_t num = 999;
     indexForPts = 0;
     if (i == videoTrackIdx) {
-        for (const auto &pair : videoIndexPtsMap) {
+        for (const auto& pair : videoIndexPtsMap) {
             retForPts = demuxer_->GetRelativePresentationTimeUsByIndex(i, indexForPts, relativePresentationTimeUs);
             cout << "video GetRelativePresentationTimeUsByIndex ret:" << retForPts << endl;
             if (retForPts != 0) {
@@ -180,14 +178,14 @@ void InnerDemuxerSample::CheckLoopForPts(int32_t i)
             }
             if (relativePresentationTimeUs != pair.second) {
                 retForPts = num;
-                cout << "video != pair.second  pts:" << relativePresentationTimeUs <<
-                    "pair.second:"<< pair.second << endl;
+                cout << "video != pair.second  pts:" << relativePresentationTimeUs << "pair.second:" << pair.second
+                     << endl;
                 break;
             }
-            indexForPts ++;
+            indexForPts++;
         }
     } else {
-        for (const auto &pair : audioIndexPtsMap) {
+        for (const auto& pair : audioIndexPtsMap) {
             retForPts = demuxer_->GetRelativePresentationTimeUsByIndex(i, indexForPts, relativePresentationTimeUs);
             cout << "audio GetRelativePresentationTimeUsByIndex ret:" << retForPts << endl;
             if (retForPts != 0) {
@@ -196,11 +194,11 @@ void InnerDemuxerSample::CheckLoopForPts(int32_t i)
             }
             if (relativePresentationTimeUs != pair.second) {
                 retForPts = num;
-                cout << "audio != pair.second pts:" << relativePresentationTimeUs <<
-                    "pair.second:"<< pair.second << endl;
+                cout << "audio != pair.second pts:" << relativePresentationTimeUs << "pair.second:" << pair.second
+                     << endl;
                 break;
             }
-            indexForPts ++;
+            indexForPts++;
         }
     }
 }
@@ -209,7 +207,7 @@ void InnerDemuxerSample::CheckLoopForIndex(int32_t i)
     uint32_t index = 0;
     int32_t num = 999;
     if (i == videoTrackIdx) {
-        for (const auto &pair : videoIndexPtsMap) {
+        for (const auto& pair : videoIndexPtsMap) {
             retForIndex = demuxer_->GetIndexByRelativePresentationTimeUs(i, pair.second, index);
             if (retForIndex != 0) {
                 cout << "video GetIndexByRelativePresentationTimeUs fail ret:" << retForIndex << endl;
@@ -217,12 +215,12 @@ void InnerDemuxerSample::CheckLoopForIndex(int32_t i)
             }
             if (index != pair.first) {
                 retForIndex = num;
-                cout << "video pts != pair.second  index:" << index << " pair.first:"<< pair.first << endl;
+                cout << "video pts != pair.second  index:" << index << " pair.first:" << pair.first << endl;
                 break;
             }
         }
     } else {
-        for (const auto &pair : audioIndexPtsMap) {
+        for (const auto& pair : audioIndexPtsMap) {
             retForIndex = demuxer_->GetIndexByRelativePresentationTimeUs(i, pair.second, index);
             if (retForIndex != 0) {
                 cout << "audio GetIndexByRelativePresentationTimeUs fail ret:" << retForIndex << endl;
@@ -230,7 +228,7 @@ void InnerDemuxerSample::CheckLoopForIndex(int32_t i)
             }
             if (index != pair.first) {
                 retForIndex = num;
-                cout << "audio pts != pair.second  index:" << index << " pair.first:"<< pair.first << endl;
+                cout << "audio pts != pair.second  index:" << index << " pair.first:" << pair.first << endl;
                 break;
             }
         }
@@ -315,17 +313,17 @@ void InnerDemuxerSample::CheckLoop(int32_t metaTrack)
         if (i == videoTrackIdx) {
             compaseSize = static_cast<int32_t>(avBuffer->memory_->GetSize());
             if (metaTrack == 0 && metaSize != compaseSize) {
-                    retForMeta = -1;
-                    break;
+                retForMeta = -1;
+                break;
             }
-            videoIndexForMeta ++;
+            videoIndexForMeta++;
         } else if (i == metaTrack) {
             metaSize = static_cast<int32_t>(avBuffer->memory_->GetSize());
             if (metaTrack != 0 && metaSize != compaseSize) {
                 retForMeta = -1;
                 break;
             }
-            metaIndexForMeta ++;
+            metaIndexForMeta++;
         }
     }
 }
@@ -341,5 +339,5 @@ size_t InnerDemuxerSample::GetFileSize(const std::string& filePath)
     }
     return fileSize;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

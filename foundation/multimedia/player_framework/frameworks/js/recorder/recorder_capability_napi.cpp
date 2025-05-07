@@ -18,7 +18,7 @@
 #include "media_errors.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderCapabilityNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderCapabilityNapi" };
 }
 
 namespace OHOS {
@@ -31,7 +31,7 @@ napi_value RecorderCapabilityNapi::GetAudioRecorderCaps(napi_env env, napi_callb
     auto asyncCtx = std::make_unique<RecorderCapabilityAsyncContext>(env);
 
     napi_value jsThis = nullptr;
-    napi_value args[1] = {nullptr};
+    napi_value args[1] = { nullptr };
     size_t argCount = 1;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || jsThis == nullptr) {
@@ -41,25 +41,27 @@ napi_value RecorderCapabilityNapi::GetAudioRecorderCaps(napi_env env, napi_callb
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
 
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     napi_value resource = nullptr;
-    
+
     napi_create_string_utf8(env, "GetAudioRecorderCaps", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void* data) {
-            auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext *>(data);
-            if (asyncCtx == nullptr) {
-                MEDIA_LOGE("Failed, asyncCtx is nullptr");
-                return;
-            } else if (asyncCtx->napi == nullptr) {
-                asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
-                return;
-            }
-            auto audioRecorderCaps = RecorderProfilesFactory::CreateRecorderProfiles().GetAudioRecorderCaps();
-            asyncCtx->JsResult = std::make_unique<MediaJsAudioRecorderCapsArray>(audioRecorderCaps);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext*>(data);
+                           if (asyncCtx == nullptr) {
+                               MEDIA_LOGE("Failed, asyncCtx is nullptr");
+                               return;
+                           } else if (asyncCtx->napi == nullptr) {
+                               asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
+                               return;
+                           }
+                           auto audioRecorderCaps =
+                               RecorderProfilesFactory::CreateRecorderProfiles().GetAudioRecorderCaps();
+                           asyncCtx->JsResult = std::make_unique<MediaJsAudioRecorderCapsArray>(audioRecorderCaps);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
 
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
@@ -75,7 +77,7 @@ napi_value RecorderCapabilityNapi::IsAudioRecorderConfigSupported(napi_env env, 
     auto asyncCtx = std::make_unique<RecorderCapabilityAsyncContext>(env);
 
     napi_value jsThis = nullptr;
-    napi_value args[2] = {nullptr};
+    napi_value args[2] = { nullptr };
     size_t argCount = 2;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || jsThis == nullptr) {
@@ -92,25 +94,27 @@ napi_value RecorderCapabilityNapi::IsAudioRecorderConfigSupported(napi_env env, 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[1]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
 
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "IsAudioRecorderConfigSupported", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void* data) {
-            auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext *>(data);
-            if (asyncCtx == nullptr) {
-                MEDIA_LOGE("Failed, asyncCtx is nullptr");
-                return;
-            } else if (asyncCtx->napi == nullptr) {
-                asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
-                return;
-            }
-            bool outResult = RecorderProfilesFactory::CreateRecorderProfiles().IsAudioRecorderConfigSupported(
-                asyncCtx->profile);
-            asyncCtx->JsResult = std::make_unique<MediaJsResultBoolean>(outResult);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext*>(data);
+                           if (asyncCtx == nullptr) {
+                               MEDIA_LOGE("Failed, asyncCtx is nullptr");
+                               return;
+                           } else if (asyncCtx->napi == nullptr) {
+                               asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
+                               return;
+                           }
+                           bool outResult =
+                               RecorderProfilesFactory::CreateRecorderProfiles().IsAudioRecorderConfigSupported(
+                                   asyncCtx->profile);
+                           asyncCtx->JsResult = std::make_unique<MediaJsResultBoolean>(outResult);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
 
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
@@ -126,7 +130,7 @@ napi_value RecorderCapabilityNapi::GetVideoRecorderCaps(napi_env env, napi_callb
     auto asyncCtx = std::make_unique<RecorderCapabilityAsyncContext>(env);
 
     napi_value jsThis = nullptr;
-    napi_value args[1] = {nullptr};
+    napi_value args[1] = { nullptr };
     size_t argCount = 1;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || jsThis == nullptr) {
@@ -136,24 +140,26 @@ napi_value RecorderCapabilityNapi::GetVideoRecorderCaps(napi_env env, napi_callb
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
 
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "GetVideoRecorderCaps", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void* data) {
-            auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext *>(data);
-            if (asyncCtx == nullptr) {
-                MEDIA_LOGE("Failed, asyncCtx is nullptr");
-                return;
-            } else if (asyncCtx->napi == nullptr) {
-                asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
-                return;
-            }
-            auto videoRecorderCaps = RecorderProfilesFactory::CreateRecorderProfiles().GetVideoRecorderCaps();
-            asyncCtx->JsResult = std::make_unique<MediaJsVideoRecorderCapsArray>(videoRecorderCaps);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext*>(data);
+                           if (asyncCtx == nullptr) {
+                               MEDIA_LOGE("Failed, asyncCtx is nullptr");
+                               return;
+                           } else if (asyncCtx->napi == nullptr) {
+                               asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
+                               return;
+                           }
+                           auto videoRecorderCaps =
+                               RecorderProfilesFactory::CreateRecorderProfiles().GetVideoRecorderCaps();
+                           asyncCtx->JsResult = std::make_unique<MediaJsVideoRecorderCapsArray>(videoRecorderCaps);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
 
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
@@ -169,7 +175,7 @@ napi_value RecorderCapabilityNapi::GetVideoRecorderProfile(napi_env env, napi_ca
     auto asyncCtx = std::make_unique<RecorderCapabilityAsyncContext>(env);
 
     napi_value jsThis = nullptr;
-    napi_value args[3] = {nullptr};
+    napi_value args[3] = { nullptr };
     size_t argCount = 3;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || jsThis == nullptr) {
@@ -177,8 +183,7 @@ napi_value RecorderCapabilityNapi::GetVideoRecorderProfile(napi_env env, napi_ca
     }
 
     napi_valuetype valueType = napi_undefined;
-    if ((argCount > 1) &&
-        (napi_typeof(env, args[0], &valueType) == napi_ok && valueType == napi_number) &&
+    if ((argCount > 1) && (napi_typeof(env, args[0], &valueType) == napi_ok && valueType == napi_number) &&
         (napi_typeof(env, args[1], &valueType) == napi_ok && valueType == napi_number)) {
         NAPI_CALL(env, napi_get_value_int32(env, args[0], &asyncCtx->sourceId));
         NAPI_CALL(env, napi_get_value_int32(env, args[1], &asyncCtx->qualityLevel));
@@ -186,28 +191,30 @@ napi_value RecorderCapabilityNapi::GetVideoRecorderProfile(napi_env env, napi_ca
         asyncCtx->SignError(MSERR_EXT_INVALID_VAL, "Illegal argument");
     }
 
-    asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[2]);  // 2 : two params
+    asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[2]); // 2 : two params
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, ret);
 
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "GetVideoRecorderProfile", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void* data) {
-            auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext *>(data);
-            if (asyncCtx == nullptr) {
-                MEDIA_LOGE("Failed, asyncCtx is nullptr");
-                return;
-            } else if (asyncCtx->napi == nullptr) {
-                asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
-                return;
-            }
-            auto videoRecorderProfile = RecorderProfilesFactory::CreateRecorderProfiles().GetVideoRecorderProfile(
-                asyncCtx->sourceId, asyncCtx->qualityLevel);
-            asyncCtx->JsResult = std::make_unique<MediaJsVideoRecorderProfile>(videoRecorderProfile);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext*>(data);
+                           if (asyncCtx == nullptr) {
+                               MEDIA_LOGE("Failed, asyncCtx is nullptr");
+                               return;
+                           } else if (asyncCtx->napi == nullptr) {
+                               asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
+                               return;
+                           }
+                           auto videoRecorderProfile =
+                               RecorderProfilesFactory::CreateRecorderProfiles().GetVideoRecorderProfile(
+                                   asyncCtx->sourceId, asyncCtx->qualityLevel);
+                           asyncCtx->JsResult = std::make_unique<MediaJsVideoRecorderProfile>(videoRecorderProfile);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
 
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
@@ -223,7 +230,7 @@ napi_value RecorderCapabilityNapi::HasVideoRecorderProfile(napi_env env, napi_ca
     auto asyncCtx = std::make_unique<RecorderCapabilityAsyncContext>(env);
 
     napi_value jsThis = nullptr;
-    napi_value args[3] = {nullptr};
+    napi_value args[3] = { nullptr };
     size_t argCount = 3;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || jsThis == nullptr) {
@@ -231,8 +238,7 @@ napi_value RecorderCapabilityNapi::HasVideoRecorderProfile(napi_env env, napi_ca
     }
 
     napi_valuetype valueType = napi_undefined;
-    if ((argCount > 1) &&
-        (napi_typeof(env, args[0], &valueType) == napi_ok && valueType == napi_number) &&
+    if ((argCount > 1) && (napi_typeof(env, args[0], &valueType) == napi_ok && valueType == napi_number) &&
         (napi_typeof(env, args[1], &valueType) == napi_ok && valueType == napi_number)) {
         NAPI_CALL(env, napi_get_value_int32(env, args[0], &asyncCtx->sourceId));
         NAPI_CALL(env, napi_get_value_int32(env, args[1], &asyncCtx->qualityLevel));
@@ -243,25 +249,26 @@ napi_value RecorderCapabilityNapi::HasVideoRecorderProfile(napi_env env, napi_ca
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[2]); // 2 : two params
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
 
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "HasVideoRecorderProfile", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void* data) {
-            auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext *>(data);
-            if (asyncCtx == nullptr) {
-                MEDIA_LOGE("Failed, asyncCtx is nullptr");
-                return;
-            } else if (asyncCtx->napi == nullptr) {
-                asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
-                return;
-            }
-            bool outResult = RecorderProfilesFactory::CreateRecorderProfiles().HasVideoRecorderProfile(
-                asyncCtx->sourceId, asyncCtx->qualityLevel);
-            asyncCtx->JsResult = std::make_unique<MediaJsResultBoolean>(outResult);
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto asyncCtx = reinterpret_cast<RecorderCapabilityAsyncContext*>(data);
+                           if (asyncCtx == nullptr) {
+                               MEDIA_LOGE("Failed, asyncCtx is nullptr");
+                               return;
+                           } else if (asyncCtx->napi == nullptr) {
+                               asyncCtx->SignError(MSERR_EXT_UNKNOWN, "nullptr");
+                               return;
+                           }
+                           bool outResult = RecorderProfilesFactory::CreateRecorderProfiles().HasVideoRecorderProfile(
+                               asyncCtx->sourceId, asyncCtx->qualityLevel);
+                           asyncCtx->JsResult = std::make_unique<MediaJsResultBoolean>(outResult);
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
 
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
@@ -269,7 +276,7 @@ napi_value RecorderCapabilityNapi::HasVideoRecorderProfile(napi_env env, napi_ca
     return result;
 }
 
-bool RecorderCapabilityNapi::ExtractAudioRecorderProfile(napi_env env, napi_value profile, AudioRecorderProfile &result)
+bool RecorderCapabilityNapi::ExtractAudioRecorderProfile(napi_env env, napi_value profile, AudioRecorderProfile& result)
 {
     CHECK_AND_RETURN_RET(profile != nullptr, false);
     bool ret = true;
@@ -284,7 +291,7 @@ bool RecorderCapabilityNapi::ExtractAudioRecorderProfile(napi_env env, napi_valu
     return ret;
 }
 
-napi_status MediaJsAudioRecorderCapsArray::GetJsResult(napi_env env, napi_value &result)
+napi_status MediaJsAudioRecorderCapsArray::GetJsResult(napi_env env, napi_value& result)
 {
     CHECK_AND_RETURN_RET(!value_.empty(), napi_generic_failure);
 
@@ -321,7 +328,7 @@ napi_status MediaJsAudioRecorderCapsArray::GetJsResult(napi_env env, napi_value 
     return status;
 }
 
-napi_status MediaJsVideoRecorderCapsArray::GetJsResult(napi_env env, napi_value &result)
+napi_status MediaJsVideoRecorderCapsArray::GetJsResult(napi_env env, napi_value& result)
 {
     CHECK_AND_RETURN_RET(!value_.empty(), napi_generic_failure);
 
@@ -373,7 +380,7 @@ napi_status MediaJsVideoRecorderCapsArray::GetJsResult(napi_env env, napi_value 
     return status;
 }
 
-napi_status MediaJsVideoRecorderProfile::GetJsResult(napi_env env, napi_value &result)
+napi_status MediaJsVideoRecorderProfile::GetJsResult(napi_env env, napi_value& result)
 {
     napi_status ret = napi_ok;
     bool setRet = true;
@@ -407,5 +414,5 @@ napi_status MediaJsVideoRecorderProfile::GetJsResult(napi_env env, napi_value &r
 
     return ret;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

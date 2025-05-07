@@ -29,8 +29,8 @@ const int32_t ARGS_TWO = 2;
 const std::string AUDIO_INTERRUPT_CALLBACK_NAME = "audioInterrupt";
 const std::string END_OF_STREAM_CALLBACK_NAME = "endOfStream";
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticPlayerNapi"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticPlayerNapi" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -56,8 +56,8 @@ napi_value AudioHapticPlayerNapi::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("off", Off),
     };
 
-    status = napi_define_class(env, AUDIO_HAPTIC_PLAYER_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor,
-        nullptr, sizeof(audioHapticPlayerProp) / sizeof(audioHapticPlayerProp[0]), audioHapticPlayerProp, &ctorObj);
+    status = napi_define_class(env, AUDIO_HAPTIC_PLAYER_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
+        sizeof(audioHapticPlayerProp) / sizeof(audioHapticPlayerProp[0]), audioHapticPlayerProp, &ctorObj);
     if (status == napi_ok) {
         if (napi_create_reference(env, ctorObj, refCount, &sConstructor_) == napi_ok) {
             status = napi_set_named_property(env, exports, AUDIO_HAPTIC_PLAYER_NAPI_CLASS_NAME.c_str(), ctorObj);
@@ -93,12 +93,11 @@ napi_value AudioHapticPlayerNapi::Constructor(napi_env env, napi_callback_info i
                 obj->callbackNapi_ = std::make_shared<AudioHapticPlayerCallbackNapi>(env);
                 CHECK_AND_RETURN_RET_LOG(obj->callbackNapi_ != nullptr, result, "No memory");
                 int32_t ret = obj->audioHapticPlayer_->SetAudioHapticPlayerCallback(obj->callbackNapi_);
-                MEDIA_LOGI("Constructor: SetAudioHapticPlayerCallback %{public}s",
-                    ret == 0 ? "succeess" : "failed");
+                MEDIA_LOGI("Constructor: SetAudioHapticPlayerCallback %{public}s", ret == 0 ? "succeess" : "failed");
             }
 
-            status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()),
-                AudioHapticPlayerNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, thisVar, reinterpret_cast<void*>(obj.get()), AudioHapticPlayerNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return thisVar;
@@ -111,16 +110,16 @@ napi_value AudioHapticPlayerNapi::Constructor(napi_env env, napi_callback_info i
     return result;
 }
 
-void AudioHapticPlayerNapi::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void AudioHapticPlayerNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    AudioHapticPlayerNapi *audioHapticPlayerHelper = reinterpret_cast<AudioHapticPlayerNapi*>(nativeObject);
+    AudioHapticPlayerNapi* audioHapticPlayerHelper = reinterpret_cast<AudioHapticPlayerNapi*>(nativeObject);
     if (audioHapticPlayerHelper != nullptr) {
         audioHapticPlayerHelper->~AudioHapticPlayerNapi();
     }
 }
 
-napi_value AudioHapticPlayerNapi::CreatePlayerInstance(napi_env env,
-    std::shared_ptr<AudioHapticPlayer> &audioHapticPlayer)
+napi_value AudioHapticPlayerNapi::CreatePlayerInstance(
+    napi_env env, std::shared_ptr<AudioHapticPlayer>& audioHapticPlayer)
 {
     napi_status status;
     napi_value result = nullptr;
@@ -147,7 +146,7 @@ napi_value AudioHapticPlayerNapi::IsMuted(napi_env env, napi_callback_info info)
     napi_get_boolean(env, false, &result);
 
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -158,9 +157,9 @@ napi_value AudioHapticPlayerNapi::IsMuted(napi_env env, napi_callback_info info)
         return result;
     }
 
-    void *native = nullptr;
+    void* native = nullptr;
     status = napi_unwrap(env, thisVar, &native);
-    auto *audioHapticPlayerNapi = reinterpret_cast<AudioHapticPlayerNapi *>(native);
+    auto* audioHapticPlayerNapi = reinterpret_cast<AudioHapticPlayerNapi*>(native);
     if (status != napi_ok || audioHapticPlayerNapi == nullptr) {
         MEDIA_LOGE("IsMuted: unwrap failure!");
         return result;
@@ -199,9 +198,9 @@ bool AudioHapticPlayerNapi::IsLegalAudioHapticType(int32_t audioHapticType)
     return false;
 }
 
-void AudioHapticPlayerNapi::CommonAsyncCallbackComp(napi_env env, napi_status status, void *data)
+void AudioHapticPlayerNapi::CommonAsyncCallbackComp(napi_env env, napi_status status, void* data)
 {
-    auto context = static_cast<AudioHapticPlayerAsyncContext *>(data);
+    auto context = static_cast<AudioHapticPlayerAsyncContext*>(data);
     napi_value result[2] = {};
 
     napi_get_undefined(env, &result[PARAM1]);
@@ -231,7 +230,7 @@ napi_value AudioHapticPlayerNapi::Start(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -248,9 +247,10 @@ napi_value AudioHapticPlayerNapi::Start(napi_env env, napi_callback_info info)
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "Start", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource,
-            [](napi_env env, void *data) {
-                AudioHapticPlayerAsyncContext *context = static_cast<AudioHapticPlayerAsyncContext*>(data);
+        status = napi_create_async_work(
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
+                AudioHapticPlayerAsyncContext* context = static_cast<AudioHapticPlayerAsyncContext*>(data);
                 context->status = context->objectInfo->audioHapticPlayer_->Start();
             },
             CommonAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
@@ -271,7 +271,7 @@ napi_value AudioHapticPlayerNapi::Stop(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -288,9 +288,10 @@ napi_value AudioHapticPlayerNapi::Stop(napi_env env, napi_callback_info info)
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "Stop", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource,
-            [](napi_env env, void *data) {
-                AudioHapticPlayerAsyncContext *context = static_cast<AudioHapticPlayerAsyncContext*>(data);
+        status = napi_create_async_work(
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
+                AudioHapticPlayerAsyncContext* context = static_cast<AudioHapticPlayerAsyncContext*>(data);
                 context->status = context->objectInfo->audioHapticPlayer_->Stop();
             },
             CommonAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
@@ -311,7 +312,7 @@ napi_value AudioHapticPlayerNapi::Release(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_value resource = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
 
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
@@ -328,9 +329,10 @@ napi_value AudioHapticPlayerNapi::Release(napi_env env, napi_callback_info info)
     if (status == napi_ok && asyncContext->objectInfo != nullptr) {
         napi_create_promise(env, &asyncContext->deferred, &result);
         napi_create_string_utf8(env, "Release", NAPI_AUTO_LENGTH, &resource);
-        status = napi_create_async_work(env, nullptr, resource,
-            [](napi_env env, void *data) {
-                AudioHapticPlayerAsyncContext *context = static_cast<AudioHapticPlayerAsyncContext*>(data);
+        status = napi_create_async_work(
+            env, nullptr, resource,
+            [](napi_env env, void* data) {
+                AudioHapticPlayerAsyncContext* context = static_cast<AudioHapticPlayerAsyncContext*>(data);
                 context->status = context->objectInfo->audioHapticPlayer_->Release();
             },
             CommonAsyncCallbackComp, static_cast<void*>(asyncContext.get()), &asyncContext->work);
@@ -350,7 +352,7 @@ napi_value AudioHapticPlayerNapi::On(napi_env env, napi_callback_info info)
 {
     napi_value result = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {nullptr};
+    napi_value argv[ARGS_TWO] = { nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, result, "On: napi_get_cb_info fail");
@@ -380,22 +382,21 @@ napi_value AudioHapticPlayerNapi::On(napi_env env, napi_callback_info info)
     return RegisterCallback(env, jsThis, argv, callbackName);
 }
 
-napi_value AudioHapticPlayerNapi::RegisterCallback(napi_env env, napi_value jsThis, napi_value* argv,
-    const std::string& cbName)
+napi_value AudioHapticPlayerNapi::RegisterCallback(
+    napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    AudioHapticPlayerNapi *audioHapticPlayerNapi = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&audioHapticPlayerNapi));
+    AudioHapticPlayerNapi* audioHapticPlayerNapi = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&audioHapticPlayerNapi));
     if (status != napi_ok || audioHapticPlayerNapi == nullptr || audioHapticPlayerNapi->audioHapticPlayer_ == nullptr) {
         MEDIA_LOGE("RegisterCallback: Failed to get audioHapticPlayer_");
         AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_OPERATE_NOT_ALLOWED);
         return result;
     }
 
-    if (!cbName.compare(AUDIO_INTERRUPT_CALLBACK_NAME) ||
-        !cbName.compare(END_OF_STREAM_CALLBACK_NAME)) {
+    if (!cbName.compare(AUDIO_INTERRUPT_CALLBACK_NAME) || !cbName.compare(END_OF_STREAM_CALLBACK_NAME)) {
         result = RegisterAudioHapticPlayerCallback(env, argv, cbName, audioHapticPlayerNapi);
     } else {
         MEDIA_LOGE("RegisterCallback: the callback name: %{public}s is not supported", cbName.c_str());
@@ -406,8 +407,8 @@ napi_value AudioHapticPlayerNapi::RegisterCallback(napi_env env, napi_value jsTh
     return result;
 }
 
-napi_value AudioHapticPlayerNapi::RegisterAudioHapticPlayerCallback(napi_env env, napi_value* argv,
-    const std::string& cbName, AudioHapticPlayerNapi *audioHapticPlayerNapi)
+napi_value AudioHapticPlayerNapi::RegisterAudioHapticPlayerCallback(
+    napi_env env, napi_value* argv, const std::string& cbName, AudioHapticPlayerNapi* audioHapticPlayerNapi)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -426,7 +427,7 @@ napi_value AudioHapticPlayerNapi::Off(napi_env env, napi_callback_info info)
 {
     napi_value result = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {nullptr};
+    napi_value argv[ARGS_TWO] = { nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, result, "Off: napi_get_cb_info fail");
@@ -449,21 +450,20 @@ napi_value AudioHapticPlayerNapi::Off(napi_env env, napi_callback_info info)
     return UnregisterCallback(env, jsThis, callbackName);
 }
 
-napi_value AudioHapticPlayerNapi::UnregisterCallback(napi_env env, napi_value jsThis, const std::string &cbName)
+napi_value AudioHapticPlayerNapi::UnregisterCallback(napi_env env, napi_value jsThis, const std::string& cbName)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    AudioHapticPlayerNapi *audioHapticPlayerNapi = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&audioHapticPlayerNapi));
+    AudioHapticPlayerNapi* audioHapticPlayerNapi = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&audioHapticPlayerNapi));
     if (status != napi_ok || audioHapticPlayerNapi == nullptr || audioHapticPlayerNapi->audioHapticPlayer_ == nullptr) {
         MEDIA_LOGE("UnregisterCallback: Failed to get audioHapticPlayer_");
         AudioHapticCommonNapi::ThrowError(env, NAPI_ERR_OPERATE_NOT_ALLOWED);
         return result;
     }
 
-    if (!cbName.compare(AUDIO_INTERRUPT_CALLBACK_NAME) ||
-        !cbName.compare(END_OF_STREAM_CALLBACK_NAME)) {
+    if (!cbName.compare(AUDIO_INTERRUPT_CALLBACK_NAME) || !cbName.compare(END_OF_STREAM_CALLBACK_NAME)) {
         result = UnregisterAudioHapticPlayerCallback(env, cbName, audioHapticPlayerNapi);
     } else {
         MEDIA_LOGE("UnregisterCallback: the callback name: %{public}s is not supported", cbName.c_str());
@@ -474,8 +474,8 @@ napi_value AudioHapticPlayerNapi::UnregisterCallback(napi_env env, napi_value js
     return result;
 }
 
-napi_value AudioHapticPlayerNapi::UnregisterAudioHapticPlayerCallback(napi_env env, const std::string& cbName,
-    AudioHapticPlayerNapi *audioHapticPlayerNapi)
+napi_value AudioHapticPlayerNapi::UnregisterAudioHapticPlayerCallback(
+    napi_env env, const std::string& cbName, AudioHapticPlayerNapi* audioHapticPlayerNapi)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);

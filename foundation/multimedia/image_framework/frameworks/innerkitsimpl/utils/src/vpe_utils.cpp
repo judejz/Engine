@@ -55,23 +55,16 @@ using CreateT = int32_t (*)(int32_t*);
 using DestoryT = int32_t (*)(int32_t*);
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-using ComposeImageT =
-    int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, OHNativeWindowBuffer*, bool);
-using DecomposeImageT =
-    int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, OHNativeWindowBuffer*);
-using HdrProcessImageT =
-    int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*);
-using SrProcessImageT =
-    int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, int32_t);
+using ComposeImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, OHNativeWindowBuffer*, bool);
+using DecomposeImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, OHNativeWindowBuffer*);
+using HdrProcessImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*);
+using SrProcessImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, int32_t);
 #endif
-
 
 VpeUtils::VpeUtils()
 {
     static std::once_flag flag;
-    std::function<void()> func = []() {
-        VpeUtils::LoadLibVpe();
-    };
+    std::function<void()> func = []() { VpeUtils::LoadLibVpe(); };
     std::call_once(flag, func);
 }
 
@@ -94,9 +87,7 @@ void VpeUtils::UnloadLibVpe()
     }
 }
 
-VpeUtils::~VpeUtils()
-{
-}
+VpeUtils::~VpeUtils() {}
 
 int32_t VpeUtils::ColorSpaceConverterCreate(void* handle, int32_t* instanceId)
 {
@@ -153,7 +144,7 @@ int32_t VpeUtils::ColorSpaceConverterComposeImage(VpeSurfaceBuffers& sb, bool le
     if (dlHandler_ == nullptr) {
         return VPE_ERROR_FAILED;
     }
-    
+
     int32_t res;
     int32_t instanceId = VPE_ERROR_FAILED;
     res = ColorSpaceConverterCreate(dlHandler_, &instanceId);
@@ -185,14 +176,14 @@ int32_t VpeUtils::ColorSpaceConverterDecomposeImage(VpeSurfaceBuffers& sb)
     if (dlHandler_ == nullptr) {
         return VPE_ERROR_FAILED;
     }
- 
+
     int32_t res;
     int32_t instanceId = VPE_ERROR_FAILED;
     res = ColorSpaceConverterCreate(dlHandler_, &instanceId);
     if (instanceId == VPE_ERROR_FAILED || res != VPE_ERROR_OK) {
         return VPE_ERROR_FAILED;
     }
-    
+
     DecomposeImageT decomposeImage = (DecomposeImageT)dlsym(dlHandler_, "ColorSpaceConverterDecomposeImage");
     if (!decomposeImage) {
         return VPE_ERROR_FAILED;
@@ -259,8 +250,8 @@ bool VpeUtils::GetSbColorSpaceType(const sptr<SurfaceBuffer>& buffer, CM_ColorSp
     uint32_t transfunc = static_cast<uint32_t>(colorSpaceInfo.transfunc);
     uint32_t matrix = static_cast<uint32_t>(colorSpaceInfo.matrix);
     uint32_t range = static_cast<uint32_t>(colorSpaceInfo.range);
-    colorSpaceType = static_cast<CM_ColorSpaceType>(primaries | (transfunc << TRANSFUNC_OFFSET) |
-        (matrix << MATRIX_OFFSET) | (range << RANGE_OFFSET));
+    colorSpaceType = static_cast<CM_ColorSpaceType>(
+        primaries | (transfunc << TRANSFUNC_OFFSET) | (matrix << MATRIX_OFFSET) | (range << RANGE_OFFSET));
     return true;
 }
 
@@ -345,10 +336,10 @@ static HDRVividExtendMetadata GetDefaultGainmapMetadata()
 static CM_HDR_Metadata_Type ConvertHdrType(ImageHdrType hdrType, bool isGainmap)
 {
     switch (hdrType) {
-        case ImageHdrType::HDR_VIVID_DUAL :
-        case ImageHdrType::HDR_CUVA :
+        case ImageHdrType::HDR_VIVID_DUAL:
+        case ImageHdrType::HDR_CUVA:
             return CM_IMAGE_HDR_VIVID_DUAL;
-        case ImageHdrType::HDR_ISO_DUAL :
+        case ImageHdrType::HDR_ISO_DUAL:
             return CM_IMAGE_HDR_ISO_DUAL;
         default:
             return CM_METADATA_NONE;
@@ -356,8 +347,8 @@ static CM_HDR_Metadata_Type ConvertHdrType(ImageHdrType hdrType, bool isGainmap)
     return CM_METADATA_NONE;
 }
 
-void VpeUtils::SetSurfaceBufferInfo(sptr<SurfaceBuffer>& buffer, bool isGainmap, ImageHdrType type,
-    CM_ColorSpaceType color, HdrMetadata& metadata)
+void VpeUtils::SetSurfaceBufferInfo(
+    sptr<SurfaceBuffer>& buffer, bool isGainmap, ImageHdrType type, CM_ColorSpaceType color, HdrMetadata& metadata)
 {
     CM_HDR_Metadata_Type cmHdrType = ConvertHdrType(type, isGainmap);
     VpeUtils::SetSbMetadataType(buffer, cmHdrType);
@@ -373,12 +364,12 @@ void VpeUtils::SetSurfaceBufferInfo(sptr<SurfaceBuffer>& buffer, bool isGainmap,
     std::vector<uint8_t> extendMetadataVec(sizeof(HDRVividExtendMetadata));
     int memCpyRes = 0;
     if (metadata.extendMetaFlag) {
-        memCpyRes = memcpy_s(extendMetadataVec.data(), extendMetadataVec.size(),
-            &metadata.extendMeta, sizeof(HDRVividExtendMetadata));
+        memCpyRes = memcpy_s(
+            extendMetadataVec.data(), extendMetadataVec.size(), &metadata.extendMeta, sizeof(HDRVividExtendMetadata));
     } else {
         HDRVividExtendMetadata defaultExtendMetadata = GetDefaultGainmapMetadata();
-        memCpyRes = memcpy_s(extendMetadataVec.data(), extendMetadataVec.size(),
-            &defaultExtendMetadata, sizeof(HDRVividExtendMetadata));
+        memCpyRes = memcpy_s(
+            extendMetadataVec.data(), extendMetadataVec.size(), &defaultExtendMetadata, sizeof(HDRVividExtendMetadata));
     }
     if (memCpyRes != EOK) {
         IMAGE_LOGE("SetSurfaceBufferInfo failed, memcpy_s error:%{public}d", memCpyRes);
@@ -387,7 +378,7 @@ void VpeUtils::SetSurfaceBufferInfo(sptr<SurfaceBuffer>& buffer, bool isGainmap,
     VpeUtils::SetSbDynamicMetadata(buffer, extendMetadataVec);
 }
 
-int32_t VpeUtils::ColorSpaceConverterImageProcess(sptr<SurfaceBuffer> &input, sptr<SurfaceBuffer> &output)
+int32_t VpeUtils::ColorSpaceConverterImageProcess(sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& output)
 {
     std::lock_guard<std::mutex> lock(vpeMtx_);
     if (dlHandler_ == nullptr) {
@@ -417,7 +408,7 @@ int32_t VpeUtils::ColorSpaceConverterImageProcess(sptr<SurfaceBuffer> &input, sp
     return res;
 }
 
-int32_t VpeUtils::DetailEnhancerImageProcess(sptr<SurfaceBuffer> &input, sptr<SurfaceBuffer> &output, int32_t level)
+int32_t VpeUtils::DetailEnhancerImageProcess(sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& output, int32_t level)
 {
     std::lock_guard<std::mutex> lock(vpeMtx_);
     if (dlHandler_ == nullptr) {
@@ -449,9 +440,8 @@ int32_t VpeUtils::DetailEnhancerImageProcess(sptr<SurfaceBuffer> &input, sptr<Su
 
 bool VpeUtils::SetSbColorSpaceDefault(sptr<SurfaceBuffer>& buffer)
 {
-    constexpr CM_ColorSpaceInfo outputColorSpaceInfo = {
-        COLORPRIMARIES_BT2020, TRANSFUNC_HLG, MATRIX_BT2020, RANGE_FULL
-    };
+    constexpr CM_ColorSpaceInfo outputColorSpaceInfo = { COLORPRIMARIES_BT2020, TRANSFUNC_HLG, MATRIX_BT2020,
+        RANGE_FULL };
     auto ret = SetColorSpaceInfo(buffer, outputColorSpaceInfo);
     if (ret != GSERROR_OK) {
         IMAGE_LOGE("SetSbColorSpaceDefault GetMetadata failed, return value is %{public}d", ret);
@@ -490,5 +480,5 @@ void VpeUtils::CopySurfaceBufferInfo(sptr<SurfaceBuffer>& source, sptr<SurfaceBu
     }
 }
 #endif
-}
-}
+} // namespace Media
+} // namespace OHOS

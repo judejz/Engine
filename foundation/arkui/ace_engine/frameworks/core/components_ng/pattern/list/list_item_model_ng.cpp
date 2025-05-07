@@ -99,8 +99,8 @@ void ListItemModelNG::OnDidPop()
 
 RefPtr<FrameNode> ListItemModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(V2::LIST_ITEM_ETS_TAG, nodeId,
-        AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
+    auto frameNode = FrameNode::CreateFrameNode(
+        V2::LIST_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<ListItemPattern>(nullptr, V2::ListItemStyle::NONE));
     return frameNode;
 }
 

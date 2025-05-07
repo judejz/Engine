@@ -271,7 +271,7 @@ void XComponentModelNG::SetRenderFit(RenderFit renderFit)
     xcPattern->SetRenderFit(renderFit);
 }
 
-bool XComponentModelNG::IsTexture(FrameNode *frameNode)
+bool XComponentModelNG::IsTexture(FrameNode* frameNode)
 {
     auto layoutProperty = frameNode->GetLayoutProperty<XComponentLayoutProperty>();
     CHECK_NULL_RETURN(layoutProperty, false);
@@ -285,8 +285,8 @@ XComponentType XComponentModelNG::GetType(FrameNode* frameNode)
     return layoutProperty->GetXComponentTypeValue(XComponentType::SURFACE);
 }
 
-RefPtr<FrameNode> XComponentModelNG::CreateFrameNode(int32_t nodeId, const std::string& id, XComponentType type,
-    const std::optional<std::string>& libraryname)
+RefPtr<FrameNode> XComponentModelNG::CreateFrameNode(
+    int32_t nodeId, const std::string& id, XComponentType type, const std::optional<std::string>& libraryname)
 {
     std::shared_ptr<InnerXComponentController> controller = nullptr;
     auto frameNode = FrameNode::CreateFrameNode(

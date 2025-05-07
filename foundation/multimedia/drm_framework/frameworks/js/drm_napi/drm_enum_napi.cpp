@@ -47,11 +47,10 @@ static const std::vector<struct JsEnumInt> g_mediaKeyType = {
 
 static const std::vector<struct JsEnumInt> g_offlineMediaKeyStatus = {
     { "OFFLINE_MEDIA_KEY_STATUS_UNKNOWN",
-      IMediaKeySessionService::OfflineMediaKeyStatus::OFFLINELICENSESTATUS_UNKNOWN },
-    { "OFFLINE_MEDIA_KEY_STATUS_USABLE",
-      IMediaKeySessionService::OfflineMediaKeyStatus::OFFLINELICENSESTATUS_USABLE },
+        IMediaKeySessionService::OfflineMediaKeyStatus::OFFLINELICENSESTATUS_UNKNOWN },
+    { "OFFLINE_MEDIA_KEY_STATUS_USABLE", IMediaKeySessionService::OfflineMediaKeyStatus::OFFLINELICENSESTATUS_USABLE },
     { "OFFLINE_MEDIA_KEY_STATUS_INACTIVE",
-      IMediaKeySessionService::OfflineMediaKeyStatus::OFFLINELICENSESTATUS_INACTIVE },
+        IMediaKeySessionService::OfflineMediaKeyStatus::OFFLINELICENSESTATUS_INACTIVE },
 };
 
 static const std::vector<struct JsEnumInt> g_certificateStatus = {
@@ -87,8 +86,7 @@ static const std::vector<struct JsEnumInt> g_contentProtectionLevel = {
         IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_HW_CRYPTO },
     { "CONTENT_PROTECTION_LEVEL_ENHANCED_HW",
         IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_ENHANCED_HW },
-    { "CONTENT_PROTECTION_LEVEL_MAX",
-        IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_MAX },
+    { "CONTENT_PROTECTION_LEVEL_MAX", IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_MAX },
 };
 
 static const std::vector<struct JsEnumString> g_preDefinedConfigName = {
@@ -101,7 +99,7 @@ static const std::vector<struct JsEnumString> g_preDefinedConfigName = {
     { "CONFIG_SESSION_CURRENT", "currentSessionNum" },
 };
 
-static const std::map<std::string_view, const std::vector<struct JsEnumInt> &> g_intEnumClassMap = {
+static const std::map<std::string_view, const std::vector<struct JsEnumInt>&> g_intEnumClassMap = {
     { "ListenerType", g_listenerType },
     { "MediaKeyType", g_mediaKeyType },
     { "OfflineMediaKeyStatus", g_offlineMediaKeyStatus },
@@ -111,15 +109,15 @@ static const std::map<std::string_view, const std::vector<struct JsEnumInt> &> g
     { "ContentProtectionLevel", g_contentProtectionLevel },
 };
 
-static const std::map<std::string_view, const std::vector<struct JsEnumString> &> g_stringEnumClassMap = {
+static const std::map<std::string_view, const std::vector<struct JsEnumString>&> g_stringEnumClassMap = {
     { "PreDefinedConfigName", g_preDefinedConfigName },
 };
 
 napi_value DrmEnumNapi::JsEnumIntInit(napi_env env, napi_value exports)
 {
     for (auto it = g_intEnumClassMap.begin(); it != g_intEnumClassMap.end(); it++) {
-        auto &enumClassName = it->first;
-        auto &enumItemVec = it->second;
+        auto& enumClassName = it->first;
+        auto& enumItemVec = it->second;
         uint32_t vecSize = enumItemVec.size();
         std::vector<napi_value> value;
         value.resize(vecSize);
@@ -154,8 +152,8 @@ napi_value DrmEnumNapi::JsEnumIntInit(napi_env env, napi_value exports)
 napi_value DrmEnumNapi::JsEnumStringInit(napi_env env, napi_value exports)
 {
     for (auto it = g_stringEnumClassMap.begin(); it != g_stringEnumClassMap.end(); it++) {
-        auto &enumClassName = it->first;
-        auto &enumItemVec = it->second;
+        auto& enumClassName = it->first;
+        auto& enumItemVec = it->second;
         uint32_t vecSize = enumItemVec.size();
         std::vector<napi_value> value;
         value.resize(vecSize);
@@ -193,5 +191,5 @@ napi_value DrmEnumNapi::Init(napi_env env, napi_value exports)
     JsEnumStringInit(env, exports);
     return exports;
 }
-} // namespace drm
+} // namespace DrmStandard
 } // namespace OHOS

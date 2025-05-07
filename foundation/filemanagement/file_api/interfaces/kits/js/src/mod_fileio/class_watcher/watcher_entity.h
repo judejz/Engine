@@ -25,15 +25,15 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class WatcherHandleDeleter {
 public:
-    void operator()(uv_fs_event_t *ptr)
+    void operator()(uv_fs_event_t* ptr)
     {
         if (ptr == nullptr) {
             return;
         }
 
         uv_fs_event_stop(ptr);
-        uv_handle_t *handle = reinterpret_cast<uv_handle_t *>(ptr);
-        uv_close(handle, [](uv_handle_t *handle) { delete handle; });
+        uv_handle_t* handle = reinterpret_cast<uv_handle_t*>(ptr);
+        uv_close(handle, [](uv_handle_t* handle) { delete handle; });
     }
 };
 

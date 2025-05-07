@@ -69,8 +69,8 @@ ArkUINativeModuleValue LineBridge::SetStartPoint(ArkUIRuntimeCallInfo* runtimeCa
         pointStr.push_back(calcStr.c_str());
     }
 
-    GetArkUINodeModifiers()->getLineModifier()->setStartPoint(nativeNode, pointValues.data(),
-        pointUnits.data(), pointStr.data());
+    GetArkUINodeModifiers()->getLineModifier()->setStartPoint(
+        nativeNode, pointValues.data(), pointUnits.data(), pointStr.data());
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -137,8 +137,8 @@ ArkUINativeModuleValue LineBridge::SetEndPoint(ArkUIRuntimeCallInfo* runtimeCall
         pointStr.push_back(calcStr.c_str());
     }
 
-    GetArkUINodeModifiers()->getLineModifier()->setEndPoint(nativeNode,
-        pointValues.data(), pointUnits.data(), pointStr.data());
+    GetArkUINodeModifiers()->getLineModifier()->setEndPoint(
+        nativeNode, pointValues.data(), pointUnits.data(), pointStr.data());
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -151,4 +151,4 @@ ArkUINativeModuleValue LineBridge::ResetEndPoint(ArkUIRuntimeCallInfo* runtimeCa
     GetArkUINodeModifiers()->getLineModifier()->resetEndPoint(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

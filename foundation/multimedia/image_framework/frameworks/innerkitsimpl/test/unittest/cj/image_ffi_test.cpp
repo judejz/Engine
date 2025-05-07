@@ -52,7 +52,7 @@ HWTEST_F(ImageFfiTest, ImageFfiTest001, TestSize.Level3)
     imageSourceId = FfiOHOSCreateImageSourceByFd(fd, &errCode);
     imageSourceId = FfiOHOSCreateImageSourceByFdWithOption(fd, opts, &errCode);
     const uint32_t size = 10;
-    uint8_t data[size] = {0};
+    uint8_t data[size] = { 0 };
     imageSourceId = FfiOHOSCreateImageSourceByBuffer(&data[0], size, &errCode);
     imageSourceId = FfiOHOSCreateImageSourceByRawFile(fd, 0, 0, opts, &errCode);
     imageSourceId = FfiOHOSCreateImageSourceByBufferWithOption(&data[0], size, opts, &errCode);
@@ -174,5 +174,5 @@ HWTEST_F(ImageFfiTest, ImageFfiTest005, TestSize.Level3)
     FFiOHOSImageCreatorRelease(imageCreatorId);
     GTEST_LOG_(INFO) << "ImageFfiTest: ImageFfiTest005 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

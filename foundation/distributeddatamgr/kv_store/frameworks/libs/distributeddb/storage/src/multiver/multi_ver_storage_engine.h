@@ -33,17 +33,17 @@ public:
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(MultiVerStorageEngine);
 
-    int InitDatabases(IKvDB *kvDB, IKvDBMultiVerDataStorage *dataStorage,
-        IKvDBCommitStorage *commitStorage, MultiVerKvDataStorage *kvDataStorage, const StorageEngineAttr &poolSize);
+    int InitDatabases(IKvDB* kvDB, IKvDBMultiVerDataStorage* dataStorage, IKvDBCommitStorage* commitStorage,
+        MultiVerKvDataStorage* kvDataStorage, const StorageEngineAttr& poolSize);
 
 protected:
-    int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
+    int CreateNewExecutor(bool isWrite, StorageExecutor*& handle) override;
 
 private:
-    IKvDB *kvDB_;
-    IKvDBMultiVerDataStorage *dataStorage_;
-    IKvDBCommitStorage *commitStorage_;
-    MultiVerKvDataStorage *kvDataStorage_;
+    IKvDB* kvDB_;
+    IKvDBMultiVerDataStorage* dataStorage_;
+    IKvDBCommitStorage* commitStorage_;
+    MultiVerKvDataStorage* kvDataStorage_;
 };
 } // namespace DistributedDB
 #endif // MULTI_STORAGE_ENGINE_H

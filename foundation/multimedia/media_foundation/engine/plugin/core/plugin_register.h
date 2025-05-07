@@ -55,6 +55,7 @@ public:
     void RegisterGenericPlugin(const GenericPluginDef& pluginDef);
 
     void RegisterGenericPlugins(const std::vector<GenericPluginDef>& vecPluginDef);
+
 private:
     void RegisterStaticPlugins();
     void RegisterDynamicPlugins();
@@ -73,7 +74,8 @@ private:
 
     struct RegisterImpl : PackageRegister {
         explicit RegisterImpl(std::shared_ptr<RegisterData> data, std::shared_ptr<PluginLoader> loader = nullptr)
-            : pluginLoader(std::move(loader)), registerData(std::move(data)) {}
+            : pluginLoader(std::move(loader)), registerData(std::move(data))
+        {}
 
         ~RegisterImpl() override = default;
 
@@ -121,7 +123,7 @@ private:
 
         std::shared_ptr<PluginLoader> pluginLoader;
         std::shared_ptr<RegisterData> registerData;
-        std::shared_ptr<PackageDef> packageDef {nullptr};
+        std::shared_ptr<PackageDef> packageDef { nullptr };
     };
     void DeletePlugin(std::map<std::string, std::shared_ptr<PluginRegInfo>>& plugins,
         std::map<std::string, std::shared_ptr<PluginRegInfo>>::iterator& info);

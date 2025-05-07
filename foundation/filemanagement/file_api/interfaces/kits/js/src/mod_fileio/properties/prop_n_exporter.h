@@ -30,7 +30,7 @@ struct AsyncIOWrtieArg {
     ssize_t actLen = 0;
 
     explicit AsyncIOWrtieArg(NVal refWriteArrayBuf) : refWriteArrayBuf_(refWriteArrayBuf) {}
-    explicit AsyncIOWrtieArg(std::unique_ptr<char[]> &&guardWriteStr) : guardWriteStr_(move(guardWriteStr)) {}
+    explicit AsyncIOWrtieArg(std::unique_ptr<char[]>&& guardWriteStr) : guardWriteStr_(move(guardWriteStr)) {}
     ~AsyncIOWrtieArg() = default;
 };
 

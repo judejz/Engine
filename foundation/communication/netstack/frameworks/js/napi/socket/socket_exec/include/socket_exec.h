@@ -41,125 +41,126 @@ namespace OHOS::NetStack::Socket::SocketExec {
 void NotifyRegisterEvent();
 
 /* async work execute */
-bool ExecUdpBind(BindContext *context);
+bool ExecUdpBind(BindContext* context);
 
-bool ExecUdpSend(UdpSendContext *context);
+bool ExecUdpSend(UdpSendContext* context);
 
-bool ExecUdpAddMembership(MulticastMembershipContext *context);
+bool ExecUdpAddMembership(MulticastMembershipContext* context);
 
-bool ExecUdpDropMembership(MulticastMembershipContext *context);
+bool ExecUdpDropMembership(MulticastMembershipContext* context);
 
-bool ExecSetMulticastTTL(MulticastSetTTLContext *context);
+bool ExecSetMulticastTTL(MulticastSetTTLContext* context);
 
-bool ExecGetMulticastTTL(MulticastGetTTLContext *context);
+bool ExecGetMulticastTTL(MulticastGetTTLContext* context);
 
-bool ExecSetLoopbackMode(MulticastSetLoopbackContext *context);
+bool ExecSetLoopbackMode(MulticastSetLoopbackContext* context);
 
-bool ExecGetLoopbackMode(MulticastGetLoopbackContext *context);
+bool ExecGetLoopbackMode(MulticastGetLoopbackContext* context);
 
-bool ExecTcpBind(BindContext *context);
+bool ExecTcpBind(BindContext* context);
 
-bool ExecConnect(ConnectContext *context);
+bool ExecConnect(ConnectContext* context);
 
-bool ExecTcpSend(TcpSendContext *context);
+bool ExecTcpSend(TcpSendContext* context);
 
-bool ExecClose(CloseContext *context);
+bool ExecClose(CloseContext* context);
 
-bool ExecGetState(GetStateContext *context);
+bool ExecGetState(GetStateContext* context);
 
-bool ExecGetRemoteAddress(GetRemoteAddressContext *context);
+bool ExecGetRemoteAddress(GetRemoteAddressContext* context);
 
-bool ExecGetLocalAddress(GetLocalAddressContext *context);
+bool ExecGetLocalAddress(GetLocalAddressContext* context);
 
-bool ExecTcpSetExtraOptions(TcpSetExtraOptionsContext *context);
+bool ExecTcpSetExtraOptions(TcpSetExtraOptionsContext* context);
 
-bool ExecUdpSetExtraOptions(UdpSetExtraOptionsContext *context);
+bool ExecUdpSetExtraOptions(UdpSetExtraOptionsContext* context);
 
-bool ExecTcpGetSocketFd(GetSocketFdContext *context);
+bool ExecTcpGetSocketFd(GetSocketFdContext* context);
 
-bool ExecUdpGetSocketFd(GetSocketFdContext *context);
+bool ExecUdpGetSocketFd(GetSocketFdContext* context);
 
-bool ExecTcpConnectionSend(TcpServerSendContext *context);
+bool ExecTcpConnectionSend(TcpServerSendContext* context);
 
-bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext *context);
+bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext* context);
 
-bool ExecTcpConnectionGetLocalAddress(TcpServerGetLocalAddressContext *context);
+bool ExecTcpConnectionGetLocalAddress(TcpServerGetLocalAddressContext* context);
 
-bool ExecTcpConnectionClose(TcpServerCloseContext *context);
+bool ExecTcpConnectionClose(TcpServerCloseContext* context);
 
-bool ExecTcpServerListen(TcpServerListenContext *context);
+bool ExecTcpServerListen(TcpServerListenContext* context);
 
-bool ExecTcpServerSetExtraOptions(TcpServerSetExtraOptionsContext *context);
+bool ExecTcpServerSetExtraOptions(TcpServerSetExtraOptionsContext* context);
 
-bool ExecTcpServerGetState(TcpServerGetStateContext *context);
+bool ExecTcpServerGetState(TcpServerGetStateContext* context);
 
-bool ExecTcpServerGetLocalAddress(TcpServerGetLocalAddressContext *context);
+bool ExecTcpServerGetLocalAddress(TcpServerGetLocalAddressContext* context);
 
 /* async work callback */
-napi_value BindCallback(BindContext *context);
+napi_value BindCallback(BindContext* context);
 
-napi_value UdpSendCallback(UdpSendContext *context);
+napi_value UdpSendCallback(UdpSendContext* context);
 
-napi_value UdpAddMembershipCallback(MulticastMembershipContext *context);
+napi_value UdpAddMembershipCallback(MulticastMembershipContext* context);
 
-napi_value UdpDropMembershipCallback(MulticastMembershipContext *context);
+napi_value UdpDropMembershipCallback(MulticastMembershipContext* context);
 
-napi_value UdpSetMulticastTTLCallback(MulticastSetTTLContext *context);
+napi_value UdpSetMulticastTTLCallback(MulticastSetTTLContext* context);
 
-napi_value UdpGetMulticastTTLCallback(MulticastGetTTLContext *context);
+napi_value UdpGetMulticastTTLCallback(MulticastGetTTLContext* context);
 
-napi_value UdpSetLoopbackModeCallback(MulticastSetLoopbackContext *context);
+napi_value UdpSetLoopbackModeCallback(MulticastSetLoopbackContext* context);
 
-napi_value UdpGetLoopbackModeCallback(MulticastGetLoopbackContext *context);
+napi_value UdpGetLoopbackModeCallback(MulticastGetLoopbackContext* context);
 
-napi_value ConnectCallback(ConnectContext *context);
+napi_value ConnectCallback(ConnectContext* context);
 
-napi_value TcpSendCallback(TcpSendContext *context);
+napi_value TcpSendCallback(TcpSendContext* context);
 
-napi_value CloseCallback(CloseContext *context);
+napi_value CloseCallback(CloseContext* context);
 
-napi_value GetStateCallback(GetStateContext *context);
+napi_value GetStateCallback(GetStateContext* context);
 
-napi_value GetRemoteAddressCallback(GetRemoteAddressContext *context);
+napi_value GetRemoteAddressCallback(GetRemoteAddressContext* context);
 
-napi_value GetLocalAddressCallback(GetLocalAddressContext *context);
+napi_value GetLocalAddressCallback(GetLocalAddressContext* context);
 
-napi_value TcpSetExtraOptionsCallback(TcpSetExtraOptionsContext *context);
+napi_value TcpSetExtraOptionsCallback(TcpSetExtraOptionsContext* context);
 
-napi_value UdpSetExtraOptionsCallback(UdpSetExtraOptionsContext *context);
+napi_value UdpSetExtraOptionsCallback(UdpSetExtraOptionsContext* context);
 
-napi_value TcpGetSocketFdCallback(GetSocketFdContext *context);
+napi_value TcpGetSocketFdCallback(GetSocketFdContext* context);
 
-napi_value TcpConnectionSendCallback(TcpServerSendContext *context);
+napi_value TcpConnectionSendCallback(TcpServerSendContext* context);
 
-napi_value TcpConnectionCloseCallback(TcpServerCloseContext *context);
+napi_value TcpConnectionCloseCallback(TcpServerCloseContext* context);
 
-napi_value TcpConnectionGetRemoteAddressCallback(TcpServerGetRemoteAddressContext *context);
+napi_value TcpConnectionGetRemoteAddressCallback(TcpServerGetRemoteAddressContext* context);
 
-napi_value TcpConnectionGetLocalAddressCallback(TcpServerGetLocalAddressContext *context);
+napi_value TcpConnectionGetLocalAddressCallback(TcpServerGetLocalAddressContext* context);
 
-napi_value ListenCallback(TcpServerListenContext *context);
+napi_value ListenCallback(TcpServerListenContext* context);
 
-napi_value TcpServerSetExtraOptionsCallback(TcpServerSetExtraOptionsContext *context);
+napi_value TcpServerSetExtraOptionsCallback(TcpServerSetExtraOptionsContext* context);
 
-napi_value TcpServerGetStateCallback(TcpServerGetStateContext *context);
+napi_value TcpServerGetStateCallback(TcpServerGetStateContext* context);
 
-napi_value TcpServerGetLocalAddressCallback(TcpServerGetLocalAddressContext *context);
+napi_value TcpServerGetLocalAddressCallback(TcpServerGetLocalAddressContext* context);
 
-napi_value UdpGetSocketFdCallback(GetSocketFdContext *context);
+napi_value UdpGetSocketFdCallback(GetSocketFdContext* context);
 
-template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTemplate(uv_work_t *work, int status)
+template<napi_value (*MakeJsValue)(napi_env, void*)>
+static void CallbackTemplate(uv_work_t* work, int status)
 {
     (void)status;
 
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+    auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
     napi_env env = workWrapper->env;
     auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
     std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
 
     napi_value obj = MakeJsValue(env, workWrapper->data);
 
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
+    std::pair<napi_value, napi_value> arg = { NapiUtils::GetUndefined(workWrapper->env), obj };
     workWrapper->manager->Emit(workWrapper->type, arg);
 
     delete workWrapper;
@@ -168,7 +169,7 @@ template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTempl
 
 struct MessageData {
     MessageData() = delete;
-    MessageData(void *d, size_t l, const SocketRemoteInfo &info) : data(d), len(l), remoteInfo(info) {}
+    MessageData(void* d, size_t l, const SocketRemoteInfo& info) : data(d), len(l), remoteInfo(info) {}
     ~MessageData()
     {
         if (data) {
@@ -176,7 +177,7 @@ struct MessageData {
         }
     }
 
-    void *data;
+    void* data;
     size_t len;
     SocketRemoteInfo remoteInfo;
 };
@@ -215,9 +216,7 @@ public:
     void AddNewAcceptSocket(int listenFd, int acceptFd)
     {
         std::set<int> fdSet;
-        auto fn = [&](std::set<int> &value) -> void {
-            value.emplace(acceptFd);
-        };
+        auto fn = [&](std::set<int>& value) -> void { value.emplace(acceptFd); };
         if (tcpClients_.Find(listenFd, fdSet)) {
             tcpClients_.ChangeValueByLambda(listenFd, fn);
         }
@@ -262,22 +261,22 @@ public:
 
     virtual ~MessageCallback() = default;
 
-    explicit MessageCallback(EventManager *manager) : manager_(manager) {}
+    explicit MessageCallback(EventManager* manager) : manager_(manager) {}
 
     virtual void OnError(int err) const = 0;
 
-    virtual void OnCloseMessage(EventManager *manager) const = 0;
+    virtual void OnCloseMessage(EventManager* manager) const = 0;
 
-    virtual bool OnMessage(void *data, size_t dataLen, sockaddr *addr) const = 0;
+    virtual bool OnMessage(void* data, size_t dataLen, sockaddr* addr) const = 0;
 
-    virtual bool OnMessage(int sock, void *data, size_t dataLen, sockaddr *addr, EventManager *manager) const = 0;
+    virtual bool OnMessage(int sock, void* data, size_t dataLen, sockaddr* addr, EventManager* manager) const = 0;
 
     virtual void OnTcpConnectionMessage(int32_t id) const = 0;
 
-    [[nodiscard]] EventManager *GetEventManager() const;
+    [[nodiscard]] EventManager* GetEventManager() const;
 
 protected:
-    EventManager *manager_;
+    EventManager* manager_;
 };
 } // namespace OHOS::NetStack::Socket::SocketExec
 #endif /* COMMUNICATIONNETSTACK_SOCKET_EXEC_H */

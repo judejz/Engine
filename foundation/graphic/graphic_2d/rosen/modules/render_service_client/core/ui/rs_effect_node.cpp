@@ -51,7 +51,8 @@ void RSEffectNode::SetFreeze(bool isFreeze)
 }
 
 RSEffectNode::RSEffectNode(bool isRenderServiceNode, bool isTextureExportNode)
-    : RSNode(isRenderServiceNode, isTextureExportNode) {}
+    : RSNode(isRenderServiceNode, isTextureExportNode)
+{}
 
 } // namespace Rosen
 } // namespace OHOS

@@ -779,7 +779,7 @@ void CheckBoxPattern::FireBuilder()
 
 RefPtr<FrameNode> CheckBoxPattern::BuildContentModifierNode()
 {
-    if(!makeFunc_.has_value() && !toggleMakeFunc_.has_value()) {
+    if (!makeFunc_.has_value() && !toggleMakeFunc_.has_value()) {
         return nullptr;
     }
     auto host = GetHost();

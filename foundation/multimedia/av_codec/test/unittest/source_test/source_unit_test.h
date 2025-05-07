@@ -33,7 +33,7 @@ public:
     void TearDown(void);
 
 protected:
-    std::shared_ptr<Source> source_{nullptr};
+    std::shared_ptr<Source> source_ { nullptr };
 };
 } // namespace Media
 } // namespace OHOS

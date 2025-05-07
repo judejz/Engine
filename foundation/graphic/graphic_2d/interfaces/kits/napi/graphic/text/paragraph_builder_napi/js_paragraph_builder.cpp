@@ -27,7 +27,7 @@ napi_value JsParagraphBuilder::Constructor(napi_env env, napi_callback_info info
 {
     size_t argCount = ARGC_TWO;
     napi_value jsThis = nullptr;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
     if (status != napi_ok || argCount < ARGC_ONE || argCount > ARGC_TWO) {
         TEXT_LOGE("JsParagraphBuilder::Constructor Argc is invalid: %{public}zu", argCount);
@@ -52,15 +52,14 @@ napi_value JsParagraphBuilder::Constructor(napi_env env, napi_callback_info info
         TEXT_LOGE("JsParagraphBuilder::Constructor TypographyCreate Create error");
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "TypographyCreate Create error.");
     }
-    JsParagraphBuilder* jsParagraphBuilder = new(std::nothrow) JsParagraphBuilder();
+    JsParagraphBuilder* jsParagraphBuilder = new (std::nothrow) JsParagraphBuilder();
     if (!jsParagraphBuilder) {
         TEXT_LOGE("JsParagraphBuilder::Constructor jsParagraphBuilder Create error");
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "JsParagraphBuilder Create error.");
     }
     jsParagraphBuilder->SetTypographyCreate(std::move(typographyCreate));
 
-    status = napi_wrap(env, jsThis, jsParagraphBuilder,
-        JsParagraphBuilder::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsParagraphBuilder, JsParagraphBuilder::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsParagraphBuilder;
         TEXT_LOGE("JsParagraphBuilder::Constructor Failed to wrap native instance");
@@ -112,7 +111,7 @@ void JsParagraphBuilder::Destructor(napi_env env, void* nativeObject, void* fina
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsParagraphBuilder* napi = reinterpret_cast<JsParagraphBuilder *>(nativeObject);
+        JsParagraphBuilder* napi = reinterpret_cast<JsParagraphBuilder*>(nativeObject);
         delete napi;
     }
 }
@@ -129,7 +128,7 @@ napi_value JsParagraphBuilder::OnPushStyle(napi_env env, napi_callback_info info
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
@@ -156,7 +155,7 @@ napi_value JsParagraphBuilder::OnAddText(napi_env env, napi_callback_info info)
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
@@ -200,7 +199,7 @@ napi_value JsParagraphBuilder::OnAddPlaceholder(napi_env env, napi_callback_info
         return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_status status = napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (status != napi_ok || argc < ARGC_ONE) {
         TEXT_LOGE("JsParagraphBuilder::AddPlaceholder Argc is invalid: %{public}zu", argc);
@@ -249,9 +248,8 @@ napi_value JsParagraphBuilder::OnAppendSymbol(napi_env env, napi_callback_info i
         return nullptr;
     }
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
-    if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok ||
-        argc < ARGC_ONE) {
+    napi_value argv[ARGC_ONE] = { nullptr };
+    if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok || argc < ARGC_ONE) {
         return nullptr;
     }
 

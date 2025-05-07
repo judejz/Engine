@@ -18,18 +18,18 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-constexpr const char *EVENT_POLICY_UID_POLICY = "netUidPolicyChange";
-constexpr const char *EVENT_POLICY_UID_RULE = "netUidRuleChange";
-constexpr const char *EVENT_POLICY_METERED_IFACES = "netMeteredIfacesChange";
-constexpr const char *EVENT_POLICY_QUOTA_POLICY = "netQuotaPolicyChange";
-constexpr const char *EVENT_POLICY_BACKGROUND_POLICY = "netBackgroundPolicyChange";
-constexpr const char *EVENT_POLICY_STRATEGY_SWITCH = "netStrategySwitch";
+constexpr const char* EVENT_POLICY_UID_POLICY = "netUidPolicyChange";
+constexpr const char* EVENT_POLICY_UID_RULE = "netUidRuleChange";
+constexpr const char* EVENT_POLICY_METERED_IFACES = "netMeteredIfacesChange";
+constexpr const char* EVENT_POLICY_QUOTA_POLICY = "netQuotaPolicyChange";
+constexpr const char* EVENT_POLICY_BACKGROUND_POLICY = "netBackgroundPolicyChange";
+constexpr const char* EVENT_POLICY_STRATEGY_SWITCH = "netStrategySwitch";
 
-constexpr const char *KEY_POLICY = "policy";
-constexpr const char *KEY_UID = "uid";
-constexpr const char *KEY_RULE = "rule";
-constexpr const char *KEY_ICCID = "simId";
-constexpr const char *KEY_ENABLE = "enable";
+constexpr const char* KEY_POLICY = "policy";
+constexpr const char* KEY_UID = "uid";
+constexpr const char* KEY_RULE = "rule";
+constexpr const char* KEY_ICCID = "simId";
+constexpr const char* KEY_ENABLE = "enable";
 
 constexpr int ARRAY_LIMIT = 64;
 

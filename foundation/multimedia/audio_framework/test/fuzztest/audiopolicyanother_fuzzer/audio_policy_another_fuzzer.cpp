@@ -51,16 +51,16 @@ AudioPolicyServer* GetServerPtr()
     return &server;
 }
 
-void AudioVolumeFuzzTest(const uint8_t *rawData, size_t size)
+void AudioVolumeFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
 
-    AudioStreamType streamType = *reinterpret_cast<const AudioStreamType *>(rawData);
-    int32_t volume = *reinterpret_cast<const int32_t *>(rawData);
-    int32_t streamId = *reinterpret_cast<const int32_t *>(rawData);
-    bool mute = *reinterpret_cast<const bool *>(rawData);
+    AudioStreamType streamType = *reinterpret_cast<const AudioStreamType*>(rawData);
+    int32_t volume = *reinterpret_cast<const int32_t*>(rawData);
+    int32_t streamId = *reinterpret_cast<const int32_t*>(rawData);
+    bool mute = *reinterpret_cast<const bool*>(rawData);
     GetServerPtr()->SetSystemVolumeLevel(streamType, volume);
     GetServerPtr()->GetSystemVolumeLevel(streamType);
     GetServerPtr()->SetLowPowerVolume(streamId, volume);
@@ -70,35 +70,25 @@ void AudioVolumeFuzzTest(const uint8_t *rawData, size_t size)
     GetServerPtr()->GetStreamMute(streamType);
     GetServerPtr()->IsStreamActive(streamType);
 
-    ContentType contentType = *reinterpret_cast<const ContentType *>(rawData);
-    StreamUsage streamUsage = *reinterpret_cast<const StreamUsage *>(rawData);
-    int32_t rendererFlags = *reinterpret_cast<const int32_t *>(rawData);
+    ContentType contentType = *reinterpret_cast<const ContentType*>(rawData);
+    StreamUsage streamUsage = *reinterpret_cast<const StreamUsage*>(rawData);
+    int32_t rendererFlags = *reinterpret_cast<const int32_t*>(rawData);
     std::string sceneType(reinterpret_cast<const char*>(rawData), size - 1);
-    bool spatializationEnabled = *reinterpret_cast<const bool *>(rawData);
-    bool headTrackingEnabled = *reinterpret_cast<const bool *>(rawData);
-    int32_t originalFlag = *reinterpret_cast<const int32_t *>(rawData);
+    bool spatializationEnabled = *reinterpret_cast<const bool*>(rawData);
+    bool headTrackingEnabled = *reinterpret_cast<const bool*>(rawData);
+    int32_t originalFlag = *reinterpret_cast<const int32_t*>(rawData);
 
-    AudioRendererInfo rendererInfo = {
-        contentType,
-        streamUsage,
-        rendererFlags,
-        sceneType,
-        spatializationEnabled,
-        headTrackingEnabled,
-        originalFlag
-    };
+    AudioRendererInfo rendererInfo = { contentType, streamUsage, rendererFlags, sceneType, spatializationEnabled,
+        headTrackingEnabled, originalFlag };
     GetServerPtr()->GetPreferredOutputStreamType(rendererInfo);
 
-    SourceType sourceType = *reinterpret_cast<const SourceType *>(rawData);
-    int32_t capturerFlags = *reinterpret_cast<const int32_t *>(rawData);
-    AudioCapturerInfo capturerInfo = {
-        sourceType,
-        capturerFlags
-    };
+    SourceType sourceType = *reinterpret_cast<const SourceType*>(rawData);
+    int32_t capturerFlags = *reinterpret_cast<const int32_t*>(rawData);
+    AudioCapturerInfo capturerInfo = { sourceType, capturerFlags };
     GetServerPtr()->GetPreferredInputStreamType(capturerInfo);
 }
 
-void AudioDeviceFuzzTest(const uint8_t *rawData, size_t size)
+void AudioDeviceFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -109,29 +99,29 @@ void AudioDeviceFuzzTest(const uint8_t *rawData, size_t size)
     data.WriteBuffer(rawData, size);
     data.RewindRead(0);
 
-    InternalDeviceType deviceType = *reinterpret_cast<const InternalDeviceType *>(rawData);
-    bool active = *reinterpret_cast<const bool *>(rawData);
+    InternalDeviceType deviceType = *reinterpret_cast<const InternalDeviceType*>(rawData);
+    bool active = *reinterpret_cast<const bool*>(rawData);
     GetServerPtr()->SetDeviceActive(deviceType, active);
     GetServerPtr()->IsDeviceActive(deviceType);
 
-    AudioRingerMode ringMode = *reinterpret_cast<const AudioRingerMode *>(rawData);
+    AudioRingerMode ringMode = *reinterpret_cast<const AudioRingerMode*>(rawData);
     GetServerPtr()->SetRingerMode(ringMode);
 
 #ifdef FEATURE_DTMF_TONE
-    int32_t ltonetype = *reinterpret_cast<const int32_t *>(rawData);
+    int32_t ltonetype = *reinterpret_cast<const int32_t*>(rawData);
     GetServerPtr()->GetToneConfig(ltonetype);
 #endif
 
-    AudioScene audioScene = *reinterpret_cast<const AudioScene *>(rawData);
+    AudioScene audioScene = *reinterpret_cast<const AudioScene*>(rawData);
     GetServerPtr()->SetAudioScene(audioScene);
 
-    bool mute = *reinterpret_cast<const bool *>(rawData);
+    bool mute = *reinterpret_cast<const bool*>(rawData);
     GetServerPtr()->SetMicrophoneMute(mute);
     GetServerPtr()->SetMicrophoneMutePersistent(mute, PolicyType::PRIVACY_POLCIY_TYPE);
     GetServerPtr()->GetPersistentMicMuteState();
 
     const sptr<AudioStandard::AudioDeviceDescriptor> deviceDescriptor = new AudioStandard::AudioDeviceDescriptor();
-    CastType type = *reinterpret_cast<const CastType *>(rawData);
+    CastType type = *reinterpret_cast<const CastType*>(rawData);
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     GetServerPtr()->ConfigDistributedRoutingRole(deviceDescriptor, type);
     GetServerPtr()->SetDistributedRoutingRoleCallback(object);
@@ -141,7 +131,7 @@ void AudioDeviceFuzzTest(const uint8_t *rawData, size_t size)
     GetServerPtr()->TriggerFetchDevice();
 }
 
-void AudioInterruptFuzzTest(const uint8_t *rawData, size_t size)
+void AudioInterruptFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -153,37 +143,37 @@ void AudioInterruptFuzzTest(const uint8_t *rawData, size_t size)
     data.RewindRead(0);
 
     sptr<IRemoteObject> object = data.ReadRemoteObject();
-    uint32_t sessionID = *reinterpret_cast<const uint32_t *>(rawData);
+    uint32_t sessionID = *reinterpret_cast<const uint32_t*>(rawData);
     GetServerPtr()->SetAudioInterruptCallback(sessionID, object);
     GetServerPtr()->UnsetAudioInterruptCallback(sessionID);
 
-    int32_t clientId = *reinterpret_cast<const uint32_t *>(rawData);
+    int32_t clientId = *reinterpret_cast<const uint32_t*>(rawData);
     GetServerPtr()->SetAudioManagerInterruptCallback(clientId, object);
 
     AudioInterrupt audioInterrupt;
-    audioInterrupt.contentType = *reinterpret_cast<const ContentType *>(rawData);
-    audioInterrupt.streamUsage = *reinterpret_cast<const StreamUsage *>(rawData);
-    audioInterrupt.audioFocusType.streamType = *reinterpret_cast<const AudioStreamType *>(rawData);
+    audioInterrupt.contentType = *reinterpret_cast<const ContentType*>(rawData);
+    audioInterrupt.streamUsage = *reinterpret_cast<const StreamUsage*>(rawData);
+    audioInterrupt.audioFocusType.streamType = *reinterpret_cast<const AudioStreamType*>(rawData);
     GetServerPtr()->RequestAudioFocus(clientId, audioInterrupt);
     GetServerPtr()->AbandonAudioFocus(clientId, audioInterrupt);
 
     std::list<std::pair<AudioInterrupt, AudioFocuState>> focusInfoList = {};
     std::pair<AudioInterrupt, AudioFocuState> focusInfo = {};
-    focusInfo.first.streamUsage = *reinterpret_cast<const StreamUsage *>(rawData);
-    focusInfo.first.contentType = *reinterpret_cast<const ContentType *>(rawData);
-    focusInfo.first.audioFocusType.streamType = *reinterpret_cast<const AudioStreamType *>(rawData);
-    focusInfo.first.audioFocusType.sourceType = *reinterpret_cast<const SourceType *>(rawData);
-    focusInfo.first.audioFocusType.isPlay = *reinterpret_cast<const bool *>(rawData);
-    focusInfo.first.sessionId = *reinterpret_cast<const int32_t *>(rawData);
-    focusInfo.first.pauseWhenDucked = *reinterpret_cast<const bool *>(rawData);
-    focusInfo.first.pid = *reinterpret_cast<const int32_t *>(rawData);
-    focusInfo.first.mode = *reinterpret_cast<const InterruptMode *>(rawData);
-    focusInfo.second = *reinterpret_cast<const AudioFocuState *>(rawData);
+    focusInfo.first.streamUsage = *reinterpret_cast<const StreamUsage*>(rawData);
+    focusInfo.first.contentType = *reinterpret_cast<const ContentType*>(rawData);
+    focusInfo.first.audioFocusType.streamType = *reinterpret_cast<const AudioStreamType*>(rawData);
+    focusInfo.first.audioFocusType.sourceType = *reinterpret_cast<const SourceType*>(rawData);
+    focusInfo.first.audioFocusType.isPlay = *reinterpret_cast<const bool*>(rawData);
+    focusInfo.first.sessionId = *reinterpret_cast<const int32_t*>(rawData);
+    focusInfo.first.pauseWhenDucked = *reinterpret_cast<const bool*>(rawData);
+    focusInfo.first.pid = *reinterpret_cast<const int32_t*>(rawData);
+    focusInfo.first.mode = *reinterpret_cast<const InterruptMode*>(rawData);
+    focusInfo.second = *reinterpret_cast<const AudioFocuState*>(rawData);
     focusInfoList.push_back(focusInfo);
     GetServerPtr()->GetAudioFocusInfoList(focusInfoList);
 }
 
-void AudioPolicyFuzzTest(const uint8_t *rawData, size_t size)
+void AudioPolicyFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -197,82 +187,81 @@ void AudioPolicyFuzzTest(const uint8_t *rawData, size_t size)
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     GetServerPtr()->RegisterPolicyCallbackClient(object);
 
-    uint32_t sessionID = *reinterpret_cast<const uint32_t *>(rawData);
+    uint32_t sessionID = *reinterpret_cast<const uint32_t*>(rawData);
     GetServerPtr()->OnAudioStreamRemoved(sessionID);
 
-    AudioPolicyServer::DeathRecipientId id =
-        *reinterpret_cast<const AudioPolicyServer::DeathRecipientId *>(rawData);
+    AudioPolicyServer::DeathRecipientId id = *reinterpret_cast<const AudioPolicyServer::DeathRecipientId*>(rawData);
     GetServerPtr()->RegisterClientDeathRecipient(object, id);
 }
 
-void AudioPolicyOtherFuzzTest(const uint8_t *rawData, size_t size)
+void AudioPolicyOtherFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
 
-    int pid = *reinterpret_cast<const int *>(rawData);
+    int pid = *reinterpret_cast<const int*>(rawData);
     GetServerPtr()->RegisteredTrackerClientDied(pid);
 
     AudioStreamInfo audioStreamInfo = {};
-    audioStreamInfo.samplingRate = *reinterpret_cast<const AudioSamplingRate *>(rawData);
-    audioStreamInfo.channels = *reinterpret_cast<const AudioChannel *>(rawData);
-    audioStreamInfo.format = *reinterpret_cast<const AudioSampleFormat *>(rawData);
-    audioStreamInfo.encoding = *reinterpret_cast<const AudioEncodingType *>(rawData);
+    audioStreamInfo.samplingRate = *reinterpret_cast<const AudioSamplingRate*>(rawData);
+    audioStreamInfo.channels = *reinterpret_cast<const AudioChannel*>(rawData);
+    audioStreamInfo.format = *reinterpret_cast<const AudioSampleFormat*>(rawData);
+    audioStreamInfo.encoding = *reinterpret_cast<const AudioEncodingType*>(rawData);
     GetServerPtr()->IsAudioRendererLowLatencySupported(audioStreamInfo);
 
-    int32_t clientUid = *reinterpret_cast<const int32_t *>(rawData);
-    StreamSetState streamSetState = *reinterpret_cast<const StreamSetState *>(rawData);
-    StreamUsage streamUsage = *reinterpret_cast<const StreamUsage *>(rawData);
+    int32_t clientUid = *reinterpret_cast<const int32_t*>(rawData);
+    StreamSetState streamSetState = *reinterpret_cast<const StreamSetState*>(rawData);
+    StreamUsage streamUsage = *reinterpret_cast<const StreamUsage*>(rawData);
     GetServerPtr()->UpdateStreamState(clientUid, streamSetState, streamUsage);
-    
-    int32_t sessionId = *reinterpret_cast<const int32_t *>(rawData);
+
+    int32_t sessionId = *reinterpret_cast<const int32_t*>(rawData);
     GetServerPtr()->GetAudioCapturerMicrophoneDescriptors(sessionId);
 
-    AudioPipeType type = *reinterpret_cast<const AudioPipeType *>(rawData);
+    AudioPipeType type = *reinterpret_cast<const AudioPipeType*>(rawData);
     GetServerPtr()->MoveToNewPipe(sessionId, type);
 
     sptr<AudioStandard::AudioDeviceDescriptor> deviceDescriptor = new AudioStandard::AudioDeviceDescriptor();
-    deviceDescriptor->deviceType_ = *reinterpret_cast<const DeviceType *>(rawData);
-    deviceDescriptor->deviceRole_ = *reinterpret_cast<const DeviceRole *>(rawData);
+    deviceDescriptor->deviceType_ = *reinterpret_cast<const DeviceType*>(rawData);
+    deviceDescriptor->deviceRole_ = *reinterpret_cast<const DeviceRole*>(rawData);
     GetServerPtr()->GetHardwareOutputSamplingRate(deviceDescriptor);
 
     GetServerPtr()->GetAvailableMicrophones();
 
     std::string macAddress(reinterpret_cast<const char*>(rawData), size - 1);
-    bool support = *reinterpret_cast<const bool *>(rawData);
-    int32_t volume = *reinterpret_cast<const int32_t *>(rawData);
-    bool updateUi = *reinterpret_cast<const bool *>(rawData);
+    bool support = *reinterpret_cast<const bool*>(rawData);
+    int32_t volume = *reinterpret_cast<const int32_t*>(rawData);
+    bool updateUi = *reinterpret_cast<const bool*>(rawData);
     GetServerPtr()->SetDeviceAbsVolumeSupported(macAddress, support);
     GetServerPtr()->SetA2dpDeviceVolume(macAddress, volume, updateUi);
 
-    bool state = *reinterpret_cast<const bool *>(rawData);
+    bool state = *reinterpret_cast<const bool*>(rawData);
     GetServerPtr()->SetCaptureSilentState(state);
 
     GetServerPtr()->IsHighResolutionExist();
-    bool highResExist = *reinterpret_cast<const bool *>(rawData);
+    bool highResExist = *reinterpret_cast<const bool*>(rawData);
     GetServerPtr()->SetHighResolutionExist(highResExist);
 
     std::string networkId(reinterpret_cast<const char*>(rawData), size - 1);
     InterruptEvent event = {};
-    event.eventType = *reinterpret_cast<const InterruptType *>(rawData);
-    event.forceType = *reinterpret_cast<const InterruptForceType *>(rawData);
-    event.hintType = *reinterpret_cast<const InterruptHint *>(rawData);
+    event.eventType = *reinterpret_cast<const InterruptType*>(rawData);
+    event.forceType = *reinterpret_cast<const InterruptForceType*>(rawData);
+    event.hintType = *reinterpret_cast<const InterruptHint*>(rawData);
     GetServerPtr()->InjectInterruption(networkId, event);
 }
 
-void AudioSessionFuzzTest(const uint8_t *rawData, size_t size)
+void AudioSessionFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
 
     AudioSessionStrategy sessionStrategy;
-    sessionStrategy.concurrencyMode = *reinterpret_cast<const AudioConcurrencyMode *>(rawData);
+    sessionStrategy.concurrencyMode = *reinterpret_cast<const AudioConcurrencyMode*>(rawData);
     GetServerPtr()->ActivateAudioSession(sessionStrategy);
 }
 
-void AudioConcurrencyFuzzTest(const uint8_t *rawData, size_t size)
+void AudioConcurrencyFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -284,25 +273,25 @@ void AudioConcurrencyFuzzTest(const uint8_t *rawData, size_t size)
     data.RewindRead(0);
 
     sptr<IRemoteObject> object = data.ReadRemoteObject();
-    uint32_t sessionID = *reinterpret_cast<const uint32_t *>(rawData);
+    uint32_t sessionID = *reinterpret_cast<const uint32_t*>(rawData);
     GetServerPtr()->SetAudioConcurrencyCallback(sessionID, object);
     GetServerPtr()->UnsetAudioConcurrencyCallback(sessionID);
-    AudioPipeType pipeType = *reinterpret_cast<const AudioPipeType *>(rawData);
+    AudioPipeType pipeType = *reinterpret_cast<const AudioPipeType*>(rawData);
     GetServerPtr()->ActivateAudioConcurrency(pipeType);
 }
 
-void AudioVolumeKeyCallbackStub(const uint8_t *rawData, size_t size)
+void AudioVolumeKeyCallbackStub(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
     sptr<AudioPolicyClientStub> listener =
-        static_cast<sptr<AudioPolicyClientStub>>(new(std::nothrow) AudioPolicyClientStubImpl());
+        static_cast<sptr<AudioPolicyClientStub>>(new (std::nothrow) AudioPolicyClientStubImpl());
     VolumeEvent volumeEvent = {};
-    volumeEvent.volumeType =  *reinterpret_cast<const AudioStreamType *>(rawData);
-    volumeEvent.volume = *reinterpret_cast<const int32_t *>(rawData);
-    volumeEvent.updateUi = *reinterpret_cast<const bool *>(rawData);
-    volumeEvent.volumeGroupId = *reinterpret_cast<const int32_t *>(rawData);
+    volumeEvent.volumeType = *reinterpret_cast<const AudioStreamType*>(rawData);
+    volumeEvent.volume = *reinterpret_cast<const int32_t*>(rawData);
+    volumeEvent.updateUi = *reinterpret_cast<const bool*>(rawData);
+    volumeEvent.volumeGroupId = *reinterpret_cast<const int32_t*>(rawData);
     std::string id(reinterpret_cast<const char*>(rawData), size - 1);
     volumeEvent.networkId = id;
 
@@ -319,16 +308,16 @@ void AudioVolumeKeyCallbackStub(const uint8_t *rawData, size_t size)
 }
 
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS
 
-extern "C" int LLVMFuzzerInitialize(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerInitialize(const uint8_t* data, size_t size)
 {
     OHOS::AudioStandard::GetServerPtr();
     return 0;
 }
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioStandard::AudioVolumeFuzzTest(data, size);
@@ -339,4 +328,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     OHOS::AudioStandard::AudioVolumeKeyCallbackStub(data, size);
     return 0;
 }
-

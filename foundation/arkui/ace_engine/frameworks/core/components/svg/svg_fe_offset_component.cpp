@@ -25,8 +25,7 @@ SvgFeOffsetComponent::SvgFeOffsetComponent()
     InitDeclaration();
 }
 
-SvgFeOffsetComponent::SvgFeOffsetComponent(const std::list<RefPtr<Component>>& children)
-    : ComponentGroup(children)
+SvgFeOffsetComponent::SvgFeOffsetComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children)
 {
     InitDeclaration();
 }
@@ -44,7 +43,6 @@ RefPtr<Element> SvgFeOffsetComponent::CreateElement()
 {
     return AceType::MakeRefPtr<SvgFeOffsetElement>();
 }
-
 
 RefPtr<RenderNode> SvgFeOffsetComponent::CreateRenderNode()
 {

@@ -12,15 +12,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LAYOUT_INFO_INTERFACE_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LAYOUT_INFO_INTERFACE_H
- 
+
 #include "core/components/common/properties/text_layout_info.h"
 #include "core/components_ng/pattern/text/layout_info_interface.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG  {
+namespace OHOS::Ace::NG {
 class LayoutInfoInterface : public virtual AceType {
 public:
     LayoutInfoInterface() = default;
@@ -34,12 +34,12 @@ public:
     {
         return 0;
     }
- 
+
     virtual bool DidExceedMaxLines() const
     {
         return false;
     }
- 
+
     virtual TextLineMetrics GetLineMetrics(int32_t lineNumber)
     {
         return TextLineMetrics();

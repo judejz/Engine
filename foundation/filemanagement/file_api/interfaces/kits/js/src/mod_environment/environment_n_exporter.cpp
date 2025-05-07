@@ -40,14 +40,14 @@ const std::string DOWNLOAD_PATH = "/Download";
 const std::string DESKTOP_PATH = "/Desktop";
 const std::string DOCUMENTS_PATH = "/Documents";
 const std::string DEFAULT_USERNAME = "currentUser";
-const char *g_fileManagerFullMountEnableParameter = "const.filemanager.full_mount.enable";
+const char* g_fileManagerFullMountEnableParameter = "const.filemanager.full_mount.enable";
 static bool IsSystemApp()
 {
     uint64_t fullTokenId = OHOS::IPCSkeleton::GetCallingFullTokenID();
     return Security::AccessToken::TokenIdKit::IsSystemAppByFullTokenID(fullTokenId);
 }
 
-static bool CheckCallingPermission(const std::string &permission)
+static bool CheckCallingPermission(const std::string& permission)
 {
     Security::AccessToken::AccessTokenID tokenCaller = IPCSkeleton::GetCallingTokenID();
     int res = Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenCaller, permission);
@@ -69,7 +69,7 @@ static std::string GetUserName()
     return userName;
 }
 
-static std::string GetPublicPath(const std::string &directoryName)
+static std::string GetPublicPath(const std::string& directoryName)
 {
     return PC_STORAGE_PATH + GetUserName() + directoryName;
 }
@@ -85,7 +85,7 @@ static bool CheckFileManagerFullMountEnable()
     return false;
 }
 
-static bool CheckInvalidAccess(const std::string &permission, napi_env env)
+static bool CheckInvalidAccess(const std::string& permission, napi_env env)
 {
     if (!CheckFileManagerFullMountEnable()) {
         HILOGE("Capability not supported");
@@ -105,7 +105,7 @@ static bool CheckInvalidAccess(const std::string &permission, napi_env env)
     }
     return false;
 }
-}
+} // namespace
 
 napi_value GetStorageDataDir(napi_env env, napi_callback_info info)
 {
@@ -120,9 +120,7 @@ napi_value GetStorageDataDir(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto cbExec = []() -> NError {
-        return NError(ERRNO_NOERR);
-    };
+    auto cbExec = []() -> NError { return NError(ERRNO_NOERR); };
     auto cbComplete = [](napi_env env, NError err) -> NVal {
         if (err) {
             return { env, err.GetNapiErr(env) };

@@ -36,8 +36,8 @@ struct Epoller {
         close(underlying_);
     }
 
-    Epoller(const Epoller &) = delete;
-    Epoller(Epoller &&other) = default;
+    Epoller(const Epoller&) = delete;
+    Epoller(Epoller&& other) = default;
 
     void RegisterMe(FileDescriptor descriptor) const
     {
@@ -46,7 +46,7 @@ struct Epoller {
 
     void RegisterMe(FileDescriptor descriptor, uint32_t flags) const
     {
-        epoll_event ev{};
+        epoll_event ev {};
         ev.events = flags;
         ev.data.fd = descriptor;
         epoll_ctl(underlying_, EPOLL_CTL_ADD, descriptor, &ev);
@@ -59,7 +59,7 @@ struct Epoller {
         }
     }
 
-    int Wait(epoll_event *events, int maxEvents, int timeout) const
+    int Wait(epoll_event* events, int maxEvents, int timeout) const
     {
         return epoll_wait(underlying_, events, maxEvents, timeout);
     }

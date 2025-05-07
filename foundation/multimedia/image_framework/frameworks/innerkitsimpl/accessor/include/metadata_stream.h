@@ -23,11 +23,7 @@
 
 namespace OHOS {
 namespace Media {
-enum SeekPos {
-    BEGIN,
-    CURRENT,
-    END
-};
+enum SeekPos { BEGIN, CURRENT, END };
 
 using byte = uint8_t;
 
@@ -104,7 +100,7 @@ public:
      * @return The actual size of the data written. Returns -1 if an error
      * occurred during writing.
      */
-    virtual ssize_t Write(byte *data, ssize_t size) = 0;
+    virtual ssize_t Write(byte* data, ssize_t size) = 0;
 
     /* *
      * Read data from the image stream
@@ -112,7 +108,7 @@ public:
      * @param size The size of the data to be read
      * @return The actual size of the data read, or -1 if an error occurred
      */
-    virtual ssize_t Read(byte *buf, ssize_t size) = 0;
+    virtual ssize_t Read(byte* buf, ssize_t size) = 0;
 
     /* *
      * @brief Reads a byte from the image stream and moves the pointer to the next position.
@@ -148,7 +144,7 @@ public:
      * @return If the memory map is created successfully, return a pointer to
      * the memory map; otherwise, return nullptr.
      */
-    virtual byte *GetAddr(bool isWriteable = false) = 0;
+    virtual byte* GetAddr(bool isWriteable = false) = 0;
 
     /* *
      * Copy the entire content from the source MetadataStream to the current
@@ -158,7 +154,7 @@ public:
      * MetadataStream.
      * @return true if the copy is successful, false otherwise.
      */
-    virtual bool CopyFrom(MetadataStream &src) = 0;
+    virtual bool CopyFrom(MetadataStream& src) = 0;
 
     /* *
      * Get the size of the MetadataStream

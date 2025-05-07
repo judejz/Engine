@@ -53,7 +53,7 @@
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t DEFAULT_DURATION = 1000; // ms
-constexpr uint32_t CRITICAL_TIME = 50;      // ms. If show time of image is less than this, use more cacheImages.
+constexpr uint32_t CRITICAL_TIME = 50;     // ms. If show time of image is less than this, use more cacheImages.
 constexpr int64_t MICROSEC_TO_MILLISEC = 1000;
 constexpr int32_t DEFAULT_ITERATIONS = 1;
 constexpr int32_t MEMORY_LEVEL_LOW_STATUS = 1;
@@ -86,8 +86,9 @@ DataReadyNotifyTask ImagePattern::CreateDataReadyCallback()
         CHECK_NULL_VOID(imageLayoutProperty);
         auto currentSourceInfo = imageLayoutProperty->GetImageSourceInfo().value_or(ImageSourceInfo(""));
         if (currentSourceInfo != sourceInfo) {
-            TAG_LOGW(AceLogTag::ACE_IMAGE, "sourceInfo does not match, ignore current callback. "
-                 "current: %{private}s vs callback's: %{private}s",
+            TAG_LOGW(AceLogTag::ACE_IMAGE,
+                "sourceInfo does not match, ignore current callback. "
+                "current: %{private}s vs callback's: %{private}s",
                 currentSourceInfo.ToString().c_str(), sourceInfo.ToString().c_str());
             return;
         }
@@ -104,8 +105,9 @@ LoadSuccessNotifyTask ImagePattern::CreateLoadSuccessCallback()
         CHECK_NULL_VOID(imageLayoutProperty);
         auto currentSourceInfo = imageLayoutProperty->GetImageSourceInfo().value_or(ImageSourceInfo(""));
         if (currentSourceInfo != sourceInfo) {
-            TAG_LOGW(AceLogTag::ACE_IMAGE, "sourceInfo does not match, ignore current callback. "
-                 "current: %{private}s vs callback's: %{private}s",
+            TAG_LOGW(AceLogTag::ACE_IMAGE,
+                "sourceInfo does not match, ignore current callback. "
+                "current: %{private}s vs callback's: %{private}s",
                 currentSourceInfo.ToString().c_str(), sourceInfo.ToString().c_str());
             return;
         }
@@ -122,8 +124,9 @@ LoadFailNotifyTask ImagePattern::CreateLoadFailCallback()
         CHECK_NULL_VOID(imageLayoutProperty);
         auto currentSourceInfo = imageLayoutProperty->GetImageSourceInfo().value_or(ImageSourceInfo(""));
         if (currentSourceInfo != sourceInfo) {
-            TAG_LOGW(AceLogTag::ACE_IMAGE, "sourceInfo does not match, ignore current callback. "
-                 "current: %{private}s vs callback's: %{private}s",
+            TAG_LOGW(AceLogTag::ACE_IMAGE,
+                "sourceInfo does not match, ignore current callback. "
+                "current: %{private}s vs callback's: %{private}s",
                 currentSourceInfo.ToString().c_str(), sourceInfo.ToString().c_str());
             return;
         }
@@ -232,7 +235,7 @@ void ImagePattern::RegisterVisibleAreaChange(bool isCalcClip)
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     // add visibleAreaChangeNode(inner callback)
-    std::vector<double> ratioList = {0.0};
+    std::vector<double> ratioList = { 0.0 };
     pipeline->AddVisibleAreaChangeNode(host, ratioList, callback, false, isCalcClip);
 }
 
@@ -265,8 +268,7 @@ void ImagePattern::CalAndUpdateSelectOverlay()
     SelectOverlayInfo info;
     const auto& geometryNode = host->GetGeometryNode();
     CHECK_NULL_VOID(geometryNode);
-    SizeF handleSize = {
-        SelectHandleInfo::GetDefaultLineWidth().ConvertToPx(),
+    SizeF handleSize = { SelectHandleInfo::GetDefaultLineWidth().ConvertToPx(),
         geometryNode->GetContentSize().Height() };
     info.firstHandle.paintRect = RectF(rect.GetOffset(), handleSize);
     CheckHandles(info.firstHandle);
@@ -385,18 +387,20 @@ void ImagePattern::OnImageLoadSuccess()
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
         auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weak = WeakClaim(this)] {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->GetHostInstanceId());
-            pattern->CreateAnalyzerOverlay();
-        }, "ArkUIImageCreateAnalyzerOverlay");
+        uiTaskExecutor.PostTask(
+            [weak = WeakClaim(this)] {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->GetHostInstanceId());
+                pattern->CreateAnalyzerOverlay();
+            },
+            "ArkUIImageCreateAnalyzerOverlay");
     }
     ACE_LAYOUT_SCOPED_TRACE(
         "OnImageLoadSuccess[self:%d][src:%s]", host->GetId(), loadingCtx_->GetSourceInfo().ToString().c_str());
     if (SystemProperties::GetDebugEnabled()) {
-        TAG_LOGD(AceLogTag::ACE_IMAGE,
-            "imageLoadSuccess src=%{private}s", loadingCtx_->GetSourceInfo().ToString().c_str());
+        TAG_LOGD(
+            AceLogTag::ACE_IMAGE, "imageLoadSuccess src=%{private}s", loadingCtx_->GetSourceInfo().ToString().c_str());
     }
     host->MarkNeedRenderOnly();
 }
@@ -444,8 +448,7 @@ void ImagePattern::OnImageLoadFail(const std::string& errorMsg)
     const auto& geometryNode = host->GetGeometryNode();
     auto imageEventHub = GetEventHub<ImageEventHub>();
     CHECK_NULL_VOID(imageEventHub);
-    LoadImageFailEvent event(
-        geometryNode->GetFrameSize().Width(), geometryNode->GetFrameSize().Height(), errorMsg);
+    LoadImageFailEvent event(geometryNode->GetFrameSize().Width(), geometryNode->GetFrameSize().Height(), errorMsg);
     imageEventHub->FireErrorEvent(event);
 }
 
@@ -544,8 +547,7 @@ RefPtr<NodePaintMethod> ImagePattern::CreateNodePaintMethod()
     }
     CreateObscuredImage();
     if (obscuredImage_) {
-        return MakeRefPtr<ImagePaintMethod>(
-            obscuredImage_, isSelected_, overlayMod_, sensitive, interpolationDefault_);
+        return MakeRefPtr<ImagePaintMethod>(obscuredImage_, isSelected_, overlayMod_, sensitive, interpolationDefault_);
     }
     return MakeRefPtr<ImagePaintMethod>(nullptr, isSelected_, overlayMod_, sensitive, interpolationDefault_);
 }
@@ -675,14 +677,16 @@ void ImagePattern::LoadImageDataIfNeed()
         auto context = host->GetContext();
         CHECK_NULL_VOID(context);
         auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weak = WeakClaim(this)] {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            ContainerScope scope(pattern->GetHostInstanceId());
-            pattern->CreateAnalyzerOverlay();
-            auto host = pattern->GetHost();
-            pattern->UpdateAnalyzerUIConfig(host->GetGeometryNode());
-        }, "ArkUIImageUpdateAnalyzerUIConfig");
+        uiTaskExecutor.PostTask(
+            [weak = WeakClaim(this)] {
+                auto pattern = weak.Upgrade();
+                CHECK_NULL_VOID(pattern);
+                ContainerScope scope(pattern->GetHostInstanceId());
+                pattern->CreateAnalyzerOverlay();
+                auto host = pattern->GetHost();
+                pattern->UpdateAnalyzerUIConfig(host->GetGeometryNode());
+            },
+            "ArkUIImageUpdateAnalyzerUIConfig");
     }
     if (loadingCtx_->NeedAlt() && imageLayoutProperty->GetAlt()) {
         auto altImageSourceInfo = imageLayoutProperty->GetAlt().value_or(ImageSourceInfo(""));
@@ -849,7 +853,7 @@ void ImagePattern::OnImageModifyDone()
         auto padding = layoutProperty->CreatePaddingAndBorder();
         auto renderContext = overlayNode->GetRenderContext();
         if (renderContext) {
-            renderContext->SetRenderFrameOffset({-padding.Offset().GetX(), -padding.Offset().GetY()});
+            renderContext->SetRenderFrameOffset({ -padding.Offset().GetX(), -padding.Offset().GetY() });
         }
     }
 }
@@ -864,8 +868,9 @@ DataReadyNotifyTask ImagePattern::CreateDataReadyCallbackForAlt()
         CHECK_NULL_VOID(imageLayoutProperty);
         auto currentAltSourceInfo = imageLayoutProperty->GetAlt().value_or(ImageSourceInfo(""));
         if (currentAltSourceInfo != sourceInfo) {
-            TAG_LOGW(AceLogTag::ACE_IMAGE, "alt image sourceInfo does not match, ignore current callback. "
-                 "current: %{private}s vs callback's: %{private}s",
+            TAG_LOGW(AceLogTag::ACE_IMAGE,
+                "alt image sourceInfo does not match, ignore current callback. "
+                "current: %{private}s vs callback's: %{private}s",
                 currentAltSourceInfo.ToString().c_str(), sourceInfo.ToString().c_str());
             return;
         }
@@ -896,8 +901,9 @@ LoadSuccessNotifyTask ImagePattern::CreateLoadSuccessCallbackForAlt()
         auto layoutProps = pattern->GetLayoutProperty<ImageLayoutProperty>();
         auto currentAltSrc = layoutProps->GetAlt().value_or(ImageSourceInfo(""));
         if (currentAltSrc != sourceInfo) {
-            TAG_LOGW(AceLogTag::ACE_IMAGE, "alt image sourceInfo does not match, ignore current callback. "
-                 "current: %{private}s vs callback's: %{private}s",
+            TAG_LOGW(AceLogTag::ACE_IMAGE,
+                "alt image sourceInfo does not match, ignore current callback. "
+                "current: %{private}s vs callback's: %{private}s",
                 currentAltSrc.ToString().c_str(), sourceInfo.ToString().c_str());
             return;
         }
@@ -1154,8 +1160,7 @@ void ImagePattern::OpenSelectOverlay()
     CHECK_NULL_VOID(geometryNode);
     auto rect = host->GetTransformRectRelativeToWindow();
     SelectOverlayInfo info;
-    SizeF handleSize = {
-        SelectHandleInfo::GetDefaultLineWidth().ConvertToPx(),
+    SizeF handleSize = { SelectHandleInfo::GetDefaultLineWidth().ConvertToPx(),
         geometryNode->GetContentSize().Height() };
     info.firstHandle.paintRect = RectF(rect.GetOffset(), handleSize);
     OffsetF offset(rect.Width() - handleSize.Width(), rect.Height() - handleSize.Height());
@@ -1300,8 +1305,7 @@ void ImagePattern::DumpLayoutInfo()
     }
 
     bool autoResize = layoutProp->GetAutoResize().value_or(autoResizeDefault_);
-    autoResize ? DumpLog::GetInstance().AddDesc("autoResize:true")
-                       : DumpLog::GetInstance().AddDesc("autoResize:false");
+    autoResize ? DumpLog::GetInstance().AddDesc("autoResize:true") : DumpLog::GetInstance().AddDesc("autoResize:false");
 }
 
 void ImagePattern::DumpRenderInfo()
@@ -1359,13 +1363,12 @@ void ImagePattern::DumpSvgInfo()
     CHECK_NULL_VOID(imageLayoutProperty);
     auto imageSourceInfo = imageLayoutProperty->GetImageSourceInfo();
     CHECK_NULL_VOID(imageSourceInfo);
-    if (!imageSourceInfo->IsSvg()|| !loadingCtx_) {
+    if (!imageSourceInfo->IsSvg() || !loadingCtx_) {
         return;
     }
     auto imageObject = loadingCtx_->GetImageObject();
     CHECK_NULL_VOID(imageObject);
-    DumpLog::GetInstance().AddDesc(
-        std::string("Svg:").append(imageObject->GetDumpInfo()));
+    DumpLog::GetInstance().AddDesc(std::string("Svg:").append(imageObject->GetDumpInfo()));
 }
 
 void ImagePattern::DumpInfo()
@@ -1539,7 +1542,7 @@ void ImagePattern::EnableAnalyzer(bool value)
 }
 
 // As an example
-void ImagePattern::SetImageAnalyzerConfig(const ImageAnalyzerConfig &config)
+void ImagePattern::SetImageAnalyzerConfig(const ImageAnalyzerConfig& config)
 {
     if (!isEnableAnalyzer_) {
         return;
@@ -1567,7 +1570,7 @@ bool ImagePattern::IsSupportImageAnalyzerFeature()
 {
     CHECK_NULL_RETURN(imageAnalyzerManager_, false);
     return isEnableAnalyzer_ && image_ && !loadingCtx_->GetSourceInfo().IsSvg() && loadingCtx_->GetFrameCount() <= 1 &&
-        imageAnalyzerManager_->IsSupportImageAnalyzerFeature();
+           imageAnalyzerManager_->IsSupportImageAnalyzerFeature();
 }
 
 void ImagePattern::CreateAnalyzerOverlay()
@@ -1702,8 +1705,8 @@ void ImagePattern::SetShowingIndex(int32_t index)
     auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
     CHECK_NULL_VOID(imageLayoutProperty);
     if (index >= static_cast<int32_t>(images_.size())) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "ImageAnimator update index error, index: %{public}d, size: %{public}zu",
-            index, images_.size());
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "ImageAnimator update index error, index: %{public}d, size: %{public}zu", index,
+            images_.size());
         return;
     }
     CHECK_NULL_VOID(images_[index].pixelMap);
@@ -1753,11 +1756,11 @@ void ImagePattern::UpdateShowingImageInfo(const RefPtr<FrameNode>& imageFrameNod
     imageLayoutProperty->UpdateImageSourceInfo(ImageSourceInfo(images_[index].pixelMap));
     SetColorFilter(imageFrameNode);
     SetImageFit(imageFrameNode);
-    //use the size of first pixelmap when no size is set
-    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    // use the size of first pixelmap when no size is set
+    auto&& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
     if (!layoutConstraint || !layoutConstraint->selfIdealSize.has_value()) {
-        CalcSize realSize = {
-            CalcLength(images_[0].pixelMap->GetWidth()), CalcLength(images_[0].pixelMap->GetHeight()) };
+        CalcSize realSize = { CalcLength(images_[0].pixelMap->GetWidth()),
+            CalcLength(images_[0].pixelMap->GetHeight()) };
         imageLayoutProperty->UpdateUserDefinedIdealSize(realSize);
         imageLayoutProperty->UpdateMeasureType(MeasureType::MATCH_CONTENT);
         imageFrameNode->MarkModifyDone();
@@ -1776,8 +1779,8 @@ void ImagePattern::UpdateShowingImageInfo(const RefPtr<FrameNode>& imageFrameNod
 void ImagePattern::UpdateCacheImageInfo(CacheImageStruct& cacheImage, int32_t index)
 {
     if (index >= static_cast<int32_t>(images_.size())) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "PrepareImageInfo index error, index: %{public}d, size: %{public}zu",
-            index, images_.size());
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "PrepareImageInfo index error, index: %{public}d, size: %{public}zu", index,
+            images_.size());
         return;
     }
     auto host = GetHost();
@@ -1799,11 +1802,11 @@ void ImagePattern::UpdateCacheImageInfo(CacheImageStruct& cacheImage, int32_t in
     }
     SetColorFilter(cacheImage.imageNode);
     SetImageFit(cacheImage.imageNode);
-    //use the size of first pixelmap when no size is set
-    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    // use the size of first pixelmap when no size is set
+    auto&& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
     if (!layoutConstraint || !layoutConstraint->selfIdealSize.has_value()) {
-        CalcSize realSize = {
-            CalcLength(images_[0].pixelMap->GetWidth()), CalcLength(images_[0].pixelMap->GetHeight()) };
+        CalcSize realSize = { CalcLength(images_[0].pixelMap->GetWidth()),
+            CalcLength(images_[0].pixelMap->GetHeight()) };
         imageLayoutProperty->UpdateUserDefinedIdealSize(realSize);
         cacheImage.imageNode->MarkModifyDone();
         return;
@@ -1863,8 +1866,7 @@ void ImagePattern::AdaptSelfSize()
     }
     CHECK_NULL_VOID(images_[0].pixelMap);
     hasSizeChanged = true;
-    CalcSize realSize = {
-        CalcLength(images_[0].pixelMap->GetWidth()), CalcLength(images_[0].pixelMap->GetHeight()) };
+    CalcSize realSize = { CalcLength(images_[0].pixelMap->GetWidth()), CalcLength(images_[0].pixelMap->GetHeight()) };
 
     const auto& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
     if (!layoutConstraint || !layoutConstraint->selfIdealSize) {
@@ -1922,8 +1924,8 @@ void ImagePattern::AddImageLoadSuccessEvent(const RefPtr<FrameNode>& imageFrameN
 bool ImagePattern::IsShowingSrc(const RefPtr<FrameNode>& imageFrameNode, const RefPtr<PixelMap>& src)
 {
     auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
-    return imageLayoutProperty->HasImageSourceInfo()
-        && imageLayoutProperty->GetImageSourceInfoValue().GetPixmap() == src;
+    return imageLayoutProperty->HasImageSourceInfo() &&
+           imageLayoutProperty->GetImageSourceInfoValue().GetPixmap() == src;
 }
 
 bool ImagePattern::IsFormRender()

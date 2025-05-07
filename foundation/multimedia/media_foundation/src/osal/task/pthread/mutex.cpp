@@ -48,8 +48,7 @@ void Mutex::lock()
 
 bool Mutex::try_lock()
 {
-    FALSE_RETURN_V_MSG_E(created_,
-        false, "trylock uninitialized pthread mutex.");
+    FALSE_RETURN_V_MSG_E(created_, false, "trylock uninitialized pthread mutex.");
     int ret = pthread_mutex_trylock(&nativeHandle_);
     FALSE_LOG_MSG(ret == 0, "trylock failed with ret = " PUBLIC_LOG_D32, ret);
     return ret == 0;

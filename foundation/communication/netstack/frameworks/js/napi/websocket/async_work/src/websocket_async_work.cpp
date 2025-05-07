@@ -18,32 +18,32 @@
 #include "base_async_work.h"
 
 namespace OHOS::NetStack::Websocket {
-void WebSocketAsyncWork::ExecConnect(napi_env env, void *data)
+void WebSocketAsyncWork::ExecConnect(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<ConnectContext, WebSocketExec::ExecConnect>(env, data);
 }
 
-void WebSocketAsyncWork::ExecSend(napi_env env, void *data)
+void WebSocketAsyncWork::ExecSend(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<SendContext, WebSocketExec::ExecSend>(env, data);
 }
 
-void WebSocketAsyncWork::ExecClose(napi_env env, void *data)
+void WebSocketAsyncWork::ExecClose(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<CloseContext, WebSocketExec::ExecClose>(env, data);
 }
 
-void WebSocketAsyncWork::ConnectCallback(napi_env env, napi_status status, void *data)
+void WebSocketAsyncWork::ConnectCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<ConnectContext, WebSocketExec::ConnectCallback>(env, status, data);
 }
 
-void WebSocketAsyncWork::SendCallback(napi_env env, napi_status status, void *data)
+void WebSocketAsyncWork::SendCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<SendContext, WebSocketExec::SendCallback>(env, status, data);
 }
 
-void WebSocketAsyncWork::CloseCallback(napi_env env, napi_status status, void *data)
+void WebSocketAsyncWork::CloseCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<CloseContext, WebSocketExec::CloseCallback>(env, status, data);
 }

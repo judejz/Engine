@@ -23,14 +23,14 @@
 #include "surface_buffer.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperServiceStub" };
 }
 
 namespace OHOS {
 namespace Media {
 sptr<AVMetadataHelperServiceStub> AVMetadataHelperServiceStub::Create()
 {
-    sptr<AVMetadataHelperServiceStub> avMetadataHelperStub = new(std::nothrow) AVMetadataHelperServiceStub();
+    sptr<AVMetadataHelperServiceStub> avMetadataHelperStub = new (std::nothrow) AVMetadataHelperServiceStub();
     CHECK_AND_RETURN_RET_LOG(avMetadataHelperStub != nullptr, nullptr, "failed to new AVMetadataHelperServiceStub");
 
     int32_t ret = avMetadataHelperStub->Init();
@@ -53,40 +53,33 @@ int32_t AVMetadataHelperServiceStub::Init()
 {
     std::unique_lock<std::mutex> lock(mutex_);
     avMetadateHelperServer_ = AVMetadataHelperServer::Create();
-    CHECK_AND_RETURN_RET_LOG(avMetadateHelperServer_ != nullptr, MSERR_NO_MEMORY,
-        "failed to create AVMetadataHelper Service");
+    CHECK_AND_RETURN_RET_LOG(
+        avMetadateHelperServer_ != nullptr, MSERR_NO_MEMORY, "failed to create AVMetadataHelper Service");
 
     avMetadataHelperFuncs_ = {
-        { SET_URI_SOURCE,
-            [this](MessageParcel &data, MessageParcel &reply) { return SetUriSource(data, reply); } },
-        { SET_FD_SOURCE,
-            [this](MessageParcel &data, MessageParcel &reply) { return SetFdSource(data, reply); } },
+        { SET_URI_SOURCE, [this](MessageParcel& data, MessageParcel& reply) { return SetUriSource(data, reply); } },
+        { SET_FD_SOURCE, [this](MessageParcel& data, MessageParcel& reply) { return SetFdSource(data, reply); } },
         { SET_MEDIA_DATA_SRC_OBJ,
-            [this](MessageParcel &data, MessageParcel &reply) { return SetMediaDataSource(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return SetMediaDataSource(data, reply); } },
         { RESOLVE_METADATA,
-            [this](MessageParcel &data, MessageParcel &reply) { return ResolveMetadata(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return ResolveMetadata(data, reply); } },
         { RESOLVE_METADATA_MAP,
-            [this](MessageParcel &data, MessageParcel &reply) { return ResolveMetadataMap(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return ResolveMetadataMap(data, reply); } },
         { FETCH_ALBUM_COVER,
-            [this](MessageParcel &data, MessageParcel &reply) { return FetchArtPicture(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return FetchArtPicture(data, reply); } },
         { FETCH_FRAME_AT_TIME,
-            [this](MessageParcel &data, MessageParcel &reply) { return FetchFrameAtTime(data, reply); } },
-        { FETCH_FRAME_YUV,
-            [this](MessageParcel &data, MessageParcel &reply) { return FetchFrameYuv(data, reply); } },
-        { RELEASE,
-            [this](MessageParcel &data, MessageParcel &reply) { return Release(data, reply); } },
-        { DESTROY,
-            [this](MessageParcel &data, MessageParcel &reply) { return DestroyStub(data, reply); } },
-        { SET_CALLBACK,
-            [this](MessageParcel &data, MessageParcel &reply) { return SetHelperCallback(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return FetchFrameAtTime(data, reply); } },
+        { FETCH_FRAME_YUV, [this](MessageParcel& data, MessageParcel& reply) { return FetchFrameYuv(data, reply); } },
+        { RELEASE, [this](MessageParcel& data, MessageParcel& reply) { return Release(data, reply); } },
+        { DESTROY, [this](MessageParcel& data, MessageParcel& reply) { return DestroyStub(data, reply); } },
+        { SET_CALLBACK, [this](MessageParcel& data, MessageParcel& reply) { return SetHelperCallback(data, reply); } },
         { SET_LISTENER_OBJ,
-            [this](MessageParcel &data, MessageParcel &reply) { return SetListenerObject(data, reply); } },
-        { GET_AVMETADATA,
-            [this](MessageParcel &data, MessageParcel &reply) { return GetAVMetadata(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return SetListenerObject(data, reply); } },
+        { GET_AVMETADATA, [this](MessageParcel& data, MessageParcel& reply) { return GetAVMetadata(data, reply); } },
         { GET_TIME_BY_FRAME_INDEX,
-            [this](MessageParcel &data, MessageParcel &reply) { return GetTimeByFrameIndex(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return GetTimeByFrameIndex(data, reply); } },
         { GET_FRAME_INDEX_BY_TIME,
-            [this](MessageParcel &data, MessageParcel &reply) { return GetFrameIndexByTime(data, reply); } },
+            [this](MessageParcel& data, MessageParcel& reply) { return GetFrameIndexByTime(data, reply); } },
     };
     return MSERR_OK;
 }
@@ -100,11 +93,11 @@ int32_t AVMetadataHelperServiceStub::DestroyStub()
     return MSERR_OK;
 }
 
-int AVMetadataHelperServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int AVMetadataHelperServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " Stub: OnRemoteRequest of code: %{public}u is received",
-        FAKE_POINTER(this), code);
+    MEDIA_LOGI(
+        "0x%{public}06" PRIXPTR " Stub: OnRemoteRequest of code: %{public}u is received", FAKE_POINTER(this), code);
 
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (AVMetadataHelperServiceStub::GetDescriptor() != remoteDescriptor) {
@@ -128,7 +121,7 @@ int AVMetadataHelperServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &d
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t AVMetadataHelperServiceStub::SetSource(const std::string &uri, int32_t usage)
+int32_t AVMetadataHelperServiceStub::SetSource(const std::string& uri, int32_t usage)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(avMetadateHelperServer_ != nullptr, MSERR_NO_MEMORY, "avmetadatahelper server is nullptr");
@@ -142,7 +135,7 @@ int32_t AVMetadataHelperServiceStub::SetSource(int32_t fd, int64_t offset, int64
     return avMetadateHelperServer_->SetSource(fd, offset, size, usage);
 }
 
-int32_t AVMetadataHelperServiceStub::SetSource(const sptr<IRemoteObject> &object)
+int32_t AVMetadataHelperServiceStub::SetSource(const sptr<IRemoteObject>& object)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set mediadatasrc object is nullptr");
@@ -185,16 +178,16 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceStub::FetchArtPicture()
     return avMetadateHelperServer_->FetchArtPicture();
 }
 
-std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceStub::FetchFrameAtTime(int64_t timeUs,
-    int32_t option, const OutputConfiguration &param)
+std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceStub::FetchFrameAtTime(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(avMetadateHelperServer_ != nullptr, nullptr, "avmetadatahelper server is nullptr");
     return avMetadateHelperServer_->FetchFrameAtTime(timeUs, option, param);
 }
 
-std::shared_ptr<AVBuffer> AVMetadataHelperServiceStub::FetchFrameYuv(int64_t timeUs,
-    int32_t option, const OutputConfiguration &param)
+std::shared_ptr<AVBuffer> AVMetadataHelperServiceStub::FetchFrameYuv(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(avMetadateHelperServer_ != nullptr, nullptr, "avmetadatahelper server is nullptr");
@@ -216,7 +209,7 @@ int32_t AVMetadataHelperServiceStub::SetHelperCallback()
     return avMetadateHelperServer_->SetHelperCallback(helperCallback_);
 }
 
-int32_t AVMetadataHelperServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t AVMetadataHelperServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set listener object is nullptr");
 
@@ -230,7 +223,7 @@ int32_t AVMetadataHelperServiceStub::SetListenerObject(const sptr<IRemoteObject>
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataHelperServiceStub::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     MEDIA_LOGI("GetTimeByFrameIndex");
     std::unique_lock<std::mutex> lock(mutex_);
@@ -238,14 +231,14 @@ int32_t AVMetadataHelperServiceStub::GetTimeByFrameIndex(uint32_t index, uint64_
     return avMetadateHelperServer_->GetTimeByFrameIndex(index, time);
 }
 
-int32_t AVMetadataHelperServiceStub::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataHelperServiceStub::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(avMetadateHelperServer_ != nullptr, 0, "avmetadatahelper server is nullptr");
     return avMetadateHelperServer_->GetFrameIndexByTime(time, index);
 }
 
-int32_t AVMetadataHelperServiceStub::SetUriSource(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::SetUriSource(MessageParcel& data, MessageParcel& reply)
 {
     std::string uri = data.ReadString();
     int32_t usage = data.ReadInt32();
@@ -253,7 +246,7 @@ int32_t AVMetadataHelperServiceStub::SetUriSource(MessageParcel &data, MessagePa
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::SetFdSource(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::SetFdSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t fd = data.ReadFileDescriptor();
     int64_t offset = data.ReadInt64();
@@ -264,21 +257,21 @@ int32_t AVMetadataHelperServiceStub::SetFdSource(MessageParcel &data, MessagePar
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::SetMediaDataSource(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::SetMediaDataSource(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetSource(object));
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::ResolveMetadata(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::ResolveMetadata(MessageParcel& data, MessageParcel& reply)
 {
     int32_t key = data.ReadInt32();
     reply.WriteString(ResolveMetadata(key));
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::ResolveMetadataMap(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::ResolveMetadataMap(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::unordered_map<int32_t, std::string> metadata = ResolveMetadataMap();
@@ -296,7 +289,7 @@ int32_t AVMetadataHelperServiceStub::ResolveMetadataMap(MessageParcel &data, Mes
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::GetAVMetadata(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::GetAVMetadata(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     bool ret = true;
@@ -322,7 +315,7 @@ int32_t AVMetadataHelperServiceStub::GetAVMetadata(MessageParcel &data, MessageP
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::FetchArtPicture(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::FetchArtPicture(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     auto result = FetchArtPicture();
@@ -334,21 +327,21 @@ int32_t AVMetadataHelperServiceStub::FetchArtPicture(MessageParcel &data, Messag
     return WriteAVSharedMemoryToParcel(result, reply);
 }
 
-int32_t AVMetadataHelperServiceStub::FetchFrameAtTime(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::FetchFrameAtTime(MessageParcel& data, MessageParcel& reply)
 {
     int64_t timeUs = data.ReadInt64();
     int32_t option = data.ReadInt32();
-    OutputConfiguration param = {data.ReadInt32(), data.ReadInt32(), static_cast<PixelFormat>(data.ReadInt32())};
+    OutputConfiguration param = { data.ReadInt32(), data.ReadInt32(), static_cast<PixelFormat>(data.ReadInt32()) };
     std::shared_ptr<AVSharedMemory> ashMem = FetchFrameAtTime(timeUs, option, param);
 
     return WriteAVSharedMemoryToParcel(ashMem, reply);
 }
 
-int32_t AVMetadataHelperServiceStub::FetchFrameYuv(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::FetchFrameYuv(MessageParcel& data, MessageParcel& reply)
 {
     int64_t timeUs = data.ReadInt64();
     int32_t option = data.ReadInt32();
-    OutputConfiguration param = {data.ReadInt32(), data.ReadInt32(), static_cast<PixelFormat>(data.ReadInt32())};
+    OutputConfiguration param = { data.ReadInt32(), data.ReadInt32(), static_cast<PixelFormat>(data.ReadInt32()) };
     std::shared_ptr<AVBuffer> avBuffer = FetchFrameYuv(timeUs, option, param);
     reply.WriteInt32(avBuffer != nullptr ? MSERR_OK : MSERR_INVALID_VAL);
     CHECK_AND_RETURN_RET(avBuffer != nullptr, MSERR_OK);
@@ -356,7 +349,7 @@ int32_t AVMetadataHelperServiceStub::FetchFrameYuv(MessageParcel &data, MessageP
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::Release(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::Release(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     (void)reply;
@@ -364,28 +357,28 @@ int32_t AVMetadataHelperServiceStub::Release(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::SetHelperCallback(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::SetHelperCallback(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(SetHelperCallback());
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::SetListenerObject(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetListenerObject(object));
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::GetTimeByFrameIndex(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::GetTimeByFrameIndex(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t index = data.ReadUint32();
     uint64_t time = 0;
@@ -395,7 +388,7 @@ int32_t AVMetadataHelperServiceStub::GetTimeByFrameIndex(MessageParcel &data, Me
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceStub::GetFrameIndexByTime(MessageParcel &data, MessageParcel &reply)
+int32_t AVMetadataHelperServiceStub::GetFrameIndexByTime(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t time = data.ReadUint64();
     uint32_t index = 0;

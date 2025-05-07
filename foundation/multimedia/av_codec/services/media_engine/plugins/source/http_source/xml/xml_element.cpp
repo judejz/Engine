@@ -87,9 +87,9 @@ xmlNodePtr XmlElement::GetXmlNode()
 std::string XmlElement::GetName()
 {
     if (xmlNodePtr_ != nullptr) {
-        const xmlChar *name = xmlNodePtr_->name;
+        const xmlChar* name = xmlNodePtr_->name;
         if (name != nullptr) {
-            std::string nameValue(reinterpret_cast<const char *>(name));
+            std::string nameValue(reinterpret_cast<const char*>(name));
             return nameValue;
         }
     }
@@ -99,22 +99,22 @@ std::string XmlElement::GetName()
 std::string XmlElement::GetText()
 {
     if (xmlNodePtr_ != nullptr) {
-        xmlChar *content = xmlNodeGetContent(xmlNodePtr_);
+        xmlChar* content = xmlNodeGetContent(xmlNodePtr_);
         if (content != nullptr) {
-            std::string contentValue(reinterpret_cast<char *>(content));
+            std::string contentValue(reinterpret_cast<char*>(content));
             return contentValue;
         }
     }
     return "";
 }
 
-std::string XmlElement::GetAttribute(const std::string &attrName)
+std::string XmlElement::GetAttribute(const std::string& attrName)
 {
     if (xmlNodePtr_ != nullptr && !attrName.empty()) {
         if (xmlHasProp(xmlNodePtr_, BAD_CAST attrName.c_str())) {
-            xmlChar *attr = xmlGetProp(xmlNodePtr_, BAD_CAST attrName.c_str());
+            xmlChar* attr = xmlGetProp(xmlNodePtr_, BAD_CAST attrName.c_str());
             if (attr != nullptr) {
-                std::string attrValue(reinterpret_cast<char *>(attr));
+                std::string attrValue(reinterpret_cast<char*>(attr));
                 xmlFree(attr);
                 return attrValue;
             }
@@ -122,7 +122,7 @@ std::string XmlElement::GetAttribute(const std::string &attrName)
     }
     return "";
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

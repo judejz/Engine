@@ -131,9 +131,7 @@ void HandlerOnGestureEvent(
         return;
     }
 
-    auto onActionFunc = [callback = std::move(callback)](GestureEvent& info) {
-        callback(info);
-    };
+    auto onActionFunc = [callback = std::move(callback)](GestureEvent& info) { callback(info); };
 
     switch (action) {
         case GestureEventType::ACTION:
@@ -168,8 +166,7 @@ void FfiOHOSAceFrameworkGestureCreate(int32_t priority, int32_t mask)
         return;
     }
 
-    RefPtr<GestureProcessor> gestureProcessor =
-            NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
     gestureProcessor->SetPriority(GESTURE_PRIORITY[priority]);
     gestureProcessor->SetGestureMask(GESTURE_MASK[mask]);
 }
@@ -201,8 +198,7 @@ void FfiOHOSAceFrameworkGestureOnActionCancel(void (*callback)())
 
 void FfiOHOSAceFrameworkGestureFinish()
 {
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
     NG::ViewStackProcessor::GetInstance()->ResetGestureProcessor();
 
     auto gesture = gestureProcessor->FinishGestureNG();
@@ -220,16 +216,14 @@ void FfiOHOSAceFrameworkGestureFinish()
 
 void FfiOHOSAceFrameworkGesturePop()
 {
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
     gestureProcessor->PopGestureNG();
 }
 
 // tapGesture
 void FfiOHOSAceFrameworkTapGestureCreate(int32_t count, int32_t fingers)
 {
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
 
     int32_t countNum = Utils::CheckMin(DEFAULT_TAP_COUNT, DEFAULT_TAP_COUNT, count);
     int32_t fingersNum = Utils::CheckRange(DEFAULT_TAP_FINGER, MAX_TAP_FINGER, DEFAULT_TAP_FINGER, fingers);
@@ -241,8 +235,7 @@ void FfiOHOSAceFrameworkTapGestureCreate(int32_t count, int32_t fingers)
 // LongPressGesture
 void FfiOHOSAceFrameworkLongPressGestureCreate(int32_t fingers, bool repeat, int32_t duration)
 {
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
 
     int32_t fingersNum =
         Utils::CheckRange(DEFAULT_LONG_PRESS_FINGER, MAX_LONG_PRESS_FINGER, DEFAULT_LONG_PRESS_FINGER, fingers);
@@ -255,11 +248,9 @@ void FfiOHOSAceFrameworkLongPressGestureCreate(int32_t fingers, bool repeat, int
 // PinchPressGesture
 void FfiOHOSAceFrameworkPinchGestureCreate(int32_t fingers, double distance)
 {
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
 
-    int32_t fingersNum =
-        Utils::CheckRange(DEFAULT_PINCH_FINGER, MAX_PINCH_FINGER, DEFAULT_PINCH_FINGER, fingers);
+    int32_t fingersNum = Utils::CheckRange(DEFAULT_PINCH_FINGER, MAX_PINCH_FINGER, DEFAULT_PINCH_FINGER, fingers);
     double distanceNum = Utils::CheckMin(0.0, DEFAULT_PINCH_DISTANCE, distance);
 
     auto gesture = AceType::MakeRefPtr<NG::PinchGesture>(fingersNum, distanceNum);
@@ -272,11 +263,9 @@ void FfiOHOSAceFrameworkSwipeGestureCreate(int32_t fingers, uint32_t direction, 
     OHOS::Ace::SwipeDirection swipeDirection;
     swipeDirection.type = direction;
 
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
 
-    int32_t fingersNum =
-        Utils::CheckRange(DEFAULT_SLIDE_FINGER, MAX_SLIDE_FINGER, DEFAULT_SLIDE_FINGER, fingers);
+    int32_t fingersNum = Utils::CheckRange(DEFAULT_SLIDE_FINGER, MAX_SLIDE_FINGER, DEFAULT_SLIDE_FINGER, fingers);
     double speedNum = Utils::CheckMin(0.0, DEFAULT_SLIDE_SPEED, speed);
 
     auto gesture = AceType::MakeRefPtr<NG::SwipeGesture>(fingersNum, swipeDirection, speedNum);
@@ -286,8 +275,7 @@ void FfiOHOSAceFrameworkSwipeGestureCreate(int32_t fingers, uint32_t direction, 
 // RotationGesture
 void FfiOHOSAceFrameworkRotationGestureCreate(int32_t fingers, double angle)
 {
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
 
     int32_t fingersNum =
         Utils::CheckRange(DEFAULT_ROTATION_FINGER, MAX_ROTATION_FINGER, DEFAULT_ROTATION_FINGER, fingers);
@@ -303,11 +291,9 @@ void FfiOHOSAceFrameworkPanGestureCreate(int32_t fingers, uint32_t direction, do
     OHOS::Ace::PanDirection panDirection;
     panDirection.type = direction;
 
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
 
-    int32_t fingersNum =
-        Utils::CheckRange(DEFAULT_PAN_FINGER, MAX_PAN_FINGER, DEFAULT_PAN_FINGER, fingers);
+    int32_t fingersNum = Utils::CheckRange(DEFAULT_PAN_FINGER, MAX_PAN_FINGER, DEFAULT_PAN_FINGER, fingers);
     double distanceNum = Utils::CheckMin(0.0, DEFAULT_PAN_DISTANCE.Value(), distance);
 
     auto gesture = AceType::MakeRefPtr<NG::PanGesture>(fingersNum, panDirection, distanceNum);
@@ -336,8 +322,7 @@ void FfiOHOSAceFrameworkGestureGroupCreate(int32_t mode)
         return;
     }
 
-    RefPtr<GestureProcessor> gestureProcessor =
-        NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
     auto gesture = AceType::MakeRefPtr<NG::GestureGroup>(GROUP_GESTURE_MODE[mode]);
     gestureProcessor->PushGestureNG(gesture);
 }

@@ -26,7 +26,7 @@ public:
     explicit RemoveNotify(napi_env env, napi_value cb, Version version, Action action);
     virtual ~RemoveNotify() = default;
 
-    void HandleCallback(napi_env env, napi_value cb, const std::string &param) override;
+    void HandleCallback(napi_env env, napi_value cb, const std::string& param) override;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_REMOVE_NOTIFY_H

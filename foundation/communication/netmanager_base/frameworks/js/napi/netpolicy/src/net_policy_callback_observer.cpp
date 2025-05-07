@@ -32,8 +32,8 @@ int32_t NetPolicyCallbackObserver::NetUidPolicyChange(uint32_t uid, uint32_t pol
         return NETMANAGER_SUCCESS;
     }
     auto pair = new std::pair<uint32_t, uint32_t>(uid, policy);
-    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(EVENT_POLICY_UID_POLICY, pair,
-                                                                     NetUidPolicyChangeCallback);
+    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(
+        EVENT_POLICY_UID_POLICY, pair, NetUidPolicyChangeCallback);
     return NETMANAGER_SUCCESS;
 }
 
@@ -44,12 +44,12 @@ int32_t NetPolicyCallbackObserver::NetUidRuleChange(uint32_t uid, uint32_t rule)
         return NETMANAGER_SUCCESS;
     }
     auto pair = new std::pair<uint32_t, uint32_t>(uid, rule);
-    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(EVENT_POLICY_UID_RULE, pair,
-                                                                     NetUidRuleChangeCallback);
+    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(
+        EVENT_POLICY_UID_RULE, pair, NetUidRuleChangeCallback);
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackObserver::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyCallbackObserver::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     if (!PolicyObserverWrapper::GetInstance().GetEventManager()->HasEventListener(EVENT_POLICY_QUOTA_POLICY)) {
         NETMANAGER_BASE_LOGE("no event listener find %{public}s", EVENT_POLICY_QUOTA_POLICY);
@@ -57,12 +57,12 @@ int32_t NetPolicyCallbackObserver::NetQuotaPolicyChange(const std::vector<NetQuo
     }
     auto vec = new std::vector<NetQuotaPolicy>(quotaPolicies.size());
     vec->assign(quotaPolicies.begin(), quotaPolicies.end());
-    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(EVENT_POLICY_QUOTA_POLICY, vec,
-                                                                     NetQuotaPolicyChangeCallback);
+    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(
+        EVENT_POLICY_QUOTA_POLICY, vec, NetQuotaPolicyChangeCallback);
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyCallbackObserver::NetMeteredIfacesChange(std::vector<std::string> &ifaces)
+int32_t NetPolicyCallbackObserver::NetMeteredIfacesChange(std::vector<std::string>& ifaces)
 {
     if (!PolicyObserverWrapper::GetInstance().GetEventManager()->HasEventListener(EVENT_POLICY_METERED_IFACES)) {
         NETMANAGER_BASE_LOGE("no event listener find %{public}s", EVENT_POLICY_METERED_IFACES);
@@ -70,8 +70,8 @@ int32_t NetPolicyCallbackObserver::NetMeteredIfacesChange(std::vector<std::strin
     }
     auto vec = new std::vector<std::string>;
     vec->assign(ifaces.begin(), ifaces.end());
-    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(EVENT_POLICY_METERED_IFACES, vec,
-                                                                     NetMeteredIfacesChangeCallback);
+    PolicyObserverWrapper::GetInstance().GetEventManager()->EmitByUv(
+        EVENT_POLICY_METERED_IFACES, vec, NetMeteredIfacesChangeCallback);
     return NETMANAGER_SUCCESS;
 }
 
@@ -86,9 +86,9 @@ int32_t NetPolicyCallbackObserver::NetBackgroundPolicyChange(bool isBackgroundPo
     return NETMANAGER_SUCCESS;
 }
 
-napi_value NetPolicyCallbackObserver::CreateNetUidPolicyChangeParam(napi_env env, void *data)
+napi_value NetPolicyCallbackObserver::CreateNetUidPolicyChangeParam(napi_env env, void* data)
 {
-    auto pair = static_cast<std::pair<uint32_t, uint32_t> *>(data);
+    auto pair = static_cast<std::pair<uint32_t, uint32_t>*>(data);
     napi_value obj = NapiUtils::CreateObject(env);
     NapiUtils::SetUint32Property(env, obj, KEY_UID, pair->first);
     NapiUtils::SetUint32Property(env, obj, KEY_POLICY, pair->second);
@@ -96,9 +96,9 @@ napi_value NetPolicyCallbackObserver::CreateNetUidPolicyChangeParam(napi_env env
     return obj;
 }
 
-napi_value NetPolicyCallbackObserver::CreateNetUidRuleChangeParam(napi_env env, void *data)
+napi_value NetPolicyCallbackObserver::CreateNetUidRuleChangeParam(napi_env env, void* data)
 {
-    auto pair = static_cast<std::pair<uint32_t, uint32_t> *>(data);
+    auto pair = static_cast<std::pair<uint32_t, uint32_t>*>(data);
     napi_value obj = NapiUtils::CreateObject(env);
     NapiUtils::SetUint32Property(env, obj, KEY_UID, pair->first);
     NapiUtils::SetUint32Property(env, obj, KEY_RULE, pair->second);
@@ -106,9 +106,9 @@ napi_value NetPolicyCallbackObserver::CreateNetUidRuleChangeParam(napi_env env, 
     return obj;
 }
 
-napi_value NetPolicyCallbackObserver::CreateNetQuotaPolicyChangeParam(napi_env env, void *data)
+napi_value NetPolicyCallbackObserver::CreateNetQuotaPolicyChangeParam(napi_env env, void* data)
 {
-    auto quotaPolicies = static_cast<std::vector<NetQuotaPolicy> *>(data);
+    auto quotaPolicies = static_cast<std::vector<NetQuotaPolicy>*>(data);
     auto arraySize = quotaPolicies->size();
     napi_value callbackValue = NapiUtils::CreateArray(env, arraySize);
     for (size_t i = 0; i < arraySize; i++) {
@@ -120,9 +120,9 @@ napi_value NetPolicyCallbackObserver::CreateNetQuotaPolicyChangeParam(napi_env e
     return callbackValue;
 }
 
-napi_value NetPolicyCallbackObserver::CreateMeteredIfacesChangeParam(napi_env env, void *data)
+napi_value NetPolicyCallbackObserver::CreateMeteredIfacesChangeParam(napi_env env, void* data)
 {
-    auto ifaces = static_cast<std::vector<std::string> *>(data);
+    auto ifaces = static_cast<std::vector<std::string>*>(data);
     auto arraySize = ifaces->size();
     napi_value callbackValue = NapiUtils::CreateArray(env, arraySize);
     for (size_t i = 0; i < arraySize; i++) {
@@ -134,9 +134,9 @@ napi_value NetPolicyCallbackObserver::CreateMeteredIfacesChangeParam(napi_env en
     return callbackValue;
 }
 
-napi_value NetPolicyCallbackObserver::CreateNetBackgroundPolicyChangeParam(napi_env env, void *data)
+napi_value NetPolicyCallbackObserver::CreateNetBackgroundPolicyChangeParam(napi_env env, void* data)
 {
-    auto isAllowPtr = static_cast<bool *>(data);
+    auto isAllowPtr = static_cast<bool*>(data);
     if (isAllowPtr == nullptr) {
         return nullptr;
     }
@@ -146,27 +146,27 @@ napi_value NetPolicyCallbackObserver::CreateNetBackgroundPolicyChangeParam(napi_
     return jsValue;
 }
 
-void NetPolicyCallbackObserver::NetUidPolicyChangeCallback(uv_work_t *work, int status)
+void NetPolicyCallbackObserver::NetUidPolicyChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetUidPolicyChangeParam>(work, status);
 }
 
-void NetPolicyCallbackObserver::NetUidRuleChangeCallback(uv_work_t *work, int status)
+void NetPolicyCallbackObserver::NetUidRuleChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetUidRuleChangeParam>(work, status);
 }
 
-void NetPolicyCallbackObserver::NetQuotaPolicyChangeCallback(uv_work_t *work, int status)
+void NetPolicyCallbackObserver::NetQuotaPolicyChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetQuotaPolicyChangeParam>(work, status);
 }
 
-void NetPolicyCallbackObserver::NetMeteredIfacesChangeCallback(uv_work_t *work, int status)
+void NetPolicyCallbackObserver::NetMeteredIfacesChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateMeteredIfacesChangeParam>(work, status);
 }
 
-void NetPolicyCallbackObserver::NetBackgroundPolicyChangeCallback(uv_work_t *work, int status)
+void NetPolicyCallbackObserver::NetBackgroundPolicyChangeCallback(uv_work_t* work, int status)
 {
     CallbackTemplate<CreateNetBackgroundPolicyChangeParam>(work, status);
 }

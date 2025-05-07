@@ -76,7 +76,7 @@ constexpr uint8_t PIXEL_ROUND = static_cast<uint8_t>(PixelRoundPolicy::FORCE_FLO
                                 static_cast<uint8_t>(PixelRoundPolicy::FORCE_CEIL_END) |
                                 static_cast<uint8_t>(PixelRoundPolicy::FORCE_CEIL_BOTTOM);
 constexpr uint32_t DEFAULT_RENDERING_STRATEGY = 2;
-}
+} // namespace
 
 void TabContentModelNG::Create(std::function<void()>&& deepRenderFunc)
 {
@@ -368,9 +368,9 @@ void TabContentModelNG::AddTabBarItem(const RefPtr<UINode>& tabContent, int32_t 
             if (labelStyle.selectedColor.has_value()) {
                 textLayoutProperty->UpdateTextColor(labelStyle.selectedColor.value());
             } else {
-                selectedMode == SelectedMode::BOARD && axis == Axis::HORIZONTAL ?
-                    textLayoutProperty->UpdateTextColor(tabTheme->GetSubTabBoardTextOnColor()) :
-                    textLayoutProperty->UpdateTextColor(tabTheme->GetSubTabTextOnColor());
+                selectedMode == SelectedMode::BOARD&& axis == Axis::HORIZONTAL
+                    ? textLayoutProperty->UpdateTextColor(tabTheme->GetSubTabBoardTextOnColor())
+                    : textLayoutProperty->UpdateTextColor(tabTheme->GetSubTabTextOnColor());
             }
         } else {
             if (labelStyle.unselectedColor.has_value()) {
@@ -424,19 +424,18 @@ void TabContentModelNG::AddTabBarItem(const RefPtr<UINode>& tabContent, int32_t 
         auto modifierOnApply = tabBarParam.GetSymbol().value().onApply;
         if (myIndex == indicator) {
             tabBarPattern->SetImageColorOnIndex(indicator);
-            symbolProperty->UpdateSymbolColorList({tabTheme->GetBottomTabSymbolOn()});
+            symbolProperty->UpdateSymbolColorList({ tabTheme->GetBottomTabSymbolOn() });
             if (modifierOnApply != nullptr) {
                 modifierOnApply(AccessibilityManager::WeakClaim(AccessibilityManager::RawPtr(iconNode)), "normal");
                 UpdateDefaultSymbol(tabTheme, symbolProperty);
-                symbolProperty->UpdateSymbolColorList({tabTheme->GetBottomTabSymbolOn()});
+                symbolProperty->UpdateSymbolColorList({ tabTheme->GetBottomTabSymbolOn() });
             }
             if (modifierOnApply != nullptr && tabBarParam.GetSymbol().value().selectedFlag) {
-                modifierOnApply(AccessibilityManager::WeakClaim(AccessibilityManager::RawPtr(iconNode)),
-                    "selected");
+                modifierOnApply(AccessibilityManager::WeakClaim(AccessibilityManager::RawPtr(iconNode)), "selected");
                 UpdateSymbolEffect(symbolProperty, false);
             }
         } else {
-            symbolProperty->UpdateSymbolColorList({tabTheme->GetBottomTabSymbolOff()});
+            symbolProperty->UpdateSymbolColorList({ tabTheme->GetBottomTabSymbolOff() });
             if (modifierOnApply != nullptr) {
                 modifierOnApply(AccessibilityManager::WeakClaim(AccessibilityManager::RawPtr(iconNode)), "normal");
                 UpdateSymbolEffect(symbolProperty, false);

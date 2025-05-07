@@ -102,8 +102,8 @@ public:
     void NotifyUIIdle() override;
     void DestroyHeapProfiler() override;
     bool IsExecuteModuleInAbcFile(
-        const std::string &bundleName, const std::string &moduleName, const std::string &ohmurl);
-    bool ExecuteModuleBuffer(const uint8_t *data, int32_t size, const std::string &filename, bool needUpdate = false);
+        const std::string& bundleName, const std::string& moduleName, const std::string& ohmurl);
+    bool ExecuteModuleBuffer(const uint8_t* data, int32_t size, const std::string& filename, bool needUpdate = false);
 
     int32_t LoadDestinationFile(const std::string& bundleName, const std::string& moduleName,
         const std::string& pageSourceFile, bool isSingleton);
@@ -214,17 +214,17 @@ public:
         return requiredComponent_;
     }
 
-    void SetRequiredComponent(const std::string &componentName)
+    void SetRequiredComponent(const std::string& componentName)
     {
         requiredComponent_ = componentName;
     }
 
-    void AddPreviewComponent(const std::string &componentName, const panda::Global<panda::ObjectRef> &componentObj)
+    void AddPreviewComponent(const std::string& componentName, const panda::Global<panda::ObjectRef>& componentObj)
     {
         previewComponents_.emplace(componentName, componentObj);
     }
 
-    panda::Global<panda::ObjectRef> GetPreviewComponent(EcmaVM* vm, const std::string &componentName)
+    panda::Global<panda::ObjectRef> GetPreviewComponent(EcmaVM* vm, const std::string& componentName)
     {
         auto iter = previewComponents_.find(componentName);
         if (iter != previewComponents_.end()) {
@@ -236,7 +236,7 @@ public:
         return undefined;
     }
 
-    void AddRootView(const panda::Global<panda::ObjectRef> &RootView)
+    void AddRootView(const panda::Global<panda::ObjectRef>& RootView)
     {
         RootView_ = RootView;
     }

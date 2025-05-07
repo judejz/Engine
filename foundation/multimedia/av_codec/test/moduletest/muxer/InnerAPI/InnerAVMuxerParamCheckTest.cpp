@@ -25,21 +25,20 @@ using namespace OHOS::MediaAVCodec;
 using namespace OHOS::Media;
 
 namespace {
-    class InnerAVMuxerParamCheckTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class InnerAVMuxerParamCheckTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void InnerAVMuxerParamCheckTest::SetUpTestCase() {}
-    void InnerAVMuxerParamCheckTest::TearDownTestCase() {}
-    void InnerAVMuxerParamCheckTest::SetUp() {}
-    void InnerAVMuxerParamCheckTest::TearDown() {}
-    const std::string HEVC_LIB_PATH = std::string(AV_CODEC_PATH) + "/libav_codec_hevc_parser.z.so";
-}
-
+void InnerAVMuxerParamCheckTest::SetUpTestCase() {}
+void InnerAVMuxerParamCheckTest::TearDownTestCase() {}
+void InnerAVMuxerParamCheckTest::SetUp() {}
+void InnerAVMuxerParamCheckTest::TearDown() {}
+const std::string HEVC_LIB_PATH = std::string(AV_CODEC_PATH) + "/libav_codec_hevc_parser.z.so";
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_001
@@ -61,7 +60,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_001,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_002
@@ -103,7 +101,7 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_003,
     AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
     int32_t fd = muxerDemo->InnerGetFdByMode(format);
-    std::cout<<"fd "<< fd << endl;
+    std::cout << "fd " << fd << endl;
     int32_t ret = muxerDemo->InnerCreate(fd, format);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -138,7 +136,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_003,
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_004
  * @tc.name      : InnerAddTrack - (MediaDescriptionKey::MD_KEY_CODEC_MIME) check
@@ -149,7 +146,7 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_004,
     AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
     int32_t fd = muxerDemo->InnerGetFdByMode(format);
-    std::cout<<"fd "<< fd << endl;
+    std::cout << "fd " << fd << endl;
 
     int32_t ret = muxerDemo->InnerCreate(fd, format);
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -185,7 +182,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_004,
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_005
  * @tc.name      : InnerAddTrack - (MediaDescriptionKey::MD_KEY_CHANNEL_COUNT) check
@@ -220,7 +216,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_005,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_006
@@ -304,7 +299,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_007,
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_008
  * @tc.name      : InnerAddTrack - video (MediaDescriptionKey::MD_KEY_WIDTH) check
@@ -339,7 +333,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_008,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_009
@@ -376,7 +369,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_009,
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_010
  * @tc.name      : InnerAddTrack - (any key) check
@@ -402,7 +394,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_010,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_011
@@ -431,7 +422,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_011,
     trackId = muxerDemo->InnerAddTrack(trackIndex, audioParams);
     ASSERT_EQ(0, trackId);
 
-
     ret = muxerDemo->InnerStart();
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -448,7 +438,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_011,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_012
@@ -492,7 +481,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_012,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_013
@@ -580,7 +568,6 @@ HWTEST_F(InnerAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_014,
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_015

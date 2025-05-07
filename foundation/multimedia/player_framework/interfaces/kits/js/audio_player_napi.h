@@ -31,7 +31,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value CreateAudioPlayer(napi_env env, napi_callback_info info);
     static napi_value CreateAudioPlayerAsync(napi_env env, napi_callback_info info);
     static napi_value Play(napi_env env, napi_callback_info info);
@@ -54,9 +54,9 @@ private:
     static napi_value GetTrackDescription(napi_env env, napi_callback_info info);
     static napi_value GetAudioInterruptMode(napi_env env, napi_callback_info info);
     static napi_value SetAudioInterruptMode(napi_env env, napi_callback_info info);
-    static void AsyncGetTrackDescription(napi_env env, void *data);
+    static void AsyncGetTrackDescription(napi_env env, void* data);
     void ErrorCallback(MediaServiceExtErrCode errCode, std::string errMsg = "unknown");
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void CancelCallback();
     AudioPlayerNapi();
     ~AudioPlayerNapi();

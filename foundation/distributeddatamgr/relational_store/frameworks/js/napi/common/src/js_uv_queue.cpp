@@ -42,7 +42,7 @@ void UvQueue::AsyncCall(UvCallback callback, Args args, Result result)
         LOG_ERROR("loop_ or callback is nullptr.");
         return;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         LOG_ERROR("no memory for uv_work_t.");
         return;
@@ -98,7 +98,7 @@ void UvQueue::AsyncPromise(UvPromise promise, UvQueue::Args args)
         LOG_ERROR("loop_ or promise is nullptr.");
         return;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         LOG_ERROR("no memory for uv_work_t.");
         return;
@@ -127,7 +127,7 @@ void UvQueue::Execute(UvQueue::Task task)
         LOG_ERROR("loop_ or task is nullptr.");
         return;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         LOG_ERROR("no memory for uv_work_t.");
         return;
@@ -140,7 +140,7 @@ void UvQueue::Execute(UvQueue::Task task)
     }
     *entry = task;
     work->data = entry;
-    int ret = uv_queue_work(loop_, work, DoExecute, [](uv_work_t *work, int status) { delete work; });
+    int ret = uv_queue_work(loop_, work, DoExecute, [](uv_work_t* work, int status) { delete work; });
     if (ret < 0) {
         LOG_ERROR("uv_queue_work failed, errCode:%{public}d", ret);
         delete entry;
@@ -167,12 +167,12 @@ napi_value UvQueue::Future(napi_env env, napi_callback_info info, bool exception
 {
     size_t argc = ARGC_MAX;
     napi_value argv[ARGC_MAX] = { nullptr };
-    void *data = nullptr;
+    void* data = nullptr;
     auto status = napi_get_cb_info(env, info, &argc, argv, nullptr, &data);
     if (status != napi_ok) {
         return nullptr;
     }
-    auto *entry = static_cast<Result *>(data);
+    auto* entry = static_cast<Result*>(data);
     if (entry) {
         (*entry)(env, argc, argv, exception);
         delete entry;
@@ -180,21 +180,19 @@ napi_value UvQueue::Future(napi_env env, napi_callback_info info, bool exception
     return nullptr;
 }
 
-void UvQueue::DoWork(uv_work_t *work)
-{
-}
+void UvQueue::DoWork(uv_work_t* work) {}
 
-void UvQueue::DoExecute(uv_work_t *work)
+void UvQueue::DoExecute(uv_work_t* work)
 {
-    Task *task = static_cast<Task *>(work->data);
+    Task* task = static_cast<Task*>(work->data);
     work->data = nullptr;
     (*task)();
     delete task;
 }
 
-void UvQueue::DoUvCallback(uv_work_t *work, int status)
+void UvQueue::DoUvCallback(uv_work_t* work, int status)
 {
-    std::shared_ptr<UvEntry> entry(static_cast<UvEntry *>(work->data), [work](UvEntry *data) {
+    std::shared_ptr<UvEntry> entry(static_cast<UvEntry*>(work->data), [work](UvEntry* data) {
         delete data;
         delete work;
     });
@@ -229,9 +227,9 @@ UvQueue::Task UvQueue::GenCallbackTask(std::shared_ptr<UvEntry> entry)
     };
 }
 
-void UvQueue::DoUvPromise(uv_work_t *work, int status)
+void UvQueue::DoUvPromise(uv_work_t* work, int status)
 {
-    std::shared_ptr<UvEntry> entry(static_cast<UvEntry *>(work->data), [work](UvEntry *data) {
+    std::shared_ptr<UvEntry> entry(static_cast<UvEntry*>(work->data), [work](UvEntry* data) {
         delete data;
         delete work;
     });
@@ -247,9 +245,7 @@ void UvQueue::DoUvPromise(uv_work_t *work, int status)
     }
 }
 
-UvQueue::UvEntry::~UvEntry()
-{
-}
+UvQueue::UvEntry::~UvEntry() {}
 
 void UvQueue::UvEntry::DelReference()
 {
@@ -274,7 +270,7 @@ napi_value UvQueue::UvEntry::GetCallback()
     return method;
 }
 
-int32_t UvQueue::UvEntry::GetArgv(napi_value *argv, int32_t max)
+int32_t UvQueue::UvEntry::GetArgv(napi_value* argv, int32_t max)
 {
     int32_t argc = 0;
     if (args_) {
@@ -322,12 +318,12 @@ void UvQueue::UvEntry::BindPromise(napi_value promise)
     napi_call_function(env_, promise, then, 2, argv, &result);
 }
 
-UvQueue::Result *UvQueue::UvEntry::StealResult()
+UvQueue::Result* UvQueue::UvEntry::StealResult()
 {
     if (!result_) {
         return nullptr;
     }
-    auto *result = new Result();
+    auto* result = new Result();
     *result = std::move(result_);
     return result;
 }

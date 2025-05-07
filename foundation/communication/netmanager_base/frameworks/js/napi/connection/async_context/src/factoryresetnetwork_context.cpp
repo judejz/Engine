@@ -21,14 +21,12 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-namespace {
+namespace {} // namespace
 
-} // namespace
+FactoryResetNetworkContext::FactoryResetNetworkContext(napi_env env, EventManager* manager) : BaseContext(env, manager)
+{}
 
-FactoryResetNetworkContext::FactoryResetNetworkContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager) {}
-
-void FactoryResetNetworkContext::ParseParams(napi_value *params, size_t paramsCount)
+void FactoryResetNetworkContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         SetNeedPromise(true);

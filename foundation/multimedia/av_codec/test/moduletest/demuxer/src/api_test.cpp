@@ -45,12 +45,12 @@ public:
 };
 static int32_t g_width = 3840;
 static int32_t g_height = 2160;
-static OH_AVMemory *memory = nullptr;
-static OH_AVBuffer *buffer = nullptr;
-static OH_AVSource *source = nullptr;
-static OH_AVDemuxer *demuxer = nullptr;
-const char *g_file1 = "/data/test/media/01_video_audio.mp4";
-const char *g_file2 = "/data/test/media/avcc_10sec.mp4";
+static OH_AVMemory* memory = nullptr;
+static OH_AVBuffer* buffer = nullptr;
+static OH_AVSource* source = nullptr;
+static OH_AVDemuxer* demuxer = nullptr;
+const char* g_file1 = "/data/test/media/01_video_audio.mp4";
+const char* g_file2 = "/data/test/media/avcc_10sec.mp4";
 
 void DemuxerApiNdkTest::SetUpTestCase() {}
 void DemuxerApiNdkTest::TearDownTestCase() {}
@@ -163,7 +163,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_0300, TestSize.Level2)
  */
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_0400, TestSize.Level2)
 {
-    OH_AVFormat *format = OH_AVSource_GetSourceFormat(nullptr);
+    OH_AVFormat* format = OH_AVSource_GetSourceFormat(nullptr);
     ASSERT_EQ(nullptr, format);
 }
 
@@ -174,7 +174,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_0400, TestSize.Level2)
  */
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_0500, TestSize.Level2)
 {
-    OH_AVFormat *format = OH_AVSource_GetTrackFormat(nullptr, 0);
+    OH_AVFormat* format = OH_AVSource_GetTrackFormat(nullptr, 0);
     ASSERT_EQ(nullptr, format);
 }
 
@@ -187,7 +187,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_0600, TestSize.Level2)
 {
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(nullptr, source);
-    OH_AVFormat *format = OH_AVSource_GetTrackFormat(source, -1);
+    OH_AVFormat* format = OH_AVSource_GetTrackFormat(source, -1);
     ASSERT_EQ(nullptr, format);
 }
 
@@ -306,7 +306,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_1600, TestSize.Level2)
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_1700, TestSize.Level2)
 {
     uint32_t trackIndex = 0;
-    OH_AVMemory *memory1 = OH_AVMemory_Create(2);
+    OH_AVMemory* memory1 = OH_AVMemory_Create(2);
     OH_AVCodecBufferAttr bufferAttr;
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(nullptr, source);
@@ -327,7 +327,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_1700, TestSize.Level2)
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_2400, TestSize.Level2)
 {
     uint32_t trackIndex = 0;
-    OH_AVMemory *memory1 = OH_AVMemory_Create(2);
+    OH_AVMemory* memory1 = OH_AVMemory_Create(2);
     OH_AVCodecBufferAttr bufferAttr;
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(nullptr, source);
@@ -389,7 +389,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_2700, TestSize.Level2)
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_2800, TestSize.Level2)
 {
     uint32_t trackIndex = 0;
-    OH_AVBuffer *buffer1 = OH_AVBuffer_Create(2);
+    OH_AVBuffer* buffer1 = OH_AVBuffer_Create(2);
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(nullptr, source);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -409,7 +409,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_2800, TestSize.Level2)
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_2900, TestSize.Level2)
 {
     uint32_t trackIndex = 0;
-    OH_AVBuffer *buffer1 = OH_AVBuffer_Create(2);
+    OH_AVBuffer* buffer1 = OH_AVBuffer_Create(2);
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(nullptr, source);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -488,7 +488,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_ILLEGAL_PARA_2200, TestSize.Level2)
  */
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_0200, TestSize.Level2)
 {
-    OH_AVSource *source1 = OH_AVSource_CreateWithFD(fd1, 0, size);
+    OH_AVSource* source1 = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(source1, nullptr);
     int fd2 = open(g_file2, O_RDONLY);
     int64_t size2 = 0;
@@ -498,7 +498,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_0200, TestSize.Level2)
         size2 = static_cast<int64_t>(fileStatus.st_size);
     }
 
-    OH_AVSource *source2 = OH_AVSource_CreateWithFD(fd2, 0, size2);
+    OH_AVSource* source2 = OH_AVSource_CreateWithFD(fd2, 0, size2);
     cout << size2 << "------------------" << endl;
     ASSERT_NE(source2, nullptr);
     ASSERT_EQ(AV_ERR_OK, OH_AVSource_Destroy(source1));
@@ -528,7 +528,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_0300, TestSize.Level2)
  */
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_0500, TestSize.Level2)
 {
-    OH_AVFormat *format;
+    OH_AVFormat* format;
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(source, nullptr);
     format = OH_AVSource_GetSourceFormat(source);
@@ -544,7 +544,7 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_0500, TestSize.Level2)
  */
 HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_0700, TestSize.Level2)
 {
-    OH_AVFormat *format;
+    OH_AVFormat* format;
     source = OH_AVSource_CreateWithFD(fd1, 0, size);
     ASSERT_NE(source, nullptr);
 
@@ -699,4 +699,4 @@ HWTEST_F(DemuxerApiNdkTest, DEMUXER_API_2500, TestSize.Level2)
     ret = OH_AVDemuxer_ReadSampleBuffer(demuxer, 0, buffer);
     ASSERT_EQ(ret, AV_ERR_OK);
 }
-}
+} // namespace

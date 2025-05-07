@@ -24,15 +24,15 @@ namespace Plugins {
 namespace HttpPlugin {
 class Base64Utils {
 public:
-    static bool Base64Decode(const uint8_t *src, uint32_t srcSize, uint8_t *dest, uint32_t *destSize);
+    static bool Base64Decode(const uint8_t* src, uint32_t srcSize, uint8_t* dest, uint32_t* destSize);
 
 private:
     Base64Utils() = delete;
     ~Base64Utils() = delete;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 
-#endif //HISTREAMER_BASE64_UTILS_H
+#endif // HISTREAMER_BASE64_UTILS_H

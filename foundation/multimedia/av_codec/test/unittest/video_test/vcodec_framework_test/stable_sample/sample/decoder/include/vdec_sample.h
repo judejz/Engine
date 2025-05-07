@@ -45,8 +45,8 @@ public:
     bool Create();
     bool CreateByMime();
 
-    int32_t SetCallback(OH_AVCodecAsyncCallback callback, std::shared_ptr<VideoDecSignal> &signal);
-    int32_t RegisterCallback(OH_AVCodecCallback callback, std::shared_ptr<VideoDecSignal> &signal);
+    int32_t SetCallback(OH_AVCodecAsyncCallback callback, std::shared_ptr<VideoDecSignal>& signal);
+    int32_t RegisterCallback(OH_AVCodecCallback callback, std::shared_ptr<VideoDecSignal>& signal);
     int32_t SetOutputSurface(const bool isNew = true);
     int32_t Configure();
     int32_t Start();
@@ -57,16 +57,16 @@ public:
     int32_t Release();
     std::shared_ptr<OH_AVFormat> GetOutputDescription();
     int32_t SetParameter();
-    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr attr = {0, 0, 0, 0});
+    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr attr = { 0, 0, 0, 0 });
     int32_t ReleaseOutputData(uint32_t index);
-    int32_t IsValid(bool &isValid);
+    int32_t IsValid(bool& isValid);
 
-    int32_t HandleInputFrame(uint32_t &index, OH_AVCodecBufferAttr &attr);
-    int32_t HandleOutputFrame(uint32_t &index, OH_AVCodecBufferAttr &attr);
-    int32_t HandleInputFrame(OH_AVMemory *data, OH_AVCodecBufferAttr &attr);
-    int32_t HandleOutputFrame(OH_AVMemory *data, OH_AVCodecBufferAttr &attr);
-    int32_t HandleInputFrame(OH_AVBuffer *data);
-    int32_t HandleOutputFrame(OH_AVBuffer *data);
+    int32_t HandleInputFrame(uint32_t& index, OH_AVCodecBufferAttr& attr);
+    int32_t HandleOutputFrame(uint32_t& index, OH_AVCodecBufferAttr& attr);
+    int32_t HandleInputFrame(OH_AVMemory* data, OH_AVCodecBufferAttr& attr);
+    int32_t HandleOutputFrame(OH_AVMemory* data, OH_AVCodecBufferAttr& attr);
+    int32_t HandleInputFrame(OH_AVBuffer* data);
+    int32_t HandleOutputFrame(OH_AVBuffer* data);
     bool WaitForEos();
 
     int32_t Operate();
@@ -91,13 +91,13 @@ public:
     bool skipOutFrameHalfCheck_ = false;
 
 private:
-    int32_t SetAVBufferAttr(OH_AVBuffer *avBuffer, OH_AVCodecBufferAttr &attr);
-    int32_t HandleInputFrameInner(uint8_t *addr, OH_AVCodecBufferAttr &attr);
-    int32_t HandleOutputFrameInner(uint8_t *addr, OH_AVCodecBufferAttr &attr);
-    bool IsCodecData(const uint8_t *const addr);
+    int32_t SetAVBufferAttr(OH_AVBuffer* avBuffer, OH_AVCodecBufferAttr& attr);
+    int32_t HandleInputFrameInner(uint8_t* addr, OH_AVCodecBufferAttr& attr);
+    int32_t HandleOutputFrameInner(uint8_t* addr, OH_AVCodecBufferAttr& attr);
+    bool IsCodecData(const uint8_t* const addr);
     bool InitFile();
 
-    OH_AVCodec *codec_ = nullptr;
+    OH_AVCodec* codec_ = nullptr;
     std::shared_ptr<VideoDecSignal> signal_ = nullptr;
 
     bool needXps_ = true;

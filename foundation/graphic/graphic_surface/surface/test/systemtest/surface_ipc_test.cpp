@@ -31,8 +31,8 @@ class SurfaceIPCTest : public testing::Test, public IBufferConsumerListenerClazz
 public:
     static void SetUpTestCase();
     void OnBufferAvailable() override;
-    OHOS::GSError SetData(sptr<SurfaceBuffer> &buffer, sptr<Surface> &pSurface);
-    bool GetData(sptr<SurfaceBuffer> &buffer);
+    OHOS::GSError SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>& pSurface);
+    bool GetData(sptr<SurfaceBuffer>& buffer);
     pid_t ChildProcessMain();
     sptr<OHOS::Surface> CreateSurface();
 
@@ -55,28 +55,26 @@ void SurfaceIPCTest::SetUpTestCase()
         .timeout = 0,
     };
     flushConfig = { .damage = {
-        .w = 0x100,
-        .h = 0x100,
-    } };
+                        .w = 0x100,
+                        .h = 0x100,
+                    } };
 }
 
-void SurfaceIPCTest::OnBufferAvailable()
-{
-}
+void SurfaceIPCTest::OnBufferAvailable() {}
 
-static inline GSError OnBufferRelease(sptr<SurfaceBuffer> &buffer)
+static inline GSError OnBufferRelease(sptr<SurfaceBuffer>& buffer)
 {
     return GSERROR_OK;
 }
 
-OHOS::GSError SurfaceIPCTest::SetData(sptr<SurfaceBuffer> &buffer, sptr<Surface> &pSurface)
+OHOS::GSError SurfaceIPCTest::SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>& pSurface)
 {
     buffer->GetExtraData()->ExtraSet("123", 0x123);
     buffer->GetExtraData()->ExtraSet("345", (int64_t)0x345);
     buffer->GetExtraData()->ExtraSet("567", "567");
 
     uint32_t reserveInts = 1;
-    GraphicExtDataHandle *handle = AllocExtDataHandle(reserveInts);
+    GraphicExtDataHandle* handle = AllocExtDataHandle(reserveInts);
     handle->reserve[0] = 1;
     OHOS::GSError ret = pSurface->SetTunnelHandle(handle);
     FreeExtDataHandle(handle);
@@ -84,7 +82,7 @@ OHOS::GSError SurfaceIPCTest::SetData(sptr<SurfaceBuffer> &buffer, sptr<Surface>
     return ret;
 }
 
-bool SurfaceIPCTest::GetData(sptr<SurfaceBuffer> &buffer)
+bool SurfaceIPCTest::GetData(sptr<SurfaceBuffer>& buffer)
 {
     int32_t int32;
     int64_t int64;
@@ -98,12 +96,12 @@ bool SurfaceIPCTest::GetData(sptr<SurfaceBuffer> &buffer)
 
     sptr<SurfaceTunnelHandle> handleGet = nullptr;
     handleGet = cSurface->GetTunnelHandle();
-    if ((handleGet == nullptr) || (handleGet->GetHandle()->fd != -1) ||
-        (handleGet->GetHandle()->reserveInts != 1) || (handleGet->GetHandle()->reserve[0] != 1)) {
-            return false;
+    if ((handleGet == nullptr) || (handleGet->GetHandle()->fd != -1) || (handleGet->GetHandle()->reserveInts != 1) ||
+        (handleGet->GetHandle()->reserve[0] != 1)) {
+        return false;
     }
 
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_DELAY, 1};  // mock data for test
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_DELAY, 1 }; // mock data for test
     auto sRet = cSurface->SetPresentTimestamp(buffer->GetSeqNum(), timestamp);
     return (sRet == OHOS::GSERROR_OK);
 }
@@ -174,14 +172,14 @@ pid_t SurfaceIPCTest::ChildProcessMain()
 }
 
 /*
-* Function: produce and consumer surface by IPC
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. produce surface, fill buffer
-*                  2. consume surface and check buffer
-*                  3. call RequestBuffer in this process, check sRet and buffer
-* @tc.require: issueI5I57K issueI5GMZN issueI5IWHW
+ * Function: produce and consumer surface by IPC
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. produce surface, fill buffer
+ *                  2. consume surface and check buffer
+ *                  3. call RequestBuffer in this process, check sRet and buffer
+ * @tc.require: issueI5I57K issueI5GMZN issueI5IWHW
  */
 HWTEST_F(SurfaceIPCTest, BufferIPC001, Function | MediumTest | Level2)
 {
@@ -189,7 +187,7 @@ HWTEST_F(SurfaceIPCTest, BufferIPC001, Function | MediumTest | Level2)
     ASSERT_GE(pid, 0);
 
     uint64_t tokenId;
-    const char *perms[2];
+    const char* perms[2];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     perms[1] = "ohos.permission.CAMERA";
     NativeTokenInfoParams infoInstance = {
@@ -238,7 +236,7 @@ HWTEST_F(SurfaceIPCTest, BufferIPC001, Function | MediumTest | Level2)
     ASSERT_EQ(sRet, GSERROR_CONSUMER_IS_CONNECTED);
     ASSERT_EQ(bufferSecond, nullptr);
 
-    //close resource
+    // close resource
     write(pipeFd[1], &data, sizeof(data));
     close(pipeFd[0]);
     close(pipeFd[1]);
@@ -250,11 +248,11 @@ HWTEST_F(SurfaceIPCTest, BufferIPC001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: disconnect
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call Disconnect in other process, check sRet
+ * Function: disconnect
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Disconnect in other process, check sRet
  */
 HWTEST_F(SurfaceIPCTest, Disconnect001, Function | MediumTest | Level1)
 {
@@ -262,6 +260,6 @@ HWTEST_F(SurfaceIPCTest, Disconnect001, Function | MediumTest | Level1)
     auto producer = cSurface->GetProducer();
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     auto sRet = pSurface->Disconnect();
-    ASSERT_EQ(sRet, GSERROR_CONSUMER_DISCONNECTED);  // Disconnect cannot be called in two processes
+    ASSERT_EQ(sRet, GSERROR_CONSUMER_DISCONNECTED); // Disconnect cannot be called in two processes
 }
-}
+} // namespace OHOS::Rosen

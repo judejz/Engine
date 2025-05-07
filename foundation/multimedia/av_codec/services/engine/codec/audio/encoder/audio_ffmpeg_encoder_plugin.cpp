@@ -21,28 +21,22 @@
 #include "securec.h"
 #include "ffmpeg_converter.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegEncoderPlugin" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 AudioFfmpegEncoderPlugin::AudioFfmpegEncoderPlugin()
-    : maxInputSize_(-1),
-      avCodec_(nullptr),
-      avCodecContext_(nullptr),
-      cachedFrame_(nullptr),
-      avPacket_(nullptr),
-      prevPts_(0),
-      codecContextValid_(false)
-{
-}
+    : maxInputSize_(-1), avCodec_(nullptr), avCodecContext_(nullptr), cachedFrame_(nullptr), avPacket_(nullptr),
+      prevPts_(0), codecContextValid_(false)
+{}
 
 AudioFfmpegEncoderPlugin::~AudioFfmpegEncoderPlugin()
 {
     CloseCtxLocked();
 }
 
-int32_t AudioFfmpegEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFfmpegEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     std::lock_guard<std::mutex> lock(avMutext_);
     if (avCodecContext_ == nullptr) {
@@ -52,7 +46,7 @@ int32_t AudioFfmpegEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuf
     return SendBuffer(inputBuffer);
 }
 
-int32_t AudioFfmpegEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFfmpegEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     auto memory = inputBuffer->GetBuffer();
     auto usedSize = inputBuffer->GetBufferAttr().size;
@@ -61,7 +55,8 @@ int32_t AudioFfmpegEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBuffer
     AVCODEC_LOGI("sampleRate : %{public}d, frameSize : %{public}d", avCodecContext_->sample_rate, frameSize);
     if (cachedFrame_->nb_samples > frameSize) {
         AVCODEC_LOGE("cachedFrame_->nb_samples is greater than frameSize, please enter a correct frameBytes."
-                     "hint: nb_samples is %{public}d. frameSize is %{public}d.", cachedFrame_->nb_samples, frameSize);
+                     "hint: nb_samples is %{public}d. frameSize is %{public}d.",
+            cachedFrame_->nb_samples, frameSize);
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
     cachedFrame_->data[0] = memory->GetBase();
@@ -70,7 +65,7 @@ int32_t AudioFfmpegEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBuffer
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFfmpegEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFfmpegEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     if (!inputBuffer) {
         AVCODEC_LOGE("inputBuffer is nullptr");
@@ -97,7 +92,7 @@ int32_t AudioFfmpegEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBufferIn
         }
         if (attr.size > memory->GetSize()) {
             AVCODEC_LOGE("send input buffer is > allocate size. size : %{public}d, allocate size : %{public}d",
-                         attr.size, memory->GetSize());
+                attr.size, memory->GetSize());
             return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
         }
         auto errCode = PcmFillFrame(inputBuffer);
@@ -122,7 +117,7 @@ int32_t AudioFfmpegEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBufferIn
     }
 }
 
-int32_t AudioFfmpegEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFfmpegEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     if (!outBuffer) {
         AVCODEC_LOGE("outBuffer is nullptr");
@@ -140,12 +135,12 @@ int32_t AudioFfmpegEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBuffer
     return status;
 }
 
-int32_t AudioFfmpegEncoderPlugin::ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFfmpegEncoderPlugin::ReceiveBuffer(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     (void)memset_s(avPacket_.get(), sizeof(AVPacket), 0, sizeof(AVPacket));
     auto ret = avcodec_receive_packet(avCodecContext_.get(), avPacket_.get());
     int32_t status;
-    AVCodecBufferInfo initAttr = {0};
+    AVCodecBufferInfo initAttr = { 0 };
     outBuffer->SetBufferAttr(initAttr);
     if (ret >= 0) {
         AVCODEC_LOGD("receive one packet");
@@ -164,7 +159,7 @@ int32_t AudioFfmpegEncoderPlugin::ReceiveBuffer(std::shared_ptr<AudioBufferInfo>
     return status;
 }
 
-int32_t AudioFfmpegEncoderPlugin::ReceivePacketSucc(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFfmpegEncoderPlugin::ReceivePacketSucc(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     uint32_t headerSize = 0;
     auto memory = outBuffer->GetBuffer();
@@ -214,24 +209,24 @@ int32_t AudioFfmpegEncoderPlugin::Flush()
     return ReAllocateContext();
 }
 
-int32_t AudioFfmpegEncoderPlugin::AllocateContext(const std::string &name)
+int32_t AudioFfmpegEncoderPlugin::AllocateContext(const std::string& name)
 {
     {
         std::lock_guard<std::mutex> lock(avMutext_);
-        avCodec_ = std::shared_ptr<AVCodec>(const_cast<AVCodec *>(avcodec_find_encoder_by_name(name.c_str())),
-                                            [](AVCodec *ptr) {});
-        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame *fp) { av_frame_free(&fp); });
-        avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket *ptr) { av_packet_free(&ptr); });
+        avCodec_ = std::shared_ptr<AVCodec>(
+            const_cast<AVCodec*>(avcodec_find_encoder_by_name(name.c_str())), [](AVCodec* ptr) {});
+        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* fp) { av_frame_free(&fp); });
+        avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket* ptr) { av_packet_free(&ptr); });
     }
     if (avCodec_ == nullptr) {
         return AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT_PROTOCOL_TYPE;
     }
 
-    AVCodecContext *context = nullptr;
+    AVCodecContext* context = nullptr;
     {
         std::lock_guard<std::mutex> lock(avMutext_);
         context = avcodec_alloc_context3(avCodec_.get());
-        avCodecContext_ = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext *ptr) {
+        avCodecContext_ = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
             if (ptr) {
                 avcodec_free_context(&ptr);
                 ptr = nullptr;
@@ -242,7 +237,7 @@ int32_t AudioFfmpegEncoderPlugin::AllocateContext(const std::string &name)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFfmpegEncoderPlugin::InitContext(const Format &format)
+int32_t AudioFfmpegEncoderPlugin::InitContext(const Format& format)
 {
     format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, avCodecContext_->channels);
     format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, avCodecContext_->sample_rate);
@@ -289,8 +284,8 @@ int32_t AudioFfmpegEncoderPlugin::ReAllocateContext()
         return AVCodecServiceErrCode::AVCS_ERR_OK;
     }
 
-    AVCodecContext *context = avcodec_alloc_context3(avCodec_.get());
-    auto tmpContext = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext *ptr) {
+    AVCodecContext* context = avcodec_alloc_context3(avCodec_.get());
+    auto tmpContext = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
         if (ptr) {
             avcodec_free_context(&ptr);
             ptr = nullptr;

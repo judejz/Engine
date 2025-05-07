@@ -29,14 +29,14 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    constexpr int SEND_COUNT_GOAL = 20; // Send 20 times
+constexpr int SEND_COUNT_GOAL = 20; // Send 20 times
 
-    EnvHandle g_envDeviceA;
-    EnvHandle g_envDeviceB;
-    ICommunicator *g_commAA = nullptr;
-    ICommunicator *g_commBA = nullptr;
-    ICommunicator *g_commBB = nullptr;
-}
+EnvHandle g_envDeviceA;
+EnvHandle g_envDeviceB;
+ICommunicator* g_commAA = nullptr;
+ICommunicator* g_commBA = nullptr;
+ICommunicator* g_commBB = nullptr;
+} // namespace
 
 class DistributedDBCommunicatorSendReceiveTest : public testing::Test {
 public:
@@ -108,12 +108,12 @@ void DistributedDBCommunicatorSendReceiveTest::TearDown()
     std::this_thread::sleep_for(std::chrono::milliseconds(200)); // Wait 200 ms to make sure all thread quiet
 }
 
-static Message *BuildAppLayerFrameMessage()
+static Message* BuildAppLayerFrameMessage()
 {
     DistributedDBUnitTest::DataSyncMessageInfo info;
     info.messageId_ = DistributedDB::TIME_SYNC_MESSAGE;
     info.messageType_ = TYPE_REQUEST;
-    DistributedDB::Message *message = nullptr;
+    DistributedDB::Message* message = nullptr;
     DistributedDBUnitTest::DistributedDBToolsUnitTest::BuildMessage(info, message);
     return message;
 }
@@ -129,23 +129,29 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceive001, TestSize.L
 {
     // Preset
     string srcTargetForAA;
-    Message *recvMsgForAA = nullptr;
+    Message* recvMsgForAA = nullptr;
     string srcTargetForBA;
-    Message *recvMsgForBA = nullptr;
+    Message* recvMsgForBA = nullptr;
     string srcTargetForBB;
-    Message *recvMsgForBB = nullptr;
-    g_commAA->RegOnMessageCallback([&srcTargetForAA, &recvMsgForAA](const std::string &srcTarget, Message *inMsg) {
-        srcTargetForAA = srcTarget;
-        recvMsgForAA = inMsg;
-    }, nullptr);
-    g_commBA->RegOnMessageCallback([&srcTargetForBA, &recvMsgForBA](const std::string &srcTarget, Message *inMsg) {
-        srcTargetForBA = srcTarget;
-        recvMsgForBA = inMsg;
-    }, nullptr);
-    g_commBB->RegOnMessageCallback([&srcTargetForBB, &recvMsgForBB](const std::string &srcTarget, Message *inMsg) {
-        srcTargetForBB = srcTarget;
-        recvMsgForBB = inMsg;
-    }, nullptr);
+    Message* recvMsgForBB = nullptr;
+    g_commAA->RegOnMessageCallback(
+        [&srcTargetForAA, &recvMsgForAA](const std::string& srcTarget, Message* inMsg) {
+            srcTargetForAA = srcTarget;
+            recvMsgForAA = inMsg;
+        },
+        nullptr);
+    g_commBA->RegOnMessageCallback(
+        [&srcTargetForBA, &recvMsgForBA](const std::string& srcTarget, Message* inMsg) {
+            srcTargetForBA = srcTarget;
+            recvMsgForBA = inMsg;
+        },
+        nullptr);
+    g_commBB->RegOnMessageCallback(
+        [&srcTargetForBB, &recvMsgForBB](const std::string& srcTarget, Message* inMsg) {
+            srcTargetForBB = srcTarget;
+            recvMsgForBB = inMsg;
+        },
+        nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -156,9 +162,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceive001, TestSize.L
      * @tc.steps: step2. device A send message(registered and tiny) to device B using communicator AA
      * @tc.expected: step2. communicator BA received the message
      */
-    Message *msgForAA = BuildRegedTinyMessage();
+    Message* msgForAA = BuildRegedTinyMessage();
     ASSERT_NE(msgForAA, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(200)); // sleep 200 ms
@@ -177,9 +183,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceive001, TestSize.L
      * @tc.steps: step3. device B send message(registered and tiny) to device A using communicator BB
      * @tc.expected: step3. communicator AA did not receive the message
      */
-    Message *msgForBB = BuildRegedTinyMessage();
+    Message* msgForBB = BuildRegedTinyMessage();
     ASSERT_NE(msgForBB, nullptr);
-    conf = {true, 0};
+    conf = { true, 0 };
     errCode = g_commBB->SendMessage(DEVICE_NAME_A, msgForBB, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -207,9 +213,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceive002, TestSize.L
      * @tc.steps: step2. device A send message(registered and oversize) to device B using communicator AA
      * @tc.expected: step2. send fail
      */
-    Message *msgForAA = BuildRegedOverSizeMessage();
+    Message* msgForAA = BuildRegedOverSizeMessage();
     ASSERT_NE(msgForAA, nullptr);
-    SendConfig conf = {true, false, 0};
+    SendConfig conf = { true, false, 0 };
     int errCode = g_commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf);
     EXPECT_NE(errCode, E_OK);
     delete msgForAA;
@@ -237,9 +243,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceive003, TestSize.L
      * @tc.steps: step2. device A send message(unregistered and tiny) to device B using communicator AA
      * @tc.expected: step2. send fail
      */
-    Message *msgForAA = BuildUnRegedTinyMessage();
+    Message* msgForAA = BuildUnRegedTinyMessage();
     ASSERT_NE(msgForAA, nullptr);
-    SendConfig conf = {true, false, 0};
+    SendConfig conf = { true, false, 0 };
     int errCode = g_commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf);
     EXPECT_NE(errCode, E_OK);
     delete msgForAA;
@@ -261,8 +267,8 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl001, TestSize.
     // Preset
     int countForBA = 0;
     int countForBB = 0;
-    g_commBA->RegOnSendableCallback([&countForBA](){ countForBA++; }, nullptr);
-    g_commBB->RegOnSendableCallback([&countForBB](){ countForBB++; }, nullptr);
+    g_commBA->RegOnSendableCallback([&countForBA]() { countForBA++; }, nullptr);
+    g_commBB->RegOnSendableCallback([&countForBB]() { countForBB++; }, nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -284,9 +290,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl001, TestSize.
      */
     int sendCount = 0;
     while (true) {
-        Message *msgForBA = BuildRegedHugeMessage();
+        Message* msgForBA = BuildRegedHugeMessage();
         ASSERT_NE(msgForBA, nullptr);
-        SendConfig conf = {true, false, 0};
+        SendConfig conf = { true, false, 0 };
         int errCode = g_commBA->SendMessage(DEVICE_NAME_A, msgForBA, conf);
         if (errCode == E_OK) {
             sendCount++;
@@ -302,8 +308,8 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl001, TestSize.
      * @tc.expected: step4. send count before fail is equal as expected. sendable callback happened.
      */
     g_envDeviceB.adapterHandle->SimulateSendBlockClear();
-    int expectSendCount = MAX_CAPACITY / (HUGE_SIZE + HEADER_SIZE) +
-        (MAX_CAPACITY % (HUGE_SIZE + HEADER_SIZE) == 0 ? 0 : 1);
+    int expectSendCount =
+        MAX_CAPACITY / (HUGE_SIZE + HEADER_SIZE) + (MAX_CAPACITY % (HUGE_SIZE + HEADER_SIZE) == 0 ? 0 : 1);
     EXPECT_EQ(sendCount, expectSendCount);
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     EXPECT_GE(countForBA, 1);
@@ -325,8 +331,8 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl002, TestSize.
     // Preset
     int cntForBA = 0;
     int cntForBB = 0;
-    g_commBA->RegOnSendableCallback([&cntForBA](){ cntForBA++; }, nullptr);
-    g_commBB->RegOnSendableCallback([&cntForBB](){ cntForBB++; }, nullptr);
+    g_commBA->RegOnSendableCallback([&cntForBA]() { cntForBA++; }, nullptr);
+    g_commBB->RegOnSendableCallback([&cntForBB]() { cntForBB++; }, nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -349,9 +355,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl002, TestSize.
     int sendFailCount = 0;
     std::thread sendThread([&sendCount, &sendFailCount]() {
         while (sendCount < SEND_COUNT_GOAL) {
-            Message *msgForBA = BuildRegedHugeMessage();
+            Message* msgForBA = BuildRegedHugeMessage();
             ASSERT_NE(msgForBA, nullptr);
-            SendConfig conf = {false, false, 0};
+            SendConfig conf = { false, false, 0 };
             int errCode = g_commBA->SendMessage(DEVICE_NAME_A, msgForBA, conf);
             if (errCode != E_OK) {
                 delete msgForBA;
@@ -391,8 +397,8 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl003, TestSize.
     // Preset
     int cntsForBA = 0;
     int cntsForBB = 0;
-    g_commBA->RegOnSendableCallback([&cntsForBA](){ cntsForBA++; }, nullptr);
-    g_commBB->RegOnSendableCallback([&cntsForBB](){ cntsForBB++; }, nullptr);
+    g_commBA->RegOnSendableCallback([&cntsForBA]() { cntsForBA++; }, nullptr);
+    g_commBB->RegOnSendableCallback([&cntsForBB]() { cntsForBB++; }, nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -407,7 +413,7 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl003, TestSize.
      */
     g_envDeviceB.adapterHandle->SimulateSendBlock();
 
-     /**
+    /**
      * @tc.steps: step3. device B send a certain message(unregistered and huge) in block way
      *                   with timeout to device A using communicator BA;
      */
@@ -415,9 +421,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendFlowControl003, TestSize.
     int sendFailCnt = 0;
     std::thread sendThread([&sendCnt, &sendFailCnt]() {
         while (sendCnt < SEND_COUNT_GOAL) {
-            Message *msgForBA = BuildRegedHugeMessage();
+            Message* msgForBA = BuildRegedHugeMessage();
             ASSERT_NE(msgForBA, nullptr);
-            SendConfig conf = {false, false, 100};
+            SendConfig conf = { false, false, 100 };
             int errCode = g_commBA->SendMessage(DEVICE_NAME_A, msgForBA, conf); // 100 ms timeout
             if (errCode != E_OK) {
                 delete msgForBA;
@@ -456,13 +462,15 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, ReceiveCheck001, TestSize.Lev
 {
     // Preset
     int recvCount = 0;
-    g_commAA->RegOnMessageCallback([&recvCount](const std::string &srcTarget, Message *inMsg) {
-        recvCount++;
-        if (inMsg != nullptr) {
-            delete inMsg;
-            inMsg = nullptr;
-        }
-    }, nullptr);
+    g_commAA->RegOnMessageCallback(
+        [&recvCount](const std::string& srcTarget, Message* inMsg) {
+            recvCount++;
+            if (inMsg != nullptr) {
+                delete inMsg;
+                inMsg = nullptr;
+            }
+        },
+        nullptr);
     AdapterStub::ConnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
 
     /**
@@ -470,8 +478,8 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, ReceiveCheck001, TestSize.Lev
      * @tc.expected: step1. no message callback
      */
     g_envDeviceB.adapterHandle->SimulateSendBitErrorInMagicField(true, 0xFFFF);
-    Message *msgForBA = BuildRegedTinyMessage();
-    SendConfig conf = {true, false, 0};
+    Message* msgForBA = BuildRegedTinyMessage();
+    SendConfig conf = { true, false, 0 };
     int errCode = g_commBA->SendMessage(DEVICE_NAME_A, msgForBA, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -517,13 +525,15 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, ReceiveCheck002, TestSize.Lev
 {
     // Preset
     int recvCount = 0;
-    g_commAA->RegOnMessageCallback([&recvCount](const std::string &srcTarget, Message *inMsg) {
-        recvCount++;
-        if (inMsg != nullptr) {
-            delete inMsg;
-            inMsg = nullptr;
-        }
-    }, nullptr);
+    g_commAA->RegOnMessageCallback(
+        [&recvCount](const std::string& srcTarget, Message* inMsg) {
+            recvCount++;
+            if (inMsg != nullptr) {
+                delete inMsg;
+                inMsg = nullptr;
+            }
+        },
+        nullptr);
     AdapterStub::ConnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
 
     /**
@@ -531,8 +541,8 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, ReceiveCheck002, TestSize.Lev
      * @tc.expected: step1. no message callback
      */
     g_envDeviceB.adapterHandle->SimulateSendBitErrorInPacketLenField(true, 0xFFFF);
-    Message *msgForBA = BuildRegedTinyMessage();
-    SendConfig conf = {true, false, 0};
+    Message* msgForBA = BuildRegedTinyMessage();
+    SendConfig conf = { true, false, 0 };
     int errCode = g_commBA->SendMessage(DEVICE_NAME_A, msgForBA, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -578,9 +588,7 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendResultNotify001, TestSize
 {
     // preset
     std::vector<int> sendResult;
-    auto sendResultNotifier = [&sendResult](int result) {
-        sendResult.push_back(result);
-    };
+    auto sendResultNotifier = [&sendResult](int result) { sendResult.push_back(result); };
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -591,13 +599,13 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendResultNotify001, TestSize
      * @tc.steps: step2. device A send message to device B using communicator AA
      * @tc.expected: step2. notify send done and success
      */
-    Message *msgForAA = BuildRegedTinyMessage();
+    Message* msgForAA = BuildRegedTinyMessage();
     ASSERT_NE(msgForAA, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf, sendResultNotifier);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
-    ASSERT_EQ(sendResult.size(), static_cast<size_t>(1)); // 1 notify
+    ASSERT_EQ(sendResult.size(), static_cast<size_t>(1));        // 1 notify
     EXPECT_EQ(sendResult[0], E_OK);
 
     /**
@@ -614,18 +622,19 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendResultNotify001, TestSize
     errCode = g_commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf, sendResultNotifier);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
-    ASSERT_EQ(sendResult.size(), static_cast<size_t>(2)); // 2 notify
-    EXPECT_NE(sendResult[1], E_OK); // 1 for second element
+    ASSERT_EQ(sendResult.size(), static_cast<size_t>(2));        // 2 notify
+    EXPECT_NE(sendResult[1], E_OK);                              // 1 for second element
 }
 
-#define REG_MESSAGE_CALLBACK(src, label) \
-    string srcTargetFor##src##label; \
-    Message *recvMsgFor##src##label = nullptr; \
-    g_comm##src##label->RegOnMessageCallback( \
-        [&srcTargetFor##src##label, &recvMsgFor##src##label](const std::string &srcTarget, Message *inMsg) { \
-        srcTargetFor##src##label = srcTarget; \
-        recvMsgFor##src##label = inMsg; \
-    }, nullptr);
+#define REG_MESSAGE_CALLBACK(src, label)                                                                     \
+    string srcTargetFor##src##label;                                                                         \
+    Message* recvMsgFor##src##label = nullptr;                                                               \
+    g_comm##src##label->RegOnMessageCallback(                                                                \
+        [&srcTargetFor##src##label, &recvMsgFor##src##label](const std::string& srcTarget, Message* inMsg) { \
+            srcTargetFor##src##label = srcTarget;                                                            \
+            recvMsgFor##src##label = inMsg;                                                                  \
+        },                                                                                                   \
+        nullptr);
 
 /**
  * @tc.name: Message Feedback 001
@@ -651,9 +660,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, MessageFeedback001, TestSize.
      * @tc.steps: step2. device B send message to device A using communicator BB
      * @tc.expected: step2. communicator BB receive communicator not found feedback
      */
-    Message *msgForBB = BuildRegedTinyMessage();
+    Message* msgForBB = BuildRegedTinyMessage();
     ASSERT_NE(msgForBB, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commBB->SendMessage(DEVICE_NAME_A, msgForBB, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
@@ -677,7 +686,7 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, MessageFeedback001, TestSize.
      * @tc.steps: step4. device B send message to device A using communicator BA
      * @tc.expected: step4. communicator BA receive messageid not register feedback
      */
-    Message *msgForBA = BuildRegedTinyMessage();
+    Message* msgForBA = BuildRegedTinyMessage();
     ASSERT_NE(msgForBA, nullptr);
     errCode = g_commBA->SendMessage(DEVICE_NAME_A, msgForBA, conf);
     EXPECT_EQ(errCode, E_OK);
@@ -710,18 +719,22 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceiveWithExtendHead0
 {
     // Preset
     string srcTargetForAA;
-    Message *recvMsgForAA = nullptr;
+    Message* recvMsgForAA = nullptr;
     string srcTargetForBA;
-    Message *recvMsgForBA = nullptr;
+    Message* recvMsgForBA = nullptr;
     TimeSync::RegisterTransformFunc();
-    g_commAA->RegOnMessageCallback([&srcTargetForAA, &recvMsgForAA](const std::string &srcTarget, Message *inMsg) {
-        srcTargetForAA = srcTarget;
-        recvMsgForAA = inMsg;
-    }, nullptr);
-    g_commBA->RegOnMessageCallback([&srcTargetForBA, &recvMsgForBA](const std::string &srcTarget, Message *inMsg) {
-        srcTargetForBA = srcTarget;
-        recvMsgForBA = inMsg;
-    }, nullptr);
+    g_commAA->RegOnMessageCallback(
+        [&srcTargetForAA, &recvMsgForAA](const std::string& srcTarget, Message* inMsg) {
+            srcTargetForAA = srcTarget;
+            recvMsgForAA = inMsg;
+        },
+        nullptr);
+    g_commBA->RegOnMessageCallback(
+        [&srcTargetForBA, &recvMsgForBA](const std::string& srcTarget, Message* inMsg) {
+            srcTargetForBA = srcTarget;
+            recvMsgForBA = inMsg;
+        },
+        nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -732,9 +745,9 @@ HWTEST_F(DistributedDBCommunicatorSendReceiveTest, SendAndReceiveWithExtendHead0
      * @tc.steps: step2. device A send ApplayerFrameMessage to device B using communicator AA with extednHead
      * @tc.expected: step2. communicator BA received the message
      */
-    Message *msgForAA = BuildAppLayerFrameMessage();
+    Message* msgForAA = BuildAppLayerFrameMessage();
     ASSERT_NE(msgForAA, nullptr);
-    SendConfig conf = {false, true, 0, {"appId", "storeId", "userId", "deviceB"}};
+    SendConfig conf = { false, true, 0, { "appId", "storeId", "userId", "deviceB" } };
     int errCode = g_commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(200)); // sleep 200 ms

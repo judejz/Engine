@@ -34,9 +34,9 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-void Watcher::RunCommand(uv_fs_event_t *handle, const char *filename, int events, int status)
+void Watcher::RunCommand(uv_fs_event_t* handle, const char* filename, int events, int status)
 {
-    WatcherInforArg *information = (WatcherInforArg *)handle->data;
+    WatcherInforArg* information = (WatcherInforArg*)handle->data;
     uint32_t eventsFirst { events };
     uint32_t eventsSecond { information->events };
     if (eventsFirst & eventsSecond) {
@@ -45,8 +45,7 @@ void Watcher::RunCommand(uv_fs_event_t *handle, const char *filename, int events
         napi_value callback = nullptr;
         napi_get_reference_value(information->env, information->ref, &callback);
         vector<napi_value> argv;
-        argv = { UniError(ERRNO_NOERR).GetNapiErr(information->env),
-            NVal::CreateInt64(information->env, events).val_ };
+        argv = { UniError(ERRNO_NOERR).GetNapiErr(information->env), NVal::CreateInt64(information->env, events).val_ };
         napi_value global = nullptr;
         napi_get_global(information->env, &global);
         napi_value tmp = nullptr;
@@ -80,10 +79,10 @@ napi_value Watcher::CreateWatcher(napi_env env, napi_callback_info info)
     data->env = env;
     NVal val = NVal(env, funcArg[NARG_POS::THIRD]);
     napi_create_reference(val.env_, val.val_, 1, &(data->ref));
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env, &loop);
     auto watcherHandleDeleter = WatcherHandleDeleter();
-    std::unique_ptr<uv_fs_event_t, WatcherHandleDeleter> fsEventReq = {new uv_fs_event_t, watcherHandleDeleter};
+    std::unique_ptr<uv_fs_event_t, WatcherHandleDeleter> fsEventReq = { new uv_fs_event_t, watcherHandleDeleter };
     if (!fsEventReq) {
         UniError(ENOMEM).ThrowErr(env, "Fail to request heap memory.");
         return nullptr;

@@ -29,7 +29,7 @@ public:
     bool Export(napi_env env, napi_value exports) override;
     std::string GetClassName() override;
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static NVal CreateObjectInstance(napi_env env, WebGLSampler **instance)
+    static NVal CreateObjectInstance(napi_env env, WebGLSampler** instance)
     {
         return WebGLObject::CreateObjectInstance<WebGLSampler>(env, instance);
     }
@@ -57,6 +57,7 @@ public:
     {
         return unit_;
     }
+
 private:
     GLuint unit_ {};
     GLuint samplerId_ {};

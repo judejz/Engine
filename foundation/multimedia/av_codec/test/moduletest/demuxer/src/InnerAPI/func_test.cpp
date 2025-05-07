@@ -115,8 +115,8 @@ HWTEST_F(DemuxerInnerFuncNdkTest, DEMUXER_ILLEGAL_FUNC_0100, TestSize.Level0)
 
     string genre;
     ASSERT_TRUE(format_.GetStringValue(Media::Tag::MEDIA_GENRE, genre));
-    ASSERT_EQ(genre, "AAAAAA{marketing-name:\"AABBAABBAABBAABBAA\",param-hw-ext"\
-    ":{camera-position-tag:2},param-use-tag:TypeNormalVideo}");
+    ASSERT_EQ(genre, "AAAAAA{marketing-name:\"AABBAABBAABBAABBAA\",param-hw-ext"
+                     ":{camera-position-tag:2},param-use-tag:TypeNormalVideo}");
 
     Format metaFormat_;
     ret = source->GetUserMeta(metaFormat_);
@@ -252,8 +252,8 @@ HWTEST_F(DemuxerInnerFuncNdkTest, DEMUXER_ILLEGAL_FUNC_0500, TestSize.Level2)
 
     string genre;
     ASSERT_TRUE(format_.GetStringValue(Media::Tag::MEDIA_GENRE, genre));
-    ASSERT_EQ(genre, "AABBAA{marketing-name:\"AABBAABBAABBAABABA\",param-AA-ext"\
-    ":{camera-position-tag:2},param-use-tag:TypeNormalVideo}");
+    ASSERT_EQ(genre, "AABBAA{marketing-name:\"AABBAABBAABBAABABA\",param-AA-ext"
+                     ":{camera-position-tag:2},param-use-tag:TypeNormalVideo}");
 }
 
 /**

@@ -43,10 +43,10 @@ static int CheckOptionArg(napi_env env, napi_value argOption)
     return ERRNO_NOERR;
 }
 
-static int GetFileSize(const string &path, int64_t &offset)
+static int GetFileSize(const string& path, int64_t& offset)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -62,7 +62,7 @@ static int GetFileSize(const string &path, int64_t &offset)
     return ERRNO_NOERR;
 }
 
-static NVal InstantiateReaderIterator(napi_env env, void *iterator, int64_t offset)
+static NVal InstantiateReaderIterator(napi_env env, void* iterator, int64_t offset)
 {
     if (iterator == nullptr) {
         HILOGE("Invalid argument iterator");
@@ -90,11 +90,11 @@ static NVal InstantiateReaderIterator(napi_env env, void *iterator, int64_t offs
 }
 
 struct ReaderIteratorArg {
-    void *iterator = nullptr;
+    void* iterator = nullptr;
     int64_t offset = 0;
 };
 
-static NError AsyncExec(ReaderIteratorArg &readerIterator, const string &pathStr)
+static NError AsyncExec(ReaderIteratorArg& readerIterator, const string& pathStr)
 {
     readerIterator.iterator = ::ReaderIterator(pathStr.c_str());
     if (readerIterator.iterator == nullptr) {
@@ -141,9 +141,7 @@ napi_value ReadLines::Async(napi_env env, napi_callback_info info)
         NError(ENOMEM).ThrowErr(env);
         return nullptr;
     }
-    auto cbExec = [arg, pathStr = string(path.get())]() -> NError {
-        return AsyncExec(*arg, pathStr);
-    };
+    auto cbExec = [arg, pathStr = string(path.get())]() -> NError { return AsyncExec(*arg, pathStr); };
 
     auto cbCompl = [arg](napi_env env, NError err) -> NVal {
         if (err) {
@@ -153,8 +151,8 @@ napi_value ReadLines::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_READLINES_NAME, cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD)]);
@@ -204,6 +202,6 @@ napi_value ReadLines::Sync(napi_env env, napi_callback_info info)
     return InstantiateReaderIterator(env, iterator, offset).val_;
 }
 
-} // ModuleFileIO
-} // FileManagement
-} // OHOS
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS

@@ -35,7 +35,7 @@ napi_value JsShaderEffect::Init(napi_env env, napi_value exportObj)
     };
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsShaderEffect::Init failed to define shadowLayer class");
         return nullptr;
@@ -67,7 +67,7 @@ napi_value JsShaderEffect::Constructor(napi_env env, napi_callback_info info)
     }
 
     auto shaderEffect = std::make_shared<ShaderEffect>();
-    JsShaderEffect *jsShaderEffect = new JsShaderEffect(shaderEffect);
+    JsShaderEffect* jsShaderEffect = new JsShaderEffect(shaderEffect);
     status = napi_wrap(env, jsThis, jsShaderEffect, JsShaderEffect::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsShaderEffect;
@@ -93,7 +93,7 @@ JsShaderEffect::~JsShaderEffect()
 
 napi_value JsShaderEffect::CreateColorShader(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
     uint32_t color = 0;
     GET_UINT32_PARAM(ARGC_ZERO, color);
@@ -105,20 +105,20 @@ napi_value JsShaderEffect::CreateColorShader(napi_env env, napi_callback_info in
 napi_value JsShaderEffect::CreateLinearGradient(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_SIX;
-    napi_value argv[ARGC_SIX] = {nullptr};
+    napi_value argv[ARGC_SIX] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_FOUR, ARGC_SIX);
     Drawing::Point drawingStartPoint;
-    double startPoint[ARGC_TWO] = {0};
+    double startPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_ZERO], startPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter0 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter0 type. The type of x, y be number.");
     }
     drawingStartPoint = Drawing::Point(startPoint[ARGC_ZERO], startPoint[ARGC_ONE]);
     Drawing::Point drawingEndPoint;
-    double endPoint[ARGC_TWO] = {0};
+    double endPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_ONE], endPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter1 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter1 type. The type of x, y be number.");
     }
     drawingEndPoint = Drawing::Point(endPoint[ARGC_ZERO], endPoint[ARGC_ONE]);
     napi_value arrayColors = argv[ARGC_TWO];
@@ -140,15 +140,15 @@ napi_value JsShaderEffect::CreateLinearGradient(napi_env env, napi_callback_info
     Drawing::Matrix* drawingMatrixPtr = nullptr;
 
     if (argc == ARGC_FOUR) {
-        std::shared_ptr<ShaderEffect> linearGradient = ShaderEffect::CreateLinearGradient(drawingStartPoint,
-            drawingEndPoint, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> linearGradient = ShaderEffect::CreateLinearGradient(
+            drawingStartPoint, drawingEndPoint, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
         return JsShaderEffect::Create(env, linearGradient);
     }
     napi_valuetype valueType = napi_undefined;
     if (napi_typeof(env, argv[ARGC_FOUR], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateLinearGradient parameter4 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateLinearGradient parameter4 type.");
     }
     if (valueType != napi_null) {
         napi_value arrayPos = argv[ARGC_FOUR];
@@ -163,15 +163,15 @@ napi_value JsShaderEffect::CreateLinearGradient(napi_env env, napi_callback_info
         }
     }
     if (argc == ARGC_FIVE) {
-        std::shared_ptr<ShaderEffect> linearGradient = ShaderEffect::CreateLinearGradient(drawingStartPoint,
-            drawingEndPoint, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> linearGradient = ShaderEffect::CreateLinearGradient(
+            drawingStartPoint, drawingEndPoint, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
         return JsShaderEffect::Create(env, linearGradient);
     }
 
     if (napi_typeof(env, argv[ARGC_FIVE], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateLinearGradient parameter5 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateLinearGradient parameter5 type.");
     }
     if (valueType == napi_object) {
         JsMatrix* jsMatrix = nullptr;
@@ -181,21 +181,21 @@ napi_value JsShaderEffect::CreateLinearGradient(napi_env env, napi_callback_info
         }
     }
 
-    std::shared_ptr<ShaderEffect> linearGradient = ShaderEffect::CreateLinearGradient(drawingStartPoint,
-        drawingEndPoint, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+    std::shared_ptr<ShaderEffect> linearGradient = ShaderEffect::CreateLinearGradient(
+        drawingStartPoint, drawingEndPoint, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
     return JsShaderEffect::Create(env, linearGradient);
 }
 
 napi_value JsShaderEffect::CreateRadialGradient(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_SIX;
-    napi_value argv[ARGC_SIX] = {nullptr};
+    napi_value argv[ARGC_SIX] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_FOUR, ARGC_SIX);
     Drawing::Point drawingCenterPoint;
-    double centerPoint[ARGC_TWO] = {0};
+    double centerPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_ZERO], centerPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter0 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter0 type. The type of x, y be number.");
     }
     drawingCenterPoint = Drawing::Point(centerPoint[ARGC_ZERO], centerPoint[ARGC_ONE]);
 
@@ -222,15 +222,15 @@ napi_value JsShaderEffect::CreateRadialGradient(napi_env env, napi_callback_info
     Drawing::Matrix* drawingMatrixPtr = nullptr;
 
     if (argc == ARGC_FOUR) {
-        std::shared_ptr<ShaderEffect> radialGradient = ShaderEffect::CreateRadialGradient(drawingCenterPoint,
-            radius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> radialGradient = ShaderEffect::CreateRadialGradient(
+            drawingCenterPoint, radius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
         return JsShaderEffect::Create(env, radialGradient);
     }
     napi_valuetype valueType = napi_undefined;
     if (napi_typeof(env, argv[ARGC_FOUR], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateRadialGradient parameter4 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateRadialGradient parameter4 type.");
     }
     if (valueType != napi_null) {
         napi_value arrayPos = argv[ARGC_FOUR];
@@ -245,15 +245,15 @@ napi_value JsShaderEffect::CreateRadialGradient(napi_env env, napi_callback_info
         }
     }
     if (argc == ARGC_FIVE) {
-        std::shared_ptr<ShaderEffect> radialGradient = ShaderEffect::CreateRadialGradient(drawingCenterPoint,
-            radius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> radialGradient = ShaderEffect::CreateRadialGradient(
+            drawingCenterPoint, radius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
         return JsShaderEffect::Create(env, radialGradient);
     }
 
     if (napi_typeof(env, argv[ARGC_FIVE], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateRadialGradient parameter5 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateRadialGradient parameter5 type.");
     }
     if (valueType == napi_object) {
         JsMatrix* jsMatrix = nullptr;
@@ -263,22 +263,22 @@ napi_value JsShaderEffect::CreateRadialGradient(napi_env env, napi_callback_info
         }
     }
 
-    std::shared_ptr<ShaderEffect> radialGradient = ShaderEffect::CreateRadialGradient(drawingCenterPoint,
-        radius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+    std::shared_ptr<ShaderEffect> radialGradient = ShaderEffect::CreateRadialGradient(
+        drawingCenterPoint, radius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
     return JsShaderEffect::Create(env, radialGradient);
 }
 
 napi_value JsShaderEffect::CreateSweepGradient(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_SEVEN;
-    napi_value argv[ARGC_SEVEN] = {nullptr};
+    napi_value argv[ARGC_SEVEN] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_FIVE, ARGC_SEVEN);
 
     Drawing::Point drawingCenterPoint;
-    double centerPoint[ARGC_TWO] = {0};
+    double centerPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_ZERO], centerPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter0 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter0 type. The type of x, y be number.");
     }
     drawingCenterPoint = Drawing::Point(centerPoint[ARGC_ZERO], centerPoint[ARGC_ONE]);
 
@@ -305,15 +305,15 @@ napi_value JsShaderEffect::CreateSweepGradient(napi_env env, napi_callback_info 
     Drawing::Matrix* drawingMatrixPtr = nullptr;
 
     if (argc == ARGC_FIVE) {
-        std::shared_ptr<ShaderEffect> sweepGradient = ShaderEffect::CreateSweepGradient(drawingCenterPoint,
-            colors, pos, static_cast<TileMode>(jsTileMode), startAngle, endAngle, drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> sweepGradient = ShaderEffect::CreateSweepGradient(
+            drawingCenterPoint, colors, pos, static_cast<TileMode>(jsTileMode), startAngle, endAngle, drawingMatrixPtr);
         return JsShaderEffect::Create(env, sweepGradient);
     }
     napi_valuetype valueType = napi_undefined;
     if (napi_typeof(env, argv[ARGC_FIVE], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateRadialGradient parameter5 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateRadialGradient parameter5 type.");
     }
     if (valueType != napi_null) {
         napi_value arrayPos = argv[ARGC_FIVE];
@@ -328,15 +328,15 @@ napi_value JsShaderEffect::CreateSweepGradient(napi_env env, napi_callback_info 
         }
     }
     if (argc == ARGC_SIX) {
-        std::shared_ptr<ShaderEffect> sweepGradient = ShaderEffect::CreateSweepGradient(drawingCenterPoint,
-            colors, pos, static_cast<TileMode>(jsTileMode), startAngle, endAngle, drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> sweepGradient = ShaderEffect::CreateSweepGradient(
+            drawingCenterPoint, colors, pos, static_cast<TileMode>(jsTileMode), startAngle, endAngle, drawingMatrixPtr);
         return JsShaderEffect::Create(env, sweepGradient);
     }
 
     if (napi_typeof(env, argv[ARGC_SIX], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateRadialGradient parameter6 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateRadialGradient parameter6 type.");
     }
     if (valueType == napi_object) {
         JsMatrix* jsMatrix = nullptr;
@@ -345,22 +345,22 @@ napi_value JsShaderEffect::CreateSweepGradient(napi_env env, napi_callback_info 
             drawingMatrixPtr = jsMatrix->GetMatrix().get();
         }
     }
-    std::shared_ptr<ShaderEffect> sweepGradient = ShaderEffect::CreateSweepGradient(drawingCenterPoint,
-        colors, pos, static_cast<TileMode>(jsTileMode), startAngle, endAngle, drawingMatrixPtr);
+    std::shared_ptr<ShaderEffect> sweepGradient = ShaderEffect::CreateSweepGradient(
+        drawingCenterPoint, colors, pos, static_cast<TileMode>(jsTileMode), startAngle, endAngle, drawingMatrixPtr);
     return JsShaderEffect::Create(env, sweepGradient);
 }
 
 napi_value JsShaderEffect::CreateConicalGradient(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_EIGHT;
-    napi_value argv[ARGC_EIGHT] = {nullptr};
+    napi_value argv[ARGC_EIGHT] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_SIX, ARGC_EIGHT);
 
     Drawing::Point drawingStartPoint;
-    double startPoint[ARGC_TWO] = {0};
+    double startPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_ZERO], startPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter0 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter0 type. The type of x, y be number.");
     }
     drawingStartPoint = Drawing::Point(startPoint[ARGC_ZERO], startPoint[ARGC_ONE]);
 
@@ -368,10 +368,10 @@ napi_value JsShaderEffect::CreateConicalGradient(napi_env env, napi_callback_inf
     GET_DOUBLE_PARAM(ARGC_ONE, startRadius);
 
     Drawing::Point drawingEndPoint;
-    double endPoint[ARGC_TWO] = {0};
+    double endPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_TWO], endPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter2 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter2 type. The type of x, y be number.");
     }
     drawingEndPoint = Drawing::Point(endPoint[ARGC_ZERO], endPoint[ARGC_ONE]);
     double endRadius = 0.0;
@@ -403,8 +403,8 @@ napi_value JsShaderEffect::CreateConicalGradient(napi_env env, napi_callback_inf
     napi_valuetype valueType = napi_undefined;
     if (napi_typeof(env, argv[ARGC_SIX], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateConicalGradient parameter6 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateConicalGradient parameter6 type.");
     }
     if (valueType != napi_null) {
         napi_value arrayPos = argv[ARGC_SIX];
@@ -419,16 +419,15 @@ napi_value JsShaderEffect::CreateConicalGradient(napi_env env, napi_callback_inf
         }
     }
     if (argc == ARGC_SEVEN) {
-        std::shared_ptr<ShaderEffect> twoPointConicalGradient = ShaderEffect::CreateTwoPointConical(
-            drawingStartPoint, startRadius, drawingEndPoint, endRadius, colors, pos,
-            static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+        std::shared_ptr<ShaderEffect> twoPointConicalGradient = ShaderEffect::CreateTwoPointConical(drawingStartPoint,
+            startRadius, drawingEndPoint, endRadius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
         return JsShaderEffect::Create(env, twoPointConicalGradient);
     }
 
     if (napi_typeof(env, argv[ARGC_SEVEN], &valueType) != napi_ok ||
         (valueType != napi_null && valueType != napi_object)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect CreateConicalGradient parameter7 type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateConicalGradient parameter7 type.");
     }
     if (valueType == napi_object) {
         JsMatrix* jsMatrix = nullptr;
@@ -438,9 +437,8 @@ napi_value JsShaderEffect::CreateConicalGradient(napi_env env, napi_callback_inf
         }
     }
 
-    std::shared_ptr<ShaderEffect> twoPointConicalGradient = ShaderEffect::CreateTwoPointConical(
-        drawingStartPoint, startRadius, drawingEndPoint, endRadius, colors, pos,
-        static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
+    std::shared_ptr<ShaderEffect> twoPointConicalGradient = ShaderEffect::CreateTwoPointConical(drawingStartPoint,
+        startRadius, drawingEndPoint, endRadius, colors, pos, static_cast<TileMode>(jsTileMode), drawingMatrixPtr);
     return JsShaderEffect::Create(env, twoPointConicalGradient);
 }
 

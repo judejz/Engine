@@ -19,28 +19,29 @@
 #include "cloud/iAssetLoader.h"
 
 namespace DistributedDB {
-using DownloadCallBack = std::function<void (std::map<std::string, Assets> &assets)>;
-using RemoveAssetsCallBack = std::function<DBStatus (const std::vector<Asset> &assets)>;
+using DownloadCallBack = std::function<void(std::map<std::string, Assets>& assets)>;
+using RemoveAssetsCallBack = std::function<DBStatus(const std::vector<Asset>& assets)>;
 class VirtualAssetLoader : public IAssetLoader {
 public:
     VirtualAssetLoader() = default;
     ~VirtualAssetLoader() override = default;
 
-    DBStatus Download(const std::string &tableName, const std::string &gid, const Type &prefix,
-        std::map<std::string, Assets> &assets) override;
+    DBStatus Download(const std::string& tableName, const std::string& gid, const Type& prefix,
+        std::map<std::string, Assets>& assets) override;
 
-    DBStatus RemoveLocalAssets(const std::vector<Asset> &assets) override;
+    DBStatus RemoveLocalAssets(const std::vector<Asset>& assets) override;
 
     void SetDownloadStatus(DBStatus status);
 
-    void ForkDownload(const DownloadCallBack &callback);
+    void ForkDownload(const DownloadCallBack& callback);
 
-    void ForkRemoveLocalAssets(const RemoveAssetsCallBack &callback);
+    void ForkRemoveLocalAssets(const RemoveAssetsCallBack& callback);
+
 private:
     std::mutex dataMutex_;
     DBStatus downloadStatus_ = OK;
     DownloadCallBack downloadCallBack_;
     RemoveAssetsCallBack removeAssetsCallBack_;
 };
-}
+} // namespace DistributedDB
 #endif // VIRTUAL_ASSETLOADER_H

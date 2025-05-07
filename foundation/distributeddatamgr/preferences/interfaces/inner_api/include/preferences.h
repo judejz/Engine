@@ -31,36 +31,29 @@ namespace NativePreferences {
 using RegisterMode = PreferencesObserver::RegisterMode;
 struct Options {
 public:
-    Options(const std::string inputFilePath) : filePath(inputFilePath)
-    {
-    }
+    Options(const std::string inputFilePath) : filePath(inputFilePath) {}
 
-    Options(const char *inputFilePath) : filePath(inputFilePath)
-    {
-    }
+    Options(const char* inputFilePath) : filePath(inputFilePath) {}
 
-    Options(const std::string &inputFilePath, const std::string &inputbundleName, const std::string &inputdataGroupId)
+    Options(const std::string& inputFilePath, const std::string& inputbundleName, const std::string& inputdataGroupId)
         : filePath(inputFilePath), bundleName(inputbundleName), dataGroupId(inputdataGroupId)
-    {
-    }
+    {}
 
 public:
-    std::string filePath{ "" };
-    std::string bundleName{ "" };
-    std::string dataGroupId{ "" };
+    std::string filePath { "" };
+    std::string bundleName { "" };
+    std::string dataGroupId { "" };
 };
 /**
  * The function class of the preference. Various operations on preferences instances are provided in this class.
  */
 class PREF_API_EXPORT Preferences {
 public:
-    PREF_API_EXPORT virtual ~Preferences()
-    {
-    }
+    PREF_API_EXPORT virtual ~Preferences() {}
 
     /**
-    * @brief The constant Indicates the maximum length of the key in the preferences.
-    */
+     * @brief The constant Indicates the maximum length of the key in the preferences.
+     */
     PREF_API_EXPORT static constexpr uint32_t MAX_KEY_LENGTH = 1024;
 
     /**
@@ -78,7 +71,7 @@ public:
      *
      * @return Returns the value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual PreferencesValue Get(const std::string &key, const PreferencesValue &defValue) = 0;
+    virtual PreferencesValue Get(const std::string& key, const PreferencesValue& defValue) = 0;
 
     /**
      * @brief Sets a value for the key in the preferences.
@@ -90,7 +83,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int Put(const std::string &key, const PreferencesValue &value) = 0;
+    virtual int Put(const std::string& key, const PreferencesValue& value) = 0;
 
     /**
      * @brief Obtains the int value of a preferences.
@@ -102,7 +95,7 @@ public:
      *
      * @return Returns a int value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual int GetInt(const std::string &key, const int &defValue = {}) = 0;
+    virtual int GetInt(const std::string& key, const int& defValue = {}) = 0;
 
     /**
      * @brief Obtains the string value of a preferences.
@@ -114,7 +107,7 @@ public:
      *
      * @return Returns string value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual std::string GetString(const std::string &key, const std::string &defValue = {}) = 0;
+    virtual std::string GetString(const std::string& key, const std::string& defValue = {}) = 0;
 
     /**
      * @brief Obtains the bool value of a preferences.
@@ -126,7 +119,7 @@ public:
      *
      * @return Returns a bool value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual bool GetBool(const std::string &key, const bool &defValue = {}) = 0;
+    virtual bool GetBool(const std::string& key, const bool& defValue = {}) = 0;
 
     /**
      * @brief Obtains the float value of a preferences.
@@ -138,7 +131,7 @@ public:
      *
      * @return Returns a float value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual float GetFloat(const std::string &key, const float &defValue = {}) = 0;
+    virtual float GetFloat(const std::string& key, const float& defValue = {}) = 0;
 
     /**
      * @brief Obtains the double value of a preferences.
@@ -150,7 +143,7 @@ public:
      *
      * @return Returns a double value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual double GetDouble(const std::string &key, const double &defValue = {}) = 0;
+    virtual double GetDouble(const std::string& key, const double& defValue = {}) = 0;
 
     /**
      * @brief Obtains the long value of a preferences.
@@ -162,7 +155,7 @@ public:
      *
      * @return Returns a long value matching the specified key if it is found; returns the default value otherwise.
      */
-    virtual int64_t GetLong(const std::string &key, const int64_t &defValue = {}) = 0;
+    virtual int64_t GetLong(const std::string& key, const int64_t& defValue = {}) = 0;
 
     /**
      * @brief Obtains all the keys and values of a preferences.
@@ -182,7 +175,7 @@ public:
      *
      * @return Returning true means it contains, false means it doesn't.
      */
-    virtual bool HasKey(const std::string &key) = 0;
+    virtual bool HasKey(const std::string& key) = 0;
 
     /**
      * @brief Put or update an int value of a preferences.
@@ -194,7 +187,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int PutInt(const std::string &key, int value) = 0;
+    virtual int PutInt(const std::string& key, int value) = 0;
 
     /**
      * @brief Put or update an string value for the key.
@@ -206,7 +199,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int PutString(const std::string &key, const std::string &value) = 0;
+    virtual int PutString(const std::string& key, const std::string& value) = 0;
 
     /**
      * @brief Put or update bool string value for the key.
@@ -218,7 +211,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int PutBool(const std::string &key, bool value) = 0;
+    virtual int PutBool(const std::string& key, bool value) = 0;
 
     /**
      * @brief Put or update an long value for the key.
@@ -230,7 +223,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int PutLong(const std::string &key, int64_t value) = 0;
+    virtual int PutLong(const std::string& key, int64_t value) = 0;
 
     /**
      * @brief Put or update an float value for the key.
@@ -242,7 +235,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int PutFloat(const std::string &key, float value) = 0;
+    virtual int PutFloat(const std::string& key, float value) = 0;
 
     /**
      * @brief Put or update an double value for the key.
@@ -254,7 +247,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int PutDouble(const std::string &key, double value) = 0;
+    virtual int PutDouble(const std::string& key, double value) = 0;
 
     /**
      * @brief Deletes the preferences with a specified key.
@@ -265,7 +258,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    virtual int Delete(const std::string &key) = 0;
+    virtual int Delete(const std::string& key) = 0;
 
     /**
      * @brief Clears all preferences.
@@ -305,7 +298,7 @@ public:
         std::shared_ptr<PreferencesObserver> preferencesObserver, RegisterMode mode = RegisterMode::LOCAL_CHANGE) = 0;
 
     int Subscribe(std::shared_ptr<PreferencesObserver> observer, RegisterMode mode = RegisterMode::LOCAL_CHANGE,
-        const std::vector<std::string> &keys = {})
+        const std::vector<std::string>& keys = {})
     {
         switch (mode) {
             case RegisterMode::LOCAL_CHANGE:
@@ -330,7 +323,7 @@ public:
         std::shared_ptr<PreferencesObserver> preferencesObserver, RegisterMode mode = RegisterMode::LOCAL_CHANGE) = 0;
 
     int Unsubscribe(std::shared_ptr<PreferencesObserver> observer, RegisterMode mode = RegisterMode::LOCAL_CHANGE,
-        const std::vector<std::string> &keys = {})
+        const std::vector<std::string>& keys = {})
     {
         switch (mode) {
             case RegisterMode::LOCAL_CHANGE:
@@ -369,7 +362,7 @@ public:
      * @param preferencesObserver Indicates callback function for data changes.
      */
     virtual int RegisterDataObserver(
-        std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string> &keys = {})
+        std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string>& keys = {})
     {
         return E_OK;
     }
@@ -382,7 +375,7 @@ public:
      * @param preferencesObserver Indicates callback function for data changes.
      */
     virtual int UnRegisterDataObserver(
-        std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string> &keys = {})
+        std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string>& keys = {})
     {
         return E_OK;
     }

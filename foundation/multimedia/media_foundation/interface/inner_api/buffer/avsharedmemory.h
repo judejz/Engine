@@ -66,7 +66,7 @@ public:
      * @brief Get the memory's virtual address
      * @return the memory's virtual address if the memory is valid, otherwise nullptr.
      */
-    virtual uint8_t *GetBase() const = 0;
+    virtual uint8_t* GetBase() const = 0;
 
     /**
      * @brief Get the memory's size

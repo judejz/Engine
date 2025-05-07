@@ -40,7 +40,7 @@ namespace ImagePlugin {
 #define SCALE_411_X 4
 #define SCALE_411_Y 1
 
-static bool IsValidYuvData(const YuvPlaneInfo &data)
+static bool IsValidYuvData(const YuvPlaneInfo& data)
 {
     if (data.planes[YCOM] == nullptr || data.planes[UCOM] == nullptr || data.planes[VCOM] == nullptr ||
         data.strides[YCOM] == 0 || data.strides[UCOM] == 0 || data.strides[VCOM] == 0) {
@@ -50,17 +50,17 @@ static bool IsValidYuvData(const YuvPlaneInfo &data)
     }
 }
 
-static bool IsValidYuvNVData(const YuvPlaneInfo &data)
+static bool IsValidYuvNVData(const YuvPlaneInfo& data)
 {
-    if (data.planes[YCOM] == nullptr || data.planes[UVCOM] == nullptr ||
-        data.strides[YCOM] == 0 || data.strides[UVCOM] == 0) {
+    if (data.planes[YCOM] == nullptr || data.planes[UVCOM] == nullptr || data.strides[YCOM] == 0 ||
+        data.strides[UVCOM] == 0) {
         return false;
     } else {
         return true;
     }
 }
 
-static bool IsValidYuvGrayData(const YuvPlaneInfo &data)
+static bool IsValidYuvGrayData(const YuvPlaneInfo& data)
 {
     if (data.planes[YCOM] == nullptr || data.strides[YCOM] == 0) {
         return false;
@@ -87,7 +87,7 @@ static bool IsValidScaleFactor(uint8_t factor)
     }
 }
 
-static bool CopyLineData(uint8_t *dest, uint32_t destStride, const uint8_t *src, uint32_t srcStride)
+static bool CopyLineData(uint8_t* dest, uint32_t destStride, const uint8_t* src, uint32_t srcStride)
 {
     if (srcStride == 0 || destStride == 0) {
         return false;
@@ -122,13 +122,13 @@ static uint8_t SampleUV(const uint8_t* srcUV, int stride, bool canUseNextRow, bo
     return *srcUV;
 }
 
-static bool VerifyParameter(const YuvPlaneInfo &src, const YuvPlaneInfo &dest,
-                            uint8_t srcXScale, uint8_t srcYScale, bool outYU12)
+static bool VerifyParameter(
+    const YuvPlaneInfo& src, const YuvPlaneInfo& dest, uint8_t srcXScale, uint8_t srcYScale, bool outYU12)
 {
     uint32_t width = src.imageWidth;
     uint32_t height = src.imageHeight;
-    if (!IsValidYuvData(src) || !IsValidSize(width, height) ||
-        !IsValidScaleFactor(srcXScale) || !IsValidScaleFactor(srcYScale)) {
+    if (!IsValidYuvData(src) || !IsValidSize(width, height) || !IsValidScaleFactor(srcXScale) ||
+        !IsValidScaleFactor(srcYScale)) {
         return false;
     }
     if (outYU12 && !IsValidYuvData(dest)) {
@@ -139,7 +139,7 @@ static bool VerifyParameter(const YuvPlaneInfo &src, const YuvPlaneInfo &dest,
     return true;
 }
 
-static bool CopyYData(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+static bool CopyYData(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     uint32_t height = src.imageHeight;
     const uint8_t* srcY = nullptr;
@@ -161,8 +161,8 @@ static bool CopyYData(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     return true;
 }
 
-int I4xxToI420_c(const YuvPlaneInfo &src, const YuvPlaneInfo &dest,
-                 uint8_t srcXScale, uint8_t srcYScale, bool outfmtIsYU12)
+int I4xxToI420_c(
+    const YuvPlaneInfo& src, const YuvPlaneInfo& dest, uint8_t srcXScale, uint8_t srcYScale, bool outfmtIsYU12)
 {
     if (!VerifyParameter(src, dest, srcXScale, srcYScale, outfmtIsYU12)) {
         return -1;
@@ -213,7 +213,7 @@ int I4xxToI420_c(const YuvPlaneInfo &src, const YuvPlaneInfo &dest,
     return 0;
 }
 
-int I444ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I444ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     if (JpegDecoderYuv::GetLibyuvConverter().I444ToI420) {
         uint32_t width = src.imageWidth;
@@ -229,7 +229,7 @@ int I444ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
 }
 
-int I444ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I444ToNV21_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     if (JpegDecoderYuv::GetLibyuvConverter().I444ToNV21) {
         uint32_t width = src.imageWidth;
@@ -245,7 +245,7 @@ int I444ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
 }
 
-int I422ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I422ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     if (JpegDecoderYuv::GetLibyuvConverter().I422ToI420) {
         uint32_t width = src.imageWidth;
@@ -261,7 +261,7 @@ int I422ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
 }
 
-int I422ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I422ToNV21_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     if (JpegDecoderYuv::GetLibyuvConverter().I422ToNV21) {
         uint32_t width = src.imageWidth;
@@ -277,12 +277,12 @@ int I422ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
 }
 
-int I420ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I420ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     return I4xxToI420_c(src, dest, SCALE_420_X, SCALE_420_Y, true);
 }
 
-int I420ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I420ToNV21_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     if (JpegDecoderYuv::GetLibyuvConverter().I420ToNV21) {
         uint32_t width = src.imageWidth;
@@ -298,27 +298,27 @@ int I420ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
 }
 
-int I440ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I440ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     return I4xxToI420_c(src, dest, SCALE_440_X, SCALE_440_Y, true);
 }
 
-int I440ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I440ToNV21_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     return I4xxToI420_c(src, dest, SCALE_440_X, SCALE_440_Y, false);
 }
 
-int I411ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I411ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     return I4xxToI420_c(src, dest, SCALE_411_X, SCALE_411_Y, true);
 }
 
-int I411ToNV21_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I411ToNV21_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     return I4xxToI420_c(src, dest, SCALE_411_X, SCALE_411_Y, false);
 }
 
-int I400ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
+int I400ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest)
 {
     uint32_t width = src.imageWidth;
     uint32_t height = src.imageHeight;
@@ -327,8 +327,8 @@ int I400ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
     if (JpegDecoderYuv::GetLibyuvConverter().I400ToI420) {
         return JpegDecoderYuv::GetLibyuvConverter().I400ToI420(src.planes[YCOM], src.strides[YCOM], dest.planes[YCOM],
-            dest.strides[YCOM], dest.planes[UCOM], dest.strides[UCOM], dest.planes[VCOM], dest.strides[VCOM],
-            width, height);
+            dest.strides[YCOM], dest.planes[UCOM], dest.strides[UCOM], dest.planes[VCOM], dest.strides[VCOM], width,
+            height);
     } else {
         const uint8_t* srcY = nullptr;
         for (uint32_t k = 0; k < height; k++) {
@@ -351,5 +351,5 @@ int I400ToI420_wrapper(const YuvPlaneInfo &src, const YuvPlaneInfo &dest)
     }
 }
 
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

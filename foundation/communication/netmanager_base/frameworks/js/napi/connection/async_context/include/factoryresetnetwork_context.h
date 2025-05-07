@@ -28,10 +28,10 @@ namespace NetManagerStandard {
 class FactoryResetNetworkContext : public BaseContext {
 public:
     FactoryResetNetworkContext() = delete;
-    FactoryResetNetworkContext(napi_env env, EventManager *manager);
-    
+    FactoryResetNetworkContext(napi_env env, EventManager* manager);
+
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

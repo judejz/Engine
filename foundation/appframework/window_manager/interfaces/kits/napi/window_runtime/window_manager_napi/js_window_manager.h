@@ -31,12 +31,13 @@ public:
     static napi_value CreateWindow(napi_env env, napi_callback_info info);
     static napi_value FindWindowSync(napi_env env, napi_callback_info info);
     static napi_value GetLastWindow(napi_env env, napi_callback_info info);
+
 private:
     static napi_value OnCreateWindow(napi_env env, napi_callback_info info);
     static napi_value OnFindWindowSync(napi_env env, napi_callback_info info);
     static napi_value OnGetLastWindow(napi_env env, napi_callback_info info);
     static bool ParseConfigOption(napi_env env, napi_value jsObject, WindowOption& option, void*& contextPtr);
 };
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_JS_WINDOW_MANAGER_H

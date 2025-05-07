@@ -39,20 +39,19 @@ std::unique_ptr<AudioCapturerOptions> NapiAudioCapturer::sCapturerOptions_ = nul
 mutex NapiAudioCapturer::createMutex_;
 int32_t NapiAudioCapturer::isConstructSuccess_ = SUCCESS;
 
-NapiAudioCapturer::NapiAudioCapturer()
-    : audioCapturer_(nullptr),  sourceType_(SOURCE_TYPE_MIC), env_(nullptr) {}
+NapiAudioCapturer::NapiAudioCapturer() : audioCapturer_(nullptr), sourceType_(SOURCE_TYPE_MIC), env_(nullptr) {}
 
 NapiAudioCapturer::~NapiAudioCapturer() = default;
 
-void NapiAudioCapturer::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiAudioCapturer::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<NapiAudioCapturer *>(nativeObject);
+        auto obj = static_cast<NapiAudioCapturer*>(nativeObject);
         ObjectRefMap<NapiAudioCapturer>::DecreaseRef(obj);
     }
 }
 
-napi_status NapiAudioCapturer::InitAudioCapturer(napi_env env, napi_value &constructor)
+napi_status NapiAudioCapturer::InitAudioCapturer(napi_env env, napi_value& constructor)
 {
     AUDIO_DEBUG_LOG("NapiAudioCapturer::InitAudioCapturer()");
     napi_property_descriptor audio_capturer_properties[] = {
@@ -92,10 +91,8 @@ napi_value NapiAudioCapturer::Init(napi_env env, napi_value exports)
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    napi_property_descriptor static_prop[] = {
-        DECLARE_NAPI_STATIC_FUNCTION("createAudioCapturer", CreateAudioCapturer),
-        DECLARE_NAPI_STATIC_FUNCTION("createAudioCapturerSync", CreateAudioCapturerSync)
-    };
+    napi_property_descriptor static_prop[] = { DECLARE_NAPI_STATIC_FUNCTION("createAudioCapturer", CreateAudioCapturer),
+        DECLARE_NAPI_STATIC_FUNCTION("createAudioCapturerSync", CreateAudioCapturerSync) };
 
     napi_status status = InitAudioCapturer(env, constructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_define_class fail");
@@ -155,8 +152,8 @@ napi_value NapiAudioCapturer::Construct(napi_env env, napi_callback_info info)
 
     unique_ptr<NapiAudioCapturer> napiCapturer = CreateAudioCapturerNativeObject(env);
     CHECK_AND_RETURN_RET_LOG(napiCapturer != nullptr, result, "failed to CreateAudioCapturerNativeObject");
-    status = napi_wrap(env, thisVar, static_cast<void*>(napiCapturer.get()),
-        NapiAudioCapturer::Destructor, nullptr, nullptr);
+    status = napi_wrap(
+        env, thisVar, static_cast<void*>(napiCapturer.get()), NapiAudioCapturer::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         ObjectRefMap<NapiAudioCapturer>::Erase(napiCapturer.get());
         return result;
@@ -176,8 +173,8 @@ bool NapiAudioCapturer::CheckContextStatus(std::shared_ptr<AudioCapturerAsyncCon
     return true;
 }
 
-bool NapiAudioCapturer::CheckAudioCapturerStatus(NapiAudioCapturer *napi,
-    std::shared_ptr<AudioCapturerAsyncContext> context)
+bool NapiAudioCapturer::CheckAudioCapturerStatus(
+    NapiAudioCapturer* napi, std::shared_ptr<AudioCapturerAsyncContext> context)
 {
     CHECK_AND_RETURN_RET_LOG(napi != nullptr, false, "CHECK_AND_RETURN_RET_LOG");
     if (napi->audioCapturer_ == nullptr) {
@@ -187,18 +184,18 @@ bool NapiAudioCapturer::CheckAudioCapturerStatus(NapiAudioCapturer *napi,
     return true;
 }
 
-NapiAudioCapturer* NapiAudioCapturer::GetParamWithSync(const napi_env &env, napi_callback_info info,
-    size_t &argc, napi_value *args)
+NapiAudioCapturer* NapiAudioCapturer::GetParamWithSync(
+    const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args)
 {
     napi_status status;
-    NapiAudioCapturer *napiAudioCapturer = nullptr;
+    NapiAudioCapturer* napiAudioCapturer = nullptr;
     napi_value jsThis = nullptr;
 
     status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr,
-        "GetParamWithSync fail to napi_get_cb_info");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && jsThis != nullptr, nullptr, "GetParamWithSync fail to napi_get_cb_info");
 
-    status = napi_unwrap(env, jsThis, (void **)&napiAudioCapturer);
+    status = napi_unwrap(env, jsThis, (void**)&napiAudioCapturer);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "napi_unwrap failed");
     CHECK_AND_RETURN_RET_LOG((napiAudioCapturer != nullptr) && (napiAudioCapturer->audioCapturer_ != nullptr),
         napiAudioCapturer, "GetParamWithSync fail to napi_unwrap");
@@ -244,15 +241,15 @@ napi_value NapiAudioCapturer::CreateAudioCapturer(napi_env env, napi_callback_in
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetCapturerOptions(env, &context->capturerOptions, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "CreateAudioCapturer failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "CreateAudioCapturer failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         output = CreateAudioCapturerWrapper(env, context->capturerOptions);
         if (NapiAudioCapturer::isConstructSuccess_ != SUCCESS) {
             context->SignError(NapiAudioCapturer::isConstructSuccess_);
@@ -274,13 +271,15 @@ napi_value NapiAudioCapturer::CreateAudioCapturerSync(napi_env env, napi_callbac
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_object, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of options must be number"), "invaild valueType");
+    CHECK_AND_RETURN_RET_LOG(valueType == napi_object,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of options must be number"),
+        "invaild valueType");
 
     AudioCapturerOptions capturerOptions;
     CHECK_AND_RETURN_RET_LOG(NapiParamUtils::GetCapturerOptions(env, &capturerOptions, argv[PARAM0]) == napi_ok,
         NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-        "parameter verification failed: The param of options must be interface AudioCapturerOptions"),
+            "parameter verification failed: The param of options must be interface AudioCapturerOptions"),
         "get captureOptions failed");
 
     return NapiAudioCapturer::CreateAudioCapturerWrapper(env, capturerOptions);
@@ -300,18 +299,16 @@ napi_value NapiAudioCapturer::GetCapturerInfo(napi_env env, napi_callback_info i
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->intValue = napiAudioCapturer->audioCapturer_->GetCapturerInfo(context->capturerInfo);
         if (context->intValue != SUCCESS) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetCapturerInfo(env, context->capturerInfo, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetCapturerInfo(env, context->capturerInfo, output); };
 
     return NapiAsyncWork::Enqueue(env, context, "GetCapturerInfo", executor, complete);
 }
@@ -321,9 +318,9 @@ napi_value NapiAudioCapturer::GetCapturerInfoSync(napi_env env, napi_callback_in
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID),
-        "argsCount invaild");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "argsCount invaild");
 
     AudioCapturerInfo capturerInfo;
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
@@ -349,18 +346,16 @@ napi_value NapiAudioCapturer::GetStreamInfo(napi_env env, napi_callback_info inf
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->intValue = napiAudioCapturer->audioCapturer_->GetStreamInfo(context->streamInfo);
         if (context->intValue != SUCCESS) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetStreamInfo(env, context->streamInfo, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetStreamInfo(env, context->streamInfo, output); };
 
     return NapiAsyncWork::Enqueue(env, context, "GetStreamInfo", executor, complete);
 }
@@ -370,9 +365,9 @@ napi_value NapiAudioCapturer::GetStreamInfoSync(napi_env env, napi_callback_info
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -398,18 +393,15 @@ napi_value NapiAudioCapturer::Start(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->isTrue = napiAudioCapturer->audioCapturer_->Start();
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
 #ifdef FEATURE_HIVIEW_ENABLE
 #if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     HiviewDFX::ReportXPowerJsStackSysEvent(env, "STREAM_CHANGE", "SRC=Audio");
@@ -424,16 +416,16 @@ napi_status NapiAudioCapturer::ReadFromNative(shared_ptr<AudioCapturerAsyncConte
     CHECK_AND_RETURN_RET_LOG(CheckContextStatus(context), napi_generic_failure, "context object state is error.");
     auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
     ObjectRefMap objectGuard(obj);
-    auto *napiAudioCapturer = objectGuard.GetPtr();
-    CHECK_AND_RETURN_RET_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), napi_generic_failure,
-        "context object state is error.");
+    auto* napiAudioCapturer = objectGuard.GetPtr();
+    CHECK_AND_RETURN_RET_LOG(
+        CheckAudioCapturerStatus(napiAudioCapturer, context), napi_generic_failure, "context object state is error.");
     uint32_t userSize = context->userSize;
-    uint8_t *buffer = new uint8_t[userSize];
+    uint8_t* buffer = new uint8_t[userSize];
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr, status, "buffer malloc failed,no memery");
     int32_t bytesRead = 0;
     while (static_cast<uint32_t>(bytesRead) < context->userSize) {
-        int32_t len = napiAudioCapturer->audioCapturer_->Read(*(buffer + bytesRead),
-            userSize - bytesRead, context->isBlocking);
+        int32_t len =
+            napiAudioCapturer->audioCapturer_->Read(*(buffer + bytesRead), userSize - bytesRead, context->isBlocking);
         if (len >= 0) {
             bytesRead += len;
         } else {
@@ -442,7 +434,7 @@ napi_status NapiAudioCapturer::ReadFromNative(shared_ptr<AudioCapturerAsyncConte
         }
     }
     if (bytesRead <= 0) {
-        delete [] buffer;
+        delete[] buffer;
         return status;
     }
     context->bytesRead = static_cast<size_t>(bytesRead);
@@ -458,14 +450,14 @@ napi_value NapiAudioCapturer::Read(napi_env env, napi_callback_info info)
         NapiAudioError::ThrowError(env, NAPI_ERR_NO_MEMORY);
         return NapiParamUtils::GetUndefinedValue(env);
     }
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueUInt32(env, context->userSize, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "GetValueUInt32 userSize failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "GetValueUInt32 userSize failed", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueBoolean(env, context->isBlocking, argv[PARAM1]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "GetValueUInt32 userSize failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "GetValueUInt32 userSize failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -476,9 +468,9 @@ napi_value NapiAudioCapturer::Read(napi_env env, napi_callback_info info)
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         NapiParamUtils::CreateArrayBuffer(env, context->bytesRead, context->buffer, output);
-        delete [] context->buffer;
+        delete[] context->buffer;
         context->buffer = nullptr;
     };
 
@@ -498,20 +490,19 @@ napi_value NapiAudioCapturer::GetAudioTime(napi_env env, napi_callback_info info
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         Timestamp timestamp;
         if (napiAudioCapturer->audioCapturer_->GetAudioTime(timestamp, Timestamp::Timestampbase::MONOTONIC)) {
             const uint64_t secToNanosecond = 1000000000;
             context->time = static_cast<uint64_t>(timestamp.time.tv_nsec) +
-                static_cast<uint64_t>(timestamp.time.tv_sec) * secToNanosecond;
+                            static_cast<uint64_t>(timestamp.time.tv_sec) * secToNanosecond;
         } else {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         NapiParamUtils::SetValueInt64(env, static_cast<int64_t>(context->time), output);
     };
 
@@ -523,9 +514,9 @@ napi_value NapiAudioCapturer::GetAudioTimeSync(napi_env env, napi_callback_info 
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -534,8 +525,8 @@ napi_value NapiAudioCapturer::GetAudioTimeSync(napi_env env, napi_callback_info 
     bool ret = napiAudioCapturer->audioCapturer_->GetAudioTime(timestamp, Timestamp::Timestampbase::MONOTONIC);
     CHECK_AND_RETURN_RET_LOG(ret, result, "GetAudioTime failure!");
     const uint64_t secToNanosecond = 1000000000;
-    uint64_t time = static_cast<uint64_t>(timestamp.time.tv_nsec) +
-        static_cast<uint64_t>(timestamp.time.tv_sec) * secToNanosecond;
+    uint64_t time =
+        static_cast<uint64_t>(timestamp.time.tv_nsec) + static_cast<uint64_t>(timestamp.time.tv_sec) * secToNanosecond;
 
     NapiParamUtils::SetValueInt64(env, static_cast<int64_t>(time), result);
     return result;
@@ -554,18 +545,15 @@ napi_value NapiAudioCapturer::Stop(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->isTrue = napiAudioCapturer->audioCapturer_->Stop();
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
 
     return NapiAsyncWork::Enqueue(env, context, "Stop", executor, complete);
 }
@@ -583,18 +571,15 @@ napi_value NapiAudioCapturer::Release(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->isTrue = napiAudioCapturer->audioCapturer_->Release();
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
 
     return NapiAsyncWork::Enqueue(env, context, "Release", executor, complete);
 }
@@ -612,18 +597,16 @@ napi_value NapiAudioCapturer::GetBufferSize(napi_env env, napi_callback_info inf
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->intValue = napiAudioCapturer->audioCapturer_->GetBufferSize(context->bufferSize);
         if (context->intValue != SUCCESS) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueUInt32(env, context->bufferSize, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueUInt32(env, context->bufferSize, output); };
 
     return NapiAsyncWork::Enqueue(env, context, "GetBufferSize", executor, complete);
 }
@@ -633,9 +616,9 @@ napi_value NapiAudioCapturer::GetBufferSizeSync(napi_env env, napi_callback_info
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -661,20 +644,18 @@ napi_value NapiAudioCapturer::GetAudioStreamId(napi_env env, napi_callback_info 
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->intValue = napiAudioCapturer->audioCapturer_->GetAudioStreamId(context->audioStreamId);
-        if (context->intValue  == ERR_ILLEGAL_STATE) {
+        if (context->intValue == ERR_ILLEGAL_STATE) {
             context->SignError(NAPI_ERR_ILLEGAL_STATE);
-        } else if (context->intValue  == ERR_INVALID_INDEX) {
+        } else if (context->intValue == ERR_INVALID_INDEX) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueUInt32(env, context->audioStreamId, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueUInt32(env, context->audioStreamId, output); };
 
     return NapiAsyncWork::Enqueue(env, context, "GetAudioStreamId", executor, complete);
 }
@@ -684,9 +665,9 @@ napi_value NapiAudioCapturer::GetAudioStreamIdSync(napi_env env, napi_callback_i
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -704,9 +685,9 @@ napi_value NapiAudioCapturer::GetCurrentInputDevices(napi_env env, napi_callback
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -724,9 +705,9 @@ napi_value NapiAudioCapturer::GetCurrentAudioCapturerChangeInfo(napi_env env, na
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -744,9 +725,9 @@ napi_value NapiAudioCapturer::GetCurrentMicrophones(napi_env env, napi_callback_
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0,
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invaild param");
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -763,7 +744,7 @@ napi_value NapiAudioCapturer::GetState(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
     if (argc > PARAM0) {
         NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID);
         napi_get_undefined(env, &result);
@@ -793,15 +774,13 @@ napi_value NapiAudioCapturer::GetOverflowCount(napi_env env, napi_callback_info 
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioCapturer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioCapturer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context),
-            "context object state is error.");
+        auto* napiAudioCapturer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioCapturerStatus(napiAudioCapturer, context), "context object state is error.");
         context->overflowCount = napiAudioCapturer->audioCapturer_->GetOverflowCount();
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueUInt32(env, context->overflowCount, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueUInt32(env, context->overflowCount, output); };
 
     return NapiAsyncWork::Enqueue(env, context, "GetOverflowCount", executor, complete);
 }
@@ -811,7 +790,7 @@ napi_value NapiAudioCapturer::GetOverflowCountSync(napi_env env, napi_callback_i
     napi_value result = nullptr;
     size_t argc = PARAM0;
 
-    auto *napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
+    auto* napiAudioCapturer = GetParamWithSync(env, info, argc, nullptr);
 
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer != nullptr, result, "napiAudioCapturer is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioCapturer->audioCapturer_ != nullptr, result, "audioCapturer_ is nullptr");
@@ -827,18 +806,21 @@ napi_value NapiAudioCapturer::On(napi_env env, napi_callback_info info)
     const size_t requireArgc = ARGS_TWO;
     size_t argc = ARGS_THREE;
 
-    napi_value argv[requireArgc + PARAM1] = {nullptr, nullptr, nullptr};
+    napi_value argv[requireArgc + PARAM1] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "napi_get_cb_info failed");
-    CHECK_AND_RETURN_RET_LOG(argc >= requireArgc, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "argc requeset failed");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "napi_get_cb_info failed");
+    CHECK_AND_RETURN_RET_LOG(argc >= requireArgc,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "argc requeset failed");
 
     napi_valuetype eventType = napi_undefined;
     napi_typeof(env, argv[PARAM0], &eventType);
-    CHECK_AND_RETURN_RET_LOG(eventType == napi_string, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of eventType must be string"), "eventType invaild");
+    CHECK_AND_RETURN_RET_LOG(eventType == napi_string,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string"),
+        "eventType invaild");
 
     std::string callbackName = NapiParamUtils::GetStringArgument(env, argv[PARAM0]);
     AUDIO_DEBUG_LOG("NapiAudioCapturer: On callbackName: %{public}s", callbackName.c_str());
@@ -847,43 +829,45 @@ napi_value NapiAudioCapturer::On(napi_env env, napi_callback_info info)
     if (argc == requireArgc) {
         napi_typeof(env, argv[PARAM1], &handler);
         CHECK_AND_RETURN_RET_LOG(handler == napi_function,
-            NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of callback must be function"), "handler invaild");
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of callback must be function"),
+            "handler invaild");
     } else {
         napi_valuetype paramArg1 = napi_undefined;
         napi_typeof(env, argv[PARAM1], &paramArg1);
-        napi_valuetype expectedValType = napi_number;  // Default. Reset it with 'callbackName' if check, if required.
+        napi_valuetype expectedValType = napi_number; // Default. Reset it with 'callbackName' if check, if required.
         CHECK_AND_RETURN_RET_LOG(paramArg1 == expectedValType,
-            NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of frame must be number"), "paramArg1 invaild");
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of frame must be number"),
+            "paramArg1 invaild");
 
         napi_typeof(env, argv[PARAM2], &handler);
         CHECK_AND_RETURN_RET_LOG(handler == napi_function,
-            NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of callback must be function"), "handler invaild");
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of callback must be function"),
+            "handler invaild");
     }
 
     return RegisterCallback(env, jsThis, argv, callbackName);
 }
 
-napi_value NapiAudioCapturer::RegisterCallback(napi_env env, napi_value jsThis,
-    napi_value *argv, const std::string &cbName)
+napi_value NapiAudioCapturer::RegisterCallback(
+    napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName)
 {
-    NapiAudioCapturer *napiCapturer = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiCapturer));
+    NapiAudioCapturer* napiCapturer = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiCapturer));
 
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "napi_unwrap failed");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "napi_unwrap failed");
     CHECK_AND_RETURN_RET_LOG(napiCapturer != nullptr, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY),
         "napiCapturer is nullptr");
-    CHECK_AND_RETURN_RET_LOG(napiCapturer->audioCapturer_ != nullptr, NapiAudioError::ThrowErrorAndReturn(env,
-        NAPI_ERR_NO_MEMORY), "audioCapturer_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(napiCapturer->audioCapturer_ != nullptr,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "audioCapturer_ is nullptr");
 
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    if (!cbName.compare(STATE_CHANGE_CALLBACK_NAME) ||
-        !cbName.compare(AUDIO_INTERRUPT_CALLBACK_NAME)) {
+    if (!cbName.compare(STATE_CHANGE_CALLBACK_NAME) || !cbName.compare(AUDIO_INTERRUPT_CALLBACK_NAME)) {
         result = RegisterCapturerCallback(env, argv, cbName, napiCapturer);
     } else if (!cbName.compare(MARK_REACH_CALLBACK_NAME)) {
         result = RegisterPositionCallback(env, argv, cbName, napiCapturer);
@@ -897,15 +881,17 @@ napi_value NapiAudioCapturer::RegisterCallback(napi_env env, napi_value jsThis,
         RegisterCapturerReadDataCallback(env, argv, cbName, napiCapturer);
     } else {
         bool unknownCallback = true;
-        CHECK_AND_RETURN_RET_LOG(!unknownCallback, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERROR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported"), "audioCapturer_ is nullptr");
+        CHECK_AND_RETURN_RET_LOG(!unknownCallback,
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERROR_INVALID_PARAM, "parameter verification failed: The param of type is not supported"),
+            "audioCapturer_ is nullptr");
     }
 
     return result;
 }
 
-napi_value NapiAudioCapturer::RegisterCapturerCallback(napi_env env, napi_value *argv,
-    const std::string &cbName, NapiAudioCapturer *napiCapturer)
+napi_value NapiAudioCapturer::RegisterCapturerCallback(
+    napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer)
 {
     CHECK_AND_RETURN_RET_LOG(napiCapturer->callbackNapi_ != nullptr,
         NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "napiCapturer is nullptr");
@@ -926,8 +912,8 @@ napi_value NapiAudioCapturer::RegisterCapturerCallback(napi_env env, napi_value 
     return result;
 }
 
-napi_value NapiAudioCapturer::RegisterPositionCallback(napi_env env, napi_value *argv,
-    const std::string &cbName, NapiAudioCapturer *napiCapturer)
+napi_value NapiAudioCapturer::RegisterPositionCallback(
+    napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer)
 {
     int64_t markPosition = 0;
     NapiParamUtils::GetValueInt64(env, markPosition, argv[PARAM1]);
@@ -936,18 +922,20 @@ napi_value NapiAudioCapturer::RegisterPositionCallback(napi_env env, napi_value 
         napiCapturer->positionCbNapi_ = std::make_shared<NapiCapturerPositionCallback>(env);
         CHECK_AND_RETURN_RET_LOG(napiCapturer->positionCbNapi_ != nullptr,
             NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "positionCbNapi_ is nullptr");
-        int32_t ret = napiCapturer->audioCapturer_->SetCapturerPositionCallback(markPosition,
-            napiCapturer->positionCbNapi_);
-        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS,
-            NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "SetCapturerPositionCallback failed");
+        int32_t ret =
+            napiCapturer->audioCapturer_->SetCapturerPositionCallback(markPosition, napiCapturer->positionCbNapi_);
+        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
+            "SetCapturerPositionCallback failed");
 
         std::shared_ptr<NapiCapturerPositionCallback> cb =
             std::static_pointer_cast<NapiCapturerPositionCallback>(napiCapturer->positionCbNapi_);
         cb->SaveCallbackReference(cbName, argv[PARAM2]);
     } else {
         AUDIO_ERR_LOG("NapiAudioCapturer: Mark Position value not supported!!");
-        CHECK_AND_RETURN_RET_LOG(false, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of frame is not supported"), "invailed callback");
+        CHECK_AND_RETURN_RET_LOG(false,
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of frame is not supported"),
+            "invailed callback");
     }
 
     napi_value result = nullptr;
@@ -955,8 +943,8 @@ napi_value NapiAudioCapturer::RegisterPositionCallback(napi_env env, napi_value 
     return result;
 }
 
-napi_value NapiAudioCapturer::RegisterPeriodPositionCallback(napi_env env, napi_value *argv, const std::string &cbName,
-    NapiAudioCapturer *napiCapturer)
+napi_value NapiAudioCapturer::RegisterPeriodPositionCallback(
+    napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer)
 {
     int64_t frameCount = 0;
     napi_get_value_int64(env, argv[PARAM1], &frameCount);
@@ -967,21 +955,23 @@ napi_value NapiAudioCapturer::RegisterPeriodPositionCallback(napi_env env, napi_
             CHECK_AND_RETURN_RET_LOG(napiCapturer->periodPositionCbNapi_ != nullptr,
                 NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "periodPositionCbNapi_ is nullptr");
 
-            int32_t ret = napiCapturer->audioCapturer_->SetCapturerPeriodPositionCallback(frameCount,
-                napiCapturer->periodPositionCbNapi_);
-            CHECK_AND_RETURN_RET_LOG(ret == SUCCESS,
-                NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "SetCapturerPeriodPositionCallback failed");
+            int32_t ret = napiCapturer->audioCapturer_->SetCapturerPeriodPositionCallback(
+                frameCount, napiCapturer->periodPositionCbNapi_);
+            CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
+                "SetCapturerPeriodPositionCallback failed");
 
             std::shared_ptr<NapiCapturerPeriodPositionCallback> cb =
                 std::static_pointer_cast<NapiCapturerPeriodPositionCallback>(napiCapturer->periodPositionCbNapi_);
             cb->SaveCallbackReference(cbName, argv[PARAM2]);
         } else {
-            CHECK_AND_RETURN_RET_LOG(false,
-                NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_ILLEGAL_STATE), "periodReach already subscribed.");
+            CHECK_AND_RETURN_RET_LOG(false, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_ILLEGAL_STATE),
+                "periodReach already subscribed.");
         }
     } else {
-        CHECK_AND_RETURN_RET_LOG(false, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of frame is not supported"), "frameCount value not supported!");
+        CHECK_AND_RETURN_RET_LOG(false,
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of frame is not supported"),
+            "frameCount value not supported!");
     }
 
     napi_value result = nullptr;
@@ -989,11 +979,11 @@ napi_value NapiAudioCapturer::RegisterPeriodPositionCallback(napi_env env, napi_
     return result;
 }
 
-std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> NapiAudioCapturer::GetDeviceChangeNapiCallback(napi_value argv,
-    NapiAudioCapturer *napiCapturer)
+std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> NapiAudioCapturer::GetDeviceChangeNapiCallback(
+    napi_value argv, NapiAudioCapturer* napiCapturer)
 {
     std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> cb = nullptr;
-    for (auto &iter : napiCapturer->deviceChangeCallbacks_) {
+    for (auto& iter : napiCapturer->deviceChangeCallbacks_) {
         if (iter->ContainSameJsCallback(argv)) {
             cb = iter;
         }
@@ -1001,8 +991,8 @@ std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> NapiAudioCapturer::GetDev
     return cb;
 }
 
-void NapiAudioCapturer::RegisterAudioCapturerDeviceChangeCallback(napi_env env, napi_value *argv,
-    NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::RegisterAudioCapturerDeviceChangeCallback(
+    napi_env env, napi_value* argv, NapiAudioCapturer* napiCapturer)
 {
     CHECK_AND_RETURN_LOG(GetDeviceChangeNapiCallback(argv[PARAM1], napiCapturer) == nullptr,
         "Do not register same capturer device callback!");
@@ -1012,8 +1002,7 @@ void NapiAudioCapturer::RegisterAudioCapturerDeviceChangeCallback(napi_env env, 
     CHECK_AND_RETURN_LOG(cb != nullptr, "Memory allocation failed!!");
 
     cb->SaveCallbackReference(argv[PARAM1]);
-    int32_t ret =
-        napiCapturer->audioCapturer_->SetAudioCapturerDeviceChangeCallback(cb);
+    int32_t ret = napiCapturer->audioCapturer_->SetAudioCapturerDeviceChangeCallback(cb);
     CHECK_AND_RETURN_LOG(ret == SUCCESS, "Registering of capturer device change callback failed");
 
     napiCapturer->deviceChangeCallbacks_.push_back(cb);
@@ -1022,10 +1011,10 @@ void NapiAudioCapturer::RegisterAudioCapturerDeviceChangeCallback(napi_env env, 
 }
 
 std::shared_ptr<NapiAudioCapturerInfoChangeCallback> NapiAudioCapturer::GetCapturerInfoChangeNapiCallback(
-    napi_value argv, NapiAudioCapturer *napiCapturer)
+    napi_value argv, NapiAudioCapturer* napiCapturer)
 {
     std::shared_ptr<NapiAudioCapturerInfoChangeCallback> cb = nullptr;
-    for (auto &iter : napiCapturer->capturerInfoChangeCallbacks_) {
+    for (auto& iter : napiCapturer->capturerInfoChangeCallbacks_) {
         if (iter->ContainSameJsCallback(argv)) {
             cb = iter;
         }
@@ -1033,8 +1022,8 @@ std::shared_ptr<NapiAudioCapturerInfoChangeCallback> NapiAudioCapturer::GetCaptu
     return cb;
 }
 
-void NapiAudioCapturer::RegisterAudioCapturerInfoChangeCallback(napi_env env, napi_value *argv,
-    NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::RegisterAudioCapturerInfoChangeCallback(
+    napi_env env, napi_value* argv, NapiAudioCapturer* napiCapturer)
 {
     CHECK_AND_RETURN_LOG(GetCapturerInfoChangeNapiCallback(argv[PARAM1], napiCapturer) == nullptr,
         "Do not register same capturer info change callback!");
@@ -1044,8 +1033,7 @@ void NapiAudioCapturer::RegisterAudioCapturerInfoChangeCallback(napi_env env, na
     CHECK_AND_RETURN_LOG(cb != nullptr, "Memory allocation failed!!");
 
     cb->SaveCallbackReference(argv[PARAM1]);
-    int32_t ret =
-        napiCapturer->audioCapturer_->SetAudioCapturerInfoChangeCallback(cb);
+    int32_t ret = napiCapturer->audioCapturer_->SetAudioCapturerInfoChangeCallback(cb);
     CHECK_AND_RETURN_LOG(ret == SUCCESS, "Registering of capturer info change callback failed");
 
     napiCapturer->capturerInfoChangeCallbacks_.push_back(cb);
@@ -1053,8 +1041,8 @@ void NapiAudioCapturer::RegisterAudioCapturerInfoChangeCallback(napi_env env, na
     AUDIO_DEBUG_LOG("RegisterAudioCapturerInfoChangeCallback is successful");
 }
 
-void NapiAudioCapturer::RegisterCapturerReadDataCallback(napi_env env, napi_value *argv, const std::string &cbName,
-    NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::RegisterCapturerReadDataCallback(
+    napi_env env, napi_value* argv, const std::string& cbName, NapiAudioCapturer* napiCapturer)
 {
     CHECK_AND_RETURN_LOG(napiCapturer->capturerReadDataCallbackNapi_ == nullptr, "readData already subscribed.");
 
@@ -1075,18 +1063,21 @@ napi_value NapiAudioCapturer::Off(napi_env env, napi_callback_info info)
     const size_t minArgCount = ARGS_ONE;
     size_t argc = ARGS_TWO;
 
-    napi_value argv[minArgCount + 1] = {nullptr, nullptr};
+    napi_value argv[minArgCount + 1] = { nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "napi_get_cb_info failed");
-    CHECK_AND_RETURN_RET_LOG(argc >= minArgCount, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "argc invaild");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "napi_get_cb_info failed");
+    CHECK_AND_RETURN_RET_LOG(argc >= minArgCount,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "argc invaild");
 
     napi_valuetype eventType = napi_undefined;
     napi_typeof(env, argv[PARAM0], &eventType);
-    CHECK_AND_RETURN_RET_LOG(eventType == napi_string, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of eventType must be string"), "eventType invaild");
+    CHECK_AND_RETURN_RET_LOG(eventType == napi_string,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string"),
+        "eventType invaild");
 
     std::string callbackName = NapiParamUtils::GetStringArgument(env, argv[PARAM0]);
     AUDIO_DEBUG_LOG("NapiAudioCapturer: Off callbackName: %{public}s", callbackName.c_str());
@@ -1094,17 +1085,17 @@ napi_value NapiAudioCapturer::Off(napi_env env, napi_callback_info info)
     return UnregisterCallback(env, jsThis, argc, argv, callbackName);
 }
 
-napi_value NapiAudioCapturer::UnregisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *argv,
-    const std::string &cbName)
+napi_value NapiAudioCapturer::UnregisterCallback(
+    napi_env env, napi_value jsThis, size_t argc, napi_value* argv, const std::string& cbName)
 {
-    NapiAudioCapturer *napiCapturer = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiCapturer));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "napi_unwrap failed");
+    NapiAudioCapturer* napiCapturer = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiCapturer));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "napi_unwrap failed");
     CHECK_AND_RETURN_RET_LOG(napiCapturer != nullptr, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY),
         "napiCapturer is nullptr");
-    CHECK_AND_RETURN_RET_LOG(napiCapturer->audioCapturer_ != nullptr, NapiAudioError::ThrowErrorAndReturn(env,
-        NAPI_ERR_NO_MEMORY), "audioCapturer_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(napiCapturer->audioCapturer_ != nullptr,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "audioCapturer_ is nullptr");
 
     if (!cbName.compare(MARK_REACH_CALLBACK_NAME)) {
         napiCapturer->audioCapturer_->UnsetCapturerPositionCallback();
@@ -1122,8 +1113,10 @@ napi_value NapiAudioCapturer::UnregisterCallback(napi_env env, napi_value jsThis
         UnregisterCapturerReadDataCallback(env, argc, argv, napiCapturer);
     } else {
         bool unknownCallback = true;
-        CHECK_AND_RETURN_RET_LOG(!unknownCallback, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported"), "NAPI_ERR_UNSUPPORTED cbName");
+        CHECK_AND_RETURN_RET_LOG(!unknownCallback,
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported"),
+            "NAPI_ERR_UNSUPPORTED cbName");
     }
 
     napi_value result = nullptr;
@@ -1131,8 +1124,8 @@ napi_value NapiAudioCapturer::UnregisterCallback(napi_env env, napi_value jsThis
     return result;
 }
 
-void NapiAudioCapturer::UnregisterCapturerCallback(napi_env env, const std::string &cbName,
-    NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::UnregisterCapturerCallback(
+    napi_env env, const std::string& cbName, NapiAudioCapturer* napiCapturer)
 {
     CHECK_AND_RETURN_LOG(napiCapturer->callbackNapi_ != nullptr, "capturerCallbackNapi is nullptr");
 
@@ -1141,8 +1134,8 @@ void NapiAudioCapturer::UnregisterCapturerCallback(napi_env env, const std::stri
     cb->RemoveCallbackReference(cbName);
 }
 
-void NapiAudioCapturer::UnregisterAudioCapturerDeviceChangeCallback(napi_env env, size_t argc,
-    napi_value *argv, NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::UnregisterAudioCapturerDeviceChangeCallback(
+    napi_env env, size_t argc, napi_value* argv, NapiAudioCapturer* napiCapturer)
 {
     napi_value callback = nullptr;
 
@@ -1151,8 +1144,7 @@ void NapiAudioCapturer::UnregisterAudioCapturerDeviceChangeCallback(napi_env env
     }
 
     if (callback != nullptr) {
-        std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> cb =
-            GetDeviceChangeNapiCallback(callback, napiCapturer);
+        std::shared_ptr<NapiAudioCapturerDeviceChangeCallback> cb = GetDeviceChangeNapiCallback(callback, napiCapturer);
         CHECK_AND_RETURN_LOG(cb != nullptr, "CapturerCallbackNapi is nullptr");
         int32_t ret = napiCapturer->audioCapturer_->RemoveAudioCapturerDeviceChangeCallback(cb);
         CHECK_AND_RETURN_LOG(ret == SUCCESS, "Unset of capturer device change callback failed");
@@ -1161,7 +1153,7 @@ void NapiAudioCapturer::UnregisterAudioCapturerDeviceChangeCallback(napi_env env
         return;
     }
 
-    for (auto &iter : napiCapturer->deviceChangeCallbacks_) {
+    for (auto& iter : napiCapturer->deviceChangeCallbacks_) {
         int32_t ret = napiCapturer->audioCapturer_->RemoveAudioCapturerDeviceChangeCallback(iter);
         if (ret) {
             AUDIO_ERR_LOG("Unset one of capturer device change callback failed!");
@@ -1171,8 +1163,8 @@ void NapiAudioCapturer::UnregisterAudioCapturerDeviceChangeCallback(napi_env env
     AUDIO_DEBUG_LOG("UnegisterCapturerDeviceChangeCallback is successful");
 }
 
-void NapiAudioCapturer::UnregisterAudioCapturerInfoChangeCallback(napi_env env, size_t argc,
-    napi_value *argv, NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::UnregisterAudioCapturerInfoChangeCallback(
+    napi_env env, size_t argc, napi_value* argv, NapiAudioCapturer* napiCapturer)
 {
     napi_value callback = nullptr;
 
@@ -1191,7 +1183,7 @@ void NapiAudioCapturer::UnregisterAudioCapturerInfoChangeCallback(napi_env env, 
         return;
     }
 
-    for (auto &iter : napiCapturer->capturerInfoChangeCallbacks_) {
+    for (auto& iter : napiCapturer->capturerInfoChangeCallbacks_) {
         int32_t ret = napiCapturer->audioCapturer_->RemoveAudioCapturerInfoChangeCallback(iter);
         if (ret) {
             AUDIO_ERR_LOG("Unset one of capturer device change callback failed!");
@@ -1201,16 +1193,16 @@ void NapiAudioCapturer::UnregisterAudioCapturerInfoChangeCallback(napi_env env, 
     AUDIO_DEBUG_LOG("UnregisterAudioCapturerInfoChangeCallback is successful");
 }
 
-void NapiAudioCapturer::UnregisterCapturerReadDataCallback(napi_env env, size_t argc, napi_value *argv,
-    NapiAudioCapturer *napiCapturer)
+void NapiAudioCapturer::UnregisterCapturerReadDataCallback(
+    napi_env env, size_t argc, napi_value* argv, NapiAudioCapturer* napiCapturer)
 {
     napi_value callback = nullptr;
 
     if (argc == ARGS_TWO) {
         callback = argv[PARAM1];
     }
-    CHECK_AND_RETURN_LOG(napiCapturer->capturerReadDataCallbackNapi_ != nullptr,
-        "napiCapturerReadDataCallback is nullptr, return");
+    CHECK_AND_RETURN_LOG(
+        napiCapturer->capturerReadDataCallbackNapi_ != nullptr, "napiCapturerReadDataCallback is nullptr, return");
 
     std::shared_ptr<NapiCapturerReadDataCallback> cb =
         std::static_pointer_cast<NapiCapturerReadDataCallback>(napiCapturer->capturerReadDataCallbackNapi_);

@@ -88,7 +88,7 @@ public:
     static constexpr uint32_t THIRTY_MINUTES = 1800;
     static constexpr uint32_t WAIT_UNTIL_CALLBACK_COME = 0;
 
-// ************************  SYNC PACKET ************************************
+    // ************************  SYNC PACKET ************************************
     static constexpr int ZERO_PACKET = 0;
     static constexpr int ONE_PACKET = 1;
     static constexpr int TWO_PACKETS = 2;
@@ -103,7 +103,7 @@ public:
     // the length of registering subscriber packet is greater than 111
     static constexpr uint32_t REGISTER_SUBSCRIBER_PACKET_LEN = 111;
 
-// ************************  MILLISECOND ************************************
+    // ************************  MILLISECOND ************************************
     static const unsigned int THREE_S_TO_MS = 3000;
     static const unsigned int FIVE_S_TO_MS = 5000;
     static const unsigned int EIGHT_S_TO_MS = 8000;
@@ -111,7 +111,7 @@ public:
     static const unsigned int TEN_S_TO_MS = 10000;
     static const unsigned int SIXTY_S_TO_MS = 60000;
 
-// ************************    compression ratio   **************************
+    // ************************    compression ratio   **************************
     static const unsigned int COMPRESSION_RATIO_ZERO = 0;
     static const unsigned int COMPRESSION_RATIO_TEN = 10;
     static const unsigned int COMPRESSION_RATIO_TWENTY = 20;
@@ -125,7 +125,7 @@ public:
     static const unsigned int COMPRESSION_RATIO_ONE_HUNDRED = 100;
     static const unsigned int COMPRESSION_RATIO_ONE_HUNDRED_AND_ONE = 101;
 
-// ************************    record number   **************************
+    // ************************    record number   **************************
     static const unsigned int THIRTY_THOUSAND_RECORDS = 30000;
 };
 } // namespace DistributedDBDataGenerator

@@ -27,8 +27,8 @@ class TestMetadata : public NoCopyable {
 public:
     TestMetadata();
     ~TestMetadata();
-    int32_t MetaDataSetSource(const std::string &path, std::shared_ptr<AVMetadataHelper> avmetadata);
+    int32_t MetaDataSetSource(const std::string& path, std::shared_ptr<AVMetadataHelper> avmetadata);
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

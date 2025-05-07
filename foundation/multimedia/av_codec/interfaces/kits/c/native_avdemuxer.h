@@ -36,7 +36,7 @@ typedef void (*DRM_MediaKeySystemInfoCallback)(DRM_MediaKeySystemInfo* mediaKeyS
  * @since 12
  * @version 1.0
  */
-typedef void (*Demuxer_MediaKeySystemInfoCallback)(OH_AVDemuxer *demuxer, DRM_MediaKeySystemInfo *mediaKeySystemInfo);
+typedef void (*Demuxer_MediaKeySystemInfoCallback)(OH_AVDemuxer* demuxer, DRM_MediaKeySystemInfo* mediaKeySystemInfo);
 
 /**
  * @brief Creates an OH_AVDemuxer instance for getting samples from source.
@@ -47,8 +47,8 @@ typedef void (*Demuxer_MediaKeySystemInfoCallback)(OH_AVDemuxer *demuxer, DRM_Me
  * Possible failure causes:
  *  1. source is invalid.
  * @since 10
-*/
-OH_AVDemuxer *OH_AVDemuxer_CreateWithSource(OH_AVSource *source);
+ */
+OH_AVDemuxer* OH_AVDemuxer_CreateWithSource(OH_AVSource* source);
 
 /**
  * @brief Destroy the OH_AVDemuxer instance and free the internal resources.
@@ -61,8 +61,8 @@ OH_AVDemuxer *OH_AVDemuxer_CreateWithSource(OH_AVSource *source);
  * otherwise returns a specific error code, refer to {@link OH_AVErrCode}
  *          {@link AV_ERR_INVALID_VAL} demuxer is invalid.
  * @since 10
-*/
-OH_AVErrCode OH_AVDemuxer_Destroy(OH_AVDemuxer *demuxer);
+ */
+OH_AVErrCode OH_AVDemuxer_Destroy(OH_AVDemuxer* demuxer);
 
 /**
  * @brief The specified track is selected and the demuxer will read samples from
@@ -78,8 +78,8 @@ OH_AVErrCode OH_AVDemuxer_Destroy(OH_AVDemuxer *demuxer);
  *          {@link AV_ERR_INVALID_VAL} demuxer is invalid, demuxer is not properly initialized,
  *                                     trackIndex is out of range, track is not supported to be read.
  * @since 10
-*/
-OH_AVErrCode OH_AVDemuxer_SelectTrackByID(OH_AVDemuxer *demuxer, uint32_t trackIndex);
+ */
+OH_AVErrCode OH_AVDemuxer_SelectTrackByID(OH_AVDemuxer* demuxer, uint32_t trackIndex);
 
 /**
  * @brief The specified selected track is unselected. The unselected track's sample
@@ -94,8 +94,8 @@ OH_AVErrCode OH_AVDemuxer_SelectTrackByID(OH_AVDemuxer *demuxer, uint32_t trackI
  * otherwise returns a specific error code, refer to {@link OH_AVErrCode}
  *          {@link AV_ERR_INVALID_VAL} demuxer is invalid, demuxer is not properly initialized.
  * @since 10
-*/
-OH_AVErrCode OH_AVDemuxer_UnselectTrackByID(OH_AVDemuxer *demuxer, uint32_t trackIndex);
+ */
+OH_AVErrCode OH_AVDemuxer_UnselectTrackByID(OH_AVDemuxer* demuxer, uint32_t trackIndex);
 
 /**
  * @brief Get the current encoded sample and sample-related information from the specified
@@ -116,9 +116,9 @@ OH_AVErrCode OH_AVDemuxer_UnselectTrackByID(OH_AVDemuxer *demuxer, uint32_t trac
  * @deprecated since 11
  * @useinstead OH_AVDemuxer_ReadSampleBuffer
  * @since 10
-*/
-OH_AVErrCode OH_AVDemuxer_ReadSample(OH_AVDemuxer *demuxer, uint32_t trackIndex,
-    OH_AVMemory *sample, OH_AVCodecBufferAttr *info);
+ */
+OH_AVErrCode OH_AVDemuxer_ReadSample(
+    OH_AVDemuxer* demuxer, uint32_t trackIndex, OH_AVMemory* sample, OH_AVCodecBufferAttr* info);
 
 /**
  * @brief Get the current encoded sample and sample-related information from the specified
@@ -136,9 +136,8 @@ OH_AVErrCode OH_AVDemuxer_ReadSample(OH_AVDemuxer *demuxer, uint32_t trackIndex,
  *          {@link AV_ERR_NO_MEMORY} capability of sample is not enough to store frame data.
  *          {@link AV_ERR_UNKNOWN} failed to read or parse frame from file.
  * @since 11
-*/
-OH_AVErrCode OH_AVDemuxer_ReadSampleBuffer(OH_AVDemuxer *demuxer, uint32_t trackIndex,
-    OH_AVBuffer *sample);
+ */
+OH_AVErrCode OH_AVDemuxer_ReadSampleBuffer(OH_AVDemuxer* demuxer, uint32_t trackIndex, OH_AVBuffer* sample);
 
 /**
  * @brief All selected tracks seek near to the requested time according to the seek mode.
@@ -154,8 +153,8 @@ OH_AVErrCode OH_AVDemuxer_ReadSampleBuffer(OH_AVDemuxer *demuxer, uint32_t track
  *          {@link AV_ERR_OPERATE_NOT_PERMIT} trackIndex has not been selected, resource is unseekable.
  *          {@link AV_ERR_UNKNOWN} failed to seek.
  * @since 10
-*/
-OH_AVErrCode OH_AVDemuxer_SeekToTime(OH_AVDemuxer *demuxer, int64_t millisecond, OH_AVSeekMode mode);
+ */
+OH_AVErrCode OH_AVDemuxer_SeekToTime(OH_AVDemuxer* demuxer, int64_t millisecond, OH_AVSeekMode mode);
 
 /**
  * @brief Method to set player media key system info callback.
@@ -168,8 +167,7 @@ OH_AVErrCode OH_AVDemuxer_SeekToTime(OH_AVDemuxer *demuxer, int64_t millisecond,
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVDemuxer_SetMediaKeySystemInfoCallback(OH_AVDemuxer *demuxer,
-    DRM_MediaKeySystemInfoCallback callback);
+OH_AVErrCode OH_AVDemuxer_SetMediaKeySystemInfoCallback(OH_AVDemuxer* demuxer, DRM_MediaKeySystemInfoCallback callback);
 
 /**
  * @brief Method to set player media key system info callback.
@@ -182,8 +180,8 @@ OH_AVErrCode OH_AVDemuxer_SetMediaKeySystemInfoCallback(OH_AVDemuxer *demuxer,
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVDemuxer_SetDemuxerMediaKeySystemInfoCallback(OH_AVDemuxer *demuxer,
-    Demuxer_MediaKeySystemInfoCallback callback);
+OH_AVErrCode OH_AVDemuxer_SetDemuxerMediaKeySystemInfoCallback(
+    OH_AVDemuxer* demuxer, Demuxer_MediaKeySystemInfoCallback callback);
 
 /**
  * @brief Obtains media key system info to create media key session.
@@ -197,7 +195,7 @@ OH_AVErrCode OH_AVDemuxer_SetDemuxerMediaKeySystemInfoCallback(OH_AVDemuxer *dem
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVDemuxer_GetMediaKeySystemInfo(OH_AVDemuxer *demuxer, DRM_MediaKeySystemInfo *mediaKeySystemInfo);
+OH_AVErrCode OH_AVDemuxer_GetMediaKeySystemInfo(OH_AVDemuxer* demuxer, DRM_MediaKeySystemInfo* mediaKeySystemInfo);
 
 #ifdef __cplusplus
 }

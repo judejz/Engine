@@ -29,7 +29,7 @@ napi_value JsLattice::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsLattice::Init failed to define lattice class");
         return nullptr;
@@ -75,7 +75,7 @@ napi_value JsLattice::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsLattice *jsLattice = new JsLattice();
+    JsLattice* jsLattice = new JsLattice();
     status = napi_wrap(env, jsThis, jsLattice, JsLattice::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsLattice;
@@ -85,11 +85,11 @@ napi_value JsLattice::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsLattice::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsLattice::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsLattice *napi = reinterpret_cast<JsLattice *>(nativeObject);
+        JsLattice* napi = reinterpret_cast<JsLattice*>(nativeObject);
         delete napi;
     }
 }
@@ -118,8 +118,8 @@ bool GetLatticeDividers(napi_env env, napi_value dividersArray, uint32_t count, 
     return true;
 }
 
-bool GetLatticeRectTypes(napi_env env, napi_value rectTypesArray, uint32_t count,
-    std::vector<Lattice::RectType>& latticeRectTypes)
+bool GetLatticeRectTypes(
+    napi_env env, napi_value rectTypesArray, uint32_t count, std::vector<Lattice::RectType>& latticeRectTypes)
 {
     uint32_t rectTypesSize = 0;
     napi_get_array_length(env, rectTypesArray, &rectTypesSize);
@@ -133,8 +133,8 @@ bool GetLatticeRectTypes(napi_env env, napi_value rectTypesArray, uint32_t count
             napi_value tempType = nullptr;
             napi_get_element(env, rectTypesArray, i, &tempType);
             int rectType = 0;
-            if (napi_get_value_int32(env, tempType, &rectType) != napi_ok ||
-                rectType < 0 || rectType > 2) { // 2: FIXEDCOLOR
+            if (napi_get_value_int32(env, tempType, &rectType) != napi_ok || rectType < 0 ||
+                rectType > 2) { // 2: FIXEDCOLOR
                 ROSEN_LOGE("JsLattice::CreateImageLattice rectType is invalid");
                 return false;
             }
@@ -158,13 +158,12 @@ bool GetLatticeColors(napi_env env, napi_value colorsArray, uint32_t count, std:
             napi_value tempColor = nullptr;
             napi_get_element(env, colorsArray, i, &tempColor);
             Drawing::Color drawingColor;
-            int32_t argb[ARGC_FOUR] = {0};
+            int32_t argb[ARGC_FOUR] = { 0 };
             if (!ConvertFromJsColor(env, tempColor, argb, ARGC_FOUR)) {
                 ROSEN_LOGE("JsLattice::CreateImageLattice colors is invalid");
                 return false;
             }
-            drawingColor = Color::ColorQuadSetARGB(
-                argb[ARGC_ZERO], argb[ARGC_ONE], argb[ARGC_TWO], argb[ARGC_THREE]);
+            drawingColor = Color::ColorQuadSetARGB(argb[ARGC_ZERO], argb[ARGC_ONE], argb[ARGC_TWO], argb[ARGC_THREE]);
             latticeColors.push_back(drawingColor);
         }
     }
@@ -174,7 +173,7 @@ bool GetLatticeColors(napi_env env, napi_value colorsArray, uint32_t count, std:
 napi_value JsLattice::CreateImageLattice(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_SEVEN;
-    napi_value argv[ARGC_SEVEN] = {nullptr};
+    napi_value argv[ARGC_SEVEN] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_FOUR, ARGC_SEVEN);
 
     uint32_t xCount = 0;
@@ -198,11 +197,11 @@ napi_value JsLattice::CreateImageLattice(napi_env env, napi_callback_info info)
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, argv[ARGC_FOUR], &valueType) != napi_ok ||
             (valueType != napi_null && valueType != napi_object)) {
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-                "Incorrect CreateImageLattice parameter5 type.");
+            return NapiThrowError(
+                env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect CreateImageLattice parameter5 type.");
         }
         if (valueType == napi_object) {
-            int32_t ltrb[ARGC_FOUR] = {0};
+            int32_t ltrb[ARGC_FOUR] = { 0 };
             if (!ConvertFromJsIRect(env, argv[ARGC_FOUR], ltrb, ARGC_FOUR)) {
                 return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
                     "Incorrect parameter5 type. The type of left, top, right and bottom must be number.");

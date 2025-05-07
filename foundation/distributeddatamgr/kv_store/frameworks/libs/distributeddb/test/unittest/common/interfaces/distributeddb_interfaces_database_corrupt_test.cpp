@@ -27,73 +27,71 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const std::string APP_NAME = "app";
-    const std::string USER_NAME = "account0";
-    const int PASSWD_SIZE = 20;
-    const int WAIT_CALLBACK_TIME = 100;
-    KvStoreDelegateManager g_mgr(APP_NAME, USER_NAME);
-    string g_testDir;
-    KvStoreConfig g_config;
+const std::string APP_NAME = "app";
+const std::string USER_NAME = "account0";
+const int PASSWD_SIZE = 20;
+const int WAIT_CALLBACK_TIME = 100;
+KvStoreDelegateManager g_mgr(APP_NAME, USER_NAME);
+string g_testDir;
+KvStoreConfig g_config;
 
 #ifndef OMIT_MULTI_VER
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    auto g_kvDelegateCallback = std::bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, std::placeholders::_1,
-        std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+auto g_kvDelegateCallback = std::bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 #endif // OMIT_MULTI_VER
 
-    DBStatus g_kvNbDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = std::bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        std::placeholders::_1, std::placeholders::_2, std::ref(g_kvNbDelegateStatus), std::ref(g_kvNbDelegatePtr));
+DBStatus g_kvNbDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = std::bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvNbDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
-    std::string GetKvStoreDirectory(const std::string &storeId, int databaseType)
-    {
-        std::string identifier = USER_NAME + "-" + APP_NAME + "-" + storeId;
-        std::string hashIdentifierName = DBCommon::TransferHashString(identifier);
-        std::string identifierName = DBCommon::TransferStringToHex(hashIdentifierName);
-        std::string filePath = g_testDir + "/" + identifierName + "/";
-        if (databaseType == DBConstant::DB_TYPE_LOCAL) { // local
-            filePath += (DBConstant::LOCAL_SUB_DIR + "/" + DBConstant::LOCAL_DATABASE_NAME +
-                DBConstant::DB_EXTENSION);
-        } else if (databaseType == DBConstant::DB_TYPE_SINGLE_VER) { // single ver
-            filePath += (DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-                DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION);
-        } else if (databaseType == DBConstant::DB_TYPE_MULTI_VER) { // multi ver
-            filePath += (DBConstant::MULTI_SUB_DIR + "/" + DBConstant::MULTI_VER_DATA_STORE +
-                DBConstant::DB_EXTENSION);
-        } else {
-            filePath = "";
-        }
-
-        return filePath;
+std::string GetKvStoreDirectory(const std::string& storeId, int databaseType)
+{
+    std::string identifier = USER_NAME + "-" + APP_NAME + "-" + storeId;
+    std::string hashIdentifierName = DBCommon::TransferHashString(identifier);
+    std::string identifierName = DBCommon::TransferStringToHex(hashIdentifierName);
+    std::string filePath = g_testDir + "/" + identifierName + "/";
+    if (databaseType == DBConstant::DB_TYPE_LOCAL) { // local
+        filePath += (DBConstant::LOCAL_SUB_DIR + "/" + DBConstant::LOCAL_DATABASE_NAME + DBConstant::DB_EXTENSION);
+    } else if (databaseType == DBConstant::DB_TYPE_SINGLE_VER) { // single ver
+        filePath += (DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
+                     DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION);
+    } else if (databaseType == DBConstant::DB_TYPE_MULTI_VER) { // multi ver
+        filePath += (DBConstant::MULTI_SUB_DIR + "/" + DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION);
+    } else {
+        filePath = "";
     }
 
-    int PutDataIntoDatabaseSingleVer(KvStoreNbDelegate *kvNbDelegate)
-    {
-        if (kvNbDelegate == nullptr) {
-            return DBStatus::DB_ERROR;
-        }
-        Key key;
-        Value value;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        DistributedDBToolsUnitTest::GetRandomKeyValue(value);
-        return kvNbDelegate->Put(key, value);
-    }
-#ifndef OMIT_MULTI_VER
-    int PutDataIntoDatabaseMultiVer(KvStoreDelegate *kvDelegate)
-    {
-        if (kvDelegate == nullptr) {
-            return DBStatus::DB_ERROR;
-        }
-        Key key;
-        Value value;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        DistributedDBToolsUnitTest::GetRandomKeyValue(value);
-        return kvDelegate->Put(key, value);
-    }
-#endif // OMIT_MULTI_VER
+    return filePath;
 }
+
+int PutDataIntoDatabaseSingleVer(KvStoreNbDelegate* kvNbDelegate)
+{
+    if (kvNbDelegate == nullptr) {
+        return DBStatus::DB_ERROR;
+    }
+    Key key;
+    Value value;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    DistributedDBToolsUnitTest::GetRandomKeyValue(value);
+    return kvNbDelegate->Put(key, value);
+}
+#ifndef OMIT_MULTI_VER
+int PutDataIntoDatabaseMultiVer(KvStoreDelegate* kvDelegate)
+{
+    if (kvDelegate == nullptr) {
+        return DBStatus::DB_ERROR;
+    }
+    Key key;
+    Value value;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    DistributedDBToolsUnitTest::GetRandomKeyValue(value);
+    return kvDelegate->Put(key, value);
+}
+#endif // OMIT_MULTI_VER
+} // namespace
 
 class DistributedDBInterfacesDatabaseCorruptTest : public testing::Test {
 public:
@@ -133,12 +131,12 @@ void DistributedDBInterfacesDatabaseCorruptTest::TearDown(void)
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: DatabaseCorruptionHandleTest001
-  * @tc.desc: Check the corruption detect without setting the corrupt handler.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseCorruptionHandleTest001
+ * @tc.desc: Check the corruption detect without setting the corrupt handler.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTest001, TestSize.Level3)
 {
     /**
@@ -151,7 +149,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     DistributedDBToolsUnitTest::GetRandomKeyValue(randomPassword, PASSWD_SIZE);
     int errCode = passwd.SetValue(randomPassword.data(), randomPassword.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    KvStoreDelegate::Option option = {true, true, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, true, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt1", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -177,12 +175,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: DatabaseCorruptionHandleTest002
-  * @tc.desc: Get kv store through different parameters for the same storeID.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseCorruptionHandleTest002
+ * @tc.desc: Get kv store through different parameters for the same storeID.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTest002, TestSize.Level1)
 {
     /**
@@ -196,7 +194,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     int errCode = passwd.SetValue(randomPassword.data(), randomPassword.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate::Option option = {true, false, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, false, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt2", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_EQ(PutDataIntoDatabaseMultiVer(g_kvDelegatePtr), OK);
@@ -204,7 +202,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     g_kvDelegatePtr = nullptr;
 #endif // OMIT_MULTI_VER
 
-    KvStoreNbDelegate::Option nbOption = {true, false, false, CipherType::DEFAULT, passwd};
+    KvStoreNbDelegate::Option nbOption = { true, false, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt3", nbOption, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_EQ(PutDataIntoDatabaseSingleVer(g_kvNbDelegatePtr), OK);
@@ -218,7 +216,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
 #ifndef OMIT_MULTI_VER
     filePath = GetKvStoreDirectory("corrupt2", DBConstant::DB_TYPE_MULTI_VER);
     DistributedDBToolsUnitTest::ModifyDatabaseFile(filePath);
-#endif // OMIT_MULTI_VER
+#endif                                                                          // OMIT_MULTI_VER
     filePath = GetKvStoreDirectory("corrupt3", DBConstant::DB_TYPE_SINGLE_VER); // single ver database.
     DistributedDBToolsUnitTest::ModifyDatabaseFile(filePath);
     KvStoreCorruptInfo corruptInfo;
@@ -249,12 +247,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
 }
 
 /**
-  * @tc.name: DatabaseCorruptionHandleTest003
-  * @tc.desc: Test the CloseKvStore Interface and check whether the database file can be closed.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseCorruptionHandleTest003
+ * @tc.desc: Test the CloseKvStore Interface and check whether the database file can be closed.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTest003, TestSize.Level1)
 {
     /**
@@ -268,12 +266,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     int errCode = passwd.SetValue(randomPassword.data(), randomPassword.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate::Option option = {true, true, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, true, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt4", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_EQ(PutDataIntoDatabaseMultiVer(g_kvDelegatePtr), OK);
 #endif // OMIT_MULTI_VER
-    KvStoreNbDelegate::Option nbOption = {true, false, false, CipherType::DEFAULT, passwd};
+    KvStoreNbDelegate::Option nbOption = { true, false, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt5", nbOption, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_EQ(PutDataIntoDatabaseSingleVer(g_kvNbDelegatePtr), OK);
@@ -281,7 +279,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     /**
      * @tc.steps: step4. Modify the database file.
      */
-    std::string  filePath;
+    std::string filePath;
 #ifndef OMIT_MULTI_VER
     filePath = GetKvStoreDirectory("corrupt4", DBConstant::DB_TYPE_LOCAL); // local database.
     DistributedDBToolsUnitTest::ModifyDatabaseFile(filePath);
@@ -320,12 +318,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
 }
 
 /**
-  * @tc.name: DatabaseCorruptionHandleTest004
-  * @tc.desc: Test the DeleteKvStore Interface and check whether the database files can be removed.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseCorruptionHandleTest004
+ * @tc.desc: Test the DeleteKvStore Interface and check whether the database files can be removed.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTest004, TestSize.Level1)
 {
     /**
@@ -339,7 +337,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     int errCode = passwd.SetValue(randomPassword.data(), randomPassword.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
 
-    KvStoreNbDelegate::Option nbOption = {true, false, false, CipherType::DEFAULT, passwd};
+    KvStoreNbDelegate::Option nbOption = { true, false, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt7", nbOption, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_EQ(PutDataIntoDatabaseSingleVer(g_kvNbDelegatePtr), OK);
@@ -368,7 +366,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     ASSERT_NE(PutDataIntoDatabaseSingleVer(g_kvNbDelegatePtr), OK);
     infoSize++;
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_CALLBACK_TIME));
-    EXPECT_EQ(corruptInfo.GetDatabaseInfoSize(), 0UL); // no callback
+    EXPECT_EQ(corruptInfo.GetDatabaseInfoSize(), 0UL);             // no callback
     EXPECT_TRUE(corruptInfoNew.GetDatabaseInfoSize() >= infoSize); // 2 more callback
     EXPECT_EQ(corruptInfoNew.IsDataBaseCorrupted(APP_NAME, USER_NAME, "corrupt7"), true);
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
@@ -378,12 +376,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: DatabaseCorruptionHandleTest005
-  * @tc.desc: Test the DeleteKvStore Interface and check whether the database files can be removed.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseCorruptionHandleTest005
+ * @tc.desc: Test the DeleteKvStore Interface and check whether the database files can be removed.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTest005, TestSize.Level1)
 {
     /**
@@ -396,7 +394,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     DistributedDBToolsUnitTest::GetRandomKeyValue(randomPassword, PASSWD_SIZE);
     int errCode = passwd.SetValue(randomPassword.data(), randomPassword.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    KvStoreDelegate::Option option = {true, true, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, true, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore("corrupt6", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_EQ(PutDataIntoDatabaseMultiVer(g_kvDelegatePtr), OK);
@@ -414,10 +412,10 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     KvStoreCorruptInfo corruptInfo;
     KvStoreCorruptInfo corruptInfoNew;
     auto notifier = bind(&KvStoreCorruptInfo::CorruptCallBack, &corruptInfo, std::placeholders::_1,
-                         std::placeholders::_2, std::placeholders::_3);
+        std::placeholders::_2, std::placeholders::_3);
     g_mgr.SetKvStoreCorruptionHandler(notifier);
     auto notifierNew = bind(&KvStoreCorruptInfo::CorruptCallBack, &corruptInfoNew, std::placeholders::_1,
-                            std::placeholders::_2, std::placeholders::_3);
+        std::placeholders::_2, std::placeholders::_3);
     g_mgr.SetKvStoreCorruptionHandler(notifierNew);
     /**
      * @tc.steps: step5. Re-obtain the kvStore.
@@ -433,17 +431,17 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseCorruptionHandleTes
     infoSize++;
 
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_CALLBACK_TIME));
-    EXPECT_EQ(corruptInfo.GetDatabaseInfoSize(), 0UL); // no callback
+    EXPECT_EQ(corruptInfo.GetDatabaseInfoSize(), 0UL);             // no callback
     EXPECT_TRUE(corruptInfoNew.GetDatabaseInfoSize() >= infoSize); // 2 more callback
 }
 #endif // OMIT_MULTI_VER
 
 namespace {
-const uint32_t MODIFY_SIZE = 12; // Modify size is 12 * sizeof(uint32_t);
+const uint32_t MODIFY_SIZE = 12;          // Modify size is 12 * sizeof(uint32_t);
 const uint32_t MODIFY_VALUE = 0xF3F3F3F3; // random value, make sure to destroy the page header.
-void TestDatabaseIntegrityCheckOption(const std::string &storeId, bool isEncrypted)
+void TestDatabaseIntegrityCheckOption(const std::string& storeId, bool isEncrypted)
 {
-    KvStoreNbDelegate::Option nbOption = {true, false, isEncrypted};
+    KvStoreNbDelegate::Option nbOption = { true, false, isEncrypted };
     nbOption.isNeedIntegrityCheck = false;
     nbOption.isNeedRmCorruptedDb = false;
     if (isEncrypted) {
@@ -518,15 +516,15 @@ void TestDatabaseIntegrityCheckOption(const std::string &storeId, bool isEncrypt
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
-}
+} // namespace
 
 /**
-  * @tc.name: DatabaseIntegrityCheck001
-  * @tc.desc: Test the integrity check option.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseIntegrityCheck001
+ * @tc.desc: Test the integrity check option.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseIntegrityCheck001, TestSize.Level2)
 {
     LOGI("Begin to check the unencrypted database");
@@ -537,16 +535,16 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseIntegrityCheck001, 
 }
 
 /**
-  * @tc.name: DatabaseIntegrityCheck002
-  * @tc.desc: Test the integrity check interface.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487C SR000D4878
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: DatabaseIntegrityCheck002
+ * @tc.desc: Test the integrity check interface.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487C SR000D4878
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseIntegrityCheck002, TestSize.Level1)
 {
     CipherPassword passwd;
-    KvStoreNbDelegate::Option nbOption = {true, false, false, CipherType::DEFAULT, passwd};
+    KvStoreNbDelegate::Option nbOption = { true, false, false, CipherType::DEFAULT, passwd };
     nbOption.isNeedIntegrityCheck = true;
     nbOption.isNeedRmCorruptedDb = true;
     auto filePath = GetKvStoreDirectory("integrity021", DBConstant::DB_TYPE_SINGLE_VER);
@@ -569,7 +567,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseCorruptTest, DatabaseIntegrityCheck002, 
     DistributedDBToolsUnitTest::GetRandomKeyValue(randomPassword, PASSWD_SIZE);
     int errCode = passwd.SetValue(randomPassword.data(), randomPassword.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    nbOption = {true, false, true, CipherType::DEFAULT, passwd};
+    nbOption = { true, false, true, CipherType::DEFAULT, passwd };
     nbOption.isNeedIntegrityCheck = true;
     nbOption.isNeedRmCorruptedDb = true;
     filePath = GetKvStoreDirectory("integrity022", DBConstant::DB_TYPE_SINGLE_VER);

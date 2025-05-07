@@ -21,7 +21,7 @@
 namespace OHOS::NetStack::Socket {
 SocketRemoteInfo::SocketRemoteInfo() : port_(0), size_(0) {}
 
-void SocketRemoteInfo::SetAddress(const std::string &address)
+void SocketRemoteInfo::SetAddress(const std::string& address)
 {
     address_ = address;
 }
@@ -47,12 +47,12 @@ void SocketRemoteInfo::SetSize(uint32_t size)
     size_ = size;
 }
 
-const std::string &SocketRemoteInfo::GetAddress() const
+const std::string& SocketRemoteInfo::GetAddress() const
 {
     return address_;
 }
 
-const std::string &SocketRemoteInfo::GetFamily() const
+const std::string& SocketRemoteInfo::GetFamily() const
 {
     return family_;
 }

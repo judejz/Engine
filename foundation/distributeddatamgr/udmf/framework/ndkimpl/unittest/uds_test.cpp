@@ -766,4 +766,4 @@ HWTEST_F(UdsTest, OH_UdsAppItem_SetAbilityName_001, TestSize.Level1)
     LOG_INFO(UDMF_TEST, "OH_UdsAppItem_SetAbilityName_001 end.");
 }
 
-}
+} // namespace OHOS::Test

@@ -33,10 +33,10 @@
 
 namespace OHOS::Ace::NG {
 
-using LoadPageCallback = std::function<bool(const std::string&,
-    const std::function<void(const std::string&, int32_t)>&)>;
+using LoadPageCallback =
+    std::function<bool(const std::string&, const std::function<void(const std::string&, int32_t)>&)>;
 using LoadPageByBufferCallback = std::function<bool(
-    const std::shared_ptr<std::vector<uint8_t>>& content,  const std::function<void(const std::string&, int32_t)>&)>;
+    const std::shared_ptr<std::vector<uint8_t>>& content, const std::function<void(const std::string&, int32_t)>&)>;
 using LoadCardCallback = std::function<bool(const std::string&, int64_t cardId, const std::string&)>;
 using LoadNamedRouterCallback = std::function<bool(const std::string&, bool isTriggeredByJs)>;
 using UpdateRootComponentCallback = std::function<bool()>;
@@ -196,8 +196,8 @@ protected:
     void CleanPageOverlay();
 
     // page operations
-    virtual void LoadPage(int32_t pageId, const RouterPageInfo& target,
-        bool needHideLast = true, bool needTransition = true, bool isPush = false);
+    virtual void LoadPage(int32_t pageId, const RouterPageInfo& target, bool needHideLast = true,
+        bool needTransition = true, bool isPush = false);
     void MovePageToFront(int32_t index, const RefPtr<FrameNode>& pageNode, const RouterPageInfo& target,
         bool needHideLast, bool forceShowCurrent = false, bool needTransition = true);
     void PopPage(const std::string& params, bool needShowNext, bool needTransition);

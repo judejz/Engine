@@ -105,7 +105,6 @@ std::shared_ptr<Context> JSAbility::GetContext(napi_env env, napi_value value)
     return GetStageModeContext(env, value);
 }
 
-
 std::shared_ptr<Context> JSAbility::GetStageModeContext(napi_env env, napi_value value)
 {
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
@@ -121,13 +120,11 @@ std::shared_ptr<Context> JSAbility::GetStageModeContext(napi_env env, napi_value
 #endif
 }
 
-
 std::shared_ptr<Context> JSAbility::GetCurrentAbility(napi_env env, napi_value value)
 {
     LOG_ERROR("Get context as feature ability mode.");
     return std::make_shared<Context>();
 }
-
 
 bool Context::IsHasProxyDataConfig() const
 {
@@ -139,7 +136,7 @@ bool Context::IsStageMode() const
     return isStageMode_;
 }
 
-int Context::GetSystemDatabaseDir(const std::string &dataGroupId, std::string &databaseDir)
+int Context::GetSystemDatabaseDir(const std::string& dataGroupId, std::string& databaseDir)
 {
     databaseDir = databaseDir_;
     return 0;

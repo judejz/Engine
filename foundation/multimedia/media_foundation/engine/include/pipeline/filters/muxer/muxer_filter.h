@@ -31,14 +31,11 @@ public:
 
     void Init(EventReceiver* receiver, FilterCallback* callback) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     ErrorCode SetOutputFormat(std::string containerMime);
     ErrorCode AddTrack(std::shared_ptr<InPort>& trackPort);
@@ -48,6 +45,7 @@ public:
     ErrorCode SendEos();
     ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
     ErrorCode Start() override;
+
 private:
     class MuxerDataSink : public Plugin::DataSinkHelper {
     public:
@@ -75,20 +73,19 @@ private:
     std::string containerMime_ {};
     std::vector<TrackInfo> trackInfos_ {};
     std::shared_ptr<Plugin::Muxer> plugin_ {};
-    std::shared_ptr<Plugin::PluginInfo> targetPluginInfo_ {nullptr};
-    std::shared_ptr<DataSpliter> dataSpliter_{};
+    std::shared_ptr<Plugin::PluginInfo> targetPluginInfo_ { nullptr };
+    std::shared_ptr<DataSpliter> dataSpliter_ {};
     std::vector<std::pair<std::string, Capability>> capabilityCache_ {};
     std::vector<std::pair<std::string, Plugin::Meta>> metaCache_ {};
-    bool hasWriteHeader_ {false};
+    bool hasWriteHeader_ { false };
     std::shared_ptr<MuxerDataSink> muxerDataSink_;
 
     OSAL::Mutex pushDataMutex_;
-    bool eos_ {false};
-    std::atomic<int> eosTrackCnt {0};
+    bool eos_ { false };
+    std::atomic<int> eosTrackCnt { 0 };
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_PIPELINE_MUXER_FILTER_H
-

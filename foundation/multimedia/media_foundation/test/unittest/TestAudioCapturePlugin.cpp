@@ -32,7 +32,7 @@ using namespace AudioStandard;
 
 class AudioCaptureCallback : public Callback {
 public:
-    void OnEvent(const PluginEvent &event)
+    void OnEvent(const PluginEvent& event)
     {
         ASSERT_TRUE(static_cast<int>(event.type) >= 0);
         ASSERT_TRUE(static_cast<int>(event.type) <= MAX_TYPE);

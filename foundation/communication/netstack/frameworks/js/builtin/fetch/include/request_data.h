@@ -25,25 +25,25 @@ class RequestData {
 public:
     RequestData();
 
-    void SetUrl(const std::string &urlPara);
+    void SetUrl(const std::string& urlPara);
 
-    void SetMethod(const std::string &methodPara);
+    void SetMethod(const std::string& methodPara);
 
-    void SetHeader(const std::string &key, const std::string &val);
+    void SetHeader(const std::string& key, const std::string& val);
 
-    void SetBody(const std::string &bodyPara);
+    void SetBody(const std::string& bodyPara);
 
-    void SetResponseType(const std::string &respType);
+    void SetResponseType(const std::string& respType);
 
-    [[nodiscard]] const std::string &GetUrl() const;
+    [[nodiscard]] const std::string& GetUrl() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeader() const;
 
-    [[nodiscard]] const std::string &GetMethod() const;
+    [[nodiscard]] const std::string& GetMethod() const;
 
-    [[nodiscard]] const std::string &GetBody() const;
+    [[nodiscard]] const std::string& GetBody() const;
 
-    [[nodiscard]] const std::string &GetResponseType() const;
+    [[nodiscard]] const std::string& GetResponseType() const;
 
 private:
     std::string url;

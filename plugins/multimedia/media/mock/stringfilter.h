@@ -25,9 +25,9 @@ public:
     StringFilter();
     ~StringFilter() {}
     // Transform special char to escaped form ("lookup table" method)
-    std::string EscapeToRaw(const std::string &text);
+    std::string EscapeToRaw(const std::string& text);
     // Check lexical ("finite state machine" method)
-    bool IsValidName(const std::string &text, unsigned int maxSize);
+    bool IsValidName(const std::string& text, unsigned int maxSize);
     static StringFilter& GetInstance();
 
 private:

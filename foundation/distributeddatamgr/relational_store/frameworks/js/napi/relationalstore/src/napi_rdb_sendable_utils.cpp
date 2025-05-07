@@ -26,7 +26,7 @@ namespace OHOS::AppDataMgrJsKit {
 namespace JSUtils {
 
 template<>
-napi_value Convert2Sendable(napi_env env, const Asset &value)
+napi_value Convert2Sendable(napi_env env, const Asset& value)
 {
     auto outputStatus = value.status & ~0xF0000000;
     std::vector<napi_property_descriptor> descriptors = {
@@ -46,25 +46,25 @@ napi_value Convert2Sendable(napi_env env, const Asset &value)
 }
 
 template<>
-napi_value Convert2Sendable(napi_env env, const RowEntity &rowEntity)
+napi_value Convert2Sendable(napi_env env, const RowEntity& rowEntity)
 {
     napi_value map = nullptr;
     NAPI_CALL_RETURN_ERR(napi_create_sendable_map(env, &map), nullptr);
-    auto &values = rowEntity.Get();
-    for (auto const &[key, value] : values) {
+    auto& values = rowEntity.Get();
+    for (auto const& [key, value] : values) {
         NAPI_CALL_RETURN_ERR(napi_map_set_named_property(env, map, key.c_str(), Convert2Sendable(env, value)), nullptr);
     }
     return map;
 }
 
 template<>
-napi_value Convert2Sendable(napi_env env, const ValueObject &value)
+napi_value Convert2Sendable(napi_env env, const ValueObject& value)
 {
     return Convert2Sendable(env, value.value);
 }
 
 template<>
-napi_value Convert2Sendable(napi_env env, const BigInt &value)
+napi_value Convert2Sendable(napi_env env, const BigInt& value)
 {
     return Convert2JSValue(env, value);
 }

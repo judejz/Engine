@@ -18,6 +18,5 @@
 #include "native_value.h"
 
 namespace OHOS::Rosen {
-namespace Drawing {
-} // namespace Drawing
+namespace Drawing {} // namespace Drawing
 } // namespace OHOS::Rosen

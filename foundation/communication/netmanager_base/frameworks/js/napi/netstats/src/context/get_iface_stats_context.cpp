@@ -24,14 +24,14 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *IFACE = "iface";
-constexpr const char *START_TIME = "startTime";
-constexpr const char *END_TIME = "endTime";
+constexpr const char* IFACE = "iface";
+constexpr const char* START_TIME = "startTime";
+constexpr const char* END_TIME = "endTime";
 } // namespace
 
-GetIfaceStatsContext::GetIfaceStatsContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+GetIfaceStatsContext::GetIfaceStatsContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void GetIfaceStatsContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetIfaceStatsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -44,18 +44,18 @@ void GetIfaceStatsContext::ParseParams(napi_value *params, size_t paramsCount)
     bool hasEnd = NapiUtils::HasNamedProperty(GetEnv(), params[ARG_INDEX_0], END_TIME);
     if (!(hasIface && hasStart && hasEnd)) {
         NETMANAGER_BASE_LOGE("param error hasIface is %{public}d, hasStart is %{public}d, hasEnd is %{public}d",
-                             hasIface, hasStart, hasEnd);
+            hasIface, hasStart, hasEnd);
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
         SetNeedThrowException(true);
         return;
     }
 
-    bool checkIfaceType = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0],
-                                                                                        IFACE)) == napi_string;
-    bool checkStartType = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0],
-                                                                                        START_TIME)) == napi_number;
-    bool checkEndType = NapiUtils::GetValueType(GetEnv(), NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0],
-                                                                                      END_TIME)) == napi_number;
+    bool checkIfaceType = NapiUtils::GetValueType(GetEnv(),
+                              NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], IFACE)) == napi_string;
+    bool checkStartType = NapiUtils::GetValueType(GetEnv(),
+                              NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], START_TIME)) == napi_number;
+    bool checkEndType = NapiUtils::GetValueType(GetEnv(),
+                            NapiUtils::GetNamedProperty(GetEnv(), params[ARG_INDEX_0], END_TIME)) == napi_number;
     if (!(checkIfaceType && checkStartType && checkEndType)) {
         NETMANAGER_BASE_LOGE("param napi_type error");
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -74,7 +74,7 @@ void GetIfaceStatsContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool GetIfaceStatsContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetIfaceStatsContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object;
@@ -111,7 +111,7 @@ std::string GetIfaceStatsContext::GetInterfaceName() const
     return interfaceName_;
 }
 
-NetStatsInfo &GetIfaceStatsContext::GetStatsInfo()
+NetStatsInfo& GetIfaceStatsContext::GetStatsInfo()
 {
     return statsInfo_;
 }

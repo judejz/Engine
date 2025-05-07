@@ -18,17 +18,14 @@
 
 namespace OHOS::NativeRdb {
 
-std::string RdbRadar::hostPkg_{ "" };
+std::string RdbRadar::hostPkg_ { "" };
 std::mutex RdbRadar::mutex_;
 
-RdbRadar::RdbRadar(Scene scene, const char *funcName, std::string bundleName)
+RdbRadar::RdbRadar(Scene scene, const char* funcName, std::string bundleName)
     : scene_(scene), funcName_(funcName), bundleName_(bundleName)
-{
-}
+{}
 
-RdbRadar::~RdbRadar()
-{
-}
+RdbRadar::~RdbRadar() {}
 
 RdbRadar& RdbRadar::operator=(int errCode)
 {
@@ -51,4 +48,4 @@ std::string RdbRadar::GetHostPkgInfo()
 {
     return "";
 }
-}
+} // namespace OHOS::NativeRdb

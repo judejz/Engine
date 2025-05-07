@@ -49,8 +49,8 @@ public:
 
     static std::string ChangeToFile(const std::string_view fileName);
     static std::string GetIp(std::string ip);
-    static bool CheckCaFileExistence(const char *function);
-    static bool CheckCaPathChainExistence(const char *function);
+    static bool CheckCaFileExistence(const char* function);
+    static bool CheckCaPathChainExistence(const char* function);
 };
 
 class TlsSocketTest : public testing::Test {

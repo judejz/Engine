@@ -46,23 +46,23 @@ public:
      * @brief Would called when kvstore data change.
      *
      * client should override this function to receive change notification.
-    */
-    API_EXPORT virtual void OnChange(const ChangeNotification &changeNotification) {}
+     */
+    API_EXPORT virtual void OnChange(const ChangeNotification& changeNotification) {}
 
     /**
      * @brief Would called when kvstore data change.
      *
      * client should override this function to receive change notification.
-    */
-    API_EXPORT virtual void OnChange(const DataOrigin &origin, Keys &&keys) {}
+     */
+    API_EXPORT virtual void OnChange(const DataOrigin& origin, Keys&& keys) {}
 
     /**
      * @brief Would called when switch data change.
      *
      * client should override this function to receive change notification.
      */
-    API_EXPORT virtual void OnSwitchChange(const SwitchNotification &notification) {}
+    API_EXPORT virtual void OnSwitchChange(const SwitchNotification& notification) {}
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_OBSERVER_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_OBSERVER_H

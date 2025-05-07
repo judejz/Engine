@@ -42,13 +42,13 @@ public:
 
 private:
     std::string url_ {};
-    PlayListChangeCallback* callback_ {nullptr};
+    PlayListChangeCallback* callback_ { nullptr };
     std::shared_ptr<M3U8MasterPlaylist> master_;
     std::shared_ptr<M3U8VariantStream> currentVariant_;
     std::shared_ptr<M3U8VariantStream> previousVariant_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

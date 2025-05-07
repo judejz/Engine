@@ -17,7 +17,7 @@
 #define WRAPPER_LISTENER_H
 
 #include "ffrt.h"
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 
 namespace OHOS {
 namespace nmd {
@@ -47,11 +47,11 @@ private:
     static constexpr uint32_t PIPE_SIZE = 2;
     int32_t socket_;
     ffrt::mutex clientsLock_;
-    int32_t pipe_[PIPE_SIZE] = {0};
+    int32_t pipe_[PIPE_SIZE] = { 0 };
     RecvFunc startReceiveFunc_;
 
     void Listen();
-    static void ListenThread(WrapperListener *listener);
+    static void ListenThread(WrapperListener* listener);
 };
 } // namespace nmd
 } // namespace OHOS

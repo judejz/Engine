@@ -102,10 +102,10 @@ struct AccessArgs {
     int flag = DEFAULT_FLAG;
 };
 
-static int UvAccess(const string &path, int mode)
+static int UvAccess(const string& path, int mode)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup) *> access_req = {new uv_fs_t,
-        CommonFunc::fs_req_cleanup};
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> access_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!access_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -114,7 +114,7 @@ static int UvAccess(const string &path, int mode)
 }
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-static bool IsCloudOrDistributedFilePath(const string &path)
+static bool IsCloudOrDistributedFilePath(const string& path)
 {
     return path.find(CLOUDDISK_FILE_PREFIX) == 0 || path.find(DISTRIBUTED_FILE_PREFIX) == 0;
 }
@@ -159,11 +159,11 @@ static string GetSelfBundleName()
     return bundleInfo.name;
 }
 
-static int HandleLocalCheck(const string &path, int mode)
+static int HandleLocalCheck(const string& path, int mode)
 {
     // check if the file of /data/storage/el2/cloud is on the local
     if (path.find(CLOUDDISK_FILE_PREFIX) == 0) {
-        char val[2] = {'\0'};
+        char val[2] = { '\0' };
         if (getxattr(path.c_str(), CLOUD_FILE_LOCATION.c_str(), val, sizeof(val)) < 0) {
             HILOGI("get cloud file location fail, err: %{public}d", errno);
             return errno;
@@ -190,7 +190,7 @@ static int HandleLocalCheck(const string &path, int mode)
 }
 #endif
 
-static int AccessCore(const string &path, int mode, int flag = DEFAULT_FLAG)
+static int AccessCore(const string& path, int mode, int flag = DEFAULT_FLAG)
 {
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
     if (flag == LOCAL_FLAG && IsCloudOrDistributedFilePath(path)) {
@@ -200,7 +200,7 @@ static int AccessCore(const string &path, int mode, int flag = DEFAULT_FLAG)
     return UvAccess(path, mode);
 }
 
-static int GetMode(NVal secondVar, bool *hasMode)
+static int GetMode(NVal secondVar, bool* hasMode)
 {
     if (secondVar.TypeIs(napi_number)) {
         bool succ = false;
@@ -215,7 +215,7 @@ static int GetMode(NVal secondVar, bool *hasMode)
     return -1;
 }
 
-static bool GetAccessArgs(napi_env env, const NFuncArg &funcArg, AccessArgs &args)
+static bool GetAccessArgs(napi_env env, const NFuncArg& funcArg, AccessArgs& args)
 {
     auto [succ, path, ignore] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
@@ -335,8 +335,8 @@ napi_value PropNExporter::Unlink(napi_env env, napi_callback_info info)
     }
 
     auto cbExec = [path = string(tmp.get())]() -> NError {
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> unlink_req = {
-            new uv_fs_t, CommonFunc::fs_req_cleanup };
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> unlink_req = { new uv_fs_t,
+            CommonFunc::fs_req_cleanup };
         if (!unlink_req) {
             HILOGE("Failed to request heap memory.");
             return NError(ENOMEM);
@@ -381,8 +381,8 @@ napi_value PropNExporter::UnlinkSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> unlink_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> unlink_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!unlink_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -398,10 +398,10 @@ napi_value PropNExporter::UnlinkSync(napi_env env, napi_callback_info info)
     return NVal::CreateUndefined(env).val_;
 }
 
-static int MkdirCore(const string &path)
+static int MkdirCore(const string& path)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> mkdir_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> mkdir_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!mkdir_req) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -409,7 +409,7 @@ static int MkdirCore(const string &path)
     return uv_fs_mkdir(nullptr, mkdir_req.get(), path.c_str(), DIR_DEFAULT_PERM, nullptr);
 }
 
-static NError MkdirExec(const string &path, bool recursion, bool hasOption)
+static NError MkdirExec(const string& path, bool recursion, bool hasOption)
 {
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
     if (hasOption) {
@@ -481,8 +481,8 @@ napi_value PropNExporter::Mkdir(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_MKDIR_NAME, cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[funcArg.GetArgc() - 1]);
@@ -547,20 +547,19 @@ napi_value PropNExporter::ReadSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t offset = -1;
-    tie(succ, buf, len, offset) =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
+    tie(succ, buf, len, offset) = CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
     if (!succ) {
         HILOGE("Failed to resolve buf and options");
         NError(EINVAL).ThrowErr(env);
         return nullptr;
     }
 
-    uv_buf_t buffer = uv_buf_init(static_cast<char *>(buf), static_cast<unsigned int>(len));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    uv_buf_t buffer = uv_buf_init(static_cast<char*>(buf), static_cast<unsigned int>(len));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!read_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -576,11 +575,11 @@ napi_value PropNExporter::ReadSync(napi_env env, napi_callback_info info)
     return NVal::CreateInt64(env, static_cast<int64_t>(ret)).val_;
 }
 
-static NError ReadExec(shared_ptr<AsyncIOReadArg> arg, char *buf, size_t len, int32_t fd, int64_t offset)
+static NError ReadExec(shared_ptr<AsyncIOReadArg> arg, char* buf, size_t len, int32_t fd, int64_t offset)
 {
     uv_buf_t buffer = uv_buf_init(buf, len);
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!read_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -607,7 +606,7 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int32_t fd = 0;
     int64_t offset = -1;
@@ -618,8 +617,7 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    tie(succ, buf, len, offset) =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
+    tie(succ, buf, len, offset) = CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
     if (!succ) {
         HILOGE("Failed to resolve buf and options");
         NError(EINVAL).ThrowErr(env);
@@ -633,7 +631,7 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
         return nullptr;
     }
     auto cbExec = [arg, buf, len, fd, offset]() -> NError {
-        return ReadExec(arg, static_cast<char *>(buf), len, fd, offset);
+        return ReadExec(arg, static_cast<char*>(buf), len, fd, offset);
     };
 
     auto cbCompl = [arg](napi_env env, NError err) -> NVal {
@@ -644,8 +642,8 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_READ_NAME, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);
@@ -654,11 +652,11 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
     }
 }
 
-static NError WriteExec(shared_ptr<AsyncIOWrtieArg> arg, char *buf, size_t len, int32_t fd, int64_t offset)
+static NError WriteExec(shared_ptr<AsyncIOWrtieArg> arg, char* buf, size_t len, int32_t fd, int64_t offset)
 {
     uv_buf_t buffer = uv_buf_init(buf, static_cast<unsigned int>(len));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!write_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -681,7 +679,7 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto[succ, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+    auto [succ, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
     if (!succ || fd < 0) {
         HILOGE("Invalid fd from JS first argument");
         NError(EINVAL).ThrowErr(env);
@@ -689,7 +687,7 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
     }
 
     unique_ptr<char[]> bufGuard = nullptr;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t offset = -1;
     tie(succ, bufGuard, buf, len, offset) =
@@ -707,7 +705,7 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
         return nullptr;
     }
     auto cbExec = [arg, buf, len, fd = fd, offset]() -> NError {
-        return WriteExec(arg, static_cast<char *>(buf), len, fd, offset);
+        return WriteExec(arg, static_cast<char*>(buf), len, fd, offset);
     };
 
     auto cbCompl = [arg](napi_env env, NError err) -> NVal {
@@ -719,8 +717,8 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_WRITE_NAME, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);
@@ -747,7 +745,7 @@ napi_value PropNExporter::WriteSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t offset = -1;
     unique_ptr<char[]> bufGuard = nullptr;
@@ -758,9 +756,9 @@ napi_value PropNExporter::WriteSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    uv_buf_t buffer = uv_buf_init(static_cast<char *>(buf), static_cast<unsigned int>(len));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    uv_buf_t buffer = uv_buf_init(static_cast<char*>(buf), static_cast<unsigned int>(len));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!write_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -778,42 +776,35 @@ napi_value PropNExporter::WriteSync(napi_env env, napi_callback_info info)
 bool PropNExporter::ExportSync()
 {
     return exports_.AddProp({
-        NVal::DeclareNapiFunction("accessSync", AccessSync),
-        NVal::DeclareNapiFunction("closeSync", Close::Sync),
-        NVal::DeclareNapiFunction("fdatasyncSync", Fdatasync::Sync),
-        NVal::DeclareNapiFunction("fsyncSync", Fsync::Sync),
-        NVal::DeclareNapiFunction("lstatSync", Lstat::Sync),
-        NVal::DeclareNapiFunction("mkdirSync", MkdirSync),
-        NVal::DeclareNapiFunction("mkdtempSync", Mkdtemp::Sync),
-        NVal::DeclareNapiFunction("openSync", Open::Sync),
-        NVal::DeclareNapiFunction("readSync", ReadSync),
-        NVal::DeclareNapiFunction("renameSync", Rename::Sync),
-        NVal::DeclareNapiFunction("rmdirSync", Rmdirent::Sync),
-        NVal::DeclareNapiFunction("statSync", Stat::Sync),
-        NVal::DeclareNapiFunction("truncateSync", Truncate::Sync),
-        NVal::DeclareNapiFunction("unlinkSync", UnlinkSync),
-        NVal::DeclareNapiFunction("utimes", Utimes::Sync),
-        NVal::DeclareNapiFunction("writeSync", WriteSync),
+        NVal::DeclareNapiFunction("accessSync", AccessSync), NVal::DeclareNapiFunction("closeSync", Close::Sync),
+            NVal::DeclareNapiFunction("fdatasyncSync", Fdatasync::Sync),
+            NVal::DeclareNapiFunction("fsyncSync", Fsync::Sync), NVal::DeclareNapiFunction("lstatSync", Lstat::Sync),
+            NVal::DeclareNapiFunction("mkdirSync", MkdirSync), NVal::DeclareNapiFunction("mkdtempSync", Mkdtemp::Sync),
+            NVal::DeclareNapiFunction("openSync", Open::Sync), NVal::DeclareNapiFunction("readSync", ReadSync),
+            NVal::DeclareNapiFunction("renameSync", Rename::Sync),
+            NVal::DeclareNapiFunction("rmdirSync", Rmdirent::Sync), NVal::DeclareNapiFunction("statSync", Stat::Sync),
+            NVal::DeclareNapiFunction("truncateSync", Truncate::Sync),
+            NVal::DeclareNapiFunction("unlinkSync", UnlinkSync), NVal::DeclareNapiFunction("utimes", Utimes::Sync),
+            NVal::DeclareNapiFunction("writeSync", WriteSync),
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-        NVal::DeclareNapiFunction("copyDirSync", CopyDir::Sync),
-        NVal::DeclareNapiFunction("copyFileSync", CopyFile::Sync),
-        NVal::DeclareNapiFunction("createRandomAccessFileSync", CreateRandomAccessFile::Sync),
-        NVal::DeclareNapiFunction("createStreamSync", CreateStream::Sync),
-        NVal::DeclareNapiFunction("createReadStream", CreateStreamRw::Read),
-        NVal::DeclareNapiFunction("createWriteStream", CreateStreamRw::Write),
-        NVal::DeclareNapiFunction("dup", Dup::Sync),
-        NVal::DeclareNapiFunction("fdopenStreamSync", FdopenStream::Sync),
-        NVal::DeclareNapiFunction("listFileSync", ListFile::Sync),
-        NVal::DeclareNapiFunction("lseek", Lseek::Sync),
-        NVal::DeclareNapiFunction("moveDirSync", MoveDir::Sync),
-        NVal::DeclareNapiFunction("moveFileSync", Move::Sync),
-        NVal::DeclareNapiFunction("readLinesSync", ReadLines::Sync),
-        NVal::DeclareNapiFunction("readTextSync", ReadText::Sync),
-        NVal::DeclareNapiFunction("symlinkSync", Symlink::Sync),
-        NVal::DeclareNapiFunction("setxattrSync", Xattr::SetSync),
-        NVal::DeclareNapiFunction("getxattrSync", Xattr::GetSync),
-        NVal::DeclareNapiFunction("setxattr", Xattr::SetAsync),
-        NVal::DeclareNapiFunction("getxattr", Xattr::GetAsync),
+            NVal::DeclareNapiFunction("copyDirSync", CopyDir::Sync),
+            NVal::DeclareNapiFunction("copyFileSync", CopyFile::Sync),
+            NVal::DeclareNapiFunction("createRandomAccessFileSync", CreateRandomAccessFile::Sync),
+            NVal::DeclareNapiFunction("createStreamSync", CreateStream::Sync),
+            NVal::DeclareNapiFunction("createReadStream", CreateStreamRw::Read),
+            NVal::DeclareNapiFunction("createWriteStream", CreateStreamRw::Write),
+            NVal::DeclareNapiFunction("dup", Dup::Sync),
+            NVal::DeclareNapiFunction("fdopenStreamSync", FdopenStream::Sync),
+            NVal::DeclareNapiFunction("listFileSync", ListFile::Sync), NVal::DeclareNapiFunction("lseek", Lseek::Sync),
+            NVal::DeclareNapiFunction("moveDirSync", MoveDir::Sync),
+            NVal::DeclareNapiFunction("moveFileSync", Move::Sync),
+            NVal::DeclareNapiFunction("readLinesSync", ReadLines::Sync),
+            NVal::DeclareNapiFunction("readTextSync", ReadText::Sync),
+            NVal::DeclareNapiFunction("symlinkSync", Symlink::Sync),
+            NVal::DeclareNapiFunction("setxattrSync", Xattr::SetSync),
+            NVal::DeclareNapiFunction("getxattrSync", Xattr::GetSync),
+            NVal::DeclareNapiFunction("setxattr", Xattr::SetAsync),
+            NVal::DeclareNapiFunction("getxattr", Xattr::GetAsync),
 #endif
     });
 }
@@ -821,37 +812,28 @@ bool PropNExporter::ExportSync()
 bool PropNExporter::ExportAsync()
 {
     return exports_.AddProp({
-        NVal::DeclareNapiFunction("access", Access),
-        NVal::DeclareNapiFunction("close", Close::Async),
-        NVal::DeclareNapiFunction("fdatasync", Fdatasync::Async),
-        NVal::DeclareNapiFunction("fsync", Fsync::Async),
-        NVal::DeclareNapiFunction("lstat", Lstat::Async),
-        NVal::DeclareNapiFunction("mkdir", Mkdir),
-        NVal::DeclareNapiFunction("mkdtemp", Mkdtemp::Async),
-        NVal::DeclareNapiFunction("open", Open::Async),
-        NVal::DeclareNapiFunction("rename", Rename::Async),
-        NVal::DeclareNapiFunction("rmdir", Rmdirent::Async),
-        NVal::DeclareNapiFunction("stat", Stat::Async),
-        NVal::DeclareNapiFunction("truncate", Truncate::Async),
-        NVal::DeclareNapiFunction("read", Read),
-        NVal::DeclareNapiFunction("write", Write),
-        NVal::DeclareNapiFunction("unlink", Unlink),
+        NVal::DeclareNapiFunction("access", Access), NVal::DeclareNapiFunction("close", Close::Async),
+            NVal::DeclareNapiFunction("fdatasync", Fdatasync::Async), NVal::DeclareNapiFunction("fsync", Fsync::Async),
+            NVal::DeclareNapiFunction("lstat", Lstat::Async), NVal::DeclareNapiFunction("mkdir", Mkdir),
+            NVal::DeclareNapiFunction("mkdtemp", Mkdtemp::Async), NVal::DeclareNapiFunction("open", Open::Async),
+            NVal::DeclareNapiFunction("rename", Rename::Async), NVal::DeclareNapiFunction("rmdir", Rmdirent::Async),
+            NVal::DeclareNapiFunction("stat", Stat::Async), NVal::DeclareNapiFunction("truncate", Truncate::Async),
+            NVal::DeclareNapiFunction("read", Read), NVal::DeclareNapiFunction("write", Write),
+            NVal::DeclareNapiFunction("unlink", Unlink),
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-        NVal::DeclareNapiFunction("copyDir", CopyDir::Async),
-        NVal::DeclareNapiFunction("copyFile", CopyFile::Async),
-        NVal::DeclareNapiFunction("copy", Copy::Async),
-        NVal::DeclareNapiFunction("createRandomAccessFile", CreateRandomAccessFile::Async),
-        NVal::DeclareNapiFunction("createStream", CreateStream::Async),
-        NVal::DeclareNapiFunction("fdopenStream", FdopenStream::Async),
-        NVal::DeclareNapiFunction("listFile", ListFile::Async),
-        NVal::DeclareNapiFunction("moveDir", MoveDir::Async),
-        NVal::DeclareNapiFunction("moveFile", Move::Async),
-        NVal::DeclareNapiFunction("readLines", ReadLines::Async),
-        NVal::DeclareNapiFunction("readText", ReadText::Async),
-        NVal::DeclareNapiFunction("symlink", Symlink::Async),
-        NVal::DeclareNapiFunction("createWatcher", Watcher::CreateWatcher),
-        NVal::DeclareNapiFunction("connectDfs", ConnectDfs::Async),
-        NVal::DeclareNapiFunction("disconnectDfs", DisconnectDfs::Async),
+            NVal::DeclareNapiFunction("copyDir", CopyDir::Async),
+            NVal::DeclareNapiFunction("copyFile", CopyFile::Async), NVal::DeclareNapiFunction("copy", Copy::Async),
+            NVal::DeclareNapiFunction("createRandomAccessFile", CreateRandomAccessFile::Async),
+            NVal::DeclareNapiFunction("createStream", CreateStream::Async),
+            NVal::DeclareNapiFunction("fdopenStream", FdopenStream::Async),
+            NVal::DeclareNapiFunction("listFile", ListFile::Async),
+            NVal::DeclareNapiFunction("moveDir", MoveDir::Async), NVal::DeclareNapiFunction("moveFile", Move::Async),
+            NVal::DeclareNapiFunction("readLines", ReadLines::Async),
+            NVal::DeclareNapiFunction("readText", ReadText::Async),
+            NVal::DeclareNapiFunction("symlink", Symlink::Async),
+            NVal::DeclareNapiFunction("createWatcher", Watcher::CreateWatcher),
+            NVal::DeclareNapiFunction("connectDfs", ConnectDfs::Async),
+            NVal::DeclareNapiFunction("disconnectDfs", DisconnectDfs::Async),
 #endif
     });
 }

@@ -36,7 +36,7 @@ static const std::string RINGTONE_PLAYER_NAPI_CLASS_NAME = "RingtonePlayer";
 class RingtonePlayerNapi {
 public:
     static napi_value Init(napi_env env, napi_value exports);
-    static napi_value GetRingtonePlayerInstance(napi_env env, std::shared_ptr<RingtonePlayer> &ringtonePlayer);
+    static napi_value GetRingtonePlayerInstance(napi_env env, std::shared_ptr<RingtonePlayer>& ringtonePlayer);
 
     RingtonePlayerNapi();
     ~RingtonePlayerNapi();
@@ -46,9 +46,9 @@ private:
     static napi_value RingtonePlayerNapiConstructor(napi_env env, napi_callback_info info);
     static napi_value GetTitle(napi_env env, napi_callback_info info);
     static napi_value GetAudioRendererInfo(napi_env env, napi_callback_info info);
-    static void AsyncGetAudioRendererInfo(napi_env env, void *data);
+    static void AsyncGetAudioRendererInfo(napi_env env, void* data);
     static napi_value Configure(napi_env env, napi_callback_info info);
-    static void AsyncConfigure(napi_env env, void *data);
+    static void AsyncConfigure(napi_env env, void* data);
     static napi_value Start(napi_env env, napi_callback_info info);
     static napi_value Stop(napi_env env, napi_callback_info info);
     static napi_value Release(napi_env env, napi_callback_info info);
@@ -57,14 +57,14 @@ private:
     static napi_value Off(napi_env env, napi_callback_info info);
 
     static napi_value RegisterCallback(napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName);
-    static napi_value RegisterRingtonePlayerCallback(napi_env env, napi_value* argv, const std::string& cbName,
-        RingtonePlayerNapi *ringtonePlayerNapi);
+    static napi_value RegisterRingtonePlayerCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, RingtonePlayerNapi* ringtonePlayerNapi);
     static napi_value UnregisterCallback(napi_env env, napi_value jsThis, const std::string& cbName);
-    static void UnregisterRingtonePlayerCallback(RingtonePlayerNapi *ringtonePlayerNapi, const std::string& cbName);
+    static void UnregisterRingtonePlayerCallback(RingtonePlayerNapi* ringtonePlayerNapi, const std::string& cbName);
 
     static void CommonAsyncCallbackComplete(napi_env env, napi_status status, void* data);
-    static void GetTitleAsyncCallbackComplete(napi_env env, napi_status status, void *data);
-    static void GetAudioRendererInfoAsyncCallbackComplete(napi_env env, napi_status status, void *data);
+    static void GetTitleAsyncCallbackComplete(napi_env env, napi_status status, void* data);
+    static void GetAudioRendererInfoAsyncCallbackComplete(napi_env env, napi_status status, void* data);
 
     napi_env env_;
     std::shared_ptr<RingtonePlayer> ringtonePlayer_;
@@ -80,14 +80,14 @@ struct RingtonePlayerAsyncContext {
     napi_deferred deferred;
     napi_ref callbackRef;
     bool status;
-    RingtonePlayerNapi *objectInfo;
+    RingtonePlayerNapi* objectInfo;
     AudioStandard::ContentType contentType;
     AudioStandard::StreamUsage streamUsage;
     int32_t rendererFlags;
     float volume;
     bool loop;
     std::string title;
-    RingtoneState *ringtoneState;
+    RingtoneState* ringtoneState;
 };
 } // namespace Media
 } // namespace OHOS

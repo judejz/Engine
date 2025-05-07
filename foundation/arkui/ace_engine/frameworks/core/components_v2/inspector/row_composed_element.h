@@ -42,6 +42,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_ROW_COMPOSED_ELEMENT_H

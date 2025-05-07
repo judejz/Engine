@@ -37,7 +37,11 @@ public:
     std::tuple<int32_t, int64_t> WriteSync(char* buf, size_t len, int64_t offset);
     std::tuple<int32_t, int64_t> ReadSync(char* buf, size_t len, int64_t offset);
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
+
 private:
     std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> entity_;
 
@@ -50,7 +54,7 @@ private:
         return &runtimeType;
     }
 };
-} // OHOS::FileManagement::ModuleFileIO
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_IMPL_H

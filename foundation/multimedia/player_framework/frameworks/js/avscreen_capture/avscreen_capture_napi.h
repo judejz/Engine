@@ -34,7 +34,7 @@ const std::string STOP_RECORDING = "StopRecording";
 const std::string SKIP_PRIVACY_MODE = "SkipPrivacyMode";
 const std::string SET_MIC_ENABLE = "SetMicrophoneEnable";
 const std::string RELEASE = "Release";
-}
+} // namespace AVScreenCapturegOpt
 constexpr int32_t AVSCREENCAPTURE_DEFAULT_AUDIO_BIT_RATE = 96000;
 constexpr int32_t AVSCREENCAPTURE_DEFAULT_AUDIO_CHANNELS = 2;
 constexpr int32_t AVSCREENCAPTURE_DEFAULT_AUDIO_SAMPLE_RATE = 48000;
@@ -47,9 +47,9 @@ const std::string AVSCREENCAPTURE_DEFAULT_FILE_FORMAT = "mp4";
 namespace AVScreenCaptureEvent {
 const std::string EVENT_STATE_CHANGE = "stateChange";
 const std::string EVENT_ERROR = "error";
-}
+} // namespace AVScreenCaptureEvent
 
-enum AVScreenCaptureRecorderPreset: int32_t {
+enum AVScreenCaptureRecorderPreset : int32_t {
     SCREEN_RECORD_PRESET_H264_AAC_MP4 = 0,
     SCREEN_RECORD_PRESET_H265_AAC_MP4 = 1
 };
@@ -63,9 +63,10 @@ public:
     __attribute__((visibility("default"))) static napi_value Init(napi_env env, napi_value exports);
 
     using AvScreenCaptureTaskqFunc = RetInfo (AVScreenCaptureNapi::*)();
+
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     /**
      * createAVScreenCaptureRecorder(): Promise<AVScreenCaptureRecorder>
      */
@@ -109,23 +110,23 @@ private:
      */
     static napi_value JsCancelEventCallback(napi_env env, napi_callback_info info);
 
-    static std::shared_ptr<TaskHandler<RetInfo>> GetPromiseTask(AVScreenCaptureNapi *avnapi, const std::string &opt);
-    static napi_value ExecuteByPromise(napi_env env, napi_callback_info info, const std::string &opt);
-    static AVScreenCaptureNapi* GetJsInstanceAndArgs(napi_env env, napi_callback_info info,
-        size_t &argCount, napi_value *args);
+    static std::shared_ptr<TaskHandler<RetInfo>> GetPromiseTask(AVScreenCaptureNapi* avnapi, const std::string& opt);
+    static napi_value ExecuteByPromise(napi_env env, napi_callback_info info, const std::string& opt);
+    static AVScreenCaptureNapi* GetJsInstanceAndArgs(
+        napi_env env, napi_callback_info info, size_t& argCount, napi_value* args);
     static std::shared_ptr<TaskHandler<RetInfo>> GetInitTask(
-        const std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx);
+        const std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx);
     static std::shared_ptr<TaskHandler<RetInfo>> GetSetMicrophoneEnableTask(
-        const std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, const bool enable);
+        const std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, const bool enable);
     static std::shared_ptr<TaskHandler<RetInfo>> GetSkipPrivacyModeTask(
-        const std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, const std::vector<uint64_t> windowIDsVec);
-    static int32_t GetPropertyInt32(napi_env env, napi_value configObj, const std::string &type, int32_t &result);
-    static int32_t CheckVideoCodecFormat(const int32_t &preset);
-    static VideoCodecFormat GetVideoCodecFormat(const int32_t &preset);
-    static int32_t GetAudioInfo(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    static int32_t GetVideoInfo(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    static void AsyncJsReportAVScreenCaptureUserChoice(napi_env env, void *data);
-    static napi_status GetWindowIDsVectorParams(std::vector<uint64_t> &windowIDsVec, napi_env env, napi_value* args);
+        const std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, const std::vector<uint64_t> windowIDsVec);
+    static int32_t GetPropertyInt32(napi_env env, napi_value configObj, const std::string& type, int32_t& result);
+    static int32_t CheckVideoCodecFormat(const int32_t& preset);
+    static VideoCodecFormat GetVideoCodecFormat(const int32_t& preset);
+    static int32_t GetAudioInfo(std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    static int32_t GetVideoInfo(std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    static void AsyncJsReportAVScreenCaptureUserChoice(napi_env env, void* data);
+    static napi_status GetWindowIDsVectorParams(std::vector<uint64_t>& windowIDsVec, napi_env env, napi_value* args);
 
     AVScreenCaptureNapi();
     ~AVScreenCaptureNapi();
@@ -134,14 +135,14 @@ private:
     RetInfo StopRecording();
     RetInfo Release();
 
-    void ErrorCallback(int32_t errCode, const std::string &operate, const std::string &add = "");
-    void StateCallback(const AVScreenCaptureStateCode &stateCode);
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &callbackName);
+    void ErrorCallback(int32_t errCode, const std::string& operate, const std::string& add = "");
+    void StateCallback(const AVScreenCaptureStateCode& stateCode);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& callbackName);
     void CancelCallback();
 
-    int32_t GetConfig(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetRecorderInfo(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, napi_env env, napi_value args);
+    int32_t GetConfig(std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetRecorderInfo(std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args);
 
     static thread_local napi_ref constructor_;
     napi_env env_ = nullptr;
@@ -156,10 +157,10 @@ struct AVScreenCaptureAsyncContext : public MediaAsyncContext {
     explicit AVScreenCaptureAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~AVScreenCaptureAsyncContext() = default;
 
-    void AVScreenCaptureSignError(int32_t errCode, const std::string &operate,
-        const std::string &param, const std::string &add = "");
+    void AVScreenCaptureSignError(
+        int32_t errCode, const std::string& operate, const std::string& param, const std::string& add = "");
 
-    AVScreenCaptureNapi *napi = nullptr;
+    AVScreenCaptureNapi* napi = nullptr;
     AVScreenCaptureConfig config_;
     std::shared_ptr<ScreenCaptureController> controller_ = nullptr;
     std::string opt_ = "";

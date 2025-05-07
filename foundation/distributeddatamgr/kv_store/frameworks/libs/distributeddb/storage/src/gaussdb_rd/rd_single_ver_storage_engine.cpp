@@ -28,23 +28,21 @@ RdSingleVerStorageEngine::RdSingleVerStorageEngine()
     LOGD("[RdSingleVerStorageEngine] RdSingleVerStorageEngine Created");
 }
 
-RdSingleVerStorageEngine::~RdSingleVerStorageEngine()
-{
-}
+RdSingleVerStorageEngine::~RdSingleVerStorageEngine() {}
 
 inline std::string GetTableMode(bool isHash)
 {
     return isHash ? DBConstant::RD_KV_HASH_COLLECTION_MODE : DBConstant::RD_KV_COLLECTION_MODE;
 }
 
-int RdSingleVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&handle)
+int RdSingleVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor*& handle)
 {
     int ret = PreCreateExecutor(isWrite);
     if (ret != E_OK) {
         LOGE("[RdSingleVerStorageEngine][CreateNewExecutor] PreCreateExecutor unscuccess");
         return ret;
     }
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     ret = TryToOpenMainDatabase(isWrite, db);
     if (ret != E_OK) {
         LOGE("[RdSingleVerStorageEngine] GRD_DBOPEN FAILED:%d", ret);
@@ -75,8 +73,8 @@ int RdSingleVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&
     return E_OK;
 }
 
-int RdSingleVerStorageEngine::InitRdStorageEngine(const StorageEngineAttr &poolSize, const OpenDbProperties &option,
-    const std::string &identifier)
+int RdSingleVerStorageEngine::InitRdStorageEngine(
+    const StorageEngineAttr& poolSize, const OpenDbProperties& option, const std::string& identifier)
 {
     if (StorageEngine::CheckEngineAttr(poolSize)) {
         LOGE("Invalid storage engine attributes!");
@@ -92,16 +90,15 @@ int RdSingleVerStorageEngine::InitRdStorageEngine(const StorageEngineAttr &poolS
     return errCode;
 }
 
-int RdSingleVerStorageEngine::GetExistedSecOption(SecurityOption &secOption) const
+int RdSingleVerStorageEngine::GetExistedSecOption(SecurityOption& secOption) const
 {
     LOGD("[RdSingleVerStorageEngine] Try to get existed sec option");
     return GetExistedSecOpt(option_, secOption);
 }
 
-int RdSingleVerStorageEngine::CheckDatabaseSecOpt(const SecurityOption &secOption) const
+int RdSingleVerStorageEngine::CheckDatabaseSecOpt(const SecurityOption& secOption) const
 {
-    if (!(secOption == option_.securityOpt) &&
-        secOption.securityLabel != SecurityLabel::NOT_SET &&
+    if (!(secOption == option_.securityOpt) && secOption.securityLabel != SecurityLabel::NOT_SET &&
         option_.securityOpt.securityLabel != SecurityLabel::NOT_SET) {
         LOGE("[RdSingleVerStorageEngine] SecurityOption mismatch, existed:[%d-%d] vs input:[%d-%d]",
             secOption.securityLabel, secOption.securityFlag, option_.securityOpt.securityLabel,
@@ -117,7 +114,7 @@ int RdSingleVerStorageEngine::CreateNewDirsAndSetSecOpt() const
     return CreateNewDirsAndSetSecOption(option_);
 }
 
-int RdSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, GRD_DB *&db)
+int RdSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, GRD_DB*& db)
 {
     // Only could get the main database handle in the uninitialized and the main status.
     if (GetEngineState() != EngineState::INVALID && GetEngineState() != EngineState::MAINDB) {
@@ -125,8 +122,8 @@ int RdSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, GRD_DB *&db)
         return -E_EKEYREVOKED;
     }
 
-    option_.uri = GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
+    option_.uri =
+        GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
 
     OpenDbProperties optionTemp = option_;
     if (!isWrite) {
@@ -143,10 +140,10 @@ int RdSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, GRD_DB *&db)
     return errCode;
 }
 
-int RdSingleVerStorageEngine::GetDbHandle(bool isWrite, const SecurityOption &secOpt, GRD_DB *&dbHandle)
+int RdSingleVerStorageEngine::GetDbHandle(bool isWrite, const SecurityOption& secOpt, GRD_DB*& dbHandle)
 {
     int errCode = TryToOpenMainDatabase(isWrite, dbHandle);
-    LOGD("Finish to open the main database, write[%d], label[%d], flag[%d], id[%.6s], errCode[%d]",  isWrite,
+    LOGD("Finish to open the main database, write[%d], label[%d], flag[%d], id[%.6s], errCode[%d]", isWrite,
         secOpt.securityLabel, secOpt.securityFlag, DBCommon::TransferStringToHex(identifier_).c_str(), errCode);
     if (!(ParamCheckUtils::IsS3SECEOpt(secOpt) && errCode == -E_EKEYREVOKED)) {
         return errCode;
@@ -178,7 +175,7 @@ int RdSingleVerStorageEngine::PreCreateExecutor(bool isWrite)
     return ret;
 }
 
-int RdSingleVerStorageEngine::OpenGrdDb(const OpenDbProperties &option, GRD_DB *&db)
+int RdSingleVerStorageEngine::OpenGrdDb(const OpenDbProperties& option, GRD_DB*& db)
 {
     uint32_t flag = GRD_DB_OPEN_ONLY;
     if (option.createIfNecessary && !option.readOnly) {
@@ -200,7 +197,7 @@ int RdSingleVerStorageEngine::OpenGrdDb(const OpenDbProperties &option, GRD_DB *
     return errCode;
 }
 
-int RdSingleVerStorageEngine::IndexPreLoad(GRD_DB *&db, const char *collectionName)
+int RdSingleVerStorageEngine::IndexPreLoad(GRD_DB*& db, const char* collectionName)
 {
     return RdIndexPreload(db, collectionName);
 }

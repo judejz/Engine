@@ -151,8 +151,7 @@ void ExtensionCompanionNode::OnDraw(DrawingContext& context)
         event.kind = ArkUIAPINodeFlags::CUSTOM_DRAW;
         event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_DRAW));
         event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] =
-            (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+        event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
         event.data[NUM_2] = context.width;
         event.data[NUM_3] = context.height;
         event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
@@ -171,8 +170,7 @@ void ExtensionCompanionNode::OnForegroundDraw(DrawingContext& context)
         event.kind = ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW;
         event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW));
         event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] =
-            (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+        event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
         event.data[NUM_2] = context.width;
         event.data[NUM_3] = context.height;
         event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
@@ -191,8 +189,7 @@ void ExtensionCompanionNode::OnOverlayDraw(DrawingContext& context)
         event.kind = ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW;
         event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW));
         event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] =
-            (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+        event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
         event.data[NUM_2] = context.width;
         event.data[NUM_3] = context.height;
         event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
@@ -215,7 +212,7 @@ bool ExtensionCompanionNode::HasCustomerLayout() const
 bool ExtensionCompanionNode::NeedRender() const
 {
     ArkUI_Uint32 mask = ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW | ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW |
-        ArkUIAPINodeFlags::CUSTOM_DRAW;
+                        ArkUIAPINodeFlags::CUSTOM_DRAW;
     return (flags_ & mask) != 0;
 }
 } // namespace OHOS::Ace::NG

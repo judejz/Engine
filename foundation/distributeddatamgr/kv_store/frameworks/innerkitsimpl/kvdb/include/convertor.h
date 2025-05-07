@@ -24,16 +24,16 @@ class Convertor {
 public:
     using DBKey = DistributedDB::Key;
     using DBQuery = DistributedDB::Query;
-    virtual std::vector<uint8_t> ToLocalDBKey(const Key &key) const;
-    virtual std::vector<uint8_t> ToWholeDBKey(const Key &key) const;
-    virtual Key ToKey(DBKey &&key, std::string &deviceId) const;
-    virtual std::vector<uint8_t> GetPrefix(const Key &prefix) const;
-    virtual std::vector<uint8_t> GetPrefix(const DataQuery &query) const;
-    DBQuery GetDBQuery(const DataQuery &query) const;
+    virtual std::vector<uint8_t> ToLocalDBKey(const Key& key) const;
+    virtual std::vector<uint8_t> ToWholeDBKey(const Key& key) const;
+    virtual Key ToKey(DBKey&& key, std::string& deviceId) const;
+    virtual std::vector<uint8_t> GetPrefix(const Key& prefix) const;
+    virtual std::vector<uint8_t> GetPrefix(const DataQuery& query) const;
+    DBQuery GetDBQuery(const DataQuery& query) const;
 
 protected:
-    virtual std::string GetRealKey(const std::string &key, const DataQuery &query) const;
-    std::vector<uint8_t> TrimKey(const Key &prefix) const;
+    virtual std::string GetRealKey(const std::string& key, const DataQuery& query) const;
+    std::vector<uint8_t> TrimKey(const Key& prefix) const;
 
 private:
     static constexpr size_t MAX_KEY_LENGTH = 1024;

@@ -32,7 +32,7 @@ struct KVDBCorruptedEvent {
     std::string appendix;
     std::string errorOccurTime;
 
-    explicit KVDBCorruptedEvent(const Options &options) : storeType("KVDB")
+    explicit KVDBCorruptedEvent(const Options& options) : storeType("KVDB")
     {
         moduleName = options.hapName;
         securityLevel = static_cast<uint32_t>(options.securityLevel);
@@ -41,9 +41,8 @@ struct KVDBCorruptedEvent {
     }
 };
 
-void KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(
-    const Options &options, uint32_t errorCode, int32_t systemErrorNo,
-    const KvStoreTuple &storeTuple, const std::string &path)
+void KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(const Options& options, uint32_t errorCode,
+    int32_t systemErrorNo, const KvStoreTuple& storeTuple, const std::string& path)
 {
     KVDBCorruptedEvent eventInfo(options);
     eventInfo.errorCode = errorCode;
@@ -60,28 +59,27 @@ std::string KVDBFaultHiViewReporter::GetCurrentMicrosecondTimeFormat()
     return "";
 }
 
-void KVDBFaultHiViewReporter::ReportCommonFault(__attribute__((unused))
-    const KVDBCorruptedEvent &eventInfo)
+void KVDBFaultHiViewReporter::ReportCommonFault(__attribute__((unused)) const KVDBCorruptedEvent& eventInfo)
 {
     return;
 }
 
-bool KVDBFaultHiViewReporter::IsReportCorruptedFault(const std::string &dbPath, const std::string &storeId)
+bool KVDBFaultHiViewReporter::IsReportCorruptedFault(const std::string& dbPath, const std::string& storeId)
 {
     return false;
 }
 
-void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string &dbPath, const std::string &storeId)
+void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string& dbPath, const std::string& storeId)
 {
     return;
 }
 
-void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string &dbPath, const std::string &storeId)
+void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string& dbPath, const std::string& storeId)
 {
     return;
 }
 
-std::string KVDBFaultHiViewReporter::GetDBPath(const std::string &path, const std::string &storeId)
+std::string KVDBFaultHiViewReporter::GetDBPath(const std::string& path, const std::string& storeId)
 {
     return "";
 }

@@ -36,24 +36,12 @@ enum class FinalizerState {
 
 class ArkNativeReference : public NativeReference {
 public:
-    ArkNativeReference(ArkNativeEngine* engine,
-                       napi_value value,
-                       uint32_t initialRefcount,
-                       bool deleteSelf = false,
-                       NapiNativeFinalize napiCallback = nullptr,
-                       void* data = nullptr,
-                       void* hint = nullptr,
-                       bool isAsyncCall = false,
-                       size_t nativeBindingSize = 0);
-    ArkNativeReference(ArkNativeEngine* engine,
-                       Local<JSValueRef> value,
-                       uint32_t initialRefcount,
-                       bool deleteSelf,
-                       NapiNativeFinalize napiCallback,
-                       void* data,
-                       void* hint,
-                       bool isAsyncCall = false,
-                       size_t nativeBindingSize = 0);
+    ArkNativeReference(ArkNativeEngine* engine, napi_value value, uint32_t initialRefcount, bool deleteSelf = false,
+        NapiNativeFinalize napiCallback = nullptr, void* data = nullptr, void* hint = nullptr, bool isAsyncCall = false,
+        size_t nativeBindingSize = 0);
+    ArkNativeReference(ArkNativeEngine* engine, Local<JSValueRef> value, uint32_t initialRefcount, bool deleteSelf,
+        NapiNativeFinalize napiCallback, void* data, void* hint, bool isAsyncCall = false,
+        size_t nativeBindingSize = 0);
     ~ArkNativeReference() override;
 
     uint32_t Ref() override;
@@ -67,7 +55,7 @@ public:
     uint32_t GetRefCount() override;
     bool GetFinalRun() override;
     napi_value GetNapiValue() override;
-    void ResetFinalizer()  override;
+    void ResetFinalizer() override;
 
 private:
     inline void ArkNativeReferenceConstructor(uint32_t initialRefCount, bool deleteSelf)
@@ -86,19 +74,19 @@ private:
 
     ArkNativeEngine* engine_;
     Global<JSValueRef> value_;
-    uint32_t refCount_ {0};
-    bool deleteSelf_ {false};
-    bool isAsyncCall_ {false};
+    uint32_t refCount_ { 0 };
+    bool deleteSelf_ { false };
+    bool isAsyncCall_ { false };
 
-    bool hasDelete_ {false};
-    bool finalRun_ {false};
-    NapiNativeFinalize napiCallback_ {nullptr};
-    void* data_ {nullptr};
-    void* hint_ {nullptr};
-    size_t nativeBindingSize_ {0};
+    bool hasDelete_ { false };
+    bool finalRun_ { false };
+    NapiNativeFinalize napiCallback_ { nullptr };
+    void* data_ { nullptr };
+    void* hint_ { nullptr };
+    size_t nativeBindingSize_ { 0 };
 
-    NativeReference* prev_ {nullptr};
-    NativeReference* next_ {nullptr};
+    NativeReference* prev_ { nullptr };
+    NativeReference* next_ { nullptr };
 
     void FinalizeCallback(FinalizerState state);
 

@@ -28,9 +28,9 @@ static constexpr JsErrorCode JS_ERROR_MAPS[] = {
 
 const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode)
 {
-    auto jsErrorCode = JsErrorCode{ errorCode, -1, "" };
+    auto jsErrorCode = JsErrorCode { errorCode, -1, "" };
     auto iter = std::lower_bound(JS_ERROR_MAPS, JS_ERROR_MAPS + sizeof(JS_ERROR_MAPS) / sizeof(JS_ERROR_MAPS[0]),
-        jsErrorCode, [](const JsErrorCode &jsErrorCode1, const JsErrorCode &jsErrorCode2) {
+        jsErrorCode, [](const JsErrorCode& jsErrorCode1, const JsErrorCode& jsErrorCode2) {
             return jsErrorCode1.nativeCode < jsErrorCode2.nativeCode;
         });
     if (iter < JS_ERROR_MAPS + sizeof(JS_ERROR_MAPS) / sizeof(JS_ERROR_MAPS[0]) && iter->nativeCode == errorCode) {

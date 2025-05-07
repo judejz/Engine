@@ -144,7 +144,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback) = 0;
+    virtual int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback) = 0;
 
     /**
      * @brief Prepares for transcodering.
@@ -183,9 +183,9 @@ public:
     virtual int32_t Pause() = 0;
 
     /**
-    * @brief Resumes transcodering.
-    *
-    * You can call this function to resume transcodering after {@link Pause} is called.
+     * @brief Resumes transcodering.
+     *
+     * You can call this function to resume transcodering after {@link Pause} is called.
      *
      * @return Returns {@link SUCCESS} if the transcodering is resumed; returns an error code defined
      * in {@link media_errors.h} otherwise.

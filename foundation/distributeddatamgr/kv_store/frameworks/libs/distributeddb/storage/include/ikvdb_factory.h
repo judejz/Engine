@@ -41,25 +41,25 @@ public:
     virtual ~IKvDBFactory() {}
 
     // Get current factory object.
-    static IKvDBFactory *GetCurrent();
+    static IKvDBFactory* GetCurrent();
 
     // Set the factory object to 'current'
-    static void Register(IKvDBFactory *factory);
+    static void Register(IKvDBFactory* factory);
 
-    virtual IKvDB *CreateKvDb(KvDBType kvDbType, int &errCode) = 0;
+    virtual IKvDB* CreateKvDb(KvDBType kvDbType, int& errCode) = 0;
 
 #ifndef OMIT_MULTI_VER
     // Create a key-value database for commit storage module.
-    virtual IKvDB *CreateCommitStorageDB(int &errCode) = 0;
+    virtual IKvDB* CreateCommitStorageDB(int& errCode) = 0;
 
     // Create the multi version storage for multi version natural store
-    virtual IKvDBMultiVerDataStorage *CreateMultiVerStorage(int &errCode) = 0;
+    virtual IKvDBMultiVerDataStorage* CreateMultiVerStorage(int& errCode) = 0;
 
     // Create the commit storage. The object can be deleted directly when it is not needed.
-    virtual IKvDBCommitStorage *CreateMultiVerCommitStorage(int &errCode) = 0;
+    virtual IKvDBCommitStorage* CreateMultiVerCommitStorage(int& errCode) = 0;
 #endif
 private:
-    static IKvDBFactory *factory_;
+    static IKvDBFactory* factory_;
     static std::mutex instanceLock_;
 };
 } // namespace DistributedDB

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H
 #define MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H
 #include <string>
@@ -26,7 +25,7 @@ public:
     MessageParcel();
     ~MessageParcel();
     bool WriteFileDescriptor(int fd);
-    int  ReadFileDescriptor();
+    int ReadFileDescriptor();
 };
 } // namespace OHOS
 #endif // MOCK_NATIVE_INCLUDE_MESSAGE_PARCEL_H

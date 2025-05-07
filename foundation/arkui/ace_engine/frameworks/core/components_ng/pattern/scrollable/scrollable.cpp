@@ -81,8 +81,8 @@ void Scrollable::SetVelocityScale(double sVelocityScale)
 
 double Scrollable::GetVelocityScale()
 {
-    return Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_ELEVEN) ?
-        NEW_VELOCITY_SCALE : VELOCITY_SCALE;
+    return Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_ELEVEN) ? NEW_VELOCITY_SCALE
+                                                                                    : VELOCITY_SCALE;
 }
 
 void Scrollable::SetFriction(double sFriction)
@@ -231,8 +231,8 @@ void Scrollable::HandleTouchDown()
 void Scrollable::HandleTouchUp()
 {
     // Two fingers are alternately drag, one finger is released without triggering spring animation.
-    ACE_SCOPED_TRACE("HandleTouchUp, isDragging_:%u, nestedScrolling_:%u id:%d, tag:%s",
-        isDragging_, nestedScrolling_, nodeId_, nodeTag_.c_str());
+    ACE_SCOPED_TRACE("HandleTouchUp, isDragging_:%u, nestedScrolling_:%u id:%d, tag:%s", isDragging_, nestedScrolling_,
+        nodeId_, nodeTag_.c_str());
     if (isDragging_) {
         return;
     }
@@ -266,20 +266,19 @@ void Scrollable::HandleTouchCancel()
 
 bool Scrollable::IsAnimationNotRunning() const
 {
-    return !isTouching_ && isFrictionAnimationStop_ && isSpringAnimationStop_
-        && isSnapAnimationStop_ && isSnapScrollAnimationStop_;
+    return !isTouching_ && isFrictionAnimationStop_ && isSpringAnimationStop_ && isSnapAnimationStop_ &&
+           isSnapScrollAnimationStop_;
 }
 
 bool Scrollable::Idle() const
 {
-    return !isTouching_ && isFrictionAnimationStop_ && isSpringAnimationStop_
-        && isSnapAnimationStop_ && isSnapScrollAnimationStop_ && !nestedScrolling_;
+    return !isTouching_ && isFrictionAnimationStop_ && isSpringAnimationStop_ && isSnapAnimationStop_ &&
+           isSnapScrollAnimationStop_ && !nestedScrolling_;
 }
 
 bool Scrollable::IsStopped() const
 {
-    return isSpringAnimationStop_ && isFrictionAnimationStop_
-        && isSnapAnimationStop_ && isSnapScrollAnimationStop_;
+    return isSpringAnimationStop_ && isFrictionAnimationStop_ && isSnapAnimationStop_ && isSnapScrollAnimationStop_;
 }
 
 bool Scrollable::IsSpringStopped() const
@@ -337,7 +336,7 @@ void Scrollable::HandleDragStart(const OHOS::Ace::GestureEvent& info)
     const double dragPositionInMainAxis =
         axis_ == Axis::VERTICAL ? info.GetGlobalLocation().GetY() : info.GetGlobalLocation().GetX();
     TAG_LOGI(AceLogTag::ACE_SCROLLABLE, "Scroll drag start, id:%{public}d, tag:%{public}s", nodeId_, nodeTag_.c_str());
-    
+
     skipRestartSpring_ = false; // reset flags. Extract method if more flags need to be reset
 
 #ifdef OHOS_PLATFORM
@@ -380,8 +379,7 @@ void Scrollable::HandleDragUpdate(const GestureEvent& info)
             ResetContinueDragCount();
         }
     }
-    if (!isSpringAnimationStop_ || !isFrictionAnimationStop_ ||
-        !isSnapAnimationStop_ || !isSnapScrollAnimationStop_) {
+    if (!isSpringAnimationStop_ || !isFrictionAnimationStop_ || !isSnapAnimationStop_ || !isSnapScrollAnimationStop_) {
         // If animation still runs, first stop it.
         isDragUpdateStop_ = true;
         StopFrictionAnimation();
@@ -618,8 +616,9 @@ double Scrollable::GetGain(double delta)
             return gain;
         }
         cap = CAP_COEFFICIENT * (dragCount_ - 1);
-        gain = (LessNotEqual(cap, std::abs(delta) / screenHeight * (dragCount_ - 1))) ? preGain_ + cap :
-            preGain_ + std::abs(delta) / screenHeight * (dragCount_ - 1);
+        gain = (LessNotEqual(cap, std::abs(delta) / screenHeight * (dragCount_ - 1)))
+                   ? preGain_ + cap
+                   : preGain_ + std::abs(delta) / screenHeight * (dragCount_ - 1);
     } else if (dragCount_ >= SECOND_THRESHOLD) {
         if (Negative(lastPos_ / delta)) {
             ResetContinueDragCount();
@@ -627,8 +626,9 @@ double Scrollable::GetGain(double delta)
             return gain;
         }
         cap = CAP_FIXED_VALUE;
-        gain = (LessNotEqual(cap, preGain_ + std::abs(delta) / screenHeight * (dragCount_ - 1))) ? cap :
-            preGain_ + std::abs(delta) / screenHeight * (dragCount_ - 1);
+        gain = (LessNotEqual(cap, preGain_ + std::abs(delta) / screenHeight * (dragCount_ - 1)))
+                   ? cap
+                   : preGain_ + std::abs(delta) / screenHeight * (dragCount_ - 1);
     }
     preGain_ = gain;
     return gain;
@@ -651,8 +651,8 @@ void Scrollable::ExecuteScrollBegin(double& mainDelta)
     }
 }
 
-float Scrollable::GetFrictionVelocityByFinalPosition(float final, float position, float friction,
-    float signum, float threshold)
+float Scrollable::GetFrictionVelocityByFinalPosition(
+    float final, float position, float friction, float signum, float threshold)
 {
     return DEFAULT_THRESHOLD * threshold * signum - (final - position) * friction;
 }
@@ -696,8 +696,8 @@ void Scrollable::StartScrollSnapMotion(float predictSnapOffset, float scrollSnap
     ACE_SCOPED_TRACE("List snap animation start, start:%f, end:%f, vel:%f, id:%d", currentPos_, endPos_,
         scrollSnapVelocity, nodeId_);
     updateSnapAnimationCount_++;
-    snapOffsetProperty_->AnimateWithVelocity(option, endPos_, scrollSnapVelocity,
-        [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
+    snapOffsetProperty_->AnimateWithVelocity(
+        option, endPos_, scrollSnapVelocity, [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
             ContainerScope scope(id);
             auto scroll = weak.Upgrade();
             CHECK_NULL_VOID(scroll);
@@ -707,13 +707,14 @@ void Scrollable::StartScrollSnapMotion(float predictSnapOffset, float scrollSnap
                 scroll->isSnapScrollAnimationStop_ = true;
                 scroll->ProcessScrollSnapStop();
             }
-    });
+        });
     isSnapScrollAnimationStop_ = false;
 }
 
 void Scrollable::ProcessScrollSnapSpringMotion(float scrollSnapDelta, float scrollSnapVelocity)
 {
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "The snap delta of scroll motion is %{public}f, "
+    TAG_LOGD(AceLogTag::ACE_SCROLLABLE,
+        "The snap delta of scroll motion is %{public}f, "
         "The snap velocity of scroll motion is %{public}f",
         scrollSnapDelta, scrollSnapVelocity);
     endPos_ = currentPos_ + scrollSnapDelta;
@@ -728,15 +729,15 @@ void Scrollable::ProcessScrollSnapSpringMotion(float scrollSnapDelta, float scro
     }
     snapOffsetProperty_->Set(currentPos_);
     snapOffsetProperty_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
-    snapOffsetProperty_->AnimateWithVelocity(option, endPos_, scrollSnapVelocity,
-        [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
+    snapOffsetProperty_->AnimateWithVelocity(
+        option, endPos_, scrollSnapVelocity, [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
             ContainerScope scope(id);
             auto scroll = weak.Upgrade();
             CHECK_NULL_VOID(scroll);
             scroll->isSnapAnimationStop_ = true;
             ACE_SCOPED_TRACE("Scroll snap animation finish, id:%d", scroll->nodeId_);
             scroll->ProcessScrollMotionStop(false);
-    });
+        });
     isSnapAnimationStop_ = false;
 }
 
@@ -747,8 +748,7 @@ void Scrollable::UpdateScrollSnapStartOffset(double offset)
 
 void Scrollable::ProcessScrollSnapMotion(double position)
 {
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "Current Pos is %{public}f, position is %{public}f",
-        currentPos_, position);
+    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "Current Pos is %{public}f, position is %{public}f", currentPos_, position);
     currentVelocity_ = snapVelocity_;
     if (NearEqual(currentPos_, position)) {
         UpdateScrollPosition(0.0, SCROLL_FROM_ANIMATION);
@@ -765,7 +765,7 @@ void Scrollable::ProcessScrollSnapMotion(double position)
         }
     }
     currentPos_ = position;
-    if (outBoundaryCallback_ && outBoundaryCallback_()  && !isSnapScrollAnimationStop_) {
+    if (outBoundaryCallback_ && outBoundaryCallback_() && !isSnapScrollAnimationStop_) {
         scrollPause_ = true;
         skipRestartSpring_ = true;
         MarkNeedFlushAnimationStartTime();
@@ -808,7 +808,8 @@ void Scrollable::OnAnimateStop()
 void Scrollable::StartSpringMotion(
     double mainPosition, double mainVelocity, const ExtentPair& extent, const ExtentPair& initExtent)
 {
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "position is %{public}f, mainVelocity is %{public}f, minExtent is "
+    TAG_LOGD(AceLogTag::ACE_SCROLLABLE,
+        "position is %{public}f, mainVelocity is %{public}f, minExtent is "
         "%{public}f, maxExtent is %{public}f, initMinExtent is %{public}f, initMaxExtent is %{public}f",
         mainPosition, mainVelocity, extent.Leading(), extent.Trailing(), initExtent.Leading(), initExtent.Trailing());
     if (!isSpringAnimationStop_ || (skipRestartSpring_ && NearEqual(mainVelocity, 0.0f, 0.001f))) {
@@ -817,7 +818,7 @@ void Scrollable::StartSpringMotion(
     currentPos_ = mainPosition;
     if (mainPosition > initExtent.Trailing() || NearEqual(mainPosition, initExtent.Trailing(), 0.01f)) {
         finalPosition_ = extent.Trailing();
-    } else if (mainPosition <  initExtent.Leading() || NearEqual(mainPosition, initExtent.Leading(), 0.01f)) {
+    } else if (mainPosition < initExtent.Leading() || NearEqual(mainPosition, initExtent.Leading(), 0.01f)) {
         finalPosition_ = extent.Leading();
     } else {
         return;
@@ -860,10 +861,10 @@ void Scrollable::StartSpringMotion(
     context->RequestFrame();
 }
 
-void Scrollable::UpdateSpringMotion(
-    double mainPosition, const ExtentPair& extent, const ExtentPair& initExtent)
+void Scrollable::UpdateSpringMotion(double mainPosition, const ExtentPair& extent, const ExtentPair& initExtent)
 {
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "position is %{public}f, minExtent is "
+    TAG_LOGD(AceLogTag::ACE_SCROLLABLE,
+        "position is %{public}f, minExtent is "
         "%{public}f, maxExtent is %{public}f, initMinExtent is %{public}f, initMaxExtent is %{public}f",
         mainPosition, extent.Leading(), extent.Trailing(), initExtent.Leading(), initExtent.Trailing());
     if (isSpringAnimationStop_) {
@@ -872,7 +873,7 @@ void Scrollable::UpdateSpringMotion(
     float finalPosition = 0.0f;
     if (mainPosition > initExtent.Trailing() || NearEqual(mainPosition, initExtent.Trailing())) {
         finalPosition = extent.Trailing();
-    } else if (mainPosition <  initExtent.Leading() || NearEqual(mainPosition, initExtent.Leading())) {
+    } else if (mainPosition < initExtent.Leading() || NearEqual(mainPosition, initExtent.Leading())) {
         finalPosition = extent.Leading();
     } else {
         return;
@@ -909,7 +910,7 @@ void Scrollable::UpdateSpringMotion(
             scroll->isSpringAnimationStop_ = true;
             scroll->currentVelocity_ = 0.0;
             scroll->OnAnimateStop();
-    });
+        });
     ReportSlideOn();
     isSpringAnimationStop_ = false;
     skipRestartSpring_ = false;
@@ -953,8 +954,7 @@ void Scrollable::ProcessScrollMotionStop(bool stopFriction)
 
 void Scrollable::ProcessSpringMotion(double position)
 {
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "Current Pos is %{public}f, position is %{public}f",
-        currentPos_, position);
+    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "Current Pos is %{public}f, position is %{public}f", currentPos_, position);
     auto context = OHOS::Ace::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     uint64_t currentVsync = context->GetVsyncTime();
@@ -979,7 +979,7 @@ void Scrollable::ProcessSpringMotion(double position)
         MarkNeedFlushAnimationStartTime();
         StopSpringAnimation();
         ACE_SCOPED_TRACE("change direction in spring animation and start fling animation, distance:%f, "
-                            "nextDistance:%f, nodeId:%d, tag:%s",
+                         "nextDistance:%f, nodeId:%d, tag:%s",
             distance, nextDistance, nodeId_, nodeTag_.c_str());
         // only handle offsets that are out of bounds
         delta = finalPosition_ - currentPos_;
@@ -1006,7 +1006,8 @@ void Scrollable::ProcessScrollMotion(double position)
     if (needScrollSnapToSideCallback_) {
         needScrollSnapChange_ = needScrollSnapToSideCallback_(position - currentPos_);
     }
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "position is %{public}f, currentVelocity_ is %{public}f, "
+    TAG_LOGD(AceLogTag::ACE_SCROLLABLE,
+        "position is %{public}f, currentVelocity_ is %{public}f, "
         "needScrollSnapChange_ is %{public}u",
         position, currentVelocity_, needScrollSnapChange_);
     if (LessOrEqual(std::abs(currentPos_ - position), 1)) {
@@ -1030,7 +1031,8 @@ void Scrollable::ProcessScrollMotion(double position)
     if ((IsSnapStopped() && canOverScroll_) || needScrollSnapChange_ ||
         (!Container::IsCurrentUseNewPipeline() && outBoundaryCallback_ && outBoundaryCallback_())) {
         ACE_SCOPED_TRACE("scrollPause set true to stop ProcessScrollMotion, canOverScroll:%u, needScrollSnapChange:%u, "
-            "nodeId:%d, tag:%s", canOverScroll_, needScrollSnapChange_, nodeId_, nodeTag_.c_str());
+                         "nodeId:%d, tag:%s",
+            canOverScroll_, needScrollSnapChange_, nodeId_, nodeTag_.c_str());
         scrollPause_ = true;
         skipRestartSpring_ = true;
         MarkNeedFlushAnimationStartTime();
@@ -1115,7 +1117,7 @@ void Scrollable::UpdateScrollSnapEndWithOffset(double offset)
                     scroll->isSnapScrollAnimationStop_ = true;
                     scroll->ProcessScrollSnapStop();
                 }
-        });
+            });
         isSnapScrollAnimationStop_ = false;
     }
 }
@@ -1249,7 +1251,7 @@ void Scrollable::StopSpringAnimation()
             [weak = AceType::WeakClaim(this)]() {
                 auto scroll = weak.Upgrade();
                 CHECK_NULL_VOID(scroll);
-                //avoid top edge spring can not stop
+                // avoid top edge spring can not stop
                 scroll->springOffsetProperty_->Set(scroll->currentPos_);
             },
             nullptr);

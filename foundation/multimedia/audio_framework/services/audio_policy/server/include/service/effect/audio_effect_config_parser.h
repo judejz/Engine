@@ -31,7 +31,7 @@ class AudioEffectConfigParser {
 public:
     explicit AudioEffectConfigParser();
     ~AudioEffectConfigParser();
-    int32_t LoadEffectConfig(OriginalEffectConfig &result);
+    int32_t LoadEffectConfig(OriginalEffectConfig& result);
 };
 } // namespace AudioStandard
 } // namespace OHOS

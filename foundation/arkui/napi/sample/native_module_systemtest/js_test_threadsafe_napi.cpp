@@ -52,8 +52,8 @@ static void ReleaseThreadsafeFunction(void* data)
     napi_threadsafe_function tsfun = static_cast<napi_threadsafe_function>(data);
 
     if (napi_release_threadsafe_function(tsfun, napi_tsfn_release) != napi_ok) {
-        napi_fatal_error("ReleaseThreadsafeFunction",
-            NAPI_AUTO_LENGTH, "napi_release_threadsafe_function failed", NAPI_AUTO_LENGTH);
+        napi_fatal_error(
+            "ReleaseThreadsafeFunction", NAPI_AUTO_LENGTH, "napi_release_threadsafe_function failed", NAPI_AUTO_LENGTH);
     }
 }
 static napi_env gCallEnv = nullptr;
@@ -66,17 +66,17 @@ static void DataSourceThread(void* data)
     void* hint = nullptr;
     bool queueWasFull = false, queueWasClosing = false;
     NAPI_CALL_RETURN_VOID(env, napi_get_threadsafe_function_context(tsfun, &hint));
-    
+
     TsFnHint* tsFnInfo = static_cast<TsFnHint*>(hint);
     if (tsFnInfo != &tsinfo) {
-        napi_fatal_error("DataSourceThread", NAPI_AUTO_LENGTH,
-            "thread-safe function hint is not as expected", NAPI_AUTO_LENGTH);
+        napi_fatal_error(
+            "DataSourceThread", NAPI_AUTO_LENGTH, "thread-safe function hint is not as expected", NAPI_AUTO_LENGTH);
     }
     if (tsFnInfo->startSecondary) {
         NAPI_CALL_RETURN_VOID(env, napi_acquire_threadsafe_function(tsfun));
         if (uv_thread_create(&uv_threads[1], ReleaseThreadsafeFunction, tsfun) != 0) {
-            napi_fatal_error("DataSourceThread", NAPI_AUTO_LENGTH,
-                "failed to start secondary thread", NAPI_AUTO_LENGTH);
+            napi_fatal_error(
+                "DataSourceThread", NAPI_AUTO_LENGTH, "failed to start secondary thread", NAPI_AUTO_LENGTH);
         }
     }
     for (int index = ARRAY_LENGTH - 1; index > -1 && !queueWasClosing; index--) {
@@ -96,11 +96,11 @@ static void DataSourceThread(void* data)
                 queueWasClosing = true;
                 break;
             default:
-                napi_fatal_error("DataSourceThread", NAPI_AUTO_LENGTH,
-                    "napi_call_threadsafe_function failed", NAPI_AUTO_LENGTH);
+                napi_fatal_error(
+                    "DataSourceThread", NAPI_AUTO_LENGTH, "napi_call_threadsafe_function failed", NAPI_AUTO_LENGTH);
         }
-        HILOG_INFO("%{public}s,called napi_call_threadsafe_function index = %{public}d, status =%{public}s",
-            __func__, index, statusStr.c_str());
+        HILOG_INFO("%{public}s,called napi_call_threadsafe_function index = %{public}d, status =%{public}s", __func__,
+            index, statusStr.c_str());
     }
     if (!queueWasClosing && napi_release_threadsafe_function(tsfun, napi_tsfn_release) != napi_ok) {
         napi_fatal_error(
@@ -176,8 +176,8 @@ static void FinalizeCallBack(napi_env env, void* data, void* hint)
     }
 }
 // jsfunc, abort/release, startSecondary, maxQueueSize
-static napi_value StartThreadInternal(napi_env env, napi_callback_info info,
-    napi_threadsafe_function_call_js cb, bool blockOnFull, bool altRefJSCallBack)
+static napi_value StartThreadInternal(
+    napi_env env, napi_callback_info info, napi_threadsafe_function_call_js cb, bool blockOnFull, bool altRefJSCallBack)
 {
     HILOG_INFO("%{public}s,called start", __func__);
     gCallEnv = env;
@@ -190,7 +190,7 @@ static napi_value StartThreadInternal(napi_env env, napi_callback_info info,
         argv[0] = nullptr;
     }
 
-    for (int i = 0; i<ARRAY_LENGTH; i++) {
+    for (int i = 0; i < ARRAY_LENGTH; i++) {
         napi_create_reference(env, argv[0], 1, &testCallbackRef[i]);
     }
 
@@ -202,7 +202,7 @@ static napi_value StartThreadInternal(napi_env env, napi_callback_info info,
     NAPI_CALL(env, napi_get_value_uint32(env, argv[THREAD_ARG_THREE], &tsinfo.maxQueueSize));
 
     NAPI_CALL(env, napi_create_threadsafe_function(env, argv[0], nullptr, asyncName, tsinfo.maxQueueSize,
-        MAX_THREAD_SIZE, uv_threads, FinalizeCallBack, &tsinfo, cb, &tsfun));
+                       MAX_THREAD_SIZE, uv_threads, FinalizeCallBack, &tsinfo, cb, &tsfun));
     bool abort = false;
     NAPI_CALL(env, napi_get_value_bool(env, argv[1], &abort));
     tsinfo.abort = abort ? napi_tsfn_abort : napi_tsfn_release;

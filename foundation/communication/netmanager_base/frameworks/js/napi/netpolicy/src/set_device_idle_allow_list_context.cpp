@@ -23,12 +23,11 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetDeviceIdleTrustlistContext::SetDeviceIdleTrustlistContext(napi_env env, EventManager *manager)
+SetDeviceIdleTrustlistContext::SetDeviceIdleTrustlistContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager)
-{
-}
+{}
 
-void SetDeviceIdleTrustlistContext::ParseParams(napi_value *params, size_t paramsCount)
+void SetDeviceIdleTrustlistContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("Check params failed");
@@ -58,11 +57,11 @@ void SetDeviceIdleTrustlistContext::ParseParams(napi_value *params, size_t param
     SetParseOK(true);
 }
 
-bool SetDeviceIdleTrustlistContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool SetDeviceIdleTrustlistContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object
-               && NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
+        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object &&
+               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
     }
 
     if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {

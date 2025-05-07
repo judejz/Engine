@@ -23,16 +23,15 @@ namespace Rosen {
 JsWindowRegisterManager::JsWindowRegisterManager()
 {
     // white register list for window manager
-    listenerProcess_[CaseType::CASE_WINDOW_MANAGER] = {
-    };
+    listenerProcess_[CaseType::CASE_WINDOW_MANAGER] = {};
     // white register list for window
     listenerProcess_[CaseType::CASE_WINDOW] = {
-        { "windowSizeChange",              &JsWindowRegisterManager::ProcessSizeChangeRegister    },
-        { "windowEvent",              &JsWindowRegisterManager::ProcessLifeCycleEventRegister    },
+        { "windowSizeChange", &JsWindowRegisterManager::ProcessSizeChangeRegister },
+        { "windowEvent", &JsWindowRegisterManager::ProcessLifeCycleEventRegister },
     };
     // white register list for window stage
     listenerProcess_[CaseType::CASE_STAGE] = {
-        {"windowStageEvent",         &JsWindowRegisterManager::ProcessLifeCycleEventRegister    },
+        { "windowStageEvent", &JsWindowRegisterManager::ProcessLifeCycleEventRegister },
     };
 }
 
@@ -42,12 +41,10 @@ JsWindowRegisterManager& JsWindowRegisterManager::GetInstance()
     return instance;
 }
 
-JsWindowRegisterManager::~JsWindowRegisterManager()
-{
-}
+JsWindowRegisterManager::~JsWindowRegisterManager() {}
 
-WmErrorCode JsWindowRegisterManager::ProcessSizeChangeRegister(sptr<JsWindowListener> listener,
-    std::shared_ptr<Window> window, bool isRegister)
+WmErrorCode JsWindowRegisterManager::ProcessSizeChangeRegister(
+    sptr<JsWindowListener> listener, std::shared_ptr<Window> window, bool isRegister)
 {
     if (window == nullptr) {
         WLOGE("JsWindowRegisterManager::ProcessSizeChangeRegister : [NAPI]Window is nullptr");
@@ -63,8 +60,8 @@ WmErrorCode JsWindowRegisterManager::ProcessSizeChangeRegister(sptr<JsWindowList
     return ret;
 }
 
-WmErrorCode JsWindowRegisterManager::ProcessLifeCycleEventRegister(sptr<JsWindowListener> listener,
-    std::shared_ptr<Window> window, bool isRegister)
+WmErrorCode JsWindowRegisterManager::ProcessLifeCycleEventRegister(
+    sptr<JsWindowListener> listener, std::shared_ptr<Window> window, bool isRegister)
 {
     WLOGI("JsWindowRegisterManager::ProcessLifeCycleEventRegister : Start...");
     if (window == nullptr) {
@@ -113,8 +110,8 @@ bool JsWindowRegisterManager::IsCallbackRegistered(napi_env env, std::string typ
     return false;
 }
 
-WmErrorCode JsWindowRegisterManager::RegisterListener(napi_env env, std::shared_ptr<Window> window, std::string type,
-    CaseType caseType, napi_value value)
+WmErrorCode JsWindowRegisterManager::RegisterListener(
+    napi_env env, std::shared_ptr<Window> window, std::string type, CaseType caseType, napi_value value)
 {
     WLOGE("JsWindowRegisterManager RegisterListener%p", this);
     std::lock_guard<std::mutex> lock(mtx_);
@@ -132,7 +129,7 @@ WmErrorCode JsWindowRegisterManager::RegisterListener(napi_env env, std::shared_
         return WmErrorCode::WM_ERROR_STATE_ABNORMALLY;
     }
 
-    sptr<JsWindowListener> windowManagerListener = new(std::nothrow) JsWindowListener(type, env, callbackRef);
+    sptr<JsWindowListener> windowManagerListener = new (std::nothrow) JsWindowListener(type, env, callbackRef);
     if (windowManagerListener == nullptr) {
         WLOGE("JsWindowRegisterManager::RegisterListener : New JsWindowListener failed");
         return WmErrorCode::WM_ERROR_STATE_ABNORMALLY;
@@ -144,7 +141,8 @@ WmErrorCode JsWindowRegisterManager::RegisterListener(napi_env env, std::shared_
         return ret;
     }
     jsCbMap_[type][callbackRef] = windowManagerListener;
-    WLOGI("JsWindowRegisterManager::RegisterListener : Register type %{public}s success! callback map size: %{public}zu",
+    WLOGI(
+        "JsWindowRegisterManager::RegisterListener : Register type %{public}s success! callback map size: %{public}zu",
         type.c_str(), jsCbMap_[type].size());
     return WmErrorCode::WM_OK;
 }
@@ -188,12 +186,14 @@ WmErrorCode JsWindowRegisterManager::UnregisterListener(
             break;
         }
         if (!findFlag) {
-            WLOGE("JsWindowRegisterManager::UnregisterListener : Unregister type %{public}s failed because not found callback!",
+            WLOGE("JsWindowRegisterManager::UnregisterListener : Unregister type %{public}s failed because not found "
+                  "callback!",
                 type.c_str());
             return WmErrorCode::WM_ERROR_STATE_ABNORMALLY;
         }
     }
-    WLOGI("JsWindowRegisterManager::UnregisterListener : Unregister type %{public}s success! callback map size: %{public}zu",
+    WLOGI("JsWindowRegisterManager::UnregisterListener : Unregister type %{public}s success! callback map size: "
+          "%{public}zu",
         type.c_str(), jsCbMap_[type].size());
     // erase type when there is no callback in one type
     if (jsCbMap_[type].empty()) {

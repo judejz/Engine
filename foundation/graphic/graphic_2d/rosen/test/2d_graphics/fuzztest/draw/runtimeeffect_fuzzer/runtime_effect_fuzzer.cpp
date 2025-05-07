@@ -72,8 +72,7 @@ bool RuntimeShaderFuzzTest(const uint8_t* data, size_t size)
         }
     )";
 
-    std::shared_ptr<Drawing::RuntimeEffect> runtimeshader =
-        Drawing::RuntimeEffect::CreateForShader(prog);
+    std::shared_ptr<Drawing::RuntimeEffect> runtimeshader = Drawing::RuntimeEffect::CreateForShader(prog);
     std::shared_ptr<Drawing::RuntimeShaderBuilder> builder =
         std::make_shared<Drawing::RuntimeShaderBuilder>(runtimeshader);
     Rosen::Drawing::Image image;
@@ -82,8 +81,8 @@ bool RuntimeShaderFuzzTest(const uint8_t* data, size_t size)
 
     Drawing::Matrix matrix;
     matrix.Translate(LEFT, LEFT);
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), matrix);
+    auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+        image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), matrix);
 
     builder->SetChild("imageShader", imageShader);
 
@@ -128,8 +127,7 @@ bool RuntimeBlenderFuzzTest(const uint8_t* data, size_t size)
         }
     )";
 
-    std::shared_ptr<Drawing::RuntimeEffect> runtimeshader =
-        Drawing::RuntimeEffect::CreateForBlender(prog);
+    std::shared_ptr<Drawing::RuntimeEffect> runtimeshader = Drawing::RuntimeEffect::CreateForBlender(prog);
     std::shared_ptr<Drawing::RuntimeBlenderBuilder> builder =
         std::make_shared<Drawing::RuntimeBlenderBuilder>(runtimeshader);
 

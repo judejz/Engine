@@ -45,8 +45,8 @@ napi_value GetFrSizeSync(napi_env env, napi_callback_info info)
         NError(errno).ThrowErr(env, "Failed get info");
         return nullptr;
     }
-    unsigned long long freeSize = static_cast<unsigned long long>(diskInfo.f_bsize) *
-                                  static_cast<unsigned long long>(diskInfo.f_bavail);
+    unsigned long long freeSize =
+        static_cast<unsigned long long>(diskInfo.f_bsize) * static_cast<unsigned long long>(diskInfo.f_bavail);
     return NVal::CreateInt64(env, freeSize).val_;
 }
 
@@ -59,7 +59,7 @@ napi_value GetFrSize(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -74,8 +74,8 @@ napi_value GetFrSize(napi_env env, napi_callback_info info)
         if (ret != 0) {
             return NError(errno);
         }
-        *resultSize = static_cast<unsigned long long>(diskInfo.f_bsize) *
-                      static_cast<unsigned long long>(diskInfo.f_bavail);
+        *resultSize =
+            static_cast<unsigned long long>(diskInfo.f_bsize) * static_cast<unsigned long long>(diskInfo.f_bavail);
         return NError(ERRNO_NOERR);
     };
     auto cbComplete = [resultSize](napi_env env, NError err) -> NVal {
@@ -129,7 +129,7 @@ napi_value GetBSize(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -198,7 +198,7 @@ napi_value GetBAvail(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -267,7 +267,7 @@ napi_value GetBlocks(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -336,7 +336,7 @@ napi_value GetBFree(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -393,8 +393,8 @@ napi_value GetFreeBytesSync(napi_env env, napi_callback_info info)
         NError(errno).ThrowErr(env);
         return nullptr;
     }
-    unsigned long long freeSize = static_cast<unsigned long long>(diskInfo.f_bsize) *
-                                  static_cast<unsigned long long>(diskInfo.f_bfree);
+    unsigned long long freeSize =
+        static_cast<unsigned long long>(diskInfo.f_bsize) * static_cast<unsigned long long>(diskInfo.f_bfree);
     return NVal::CreateInt64(env, freeSize).val_;
 }
 
@@ -407,7 +407,7 @@ napi_value GetFreeBytes(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -422,8 +422,8 @@ napi_value GetFreeBytes(napi_env env, napi_callback_info info)
         if (ret != 0) {
             return NError(errno);
         }
-        *resultSize = static_cast<unsigned long long>(diskInfo.f_bsize) *
-                      static_cast<unsigned long long>(diskInfo.f_bfree);
+        *resultSize =
+            static_cast<unsigned long long>(diskInfo.f_bsize) * static_cast<unsigned long long>(diskInfo.f_bfree);
         return NError(ERRNO_NOERR);
     };
     auto cbComplete = [resultSize](napi_env env, NError err) -> NVal {
@@ -465,8 +465,8 @@ napi_value GetTotalBytesSync(napi_env env, napi_callback_info info)
         NError(errno).ThrowErr(env);
         return nullptr;
     }
-    unsigned long long totalSize = static_cast<unsigned long long>(diskInfo.f_bsize) *
-                                   static_cast<unsigned long long>(diskInfo.f_blocks);
+    unsigned long long totalSize =
+        static_cast<unsigned long long>(diskInfo.f_bsize) * static_cast<unsigned long long>(diskInfo.f_blocks);
     return NVal::CreateInt64(env, totalSize).val_;
 }
 
@@ -479,7 +479,7 @@ napi_value GetTotalBytes(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    std::unique_ptr<char []> path;
+    std::unique_ptr<char[]> path;
     tie(succ, path, std::ignore) = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!succ) {
         NError(EINVAL).ThrowErr(env, "Invalid path");
@@ -494,8 +494,8 @@ napi_value GetTotalBytes(napi_env env, napi_callback_info info)
         if (ret != 0) {
             return NError(errno);
         }
-        *resultSize = static_cast<unsigned long long>(diskInfo.f_bsize) *
-                      static_cast<unsigned long long>(diskInfo.f_blocks);
+        *resultSize =
+            static_cast<unsigned long long>(diskInfo.f_bsize) * static_cast<unsigned long long>(diskInfo.f_blocks);
         return NError(ERRNO_NOERR);
     };
     auto cbComplete = [resultSize](napi_env env, NError err) -> NVal {

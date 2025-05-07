@@ -185,7 +185,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest009, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *outBuffer = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* outBuffer = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     uint32_t desiredSize = size;
     uint32_t readSize;
@@ -216,7 +216,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0010, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *outBuffer = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* outBuffer = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     uint32_t desiredSize = 0;
     uint32_t readSize;
@@ -247,7 +247,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0011, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *outBuffer = nullptr;
+    uint8_t* outBuffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t desiredSize = size;
     uint32_t readSize;
@@ -278,7 +278,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0012, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *outBuffer = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* outBuffer = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     uint32_t desiredSize = size;
     uint32_t readSize;
@@ -309,7 +309,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0013, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *outBuffer = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* outBuffer = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     uint32_t desiredSize = 0;
     uint32_t readSize;
@@ -340,7 +340,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0014, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *outBuffer = nullptr;
+    uint8_t* outBuffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t desiredSize = size;
     uint32_t readSize;
@@ -423,7 +423,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0019, TestSize.Level3)
     GTEST_LOG_(INFO) << "FileSourceStreamTest: FileSourceStreamTest0019 start";
     std::unique_ptr<FileSourceStream> fileSourceStream = FileSourceStream::CreateSourceStream(IMAGE_INPUT_JPG_PATH);
     ASSERT_NE(fileSourceStream, nullptr);
-    uint8_t *ret = fileSourceStream->GetDataPtr();
+    uint8_t* ret = fileSourceStream->GetDataPtr();
     ASSERT_NE(ret, nullptr);
     GTEST_LOG_(INFO) << "FileSourceStreamTest: FileSourceStreamTest0019 end";
 }
@@ -522,7 +522,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0025, TestSize.Level3)
     std::unique_ptr<FileSourceStream> fileSourceStream = FileSourceStream::CreateSourceStream(IMAGE_INPUT_JPG_PATH);
     ASSERT_NE(fileSourceStream, nullptr);
     uint32_t desiredSize = 0;
-    uint8_t *outBuffer = nullptr;
+    uint8_t* outBuffer = nullptr;
     uint32_t bufferSize = 0;
     uint32_t readSize = 0;
     bool ret = fileSourceStream->Read(desiredSize, outBuffer, bufferSize, readSize);
@@ -549,7 +549,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0026, TestSize.Level3)
     GTEST_LOG_(INFO) << "FileSourceStreamTest: FileSourceStreamTest0026 start";
     std::unique_ptr<FileSourceStream> fileSourceStream = FileSourceStream::CreateSourceStream(IMAGE_INPUT_JPG_PATH);
     ASSERT_NE(fileSourceStream, nullptr);
-    uint8_t *outBuffer = new uint8_t;
+    uint8_t* outBuffer = new uint8_t;
     uint32_t size = 2;
     uint32_t desiredSize = 1;
     uint32_t readSize = 2;
@@ -573,7 +573,7 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0027, TestSize.Level3)
     std::unique_ptr<FileSourceStream> fileSourceStream = FileSourceStream::CreateSourceStream(IMAGE_INPUT_JPG_PATH);
     ASSERT_NE(fileSourceStream, nullptr);
     fileSourceStream->fileData_ = new uint8_t;
-    uint8_t *ret = fileSourceStream->GetDataPtr();
+    uint8_t* ret = fileSourceStream->GetDataPtr();
     ASSERT_NE(ret, nullptr);
     delete fileSourceStream->fileData_;
     fileSourceStream->fileData_ = nullptr;
@@ -595,5 +595,5 @@ HWTEST_F(FileSourceStreamTest, FileSourceStreamTest0028, TestSize.Level3)
     ASSERT_EQ(ret, nullptr);
     GTEST_LOG_(INFO) << "FileSourceStreamTest: FileSourceStreamTest0028 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

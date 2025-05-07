@@ -29,14 +29,14 @@ public:
     NetDiagCallbackStub();
     virtual ~NetDiagCallbackStub() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    int32_t OnNotifyPingResult(const NetDiagPingResult &pingResult) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    int32_t OnNotifyPingResult(const NetDiagPingResult& pingResult) override;
 
 private:
-    using NetDiagCallbackFunc = int32_t (NetDiagCallbackStub::*)(MessageParcel &, MessageParcel &);
+    using NetDiagCallbackFunc = int32_t (NetDiagCallbackStub::*)(MessageParcel&, MessageParcel&);
 
 private:
-    int32_t CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply);
+    int32_t CmdNotifyPingResult(MessageParcel& data, MessageParcel& reply);
 
 private:
     std::map<uint32_t, NetDiagCallbackFunc> memberFuncMap_;

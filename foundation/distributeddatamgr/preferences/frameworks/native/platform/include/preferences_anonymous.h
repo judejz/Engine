@@ -22,7 +22,7 @@ namespace OHOS {
 namespace NativePreferences {
 class Anonymous {
 public:
-    static std::string ToBeAnonymous(const std::string &data)
+    static std::string ToBeAnonymous(const std::string& data)
     {
         if (data.size() <= HEAD_SIZE) {
             return DEFAULT_ANONYMOUS;
@@ -37,10 +37,9 @@ private:
     static constexpr size_t HEAD_SIZE = 3;
     static constexpr size_t END_SIZE = 3;
     static constexpr size_t MIN_SIZE = HEAD_SIZE + END_SIZE + 3;
-    static constexpr const char *REPLACE_CHAIN = "***";
-    static constexpr const char *DEFAULT_ANONYMOUS = "******";
+    static constexpr const char* REPLACE_CHAIN = "***";
+    static constexpr const char* DEFAULT_ANONYMOUS = "******";
 };
 } // namespace NativePreferences
 } // namespace OHOS
 #endif // OHOS_PREFERENCES_ANONYMOUS_H
-

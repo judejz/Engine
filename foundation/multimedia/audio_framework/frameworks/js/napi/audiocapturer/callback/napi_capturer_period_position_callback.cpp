@@ -25,8 +25,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiCapturerPeriodPositionCallback::NapiCapturerPeriodPositionCallback(napi_env env)
-    : env_(env)
+NapiCapturerPeriodPositionCallback::NapiCapturerPeriodPositionCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiCapturerPeriodPositionCallback: instance create");
 }
@@ -36,7 +35,7 @@ NapiCapturerPeriodPositionCallback::~NapiCapturerPeriodPositionCallback()
     AUDIO_DEBUG_LOG("NapiCapturerPeriodPositionCallback: instance destroy");
 }
 
-void NapiCapturerPeriodPositionCallback::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiCapturerPeriodPositionCallback::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
@@ -54,7 +53,7 @@ void NapiCapturerPeriodPositionCallback::SaveCallbackReference(const std::string
     }
 }
 
-void NapiCapturerPeriodPositionCallback::OnPeriodReached(const int64_t &frameNumber)
+void NapiCapturerPeriodPositionCallback::OnPeriodReached(const int64_t& frameNumber)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     AUDIO_DEBUG_LOG("NapiCapturerPeriodPositionCallback: period reached");
@@ -69,13 +68,13 @@ void NapiCapturerPeriodPositionCallback::OnPeriodReached(const int64_t &frameNum
 }
 
 void NapiCapturerPeriodPositionCallback::OnJsCapturerPeriodPositionCallback(
-    std::unique_ptr<CapturerPeriodPositionJsCallback> &jsCb)
+    std::unique_ptr<CapturerPeriodPositionJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop nullptr, No memory");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "work nullptr, No memory");
     if (jsCb.get() == nullptr) {
         AUDIO_ERR_LOG("NapiCapturerPeriodPositionCallback: OnJsCapturerPeriodPositionCallback: jsCb.get() is null");
@@ -83,10 +82,10 @@ void NapiCapturerPeriodPositionCallback::OnJsCapturerPeriodPositionCallback(
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {},
-        WorkCapturerPeriodPositionCallbackDone, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCapturerPeriodPositionCallbackDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -95,17 +94,16 @@ void NapiCapturerPeriodPositionCallback::OnJsCapturerPeriodPositionCallback(
     }
 }
 
-void NapiCapturerPeriodPositionCallback::WorkCapturerPeriodPositionCallbackDone(uv_work_t *work, int status)
+void NapiCapturerPeriodPositionCallback::WorkCapturerPeriodPositionCallbackDone(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<CapturerPeriodPositionJsCallback> context(
-        static_cast<CapturerPeriodPositionJsCallback*>(work->data),
-        [work](CapturerPeriodPositionJsCallback* ptr) {
+        static_cast<CapturerPeriodPositionJsCallback*>(work->data), [work](CapturerPeriodPositionJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    CapturerPeriodPositionJsCallback *event = reinterpret_cast<CapturerPeriodPositionJsCallback *>(work->data);
+    CapturerPeriodPositionJsCallback* event = reinterpret_cast<CapturerPeriodPositionJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
 
@@ -116,15 +114,15 @@ void NapiCapturerPeriodPositionCallback::WorkCapturerPeriodPositionCallbackDone(
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
     CHECK_AND_RETURN_LOG(scope != nullptr, "scope is nullptr");
-    AUDIO_DEBUG_LOG("NapiCapturerPeriodPositionCallback: JsCallBack %{public}s, uv_queue_work_with_qos start",
-        request.c_str());
+    AUDIO_DEBUG_LOG(
+        "NapiCapturerPeriodPositionCallback: JsCallBack %{public}s, uv_queue_work_with_qos start", request.c_str());
     do {
         CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
@@ -139,5 +137,5 @@ void NapiCapturerPeriodPositionCallback::WorkCapturerPeriodPositionCallbackDone(
     } while (0);
     napi_close_handle_scope(env, scope);
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

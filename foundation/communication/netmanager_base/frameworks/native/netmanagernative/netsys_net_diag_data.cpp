@@ -24,7 +24,7 @@ constexpr uint32_t ICMP_SEQ_LIST_MAX_SIZE = 1024;
 constexpr uint32_t IFCONFIG_MAX_IPV6_ADDR_NUM = 64;
 } // namespace
 
-bool NetDiagPingOption::Marshalling(Parcel &parcel) const
+bool NetDiagPingOption::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint8(forceType_)) {
         return false;
@@ -62,7 +62,7 @@ bool NetDiagPingOption::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetDiagPingOption::Unmarshalling(Parcel &parcel, NetDiagPingOption &pingOption)
+bool NetDiagPingOption::Unmarshalling(Parcel& parcel, NetDiagPingOption& pingOption)
 {
     uint8_t forceType = FORCE_TYPE_IPV4;
     if (!parcel.ReadUint8(forceType)) {
@@ -102,7 +102,7 @@ bool NetDiagPingOption::Unmarshalling(Parcel &parcel, NetDiagPingOption &pingOpt
     return true;
 }
 
-bool PingIcmpResponseInfo::Marshalling(Parcel &parcel) const
+bool PingIcmpResponseInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint16(bytes_)) {
         return false;
@@ -122,7 +122,7 @@ bool PingIcmpResponseInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool PingIcmpResponseInfo::Unmarshalling(Parcel &parcel, PingIcmpResponseInfo &icmpSeq)
+bool PingIcmpResponseInfo::Unmarshalling(Parcel& parcel, PingIcmpResponseInfo& icmpSeq)
 {
     if (!parcel.ReadUint16(icmpSeq.bytes_)) {
         return false;
@@ -142,7 +142,7 @@ bool PingIcmpResponseInfo::Unmarshalling(Parcel &parcel, PingIcmpResponseInfo &i
     return true;
 }
 
-bool NetDiagPingResult::Marshalling(Parcel &parcel) const
+bool NetDiagPingResult::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(host_)) {
         return false;
@@ -163,11 +163,11 @@ bool NetDiagPingResult::Marshalling(Parcel &parcel) const
         return false;
     }
     if (!parcel.WriteUint32(
-        static_cast<uint32_t>(std::min(ICMP_SEQ_LIST_MAX_SIZE, static_cast<uint32_t>(icmpRespList_.size()))))) {
+            static_cast<uint32_t>(std::min(ICMP_SEQ_LIST_MAX_SIZE, static_cast<uint32_t>(icmpRespList_.size()))))) {
         return false;
     }
     uint32_t count = 0;
-    for (const auto &icmpSeq : icmpRespList_) {
+    for (const auto& icmpSeq : icmpRespList_) {
         if (!icmpSeq.Marshalling(parcel)) {
             return false;
         }
@@ -178,7 +178,7 @@ bool NetDiagPingResult::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetDiagPingResult::Unmarshalling(Parcel &parcel, NetDiagPingResult &pingResult)
+bool NetDiagPingResult::Unmarshalling(Parcel& parcel, NetDiagPingResult& pingResult)
 {
     if (!parcel.ReadString(pingResult.host_)) {
         return false;
@@ -213,7 +213,7 @@ bool NetDiagPingResult::Unmarshalling(Parcel &parcel, NetDiagPingResult &pingRes
     return true;
 }
 
-bool NetDiagRouteTable::Marshalling(Parcel &parcel) const
+bool NetDiagRouteTable::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(destination_)) {
         return false;
@@ -242,7 +242,7 @@ bool NetDiagRouteTable::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetDiagRouteTable::Unmarshalling(Parcel &parcel, NetDiagRouteTable &routeTable)
+bool NetDiagRouteTable::Unmarshalling(Parcel& parcel, NetDiagRouteTable& routeTable)
 {
     if (!parcel.ReadString(routeTable.destination_)) {
         return false;
@@ -271,7 +271,7 @@ bool NetDiagRouteTable::Unmarshalling(Parcel &parcel, NetDiagRouteTable &routeTa
     return true;
 }
 
-bool NetDiagUnixSocketInfo::Marshalling(Parcel &parcel) const
+bool NetDiagUnixSocketInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint16(refCnt_)) {
         return false;
@@ -297,7 +297,7 @@ bool NetDiagUnixSocketInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetDiagUnixSocketInfo::Unmarshalling(Parcel &parcel, NetDiagUnixSocketInfo &socketInfo)
+bool NetDiagUnixSocketInfo::Unmarshalling(Parcel& parcel, NetDiagUnixSocketInfo& socketInfo)
 {
     if (!parcel.ReadUint16(socketInfo.refCnt_)) {
         return false;
@@ -323,7 +323,7 @@ bool NetDiagUnixSocketInfo::Unmarshalling(Parcel &parcel, NetDiagUnixSocketInfo 
     return true;
 }
 
-bool NeyDiagNetProtoSocketInfo::Marshalling(Parcel &parcel) const
+bool NeyDiagNetProtoSocketInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(protocol_)) {
         return false;
@@ -355,7 +355,7 @@ bool NeyDiagNetProtoSocketInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NeyDiagNetProtoSocketInfo::Unmarshalling(Parcel &parcel, NeyDiagNetProtoSocketInfo &socketInfo)
+bool NeyDiagNetProtoSocketInfo::Unmarshalling(Parcel& parcel, NeyDiagNetProtoSocketInfo& socketInfo)
 {
     if (!parcel.ReadString(socketInfo.protocol_)) {
         return false;
@@ -387,14 +387,14 @@ bool NeyDiagNetProtoSocketInfo::Unmarshalling(Parcel &parcel, NeyDiagNetProtoSoc
     return true;
 }
 
-bool NetDiagSocketsInfo::Marshalling(Parcel &parcel) const
+bool NetDiagSocketsInfo::Marshalling(Parcel& parcel) const
 {
-    if (!parcel.WriteUint32(
-        static_cast<uint32_t>(std::min(SOCKET_INFO_LIST_MAX_SIZE, static_cast<uint32_t>(unixSocketsInfo_.size()))))) {
+    if (!parcel.WriteUint32(static_cast<uint32_t>(
+            std::min(SOCKET_INFO_LIST_MAX_SIZE, static_cast<uint32_t>(unixSocketsInfo_.size()))))) {
         return false;
     }
     uint32_t count = 0;
-    for (const auto &socketInfo : unixSocketsInfo_) {
+    for (const auto& socketInfo : unixSocketsInfo_) {
         if (!socketInfo.Marshalling(parcel)) {
             return false;
         }
@@ -408,7 +408,7 @@ bool NetDiagSocketsInfo::Marshalling(Parcel &parcel) const
         return false;
     }
     count = 0;
-    for (const auto &socketInfo : netProtoSocketsInfo_) {
+    for (const auto& socketInfo : netProtoSocketsInfo_) {
         if (!socketInfo.Marshalling(parcel)) {
             return false;
         }
@@ -419,7 +419,7 @@ bool NetDiagSocketsInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetDiagSocketsInfo::Unmarshalling(Parcel &parcel, NetDiagSocketsInfo &socketsInfo)
+bool NetDiagSocketsInfo::Unmarshalling(Parcel& parcel, NetDiagSocketsInfo& socketsInfo)
 {
     std::list<NetDiagUnixSocketInfo>().swap(socketsInfo.unixSocketsInfo_);
     std::list<NeyDiagNetProtoSocketInfo>().swap(socketsInfo.netProtoSocketsInfo_);
@@ -471,18 +471,18 @@ void NetDiagIfaceConfig::Initialize()
     std::list<std::pair<std::string, std::string>>().swap(ipv6Addrs_);
 }
 
-bool NetDiagIfaceConfig::Marshalling(Parcel &parcel) const
+bool NetDiagIfaceConfig::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(ifaceName_) || !parcel.WriteString(linkEncap_) || !parcel.WriteString(macAddr_) ||
         !parcel.WriteString(ipv4Addr_) || !parcel.WriteString(ipv4Bcast_) || !parcel.WriteString(ipv4Mask_)) {
         return false;
     }
-    if (!parcel.WriteUint32(static_cast<uint32_t>(
-        std::min(IFCONFIG_MAX_IPV6_ADDR_NUM, static_cast<uint32_t>(ipv6Addrs_.size()))))) {
+    if (!parcel.WriteUint32(
+            static_cast<uint32_t>(std::min(IFCONFIG_MAX_IPV6_ADDR_NUM, static_cast<uint32_t>(ipv6Addrs_.size()))))) {
         return false;
     }
     uint32_t count = 0;
-    for (const auto &addr : ipv6Addrs_) {
+    for (const auto& addr : ipv6Addrs_) {
         if (!parcel.WriteString(addr.first)) {
             return false;
         }
@@ -503,7 +503,7 @@ bool NetDiagIfaceConfig::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetDiagIfaceConfig::Unmarshalling(Parcel &parcel, NetDiagIfaceConfig &ifaceConfig)
+bool NetDiagIfaceConfig::Unmarshalling(Parcel& parcel, NetDiagIfaceConfig& ifaceConfig)
 {
     if (!parcel.ReadString(ifaceConfig.ifaceName_) || !parcel.ReadString(ifaceConfig.linkEncap_) ||
         !parcel.ReadString(ifaceConfig.macAddr_) || !parcel.ReadString(ifaceConfig.ipv4Addr_) ||

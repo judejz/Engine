@@ -114,38 +114,37 @@ ArkUINativeModuleValue ToggleBridge::SetContentModifierBuilder(ArkUIRuntimeCallI
     }
     panda::CopyableGlobal<panda::ObjectRef> obj(vm, secondArg);
     auto containerId = Container::CurrentId();
-    ToggleModelNG::SetBuilderFunc(frameNode, [vm, frameNode, obj = std::move(obj), containerId](
-                                  ToggleConfiguration config) -> RefPtr<FrameNode> {
-        ContainerScope scope(containerId);
-        auto context = ArkTSUtils::GetContext(vm);
-        CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
-        const char* keysOfToggle[] = { "isOn", "enabled", "triggerChange"};
+    ToggleModelNG::SetBuilderFunc(
+        frameNode, [vm, frameNode, obj = std::move(obj), containerId](ToggleConfiguration config) -> RefPtr<FrameNode> {
+            ContainerScope scope(containerId);
+            auto context = ArkTSUtils::GetContext(vm);
+            CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
+            const char* keysOfToggle[] = { "isOn", "enabled", "triggerChange" };
             Local<JSValueRef> valuesOfToggle[] = { panda::BooleanRef::New(vm, config.isOn_),
-                panda::BooleanRef::New(vm, config.enabled_),
-                panda::FunctionRef::New(vm, JsToggleChangeCallback)};
-        auto toggle = panda::ObjectRef::NewWithNamedProperties(vm,
-            ArraySize(keysOfToggle), keysOfToggle, valuesOfToggle);
-        toggle->SetNativePointerFieldCount(vm, 1);
-        toggle->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
-        panda::Local<panda::JSValueRef> params[INDEX_ARGUMENT_2] = { context, toggle };
-        LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        auto jsObject = obj.ToLocal();
-        auto makeFunc = jsObject->Get(vm, panda::StringRef::NewFromUtf8(vm, "makeContentModifierNode"));
-        CHECK_EQUAL_RETURN(makeFunc->IsFunction(vm), false, nullptr);
-        panda::Local<panda::FunctionRef> func = makeFunc;
-        auto result = func->Call(vm, jsObject, params, 2);
-        JSNApi::ExecutePendingJob(vm);
-        CHECK_EQUAL_RETURN(result.IsEmpty() || trycatch.HasCaught() || !result->IsObject(vm), true, nullptr);
-        auto resultObj = result->ToObject(vm);
-        panda::Local<panda::JSValueRef> nodeptr =
-            resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm, TOGGLE_NODEPTR_OF_UINODE));
-        CHECK_EQUAL_RETURN(nodeptr.IsEmpty() || nodeptr->IsUndefined() || nodeptr->IsNull(), true, nullptr);
-        auto* node = nodeptr->ToNativePointer(vm)->Value();
-        auto* frameNode = reinterpret_cast<FrameNode*>(node);
-        CHECK_NULL_RETURN(frameNode, nullptr);
-        return AceType::Claim(frameNode);
-    });
+                panda::BooleanRef::New(vm, config.enabled_), panda::FunctionRef::New(vm, JsToggleChangeCallback) };
+            auto toggle =
+                panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keysOfToggle), keysOfToggle, valuesOfToggle);
+            toggle->SetNativePointerFieldCount(vm, 1);
+            toggle->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
+            panda::Local<panda::JSValueRef> params[INDEX_ARGUMENT_2] = { context, toggle };
+            LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            auto jsObject = obj.ToLocal();
+            auto makeFunc = jsObject->Get(vm, panda::StringRef::NewFromUtf8(vm, "makeContentModifierNode"));
+            CHECK_EQUAL_RETURN(makeFunc->IsFunction(vm), false, nullptr);
+            panda::Local<panda::FunctionRef> func = makeFunc;
+            auto result = func->Call(vm, jsObject, params, 2);
+            JSNApi::ExecutePendingJob(vm);
+            CHECK_EQUAL_RETURN(result.IsEmpty() || trycatch.HasCaught() || !result->IsObject(vm), true, nullptr);
+            auto resultObj = result->ToObject(vm);
+            panda::Local<panda::JSValueRef> nodeptr =
+                resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm, TOGGLE_NODEPTR_OF_UINODE));
+            CHECK_EQUAL_RETURN(nodeptr.IsEmpty() || nodeptr->IsUndefined() || nodeptr->IsNull(), true, nullptr);
+            auto* node = nodeptr->ToNativePointer(vm)->Value();
+            auto* frameNode = reinterpret_cast<FrameNode*>(node);
+            CHECK_NULL_RETURN(frameNode, nullptr);
+            return AceType::Claim(frameNode);
+        });
     return panda::JSValueRef::Undefined(vm);
 }
 

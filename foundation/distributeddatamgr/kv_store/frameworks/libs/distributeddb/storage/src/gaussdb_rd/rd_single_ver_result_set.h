@@ -23,9 +23,9 @@
 namespace DistributedDB {
 class RdSingleVerResultSet : public IKvDBResultSet {
 public:
-    RdSingleVerResultSet(RdSingleVerNaturalStore *kvDB, const Key &key);
-    RdSingleVerResultSet(RdSingleVerNaturalStore *kvDB, const Key &beginKey,
-        const Key &endKey, GRD_KvScanModeE kvScanMode);
+    RdSingleVerResultSet(RdSingleVerNaturalStore* kvDB, const Key& key);
+    RdSingleVerResultSet(
+        RdSingleVerNaturalStore* kvDB, const Key& beginKey, const Key& endKey, GRD_KvScanModeE kvScanMode);
     ~RdSingleVerResultSet() override;
 
     // Initialize logic
@@ -60,7 +60,8 @@ public:
     bool IsAfterLast() const override;
 
     // Get the entry of current position.
-    int GetEntry(Entry &entry) const override;
+    int GetEntry(Entry& entry) const override;
+
 private:
     int PreCheckResultSet() const;
 
@@ -74,7 +75,7 @@ private:
 
     mutable int position_ = INIT_POSITION; // The position in the overall result
 
-    mutable int endPosition_ = INIT_POSITION;   // the position after the last position, if find
+    mutable int endPosition_ = INIT_POSITION; // the position after the last position, if find
 
     mutable bool isMovedBefore_ = false;
 
@@ -89,12 +90,12 @@ private:
     mutable Entry entry_;
 
     // Common Pointer For Use, Not Own it, Not Responsible To Release It.
-    RdSingleVerNaturalStore *kvDB_ = nullptr;
+    RdSingleVerNaturalStore* kvDB_ = nullptr;
 
     // Cache EntryId Mode Using StorageExecutor, Own It, Responsible To Release It.
-    RdSingleVerStorageExecutor *handle_ = nullptr;
+    RdSingleVerStorageExecutor* handle_ = nullptr;
 
-    GRD_ResultSet *resultSet_ = nullptr;
+    GRD_ResultSet* resultSet_ = nullptr;
 };
 } // namespace DistributedDB
 #endif // RD_SINGLE_VER_RESULT_SET_H

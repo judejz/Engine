@@ -80,6 +80,7 @@ public:
     {
         layoutChangeEvent_ = event;
     }
+
 private:
     SelectedChangeEvent inputChangeEvent_;
     SelectedChangeEvent onChangeEvent_;

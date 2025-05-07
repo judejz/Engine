@@ -24,10 +24,7 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceDarwin::RSSurfaceDarwin(OnRenderFunc onRender)
-    : onRender_(onRender)
-{
-}
+RSSurfaceDarwin::RSSurfaceDarwin(OnRenderFunc onRender) : onRender_(onRender) {}
 
 RSSurfaceDarwin::~RSSurfaceDarwin()
 {
@@ -42,9 +39,7 @@ bool RSSurfaceDarwin::IsValid() const
     return onRender_ != nullptr;
 }
 
-void RSSurfaceDarwin::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
-{
-}
+void RSSurfaceDarwin::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) {}
 
 std::unique_ptr<RSSurfaceFrame> RSSurfaceDarwin::RequestFrame(
     int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC, bool isProtected)
@@ -90,8 +85,8 @@ bool RSSurfaceDarwin::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_
     // RSSurfaceDarwin is the class for platform Darwin,
     // the input pointer should be the pointer to the class RSSurfaceFrameDarwin.
     // We use reinterpret_cast instead of RTTI and dynamic_cast which are not permitted.
-    auto frameDarwin = reinterpret_cast<RSSurfaceFrameDarwin *>(frame.get());
-    void *addr = nullptr;
+    auto frameDarwin = reinterpret_cast<RSSurfaceFrameDarwin*>(frame.get());
+    void* addr = nullptr;
     if (frameDarwin->addr_ == nullptr) {
         ROSEN_LOGW("RSSurfaceDarwin::FlushFrame frame.addr is nullptr");
     } else {
@@ -135,11 +130,11 @@ void RSSurfaceDarwin::SetRenderContext(RenderContext* context)
     renderContext_ = context;
 }
 
-void RSSurfaceDarwin::YInvert(void *addr, int32_t width, int32_t height)
+void RSSurfaceDarwin::YInvert(void* addr, int32_t width, int32_t height)
 {
-    const auto &pixels = reinterpret_cast<uint32_t *>(addr);
-    const auto &halfHeight = height / 0x2;
-    const auto &tmpPixels = std::make_unique<uint32_t[]>(width * halfHeight);
+    const auto& pixels = reinterpret_cast<uint32_t*>(addr);
+    const auto& halfHeight = height / 0x2;
+    const auto& tmpPixels = std::make_unique<uint32_t[]>(width * halfHeight);
     for (int32_t i = 0; i < halfHeight; i++) {
         for (int32_t j = 0; j < width; j++) {
             tmpPixels[i * width + j] = pixels[i * width + j];
@@ -147,14 +142,14 @@ void RSSurfaceDarwin::YInvert(void *addr, int32_t width, int32_t height)
     }
 
     for (int32_t i = 0; i < halfHeight; i++) {
-        const auto &r = height - 1 - i;
+        const auto& r = height - 1 - i;
         for (int32_t j = 0; j < width; j++) {
             pixels[i * width + j] = pixels[r * width + j];
         }
     }
 
     for (int32_t i = 0; i < halfHeight; i++) {
-        const auto &r = height - 1 - i;
+        const auto& r = height - 1 - i;
         for (int32_t j = 0; j < width; j++) {
             pixels[r * width + j] = tmpPixels[i * width + j];
         }
@@ -183,13 +178,9 @@ uint32_t RSSurfaceDarwin::GetQueueSize() const
     return 0x3;
 }
 
-void RSSurfaceDarwin::ClearBuffer()
-{
-}
+void RSSurfaceDarwin::ClearBuffer() {}
 
-void RSSurfaceDarwin::ClearAllBuffer()
-{
-}
+void RSSurfaceDarwin::ClearAllBuffer() {}
 
 void RSSurfaceDarwin::ResetBufferAge()
 {

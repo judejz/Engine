@@ -27,21 +27,21 @@ namespace DistributedDB {
 class SerialBuffer; // Forward Declarations
 
 struct FrameInfo {
-    SerialBuffer *buffer = nullptr;
+    SerialBuffer* buffer = nullptr;
     std::string srcTarget;
     LabelType commLabel;
     uint32_t frameId = 0u;
 };
 
 struct RetainWork {
-    SerialBuffer *buffer = nullptr;
+    SerialBuffer* buffer = nullptr;
     uint32_t frameId = 0u;
     uint32_t remainTime = 0u; // in second
 };
 
 class FrameRetainer {
 public:
-    FrameRetainer() = default; // Default constructor must be explicitly provided due to DISABLE_COPY_ASSIGN_MOVE
+    FrameRetainer() = default;  // Default constructor must be explicitly provided due to DISABLE_COPY_ASSIGN_MOVE
     ~FrameRetainer() = default; // Since constructor must be provided, codedex demand deconstructor be provided as well
     DISABLE_COPY_ASSIGN_MOVE(FrameRetainer);
 
@@ -52,14 +52,14 @@ public:
     void Finalize();
 
     // Always accept the frame, which may be retained actually or perhaps discarded immediately.
-    void RetainFrame(const FrameInfo &inFrame);
+    void RetainFrame(const FrameInfo& inFrame);
 
     // Out frames will be in the order of retention. The retainer no longer in charge of the returned frames.
-    std::list<FrameInfo> FetchFramesForSpecificCommunicator(const LabelType &inCommLabel);
+    std::list<FrameInfo> FetchFramesForSpecificCommunicator(const LabelType& inCommLabel);
 
 private:
-    void DecreaseRemainTimeAndDiscard(const LabelType &label,
-        std::pair<const std::string, std::map<uint64_t, RetainWork>> &eachTarget, std::set<uint64_t> &frameToDiscard);
+    void DecreaseRemainTimeAndDiscard(const LabelType& label,
+        std::pair<const std::string, std::map<uint64_t, RetainWork>>& eachTarget, std::set<uint64_t>& frameToDiscard);
 
     // This methed called from timer, it has overallMutex_ protect itself inside the method
     void PeriodicalSurveillance();

@@ -21,13 +21,13 @@
 #include "media_description.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioCodecAdapter"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioCodecAdapter" };
 constexpr uint8_t LOGD_FREQUENCY = 5;
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-AudioCodecAdapter::AudioCodecAdapter(const std::string &name) : state_(CodecState::RELEASED), name_(name) {}
+AudioCodecAdapter::AudioCodecAdapter(const std::string& name) : state_(CodecState::RELEASED), name_(name) {}
 
 AudioCodecAdapter::~AudioCodecAdapter()
 {
@@ -46,7 +46,7 @@ AudioCodecAdapter::~AudioCodecAdapter()
     (void)mallopt(M_FLUSH_THREAD_CACHE, 0);
 }
 
-int32_t AudioCodecAdapter::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t AudioCodecAdapter::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     AVCODEC_SYNC_TRACE;
     if (state_ != CodecState::RELEASED && state_ != CodecState::INITIALIZED && state_ != CodecState::INITIALIZING) {
@@ -62,11 +62,11 @@ int32_t AudioCodecAdapter::SetCallback(const std::shared_ptr<AVCodecCallback> &c
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioCodecAdapter::Configure(const Format &format)
+int32_t AudioCodecAdapter::Configure(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
-    AVCODEC_LOGI("state %{public}s to INITIALIZING then INITIALIZED, name:%{public}s",
-        stateToString(state_).data(), name_.data());
+    AVCODEC_LOGI("state %{public}s to INITIALIZING then INITIALIZED, name:%{public}s", stateToString(state_).data(),
+        name_.data());
     if (!format.ContainKey(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT)) {
         AVCODEC_LOGE("Configure failed, missing channel count key in format.");
         return AVCodecServiceErrCode::AVCS_ERR_CONFIGURE_MISMATCH_CHANNEL_COUNT;
@@ -81,7 +81,7 @@ int32_t AudioCodecAdapter::Configure(const Format &format)
         AVCODEC_LOGE("Configure failed, state = %{public}s .", stateToString(state_).data());
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_STATE;
     }
-    
+
     state_ = CodecState::INITIALIZING;
     auto ret = doInit();
     if (ret != AVCodecServiceErrCode::AVCS_ERR_OK) {
@@ -194,7 +194,7 @@ int32_t AudioCodecAdapter::Reset()
         audioCodec = nullptr;
     }
     state_ = CodecState::RELEASED;
-    AVCODEC_LOGI("state %{public}s to INITIALIZED",  stateToString(state_).data());
+    AVCODEC_LOGI("state %{public}s to INITIALIZED", stateToString(state_).data());
     return status;
 }
 
@@ -203,14 +203,14 @@ int32_t AudioCodecAdapter::Release()
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGD("adapter Release enter");
     if (state_ == CodecState::RELEASED || state_ == CodecState::RELEASING) {
-        AVCODEC_LOGW("adapter Release, state isnot completely correct, state =%{public}s .",
-                     stateToString(state_).data());
+        AVCODEC_LOGW(
+            "adapter Release, state isnot completely correct, state =%{public}s .", stateToString(state_).data());
         return AVCodecServiceErrCode::AVCS_ERR_OK;
     }
 
     if (state_ == CodecState::INITIALIZING) {
-        AVCODEC_LOGW("adapter Release, state isnot completely correct, state =%{public}s .",
-                     stateToString(state_).data());
+        AVCODEC_LOGW(
+            "adapter Release, state isnot completely correct, state =%{public}s .", stateToString(state_).data());
         state_ = CodecState::RELEASING;
         return AVCodecServiceErrCode::AVCS_ERR_OK;
     }
@@ -231,14 +231,14 @@ int32_t AudioCodecAdapter::NotifyEos()
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioCodecAdapter::SetParameter(const Format &format)
+int32_t AudioCodecAdapter::SetParameter(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     (void)format;
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioCodecAdapter::GetOutputFormat(Format &format)
+int32_t AudioCodecAdapter::GetOutputFormat(Format& format)
 {
     AVCODEC_SYNC_TRACE;
     if (audioCodec == nullptr) {
@@ -252,11 +252,10 @@ int32_t AudioCodecAdapter::GetOutputFormat(Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioCodecAdapter::QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info, AVCodecBufferFlag flag)
+int32_t AudioCodecAdapter::QueueInputBuffer(uint32_t index, const AVCodecBufferInfo& info, AVCodecBufferFlag flag)
 {
     AVCODEC_SYNC_TRACE;
-    AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "adapter %{public}s queue buffer enter,index:%{public}u",
-        name_.data(), index);
+    AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "adapter %{public}s queue buffer enter,index:%{public}u", name_.data(), index);
     if (!audioCodec) {
         AVCODEC_LOGE("adapter QueueInputBuffer error, audio codec not initialized .");
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
@@ -290,7 +289,7 @@ int32_t AudioCodecAdapter::QueueInputBuffer(uint32_t index, const AVCodecBufferI
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
 
-    if ((uint32_t) info.size > result->GetBufferSize()) {
+    if ((uint32_t)info.size > result->GetBufferSize()) {
         AVCODEC_LOGE("Size could not lager than buffersize, please check input size %{public}d.", info.size);
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
     }
@@ -358,18 +357,17 @@ int32_t AudioCodecAdapter::doInit()
         AVCODEC_LOGE("Initlize failed, because create codec failed. name: %{public}s.", name_.data());
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
-    AVCODEC_LOGD("adapter doInit, state from %{public}s to INITIALIZED",
-        stateToString(state_).data());
+    AVCODEC_LOGD("adapter doInit, state from %{public}s to INITIALIZED", stateToString(state_).data());
     state_ = CodecState::INITIALIZED;
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioCodecAdapter::doConfigure(const Format &format)
+int32_t AudioCodecAdapter::doConfigure(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     if (state_ != CodecState::INITIALIZED) {
-        AVCODEC_LOGE("adapter configure failed because state is incorrect,state:%{public}d.",
-                     static_cast<int>(state_.load()));
+        AVCODEC_LOGE(
+            "adapter configure failed because state is incorrect,state:%{public}d.", static_cast<int>(state_.load()));
         state_ = CodecState::RELEASED;
         AVCODEC_LOGE("state_=%{public}s", stateToString(state_).data());
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_STATE;
@@ -466,8 +464,8 @@ int32_t AudioCodecAdapter::doRelease()
         audioCodec.reset();
         audioCodec = nullptr;
     }
-    AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "adapter doRelease, state from %{public}s to RELEASED",
-        stateToString(state_).data());
+    AVCODEC_LOGD_LIMIT(
+        LOGD_FREQUENCY, "adapter doRelease, state from %{public}s to RELEASED", stateToString(state_).data());
     state_ = CodecState::RELEASED;
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
@@ -475,11 +473,16 @@ int32_t AudioCodecAdapter::doRelease()
 std::string_view AudioCodecAdapter::stateToString(CodecState state)
 {
     std::map<CodecState, std::string_view> stateStrMap = {
-        {CodecState::RELEASED, " RELEASED"},         {CodecState::INITIALIZED, " INITIALIZED"},
-        {CodecState::FLUSHED, " FLUSHED"},           {CodecState::RUNNING, " RUNNING"},
-        {CodecState::INITIALIZING, " INITIALIZING"}, {CodecState::STARTING, " STARTING"},
-        {CodecState::STOPPING, " STOPPING"},         {CodecState::FLUSHING, " FLUSHING"},
-        {CodecState::RESUMING, " RESUMING"},         {CodecState::RELEASING, " RELEASING"},
+        { CodecState::RELEASED, " RELEASED" },
+        { CodecState::INITIALIZED, " INITIALIZED" },
+        { CodecState::FLUSHED, " FLUSHED" },
+        { CodecState::RUNNING, " RUNNING" },
+        { CodecState::INITIALIZING, " INITIALIZING" },
+        { CodecState::STARTING, " STARTING" },
+        { CodecState::STOPPING, " STOPPING" },
+        { CodecState::FLUSHING, " FLUSHING" },
+        { CodecState::RESUMING, " RESUMING" },
+        { CodecState::RELEASING, " RELEASING" },
     };
     return stateStrMap[state];
 }

@@ -29,19 +29,12 @@ static std::string IS_DEFAULT_VALUE = "IS_DEFAULT_VALUE";
 static std::string IS_NULLABLE = "IS_NULLABLE";
 static std::string CHILDREN = "CHILDREN";
 
-std::map<uint32_t, std::string> JsFieldNode::valueTypeToString_ = {
-    { JSUtil::STRING, std::string("STRING") },
-    { JSUtil::INTEGER, std::string("INTEGER") },
-    { JSUtil::FLOAT, std::string("DOUBLE") },
-    { JSUtil::BYTE_ARRAY, std::string("BYTE_ARRAY") },
-    { JSUtil::BOOLEAN, std::string("BOOL") },
-    { JSUtil::DOUBLE, std::string("DOUBLE") }
-};
+std::map<uint32_t, std::string> JsFieldNode::valueTypeToString_ = { { JSUtil::STRING, std::string("STRING") },
+    { JSUtil::INTEGER, std::string("INTEGER") }, { JSUtil::FLOAT, std::string("DOUBLE") },
+    { JSUtil::BYTE_ARRAY, std::string("BYTE_ARRAY") }, { JSUtil::BOOLEAN, std::string("BOOL") },
+    { JSUtil::DOUBLE, std::string("DOUBLE") } };
 
-JsFieldNode::JsFieldNode(const std::string& fName)
-    : fieldName_(fName)
-{
-}
+JsFieldNode::JsFieldNode(const std::string& fName) : fieldName_(fName) {}
 
 std::string JsFieldNode::GetFieldName()
 {
@@ -52,11 +45,11 @@ JsFieldNode::json JsFieldNode::GetValueForJson()
 {
     if (fields_.empty()) {
         if (valueType_ == JSUtil::STRING) {
-            return ToString(valueType_) + ToString(isNullable_ ? "," : ", NOT NULL,") +
-                " DEFAULT '" + ToString(defaultValue_) + "'";
+            return ToString(valueType_) + ToString(isNullable_ ? "," : ", NOT NULL,") + " DEFAULT '" +
+                   ToString(defaultValue_) + "'";
         }
-        return ToString(valueType_) + ToString(isNullable_ ? "," : ", NOT NULL,") +
-            " DEFAULT " + ToString(defaultValue_);
+        return ToString(valueType_) + ToString(isNullable_ ? "," : ", NOT NULL,") + " DEFAULT " +
+               ToString(defaultValue_);
     }
 
     json jsFields;
@@ -68,13 +61,12 @@ JsFieldNode::json JsFieldNode::GetValueForJson()
 
 napi_value JsFieldNode::Constructor(napi_env env)
 {
-    auto lambda = []() -> std::vector<napi_property_descriptor>{
-        std::vector<napi_property_descriptor> properties = {
-            DECLARE_NAPI_FUNCTION("appendChild", JsFieldNode::AppendChild),
+    auto lambda = []() -> std::vector<napi_property_descriptor> {
+        std::vector<napi_property_descriptor> properties = { DECLARE_NAPI_FUNCTION(
+                                                                 "appendChild", JsFieldNode::AppendChild),
             DECLARE_NAPI_GETTER_SETTER("default", JsFieldNode::GetDefaultValue, JsFieldNode::SetDefaultValue),
             DECLARE_NAPI_GETTER_SETTER("nullable", JsFieldNode::GetNullable, JsFieldNode::SetNullable),
-            DECLARE_NAPI_GETTER_SETTER("type", JsFieldNode::GetValueType, JsFieldNode::SetValueType)
-        };
+            DECLARE_NAPI_GETTER_SETTER("type", JsFieldNode::GetValueType, JsFieldNode::SetValueType) };
         return properties;
     };
     return JSUtil::DefineClass(env, "ohos.data.distributedKVStore", "FieldNode", lambda, JsFieldNode::New);
@@ -87,11 +79,11 @@ napi_value JsFieldNode::New(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &fieldName](size_t argc, napi_value* argv) {
         // required 1 arguments :: <fieldName>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], fieldName);
-        ASSERT_BUSINESS_ERR(ctxt, ((ctxt->status == napi_ok) && !fieldName.empty()),
-            Status::INVALID_ARGUMENT, "Parameter error:fieldName empty");
+        ASSERT_BUSINESS_ERR(ctxt, ((ctxt->status == napi_ok) && !fieldName.empty()), Status::INVALID_ARGUMENT,
+            "Parameter error:fieldName empty");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "JsFieldNode New exit");
@@ -116,11 +108,11 @@ napi_value JsFieldNode::AppendChild(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &child](size_t argc, napi_value* argv) {
         // required 1 arguments :: <child>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::Unwrap(env, argv[0], reinterpret_cast<void**>(&child), JsFieldNode::Constructor(env));
-        ASSERT_BUSINESS_ERR(ctxt, ((ctxt->status == napi_ok) && (child != nullptr)),
-            Status::INVALID_ARGUMENT, "Parameter error:child is nullptr");
+        ASSERT_BUSINESS_ERR(ctxt, ((ctxt->status == napi_ok) && (child != nullptr)), Status::INVALID_ARGUMENT,
+            "Parameter error:child is nullptr");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "AppendChild exit");
@@ -139,8 +131,8 @@ JsFieldNode* JsFieldNode::GetFieldNode(napi_env env, napi_callback_info info, st
     return reinterpret_cast<JsFieldNode*>(ctxt->native);
 }
 
-template <typename T>
-napi_value JsFieldNode::GetContextValue(napi_env env, std::shared_ptr<ContextBase> &ctxt, T &value)
+template<typename T>
+napi_value JsFieldNode::GetContextValue(napi_env env, std::shared_ptr<ContextBase>& ctxt, T& value)
 {
     JSUtil::SetValue(env, value, ctxt->output);
     return ctxt->output;
@@ -167,8 +159,8 @@ napi_value JsFieldNode::SetDefaultValue(napi_env env, napi_callback_info info)
         ASSERT_STATUS(ctxt, "invalid arg[0], i.e. invalid defaultValue!");
     };
     ctxt->GetCbInfoSync(env, info, input);
-    NAPI_ASSERT(env, ctxt->status == napi_ok,
-        "Parameter error:Parameters type must belong one of string,number,array,bool.");
+    NAPI_ASSERT(
+        env, ctxt->status == napi_ok, "Parameter error:Parameters type must belong one of string,number,array,bool.");
 
     auto fieldNode = reinterpret_cast<JsFieldNode*>(ctxt->native);
     fieldNode->defaultValue_ = vv;
@@ -222,8 +214,8 @@ napi_value JsFieldNode::SetValueType(napi_env env, napi_callback_info info)
         ASSERT_ARGS(ctxt, argc == 1, "invalid arguments!");
         ctxt->status = JSUtil::GetValue(env, argv[0], type);
         ASSERT_STATUS(ctxt, "invalid arg[0], i.e. invalid valueType!");
-        ASSERT_ARGS(ctxt, (JSUtil::STRING <= type) && (type <= JSUtil::DOUBLE),
-            "invalid arg[0], i.e. invalid valueType!");
+        ASSERT_ARGS(
+            ctxt, (JSUtil::STRING <= type) && (type <= JSUtil::DOUBLE), "invalid arg[0], i.e. invalid valueType!");
     };
     ctxt->GetCbInfoSync(env, info, input);
     NAPI_ASSERT(env, ctxt->status == napi_ok, "Parameter error:Parameters type failed");
@@ -233,7 +225,7 @@ napi_value JsFieldNode::SetValueType(napi_env env, napi_callback_info info)
     return nullptr;
 }
 
-std::string JsFieldNode::ToString(const JSUtil::KvStoreVariant &value)
+std::string JsFieldNode::ToString(const JSUtil::KvStoreVariant& value)
 {
     auto strValue = std::get_if<std::string>(&value);
     if (strValue != nullptr) {
@@ -277,14 +269,9 @@ std::string JsFieldNode::Dump()
         jsFields.push_back(fld->Dump());
     }
 
-    json jsNode = {
-        { FIELD_NAME, fieldName_ },
-        { VALUE_TYPE, ToString(valueType_) },
-        { DEFAULT_VALUE, ToString(defaultValue_) },
-        { IS_DEFAULT_VALUE, isWithDefaultValue_ },
-        { IS_NULLABLE, isNullable_ },
-        { CHILDREN, jsFields.dump() }
-    };
+    json jsNode = { { FIELD_NAME, fieldName_ }, { VALUE_TYPE, ToString(valueType_) },
+        { DEFAULT_VALUE, ToString(defaultValue_) }, { IS_DEFAULT_VALUE, isWithDefaultValue_ },
+        { IS_NULLABLE, isNullable_ }, { CHILDREN, jsFields.dump() } };
     return jsNode.dump();
 }
 } // namespace OHOS::DistributedKVStore

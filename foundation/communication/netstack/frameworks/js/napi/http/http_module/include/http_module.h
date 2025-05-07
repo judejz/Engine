@@ -23,8 +23,8 @@ class HttpModuleExports {
 public:
     class HttpResponseCache {
     public:
-        static constexpr const char *FUNCTION_FLUSH = "flush";
-        static constexpr const char *FUNCTION_DELETE = "delete";
+        static constexpr const char* FUNCTION_FLUSH = "flush";
+        static constexpr const char* FUNCTION_DELETE = "delete";
 
         static napi_value Flush(napi_env env, napi_callback_info info);
         static napi_value Delete(napi_env env, napi_callback_info info);
@@ -32,12 +32,12 @@ public:
 
     class HttpRequest {
     public:
-        static constexpr const char *FUNCTION_REQUEST = "request";
-        static constexpr const char *FUNCTION_REQUEST_IN_STREAM = "requestInStream";
-        static constexpr const char *FUNCTION_DESTROY = "destroy";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_ONCE = "once";
-        static constexpr const char *FUNCTION_OFF = "off";
+        static constexpr const char* FUNCTION_REQUEST = "request";
+        static constexpr const char* FUNCTION_REQUEST_IN_STREAM = "requestInStream";
+        static constexpr const char* FUNCTION_DESTROY = "destroy";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_ONCE = "once";
+        static constexpr const char* FUNCTION_OFF = "off";
 
         static napi_value Request(napi_env env, napi_callback_info info);
         static napi_value RequestInStream(napi_env env, napi_callback_info info);
@@ -47,15 +47,15 @@ public:
         static napi_value Off(napi_env env, napi_callback_info info);
     };
 
-    static constexpr const char *FUNCTION_CREATE_HTTP = "createHttp";
-    static constexpr const char *FUNCTION_CREATE_HTTP_RESPONSE_CACHE = "createHttpResponseCache";
-    static constexpr const char *INTERFACE_REQUEST_METHOD = "RequestMethod";
-    static constexpr const char *INTERFACE_RESPONSE_CODE = "ResponseCode";
-    static constexpr const char *INTERFACE_HTTP_REQUEST = "OHOS_NET_HTTP_HttpRequest";
-    static constexpr const char *INTERFACE_HTTP_PROTOCOL = "HttpProtocol";
-    static constexpr const char *INTERFACE_CERT_TYPE = "CertType";
-    static constexpr const char *INTERFACE_HTTP_RESPONSE_CACHE = "OHOS_NET_HTTP_HttpResponseCache";
-    static constexpr const char *INTERFACE_HTTP_DATA_TYPE = "HttpDataType";
+    static constexpr const char* FUNCTION_CREATE_HTTP = "createHttp";
+    static constexpr const char* FUNCTION_CREATE_HTTP_RESPONSE_CACHE = "createHttpResponseCache";
+    static constexpr const char* INTERFACE_REQUEST_METHOD = "RequestMethod";
+    static constexpr const char* INTERFACE_RESPONSE_CODE = "ResponseCode";
+    static constexpr const char* INTERFACE_HTTP_REQUEST = "OHOS_NET_HTTP_HttpRequest";
+    static constexpr const char* INTERFACE_HTTP_PROTOCOL = "HttpProtocol";
+    static constexpr const char* INTERFACE_CERT_TYPE = "CertType";
+    static constexpr const char* INTERFACE_HTTP_RESPONSE_CACHE = "OHOS_NET_HTTP_HttpResponseCache";
+    static constexpr const char* INTERFACE_HTTP_DATA_TYPE = "HttpDataType";
 
     static napi_value InitHttpModule(napi_env env, napi_value exports);
 

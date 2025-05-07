@@ -35,13 +35,14 @@ public:
     AudioDialogAbilityConnection() = default;
     virtual ~AudioDialogAbilityConnection() = default;
 
-    void OnAbilityConnectDone(const AppExecFwk::ElementName &element, const sptr<IRemoteObject> &remoteObject,
-        int resultCode) override;
+    void OnAbilityConnectDone(
+        const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int resultCode) override;
 
-    void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int resultCode) override;
+    void OnAbilityDisconnectDone(const AppExecFwk::ElementName& element, int resultCode) override;
 
     static std::atomic<bool> isDialogDestroy_;
     static std::condition_variable dialogCondition_;
+
 private:
     std::mutex mutex_;
 };

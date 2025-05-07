@@ -21,7 +21,7 @@
 #include "media_permission.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaPermission"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaPermission" };
 };
 
 namespace OHOS {
@@ -67,5 +67,5 @@ int32_t MediaPermission::CheckReadMediaPermission()
     Security::AccessToken::AccessTokenID tokenCaller = IPCSkeleton::GetCallingTokenID();
     return Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenCaller, "ohos.permission.READ_MEDIA");
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

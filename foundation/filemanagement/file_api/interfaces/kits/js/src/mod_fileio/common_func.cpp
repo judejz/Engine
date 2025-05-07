@@ -53,10 +53,10 @@ void InitOpenMode(napi_env env, napi_value exports)
     napi_set_named_property(env, exports, propertyName, obj);
 }
 
-static tuple<bool, void *, int64_t> GetActualBuf(napi_env env, void *rawBuf, size_t bufLen, NVal op)
+static tuple<bool, void*, int64_t> GetActualBuf(napi_env env, void* rawBuf, size_t bufLen, NVal op)
 {
     bool succ = false;
-    void *realBuf = nullptr;
+    void* realBuf = nullptr;
     int64_t opOffset = 0;
     if (op.HasProp("offset")) {
         tie(succ, opOffset) = op.GetProp("offset").ToInt64(opOffset);
@@ -67,7 +67,7 @@ static tuple<bool, void *, int64_t> GetActualBuf(napi_env env, void *rawBuf, siz
             UniError(EINVAL).ThrowErr(env, "Invalid option.offset, buffer limit exceeded");
             return { false, nullptr, opOffset };
         } else {
-            realBuf = static_cast<uint8_t *>(rawBuf) + opOffset;
+            realBuf = static_cast<uint8_t*>(rawBuf) + opOffset;
         }
     } else {
         realBuf = rawBuf;
@@ -122,7 +122,7 @@ static tuple<bool, size_t> GetActualLenV9(napi_env env, int64_t bufLen, int64_t 
     return { true, retLen };
 }
 
-unsigned int CommonFunc::ConvertJsFlags(unsigned int &flags)
+unsigned int CommonFunc::ConvertJsFlags(unsigned int& flags)
 {
     static constexpr unsigned int usrWriteOnly = 01;
     static constexpr unsigned int usrReadWrite = 02;
@@ -151,9 +151,8 @@ unsigned int CommonFunc::ConvertJsFlags(unsigned int &flags)
     return flagsABI;
 }
 
-tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>> CommonFunc::GetCopyPathArg(napi_env env,
-                                                                               napi_value srcPath,
-                                                                               napi_value dstPath)
+tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>> CommonFunc::GetCopyPathArg(
+    napi_env env, napi_value srcPath, napi_value dstPath)
 {
     bool succ = false;
     unique_ptr<char[]> src;
@@ -170,17 +169,15 @@ tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>> CommonFunc::GetCopyPathArg(n
     return make_tuple(true, move(src), move(dest));
 }
 
-tuple<bool, void *, size_t, int64_t, int64_t> CommonFunc::GetReadArg(napi_env env,
-                                                                     napi_value readBuf,
-                                                                     napi_value option)
+tuple<bool, void*, size_t, int64_t, int64_t> CommonFunc::GetReadArg(napi_env env, napi_value readBuf, napi_value option)
 {
     bool succ = false;
-    void *retBuf = nullptr;
+    void* retBuf = nullptr;
     size_t retLen = 0;
     int64_t position = -1;
 
     NVal txt(env, readBuf);
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t bufLen = 0;
     int64_t offset = 0;
     tie(succ, buf, bufLen) = txt.ToArraybuffer();
@@ -195,7 +192,7 @@ tuple<bool, void *, size_t, int64_t, int64_t> CommonFunc::GetReadArg(napi_env en
         return { false, nullptr, 0, position, offset };
     }
 
-    int64_t bufOff = static_cast<uint8_t *>(retBuf) - static_cast<uint8_t *>(buf);
+    int64_t bufOff = static_cast<uint8_t*>(retBuf) - static_cast<uint8_t*>(buf);
     tie(succ, retLen) = GetActualLen(env, bufLen, bufOff, op);
     if (!succ) {
         return { false, nullptr, 0, position, offset };
@@ -236,15 +233,14 @@ static tuple<bool, unique_ptr<char[]>, size_t> DecodeString(napi_env env, NVal j
     }
 }
 
-tuple<bool, unique_ptr<char[]>, void *, size_t, int64_t> CommonFunc::GetWriteArg(napi_env env,
-                                                                                 napi_value argWBuf,
-                                                                                 napi_value argOption)
+tuple<bool, unique_ptr<char[]>, void*, size_t, int64_t> CommonFunc::GetWriteArg(
+    napi_env env, napi_value argWBuf, napi_value argOption)
 {
-    void *retBuf = nullptr;
+    void* retBuf = nullptr;
     size_t retLen = 0;
     int64_t position = -1;
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t bufLen = 0;
     NVal op(env, argOption);
     NVal jsBuffer(env, argWBuf);
@@ -265,7 +261,7 @@ tuple<bool, unique_ptr<char[]>, void *, size_t, int64_t> CommonFunc::GetWriteArg
         return { false, nullptr, nullptr, 0, position };
     }
 
-    int64_t bufOff = static_cast<uint8_t *>(retBuf) - static_cast<uint8_t *>(buf);
+    int64_t bufOff = static_cast<uint8_t*>(retBuf) - static_cast<uint8_t*>(buf);
     tie(succ, retLen) = GetActualLen(env, bufLen, bufOff, op);
     if (!succ) {
         return { false, nullptr, nullptr, 0, position };
@@ -281,8 +277,7 @@ tuple<bool, unique_ptr<char[]>, void *, size_t, int64_t> CommonFunc::GetWriteArg
     return { true, move(bufferGuard), retBuf, retLen, position };
 }
 
-tuple<bool, void *, int64_t, bool, int64_t> CommonFunc::GetReadArgV9(napi_env env,
-    napi_value readBuf, napi_value option)
+tuple<bool, void*, int64_t, bool, int64_t> CommonFunc::GetReadArgV9(napi_env env, napi_value readBuf, napi_value option)
 {
     bool succ = false;
     int64_t retLen;
@@ -290,7 +285,7 @@ tuple<bool, void *, int64_t, bool, int64_t> CommonFunc::GetReadArgV9(napi_env en
     int64_t position;
 
     NVal txt(env, readBuf);
-    void *buf = nullptr;
+    void* buf = nullptr;
     int64_t bufLen;
     tie(succ, buf, bufLen) = txt.ToArraybuffer();
     if (!succ) {
@@ -318,15 +313,15 @@ tuple<bool, void *, int64_t, bool, int64_t> CommonFunc::GetReadArgV9(napi_env en
     return { true, buf, retLen, posAssigned, position };
 }
 
-tuple<bool, unique_ptr<char[]>, void *, int64_t, bool, int64_t> CommonFunc::GetWriteArgV9(napi_env env,
-    napi_value argWBuf, napi_value argOption)
+tuple<bool, unique_ptr<char[]>, void*, int64_t, bool, int64_t> CommonFunc::GetWriteArgV9(
+    napi_env env, napi_value argWBuf, napi_value argOption)
 {
     int64_t retLen;
     bool hasPos = false;
     int64_t retPos;
 
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     int64_t bufLen;
     NVal op(env, argOption);
     NVal jsBuffer(env, argWBuf);

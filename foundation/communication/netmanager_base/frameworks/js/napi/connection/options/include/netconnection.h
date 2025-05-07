@@ -36,21 +36,21 @@ public:
 
     [[nodiscard]] sptr<NetConnCallbackObserver> GetObserver() const;
 
-    [[nodiscard]] EventManager *GetEventManager() const;
+    [[nodiscard]] EventManager* GetEventManager() const;
 
-    static NetConnection *MakeNetConnection(EventManager *eventManager);
+    static NetConnection* MakeNetConnection(EventManager* eventManager);
 
-    static void DeleteNetConnection(NetConnection *netConnection);
+    static void DeleteNetConnection(NetConnection* netConnection);
 
 private:
     sptr<NetConnCallbackObserver> observer_;
 
-    EventManager *manager_;
+    EventManager* manager_;
 
-    explicit NetConnection(EventManager *eventManager);
+    explicit NetConnection(EventManager* eventManager);
 };
 
-extern std::map<NetConnCallbackObserver *, NetConnection *> NET_CONNECTIONS;
+extern std::map<NetConnCallbackObserver*, NetConnection*> NET_CONNECTIONS;
 extern std::mutex g_netConnectionsMutex;
 } // namespace OHOS::NetManagerStandard
 

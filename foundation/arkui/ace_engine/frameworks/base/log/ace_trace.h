@@ -45,34 +45,34 @@
 #define ACE_DEBUG_SCOPED_TRACE(fmt, ...)
 #endif
 
-#define ACE_LAYOUT_TRACE_BEGIN(fmt, ...) \
+#define ACE_LAYOUT_TRACE_BEGIN(fmt, ...)             \
     if (SystemProperties::GetLayoutTraceEnabled()) { \
-        AceTraceBeginWithArgs(fmt, ##__VA_ARGS__); \
+        AceTraceBeginWithArgs(fmt, ##__VA_ARGS__);   \
     }
-#define ACE_LAYOUT_TRACE_END() \
+#define ACE_LAYOUT_TRACE_END()                       \
     if (SystemProperties::GetLayoutTraceEnabled()) { \
-        AceTraceEnd(); \
+        AceTraceEnd();                               \
     }
 
 // Enable trace for component creation and attribute settings
-#define ACE_BUILD_TRACE_BEGIN(fmt, ...) \
+#define ACE_BUILD_TRACE_BEGIN(fmt, ...)             \
     if (SystemProperties::GetBuildTraceEnabled()) { \
-        AceTraceBeginWithArgs(fmt, ##__VA_ARGS__); \
+        AceTraceBeginWithArgs(fmt, ##__VA_ARGS__);  \
     }
-#define ACE_BUILD_TRACE_END() \
+#define ACE_BUILD_TRACE_END()                       \
     if (SystemProperties::GetBuildTraceEnabled()) { \
-        AceTraceEnd(); \
+        AceTraceEnd();                              \
     }
 
-#define CHECK_NULL_VOID_LAYOUT_TRACE_END(ptr) \
-    do {                           \
-        if (!(ptr)) {              \
+#define CHECK_NULL_VOID_LAYOUT_TRACE_END(ptr)                \
+    do {                                                     \
+        if (!(ptr)) {                                        \
             if (SystemProperties::GetLayoutTraceEnabled()) { \
-                AceTraceEnd();     \
-            }                      \
-            return;                \
-        }                          \
-    } while (0)                    \
+                AceTraceEnd();                               \
+            }                                                \
+            return;                                          \
+        }                                                    \
+    } while (0)
 
 #define ACE_FUNCTION_TRACE() ACE_SCOPED_TRACE(__func__)
 
@@ -88,7 +88,7 @@ bool ACE_EXPORT AceTraceBeginWithArgv(const char* format, va_list args);
 std::string ACE_EXPORT AceAsyncTraceBeginWithArgv(int32_t taskId, const char* format, va_list args);
 void ACE_EXPORT AceTraceEnd();
 void ACE_EXPORT AceAsyncTraceEnd(int32_t taskId, const char* name, bool isAnimationTrace = false);
-void ACE_EXPORT AceCountTrace(const char *key, int32_t count);
+void ACE_EXPORT AceCountTrace(const char* key, int32_t count);
 void ACE_EXPORT AceCountTraceWidthArgs(int32_t count, const char* format, ...);
 
 // for commercial trace
@@ -103,6 +103,7 @@ public:
     ~AceScopedTrace();
 
     ACE_DISALLOW_COPY_AND_MOVE(AceScopedTrace);
+
 private:
     bool strValid_ = false;
 };
@@ -113,6 +114,7 @@ public:
     ~AceScopedTraceCommercial();
 
     ACE_DISALLOW_COPY_AND_MOVE(AceScopedTraceCommercial);
+
 private:
     bool strValid_ = false;
 };

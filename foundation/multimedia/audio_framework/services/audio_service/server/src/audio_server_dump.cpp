@@ -26,11 +26,8 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 
-AudioServerDump::AudioServerDump() : mainLoop(nullptr),
-    api(nullptr),
-    context(nullptr),
-    isMainLoopStarted_(false),
-    isContextConnected_(false)
+AudioServerDump::AudioServerDump()
+    : mainLoop(nullptr), api(nullptr), context(nullptr), isMainLoopStarted_(false), isContextConnected_(false)
 {
     AUDIO_DEBUG_LOG("AudioServerDump construct");
     InitDumpFuncMap();
@@ -70,11 +67,11 @@ void AudioServerDump::ResetPAAudioDump()
         pa_threaded_mainloop_free(mainLoop);
     }
 
-    isMainLoopStarted_  = false;
+    isMainLoopStarted_ = false;
     isContextConnected_ = false;
     mainLoop = nullptr;
-    context  = nullptr;
-    api      = nullptr;
+    context = nullptr;
+    api = nullptr;
 }
 
 int32_t AudioServerDump::Initialize()
@@ -140,7 +137,7 @@ void AudioServerDump::OnTimeOut()
     pa_threaded_mainloop_signal(mainLoop, 0);
 }
 
-bool AudioServerDump::IsEndWith(const std::string &mainStr, const std::string &toMatch)
+bool AudioServerDump::IsEndWith(const std::string& mainStr, const std::string& toMatch)
 {
     if (mainStr.size() >= toMatch.size() &&
         mainStr.compare(mainStr.size() - toMatch.size(), toMatch.size(), toMatch) == 0) {
@@ -161,7 +158,7 @@ bool AudioServerDump::IsValidModule(const std::string moduleName)
     return true;
 }
 
-void AudioServerDump::ServerDataDump(string &dumpString)
+void AudioServerDump::ServerDataDump(string& dumpString)
 {
     PlaybackSinkDump(dumpString);
     RecordSourceDump(dumpString);
@@ -169,7 +166,7 @@ void AudioServerDump::ServerDataDump(string &dumpString)
     PolicyHandlerDump(dumpString);
 }
 
-void AudioServerDump::ArgDataDump(std::string &dumpString, std::queue<std::u16string>& argQue)
+void AudioServerDump::ArgDataDump(std::string& dumpString, std::queue<std::u16string>& argQue)
 {
     dumpString += "AudioServer Data Dump:\n\n";
     if (argQue.empty()) {
@@ -194,7 +191,7 @@ void AudioServerDump::ArgDataDump(std::string &dumpString, std::queue<std::u16st
     }
 }
 
-void AudioServerDump::HelpInfoDump(string &dumpString)
+void AudioServerDump::HelpInfoDump(string& dumpString)
 {
     AppendFormat(dumpString, "usage:\n");
     AppendFormat(dumpString, "  -h\t\t\t|help text for hidumper audio\n");
@@ -204,7 +201,7 @@ void AudioServerDump::HelpInfoDump(string &dumpString)
     AppendFormat(dumpString, "  -ep\t\t\t|dump policyhandler info\n");
 }
 
-void AudioServerDump::AudioDataDump(string &dumpString, std::queue<std::u16string>& argQue)
+void AudioServerDump::AudioDataDump(string& dumpString, std::queue<std::u16string>& argQue)
 {
     if (mainLoop == nullptr || context == nullptr) {
         AUDIO_ERR_LOG("Audio Service Not running");
@@ -212,33 +209,33 @@ void AudioServerDump::AudioDataDump(string &dumpString, std::queue<std::u16strin
     }
 
     PaLockGuard lock(mainLoop);
-    pa_operation *operation = nullptr;
-    operation = pa_context_get_sink_info_list(context,
-        AudioServerDump::PASinkInfoCallback, reinterpret_cast<void *>(this));
+    pa_operation* operation = nullptr;
+    operation =
+        pa_context_get_sink_info_list(context, AudioServerDump::PASinkInfoCallback, reinterpret_cast<void*>(this));
 
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
         pa_threaded_mainloop_wait(mainLoop);
     }
 
     pa_operation_unref(operation);
-    operation = pa_context_get_sink_input_info_list(context,
-        AudioServerDump::PASinkInputInfoCallback, reinterpret_cast<void *>(this));
+    operation = pa_context_get_sink_input_info_list(
+        context, AudioServerDump::PASinkInputInfoCallback, reinterpret_cast<void*>(this));
 
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
         pa_threaded_mainloop_wait(mainLoop);
     }
 
     pa_operation_unref(operation);
-    operation = pa_context_get_source_info_list(context,
-        AudioServerDump::PASourceInfoCallback, reinterpret_cast<void *>(this));
+    operation =
+        pa_context_get_source_info_list(context, AudioServerDump::PASourceInfoCallback, reinterpret_cast<void*>(this));
 
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
         pa_threaded_mainloop_wait(mainLoop);
     }
 
     pa_operation_unref(operation);
-    operation = pa_context_get_source_output_info_list(context,
-        AudioServerDump::PASourceOutputInfoCallback, reinterpret_cast<void *>(this));
+    operation = pa_context_get_source_output_info_list(
+        context, AudioServerDump::PASourceOutputInfoCallback, reinterpret_cast<void*>(this));
 
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
         pa_threaded_mainloop_wait(mainLoop);
@@ -251,9 +248,9 @@ void AudioServerDump::AudioDataDump(string &dumpString, std::queue<std::u16strin
     return;
 }
 
-void AudioServerDump::PAContextStateCb(pa_context *context, void *userdata)
+void AudioServerDump::PAContextStateCb(pa_context* context, void* userdata)
 {
-    pa_threaded_mainloop *mainLoop = reinterpret_cast<pa_threaded_mainloop *>(userdata);
+    pa_threaded_mainloop* mainLoop = reinterpret_cast<pa_threaded_mainloop*>(userdata);
 
     switch (pa_context_get_state(context)) {
         case PA_CONTEXT_READY:
@@ -272,12 +269,12 @@ void AudioServerDump::PAContextStateCb(pa_context *context, void *userdata)
     return;
 }
 
-void AudioServerDump::PASinkInfoCallback(pa_context *c, const pa_sink_info *i, int eol, void *userdata)
+void AudioServerDump::PASinkInfoCallback(pa_context* c, const pa_sink_info* i, int eol, void* userdata)
 {
-    AudioServerDump *asDump = reinterpret_cast<AudioServerDump *>(userdata);
+    AudioServerDump* asDump = reinterpret_cast<AudioServerDump*>(userdata);
     CHECK_AND_RETURN_LOG(asDump != nullptr, "Failed to get sink information");
 
-    pa_threaded_mainloop *mainLoop = reinterpret_cast<pa_threaded_mainloop *>(asDump->mainLoop);
+    pa_threaded_mainloop* mainLoop = reinterpret_cast<pa_threaded_mainloop*>(asDump->mainLoop);
 
     CHECK_AND_RETURN_LOG(eol >= 0, "Failed to get sink information: %{public}s", pa_strerror(pa_context_errno(c)));
 
@@ -298,14 +295,14 @@ void AudioServerDump::PASinkInfoCallback(pa_context *c, const pa_sink_info *i, i
     }
 }
 
-void AudioServerDump::PASinkInputInfoCallback(pa_context *c, const pa_sink_input_info *i, int eol, void *userdata)
+void AudioServerDump::PASinkInputInfoCallback(pa_context* c, const pa_sink_input_info* i, int eol, void* userdata)
 {
     AUDIO_INFO_LOG("jss PASinkInputInfoCallback");
-    AudioServerDump *asDump = reinterpret_cast<AudioServerDump *>(userdata);
+    AudioServerDump* asDump = reinterpret_cast<AudioServerDump*>(userdata);
     CHECK_AND_RETURN_LOG(asDump != nullptr, "Failed to get sink input information");
-    pa_threaded_mainloop *mainLoop = reinterpret_cast<pa_threaded_mainloop *>(asDump->mainLoop);
-    CHECK_AND_RETURN_LOG(eol >= 0, "Failed to get sink input information: %{public}s",
-        pa_strerror(pa_context_errno(c)));
+    pa_threaded_mainloop* mainLoop = reinterpret_cast<pa_threaded_mainloop*>(asDump->mainLoop);
+    CHECK_AND_RETURN_LOG(
+        eol >= 0, "Failed to get sink input information: %{public}s", pa_strerror(pa_context_errno(c)));
     if (eol) {
         pa_threaded_mainloop_signal(mainLoop, 0);
         return;
@@ -314,12 +311,12 @@ void AudioServerDump::PASinkInputInfoCallback(pa_context *c, const pa_sink_input
     sinkInputInfo.sampleSpec = i->sample_spec;
     sinkInputInfo.corked = i->corked;
     if (i->proplist != nullptr) {
-        const char *applicationname = pa_proplist_gets(i->proplist, "application.name");
-        const char *processid = pa_proplist_gets(i->proplist, "application.process.id");
-        const char *user = pa_proplist_gets(i->proplist, "application.process.user");
-        const char *sessionid = pa_proplist_gets(i->proplist, "stream.sessionID");
-        const char *sessionstarttime = pa_proplist_gets(i->proplist, "stream.startTime");
-        const char *privacytype = pa_proplist_gets(i->proplist, "stream.privacyType");
+        const char* applicationname = pa_proplist_gets(i->proplist, "application.name");
+        const char* processid = pa_proplist_gets(i->proplist, "application.process.id");
+        const char* user = pa_proplist_gets(i->proplist, "application.process.user");
+        const char* sessionid = pa_proplist_gets(i->proplist, "stream.sessionID");
+        const char* sessionstarttime = pa_proplist_gets(i->proplist, "stream.startTime");
+        const char* privacytype = pa_proplist_gets(i->proplist, "stream.privacyType");
         if (applicationname != nullptr) {
             string applicationName(applicationname);
             (sinkInputInfo.applicationName).assign(applicationName);
@@ -329,7 +326,7 @@ void AudioServerDump::PASinkInputInfoCallback(pa_context *c, const pa_sink_input
             (sinkInputInfo.processId).assign(processId);
         }
         if (user != nullptr) {
-            struct passwd *p;
+            struct passwd* p;
             if ((p = getpwnam(user)) != nullptr) {
                 sinkInputInfo.userId = uint32_t(p->pw_uid);
             }
@@ -350,14 +347,13 @@ void AudioServerDump::PASinkInputInfoCallback(pa_context *c, const pa_sink_input
     asDump->streamData_.sinkInputs.push_back(sinkInputInfo);
 }
 
-void AudioServerDump::PASourceInfoCallback(pa_context *c, const pa_source_info *i, int eol, void *userdata)
+void AudioServerDump::PASourceInfoCallback(pa_context* c, const pa_source_info* i, int eol, void* userdata)
 {
-    AudioServerDump *asDump = reinterpret_cast<AudioServerDump *>(userdata);
+    AudioServerDump* asDump = reinterpret_cast<AudioServerDump*>(userdata);
     CHECK_AND_RETURN_LOG(asDump != nullptr, "Failed to get source information");
 
-    pa_threaded_mainloop *mainLoop = reinterpret_cast<pa_threaded_mainloop *>(asDump->mainLoop);
-    CHECK_AND_RETURN_LOG(eol >= 0, "Failed to get source information: %{public}s",
-        pa_strerror(pa_context_errno(c)));
+    pa_threaded_mainloop* mainLoop = reinterpret_cast<pa_threaded_mainloop*>(asDump->mainLoop);
+    CHECK_AND_RETURN_LOG(eol >= 0, "Failed to get source information: %{public}s", pa_strerror(pa_context_errno(c)));
 
     if (eol) {
         pa_threaded_mainloop_signal(mainLoop, 0);
@@ -376,14 +372,13 @@ void AudioServerDump::PASourceInfoCallback(pa_context *c, const pa_source_info *
     }
 }
 
-void AudioServerDump::PASourceOutputInfoCallback(pa_context *c, const pa_source_output_info *i, int eol,
-    void *userdata)
+void AudioServerDump::PASourceOutputInfoCallback(pa_context* c, const pa_source_output_info* i, int eol, void* userdata)
 {
-    AudioServerDump *asDump = reinterpret_cast<AudioServerDump *>(userdata);
+    AudioServerDump* asDump = reinterpret_cast<AudioServerDump*>(userdata);
     CHECK_AND_RETURN_LOG(asDump != nullptr, "Failed to get source output information");
-    pa_threaded_mainloop *mainLoop = reinterpret_cast<pa_threaded_mainloop *>(asDump->mainLoop);
-    CHECK_AND_RETURN_LOG(eol >= 0, "Failed to get source output information: %{public}s",
-        pa_strerror(pa_context_errno(c)));
+    pa_threaded_mainloop* mainLoop = reinterpret_cast<pa_threaded_mainloop*>(asDump->mainLoop);
+    CHECK_AND_RETURN_LOG(
+        eol >= 0, "Failed to get source output information: %{public}s", pa_strerror(pa_context_errno(c)));
     if (eol) {
         pa_threaded_mainloop_signal(mainLoop, 0);
         return;
@@ -392,12 +387,12 @@ void AudioServerDump::PASourceOutputInfoCallback(pa_context *c, const pa_source_
     sourceOutputInfo.sampleSpec = i->sample_spec;
     sourceOutputInfo.corked = i->corked;
     if (i->proplist != nullptr) {
-        const char *applicationname = pa_proplist_gets(i->proplist, "application.name");
-        const char *processid = pa_proplist_gets(i->proplist, "application.process.id");
-        const char *user = pa_proplist_gets(i->proplist, "application.process.user");
-        const char *sessionid = pa_proplist_gets(i->proplist, "stream.sessionID");
-        const char *sessionstarttime = pa_proplist_gets(i->proplist, "stream.startTime");
-        const char *privacytype = pa_proplist_gets(i->proplist, "stream.privacyType");
+        const char* applicationname = pa_proplist_gets(i->proplist, "application.name");
+        const char* processid = pa_proplist_gets(i->proplist, "application.process.id");
+        const char* user = pa_proplist_gets(i->proplist, "application.process.user");
+        const char* sessionid = pa_proplist_gets(i->proplist, "stream.sessionID");
+        const char* sessionstarttime = pa_proplist_gets(i->proplist, "stream.startTime");
+        const char* privacytype = pa_proplist_gets(i->proplist, "stream.privacyType");
         if (applicationname != nullptr) {
             string applicationName(applicationname);
             (sourceOutputInfo.applicationName).assign(applicationName);
@@ -407,7 +402,7 @@ void AudioServerDump::PASourceOutputInfoCallback(pa_context *c, const pa_source_
             (sourceOutputInfo.processId).assign(processId);
         }
         if (user != nullptr) {
-            struct passwd *p;
+            struct passwd* p;
             if ((p = getpwnam(user)) != nullptr) {
                 sourceOutputInfo.userId = uint32_t(p->pw_uid);
             }
@@ -428,7 +423,7 @@ void AudioServerDump::PASourceOutputInfoCallback(pa_context *c, const pa_source_
     asDump->streamData_.sourceOutputs.push_back(sourceOutputInfo);
 }
 
-void AudioServerDump::PlaybackSinkDump(std::string &dumpString)
+void AudioServerDump::PlaybackSinkDump(std::string& dumpString)
 {
     AUDIO_INFO_LOG("PlaybackSinkDump enter");
     char s[PA_SAMPLE_SPEC_SNPRINT_MAX];
@@ -445,10 +440,10 @@ void AudioServerDump::PlaybackSinkDump(std::string &dumpString)
         AppendFormat(dumpString, "  - Application Name: %s\n", ((sinkInputInfo.applicationName).c_str()));
         AppendFormat(dumpString, "  - Process Id: %s\n", (sinkInputInfo.processId).c_str());
         AppendFormat(dumpString, "  - User Id: %u\n", sinkInputInfo.userId);
-        AppendFormat(dumpString, "  - stream can be captured: %s\n",
-            sinkInputInfo.privacyType == "0" ? "true" : "false");
+        AppendFormat(
+            dumpString, "  - stream can be captured: %s\n", sinkInputInfo.privacyType == "0" ? "true" : "false");
 
-        char *inputSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sinkInputInfo.sampleSpec));
+        char* inputSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sinkInputInfo.sampleSpec));
         AppendFormat(dumpString, "  - Stream Configuration: %s\n", inputSampleSpec);
         dumpString += "  - Status:";
         dumpString += (sinkInputInfo.corked) ? "STOPPED/PAUSED" : "RUNNING";
@@ -457,7 +452,7 @@ void AudioServerDump::PlaybackSinkDump(std::string &dumpString)
     }
 }
 
-void AudioServerDump::RecordSourceDump(std::string &dumpString)
+void AudioServerDump::RecordSourceDump(std::string& dumpString)
 {
     char s[PA_SAMPLE_SPEC_SNPRINT_MAX];
     dumpString += "Record Streams \n";
@@ -471,7 +466,7 @@ void AudioServerDump::RecordSourceDump(std::string &dumpString)
         AppendFormat(dumpString, "  - Process Id: %s\n", sourceOutputInfo.processId.c_str());
         AppendFormat(dumpString, "  - User Id: %u\n", sourceOutputInfo.userId);
 
-        char *outputSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sourceOutputInfo.sampleSpec));
+        char* outputSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sourceOutputInfo.sampleSpec));
         AppendFormat(dumpString, "  - Stream Configuration: %s\n", outputSampleSpec);
         dumpString += "  - Status:";
         dumpString += (sourceOutputInfo.corked) ? "STOPPED/PAUSED" : "RUNNING";
@@ -480,7 +475,7 @@ void AudioServerDump::RecordSourceDump(std::string &dumpString)
     }
 }
 
-void AudioServerDump::HDFModulesDump(std::string &dumpString)
+void AudioServerDump::HDFModulesDump(std::string& dumpString)
 {
     char s[PA_SAMPLE_SPEC_SNPRINT_MAX];
 
@@ -492,7 +487,7 @@ void AudioServerDump::HDFModulesDump(std::string &dumpString)
 
         AppendFormat(dumpString, "  Module %d\n", it - streamData_.sourceDevices.begin() + 1);
         AppendFormat(dumpString, "  - Module Name: %s\n", (sourceInfo.name).c_str());
-        char *hdfOutSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sourceInfo.sampleSpec));
+        char* hdfOutSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sourceInfo.sampleSpec));
         AppendFormat(dumpString, "  - Module Configuration: %s\n\n", hdfOutSampleSpec);
     }
 
@@ -503,12 +498,12 @@ void AudioServerDump::HDFModulesDump(std::string &dumpString)
         SinkSourceInfo sinkInfo = *it;
         AppendFormat(dumpString, "  Module %d\n", it - streamData_.sinkDevices.begin() + 1);
         AppendFormat(dumpString, "  - Module Name: %s\n", (sinkInfo.name).c_str());
-        char *hdfInSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sinkInfo.sampleSpec));
+        char* hdfInSampleSpec = pa_sample_spec_snprint(s, sizeof(s), &(sinkInfo.sampleSpec));
         AppendFormat(dumpString, "  - Module Configuration: %s\n\n", hdfInSampleSpec);
     }
 }
 
-void AudioServerDump::PolicyHandlerDump(std::string &dumpString)
+void AudioServerDump::PolicyHandlerDump(std::string& dumpString)
 {
     AUDIO_INFO_LOG("PolicyHandlerDump");
     AudioService::GetInstance()->Dump(dumpString);

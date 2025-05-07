@@ -40,7 +40,7 @@ napi_value Lseek::Sync(napi_env env, napi_callback_info info)
         NError(EINVAL).ThrowErr(env);
         return nullptr;
     }
-    
+
     auto [succGetOffset, offset] = NVal(env, funcArg[NARG_POS::SECOND]).ToInt64();
     if (!succGetOffset) {
         HILOGE("Invalid offset from JS second argument");
@@ -69,6 +69,6 @@ napi_value Lseek::Sync(napi_env env, napi_callback_info info)
     return NVal::CreateInt64(env, ret).val_;
 }
 
-} // ModuleFileIO
-} // FileManagement
-} // OHOS
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS

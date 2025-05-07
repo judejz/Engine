@@ -26,28 +26,24 @@
 #include "http_response.h"
 
 namespace OHOS::NetStack::Http {
-enum CacheStatus {
-    FRESH,
-    STALE,
-    DENY
-};
+enum CacheStatus { FRESH, STALE, DENY };
 
 class HttpCacheStrategy {
 public:
     HttpCacheStrategy() = delete;
 
-    explicit HttpCacheStrategy(HttpRequestOptions &requestOptions);
+    explicit HttpCacheStrategy(HttpRequestOptions& requestOptions);
 
-    CacheStatus RunStrategy(HttpResponse &response);
+    CacheStatus RunStrategy(HttpResponse& response);
 
-    bool IsCacheable(const HttpResponse &response);
+    bool IsCacheable(const HttpResponse& response);
 
     bool CouldUseCache();
 
 private:
-    CacheStatus RunStrategyInternal(HttpResponse &response);
+    CacheStatus RunStrategyInternal(HttpResponse& response);
 
-    bool IsCacheable(const HttpCacheResponse &cacheResponse);
+    bool IsCacheable(const HttpCacheResponse& cacheResponse);
 
     int64_t CacheResponseAgeMillis();
 
@@ -57,9 +53,9 @@ private:
 
     int64_t ComputeFreshnessLifetimeSecondsInternal();
 
-    void UpdateRequestHeader(const std::string &etag, const std::string &lastModified, const std::string &date);
+    void UpdateRequestHeader(const std::string& etag, const std::string& lastModified, const std::string& date);
 
-    HttpRequestOptions &requestOptions_;
+    HttpRequestOptions& requestOptions_;
 
     HttpCacheResponse cacheResponse_;
 

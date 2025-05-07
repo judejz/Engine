@@ -60,22 +60,21 @@ struct ImageEnum {
 };
 
 static std::vector<struct ImageEnum> sImageFormatMap = {
-    {"CAMERA_APP_INNER", 4, ""},
-    {"JPEG", 2000, ""},
+    { "CAMERA_APP_INNER", 4, "" },
+    { "JPEG", 2000, "" },
 };
 
-ImageReceiverNapi::ImageReceiverNapi():env_(nullptr)
-{}
+ImageReceiverNapi::ImageReceiverNapi() : env_(nullptr) {}
 
 ImageReceiverNapi::~ImageReceiverNapi()
 {
     release();
 }
 
-static void CommonCallbackRoutine(napi_env env, Context &context, const napi_value &valueParam, bool isRelease = true)
+static void CommonCallbackRoutine(napi_env env, Context& context, const napi_value& valueParam, bool isRelease = true)
 {
     IMAGE_FUNCTION_IN();
-    napi_value result[2] = {0};
+    napi_value result[2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -162,29 +161,17 @@ napi_value ImageReceiverNapi::Init(napi_env env, napi_value exports)
     size_t props_count = IMG_ARRAY_SIZE(props);
     size_t static_props_count = IMG_ARRAY_SIZE(static_prop);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor,
-        nullptr, props_count, props, &constructor)),
-        nullptr,
-        IMAGE_ERR("define class fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
+                             props_count, props, &constructor)),
+        nullptr, IMAGE_ERR("define class fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_create_reference(env, constructor, 1, &sConstructor_)),
-        nullptr,
-        IMAGE_ERR("create reference fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_create_reference(env, constructor, 1, &sConstructor_)), nullptr,
+        IMAGE_ERR("create reference fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_set_named_property(env, exports, CLASS_NAME.c_str(), constructor)),
-        nullptr,
-        IMAGE_ERR("set named property fail")
-    );
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_properties(env, exports, static_props_count, static_prop)),
-        nullptr,
-        IMAGE_ERR("define properties fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_set_named_property(env, exports, CLASS_NAME.c_str(), constructor)), nullptr,
+        IMAGE_ERR("set named property fail"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_properties(env, exports, static_props_count, static_prop)), nullptr,
+        IMAGE_ERR("define properties fail"));
 
     IMAGE_DEBUG("Init success");
 
@@ -199,8 +186,8 @@ struct ImageReceiverInputArgs {
     int32_t args[ARGS4];
 };
 
-static bool parseImageReceiverArgs(napi_env env, napi_callback_info info,
-    ImageReceiverInputArgs &args, std::string &errMsg)
+static bool parseImageReceiverArgs(
+    napi_env env, napi_callback_info info, ImageReceiverInputArgs& args, std::string& errMsg)
 {
     napi_status status = napi_get_cb_info(env, info, &(args.argc), args.argv, &(args.thisVar), nullptr);
     if (status != napi_ok) {
@@ -233,13 +220,13 @@ napi_value ImageReceiverNapi::Constructor(napi_env env, napi_callback_info info)
     }
     auto reference = std::make_unique<ImageReceiverNapi>();
     reference->env_ = env;
-    reference->imageReceiver_ = ImageReceiver::CreateImageReceiver((inputArgs.args)[PARAM0],
-        (inputArgs.args)[PARAM1], (inputArgs.args)[PARAM2], (inputArgs.args)[PARAM3]);
+    reference->imageReceiver_ = ImageReceiver::CreateImageReceiver(
+        (inputArgs.args)[PARAM0], (inputArgs.args)[PARAM1], (inputArgs.args)[PARAM2], (inputArgs.args)[PARAM3]);
     if (reference->imageReceiver_ == nullptr) {
         IMAGE_ERR("Create native image receiver failed");
         return undefineVar;
     }
-    napi_status status = napi_wrap(env, inputArgs.thisVar, reinterpret_cast<void *>(reference.get()),
+    napi_status status = napi_wrap(env, inputArgs.thisVar, reinterpret_cast<void*>(reference.get()),
         ImageReceiverNapi::Destructor, nullptr, nullptr);
     if (status == napi_ok) {
         reference.release();
@@ -249,7 +236,7 @@ napi_value ImageReceiverNapi::Constructor(napi_env env, napi_callback_info info)
     return undefineVar;
 }
 
-void ImageReceiverNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void ImageReceiverNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     if (nativeObject != nullptr) {
         delete reinterpret_cast<ImageReceiverNapi*>(nativeObject);
@@ -335,7 +322,7 @@ napi_value ImageReceiverNapi::JSCreateImageReceiver(napi_env env, napi_callback_
     return result;
 }
 
-static bool CheckArgs(const ImageReceiverCommonArgs &args)
+static bool CheckArgs(const ImageReceiverCommonArgs& args)
 {
     if (args.async != CallType::GETTER) {
         if (args.queryArgs == nullptr) {
@@ -353,7 +340,7 @@ static bool CheckArgs(const ImageReceiverCommonArgs &args)
     return true;
 }
 
-static bool PrepareOneArg(ImageReceiverCommonArgs &args, struct ImageReceiverInnerContext &ic)
+static bool PrepareOneArg(ImageReceiverCommonArgs& args, struct ImageReceiverInnerContext& ic)
 {
     if (ic.argc == ARGS1) {
         auto argType = ImageNapiUtils::getType(args.env, ic.argv[PARAM0]);
@@ -373,7 +360,7 @@ static bool PrepareOneArg(ImageReceiverCommonArgs &args, struct ImageReceiverInn
     return true;
 }
 
-napi_value ImageReceiverNapi::JSCommonProcess(ImageReceiverCommonArgs &args)
+napi_value ImageReceiverNapi::JSCommonProcess(ImageReceiverCommonArgs& args)
 {
     IMAGE_FUNCTION_IN();
     struct ImageReceiverInnerContext ic;
@@ -394,15 +381,15 @@ napi_value ImageReceiverNapi::JSCommonProcess(ImageReceiverCommonArgs &args)
         }
         ic.status = napi_unwrap(args.env, ic.thisVar, reinterpret_cast<void**>(&(ic.context->constructor_)));
 
-        IMG_NAPI_CHECK_RET_D(IMG_IS_READY(ic.status, ic.context->constructor_),
-            ic.result, IMAGE_ERR("fail to unwrap context"));
+        IMG_NAPI_CHECK_RET_D(
+            IMG_IS_READY(ic.status, ic.context->constructor_), ic.result, IMAGE_ERR("fail to unwrap context"));
 
         if (ic.context->constructor_ == nullptr) {
             return ic.result;
         }
 
-        IMG_NAPI_CHECK_RET_D(IMG_IS_READY(ic.status, ic.context->constructor_->imageReceiver_),
-            ic.result, IMAGE_ERR("empty native receiver"));
+        IMG_NAPI_CHECK_RET_D(IMG_IS_READY(ic.status, ic.context->constructor_->imageReceiver_), ic.result,
+            IMAGE_ERR("empty native receiver"));
     }
     if (args.async != CallType::GETTER) {
         if (!args.queryArgs(args, ic)) {
@@ -416,10 +403,9 @@ napi_value ImageReceiverNapi::JSCommonProcess(ImageReceiverCommonArgs &args)
         } else {
             napi_value _resource = nullptr;
             napi_create_string_utf8((args.env), (args.name.c_str()), NAPI_AUTO_LENGTH, &_resource);
-            (ic.status) = napi_create_async_work(args.env, nullptr, _resource,
-                                                 ([](napi_env env, void *data) {}),
-                                                 (reinterpret_cast<napi_async_complete_callback>(args.callBack)),
-                                                 static_cast<void *>((ic.context).get()), &(ic.context->work));
+            (ic.status) = napi_create_async_work(args.env, nullptr, _resource, ([](napi_env env, void* data) {}),
+                (reinterpret_cast<napi_async_complete_callback>(args.callBack)), static_cast<void*>((ic.context).get()),
+                &(ic.context->work));
             napi_queue_async_work((args.env), (ic.context->work));
             ic.context.release();
         }
@@ -451,12 +437,13 @@ napi_value ImageReceiverNapi::JsGetSize(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         auto native = ic.context->constructor_->imageReceiver_;
         if (native == nullptr) {
@@ -468,9 +455,7 @@ napi_value ImageReceiverNapi::JsGetSize(napi_env env, napi_callback_info info)
             IMAGE_ERR("Image receiver context is nullptr");
             return false;
         }
-        ic.result = BuildJsSize(args.env,
-                                native->iraContext_->GetWidth(),
-                                native->iraContext_->GetHeight());
+        ic.result = BuildJsSize(args.env, native->iraContext_->GetWidth(), native->iraContext_->GetHeight());
         return true;
     };
 
@@ -481,12 +466,13 @@ napi_value ImageReceiverNapi::JsGetCapacity(napi_env env, napi_callback_info inf
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         auto native = ic.context->constructor_->imageReceiver_;
         if (native == nullptr) {
@@ -509,12 +495,13 @@ napi_value ImageReceiverNapi::JsGetFormat(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         auto native = ic.context->constructor_->imageReceiver_;
         if (native == nullptr) {
@@ -534,9 +521,8 @@ napi_value ImageReceiverNapi::JsGetFormat(napi_env env, napi_callback_info info)
 }
 
 #ifdef IMAGE_DEBUG_FLAG
-static void TestRequestBuffer(OHOS::sptr<OHOS::Surface> &receiverSurface,
-                              OHOS::BufferRequestConfig requestConfig,
-                              OHOS::BufferFlushConfig flushConfig)
+static void TestRequestBuffer(OHOS::sptr<OHOS::Surface>& receiverSurface, OHOS::BufferRequestConfig requestConfig,
+    OHOS::BufferFlushConfig flushConfig)
 {
     OHOS::sptr<OHOS::SurfaceBuffer> buffer;
     int32_t releaseFence;
@@ -552,7 +538,7 @@ static void TestRequestBuffer(OHOS::sptr<OHOS::Surface> &receiverSurface,
         return;
     }
     IMAGE_ERR("RequestBuffer");
-    int32_t *p = reinterpret_cast<int32_t *>(buffer->GetVirAddr());
+    int32_t* p = reinterpret_cast<int32_t*>(buffer->GetVirAddr());
     int32_t size = static_cast<int32_t>(buffer->GetSize() / 4);
     if (p != nullptr) {
         for (int32_t i = 0; i < size; i++) {
@@ -606,12 +592,13 @@ napi_value ImageReceiverNapi::JsTest(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         ic.context->constructor_->isCallBackTest = true;
         DoTest(ic.context->constructor_->imageReceiver_, PIXEL_FMT_RGBA_8888);
         return true;
@@ -624,12 +611,13 @@ napi_value ImageReceiverNapi::JsCheckDeviceTest(napi_env env, napi_callback_info
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         napi_get_undefined(args.env, &(ic.result));
         napi_value mess = nullptr;
         ic.context->constructor_->isCallBackTest = true;
@@ -648,12 +636,13 @@ napi_value ImageReceiverNapi::JsTestYUV(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::GETTER,
     };
     args.argc = ARGS0;
 
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         ic.context->constructor_->isCallBackTest = true;
         DoTest(ic.context->constructor_->imageReceiver_, PIXEL_FMT_YCBCR_422_SP);
         return true;
@@ -667,7 +656,8 @@ napi_value ImageReceiverNapi::JsGetReceivingSurfaceId(napi_env env, napi_callbac
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::ASYNC,
         .name = "JsGetReceivingSurfaceId",
         .callBack = nullptr,
@@ -688,8 +678,7 @@ napi_value ImageReceiverNapi::JsGetReceivingSurfaceId(napi_env env, napi_callbac
             IMAGE_ERR("Image receiver context is nullptr");
             context->status = ERR_IMAGE_INIT_ABNORMAL;
         } else {
-            napi_create_string_utf8(env, native->iraContext_->GetReceiverKey().c_str(),
-                                    NAPI_AUTO_LENGTH, &result);
+            napi_create_string_utf8(env, native->iraContext_->GetReceiverKey().c_str(), NAPI_AUTO_LENGTH, &result);
             context->status = SUCCESS;
         }
 
@@ -728,7 +717,7 @@ static void DoCallBackTest(OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1)
     imageReceiver1->SaveBufferAsImage(fd, surfaceBuffer1, opts);
 }
 #endif
-static void FailedCallbackRoutine(napi_env env, Context &context, uint32_t errCode)
+static void FailedCallbackRoutine(napi_env env, Context& context, uint32_t errCode)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -741,7 +730,8 @@ napi_value ImageReceiverNapi::JsReadLatestImage(napi_env env, napi_callback_info
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::ASYNC,
         .name = "JsReadLatestImage",
         .callBack = nullptr,
@@ -789,7 +779,8 @@ napi_value ImageReceiverNapi::JsReadNextImage(napi_env env, napi_callback_info i
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::ASYNC,
         .name = "JsReadNextImage",
         .callBack = nullptr,
@@ -842,7 +833,7 @@ static bool CheckOnParam0(napi_env env, napi_value value, const std::string& ref
         return false;
     }
 
-    char *buffer = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+    char* buffer = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
     if (buffer == nullptr) {
         return false;
     }
@@ -863,21 +854,21 @@ static bool CheckOnParam0(napi_env env, napi_value value, const std::string& ref
     return ret;
 }
 
-static bool JsOnQueryArgs(ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic)
+static bool JsOnQueryArgs(ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic)
 {
     if (ic.argc == ARGS2) {
         auto argType0 = ImageNapiUtils::getType(args.env, ic.argv[PARAM0]);
         auto argType1 = ImageNapiUtils::getType(args.env, ic.argv[PARAM1]);
         if (argType0 == napi_string && argType1 == napi_function) {
             if (!ImageNapiUtils::GetUtf8String(args.env, ic.argv[PARAM0], ic.onType)) {
-                ImageNapiUtils::ThrowExceptionError(args.env, static_cast<int32_t>(napi_invalid_arg),
-                    "Could not get On type string");
+                ImageNapiUtils::ThrowExceptionError(
+                    args.env, static_cast<int32_t>(napi_invalid_arg), "Could not get On type string");
                 return false;
             }
 
             if (!CheckOnParam0(args.env, ic.argv[PARAM0], "imageArrival")) {
-                ImageNapiUtils::ThrowExceptionError(args.env, static_cast<int32_t>(napi_invalid_arg),
-                    "Unsupport PARAM0");
+                ImageNapiUtils::ThrowExceptionError(
+                    args.env, static_cast<int32_t>(napi_invalid_arg), "Unsupport PARAM0");
                 return false;
             }
 
@@ -890,8 +881,8 @@ static bool JsOnQueryArgs(ImageReceiverCommonArgs &args, ImageReceiverInnerConte
         }
     } else {
         std::string errMsg = "Invalid argc: ";
-        ImageNapiUtils::ThrowExceptionError(args.env, static_cast<int32_t>(napi_invalid_arg),
-            errMsg.append(std::to_string(ic.argc)));
+        ImageNapiUtils::ThrowExceptionError(
+            args.env, static_cast<int32_t>(napi_invalid_arg), errMsg.append(std::to_string(ic.argc)));
         return false;
     }
 
@@ -899,7 +890,7 @@ static bool JsOnQueryArgs(ImageReceiverCommonArgs &args, ImageReceiverInnerConte
     return true;
 }
 
-static void Callback(uv_work_t *work, int status)
+static void Callback(uv_work_t* work, int status)
 {
     IMAGE_LINE_IN();
     Context context = reinterpret_cast<Context>(work->data);
@@ -909,7 +900,7 @@ static void Callback(uv_work_t *work, int status)
         if (context->env != nullptr && context->callbackRef != nullptr) {
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(context->env, &scope);
-            napi_value result[PARAM2] = {0};
+            napi_value result[PARAM2] = { 0 };
             napi_value retVal;
             napi_value callback = nullptr;
             if (scope == nullptr) {
@@ -933,11 +924,11 @@ static void Callback(uv_work_t *work, int status)
     IMAGE_LINE_OUT();
 }
 
-void ImageReceiverNapi::DoCallBack(shared_ptr<ImageReceiverAsyncContext> &context,
-                                   string name, CompleteCallback callBack)
+void ImageReceiverNapi::DoCallBack(
+    shared_ptr<ImageReceiverAsyncContext>& context, string name, CompleteCallback callBack)
 {
     IMAGE_FUNCTION_IN();
-    auto localContext = std::make_unique<shared_ptr<ImageReceiverAsyncContext>> (context);
+    auto localContext = std::make_unique<shared_ptr<ImageReceiverAsyncContext>>(context);
     if (context == nullptr) {
         IMAGE_ERR("gContext is empty");
         localContext.release();
@@ -949,7 +940,7 @@ void ImageReceiverNapi::DoCallBack(shared_ptr<ImageReceiverAsyncContext> &contex
         return;
     }
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(context->env, &loop);
     if (loop == nullptr) {
         IMAGE_ERR("napi_get_uv_event_loop failed");
@@ -963,10 +954,9 @@ void ImageReceiverNapi::DoCallBack(shared_ptr<ImageReceiverAsyncContext> &contex
         localContext.release();
         return;
     }
-    work->data = reinterpret_cast<void *>(context.get());
-    int ret = uv_queue_work(loop, work.get(), [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-        Callback(work, status);
-    });
+    work->data = reinterpret_cast<void*>(context.get());
+    int ret = uv_queue_work(
+        loop, work.get(), [](uv_work_t* work) {}, [](uv_work_t* work, int status) { Callback(work, status); });
     if (ret != 0) {
         IMAGE_ERR("Failed to execute DoCallBack work queue");
     } else {
@@ -980,14 +970,15 @@ napi_value ImageReceiverNapi::JsOn(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::ASYNC,
         .name = "JsOn",
     };
     args.argc = ARGS2;
     args.asyncLater = true;
     args.queryArgs = JsOnQueryArgs;
-    args.nonAsyncBack = [](ImageReceiverCommonArgs &args, ImageReceiverInnerContext &ic) -> bool {
+    args.nonAsyncBack = [](ImageReceiverCommonArgs& args, ImageReceiverInnerContext& ic) -> bool {
         IMAGE_LINE_IN();
         napi_get_undefined(args.env, &(ic.result));
 
@@ -1002,7 +993,7 @@ napi_value ImageReceiverNapi::JsOn(napi_env env, napi_callback_info info)
         listener->context->env = args.env;
         listener->name = args.name;
 
-        native->RegisterBufferAvaliableListener((std::shared_ptr<SurfaceBufferAvaliableListener> &)listener);
+        native->RegisterBufferAvaliableListener((std::shared_ptr<SurfaceBufferAvaliableListener>&)listener);
 
         IMAGE_LINE_OUT();
         return true;
@@ -1015,7 +1006,8 @@ napi_value ImageReceiverNapi::JsRelease(napi_env env, napi_callback_info info)
 {
     IMAGE_FUNCTION_IN();
     ImageReceiverCommonArgs args = {
-        .env = env, .info = info,
+        .env = env,
+        .info = info,
         .async = CallType::ASYNC,
         .name = "JsRelease",
         .callBack = nullptr,
@@ -1046,5 +1038,5 @@ void ImageReceiverNapi::release()
         isRelease = true;
     }
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

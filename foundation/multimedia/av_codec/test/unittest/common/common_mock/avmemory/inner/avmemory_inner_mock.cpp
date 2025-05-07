@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-uint8_t *AVMemoryInnerMock::GetAddr() const
+uint8_t* AVMemoryInnerMock::GetAddr() const
 {
     if (memory_ != nullptr) {
         return memory_->GetBase();
@@ -50,5 +50,5 @@ std::shared_ptr<AVSharedMemory> AVMemoryInnerMock::GetAVMemory()
 {
     return memory_;
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

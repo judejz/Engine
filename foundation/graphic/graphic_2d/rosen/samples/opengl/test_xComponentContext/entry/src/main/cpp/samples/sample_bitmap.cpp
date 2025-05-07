@@ -31,7 +31,7 @@ void SampleBitMap::SetHeight(uint64_t height) //设置窗口高度
     height_ = height;
 }
 
-void SampleBitMap::SetNativeWindow(OHNativeWindow *nativeWindow) //设置窗口
+void SampleBitMap::SetNativeWindow(OHNativeWindow* nativeWindow) //设置窗口
 {
     nativeWindow_ = nativeWindow;
 }
@@ -48,7 +48,7 @@ void SampleBitMap::Prepare()
     // 通过 OH_NativeWindow_GetBufferHandleFromNative 获取 buffer 的 handle
     bufferHandle_ = OH_NativeWindow_GetBufferHandleFromNative(buffer_);
     // 使用系统mmap接口拿到bufferHandle的内存虚拟地址
-    mappedAddr_ = static_cast<uint32_t *>(
+    mappedAddr_ = static_cast<uint32_t*>(
         mmap(bufferHandle_->virAddr, bufferHandle_->size, PROT_READ | PROT_WRITE, MAP_SHARED, bufferHandle_->fd, 0));
     if (mappedAddr_ == MAP_FAILED) {
         return;
@@ -61,7 +61,7 @@ void SampleBitMap::Create() // 创建bitmap 和 canvas 并把它们关联
     // 创建一个bitmap对象
     cBitmap_ = OH_Drawing_BitmapCreate();
     // 定义bitmap的像素格式
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     // 构造对应格式的bitmap
     OH_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
 
@@ -147,10 +147,10 @@ void SampleBitMap::DrawPath()
 void SampleBitMap::DisPlay()
 {
     // 画完后获取像素地址，地址指向的内存包含画布画的像素数据
-    void *bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
-    uint32_t *value = static_cast<uint32_t *>(bitmapAddr);
+    void* bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
+    uint32_t* value = static_cast<uint32_t*>(bitmapAddr);
 
-    uint32_t *pixel = static_cast<uint32_t *>(mappedAddr_); // 使用mmap获取到的地址来访问内存
+    uint32_t* pixel = static_cast<uint32_t*>(mappedAddr_); // 使用mmap获取到的地址来访问内存
     if (pixel == nullptr) {
         return;
     }
@@ -164,7 +164,7 @@ void SampleBitMap::DisPlay()
         }
     }
     // 设置刷新区域，如果Region中的Rect为nullptr,或者rectNumber为0，则认为OHNativeWindowBuffer全部有内容更改。
-    Region region {nullptr, 0};
+    Region region { nullptr, 0 };
     // 通过OH_NativeWindow_NativeWindowFlushBuffer 提交给消费者使用，例如：显示在屏幕上。
     OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow_, buffer_, fenceFd_, region);
     // 内存使用完记得去掉内存映射
@@ -205,19 +205,19 @@ napi_value SampleBitMap::NapiDrawPattern(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         return nullptr;
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    SampleBitMap *render = SampleBitMap().GetInstance(id);
+    SampleBitMap* render = SampleBitMap().GetInstance(id);
     if (render != nullptr) {
         render->Prepare();
         render->Create();
@@ -237,7 +237,7 @@ void SampleBitMap::Export(napi_env env, napi_value exports) // 定义并导出�
         return;
     }
     napi_property_descriptor desc[] = {
-        {"drawPattern", nullptr, SampleBitMap::NapiDrawPattern, nullptr, nullptr, nullptr, napi_default, nullptr},
+        { "drawPattern", nullptr, SampleBitMap::NapiDrawPattern, nullptr, nullptr, nullptr, napi_default, nullptr },
     };
     if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
         return;
@@ -264,11 +264,11 @@ SampleBitMap::~SampleBitMap()
     mappedAddr_ = nullptr;
 }
 
-static std::unordered_map<std::string, SampleBitMap *> g_instance;
+static std::unordered_map<std::string, SampleBitMap*> g_instance;
 
-void SampleBitMap::Release(std::string &id) //将该id对应的窗口释放
+void SampleBitMap::Release(std::string& id) //将该id对应的窗口释放
 {
-    SampleBitMap *render = SampleBitMap::GetInstance(id);
+    SampleBitMap* render = SampleBitMap::GetInstance(id);
     if (render != nullptr) {
         delete render;
         render = nullptr;
@@ -276,10 +276,10 @@ void SampleBitMap::Release(std::string &id) //将该id对应的窗口释放
     }
 }
 
-SampleBitMap *SampleBitMap::GetInstance(std::string &id) // 通过ComponentId 获取实例，没有新建
+SampleBitMap* SampleBitMap::GetInstance(std::string& id) // 通过ComponentId 获取实例，没有新建
 {
     if (g_instance.find(id) == g_instance.end()) {
-        SampleBitMap *render = new SampleBitMap(id);
+        SampleBitMap* render = new SampleBitMap(id);
         g_instance[id] = render;
         return render;
     } else {
@@ -287,14 +287,14 @@ SampleBitMap *SampleBitMap::GetInstance(std::string &id) // 通过ComponentId �
     }
 }
 
-static void OnSurfaceCreatedCB(OH_NativeXComponent *component,
-                               void *window) // 通过component获取ComponentId，获取实例，设置窗口及其尺寸
+static void OnSurfaceCreatedCB(OH_NativeXComponent* component,
+    void* window) // 通过component获取ComponentId，获取实例，设置窗口及其尺寸
 {
     DRAWING_LOGI("OnSurfaceCreatedCB");
     if ((component == nullptr) || (window == nullptr)) {
         return;
     }
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         return;
@@ -304,7 +304,7 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component,
     if (render == nullptr) {
         return;
     }
-    OHNativeWindow *nativeWindow = static_cast<OHNativeWindow *>(window);
+    OHNativeWindow* nativeWindow = static_cast<OHNativeWindow*>(window);
     render->SetNativeWindow(nativeWindow);
 
     uint64_t width;
@@ -317,13 +317,13 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component,
     }
 }
 
-static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) // 通过component获取ComponentId，销毁实例
+static void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window) // 通过component获取ComponentId，销毁实例
 {
     DRAWING_LOGI("OnSurfaceDestroyedCB");
     if ((component == nullptr) || (window == nullptr)) {
         return;
     }
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         return;
@@ -332,7 +332,7 @@ static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window) /
     SampleBitMap::Release(id);
 }
 
-void SampleBitMap::RegisterCallback(OH_NativeXComponent *nativeXComponent) //注册nativeXComponent 回调函数
+void SampleBitMap::RegisterCallback(OH_NativeXComponent* nativeXComponent) //注册nativeXComponent 回调函数
 {
     DRAWING_LOGI("register callback");
     renderCallback_.OnSurfaceCreated = OnSurfaceCreatedCB;
@@ -342,4 +342,3 @@ void SampleBitMap::RegisterCallback(OH_NativeXComponent *nativeXComponent) //注
     renderCallback_.OnSurfaceChanged = nullptr;
     OH_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
 }
-

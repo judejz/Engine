@@ -67,19 +67,11 @@ void NativeSafeAsyncWork::CallJs(NativeEngine* engine, napi_value js_call_func, 
     }
 }
 
-NativeSafeAsyncWork::NativeSafeAsyncWork(NativeEngine* engine,
-                                         napi_value func,
-                                         napi_value asyncResource,
-                                         napi_value asyncResourceName,
-                                         size_t maxQueueSize,
-                                         size_t threadCount,
-                                         void* finalizeData,
-                                         NativeFinalize finalizeCallback,
-                                         void* context,
-                                         NativeThreadSafeFunctionCallJs callJsCallback)
-    :engine_(engine), maxQueueSize_(maxQueueSize),
-    threadCount_(threadCount), finalizeData_(finalizeData), finalizeCallback_(finalizeCallback),
-    context_(context), callJsCallback_(callJsCallback)
+NativeSafeAsyncWork::NativeSafeAsyncWork(NativeEngine* engine, napi_value func, napi_value asyncResource,
+    napi_value asyncResourceName, size_t maxQueueSize, size_t threadCount, void* finalizeData,
+    NativeFinalize finalizeCallback, void* context, NativeThreadSafeFunctionCallJs callJsCallback)
+    : engine_(engine), maxQueueSize_(maxQueueSize), threadCount_(threadCount), finalizeData_(finalizeData),
+      finalizeCallback_(finalizeCallback), context_(context), callJsCallback_(callJsCallback)
 {
     asyncContext_.napiAsyncResource = asyncResource;
     asyncContext_.napiAsyncResourceName = asyncResourceName;
@@ -138,10 +130,9 @@ bool NativeSafeAsyncWork::Init()
 
 bool NativeSafeAsyncWork::IsMaxQueueSize()
 {
-    return (queue_.size() > maxQueueSize_ &&
-           maxQueueSize_ > 0 &&
-           status_ != SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING &&
-           status_ != SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED);
+    return (queue_.size() > maxQueueSize_ && maxQueueSize_ > 0 &&
+            status_ != SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING &&
+            status_ != SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED);
 }
 
 SafeAsyncCode NativeSafeAsyncWork::Send(void* data, NativeThreadSafeFunctionCallMode mode)
@@ -158,8 +149,7 @@ SafeAsyncCode NativeSafeAsyncWork::Send(void* data, NativeThreadSafeFunctionCall
         }
     }
 
-    if (status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED ||
-        status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING) {
+    if (status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED || status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING) {
         if (threadCount_ == 0) {
             return SafeAsyncCode::SAFE_ASYNC_INVALID_ARGS;
         } else {
@@ -188,8 +178,7 @@ SafeAsyncCode NativeSafeAsyncWork::Acquire()
 
     std::unique_lock<std::mutex> lock(mutex_);
 
-    if (status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED ||
-        status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING) {
+    if (status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED || status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING) {
         HILOG_WARN("Do not acquire, thread is closed!");
         return SafeAsyncCode::SAFE_ASYNC_CLOSED;
     }
@@ -206,8 +195,7 @@ SafeAsyncCode NativeSafeAsyncWork::Release(NativeThreadSafeFunctionReleaseMode m
 
     std::unique_lock<std::mutex> lock(mutex_);
 
-    if (status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED ||
-        status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING) {
+    if (status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSED || status_ == SafeAsyncStatus::SAFE_ASYNC_STATUS_CLOSING) {
         HILOG_WARN("Do not release, thread is closed!");
         return SafeAsyncCode::SAFE_ASYNC_CLOSED;
     }
@@ -227,8 +215,7 @@ SafeAsyncCode NativeSafeAsyncWork::Release(NativeThreadSafeFunctionReleaseMode m
         }
     }
 
-    if (threadCount_ == 0 ||
-        mode == NativeThreadSafeFunctionReleaseMode::NATIVE_TSFUNC_ABORT) {
+    if (threadCount_ == 0 || mode == NativeThreadSafeFunctionReleaseMode::NATIVE_TSFUNC_ABORT) {
         if (!NativeEngine::IsAlive(engine_)) {
             HILOG_ERROR("napi_env has been destoryed");
             return SafeAsyncCode::SAFE_ASYNC_FAILED;
@@ -337,8 +324,8 @@ SafeAsyncCode NativeSafeAsyncWork::CloseHandles()
 
     // close async handler
     uv_close(reinterpret_cast<uv_handle_t*>(&asyncHandler_), [](uv_handle_t* handle) {
-        NativeSafeAsyncWork* that = NativeAsyncWork::DereferenceOf(&NativeSafeAsyncWork::asyncHandler_,
-            reinterpret_cast<uv_async_t*>(handle));
+        NativeSafeAsyncWork* that =
+            NativeAsyncWork::DereferenceOf(&NativeSafeAsyncWork::asyncHandler_, reinterpret_cast<uv_async_t*>(handle));
         that->CleanUp();
     });
 
@@ -371,7 +358,7 @@ bool NativeSafeAsyncWork::IsSameTid()
     return (tid == engine_->GetTid()) ? true : false;
 }
 
-napi_status NativeSafeAsyncWork::PostTask(void *data, int32_t priority, bool isTail)
+napi_status NativeSafeAsyncWork::PostTask(void* data, int32_t priority, bool isTail)
 {
 #if defined(ENABLE_EVENT_HANDLER)
     HILOG_DEBUG("NativeSafeAsyncWork::PostTask called");
@@ -407,7 +394,7 @@ napi_status NativeSafeAsyncWork::PostTask(void *data, int32_t priority, bool isT
 #endif
 }
 
-napi_status NativeSafeAsyncWork::SendEvent(const std::function<void()> &cb, napi_event_priority priority)
+napi_status NativeSafeAsyncWork::SendEvent(const std::function<void()>& cb, napi_event_priority priority)
 {
 #ifdef ENABLE_EVENT_HANDLER
     if (eventHandler_) {
@@ -417,13 +404,13 @@ napi_status NativeSafeAsyncWork::SendEvent(const std::function<void()> &cb, napi
             return napi_status::napi_generic_failure;
     }
 #endif
-    CallbackWrapper *cbw = new (std::nothrow) CallbackWrapper();
+    CallbackWrapper* cbw = new (std::nothrow) CallbackWrapper();
     if (!cbw) {
         HILOG_ERROR("malloc failed!");
         return napi_status::napi_generic_failure;
     }
     cbw->cb = cb;
-    auto code = Send(reinterpret_cast<void *>(cbw), NATIVE_TSFUNC_NONBLOCKING);
+    auto code = Send(reinterpret_cast<void*>(cbw), NATIVE_TSFUNC_NONBLOCKING);
 
     napi_status status = napi_status::napi_ok;
     switch (code) {

@@ -58,7 +58,7 @@ private:
     uint64_t fileSize_;
     Seekable seekable_;
     uint64_t position_;
-    std::shared_ptr<FileSourceAllocator> mAllocator_ {nullptr};
+    std::shared_ptr<FileSourceAllocator> mAllocator_ { nullptr };
 
     Status ParseFileName(const std::string& uri);
     Status CheckFileStat();

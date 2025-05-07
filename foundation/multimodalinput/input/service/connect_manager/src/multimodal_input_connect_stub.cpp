@@ -42,12 +42,11 @@ const int32_t TUPLE_UID = 1;
 const int32_t TUPLE_NAME = 2;
 const int32_t DEFAULT_POINTER_COLOR = 0x000000;
 constexpr int32_t MAX_N_TRANSMIT_INFRARED_PATTERN { 50 };
-int32_t MultimodalInputConnectStub::OnRemoteRequest(uint32_t code, MessageParcel& data,
-    MessageParcel& reply, MessageOption& option)
+int32_t MultimodalInputConnectStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int32_t pid = GetCallingPid();
-    TimeCostChk chk("IPC-OnRemoteRequest", "overtime 300(us)", MAX_OVER_TIME, pid,
-        static_cast<int64_t>(code));
+    TimeCostChk chk("IPC-OnRemoteRequest", "overtime 300(us)", MAX_OVER_TIME, pid, static_cast<int64_t>(code));
     MMI_HILOGD("RemoteRequest code:%{public}d tid:%{public}" PRIu64 " pid:%{public}d", code, GetThisThreadId(), pid);
 
     std::u16string descriptor = data.ReadInterfaceToken();
@@ -465,7 +464,7 @@ int32_t MultimodalInputConnectStub::StubSetMouseIcon(MessageParcel& data, Messag
     }
     int32_t windowId = 0;
     int32_t winPid = -1;
-    OHOS::Media::PixelMap *pixelMap = OHOS::Media::PixelMap::Unmarshalling(data);
+    OHOS::Media::PixelMap* pixelMap = OHOS::Media::PixelMap::Unmarshalling(data);
     if (pixelMap == nullptr) {
         MMI_HILOGE("pixelMap is nullptr! server cannot recive the resource!");
         return RET_ERR;
@@ -956,7 +955,7 @@ int32_t MultimodalInputConnectStub::StubGetDevice(MessageParcel& data, MessagePa
     WRITESTRING(reply, inputDevice->GetUniq(), IPC_STUB_WRITE_PARCEL_ERR);
     WRITEUINT64(reply, static_cast<uint64_t>(inputDevice->GetCapabilities()), IPC_STUB_WRITE_PARCEL_ERR);
     WRITEUINT32(reply, static_cast<uint32_t>(inputDevice->GetAxisInfo().size()), IPC_STUB_WRITE_PARCEL_ERR);
-    for (const auto &item : inputDevice->GetAxisInfo()) {
+    for (const auto& item : inputDevice->GetAxisInfo()) {
         WRITEINT32(reply, item.GetMinimum(), IPC_STUB_WRITE_PARCEL_ERR);
         WRITEINT32(reply, item.GetMaximum(), IPC_STUB_WRITE_PARCEL_ERR);
         WRITEINT32(reply, item.GetAxisType(), IPC_STUB_WRITE_PARCEL_ERR);
@@ -1030,8 +1029,7 @@ int32_t MultimodalInputConnectStub::StubAddInputHandler(MessageParcel& data, Mes
     READINT32(data, priority, IPC_PROXY_DEAD_OBJECT_ERR);
     int32_t deviceTags;
     READINT32(data, deviceTags, IPC_PROXY_DEAD_OBJECT_ERR);
-    int32_t ret = AddInputHandler(static_cast<InputHandlerType>(handlerType), eventType, priority,
-        deviceTags);
+    int32_t ret = AddInputHandler(static_cast<InputHandlerType>(handlerType), eventType, priority, deviceTags);
     if (ret != RET_OK) {
         MMI_HILOGE("Call AddInputHandler failed ret:%{public}d", ret);
         return ret;
@@ -1067,8 +1065,7 @@ int32_t MultimodalInputConnectStub::StubRemoveInputHandler(MessageParcel& data, 
     READINT32(data, priority, IPC_PROXY_DEAD_OBJECT_ERR);
     int32_t deviceTags;
     READINT32(data, deviceTags, IPC_PROXY_DEAD_OBJECT_ERR);
-    int32_t ret = RemoveInputHandler(static_cast<InputHandlerType>(handlerType), eventType, priority,
-        deviceTags);
+    int32_t ret = RemoveInputHandler(static_cast<InputHandlerType>(handlerType), eventType, priority, deviceTags);
     if (ret != RET_OK) {
         MMI_HILOGE("Call RemoveInputHandler failed ret:%{public}d", ret);
         return ret;
@@ -1295,7 +1292,6 @@ int32_t MultimodalInputConnectStub::StubSetAnrListener(MessageParcel& data, Mess
     return ret;
 }
 
-
 int32_t MultimodalInputConnectStub::StubGetDisplayBindInfo(MessageParcel& data, MessageParcel& reply)
 {
     CALL_DEBUG_ENTER;
@@ -1316,7 +1312,7 @@ int32_t MultimodalInputConnectStub::StubGetDisplayBindInfo(MessageParcel& data, 
     int32_t size = static_cast<int32_t>(infos.size());
     WRITEINT32(reply, size, ERR_INVALID_VALUE);
     infos.reserve(size);
-    for (const auto &info : infos) {
+    for (const auto& info : infos) {
         WRITEINT32(reply, info.inputDeviceId, ERR_INVALID_VALUE);
         WRITESTRING(reply, info.inputDeviceName, ERR_INVALID_VALUE);
         WRITEINT32(reply, info.displayId, ERR_INVALID_VALUE);
@@ -1344,7 +1340,7 @@ int32_t MultimodalInputConnectStub::StubGetAllMmiSubscribedEvents(MessageParcel&
     }
     int32_t size = static_cast<int32_t>(datas.size());
     WRITEINT32(reply, size, ERR_INVALID_VALUE);
-    for (const auto &data : datas) {
+    for (const auto& data : datas) {
         WRITEINT32(reply, std::get<TUPLE_PID>(data.first), ERR_INVALID_VALUE);
         WRITEINT32(reply, std::get<TUPLE_UID>(data.first), ERR_INVALID_VALUE);
         WRITESTRING(reply, std::get<TUPLE_NAME>(data.first), ERR_INVALID_VALUE);
@@ -1377,7 +1373,7 @@ int32_t MultimodalInputConnectStub::StubSetDisplayBind(MessageParcel& data, Mess
     return ret;
 }
 
-int32_t MultimodalInputConnectStub::StubGetFunctionKeyState(MessageParcel &data, MessageParcel &reply)
+int32_t MultimodalInputConnectStub::StubGetFunctionKeyState(MessageParcel& data, MessageParcel& reply)
 {
     CALL_DEBUG_ENTER;
     if (!PerHelper->VerifySystemApp()) {
@@ -1402,7 +1398,7 @@ int32_t MultimodalInputConnectStub::StubGetFunctionKeyState(MessageParcel &data,
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectStub::StubSetFunctionKeyState(MessageParcel &data, MessageParcel &reply)
+int32_t MultimodalInputConnectStub::StubSetFunctionKeyState(MessageParcel& data, MessageParcel& reply)
 {
     CALL_DEBUG_ENTER;
     if (!PerHelper->VerifySystemApp()) {
@@ -1425,7 +1421,7 @@ int32_t MultimodalInputConnectStub::StubSetFunctionKeyState(MessageParcel &data,
     return ret;
 }
 
-int32_t MultimodalInputConnectStub::StubSetPointerLocation(MessageParcel &data, MessageParcel &reply)
+int32_t MultimodalInputConnectStub::StubSetPointerLocation(MessageParcel& data, MessageParcel& reply)
 {
     CALL_DEBUG_ENTER;
     if (!IsRunning()) {
@@ -2043,7 +2039,7 @@ int32_t MultimodalInputConnectStub::StubGetKeyState(MessageParcel& data, Message
         return RET_ERR;
     }
     std::vector<int32_t> specialKeysStateTmp;
-    for (const auto &item : specialKeysState) {
+    for (const auto& item : specialKeysState) {
         specialKeysStateTmp.push_back(item.second);
     }
     if (!reply.WriteInt32Vector(specialKeysStateTmp)) {
@@ -2116,7 +2112,7 @@ int32_t MultimodalInputConnectStub::StubGetInfraredFrequencies(MessageParcel& da
         return ret;
     }
     WRITEINT64(reply, requencys.size());
-    for (const auto &item : requencys) {
+    for (const auto& item : requencys) {
         WRITEINT64(reply, item.max_);
         WRITEINT64(reply, item.min_);
     }

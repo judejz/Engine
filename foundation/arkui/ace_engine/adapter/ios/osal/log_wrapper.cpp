@@ -85,7 +85,7 @@ std::string GetTimeStamp()
     char time[MAX_TIME_SIZE];
 
     if (sprintf_s(time, MAX_TIME_SIZE, " %02d/%02d %02d:%02d:%02d", t->tm_mon + 1, t->tm_mday, t->tm_hour, t->tm_min,
-        t->tm_sec) < 0) {
+            t->tm_sec) < 0) {
         return std::string();
     }
     return std::string(time);
@@ -93,7 +93,7 @@ std::string GetTimeStamp()
 
 constexpr os_log_type_t LOG_TYPE[] = { OS_LOG_TYPE_DEBUG, OS_LOG_TYPE_INFO, OS_LOG_TYPE_DEFAULT, OS_LOG_TYPE_ERROR,
     OS_LOG_TYPE_FAULT };
-    
+
 void LogWrapper::PrintLog(LogDomain domain, LogLevel level, AceLogTag tag, const char* fmt, va_list args)
 {
     std::string newFmt(fmt);
@@ -140,8 +140,8 @@ bool LogBacktrace(size_t maxFrameNums)
     static std::mutex mtx;
     std::lock_guard lock(mtx);
     size_t skipFrameNum = 2;
-    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s",
-        skipFrameNum, maxFrameNums, pfnGetTrace(skipFrameNum, maxFrameNums));
+    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s", skipFrameNum, maxFrameNums,
+        pfnGetTrace(skipFrameNum, maxFrameNums));
     return true;
 }
 

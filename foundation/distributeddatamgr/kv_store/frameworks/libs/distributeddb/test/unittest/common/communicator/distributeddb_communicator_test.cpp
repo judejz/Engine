@@ -32,11 +32,11 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    EnvHandle g_envDeviceA;
-    EnvHandle g_envDeviceB;
-    EnvHandle g_envDeviceC;
+EnvHandle g_envDeviceA;
+EnvHandle g_envDeviceB;
+EnvHandle g_envDeviceC;
 
-static void HandleConnectChange(OnOfflineDevice &onlines, const std::string &target, bool isConnect)
+static void HandleConnectChange(OnOfflineDevice& onlines, const std::string& target, bool isConnect)
 {
     if (isConnect) {
         onlines.onlineDevices.insert(target);
@@ -110,7 +110,7 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicatorManagement001, TestSize.Leve
      * @tc.expected: step1. alloc return OK.
      */
     int errorNo = E_OK;
-    ICommunicator *commA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     EXPECT_EQ(errorNo, E_OK);
     EXPECT_NE(commA, nullptr);
 
@@ -119,7 +119,7 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicatorManagement001, TestSize.Leve
      * @tc.expected: step2. alloc return OK.
      */
     errorNo = E_OK;
-    ICommunicator *commB = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
+    ICommunicator* commB = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
     EXPECT_EQ(errorNo, E_OK);
     EXPECT_NE(commA, nullptr);
 
@@ -128,7 +128,7 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicatorManagement001, TestSize.Leve
      * @tc.expected: step3. alloc return not OK.
      */
     errorNo = E_OK;
-    ICommunicator *commC = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commC = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     EXPECT_NE(errorNo, E_OK);
     EXPECT_EQ(commC, nullptr);
 
@@ -145,7 +145,7 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicatorManagement001, TestSize.Leve
      * @tc.expected: step5. alloc return OK.
      */
     errorNo = E_OK;
-    ICommunicator *commD = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commD = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     EXPECT_EQ(errorNo, E_OK);
     EXPECT_NE(commD, nullptr);
 
@@ -177,11 +177,12 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline001, TestSize.Level1)
      * @tc.expected: step1. no callback.
      */
     int errorNo = E_OK;
-    ICommunicator *commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAA);
     OnOfflineDevice onlineForAA;
-    commAA->RegOnConnectCallback([&onlineForAA](const std::string &target, bool isConnect) {
-        HandleConnectChange(onlineForAA, target, isConnect);}, nullptr);
+    commAA->RegOnConnectCallback([&onlineForAA](const std::string& target,
+                                     bool isConnect) { HandleConnectChange(onlineForAA, target, isConnect); },
+        nullptr);
     EXPECT_EQ(onlineForAA.onlineDevices.size(), static_cast<size_t>(0));
 
     /**
@@ -195,11 +196,12 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline001, TestSize.Level1)
      * @tc.steps: step3. device B alloc communicator BB using label B and register callback
      * @tc.expected: step3. no callback.
      */
-    ICommunicator *commBB = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
+    ICommunicator* commBB = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commBB);
     OnOfflineDevice onlineForBB;
-    commBB->RegOnConnectCallback([&onlineForBB](const std::string &target, bool isConnect) {
-        HandleConnectChange(onlineForBB, target, isConnect);}, nullptr);
+    commBB->RegOnConnectCallback([&onlineForBB](const std::string& target,
+                                     bool isConnect) { HandleConnectChange(onlineForBB, target, isConnect); },
+        nullptr);
     EXPECT_EQ(onlineForAA.onlineDevices.size(), static_cast<size_t>(0));
     EXPECT_EQ(onlineForBB.onlineDevices.size(), static_cast<size_t>(0));
 
@@ -215,11 +217,12 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline001, TestSize.Level1)
      * @tc.steps: step5. device B alloc communicator BA using label A and register callback
      * @tc.expected: step5. no callback.
      */
-    ICommunicator *commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commBA);
     OnOfflineDevice onlineForBA;
-    commBA->RegOnConnectCallback([&onlineForBA](const std::string &target, bool isConnect) {
-        HandleConnectChange(onlineForBA, target, isConnect);}, nullptr);
+    commBA->RegOnConnectCallback([&onlineForBA](const std::string& target,
+                                     bool isConnect) { HandleConnectChange(onlineForBA, target, isConnect); },
+        nullptr);
     EXPECT_EQ(onlineForAA.onlineDevices.size(), static_cast<size_t>(0));
     EXPECT_EQ(onlineForBB.onlineDevices.size(), static_cast<size_t>(0));
     EXPECT_EQ(onlineForBA.onlineDevices.size(), static_cast<size_t>(0));
@@ -258,18 +261,18 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline001, TestSize.Level1)
     g_envDeviceB.commAggrHandle->ReleaseCommunicator(commBA);
 }
 
-#define REG_CONNECT_CALLBACK(communicator, online) \
-{ \
-    communicator->RegOnConnectCallback([&online](const std::string &target, bool isConnect) { \
-        HandleConnectChange(online, target, isConnect); \
-    }, nullptr); \
-}
+#define REG_CONNECT_CALLBACK(communicator, online)                                                                    \
+    {                                                                                                                 \
+        communicator->RegOnConnectCallback(                                                                           \
+            [&online](const std::string& target, bool isConnect) { HandleConnectChange(online, target, isConnect); }, \
+            nullptr);                                                                                                 \
+    }
 
-#define CONNECT_AND_WAIT(waitTime) \
-{ \
-    AdapterStub::ConnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle); \
-    std::this_thread::sleep_for(std::chrono::milliseconds(waitTime)); \
-}
+#define CONNECT_AND_WAIT(waitTime)                                                               \
+    {                                                                                            \
+        AdapterStub::ConnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle); \
+        std::this_thread::sleep_for(std::chrono::milliseconds(waitTime));                        \
+    }
 
 /**
  * @tc.name: Online And Offline 002
@@ -290,7 +293,7 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline002, TestSize.Level1)
      * @tc.expected: step2. no callback.
      */
     int errorNo = E_OK;
-    ICommunicator *commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAA);
     OnOfflineDevice onlineForAA;
     REG_CONNECT_CALLBACK(commAA, onlineForAA);
@@ -300,7 +303,7 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline002, TestSize.Level1)
      * @tc.steps: step3. device B alloc communicator BB using label B and register callback
      * @tc.expected: step3. no callback.
      */
-    ICommunicator *commBB = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
+    ICommunicator* commBB = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commBB);
     OnOfflineDevice onlineForBB;
     REG_CONNECT_CALLBACK(commBB, onlineForBB);
@@ -313,7 +316,7 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline002, TestSize.Level1)
      *                      communicator BA has callback of device A online;
      *                      communicator BB no callback.
      */
-    ICommunicator *commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commBA);
     OnOfflineDevice onlineForBA;
     REG_CONNECT_CALLBACK(commBA, onlineForBA);
@@ -329,7 +332,7 @@ HWTEST_F(DistributedDBCommunicatorTest, OnlineAndOffline002, TestSize.Level1)
      * @tc.expected: step5. communicator AB has callback of device B online;
      *                      communicator BB has callback of device A online;
      */
-    ICommunicator *commAB = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
+    ICommunicator* commAB = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_B, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAB);
     OnOfflineDevice onlineForAB;
     REG_CONNECT_CALLBACK(commAB, onlineForAB);
@@ -387,7 +390,7 @@ void TestRemoteRestart()
      * @tc.steps: step2. device D alloc communicator DD using label A and register callback
      */
     int errorNo = E_OK;
-    ICommunicator *commDD = envDeviceD.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commDD = envDeviceD.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commDD);
     OnOfflineDevice onlineForDD;
     REG_CONNECT_CALLBACK(commDD, onlineForDD);
@@ -395,7 +398,7 @@ void TestRemoteRestart()
     /**
      * @tc.steps: step3. device E alloc communicator EE using label A and register callback
      */
-    ICommunicator *commEE = envDeviceE.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
+    ICommunicator* commEE = envDeviceE.commAggrHandle->AllocCommunicator(LABEL_A, errorNo);
     ASSERT_NOT_NULL_AND_ACTIVATE(commEE);
     OnOfflineDevice onlineForEE;
     REG_CONNECT_CALLBACK(commEE, onlineForEE);
@@ -477,15 +480,15 @@ HWTEST_F(DistributedDBCommunicatorTest, ReportDeviceConnectChange001, TestSize.L
      */
     OnOfflineDevice onlineForA;
     int errCode = g_envDeviceA.commAggrHandle->RegOnConnectCallback(
-        [&onlineForA](const std::string &target, bool isConnect) {
-            HandleConnectChange(onlineForA, target, isConnect);
-        }, nullptr);
+        [&onlineForA](
+            const std::string& target, bool isConnect) { HandleConnectChange(onlineForA, target, isConnect); },
+        nullptr);
     EXPECT_EQ(errCode, E_OK);
     OnOfflineDevice onlineForB;
     errCode = g_envDeviceB.commAggrHandle->RegOnConnectCallback(
-        [&onlineForB](const std::string &target, bool isConnect) {
-            HandleConnectChange(onlineForB, target, isConnect);
-        }, nullptr);
+        [&onlineForB](
+            const std::string& target, bool isConnect) { HandleConnectChange(onlineForB, target, isConnect); },
+        nullptr);
     EXPECT_EQ(errCode, E_OK);
 
     /**
@@ -519,14 +522,14 @@ namespace {
 LabelType ToLabelType(uint64_t commLabel)
 {
     uint64_t netOrderLabel = HostToNet(commLabel);
-    uint8_t *eachByte = reinterpret_cast<uint8_t *>(&netOrderLabel);
+    uint8_t* eachByte = reinterpret_cast<uint8_t*>(&netOrderLabel);
     std::vector<uint8_t> realLabel(COMM_LABEL_LENGTH, 0);
     for (int i = 0; i < static_cast<int>(sizeof(uint64_t)); i++) {
         realLabel[i] = eachByte[i];
     }
     return realLabel;
 }
-}
+} // namespace
 
 /**
  * @tc.name: Report Communicator Not Found 001
@@ -542,10 +545,11 @@ HWTEST_F(DistributedDBCommunicatorTest, ReportCommunicatorNotFound001, TestSize.
      */
     std::vector<LabelType> lackLabels;
     int errCode = g_envDeviceB.commAggrHandle->RegCommunicatorLackCallback(
-        [&lackLabels](const LabelType &commLabel, const std::string &userId)->int {
+        [&lackLabels](const LabelType& commLabel, const std::string& userId) -> int {
             lackLabels.push_back(commLabel);
             return -E_NOT_FOUND;
-        }, nullptr);
+        },
+        nullptr);
     EXPECT_EQ(errCode, E_OK);
 
     /**
@@ -558,11 +562,11 @@ HWTEST_F(DistributedDBCommunicatorTest, ReportCommunicatorNotFound001, TestSize.
      * @tc.steps: step3. device A alloc communicator AA using label A and send message to B
      * @tc.expected: step3. device B callback that label A not found.
      */
-    ICommunicator *commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
+    ICommunicator* commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAA);
-    Message *msgForAA = BuildRegedTinyMessage();
+    Message* msgForAA = BuildRegedTinyMessage();
     ASSERT_NE(msgForAA, nullptr);
-    SendConfig conf = {true, false, 0};
+    SendConfig conf = { true, false, 0 };
     errCode = commAA->SendMessage(DEVICE_NAME_B, msgForAA, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
@@ -573,12 +577,11 @@ HWTEST_F(DistributedDBCommunicatorTest, ReportCommunicatorNotFound001, TestSize.
      * @tc.steps: step4. device B alloc communicator BA using label A and register message callback
      * @tc.expected: step4. communicator BA will not receive message.
      */
-    ICommunicator *commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
+    ICommunicator* commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
     ASSERT_NE(commBA, nullptr);
-    Message *recvMsgForBA = nullptr;
-    commBA->RegOnMessageCallback([&recvMsgForBA](const std::string &srcTarget, Message *inMsg) {
-        recvMsgForBA = inMsg;
-    }, nullptr);
+    Message* recvMsgForBA = nullptr;
+    commBA->RegOnMessageCallback(
+        [&recvMsgForBA](const std::string& srcTarget, Message* inMsg) { recvMsgForBA = inMsg; }, nullptr);
     commBA->Activate();
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
     EXPECT_EQ(recvMsgForBA, nullptr);
@@ -590,38 +593,39 @@ HWTEST_F(DistributedDBCommunicatorTest, ReportCommunicatorNotFound001, TestSize.
     AdapterStub::DisconnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
 }
 
-#define DO_SEND_MESSAGE(src, dst, label, session) \
-{ \
-    Message *msgFor##src##label = BuildRegedTinyMessage(); \
-    ASSERT_NE(msgFor##src##label, nullptr); \
-    msgFor##src##label->SetSessionId(session); \
-    SendConfig conf = {true, false, 0}; \
-    errCode = comm##src##label->SendMessage(DEVICE_NAME_##dst, msgFor##src##label, conf); \
-    EXPECT_EQ(errCode, E_OK); \
-}
+#define DO_SEND_MESSAGE(src, dst, label, session)                                             \
+    {                                                                                         \
+        Message* msgFor##src##label = BuildRegedTinyMessage();                                \
+        ASSERT_NE(msgFor##src##label, nullptr);                                               \
+        msgFor##src##label->SetSessionId(session);                                            \
+        SendConfig conf = { true, false, 0 };                                                 \
+        errCode = comm##src##label->SendMessage(DEVICE_NAME_##dst, msgFor##src##label, conf); \
+        EXPECT_EQ(errCode, E_OK);                                                             \
+    }
 
-#define DO_SEND_GIANT_MESSAGE(src, dst, label, size) \
-{ \
-    Message *msgFor##src##label = BuildRegedGiantMessage(size); \
-    ASSERT_NE(msgFor##src##label, nullptr); \
-    SendConfig conf = {false, false, 0}; \
-    errCode = comm##src##label->SendMessage(DEVICE_NAME_##dst, msgFor##src##label, conf); \
-    EXPECT_EQ(errCode, E_OK); \
-}
+#define DO_SEND_GIANT_MESSAGE(src, dst, label, size)                                          \
+    {                                                                                         \
+        Message* msgFor##src##label = BuildRegedGiantMessage(size);                           \
+        ASSERT_NE(msgFor##src##label, nullptr);                                               \
+        SendConfig conf = { false, false, 0 };                                                \
+        errCode = comm##src##label->SendMessage(DEVICE_NAME_##dst, msgFor##src##label, conf); \
+        EXPECT_EQ(errCode, E_OK);                                                             \
+    }
 
-#define ALLOC_AND_SEND_MESSAGE(src, dst, label, session) \
-    ICommunicator *comm##src##label = g_envDevice##src.commAggrHandle->AllocCommunicator(LABEL_##label, errCode); \
-    ASSERT_NOT_NULL_AND_ACTIVATE(comm##src##label); \
+#define ALLOC_AND_SEND_MESSAGE(src, dst, label, session)                                                          \
+    ICommunicator* comm##src##label = g_envDevice##src.commAggrHandle->AllocCommunicator(LABEL_##label, errCode); \
+    ASSERT_NOT_NULL_AND_ACTIVATE(comm##src##label);                                                               \
     DO_SEND_MESSAGE(src, dst, label, session)
 
-#define REG_MESSAGE_CALLBACK(src, label) \
-    string srcTargetFor##src##label; \
-    Message *recvMsgFor##src##label = nullptr; \
-    comm##src##label->RegOnMessageCallback( \
-        [&srcTargetFor##src##label, &recvMsgFor##src##label](const std::string &srcTarget, Message *inMsg) { \
-        srcTargetFor##src##label = srcTarget; \
-        recvMsgFor##src##label = inMsg; \
-    }, nullptr);
+#define REG_MESSAGE_CALLBACK(src, label)                                                                     \
+    string srcTargetFor##src##label;                                                                         \
+    Message* recvMsgFor##src##label = nullptr;                                                               \
+    comm##src##label->RegOnMessageCallback(                                                                  \
+        [&srcTargetFor##src##label, &recvMsgFor##src##label](const std::string& srcTarget, Message* inMsg) { \
+            srcTargetFor##src##label = srcTarget;                                                            \
+            recvMsgFor##src##label = inMsg;                                                                  \
+        },                                                                                                   \
+        nullptr);
 
 /**
  * @tc.name: ReDeliver Message 001
@@ -637,10 +641,11 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage001, TestSize.Level1)
      */
     std::vector<LabelType> lackLabels;
     int errCode = g_envDeviceB.commAggrHandle->RegCommunicatorLackCallback(
-        [&lackLabels](const LabelType &commLabel, const std::string &userId)->int {
+        [&lackLabels](const LabelType& commLabel, const std::string& userId) -> int {
             lackLabels.push_back(commLabel);
             return E_OK;
-        }, nullptr);
+        },
+        nullptr);
     EXPECT_EQ(errCode, E_OK);
 
     /**
@@ -653,7 +658,7 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage001, TestSize.Level1)
      * @tc.steps: step3. device A alloc communicator AA using label A and send message to B
      * @tc.expected: step3. device B callback that label A not found.
      */
-    ALLOC_AND_SEND_MESSAGE(A, B, A, 100); // session id 100
+    ALLOC_AND_SEND_MESSAGE(A, B, A, 100);                        // session id 100
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
     ASSERT_EQ(lackLabels.size(), static_cast<size_t>(1));
     EXPECT_EQ(lackLabels[0], ToLabelType(LABEL_A));
@@ -662,7 +667,7 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage001, TestSize.Level1)
      * @tc.steps: step4. device A alloc communicator AB using label B and send message to B
      * @tc.expected: step4. device B callback that label B not found.
      */
-    ALLOC_AND_SEND_MESSAGE(A, B, B, 200); // session id 200
+    ALLOC_AND_SEND_MESSAGE(A, B, B, 200);                        // session id 200
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
     ASSERT_EQ(lackLabels.size(), static_cast<size_t>(2));
     EXPECT_EQ(lackLabels[1], ToLabelType(LABEL_B)); // 1 for second element
@@ -671,7 +676,7 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage001, TestSize.Level1)
      * @tc.steps: step5. device B alloc communicator BA using label A and register message callback
      * @tc.expected: step5. communicator BA will receive message.
      */
-    ICommunicator *commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
+    ICommunicator* commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
     ASSERT_NE(commBA, nullptr);
     REG_MESSAGE_CALLBACK(B, A);
     commBA->Activate();
@@ -686,7 +691,7 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage001, TestSize.Level1)
      * @tc.steps: step6. device B alloc communicator BB using label B and register message callback
      * @tc.expected: step6. communicator BB will receive message.
      */
-    ICommunicator *commBB = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_B, errCode);
+    ICommunicator* commBB = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_B, errCode);
     ASSERT_NE(commBB, nullptr);
     REG_MESSAGE_CALLBACK(B, B);
     commBB->Activate();
@@ -724,10 +729,8 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage002, TestSize.Level1)
     /**
      * @tc.steps: step2. device B register communicator not found callback to CommunicatorAggregator
      */
-    int errCode = g_envDeviceB.commAggrHandle->RegCommunicatorLackCallback([](const LabelType &commLabel,
-        const std::string &userId)->int {
-        return E_OK;
-    }, nullptr);
+    int errCode = g_envDeviceB.commAggrHandle->RegCommunicatorLackCallback(
+        [](const LabelType& commLabel, const std::string& userId) -> int { return E_OK; }, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
     /**
@@ -740,36 +743,38 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage002, TestSize.Level1)
     /**
      * @tc.steps: step4. device A alloc communicator AA using label A and send message to B
      */
-    ALLOC_AND_SEND_MESSAGE(A, B, A, 100); // session id 100
+    ALLOC_AND_SEND_MESSAGE(A, B, A, 100);                        // session id 100
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
 
     /**
      * @tc.steps: step5. device C alloc communicator CA using label A and send message to B
      */
-    ALLOC_AND_SEND_MESSAGE(C, B, A, 200); // session id 200
+    ALLOC_AND_SEND_MESSAGE(C, B, A, 200);                        // session id 200
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
-    DO_SEND_MESSAGE(A, B, A, 300); // session id 300
+    DO_SEND_MESSAGE(A, B, A, 300);                               // session id 300
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
-    DO_SEND_MESSAGE(C, B, A, 400); // session id 400
+    DO_SEND_MESSAGE(C, B, A, 400);                               // session id 400
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
 
     /**
      * @tc.steps: step6. device B alloc communicator BA using label A and register message callback
      * @tc.expected: step6. communicator BA will receive message in order of sessionid 100, 200, 300, 400.
      */
-    ICommunicator *commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
+    ICommunicator* commBA = g_envDeviceB.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
     ASSERT_NE(commBA, nullptr);
-    std::vector<std::pair<std::string, Message *>> msgCallbackForBA;
-    commBA->RegOnMessageCallback([&msgCallbackForBA](const std::string &srcTarget, Message *inMsg) {
-        msgCallbackForBA.push_back({srcTarget, inMsg});
-    }, nullptr);
+    std::vector<std::pair<std::string, Message*>> msgCallbackForBA;
+    commBA->RegOnMessageCallback(
+        [&msgCallbackForBA](const std::string& srcTarget, Message* inMsg) {
+            msgCallbackForBA.push_back({ srcTarget, inMsg });
+        },
+        nullptr);
     commBA->Activate();
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
-    ASSERT_EQ(msgCallbackForBA.size(), static_cast<size_t>(4)); // total 4 callback
-    EXPECT_EQ(msgCallbackForBA[0].first, DEVICE_NAME_A); // the 0 order element
-    EXPECT_EQ(msgCallbackForBA[1].first, DEVICE_NAME_C); // the 1 order element
-    EXPECT_EQ(msgCallbackForBA[2].first, DEVICE_NAME_A); // the 2 order element
-    EXPECT_EQ(msgCallbackForBA[3].first, DEVICE_NAME_C); // the 3 order element
+    ASSERT_EQ(msgCallbackForBA.size(), static_cast<size_t>(4));  // total 4 callback
+    EXPECT_EQ(msgCallbackForBA[0].first, DEVICE_NAME_A);         // the 0 order element
+    EXPECT_EQ(msgCallbackForBA[1].first, DEVICE_NAME_C);         // the 1 order element
+    EXPECT_EQ(msgCallbackForBA[2].first, DEVICE_NAME_A);         // the 2 order element
+    EXPECT_EQ(msgCallbackForBA[3].first, DEVICE_NAME_C);         // the 3 order element
     for (uint32_t i = 0; i < msgCallbackForBA.size(); i++) {
         EXPECT_EQ(msgCallbackForBA[i].second->GetSessionId(), static_cast<uint32_t>((i + 1) * 100)); // 1 sessionid 100
         delete msgCallbackForBA[i].second;
@@ -798,10 +803,8 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage003, TestSize.Level2)
     /**
      * @tc.steps: step1. device B register communicator not found callback to CommunicatorAggregator
      */
-    int errCode = g_envDeviceB.commAggrHandle->RegCommunicatorLackCallback([](const LabelType &commLabel,
-        const std::string &userId)->int {
-        return E_OK;
-    }, nullptr);
+    int errCode = g_envDeviceB.commAggrHandle->RegCommunicatorLackCallback(
+        [](const LabelType& commLabel, const std::string& userId) -> int { return E_OK; }, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
     /**
@@ -813,11 +816,11 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage003, TestSize.Level2)
     /**
      * @tc.steps: step3. device A alloc communicator AA,AB,AC using label A,B,C
      */
-    ICommunicator *commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
+    ICommunicator* commAA = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_A, errCode);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAA);
-    ICommunicator *commAB = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_B, errCode);
+    ICommunicator* commAB = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_B, errCode);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAB);
-    ICommunicator *commAC = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_C, errCode);
+    ICommunicator* commAC = g_envDeviceA.commAggrHandle->AllocCommunicator(LABEL_C, errCode);
     ASSERT_NOT_NULL_AND_ACTIVATE(commAC);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // Sleep 100 ms
 
@@ -833,7 +836,7 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage003, TestSize.Level2)
     /**
      * @tc.steps: step5. device A Continuously send giant message to B using communicator AA,AB,AC
      */
-    for (int turn = 0; turn < 5; turn++) { // Total 5 turns
+    for (int turn = 0; turn < 5; turn++) {                 // Total 5 turns
         DO_SEND_GIANT_MESSAGE(A, B, A, (3 * 1024 * 1024)); // 3 MBytes, 1024 is scale
         DO_SEND_GIANT_MESSAGE(A, B, B, (6 * 1024 * 1024)); // 6 MBytes, 1024 is scale
         DO_SEND_GIANT_MESSAGE(A, B, C, (7 * 1024 * 1024)); // 7 MBytes, 1024 is scale
@@ -843,7 +846,7 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage003, TestSize.Level2)
     /**
      * @tc.steps: step6. wait a long time then send last frame
      */
-    for (int sec = 0; sec < 15; sec++) { // Total 15 s
+    for (int sec = 0; sec < 15; sec++) {                      // Total 15 s
         std::this_thread::sleep_for(std::chrono::seconds(1)); // Sleep 1 s
         LOGI("[UT][Test][ReDeliverMessage003] Sleep and wait=%d.", sec);
     }
@@ -859,41 +862,41 @@ HWTEST_F(DistributedDBCommunicatorTest, ReDeliverMessage003, TestSize.Level2)
 }
 
 namespace {
-    void SetUpEnv(const std::string &localDev, const std::string &supportDev,
-        const std::shared_ptr<DBStatusAdapter> &adapter, bool isSupport, EnvHandle &envDevice)
-    {
-        std::shared_ptr<DBInfoHandleTest> handle = std::make_shared<DBInfoHandleTest>();
-        adapter->SetDBInfoHandle(handle);
-        adapter->SetRemoteOptimizeCommunication(supportDev, isSupport);
-        SetUpEnv(envDevice, localDev, adapter);
-    }
-
-    void InitCommunicator(DBInfo &dbInfo, EnvHandle &envDevice, OnOfflineDevice &onlineCallback, ICommunicator *&comm)
-    {
-        dbInfo.userId = USER_ID;
-        dbInfo.appId = APP_ID;
-        dbInfo.storeId = STORE_ID_1;
-        dbInfo.isNeedSync = true;
-        dbInfo.syncDualTupleMode = false;
-        std::string label = DBCommon::GenerateHashLabel(dbInfo);
-        std::vector<uint8_t> commLabel(label.begin(), label.end());
-        int errorNo = E_OK;
-        comm = envDevice.commAggrHandle->AllocCommunicator(commLabel, errorNo);
-        ASSERT_NOT_NULL_AND_ACTIVATE(comm);
-        REG_CONNECT_CALLBACK(comm, onlineCallback);
-    }
+void SetUpEnv(const std::string& localDev, const std::string& supportDev,
+    const std::shared_ptr<DBStatusAdapter>& adapter, bool isSupport, EnvHandle& envDevice)
+{
+    std::shared_ptr<DBInfoHandleTest> handle = std::make_shared<DBInfoHandleTest>();
+    adapter->SetDBInfoHandle(handle);
+    adapter->SetRemoteOptimizeCommunication(supportDev, isSupport);
+    SetUpEnv(envDevice, localDev, adapter);
 }
 
+void InitCommunicator(DBInfo& dbInfo, EnvHandle& envDevice, OnOfflineDevice& onlineCallback, ICommunicator*& comm)
+{
+    dbInfo.userId = USER_ID;
+    dbInfo.appId = APP_ID;
+    dbInfo.storeId = STORE_ID_1;
+    dbInfo.isNeedSync = true;
+    dbInfo.syncDualTupleMode = false;
+    std::string label = DBCommon::GenerateHashLabel(dbInfo);
+    std::vector<uint8_t> commLabel(label.begin(), label.end());
+    int errorNo = E_OK;
+    comm = envDevice.commAggrHandle->AllocCommunicator(commLabel, errorNo);
+    ASSERT_NOT_NULL_AND_ACTIVATE(comm);
+    REG_CONNECT_CALLBACK(comm, onlineCallback);
+}
+} // namespace
+
 /**
-  * @tc.name: CommunicationOptimization001
-  * @tc.desc: Test notify with isSupport true.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: CommunicationOptimization001
+ * @tc.desc: Test notify with isSupport true.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization001, TestSize.Level3)
 {
-    auto *pAggregator = new VirtualCommunicatorAggregator();
+    auto* pAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(pAggregator, nullptr);
     const std::string deviceA = "DEVICES_A";
     const std::string deviceB = "DEVICES_B";
@@ -913,11 +916,11 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization001, TestSize.L
      * @tc.steps: step2. device alloc communicator using label and register callback
      */
     DBInfo dbInfo;
-    ICommunicator *commAA = nullptr;
+    ICommunicator* commAA = nullptr;
     OnOfflineDevice onlineForAA;
     InitCommunicator(dbInfo, envDeviceA, onlineForAA, commAA);
 
-    ICommunicator *commBB = nullptr;
+    ICommunicator* commBB = nullptr;
     OnOfflineDevice onlineForBB;
     InitCommunicator(dbInfo, envDeviceB, onlineForBB, commBB);
 
@@ -964,15 +967,15 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization001, TestSize.L
 }
 
 /**
-  * @tc.name: CommunicationOptimization002
-  * @tc.desc: Test notify with isSupport true and can offline by device change.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: CommunicationOptimization002
+ * @tc.desc: Test notify with isSupport true and can offline by device change.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization002, TestSize.Level3)
 {
-    auto *pAggregator = new VirtualCommunicatorAggregator();
+    auto* pAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(pAggregator, nullptr);
     const std::string deviceA = "DEVICES_A";
     const std::string deviceB = "DEVICES_B";
@@ -992,7 +995,7 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization002, TestSize.L
      * @tc.steps: step2. device alloc communicator using label and register callback
      */
     DBInfo dbInfo;
-    ICommunicator *commAA = nullptr;
+    ICommunicator* commAA = nullptr;
     OnOfflineDevice onlineForAA;
     InitCommunicator(dbInfo, envDeviceA, onlineForAA, commAA);
     /**
@@ -1022,15 +1025,15 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization002, TestSize.L
 }
 
 /**
-  * @tc.name: CommunicationOptimization003
-  * @tc.desc: Test notify with isSupport false.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: CommunicationOptimization003
+ * @tc.desc: Test notify with isSupport false.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization003, TestSize.Level3)
 {
-    auto *pAggregator = new VirtualCommunicatorAggregator();
+    auto* pAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(pAggregator, nullptr);
     const std::string deviceA = "DEVICES_A";
     const std::string deviceB = "DEVICES_B";
@@ -1048,10 +1051,10 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization003, TestSize.L
      * @tc.steps: step2. device alloc communicator using label and register callback
      */
     DBInfo dbInfo;
-    ICommunicator *commAA = nullptr;
+    ICommunicator* commAA = nullptr;
     OnOfflineDevice onlineForAA;
     InitCommunicator(dbInfo, envDeviceA, onlineForAA, commAA);
-    ICommunicator *commBB = nullptr;
+    ICommunicator* commBB = nullptr;
     OnOfflineDevice onlineForBB;
     InitCommunicator(dbInfo, envDeviceB, onlineForBB, commBB);
     /**
@@ -1091,12 +1094,12 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization003, TestSize.L
 }
 
 /**
-  * @tc.name: CommunicationOptimization004
-  * @tc.desc: Test notify with isSupport false and it be will changed by communication.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: CommunicationOptimization004
+ * @tc.desc: Test notify with isSupport false and it be will changed by communication.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization004, TestSize.Level3)
 {
     const std::string deviceA = "DEVICES_A";
@@ -1115,10 +1118,10 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization004, TestSize.L
      * @tc.steps: step2. device alloc communicator using label and register callback
      */
     DBInfo dbInfo;
-    ICommunicator *commAA = nullptr;
+    ICommunicator* commAA = nullptr;
     OnOfflineDevice onlineForAA;
     InitCommunicator(dbInfo, envDeviceA, onlineForAA, commAA);
-    ICommunicator *commBB = nullptr;
+    ICommunicator* commBB = nullptr;
     OnOfflineDevice onlineForBB;
     InitCommunicator(dbInfo, envDeviceB, onlineForBB, commBB);
     /**
@@ -1140,12 +1143,12 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization004, TestSize.L
 }
 
 /**
-  * @tc.name: CommunicationOptimization005
-  * @tc.desc: Test notify with isSupport false and send label exchange.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: CommunicationOptimization005
+ * @tc.desc: Test notify with isSupport false and send label exchange.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization005, TestSize.Level3)
 {
     const std::string deviceA = "DEVICES_A";
@@ -1172,10 +1175,10 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization005, TestSize.L
      * @tc.steps: step3. device alloc communicator using label and register callback
      */
     DBInfo dbInfo;
-    ICommunicator *commAA = nullptr;
+    ICommunicator* commAA = nullptr;
     OnOfflineDevice onlineForAA;
     InitCommunicator(dbInfo, envDeviceA, onlineForAA, commAA);
-    ICommunicator *commBB = nullptr;
+    ICommunicator* commBB = nullptr;
     OnOfflineDevice onlineForBB;
     InitCommunicator(dbInfo, envDeviceB, onlineForBB, commBB);
     std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -1193,15 +1196,15 @@ HWTEST_F(DistributedDBCommunicatorTest, CommunicationOptimization005, TestSize.L
 }
 
 /**
-  * @tc.name: DbStatusAdapter001
-  * @tc.desc: Test notify with isSupport false.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: DbStatusAdapter001
+ * @tc.desc: Test notify with isSupport false.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter001, TestSize.Level1)
 {
-    auto *pAggregator = new VirtualCommunicatorAggregator();
+    auto* pAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(pAggregator, nullptr);
     const std::string deviceA = "DEVICES_A";
     const std::string deviceB = "DEVICES_B";
@@ -1217,13 +1220,7 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter001, TestSize.Level1)
     DBInfo dbInfo;
     adapterA->NotifyDBInfos({ deviceA }, { dbInfo });
 
-    dbInfo = {
-        USER_ID,
-        APP_ID,
-        STORE_ID_1,
-        true,
-        false
-    };
+    dbInfo = { USER_ID, APP_ID, STORE_ID_1, true, false };
     adapterA->NotifyDBInfos({ deviceA }, { dbInfo });
     dbInfo.isNeedSync = false;
     adapterA->NotifyDBInfos({ deviceA }, { dbInfo });
@@ -1231,14 +1228,12 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter001, TestSize.Level1)
 
     size_t remoteChangeCount = 0u;
     adapterA->SetDBStatusChangeCallback(
-        [&actualRemoteDevInfo, &remoteInfoCount](const std::string &devInfo, const std::vector<DBInfo> &dbInfos) {
+        [&actualRemoteDevInfo, &remoteInfoCount](const std::string& devInfo, const std::vector<DBInfo>& dbInfos) {
             actualRemoteDevInfo = devInfo;
             remoteInfoCount = dbInfos.size();
         },
-        [&localCount]() {
-            localCount++;
-        },
-        [&remoteChangeCount, deviceB](const std::string &dev) {
+        [&localCount]() { localCount++; },
+        [&remoteChangeCount, deviceB](const std::string& dev) {
             remoteChangeCount++;
             EXPECT_EQ(dev, deviceB);
         });
@@ -1252,13 +1247,14 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DbStatusAdapter002
-  * @tc.desc: Test adapter clear cache.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
-HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter002, TestSize.Level1) {
+ * @tc.name: DbStatusAdapter002
+ * @tc.desc: Test adapter clear cache.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
+HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter002, TestSize.Level1)
+{
     const std::string deviceB = "DEVICES_B";
     std::shared_ptr<DBStatusAdapter> adapterA = std::make_shared<DBStatusAdapter>();
     std::shared_ptr<DBInfoHandleTest> handle = std::make_shared<DBInfoHandleTest>();
@@ -1271,13 +1267,14 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter002, TestSize.Level1) {
 }
 
 /**
-  * @tc.name: DbStatusAdapter003
-  * @tc.desc: Test adapter get local dbInfo.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
-HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter003, TestSize.Level1) {
+ * @tc.name: DbStatusAdapter003
+ * @tc.desc: Test adapter get local dbInfo.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
+HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter003, TestSize.Level1)
+{
     const std::string deviceB = "DEVICES_B";
     std::shared_ptr<DBStatusAdapter> adapterA = std::make_shared<DBStatusAdapter>();
     std::shared_ptr<DBInfoHandleTest> handle = std::make_shared<DBInfoHandleTest>();
@@ -1292,12 +1289,12 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter003, TestSize.Level1) {
 }
 
 /**
-  * @tc.name: DbStatusAdapter004
-  * @tc.desc: Test adapter clear cache will get callback.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: DbStatusAdapter004
+ * @tc.desc: Test adapter clear cache will get callback.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter004, TestSize.Level1)
 {
     const std::string deviceB = "DEVICES_B";
@@ -1306,41 +1303,36 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter004, TestSize.Level1)
     adapterA->SetDBInfoHandle(handle);
     handle->SetLocalIsSupport(true);
     std::vector<DBInfo> dbInfos;
-    DBInfo dbInfo = {
-        USER_ID,
-        APP_ID,
-        STORE_ID_1,
-        true,
-        true
-    };
+    DBInfo dbInfo = { USER_ID, APP_ID, STORE_ID_1, true, true };
     dbInfos.push_back(dbInfo);
     dbInfo.storeId = STORE_ID_2;
     dbInfos.push_back(dbInfo);
     dbInfo.storeId = STORE_ID_3;
     dbInfo.isNeedSync = false;
     dbInfos.push_back(dbInfo);
-    adapterA->NotifyDBInfos({"dev"}, dbInfos);
+    adapterA->NotifyDBInfos({ "dev" }, dbInfos);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     size_t notifyCount = 0u;
-    adapterA->SetDBStatusChangeCallback([&notifyCount](const std::string &devInfo,
-        const std::vector<DBInfo> &dbInfos) {
-        LOGD("on callback");
-        for (const auto &dbInfo: dbInfos) {
-            EXPECT_FALSE(dbInfo.isNeedSync);
-        }
-        notifyCount = dbInfos.size();
-    }, nullptr, nullptr);
+    adapterA->SetDBStatusChangeCallback(
+        [&notifyCount](const std::string& devInfo, const std::vector<DBInfo>& dbInfos) {
+            LOGD("on callback");
+            for (const auto& dbInfo : dbInfos) {
+                EXPECT_FALSE(dbInfo.isNeedSync);
+            }
+            notifyCount = dbInfos.size();
+        },
+        nullptr, nullptr);
     adapterA->SetDBInfoHandle(nullptr);
     EXPECT_EQ(notifyCount, 2u); // 2 dbInfo is need sync now it should be offline
 }
 
 /**
-  * @tc.name: DbStatusAdapter005
-  * @tc.desc: Test adapter is need auto sync.
-  * @tc.type: FUNC
-  * @tc.require: AR000HGD0B
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: DbStatusAdapter005
+ * @tc.desc: Test adapter is need auto sync.
+ * @tc.type: FUNC
+ * @tc.require: AR000HGD0B
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter005, TestSize.Level1)
 {
     const std::string deviceB = "DEVICES_B";
@@ -1358,4 +1350,4 @@ HWTEST_F(DistributedDBCommunicatorTest, DbStatusAdapter005, TestSize.Level1)
     adapterA->SetDBInfoHandle(nullptr);
     EXPECT_EQ(adapterA->IsNeedAutoSync(USER_ID, APP_ID, STORE_ID_1, deviceB), true);
 }
-}
+} // namespace

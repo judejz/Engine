@@ -32,8 +32,7 @@ namespace AudioStandard {
 using namespace std;
 using namespace HiviewDFX;
 static __thread napi_ref g_spatializationManagerConstructor = nullptr;
-NapiAudioSpatializationManager::NapiAudioSpatializationManager()
-    : audioSpatializationMngr_(nullptr), env_(nullptr) {}
+NapiAudioSpatializationManager::NapiAudioSpatializationManager() : audioSpatializationMngr_(nullptr), env_(nullptr) {}
 
 NapiAudioSpatializationManager::~NapiAudioSpatializationManager() = default;
 
@@ -48,8 +47,8 @@ bool NapiAudioSpatializationManager::CheckContextStatus(std::shared_ptr<AudioSpa
     return true;
 }
 
-bool NapiAudioSpatializationManager::CheckAudioSpatializationManagerStatus(NapiAudioSpatializationManager *napi,
-    std::shared_ptr<AudioSpatializationManagerAsyncContext> context)
+bool NapiAudioSpatializationManager::CheckAudioSpatializationManagerStatus(
+    NapiAudioSpatializationManager* napi, std::shared_ptr<AudioSpatializationManagerAsyncContext> context)
 {
     CHECK_AND_RETURN_RET_LOG(napi != nullptr, false, "napi object is nullptr.");
     if (napi->audioSpatializationMngr_ == nullptr) {
@@ -60,10 +59,10 @@ bool NapiAudioSpatializationManager::CheckAudioSpatializationManagerStatus(NapiA
     return true;
 }
 
-void NapiAudioSpatializationManager::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiAudioSpatializationManager::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<NapiAudioSpatializationManager *>(nativeObject);
+        auto obj = static_cast<NapiAudioSpatializationManager*>(nativeObject);
         ObjectRefMap<NapiAudioSpatializationManager>::DecreaseRef(obj);
     }
     AUDIO_INFO_LOG("Destructor is successful");
@@ -77,9 +76,9 @@ napi_value NapiAudioSpatializationManager::Construct(napi_env env, napi_callback
     napi_get_undefined(env, &result);
 
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     unique_ptr<NapiAudioSpatializationManager> napiAudioSpatializationManager =
         make_unique<NapiAudioSpatializationManager>();
@@ -99,22 +98,22 @@ napi_value NapiAudioSpatializationManager::Construct(napi_env env, napi_callback
     return thisVar;
 }
 
-NapiAudioSpatializationManager* NapiAudioSpatializationManager::GetParamWithSync(const napi_env &env,
-    napi_callback_info info, size_t &argc, napi_value *args)
+NapiAudioSpatializationManager* NapiAudioSpatializationManager::GetParamWithSync(
+    const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args)
 {
     napi_status status;
-    NapiAudioSpatializationManager *napiAudioSpatializationManager = nullptr;
+    NapiAudioSpatializationManager* napiAudioSpatializationManager = nullptr;
     napi_value jsThis = nullptr;
 
     status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr,
-        "GetParamWithSync fail to napi_get_cb_info");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && jsThis != nullptr, nullptr, "GetParamWithSync fail to napi_get_cb_info");
 
-    status = napi_unwrap(env, jsThis, (void **)&napiAudioSpatializationManager);
+    status = napi_unwrap(env, jsThis, (void**)&napiAudioSpatializationManager);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "napi_unwrap failed");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr &&
-        napiAudioSpatializationManager->audioSpatializationMngr_ !=
-        nullptr, napiAudioSpatializationManager, "GetParamWithSync fail to napi_unwrap");
+                                 napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr,
+        napiAudioSpatializationManager, "GetParamWithSync fail to napi_unwrap");
     return napiAudioSpatializationManager;
 }
 
@@ -175,8 +174,7 @@ napi_value NapiAudioSpatializationManager::Init(napi_env env, napi_value exports
 
     status = napi_create_reference(env, constructor, refCount, &g_spatializationManagerConstructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_create_reference fail");
-    status = napi_set_named_property(env, exports, AUDIO_SPATIALIZATION_MANAGER_NAPI_CLASS_NAME.c_str(),
-        constructor);
+    status = napi_set_named_property(env, exports, AUDIO_SPATIALIZATION_MANAGER_NAPI_CLASS_NAME.c_str(), constructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_set_named_property fail");
     return exports;
 }
@@ -192,9 +190,9 @@ napi_value NapiAudioSpatializationManager::IsSpatializationEnabled(napi_env env,
     const size_t requireArgc = ARGS_ONE;
     size_t argc = PARAM1;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr is nullptr");
 
@@ -202,18 +200,20 @@ napi_value NapiAudioSpatializationManager::IsSpatializationEnabled(napi_env env,
         bool argTransFlag = true;
         napi_valuetype valueType = napi_undefined;
         napi_typeof(env, args[PARAM0], &valueType);
-        CHECK_AND_RETURN_RET_LOG(valueType == napi_object, NapiAudioError::ThrowErrorAndReturn(env,
-        NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of deviceDescriptor must be object"),
+        CHECK_AND_RETURN_RET_LOG(valueType == napi_object,
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of deviceDescriptor must be object"),
             "invalid valueType");
 
         sptr<AudioDeviceDescriptor> selectedAudioDevice = new (std::nothrow) AudioDeviceDescriptor();
         NapiParamUtils::GetAudioDeviceDescriptor(env, selectedAudioDevice, argTransFlag, args[PARAM0]);
-        CHECK_AND_RETURN_RET_LOG(argTransFlag == true, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
+        CHECK_AND_RETURN_RET_LOG(argTransFlag == true,
+            NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
+                "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
             "invalid parameter");
 
-        isSpatializationEnabled = napiAudioSpatializationManager->audioSpatializationMngr_
-            ->IsSpatializationEnabled(selectedAudioDevice);
+        isSpatializationEnabled =
+            napiAudioSpatializationManager->audioSpatializationMngr_->IsSpatializationEnabled(selectedAudioDevice);
     } else if (argc < requireArgc) {
         isSpatializationEnabled = napiAudioSpatializationManager->audioSpatializationMngr_->IsSpatializationEnabled();
     } else {
@@ -237,10 +237,10 @@ napi_value NapiAudioSpatializationManager::SetSpatializationEnabled(napi_env env
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context, &requireArgc](size_t argc, napi_value *argv) {
-        NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "mandatory parameters are left unspecified",
-            NAPI_ERR_INPUT_INVALID);
-            bool argTransFlag = true;
+    auto inputParser = [env, context, &requireArgc](size_t argc, napi_value* argv) {
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, argc >= ARGS_ONE, "mandatory parameters are left unspecified", NAPI_ERR_INPUT_INVALID);
+        bool argTransFlag = true;
         if (argc == ARGS_ONE) {
             context->status = NapiParamUtils::GetValueBoolean(env, context->spatializationEnable, argv[PARAM0]);
             NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok,
@@ -251,8 +251,8 @@ napi_value NapiAudioSpatializationManager::SetSpatializationEnabled(napi_env env
                 requireArgc = ARGS_ONE;
             } else {
                 requireArgc = ARGS_TWO;
-                context->status = NapiParamUtils::GetAudioDeviceDescriptor(env, context->deviceDescriptor, argTransFlag,
-                    argv[PARAM0]);
+                context->status = NapiParamUtils::GetAudioDeviceDescriptor(
+                    env, context->deviceDescriptor, argTransFlag, argv[PARAM0]);
                 NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok,
                     "incorrect parameter types: The param of deviceDescriptor must be interface AudioDeviceDescriptor",
                     NAPI_ERR_INPUT_INVALID);
@@ -271,14 +271,14 @@ napi_value NapiAudioSpatializationManager::SetSpatializationEnabled(napi_env env
     return updateSpatializationEnabled(env, requireArgc, context);
 }
 
-napi_value NapiAudioSpatializationManager::updateSpatializationEnabled(napi_env env, const std::size_t argc,
-    std::shared_ptr<AudioSpatializationManagerAsyncContext> &context)
+napi_value NapiAudioSpatializationManager::updateSpatializationEnabled(
+    napi_env env, const std::size_t argc, std::shared_ptr<AudioSpatializationManagerAsyncContext>& context)
 {
     auto executor = [context, argc]() {
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioSpatializationManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioSpatializationManager = objectGuard.GetPtr();
+        auto* napiAudioSpatializationManager = objectGuard.GetPtr();
         CHECK_AND_RETURN_LOG(CheckAudioSpatializationManagerStatus(napiAudioSpatializationManager, context),
             "audio spatialization manager state is error.");
         if (argc == ARGS_ONE) {
@@ -296,9 +296,7 @@ napi_value NapiAudioSpatializationManager::updateSpatializationEnabled(napi_env 
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetSpatializationEnabled", executor, complete);
 }
 
@@ -313,9 +311,9 @@ napi_value NapiAudioSpatializationManager::IsHeadTrackingEnabled(napi_env env, n
     const size_t requireArgc = ARGS_ONE;
     size_t argc = PARAM1;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr_ is nullptr");
 
@@ -323,18 +321,20 @@ napi_value NapiAudioSpatializationManager::IsHeadTrackingEnabled(napi_env env, n
         bool argTransFlag = true;
         napi_valuetype valueType = napi_undefined;
         napi_typeof(env, args[PARAM0], &valueType);
-        CHECK_AND_RETURN_RET_LOG(valueType == napi_object, NapiAudioError::ThrowErrorAndReturn(env,
-        NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of deviceDescriptor must be object"),
+        CHECK_AND_RETURN_RET_LOG(valueType == napi_object,
+            NapiAudioError::ThrowErrorAndReturn(
+                env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of deviceDescriptor must be object"),
             "invalid valueType");
 
         sptr<AudioDeviceDescriptor> selectedAudioDevice = new (std::nothrow) AudioDeviceDescriptor();
         NapiParamUtils::GetAudioDeviceDescriptor(env, selectedAudioDevice, argTransFlag, args[PARAM0]);
-        CHECK_AND_RETURN_RET_LOG(argTransFlag == true, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
+        CHECK_AND_RETURN_RET_LOG(argTransFlag == true,
+            NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
+                "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
             "invalid parameter");
 
-        isHeadTrackingEnabled = napiAudioSpatializationManager->audioSpatializationMngr_
-            ->IsHeadTrackingEnabled(selectedAudioDevice);
+        isHeadTrackingEnabled =
+            napiAudioSpatializationManager->audioSpatializationMngr_->IsHeadTrackingEnabled(selectedAudioDevice);
     } else if (argc < requireArgc) {
         isHeadTrackingEnabled = napiAudioSpatializationManager->audioSpatializationMngr_->IsHeadTrackingEnabled();
     } else {
@@ -358,9 +358,9 @@ napi_value NapiAudioSpatializationManager::SetHeadTrackingEnabled(napi_env env, 
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context, &requireArgc](size_t argc, napi_value *argv) {
-        NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "mandatory parameters are left unspecified",
-            NAPI_ERR_INPUT_INVALID);
+    auto inputParser = [env, context, &requireArgc](size_t argc, napi_value* argv) {
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, argc >= ARGS_ONE, "mandatory parameters are left unspecified", NAPI_ERR_INPUT_INVALID);
         bool argTransFlag = true;
         if (argc == ARGS_ONE) {
             context->status = NapiParamUtils::GetValueBoolean(env, context->headTrackingEnable, argv[PARAM0]);
@@ -372,8 +372,8 @@ napi_value NapiAudioSpatializationManager::SetHeadTrackingEnabled(napi_env env, 
                 requireArgc = ARGS_ONE;
             } else {
                 requireArgc = ARGS_TWO;
-                context->status = NapiParamUtils::GetAudioDeviceDescriptor(env, context->deviceDescriptor, argTransFlag,
-                    argv[PARAM0]);
+                context->status = NapiParamUtils::GetAudioDeviceDescriptor(
+                    env, context->deviceDescriptor, argTransFlag, argv[PARAM0]);
                 NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok,
                     "incorrect parameter types: The param of deviceDescriptor must be interface AudioDeviceDescriptor",
                     NAPI_ERR_INPUT_INVALID);
@@ -392,14 +392,14 @@ napi_value NapiAudioSpatializationManager::SetHeadTrackingEnabled(napi_env env, 
     return updateHeadTrackingEnabled(env, requireArgc, context);
 }
 
-napi_value NapiAudioSpatializationManager::updateHeadTrackingEnabled(napi_env env, const std::size_t argc,
-    std::shared_ptr<AudioSpatializationManagerAsyncContext> &context)
+napi_value NapiAudioSpatializationManager::updateHeadTrackingEnabled(
+    napi_env env, const std::size_t argc, std::shared_ptr<AudioSpatializationManagerAsyncContext>& context)
 {
     auto executor = [context, argc]() {
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioSpatializationManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioSpatializationManager = objectGuard.GetPtr();
+        auto* napiAudioSpatializationManager = objectGuard.GetPtr();
         CHECK_AND_RETURN_LOG(CheckAudioSpatializationManagerStatus(napiAudioSpatializationManager, context),
             "audio spatialization manager state is error.");
         if (argc == ARGS_ONE) {
@@ -417,9 +417,7 @@ napi_value NapiAudioSpatializationManager::updateHeadTrackingEnabled(napi_env en
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetHeadTrackingEnabled", executor, complete);
 }
 
@@ -431,11 +429,11 @@ napi_value NapiAudioSpatializationManager::IsSpatializationSupported(napi_env en
 
     napi_value result = nullptr;
     size_t argc = PARAM0;
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID),
-        "invalid arguments");
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr_ is nullptr");
     bool isSpatializationSupported =
@@ -455,28 +453,33 @@ napi_value NapiAudioSpatializationManager::IsSpatializationSupportedForDevice(na
     bool argTransFlag = true;
     size_t argc = ARGS_ONE;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "invalid arguments");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "invalid arguments");
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, args[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_object, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of deviceDescriptor must be object"), "invalid valueType");
+    CHECK_AND_RETURN_RET_LOG(valueType == napi_object,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of deviceDescriptor must be object"),
+        "invalid valueType");
 
     sptr<AudioDeviceDescriptor> selectedAudioDevice = new (std::nothrow) AudioDeviceDescriptor();
     NapiParamUtils::GetAudioDeviceDescriptor(env, selectedAudioDevice, argTransFlag, args[PARAM0]);
-    CHECK_AND_RETURN_RET_LOG(argTransFlag == true, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-        "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
+    CHECK_AND_RETURN_RET_LOG(argTransFlag == true,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
+            "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
         "invalid parameter");
 
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr_ is nullptr");
 
-    bool isSpatializationSupportedForDevice = napiAudioSpatializationManager
-        ->audioSpatializationMngr_->IsSpatializationSupportedForDevice(selectedAudioDevice);
+    bool isSpatializationSupportedForDevice =
+        napiAudioSpatializationManager->audioSpatializationMngr_->IsSpatializationSupportedForDevice(
+            selectedAudioDevice);
     NapiParamUtils::SetValueBoolean(env, isSpatializationSupportedForDevice, result);
     return result;
 }
@@ -489,15 +492,14 @@ napi_value NapiAudioSpatializationManager::IsHeadTrackingSupported(napi_env env,
 
     napi_value result = nullptr;
     size_t argc = PARAM0;
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID),
-        "invalid arguments");
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr_ is nullptr");
-    bool isHeadTrackingSupported =
-        napiAudioSpatializationManager->audioSpatializationMngr_->IsHeadTrackingSupported();
+    bool isHeadTrackingSupported = napiAudioSpatializationManager->audioSpatializationMngr_->IsHeadTrackingSupported();
     NapiParamUtils::SetValueBoolean(env, isHeadTrackingSupported, result);
     return result;
 }
@@ -511,23 +513,27 @@ napi_value NapiAudioSpatializationManager::IsHeadTrackingSupportedForDevice(napi
     bool argTransFlag = true;
     size_t argc = ARGS_ONE;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "invalid arguments");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(argc == ARGS_ONE,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "invalid arguments");
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, args[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_object, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of deviceDescriptor must be object"), "invalid valueType");
+    CHECK_AND_RETURN_RET_LOG(valueType == napi_object,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of deviceDescriptor must be object"),
+        "invalid valueType");
 
     sptr<AudioDeviceDescriptor> selectedAudioDevice = new (std::nothrow) AudioDeviceDescriptor();
     NapiParamUtils::GetAudioDeviceDescriptor(env, selectedAudioDevice, argTransFlag, args[PARAM0]);
-    CHECK_AND_RETURN_RET_LOG(argTransFlag == true, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-        "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
+    CHECK_AND_RETURN_RET_LOG(argTransFlag == true,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
+            "parameter verification failed: The param of deviceDescriptor must be interface AudioDeviceDescriptor"),
         "invalid parameter");
 
-    bool isHeadTrackingSupportedForDevice = napiAudioSpatializationManager
-        ->audioSpatializationMngr_->IsHeadTrackingSupportedForDevice(selectedAudioDevice);
+    bool isHeadTrackingSupportedForDevice =
+        napiAudioSpatializationManager->audioSpatializationMngr_->IsHeadTrackingSupportedForDevice(selectedAudioDevice);
     NapiParamUtils::SetValueBoolean(env, isHeadTrackingSupportedForDevice, result);
     return result;
 }
@@ -541,22 +547,23 @@ napi_value NapiAudioSpatializationManager::UpdateSpatialDeviceState(napi_env env
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(argc >= ARGS_ONE, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "invalid arguments");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(argc >= ARGS_ONE,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "invalid arguments");
 
     AudioSpatialDeviceState audioSpatialDeviceState;
     if (NapiParamUtils::GetSpatialDeviceState(env, &audioSpatialDeviceState, args[PARAM0]) != napi_ok) {
         NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
             "parameter verification failed: The param of spatialDeviceState must be interface AudioSpatialDeviceState");
     }
-    if (napiAudioSpatializationManager == nullptr || napiAudioSpatializationManager
-            ->audioSpatializationMngr_ == nullptr) {
+    if (napiAudioSpatializationManager == nullptr ||
+        napiAudioSpatializationManager->audioSpatializationMngr_ == nullptr) {
         AUDIO_ERR_LOG("napiAudioSpatializationManager or audioSpatializationMngr_ is  nullptr");
         return nullptr;
     }
-    int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_->UpdateSpatialDeviceState(
-        audioSpatialDeviceState);
+    int32_t ret =
+        napiAudioSpatializationManager->audioSpatializationMngr_->UpdateSpatialDeviceState(audioSpatialDeviceState);
     if (ret == ERR_PERMISSION_DENIED) {
         NapiAudioError::ThrowError(env, NAPI_ERR_NO_PERMISSION);
     }
@@ -571,11 +578,11 @@ napi_value NapiAudioSpatializationManager::GetSpatializationSceneType(napi_env e
         NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_PERMISSION_DENIED), "No system permission");
 
     size_t argc = PARAM0;
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, nullptr);
-    CHECK_AND_RETURN_RET_LOG(argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID),
-        "invalid arguments");
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, nullptr);
+    CHECK_AND_RETURN_RET_LOG(
+        argc == PARAM0, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "invalid arguments");
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr_ is nullptr");
     AudioSpatializationSceneType sceneType =
@@ -594,24 +601,28 @@ napi_value NapiAudioSpatializationManager::SetSpatializationSceneType(napi_env e
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
     napi_value args[ARGS_ONE] = {};
-    auto *napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
-    CHECK_AND_RETURN_RET_LOG(argc >= ARGS_ONE, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "mandatory parameters are left unspecified"), "invalid arguments");
+    auto* napiAudioSpatializationManager = GetParamWithSync(env, info, argc, args);
+    CHECK_AND_RETURN_RET_LOG(argc >= ARGS_ONE,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "invalid arguments");
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, args[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_number, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of spatializationSceneType must be number"), "invalid valueType");
+    CHECK_AND_RETURN_RET_LOG(valueType == napi_number,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
+            "incorrect parameter types: The type of spatializationSceneType must be number"),
+        "invalid valueType");
 
     int32_t sceneType;
     NapiParamUtils::GetValueInt32(env, sceneType, args[PARAM0]);
     CHECK_AND_RETURN_RET_LOG(NapiAudioEnum::IsLegalInputArgumentSpatializationSceneType(sceneType),
-        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM,
-        "parameter verification failed: The param of spatializationSceneType must be \
-        enum AudioSpatializationSceneType"), "get sceneType failed");
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of spatializationSceneType must be \
+        enum AudioSpatializationSceneType"),
+        "get sceneType failed");
 
-    CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager != nullptr, result,
-        "napiAudioSpatializationManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        napiAudioSpatializationManager != nullptr, result, "napiAudioSpatializationManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, result,
         "audioSpatializationMngr_ is nullptr");
     int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_->SetSpatializationSceneType(
@@ -622,11 +633,11 @@ napi_value NapiAudioSpatializationManager::SetSpatializationSceneType(napi_env e
     return result;
 }
 
-void NapiAudioSpatializationManager::RegisterCallback(napi_env env, napi_value jsThis,
-    napi_value *args, const std::string &cbName)
+void NapiAudioSpatializationManager::RegisterCallback(
+    napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName)
 {
-    NapiAudioSpatializationManager *napiAudioSpatializationManager = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiAudioSpatializationManager));
+    NapiAudioSpatializationManager* napiAudioSpatializationManager = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiAudioSpatializationManager));
     if ((status != napi_ok) || (napiAudioSpatializationManager == nullptr) ||
         (napiAudioSpatializationManager->audioSpatializationMngr_ == nullptr)) {
         AUDIO_ERR_LOG("NapiAudioSpatializationManager::Failed to retrieve audio spatialization manager napi instance.");
@@ -643,13 +654,13 @@ void NapiAudioSpatializationManager::RegisterCallback(napi_env env, napi_value j
         RegisterHeadTrackingEnabledChangeCallback(env, args, cbName, napiAudioSpatializationManager);
     } else {
         AUDIO_ERR_LOG("NapiAudioSpatializationManager::No such callback supported");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported");
     }
 }
 
-void NapiAudioSpatializationManager::RegisterSpatializationEnabledChangeCallback(napi_env env, napi_value *args,
-    const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager)
+void NapiAudioSpatializationManager::RegisterSpatializationEnabledChangeCallback(napi_env env, napi_value* args,
+    const std::string& cbName, NapiAudioSpatializationManager* napiAudioSpatializationManager)
 {
     if (!napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_) {
         napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_ =
@@ -657,23 +668,23 @@ void NapiAudioSpatializationManager::RegisterSpatializationEnabledChangeCallback
         CHECK_AND_RETURN_LOG(napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_ != nullptr,
             "NapiAudioSpatializationManager: Memory Allocation Failed !!");
 
-        int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_->
-            RegisterSpatializationEnabledEventListener(
-            napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_);
+        int32_t ret =
+            napiAudioSpatializationManager->audioSpatializationMngr_->RegisterSpatializationEnabledEventListener(
+                napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_);
         CHECK_AND_RETURN_LOG(ret == SUCCESS,
             "NapiAudioSpatializationManager: Registering of Spatialization Enabled Change Callback Failed");
     }
 
     std::shared_ptr<NapiAudioSpatializationEnabledChangeCallback> cb =
-        std::static_pointer_cast<NapiAudioSpatializationEnabledChangeCallback>
-        (napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_);
+        std::static_pointer_cast<NapiAudioSpatializationEnabledChangeCallback>(
+            napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_);
     cb->SaveSpatializationEnabledChangeCallbackReference(args[PARAM1], cbName);
 
     AUDIO_INFO_LOG("Register spatialization enabled callback is successful");
 }
 
-void NapiAudioSpatializationManager::RegisterHeadTrackingEnabledChangeCallback(napi_env env, napi_value *args,
-    const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager)
+void NapiAudioSpatializationManager::RegisterHeadTrackingEnabledChangeCallback(napi_env env, napi_value* args,
+    const std::string& cbName, NapiAudioSpatializationManager* napiAudioSpatializationManager)
 {
     if (!napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_) {
         napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_ =
@@ -681,16 +692,16 @@ void NapiAudioSpatializationManager::RegisterHeadTrackingEnabledChangeCallback(n
         CHECK_AND_RETURN_LOG(napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_ != nullptr,
             "NapiAudioSpatializationManager: Memory Allocation Failed !!");
 
-        int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_->
-            RegisterHeadTrackingEnabledEventListener(
-            napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_);
+        int32_t ret =
+            napiAudioSpatializationManager->audioSpatializationMngr_->RegisterHeadTrackingEnabledEventListener(
+                napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_);
         CHECK_AND_RETURN_LOG(ret == SUCCESS,
             "NapiAudioSpatializationManager: Registering of Head Tracking Enabled Change Callback Failed");
     }
 
     std::shared_ptr<NapiAudioHeadTrackingEnabledChangeCallback> cb =
-        std::static_pointer_cast<NapiAudioHeadTrackingEnabledChangeCallback>
-        (napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_);
+        std::static_pointer_cast<NapiAudioHeadTrackingEnabledChangeCallback>(
+            napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_);
     cb->SaveHeadTrackingEnabledChangeCallbackReference(args[PARAM1], cbName);
 
     AUDIO_INFO_LOG("Register head tracking enabled callback is successful");
@@ -706,7 +717,7 @@ napi_value NapiAudioSpatializationManager::On(napi_env env, napi_callback_info i
     napi_value undefinedResult = nullptr;
     napi_get_undefined(env, &undefinedResult);
 
-    napi_value args[requireArgc + 1] = {nullptr, nullptr, nullptr};
+    napi_value args[requireArgc + 1] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
     if (status != napi_ok || argc < requireArgc) {
@@ -716,8 +727,8 @@ napi_value NapiAudioSpatializationManager::On(napi_env env, napi_callback_info i
 
     napi_valuetype eventType = napi_undefined;
     if (napi_typeof(env, args[PARAM0], &eventType) != napi_ok || eventType != napi_string) {
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of eventType must be string");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string");
         return undefinedResult;
     }
     std::string callbackName = NapiParamUtils::GetStringArgument(env, args[PARAM0]);
@@ -726,8 +737,8 @@ napi_value NapiAudioSpatializationManager::On(napi_env env, napi_callback_info i
     napi_valuetype handler = napi_undefined;
     if (napi_typeof(env, args[PARAM1], &handler) != napi_ok || handler != napi_function) {
         AUDIO_ERR_LOG("On type mismatch for parameter 2");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of callback must be function");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of callback must be function");
         return undefinedResult;
     }
 
@@ -736,15 +747,15 @@ napi_value NapiAudioSpatializationManager::On(napi_env env, napi_callback_info i
     return undefinedResult;
 }
 
-void NapiAudioSpatializationManager::UnRegisterCallback(napi_env env, napi_value jsThis,
-    napi_value *args, const std::string &cbName)
+void NapiAudioSpatializationManager::UnRegisterCallback(
+    napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName)
 {
-    NapiAudioSpatializationManager *napiAudioSpatializationManager = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiAudioSpatializationManager));
-    CHECK_AND_RETURN_LOG(status == napi_ok && napiAudioSpatializationManager != nullptr,
-        "Failed to retrieve napi instance.");
-    CHECK_AND_RETURN_LOG(napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr,
-        "spatialization instance null.");
+    NapiAudioSpatializationManager* napiAudioSpatializationManager = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiAudioSpatializationManager));
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && napiAudioSpatializationManager != nullptr, "Failed to retrieve napi instance.");
+    CHECK_AND_RETURN_LOG(
+        napiAudioSpatializationManager->audioSpatializationMngr_ != nullptr, "spatialization instance null.");
 
     if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME)) {
         UnregisterSpatializationEnabledChangeCallback(env, args[PARAM1], cbName, napiAudioSpatializationManager);
@@ -755,24 +766,24 @@ void NapiAudioSpatializationManager::UnRegisterCallback(napi_env env, napi_value
     } else if (!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         UnregisterHeadTrackingEnabledChangeCallback(env, args[PARAM1], cbName, napiAudioSpatializationManager);
     } else {
-        NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported");
     }
 }
 
 void NapiAudioSpatializationManager::UnregisterSpatializationEnabledChangeCallback(napi_env env, napi_value callback,
-    const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager)
+    const std::string& cbName, NapiAudioSpatializationManager* napiAudioSpatializationManager)
 {
     if (napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_ != nullptr) {
         std::shared_ptr<NapiAudioSpatializationEnabledChangeCallback> cb =
             std::static_pointer_cast<NapiAudioSpatializationEnabledChangeCallback>(
-            napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_);
+                napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_);
         if (callback != nullptr) {
             cb->RemoveSpatializationEnabledChangeCallbackReference(env, callback, cbName);
         }
         if (callback == nullptr || cb->GetSpatializationEnabledChangeCbListSize(cbName) == 0) {
-            int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_->
-                UnregisterSpatializationEnabledEventListener();
+            int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_
+                              ->UnregisterSpatializationEnabledEventListener();
             CHECK_AND_RETURN_LOG(ret == SUCCESS, "UnregisterSpatializationEnabledEventListener Failed");
             napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_.reset();
             napiAudioSpatializationManager->spatializationEnabledChangeCallbackNapi_ = nullptr;
@@ -784,18 +795,18 @@ void NapiAudioSpatializationManager::UnregisterSpatializationEnabledChangeCallba
 }
 
 void NapiAudioSpatializationManager::UnregisterHeadTrackingEnabledChangeCallback(napi_env env, napi_value callback,
-    const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager)
+    const std::string& cbName, NapiAudioSpatializationManager* napiAudioSpatializationManager)
 {
     if (napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_ != nullptr) {
         std::shared_ptr<NapiAudioHeadTrackingEnabledChangeCallback> cb =
             std::static_pointer_cast<NapiAudioHeadTrackingEnabledChangeCallback>(
-            napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_);
+                napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_);
         if (callback != nullptr) {
             cb->RemoveHeadTrackingEnabledChangeCallbackReference(env, callback, cbName);
         }
         if (callback == nullptr || cb->GetHeadTrackingEnabledChangeCbListSize(cbName) == 0) {
-            int32_t ret = napiAudioSpatializationManager->audioSpatializationMngr_->
-                UnregisterHeadTrackingEnabledEventListener();
+            int32_t ret =
+                napiAudioSpatializationManager->audioSpatializationMngr_->UnregisterHeadTrackingEnabledEventListener();
             CHECK_AND_RETURN_LOG(ret == SUCCESS, "UnregisterHeadTrackingEnabledEventListener Failed");
             napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_.reset();
             napiAudioSpatializationManager->headTrackingEnabledChangeCallbackNapi_ = nullptr;
@@ -816,7 +827,7 @@ napi_value NapiAudioSpatializationManager::Off(napi_env env, napi_callback_info 
     napi_value undefinedResult = nullptr;
     napi_get_undefined(env, &undefinedResult);
 
-    napi_value args[requireArgc + 1] = {nullptr, nullptr};
+    napi_value args[requireArgc + 1] = { nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
     if (status != napi_ok || argc < requireArgc) {
@@ -827,16 +838,16 @@ napi_value NapiAudioSpatializationManager::Off(napi_env env, napi_callback_info 
 
     napi_valuetype eventType = napi_undefined;
     if (napi_typeof(env, args[PARAM0], &eventType) != napi_ok || eventType != napi_string) {
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of eventType must be string");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string");
         return undefinedResult;
     }
 
     napi_valuetype secondArgsType = napi_undefined;
     if (argc > requireArgc &&
         (napi_typeof(env, args[PARAM1], &secondArgsType) != napi_ok || secondArgsType != napi_function)) {
-        NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID,
-            "incorrect parameter types: The type of callback must be function");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of callback must be function");
         return undefinedResult;
     }
     std::string callbackName = NapiParamUtils::GetStringArgument(env, args[PARAM0]);

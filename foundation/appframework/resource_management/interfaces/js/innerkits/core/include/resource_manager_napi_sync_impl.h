@@ -34,10 +34,9 @@ public:
      * @param functionName The function name
      * @return The resource if resource exist, else errcode and errmessage.
      */
-    virtual napi_value GetResource(napi_env env, napi_callback_info info, const std::string &functionName) override;
+    virtual napi_value GetResource(napi_env env, napi_callback_info info, const std::string& functionName) override;
 
 private:
-
     static std::unordered_map<std::string, std::function<napi_value(napi_env&, napi_callback_info&)>> syncFuncMatch;
 
     static napi_value GetStringSync(napi_env env, napi_callback_info info);
@@ -106,74 +105,74 @@ private:
 
     static napi_value UpdateOverrideConfiguration(napi_env env, napi_callback_info info);
 
-    static int32_t InitIdResourceAddon(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t InitIdResourceAddon(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t InitNameAddon(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t InitNameAddon(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t InitPathAddon(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t InitPathAddon(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
     static bool InitNapiParameters(napi_env env, napi_callback_info info,
-        std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams);
+        std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>& jsParams);
 
-    static bool InitParamsFromParamArray(napi_env env, napi_value value,
-        std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams);
+    static bool InitParamsFromParamArray(
+        napi_env env, napi_value value, std::vector<std::tuple<ResourceManager::NapiValueType, std::string>>& jsParams);
 
-    static int32_t ProcessStrResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessStrResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessStrResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessStrResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessNumResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessNumResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessNumResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessNumResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessBoolResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessBoolResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessColorResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessColorResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessColorResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessColorResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcesstMediaContentBase64Resource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcesstMediaContentBase64Resource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessMediaContentResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessMediaContentResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessPluralStringValueResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessPluralStringValueResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessStringArrayValueResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessStringArrayValueResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessPluralStrResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessPluralStrResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessMediaBase64ResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessMediaBase64ResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessMediaResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessMediaResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessStringArrayResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessStringArrayResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessSymbolResource(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessSymbolResource(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static int32_t ProcessSymbolResourceByName(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static int32_t ProcessSymbolResourceByName(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 
-    static RState getAddonAndConfig(napi_env env, napi_callback_info info,
-        std::unique_ptr<ResMgrDataContext> &dataContext);
+    static RState getAddonAndConfig(
+        napi_env env, napi_callback_info info, std::unique_ptr<ResMgrDataContext>& dataContext);
 };
 } // namespace Resource
 } // namespace Global

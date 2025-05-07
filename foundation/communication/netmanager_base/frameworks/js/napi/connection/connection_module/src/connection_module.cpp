@@ -37,7 +37,7 @@
 #include "deletecustomdnsrule_context.h"
 #include "deletecustomdnsrules_context.h"
 
-static constexpr const char *CONNECTION_MODULE_NAME = "net.connection";
+static constexpr const char* CONNECTION_MODULE_NAME = "net.connection";
 
 #define DECLARE_NET_CAP(cap) \
     DECLARE_NAPI_STATIC_PROPERTY(#cap, NapiUtils::CreateUint32(env, static_cast<uint32_t>(NetCap::cap)))
@@ -47,7 +47,8 @@ static constexpr const char *CONNECTION_MODULE_NAME = "net.connection";
 
 namespace OHOS::NetManagerStandard {
 
-template <typename T> static bool ParseTypesArray(napi_env env, napi_value obj, std::set<T> &typeArray)
+template<typename T>
+static bool ParseTypesArray(napi_env env, napi_value obj, std::set<T>& typeArray)
 {
     if (!NapiUtils::IsArray(env, obj)) {
         return false;
@@ -66,7 +67,7 @@ template <typename T> static bool ParseTypesArray(napi_env env, napi_value obj, 
     return true;
 }
 
-static bool ParseCapabilities(napi_env env, napi_value obj, NetAllCapabilities &capabilities)
+static bool ParseCapabilities(napi_env env, napi_value obj, NetAllCapabilities& capabilities)
 {
     if (NapiUtils::GetValueType(env, obj) != napi_object) {
         return false;
@@ -86,7 +87,7 @@ static bool ParseCapabilities(napi_env env, napi_value obj, NetAllCapabilities &
     return true;
 }
 
-static bool ParseNetSpecifier(napi_env env, napi_value obj, NetSpecifier &specifier)
+static bool ParseNetSpecifier(napi_env env, napi_value obj, NetSpecifier& specifier)
 {
     napi_value capabilitiesObj = NapiUtils::GetNamedProperty(env, obj, KEY_NET_CAPABILITIES);
     if (!ParseCapabilities(env, capabilitiesObj, specifier.netCapabilities_)) {
@@ -96,7 +97,7 @@ static bool ParseNetSpecifier(napi_env env, napi_value obj, NetSpecifier &specif
     return true;
 }
 
-static NetConnectionType GetNetConnectionType(napi_env env, size_t argc, napi_value *argv)
+static NetConnectionType GetNetConnectionType(napi_env env, size_t argc, napi_value* argv)
 {
     if (argc == ARG_NUM_0) {
         return NetConnectionType::PARAMETER_ZERO;
@@ -127,7 +128,7 @@ static NetConnectionType GetNetConnectionType(napi_env env, size_t argc, napi_va
     return NetConnectionType::PARAMETER_ERROR;
 }
 
-static void *ParseNetConnectionParams(napi_env env, size_t argc, napi_value *argv, EventManager *manager)
+static void* ParseNetConnectionParams(napi_env env, size_t argc, napi_value* argv, EventManager* manager)
 {
     std::unique_ptr<NetConnection, decltype(&NetConnection::DeleteNetConnection)> netConnection(
         NetConnection::MakeNetConnection(manager), NetConnection::DeleteNetConnection);
@@ -229,9 +230,12 @@ void ConnectionModule::InitProperties(napi_env env, napi_value exports)
     NapiUtils::SetNamedProperty(env, exports, INTERFACE_NET_CAP, caps);
 
     std::initializer_list<napi_property_descriptor> netBearTypes = {
-        DECLARE_NET_BEAR_TYPE(BEARER_CELLULAR),  DECLARE_NET_BEAR_TYPE(BEARER_WIFI),
-        DECLARE_NET_BEAR_TYPE(BEARER_BLUETOOTH), DECLARE_NET_BEAR_TYPE(BEARER_ETHERNET),
-        DECLARE_NET_BEAR_TYPE(BEARER_VPN),       DECLARE_NET_BEAR_TYPE(BEARER_WIFI_AWARE),
+        DECLARE_NET_BEAR_TYPE(BEARER_CELLULAR),
+        DECLARE_NET_BEAR_TYPE(BEARER_WIFI),
+        DECLARE_NET_BEAR_TYPE(BEARER_BLUETOOTH),
+        DECLARE_NET_BEAR_TYPE(BEARER_ETHERNET),
+        DECLARE_NET_BEAR_TYPE(BEARER_VPN),
+        DECLARE_NET_BEAR_TYPE(BEARER_WIFI_AWARE),
         DECLARE_NET_BEAR_TYPE(BEARER_DEFAULT),
     };
     napi_value types = NapiUtils::CreateObject(env);
@@ -242,29 +246,25 @@ void ConnectionModule::InitProperties(napi_env env, napi_value exports)
 napi_value ConnectionModule::GetAddressesByName(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetAddressByNameContext>(env, info, FUNCTION_GET_ADDRESSES_BY_NAME, nullptr,
-                                                              ConnectionAsyncWork::ExecGetAddressesByName,
-                                                              ConnectionAsyncWork::GetAddressesByNameCallback);
+        ConnectionAsyncWork::ExecGetAddressesByName, ConnectionAsyncWork::GetAddressesByNameCallback);
 }
 
 napi_value ConnectionModule::HasDefaultNet(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<HasDefaultNetContext>(env, info, FUNCTION_HAS_DEFAULT_NET, nullptr,
-                                                           ConnectionAsyncWork::ExecHasDefaultNet,
-                                                           ConnectionAsyncWork::HasDefaultNetCallback);
+        ConnectionAsyncWork::ExecHasDefaultNet, ConnectionAsyncWork::HasDefaultNetCallback);
 }
 
 napi_value ConnectionModule::HasDefaultNetSync(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceSync<HasDefaultNetContext>(env, info, FUNCTION_HAS_DEFAULT_NET, nullptr,
-                                                               ConnectionExec::ExecHasDefaultNet,
-                                                               ConnectionExec::HasDefaultNetCallback);
+        ConnectionExec::ExecHasDefaultNet, ConnectionExec::HasDefaultNetCallback);
 }
 
 napi_value ConnectionModule::IsDefaultNetMetered(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<IsDefaultNetMeteredContext>(env, info, FUNCTION_IS_DEFAULT_NET_METERED, nullptr,
-                                                                 ConnectionAsyncWork::ExecIsDefaultNetMetered,
-                                                                 ConnectionAsyncWork::IsDefaultNetMeteredCallback);
+        ConnectionAsyncWork::ExecIsDefaultNetMetered, ConnectionAsyncWork::IsDefaultNetMeteredCallback);
 }
 
 napi_value ConnectionModule::IsDefaultNetMeteredSync(napi_env env, napi_callback_info info)
@@ -276,191 +276,164 @@ napi_value ConnectionModule::IsDefaultNetMeteredSync(napi_env env, napi_callback
 napi_value ConnectionModule::GetNetCapabilities(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetNetCapabilitiesContext>(env, info, FUNCTION_GET_NET_CAPABILITIES, nullptr,
-                                                                ConnectionAsyncWork::ExecGetNetCapabilities,
-                                                                ConnectionAsyncWork::GetNetCapabilitiesCallback);
+        ConnectionAsyncWork::ExecGetNetCapabilities, ConnectionAsyncWork::GetNetCapabilitiesCallback);
 }
 
 napi_value ConnectionModule::GetNetCapabilitiesSync(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceSync<GetNetCapabilitiesContext>(env, info, FUNCTION_GET_NET_CAPABILITIES, nullptr,
-                                                                    ConnectionExec::ExecGetNetCapabilities,
-                                                                    ConnectionExec::GetNetCapabilitiesCallback);
+        ConnectionExec::ExecGetNetCapabilities, ConnectionExec::GetNetCapabilitiesCallback);
 }
 
 napi_value ConnectionModule::GetConnectionProperties(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetConnectionPropertiesContext>(
-        env, info, FUNCTION_GET_CONNECTION_PROPERTIES, nullptr, ConnectionAsyncWork::ExecGetConnectionProperties,
+    return ModuleTemplate::Interface<GetConnectionPropertiesContext>(env, info, FUNCTION_GET_CONNECTION_PROPERTIES,
+        nullptr, ConnectionAsyncWork::ExecGetConnectionProperties,
         ConnectionAsyncWork::GetConnectionPropertiesCallback);
 }
 
 napi_value ConnectionModule::GetConnectionPropertiesSync(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::InterfaceSync<GetConnectionPropertiesContext>(
-        env, info, FUNCTION_GET_CONNECTION_PROPERTIES, nullptr, ConnectionExec::ExecGetConnectionProperties,
-        ConnectionExec::GetConnectionPropertiesCallback);
+    return ModuleTemplate::InterfaceSync<GetConnectionPropertiesContext>(env, info, FUNCTION_GET_CONNECTION_PROPERTIES,
+        nullptr, ConnectionExec::ExecGetConnectionProperties, ConnectionExec::GetConnectionPropertiesCallback);
 }
 
 napi_value ConnectionModule::CreateNetConnection(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::NewInstance(env, info, INTERFACE_NET_CONNECTION, ParseNetConnectionParams,
-                                       [](napi_env, void *data, void *) {
-                                           NETMANAGER_BASE_LOGI("finalize netConnection");
-                                           auto manager = static_cast<EventManager *>(data);
-                                           auto netConnection = static_cast<NetConnection *>(manager->GetData());
-                                           delete manager;
-                                           NetConnection::DeleteNetConnection(netConnection);
-                                       });
+    return ModuleTemplate::NewInstance(
+        env, info, INTERFACE_NET_CONNECTION, ParseNetConnectionParams, [](napi_env, void* data, void*) {
+            NETMANAGER_BASE_LOGI("finalize netConnection");
+            auto manager = static_cast<EventManager*>(data);
+            auto netConnection = static_cast<NetConnection*>(manager->GetData());
+            delete manager;
+            NetConnection::DeleteNetConnection(netConnection);
+        });
 }
 
 napi_value ConnectionModule::GetDefaultNet(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetDefaultNetContext>(env, info, FUNCTION_GET_DEFAULT_NET, nullptr,
-                                                           ConnectionAsyncWork::ExecGetDefaultNet,
-                                                           ConnectionAsyncWork::GetDefaultNetCallback);
+        ConnectionAsyncWork::ExecGetDefaultNet, ConnectionAsyncWork::GetDefaultNetCallback);
 }
 
 napi_value ConnectionModule::GetDefaultNetSync(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceSync<GetDefaultNetContext>(env, info, FUNCTION_GET_DEFAULT_NET, nullptr,
-                                                               ConnectionExec::ExecGetDefaultNet,
-                                                               ConnectionExec::GetDefaultNetCallback);
+        ConnectionExec::ExecGetDefaultNet, ConnectionExec::GetDefaultNetCallback);
 }
 
 napi_value ConnectionModule::GetAllNets(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetAllNetsContext>(env, info, FUNCTION_GET_ALL_NETS, nullptr,
-                                                        ConnectionAsyncWork::ExecGetAllNets,
-                                                        ConnectionAsyncWork::GetAllNetsCallback);
+        ConnectionAsyncWork::ExecGetAllNets, ConnectionAsyncWork::GetAllNetsCallback);
 }
 
 napi_value ConnectionModule::GetAllNetsSync(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::InterfaceSync<GetAllNetsContext>(env, info, FUNCTION_GET_ALL_NETS, nullptr,
-                                                            ConnectionExec::ExecGetAllNets,
-                                                            ConnectionExec::GetAllNetsCallback);
+    return ModuleTemplate::InterfaceSync<GetAllNetsContext>(
+        env, info, FUNCTION_GET_ALL_NETS, nullptr, ConnectionExec::ExecGetAllNets, ConnectionExec::GetAllNetsCallback);
 }
 
 napi_value ConnectionModule::EnableAirplaneMode(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<EnableAirplaneModeContext>(env, info, FUNCTION_ENABLE_AIRPLANE_MODE, nullptr,
-                                                                ConnectionAsyncWork::ExecEnableAirplaneMode,
-                                                                ConnectionAsyncWork::EnableAirplaneModeCallback);
+        ConnectionAsyncWork::ExecEnableAirplaneMode, ConnectionAsyncWork::EnableAirplaneModeCallback);
 }
 
 napi_value ConnectionModule::DisableAirplaneMode(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<DisableAirplaneModeContext>(env, info, FUNCTION_DISABLE_AIRPLANE_MODE, nullptr,
-                                                                 ConnectionAsyncWork::ExecDisableAirplaneMode,
-                                                                 ConnectionAsyncWork::DisableAirplaneModeCallback);
+        ConnectionAsyncWork::ExecDisableAirplaneMode, ConnectionAsyncWork::DisableAirplaneModeCallback);
 }
 
 napi_value ConnectionModule::ReportNetConnected(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<ReportNetConnectedContext>(env, info, FUNCTION_REPORT_NET_CONNECTED, nullptr,
-                                                                ConnectionAsyncWork::ExecReportNetConnected,
-                                                                ConnectionAsyncWork::ReportNetConnectedCallback);
+        ConnectionAsyncWork::ExecReportNetConnected, ConnectionAsyncWork::ReportNetConnectedCallback);
 }
 
 napi_value ConnectionModule::ReportNetDisconnected(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<ReportNetDisconnectedContext>(env, info, FUNCTION_REPORT_NET_DISCONNECTED, nullptr,
-                                                                   ConnectionAsyncWork::ExecReportNetDisconnected,
-                                                                   ConnectionAsyncWork::ReportNetDisconnectedCallback);
+        ConnectionAsyncWork::ExecReportNetDisconnected, ConnectionAsyncWork::ReportNetDisconnectedCallback);
 }
 
 napi_value ConnectionModule::GetDefaultHttpProxy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetHttpProxyContext>(env, info, FUNCTION_GET_DEFAULT_HTTP_PROXY, nullptr,
-                                                          ConnectionAsyncWork::ExecGetDefaultHttpProxy,
-                                                          ConnectionAsyncWork::GetDefaultHttpProxyCallback);
+        ConnectionAsyncWork::ExecGetDefaultHttpProxy, ConnectionAsyncWork::GetDefaultHttpProxyCallback);
 }
 
 napi_value ConnectionModule::GetGlobalHttpProxy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetHttpProxyContext>(env, info, FUNCTION_GET_GLOBAL_HTTP_PROXY, nullptr,
-                                                          ConnectionAsyncWork::ExecGetGlobalHttpProxy,
-                                                          ConnectionAsyncWork::GetGlobalHttpProxyCallback);
+        ConnectionAsyncWork::ExecGetGlobalHttpProxy, ConnectionAsyncWork::GetGlobalHttpProxyCallback);
 }
 
 napi_value ConnectionModule::SetGlobalHttpProxy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<SetGlobalHttpProxyContext>(env, info, FUNCTION_SET_GLOBAL_HTTP_PROXY, nullptr,
-                                                                ConnectionAsyncWork::ExecSetGlobalHttpProxy,
-                                                                ConnectionAsyncWork::SetGlobalHttpProxyCallback);
+        ConnectionAsyncWork::ExecSetGlobalHttpProxy, ConnectionAsyncWork::SetGlobalHttpProxyCallback);
 }
 
 napi_value ConnectionModule::SetAppHttpProxy(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceSync<SetAppHttpProxyContext>(env, info, FUNCTION_SET_APP_HTTP_PROXY, nullptr,
-                                                                 ConnectionExec::ExecSetAppHttpProxy,
-                                                                 ConnectionExec::SetAppHttpProxyCallback);
+        ConnectionExec::ExecSetAppHttpProxy, ConnectionExec::SetAppHttpProxyCallback);
 }
 
 napi_value ConnectionModule::GetAppNet(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetAppNetContext>(env, info, FUNCTION_GET_APP_NET, nullptr,
-                                                       ConnectionAsyncWork::ExecGetAppNet,
-                                                       ConnectionAsyncWork::GetAppNetCallback);
+        ConnectionAsyncWork::ExecGetAppNet, ConnectionAsyncWork::GetAppNetCallback);
 }
 
 napi_value ConnectionModule::GetAppNetSync(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::InterfaceSync<GetAppNetContext>(env, info, FUNCTION_GET_APP_NET, nullptr,
-                                                           ConnectionExec::ExecGetAppNet,
-                                                           ConnectionExec::GetAppNetCallback);
+    return ModuleTemplate::InterfaceSync<GetAppNetContext>(
+        env, info, FUNCTION_GET_APP_NET, nullptr, ConnectionExec::ExecGetAppNet, ConnectionExec::GetAppNetCallback);
 }
 
 napi_value ConnectionModule::SetAppNet(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<SetAppNetContext>(env, info, FUNCTION_SET_APP_NET, nullptr,
-                                                       ConnectionAsyncWork::ExecSetAppNet,
-                                                       ConnectionAsyncWork::SetAppNetCallback);
+        ConnectionAsyncWork::ExecSetAppNet, ConnectionAsyncWork::SetAppNetCallback);
 }
 
 napi_value ConnectionModule::AddCustomDnsRule(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<SetCustomDNSRuleContext>(env, info, FUNCTION_SET_CUSTOM_DNS_RULE, nullptr,
-                                                              ConnectionAsyncWork::ExecSetCustomDNSRule,
-                                                              ConnectionAsyncWork::SetCustomDNSRuleCallback);
+        ConnectionAsyncWork::ExecSetCustomDNSRule, ConnectionAsyncWork::SetCustomDNSRuleCallback);
 }
 
 napi_value ConnectionModule::RemoveCustomDnsRule(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<DeleteCustomDNSRuleContext>(env, info, FUNCTION_DELETE_CUSTOM_DNS_RULE, nullptr,
-                                                                 ConnectionAsyncWork::ExecDeleteCustomDNSRule,
-                                                                 ConnectionAsyncWork::DeleteCustomDNSRuleCallback);
+        ConnectionAsyncWork::ExecDeleteCustomDNSRule, ConnectionAsyncWork::DeleteCustomDNSRuleCallback);
 }
 
 napi_value ConnectionModule::ClearCustomDnsRules(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<DeleteCustomDNSRulesContext>(env, info, FUNCTION_DELETE_CUSTOM_DNS_RULES, nullptr,
-                                                                 ConnectionAsyncWork::ExecDeleteCustomDNSRules,
-                                                                 ConnectionAsyncWork::DeleteCustomDNSRulesCallback);
+        ConnectionAsyncWork::ExecDeleteCustomDNSRules, ConnectionAsyncWork::DeleteCustomDNSRulesCallback);
 }
 
 napi_value ConnectionModule::FactoryResetNetwork(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<FactoryResetNetworkContext>(env, info, FUNCTION_FACTORY_RESET_NETWORK, nullptr,
-                                                                 ConnectionAsyncWork::ExecFactoryResetNetwork,
-                                                                 ConnectionAsyncWork::FactoryResetNetworkCallback);
+        ConnectionAsyncWork::ExecFactoryResetNetwork, ConnectionAsyncWork::FactoryResetNetworkCallback);
 }
 
 napi_value ConnectionModule::FactoryResetNetworkSync(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::InterfaceSync<FactoryResetNetworkContext>(env, info, FUNCTION_FACTORY_RESET_NETWORK, nullptr,
-                                                                     ConnectionExec::ExecFactoryResetNetwork,
-                                                                     ConnectionExec::FactoryResetNetworkCallback);
+        ConnectionExec::ExecFactoryResetNetwork, ConnectionExec::FactoryResetNetworkCallback);
 }
 
 napi_value ConnectionModule::NetConnectionInterface::On(napi_env env, napi_callback_info info)
 {
-    std::initializer_list<std::string> events = {EVENT_NET_AVAILABLE,
-                                                 EVENT_NET_BLOCK_STATUS_CHANGE,
-                                                 EVENT_NET_CAPABILITIES_CHANGE,
-                                                 EVENT_NET_CONNECTION_PROPERTIES_CHANGE,
-                                                 EVENT_NET_LOST,
-                                                 EVENT_NET_UNAVAILABLE};
+    std::initializer_list<std::string> events = { EVENT_NET_AVAILABLE, EVENT_NET_BLOCK_STATUS_CHANGE,
+        EVENT_NET_CAPABILITIES_CHANGE, EVENT_NET_CONNECTION_PROPERTIES_CHANGE, EVENT_NET_LOST, EVENT_NET_UNAVAILABLE };
     return ModuleTemplate::On(env, info, events, false);
 }
 
@@ -468,7 +441,7 @@ napi_value ConnectionModule::NetConnectionInterface::Register(napi_env env, napi
 {
     return ModuleTemplate::Interface<RegisterContext>(
         env, info, FUNCTION_REGISTER,
-        [](napi_env theEnv, napi_value thisVal, RegisterContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, RegisterContext* context) -> bool {
             if (context && context->GetManager() && !context->GetManager()->GetRef()) {
                 context->GetManager()->SetRef(NapiUtils::CreateReference(theEnv, thisVal));
             }
@@ -482,7 +455,7 @@ napi_value ConnectionModule::NetConnectionInterface::Unregister(napi_env env, na
 {
     return ModuleTemplate::Interface<UnregisterContext>(
         env, info, FUNCTION_UNREGISTER,
-        [](napi_env theEnv, napi_value thisVal, UnregisterContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, UnregisterContext* context) -> bool {
             if (context && context->GetManager()) {
                 if (context->GetManager()->GetRef()) {
                     NapiUtils::DeleteReference(theEnv, context->GetManager()->GetRef());
@@ -503,7 +476,7 @@ static napi_module g_connectionModule = {
     .nm_register_func = ConnectionModule::InitConnectionModule,
     .nm_modname = CONNECTION_MODULE_NAME,
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 
 extern "C" __attribute__((constructor)) void RegisterConnectionModule(void)

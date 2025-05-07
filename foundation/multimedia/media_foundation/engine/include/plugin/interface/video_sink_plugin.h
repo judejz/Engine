@@ -34,7 +34,7 @@ namespace Plugin {
  */
 struct VideoSinkPlugin : public PluginBase {
     /// constructor
-    explicit VideoSinkPlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit VideoSinkPlugin(std::string name) : PluginBase(std::move(name)) {}
     /**
      * @brief Pauses video rendering
      *
@@ -79,14 +79,14 @@ struct VideoSinkPlugin : public PluginBase {
     virtual Status Flush() = 0;
 
     /**
-      * @brief Get the estimated latency of the video device driver.
-      *
-      * The function is valid only in the after PREPARED state.
-      *
-      * @param nanoSec    Indicates the pointer to the latency (in nanoseconds) to be obtained.
-      * @return  Execution status return
-      *  @retval OK: Plugin GetLatency succeeded.
-      */
+     * @brief Get the estimated latency of the video device driver.
+     *
+     * The function is valid only in the after PREPARED state.
+     *
+     * @param nanoSec    Indicates the pointer to the latency (in nanoseconds) to be obtained.
+     * @return  Execution status return
+     *  @retval OK: Plugin GetLatency succeeded.
+     */
     virtual Status GetLatency(uint64_t& nanoSec) = 0;
 };
 

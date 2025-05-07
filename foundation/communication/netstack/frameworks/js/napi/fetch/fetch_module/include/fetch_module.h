@@ -22,7 +22,7 @@
 namespace OHOS::NetStack::Fetch {
 class FetchModule {
 public:
-    static constexpr const char *FUNCTION_FETCH = "fetch";
+    static constexpr const char* FUNCTION_FETCH = "fetch";
 
     static napi_value InitFetchModule(napi_env env, napi_value exports);
 

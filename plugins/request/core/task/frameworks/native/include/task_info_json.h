@@ -21,7 +21,7 @@
 using Json = nlohmann::json;
 
 namespace OHOS::Plugin::Request {
-void to_json(Json &json, const TaskInfo &taskInfo);
-void from_json(const Json &json, TaskInfo &taskInfo);
+void to_json(Json& json, const TaskInfo& taskInfo);
+void from_json(const Json& json, TaskInfo& taskInfo);
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_ANDROID_TASK_INFO_JSON_H

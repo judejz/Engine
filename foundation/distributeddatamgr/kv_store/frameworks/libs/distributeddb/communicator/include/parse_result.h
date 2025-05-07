@@ -67,7 +67,7 @@ public:
     {
         payloadLen_ = inPayloadLen;
     }
-    void SetCommLabel(const LabelType &inCommLabel)
+    void SetCommLabel(const LabelType& inCommLabel)
     {
         commLabel_ = inCommLabel;
     }
@@ -79,7 +79,7 @@ public:
     {
         labelExchangeSequenceId_ = inSequenceId;
     }
-    void SetLatestCommLabels(const std::set<LabelType> &inLatestCommLabels)
+    void SetLatestCommLabels(const std::set<LabelType>& inLatestCommLabels)
     {
         latestCommLabels_ = inLatestCommLabels;
     }
@@ -154,6 +154,7 @@ public:
     {
         return dbVersion_;
     }
+
 private:
     // For CommPhyHeader
     uint32_t frameId_ = 0;
@@ -175,10 +176,10 @@ private:
 
     // For Communication Layer Frame
     uint64_t labelExchangeDistinctValue_ = 0; // For Both LabelExchange And LabelExchangeAck Frame
-    uint64_t labelExchangeSequenceId_ = 0; // For Both LabelExchange And LabelExchangeAck Frame
-    std::set<LabelType> latestCommLabels_; // For Only LabelExchange Frame
+    uint64_t labelExchangeSequenceId_ = 0;    // For Both LabelExchange And LabelExchangeAck Frame
+    std::set<LabelType> latestCommLabels_;    // For Only LabelExchange Frame
     uint16_t dbVersion_ = 0;
 };
-}
+} // namespace DistributedDB
 
 #endif // PARSE_RESULT_H

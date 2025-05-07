@@ -28,9 +28,8 @@ namespace OHOS {
 namespace Media {
 namespace Pipeline {
 using namespace OHOS::MediaAVCodec;
-static AutoRegisterFilter<AudioEncoderFilter> g_registerAudioEncoderFilter("builtin.recorder.audioencoder",
-    FilterType::FILTERTYPE_AENC,
-    [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<AudioEncoderFilter> g_registerAudioEncoderFilter(
+    "builtin.recorder.audioencoder", FilterType::FILTERTYPE_AENC, [](const std::string& name, const FilterType type) {
         return std::make_shared<AudioEncoderFilter>(name, FilterType::FILTERTYPE_AENC);
     });
 
@@ -38,12 +37,11 @@ class AudioEncoderFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit AudioEncoderFilterLinkCallback(std::shared_ptr<AudioEncoderFilter> audioEncoderFilter)
         : audioEncoderFilter_(std::move(audioEncoderFilter))
-    {
-    }
+    {}
 
     ~AudioEncoderFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto encoderFilter = audioEncoderFilter_.lock()) {
             encoderFilter->OnLinkedResult(queue, meta);
@@ -52,7 +50,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto encoderFilter = audioEncoderFilter_.lock()) {
             encoderFilter->OnUnlinkedResult(meta);
@@ -61,7 +59,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto encoderFilter = audioEncoderFilter_.lock()) {
             encoderFilter->OnUpdatedResult(meta);
@@ -69,11 +67,12 @@ public:
             MEDIA_LOG_I("invalid encoderFilter");
         }
     }
+
 private:
     std::weak_ptr<AudioEncoderFilter> audioEncoderFilter_;
 };
 
-AudioEncoderFilter::AudioEncoderFilter(std::string name, FilterType type): Filter(name, type)
+AudioEncoderFilter::AudioEncoderFilter(std::string name, FilterType type) : Filter(name, type)
 {
     filterType_ = type;
     MEDIA_LOG_I("audio encoder filter create");
@@ -84,15 +83,15 @@ AudioEncoderFilter::~AudioEncoderFilter()
     MEDIA_LOG_I("audio encoder filter destroy");
 }
 
-Status AudioEncoderFilter::SetCodecFormat(const std::shared_ptr<Meta> &format)
+Status AudioEncoderFilter::SetCodecFormat(const std::shared_ptr<Meta>& format)
 {
     MEDIA_LOG_I("SetCodecFormat");
     FALSE_RETURN_V(format->Get<Tag::MIME_TYPE>(codecMimeType_), Status::ERROR_INVALID_PARAMETER);
     return Status::OK;
 }
 
-void AudioEncoderFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void AudioEncoderFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     eventReceiver_ = receiver;
@@ -101,7 +100,7 @@ void AudioEncoderFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
     mediaCodec_->Init(codecMimeType_, true);
 }
 
-Status AudioEncoderFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status AudioEncoderFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     configureParameter_ = parameter;
@@ -124,8 +123,8 @@ Status AudioEncoderFilter::DoPrepare()
     MEDIA_LOG_I("Prepare");
     switch (filterType_) {
         case FilterType::FILTERTYPE_AENC:
-            filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-                StreamType::STREAMTYPE_ENCODED_AUDIO);
+            filterCallback_->OnCallback(
+                shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_ENCODED_AUDIO);
             break;
         default:
             break;
@@ -200,18 +199,18 @@ Status AudioEncoderFilter::NotifyEos()
     return Status::OK;
 }
 
-void AudioEncoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void AudioEncoderFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     mediaCodec_->SetParameter(parameter);
 }
 
-void AudioEncoderFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void AudioEncoderFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
 }
 
-Status AudioEncoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioEncoderFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     nextFilter_ = nextFilter;
@@ -235,13 +234,13 @@ Status AudioEncoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, S
     return Status::OK;
 }
 
-Status AudioEncoderFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioEncoderFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status AudioEncoderFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioEncoderFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -253,16 +252,16 @@ FilterType AudioEncoderFilter::GetFilterType()
     return filterType_;
 }
 
-Status AudioEncoderFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioEncoderFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     onLinkedResultCallback_ = callback;
     return Status::OK;
 }
 
-Status AudioEncoderFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioEncoderFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
@@ -274,8 +273,8 @@ Status AudioEncoderFilter::OnUnLinked(StreamType inType, const std::shared_ptr<F
     return Status::OK;
 }
 
-void AudioEncoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void AudioEncoderFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
     mediaCodec_->SetOutputBufferQueue(outputBufferQueue);
@@ -283,36 +282,36 @@ void AudioEncoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outpu
     onLinkedResultCallback_->OnLinkedResult(mediaCodec_->GetInputBufferQueue(), meta);
 }
 
-void AudioEncoderFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void AudioEncoderFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
-    (void) meta;
+    (void)meta;
 }
 
-void AudioEncoderFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void AudioEncoderFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
-    (void) meta;
+    (void)meta;
 }
 
-void AudioEncoderFilter::SetFaultEvent(const std::string &errMsg, int32_t ret)
+void AudioEncoderFilter::SetFaultEvent(const std::string& errMsg, int32_t ret)
 {
     SetFaultEvent(errMsg + ", ret = " + std::to_string(ret));
 }
 
-void AudioEncoderFilter::SetFaultEvent(const std::string &errMsg)
+void AudioEncoderFilter::SetFaultEvent(const std::string& errMsg)
 {
     AudioCodecFaultInfo audioCodecFaultInfo;
     audioCodecFaultInfo.appName = bundleName_;
     audioCodecFaultInfo.instanceId = std::to_string(instanceId_);
-    audioCodecFaultInfo.callerType ="player_framework";
+    audioCodecFaultInfo.callerType = "player_framework";
     audioCodecFaultInfo.audioCodec = codecMimeType_;
     audioCodecFaultInfo.errMsg = errMsg;
     FaultAudioCodecEventWrite(audioCodecFaultInfo);
 }
 
-void AudioEncoderFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void AudioEncoderFilter::SetCallingInfo(
+    int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;
@@ -320,5 +319,5 @@ void AudioEncoderFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
     instanceId_ = instanceId;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

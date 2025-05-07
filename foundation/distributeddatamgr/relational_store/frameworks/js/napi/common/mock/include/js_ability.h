@@ -43,7 +43,7 @@ public:
     int32_t GetArea() const;
     bool IsSystemAppCalled();
     bool IsHasProxyDataConfig() const;
-    int GetSystemDatabaseDir(const std::string &dataGroupId, std::string &databaseDir);
+    int GetSystemDatabaseDir(const std::string& dataGroupId, std::string& databaseDir);
     bool IsStageMode() const;
 
 private:

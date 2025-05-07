@@ -21,28 +21,27 @@
 namespace OHOS::MediaAVCodec {
 class HDecoder : public HCodec {
 public:
-    HDecoder(CodecHDI::CodecCompCapability caps, OMX_VIDEO_CODINGTYPE codingType)
-        : HCodec(caps, codingType, false) {}
+    HDecoder(CodecHDI::CodecCompCapability caps, OMX_VIDEO_CODINGTYPE codingType) : HCodec(caps, codingType, false) {}
     ~HDecoder() override;
 
 private:
     // configure
-    int32_t OnConfigure(const Format &format) override;
-    int32_t SetupPort(const Format &format);
+    int32_t OnConfigure(const Format& format) override;
+    int32_t SetupPort(const Format& format);
     int32_t UpdateInPortFormat() override;
     int32_t UpdateOutPortFormat() override;
     void UpdateColorAspects() override;
     void GetCropFromOmx(uint32_t w, uint32_t h, OHOS::Rect& damage);
-    int32_t RegisterListenerToSurface(const sptr<Surface> &surface);
-    int32_t OnSetOutputSurface(const sptr<Surface> &surface, bool cfg) override;
-    int32_t OnSetOutputSurfaceWhenCfg(const sptr<Surface> &surface);
-    int32_t OnSetParameters(const Format &format) override;
+    int32_t RegisterListenerToSurface(const sptr<Surface>& surface);
+    int32_t OnSetOutputSurface(const sptr<Surface>& surface, bool cfg) override;
+    int32_t OnSetOutputSurfaceWhenCfg(const sptr<Surface>& surface);
+    int32_t OnSetParameters(const Format& format) override;
     bool UpdateConfiguredFmt(OMX_COLOR_FORMATTYPE portFmt);
     uint64_t GetProducerUsage();
     void CombineConsumerUsage();
-    int32_t SaveTransform(const Format &format, bool set = false);
+    int32_t SaveTransform(const Format& format, bool set = false);
     int32_t SetTransform();
-    int32_t SaveScaleMode(const Format &format, bool set = false);
+    int32_t SaveScaleMode(const Format& format, bool set = false);
     int32_t SetScaleMode();
 
     // start
@@ -52,7 +51,7 @@ private:
     void UpdateFormatFromSurfaceBuffer() override;
     int32_t AllocOutDynamicSurfaceBuf();
     int32_t AllocateOutputBuffersFromSurface();
-    int32_t SetQueueSize(const sptr<Surface> &surface, uint32_t targetSize);
+    int32_t SetQueueSize(const sptr<Surface>& surface, uint32_t targetSize);
     __attribute__((no_sanitize("cfi"))) int32_t SubmitAllBuffersOwnedByUs() override;
     int32_t SubmitOutputBuffersToOmxNode() override;
     bool ReadyToStart() override;
@@ -61,9 +60,9 @@ private:
     void OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode) override;
 
     // output buffer circulation
-    void OnReleaseOutputBuffer(const BufferInfo &info) override;
-    void OnRenderOutputBuffer(const MsgInfo &msg, BufferOperationMode mode) override;
-    int32_t NotifySurfaceToRenderOutputBuffer(BufferInfo &info);
+    void OnReleaseOutputBuffer(const BufferInfo& info) override;
+    void OnRenderOutputBuffer(const MsgInfo& msg, BufferOperationMode mode) override;
+    int32_t NotifySurfaceToRenderOutputBuffer(BufferInfo& info);
     GSError OnBufferReleasedByConsumer(uint64_t surfaceId) override;
     void OnGetBufferFromSurface(const ParamSP& param) override;
     bool RequestAndFindBelongTo(
@@ -71,14 +70,14 @@ private:
     __attribute__((no_sanitize("cfi"))) void SubmitDynamicBufferIfPossible() override;
 
     // switch surface
-    int32_t OnSetOutputSurfaceWhenRunning(const sptr<Surface> &newSurface);
-    int32_t AttachToNewSurface(const sptr<Surface> &newSurface);
+    int32_t OnSetOutputSurfaceWhenRunning(const sptr<Surface>& newSurface);
+    int32_t AttachToNewSurface(const sptr<Surface>& newSurface);
     int32_t PushBlankBufferToCurrSurface();
 
     // stop/release
     void EraseBufferFromPool(OMX_DIRTYPE portIndex, size_t i) override;
     void OnClearBufferPool(OMX_DIRTYPE portIndex) override;
-    void CancelBufferToSurface(BufferInfo &info);
+    void CancelBufferToSurface(BufferInfo& info);
     void OnEnterUninitializedState() override;
 
 private:
@@ -88,9 +87,10 @@ private:
 
     struct SurfaceItem {
         SurfaceItem() = default;
-        explicit SurfaceItem(const sptr<Surface> &surface);
+        explicit SurfaceItem(const sptr<Surface>& surface);
         void Release();
         sptr<Surface> surface_;
+
     private:
         std::optional<GraphicTransformType> originalTransform_;
     } currSurface_;

@@ -30,20 +30,20 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    IEventLoop *g_loop = nullptr;
-    constexpr int MAX_RETRY_TIMES = 1000;
-    constexpr int RETRY_TIMES_5 = 5;
-    constexpr int EPOLL_INIT_REVENTS = 32;
-    constexpr int ET_READ = 0x01;
-    constexpr int ET_WRITE = 0x02;
-    constexpr int ET_TIMEOUT = 0x08;
-    constexpr EventTime TIME_INACCURACY = 100LL;
-    constexpr EventTime TIME_PIECE_1 = 1LL;
-    constexpr EventTime TIME_PIECE_10 = 10LL;
-    constexpr EventTime TIME_PIECE_50 = 50LL;
-    constexpr EventTime TIME_PIECE_100 = 100LL;
-    constexpr EventTime TIME_PIECE_1000 = 1000LL;
-    constexpr EventTime TIME_PIECE_10000 = 10000LL;
+IEventLoop* g_loop = nullptr;
+constexpr int MAX_RETRY_TIMES = 1000;
+constexpr int RETRY_TIMES_5 = 5;
+constexpr int EPOLL_INIT_REVENTS = 32;
+constexpr int ET_READ = 0x01;
+constexpr int ET_WRITE = 0x02;
+constexpr int ET_TIMEOUT = 0x08;
+constexpr EventTime TIME_INACCURACY = 100LL;
+constexpr EventTime TIME_PIECE_1 = 1LL;
+constexpr EventTime TIME_PIECE_10 = 10LL;
+constexpr EventTime TIME_PIECE_50 = 50LL;
+constexpr EventTime TIME_PIECE_100 = 100LL;
+constexpr EventTime TIME_PIECE_1000 = 1000LL;
+constexpr EventTime TIME_PIECE_10000 = 10000LL;
 
 class TimerTester {
 public:
@@ -113,7 +113,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest001, TestSize.Level0
      * @tc.expected: step1. create successfully.
      */
     int errCode = E_OK;
-    IEventLoop *loop = IEventLoop::CreateEventLoop(errCode);
+    IEventLoop* loop = IEventLoop::CreateEventLoop(errCode);
     ASSERT_EQ(loop != nullptr, true);
 
     /**
@@ -146,12 +146,12 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest002, TestSize.Level1
     std::atomic<bool> running(false);
     EventTime delta = 0;
     std::thread loopThread([&running, &delta]() {
-            running = true;
-            EventTime start = TimerTester::GetCurrentTime();
-            g_loop->Run();
-            EventTime end = TimerTester::GetCurrentTime();
-            delta = end - start;
-        });
+        running = true;
+        EventTime start = TimerTester::GetCurrentTime();
+        g_loop->Run();
+        EventTime end = TimerTester::GetCurrentTime();
+        delta = end - start;
+    });
     while (!running) {
         std::this_thread::sleep_for(std::chrono::milliseconds(TIME_PIECE_1));
     }
@@ -170,12 +170,12 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest002, TestSize.Level1
  */
 HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest003, TestSize.Level0)
 {
-     /**
+    /**
      * @tc.steps: step1. create event(timer) object.
      * @tc.expected: step1. create successfully.
      */
     int errCode = E_OK;
-    IEvent *timer = IEvent::CreateEvent(TIME_PIECE_1, errCode);
+    IEvent* timer = IEvent::CreateEvent(TIME_PIECE_1, errCode);
     ASSERT_EQ(timer != nullptr, true);
 
     /**
@@ -183,11 +183,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest003, TestSize.Level0
      * @tc.expected: step2. destroy successfully.
      */
     bool finalized = false;
-    errCode = timer->SetAction([](EventsMask revents) -> int {
-            return E_OK;
-        }, [&finalized]() {
-            finalized = true;
-        });
+    errCode = timer->SetAction([](EventsMask revents) -> int { return E_OK; }, [&finalized]() { finalized = true; });
     EXPECT_EQ(errCode, E_OK);
     timer->KillAndDecObjRef(timer);
     timer = nullptr;
@@ -212,9 +208,9 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest004, TestSize.Level1
      */
     std::atomic<bool> running(false);
     std::thread loopThread([&running]() {
-            running = true;
-            g_loop->Run();
-        });
+        running = true;
+        g_loop->Run();
+    });
 
     int tryCounter = 0;
     while (!running) {
@@ -231,10 +227,15 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest004, TestSize.Level1
      * @tc.expected: step2. start successfully.
      */
     int errCode = E_OK;
-    IEvent *timer = IEvent::CreateEvent(TIME_PIECE_10, errCode);
+    IEvent* timer = IEvent::CreateEvent(TIME_PIECE_10, errCode);
     ASSERT_EQ(timer != nullptr, true);
     std::atomic<int> counter(0);
-    errCode = timer->SetAction([&counter](EventsMask revents) -> int { ++counter; return E_OK; }, nullptr);
+    errCode = timer->SetAction(
+        [&counter](EventsMask revents) -> int {
+            ++counter;
+            return E_OK;
+        },
+        nullptr);
     EXPECT_EQ(errCode, E_OK);
     errCode = g_loop->Add(timer);
     EXPECT_EQ(errCode, E_OK);
@@ -268,9 +269,9 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest005, TestSize.Level1
      */
     std::atomic<bool> running(false);
     std::thread loopThread([&running]() {
-            running = true;
-            g_loop->Run();
-        });
+        running = true;
+        g_loop->Run();
+    });
 
     int tryCounter = 1;
     while (!running && tryCounter <= MAX_RETRY_TIMES) {
@@ -284,7 +285,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest005, TestSize.Level1
      * @tc.expected: step2. start successfully.
      */
     int errCode = E_OK;
-    IEvent *timer = IEvent::CreateEvent(10, errCode);
+    IEvent* timer = IEvent::CreateEvent(10, errCode);
     ASSERT_EQ(timer != nullptr, true);
     std::atomic<int> counter(0);
     std::atomic<bool> finalize(false);
@@ -292,7 +293,8 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest005, TestSize.Level1
         [&counter](EventsMask revents) -> int {
             ++counter;
             return E_OK;
-        }, [&finalize]() { finalize = true; });
+        },
+        [&finalize]() { finalize = true; });
     EXPECT_EQ(errCode, E_OK);
     errCode = g_loop->Add(timer);
     EXPECT_EQ(errCode, E_OK);
@@ -328,9 +330,9 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest006, TestSize.Level1
      */
     std::atomic<bool> running(false);
     std::thread loopThread([&running]() {
-            running = true;
-            g_loop->Run();
-        });
+        running = true;
+        g_loop->Run();
+    });
 
     int tryCounter = 1;
     while (!running && tryCounter <= MAX_RETRY_TIMES) {
@@ -344,11 +346,15 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest006, TestSize.Level1
      * @tc.expected: step2. start successfully.
      */
     int errCode = E_OK;
-    IEvent *timer = IEvent::CreateEvent(TIME_PIECE_10, errCode);
+    IEvent* timer = IEvent::CreateEvent(TIME_PIECE_10, errCode);
     ASSERT_EQ(timer != nullptr, true);
     std::atomic<int> counter(0);
     std::atomic<bool> finalize(false);
-    errCode = timer->SetAction([&counter](EventsMask revents) -> int { ++counter; return -E_STALE; },
+    errCode = timer->SetAction(
+        [&counter](EventsMask revents) -> int {
+            ++counter;
+            return -E_STALE;
+        },
         [&finalize]() { finalize = true; });
     EXPECT_EQ(errCode, E_OK);
     errCode = g_loop->Add(timer);
@@ -385,9 +391,9 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest007, TestSize.Level2
      */
     std::atomic<bool> running(false);
     std::thread loopThread([&running]() {
-            running = true;
-            g_loop->Run();
-        });
+        running = true;
+        g_loop->Run();
+    });
 
     int tryCounter = 1;
     while (!running && tryCounter <= MAX_RETRY_TIMES) {
@@ -401,7 +407,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest007, TestSize.Level2
      * @tc.expected: step2. start successfully.
      */
     int errCode = E_OK;
-    IEvent *timer = IEvent::CreateEvent(TIME_PIECE_1000, errCode);
+    IEvent* timer = IEvent::CreateEvent(TIME_PIECE_1000, errCode);
     ASSERT_EQ(timer != nullptr, true);
     int counter = 1; // Interval: 1 * TIME_PIECE_100
     EventTime lastTime = TimerTester::GetCurrentTime();
@@ -420,7 +426,8 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest007, TestSize.Level2
                 EXPECT_EQ(ret, E_OK);
             }
             return E_OK;
-        }, nullptr);
+        },
+        nullptr);
     EXPECT_EQ(errCode, E_OK);
     errCode = g_loop->Add(timer);
     EXPECT_EQ(errCode, E_OK);
@@ -440,7 +447,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTimerTest007, TestSize.Level2
  */
 HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTest001, TestSize.Level0)
 {
-    EventLoopEpoll *loop = new (std::nothrow) EventLoopEpoll;
+    EventLoopEpoll* loop = new (std::nothrow) EventLoopEpoll;
 
     EXPECT_EQ(loop->Initialize(), E_OK);
     EXPECT_EQ(loop->Initialize(), -E_INVALID_ARGS);
@@ -466,7 +473,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventLoopTest002, TestSize.Level0)
     EXPECT_EQ(g_loop->Remove(nullptr), -E_INVALID_ARGS);
     EXPECT_EQ(g_loop->Stop(), E_OK);
 
-    EventLoopImpl *loopImpl= static_cast<EventLoopImpl *>(g_loop);
+    EventLoopImpl* loopImpl = static_cast<EventLoopImpl*>(g_loop);
     EventsMask events = 1u;
     EXPECT_EQ(loopImpl->Modify(nullptr, true, events), -E_INVALID_ARGS);
     EXPECT_EQ(loopImpl->Modify(nullptr, 0), -E_INVALID_ARGS);
@@ -487,7 +494,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest001, TestSize.Level0)
      */
     EventTime eventTime = -1; // -1 is invalid arg
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventTime, errCode);
     ASSERT_EQ(event, nullptr);
     EXPECT_EQ(errCode, -E_INVALID_ARGS);
 
@@ -545,7 +552,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest002, TestSize.Level0)
      */
     EventTime eventTime = TIME_PIECE_1;
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventTime, errCode);
     ASSERT_NE(event, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
@@ -571,7 +578,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest003, TestSize.Level0)
      */
     EventTime eventTime = TIME_PIECE_1;
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventTime, errCode);
     ASSERT_NE(event, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
@@ -609,7 +616,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest004, TestSize.Level0)
     EventFd eventFd = EventFd(epoll_create(EPOLL_INIT_REVENTS));
     EventsMask events = 1u; // 1 means ET_READ
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventFd, events, eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventFd, events, eventTime, errCode);
     ASSERT_NE(event, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
@@ -626,9 +633,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest004, TestSize.Level0)
      * @tc.expected: step3. return OK
      */
     ASSERT_EQ(g_loop->Add(event), -E_INVALID_ARGS);
-    ASSERT_EQ(event->SetAction([](EventsMask revents) -> int {
-        return E_OK;
-        }), E_OK);
+    ASSERT_EQ(event->SetAction([](EventsMask revents) -> int { return E_OK; }), E_OK);
     ASSERT_EQ(g_loop->Add(event), E_OK);
     EXPECT_EQ(event->AddEvents(events), E_OK);
     EXPECT_EQ(event->RemoveEvents(events), E_OK);
@@ -648,7 +653,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest005, TestSize.Level0)
      * @tc.expected: step1. return OK
      */
     EventTime eventTime = -1; // -1 is invalid arg
-    IEvent *event = new (std::nothrow) EventImpl(eventTime);
+    IEvent* event = new (std::nothrow) EventImpl(eventTime);
     ASSERT_NE(event, nullptr);
 
     /**
@@ -657,7 +662,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest005, TestSize.Level0)
      */
     EventFd eventFd = EventFd();
     EventsMask events = 1u; // 1 means ET_READ
-    EventImpl *eventImpl = new (std::nothrow) EventImpl(eventFd, events, eventTime);
+    EventImpl* eventImpl = new (std::nothrow) EventImpl(eventFd, events, eventTime);
     ASSERT_NE(eventImpl, nullptr);
 }
 
@@ -676,7 +681,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest006, TestSize.Level0)
      */
     EventTime eventTime = TIME_PIECE_1;
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventTime, errCode);
     ASSERT_NE(event, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
@@ -707,7 +712,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest007, TestSize.Level0)
     EventFd eventFd = EventFd(epoll_create(EPOLL_INIT_REVENTS));
     EventsMask events = 1u; // 1 means ET_READ
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventFd, events, eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventFd, events, eventTime, errCode);
     ASSERT_NE(event, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
@@ -715,7 +720,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest007, TestSize.Level0)
      * @tc.steps:step2. Test GetEventFd and GetEvents
      * @tc.expected: step2. return OK
      */
-    EventImpl *eventImpl = static_cast<EventImpl *>(event);
+    EventImpl* eventImpl = static_cast<EventImpl*>(event);
     eventImpl->SetRevents(events);
     EXPECT_EQ(eventImpl->GetEventFd(), eventFd);
     EXPECT_EQ(eventImpl->GetEvents(), events);
@@ -742,7 +747,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest008, TestSize.Level0)
      */
     EventTime eventTime = TIME_PIECE_1;
     int errCode = E_OK;
-    IEvent *event = IEvent::CreateEvent(eventTime, errCode);
+    IEvent* event = IEvent::CreateEvent(eventTime, errCode);
     ASSERT_NE(event, nullptr);
     EXPECT_EQ(errCode, E_OK);
 
@@ -750,7 +755,7 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest008, TestSize.Level0)
      * @tc.steps:step2. SetTimeoutPeriod and GetTimeoutPoint
      * @tc.expected: step2. return OK
      */
-    EventImpl *eventImpl = static_cast<EventImpl *>(event);
+    EventImpl* eventImpl = static_cast<EventImpl*>(event);
     eventTime = -1; // -1 is invalid args
     eventImpl->SetTimeoutPeriod(eventTime);
     EXPECT_TRUE(eventImpl->GetTimeoutPoint(eventTime));
@@ -761,4 +766,4 @@ HWTEST_F(DistributedDBEventLoopTimerTest, EventTest008, TestSize.Level0)
      */
     EXPECT_EQ(eventImpl->Dispatch(), -E_INVALID_ARGS);
 }
-}
+} // namespace

@@ -57,25 +57,25 @@ void BufferSharedTest::SetUpTestCase()
 
 void BufferSharedTest::OnBufferAvailable() {}
 
-void BufferSharedTest::TearDownTestCase()
-{
-}
+void BufferSharedTest::TearDownTestCase() {}
 
 /*
-* Function: RequestBuffer
-* Type: Reliability
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer with buffer=buffer1, buffer2，the param is same
-*                  2. check ret1 and ret2 are OHOS::GSERROR_OK, check buffer1 and buffer2 is not nullptr
-*                  3. check the addr of buffer1 EQ buffer2
-* */
+ * Function: RequestBuffer
+ * Type: Reliability
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer with buffer=buffer1, buffer2，the param is same
+ *                  2. check ret1 and ret2 are OHOS::GSERROR_OK, check buffer1 and buffer2 is not nullptr
+ *                  3. check the addr of buffer1 EQ buffer2
+ * */
 
 HWTEST_F(BufferSharedTest, RequestBuffer001, Function | MediumTest | Level2)
 {
-    PART("REQUEST BUFFER TWO TIMES") {
+    PART("REQUEST BUFFER TWO TIMES")
+    {
         GSError ret1, ret2;
-        STEP("1: request buffer") {
+        STEP("1: request buffer")
+        {
             BufferRequestConfig requestConfig = {
                 .width = 0x100,
                 .height = 0x100,
@@ -88,33 +88,37 @@ HWTEST_F(BufferSharedTest, RequestBuffer001, Function | MediumTest | Level2)
             ret1 = producerSurface1->RequestBuffer(buffer1, releaseFence, requestConfig);
             ret2 = producerSurface2->RequestBuffer(buffer2, releaseFence, requestConfig);
         }
-        STEP("2: check ret1 ret2 buffer1 buffer2") {
+        STEP("2: check ret1 ret2 buffer1 buffer2")
+        {
             STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
             STEP_ASSERT_NE(buffer1, nullptr);
             STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
             STEP_ASSERT_NE(buffer2, nullptr);
         }
-        STEP("3: check buffer addr") {
+        STEP("3: check buffer addr")
+        {
             STEP_ASSERT_EQ(buffer2, buffer1);
         }
     }
 }
 /*
-* Function: RequestBuffer with different requestconfig
-* Type: Reliability
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer with buffer=bufferDiff,
-*                     the requestconfig is not same with buffer1
-*                  2. check ret1 is GSERROR_INVALID_ARGUMENTS
-* */
+ * Function: RequestBuffer with different requestconfig
+ * Type: Reliability
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer with buffer=bufferDiff,
+ *                     the requestconfig is not same with buffer1
+ *                  2. check ret1 is GSERROR_INVALID_ARGUMENTS
+ * */
 
 HWTEST_F(BufferSharedTest, RequestBufferDiff001, Function | MediumTest | Level2)
 {
-    PART("REQUEST BUFFER with different requestconfig") {
+    PART("REQUEST BUFFER with different requestconfig")
+    {
         GSError ret1;
         sptr<SurfaceBuffer> bufferDiff = nullptr;
-        STEP("1: request buffer") {
+        STEP("1: request buffer")
+        {
             BufferRequestConfig diffRequestConfig = {
                 .width = 0x200,
                 .height = 0x100,
@@ -126,47 +130,53 @@ HWTEST_F(BufferSharedTest, RequestBufferDiff001, Function | MediumTest | Level2)
             int releaseFence = -1;
             ret1 = producerSurface1->RequestBuffer(bufferDiff, releaseFence, diffRequestConfig);
         }
-        STEP("2: check ret1") {
+        STEP("2: check ret1")
+        {
             STEP_ASSERT_EQ(ret1, SURFACE_ERROR_UNKOWN);
         }
     }
 }
 /*
-* Function: FlushBuffer
-* Type: Reliability
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call FlushBuffer with buffer=buffer1, buffer2
-*                  2. check ret1 and ret2 is OHOS::GSERROR_OK
-* */
-HWTEST_F(BufferSharedTest, FlushBuffer001,  Function | MediumTest | Level2)
+ * Function: FlushBuffer
+ * Type: Reliability
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call FlushBuffer with buffer=buffer1, buffer2
+ *                  2. check ret1 and ret2 is OHOS::GSERROR_OK
+ * */
+HWTEST_F(BufferSharedTest, FlushBuffer001, Function | MediumTest | Level2)
 {
-    PART("FlushBuffer") {
+    PART("FlushBuffer")
+    {
         GSError ret1, ret2;
-        STEP("1: FlushBuffer two times") {
+        STEP("1: FlushBuffer two times")
+        {
             BufferFlushConfig flushConfig = { .damage = { .w = 0x100, .h = 0x100, }, };
             ret1 = producerSurface1->FlushBuffer(buffer1, -1, flushConfig);
             ret2 = producerSurface2->FlushBuffer(buffer2, -1, flushConfig);
         }
-        STEP("2: check ret1 ret2") {
+        STEP("2: check ret1 ret2")
+        {
             STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
             STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
         }
     }
 }
 /*
-* Function: AquiredBuffer
-* Type: Reliability
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer with buffer=sbuffer1, sbuffer2
-*                  2. check ret1 and ret2 are GSERROR_INVALID_ARGUMENTS
-* */
+ * Function: AquiredBuffer
+ * Type: Reliability
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer with buffer=sbuffer1, sbuffer2
+ *                  2. check ret1 and ret2 are GSERROR_INVALID_ARGUMENTS
+ * */
 HWTEST_F(BufferSharedTest, AquiredBuffer001, Function | MediumTest | Level2)
 {
-    PART("AquiredBuffer") {
+    PART("AquiredBuffer")
+    {
         GSError ret1, ret2;
-        STEP("1: AcquireBuffer two times") {
+        STEP("1: AcquireBuffer two times")
+        {
             int64_t timestamp = 0;
             Rect damage = {};
             int32_t fence = -1;
@@ -174,63 +184,73 @@ HWTEST_F(BufferSharedTest, AquiredBuffer001, Function | MediumTest | Level2)
             ret1 = surf->AcquireBuffer(sbuffer1, fence, timestamp, damage);
             ret2 = surf->AcquireBuffer(sbuffer2, fence, timestamp, damage);
         }
-        STEP("2: check ret1 ret2") {
+        STEP("2: check ret1 ret2")
+        {
             STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
             STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
         }
-        STEP("3: check addr sbuffer1 and sbuffer2") {
+        STEP("3: check addr sbuffer1 and sbuffer2")
+        {
             STEP_ASSERT_EQ(sbuffer1, sbuffer2);
         }
     }
 }
 /*
-* Function: CancelBuffer
-* Type: Reliability
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call cancelBuffer with buffer=buffer1
-*                  2. check ret1 is GSERROR_INVALID_OPERATING
-*                  3. call cancelBuffer with buffer=buffer2
-*                  4. check ret2 is GSERROR_INVALID_OPERATING
-* */
+ * Function: CancelBuffer
+ * Type: Reliability
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call cancelBuffer with buffer=buffer1
+ *                  2. check ret1 is GSERROR_INVALID_OPERATING
+ *                  3. call cancelBuffer with buffer=buffer2
+ *                  4. check ret2 is GSERROR_INVALID_OPERATING
+ * */
 HWTEST_F(BufferSharedTest, CancelBuffer001, Function | MediumTest | Level2)
 {
-    PART("CancelBuffer") {
+    PART("CancelBuffer")
+    {
         GSError ret1, ret2;
-        STEP("1: Cancel buffer1") {
+        STEP("1: Cancel buffer1")
+        {
             ret1 = producerSurface1->CancelBuffer(buffer1);
         }
-        STEP("2: check ret1") {
+        STEP("2: check ret1")
+        {
             STEP_ASSERT_EQ(ret1, GSERROR_INVALID_OPERATING);
         }
-        STEP("3: Cancel buffer2") {
+        STEP("3: Cancel buffer2")
+        {
             ret2 = producerSurface2->CancelBuffer(buffer2);
         }
-        STEP("4: check ret2") {
+        STEP("4: check ret2")
+        {
             STEP_ASSERT_EQ(ret2, GSERROR_INVALID_OPERATING);
         }
     }
 }
 /*
-* Function: RelaseBuffer
-* Type: Reliability
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. releaseBuffer two times
-*                  2. check ret1 is GSERROR_INVALID_OPERATING, check ret1 is OHOS::GSERROR_OK
-* */
+ * Function: RelaseBuffer
+ * Type: Reliability
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. releaseBuffer two times
+ *                  2. check ret1 is GSERROR_INVALID_OPERATING, check ret1 is OHOS::GSERROR_OK
+ * */
 HWTEST_F(BufferSharedTest, ReleaseBuffer001, Function | MediumTest | Level2)
 {
-    PART("ReleaseBuffer") {
+    PART("ReleaseBuffer")
+    {
         GSError ret1, ret2;
-        STEP("1: releaseBuffer two times") {
+        STEP("1: releaseBuffer two times")
+        {
             ret1 = surf->ReleaseBuffer(sbuffer1, -1);
             ret2 = surf->ReleaseBuffer(sbuffer2, -1);
         }
-        STEP("2: check ret1, ret2") {
+        STEP("2: check ret1, ret2")
+        {
             STEP_ASSERT_EQ(ret1, OHOS::GSERROR_OK);
             STEP_ASSERT_EQ(ret2, OHOS::GSERROR_OK);
         }
     }
 }
-}
+} // namespace OHOS::Rosen

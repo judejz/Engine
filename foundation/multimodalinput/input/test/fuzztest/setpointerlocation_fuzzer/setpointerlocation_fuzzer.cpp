@@ -26,7 +26,7 @@
 namespace OHOS {
 namespace MMI {
 template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -49,8 +49,8 @@ void SetPointerLocationFuzzTest(const uint8_t* data, size_t size)
     MMI_HILOGD("Call InputManager::SetPointerLocation");
     InputManager::GetInstance()->SetPointerLocation(pointerX, pointerY);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -59,4 +59,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::SetPointerLocationFuzzTest(data, size);
     return 0;
 }
-

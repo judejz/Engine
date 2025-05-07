@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace NativeRdb {
-std::string StringUtils::SurroundWithQuote(const std::string &value, const std::string &quote)
+std::string StringUtils::SurroundWithQuote(const std::string& value, const std::string& quote)
 {
     if (value.empty()) {
         return value;
@@ -26,13 +26,13 @@ std::string StringUtils::SurroundWithQuote(const std::string &value, const std::
 }
 
 // Join array members as parameters of a function call.
-std::string StringUtils::SurroundWithFunction(const std::string &function, const std::string &separator,
-    const std::vector<std::string> &array)
+std::string StringUtils::SurroundWithFunction(
+    const std::string& function, const std::string& separator, const std::vector<std::string>& array)
 {
     std::string builder(function);
     builder += "(";
     bool isFirst = true;
-    for (const auto &text : array) {
+    for (const auto& text : array) {
         if (!isFirst) {
             builder = builder + " " + separator + " ";
         } else {
@@ -44,7 +44,7 @@ std::string StringUtils::SurroundWithFunction(const std::string &function, const
     return builder;
 }
 
-std::vector<std::string> StringUtils::Split(const std::string &str, const std::string &delim)
+std::vector<std::string> StringUtils::Split(const std::string& str, const std::string& delim)
 {
     std::vector<std::string> res;
     size_t pos = 0;

@@ -19,10 +19,10 @@
 #include "netstack_common_utils.h"
 
 namespace OHOS::NetStack::Http {
-void HttpCacheRequest::ParseCacheControl(const std::string &cacheControl)
+void HttpCacheRequest::ParseCacheControl(const std::string& cacheControl)
 {
     auto vec = CommonUtils::Split(cacheControl, SPLIT);
-    for (const auto &str : vec) {
+    for (const auto& str : vec) {
         if (str == NO_CACHE) {
             noCache_ = true;
         } else if (str == NO_STORE) {
@@ -47,13 +47,13 @@ void HttpCacheRequest::ParseCacheControl(const std::string &cacheControl)
     }
 }
 
-void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::string> &requestHeader)
+void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::string>& requestHeader)
 {
     if (requestHeader.empty()) {
         return;
     }
 
-    for (const auto &iterRequest : requestHeader) {
+    for (const auto& iterRequest : requestHeader) {
         std::string key = CommonUtils::ToLower(iterRequest.first);
         std::string value = iterRequest.second;
 
@@ -67,7 +67,7 @@ void HttpCacheRequest::ParseRequestHeader(const std::map<std::string, std::strin
     }
 }
 
-void HttpCacheRequest::SetRequestTime(const std::string &requestTime)
+void HttpCacheRequest::SetRequestTime(const std::string& requestTime)
 {
     requestTime_ = requestTime;
 }

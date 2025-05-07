@@ -57,9 +57,10 @@ public:
     {
         return sConstructor_;
     }
+
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     // readonly property
     static napi_value GetIsEditable(napi_env env, napi_callback_info info);
@@ -73,14 +74,14 @@ private:
     static napi_value CreateSendablePixelMapSync(napi_env env, napi_callback_info info);
     static napi_value ConvertFromPixelMap(napi_env env, napi_callback_info info);
     static napi_value ConvertToPixelMap(napi_env env, napi_callback_info info);
-    static void CreateSendablePixelMapComplete(napi_env env, napi_status status, void *data);
+    static void CreateSendablePixelMapComplete(napi_env env, napi_status status, void* data);
     static napi_value Unmarshalling(napi_env env, napi_callback_info info);
-    static void UnmarshallingComplete(napi_env env, napi_status status, void *data);
+    static void UnmarshallingComplete(napi_env env, napi_status status, void* data);
     static napi_value CreateSendablPixelMapFromParcel(napi_env env, napi_callback_info info);
     static napi_value CreateSendablePixelMapFromSurface(napi_env env, napi_callback_info info);
-    static void CreateSendablePixelMapFromSurfaceComplete(napi_env env, napi_status status, void *data);
-    static napi_value ThrowExceptionError(napi_env env,
-        const std::string &tag, const std::uint32_t &code, const std::string &info);
+    static void CreateSendablePixelMapFromSurfaceComplete(napi_env env, napi_status status, void* data);
+    static napi_value ThrowExceptionError(
+        napi_env env, const std::string& tag, const std::uint32_t& code, const std::string& info);
 
     // methods
     static napi_value ReadPixelsToBuffer(napi_env env, napi_callback_info info);

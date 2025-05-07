@@ -321,7 +321,6 @@ HWTEST_F(RectTest, RectFMakeOutset002, TestSize.Level1)
     EXPECT_EQ(5.0f, rectF->GetBottom());
 }
 
-
 /**
  * @tc.name: RectFEqual001
  * @tc.desc:

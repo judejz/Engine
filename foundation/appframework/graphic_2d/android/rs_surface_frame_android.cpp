@@ -21,15 +21,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceFrameAndroid::RSSurfaceFrameAndroid(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
-}
+RSSurfaceFrameAndroid::RSSurfaceFrameAndroid(int32_t width, int32_t height) : width_(width), height_(height) {}
 
 void RSSurfaceFrameAndroid::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
 {
-    RS_TRACE_NAME("SetDamageRegion:" + std::to_string(left) + "," +
-        std::to_string(top) + "," + std::to_string(width) + "," + std::to_string(height));
+    RS_TRACE_NAME("SetDamageRegion:" + std::to_string(left) + "," + std::to_string(top) + "," + std::to_string(width) +
+                  "," + std::to_string(height));
     ROSEN_LOGD("SetDamageRegion, left=%d, top=%d, width=%d, height=%d", left, top, width, height);
     renderContext_->DamageFrame(left, top, width, height);
 }

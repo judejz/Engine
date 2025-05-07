@@ -24,14 +24,9 @@
 #include "user_change_monitor.h"
 
 namespace DistributedDB {
-SyncAbleEngine::SyncAbleEngine(ISyncInterface *store)
-    : syncer_(),
-      started_(false),
-      closed_(false),
-      isSyncModuleActiveCheck_(false),
-      isSyncNeedActive_(true),
-      store_(store),
-      userChangeListener_(nullptr)
+SyncAbleEngine::SyncAbleEngine(ISyncInterface* store)
+    : syncer_(), started_(false), closed_(false), isSyncModuleActiveCheck_(false), isSyncNeedActive_(true),
+      store_(store), userChangeListener_(nullptr)
 {}
 
 SyncAbleEngine::~SyncAbleEngine()
@@ -43,7 +38,7 @@ SyncAbleEngine::~SyncAbleEngine()
 }
 
 // Start a sync action.
-int SyncAbleEngine::Sync(const ISyncer::SyncParma &parm, uint64_t connectionId)
+int SyncAbleEngine::Sync(const ISyncer::SyncParma& parm, uint64_t connectionId)
 {
     if (!started_) {
         int errCode = StartSyncer();
@@ -73,7 +68,7 @@ uint64_t SyncAbleEngine::GetTimestamp()
     return syncer_.GetTimestamp();
 }
 
-int SyncAbleEngine::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash, const std::string &tableName)
+int SyncAbleEngine::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName)
 {
     if (NeedStartSyncer()) {
         int errCode = StartSyncer();
@@ -120,13 +115,13 @@ int SyncAbleEngine::StartSyncerWithNoLock(bool isCheckSyncActive, bool isNeedAct
     if (isSyncDualTupleMode && isCheckSyncActive && !isNeedActive && (userChangeListener_ == nullptr)) {
         // active to non_active
         userChangeListener_ = RuntimeContext::GetInstance()->RegisterUserChangedListener(
-            [this](void *) { ChangeUserListener(); }, UserChangeMonitor::USER_ACTIVE_TO_NON_ACTIVE_EVENT);
+            [this](void*) { ChangeUserListener(); }, UserChangeMonitor::USER_ACTIVE_TO_NON_ACTIVE_EVENT);
         LOGI("[StartSyncerWithNoLock] [%.3s] After RegisterUserChangedListener", label.c_str());
     } else if (isSyncDualTupleMode && (userChangeListener_ == nullptr)) {
-        EventType event = isNeedActive ?
-            UserChangeMonitor::USER_ACTIVE_EVENT : UserChangeMonitor::USER_NON_ACTIVE_EVENT;
-        userChangeListener_ = RuntimeContext::GetInstance()->RegisterUserChangedListener(
-            [this](void *) { UserChangeHandle(); }, event);
+        EventType event =
+            isNeedActive ? UserChangeMonitor::USER_ACTIVE_EVENT : UserChangeMonitor::USER_NON_ACTIVE_EVENT;
+        userChangeListener_ =
+            RuntimeContext::GetInstance()->RegisterUserChangedListener([this](void*) { UserChangeHandle(); }, event);
         LOGI("[StartSyncerWithNoLock] [%.3s] After RegisterUserChangedListener event=%d", label.c_str(), event);
     }
     return errCode;
@@ -135,7 +130,7 @@ int SyncAbleEngine::StartSyncerWithNoLock(bool isCheckSyncActive, bool isNeedAct
 // Stop syncer
 void SyncAbleEngine::StopSyncer()
 {
-    NotificationChain::Listener *userChangeListener = nullptr;
+    NotificationChain::Listener* userChangeListener = nullptr;
     {
         std::unique_lock<std::mutex> lock(syncerOperateLock_);
         StopSyncerWithNoLock(true);
@@ -197,7 +192,7 @@ void SyncAbleEngine::ChangeUserListener()
         userChangeListener_ = nullptr;
     }
     userChangeListener_ = RuntimeContext::GetInstance()->RegisterUserChangedListener(
-        [this](void *) { UserChangeHandle(); }, UserChangeMonitor::USER_NON_ACTIVE_EVENT);
+        [this](void*) { UserChangeHandle(); }, UserChangeMonitor::USER_NON_ACTIVE_EVENT);
     std::string label = store_->GetDbProperties().GetStringProp(DBProperties::IDENTIFIER_DATA, "");
     LOGI("[ChangeUserListener] [%.3s] After RegisterUserChangedListener", label.c_str());
 }
@@ -232,7 +227,7 @@ void SyncAbleEngine::ReSetSyncModuleActive()
     isSyncNeedActive_ = true;
 }
 
-int SyncAbleEngine::GetLocalIdentity(std::string &outTarget)
+int SyncAbleEngine::GetLocalIdentity(std::string& outTarget)
 {
     if (!started_) {
         StartSyncer();
@@ -250,16 +245,15 @@ void SyncAbleEngine::StopSync(uint64_t connectionId)
 void SyncAbleEngine::Dump(int fd)
 {
     SyncerBasicInfo basicInfo = syncer_.DumpSyncerBasicInfo();
-    DBDumpHelper::Dump(fd, "\tisSyncActive = %d, isAutoSync = %d\n\n", basicInfo.isSyncActive,
-        basicInfo.isAutoSync);
+    DBDumpHelper::Dump(fd, "\tisSyncActive = %d, isAutoSync = %d\n\n", basicInfo.isSyncActive, basicInfo.isAutoSync);
     if (basicInfo.isSyncActive) {
         DBDumpHelper::Dump(fd, "\tDistributedDB Database Sync Module Message Info:\n");
         syncer_.Dump(fd);
     }
 }
 
-int SyncAbleEngine::RemoteQuery(const std::string &device, const RemoteCondition &condition, uint64_t timeout,
-    uint64_t connectionId, std::shared_ptr<ResultSet> &result)
+int SyncAbleEngine::RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+    uint64_t connectionId, std::shared_ptr<ResultSet>& result)
 {
     if (!started_) {
         int errCode = StartSyncer();
@@ -281,7 +275,7 @@ bool SyncAbleEngine::NeedStartSyncer() const
     return !started_ && (isSyncNeedActive_ || !isSyncModuleActiveCheck_);
 }
 
-int SyncAbleEngine::GetHashDeviceId(const std::string &clientId, std::string &hashDevId)
+int SyncAbleEngine::GetHashDeviceId(const std::string& clientId, std::string& hashDevId)
 {
     if (NeedStartSyncer()) {
         int errCode = StartSyncer();
@@ -291,4 +285,4 @@ int SyncAbleEngine::GetHashDeviceId(const std::string &clientId, std::string &ha
     }
     return syncer_.GetHashDeviceId(clientId, hashDevId);
 }
-}
+} // namespace DistributedDB

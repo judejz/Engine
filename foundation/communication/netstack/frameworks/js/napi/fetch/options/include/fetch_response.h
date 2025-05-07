@@ -26,19 +26,19 @@ class FetchResponse final {
 public:
     FetchResponse();
 
-    void AppendData(const void *data, size_t length);
+    void AppendData(const void* data, size_t length);
 
-    void AppendRawHeader(const void *data, size_t length);
+    void AppendRawHeader(const void* data, size_t length);
 
     void SetResponseCode(uint32_t responseCode);
 
     void ParseHeaders();
 
-    [[nodiscard]] const std::string &GetData() const;
+    [[nodiscard]] const std::string& GetData() const;
 
     [[nodiscard]] uint32_t GetResponseCode() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeader() const;
 
 private:
     std::string data_;

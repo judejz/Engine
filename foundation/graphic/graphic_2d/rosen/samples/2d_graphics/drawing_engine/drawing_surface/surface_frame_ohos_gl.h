@@ -34,6 +34,7 @@ public:
     void SetSurface(EGLSurface surface);
     void SetColorSpace(GraphicColorGamut colorSpace) override;
     GraphicColorGamut GetColorSpace() const override;
+
 private:
     EGLSurface eglSurface_;
     GraphicColorGamut colorSpace_;

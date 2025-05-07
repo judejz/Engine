@@ -31,18 +31,18 @@ public:
     int Initialize() override;
 
 private:
-    int Prepare(const std::set<EventImpl *> &polling) override;
+    int Prepare(const std::set<EventImpl*>& polling) override;
     int Poll(EventTime sleepTime) override;
     int WakeUp() override;
-    int Exit(const std::set<EventImpl *> &polling) override;
-    int AddEvent(EventImpl *event) override;
-    int RemoveEvent(EventImpl *event) override;
-    int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) override;
+    int Exit(const std::set<EventImpl*>& polling) override;
+    int AddEvent(EventImpl* event) override;
+    int RemoveEvent(EventImpl* event) override;
+    int ModifyEvent(EventImpl* event, bool isAdd, EventsMask events) override;
 
     void EpollWokenUp();
     uint32_t CalEpollEvents(EventsMask events) const;
     EventsMask CalEventsMask(uint32_t epollEvents);
-    int EpollCtl(int operation, EventImpl *event, EventsMask events);
+    int EpollCtl(int operation, EventImpl* event, EventsMask events);
 
     DECLARE_OBJECT_TAG(EventLoopEpoll);
 
@@ -52,6 +52,6 @@ private:
     int pollFdCount_;
     std::vector<epoll_event> revents_;
 };
-}
+} // namespace DistributedDB
 #endif // EVENT_LOOP_USE_EPOLL
 #endif // EVENT_LOOP_EPOLL_H

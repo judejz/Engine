@@ -29,9 +29,7 @@ namespace OHOS {
 namespace Rosen {
 class BufferConsumerTestListener : public ::OHOS::IBufferConsumerListener {
 public:
-    void OnBufferAvailable() override
-    {
-    }
+    void OnBufferAvailable() override {}
 };
 class RSInterfacesTest : public testing::Test {
 public:
@@ -56,19 +54,19 @@ public:
     }
 
 private:
-    static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000;  // wait for refreshrate change
+    static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000; // wait for refreshrate change
     uint32_t virtualScreenMirrorId = 1;
 };
 
 /*
-* Function: GetScreenHDRCapability
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenHDRCapability
-*                  2. check ret
-* @tc.require: IssueI5KGK4
-*/
+ * Function: GetScreenHDRCapability
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenHDRCapability
+ *                  2. check ret
+ * @tc.require: IssueI5KGK4
+ */
 HWTEST_F(RSInterfacesTest, GetScreenHDRCapability001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -81,14 +79,14 @@ HWTEST_F(RSInterfacesTest, GetScreenHDRCapability001, Function | SmallTest | Lev
 }
 
 /*
-* Function: GetScreenHDRCapability
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenHDRCapability with INVALID_SCREEN_ID
-*                  2. check ret
-* @tc.require: IssueI5KGK4
-*/
+ * Function: GetScreenHDRCapability
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenHDRCapability with INVALID_SCREEN_ID
+ *                  2. check ret
+ * @tc.require: IssueI5KGK4
+ */
 HWTEST_F(RSInterfacesTest, GetScreenHDRCapability002, Function | SmallTest | Level2)
 {
     RSScreenHDRCapability hdrCapability;
@@ -97,13 +95,13 @@ HWTEST_F(RSInterfacesTest, GetScreenHDRCapability002, Function | SmallTest | Lev
 }
 
 /*
-* Function: GetScreenType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenType
-*                  2. check ret
-*/
+ * Function: GetScreenType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenType
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenType001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -115,13 +113,13 @@ HWTEST_F(RSInterfacesTest, GetScreenType001, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetScreenType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenType with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenType with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenType002, Function | SmallTest | Level2)
 {
     RSScreenType type;
@@ -130,15 +128,15 @@ HWTEST_F(RSInterfacesTest, GetScreenType002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: SetVirtualScreenResolution/GetVirtualScreenResolution
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. Call CreateVirtualScreen, use normal parameters.
-*                  2. Use SetVirtualScreenResolution to change the width and height of virtualScreen
-*                  3. Use GetVirtualScreenResolution to get current width and height of virtualScreen
-*                  4. Check current width and height of virtualScreen
-*/
+ * Function: SetVirtualScreenResolution/GetVirtualScreenResolution
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Call CreateVirtualScreen, use normal parameters.
+ *                  2. Use SetVirtualScreenResolution to change the width and height of virtualScreen
+ *                  3. Use GetVirtualScreenResolution to get current width and height of virtualScreen
+ *                  4. Check current width and height of virtualScreen
+ */
 HWTEST_F(RSInterfacesTest, SetVirtualScreenResolution001, Function | SmallTest | Level2)
 {
     auto csurface = IConsumerSurface::Create();
@@ -151,8 +149,8 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenResolution001, Function | SmallTest |
     uint32_t newHeight = 1080;
     EXPECT_NE(psurface, nullptr);
 
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual5", defaultWidth, defaultHeight, psurface, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId =
+        rsInterfaces->CreateVirtualScreen("virtual5", defaultWidth, defaultHeight, psurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
 
     auto curVirtualScreenResolution = rsInterfaces->GetVirtualScreenResolution(virtualScreenId);
@@ -169,15 +167,15 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenResolution001, Function | SmallTest |
 }
 
 /*
-* Function: SetVirtualScreenPixelFormat/GetVirtualScreenPixelFormat
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. Call CreateVirtualScreen, use normal parameters.
-*                  2. Use SetVirtualScreenPixelFormat to set pixelFormat of virtualScreen
-*                  3. Use GetVirtualScreenPixelFormat to get current pixelFormat of virtualScreen
-*                  4. Check current pixelFormat of virtualScreen
-*/
+ * Function: SetVirtualScreenPixelFormat/GetVirtualScreenPixelFormat
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Call CreateVirtualScreen, use normal parameters.
+ *                  2. Use SetVirtualScreenPixelFormat to set pixelFormat of virtualScreen
+ *                  3. Use GetVirtualScreenPixelFormat to get current pixelFormat of virtualScreen
+ *                  4. Check current pixelFormat of virtualScreen
+ */
 HWTEST_F(RSInterfacesTest, SetVirtualScreenPixelFormat001, Function | SmallTest | Level2)
 {
     auto csurface = IConsumerSurface::Create();
@@ -189,8 +187,8 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenPixelFormat001, Function | SmallTest 
     GraphicPixelFormat pixelFormat = GRAPHIC_PIXEL_FMT_BGRA_8888;
     EXPECT_NE(psurface, nullptr);
 
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual5", defaultWidth, defaultHeight, psurface, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId =
+        rsInterfaces->CreateVirtualScreen("virtual5", defaultWidth, defaultHeight, psurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
 
     GraphicPixelFormat curPixelFormat;
@@ -226,8 +224,8 @@ HWTEST_F(RSInterfacesTest, SetVirtualMirrorScreenCanvasRotation001, Function | S
     uint32_t defaultHeight = 2772;
     EXPECT_NE(psurface, nullptr);
 
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual5", defaultWidth, defaultHeight, psurface, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId =
+        rsInterfaces->CreateVirtualScreen("virtual5", defaultWidth, defaultHeight, psurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
     EXPECT_EQ(rsInterfaces->SetVirtualMirrorScreenCanvasRotation(virtualScreenId, true), true);
     EXPECT_EQ(rsInterfaces->SetVirtualMirrorScreenCanvasRotation(virtualScreenId, false), true);
@@ -235,13 +233,13 @@ HWTEST_F(RSInterfacesTest, SetVirtualMirrorScreenCanvasRotation001, Function | S
 }
 
 /*
-* Function: GetAllScreenIds
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetAllScreenIds
-*                  2. check vector size
-*/
+ * Function: GetAllScreenIds
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetAllScreenIds
+ *                  2. check vector size
+ */
 HWTEST_F(RSInterfacesTest, GetAllScreenIds, Function | SmallTest | Level2)
 {
     auto csurface = IConsumerSurface::Create();
@@ -260,13 +258,13 @@ HWTEST_F(RSInterfacesTest, GetAllScreenIds, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetDefaultScreenId
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetDefaultScreenId
-*                  2. check ret
-*/
+ * Function: GetDefaultScreenId
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetDefaultScreenId
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetDefaultScreenId, Function | SmallTest | Level2)
 {
     ScreenId defaultScreenId = rsInterfaces->GetDefaultScreenId();
@@ -274,13 +272,13 @@ HWTEST_F(RSInterfacesTest, GetDefaultScreenId, Function | SmallTest | Level2)
 }
 
 /*
-* Function: CreateVirtualScreen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CreateVirtualScreen, use normal parameters.
-*                  2. check ret
-*/
+ * Function: CreateVirtualScreen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CreateVirtualScreen, use normal parameters.
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, CreateVirtualScreen001, Function | SmallTest | Level2)
 {
     auto csurface = IConsumerSurface::Create();
@@ -289,37 +287,35 @@ HWTEST_F(RSInterfacesTest, CreateVirtualScreen001, Function | SmallTest | Level2
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     EXPECT_NE(csurface, nullptr);
 
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual0", 320, 180, psurface, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen("virtual0", 320, 180, psurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
 
     rsInterfaces->RemoveVirtualScreen(virtualScreenId);
 }
 
 /*
-* Function: CreateVirtualScreen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CreateVirtualScreen, use nullptr surface
-*                  2. check ret
-*/
+ * Function: CreateVirtualScreen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CreateVirtualScreen, use nullptr surface
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, CreateVirtualScreen002, Function | SmallTest | Level2)
 {
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual0", 320, 180, nullptr, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen("virtual0", 320, 180, nullptr, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
     rsInterfaces->RemoveVirtualScreen(virtualScreenId);
 }
 
 /*
-* Function: CreateVirtualScreen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CreateVirtualScreen twice with the same surface
-*                  2. check ret
-*/
+ * Function: CreateVirtualScreen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CreateVirtualScreen twice with the same surface
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, CreateVirtualScreen003, Function | SmallTest | Level2)
 {
     auto csurface = IConsumerSurface::Create();
@@ -328,29 +324,28 @@ HWTEST_F(RSInterfacesTest, CreateVirtualScreen003, Function | SmallTest | Level2
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     EXPECT_NE(csurface, nullptr);
 
-    ScreenId virtualScreenId1 = rsInterfaces->CreateVirtualScreen(
-        "virtual1", 320, 180, psurface, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId1 =
+        rsInterfaces->CreateVirtualScreen("virtual1", 320, 180, psurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId1, INVALID_SCREEN_ID);
 
-    ScreenId virtualScreenId2 = rsInterfaces->CreateVirtualScreen(
-        "virtual2", 320, 180, psurface, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId2 =
+        rsInterfaces->CreateVirtualScreen("virtual2", 320, 180, psurface, INVALID_SCREEN_ID, -1);
     EXPECT_EQ(virtualScreenId2, INVALID_SCREEN_ID);
 
     rsInterfaces->RemoveVirtualScreen(virtualScreenId1);
 }
 
 /*
-* Function: CreateVirtualScreen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CreateVirtualScreen with other get/set funcs
-*                  2. check ret
-*/
+ * Function: CreateVirtualScreen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CreateVirtualScreen with other get/set funcs
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, CreateVirtualScreen004, Function | SmallTest | Level2)
 {
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual0", 320, 180, nullptr, INVALID_SCREEN_ID, -1);
+    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen("virtual0", 320, 180, nullptr, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
 
     auto supportedScreenModes = rsInterfaces->GetScreenSupportedModes(virtualScreenId);
@@ -375,28 +370,28 @@ HWTEST_F(RSInterfacesTest, CreateVirtualScreen004, Function | SmallTest | Level2
 }
 
 /*
-* Function: CreateVirtualScreen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: call CreateVirtualScreen with whiteList
-*/
+ * Function: CreateVirtualScreen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: call CreateVirtualScreen with whiteList
+ */
 HWTEST_F(RSInterfacesTest, CreateVirtualScreen005, Function | SmallTest | Level2)
 {
     std::vector<NodeId> whiteList = {};
-    ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
-        "virtual11", 320, 180, nullptr, INVALID_SCREEN_ID, -1, whiteList);
+    ScreenId virtualScreenId =
+        rsInterfaces->CreateVirtualScreen("virtual11", 320, 180, nullptr, INVALID_SCREEN_ID, -1, whiteList);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
 }
 
 /*
-* Function: GetScreenSupportedModes
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedModes
-*                  2. check ret
-*/
+ * Function: GetScreenSupportedModes
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedModes
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedModes001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -407,13 +402,13 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedModes001, Function | SmallTest | Le
 }
 
 /*
-* Function: GetScreenSupportedModes
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedModes with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenSupportedModes
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedModes with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedModes002, Function | SmallTest | Level2)
 {
     auto supportedScreenModes = rsInterfaces->GetScreenSupportedModes(INVALID_SCREEN_ID);
@@ -421,13 +416,13 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedModes002, Function | SmallTest | Le
 }
 
 /*
-* Function: SetScreenActiveMode
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenActiveMode
-*                  2. check
-*/
+ * Function: SetScreenActiveMode
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenActiveMode
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, SetScreenActiveMode001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -438,18 +433,18 @@ HWTEST_F(RSInterfacesTest, SetScreenActiveMode001, Function | SmallTest | Level2
     auto modeInfo = rsInterfaces->GetScreenActiveMode(screenId);
     EXPECT_EQ(modeInfo.GetScreenModeId(), 0);
 
-    //restore the former mode
+    // restore the former mode
     rsInterfaces->SetScreenActiveMode(screenId, formerModeInfo.GetScreenModeId());
 }
 
 /*
-* Function: SetScreenActiveMode
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenActiveMode
-*                  2. check
-*/
+ * Function: SetScreenActiveMode
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenActiveMode
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, SetScreenActiveMode002, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -463,18 +458,18 @@ HWTEST_F(RSInterfacesTest, SetScreenActiveMode002, Function | SmallTest | Level2
     auto modeInfo = rsInterfaces->GetScreenActiveMode(screenId);
     EXPECT_EQ(modeInfo.GetScreenModeId(), 0);
 
-    //restore the former mode
+    // restore the former mode
     rsInterfaces->SetScreenActiveMode(screenId, formerModeInfo.GetScreenModeId());
 }
 
 /*
-* Function: GetScreenActiveMode
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenActiveMode
-*                  2. check
-*/
+ * Function: GetScreenActiveMode
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenActiveMode
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenActiveMode001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -488,18 +483,18 @@ HWTEST_F(RSInterfacesTest, GetScreenActiveMode001, Function | SmallTest | Level2
     EXPECT_NE(modeInfo.GetScreenHeight(), -1);
     EXPECT_NE(modeInfo.GetScreenWidth(), -1);
 
-    //restore the former mode
+    // restore the former mode
     rsInterfaces->SetScreenActiveMode(screenId, formerModeInfo.GetScreenModeId());
 }
 
 /*
-* Function: GetScreenActiveMode
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenActiveMode with INVALID_SCREEN_ID
-*                  2. check
-*/
+ * Function: GetScreenActiveMode
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenActiveMode with INVALID_SCREEN_ID
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenActiveMode002, Function | SmallTest | Level2)
 {
     auto modeInfo = rsInterfaces->GetScreenActiveMode(INVALID_SCREEN_ID);
@@ -508,13 +503,13 @@ HWTEST_F(RSInterfacesTest, GetScreenActiveMode002, Function | SmallTest | Level2
 }
 
 /*
-* Function: SetScreenPowerStatus
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenPowerStatus with INVALID_SCREEN_ID
-*                  2. check
-*/
+ * Function: SetScreenPowerStatus
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenPowerStatus with INVALID_SCREEN_ID
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, SetScreenPowerStatus001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -524,13 +519,13 @@ HWTEST_F(RSInterfacesTest, SetScreenPowerStatus001, Function | SmallTest | Level
 }
 
 /*
-* Function: SetScreenPowerStatus
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenPowerStatus with value of POWER_STATUS_ON
-*                  2. check
-*/
+ * Function: SetScreenPowerStatus
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenPowerStatus with value of POWER_STATUS_ON
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, SetScreenPowerStatus002, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -543,13 +538,13 @@ HWTEST_F(RSInterfacesTest, SetScreenPowerStatus002, Function | SmallTest | Level
 }
 
 /*
-* Function: GetScreenPowerStatus
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenPowerStatus when set POWER_STATUS_ON
-*                  2. check
-*/
+ * Function: GetScreenPowerStatus
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenPowerStatus when set POWER_STATUS_ON
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenPowerStatus001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -562,13 +557,13 @@ HWTEST_F(RSInterfacesTest, GetScreenPowerStatus001, Function | SmallTest | Level
 }
 
 /*
-* Function: GetScreenPowerStatus
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenPowerStatus when INVALID screenID
-*                  2. check
-*/
+ * Function: GetScreenPowerStatus
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenPowerStatus when INVALID screenID
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenPowerStatus002, Function | SmallTest | Level2)
 {
     auto powerStatus = rsInterfaces->GetScreenPowerStatus(INVALID_SCREEN_ID);
@@ -576,13 +571,13 @@ HWTEST_F(RSInterfacesTest, GetScreenPowerStatus002, Function | SmallTest | Level
 }
 
 /*
-* Function: GetScreenCapability
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenCapability
-*                  2. check
-*/
+ * Function: GetScreenCapability
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenCapability
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenCapability001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -593,13 +588,13 @@ HWTEST_F(RSInterfacesTest, GetScreenCapability001, Function | SmallTest | Level2
 }
 
 /*
-* Function: GetScreenCapability
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenCapability with INVALID_SCREEN_ID
-*                  2. check
-*/
+ * Function: GetScreenCapability
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenCapability with INVALID_SCREEN_ID
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenCapability002, Function | SmallTest | Level2)
 {
     auto screenCapability = rsInterfaces->GetScreenCapability(INVALID_SCREEN_ID);
@@ -608,13 +603,13 @@ HWTEST_F(RSInterfacesTest, GetScreenCapability002, Function | SmallTest | Level2
 }
 
 /*
-* Function: GetScreenData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenData
-*                  2. check
-*/
+ * Function: GetScreenData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenData
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenData001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -634,13 +629,13 @@ HWTEST_F(RSInterfacesTest, GetScreenData001, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetScreenData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenData with INVALID_SCREEN_ID
-*                  2. check
-*/
+ * Function: GetScreenData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenData with INVALID_SCREEN_ID
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenData002, Function | SmallTest | Level2)
 {
     auto screenData = rsInterfaces->GetScreenData(INVALID_SCREEN_ID);
@@ -656,13 +651,13 @@ HWTEST_F(RSInterfacesTest, GetScreenData002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: SetScreenBacklight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenBacklight with value:50
-*                  2. check
-*/
+ * Function: SetScreenBacklight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenBacklight with value:50
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, SetScreenBacklight001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -674,13 +669,13 @@ HWTEST_F(RSInterfacesTest, SetScreenBacklight001, Function | SmallTest | Level2)
 }
 
 /*
-* Function: SetScreenBacklight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenBacklight with value:100
-*                  2. check
-*/
+ * Function: SetScreenBacklight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenBacklight with value:100
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, SetScreenBacklight002, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -692,13 +687,13 @@ HWTEST_F(RSInterfacesTest, SetScreenBacklight002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetScreenBacklight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenBacklight with value: 50
-*                  2. check
-*/
+ * Function: GetScreenBacklight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenBacklight with value: 50
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenBacklight001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -710,13 +705,13 @@ HWTEST_F(RSInterfacesTest, GetScreenBacklight001, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetScreenBacklight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenBacklight INVALID_SCREEN_ID
-*                  2. check
-*/
+ * Function: GetScreenBacklight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenBacklight INVALID_SCREEN_ID
+ *                  2. check
+ */
 HWTEST_F(RSInterfacesTest, GetScreenBacklight002, Function | SmallTest | Level2)
 {
     auto backLight = rsInterfaces->GetScreenBacklight(INVALID_SCREEN_ID);
@@ -724,13 +719,13 @@ HWTEST_F(RSInterfacesTest, GetScreenBacklight002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: SetScreenChangeCallback
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenChangeCallback
-*                  2. wait 2s and check the ret
-*/
+ * Function: SetScreenChangeCallback
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenChangeCallback
+ *                  2. wait 2s and check the ret
+ */
 HWTEST_F(RSInterfacesTest, SetScreenChangeCallback, Function | SmallTest | Level2)
 {
     ScreenId screenId = INVALID_SCREEN_ID;
@@ -754,13 +749,13 @@ HWTEST_F(RSInterfacesTest, SetScreenChangeCallback, Function | SmallTest | Level
 }
 
 /*
-* Function: GetScreenSupportedColorGamuts
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedColorGamuts with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenSupportedColorGamuts
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedColorGamuts with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedColorGamuts002, Function | SmallTest | Level2)
 {
     std::vector<ScreenColorGamut> modes;
@@ -769,14 +764,14 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedColorGamuts002, Function | SmallTes
 }
 
 /*
-* Function: GetScreenSupportedMetaDataKeys
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedMetaDataKeys
-*                  2. check ret
-* @tc.require: IssueI5KGK4
-*/
+ * Function: GetScreenSupportedMetaDataKeys
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedMetaDataKeys
+ *                  2. check ret
+ * @tc.require: IssueI5KGK4
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedMetaDataKeys001, Function | SmallTest | Level2)
 {
     auto screenId = rsInterfaces->GetDefaultScreenId();
@@ -788,14 +783,14 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedMetaDataKeys001, Function | SmallTe
 }
 
 /*
-* Function: GetScreenSupportedMetaDataKeys
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedMetaDataKeys with INVALID_SCREEN_ID
-*                  2. check ret
-* @tc.require: IssueI5KGK4
-*/
+ * Function: GetScreenSupportedMetaDataKeys
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedMetaDataKeys with INVALID_SCREEN_ID
+ *                  2. check ret
+ * @tc.require: IssueI5KGK4
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedMetaDataKeys002, Function | SmallTest | Level2)
 {
     std::vector<ScreenHDRMetadataKey> keys;
@@ -804,13 +799,13 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedMetaDataKeys002, Function | SmallTe
 }
 
 /*
-* Function: GetScreenColorGamut
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenColorGamut with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenColorGamut
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenColorGamut with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenColorGamut002, Function | SmallTest | Level2)
 {
     ScreenColorGamut mode = ScreenColorGamut::COLOR_GAMUT_INVALID;
@@ -819,13 +814,13 @@ HWTEST_F(RSInterfacesTest, GetScreenColorGamut002, Function | SmallTest | Level2
 }
 
 /*
-* Function: SetScreenColorGamut
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenColorGamut with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: SetScreenColorGamut
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenColorGamut with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, SetScreenColorGamut002, Function | SmallTest | Level2)
 {
     int ret = rsInterfaces->SetScreenColorGamut(INVALID_SCREEN_ID, 0);
@@ -833,13 +828,13 @@ HWTEST_F(RSInterfacesTest, SetScreenColorGamut002, Function | SmallTest | Level2
 }
 
 /*
-* Function: GetScreenSupportedHDRFormats
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedHDRFormats with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenSupportedHDRFormats
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedHDRFormats with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedHDRFormats002, Function | SmallTest | Level2)
 {
     std::vector<ScreenHDRFormat> hdrFormats;
@@ -848,13 +843,13 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedHDRFormats002, Function | SmallTest
 }
 
 /*
-* Function: GetScreenHDRFormat
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenHDRFormat with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenHDRFormat
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenHDRFormat with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenHDRFormat002, Function | SmallTest | Level2)
 {
     ScreenHDRFormat hdrFormat = ScreenHDRFormat::NOT_SUPPORT_HDR;
@@ -863,13 +858,13 @@ HWTEST_F(RSInterfacesTest, GetScreenHDRFormat002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: SetScreenHDRFormat
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenHDRFormat with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: SetScreenHDRFormat
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenHDRFormat with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, SetScreenHDRFormat002, Function | SmallTest | Level2)
 {
     int ret = rsInterfaces->SetScreenHDRFormat(INVALID_SCREEN_ID, 0);
@@ -877,13 +872,13 @@ HWTEST_F(RSInterfacesTest, SetScreenHDRFormat002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetScreenSupportedColorSpaces
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenSupportedColorSpaces with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenSupportedColorSpaces
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenSupportedColorSpaces with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenSupportedColorSpaces002, Function | SmallTest | Level2)
 {
     std::vector<GraphicCM_ColorSpaceType> colorSpaces;
@@ -892,13 +887,13 @@ HWTEST_F(RSInterfacesTest, GetScreenSupportedColorSpaces002, Function | SmallTes
 }
 
 /*
-* Function: GetScreenColorSpace
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenColorSpace with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenColorSpace
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenColorSpace with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenColorSpace002, Function | SmallTest | Level2)
 {
     GraphicCM_ColorSpaceType colorSpace = GraphicCM_ColorSpaceType::GRAPHIC_CM_SRGB_FULL;
@@ -907,28 +902,28 @@ HWTEST_F(RSInterfacesTest, GetScreenColorSpace002, Function | SmallTest | Level2
 }
 
 /*
-* Function: SetScreenColorSpace
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenColorSpace with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: SetScreenColorSpace
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenColorSpace with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, SetScreenColorSpace002, Function | SmallTest | Level2)
 {
-    int ret = rsInterfaces->SetScreenColorSpace(
-        INVALID_SCREEN_ID, GraphicCM_ColorSpaceType::GRAPHIC_CM_COLORSPACE_NONE);
+    int ret =
+        rsInterfaces->SetScreenColorSpace(INVALID_SCREEN_ID, GraphicCM_ColorSpaceType::GRAPHIC_CM_COLORSPACE_NONE);
     EXPECT_EQ(ret, StatusCode::SCREEN_NOT_FOUND);
 }
 
 /*
-* Function: SetScreenGamutMap
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenGamutMap with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: SetScreenGamutMap
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenGamutMap with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, SetScreenGamutMap002, Function | SmallTest | Level2)
 {
     ScreenGamutMap gamutMap = ScreenGamutMap::GAMUT_MAP_CONSTANT;
@@ -937,13 +932,13 @@ HWTEST_F(RSInterfacesTest, SetScreenGamutMap002, Function | SmallTest | Level2)
 }
 
 /*
-* Function: GetScreenGamutMap
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetScreenGamutMap with INVALID_SCREEN_ID
-*                  2. check ret
-*/
+ * Function: GetScreenGamutMap
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetScreenGamutMap with INVALID_SCREEN_ID
+ *                  2. check ret
+ */
 HWTEST_F(RSInterfacesTest, GetScreenGamutMap002, Function | SmallTest | Level2)
 {
     ScreenGamutMap gamutMap = ScreenGamutMap::GAMUT_MAP_CONSTANT;
@@ -976,7 +971,7 @@ HWTEST_F(RSInterfacesTest, ScreenGamutMap_001, Function | SmallTest | Level2)
 HWTEST_F(RSInterfacesTest, RegisterOcclusionChangeCallback_Test, Function | SmallTest | Level2)
 {
     ASSERT_NE(rsInterfaces, nullptr);
-    OcclusionChangeCallback cb = [](std::shared_ptr<RSOcclusionData> data){};
+    OcclusionChangeCallback cb = [](std::shared_ptr<RSOcclusionData> data) {};
     int32_t ret = rsInterfaces->RegisterOcclusionChangeCallback(cb);
     ASSERT_EQ(ret, 0);
 }
@@ -1017,9 +1012,9 @@ HWTEST_F(RSInterfacesTest, GetScreenCurrentRefreshRate001, Function | SmallTest 
     rsInterfaces->SyncFrameRateRange(id, range, 0);
     auto modeInfo = rsInterfaces->GetScreenActiveMode(screenId);
     rsInterfaces->SetScreenRefreshRate(screenId, 0, modeInfo.GetScreenRefreshRate());
-    uint32_t currentRate = rsInterfaces-> GetScreenCurrentRefreshRate(screenId);
+    uint32_t currentRate = rsInterfaces->GetScreenCurrentRefreshRate(screenId);
     EXPECT_EQ(modeInfo.GetScreenRefreshRate(), currentRate);
-    //restore the former rate
+    // restore the former rate
     rsInterfaces->SetScreenRefreshRate(screenId, 0, formerRate);
 }
 
@@ -1056,14 +1051,14 @@ HWTEST_F(RSInterfacesTest, SetScreenRefreshRate001, Function | SmallTest | Level
             }
         }
     }
-    
+
     if (ifSupported) {
         EXPECT_GE(currentRate, rateToSet);
     } else {
         EXPECT_NE(currentRate, rateToSet);
     }
 
-    //restore the former rate
+    // restore the former rate
     rsInterfaces->SetScreenRefreshRate(screenId, 0, formerRate);
 }
 
@@ -1085,7 +1080,7 @@ HWTEST_F(RSInterfacesTest, SetScreenRefreshRate002, Function | SmallTest | Level
     uint32_t currentRate = rsInterfaces->GetScreenCurrentRefreshRate(screenId);
     EXPECT_NE(currentRate, rateToSet);
 
-    //restore the former rate
+    // restore the former rate
     rsInterfaces->SetScreenRefreshRate(screenId, 0, formerRate);
 }
 
@@ -1123,7 +1118,7 @@ HWTEST_F(RSInterfacesTest, SetScreenRefreshRate003, Function | SmallTest | Level
         EXPECT_GE(currentRate, standardRate);
     }
 
-    //restore the former rate
+    // restore the former rate
     rsInterfaces->SetScreenRefreshRate(screenId, 0, formerRate);
 }
 
@@ -1142,7 +1137,7 @@ HWTEST_F(RSInterfacesTest, SetRefreshRateMode001, Function | SmallTest | Level2)
     uint32_t newRate = 0;
     uint32_t standardRate = 60;
 
-    //find a supported rate which not equal to formerRate
+    // find a supported rate which not equal to formerRate
     auto supportedRates = rsInterfaces->GetScreenSupportedRefreshRates(screenId);
     for (auto rateIter : supportedRates) {
         if (rateIter < 0) {
@@ -1160,7 +1155,7 @@ HWTEST_F(RSInterfacesTest, SetRefreshRateMode001, Function | SmallTest | Level2)
         uint32_t currentRate = rsInterfaces->GetScreenCurrentRefreshRate(screenId);
         EXPECT_GE(currentRate, standardRate);
 
-        //restore the former rate
+        // restore the former rate
         rsInterfaces->SetScreenRefreshRate(screenId, 0, formerRate);
     }
 }
@@ -1174,7 +1169,7 @@ HWTEST_F(RSInterfacesTest, SetRefreshRateMode001, Function | SmallTest | Level2)
 HWTEST_F(RSInterfacesTest, RegisterHgmRefreshRateUpdateCallback_Test, Function | SmallTest | Level2)
 {
     ASSERT_NE(rsInterfaces, nullptr);
-    HgmRefreshRateUpdateCallback cb = [](int32_t refreshRate){};
+    HgmRefreshRateUpdateCallback cb = [](int32_t refreshRate) {};
     int32_t ret = rsInterfaces->RegisterHgmRefreshRateUpdateCallback(cb);
     ASSERT_EQ(ret, 0);
 }
@@ -1201,7 +1196,7 @@ HWTEST_F(RSInterfacesTest, UnRegisterHgmRefreshRateUpdateCallback_Test, Function
 HWTEST_F(RSInterfacesTest, RegisterHgmConfigChangeCallback_Test, Function | SmallTest | Level2)
 {
     ASSERT_NE(rsInterfaces, nullptr);
-    HgmConfigChangeCallback cb = [](std::shared_ptr<RSHgmConfigData> data){};
+    HgmConfigChangeCallback cb = [](std::shared_ptr<RSHgmConfigData> data) {};
     int32_t ret = rsInterfaces->RegisterHgmConfigChangeCallback(cb);
     ASSERT_EQ(ret, 0);
 }
@@ -1249,7 +1244,7 @@ HWTEST_F(RSInterfacesTest, NotifyRefreshRateEvent001, Function | SmallTest | Lev
     constexpr int32_t minFps = 1;
     ASSERT_NE(rsInterfaces, nullptr);
     EventInfo addVote = { "VOTER_VIDEO", true, minFps, maxFps };
-    EventInfo delVote = { "VOTER_VIDEO", false};
+    EventInfo delVote = { "VOTER_VIDEO", false };
     rsInterfaces->NotifyRefreshRateEvent(addVote);
     rsInterfaces->NotifyRefreshRateEvent(delVote);
     ASSERT_NE(rsInterfaces, nullptr);
@@ -1293,7 +1288,7 @@ HWTEST_F(RSInterfacesTest, NotifyDynamicModeEvent001, Function | SmallTest | Lev
 HWTEST_F(RSInterfacesTest, RegisterHgmRefreshRateModeChangeCallback_Test, Function | SmallTest | Level2)
 {
     ASSERT_NE(rsInterfaces, nullptr);
-    HgmRefreshRateModeChangeCallback cb = [](int32_t refreshRateMode){};
+    HgmRefreshRateModeChangeCallback cb = [](int32_t refreshRateMode) {};
     int32_t ret = rsInterfaces->RegisterHgmRefreshRateModeChangeCallback(cb);
     ASSERT_EQ(ret, 0);
 }
@@ -1308,14 +1303,14 @@ HWTEST_F(RSInterfacesTest, RegisterHgmRefreshRateModeChangeCallback001, Function
 {
     ASSERT_NE(rsInterfaces, nullptr);
     int32_t savedModeName = -2;
-    HgmRefreshRateModeChangeCallback cb = [&](int32_t refreshRateModeName){ savedModeName = refreshRateModeName; };
+    HgmRefreshRateModeChangeCallback cb = [&](int32_t refreshRateModeName) { savedModeName = refreshRateModeName; };
     int32_t ret = rsInterfaces->RegisterHgmRefreshRateModeChangeCallback(cb);
     ASSERT_EQ(ret, 0);
 
     rsInterfaces->SetRefreshRateMode(-1);
     ASSERT_EQ(savedModeName, -1);
 
-    for (int32_t mode : {1, 2, 3}) {
+    for (int32_t mode : { 1, 2, 3 }) {
         rsInterfaces->SetRefreshRateMode(mode);
         ASSERT_NE(savedModeName, mode);
     }
@@ -1460,12 +1455,10 @@ HWTEST_F(RSInterfacesTest, CreatePixelMapFromSurfaceId001, Function | SmallTest 
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
     };
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = 0x100,
-            .h = 0x100,
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = 0x100,
+                                          .h = 0x100,
+                                      } };
     GSError ret = pSurface->RequestBuffer(buffer, releaseFence, requestConfig);
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
@@ -1565,7 +1558,7 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenBlackList_Test, Function | SmallTest 
         "virtualScreen0", defaultWidth, defaultHeight, pSurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
 
-    std::vector<NodeId> blackList = {1, 2, 3};
+    std::vector<NodeId> blackList = { 1, 2, 3 };
     int32_t ret = rsInterfaces->SetVirtualScreenBlackList(virtualScreenId, blackList);
     ASSERT_EQ(ret, 0);
 }
@@ -1677,13 +1670,13 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenSecurityExemptionList_002, Function |
     auto producer = cSurface->GetProducer();
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     EXPECT_NE(pSurface, nullptr);
-    uint32_t defaultWidth = 720;  // width value for test
-    uint32_t defaultHeight = 1280;  // height value for test
+    uint32_t defaultWidth = 720;   // width value for test
+    uint32_t defaultHeight = 1280; // height value for test
     ASSERT_NE(rsInterfaces, nullptr);
     ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
         "VirtualScreenStatus0", defaultWidth, defaultHeight, pSurface, INVALID_SCREEN_ID, -1);
     EXPECT_NE(virtualScreenId, INVALID_SCREEN_ID);
-    std::vector<NodeId> securityExemptionList = {1, 2, 3};  // 1,2,3 NodeId for test
+    std::vector<NodeId> securityExemptionList = { 1, 2, 3 }; // 1,2,3 NodeId for test
     int32_t res = rsInterfaces->SetVirtualScreenSecurityExemptionList(virtualScreenId, securityExemptionList);
     EXPECT_EQ(res, RS_CONNECTION_ERROR); // Unable to access IPC due to lack of permissions.
 }
@@ -1701,8 +1694,8 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenSecurityExemptionList_003, Function |
     auto producer = cSurface->GetProducer();
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     EXPECT_NE(pSurface, nullptr);
-    uint32_t defaultWidth = 720;  // width value for test
-    uint32_t defaultHeight = 1280;  // height value for test
+    uint32_t defaultWidth = 720;   // width value for test
+    uint32_t defaultHeight = 1280; // height value for test
     ASSERT_NE(rsInterfaces, nullptr);
     ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
         "VirtualScreenStatus0", defaultWidth, defaultHeight, pSurface, INVALID_SCREEN_ID, -1);
@@ -1725,8 +1718,8 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenSecurityExemptionList_004, Function |
     auto producer = cSurface->GetProducer();
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     EXPECT_NE(pSurface, nullptr);
-    uint32_t defaultWidth = 720;  // width value for test
-    uint32_t defaultHeight = 1280;  // height value for test
+    uint32_t defaultWidth = 720;   // width value for test
+    uint32_t defaultHeight = 1280; // height value for test
     ASSERT_NE(rsInterfaces, nullptr);
     ScreenId virtualScreenId = rsInterfaces->CreateVirtualScreen(
         "VirtualScreenStatus0", defaultWidth, defaultHeight, pSurface, INVALID_SCREEN_ID, -1);

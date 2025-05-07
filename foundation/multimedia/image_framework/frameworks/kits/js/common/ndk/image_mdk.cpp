@@ -75,8 +75,8 @@ int32_t OH_Image_Format(const ImageNative* native, int32_t* format)
 }
 
 MIDK_EXPORT
-int32_t OH_Image_GetComponent(const ImageNative* native, int32_t componentType,
-    struct OhosImageComponent* componentNative)
+int32_t OH_Image_GetComponent(
+    const ImageNative* native, int32_t componentType, struct OhosImageComponent* componentNative)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_JNI_ENV_ABNORMAL;

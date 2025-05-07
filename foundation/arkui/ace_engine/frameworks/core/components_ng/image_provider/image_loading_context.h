@@ -193,7 +193,7 @@ private:
     {
         return dstSize_.IsPositive() && dstSize != dstSize_;
     }
-    
+
     ImageSourceInfo src_;
     RefPtr<ImageStateManager> stateManager_;
     RefPtr<ImageObject> imageObj_;
@@ -204,7 +204,7 @@ private:
     LoadNotifier notifiers_;
 
     // the container of the creator thread of this image loading context
-    const int32_t containerId_ {0};
+    const int32_t containerId_ { 0 };
 
     bool autoResize_ = true;
     bool syncLoad_ = false;

@@ -23,9 +23,9 @@ std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface()
     return std::make_shared<SurfaceCapiMock>();
 }
 
-std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface(sptr<Surface> &surface)
+std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface(sptr<Surface>& surface)
 {
-    OHNativeWindow *window = CreateNativeWindowFromSurface(&surface);
+    OHNativeWindow* window = CreateNativeWindowFromSurface(&surface);
     return std::make_shared<SurfaceCapiMock>(window);
 }
 
@@ -37,7 +37,7 @@ SurfaceCapiMock::~SurfaceCapiMock()
     }
 }
 
-OHNativeWindow *SurfaceCapiMock::GetSurface()
+OHNativeWindow* SurfaceCapiMock::GetSurface()
 {
     return nativeWindow_;
 }

@@ -25,8 +25,7 @@
 using namespace std;
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioVolumeKeyEvent::NapiAudioVolumeKeyEvent(napi_env env)
-    :env_(env)
+NapiAudioVolumeKeyEvent::NapiAudioVolumeKeyEvent(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioVolumeKeyEvent::Constructor");
 }
@@ -41,8 +40,8 @@ void NapiAudioVolumeKeyEvent::OnVolumeKeyEvent(VolumeEvent volumeEvent)
     std::lock_guard<std::mutex> lock(mutex_);
     AUDIO_INFO_LOG("OnVolumeKeyEvent is called volumeType=%{public}d, volumeLevel=%{public}d, isUpdateUi=%{public}d",
         volumeEvent.volumeType, volumeEvent.volume, volumeEvent.updateUi);
-    CHECK_AND_RETURN_LOG(audioVolumeKeyEventJsCallback_ != nullptr,
-        "NapiAudioVolumeKeyEvent:No JS callback registered return");
+    CHECK_AND_RETURN_LOG(
+        audioVolumeKeyEventJsCallback_ != nullptr, "NapiAudioVolumeKeyEvent:No JS callback registered return");
     std::unique_ptr<AudioVolumeKeyEventJsCallback> cb = std::make_unique<AudioVolumeKeyEventJsCallback>();
     CHECK_AND_RETURN_LOG(cb != nullptr, "No memory");
     cb->callback = audioVolumeKeyEventJsCallback_;
@@ -56,14 +55,14 @@ void NapiAudioVolumeKeyEvent::OnVolumeKeyEvent(VolumeEvent volumeEvent)
     return OnJsCallbackVolumeEvent(cb);
 }
 
-void NapiAudioVolumeKeyEvent::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiAudioVolumeKeyEvent::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
     const int32_t refCount = 1;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "NapiAudioVolumeKeyEvent: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "NapiAudioVolumeKeyEvent: creating reference for callback fail");
     callback_ = callback;
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     if (callbackName == VOLUME_KEY_EVENT_CALLBACK_NAME) {
@@ -73,20 +72,17 @@ void NapiAudioVolumeKeyEvent::SaveCallbackReference(const std::string &callbackN
     }
 }
 
-void NapiAudioVolumeKeyEvent::OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolumeKeyEventJsCallback> &jsCb)
+void NapiAudioVolumeKeyEvent::OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolumeKeyEventJsCallback>& jsCb)
 {
     if (jsCb.get() == nullptr) {
         AUDIO_ERR_LOG("OnJsCallbackVolumeEvent: jsCb.get() is null");
         return;
     }
 
-    AudioVolumeKeyEventJsCallback *event = jsCb.get();
+    AudioVolumeKeyEventJsCallback* event = jsCb.get();
     auto task = [event]() {
         std::shared_ptr<AudioVolumeKeyEventJsCallback> context(
-            static_cast<AudioVolumeKeyEventJsCallback*>(event),
-            [](AudioVolumeKeyEventJsCallback* ptr) {
-                delete ptr;
-        });
+            static_cast<AudioVolumeKeyEventJsCallback*>(event), [](AudioVolumeKeyEventJsCallback* ptr) { delete ptr; });
         CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
         std::string request = event->callbackName;
         CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -99,8 +95,8 @@ void NapiAudioVolumeKeyEvent::OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolum
         do {
             napi_value jsCallback = nullptr;
             napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-                request.c_str());
+            CHECK_AND_BREAK_LOG(
+                nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
             napi_value args[ARGS_ONE] = { nullptr };
             NapiParamUtils::SetValueVolumeEvent(env, event->volumeEvent, args[PARAM0]);
             CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
@@ -109,8 +105,7 @@ void NapiAudioVolumeKeyEvent::OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolum
             const size_t argCount = ARGS_ONE;
             napi_value result = nullptr;
             nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call volumeChange callback",
-                request.c_str());
+            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call volumeChange callback", request.c_str());
         } while (0);
         napi_close_handle_scope(env, scope);
     };
@@ -128,8 +123,8 @@ bool NapiAudioVolumeKeyEvent::ContainSameJsCallback(napi_value args)
 
     napi_get_reference_value(env_, callback_, &copyValue);
     CHECK_AND_RETURN_RET_LOG(args != nullptr, false, "args is nullptr");
-    CHECK_AND_RETURN_RET_LOG(napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok, false,
-        "Get napi_strict_equals failed");
+    CHECK_AND_RETURN_RET_LOG(
+        napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok, false, "Get napi_strict_equals failed");
 
     return isEquals;
 }

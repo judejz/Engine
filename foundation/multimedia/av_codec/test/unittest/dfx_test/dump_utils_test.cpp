@@ -24,18 +24,18 @@ using namespace OHOS::Media;
 
 namespace {
 constexpr uint32_t DUMP_INVALID_INDEX = 0x00'00'00'00;
-constexpr uint32_t DUMP_VALID_INDEX_LEVEL_1   = 0x01'00'00'00;
-constexpr uint32_t DUMP_VALID_INDEX_LEVEL_2   = 0x01'01'00'00;
-constexpr uint32_t DUMP_VALID_INDEX_LEVEL_3   = 0x01'01'01'00;
-constexpr uint32_t DUMP_VALID_INDEX_LEVEL_4   = 0x01'01'01'01;
-constexpr char     DUMP_INT32_KEY[]           = "Int32_key";
-constexpr char     DUMP_INT64_KEY[]           = "Int64_key";
-constexpr char     DUMP_FLOAT_KEY[]           = "Float_key";
-constexpr char     DUMP_DOUBLE_KEY[]          = "Double_key";
-constexpr char     DUMP_STRING_KEY[]          = "String_key";
-constexpr char     DUMP_ADDR_KEY[]            = "Addr_key";
-constexpr char     DUMP_UNEXIST_KEY[]         = "Unexist_key";
-}
+constexpr uint32_t DUMP_VALID_INDEX_LEVEL_1 = 0x01'00'00'00;
+constexpr uint32_t DUMP_VALID_INDEX_LEVEL_2 = 0x01'01'00'00;
+constexpr uint32_t DUMP_VALID_INDEX_LEVEL_3 = 0x01'01'01'00;
+constexpr uint32_t DUMP_VALID_INDEX_LEVEL_4 = 0x01'01'01'01;
+constexpr char DUMP_INT32_KEY[] = "Int32_key";
+constexpr char DUMP_INT64_KEY[] = "Int64_key";
+constexpr char DUMP_FLOAT_KEY[] = "Float_key";
+constexpr char DUMP_DOUBLE_KEY[] = "Double_key";
+constexpr char DUMP_STRING_KEY[] = "String_key";
+constexpr char DUMP_ADDR_KEY[] = "Addr_key";
+constexpr char DUMP_UNEXIST_KEY[] = "Unexist_key";
+} // namespace
 
 namespace OHOS::MediaAVCodec {
 class DumpUtilsTestSuilt : public testing::Test {
@@ -46,7 +46,7 @@ public:
     void TearDown(void) {};
 };
 
-int32_t DumpString(AVCodecDumpControler &controler)
+int32_t DumpString(AVCodecDumpControler& controler)
 {
     std::string dumpString;
     int32_t ret = controler.GetDumpString(dumpString);
@@ -61,7 +61,7 @@ HWTEST_F(DumpUtilsTestSuilt, ADD_INFO_TEST, TestSize.Level1)
     // Test for normal usage
     int32_t ret = controler.AddInfo(DUMP_VALID_INDEX_LEVEL_1, "Name", "Value");
     ASSERT_EQ(ret, AVCS_ERR_OK);
-    
+
     // Test for invalid dump index
     ret = controler.AddInfo(DUMP_INVALID_INDEX, "Name", "Value");
     ASSERT_EQ(ret, AVCS_ERR_INVALID_VAL);
@@ -87,8 +87,8 @@ HWTEST_F(DumpUtilsTestSuilt, ADD_INFO_FROM_FORMAT_TEST, TestSize.Level1)
     format.PutFloatValue(DUMP_FLOAT_KEY, 0);
     format.PutDoubleValue(DUMP_DOUBLE_KEY, 0);
     format.PutStringValue(DUMP_STRING_KEY, "Value");
-    format.PutBuffer(DUMP_ADDR_KEY, reinterpret_cast<uint8_t *>(&controler), sizeof(AVCodecDumpControler));
-    
+    format.PutBuffer(DUMP_ADDR_KEY, reinterpret_cast<uint8_t*>(&controler), sizeof(AVCodecDumpControler));
+
     // Test for set invalid key
     int32_t ret = controler.AddInfoFromFormat(DUMP_VALID_INDEX_LEVEL_2, format, "", "Name");
     ASSERT_EQ(ret, AVCS_ERR_INVALID_VAL);
@@ -130,9 +130,7 @@ HWTEST_F(DumpUtilsTestSuilt, ADD_INFO_FROM_FORMAT_WITH_MAPPING_TEST, TestSize.Le
     AVCodecDumpControler controler;
     Format format;
     format.PutIntValue(DUMP_INT32_KEY, 0);
-    std::map<int32_t, const std::string> valueMap = {
-        {0, "Value"}
-    };
+    std::map<int32_t, const std::string> valueMap = { { 0, "Value" } };
 
     // Test for set normal usage
     int32_t ret =
@@ -161,4 +159,4 @@ HWTEST_F(DumpUtilsTestSuilt, GET_DUMP_STRING_TEST, TestSize.Level1)
     ret = DumpString(controler);
     ASSERT_EQ(ret, AVCS_ERR_OK);
 }
-}
+} // namespace OHOS::MediaAVCodec

@@ -28,43 +28,43 @@ struct NetworkType {
 
 class NetworkObserver : public NetConnCallbackStub {
 public:
-    int32_t NetAvailable(sptr<NetHandle> &netHandle) override;
+    int32_t NetAvailable(sptr<NetHandle>& netHandle) override;
 
-    int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) override;
+    int32_t NetCapabilitiesChange(sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap) override;
 
-    int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info) override;
+    int32_t NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info) override;
 
-    int32_t NetLost(sptr<NetHandle> &netHandle) override;
+    int32_t NetLost(sptr<NetHandle>& netHandle) override;
 
     int32_t NetUnavailable() override;
 
-    int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked) override;
+    int32_t NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked) override;
 
-    void SetManager(EventManager *manager);
+    void SetManager(EventManager* manager);
 
 private:
-    template <napi_value (*MakeJsValue)(napi_env, NetworkType *)>
-    static void CallbackTemplate(uv_work_t *work, int status)
+    template<napi_value (*MakeJsValue)(napi_env, NetworkType*)>
+    static void CallbackTemplate(uv_work_t* work, int status)
     {
         (void)status;
 
-        auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+        auto workWrapper = static_cast<UvWorkWrapper*>(work->data);
         napi_env env = workWrapper->env;
         auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
         std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
 
-        napi_value obj = MakeJsValue(env, static_cast<NetworkType *>(workWrapper->data));
+        napi_value obj = MakeJsValue(env, static_cast<NetworkType*>(workWrapper->data));
 
-        std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
+        std::pair<napi_value, napi_value> arg = { NapiUtils::GetUndefined(workWrapper->env), obj };
         workWrapper->manager->Emit(workWrapper->type, arg);
 
         delete workWrapper;
         delete work;
     }
 
-    EventManager *manager_;
+    EventManager* manager_;
 };
 
-extern std::map<EventManager *, sptr<NetworkObserver>> g_observerMap;
+extern std::map<EventManager*, sptr<NetworkObserver>> g_observerMap;
 } // namespace OHOS::NetManagerStandard
 #endif /* NETMANAGER_BASE_NETWORK_OBSERVER_H */

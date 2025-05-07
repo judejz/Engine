@@ -45,8 +45,9 @@ UniError::UniError(ELegacy eLegacy) : errno_(eLegacy), codingSystem_(ERR_CODE_SY
 
 UniError::UniError(int ePosix) : errno_(ePosix), codingSystem_(ERR_CODE_SYSTEM_POSIX) {}
 
-UniError::UniError(int ePosix, bool throwCode) : errno_(ePosix), codingSystem_(ERR_CODE_SYSTEM_POSIX),
-    throwCode_(throwCode) {}
+UniError::UniError(int ePosix, bool throwCode)
+    : errno_(ePosix), codingSystem_(ERR_CODE_SYSTEM_POSIX), throwCode_(throwCode)
+{}
 
 UniError::operator bool() const
 {
@@ -143,7 +144,7 @@ void UniError::ThrowErr(napi_env env)
     } else {
         throwStatus = napi_throw(env, GenerateBusinessError(env, code, msg));
     }
-    
+
     if (throwStatus != napi_ok) {
         HILOGE("Failed to throw an exception, %{public}d, code = %{public}s", throwStatus, msg.c_str());
     }
@@ -156,8 +157,8 @@ void UniError::ThrowErr(napi_env env, int code)
     if (errCodeTable.find(code) == errCodeTable.end()) {
         code = -1;
     }
-    napi_status throwStatus = napi_throw(env, GenerateBusinessError(env, errCodeTable.at(code).first,
-        errCodeTable.at(code).second));
+    napi_status throwStatus =
+        napi_throw(env, GenerateBusinessError(env, errCodeTable.at(code).first, errCodeTable.at(code).second));
     if (throwStatus != napi_ok) {
         HILOGE("Failed to throw an exception, %{public}d, code = %{public}s", throwStatus,
             errCodeTable.at(code).second.c_str());

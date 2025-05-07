@@ -50,12 +50,12 @@ void TransactSurfaceDelegatorStubTest::TearDownTestCase()
 }
 
 /*
-* Function: SetClient
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetClient
-*                  2. check ret
+ * Function: SetClient
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetClient
+ *                  2. check ret
  */
 HWTEST_F(TransactSurfaceDelegatorStubTest, SetClient001, Function | MediumTest | Level2)
 {
@@ -64,12 +64,12 @@ HWTEST_F(TransactSurfaceDelegatorStubTest, SetClient001, Function | MediumTest |
 }
 
 /*
-* Function: SendSelfProxy
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SendSelfProxy
-*                  2. check ret
+ * Function: SendSelfProxy
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SendSelfProxy
+ *                  2. check ret
  */
 HWTEST_F(TransactSurfaceDelegatorStubTest, SendSelfProxy001, Function | MediumTest | Level2)
 {
@@ -78,12 +78,12 @@ HWTEST_F(TransactSurfaceDelegatorStubTest, SendSelfProxy001, Function | MediumTe
 }
 
 /*
-* Function: ReadNativeHandle
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReadNativeHandle
-*                  2. check ret
+ * Function: ReadNativeHandle
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReadNativeHandle
+ *                  2. check ret
  */
 HWTEST_F(TransactSurfaceDelegatorStubTest, ReadNativeHandle001, Function | MediumTest | Level2)
 {

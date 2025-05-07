@@ -31,10 +31,10 @@
 #include "napi/native_node_api.h"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+} // namespace
 
 namespace OHOS {
 namespace Rosen {
@@ -62,8 +62,8 @@ static std::unordered_map<FilterNapi*, std::atomic_bool> filterNapiManager;
 
 static const std::string CLASS_NAME = "Filter";
 
-void BuildMsgOnError(napi_env env, const std::unique_ptr<FilterAsyncContext>& ctx,
-    bool assertion, const std::string& msg)
+void BuildMsgOnError(
+    napi_env env, const std::unique_ptr<FilterAsyncContext>& ctx, bool assertion, const std::string& msg)
 {
     if (!assertion) {
         EFFECT_LOG_E("%{public}s", msg.c_str());
@@ -122,11 +122,9 @@ FilterNapi::~FilterNapi()
     napi_delete_reference(env_, wrapper_);
 }
 
-void FilterNapi::Destructor(napi_env env,
-                            void* nativeObject,
-                            void* finalize_hint)
+void FilterNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    FilterNapi* obj = static_cast<FilterNapi *>(nativeObject);
+    FilterNapi* obj = static_cast<FilterNapi*>(nativeObject);
 
     std::shared_lock<std::shared_mutex> lock(filterNapiManagerMutex);
     auto manager = filterNapiManager.find(obj);
@@ -157,8 +155,7 @@ napi_value FilterNapi::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_STATIC_FUNCTION("createEffect", CreateEffect),
     };
     napi_value constructor = nullptr;
-    status = napi_define_class(
-        env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
+    status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
         sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (!EFFECT_IS_OK(status)) {
         EFFECT_LOG_I("FilterNapi Init napi_define_class fail");
@@ -201,7 +198,7 @@ napi_value FilterNapi::CreateEffect(napi_env env, napi_callback_info info)
     size_t realArgc = 1;
     napi_status status;
     napi_value thisValue = nullptr;
-    napi_value argv[requireArgc] = {nullptr};
+    napi_value argv[requireArgc] = { nullptr };
     EFFECT_JS_ARGS(env, info, status, realArgc, argv, thisValue);
     if (status != napi_ok) {
         EFFECT_LOG_I("FilterNapi CreateEffect parsing input fail");
@@ -242,7 +239,7 @@ napi_value FilterNapi::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    FilterNapi* filterNapi = new(std::nothrow) FilterNapi();
+    FilterNapi* filterNapi = new (std::nothrow) FilterNapi();
     if (filterNapi == nullptr) {
         EFFECT_LOG_E("FilterNapi filterNapi is nullptr");
         return nullptr;
@@ -269,13 +266,8 @@ napi_value FilterNapi::Constructor(napi_env env, napi_callback_info info)
     size_t filterSize = sizeof(FilterNapi);
     auto srcPixelMap = filterNapi->GetSrcPixelMap();
     filterSize += srcPixelMap ? (srcPixelMap->GetCapacity()) * 2 : 0; // 2: srcPixelMap + dstPixelMap
-    NAPI_CALL(env, napi_wrap_with_size(env,
-                            _this,
-                            filterNapi,
-                            FilterNapi::Destructor,
-                            nullptr, /* finalize_hint */
-                            nullptr,
-                            filterSize));
+    NAPI_CALL(env, napi_wrap_with_size(env, _this, filterNapi, FilterNapi::Destructor, nullptr, /* finalize_hint */
+                       nullptr, filterSize));
     return _this;
 }
 
@@ -287,7 +279,7 @@ void FilterNapi::Render(bool forceCPU)
     }
     skImage.ForceCPU(forceCPU);
     skImage.Draw();
-    dstPixelMap_ =  skImage.GetPixelMap();
+    dstPixelMap_ = skImage.GetPixelMap();
 }
 
 void FilterNapi::AddNextFilter(sk_sp<SkImageFilter> filter)
@@ -300,7 +292,7 @@ std::shared_ptr<Media::PixelMap> FilterNapi::GetDstPixelMap()
     return dstPixelMap_;
 }
 
-std::shared_ptr<Media::PixelMap>  FilterNapi::GetSrcPixelMap()
+std::shared_ptr<Media::PixelMap> FilterNapi::GetSrcPixelMap()
 {
     return srcPixelMap_;
 }
@@ -356,8 +348,8 @@ void FilterNapi::GetPixelMapAsyncExecute(napi_env env, void* data)
         auto manager = filterNapiManager.find(ctx->filterNapi);
         if (manager == filterNapiManager.end()) {
             ctx->status = ERROR;
-            napi_create_string_utf8(env, "FilterNapi filterNapi not found in manager",
-                NAPI_AUTO_LENGTH, &(ctx->errorMsg));
+            napi_create_string_utf8(
+                env, "FilterNapi filterNapi not found in manager", NAPI_AUTO_LENGTH, &(ctx->errorMsg));
             return;
         }
         managerFlag = (*manager).second.load();
@@ -417,12 +409,13 @@ napi_value FilterNapi::GetPixelMapAsync(napi_env env, napi_callback_info info)
     }
 
     if (ctx->errorMsg != nullptr) {
-        EFFECT_CREATE_CREATE_ASYNC_WORK(env, status, "GetPixelMapAsyncError", [](napi_env env, void* data) {
-            EFFECT_LOG_E("FilterNapi: GetPixelMapAsync fail to extract param");
-        }, GetPixelMapAsyncErrorComplete, ctx, ctx->work);
+        EFFECT_CREATE_CREATE_ASYNC_WORK(
+            env, status, "GetPixelMapAsyncError",
+            [](napi_env env, void* data) { EFFECT_LOG_E("FilterNapi: GetPixelMapAsync fail to extract param"); },
+            GetPixelMapAsyncErrorComplete, ctx, ctx->work);
     } else {
-        EFFECT_CREATE_CREATE_ASYNC_WORK(env, status, "GetPixelMapAsync", GetPixelMapAsyncExecute,
-            GetPixelMapAsyncComplete, ctx, ctx->work);
+        EFFECT_CREATE_CREATE_ASYNC_WORK(
+            env, status, "GetPixelMapAsync", GetPixelMapAsyncExecute, GetPixelMapAsyncComplete, ctx, ctx->work);
     }
 
     if (status != napi_ok) {
@@ -545,7 +538,7 @@ napi_value FilterNapi::Invert(napi_env env, napi_callback_info info)
     return _this;
 }
 
-static uint32_t ParseColorMatrix(napi_env env, napi_value val, PixelColorMatrix &colorMatrix)
+static uint32_t ParseColorMatrix(napi_env env, napi_value val, PixelColorMatrix& colorMatrix)
 {
     bool isArray = false;
     napi_is_array(env, val, &isArray);
@@ -555,8 +548,7 @@ static uint32_t ParseColorMatrix(napi_env env, napi_value val, PixelColorMatrix 
     }
 
     uint32_t len = 0;
-    if (napi_get_array_length(env, val, &len) != napi_ok ||
-        len != PixelColorMatrix::MATRIX_SIZE) {
+    if (napi_get_array_length(env, val, &len) != napi_ok || len != PixelColorMatrix::MATRIX_SIZE) {
         EFFECT_LOG_E("Parse color matrix napi_get_array_length fail %{public}u", len);
         return ERR_INVALID_PARAM;
     }
@@ -586,8 +578,8 @@ napi_value FilterNapi::SetColorMatrix(napi_env env, napi_callback_info info)
     EFFECT_JS_ARGS(env, info, status, argc, argv, _this);
     if (!EFFECT_IS_OK(status) || argc != NUM_1) {
         EFFECT_LOG_E("FilterNapi parsing input fail");
-        napi_throw_error(env, std::to_string(ERR_INVALID_PARAM).c_str(),
-            "FilterNapi parse input falid, Color matrix mismatch");
+        napi_throw_error(
+            env, std::to_string(ERR_INVALID_PARAM).c_str(), "FilterNapi parse input falid, Color matrix mismatch");
         return nullptr;
     }
     res = ParseColorMatrix(env, argv[NUM_0], colorMatrix);
@@ -607,5 +599,5 @@ napi_value FilterNapi::SetColorMatrix(napi_env env, napi_callback_info info)
     thisFilter->AddNextFilter(applyColorMatrix);
     return _this;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

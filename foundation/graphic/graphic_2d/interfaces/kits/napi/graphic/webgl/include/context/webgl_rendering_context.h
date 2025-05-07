@@ -23,8 +23,10 @@
 
 namespace OHOS {
 namespace Rosen {
-class WebGLRenderingContext : public WebGLRenderingContextBasicBase, public WebGLRenderingContextBase,
-    public WebGLRenderingContextOverloads, public NExporter {
+class WebGLRenderingContext : public WebGLRenderingContextBasicBase,
+                              public WebGLRenderingContextBase,
+                              public WebGLRenderingContextOverloads,
+                              public NExporter {
 public:
     inline static const std::string className = "WebGLRenderingContext";
 
@@ -38,7 +40,7 @@ public:
 
     virtual ~WebGLRenderingContext();
 
-    Impl::WebGLRenderingContextBaseImpl &GetWebGLRenderingContextImpl()
+    Impl::WebGLRenderingContextBaseImpl& GetWebGLRenderingContextImpl()
     {
         return contextImpl_;
     }
@@ -48,6 +50,7 @@ public:
         WebGLRenderingContextBasicBase::Init();
         contextImpl_.Init();
     }
+
 private:
     Impl::WebGLRenderingContextBaseImpl contextImpl_;
 };

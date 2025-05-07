@@ -33,7 +33,7 @@ namespace AbilityRuntime::Platform {
 class Context;
 class Configuration;
 class Ability;
-}
+} // namespace AbilityRuntime::Platform
 
 namespace Rosen {
 class Window;
@@ -49,7 +49,7 @@ namespace MMI {
 class PointerEvent;
 class KeyEvent;
 class AxisEvent;
-}
+} // namespace MMI
 
 namespace AppExecFwk {
 struct AbilityInfo;
@@ -97,7 +97,7 @@ public:
 
     // config
     virtual void UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config) = 0;
-    
+
     // Window color
     virtual uint32_t GetBackgroundColor() = 0;
     virtual void SetBackgroundColor(uint32_t color) = 0;
@@ -125,8 +125,8 @@ public:
         return true;
     };
 #if defined(SUPPORT_TOUCH_TARGET_TEST)
-    virtual bool ProcessPointerEventTargetHitTest(const std::shared_ptr<OHOS::MMI::PointerEvent> &pointerEvent,
-        const std::string &target) = 0;
+    virtual bool ProcessPointerEventTargetHitTest(
+        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::string& target) = 0;
 #endif
 };
 } // namespace OHOS::Ace::Platform

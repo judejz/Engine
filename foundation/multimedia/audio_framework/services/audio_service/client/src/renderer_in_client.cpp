@@ -77,14 +77,14 @@ const uint64_t AUDIO_MS_PER_S = 1000;
 const uint64_t MAX_BUF_DURATION_IN_USEC = 2000000; // 2S
 const uint64_t MAX_CBBUF_IN_USEC = 100000;
 const uint64_t MIN_CBBUF_IN_USEC = 20000;
-const uint64_t AUDIO_FIRST_FRAME_LATENCY = 120; //ms
-static const size_t MAX_WRITE_SIZE = 20 * 1024 * 1024; // 20M
-static const int32_t CREATE_TIMEOUT_IN_SECOND = 8; // 8S
-static const int32_t OPERATION_TIMEOUT_IN_MS = 1000; // 1000ms
+const uint64_t AUDIO_FIRST_FRAME_LATENCY = 120;              // ms
+static const size_t MAX_WRITE_SIZE = 20 * 1024 * 1024;       // 20M
+static const int32_t CREATE_TIMEOUT_IN_SECOND = 8;           // 8S
+static const int32_t OPERATION_TIMEOUT_IN_MS = 1000;         // 1000ms
 static const int32_t OFFLOAD_OPERATION_TIMEOUT_IN_MS = 8000; // 8000ms for offload
-static const int32_t WRITE_CACHE_TIMEOUT_IN_MS = 1500; // 1500ms
-static const int32_t WRITE_BUFFER_TIMEOUT_IN_MS = 20; // ms
-static const int32_t SHORT_TIMEOUT_IN_MS = 20; // ms
+static const int32_t WRITE_CACHE_TIMEOUT_IN_MS = 1500;       // 1500ms
+static const int32_t WRITE_BUFFER_TIMEOUT_IN_MS = 20;        // ms
+static const int32_t SHORT_TIMEOUT_IN_MS = 20;               // ms
 static constexpr int CB_QUEUE_CAPACITY = 3;
 constexpr int32_t MAX_BUFFER_SIZE = 100000;
 static constexpr int32_t ONE_MINUTE = 60;
@@ -126,10 +126,10 @@ RendererInClientInner::~RendererInClientInner()
 int32_t RendererInClientInner::OnOperationHandled(Operation operation, int64_t result)
 {
     Trace trace(traceTag_ + " OnOperationHandled:" + std::to_string(operation));
-    AUDIO_INFO_LOG("sessionId %{public}d recv operation:%{public}d result:%{public}" PRId64".", sessionId_, operation,
-        result);
+    AUDIO_INFO_LOG(
+        "sessionId %{public}d recv operation:%{public}d result:%{public}" PRId64 ".", sessionId_, operation, result);
     if (operation == SET_OFFLOAD_ENABLE) {
-        AUDIO_INFO_LOG("SET_OFFLOAD_ENABLE result:%{public}" PRId64".", result);
+        AUDIO_INFO_LOG("SET_OFFLOAD_ENABLE result:%{public}" PRId64 ".", result);
         if (!offloadEnable_ && static_cast<bool>(result)) {
             offloadStartReadPos_ = 0;
         }
@@ -144,16 +144,16 @@ int32_t RendererInClientInner::OnOperationHandled(Operation operation, int64_t r
 
     if (notifiedResult_ == SUCCESS) {
         switch (operation) {
-            case START_STREAM :
+            case START_STREAM:
                 state_ = RUNNING;
                 break;
-            case PAUSE_STREAM :
+            case PAUSE_STREAM:
                 state_ = PAUSED;
                 break;
-            case STOP_STREAM :
+            case STOP_STREAM:
                 state_ = STOPPED;
                 break;
-            default :
+            default:
                 break;
         }
     } else {
@@ -173,20 +173,18 @@ void RendererInClientInner::SetClientID(int32_t clientPid, int32_t clientUid, ui
     fullTokenId_ = fullTokenId;
 }
 
-int32_t RendererInClientInner::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
+int32_t RendererInClientInner::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config)
 {
     AUDIO_ERR_LOG("Unsupported operation!");
     return ERR_NOT_SUPPORTED;
 }
 
-void RendererInClientInner::SetRendererInfo(const AudioRendererInfo &rendererInfo)
+void RendererInClientInner::SetRendererInfo(const AudioRendererInfo& rendererInfo)
 {
     rendererInfo_ = rendererInfo;
-    if (rendererInfo_.streamUsage == STREAM_USAGE_SYSTEM ||
-        rendererInfo_.streamUsage == STREAM_USAGE_DTMF ||
+    if (rendererInfo_.streamUsage == STREAM_USAGE_SYSTEM || rendererInfo_.streamUsage == STREAM_USAGE_DTMF ||
         rendererInfo_.streamUsage == STREAM_USAGE_ENFORCED_TONE ||
-        rendererInfo_.streamUsage == STREAM_USAGE_ULTRASONIC ||
-        rendererInfo_.streamUsage == STREAM_USAGE_NAVIGATION ||
+        rendererInfo_.streamUsage == STREAM_USAGE_ULTRASONIC || rendererInfo_.streamUsage == STREAM_USAGE_NAVIGATION ||
         rendererInfo_.streamUsage == STREAM_USAGE_NOTIFICATION) {
         effectMode_ = EFFECT_NONE;
     }
@@ -202,13 +200,13 @@ void RendererInClientInner::SetRendererInfo(const AudioRendererInfo &rendererInf
     UpdateTracker("UPDATE");
 }
 
-void RendererInClientInner::SetCapturerInfo(const AudioCapturerInfo &capturerInfo)
+void RendererInClientInner::SetCapturerInfo(const AudioCapturerInfo& capturerInfo)
 {
     AUDIO_WARNING_LOG("SetCapturerInfo is not supported");
     return;
 }
 
-void RendererInClientInner::RegisterTracker(const std::shared_ptr<AudioClientTracker> &proxyObj)
+void RendererInClientInner::RegisterTracker(const std::shared_ptr<AudioClientTracker>& proxyObj)
 {
     if (audioStreamTracker_ && audioStreamTracker_.get() && !streamTrackerRegistered_) {
         // make sure sessionId_ is valid.
@@ -229,7 +227,7 @@ void RendererInClientInner::RegisterTracker(const std::shared_ptr<AudioClientTra
     }
 }
 
-void RendererInClientInner::UpdateTracker(const std::string &updateCase)
+void RendererInClientInner::UpdateTracker(const std::string& updateCase)
 {
     if (audioStreamTracker_ && audioStreamTracker_.get()) {
         AUDIO_DEBUG_LOG("Renderer:Calling Update tracker for %{public}s", updateCase.c_str());
@@ -243,13 +241,13 @@ bool RendererInClientInner::IsHighResolution() const noexcept
            curStreamParams_.format >= SAMPLE_S24LE;
 }
 
-int32_t RendererInClientInner::SetAudioStreamInfo(const AudioStreamParams info,
-    const std::shared_ptr<AudioClientTracker> &proxyObj)
+int32_t RendererInClientInner::SetAudioStreamInfo(
+    const AudioStreamParams info, const std::shared_ptr<AudioClientTracker>& proxyObj)
 {
     // In plan: If paramsIsSet_ is true, and new info is same as old info, return
     AUDIO_INFO_LOG("AudioStreamInfo, Sampling rate: %{public}d, channels: %{public}d, format: %{public}d,"
-        " stream type: %{public}d, encoding type: %{public}d", info.samplingRate, info.channels, info.format,
-        eStreamType_, info.encoding);
+                   " stream type: %{public}d, encoding type: %{public}d",
+        info.samplingRate, info.channels, info.format, eStreamType_, info.encoding);
 
     AudioXCollie guard("RendererInClientInner::SetAudioStreamInfo", CREATE_TIMEOUT_IN_SECOND);
     if (!IsFormatValid(info.format) || !IsSamplingRateValid(info.samplingRate) || !IsEncodingTypeValid(info.encoding)) {
@@ -287,14 +285,15 @@ int32_t RendererInClientInner::SetAudioStreamInfo(const AudioStreamParams info,
 
     // eg: 100005_44100_2_1_client_out.pcm
     dumpOutFile_ = std::to_string(sessionId_) + "_" + std::to_string(curStreamParams_.samplingRate) + "_" +
-        std::to_string(curStreamParams_.channels) + "_" + std::to_string(curStreamParams_.format) + "_client_out.pcm";
+                   std::to_string(curStreamParams_.channels) + "_" + std::to_string(curStreamParams_.format) +
+                   "_client_out.pcm";
 
     DumpFileUtil::OpenDumpFile(DUMP_CLIENT_PARA, dumpOutFile_, &dumpOutFd_);
     if (rendererInfo_.rendererFlags == AUDIO_FLAG_VOIP_DIRECT || IsHighResolution()) {
         int32_t type = ipcStream_->GetStreamManagerType();
         if (type == AUDIO_DIRECT_MANAGER_TYPE) {
-            rendererInfo_.pipeType = (rendererInfo_.rendererFlags == AUDIO_FLAG_VOIP_DIRECT) ?
-                PIPE_TYPE_DIRECT_VOIP : PIPE_TYPE_DIRECT_MUSIC;
+            rendererInfo_.pipeType = (rendererInfo_.rendererFlags == AUDIO_FLAG_VOIP_DIRECT) ? PIPE_TYPE_DIRECT_VOIP
+                                                                                             : PIPE_TYPE_DIRECT_MUSIC;
         }
     }
 
@@ -327,10 +326,9 @@ const sptr<IStandardAudioService> RendererInClientInner::GetAudioServerProxy()
         }
 
         // register death recipent to restore proxy
-        sptr<AudioServerDeathRecipient> asDeathRecipient = new(std::nothrow) AudioServerDeathRecipient(getpid());
+        sptr<AudioServerDeathRecipient> asDeathRecipient = new (std::nothrow) AudioServerDeathRecipient(getpid());
         if (asDeathRecipient != nullptr) {
-            asDeathRecipient->SetNotifyCb(std::bind(&RendererInClientInner::AudioServerDied,
-                std::placeholders::_1));
+            asDeathRecipient->SetNotifyCb(std::bind(&RendererInClientInner::AudioServerDied, std::placeholders::_1));
             bool result = object->AddDeathRecipient(asDeathRecipient);
             if (!result) {
                 AUDIO_ERR_LOG("GetAudioServerProxy: failed to add deathRecipient");
@@ -470,15 +468,16 @@ int32_t RendererInClientInner::InitSharedBuffer()
     uint32_t byteSizePerFrame = 0;
     ret = clientBuffer_->GetSizeParameter(totalSizeInFrame, spanSizeInFrame_, byteSizePerFrame);
 
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && byteSizePerFrame == sizePerFrameInByte_, ret, "GetSizeParameter failed"
-        ":%{public}d, byteSizePerFrame:%{public}u, sizePerFrameInByte_:%{public}zu", ret, byteSizePerFrame,
-        sizePerFrameInByte_);
+    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && byteSizePerFrame == sizePerFrameInByte_, ret,
+        "GetSizeParameter failed"
+        ":%{public}d, byteSizePerFrame:%{public}u, sizePerFrameInByte_:%{public}zu",
+        ret, byteSizePerFrame, sizePerFrameInByte_);
 
     clientSpanSizeInByte_ = spanSizeInFrame_ * byteSizePerFrame;
 
     AUDIO_INFO_LOG("totalSizeInFrame_[%{public}u] spanSizeInFrame[%{public}u] sizePerFrameInByte_[%{public}zu]"
-        "clientSpanSizeInByte_[%{public}zu]", totalSizeInFrame, spanSizeInFrame_, sizePerFrameInByte_,
-        clientSpanSizeInByte_);
+                   "clientSpanSizeInByte_[%{public}zu]",
+        totalSizeInFrame, spanSizeInFrame_, sizePerFrameInByte_, clientSpanSizeInByte_);
 
     return SUCCESS;
 }
@@ -537,36 +536,36 @@ int32_t RendererInClientInner::InitIpcStream()
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::GetAudioStreamInfo(AudioStreamParams &info)
+int32_t RendererInClientInner::GetAudioStreamInfo(AudioStreamParams& info)
 {
     CHECK_AND_RETURN_RET_LOG(paramsIsSet_ == true, ERR_OPERATION_FAILED, "Params is not set");
     info = streamParams_;
     return SUCCESS;
 }
 
-bool RendererInClientInner::CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-    SourceType sourceType)
+bool RendererInClientInner::CheckRecordingCreate(
+    uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType)
 {
     AUDIO_WARNING_LOG("CheckRecordingCreate is not supported");
     return false;
 }
 
-bool RendererInClientInner::CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-    AudioPermissionState state)
+bool RendererInClientInner::CheckRecordingStateChange(
+    uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state)
 {
     AUDIO_WARNING_LOG("CheckRecordingCreate is not supported");
     return false;
 }
 
-int32_t RendererInClientInner::GetAudioSessionID(uint32_t &sessionID)
+int32_t RendererInClientInner::GetAudioSessionID(uint32_t& sessionID)
 {
-    CHECK_AND_RETURN_RET_LOG((state_ != RELEASED) && (state_ != NEW), ERR_ILLEGAL_STATE,
-        "State error %{public}d", state_.load());
+    CHECK_AND_RETURN_RET_LOG(
+        (state_ != RELEASED) && (state_ != NEW), ERR_ILLEGAL_STATE, "State error %{public}d", state_.load());
     sessionID = sessionId_;
     return SUCCESS;
 }
 
-void RendererInClientInner::GetAudioPipeType(AudioPipeType &pipeType)
+void RendererInClientInner::GetAudioPipeType(AudioPipeType& pipeType)
 {
     pipeType = rendererInfo_.pipeType;
 }
@@ -576,7 +575,7 @@ State RendererInClientInner::GetState()
     return state_;
 }
 
-bool RendererInClientInner::GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base)
+bool RendererInClientInner::GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base)
 {
     CHECK_AND_RETURN_RET_LOG(paramsIsSet_ == true, false, "Params is not set");
     CHECK_AND_RETURN_RET_LOG(state_ != STOPPED, false, "Invalid status:%{public}d", state_.load());
@@ -599,8 +598,9 @@ bool RendererInClientInner::GetAudioTime(Timestamp &timestamp, Timestamp::Timest
         uint64_t cacheTimePa = 0;
         ipcStream_->GetOffloadApproximatelyCacheTime(timestampHdi, paWriteIndex, cacheTimeDsp, cacheTimePa);
         int64_t cacheTime = static_cast<int64_t>(cacheTimeDsp + cacheTimePa) * AUDIO_NS_PER_US;
-        int64_t timeNow = static_cast<int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
-            std::chrono::system_clock::now().time_since_epoch()).count());
+        int64_t timeNow = static_cast<int64_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count());
         int64_t deltaTimeStamp = (static_cast<int64_t>(timeNow) - static_cast<int64_t>(timestampHdi)) * AUDIO_NS_PER_US;
         uint64_t paWriteIndexNs = paWriteIndex * AUDIO_NS_PER_US;
         uint64_t readPosNs = readPos * AUDIO_MS_PER_SECOND / curStreamParams_.samplingRate * AUDIO_US_PER_S;
@@ -625,7 +625,7 @@ bool RendererInClientInner::GetAudioTime(Timestamp &timestamp, Timestamp::Timest
     return true;
 }
 
-bool RendererInClientInner::GetAudioPosition(Timestamp &timestamp, Timestamp::Timestampbase base)
+bool RendererInClientInner::GetAudioPosition(Timestamp& timestamp, Timestamp::Timestampbase base)
 {
     CHECK_AND_RETURN_RET_LOG(state_ == RUNNING, false, "Renderer stream state is not RUNNING");
     uint64_t framePosition = 0;
@@ -651,8 +651,8 @@ bool RendererInClientInner::GetAudioPosition(Timestamp &timestamp, Timestamp::Ti
         timestampVal = lastFrameTimestamp_;
     }
     AUDIO_DEBUG_LOG("Latency info: framePosition: %{public}" PRIu64 ", lastFlushPosition %{public}" PRIu64
-        ", timestamp %{public}" PRIu64 ", mcrLatency %{public}u", framePosition, lastFlushPosition_,
-        timestampVal, mcrLatency);
+                    ", timestamp %{public}" PRIu64 ", mcrLatency %{public}u",
+        framePosition, lastFlushPosition_, timestampVal, mcrLatency);
 
     timestamp.framePosition = framePosition;
     timestamp.time.tv_sec = static_cast<time_t>(timestampVal / AUDIO_NS_PER_SECOND);
@@ -660,7 +660,7 @@ bool RendererInClientInner::GetAudioPosition(Timestamp &timestamp, Timestamp::Ti
     return ret == SUCCESS;
 }
 
-int32_t RendererInClientInner::GetBufferSize(size_t &bufferSize)
+int32_t RendererInClientInner::GetBufferSize(size_t& bufferSize)
 {
     CHECK_AND_RETURN_RET_LOG(state_ != RELEASED, ERR_ILLEGAL_STATE, "Renderer stream is released");
     bufferSize = clientSpanSizeInByte_;
@@ -672,12 +672,12 @@ int32_t RendererInClientInner::GetBufferSize(size_t &bufferSize)
         CHECK_AND_RETURN_RET(converter_ != nullptr && converter_->GetInputBufferSize(bufferSize), ERR_OPERATION_FAILED);
     }
 
-    AUDIO_INFO_LOG("Buffer size is %{public}zu, mode is %{public}s", bufferSize, renderMode_ == RENDER_MODE_NORMAL ?
-        "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
+    AUDIO_INFO_LOG("Buffer size is %{public}zu, mode is %{public}s", bufferSize,
+        renderMode_ == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::GetFrameCount(uint32_t &frameCount)
+int32_t RendererInClientInner::GetFrameCount(uint32_t& frameCount)
 {
     CHECK_AND_RETURN_RET_LOG(state_ != RELEASED, ERR_ILLEGAL_STATE, "Renderer stream is released");
     CHECK_AND_RETURN_RET_LOG(sizePerFrameInByte_ != 0, ERR_ILLEGAL_STATE, "sizePerFrameInByte_ is 0!");
@@ -688,12 +688,12 @@ int32_t RendererInClientInner::GetFrameCount(uint32_t &frameCount)
             frameCount = frameCount * curStreamParams_.channels / streamParams_.channels;
         }
     }
-    AUDIO_INFO_LOG("Frame count is %{public}u, mode is %{public}s", frameCount, renderMode_ == RENDER_MODE_NORMAL ?
-        "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
+    AUDIO_INFO_LOG("Frame count is %{public}u, mode is %{public}s", frameCount,
+        renderMode_ == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::GetLatency(uint64_t &latency)
+int32_t RendererInClientInner::GetLatency(uint64_t& latency)
 {
     CHECK_AND_RETURN_RET_LOG(ipcStream_ != nullptr, false, "ipcStream is not inited!");
     return ipcStream_->GetLatency(latency);
@@ -788,8 +788,8 @@ int32_t RendererInClientInner::SetRenderRate(AudioRendererRate renderRate)
 int32_t RendererInClientInner::SetSpeed(float speed)
 {
     if (audioSpeed_ == nullptr) {
-        audioSpeed_ = std::make_unique<AudioSpeed>(curStreamParams_.samplingRate, curStreamParams_.format,
-            curStreamParams_.channels);
+        audioSpeed_ = std::make_unique<AudioSpeed>(
+            curStreamParams_.samplingRate, curStreamParams_.format, curStreamParams_.channels);
         GetBufferSize(bufferSize_);
         speedBuffer_ = std::make_unique<uint8_t[]>(MAX_BUFFER_SIZE);
     }
@@ -804,8 +804,8 @@ float RendererInClientInner::GetSpeed()
     return speed_;
 }
 
-int32_t RendererInClientInner::ChangeSpeed(uint8_t *buffer, int32_t bufferSize, std::unique_ptr<uint8_t []> &outBuffer,
-    int32_t &outBufferSize)
+int32_t RendererInClientInner::ChangeSpeed(
+    uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize)
 {
     return audioSpeed_->ChangeSpeedFunc(buffer, bufferSize, outBuffer, outBufferSize);
 }
@@ -816,7 +816,7 @@ AudioRendererRate RendererInClientInner::GetRenderRate()
     return rendererRate_;
 }
 
-int32_t RendererInClientInner::SetStreamCallback(const std::shared_ptr<AudioStreamCallback> &callback)
+int32_t RendererInClientInner::SetStreamCallback(const std::shared_ptr<AudioStreamCallback>& callback)
 {
     if (callback == nullptr) {
         AUDIO_ERR_LOG("SetStreamCallback failed. callback == nullptr");
@@ -835,7 +835,7 @@ int32_t RendererInClientInner::SetStreamCallback(const std::shared_ptr<AudioStre
 }
 
 int32_t RendererInClientInner::SetRendererFirstFrameWritingCallback(
-    const std::shared_ptr<AudioRendererFirstFrameWritingCallback> &callback)
+    const std::shared_ptr<AudioRendererFirstFrameWritingCallback>& callback)
 {
     AUDIO_INFO_LOG("SetRendererFirstFrameWritingCallback in.");
     CHECK_AND_RETURN_RET_LOG(callback, ERR_INVALID_PARAM, "callback is nullptr");
@@ -846,7 +846,7 @@ int32_t RendererInClientInner::SetRendererFirstFrameWritingCallback(
 void RendererInClientInner::OnFirstFrameWriting()
 {
     hasFirstFrameWrited_ = true;
-    CHECK_AND_RETURN_LOG(firstFrameWritingCb_!= nullptr, "firstFrameWritingCb_ is null.");
+    CHECK_AND_RETURN_LOG(firstFrameWritingCb_ != nullptr, "firstFrameWritingCb_ is null.");
     uint64_t latency = AUDIO_FIRST_FRAME_LATENCY;
     AUDIO_DEBUG_LOG("OnFirstFrameWriting: latency %{public}" PRIu64 "", latency);
     firstFrameWritingCb_->OnFirstFrameWriting(latency);
@@ -855,8 +855,8 @@ void RendererInClientInner::OnFirstFrameWriting()
 void RendererInClientInner::InitCallbackBuffer(uint64_t bufferDurationInUs)
 {
     if (bufferDurationInUs > MAX_BUF_DURATION_IN_USEC) {
-        AUDIO_ERR_LOG("InitCallbackBuffer with invalid duration %{public}" PRIu64", use default instead.",
-            bufferDurationInUs);
+        AUDIO_ERR_LOG(
+            "InitCallbackBuffer with invalid duration %{public}" PRIu64 ", use default instead.", bufferDurationInUs);
         bufferDurationInUs = OLD_BUF_DURATION_IN_USEC;
     }
     // Calculate buffer size based on duration.
@@ -868,7 +868,7 @@ void RendererInClientInner::InitCallbackBuffer(uint64_t bufferDurationInUs)
         converter_->GetInputBufferSize(cbBufferSize_);
     } else {
         cbBufferSize_ = static_cast<size_t>(bufferDurationInUs * curStreamParams_.samplingRate / AUDIO_US_PER_S) *
-            sizePerFrameInByte_;
+                        sizePerFrameInByte_;
     }
     AUDIO_INFO_LOG("duration %{public}" PRIu64 ", ecodingType: %{public}d, size: %{public}zu, metaSize: %{public}zu",
         bufferDurationInUs, curStreamParams_.encoding, cbBufferSize_, metaSize);
@@ -878,8 +878,8 @@ void RendererInClientInner::InitCallbackBuffer(uint64_t bufferDurationInUs)
 
 int32_t RendererInClientInner::SetRenderMode(AudioRenderMode renderMode)
 {
-    AUDIO_INFO_LOG("SetRenderMode to %{public}s", renderMode == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" :
-        "RENDER_MODE_CALLBACK");
+    AUDIO_INFO_LOG("SetRenderMode to %{public}s",
+        renderMode == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
     if (renderMode_ == renderMode) {
         return SUCCESS;
     }
@@ -915,12 +915,12 @@ int32_t RendererInClientInner::SetRenderMode(AudioRenderMode renderMode)
 
 AudioRenderMode RendererInClientInner::GetRenderMode()
 {
-    AUDIO_INFO_LOG("Render mode is %{public}s", renderMode_ == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" :
-        "RENDER_MODE_CALLBACK");
+    AUDIO_INFO_LOG(
+        "Render mode is %{public}s", renderMode_ == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
     return renderMode_;
 }
 
-int32_t RendererInClientInner::SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback> &callback)
+int32_t RendererInClientInner::SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "Invalid null callback");
     CHECK_AND_RETURN_RET_LOG(renderMode_ == RENDER_MODE_CALLBACK, ERR_INCORRECT_MODE, "incorrect render mode");
@@ -936,9 +936,8 @@ bool RendererInClientInner::WaitForRunning()
     // check renderer state_: call client write only in running else wait on statusMutex_
     std::unique_lock<std::mutex> stateLock(statusMutex_);
     if (state_ != RUNNING) {
-        bool stopWaiting = cbThreadCv_.wait_for(stateLock, std::chrono::milliseconds(OPERATION_TIMEOUT_IN_MS), [this] {
-            return state_ == RUNNING || cbThreadReleased_;
-        });
+        bool stopWaiting = cbThreadCv_.wait_for(stateLock, std::chrono::milliseconds(OPERATION_TIMEOUT_IN_MS),
+            [this] { return state_ == RUNNING || cbThreadReleased_; });
         if (cbThreadReleased_) {
             AUDIO_INFO_LOG("CBThread end in non-running status, sessionID :%{public}d", sessionId_);
             return false;
@@ -951,7 +950,7 @@ bool RendererInClientInner::WaitForRunning()
     return true;
 }
 
-void RendererInClientInner::ProcessWriteInner(BufferDesc &bufferDesc)
+void RendererInClientInner::ProcessWriteInner(BufferDesc& bufferDesc)
 {
     int32_t result = 0; // Ensure result with default value.
     if (curStreamParams_.encoding == ENCODING_AUDIOVIVID) {
@@ -990,12 +989,16 @@ void RendererInClientInner::WriteCallbackFunc()
                 AUDIO_WARNING_LOG("Queue pop error: get nullptr.");
                 break;
             }
-            if (state_ != RUNNING) { break; }
+            if (state_ != RUNNING) {
+                break;
+            }
             traceQueuePop.End();
             // call write here.
             ProcessWriteInner(temp);
         }
-        if (state_ != RUNNING) { continue; }
+        if (state_ != RUNNING) {
+            continue;
+        }
         // call client write
         std::unique_lock<std::mutex> lockCb(writeCbMutex_);
         if (writeCb_ != nullptr) {
@@ -1023,13 +1026,13 @@ AudioCaptureMode RendererInClientInner::GetCaptureMode()
     return CAPTURE_MODE_NORMAL; // not supported
 }
 
-int32_t RendererInClientInner::SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback> &callback)
+int32_t RendererInClientInner::SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback>& callback)
 {
     AUDIO_ERR_LOG("SetCapturerReadCallback is not supported");
     return ERROR;
 }
 
-int32_t RendererInClientInner::GetBufferDesc(BufferDesc &bufDesc)
+int32_t RendererInClientInner::GetBufferDesc(BufferDesc& bufDesc)
 {
     Trace trace("RendererInClientInner::GetBufferDesc");
     if (renderMode_ != RENDER_MODE_CALLBACK) {
@@ -1048,7 +1051,7 @@ int32_t RendererInClientInner::GetBufferDesc(BufferDesc &bufDesc)
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::GetBufQueueState(BufferQueueState &bufState)
+int32_t RendererInClientInner::GetBufQueueState(BufferQueueState& bufState)
 {
     Trace trace("RendererInClientInner::GetBufQueueState");
     if (renderMode_ != RENDER_MODE_CALLBACK) {
@@ -1061,7 +1064,7 @@ int32_t RendererInClientInner::GetBufQueueState(BufferQueueState &bufState)
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::Enqueue(const BufferDesc &bufDesc)
+int32_t RendererInClientInner::Enqueue(const BufferDesc& bufDesc)
 {
     Trace trace("RendererInClientInner::Enqueue " + std::to_string(bufDesc.bufLength));
     if (renderMode_ != RENDER_MODE_CALLBACK) {
@@ -1070,7 +1073,7 @@ int32_t RendererInClientInner::Enqueue(const BufferDesc &bufDesc)
     }
     CHECK_AND_RETURN_RET_LOG(bufDesc.buffer != nullptr && bufDesc.bufLength != 0, ERR_INVALID_PARAM, "Invalid buffer");
     CHECK_AND_RETURN_RET_LOG(curStreamParams_.encoding != ENCODING_AUDIOVIVID ||
-            converter_ != nullptr && converter_->CheckInputValid(bufDesc),
+                                 converter_ != nullptr && converter_->CheckInputValid(bufDesc),
         ERR_INVALID_PARAM, "Invalid buffer desc");
     if (bufDesc.bufLength > cbBufferSize_ || bufDesc.dataLength > cbBufferSize_) {
         AUDIO_WARNING_LOG("Invalid bufLength:%{public}zu or dataLength:%{public}zu, should be %{public}zu",
@@ -1171,7 +1174,6 @@ int64_t RendererInClientInner::GetFramesRead()
     return -1;
 }
 
-
 void RendererInClientInner::SetInnerCapturerState(bool isInnerCapturer)
 {
     AUDIO_ERR_LOG("SetInnerCapturerState is not supported");
@@ -1202,8 +1204,7 @@ void RendererInClientInner::SetPrivacyType(AudioPrivacyType privacyType)
     CHECK_AND_RETURN_LOG(ret == SUCCESS, "Set privacy type failed");
 }
 
-bool RendererInClientInner::StartAudioStream(StateChangeCmdType cmdType,
-    AudioStreamDeviceChangeReasonExt reason)
+bool RendererInClientInner::StartAudioStream(StateChangeCmdType cmdType, AudioStreamDeviceChangeReasonExt reason)
 {
     Trace trace("RendererInClientInner::StartAudioStream " + std::to_string(sessionId_));
     std::unique_lock<std::mutex> statusLock(statusMutex_);
@@ -1284,8 +1285,8 @@ bool RendererInClientInner::PauseAudioStream(StateChangeCmdType cmdType)
     StateCmdTypeToParams(param, state_, cmdType);
     SafeSendCallbackEvent(STATE_CHANGE_EVENT, param);
 
-    AUDIO_INFO_LOG("Pause SUCCESS, sessionId %{public}d, uid %{public}d, mode %{public}s", sessionId_,
-        clientUid_, renderMode_ == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
+    AUDIO_INFO_LOG("Pause SUCCESS, sessionId %{public}d, uid %{public}d, mode %{public}s", sessionId_, clientUid_,
+        renderMode_ == RENDER_MODE_NORMAL ? "RENDER_MODE_NORMAL" : "RENDER_MODE_CALLBACK");
     UpdateTracker("PAUSED");
     return true;
 }
@@ -1376,7 +1377,7 @@ bool RendererInClientInner::ReleaseAudioStream(bool releaseRunner)
         cbThreadReleased_ = true; // stop loop
         if (cbBufferQueue_.IsEmpty()) {
             std::lock_guard<std::mutex> lockWriteCb(writeCbMutex_);
-            cbBufferQueue_.PushNoWait({nullptr, 0, 0});
+            cbBufferQueue_.PushNoWait({ nullptr, 0, 0 });
         }
         cbThreadCv_.notify_all();
         FutexTool::FutexWake(clientBuffer_->GetFutex(), IS_PRE_EXIT);
@@ -1406,7 +1407,7 @@ bool RendererInClientInner::FlushAudioStream()
 {
     Trace trace("RendererInClientInner::FlushAudioStream " + std::to_string(sessionId_));
     std::unique_lock<std::mutex> statusLock(statusMutex_);
-    std::lock_guard<std::mutex>lock(writeMutex_);
+    std::lock_guard<std::mutex> lock(writeMutex_);
     if ((state_ != RUNNING) && (state_ != PAUSED) && (state_ != STOPPED)) {
         AUDIO_ERR_LOG("Flush failed. Illegal state:%{public}u", state_.load());
         return false;
@@ -1431,7 +1432,7 @@ bool RendererInClientInner::FlushAudioStream()
     });
 
     if (notifiedOperation_ != FLUSH_STREAM || notifiedResult_ != SUCCESS) {
-        AUDIO_ERR_LOG("Flush failed: %{public}s Operation:%{public}d result:%{public}" PRId64".",
+        AUDIO_ERR_LOG("Flush failed: %{public}s Operation:%{public}d result:%{public}" PRId64 ".",
             (!stopWaiting ? "timeout" : "no timeout"), notifiedOperation_, notifiedResult_);
         notifiedOperation_ = MAX_OPERATION_CODE;
         return false;
@@ -1470,7 +1471,7 @@ int32_t RendererInClientInner::DrainRingCache()
     // if readableSize < clientSpanSizeInByte_, server will recv a data with some empty data.
     // it looks like this: |*******_____|
     size_t minSize = std::min(readableSize, clientSpanSizeInByte_);
-    result = ringCache_->Dequeue({desc.buffer, minSize});
+    result = ringCache_->Dequeue({ desc.buffer, minSize });
     CHECK_AND_RETURN_RET_LOG(result.ret == OPERATION_SUCCESS, ERROR, "ringCache Dequeue failed %{public}d", result.ret);
     clientBuffer_->SetCurWriteFrame(curWriteIndex + spanSizeInFrame_);
     CHECK_AND_RETURN_RET_LOG(ipcStream_ != nullptr, ERR_ILLEGAL_STATE, "ipcStream is nullptr");
@@ -1503,7 +1504,7 @@ bool RendererInClientInner::DrainAudioStream(bool stopFlag)
     });
 
     if (notifiedOperation_ != DRAIN_STREAM || notifiedResult_ != SUCCESS) {
-        AUDIO_ERR_LOG("Drain failed: %{public}s Operation:%{public}d result:%{public}" PRId64".",
+        AUDIO_ERR_LOG("Drain failed: %{public}s Operation:%{public}d result:%{public}" PRId64 ".",
             (!stopWaiting ? "timeout" : "no timeout"), notifiedOperation_, notifiedResult_);
         notifiedOperation_ = MAX_OPERATION_CODE;
         return false;
@@ -1518,38 +1519,39 @@ void RendererInClientInner::SetPreferredFrameSize(int32_t frameSize)
 {
     std::lock_guard<std::mutex> lockSetPreferredFrameSize(setPreferredFrameSizeMutex_);
     userSettedPreferredFrameSize_ = frameSize;
-    CHECK_AND_RETURN_LOG(curStreamParams_.encoding != ENCODING_AUDIOVIVID,
-        "playing audiovivid, frameSize is always 1024.");
+    CHECK_AND_RETURN_LOG(
+        curStreamParams_.encoding != ENCODING_AUDIOVIVID, "playing audiovivid, frameSize is always 1024.");
     size_t maxCbBufferSize =
         static_cast<size_t>(MAX_CBBUF_IN_USEC * curStreamParams_.samplingRate / AUDIO_US_PER_S) * sizePerFrameInByte_;
     size_t minCbBufferSize =
         static_cast<size_t>(MIN_CBBUF_IN_USEC * curStreamParams_.samplingRate / AUDIO_US_PER_S) * sizePerFrameInByte_;
     size_t preferredCbBufferSize = static_cast<size_t>(frameSize) * sizePerFrameInByte_;
     std::lock_guard<std::mutex> lock(cbBufferMutex_);
-    cbBufferSize_ = (preferredCbBufferSize > maxCbBufferSize || preferredCbBufferSize < minCbBufferSize) ?
-        (preferredCbBufferSize > maxCbBufferSize ? maxCbBufferSize : minCbBufferSize) : preferredCbBufferSize;
+    cbBufferSize_ = (preferredCbBufferSize > maxCbBufferSize || preferredCbBufferSize < minCbBufferSize)
+                        ? (preferredCbBufferSize > maxCbBufferSize ? maxCbBufferSize : minCbBufferSize)
+                        : preferredCbBufferSize;
     AUDIO_INFO_LOG("Set CallbackBuffer with byte size: %{public}zu", cbBufferSize_);
     cbBuffer_ = std::make_unique<uint8_t[]>(cbBufferSize_);
     return;
 }
 
-int32_t RendererInClientInner::Write(uint8_t *pcmBuffer, size_t pcmBufferSize, uint8_t *metaBuffer,
-    size_t metaBufferSize)
+int32_t RendererInClientInner::Write(
+    uint8_t* pcmBuffer, size_t pcmBufferSize, uint8_t* metaBuffer, size_t metaBufferSize)
 {
-    CHECK_AND_RETURN_RET_LOG(renderMode_ != RENDER_MODE_CALLBACK, ERR_INCORRECT_MODE,
-        "Write with callback is not supported");
+    CHECK_AND_RETURN_RET_LOG(
+        renderMode_ != RENDER_MODE_CALLBACK, ERR_INCORRECT_MODE, "Write with callback is not supported");
     int32_t ret = WriteInner(pcmBuffer, pcmBufferSize, metaBuffer, metaBufferSize);
     return ret <= 0 ? ret : static_cast<int32_t>(pcmBufferSize);
 }
 
-int32_t RendererInClientInner::Write(uint8_t *buffer, size_t bufferSize)
+int32_t RendererInClientInner::Write(uint8_t* buffer, size_t bufferSize)
 {
-    CHECK_AND_RETURN_RET_LOG(renderMode_ != RENDER_MODE_CALLBACK, ERR_INCORRECT_MODE,
-        "Write with callback is not supported");
+    CHECK_AND_RETURN_RET_LOG(
+        renderMode_ != RENDER_MODE_CALLBACK, ERR_INCORRECT_MODE, "Write with callback is not supported");
     return WriteInner(buffer, bufferSize);
 }
 
-bool RendererInClientInner::ProcessSpeed(uint8_t *&buffer, size_t &bufferSize, bool &speedCached)
+bool RendererInClientInner::ProcessSpeed(uint8_t*& buffer, size_t& bufferSize, bool& speedCached)
 {
     speedCached = false;
 #ifdef SONIC_ENABLE
@@ -1577,20 +1579,20 @@ bool RendererInClientInner::ProcessSpeed(uint8_t *&buffer, size_t &bufferSize, b
     return true;
 }
 
-int32_t RendererInClientInner::WriteInner(uint8_t *pcmBuffer, size_t pcmBufferSize, uint8_t *metaBuffer,
-    size_t metaBufferSize)
+int32_t RendererInClientInner::WriteInner(
+    uint8_t* pcmBuffer, size_t pcmBufferSize, uint8_t* metaBuffer, size_t metaBufferSize)
 {
     Trace trace("RendererInClient::Write with meta " + std::to_string(pcmBufferSize));
     CHECK_AND_RETURN_RET_LOG(curStreamParams_.encoding == ENCODING_AUDIOVIVID, ERR_NOT_SUPPORTED,
         "Write: Write not supported. encoding doesnot match.");
-    BufferDesc bufDesc = {pcmBuffer, pcmBufferSize, pcmBufferSize, metaBuffer, metaBufferSize};
+    BufferDesc bufDesc = { pcmBuffer, pcmBufferSize, pcmBufferSize, metaBuffer, metaBufferSize };
     CHECK_AND_RETURN_RET_LOG(converter_ != nullptr, ERR_WRITE_FAILED, "Write: converter isn't init.");
     CHECK_AND_RETURN_RET_LOG(converter_->CheckInputValid(bufDesc), ERR_INVALID_PARAM, "Write: Invalid input.");
 
     WriteMuteDataSysEvent(pcmBuffer, pcmBufferSize);
 
     converter_->Process(bufDesc);
-    uint8_t *buffer;
+    uint8_t* buffer;
     uint32_t bufferSize;
     converter_->GetOutputBufferStream(buffer, bufferSize);
     return WriteInner(buffer, bufferSize);
@@ -1600,16 +1602,18 @@ void RendererInClientInner::FirstFrameProcess()
 {
     // if first call, call set thread priority. if thread tid change recall set thread priority
     if (needSetThreadPriority_) {
-        ipcStream_->RegisterThreadPriority(gettid(),
-            AudioSystemManager::GetInstance()->GetSelfBundleName(clientConfig_.appInfo.appUid));
+        ipcStream_->RegisterThreadPriority(
+            gettid(), AudioSystemManager::GetInstance()->GetSelfBundleName(clientConfig_.appInfo.appUid));
         needSetThreadPriority_ = false;
     }
 
-    if (!hasFirstFrameWrited_) { OnFirstFrameWriting(); }
+    if (!hasFirstFrameWrited_) {
+        OnFirstFrameWriting();
+    }
 }
 
-int32_t RendererInClientInner::WriteRingCache(uint8_t *buffer, size_t bufferSize, bool speedCached,
-    size_t oriBufferSize)
+int32_t RendererInClientInner::WriteRingCache(
+    uint8_t* buffer, size_t bufferSize, bool speedCached, size_t oriBufferSize)
 {
     size_t targetSize = bufferSize;
     size_t offset = 0;
@@ -1623,7 +1627,7 @@ int32_t RendererInClientInner::WriteRingCache(uint8_t *buffer, size_t bufferSize
         Trace::Count("RendererInClient::CacheBuffer->writableSize", writableSize);
 
         size_t writeSize = std::min(writableSize, targetSize);
-        BufferWrap bufferWrap = {buffer + offset, writeSize};
+        BufferWrap bufferWrap = { buffer + offset, writeSize };
 
         if (writeSize > 0) {
             result = ringCache_->Enqueue(bufferWrap);
@@ -1644,7 +1648,9 @@ int32_t RendererInClientInner::WriteRingCache(uint8_t *buffer, size_t bufferSize
         size_t readableSize = result.size;
         Trace::Count("RendererInClient::CacheBuffer->readableSize", readableSize);
 
-        if (readableSize < clientSpanSizeInByte_) { continue; }
+        if (readableSize < clientSpanSizeInByte_) {
+            continue;
+        }
         // if readable size is enough, we will call write data to server
         int32_t ret = WriteCacheData();
         CHECK_AND_RETURN_RET_LOG(ret != ERR_ILLEGAL_STATE, speedCached ? oriBufferSize : bufferSize - targetSize,
@@ -1654,10 +1660,10 @@ int32_t RendererInClientInner::WriteRingCache(uint8_t *buffer, size_t bufferSize
     return speedCached ? oriBufferSize : bufferSize - targetSize;
 }
 
-int32_t RendererInClientInner::WriteInner(uint8_t *buffer, size_t bufferSize)
+int32_t RendererInClientInner::WriteInner(uint8_t* buffer, size_t bufferSize)
 {
     // eg: RendererInClient::sessionId:100001 WriteSize:3840
-    Trace trace(traceTag_+ " WriteSize:" + std::to_string(bufferSize));
+    Trace trace(traceTag_ + " WriteSize:" + std::to_string(bufferSize));
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr && bufferSize < MAX_WRITE_SIZE && bufferSize > 0, ERR_INVALID_PARAM,
         "invalid size is %{public}zu", bufferSize);
     Trace::CountVolume(traceTag_, *buffer);
@@ -1667,7 +1673,7 @@ int32_t RendererInClientInner::WriteInner(uint8_t *buffer, size_t bufferSize)
         return ERR_INVALID_PARAM;
     }
     if (clientBuffer_->GetStreamStatus()->load() == STREAM_STAND_BY) {
-        Trace trace2(traceTag_+ " call start to exit stand-by");
+        Trace trace2(traceTag_ + " call start to exit stand-by");
         CHECK_AND_RETURN_RET_LOG(ipcStream_ != nullptr, ERROR, "ipcStream is not inited!");
         int32_t ret = ipcStream_->Start();
         AUDIO_INFO_LOG("%{public}u call start to exit stand-by ret %{public}u", sessionId_, ret);
@@ -1708,7 +1714,7 @@ void RendererInClientInner::ResetFramePosition()
     lastFramePosition_ = 0;
 }
 
-void RendererInClientInner::WriteMuteDataSysEvent(uint8_t *buffer, size_t bufferSize)
+void RendererInClientInner::WriteMuteDataSysEvent(uint8_t* buffer, size_t bufferSize)
 {
     if (silentModeAndMixWithOthers_) {
         return;
@@ -1721,9 +1727,9 @@ void RendererInClientInner::WriteMuteDataSysEvent(uint8_t *buffer, size_t buffer
         if ((currentTime - startMuteTime_ >= ONE_MINUTE) && !isUpEvent_) {
             AUDIO_WARNING_LOG("write silent data for some time");
             isUpEvent_ = true;
-            std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-                Media::MediaMonitor::AUDIO, Media::MediaMonitor::BACKGROUND_SILENT_PLAYBACK,
-                Media::MediaMonitor::FREQUENCY_AGGREGATION_EVENT);
+            std::shared_ptr<Media::MediaMonitor::EventBean> bean =
+                std::make_shared<Media::MediaMonitor::EventBean>(Media::MediaMonitor::AUDIO,
+                    Media::MediaMonitor::BACKGROUND_SILENT_PLAYBACK, Media::MediaMonitor::FREQUENCY_AGGREGATION_EVENT);
             bean->Add("CLIENT_UID", appUid_);
             Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
             ReportDataToResSched();
@@ -1735,7 +1741,7 @@ void RendererInClientInner::WriteMuteDataSysEvent(uint8_t *buffer, size_t buffer
 
 void RendererInClientInner::ReportDataToResSched()
 {
-    #ifdef RESSCHE_ENABLE
+#ifdef RESSCHE_ENABLE
     std::unordered_map<std::string, std::string> payload;
     int32_t uid;
     if (clientUid_ == MEDIA_SERVICE_UID) {
@@ -1746,7 +1752,7 @@ void RendererInClientInner::ReportDataToResSched()
     payload["uid"] = std::to_string(uid);
     uint32_t type = ResourceSchedule::ResType::RES_TYPE_AUDIO_SILENT_PLAYBACK;
     ResourceSchedule::ResSchedClient::GetInstance().ReportData(type, 0, payload);
-    #endif
+#endif
 }
 
 int32_t RendererInClientInner::WriteCacheData(bool isDrain)
@@ -1769,15 +1775,16 @@ int32_t RendererInClientInner::WriteCacheData(bool isDrain)
     while (static_cast<uint32_t>(sizeInFrame) < spanSizeInFrame_ && tryCount > 0) {
         tryCount--;
         int32_t timeout = offloadEnable_ ? OFFLOAD_OPERATION_TIMEOUT_IN_MS : WRITE_CACHE_TIMEOUT_IN_MS;
-        futexRes = FutexTool::FutexWait(clientBuffer_->GetFutex(), static_cast<int64_t>(timeout) *
-            AUDIO_US_PER_SECOND);
+        futexRes = FutexTool::FutexWait(clientBuffer_->GetFutex(), static_cast<int64_t>(timeout) * AUDIO_US_PER_SECOND);
         CHECK_AND_RETURN_RET_LOG(state_ == RUNNING, ERR_ILLEGAL_STATE, "failed with state:%{public}d", state_.load());
         if (futexRes == FUTEX_TIMEOUT) {
             AUDIO_WARNING_LOG("write data time out, mode is %{public}s", (offloadEnable_ ? "offload" : "normal"));
             return ERROR;
         }
         sizeInFrame = clientBuffer_->GetAvailableDataFrames();
-        if (futexRes == FUTEX_SUCCESS) { break; }
+        if (futexRes == FUTEX_SUCCESS) {
+            break;
+        }
     }
 
     if (sizeInFrame < 0 || static_cast<uint32_t>(clientBuffer_->GetAvailableDataFrames()) < spanSizeInFrame_) {
@@ -1788,7 +1795,7 @@ int32_t RendererInClientInner::WriteCacheData(bool isDrain)
     uint64_t curWriteIndex = clientBuffer_->GetCurWriteFrame();
     int32_t ret = clientBuffer_->GetWriteBuffer(curWriteIndex, desc);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERROR, "GetWriteBuffer failed %{public}d", ret);
-    result = ringCache_->Dequeue({desc.buffer, targetSize});
+    result = ringCache_->Dequeue({ desc.buffer, targetSize });
     CHECK_AND_RETURN_RET_LOG(result.ret == OPERATION_SUCCESS, ERROR, "ringCache Dequeue failed %{public}d", result.ret);
 
     // volume process in client
@@ -1801,7 +1808,7 @@ int32_t RendererInClientInner::WriteCacheData(bool isDrain)
         clientBuffer_->SetStreamVolume(clientVolume_);
     }
 
-    DumpFileUtil::WriteDumpFile(dumpOutFd_, static_cast<void *>(desc.buffer), desc.bufLength);
+    DumpFileUtil::WriteDumpFile(dumpOutFd_, static_cast<void*>(desc.buffer), desc.bufLength);
     clientBuffer_->SetCurWriteFrame(curWriteIndex + spanSizeInFrame_);
 
     CHECK_AND_RETURN_RET_LOG(ipcStream_ != nullptr, ERR_OPERATION_FAILED, "WriteCacheData failed, null ipcStream_.");
@@ -1823,10 +1830,10 @@ void RendererInClientInner::HandleRendererPositionChanges(size_t bytesWritten)
     {
         std::lock_guard<std::mutex> lock(markReachMutex_);
         if (!rendererMarkReached_) {
-            AUDIO_DEBUG_LOG("Frame mark position: %{public}" PRId64", Total frames written: %{public}" PRId64,
+            AUDIO_DEBUG_LOG("Frame mark position: %{public}" PRId64 ", Total frames written: %{public}" PRId64,
                 static_cast<int64_t>(rendererMarkPosition_), static_cast<int64_t>(writtenFrameNumber));
             if (writtenFrameNumber >= rendererMarkPosition_) {
-                AUDIO_DEBUG_LOG("OnMarkReached %{public}" PRId64".", rendererMarkPosition_);
+                AUDIO_DEBUG_LOG("OnMarkReached %{public}" PRId64 ".", rendererMarkPosition_);
                 SendRenderMarkReachedEvent(rendererMarkPosition_);
                 rendererMarkReached_ = true;
             }
@@ -1836,12 +1843,12 @@ void RendererInClientInner::HandleRendererPositionChanges(size_t bytesWritten)
     {
         std::lock_guard<std::mutex> lock(periodReachMutex_);
         rendererPeriodWritten_ += static_cast<int64_t>((bytesWritten / sizePerFrameInByte_));
-        AUDIO_DEBUG_LOG("Frame period number: %{public}" PRId64", Total frames written: %{public}" PRId64,
+        AUDIO_DEBUG_LOG("Frame period number: %{public}" PRId64 ", Total frames written: %{public}" PRId64,
             static_cast<int64_t>(rendererPeriodWritten_), static_cast<int64_t>(totalBytesWritten_));
         if (rendererPeriodWritten_ >= rendererPeriodSize_ && rendererPeriodSize_ > 0) {
             rendererPeriodWritten_ %= rendererPeriodSize_;
-            AUDIO_DEBUG_LOG("OnPeriodReached, remaining frames: %{public}" PRId64,
-                static_cast<int64_t>(rendererPeriodWritten_));
+            AUDIO_DEBUG_LOG(
+                "OnPeriodReached, remaining frames: %{public}" PRId64, static_cast<int64_t>(rendererPeriodWritten_));
             SendRenderPeriodReachedEvent(rendererPeriodSize_);
         }
     }
@@ -1859,7 +1866,7 @@ void RendererInClientInner::SendRenderPeriodReachedEvent(int64_t rendererPeriodS
     SafeSendCallbackEvent(RENDERER_PERIOD_REACHED_EVENT, rendererPeriodSize);
 }
 
-int32_t RendererInClientInner::ParamsToStateCmdType(int64_t params, State &state, StateChangeCmdType &cmdType)
+int32_t RendererInClientInner::ParamsToStateCmdType(int64_t params, State& state, StateChangeCmdType& cmdType)
 {
     cmdType = CMD_FROM_CLIENT;
     switch (params) {
@@ -1899,7 +1906,7 @@ int32_t RendererInClientInner::ParamsToStateCmdType(int64_t params, State &state
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::StateCmdTypeToParams(int64_t &params, State state, StateChangeCmdType cmdType)
+int32_t RendererInClientInner::StateCmdTypeToParams(int64_t& params, State state, StateChangeCmdType cmdType)
 {
     if (cmdType == CMD_FROM_CLIENT) {
         params = static_cast<int64_t>(state);
@@ -1919,12 +1926,11 @@ int32_t RendererInClientInner::StateCmdTypeToParams(int64_t &params, State state
     return SUCCESS;
 }
 
-int32_t RendererInClientInner::Read(uint8_t &buffer, size_t userSize, bool isBlockingRead)
+int32_t RendererInClientInner::Read(uint8_t& buffer, size_t userSize, bool isBlockingRead)
 {
     AUDIO_ERR_LOG("Read is not supported");
     return ERROR;
 }
-
 
 uint32_t RendererInClientInner::GetUnderflowCount()
 {
@@ -1952,8 +1958,8 @@ void RendererInClientInner::SetOverflowCount(uint32_t overflowCount)
     return;
 }
 
-void RendererInClientInner::SetRendererPositionCallback(int64_t markPosition,
-    const std::shared_ptr<RendererPositionCallback> &callback)
+void RendererInClientInner::SetRendererPositionCallback(
+    int64_t markPosition, const std::shared_ptr<RendererPositionCallback>& callback)
 {
     // waiting for review
     std::lock_guard<std::mutex> lock(markReachMutex_);
@@ -1972,8 +1978,8 @@ void RendererInClientInner::UnsetRendererPositionCallback()
     rendererMarkReached_ = false;
 }
 
-void RendererInClientInner::SetRendererPeriodPositionCallback(int64_t periodPosition,
-    const std::shared_ptr<RendererPeriodPositionCallback> &callback)
+void RendererInClientInner::SetRendererPeriodPositionCallback(
+    int64_t periodPosition, const std::shared_ptr<RendererPeriodPositionCallback>& callback)
 {
     // waiting for review
     std::lock_guard<std::mutex> lock(periodReachMutex_);
@@ -1994,8 +2000,8 @@ void RendererInClientInner::UnsetRendererPeriodPositionCallback()
     rendererPeriodWritten_ = 0;
 }
 
-void RendererInClientInner::SetCapturerPositionCallback(int64_t markPosition,
-    const std::shared_ptr<CapturerPositionCallback> &callback)
+void RendererInClientInner::SetCapturerPositionCallback(
+    int64_t markPosition, const std::shared_ptr<CapturerPositionCallback>& callback)
 {
     AUDIO_ERR_LOG("SetCapturerPositionCallback is not supported");
     return;
@@ -2007,8 +2013,8 @@ void RendererInClientInner::UnsetCapturerPositionCallback()
     return;
 }
 
-void RendererInClientInner::SetCapturerPeriodPositionCallback(int64_t periodPosition,
-    const std::shared_ptr<CapturerPeriodPositionCallback> &callback)
+void RendererInClientInner::SetCapturerPeriodPositionCallback(
+    int64_t periodPosition, const std::shared_ptr<CapturerPeriodPositionCallback>& callback)
 {
     AUDIO_ERR_LOG("SetCapturerPositionCallback is not supported");
     return;
@@ -2062,8 +2068,8 @@ int32_t RendererInClientInner::SetChannelBlendMode(ChannelBlendMode blendMode)
 
 int32_t RendererInClientInner::SetVolumeWithRamp(float volume, int32_t duration)
 {
-    CHECK_AND_RETURN_RET_LOG((state_ != RELEASED) && (state_ != INVALID) && (state_ != STOPPED),
-        ERR_ILLEGAL_STATE, "Illegal state %{public}d", state_.load());
+    CHECK_AND_RETURN_RET_LOG((state_ != RELEASED) && (state_ != INVALID) && (state_ != STOPPED), ERR_ILLEGAL_STATE,
+        "Illegal state %{public}d", state_.load());
 
     if (FLOAT_COMPARE_EQ(clientVolume_, volume)) {
         AUDIO_INFO_LOG("set same volume %{public}f", volume);
@@ -2122,11 +2128,12 @@ IAudioStream::StreamClass RendererInClientInner::GetStreamClass()
     return PA_STREAM;
 }
 
-void RendererInClientInner::OnSpatializationStateChange(const AudioSpatializationState &spatializationState)
+void RendererInClientInner::OnSpatializationStateChange(const AudioSpatializationState& spatializationState)
 {
     CHECK_AND_RETURN_LOG(ipcStream_ != nullptr, "Object ipcStream is nullptr");
     CHECK_AND_RETURN_LOG(ipcStream_->UpdateSpatializationState(spatializationState.spatializationEnabled,
-        spatializationState.headTrackingEnabled) == SUCCESS, "Update spatialization state failed");
+                             spatializationState.headTrackingEnabled) == SUCCESS,
+        "Update spatialization state failed");
 }
 
 bool RendererInClientInner::GetOffloadEnable()
@@ -2173,7 +2180,7 @@ int32_t RendererInClientInner::UnregisterSpatializationStateEventListener(uint32
     return SUCCESS;
 }
 
-void RendererInClientInner::UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer)
+void RendererInClientInner::UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer)
 {
     sptr<IStandardAudioService> gasp = RendererInClientInner::GetAudioServerProxy();
     if (gasp == nullptr) {
@@ -2212,7 +2219,7 @@ void SpatializationStateChangeCallbackImpl::SetRendererInClientPtr(
 }
 
 void SpatializationStateChangeCallbackImpl::OnSpatializationStateChange(
-    const AudioSpatializationState &spatializationState)
+    const AudioSpatializationState& spatializationState)
 {
     std::shared_ptr<RendererInClientInner> rendererInClient = rendererInClientPtr_.lock();
     if (rendererInClient != nullptr) {
@@ -2222,41 +2229,37 @@ void SpatializationStateChangeCallbackImpl::OnSpatializationStateChange(
 
 int32_t RendererInClientInner::RegisterRendererInClientPolicyServerDiedCb()
 {
-    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ == nullptr,
-        ERROR, "policyServiceDiedCB_ existence, do not create duplicate");
+    CHECK_AND_RETURN_RET_LOG(
+        policyServiceDiedCB_ == nullptr, ERROR, "policyServiceDiedCB_ existence, do not create duplicate");
 
     policyServiceDiedCB_ = std::make_shared<RendererInClientPolicyServiceDiedCallbackImpl>();
-    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr,
-        ERROR, "create policyServiceDiedCB_ failed");
+    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr, ERROR, "create policyServiceDiedCB_ failed");
 
     return AudioPolicyManager::GetInstance().RegisterAudioStreamPolicyServerDiedCb(policyServiceDiedCB_);
 }
 
 int32_t RendererInClientInner::UnregisterRendererInClientPolicyServerDiedCb()
 {
-    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr,
-        ERROR, "audioStreamPolicyServiceDiedCB_ is null");
+    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr, ERROR, "audioStreamPolicyServiceDiedCB_ is null");
     return AudioPolicyManager::GetInstance().UnregisterAudioStreamPolicyServerDiedCb(policyServiceDiedCB_);
 }
 
 int32_t RendererInClientInner::RegisterRendererOrCapturerPolicyServiceDiedCB(
-    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> &callback)
+    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERROR, "Callback is null");
 
     int32_t ret = RegisterRendererInClientPolicyServerDiedCb();
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERROR, "RegisterRendererInClientPolicyServerDiedCb failed");
 
-    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr,
-        ERROR, "policyServiceDiedCB_ is null");
+    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr, ERROR, "policyServiceDiedCB_ is null");
     policyServiceDiedCB_->SaveRendererOrCapturerPolicyServiceDiedCB(callback);
     return SUCCESS;
 }
 
 int32_t RendererInClientInner::RemoveRendererOrCapturerPolicyServiceDiedCB()
 {
-    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr,
-        ERROR, "policyServiceDiedCB_ is null");
+    CHECK_AND_RETURN_RET_LOG(policyServiceDiedCB_ != nullptr, ERROR, "policyServiceDiedCB_ is null");
     policyServiceDiedCB_->RemoveRendererOrCapturerPolicyServiceDiedCB();
 
     int32_t ret = UnregisterRendererInClientPolicyServerDiedCb();
@@ -2268,8 +2271,8 @@ int32_t RendererInClientInner::RemoveRendererOrCapturerPolicyServiceDiedCB()
 bool RendererInClientInner::RestoreAudioStream()
 {
     CHECK_AND_RETURN_RET_LOG(proxyObj_ != nullptr, false, "proxyObj_ is null");
-    CHECK_AND_RETURN_RET_LOG(state_ != NEW && state_ != INVALID && state_ != RELEASED, true,
-        "state_ is NEW/INVALID, no need for restore");
+    CHECK_AND_RETURN_RET_LOG(
+        state_ != NEW && state_ != INVALID && state_ != RELEASED, true, "state_ is NEW/INVALID, no need for restore");
     bool result = false;
     State oldState = state_;
     state_ = NEW;
@@ -2327,7 +2330,7 @@ void RendererInClientPolicyServiceDiedCallbackImpl::OnAudioPolicyServiceDied()
 }
 
 void RendererInClientPolicyServiceDiedCallbackImpl::SaveRendererOrCapturerPolicyServiceDiedCB(
-    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> &callback)
+    const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (callback != nullptr) {

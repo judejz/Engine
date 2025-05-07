@@ -36,7 +36,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value JsCreateAVMetadataExtractor(napi_env env, napi_callback_info info);
     static napi_value JsResolveMetadata(napi_env env, napi_callback_info info);
     static napi_value JsFetchArtPicture(napi_env env, napi_callback_info info);
@@ -58,40 +58,40 @@ private:
     static napi_value JsGetDataSrc(napi_env env, napi_callback_info info);
 
     static AVMetadataExtractorNapi* GetJsInstance(napi_env env, napi_callback_info info);
-    static AVMetadataExtractorNapi* GetJsInstanceWithParameter(napi_env env, napi_callback_info info,
-        size_t &argc, napi_value *argv);
-    static void FetchArtPictureComplete(napi_env env, napi_status status, void *data);
-    static void CommonCallbackRoutine(napi_env env, AVMetadataExtractorAsyncContext* &asyncContext,
-                                      const napi_value &valueParam);
-    static void ResolveMetadataComplete(napi_env env, napi_status status, void *data);
-    static void GetTimeByFrameIndexComplete(napi_env env, napi_status status, void *data);
-    static void GetFrameIndexByTimeComplete(napi_env env, napi_status status, void *data);
+    static AVMetadataExtractorNapi* GetJsInstanceWithParameter(
+        napi_env env, napi_callback_info info, size_t& argc, napi_value* argv);
+    static void FetchArtPictureComplete(napi_env env, napi_status status, void* data);
+    static void CommonCallbackRoutine(
+        napi_env env, AVMetadataExtractorAsyncContext*& asyncContext, const napi_value& valueParam);
+    static void ResolveMetadataComplete(napi_env env, napi_status status, void* data);
+    static void GetTimeByFrameIndexComplete(napi_env env, napi_status status, void* data);
+    static void GetFrameIndexByTimeComplete(napi_env env, napi_status status, void* data);
     static napi_value JSGetTimeByFrameIndex(napi_env env, napi_callback_info info);
     static napi_value JSGetFrameIndexByTime(napi_env env, napi_callback_info info);
 
     AVMetadataExtractorNapi();
     ~AVMetadataExtractorNapi() override;
-    void SaveCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void SaveCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void ClearCallbackReference();
-    void ClearCallbackReference(const std::string &callbackName);
+    void ClearCallbackReference(const std::string& callbackName);
     void StartListenCurrentResource();
     void PauseListenCurrentResource();
-    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg);
+    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg);
     void SetSource(std::string url);
     void ResetUserParameters();
 
     std::shared_ptr<TaskHandler<TaskRet>> ResolveMetadataTask(
-        std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx);
+        std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx);
     std::shared_ptr<TaskHandler<TaskRet>> FetchArtPictureTask(
-        std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx);
+        std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx);
     std::shared_ptr<TaskHandler<TaskRet>> ReleaseTask();
     void SetAVFileDescriptorTask(std::shared_ptr<AVMetadataHelper>& avHelper, AVFileDescriptor& fileDescriptor);
-    void SetDataSrcTask(std::shared_ptr<AVMetadataHelper>& avHelper,
-        std::shared_ptr<HelperDataSourceCallback>& dataSrcCb);
+    void SetDataSrcTask(
+        std::shared_ptr<AVMetadataHelper>& avHelper, std::shared_ptr<HelperDataSourceCallback>& dataSrcCb);
     std::shared_ptr<TaskHandler<TaskRet>> GetTimeByFrameIndexTask(
-        std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx);
+        std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx);
     std::shared_ptr<TaskHandler<TaskRet>> GetFrameIndexByTimeTask(
-        std::unique_ptr<AVMetadataExtractorAsyncContext> &promiseCtx);
+        std::unique_ptr<AVMetadataExtractorAsyncContext>& promiseCtx);
 
     std::string GetCurrentState();
     void NotifyState(HelperStates state) override;
@@ -125,7 +125,7 @@ struct AVMetadataExtractorAsyncContext : public MediaAsyncContext {
     explicit AVMetadataExtractorAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~AVMetadataExtractorAsyncContext() = default;
 
-    AVMetadataExtractorNapi *napi = nullptr;
+    AVMetadataExtractorNapi* napi = nullptr;
     std::string opt_ = "";
     std::shared_ptr<TaskHandler<TaskRet>> task_ = nullptr;
     std::shared_ptr<Meta> metadata_ = nullptr;

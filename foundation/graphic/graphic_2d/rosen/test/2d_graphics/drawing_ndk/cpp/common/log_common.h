@@ -21,7 +21,7 @@
 #define LOG_DOMAIN 0x3200
 #define LOG_TAG "DrawingSample"
 
-constexpr const char *APP_LOG_TAG = "DrawingSample";
+constexpr const char* APP_LOG_TAG = "DrawingSample";
 #define DRAWING_LOGI(...) ((void)OH_LOG_Print(LOG_APP, LOG_INFO, LOG_DOMAIN, APP_LOG_TAG, __VA_ARGS__))
 #define DRAWING_LOGD(...) ((void)OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, APP_LOG_TAG, __VA_ARGS__))
 #define DRAWING_LOGW(...) ((void)OH_LOG_Print(LOG_APP, LOG_WARN, LOG_DOMAIN, APP_LOG_TAG, __VA_ARGS__))

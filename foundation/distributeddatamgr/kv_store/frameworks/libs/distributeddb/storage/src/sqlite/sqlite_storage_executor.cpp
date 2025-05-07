@@ -20,10 +20,8 @@
 #include "sqlite_utils.h"
 
 namespace DistributedDB {
-SQLiteStorageExecutor::SQLiteStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb)
-    : StorageExecutor(writable),
-      dbHandle_(dbHandle),
-      isMemDb_(isMemDb)
+SQLiteStorageExecutor::SQLiteStorageExecutor(sqlite3* dbHandle, bool writable, bool isMemDb)
+    : StorageExecutor(writable), dbHandle_(dbHandle), isMemDb_(isMemDb)
 {}
 
 SQLiteStorageExecutor::~SQLiteStorageExecutor()
@@ -44,7 +42,7 @@ int SQLiteStorageExecutor::Reset()
     return -E_INVALID_DB;
 }
 
-int SQLiteStorageExecutor::GetDbHandle(sqlite3 *&dbHandle) const
+int SQLiteStorageExecutor::GetDbHandle(sqlite3*& dbHandle) const
 {
     if (dbHandle_ == nullptr) {
         LOGE("Can not get dbhandle from executor!");

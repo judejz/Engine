@@ -48,7 +48,7 @@ namespace {
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetZorder001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetZorder001, Function | MediumTest | Level3)
 {
     HdiLayerInfoTest::hdiLayerInfo_->SetZorder(1);
     ASSERT_EQ(HdiLayerInfoTest::hdiLayerInfo_->GetZorder(), 1u);
@@ -61,7 +61,7 @@ HWTEST_F(HdiLayerInfoTest, GetZorder001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetSurface001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetSurface001, Function | MediumTest | Level3)
 {
     sptr<IConsumerSurface> surface = nullptr;
     HdiLayerInfoTest::hdiLayerInfo_->SetSurface(surface);
@@ -75,7 +75,7 @@ HWTEST_F(HdiLayerInfoTest, GetSurface001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetBuffer001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetBuffer001, Function | MediumTest | Level3)
 {
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
     sptr<SurfaceBuffer> sbuffer = nullptr;
@@ -90,7 +90,7 @@ HWTEST_F(HdiLayerInfoTest, GetBuffer001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetAcquireFence001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetAcquireFence001, Function | MediumTest | Level3)
 {
     ASSERT_NE(HdiLayerInfoTest::hdiLayerInfo_->GetAcquireFence(), nullptr);
 }
@@ -102,7 +102,7 @@ HWTEST_F(HdiLayerInfoTest, GetAcquireFence001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetAlpha001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetAlpha001, Function | MediumTest | Level3)
 {
     GraphicLayerAlpha layerAlpha = {
         .enGlobalAlpha = true,
@@ -126,7 +126,7 @@ HWTEST_F(HdiLayerInfoTest, GetAlpha001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetTransformType001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetTransformType001, Function | MediumTest | Level3)
 {
     GraphicTransformType type = GraphicTransformType::GRAPHIC_ROTATE_90;
     HdiLayerInfoTest::hdiLayerInfo_->SetTransform(type);
@@ -148,7 +148,7 @@ HWTEST_F(HdiLayerInfoTest, GetTransformType001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetCompositionType001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetCompositionType001, Function | MediumTest | Level3)
 {
     GraphicCompositionType type = GRAPHIC_COMPOSITION_CLIENT;
     HdiLayerInfoTest::hdiLayerInfo_->SetCompositionType(type);
@@ -170,7 +170,7 @@ HWTEST_F(HdiLayerInfoTest, GetCompositionType001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetVisibleRegions001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetVisibleRegions001, Function | MediumTest | Level3)
 {
     GraphicIRect iRect = {
         .x = 0,
@@ -196,7 +196,7 @@ HWTEST_F(HdiLayerInfoTest, GetVisibleRegions001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetDirtyRegion001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetDirtyRegion001, Function | MediumTest | Level3)
 {
     GraphicIRect iRect = {
         .x = 0,
@@ -222,7 +222,7 @@ HWTEST_F(HdiLayerInfoTest, GetDirtyRegion001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetBlendType001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetBlendType001, Function | MediumTest | Level3)
 {
     GraphicBlendType type = GraphicBlendType::GRAPHIC_BLEND_CLEAR;
     HdiLayerInfoTest::hdiLayerInfo_->SetBlendType(type);
@@ -244,7 +244,7 @@ HWTEST_F(HdiLayerInfoTest, GetBlendType001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetCropRect001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetCropRect001, Function | MediumTest | Level3)
 {
     GraphicIRect iRect = {
         .x = 0,
@@ -266,7 +266,7 @@ HWTEST_F(HdiLayerInfoTest, GetCropRect001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, GetLayerSize001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, GetLayerSize001, Function | MediumTest | Level3)
 {
     GraphicIRect iRect = {
         .x = 0,
@@ -288,7 +288,7 @@ HWTEST_F(HdiLayerInfoTest, GetLayerSize001, Function | MediumTest| Level3)
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiLayerInfoTest, IsPreMulti001, Function | MediumTest| Level3)
+HWTEST_F(HdiLayerInfoTest, IsPreMulti001, Function | MediumTest | Level3)
 {
     HdiLayerInfoTest::hdiLayerInfo_->SetPreMulti(true);
     ASSERT_NE(HdiLayerInfoTest::hdiLayerInfo_->IsPreMulti(), false);
@@ -298,13 +298,13 @@ HWTEST_F(HdiLayerInfoTest, IsPreMulti001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: SetTunnelHandleChange and GetTunnelHandleChange
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetTunnelHandleChange with default
-*                  2. call SetTunnelHandleChange
-*                  3. call GetTunnelHandleChange and check ret
+ * Function: SetTunnelHandleChange and GetTunnelHandleChange
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetTunnelHandleChange with default
+ *                  2. call SetTunnelHandleChange
+ *                  3. call GetTunnelHandleChange and check ret
  */
 HWTEST_F(HdiLayerInfoTest, TunnelHandleChange001, Function | MediumTest | Level1)
 {
@@ -316,12 +316,12 @@ HWTEST_F(HdiLayerInfoTest, TunnelHandleChange001, Function | MediumTest | Level1
 }
 
 /*
-* Function: SetTunnelHandle and GetTunnelHandle
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetTunnelHandle with default
-* @tc.require: issueI5GMZN issueI5IWHW
+ * Function: SetTunnelHandle and GetTunnelHandle
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetTunnelHandle with default
+ * @tc.require: issueI5GMZN issueI5IWHW
  */
 HWTEST_F(HdiLayerInfoTest, TunnelHandle001, Function | MediumTest | Level1)
 {
@@ -330,13 +330,13 @@ HWTEST_F(HdiLayerInfoTest, TunnelHandle001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetTunnelHandle and GetTunnelHandle
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTunnelHandle
-*                  2. call GetTunnelHandle and check ret
-* @tc.require: issueI5GMZN issueI5IWHW
+ * Function: SetTunnelHandle and GetTunnelHandle
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTunnelHandle
+ *                  2. call GetTunnelHandle and check ret
+ * @tc.require: issueI5GMZN issueI5IWHW
  */
 HWTEST_F(HdiLayerInfoTest, TunnelHandle002, Function | MediumTest | Level1)
 {
@@ -346,44 +346,43 @@ HWTEST_F(HdiLayerInfoTest, TunnelHandle002, Function | MediumTest | Level1)
     sptr<SurfaceTunnelHandle> tunnelHandle = new SurfaceTunnelHandle;
 
     uint32_t reserveInts = 1;
-    GraphicExtDataHandle *handleSet = AllocExtDataHandle(reserveInts);
+    GraphicExtDataHandle* handleSet = AllocExtDataHandle(reserveInts);
     ASSERT_EQ(tunnelHandle->SetHandle(handleSet), OHOS::GSERROR_OK);
     ASSERT_NE(tunnelHandle, nullptr);
     HdiLayerInfoTest::hdiLayerInfo_->SetTunnelHandle(tunnelHandle);
-    ASSERT_EQ(HdiLayerInfoTest::hdiLayerInfo_->GetTunnelHandle()->GetHandle()->fd,
-              tunnelHandle->GetHandle()->fd);
+    ASSERT_EQ(HdiLayerInfoTest::hdiLayerInfo_->GetTunnelHandle()->GetHandle()->fd, tunnelHandle->GetHandle()->fd);
     ASSERT_EQ(HdiLayerInfoTest::hdiLayerInfo_->GetTunnelHandle()->GetHandle()->reserveInts,
-              tunnelHandle->GetHandle()->reserveInts);
+        tunnelHandle->GetHandle()->reserveInts);
     ASSERT_EQ(HdiLayerInfoTest::hdiLayerInfo_->GetTunnelHandle()->GetHandle()->reserve[0],
-              tunnelHandle->GetHandle()->reserve[0]);
+        tunnelHandle->GetHandle()->reserve[0]);
     free(handleSet);
 }
 
 /*
-* Function: SetColorTransform and GetColorTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetColorTransform
-*                  2. call GetColorTransform and check ret
-* @tc.require: issueI5H317
+ * Function: SetColorTransform and GetColorTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetColorTransform
+ *                  2. call GetColorTransform and check ret
+ * @tc.require: issueI5H317
  */
 HWTEST_F(HdiLayerInfoTest, ColorTransform001, Function | MediumTest | Level1)
 {
-    std::vector<float> matrix = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    std::vector<float> matrix = { 1, 0, 0, 0, 1, 0, 0, 0, 1 };
     HdiLayerInfoTest::hdiLayerInfo_->SetColorTransform(matrix);
     const std::vector<float>& transform = HdiLayerInfoTest::hdiLayerInfo_->GetColorTransform();
     ASSERT_EQ(transform.size(), 9);
 }
 
 /*
-* Function: SetLayerColor and GetColorTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerColor
-*                  2. call SetLayerColor and check ret
-* @tc.require: issueI5H317
+ * Function: SetLayerColor and GetColorTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerColor
+ *                  2. call SetLayerColor and check ret
+ * @tc.require: issueI5H317
  */
 HWTEST_F(HdiLayerInfoTest, LayerColor001, Function | MediumTest | Level1)
 {
@@ -392,12 +391,7 @@ HWTEST_F(HdiLayerInfoTest, LayerColor001, Function | MediumTest | Level1)
     const uint32_t COLOR_B = 88;
     const uint32_t COLOR_A = 128;
 
-    GraphicLayerColor layercolor = {
-        .r = COLOR_R,
-        .g = COLOR_G,
-        .b = COLOR_B,
-        .a = COLOR_A
-    };
+    GraphicLayerColor layercolor = { .r = COLOR_R, .g = COLOR_G, .b = COLOR_B, .a = COLOR_A };
 
     HdiLayerInfoTest::hdiLayerInfo_->SetLayerColor(layercolor);
     GraphicLayerColor color = HdiLayerInfoTest::hdiLayerInfo_->GetLayerColor();
@@ -407,14 +401,13 @@ HWTEST_F(HdiLayerInfoTest, LayerColor001, Function | MediumTest | Level1)
     ASSERT_EQ(color.a, layercolor.a);
 }
 
-
 /*
-* Function: SetColorDataSpace and GetColorDataSpace
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetColorDataSpace with default
-* @tc.require: issueI5H317
+ * Function: SetColorDataSpace and GetColorDataSpace
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetColorDataSpace with default
+ * @tc.require: issueI5H317
  */
 HWTEST_F(HdiLayerInfoTest, ColorDataSpace001, Function | MediumTest | Level1)
 {
@@ -423,13 +416,13 @@ HWTEST_F(HdiLayerInfoTest, ColorDataSpace001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetColorDataSpace and GetColorDataSpace
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetColorDataSpace
-*                  2. call GetColorDataSpace and check ret
-* @tc.require: issueI5H317
+ * Function: SetColorDataSpace and GetColorDataSpace
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetColorDataSpace
+ *                  2. call GetColorDataSpace and check ret
+ * @tc.require: issueI5H317
  */
 HWTEST_F(HdiLayerInfoTest, ColorDataSpace002, Function | MediumTest | Level1)
 {
@@ -440,17 +433,17 @@ HWTEST_F(HdiLayerInfoTest, ColorDataSpace002, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetMetaData and GetMetaData
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData
-*                  2. call GetMetaData and check ret
-* @tc.require: issueI5H317
+ * Function: SetMetaData and GetMetaData
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData
+ *                  2. call GetMetaData and check ret
+ * @tc.require: issueI5H317
  */
 HWTEST_F(HdiLayerInfoTest, MetaData001, Function | MediumTest | Level1)
 {
-    std::vector<GraphicHDRMetaData> metaData = {{GRAPHIC_MATAKEY_RED_PRIMARY_X, 1}};
+    std::vector<GraphicHDRMetaData> metaData = { { GRAPHIC_MATAKEY_RED_PRIMARY_X, 1 } };
     HdiLayerInfoTest::hdiLayerInfo_->SetMetaData(metaData);
     std::vector<GraphicHDRMetaData> metaDataGet = HdiLayerInfoTest::hdiLayerInfo_->GetMetaData();
     ASSERT_EQ(metaData[0].key, metaDataGet[0].key);
@@ -458,17 +451,17 @@ HWTEST_F(HdiLayerInfoTest, MetaData001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetMetaDataSet and GetMetaDataSet
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet
-*                  2. call GetMetaDataSet and check ret
-* @tc.require: issueI5H317
+ * Function: SetMetaDataSet and GetMetaDataSet
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet
+ *                  2. call GetMetaDataSet and check ret
+ * @tc.require: issueI5H317
  */
 HWTEST_F(HdiLayerInfoTest, MetaDataSet001, Function | MediumTest | Level1)
 {
-    GraphicHDRMetaDataSet metaDataSet = {GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X, {1, 2, 3}};
+    GraphicHDRMetaDataSet metaDataSet = { GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X, { 1, 2, 3 } };
     HdiLayerInfoTest::hdiLayerInfo_->SetMetaDataSet(metaDataSet);
     GraphicHDRMetaDataSet metaDataSetGet = HdiLayerInfoTest::hdiLayerInfo_->GetMetaDataSet();
     ASSERT_EQ(metaDataSet.key, metaDataSetGet.key);
@@ -478,12 +471,12 @@ HWTEST_F(HdiLayerInfoTest, MetaDataSet001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetIsSupportedPresentTimestamp and IsSupportedPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsSupportedPresentTimestamp with default
-* @tc.require: issueI5I57K
+ * Function: SetIsSupportedPresentTimestamp and IsSupportedPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsSupportedPresentTimestamp with default
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(HdiLayerInfoTest, IsSupportedPresentTimestamp001, Function | MediumTest | Level1)
 {
@@ -492,13 +485,13 @@ HWTEST_F(HdiLayerInfoTest, IsSupportedPresentTimestamp001, Function | MediumTest
 }
 
 /*
-* Function: SetIsSupportedPresentTimestamp and IsSupportedPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetIsSupportedPresentTimestamp
-*                  2. call IsSupportedPresentTimestamp and check ret
-* @tc.require: issueI5I57K
+ * Function: SetIsSupportedPresentTimestamp and IsSupportedPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetIsSupportedPresentTimestamp
+ *                  2. call IsSupportedPresentTimestamp and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(HdiLayerInfoTest, IsSupportedPresentTimestamp002, Function | MediumTest | Level1)
 {
@@ -511,12 +504,12 @@ HWTEST_F(HdiLayerInfoTest, IsSupportedPresentTimestamp002, Function | MediumTest
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetPresentTimestamp with default
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetPresentTimestamp with default
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(HdiLayerInfoTest, PresentTimestamp001, Function | MediumTest | Level1)
 {
@@ -526,17 +519,17 @@ HWTEST_F(HdiLayerInfoTest, PresentTimestamp001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp
-*                  2. call GetPresentTimestamp and check ret
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp
+ *                  2. call GetPresentTimestamp and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(HdiLayerInfoTest, PresentTimestamp002, Function | MediumTest | Level1)
 {
-    GraphicPresentTimestamp timestampSet = {GRAPHIC_DISPLAY_PTS_DELAY, 1};  // mock data for test
+    GraphicPresentTimestamp timestampSet = { GRAPHIC_DISPLAY_PTS_DELAY, 1 }; // mock data for test
     HdiLayerInfoTest::hdiLayerInfo_->SetPresentTimestamp(timestampSet);
     GraphicPresentTimestamp timestampGet = HdiLayerInfoTest::hdiLayerInfo_->GetPresentTimestamp();
     ASSERT_EQ(timestampSet.type, timestampGet.type);
@@ -544,17 +537,17 @@ HWTEST_F(HdiLayerInfoTest, PresentTimestamp002, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp
-*                  2. call GetPresentTimestamp and check ret
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp
+ *                  2. call GetPresentTimestamp and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(HdiLayerInfoTest, PresentTimestamp003, Function | MediumTest | Level1)
 {
-    GraphicPresentTimestamp timestampSet = {GRAPHIC_DISPLAY_PTS_TIMESTAMP, 10};  // mock data for test
+    GraphicPresentTimestamp timestampSet = { GRAPHIC_DISPLAY_PTS_TIMESTAMP, 10 }; // mock data for test
     HdiLayerInfoTest::hdiLayerInfo_->SetPresentTimestamp(timestampSet);
     GraphicPresentTimestamp timestampGet = HdiLayerInfoTest::hdiLayerInfo_->GetPresentTimestamp();
     ASSERT_EQ(timestampSet.type, timestampGet.type);
@@ -562,13 +555,13 @@ HWTEST_F(HdiLayerInfoTest, PresentTimestamp003, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetLayerMaskInfo and GetLayerMaskInfo
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerMaskInfo
-*                  2. call GetLayerMaskInfo and check ret
-* @tc.require: issueI6WBXO
+ * Function: SetLayerMaskInfo and GetLayerMaskInfo
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerMaskInfo
+ *                  2. call GetLayerMaskInfo and check ret
+ * @tc.require: issueI6WBXO
  */
 HWTEST_F(HdiLayerInfoTest, SetLayerMaskInfo001, Function | MediumTest | Level1)
 {
@@ -579,13 +572,13 @@ HWTEST_F(HdiLayerInfoTest, SetLayerMaskInfo001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetLayerMaskInfo and GetLayerMaskInfo
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerMaskInfo
-*                  2. call GetLayerMaskInfo and check ret
-* @tc.require: issueI6WBXO
+ * Function: SetLayerMaskInfo and GetLayerMaskInfo
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerMaskInfo
+ *                  2. call GetLayerMaskInfo and check ret
+ * @tc.require: issueI6WBXO
  */
 HWTEST_F(HdiLayerInfoTest, SetLayerMaskInfo002, Function | MediumTest | Level1)
 {

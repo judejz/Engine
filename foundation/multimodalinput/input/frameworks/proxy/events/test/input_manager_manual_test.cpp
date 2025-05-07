@@ -37,13 +37,11 @@ using namespace Security::AccessToken;
 using Security::AccessToken::AccessTokenID;
 namespace {
 using namespace testing::ext;
-HapInfoParams infoManagerTestInfoParms = {
-    .userID = 1,
+HapInfoParams infoManagerTestInfoParms = { .userID = 1,
     .bundleName = "inputManagerManualTest",
     .instIndex = 0,
     .appIDDesc = "test",
-    .isSystemApp = true
-};
+    .isSystemApp = true };
 
 PermissionDef infoManagerTestPermDef = {
     .permissionName = "ohos.permission.test",
@@ -64,12 +62,10 @@ PermissionStateFull infoManagerTestState = {
     .grantFlags = { 1 },
 };
 
-HapPolicyParams infoManagerTestPolicyPrams = {
-    .apl = APL_SYSTEM_CORE,
+HapPolicyParams infoManagerTestPolicyPrams = { .apl = APL_SYSTEM_CORE,
     .domain = "test.domain",
     .permList = { infoManagerTestPermDef },
-    .permStateList = { infoManagerTestState }
-};
+    .permStateList = { infoManagerTestState } };
 } // namespace
 
 class AccessToken {
@@ -86,6 +82,7 @@ public:
         AccessTokenKit::DeleteToken(accessID_);
         SetSelfTokenID(currentID_);
     }
+
 private:
     uint64_t currentID_ = 0;
     uint64_t accessID_ = 0;
@@ -196,7 +193,10 @@ HWTEST_F(InputManagerManualTest, HandleKeyEventFilter_003, TestSize.Level1)
             MMI_HILOGI("KeyFilter::OnInputEvent enter,pid:%{public}d", getpid());
             return false;
         }
-        bool OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override { return false; }
+        bool OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override
+        {
+            return false;
+        }
     };
     auto filter = std::make_shared<KeyFilter>();
     uint32_t touchTags = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_MAX);

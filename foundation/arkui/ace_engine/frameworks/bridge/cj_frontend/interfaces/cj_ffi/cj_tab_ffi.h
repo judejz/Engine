@@ -27,7 +27,7 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT TabsController : public OHOS::FFI::FFIData {
-DECL_TYPE(TabsController, OHOS::FFI::FFIData)
+    DECL_TYPE(TabsController, OHOS::FFI::FFIData)
 public:
     TabsController();
     virtual ~TabsController();
@@ -51,7 +51,7 @@ private:
     RefPtr<TabController> controller_;
     RefPtr<SwiperController> swiperController_; // used by ng structure
 };
-}
+} // namespace OHOS::Ace::Framework
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkTabsCreate(int32_t barPosition, int64_t controllerId, int32_t index);
@@ -71,7 +71,7 @@ CJ_EXPORT void FfiOHOSAceFrameworkTabContentPop();
 CJ_EXPORT void FfiOHOSAceFrameworkTabContentSetTabBar(const char* content);
 CJ_EXPORT void FfiOHOSAceFrameworkTabContentSetTabBarWithIcon(const char* icon, const char* text);
 CJ_EXPORT void FfiOHOSAceFrameworkTabContentSetTabBarWithComponent(void (*callback)());
-CJ_EXPORT void FfiOHOSAceFrameworkTabContentPUCreate(void(*callback)());
+CJ_EXPORT void FfiOHOSAceFrameworkTabContentPUCreate(void (*callback)());
 }
 
 #endif

@@ -71,12 +71,10 @@ napi_value JsQuery::New(napi_env env, napi_callback_info info)
 {
     auto ctxt = std::make_shared<ContextBase>();
     ctxt->GetCbInfoSync(env, info);
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:param query must be object");
+    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:param query must be object");
 
     JsQuery* query = new (std::nothrow) JsQuery();
-    ASSERT_ERR(env, query != nullptr, Status::INVALID_ARGUMENT,
-        "Parameter error:query is null");
+    ASSERT_ERR(env, query != nullptr, Status::INVALID_ARGUMENT, "Parameter error:query is null");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGD("query finalize.");
@@ -107,8 +105,8 @@ struct ValueContext : public ContextBase {
     {
         auto input = [this, env](size_t argc, napi_value* argv) {
             // required 2 arguments :: <field> <value>
-            ASSERT_BUSINESS_ERR(this, argc >= 2, Status::INVALID_ARGUMENT,
-                "Parameter error:Mandatory parameters are left unspecified");
+            ASSERT_BUSINESS_ERR(
+                this, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
             status = JSUtil::GetValue(env, argv[0], field);
             ASSERT_BUSINESS_ERR(this, status == napi_ok, Status::INVALID_ARGUMENT,
                 "Parameter error:parameter field type must be string");
@@ -293,16 +291,15 @@ napi_value JsQuery::IsNull(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &field](size_t argc, napi_value* argv) {
         // required 1 arguments :: <field>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters field must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters field must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "IsNull exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:IsNull params must be string");
+    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:IsNull params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.IsNull(field);
@@ -313,12 +310,7 @@ napi_value JsQuery::IsNull(napi_env env, napi_callback_info info)
  * InNumber / NotInNumber
  * [NOTES] Recommended to use the napi_typedarray_type
  */
-enum class NumberType : uint8_t {
-    NUMBER_INT,
-    NUMBER_LONG,
-    NUMBER_DOUBLE,
-    NUMBER_INVALID = 255
-};
+enum class NumberType : uint8_t { NUMBER_INT, NUMBER_LONG, NUMBER_DOUBLE, NUMBER_INVALID = 255 };
 struct NumbersContext : public ContextBase {
     std::string field;
     std::vector<int> intList;
@@ -330,11 +322,11 @@ struct NumbersContext : public ContextBase {
     {
         auto input = [this, env](size_t argc, napi_value* argv) {
             // required 2 arguments :: <field> <value-list>
-            ASSERT_BUSINESS_ERR(this, argc >= 2, Status::INVALID_ARGUMENT,
-                "Parameter error:Mandatory parameters are left unspecified");
+            ASSERT_BUSINESS_ERR(
+                this, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
             status = JSUtil::GetValue(env, argv[0], field);
-            ASSERT_BUSINESS_ERR(this, status == napi_ok, Status::INVALID_ARGUMENT,
-                "Parameter error:parameters field must be string");
+            ASSERT_BUSINESS_ERR(
+                this, status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters field must be string");
             bool isTypedArray = false;
             status = napi_is_typedarray(env, argv[1], &isTypedArray);
             ZLOGD("arg[1] %{public}s a TypedArray", isTypedArray ? "is" : "is not");
@@ -360,8 +352,8 @@ struct NumbersContext : public ContextBase {
             } else {
                 bool isArray = false;
                 status = napi_is_array(env, argv[1], &isArray);
-                ASSERT_BUSINESS_ERR(this, isArray, Status::INVALID_ARGUMENT,
-                    "Parameter error:parameter isArray must be boolean");
+                ASSERT_BUSINESS_ERR(
+                    this, isArray, Status::INVALID_ARGUMENT, "Parameter error:parameter isArray must be boolean");
                 ZLOGD("arg[1] %{public}s a Array, treat as array of double.", isTypedArray ? "is" : "is not");
                 status = JSUtil::GetValue(env, argv[1], doubleList);
                 ASSERT_BUSINESS_ERR(this, status == napi_ok, Status::INVALID_ARGUMENT,
@@ -403,11 +395,11 @@ napi_value JsQuery::InString(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<StringsContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <field> <valueList>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], ctxt->field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters filed must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters filed must be string");
         ctxt->status = JSUtil::GetValue(env, argv[1], ctxt->valueList);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
             "Parameter error:parameters valueList must be stringArray");
@@ -452,11 +444,11 @@ napi_value JsQuery::NotInString(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<StringsContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <field> <valueList>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], ctxt->field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters filed must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters filed must be string");
         ctxt->status = JSUtil::GetValue(env, argv[1], ctxt->valueList);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
             "Parameter error:parameters valueList must be array");
@@ -481,19 +473,18 @@ napi_value JsQuery::Like(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<LikeContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <field> <value>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], ctxt->field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters filed must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters filed must be string");
         ctxt->status = JSUtil::GetValue(env, argv[1], ctxt->value);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters value must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters value must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "Like exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:Like params must be string");
+    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:Like params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.Like(ctxt->field, ctxt->value);
@@ -510,19 +501,18 @@ napi_value JsQuery::Unlike(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<UnlikeContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <field> <value>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], ctxt->field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters field must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters field must be string");
         ctxt->status = JSUtil::GetValue(env, argv[1], ctxt->value);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters value must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters value must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "Unlike exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:Unlike params must be string");
+    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:Unlike params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.Unlike(ctxt->field, ctxt->value);
@@ -560,16 +550,16 @@ napi_value JsQuery::OrderByAsc(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &field](size_t argc, napi_value* argv) {
         // required 1 arguments :: <field>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters field must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters field must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "OrderByAsc exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:OrderByAsc params must be string");
+    ASSERT_ERR(
+        env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:OrderByAsc params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.OrderByAsc(field);
@@ -583,16 +573,16 @@ napi_value JsQuery::OrderByDesc(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &field](size_t argc, napi_value* argv) {
         // required 1 arguments :: <field>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters field must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters field must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "OrderByDesc exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:OrderByDesc params must be string");
+    ASSERT_ERR(
+        env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:OrderByDesc params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.OrderByDesc(field);
@@ -608,19 +598,18 @@ napi_value JsQuery::Limit(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<LimitContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <number> <offset>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = napi_get_value_int32(env, argv[0], &ctxt->number);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters number must be int");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters number must be int");
         ctxt->status = napi_get_value_int32(env, argv[1], &ctxt->offset);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters offset must be int");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters offset must be int");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "Limit exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:Limit params must be number");
+    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:Limit params must be number");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.Limit(ctxt->number, ctxt->offset);
@@ -634,16 +623,16 @@ napi_value JsQuery::IsNotNull(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &field](size_t argc, napi_value* argv) {
         // required 1 arguments :: <field>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], field);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:parameters field must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:parameters field must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "IsNotNull exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:IsNotNull params must be string");
+    ASSERT_ERR(
+        env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:IsNotNull params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.IsNotNull(field);
@@ -680,16 +669,16 @@ napi_value JsQuery::PrefixKey(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &prefix](size_t argc, napi_value* argv) {
         // required 1 arguments :: <prefix>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], prefix);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
             "Parameter error:parameters prefix must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "PrefixKey exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:PrefixKey params must be string");
+    ASSERT_ERR(
+        env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:PrefixKey params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.KeyPrefix(prefix);
@@ -702,8 +691,8 @@ napi_value JsQuery::SetSuggestIndex(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &suggestIndex](size_t argc, napi_value* argv) {
         // required 1 arguments :: <suggestIndex>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], suggestIndex);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
             "Parameter error:parameters suggestIndex must be string");
@@ -724,16 +713,16 @@ napi_value JsQuery::DeviceId(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &deviceId](size_t argc, napi_value* argv) {
         // required 1 arguments :: <deviceId>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], deviceId);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-            "Parameter error:deviceId must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:deviceId must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "DeviceId exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:DeviceId params must be string");
+    ASSERT_ERR(
+        env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:DeviceId params must be string");
 
     auto& query = reinterpret_cast<JsQuery*>(ctxt->native)->query_;
     query.DeviceId(deviceId);

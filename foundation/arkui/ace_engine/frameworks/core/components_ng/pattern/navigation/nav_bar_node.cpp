@@ -120,7 +120,7 @@ void NavBarNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFi
     auto layoutProperty = GetLayoutProperty<NavBarLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     layoutProperty->ToJsonValue(json, filter);
-    
+
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;

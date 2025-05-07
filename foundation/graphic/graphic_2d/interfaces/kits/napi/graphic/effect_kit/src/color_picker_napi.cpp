@@ -24,13 +24,13 @@
 
 using OHOS::HiviewDFX::HiLog;
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-    constexpr uint32_t NUM_3 = 3;
-    constexpr uint32_t NUM_4 = 4;
-    constexpr double PROPORTION_COLORS_NUM_LIMIT = 10.0; // proportion colors limit num 10
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+constexpr uint32_t NUM_3 = 3;
+constexpr uint32_t NUM_4 = 4;
+constexpr double PROPORTION_COLORS_NUM_LIMIT = 10.0; // proportion colors limit num 10
+} // namespace
 
 namespace OHOS {
 namespace Rosen {
@@ -46,25 +46,23 @@ struct ColorPickerAsyncContext {
     napi_ref callbackRef;
     uint32_t status;
     // build error msg
-    napi_value errorMsg = {nullptr};
-    ColorPickerNapi *nConstructor = {nullptr};
-    std::shared_ptr<ColorPicker> rColorPicker = {nullptr};
-    std::shared_ptr<Media::PixelMap> rPixelMap = {nullptr};
+    napi_value errorMsg = { nullptr };
+    ColorPickerNapi* nConstructor = { nullptr };
+    std::shared_ptr<ColorPicker> rColorPicker = { nullptr };
+    std::shared_ptr<Media::PixelMap> rPixelMap = { nullptr };
     ColorManager::Color color;
-    bool regionFlag = {false};
+    bool regionFlag = { false };
     double coordinatesBuffer[4];
 };
 
-static void BuildMsgOnError(napi_env env,
-                            const std::unique_ptr<ColorPickerAsyncContext>& context,
-                            bool assertion,
-                            const std::string& msg);
+static void BuildMsgOnError(
+    napi_env env, const std::unique_ptr<ColorPickerAsyncContext>& context, bool assertion, const std::string& msg);
 
 static napi_value BuildJsColor(napi_env env, ColorManager::Color color);
 
-static void CommonCallbackRoutine(napi_env env, ColorPickerAsyncContext* &asyncContext, const napi_value &valueParam)
+static void CommonCallbackRoutine(napi_env env, ColorPickerAsyncContext*& asyncContext, const napi_value& valueParam)
 {
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -101,10 +99,7 @@ static void CommonCallbackRoutine(napi_env env, ColorPickerAsyncContext* &asyncC
     asyncContext = nullptr;
 }
 
-ColorPickerNapi::ColorPickerNapi()
-    :env_(nullptr), wrapper_(nullptr)
-{
-}
+ColorPickerNapi::ColorPickerNapi() : env_(nullptr), wrapper_(nullptr) {}
 
 ColorPickerNapi::~ColorPickerNapi()
 {
@@ -136,11 +131,8 @@ napi_value ColorPickerNapi::Init(napi_env env, napi_value exports)
 
     napi_value constructor = nullptr;
 
-    napi_status status = napi_define_class(env, CLASS_NAME.c_str(),
-                                           NAPI_AUTO_LENGTH, Constructor,
-                                           nullptr,
-                                           EFFECT_ARRAY_SIZE(props), props,
-                                           &constructor);
+    napi_status status = napi_define_class(
+        env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr, EFFECT_ARRAY_SIZE(props), props, &constructor);
     EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("define class fail"));
 
     status = napi_create_reference(env, constructor, 1, &sConstructor_);
@@ -182,14 +174,9 @@ napi_value ColorPickerNapi::Constructor(napi_env env, napi_callback_info info)
     pColorPickerNapi->env_ = env;
     pColorPickerNapi->nativeColorPicker_ = sColorPicker_;
 
-    status = napi_wrap(env, thisVar,
-                       reinterpret_cast<void*>(pColorPickerNapi),
-                       ColorPickerNapi::Destructor,
-                       nullptr,
-                       nullptr);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            undefineVar,
-                            EFFECT_LOG_E("Failure wrapping js to native napi"));
+    status = napi_wrap(
+        env, thisVar, reinterpret_cast<void*>(pColorPickerNapi), ColorPickerNapi::Destructor, nullptr, nullptr);
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), undefineVar, EFFECT_LOG_E("Failure wrapping js to native napi"));
 
     sColorPicker_ = nullptr;
 
@@ -198,7 +185,7 @@ napi_value ColorPickerNapi::Constructor(napi_env env, napi_callback_info info)
 
 void ColorPickerNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
-    ColorPickerNapi *pColorPickerNapi = reinterpret_cast<ColorPickerNapi*>(nativeObject);
+    ColorPickerNapi* pColorPickerNapi = reinterpret_cast<ColorPickerNapi*>(nativeObject);
 
     if (EFFECT_NOT_NULL(pColorPickerNapi)) {
         delete pColorPickerNapi;
@@ -232,7 +219,7 @@ static void CreateColorPickerFromPixelmapExecute(napi_env env, void* data)
     }
 }
 
-void ColorPickerNapi::CreateColorPickerFromPixelmapComplete(napi_env env, napi_status status, void *data)
+void ColorPickerNapi::CreateColorPickerFromPixelmapComplete(napi_env env, napi_status status, void* data)
 {
     auto context = static_cast<ColorPickerAsyncContext*>(data);
     if (context == nullptr) {
@@ -263,7 +250,7 @@ void ColorPickerNapi::CreateColorPickerFromPixelmapComplete(napi_env env, napi_s
     CommonCallbackRoutine(env, context, result);
 }
 
-static void CreateColorPickerErrorComplete(napi_env env, napi_status status, void *data)
+static void CreateColorPickerErrorComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -281,7 +268,7 @@ static void CreateColorPickerErrorComplete(napi_env env, napi_status status, voi
     CommonCallbackRoutine(env, context, result);
 }
 
-static bool IsArrayForNapiValue(napi_env env, napi_value param, uint32_t &arraySize)
+static bool IsArrayForNapiValue(napi_env env, napi_value param, uint32_t& arraySize)
 {
     bool isArray = false;
     arraySize = 0;
@@ -329,7 +316,7 @@ static bool GetRegionCoordinates(napi_env env, napi_value param, std::unique_ptr
         }
     }
     if ((asyncContext->coordinatesBuffer[NUM_2] <= asyncContext->coordinatesBuffer[NUM_0]) ||
-                (asyncContext->coordinatesBuffer[NUM_3] <= asyncContext->coordinatesBuffer[NUM_1])) {
+        (asyncContext->coordinatesBuffer[NUM_3] <= asyncContext->coordinatesBuffer[NUM_1])) {
         EFFECT_LOG_E("GetRegionCoordinates right must be greater than left, bottom must be greater than top");
         return false;
     };
@@ -343,7 +330,7 @@ napi_value ColorPickerNapi::CreateColorPicker(napi_env env, napi_callback_info i
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_4] = {0};
+    napi_value argValue[NUM_4] = { 0 };
     size_t argCount = NUM_4;
     ImageType imgType = ImageType::TYPE_UNKOWN;
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
@@ -369,8 +356,8 @@ napi_value ColorPickerNapi::CreateColorPicker(napi_env env, napi_callback_info i
             napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
         }
         if (EffectKitNapiUtils::getType(env, argValue[NUM_1]) != napi_function) {
-            EFFECT_NAPI_CHECK_RET_D(GetRegionCoordinates(
-                env, argValue[NUM_1], asyncContext), nullptr, EFFECT_LOG_E("fail to parse coordinates"));
+            EFFECT_NAPI_CHECK_RET_D(GetRegionCoordinates(env, argValue[NUM_1], asyncContext), nullptr,
+                EFFECT_LOG_E("fail to parse coordinates"));
             asyncContext->regionFlag = true;
         }
     }
@@ -379,13 +366,15 @@ napi_value ColorPickerNapi::CreateColorPicker(napi_env env, napi_callback_info i
         napi_create_promise(env, &(asyncContext->deferred), &result);
     }
     if (asyncContext->errorMsg != nullptr) {
-        EFFECT_CREATE_CREATE_ASYNC_WORK(env, status, "CreateColorPickerError", [](napi_env env, void* data) {},
-            CreateColorPickerErrorComplete, asyncContext, asyncContext->work);
+        EFFECT_CREATE_CREATE_ASYNC_WORK(
+            env, status, "CreateColorPickerError", [](napi_env env, void* data) {}, CreateColorPickerErrorComplete,
+            asyncContext, asyncContext->work);
     } else if (imgType == ImageType::TYPE_PIXEL_MAP) {
-        EFFECT_CREATE_CREATE_ASYNC_WORK(env, status, "CreateColorPickerFromPixelMap", CreateColorPickerFromPixelmapExecute,
-            CreateColorPickerFromPixelmapComplete, asyncContext, asyncContext->work);
+        EFFECT_CREATE_CREATE_ASYNC_WORK(env, status, "CreateColorPickerFromPixelMap",
+            CreateColorPickerFromPixelmapExecute, CreateColorPickerFromPixelmapComplete, asyncContext,
+            asyncContext->work);
     }
-    
+
     EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("fail to create async work"));
     return result;
 }
@@ -396,24 +385,18 @@ napi_value ColorPickerNapi::GetScaledPixelMap(napi_env env, napi_callback_info i
     napi_value thisVar = nullptr;
     EFFECT_LOG_I("GetScaledPixelMap");
     EFFECT_JS_NO_ARGS(env, info, status, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetScaledPixelMap, fail to napi_get_cb_info"));
-    ColorPickerNapi *thisColorPicker = nullptr;
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetScaledPixelMap, fail to napi_get_cb_info"));
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetScaledPixelMap, fail to unwrap context"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_READY(status, thisColorPicker), nullptr, EFFECT_LOG_E("GetScaledPixelMap, fail to unwrap context"));
 
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetScaledPixelMap, empty native colorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetScaledPixelMap, empty native colorPicker"));
 
     auto result = thisColorPicker->nativeColorPicker_->GetScaledPixelMap();
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, result),
-                            nullptr,
-                            EFFECT_LOG_E("empty pixelmap"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, result), nullptr, EFFECT_LOG_E("empty pixelmap"));
 
     EFFECT_LOG_I("GetPixelMap.w,h=%{public}d,%{public}d", result->GetWidth(), result->GetHeight());
     return Media::PixelMapNapi::CreatePixelMap(env, result);
@@ -468,11 +451,8 @@ static void GetMainColorComplete(napi_env env, napi_status status, void* data)
         EFFECT_LOG_I("[ColorPicker]build color");
         result = BuildJsColor(env, context->color);
     }
-    EFFECT_LOG_I("[ColorPicker]Get color[ARGB] %{public}f,%{public}f,%{public}f,%{public}f",
-                 context->color.a,
-                 context->color.r,
-                 context->color.g,
-                 context->color.b);
+    EFFECT_LOG_I("[ColorPicker]Get color[ARGB] %{public}f,%{public}f,%{public}f,%{public}f", context->color.a,
+        context->color.r, context->color.g, context->color.b);
     CommonCallbackRoutine(env, context, result);
 }
 
@@ -482,14 +462,12 @@ napi_value ColorPickerNapi::GetMainColor(napi_env env, napi_callback_info info)
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get MainColor");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetMainColor, fail to napi_get_cb_info"));
-    
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetMainColor, fail to napi_get_cb_info"));
+
     std::unique_ptr<ColorPickerAsyncContext> asyncContext = std::make_unique<ColorPickerAsyncContext>();
     if (asyncContext == nullptr) {
         EFFECT_LOG_E("ColorPickerNapi::GetMainColor asyncContext is nullptr");
@@ -497,13 +475,11 @@ napi_value ColorPickerNapi::GetMainColor(napi_env env, napi_callback_info info)
     }
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, asyncContext->nConstructor),
-                            nullptr,
-                            EFFECT_LOG_E("GetMainColor, fail to unwrap context"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, asyncContext->nConstructor), nullptr,
+        EFFECT_LOG_E("GetMainColor, fail to unwrap context"));
     asyncContext->rColorPicker = asyncContext->nConstructor->nativeColorPicker_;
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, asyncContext->rColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetMainColor, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, asyncContext->rColorPicker), nullptr,
+        EFFECT_LOG_E("GetMainColor, empty native ColorPicker"));
     if (argCount == NUM_1 && EffectKitNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
     }
@@ -513,10 +489,8 @@ napi_value ColorPickerNapi::GetMainColor(napi_env env, napi_callback_info info)
         napi_get_undefined(env, &result);
     }
 
-    EFFECT_CREATE_CREATE_ASYNC_WORK(env, status, "GetMainColor",
-                                    GetMainColorExecute,
-                                    GetMainColorComplete,
-                                    asyncContext, asyncContext->work);
+    EFFECT_CREATE_CREATE_ASYNC_WORK(
+        env, status, "GetMainColor", GetMainColorExecute, GetMainColorComplete, asyncContext, asyncContext->work);
     if (status != napi_ok) {
         if (asyncContext->callbackRef != nullptr) {
             napi_delete_reference(env, asyncContext->callbackRef);
@@ -553,36 +527,31 @@ napi_value BuildJsColor(napi_env env, ColorManager::Color color)
 
     napi_create_int32(env, colorBlue, &clrBlue);
     napi_set_named_property(env, result, "blue", clrBlue);
-    
+
     napi_create_int32(env, colorAlpha, &clrAlpha);
     napi_set_named_property(env, result, "alpha", clrAlpha);
 
     return result;
 }
 
-
 napi_value ColorPickerNapi::GetMainColorSync(napi_env env, napi_callback_info info)
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get MainColor sync");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetMainColorSync, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetMainColorSync, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetMainColorSync, fail to unwrap context"));
-    
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetMainColorSync, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_READY(status, thisColorPicker), nullptr, EFFECT_LOG_E("GetMainColorSync, fail to unwrap context"));
+
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetMainColorSync, empty native ColorPicker"));
 
     uint32_t errorCode = ERR_EFFECT_INVALID_VALUE;
 
@@ -602,24 +571,21 @@ napi_value ColorPickerNapi::GetLargestProportionColor(napi_env env, napi_callbac
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get Largest Proportion Color");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetLargestProportionColor, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetLargestProportionColor, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetLargestProportionColor, fail to unwrap context"));
-    
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetLargestProportionColor, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker), nullptr,
+        EFFECT_LOG_E("GetLargestProportionColor, fail to unwrap context"));
+
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetLargestProportionColor, empty native ColorPicker"));
 
     uint32_t errorCode = ERR_EFFECT_INVALID_VALUE;
 
@@ -638,24 +604,21 @@ napi_value ColorPickerNapi::GetHighestSaturationColor(napi_env env, napi_callbac
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get Highest Saturation Color");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetHighestSaturationColor, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetHighestSaturationColor, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetHighestSaturationColor, fail to unwrap context"));
-    
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetHighestSaturationColor, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker), nullptr,
+        EFFECT_LOG_E("GetHighestSaturationColor, fail to unwrap context"));
+
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetHighestSaturationColor, empty native ColorPicker"));
 
     uint32_t errorCode = ERR_EFFECT_INVALID_VALUE;
 
@@ -674,26 +637,22 @@ napi_value ColorPickerNapi::GetGrayscaleMSD(napi_env env, napi_callback_info inf
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get GetGrayscaleMSD");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetGrayscaleMSD, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetGrayscaleMSD, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetGrayscaleMSD, fail to unwrap context"));
-    
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetGrayscaleMSD, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_READY(status, thisColorPicker), nullptr, EFFECT_LOG_E("GetGrayscaleMSD, fail to unwrap context"));
 
-    uint32_t value =  -1;
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetGrayscaleMSD, empty native ColorPicker"));
+
+    uint32_t value = -1;
 
     napi_value result = nullptr;
     value = thisColorPicker->nativeColorPicker_->GetGrayscaleMSD();
@@ -709,24 +668,20 @@ napi_value ColorPickerNapi::GetAverageColor(napi_env env, napi_callback_info inf
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get Average Color");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetAverageColor, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetAverageColor, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetAverageColor, fail to unwrap context"));
-    
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetAverageColor, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_READY(status, thisColorPicker), nullptr, EFFECT_LOG_E("GetAverageColor, fail to unwrap context"));
+
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetAverageColor, empty native ColorPicker"));
 
     uint32_t errorCode = ERR_EFFECT_INVALID_VALUE;
 
@@ -745,24 +700,21 @@ napi_value ColorPickerNapi::IsBlackOrWhiteOrGrayColor(napi_env env, napi_callbac
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Is Black Or White Or Gray Color");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("IsBlackOrWhiteOrGrayColor, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("IsBlackOrWhiteOrGrayColor, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("IsBlackOrWhiteOrGrayColor, fail to unwrap context"));
-    
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("IsBlackOrWhiteOrGrayColor, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker), nullptr,
+        EFFECT_LOG_E("IsBlackOrWhiteOrGrayColor, fail to unwrap context"));
+
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("IsBlackOrWhiteOrGrayColor, empty native ColorPicker"));
 
     unsigned int color = 0;
     if (argCount != 1) {
@@ -785,24 +737,21 @@ napi_value ColorPickerNapi::GetTopProportionColors(napi_env env, napi_callback_i
 {
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     EFFECT_LOG_I("Get Top Proportion Colors");
     EFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_OK(status),
-                            nullptr,
-                            EFFECT_LOG_E("GetTopProportionColors, fail to napi_get_cb_info"));
+    EFFECT_NAPI_CHECK_RET_D(
+        EFFECT_IS_OK(status), nullptr, EFFECT_LOG_E("GetTopProportionColors, fail to napi_get_cb_info"));
 
-    ColorPickerNapi *thisColorPicker = nullptr;
+    ColorPickerNapi* thisColorPicker = nullptr;
 
     status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&thisColorPicker));
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker),
-                            nullptr,
-                            EFFECT_LOG_E("GetTopProportionColors, fail to unwrap context"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker), nullptr,
+        EFFECT_LOG_E("GetTopProportionColors, fail to unwrap context"));
 
-    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_),
-                            nullptr,
-                            EFFECT_LOG_E("GetTopProportionColors, empty native ColorPicker"));
+    EFFECT_NAPI_CHECK_RET_D(EFFECT_IS_READY(status, thisColorPicker->nativeColorPicker_), nullptr,
+        EFFECT_LOG_E("GetTopProportionColors, empty native ColorPicker"));
 
     unsigned int colorsNum = 0;
     if (argCount != 1) {
@@ -819,7 +768,7 @@ napi_value ColorPickerNapi::GetTopProportionColors(napi_env env, napi_callback_i
     std::vector<ColorManager::Color> colors = thisColorPicker->nativeColorPicker_->GetTopProportionColors(colorsNum);
     napi_create_array_with_length(env, std::max(1u, static_cast<uint32_t>(colors.size())), &arrayValue);
     for (uint32_t i = 0; i < std::max(1u, static_cast<uint32_t>(colors.size())); ++i) {
-        napi_value colorValue = i >= colors.size() ?  nullptr : BuildJsColor(env, colors[i]);
+        napi_value colorValue = i >= colors.size() ? nullptr : BuildJsColor(env, colors[i]);
         napi_set_element(env, arrayValue, i, colorValue);
     }
     return arrayValue;
@@ -861,15 +810,13 @@ ImageType ColorPickerNapi::ParserArgumentType(napi_env env, napi_value argv)
     return ImageType::TYPE_UNKOWN;
 }
 
-void BuildMsgOnError(napi_env env,
-                     const std::unique_ptr<ColorPickerAsyncContext>& context,
-                     bool assertion,
-                     const std::string& msg)
+void BuildMsgOnError(
+    napi_env env, const std::unique_ptr<ColorPickerAsyncContext>& context, bool assertion, const std::string& msg)
 {
     if (!assertion) {
         EFFECT_LOG_E("%{public}s", msg.c_str());
         napi_create_string_utf8(env, msg.c_str(), NAPI_AUTO_LENGTH, &(context->errorMsg));
     }
 }
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS

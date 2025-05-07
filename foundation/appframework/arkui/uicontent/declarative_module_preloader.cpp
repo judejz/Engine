@@ -25,11 +25,9 @@
 
 namespace OHOS::Ace::Platform {
 
-void InitAceModule(void *runtime)
-{
-}
+void InitAceModule(void* runtime) {}
 
-void DeclarativeModulePreloader::Preload(NativeEngine &runtime)
+void DeclarativeModulePreloader::Preload(NativeEngine& runtime)
 {
     BackgroundTaskExecutor::GetInstance().PostTask([]() {
         ACE_SCOPED_TRACE("PreLayout");
@@ -47,7 +45,7 @@ void DeclarativeModulePreloader::Preload(NativeEngine &runtime)
         paragraph->Layout(100);
     });
     ACE_SCOPED_TRACE("PreloadAceModule");
-    InitAceModule(reinterpret_cast<void *>(&runtime));
+    InitAceModule(reinterpret_cast<void*>(&runtime));
 }
 
 } // namespace OHOS::Ace::Platform

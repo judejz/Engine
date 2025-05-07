@@ -21,8 +21,8 @@ using namespace DistributedDB;
 using namespace std;
 
 #ifdef RELEASE_MODE_V2
-void AutoLaunchCallback::AutoLaunchNotifier(const std::string &userId, const std::string &appId,
-    const std::string &storeId, AutoLaunchStatus status)
+void AutoLaunchCallback::AutoLaunchNotifier(
+    const std::string& userId, const std::string& appId, const std::string& storeId, AutoLaunchStatus status)
 {
     MST_LOG("The db: %s,%s,%s is set to sync by closed status and comes some data changes now.", userId.c_str(),
         appId.c_str(), storeId.c_str());
@@ -40,7 +40,7 @@ void AutoLaunchCallback::Clear()
 }
 
 #ifdef RELEASE_MODE_V3
-bool AutoLaunchCallback::AutoLaunchRequestNotifier(const std::string &identifier, AutoLaunchParam &param)
+bool AutoLaunchCallback::AutoLaunchRequestNotifier(const std::string& identifier, AutoLaunchParam& param)
 {
     auto iter = find(hashIdentities_.begin(), hashIdentities_.end(), identifier);
     if (iter != hashIdentities_.end()) {
@@ -54,7 +54,7 @@ bool AutoLaunchCallback::AutoLaunchRequestNotifier(const std::string &identifier
     return false;
 }
 
-void AutoLaunchCallback::AddHashIdentity(const string &hashIdentity)
+void AutoLaunchCallback::AddHashIdentity(const string& hashIdentity)
 {
     hashIdentities_.push_back(hashIdentity);
 }
@@ -64,7 +64,7 @@ void AutoLaunchCallback::ClearHashIdentities()
     hashIdentities_.clear();
 }
 
-void AutoLaunchCallback::SetAutoLaunchParam(AutoLaunchParam &autoLaunchParam)
+void AutoLaunchCallback::SetAutoLaunchParam(AutoLaunchParam& autoLaunchParam)
 {
     autoLaunchParam_ = autoLaunchParam;
 }

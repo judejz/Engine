@@ -19,17 +19,12 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace Ffmpeg {
-BitReader::BitReader() : begin_(nullptr), cur_(nullptr), end_(nullptr)
-{
-}
+BitReader::BitReader() : begin_(nullptr), cur_(nullptr), end_(nullptr) {}
 
 BitReader::BitReader(const uint8_t* buffer, size_t bufferSize) : begin_(buffer), cur_(buffer), end_(buffer + bufferSize)
-{
-}
+{}
 
-BitReader::BitReader(const uint8_t* begin, const uint8_t* end) : begin_(begin), cur_(begin), end_(end)
-{
-}
+BitReader::BitReader(const uint8_t* begin, const uint8_t* end) : begin_(begin), cur_(begin), end_(end) {}
 
 BitReader::~BitReader()
 {

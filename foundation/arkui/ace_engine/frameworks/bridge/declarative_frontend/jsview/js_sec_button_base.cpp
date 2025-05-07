@@ -113,19 +113,16 @@ void JSSecButtonBase::SetFontColor(const JSCallbackInfo& info)
 void JSSecButtonBase::SetLayoutDirection(const JSCallbackInfo& info)
 {
     if (!info[0]->IsNumber()) {
-        SecurityComponentModelNG::SetTextIconLayoutDirection(
-            SecurityComponentLayoutDirection::HORIZONTAL);
+        SecurityComponentModelNG::SetTextIconLayoutDirection(SecurityComponentLayoutDirection::HORIZONTAL);
         return;
     }
     int32_t value = info[0]->ToNumber<int32_t>();
     if ((value < static_cast<int32_t>(SecurityComponentLayoutDirection::HORIZONTAL)) ||
         (value > static_cast<int32_t>(SecurityComponentLayoutDirection::VERTICAL))) {
-        SecurityComponentModelNG::SetTextIconLayoutDirection(
-            SecurityComponentLayoutDirection::HORIZONTAL);
+        SecurityComponentModelNG::SetTextIconLayoutDirection(SecurityComponentLayoutDirection::HORIZONTAL);
         return;
     }
-    SecurityComponentModelNG::SetTextIconLayoutDirection(
-        static_cast<SecurityComponentLayoutDirection>(value));
+    SecurityComponentModelNG::SetTextIconLayoutDirection(static_cast<SecurityComponentLayoutDirection>(value));
 }
 
 void JSSecButtonBase::SetBackgroundColor(const JSCallbackInfo& info)
@@ -147,8 +144,7 @@ void JSSecButtonBase::SetBackgroundBorderStyle(const JSCallbackInfo& info)
         return;
     }
     int32_t value = info[0]->ToNumber<int32_t>();
-    if ((value < static_cast<int32_t>(BorderStyle::SOLID)) ||
-        (value > static_cast<int32_t>(BorderStyle::NONE))) {
+    if ((value < static_cast<int32_t>(BorderStyle::SOLID)) || (value > static_cast<int32_t>(BorderStyle::NONE))) {
         SecurityComponentModelNG::SetBackgroundBorderStyle(BorderStyle::NONE);
         return;
     }
@@ -244,4 +240,4 @@ void JSSecButtonBase::SetTextIconSpace(const JSCallbackInfo& info)
         SecurityComponentModelNG::SetTextIconSpace(length);
     }
 }
-}
+} // namespace OHOS::Ace::Framework

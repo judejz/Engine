@@ -48,19 +48,19 @@ private:
         bool isLowLatencySupported;
         bool isActive;
         AudioStreamInfo audioStreamInfo;
-        NapiAudioStreamMgr *objectInfo;
+        NapiAudioStreamMgr* objectInfo;
         std::vector<std::unique_ptr<AudioRendererChangeInfo>> audioRendererChangeInfos;
         std::vector<std::unique_ptr<AudioCapturerChangeInfo>> audioCapturerChangeInfos;
         AudioSceneEffectInfo audioSceneEffectInfo;
     };
 
     static napi_value Construct(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static bool CheckContextStatus(std::shared_ptr<AudioStreamMgrAsyncContext> context);
-    static bool CheckAudioStreamManagerStatus(NapiAudioStreamMgr *napi,
-        std::shared_ptr<AudioStreamMgrAsyncContext> context);
-    static NapiAudioStreamMgr* GetParamWithSync(const napi_env &env, napi_callback_info info,
-    size_t &argc, napi_value *args);
+    static bool CheckAudioStreamManagerStatus(
+        NapiAudioStreamMgr* napi, std::shared_ptr<AudioStreamMgrAsyncContext> context);
+    static NapiAudioStreamMgr* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
     static napi_value GetCurrentAudioRendererInfos(napi_env env, napi_callback_info info);
     static napi_value GetCurrentAudioRendererInfosSync(napi_env env, napi_callback_info info);
     static napi_value GetCurrentAudioCapturerInfos(napi_env env, napi_callback_info info);
@@ -73,20 +73,19 @@ private:
     static napi_value GetHardwareOutputSamplingRate(napi_env env, napi_callback_info info);
     static napi_value On(napi_env env, napi_callback_info info);
     static napi_value Off(napi_env env, napi_callback_info info);
-    static void RegisterCallback(napi_env env, napi_value jsThis,
-        napi_value *args, const std::string &cbName);
-    static void RegisterCapturerStateChangeCallback(napi_env env, napi_value *args,
-        const std::string &cbName, NapiAudioStreamMgr *napiStreamMgr);
-    static void RegisterRendererStateChangeCallback(napi_env env, napi_value *args,
-        const std::string &cbName, NapiAudioStreamMgr *napiStreamMgr);
-    static void  UnregisterCallback(napi_env env, napi_value jsThis, const std::string &cbName);
+    static void RegisterCallback(napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName);
+    static void RegisterCapturerStateChangeCallback(
+        napi_env env, napi_value* args, const std::string& cbName, NapiAudioStreamMgr* napiStreamMgr);
+    static void RegisterRendererStateChangeCallback(
+        napi_env env, napi_value* args, const std::string& cbName, NapiAudioStreamMgr* napiStreamMgr);
+    static void UnregisterCallback(napi_env env, napi_value jsThis, const std::string& cbName);
 
     napi_env env_;
-    AudioStreamManager *audioStreamMngr_;
+    AudioStreamManager* audioStreamMngr_;
     int32_t cachedClientId_ = -1;
     std::shared_ptr<AudioRendererStateChangeCallback> rendererStateChangeCallbackNapi_ = nullptr;
     std::shared_ptr<AudioCapturerStateChangeCallback> capturerStateChangeCallbackNapi_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_STREAM_MANAGER_H */

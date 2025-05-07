@@ -39,7 +39,7 @@ namespace {
 const std::string SETTING_COLUMN_KEYWORD = "KEYWORD";
 const std::string SETTING_COLUMN_VALUE = "VALUE";
 const std::string SETTING_URI_PROXY = "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true";
-constexpr const char *SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
+constexpr const char* SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
 constexpr int32_t LONG_CAST_NUM = 10;
 } // namespace
 
@@ -195,7 +195,7 @@ ErrCode SettingDataShare::GetStringValue(const std::string& key, std::string& va
         IPCSkeleton::SetCallingIdentity(callingIdentity);
         return ERR_NO_INIT;
     }
-    std::vector<std::string> columns = {SETTING_COLUMN_VALUE};
+    std::vector<std::string> columns = { SETTING_COLUMN_VALUE };
     DataShare::DataSharePredicates predicates;
     predicates.EqualTo(SETTING_COLUMN_KEYWORD, key);
     Uri uri(AssembleUri(key));
@@ -272,5 +272,5 @@ Uri SettingDataShare::AssembleUri(const std::string& key)
     Uri uri(SETTING_URI_PROXY + "&key=" + key);
     return uri;
 }
-}
+} // namespace MMI
 } // namespace OHOS

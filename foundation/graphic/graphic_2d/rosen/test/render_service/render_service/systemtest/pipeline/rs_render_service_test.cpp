@@ -20,7 +20,6 @@
 using namespace testing;
 using namespace testing::ext;
 
-
 namespace OHOS::Rosen {
 class RSRenderServiceTest : public testing::Test {
 public:
@@ -28,7 +27,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
-    
+
     const std::string defaultCmd_ = "hidumper -s 10";
 };
 
@@ -88,7 +87,6 @@ HWTEST_F(RSRenderServiceTest, TestRenderService004, TestSize.Level1)
     int ret = system(rsCmd.c_str());
     ASSERT_EQ(ret, 0);
 }
-
 
 /**
  * @tc.name: TestRenderService005

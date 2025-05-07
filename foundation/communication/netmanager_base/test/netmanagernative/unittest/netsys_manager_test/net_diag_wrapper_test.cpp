@@ -88,7 +88,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest001, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest001 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -106,7 +106,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest002, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest002 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -125,7 +125,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest003, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest003 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -143,7 +143,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest004, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest004 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -163,7 +163,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest005, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest005 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -183,7 +183,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest006, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest006 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -204,7 +204,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest007, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest007 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -226,7 +226,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest008, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest008 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     while (g_waitPingSync) {
@@ -249,7 +249,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest009, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest009 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     int32_t times = PING_TIMEOUT_EXIT;
@@ -278,7 +278,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest010, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest010 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     int32_t times = PING_TIMEOUT_EXIT;
@@ -309,7 +309,7 @@ HWTEST_F(NetDiagWrapperTest, RunPingCommandTest011, TestSize.Level1)
     g_waitPingSync = true;
     auto ret = netDiagWrapper->PingHost(pingOption, ptrCallback);
     NETNATIVE_LOGI("NetDiagWrapperTest  RunPingCommandTest011 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
     int32_t times = PING_TIMEOUT_EXIT;
@@ -330,7 +330,7 @@ HWTEST_F(NetDiagWrapperTest, RunGetRouteTableCommandTest001, TestSize.Level1)
     std::list<NetDiagRouteTable> routeTables;
     auto ret = netDiagWrapper->GetRouteTable(routeTables);
 
-    for (auto const &rtable : routeTables) {
+    for (auto const& rtable : routeTables) {
         NETNATIVE_LOGI(
             "NetDiagWrapperTest RunGetRouteTableCommandTest001 enter destination_:%{public}s gateway_:%{public}s "
             "mask_:%{public}s iface_:%{public}s flags_: %{public}s metric_:%{public}d ref_:%{public}d use_:%{public}d ",
@@ -338,24 +338,22 @@ HWTEST_F(NetDiagWrapperTest, RunGetRouteTableCommandTest001, TestSize.Level1)
             rtable.flags_.c_str(), rtable.metric_, rtable.ref_, rtable.use_);
     }
     NETNATIVE_LOGI("NetDiagWrapperTest RunGetRouteTableCommandTest001 enter ret = %{public}d  %{public}d", ret,
-                   NetManagerStandard::NETMANAGER_SUCCESS);
+        NetManagerStandard::NETMANAGER_SUCCESS);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
-void ShowSocketInfo(NetDiagSocketsInfo &info)
+void ShowSocketInfo(NetDiagSocketsInfo& info)
 {
-    for (const auto &lt : info.netProtoSocketsInfo_) {
-        NETNATIVE_LOGI(
-            "ShowSocketInfo NeyDiagNetProtoSocketInfo protocol_:%{public}s"
-            "state_:%{public}s user_:%{public}s programName_:%{public}s recvQueue_:%{public}d "
-            "sendQueue_:%{public}d inode_:%{public}d",
-            lt.protocol_.c_str(), lt.state_.c_str(), lt.user_.c_str(),
-            lt.programName_.c_str(), lt.recvQueue_, lt.sendQueue_, lt.inode_);
+    for (const auto& lt : info.netProtoSocketsInfo_) {
+        NETNATIVE_LOGI("ShowSocketInfo NeyDiagNetProtoSocketInfo protocol_:%{public}s"
+                       "state_:%{public}s user_:%{public}s programName_:%{public}s recvQueue_:%{public}d "
+                       "sendQueue_:%{public}d inode_:%{public}d",
+            lt.protocol_.c_str(), lt.state_.c_str(), lt.user_.c_str(), lt.programName_.c_str(), lt.recvQueue_,
+            lt.sendQueue_, lt.inode_);
     }
 
-    for (const auto &lt : info.unixSocketsInfo_) {
-        NETNATIVE_LOGI(
-            "ShowSocketInfo  unixSocketsInfo_ refCnt_:%{public}d inode_:%{public}d protocol_:%{public}s \
+    for (const auto& lt : info.unixSocketsInfo_) {
+        NETNATIVE_LOGI("ShowSocketInfo  unixSocketsInfo_ refCnt_:%{public}d inode_:%{public}d protocol_:%{public}s \
              flags_:%{public}s  type_:%{public}s  state_:%{public}s path_:%{public}s",
             lt.refCnt_, lt.inode_, lt.protocol_.c_str(), lt.flags_.c_str(), lt.type_.c_str(), lt.state_.c_str(),
             lt.path_.c_str());

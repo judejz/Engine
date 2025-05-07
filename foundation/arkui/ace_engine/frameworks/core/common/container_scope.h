@@ -23,7 +23,6 @@
 #include <mutex>
 #include <shared_mutex>
 
-
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
@@ -67,6 +66,7 @@ public:
     static void UpdateSingleton(int32_t id);
     static void UpdateRecentActive(int32_t id);
     static void UpdateRecentForeground(int32_t id);
+
 private:
     int32_t restoreId_ = CurrentId();
 

@@ -50,8 +50,8 @@ std::shared_ptr<VEncInnerSignal> signal_ = nullptr;
 
 void HwEncInnerApiNdkTest::SetUpTestCase()
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(g_codecMime.c_str(), true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(g_codecMime.c_str(), true, HARDWARE);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     g_codecName = tmpCodecName;
     cout << "g_codecName: " << g_codecName << endl;
 }
@@ -401,7 +401,7 @@ HWTEST_F(HwEncInnerApiNdkTest, VIDEO_ENCODE_API_0900, TestSize.Level2)
 
     std::shared_ptr<AVCodecVideoEncoder> venc2_ = VideoEncoderFactory::CreateByMime(g_codecMime);
     ASSERT_NE(nullptr, venc_);
-    
+
     ASSERT_EQ(AVCS_ERR_OK, venc2_->Release());
     venc2_ = nullptr;
 }

@@ -24,7 +24,7 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioScheduleGuard {
 public:
-    AudioScheduleGuard(uint32_t pid, uint32_t tid, const std::string &bundleName = "audio_server");
+    AudioScheduleGuard(uint32_t pid, uint32_t tid, const std::string& bundleName = "audio_server");
 
     AudioScheduleGuard(const AudioScheduleGuard&) = delete;
 
@@ -37,6 +37,7 @@ public:
     AudioScheduleGuard& operator=(AudioScheduleGuard&& audioScheduleGuard);
 
     ~AudioScheduleGuard();
+
 private:
     uint32_t pid_;
     uint32_t tid_;

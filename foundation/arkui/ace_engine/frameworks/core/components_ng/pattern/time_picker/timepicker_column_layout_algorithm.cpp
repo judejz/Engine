@@ -67,8 +67,9 @@ void TimePickerColumnLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     if (timePickerPattern->GetIsUserSetGradientFont()) {
         gradientFontScale_ = ReCalcItemHeightScale(timePickerPattern->GetGradientHeight(), false);
     }
-    auto height = static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_ *
-        (showCount_ - HIDENODE) + pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_);
+    auto height = static_cast<float>(
+        pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_ * (showCount_ - HIDENODE) +
+        pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_);
     timePickerPattern->SetPaintDividerSpacing(dividerSpacingFontScale_);
     auto layoutConstraint = blendNode->GetLayoutProperty()->GetLayoutConstraint();
     CHECK_NULL_VOID(layoutConstraint);
@@ -89,13 +90,13 @@ void TimePickerColumnLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         child->Measure(layoutChildConstraint);
     }
     MeasureText(layoutWrapper, frameSize);
-    auto gradientPercent = static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx() *
-        gradientFontScale_) / frameSize.Height();
+    auto gradientPercent =
+        static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_) / frameSize.Height();
     InitGradient(gradientPercent, blendNode, columnNode);
 }
 
-void TimePickerColumnLayoutAlgorithm::InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-    const RefPtr<FrameNode> columnNode)
+void TimePickerColumnLayoutAlgorithm::InitGradient(
+    const float& gradientPercent, const RefPtr<FrameNode> blendNode, const RefPtr<FrameNode> columnNode)
 {
     auto blendRenderContext = blendNode->GetRenderContext();
     auto columnRenderContext = columnNode->GetRenderContext();
@@ -204,7 +205,7 @@ const Dimension TimePickerColumnLayoutAlgorithm::AdjustFontSizeScale(const Dimen
     double adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
     auto result = 0.0_vp;
     if (!NearZero(fontScale)) {
-        result =  fontSizeValue / fontScale * adjustedScale;
+        result = fontSizeValue / fontScale * adjustedScale;
     }
     return result;
 }

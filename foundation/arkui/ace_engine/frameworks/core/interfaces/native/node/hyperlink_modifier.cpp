@@ -72,5 +72,5 @@ const CJUIHyperlinkModifier* GetCJUIHyperlinkModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

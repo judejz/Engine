@@ -18,11 +18,10 @@
 
 namespace OHOS {
 namespace Rosen {
-RSScreenHDRCapability::RSScreenHDRCapability(float maxLum, float minLum, float maxAverageLum,
-    const std::vector<ScreenHDRFormat>& formats) : maxLum_(maxLum), minLum_(minLum),
-    maxAverageLum_(maxAverageLum), hdrFormats_(formats)
-{
-}
+RSScreenHDRCapability::RSScreenHDRCapability(
+    float maxLum, float minLum, float maxAverageLum, const std::vector<ScreenHDRFormat>& formats)
+    : maxLum_(maxLum), minLum_(minLum), maxAverageLum_(maxAverageLum), hdrFormats_(formats)
+{}
 
 float RSScreenHDRCapability::GetMaxLum() const
 {
@@ -64,7 +63,7 @@ void RSScreenHDRCapability::SetHdrFormats(const std::vector<ScreenHDRFormat>& fo
     hdrFormats_ = formats;
 }
 
-bool RSScreenHDRCapability::WriteVector(const std::vector<ScreenHDRFormat>& formats, Parcel &parcel) const
+bool RSScreenHDRCapability::WriteVector(const std::vector<ScreenHDRFormat>& formats, Parcel& parcel) const
 {
     if (!parcel.WriteUint32(static_cast<uint32_t>(formats.size()))) {
         return false;
@@ -77,7 +76,7 @@ bool RSScreenHDRCapability::WriteVector(const std::vector<ScreenHDRFormat>& form
     return true;
 }
 
-bool RSScreenHDRCapability::ReadVector(std::vector<ScreenHDRFormat>& unmarFormats, Parcel &parcel)
+bool RSScreenHDRCapability::ReadVector(std::vector<ScreenHDRFormat>& unmarFormats, Parcel& parcel)
 {
     uint32_t size;
     if (!parcel.ReadUint32(size)) {
@@ -87,7 +86,8 @@ bool RSScreenHDRCapability::ReadVector(std::vector<ScreenHDRFormat>& unmarFormat
     size_t len = static_cast<size_t>(size);
     if (len > readableSize || len > unmarFormats.max_size()) {
         RS_LOGE("RSScreenHDRCapability ReadVector Failed to read vector, size:%{public}zu,"
-            " readableSize:%{public}zu", len, readableSize);
+                " readableSize:%{public}zu",
+            len, readableSize);
         return false;
     }
     for (uint32_t index = 0; index < size; index++) {
@@ -100,7 +100,7 @@ bool RSScreenHDRCapability::ReadVector(std::vector<ScreenHDRFormat>& unmarFormat
     return true;
 }
 
-bool RSScreenHDRCapability::Marshalling(Parcel &parcel) const
+bool RSScreenHDRCapability::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteFloat(maxLum_)) {
         return false;
@@ -117,7 +117,7 @@ bool RSScreenHDRCapability::Marshalling(Parcel &parcel) const
     return true;
 }
 
-RSScreenHDRCapability* RSScreenHDRCapability::Unmarshalling(Parcel &parcel)
+RSScreenHDRCapability* RSScreenHDRCapability::Unmarshalling(Parcel& parcel)
 {
     float maxLum;
     float minLum;

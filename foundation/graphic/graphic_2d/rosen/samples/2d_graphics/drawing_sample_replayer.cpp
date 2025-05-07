@@ -194,7 +194,7 @@ bool DrawingSampleReplayer::PrepareNativeEGLSetup()
 
     std::cout << "Width: " << width_ << "  -  Height: " << height_ << std::endl;
 
-    RSSurfaceNodeConfig surfaceNodeConfig = {"DrawingEngineSample"};
+    RSSurfaceNodeConfig surfaceNodeConfig = { "DrawingEngineSample" };
     RSSurfaceNodeType surfaceNodeType = RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE;
     surfaceNode_ = RSSurfaceNode::Create(surfaceNodeConfig, surfaceNodeType);
     if (!surfaceNode_) {
@@ -240,7 +240,7 @@ void DrawingSampleReplayer::SetCaptureMode(CaptureMode mode)
 
 } // namespace OHOS::Rosen
 
-int32_t main(int32_t argc, char *argv[])
+int32_t main(int32_t argc, char* argv[])
 {
     OHOS::Rosen::DrawingSampleReplayer replayer;
     std::string replayType = "default";

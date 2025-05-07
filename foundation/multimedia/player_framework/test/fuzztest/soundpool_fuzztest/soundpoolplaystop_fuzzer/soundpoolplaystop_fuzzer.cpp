@@ -29,15 +29,11 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolPlayStopFuzzer::SoundPoolPlayStopFuzzer()
-{
-}
+SoundPoolPlayStopFuzzer::SoundPoolPlayStopFuzzer() {}
 
-SoundPoolPlayStopFuzzer::~SoundPoolPlayStopFuzzer()
-{
-}
+SoundPoolPlayStopFuzzer::~SoundPoolPlayStopFuzzer() {}
 
-bool SoundPoolPlayStopFuzzer::FuzzSoundPoolPlay(uint8_t *data, size_t size)
+bool SoundPoolPlayStopFuzzer::FuzzSoundPoolPlay(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -71,23 +67,23 @@ bool SoundPoolPlayStopFuzzer::FuzzSoundPoolPlay(uint8_t *data, size_t size)
     } else {
         cout << "Get soundId failed, please try to get soundId." << endl;
     }
-    int32_t soundId = *reinterpret_cast<int32_t *>(data);
+    int32_t soundId = *reinterpret_cast<int32_t*>(data);
     TestSoundPool::Play(soundId, playParameters);
     sleep(waitTime1);
-    playParameters.loop = *reinterpret_cast<int32_t *>(data);
-    playParameters.rate = *reinterpret_cast<int32_t *>(data);
-    playParameters.leftVolume = *reinterpret_cast<float *>(data);
-    playParameters.rightVolume = *reinterpret_cast<float *>(data);
-    playParameters.priority = *reinterpret_cast<int32_t *>(data);
-    playParameters.parallelPlayFlag = *reinterpret_cast<bool *>(data);
-    int32_t streamId =  TestSoundPool::Play(soundID, playParameters);
+    playParameters.loop = *reinterpret_cast<int32_t*>(data);
+    playParameters.rate = *reinterpret_cast<int32_t*>(data);
+    playParameters.leftVolume = *reinterpret_cast<float*>(data);
+    playParameters.rightVolume = *reinterpret_cast<float*>(data);
+    playParameters.priority = *reinterpret_cast<int32_t*>(data);
+    playParameters.parallelPlayFlag = *reinterpret_cast<bool*>(data);
+    int32_t streamId = TestSoundPool::Play(soundID, playParameters);
     sleep(waitTime1);
     TestSoundPool::Stop(streamId);
     TestSoundPool::Release();
     return true;
 }
 
-bool SoundPoolPlayStopFuzzer::FuzzSoundPoolStop(uint8_t *data, size_t size)
+bool SoundPoolPlayStopFuzzer::FuzzSoundPoolStop(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -121,7 +117,7 @@ bool SoundPoolPlayStopFuzzer::FuzzSoundPoolStop(uint8_t *data, size_t size)
         if (streamID > 0) {
             TestSoundPool::Stop(streamID);
         }
-        streamID = *reinterpret_cast<int32_t *>(data);
+        streamID = *reinterpret_cast<int32_t*>(data);
         TestSoundPool::Stop(streamID);
     } else {
         cout << "Get soundId failed, please try to get soundId." << endl;
@@ -132,12 +128,12 @@ bool SoundPoolPlayStopFuzzer::FuzzSoundPoolStop(uint8_t *data, size_t size)
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolPlay(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolPlay(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolPlayStopFuzzer>();
     return soundPool_->FuzzSoundPoolPlay(data, size);
 }
-bool FuzzTestSoundPoolStop(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolStop(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolPlayStopFuzzer>();
     return soundPool_->FuzzSoundPoolStop(data, size);
@@ -145,7 +141,7 @@ bool FuzzTestSoundPoolStop(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolPlay(data, size);

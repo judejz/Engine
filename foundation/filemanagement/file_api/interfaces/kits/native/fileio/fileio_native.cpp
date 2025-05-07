@@ -24,56 +24,52 @@ using namespace OHOS;
 using namespace OHOS::FileManagement;
 
 namespace {
-    enum Location {
-        LOCAL = 1,
-        CLOUD = 2,
-        LOCAL_AND_CLOUD = 3
-    };
+enum Location { LOCAL = 1, CLOUD = 2, LOCAL_AND_CLOUD = 3 };
 
-    const size_t MAX_ATTR_NAME = 64;
-    const std::string CLOUD_LOCATION_ATTR = "user.cloud.location";
+const size_t MAX_ATTR_NAME = 64;
+const std::string CLOUD_LOCATION_ATTR = "user.cloud.location";
 
-    bool CheckLocation(const std::string &location)
-    {
-        if (!std::all_of(location.begin(), location.end(), ::isdigit)) {
-            return false;
-        }
-        int fileLocation = atoi(location.c_str());
-        if (fileLocation < Location::LOCAL || fileLocation > Location::LOCAL_AND_CLOUD) {
-            return false;
-        }
-        return true;
+bool CheckLocation(const std::string& location)
+{
+    if (!std::all_of(location.begin(), location.end(), ::isdigit)) {
+        return false;
     }
-
-    int GetLocationFromPath(const std::string &path)
-    {
-        std::unique_ptr<char[]> value = std::make_unique<char[]>(MAX_ATTR_NAME);
-        if (value == nullptr) {
-            HILOGE("Failed to request heap memory");
-            return -ENOMEM;
-        }
-        ssize_t size = 0;
-        size = getxattr(path.c_str(), CLOUD_LOCATION_ATTR.c_str(), value.get(), MAX_ATTR_NAME);
-        Location defaultLocation = LOCAL;
-        if (size <= 0) {
-            if (errno == ENOENT) {
-                return -ENOENT;
-            } else if (errno != ENODATA && errno != EOPNOTSUPP) {
-                HILOGE("Failed to getxattr, errno: %{public}d", errno);
-            }
-            return static_cast<int>(defaultLocation);
-        }
-        std::string location = std::string(value.get(), static_cast<size_t>(size));
-        if (!CheckLocation(location)) {
-            HILOGE("Invalid location from getxattr, location: %{public}s", location.c_str());
-            return static_cast<int>(defaultLocation);
-        }
-        defaultLocation = static_cast<Location>(atoi(location.c_str()));
-        return static_cast<int>(defaultLocation);
+    int fileLocation = atoi(location.c_str());
+    if (fileLocation < Location::LOCAL || fileLocation > Location::LOCAL_AND_CLOUD) {
+        return false;
     }
+    return true;
 }
 
-__attribute__((visibility("default"))) int GetFileLocation(char *uri, int uriLength, int *location)
+int GetLocationFromPath(const std::string& path)
+{
+    std::unique_ptr<char[]> value = std::make_unique<char[]>(MAX_ATTR_NAME);
+    if (value == nullptr) {
+        HILOGE("Failed to request heap memory");
+        return -ENOMEM;
+    }
+    ssize_t size = 0;
+    size = getxattr(path.c_str(), CLOUD_LOCATION_ATTR.c_str(), value.get(), MAX_ATTR_NAME);
+    Location defaultLocation = LOCAL;
+    if (size <= 0) {
+        if (errno == ENOENT) {
+            return -ENOENT;
+        } else if (errno != ENODATA && errno != EOPNOTSUPP) {
+            HILOGE("Failed to getxattr, errno: %{public}d", errno);
+        }
+        return static_cast<int>(defaultLocation);
+    }
+    std::string location = std::string(value.get(), static_cast<size_t>(size));
+    if (!CheckLocation(location)) {
+        HILOGE("Invalid location from getxattr, location: %{public}s", location.c_str());
+        return static_cast<int>(defaultLocation);
+    }
+    defaultLocation = static_cast<Location>(atoi(location.c_str()));
+    return static_cast<int>(defaultLocation);
+}
+} // namespace
+
+__attribute__((visibility("default"))) int GetFileLocation(char* uri, int uriLength, int* location)
 {
     if (uri == nullptr || location == nullptr || uriLength <= 0 || uriLength > PATH_MAX) {
         return -EINVAL;

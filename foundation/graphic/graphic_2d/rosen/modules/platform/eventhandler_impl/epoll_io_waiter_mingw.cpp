@@ -27,12 +27,44 @@
 DEFINE_HILOG_LABEL("EpollIoWaiter");
 
 #define UVERRLOG(call, err) HILOGE(#call " failed because %{public}s", uv_strerror(err))
-#define UVERR(call, err) { if (err) { UVERRLOG(call, err); } }
-#define UVERRRET(call, err) { if (err) { UVERRLOG(call, err); return; } }
-#define UVERRRETVAL(call, err) { if (err) { UVERRLOG(call, err); return err; } }
-#define UVCALL(call, ...) { if (auto err = call(__VA_ARGS__)) { UVERR(#call, err); } }
-#define UVCALLRET(call, ...) { if (auto err = call(__VA_ARGS__)) { UVERRRET(#call, err); } }
-#define UVCALLRETVAL(call, ...) { if (auto err = call(__VA_ARGS__)) { UVERRRETVAL(#call, err); } }
+#define UVERR(call, err)         \
+    {                            \
+        if (err) {               \
+            UVERRLOG(call, err); \
+        }                        \
+    }
+#define UVERRRET(call, err)      \
+    {                            \
+        if (err) {               \
+            UVERRLOG(call, err); \
+            return;              \
+        }                        \
+    }
+#define UVERRRETVAL(call, err)   \
+    {                            \
+        if (err) {               \
+            UVERRLOG(call, err); \
+            return err;          \
+        }                        \
+    }
+#define UVCALL(call, ...)                   \
+    {                                       \
+        if (auto err = call(__VA_ARGS__)) { \
+            UVERR(#call, err);              \
+        }                                   \
+    }
+#define UVCALLRET(call, ...)                \
+    {                                       \
+        if (auto err = call(__VA_ARGS__)) { \
+            UVERRRET(#call, err);           \
+        }                                   \
+    }
+#define UVCALLRETVAL(call, ...)             \
+    {                                       \
+        if (auto err = call(__VA_ARGS__)) { \
+            UVERRRETVAL(#call, err);        \
+        }                                   \
+    }
 
 namespace OHOS {
 namespace AppExecFwk {
@@ -53,7 +85,7 @@ bool EpollIoWaiter::Init()
     return true;
 }
 
-bool EpollIoWaiter::WaitFor(std::unique_lock<std::mutex> &lock, int64_t nanoseconds)
+bool EpollIoWaiter::WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds)
 {
     UVCALL(uv_timer_start, &timer_, OnTimer, nanoseconds / 1e6, 0);
     lock.unlock();
@@ -84,7 +116,7 @@ bool EpollIoWaiter::AddFileDescriptor(int32_t fd, uint32_t events)
         return false;
     }
 
-    pollMap_[fd] = {.data = this};
+    pollMap_[fd] = { .data = this };
     UVCALL(uv_poll_init, &loop_, &pollMap_[fd], fd);
     UVCALL(uv_poll_start, &pollMap_[fd], static_cast<uint8_t>(events), OnPoll);
     return true;
@@ -92,7 +124,7 @@ bool EpollIoWaiter::AddFileDescriptor(int32_t fd, uint32_t events)
 
 void EpollIoWaiter::RemoveFileDescriptor(int32_t fd)
 {
-    const auto &it = pollMap_.find(fd);
+    const auto& it = pollMap_.find(fd);
     if (it == pollMap_.end()) {
         return;
     }
@@ -100,21 +132,21 @@ void EpollIoWaiter::RemoveFileDescriptor(int32_t fd)
     UVCALL(uv_poll_stop, &it->second);
 }
 
-void EpollIoWaiter::SetFileDescriptorEventCallback(const IoWaiter::FileDescriptorEventCallback &callback)
+void EpollIoWaiter::SetFileDescriptorEventCallback(const IoWaiter::FileDescriptorEventCallback& callback)
 {
     fdcallback_ = callback;
 }
 
-void EpollIoWaiter::OnPoll(uv_poll_t *poll, int status, int events)
+void EpollIoWaiter::OnPoll(uv_poll_t* poll, int status, int events)
 {
     UVERR(OnPoll, status);
-    auto &that = GetInstance(poll);
+    auto& that = GetInstance(poll);
     std::lock_guard lock(that.timerMutex_);
     UVCALL(uv_timer_stop, &that.timer_);
     uv_stop(&that.loop_);
     if (that.fdcallback_) {
         int32_t pollfd = -1;
-        for (const auto &[fd, p] : that.pollMap_) {
+        for (const auto& [fd, p] : that.pollMap_) {
             if (&p == poll) {
                 pollfd = fd;
                 break;
@@ -125,22 +157,22 @@ void EpollIoWaiter::OnPoll(uv_poll_t *poll, int status, int events)
     that.overtime = false;
 }
 
-void EpollIoWaiter::OnTimer(uv_timer_t *timer)
+void EpollIoWaiter::OnTimer(uv_timer_t* timer)
 {
-    auto &that = GetInstance(timer);
+    auto& that = GetInstance(timer);
     std::lock_guard lock(that.timerMutex_);
     UVCALL(uv_timer_stop, timer);
     uv_stop(&that.loop_);
     that.overtime = true;
 }
 
-void EpollIoWaiter::OnSignal(uv_signal_t *signal, int32_t signum)
+void EpollIoWaiter::OnSignal(uv_signal_t* signal, int32_t signum)
 {
-    auto &that = GetInstance(signal);
+    auto& that = GetInstance(signal);
     if (signum == SIGINT) {
         UVCALL(uv_signal_stop, signal);
         that.NotifyAll();
     }
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

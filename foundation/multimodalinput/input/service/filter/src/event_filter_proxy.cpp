@@ -26,7 +26,7 @@
 
 namespace OHOS {
 namespace MMI {
-EventFilterProxy::EventFilterProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IEventFilter>(impl)
+EventFilterProxy::EventFilterProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IEventFilter>(impl)
 {
     MMI_HILOGI("EventFilterProxy()");
 }

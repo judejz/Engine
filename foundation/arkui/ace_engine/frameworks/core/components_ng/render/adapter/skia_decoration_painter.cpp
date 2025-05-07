@@ -1139,8 +1139,8 @@ RSImage SkiaDecorationPainter::CreateBorderImageGradient(const NG::Gradient& gra
     paint.setAntiAlias(true);
     paint.setShader(std::move(shader));
 
-    auto imageInfo = SkImageInfo::Make(paintSize.Width(), paintSize.Height(),
-        SkColorType::kRGBA_8888_SkColorType, SkAlphaType::kOpaque_SkAlphaType);
+    auto imageInfo = SkImageInfo::Make(
+        paintSize.Width(), paintSize.Height(), SkColorType::kRGBA_8888_SkColorType, SkAlphaType::kOpaque_SkAlphaType);
     SkBitmap skBitmap;
     skBitmap.allocPixels(imageInfo);
 

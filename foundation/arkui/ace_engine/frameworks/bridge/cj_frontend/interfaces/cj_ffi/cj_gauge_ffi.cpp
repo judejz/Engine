@@ -27,7 +27,7 @@ using namespace OHOS::Ace;
 namespace {
 const std::string INDICATOR_DEFAULT = "default";
 const std::string INDICATOR_NULL = "null";
-}  // namespace
+} // namespace
 extern "C" {
 VectorColorStops FFICJCreateVectorColorStop(int64_t size)
 {

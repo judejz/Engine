@@ -171,17 +171,17 @@ HWTEST_F(NativeImageTest, CreateComponent001, TestSize.Level3)
     size_t size = 0;
     int32_t row = 1;
     int32_t pixel = 1;
-    uint8_t *vir = nullptr;
+    uint8_t* vir = nullptr;
     std::shared_ptr<IBufferProcessor> release = nullptr;
     NativeImage image(buffer, release);
-    NativeComponent *native = new(NativeComponent);
+    NativeComponent* native = new (NativeComponent);
     image.components_.insert(std::make_pair(1, native));
     NativeComponent* ret = image.CreateComponent(type, size, row, pixel, vir);
     ASSERT_NE(ret, nullptr);
     ret = image.CreateComponent(2, size, row, pixel, vir);
     ASSERT_EQ(ret, nullptr);
     size = 1;
-    vir = new(uint8_t);
+    vir = new (uint8_t);
     ret = image.CreateComponent(type, size, row, pixel, vir);
     ASSERT_NE(ret, nullptr);
     GTEST_LOG_(INFO) << "NativeImageTest: CreateComponent001 end";
@@ -200,7 +200,7 @@ HWTEST_F(NativeImageTest, GetCachedComponent001, TestSize.Level3)
     NativeImage image(buffer, release);
     NativeComponent* ret = image.GetCachedComponent(1);
     ASSERT_EQ(ret, nullptr);
-    NativeComponent *native = new(NativeComponent);
+    NativeComponent* native = new (NativeComponent);
     image.components_.insert(std::make_pair(1, native));
     ret = image.GetCachedComponent(1);
     ASSERT_NE(ret, nullptr);
@@ -238,7 +238,7 @@ HWTEST_F(NativeImageTest, BuildComponent001, TestSize.Level3)
     size_t size = 10;
     int32_t row = 10;
     int32_t pixel = 10;
-    uint8_t *vir = new uint8_t;
+    uint8_t* vir = new uint8_t;
     int32_t type = 1;
     image.components_.clear();
     image.CreateComponent(type, size, row, pixel, vir);
@@ -302,12 +302,12 @@ HWTEST_F(NativeImageTest, NativeImageTest007, TestSize.Level3)
     ret8 = image.GetComponent(type);
     ASSERT_NE(ret8, nullptr);
     NativeComponent nativeComponent;
-    NativeComponent *native = &nativeComponent;
+    NativeComponent* native = &nativeComponent;
     image.components_.insert(std::make_pair(type, native));
     ret8 = image.GetComponent(type);
     ASSERT_NE(ret8, nullptr);
 
-    uint8_t *ret9 = image.GetSurfaceBufferAddr();
+    uint8_t* ret9 = image.GetSurfaceBufferAddr();
     ASSERT_NE(ret9, nullptr);
     image.buffer_ = nullptr;
     ret9 = image.GetSurfaceBufferAddr();
@@ -329,7 +329,7 @@ HWTEST_F(NativeImageTest, BuildComponentTest002, TestSize.Level3)
     size_t size = 10;
     int32_t row = 10;
     int32_t pixel = 10;
-    uint8_t *vir = nullptr;
+    uint8_t* vir = nullptr;
     int32_t type = 10;
     image.components_.clear();
     auto ret = image.CreateComponent(type, size, row, pixel, vir);
@@ -379,8 +379,8 @@ HWTEST_F(NativeImageTest, releaseTest002, TestSize.Level3)
     sptr<SurfaceBuffer> buffer = creator->DequeueImage();
     ASSERT_NE(buffer, nullptr);
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     std::shared_ptr<IBufferProcessor> releaser = imageReceiver->GetBufferProcessor();
     ASSERT_NE(releaser, nullptr);
     NativeImage image(buffer, releaser);
@@ -388,7 +388,7 @@ HWTEST_F(NativeImageTest, releaseTest002, TestSize.Level3)
     int32_t type = image.buffer_->GetFormat();
     image.GetComponent(type);
     NativeComponent nativeComponent;
-    NativeComponent *native = &nativeComponent;
+    NativeComponent* native = &nativeComponent;
     image.components_.insert(std::make_pair(type, native));
     image.GetComponent(type);
     ASSERT_TRUE(image.components_.size() > 0);
@@ -518,5 +518,5 @@ HWTEST_F(NativeImageTest, ScalePixelMapTest001, TestSize.Level3)
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "NativeImageTest: ScalePixelMapTest001 end";
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

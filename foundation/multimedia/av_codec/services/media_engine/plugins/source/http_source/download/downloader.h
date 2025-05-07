@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_DOWNLOADER_H
 #define HISTREAMER_DOWNLOADER_H
 
@@ -39,14 +39,14 @@ enum struct DownloadStatus {
 
 struct HeaderInfo {
     char contentType[32]; // 32 chars
-    size_t fileContentLen {0};
-    mutable size_t retryTimes {0};
-    const static size_t maxRetryTimes {100};
-    const static int sleepTime {10};
-    long contentLen {0};
-    bool isChunked {false};
-    std::atomic<bool> isClosed {false};
-    bool isServerAcceptRange {false};
+    size_t fileContentLen { 0 };
+    mutable size_t retryTimes { 0 };
+    const static size_t maxRetryTimes { 100 };
+    const static int sleepTime { 10 };
+    long contentLen { 0 };
+    bool isChunked { false };
+    std::atomic<bool> isClosed { false };
+    bool isServerAcceptRange { false };
 
     void Update(const HeaderInfo* info)
     {
@@ -71,26 +71,26 @@ struct HeaderInfo {
 using DataSaveFunc = std::function<bool(uint8_t*, uint32_t)>;
 class Downloader;
 class DownloadRequest;
-using StatusCallbackFunc = std::function<void(DownloadStatus, std::shared_ptr<Downloader>&,
-    std::shared_ptr<DownloadRequest>&)>;
+using StatusCallbackFunc =
+    std::function<void(DownloadStatus, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>&)>;
 using DownloadDoneCbFunc = std::function<void(const std::string&, const std::string&)>;
 
 struct MediaSouce {
     std::string url;
     std::map<std::string, std::string> httpHeader;
-    int32_t timeoutMs{-1};
+    int32_t timeoutMs { -1 };
 };
 
 class DownloadRequest {
 public:
     DownloadRequest(const std::string& url, DataSaveFunc saveData, StatusCallbackFunc statusCallback,
-                    bool requestWholeFile = false);
+        bool requestWholeFile = false);
     DownloadRequest(const std::string& url, double duration, DataSaveFunc saveData, StatusCallbackFunc statusCallback,
-                    bool requestWholeFile = false);
-    DownloadRequest(DataSaveFunc saveData, StatusCallbackFunc statusCallback, MediaSouce mediaSouce,
-                    bool requestWholeFile = false);
+        bool requestWholeFile = false);
+    DownloadRequest(
+        DataSaveFunc saveData, StatusCallbackFunc statusCallback, MediaSouce mediaSouce, bool requestWholeFile = false);
     DownloadRequest(double duration, DataSaveFunc saveData, StatusCallbackFunc statusCallback, MediaSouce mediaSouce,
-                    bool requestWholeFile = false);
+        bool requestWholeFile = false);
 
     size_t GetFileContentLength() const;
     size_t GetFileContentLengthNoWait() const;
@@ -120,10 +120,11 @@ public:
     bool IsM3u8Request() const;
     bool IsServerAcceptRange() const;
     void GetLocation(std::string& location) const;
+
 private:
     void WaitHeaderUpdated() const;
     std::string url_;
-    double duration_ {0.0};
+    double duration_ { 0.0 };
     DataSaveFunc saveData_;
     StatusCallbackFunc statusCallback_;
     DownloadDoneCbFunc downloadDoneCallback_;
@@ -132,27 +133,27 @@ private:
     std::map<std::string, std::string> httpHeader_;
     MediaSouce mediaSouce_ {};
 
-    bool isHeaderUpdated {false};
-    bool isEos_ {false}; // file download finished
-    int64_t startPos_ {0};
-    int64_t endPos_ {-1};
-    int64_t startTimePos_ {0};
-    bool isDownloading_ {false};
-    bool requestWholeFile_ {false};
-    int requestSize_ {0};
-    int retryTimes_ {0};
-    NetworkClientErrorCode clientError_ {NetworkClientErrorCode::ERROR_OK};
-    NetworkServerErrorCode serverError_ {0};
-    bool shouldSaveData_ {true};
-    int64_t downloadStartTime_ {0};
-    int64_t downloadDoneTime_ {0};
-    int64_t realRecvContentLen_ {0};
+    bool isHeaderUpdated { false };
+    bool isEos_ { false }; // file download finished
+    int64_t startPos_ { 0 };
+    int64_t endPos_ { -1 };
+    int64_t startTimePos_ { 0 };
+    bool isDownloading_ { false };
+    bool requestWholeFile_ { false };
+    int requestSize_ { 0 };
+    int retryTimes_ { 0 };
+    NetworkClientErrorCode clientError_ { NetworkClientErrorCode::ERROR_OK };
+    NetworkServerErrorCode serverError_ { 0 };
+    bool shouldSaveData_ { true };
+    int64_t downloadStartTime_ { 0 };
+    int64_t downloadDoneTime_ { 0 };
+    int64_t realRecvContentLen_ { 0 };
     friend class Downloader;
     std::string location_;
-    mutable size_t times_ {0};
-    std::atomic<bool> isInterruptNeeded_{false};
-    std::atomic<bool> retryOnGoing_ {false};
-    int64_t dropedDataLen_ {0};
+    mutable size_t times_ { 0 };
+    std::atomic<bool> isInterruptNeeded_ { false };
+    std::atomic<bool> retryOnGoing_ { false };
+    int64_t dropedDataLen_ { 0 };
 };
 
 class Downloader {
@@ -169,9 +170,10 @@ public:
     void Cancel();
     bool Retry(const std::shared_ptr<DownloadRequest>& request);
     void SetRequestSize(size_t downloadRequestSize);
-    void GetIp(std::string &ip);
+    void GetIp(std::string& ip);
     const std::shared_ptr<DownloadRequest>& GetCurrentRequest();
     void SetInterruptState(bool isInterruptNeeded);
+
 private:
     bool BeginDownload();
 
@@ -198,27 +200,27 @@ private:
     std::string name_;
     std::shared_ptr<NetworkClient> client_;
     std::shared_ptr<BlockingQueue<std::shared_ptr<DownloadRequest>>> requestQue_;
-    FairMutex operatorMutex_{};
+    FairMutex operatorMutex_ {};
     std::shared_ptr<DownloadRequest> currentRequest_;
-    std::atomic<bool> shouldStartNextRequest {false};
-    int32_t noTaskLoopTimes_ {0};
-    size_t downloadRequestSize_ {0};
+    std::atomic<bool> shouldStartNextRequest { false };
+    int32_t noTaskLoopTimes_ { 0 };
+    size_t downloadRequestSize_ { 0 };
     std::shared_ptr<Task> task_;
-    std::atomic<bool> isDestructor_ {false};
-    std::atomic<bool> isClientClose_ {false};
-    std::atomic<bool> isInterruptNeeded_{false};
+    std::atomic<bool> isDestructor_ { false };
+    std::atomic<bool> isClientClose_ { false };
+    std::atomic<bool> isInterruptNeeded_ { false };
 
     enum struct LoopStatus {
         NORMAL,
         PAUSE,
         PAUSEDONE,
     };
-    std::atomic<LoopStatus> loopStatus_ {LoopStatus::NORMAL};
+    std::atomic<LoopStatus> loopStatus_ { LoopStatus::NORMAL };
     FairMutex loopPauseMutex_ {};
     ConditionVariable loopPauseCond_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

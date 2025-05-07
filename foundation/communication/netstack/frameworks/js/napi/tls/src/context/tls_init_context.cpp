@@ -24,18 +24,18 @@
 
 namespace OHOS::NetStack::TlsSocket {
 static constexpr std::string_view PARSE_ERROR = "Parameter error";
-static constexpr const char *INTERFACE_TCP_SOCKET = "TCPSocket";
+static constexpr const char* INTERFACE_TCP_SOCKET = "TCPSocket";
 
-TLSInitContext::TLSInitContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSInitContext::TLSInitContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TLSInitContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSInitContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
         return;
     }
 
-    auto napiRet = napi_unwrap(GetEnv(), params[0], reinterpret_cast<void **>(&extManager_));
+    auto napiRet = napi_unwrap(GetEnv(), params[0], reinterpret_cast<void**>(&extManager_));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return;
@@ -44,7 +44,7 @@ void TLSInitContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool TLSInitContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSInitContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (!NapiUtils::IsInstanceOf(GetEnv(), params[0], INTERFACE_TCP_SOCKET)) {

@@ -27,7 +27,7 @@ static const int32_t WRITE_CALLBACK_TIMEOUT_IN_MS = 1000; // 1s
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
 vector<NapiAudioRenderer*> NapiRendererWriteDataCallback::activeRenderers_;
 #endif
-NapiRendererWriteDataCallback::NapiRendererWriteDataCallback(napi_env env, NapiAudioRenderer *napiRenderer)
+NapiRendererWriteDataCallback::NapiRendererWriteDataCallback(napi_env env, NapiAudioRenderer* napiRenderer)
     : env_(env), napiRenderer_(napiRenderer)
 {
     AUDIO_DEBUG_LOG("instance create");
@@ -50,7 +50,7 @@ NapiRendererWriteDataCallback::~NapiRendererWriteDataCallback()
     }
 }
 
-void NapiRendererWriteDataCallback::AddCallbackReference(const std::string &callbackName, napi_value args)
+void NapiRendererWriteDataCallback::AddCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
@@ -83,8 +83,8 @@ void NapiRendererWriteDataCallback::RemoveCallbackReference(napi_env env, napi_v
 
     napi_get_reference_value(env, callback_, &copyValue);
     CHECK_AND_RETURN_LOG(copyValue != nullptr, "copyValue is nullptr");
-    CHECK_AND_RETURN_LOG(napi_strict_equals(env, callback, copyValue, &isEquals) == napi_ok,
-        "get napi_strict_equals failed");
+    CHECK_AND_RETURN_LOG(
+        napi_strict_equals(env, callback, copyValue, &isEquals) == napi_ok, "get napi_strict_equals failed");
     if (isEquals) {
         AUDIO_INFO_LOG("found Js Callback, delete it!");
         napi_status status = napi_delete_reference(env, rendererWriteDataCallback_->cb_);
@@ -124,13 +124,13 @@ void NapiRendererWriteDataCallback::OnWriteData(size_t length)
     return OnJsRendererWriteDataCallback(cb);
 }
 
-void NapiRendererWriteDataCallback::OnJsRendererWriteDataCallback(std::unique_ptr<RendererWriteDataJsCallback> &jsCb)
+void NapiRendererWriteDataCallback::OnJsRendererWriteDataCallback(std::unique_ptr<RendererWriteDataJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "writeData Js Callback: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -139,10 +139,10 @@ void NapiRendererWriteDataCallback::OnJsRendererWriteDataCallback(std::unique_pt
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [](uv_work_t *work) {},
-        WorkCallbackRendererWriteData, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackRendererWriteData, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute uv work queue");
         delete work;
@@ -154,15 +154,15 @@ void NapiRendererWriteDataCallback::OnJsRendererWriteDataCallback(std::unique_pt
         return;
     }
     std::unique_lock<std::mutex> writeCallbackLock(napiRenderer_->writeCallbackMutex_);
-    std::cv_status cvStatus = napiRenderer_->writeCallbackCv_.wait_for(writeCallbackLock,
-        std::chrono::milliseconds(WRITE_CALLBACK_TIMEOUT_IN_MS));
+    std::cv_status cvStatus = napiRenderer_->writeCallbackCv_.wait_for(
+        writeCallbackLock, std::chrono::milliseconds(WRITE_CALLBACK_TIMEOUT_IN_MS));
     if (cvStatus == std::cv_status::timeout) {
         AUDIO_ERR_LOG("Client OnWriteData operation timed out");
     }
     writeCallbackLock.unlock();
 }
 
-void NapiRendererWriteDataCallback::CheckWriteDataCallbackResult(napi_env env, BufferDesc &bufDesc, napi_value result)
+void NapiRendererWriteDataCallback::CheckWriteDataCallbackResult(napi_env env, BufferDesc& bufDesc, napi_value result)
 {
     napi_valuetype resultType = napi_undefined;
     napi_typeof(env, result, &resultType);
@@ -177,28 +177,27 @@ void NapiRendererWriteDataCallback::CheckWriteDataCallbackResult(napi_env env, B
     }
 }
 
-void NapiRendererWriteDataCallback::WorkCallbackRendererWriteData(uv_work_t *work, int status)
+void NapiRendererWriteDataCallback::WorkCallbackRendererWriteData(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<RendererWriteDataJsCallback> context(
-        static_cast<RendererWriteDataJsCallback*>(work->data),
-        [work](RendererWriteDataJsCallback* ptr) {
+        static_cast<RendererWriteDataJsCallback*>(work->data), [work](RendererWriteDataJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     WorkCallbackRendererWriteDataInner(work, status);
 
     CHECK_AND_RETURN_LOG(work != nullptr, "renderer write data work is nullptr");
-    RendererWriteDataJsCallback *event = reinterpret_cast<RendererWriteDataJsCallback *>(work->data);
+    RendererWriteDataJsCallback* event = reinterpret_cast<RendererWriteDataJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "renderer write data event is nullptr");
     CHECK_AND_RETURN_LOG(event->rendererNapiObj != nullptr, "NapiAudioRenderer object is nullptr");
     event->rendererNapiObj->writeCallbackCv_.notify_all();
 }
 
-void NapiRendererWriteDataCallback::WorkCallbackRendererWriteDataInner(uv_work_t *work, int status)
+void NapiRendererWriteDataCallback::WorkCallbackRendererWriteDataInner(uv_work_t* work, int status)
 {
     CHECK_AND_RETURN_LOG(work != nullptr, "renderer write data work is nullptr");
-    RendererWriteDataJsCallback *event = reinterpret_cast<RendererWriteDataJsCallback *>(work->data);
+    RendererWriteDataJsCallback* event = reinterpret_cast<RendererWriteDataJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "renderer write data event is nullptr");
     std::string request = event->callbackName;
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -213,13 +212,14 @@ void NapiRendererWriteDataCallback::WorkCallbackRendererWriteDataInner(uv_work_t
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value failed",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value failed", request.c_str());
         napi_value args[ARGS_ONE] = { nullptr };
-        nstatus = napi_create_external_arraybuffer(env, event->bufDesc.buffer, event->bufDesc.dataLength,
-            [](napi_env env, void *data, void *hint) {}, nullptr, &args[PARAM0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
-            "%{public}s callback fail to create buffer", request.c_str());
+        nstatus = napi_create_external_arraybuffer(
+            env, event->bufDesc.buffer, event->bufDesc.dataLength, [](napi_env env, void* data, void* hint) {}, nullptr,
+            &args[PARAM0]);
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr, "%{public}s callback fail to create buffer",
+            request.c_str());
         const size_t argCount = 1;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
@@ -242,5 +242,5 @@ void NapiRendererWriteDataCallback::WorkCallbackRendererWriteDataInner(uv_work_t
     } while (0);
     napi_close_handle_scope(env, scope);
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

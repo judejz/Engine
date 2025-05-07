@@ -40,7 +40,7 @@ const std::string STATE_STOPPED = "stopped";
 const std::string STATE_RELEASED = "released";
 const std::string STATE_ERROR = "error";
 const std::string STATE_COMPLETED = "completed";
-}
+} // namespace AVPlayerState
 
 namespace AVPlayerEvent {
 const std::string EVENT_STATE_CHANGE = "stateChange";
@@ -64,7 +64,7 @@ const std::string EVENT_SET_DECRYPT_CONFIG_DONE = "setDecryptConfigDone";
 const std::string EVENT_AUDIO_DEVICE_CHANGE = "audioOutputDeviceChangeWithInfo";
 const std::string EVENT_SUBTITLE_UPDATE = "subtitleUpdate";
 const std::string EVENT_ERROR = "error";
-}
+} // namespace AVPlayerEvent
 
 using TaskRet = std::pair<int32_t, std::string>;
 
@@ -74,7 +74,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     /**
      * createAVPlayer(callback: AsyncCallback<VideoPlayer>): void
      * createAVPlayer(): Promise<VideoPlayer>
@@ -283,23 +283,23 @@ private:
     static napi_value JsClearOnCallback(napi_env env, napi_callback_info info);
 
     static AVPlayerNapi* GetJsInstance(napi_env env, napi_callback_info info);
-    static AVPlayerNapi* GetJsInstanceWithParameter(napi_env env, napi_callback_info info,
-        size_t &argc, napi_value *argv);
-    static bool JsHandleParameter(napi_env env, napi_value args, AVPlayerNapi *jsPlayer);
-    static void SeekEnqueueTask(AVPlayerNapi *jsPlayer, int32_t time, int32_t mode);
-    static void SelectTrackEnqueueTask(AVPlayerNapi *jsPlayer, int32_t index, int32_t mode);
+    static AVPlayerNapi* GetJsInstanceWithParameter(
+        napi_env env, napi_callback_info info, size_t& argc, napi_value* argv);
+    static bool JsHandleParameter(napi_env env, napi_value args, AVPlayerNapi* jsPlayer);
+    static void SeekEnqueueTask(AVPlayerNapi* jsPlayer, int32_t time, int32_t mode);
+    static void SelectTrackEnqueueTask(AVPlayerNapi* jsPlayer, int32_t index, int32_t mode);
     AVPlayerNapi();
     ~AVPlayerNapi() override;
-    void SaveCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void SaveCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void ClearCallbackReference();
-    void ClearCallbackReference(const std::string &callbackName);
+    void ClearCallbackReference(const std::string& callbackName);
     void StartListenCurrentResource();
     void PauseListenCurrentResource();
-    void QueueOnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg);
-    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg);
+    void QueueOnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg);
+    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg);
     void SetSource(std::string url);
     void AddSubSource(std::string url);
-    void SetSurface(const std::string &surfaceStr);
+    void SetSurface(const std::string& surfaceStr);
     void ResetUserParameters();
 
     std::shared_ptr<TaskHandler<TaskRet>> PrepareTask();
@@ -327,7 +327,7 @@ private:
     void NotifyState(PlayerStates state) override;
     void NotifyVideoSize(int32_t width, int32_t height) override;
     void NotifyIsLiveStream() override;
-    void NotifyDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>> &infos) override;
+    void NotifyDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>>& infos) override;
     void StopTaskQue();
     void WaitTaskQueStop();
 
@@ -347,9 +347,9 @@ private:
             }
         }
         std::shared_ptr<TaskHandler<TaskRet>> asyncTask = nullptr;
-        AVPlayerNapi *napi = nullptr;
+        AVPlayerNapi* napi = nullptr;
     };
-    void GetCurrentTrackTask(std::unique_ptr<AVPlayerContext> &promiseCtx, napi_env env, napi_value args);
+    void GetCurrentTrackTask(std::unique_ptr<AVPlayerContext>& promiseCtx, napi_env env, napi_value args);
     static thread_local napi_ref constructor_;
     napi_env env_ = nullptr;
     std::shared_ptr<Player> player_ = nullptr;
@@ -364,11 +364,9 @@ private:
     int32_t videoScaleType_ = 0;
     std::vector<Format> trackInfoVec_;
     OHOS::AudioStandard::InterruptMode interruptMode_ = AudioStandard::InterruptMode::SHARE_MODE;
-    OHOS::AudioStandard::AudioRendererInfo audioRendererInfo_ = OHOS::AudioStandard::AudioRendererInfo {
-        OHOS::AudioStandard::ContentType::CONTENT_TYPE_MUSIC,
-        OHOS::AudioStandard::StreamUsage::STREAM_USAGE_MEDIA,
-        0
-    };
+    OHOS::AudioStandard::AudioRendererInfo audioRendererInfo_ =
+        OHOS::AudioStandard::AudioRendererInfo { OHOS::AudioStandard::ContentType::CONTENT_TYPE_MUSIC,
+            OHOS::AudioStandard::StreamUsage::STREAM_USAGE_MEDIA, 0 };
     int32_t audioEffectMode_ = OHOS::AudioStandard::AudioEffectMode::EFFECT_DEFAULT;
     std::unique_ptr<TaskQueue> taskQue_;
     std::mutex mutex_;
@@ -383,7 +381,7 @@ private:
     int32_t position_ = -1;
     int32_t duration_ = -1;
     bool isLiveStream_ = false;
-    std::shared_mutex drmMutex_{};
+    std::shared_mutex drmMutex_ {};
     std::multimap<std::string, std::vector<uint8_t>> localDrmInfos_;
     Format playbackInfo_;
 };

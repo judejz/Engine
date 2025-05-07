@@ -26,11 +26,11 @@ namespace OHOS {
 static auto g_kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
 void ResultSetFuzzer(const uint8_t* data, size_t size)
 {
-    KvStoreNbDelegate::Option option = {true, false, true};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate::Option option = { true, false, true };
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
 
     g_kvManager.GetKvStore("distributed_nb_delegate_result_set_test", option,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate * kvNbDelegate) {
+        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -50,7 +50,7 @@ void ResultSetFuzzer(const uint8_t* data, size_t size)
     }
 
     Key keyPrefix;
-    KvStoreResultSet *readResultSet = nullptr;
+    KvStoreResultSet* readResultSet = nullptr;
     kvNbDelegatePtr->GetEntries(keyPrefix, readResultSet);
     if (readResultSet != nullptr) {
         readResultSet->GetCount();
@@ -76,7 +76,7 @@ void ResultSetFuzzer(const uint8_t* data, size_t size)
     g_kvManager.CloseKvStore(kvNbDelegatePtr);
     g_kvManager.DeleteKvStore("distributed_nb_delegate_result_set_test");
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -92,4 +92,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
     return 0;
 }
-

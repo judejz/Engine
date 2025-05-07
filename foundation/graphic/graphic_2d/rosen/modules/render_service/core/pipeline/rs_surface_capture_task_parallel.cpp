@@ -45,9 +45,9 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-inline void DrawCapturedImg(Drawing::Image& image,
-    Drawing::Surface& surface, const Drawing::BackendTexture& backendTexture,
-    Drawing::TextureOrigin& textureOrigin, Drawing::BitmapFormat& bitmapFormat)
+inline void DrawCapturedImg(Drawing::Image& image, Drawing::Surface& surface,
+    const Drawing::BackendTexture& backendTexture, Drawing::TextureOrigin& textureOrigin,
+    Drawing::BitmapFormat& bitmapFormat)
 {
     RSPaintFilterCanvas canvas(&surface);
     auto gpuContext = canvas.GetGPUContext();
@@ -55,18 +55,17 @@ inline void DrawCapturedImg(Drawing::Image& image,
         RS_LOGE("DrawCapturedImg failed: gpuContext is nullptr");
         return;
     }
-    image.BuildFromTexture(*gpuContext, backendTexture.GetTextureInfo(),
-        textureOrigin, bitmapFormat, nullptr);
+    image.BuildFromTexture(*gpuContext, backendTexture.GetTextureInfo(), textureOrigin, bitmapFormat, nullptr);
     canvas.DrawImage(image, 0.f, 0.f, Drawing::SamplingOptions());
     surface.FlushAndSubmit(true);
 }
-}
+} // namespace
 
 void RSSurfaceCaptureTaskParallel::CheckModifiers(NodeId id)
 {
     RS_TRACE_NAME("RSSurfaceCaptureTaskParallel::CheckModifiers");
     bool needSync = RSMainThread::Instance()->IsOcclusionNodesNeedSync(id) ||
-        RSMainThread::Instance()->IsHardwareEnabledNodesNeedSync();
+                    RSMainThread::Instance()->IsHardwareEnabledNodesNeedSync();
     if (!needSync) {
         return;
     }
@@ -88,8 +87,8 @@ void RSSurfaceCaptureTaskParallel::CheckModifiers(NodeId id)
     RSUniRenderThread::Instance().PostSyncTask(syncTask);
 }
 
-void RSSurfaceCaptureTaskParallel::Capture(NodeId id,
-    sptr<RSISurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig)
+void RSSurfaceCaptureTaskParallel::Capture(
+    NodeId id, sptr<RSISurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig)
 {
     if (callback == nullptr) {
         RS_LOGE("RSSurfaceCaptureTaskParallel::Capture nodeId:[%{public}" PRIu64 "], callback is nullptr", id);
@@ -119,16 +118,14 @@ void RSSurfaceCaptureTaskParallel::Capture(NodeId id,
 bool RSSurfaceCaptureTaskParallel::CreateResources()
 {
     RS_LOGD("RSSurfaceCaptureTaskParallel capture nodeId:[%{public}" PRIu64 "]", nodeId_);
-    if (ROSEN_EQ(captureConfig_.scaleX, 0.f) || ROSEN_EQ(captureConfig_.scaleY, 0.f) ||
-        captureConfig_.scaleX < 0.f || captureConfig_.scaleY < 0.f ||
-        captureConfig_.scaleX > 1.f || captureConfig_.scaleY > 1.f) {
+    if (ROSEN_EQ(captureConfig_.scaleX, 0.f) || ROSEN_EQ(captureConfig_.scaleY, 0.f) || captureConfig_.scaleX < 0.f ||
+        captureConfig_.scaleY < 0.f || captureConfig_.scaleX > 1.f || captureConfig_.scaleY > 1.f) {
         RS_LOGE("RSSurfaceCaptureTaskParallel::CreateResources: SurfaceCapture scale is invalid.");
         return false;
     }
     auto node = RSMainThread::Instance()->GetContext().GetNodeMap().GetRenderNode(nodeId_);
     if (node == nullptr) {
-        RS_LOGE("RSSurfaceCaptureTaskParallel::CreateResources: Invalid nodeId:[%{public}" PRIu64 "]",
-            nodeId_);
+        RS_LOGE("RSSurfaceCaptureTaskParallel::CreateResources: Invalid nodeId:[%{public}" PRIu64 "]", nodeId_);
         return false;
     }
 
@@ -201,15 +198,15 @@ bool RSSurfaceCaptureTaskParallel::Run(sptr<RSISurfaceCaptureCallback> callback)
     }
     RSUniRenderThread::ResetCaptureParam();
 
-#if (defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
+#if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
 #ifdef RS_ENABLE_UNI_RENDER
     RSUniRenderUtil::OptimizedFlushAndSubmit(surface, gpuContext_.get(), !RSSystemProperties::IsPcType());
     if (curNodeParams && curNodeParams->IsNodeToBeCaptured()) {
         RSUifirstManager::Instance().AddCapturedNodes(curNodeParams->GetId());
     }
     if (RSSystemProperties::GetSnapshotWithDMAEnabled()) {
-        auto copytask = CreateSurfaceSyncCopyTask(surface, std::move(pixelMap_),
-            nodeId_, callback, finalRotationAngle_, captureConfig_.useDma);
+        auto copytask = CreateSurfaceSyncCopyTask(
+            surface, std::move(pixelMap_), nodeId_, callback, finalRotationAngle_, captureConfig_.useDma);
         if (!copytask) {
             RS_LOGE("RSSurfaceCaptureTaskParallel::Run: create capture task failed!");
             return false;
@@ -253,12 +250,12 @@ std::unique_ptr<Media::PixelMap> RSSurfaceCaptureTaskParallel::CreatePixelMapByS
     opts.size.width = ceil(pixmapWidth * captureConfig_.scaleX);
     opts.size.height = ceil(pixmapHeight * captureConfig_.scaleY);
     RS_LOGD("RSSurfaceCaptureTaskParallel::CreatePixelMapBySurfaceNode: NodeId:[%{public}" PRIu64 "],"
-        " origin pixelmap size: [%{public}u, %{public}u],"
-        " created pixelmap size: [%{public}u, %{public}u],"
-        " scale: [%{public}f, %{public}f],"
-        " useDma: [%{public}d], useCurWindow: [%{public}d]",
-        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height,
-        captureConfig_.scaleX, captureConfig_.scaleY, captureConfig_.useDma, captureConfig_.useCurWindow);
+            " origin pixelmap size: [%{public}u, %{public}u],"
+            " created pixelmap size: [%{public}u, %{public}u],"
+            " scale: [%{public}f, %{public}f],"
+            " useDma: [%{public}d], useCurWindow: [%{public}d]",
+        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height, captureConfig_.scaleX,
+        captureConfig_.scaleY, captureConfig_.useDma, captureConfig_.useCurWindow);
     return Media::PixelMap::Create(opts);
 }
 
@@ -286,12 +283,12 @@ std::unique_ptr<Media::PixelMap> RSSurfaceCaptureTaskParallel::CreatePixelMapByD
     opts.size.width = ceil(pixmapWidth * captureConfig_.scaleX);
     opts.size.height = ceil(pixmapHeight * captureConfig_.scaleY);
     RS_LOGI("RSSurfaceCaptureTaskParallel::CreatePixelMapByDisplayNode: NodeId:[%{public}" PRIu64 "],"
-        " origin pixelmap size: [%{public}u, %{public}u],"
-        " created pixelmap size: [%{public}u, %{public}u],"
-        " scale: [%{public}f, %{public}f],"
-        " useDma: [%{public}d]",
-        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height,
-        captureConfig_.scaleX, captureConfig_.scaleY, captureConfig_.useDma);
+            " origin pixelmap size: [%{public}u, %{public}u],"
+            " created pixelmap size: [%{public}u, %{public}u],"
+            " scale: [%{public}f, %{public}f],"
+            " useDma: [%{public}d]",
+        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height, captureConfig_.scaleX,
+        captureConfig_.scaleY, captureConfig_.useDma);
     return Media::PixelMap::Create(opts);
 }
 
@@ -307,8 +304,8 @@ std::shared_ptr<Drawing::Surface> RSSurfaceCaptureTaskParallel::CreateSurface(
         RS_LOGE("RSSurfaceCaptureTaskParallel::CreateSurface: address == nullptr");
         return nullptr;
     }
-    Drawing::ImageInfo info = Drawing::ImageInfo{pixelmap->GetWidth(), pixelmap->GetHeight(),
-        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL};
+    Drawing::ImageInfo info = Drawing::ImageInfo { pixelmap->GetWidth(), pixelmap->GetHeight(),
+        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL };
 
 #if (defined RS_ENABLE_GL) && (defined RS_ENABLE_EGLIMAGE)
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
@@ -356,14 +353,15 @@ int32_t RSSurfaceCaptureTaskParallel::CalPixelMapRotation()
     auto screenCorrection = ScreenRotationMapping(screenCorrection_);
     int32_t rotation = screenRotation - screenCorrection;
     RS_LOGI("RSSurfaceCaptureTaskParallel::CalPixelMapRotation: screenRotation:%{public}d"
-        " screenCorrection:%{public}d", screenRotation, screenCorrection);
+            " screenCorrection:%{public}d",
+        screenRotation, screenCorrection);
     return rotation;
 }
 
 #ifdef RS_ENABLE_UNI_RENDER
-std::function<void()> RSSurfaceCaptureTaskParallel::CreateSurfaceSyncCopyTask(
-    std::shared_ptr<Drawing::Surface> surface, std::unique_ptr<Media::PixelMap> pixelMap,
-    NodeId id, sptr<RSISurfaceCaptureCallback> callback, int32_t rotation, bool useDma)
+std::function<void()> RSSurfaceCaptureTaskParallel::CreateSurfaceSyncCopyTask(std::shared_ptr<Drawing::Surface> surface,
+    std::unique_ptr<Media::PixelMap> pixelMap, NodeId id, sptr<RSISurfaceCaptureCallback> callback, int32_t rotation,
+    bool useDma)
 {
     if (surface == nullptr) {
         RS_LOGE("RSSurfaceCaptureTaskParallel: nodeId:[%{public}" PRIu64 "], surface is nullptr", id);
@@ -400,18 +398,18 @@ std::function<void()> RSSurfaceCaptureTaskParallel::CreateSurfaceSyncCopyTask(
             return;
         }
 
-        Drawing::ImageInfo info = Drawing::ImageInfo{ pixelmap->GetWidth(), pixelmap->GetHeight(),
+        Drawing::ImageInfo info = Drawing::ImageInfo { pixelmap->GetWidth(), pixelmap->GetHeight(),
             Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
         Drawing::TextureOrigin textureOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
         Drawing::BitmapFormat bitmapFormat =
-            Drawing::BitmapFormat{ Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
+            Drawing::BitmapFormat { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
         std::shared_ptr<Drawing::Surface> surface;
         auto grContext = RSBackgroundThread::Instance().GetShareGPUContext();
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_VK)
         DmaMem dmaMem;
         if (useDma && RSMainThread::Instance()->GetDeviceType() == DeviceType::PHONE &&
             (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR)) {
+                RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR)) {
             sptr<SurfaceBuffer> surfaceBuffer = dmaMem.DmaMemAlloc(info, pixelmap);
             surface = dmaMem.GetSurfaceFromSurfaceBuffer(surfaceBuffer, grContext);
             if (surface == nullptr) {
@@ -428,8 +426,7 @@ std::function<void()> RSSurfaceCaptureTaskParallel::CreateSurfaceSyncCopyTask(
         {
 #endif
             auto tmpImg = std::make_shared<Drawing::Image>();
-            tmpImg->BuildFromTexture(*grContext, backendTexture.GetTextureInfo(),
-                textureOrigin, bitmapFormat, nullptr);
+            tmpImg->BuildFromTexture(*grContext, backendTexture.GetTextureInfo(), textureOrigin, bitmapFormat, nullptr);
             if (!CopyDataToPixelMap(tmpImg, pixelmap)) {
                 RS_LOGE("RSSurfaceCaptureTaskParallel: CopyDataToPixelMap failed");
                 callback->OnSurfaceCapture(id, nullptr);
@@ -446,8 +443,7 @@ std::function<void()> RSSurfaceCaptureTaskParallel::CreateSurfaceSyncCopyTask(
         RSBaseRenderUtil::WritePixelMapToPng(*pixelmap);
         callback->OnSurfaceCapture(id, pixelmap.get());
         RSBackgroundThread::Instance().CleanGrResource();
-        RSUniRenderUtil::ClearNodeCacheSurface(
-            std::move(std::get<0>(*wrapperSf)), nullptr, UNI_MAIN_THREAD_INDEX, 0);
+        RSUniRenderUtil::ClearNodeCacheSurface(std::move(std::get<0>(*wrapperSf)), nullptr, UNI_MAIN_THREAD_INDEX, 0);
     };
     return copytask;
 }
@@ -467,7 +463,7 @@ void DmaMem::ReleaseDmaMemory()
     }
 }
 
-sptr<SurfaceBuffer> DmaMem::DmaMemAlloc(Drawing::ImageInfo &dstInfo, const std::unique_ptr<Media::PixelMap>& pixelmap)
+sptr<SurfaceBuffer> DmaMem::DmaMemAlloc(Drawing::ImageInfo& dstInfo, const std::unique_ptr<Media::PixelMap>& pixelmap)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(A_PLATFORM) || defined(IOS_PLATFORM)
     RS_LOGE("Unsupport dma mem alloc");
@@ -485,7 +481,7 @@ sptr<SurfaceBuffer> DmaMem::DmaMemAlloc(Drawing::ImageInfo &dstInfo, const std::
     BufferRequestConfig requestConfig = {
         .width = dstInfo.GetWidth(),
         .height = dstInfo.GetHeight(),
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_HW_TEXTURE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -498,19 +494,19 @@ sptr<SurfaceBuffer> DmaMem::DmaMemAlloc(Drawing::ImageInfo &dstInfo, const std::
         return nullptr;
     }
     void* nativeBuffer = surfaceBuffer.GetRefPtr();
-    OHOS::RefBase *ref = reinterpret_cast<OHOS::RefBase *>(nativeBuffer);
+    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(nativeBuffer);
     ref->IncStrongRef(ref);
     int32_t bufferSize = pixelmap->GetByteCount();
-    pixelmap->SetPixelsAddr(surfaceBuffer->GetVirAddr(), nativeBuffer, bufferSize,
-        Media::AllocatorType::DMA_ALLOC, nullptr);
+    pixelmap->SetPixelsAddr(
+        surfaceBuffer->GetVirAddr(), nativeBuffer, bufferSize, Media::AllocatorType::DMA_ALLOC, nullptr);
     return surfaceBuffer;
 #endif
 }
 
-static inline void DeleteVkImage(void *context)
+static inline void DeleteVkImage(void* context)
 {
-    NativeBufferUtils::VulkanCleanupHelper *cleanupHelper =
-        static_cast<NativeBufferUtils::VulkanCleanupHelper *> (context);
+    NativeBufferUtils::VulkanCleanupHelper* cleanupHelper =
+        static_cast<NativeBufferUtils::VulkanCleanupHelper*>(context);
     if (cleanupHelper != nullptr) {
         cleanupHelper->UnRef();
     }
@@ -531,9 +527,8 @@ std::shared_ptr<Drawing::Surface> DmaMem::GetSurfaceFromSurfaceBuffer(
         }
     }
 
-    Drawing::BackendTexture backendTextureTmp =
-        NativeBufferUtils::MakeBackendTextureFromNativeBuffer(nativeWindowBuffer_,
-            surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight());
+    Drawing::BackendTexture backendTextureTmp = NativeBufferUtils::MakeBackendTextureFromNativeBuffer(
+        nativeWindowBuffer_, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight());
     if (!backendTextureTmp.IsValid()) {
         return nullptr;
     }
@@ -543,17 +538,14 @@ std::shared_ptr<Drawing::Surface> DmaMem::GetSurfaceFromSurfaceBuffer(
         return nullptr;
     }
     vkTextureInfo->imageUsageFlags = vkTextureInfo->imageUsageFlags | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
-    auto cleanUpHelper = new NativeBufferUtils::VulkanCleanupHelper(RsVulkanContext::GetSingleton(),
-        vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
+    auto cleanUpHelper = new NativeBufferUtils::VulkanCleanupHelper(
+        RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
     if (cleanUpHelper == nullptr) {
         return nullptr;
     }
     // attention: cleanUpHelper will be delete by NativeBufferUtils::DeleteVkImage, don't delete again
-    auto drawingSurface = Drawing::Surface::MakeFromBackendTexture(
-        gpuContext.get(),
-        backendTextureTmp.GetTextureInfo(),
-        Drawing::TextureOrigin::TOP_LEFT,
-        1, Drawing::ColorType::COLORTYPE_RGBA_8888, nullptr,
+    auto drawingSurface = Drawing::Surface::MakeFromBackendTexture(gpuContext.get(), backendTextureTmp.GetTextureInfo(),
+        Drawing::TextureOrigin::TOP_LEFT, 1, Drawing::ColorType::COLORTYPE_RGBA_8888, nullptr,
         NativeBufferUtils::DeleteVkImage, cleanUpHelper);
     return drawingSurface;
 }

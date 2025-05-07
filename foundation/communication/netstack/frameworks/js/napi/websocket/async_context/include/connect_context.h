@@ -33,17 +33,17 @@ public:
 
     ConnectContext() = delete;
 
-    ConnectContext(napi_env env, EventManager *manager);
+    ConnectContext(napi_env env, EventManager* manager);
 
-    ConnectContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
+    ConnectContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager);
 
     ~ConnectContext() override;
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
-    void SetClientCert(std::string &cert, Secure::SecureChar &key, Secure::SecureChar &keyPassword);
+    void SetClientCert(std::string& cert, Secure::SecureChar& key, Secure::SecureChar& keyPassword);
 
-    void GetClientCert(std::string &cert, Secure::SecureChar &key, Secure::SecureChar &keyPassword);
+    void GetClientCert(std::string& cert, Secure::SecureChar& key, Secure::SecureChar& keyPassword);
 
     void SetProtocol(std::string protocol);
 
@@ -53,9 +53,9 @@ public:
 
     [[nodiscard]] WebsocketProxyType GetUsingWebsocketProxyType() const;
 
-    void SetSpecifiedWebsocketProxy(const std::string &host, int32_t port, const std::string &exclusionList);
+    void SetSpecifiedWebsocketProxy(const std::string& host, int32_t port, const std::string& exclusionList);
 
-    void GetSpecifiedWebsocketProxy(std::string &host, uint32_t &port, std::string &exclusionList) const;
+    void GetSpecifiedWebsocketProxy(std::string& host, uint32_t& port, std::string& exclusionList) const;
 
     [[nodiscard]] int32_t GetErrorCode() const override;
 
@@ -65,7 +65,7 @@ public:
 
     [[nodiscard]] bool IsAtomicService() const;
 
-    void SetBundleName(const std::string &bundleName);
+    void SetBundleName(const std::string& bundleName);
 
     [[nodiscard]] std::string GetBundleName() const;
 
@@ -108,11 +108,11 @@ private:
 
     bool ParseProtocol(napi_value optionsValue);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
-    void ParseCallback(napi_value const *params, size_t paramsCount);
+    void ParseCallback(napi_value const* params, size_t paramsCount);
 
-    void ParseParamsCountThree(napi_value const *params);
+    void ParseParamsCountThree(napi_value const* params);
 };
 } // namespace OHOS::NetStack::Websocket
 

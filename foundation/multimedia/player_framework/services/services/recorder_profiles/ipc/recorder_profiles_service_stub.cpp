@@ -21,14 +21,14 @@
 #include "media_server_manager.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesServiceStub" };
 }
 
 namespace OHOS {
 namespace Media {
 sptr<RecorderProfilesServiceStub> RecorderProfilesServiceStub::Create()
 {
-    sptr<RecorderProfilesServiceStub> meidaProfileStub = new(std::nothrow) RecorderProfilesServiceStub();
+    sptr<RecorderProfilesServiceStub> meidaProfileStub = new (std::nothrow) RecorderProfilesServiceStub();
     CHECK_AND_RETURN_RET_LOG(meidaProfileStub != nullptr, nullptr, "failed to new RecorderProfilesServiceStub");
     int32_t ret = meidaProfileStub->Init();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, nullptr, "failed to mediaprofile stub init");
@@ -50,18 +50,18 @@ int32_t RecorderProfilesServiceStub::Init()
     mediaProfileServer_ = RecorderProfilesServer::Create();
     CHECK_AND_RETURN_RET_LOG(
         mediaProfileServer_ != nullptr, MSERR_NO_MEMORY, "failed to create RecorderProfilesServer");
-    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_IS_AUDIO_RECORDER_SUPPORT)]
-        = &RecorderProfilesServiceStub::IsAudioRecorderConfigSupported;
-    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_HAS_VIDEO_RECORD_PROFILE)]
-        = &RecorderProfilesServiceStub::HasVideoRecorderProfile;
-    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_GET_AUDIO_RECORDER_CAPS)]
-        = &RecorderProfilesServiceStub::GetAudioRecorderCapsInfo;
-    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_GET_VIDEO_RECORDER_CAPS)]
-        = &RecorderProfilesServiceStub::GetVideoRecorderCapsInfo;
-    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_GET_VIDEO_RECORDER_PROFILE)]
-        = &RecorderProfilesServiceStub::GetVideoRecorderProfileInfo;
-    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_DESTROY)]
-        = &RecorderProfilesServiceStub::DestroyStub;
+    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_IS_AUDIO_RECORDER_SUPPORT)] =
+        &RecorderProfilesServiceStub::IsAudioRecorderConfigSupported;
+    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_HAS_VIDEO_RECORD_PROFILE)] =
+        &RecorderProfilesServiceStub::HasVideoRecorderProfile;
+    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_GET_AUDIO_RECORDER_CAPS)] =
+        &RecorderProfilesServiceStub::GetAudioRecorderCapsInfo;
+    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_GET_VIDEO_RECORDER_CAPS)] =
+        &RecorderProfilesServiceStub::GetVideoRecorderCapsInfo;
+    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_GET_VIDEO_RECORDER_PROFILE)] =
+        &RecorderProfilesServiceStub::GetVideoRecorderProfileInfo;
+    mediaProfileFuncs_[static_cast<int>(RecorderProfilesServiceMsg::RECORDER_PROFILES_DESTROY)] =
+        &RecorderProfilesServiceStub::DestroyStub;
     return MSERR_OK;
 }
 
@@ -72,8 +72,8 @@ int32_t RecorderProfilesServiceStub::DestroyStub()
     return MSERR_OK;
 }
 
-int RecorderProfilesServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int RecorderProfilesServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MEDIA_LOGI("Stub: OnRemoteRequest of code: %{public}u is received", code);
 
@@ -100,7 +100,7 @@ int RecorderProfilesServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &d
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-bool RecorderProfilesServiceStub::IsAudioRecorderConfigSupported(const RecorderProfilesData &profile)
+bool RecorderProfilesServiceStub::IsAudioRecorderConfigSupported(const RecorderProfilesData& profile)
 {
     CHECK_AND_RETURN_RET_LOG(mediaProfileServer_ != nullptr, false, "recorder_profiles server is nullptr");
     return mediaProfileServer_->IsAudioRecorderConfigSupported(profile);
@@ -133,7 +133,7 @@ std::vector<RecorderProfilesData> RecorderProfilesServiceStub::GetVideoRecorderC
     return mediaProfileServer_->GetVideoRecorderCapsInfo();
 }
 
-int32_t RecorderProfilesServiceStub::IsAudioRecorderConfigSupported(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderProfilesServiceStub::IsAudioRecorderConfigSupported(MessageParcel& data, MessageParcel& reply)
 {
     RecorderProfilesData profile;
     (void)RecorderProfilesParcel::Unmarshalling(data, profile);
@@ -141,7 +141,7 @@ int32_t RecorderProfilesServiceStub::IsAudioRecorderConfigSupported(MessageParce
     return MSERR_OK;
 }
 
-int32_t RecorderProfilesServiceStub::HasVideoRecorderProfile(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderProfilesServiceStub::HasVideoRecorderProfile(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t qualityLevel = data.ReadInt32();
@@ -149,7 +149,7 @@ int32_t RecorderProfilesServiceStub::HasVideoRecorderProfile(MessageParcel &data
     return MSERR_OK;
 }
 
-int32_t RecorderProfilesServiceStub::GetVideoRecorderProfileInfo(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderProfilesServiceStub::GetVideoRecorderProfileInfo(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t qualityLevel = data.ReadInt32();
@@ -158,7 +158,7 @@ int32_t RecorderProfilesServiceStub::GetVideoRecorderProfileInfo(MessageParcel &
     return MSERR_OK;
 }
 
-int32_t RecorderProfilesServiceStub::GetAudioRecorderCapsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderProfilesServiceStub::GetAudioRecorderCapsInfo(MessageParcel& data, MessageParcel& reply)
 {
     std::string configFile = data.ReadString();
     std::vector<RecorderProfilesData> capabilityDataArray = GetAudioRecorderCapsInfo();
@@ -166,7 +166,7 @@ int32_t RecorderProfilesServiceStub::GetAudioRecorderCapsInfo(MessageParcel &dat
     return MSERR_OK;
 }
 
-int32_t RecorderProfilesServiceStub::GetVideoRecorderCapsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderProfilesServiceStub::GetVideoRecorderCapsInfo(MessageParcel& data, MessageParcel& reply)
 {
     std::string configFile = data.ReadString();
     std::vector<RecorderProfilesData> capabilityDataArray = GetVideoRecorderCapsInfo();
@@ -174,11 +174,11 @@ int32_t RecorderProfilesServiceStub::GetVideoRecorderCapsInfo(MessageParcel &dat
     return MSERR_OK;
 }
 
-int32_t RecorderProfilesServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderProfilesServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());
     return MSERR_OK;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

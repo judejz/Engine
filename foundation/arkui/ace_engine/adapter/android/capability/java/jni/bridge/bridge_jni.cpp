@@ -27,53 +27,23 @@ namespace {
 static const std::string CONVER_FAILED = "error";
 // Register the native method of jni in java.
 const char ACE_BRIDGE_CLASS_NAME[] = "ohos/ace/adapter/capability/bridge/BridgeManager";
-static const JNINativeMethod METHODS[] = {
-    {
-        "nativeInit",
-        "(I)V",
-        reinterpret_cast<void *>(&BridgeJni::NativeInit)
-    },
-    {
-        "nativeUpdateCurrentInstanceId",
-        "(I)V",
-        reinterpret_cast<void *>(&BridgeJni::NativeUpdateCurrentInstanceId)
-    },
-    {
-        "nativePlatformCallMethod",
-        "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformCallMethod)
-    },
-    {
-        "nativePlatformSendMethodResult",
-        "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformSendMethodResult)
-    },
-    {
-        "nativePlatformSendMessageResponse",
-        "(Ljava/lang/String;Ljava/lang/String;I)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformSendMessageResponse)
-    },
-    {
-        "nativePlatformSendMessage",
-        "(Ljava/lang/String;Ljava/lang/String;I)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformSendMessage)
-    },
-    {
-        "nativePlatformSendMessageBinary",
-        "(Ljava/lang/String;Ljava/nio/ByteBuffer;I)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformSendMessageBinary)
-    },
-    {
-        "nativePlatformSendMethodResultBinary",
+static const JNINativeMethod METHODS[] = { { "nativeInit", "(I)V", reinterpret_cast<void*>(&BridgeJni::NativeInit) },
+    { "nativeUpdateCurrentInstanceId", "(I)V", reinterpret_cast<void*>(&BridgeJni::NativeUpdateCurrentInstanceId) },
+    { "nativePlatformCallMethod", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
+        reinterpret_cast<void*>(&BridgeJni::PlatformCallMethod) },
+    { "nativePlatformSendMethodResult", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
+        reinterpret_cast<void*>(&BridgeJni::PlatformSendMethodResult) },
+    { "nativePlatformSendMessageResponse", "(Ljava/lang/String;Ljava/lang/String;I)V",
+        reinterpret_cast<void*>(&BridgeJni::PlatformSendMessageResponse) },
+    { "nativePlatformSendMessage", "(Ljava/lang/String;Ljava/lang/String;I)V",
+        reinterpret_cast<void*>(&BridgeJni::PlatformSendMessage) },
+    { "nativePlatformSendMessageBinary", "(Ljava/lang/String;Ljava/nio/ByteBuffer;I)V",
+        reinterpret_cast<void*>(&BridgeJni::PlatformSendMessageBinary) },
+    { "nativePlatformSendMethodResultBinary",
         "(Ljava/lang/String;Ljava/lang/String;Ljava/nio/ByteBuffer;IILjava/lang/String;)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformSendMethodResultBinary)
-    },
-    {
-        "nativePlatformCallMethodBinary",
-        "(Ljava/lang/String;Ljava/lang/String;Ljava/nio/ByteBuffer;I)V",
-        reinterpret_cast<void *>(&BridgeJni::PlatformCallMethodBinary)
-    }
-};
+        reinterpret_cast<void*>(&BridgeJni::PlatformSendMethodResultBinary) },
+    { "nativePlatformCallMethodBinary", "(Ljava/lang/String;Ljava/lang/String;Ljava/nio/ByteBuffer;I)V",
+        reinterpret_cast<void*>(&BridgeJni::PlatformCallMethodBinary) } };
 
 // Register the native method of java in jni.
 static const char JS_CALL_METHOD_JNI[] = "jsCallMethod";
@@ -109,7 +79,7 @@ struct {
 std::unordered_map<jint, JniEnvironment::JavaGlobalRef> g_jobjects;
 std::mutex g_bridgeJniLock;
 static int32_t g_currentInstanceId;
-}  // namespace
+} // namespace
 
 jobject GetJObjectByInstanceId(const int32_t instanceId)
 {
@@ -143,7 +113,7 @@ RefPtr<TaskExecutor> BridgeJni::GetPlatformTaskExecutor(int32_t instanceId)
     return taskExecutor;
 }
 
-std::string TransformString(JNIEnv *env, jstring jString)
+std::string TransformString(JNIEnv* env, jstring jString)
 {
     CHECK_NULL_RETURN(env, CONVER_FAILED);
     std::string resultString;
@@ -163,7 +133,7 @@ void DeleteLocalRefString(std::shared_ptr<JNIEnv> env, jstring jString)
     }
 }
 
-bool BridgeJni::Register(const std::shared_ptr<JNIEnv> &env)
+bool BridgeJni::Register(const std::shared_ptr<JNIEnv>& env)
 {
     if (!env) {
         LOGE("Register JNIEnv is nullptr");
@@ -179,7 +149,7 @@ bool BridgeJni::Register(const std::shared_ptr<JNIEnv> &env)
     return ret;
 }
 
-void BridgeJni::NativeInit(JNIEnv *env, jobject jobj, jint instanceId)
+void BridgeJni::NativeInit(JNIEnv* env, jobject jobj, jint instanceId)
 {
     if (!env) {
         LOGE("NativeInit JNIEnv is nullptr");
@@ -199,22 +169,22 @@ void BridgeJni::NativeInit(JNIEnv *env, jobject jobj, jint instanceId)
     }
 
     g_pluginClass.JSCallMethodJni_ = env->GetMethodID(cls, JS_CALL_METHOD_JNI, JS_CALL_METHOD_JNI_PARAM);
-    g_pluginClass.JSSendMethodResultJni_ = env->GetMethodID(cls,
-        JS_CALL_METHOD_RESULT_JNI, JS_CALL_METHOD_RESULT_JNI_PARAM);
+    g_pluginClass.JSSendMethodResultJni_ =
+        env->GetMethodID(cls, JS_CALL_METHOD_RESULT_JNI, JS_CALL_METHOD_RESULT_JNI_PARAM);
     g_pluginClass.JSSendMessageJni_ = env->GetMethodID(cls, JS_SEND_MESSAGE_JNI, JS_SEND_MESSAGE_JNI_PARAM);
-    g_pluginClass.JSSendMessageResponseJni_ = env->GetMethodID(cls,
-        JS_SEND_MESSAGE_RESPONSE_JNI, JS_SEND_MESSAGE_RESPONSE_JNI_PARAM);
+    g_pluginClass.JSSendMessageResponseJni_ =
+        env->GetMethodID(cls, JS_SEND_MESSAGE_RESPONSE_JNI, JS_SEND_MESSAGE_RESPONSE_JNI_PARAM);
     g_pluginClass.JSCancelMethodJni_ = env->GetMethodID(cls, JS_CANCEL_RESPONSE_JNI, JS_CANCEL_RESPONSE_JNI_PARAM);
-    g_pluginClass.JSCallMethodBinaryJni_ = env->GetMethodID(cls,
-        JS_CALL_METHOD_BINARY_JNI, JS_CALL_METHOD_BINARY_JNI_PARAM);
-    g_pluginClass.JSSendMessageBinaryJni_ = env->GetMethodID(cls,
-        JS_SEND_MESSAGE_BINARY_JNI, JS_SEND_MESSAGE_BINARY_JNI_PARAM);
-    g_pluginClass.JSSendMethodResultBinaryJni_ = env->GetMethodID(cls,
-        JS_SEND_METHOD_RESULT_BINARY_JNI, JS_SEND_METHOD_RESULT_BINARY_JNI_PARAM);
+    g_pluginClass.JSCallMethodBinaryJni_ =
+        env->GetMethodID(cls, JS_CALL_METHOD_BINARY_JNI, JS_CALL_METHOD_BINARY_JNI_PARAM);
+    g_pluginClass.JSSendMessageBinaryJni_ =
+        env->GetMethodID(cls, JS_SEND_MESSAGE_BINARY_JNI, JS_SEND_MESSAGE_BINARY_JNI_PARAM);
+    g_pluginClass.JSSendMethodResultBinaryJni_ =
+        env->GetMethodID(cls, JS_SEND_METHOD_RESULT_BINARY_JNI, JS_SEND_METHOD_RESULT_BINARY_JNI_PARAM);
     env->DeleteLocalRef(cls);
 }
 
-void BridgeJni::NativeUpdateCurrentInstanceId(JNIEnv *env, jobject jobj, jint instanceId)
+void BridgeJni::NativeUpdateCurrentInstanceId(JNIEnv* env, jobject jobj, jint instanceId)
 {
     if (!env) {
         LOGE("NativeUpdateCurrentInstanceId JNIEnv is nullptr");
@@ -225,8 +195,8 @@ void BridgeJni::NativeUpdateCurrentInstanceId(JNIEnv *env, jobject jobj, jint in
     LOGI("BridgeJni Update Current InstanceId is %{public}d", g_currentInstanceId);
 }
 
-void BridgeJni::JSCallMethodJni(const int32_t instanceId, const std::string& bridgeName,
-    const std::string& methodName, const std::string& parameters)
+void BridgeJni::JSCallMethodJni(const int32_t instanceId, const std::string& bridgeName, const std::string& methodName,
+    const std::string& parameters)
 {
     LOGD("JSCallMethodJni enter, instanceId is %{public}d, bridgeName is %{public}s, methodName is %{public}s",
         instanceId, bridgeName.c_str(), methodName.c_str());
@@ -260,8 +230,8 @@ void BridgeJni::JSCallMethodJni(const int32_t instanceId, const std::string& bri
     env->DeleteLocalRef(jParameters);
 }
 
-void BridgeJni::PlatformSendMethodResult(JNIEnv *env, jobject jobj,
-    jstring jBridgeName, jstring jMethodName, jstring jResult, jint instanceId)
+void BridgeJni::PlatformSendMethodResult(
+    JNIEnv* env, jobject jobj, jstring jBridgeName, jstring jMethodName, jstring jResult, jint instanceId)
 {
     CHECK_NULL_VOID(env);
     std::string bridgeName;
@@ -295,24 +265,24 @@ void BridgeJni::PlatformSendMethodResult(JNIEnv *env, jobject jobj,
     taskExecutor->PostTask(task, TaskExecutor::TaskType::JS, "ArkUI-XBridgeJniPlatformSendMethodResult");
 }
 
-void BridgeJni::PlatformCallMethod(JNIEnv *env, jobject jobj,
-    jstring jBridgeName, jstring jMethodName, jstring jParam, jint instanceId)
+void BridgeJni::PlatformCallMethod(
+    JNIEnv* env, jobject jobj, jstring jBridgeName, jstring jMethodName, jstring jParam, jint instanceId)
 {
     CHECK_NULL_VOID(env);
     std::string callBridgeName;
     std::string callMethodName;
     std::string callParam;
-    const auto *bridgeNameStr = env->GetStringUTFChars(jBridgeName, nullptr);
+    const auto* bridgeNameStr = env->GetStringUTFChars(jBridgeName, nullptr);
     if (bridgeNameStr != nullptr) {
         callBridgeName = bridgeNameStr;
         env->ReleaseStringUTFChars(jBridgeName, bridgeNameStr);
     }
-    const auto *methodNameStr = env->GetStringUTFChars(jMethodName, nullptr);
+    const auto* methodNameStr = env->GetStringUTFChars(jMethodName, nullptr);
     if (methodNameStr != nullptr) {
         callMethodName = methodNameStr;
         env->ReleaseStringUTFChars(jMethodName, methodNameStr);
     }
-    const auto *paramStr = env->GetStringUTFChars(jParam, nullptr);
+    const auto* paramStr = env->GetStringUTFChars(jParam, nullptr);
     if (paramStr != nullptr) {
         callParam = paramStr;
         env->ReleaseStringUTFChars(jParam, paramStr);
@@ -343,7 +313,8 @@ void BridgeJni::JSSendMethodResultJni(const int32_t instanceId, const std::strin
     jobject obj = GetJObjectByInstanceId(instanceId);
     if (obj == nullptr) {
         LOGE("JSSendMethodResultJni failed instanceId is %{public}d, bridgeName is %{public}s, methodName is "
-            "%{public}s", instanceId, bridgeName.c_str(), methodName.c_str());
+             "%{public}s",
+            instanceId, bridgeName.c_str(), methodName.c_str());
         return;
     }
 
@@ -375,8 +346,8 @@ void BridgeJni::JSSendMessageJni(const int32_t instanceId, const std::string& br
     CHECK_NULL_VOID(g_pluginClass.JSSendMessageJni_);
     jobject obj = GetJObjectByInstanceId(instanceId);
     if (obj == nullptr) {
-        LOGE("JSSendMessageJni failed instanceId is %{public}d, bridgeName is %{public}s",
-            instanceId, bridgeName.c_str());
+        LOGE("JSSendMessageJni failed instanceId is %{public}d, bridgeName is %{public}s", instanceId,
+            bridgeName.c_str());
         return;
     }
 
@@ -397,8 +368,8 @@ void BridgeJni::JSSendMessageJni(const int32_t instanceId, const std::string& br
     env->DeleteLocalRef(jData);
 }
 
-void BridgeJni::PlatformSendMessageResponse(JNIEnv *env, jobject jobj,
-    jstring jBridgeName, jstring jData, jint instanceId)
+void BridgeJni::PlatformSendMessageResponse(
+    JNIEnv* env, jobject jobj, jstring jBridgeName, jstring jData, jint instanceId)
 {
     CHECK_NULL_VOID(env);
     std::string bridgeName;
@@ -426,7 +397,7 @@ void BridgeJni::PlatformSendMessageResponse(JNIEnv *env, jobject jobj,
     taskExecutor->PostTask(task, TaskExecutor::TaskType::JS, "ArkUI-XBridgeJniPlatformSendMessageResponse");
 }
 
-void BridgeJni::PlatformSendMessage(JNIEnv *env, jobject jobj, jstring jBridgeName, jstring jData, jint instanceId)
+void BridgeJni::PlatformSendMessage(JNIEnv* env, jobject jobj, jstring jBridgeName, jstring jData, jint instanceId)
 {
     CHECK_NULL_VOID(env);
     std::string bridgeName;
@@ -448,22 +419,20 @@ void BridgeJni::PlatformSendMessage(JNIEnv *env, jobject jobj, jstring jBridgeNa
         LOGE("BridgeJni PlatformSendMessage taskExecutor is nullptr");
         return;
     }
-    auto task = [bridgeName, data, instanceId] {
-        BridgeManager::PlatformSendMessage(instanceId, bridgeName, data);
-    };
+    auto task = [bridgeName, data, instanceId] { BridgeManager::PlatformSendMessage(instanceId, bridgeName, data); };
     taskExecutor->PostTask(task, TaskExecutor::TaskType::JS, "ArkUI-XBridgeJniPlatformSendMessage");
 }
 
-void BridgeJni::JSSendMessageResponseJni(const int32_t instanceId,
-    const std::string& bridgeName, const std::string& data)
+void BridgeJni::JSSendMessageResponseJni(
+    const int32_t instanceId, const std::string& bridgeName, const std::string& data)
 {
     auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_pluginClass.JSSendMessageResponseJni_);
     jobject obj = GetJObjectByInstanceId(instanceId);
     if (obj == nullptr) {
-        LOGE("JSSendMessageResponseJni failed instanceId is %{public}d, bridgeName is %{public}s",
-            instanceId, bridgeName.c_str());
+        LOGE("JSSendMessageResponseJni failed instanceId is %{public}d, bridgeName is %{public}s", instanceId,
+            bridgeName.c_str());
         return;
     }
 
@@ -484,8 +453,8 @@ void BridgeJni::JSSendMessageResponseJni(const int32_t instanceId,
     env->DeleteLocalRef(jData);
 }
 
-void BridgeJni::JSCancelMethodJni(const int32_t instanceId,
-    const std::string& bridgeName, const std::string& methodName)
+void BridgeJni::JSCancelMethodJni(
+    const int32_t instanceId, const std::string& bridgeName, const std::string& methodName)
 {
     auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
     CHECK_NULL_VOID(env);
@@ -518,19 +487,21 @@ void BridgeJni::JSCallMethodBinaryJni(const int32_t instanceId, const std::strin
     const std::string& methodName, const std::vector<uint8_t>& data)
 {
     LOGD("JSCallMethodBinaryJni enter, instanceId is %{public}d, bridgeName is %{public}s, methodName is "
-        "%{public}s", instanceId, bridgeName.c_str(), methodName.c_str());
+         "%{public}s",
+        instanceId, bridgeName.c_str(), methodName.c_str());
     auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
     CHECK_NULL_VOID(env);
     CHECK_NULL_VOID(g_pluginClass.JSCallMethodBinaryJni_);
     jobject obj = GetJObjectByInstanceId(instanceId);
     if (obj == nullptr) {
         LOGE("JSCallMethodBinaryJni failed instanceId is %{public}d, bridgeName is %{public}s, methodName is "
-             "%{public}s", instanceId, bridgeName.c_str(), methodName.c_str());
+             "%{public}s",
+            instanceId, bridgeName.c_str(), methodName.c_str());
         return;
     }
     jstring jBridgeName = env->NewStringUTF(bridgeName.c_str());
     jstring jMethodName = env->NewStringUTF(methodName.c_str());
-    jobject jByteBuffer = env->NewDirectByteBuffer((void *)data.data(), data.size());
+    jobject jByteBuffer = env->NewDirectByteBuffer((void*)data.data(), data.size());
     if (jBridgeName == nullptr || jMethodName == nullptr || jByteBuffer == nullptr) {
         LOGE("jBridgeName or jMethodName or jByteBuffer is nullptr");
         DeleteLocalRefString(env, jBridgeName);
@@ -541,8 +512,7 @@ void BridgeJni::JSCallMethodBinaryJni(const int32_t instanceId, const std::strin
         return;
     }
 
-    env->CallVoidMethod(obj, g_pluginClass.JSCallMethodBinaryJni_,
-        jBridgeName, jMethodName, jByteBuffer);
+    env->CallVoidMethod(obj, g_pluginClass.JSCallMethodBinaryJni_, jBridgeName, jMethodName, jByteBuffer);
     if (env->ExceptionCheck()) {
         env->ExceptionDescribe();
         env->ExceptionClear();
@@ -552,7 +522,7 @@ void BridgeJni::JSCallMethodBinaryJni(const int32_t instanceId, const std::strin
     env->DeleteLocalRef(jByteBuffer);
 }
 
-void BridgeJni::PlatformSendMethodResultBinary(JNIEnv *env, jobject jobj, jstring jBridgeName, jstring jMethodName,
+void BridgeJni::PlatformSendMethodResultBinary(JNIEnv* env, jobject jobj, jstring jBridgeName, jstring jMethodName,
     jobject jBuffer, jint instanceId, jint jErrorCode, jstring jErrorMessage)
 {
     CHECK_NULL_VOID(env);
@@ -563,7 +533,7 @@ void BridgeJni::PlatformSendMethodResultBinary(JNIEnv *env, jobject jobj, jstrin
         LOGE("bridgeName or methodName or errorMessage conversion failed");
         return;
     }
-    uint8_t* bufferAddress = (unsigned char *)env->GetDirectBufferAddress(jBuffer);
+    uint8_t* bufferAddress = (unsigned char*)env->GetDirectBufferAddress(jBuffer);
     size_t bufferSize = static_cast<size_t>(env->GetDirectBufferCapacity(jBuffer));
     uint8_t* buffer = BufferMapping::Copy(bufferAddress, bufferSize).Release();
 
@@ -573,11 +543,11 @@ void BridgeJni::PlatformSendMethodResultBinary(JNIEnv *env, jobject jobj, jstrin
         LOGE("BridgeJni PlatformSendMessage taskExecutor is nullptr");
         return;
     }
-    
+
     auto task = [bridgeName, methodName, jErrorCode, errorMessage, buffer, bufferSize, instanceId] {
         auto mapping = std::make_unique<BufferMapping>(buffer, bufferSize);
-        BridgeManager::PlatformSendMethodResultBinary(instanceId, bridgeName, methodName,
-            jErrorCode, errorMessage, std::move(mapping));
+        BridgeManager::PlatformSendMethodResultBinary(
+            instanceId, bridgeName, methodName, jErrorCode, errorMessage, std::move(mapping));
     };
     taskExecutor->PostTask(task, TaskExecutor::TaskType::JS, "ArkUI-XBridgeJniPlatformSendMethodResultBinary");
 }
@@ -590,12 +560,12 @@ void BridgeJni::JSSendMessageBinaryJni(
     CHECK_NULL_VOID(g_pluginClass.JSSendMessageBinaryJni_);
     jobject obj = GetJObjectByInstanceId(instanceId);
     if (obj == nullptr) {
-        LOGE("JSSendMessageBinaryJni failed instanceId is %{public}d, bridgeName is %{public}s",
-            instanceId, bridgeName.c_str());
+        LOGE("JSSendMessageBinaryJni failed instanceId is %{public}d, bridgeName is %{public}s", instanceId,
+            bridgeName.c_str());
         return;
     }
     jstring jBridgeName = env->NewStringUTF(bridgeName.c_str());
-    jobject jByteBuffer = env->NewDirectByteBuffer((void *)data.data(), data.size());
+    jobject jByteBuffer = env->NewDirectByteBuffer((void*)data.data(), data.size());
     if (jByteBuffer == nullptr) {
         LOGE("jByteBuffer is nullptr");
         return;
@@ -608,8 +578,8 @@ void BridgeJni::JSSendMessageBinaryJni(
     env->DeleteLocalRef(jByteBuffer);
 }
 
-void BridgeJni::PlatformSendMessageBinary(JNIEnv *env, jobject jobj,
-    jstring jBridgeName, jobject jBuffer, jint instanceId)
+void BridgeJni::PlatformSendMessageBinary(
+    JNIEnv* env, jobject jobj, jstring jBridgeName, jobject jBuffer, jint instanceId)
 {
     CHECK_NULL_VOID(env);
     std::string bridgeName;
@@ -618,7 +588,7 @@ void BridgeJni::PlatformSendMessageBinary(JNIEnv *env, jobject jobj,
         bridgeName = bridgeNameStr;
         env->ReleaseStringUTFChars(jBridgeName, bridgeNameStr);
     }
-    uint8_t* bufferAddress = (unsigned char *)env->GetDirectBufferAddress(jBuffer);
+    uint8_t* bufferAddress = (unsigned char*)env->GetDirectBufferAddress(jBuffer);
     size_t bufferSize = static_cast<size_t>(env->GetDirectBufferCapacity(jBuffer));
     uint8_t* buffer = BufferMapping::Copy(bufferAddress, bufferSize).Release();
 
@@ -646,12 +616,13 @@ void BridgeJni::JSSendMethodResultBinaryJni(const int32_t instanceId, const std:
     jobject obj = GetJObjectByInstanceId(instanceId);
     if (obj == nullptr) {
         LOGE("JSSendMethodResultBinaryJni failed instanceId is %{public}d, bridgeName is %{public}s, methodName is "
-            "%{public}s", instanceId, bridgeName.c_str(), methodName.c_str());
+             "%{public}s",
+            instanceId, bridgeName.c_str(), methodName.c_str());
         return;
     }
     jobject jByteBuffer = nullptr;
     if (result != nullptr) {
-        jByteBuffer = env->NewDirectByteBuffer((void *)result->data(), result->size());
+        jByteBuffer = env->NewDirectByteBuffer((void*)result->data(), result->size());
         if (jByteBuffer == nullptr) {
             return;
         }
@@ -666,8 +637,8 @@ void BridgeJni::JSSendMethodResultBinaryJni(const int32_t instanceId, const std:
         DeleteLocalRefString(env, jErrorMessage);
         return;
     }
-    env->CallVoidMethod(obj, g_pluginClass.JSSendMethodResultBinaryJni_,
-        jBridgeName, jMethodName, jByteBuffer, errorCode, jErrorMessage);
+    env->CallVoidMethod(obj, g_pluginClass.JSSendMethodResultBinaryJni_, jBridgeName, jMethodName, jByteBuffer,
+        errorCode, jErrorMessage);
 
     if (env->ExceptionCheck()) {
         env->ExceptionDescribe();
@@ -679,8 +650,8 @@ void BridgeJni::JSSendMethodResultBinaryJni(const int32_t instanceId, const std:
     env->DeleteLocalRef(jByteBuffer);
 }
 
-void BridgeJni::PlatformCallMethodBinary(JNIEnv *env, jobject jobj,
-    jstring jBridgeName, jstring jMethodName, jobject jBuffer, jint instanceId)
+void BridgeJni::PlatformCallMethodBinary(
+    JNIEnv* env, jobject jobj, jstring jBridgeName, jstring jMethodName, jobject jBuffer, jint instanceId)
 {
     CHECK_NULL_VOID(env);
     std::string bridgeName = TransformString(env, jBridgeName);
@@ -701,7 +672,7 @@ void BridgeJni::PlatformCallMethodBinary(JNIEnv *env, jobject jobj,
         };
         taskExecutor->PostTask(task, TaskExecutor::TaskType::JS, "ArkUI-XBridgeJniPlatformCallMethodBinaryIf");
     } else {
-        uint8_t* bufferAddress = (unsigned char *)env->GetDirectBufferAddress(jBuffer);
+        uint8_t* bufferAddress = (unsigned char*)env->GetDirectBufferAddress(jBuffer);
         size_t bufferSize = static_cast<size_t>(env->GetDirectBufferCapacity(jBuffer));
         uint8_t* buffer = BufferMapping::Copy(bufferAddress, bufferSize).Release();
 
@@ -722,4 +693,4 @@ int32_t BridgeJni::GetCurrentInstanceId()
 {
     return g_currentInstanceId;
 }
-}  // namespace OHOS::Ace::Platform
+} // namespace OHOS::Ace::Platform

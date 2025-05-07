@@ -29,11 +29,11 @@ class NapiAudioManagerInterruptCallback : public AudioManagerCallback {
 public:
     explicit NapiAudioManagerInterruptCallback(napi_env env);
     virtual ~NapiAudioManagerInterruptCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveAllCallbackReferences(const std::string &callbackName);
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
+    void RemoveCallbackReference(const std::string& callbackName, napi_value args);
+    void RemoveAllCallbackReferences(const std::string& callbackName);
     int32_t GetInterruptCallbackListSize();
-    void OnInterrupt(const InterruptAction &interruptAction) override;
+    void OnInterrupt(const InterruptAction& interruptAction) override;
 
 private:
     struct AudioManagerInterruptJsCallback {
@@ -42,8 +42,8 @@ private:
         InterruptAction interruptAction;
     };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackAudioManagerInterrupt(std::unique_ptr<AudioManagerInterruptJsCallback> &jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
+    void OnJsCallbackAudioManagerInterrupt(std::unique_ptr<AudioManagerInterruptJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;

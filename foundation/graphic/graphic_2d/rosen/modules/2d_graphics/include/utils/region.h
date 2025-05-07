@@ -105,7 +105,7 @@ public:
      */
     virtual bool Op(const Region& region, RegionOp op);
 
-     /**
+    /**
      * @brief Determines whether rect and region does not intersect.
      * @param rectI RectI to intersect.
      * @return Returns true if rect and region is not intersect.

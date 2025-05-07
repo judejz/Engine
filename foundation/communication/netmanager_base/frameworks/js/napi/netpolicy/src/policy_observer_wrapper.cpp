@@ -27,8 +27,7 @@ namespace NetManagerStandard {
 constexpr const int DELETE_SIZE = 1;
 PolicyObserverWrapper::PolicyObserverWrapper()
     : observer_(new NetPolicyCallbackObserver()), manager_(new EventManager()), registed_(false)
-{
-}
+{}
 
 PolicyObserverWrapper::~PolicyObserverWrapper()
 {
@@ -37,11 +36,11 @@ PolicyObserverWrapper::~PolicyObserverWrapper()
     }
 }
 
-napi_value PolicyObserverWrapper::On(napi_env env, napi_callback_info info,
-                                     const std::initializer_list<std::string> &events, bool asyncCallback)
+napi_value PolicyObserverWrapper::On(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, nullptr, nullptr));
     if (paramsCount != PARAM_OPTIONS_AND_CALLBACK || NapiUtils::GetValueType(env, params[ARG_INDEX_0]) != napi_string ||
         NapiUtils::GetValueType(env, params[ARG_INDEX_1]) != napi_function) {
@@ -81,12 +80,12 @@ napi_value PolicyObserverWrapper::On(napi_env env, napi_callback_info info,
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value PolicyObserverWrapper::Off(napi_env env, napi_callback_info info,
-                                      const std::initializer_list<std::string> &events, bool asyncCallback)
+napi_value PolicyObserverWrapper::Off(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (!(paramsCount != PARAM_JUST_OPTIONS || paramsCount != PARAM_OPTIONS_AND_CALLBACK) ||
@@ -134,7 +133,7 @@ napi_value PolicyObserverWrapper::Off(napi_env env, napi_callback_info info,
     return NapiUtils::GetUndefined(env);
 }
 
-void PolicyObserverWrapper::DeleteListener(size_t paramsCount, napi_value *params, std::string event)
+void PolicyObserverWrapper::DeleteListener(size_t paramsCount, napi_value* params, std::string event)
 {
     if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
         manager_->DeleteListener(event, params[ARG_INDEX_1]);

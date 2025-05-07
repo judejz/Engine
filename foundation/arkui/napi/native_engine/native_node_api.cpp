@@ -65,10 +65,8 @@ NAPI_EXTERN void napi_module_with_js_register(napi_module_with_js* mod)
     moduleManager->Register(&module);
 }
 
-NAPI_EXTERN NAPI_NO_RETURN void napi_fatal_error(const char* location,
-                                                 size_t location_len,
-                                                 const char* message,
-                                                 size_t message_len)
+NAPI_EXTERN NAPI_NO_RETURN void napi_fatal_error(
+    const char* location, size_t location_len, const char* message, size_t message_len)
 {
     (void)location_len;
     (void)message_len;
@@ -104,13 +102,8 @@ NAPI_EXTERN napi_status napi_fatal_exception(napi_env env, napi_value err)
 }
 
 // Methods to manage simple async operations
-NAPI_EXTERN napi_status napi_create_async_work(napi_env env,
-                                               napi_value async_resource,
-                                               napi_value async_resource_name,
-                                               napi_async_execute_callback execute,
-                                               napi_async_complete_callback complete,
-                                               void* data,
-                                               napi_async_work* result)
+NAPI_EXTERN napi_status napi_create_async_work(napi_env env, napi_value async_resource, napi_value async_resource_name,
+    napi_async_execute_callback execute, napi_async_complete_callback complete, void* data, napi_async_work* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, async_resource_name);
@@ -126,13 +119,13 @@ NAPI_EXTERN napi_status napi_create_async_work(napi_env env,
     auto asyncComplete = reinterpret_cast<NativeAsyncCompleteCallback>(complete);
     (void)asyncResource;
     (void)asyncResourceName;
-    char name[64] = {0}; // 64:NAME_BUFFER_SIZE
+    char name[64] = { 0 }; // 64:NAME_BUFFER_SIZE
     if (!asyncResourceName->IsNull()) {
         panda::Local<panda::StringRef> nativeString(asyncResourceName);
-        int copied = nativeString->WriteUtf8(ecmaVm, name, 63, true) - 1;  // 63:NAME_BUFFER_SIZE
+        int copied = nativeString->WriteUtf8(ecmaVm, name, 63, true) - 1; // 63:NAME_BUFFER_SIZE
         name[copied] = '\0';
     }
-    auto asyncWork  = new NativeAsyncWork(engine, asyncExecute, asyncComplete, name, data);
+    auto asyncWork = new NativeAsyncWork(engine, asyncExecute, asyncComplete, name, data);
     *result = reinterpret_cast<napi_async_work>(asyncWork);
     return napi_status::napi_ok;
 }
@@ -512,10 +505,8 @@ NAPI_EXTERN napi_status napi_async_init(
     auto nativeValue = LocalValueFromJsValue(async_resource_name);
     auto resourceName = nativeValue->ToString(ecmaVm);
 
-    auto asyncContext = new NativeAsyncHookContext(reinterpret_cast<NativeEngine*>(env),
-                                                   resource,
-                                                   resourceName,
-                                                   isExternalResource);
+    auto asyncContext =
+        new NativeAsyncHookContext(reinterpret_cast<NativeEngine*>(env), resource, resourceName, isExternalResource);
 
     *result = reinterpret_cast<napi_async_context>(asyncContext);
 
@@ -552,8 +543,8 @@ NAPI_EXTERN napi_status napi_close_callback_scope(napi_env env, napi_callback_sc
     CHECK_ENV(env);
     CHECK_ARG(env, scope);
 
-    auto ret = NativeAsyncHookContext::CloseCallbackScope(reinterpret_cast<NativeEngine*>(env),
-                                                          reinterpret_cast<NativeCallbackScope*>(scope));
+    auto ret = NativeAsyncHookContext::CloseCallbackScope(
+        reinterpret_cast<NativeEngine*>(env), reinterpret_cast<NativeCallbackScope*>(scope));
     if (ret == CALLBACK_SCOPE_MISMATCH) {
         return napi_callback_scope_mismatch;
     } else if (ret != CALLBACK_SCOPE_OK) {
@@ -563,8 +554,7 @@ NAPI_EXTERN napi_status napi_close_callback_scope(napi_env env, napi_callback_sc
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_set_instance_data(
-    napi_env env, void* data, napi_finalize finalize_cb, void* finalize_hint)
+NAPI_EXTERN napi_status napi_set_instance_data(napi_env env, void* data, napi_finalize finalize_cb, void* finalize_hint)
 {
     CHECK_ENV(env);
     auto engine = reinterpret_cast<NativeEngine*>(env);
@@ -592,13 +582,8 @@ NAPI_EXTERN napi_status node_api_get_module_file_name(napi_env env, const char**
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_make_callback(napi_env env,
-                                           napi_async_context async_context,
-                                           napi_value recv,
-                                           napi_value func,
-                                           size_t argc,
-                                           const napi_value* argv,
-                                           napi_value* result)
+NAPI_EXTERN napi_status napi_make_callback(napi_env env, napi_async_context async_context, napi_value recv,
+    napi_value func, size_t argc, const napi_value* argv, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, func);
@@ -608,18 +593,18 @@ NAPI_EXTERN napi_status napi_make_callback(napi_env env,
     }
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = engine->GetEcmaVm();
-    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef *>(recv)->IsObject(vm), napi_object_expected);
-    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef *>(func)->IsFunction(vm), napi_function_expected);
-    panda::JSValueRef* Obj = reinterpret_cast<panda::JSValueRef *>(recv);
-    panda::FunctionRef* funRef = reinterpret_cast<panda::FunctionRef *>(func);
+    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef*>(recv)->IsObject(vm), napi_object_expected);
+    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef*>(func)->IsFunction(vm), napi_function_expected);
+    panda::JSValueRef* Obj = reinterpret_cast<panda::JSValueRef*>(recv);
+    panda::FunctionRef* funRef = reinterpret_cast<panda::FunctionRef*>(func);
     panda::JSValueRef* callBackRst;
     if (async_context == nullptr) {
-        callBackRst = MakeCallback(engine, funRef, Obj,
-                                   argc, reinterpret_cast<panda::JSValueRef* const*>(argv), nullptr);
+        callBackRst =
+            MakeCallback(engine, funRef, Obj, argc, reinterpret_cast<panda::JSValueRef* const*>(argv), nullptr);
     } else {
         NativeAsyncHookContext* nativeAsyncContext = reinterpret_cast<NativeAsyncHookContext*>(async_context);
-        callBackRst = nativeAsyncContext->MakeCallback(funRef, Obj,
-                                                       reinterpret_cast<panda::JSValueRef* const*>(argv), argc);
+        callBackRst =
+            nativeAsyncContext->MakeCallback(funRef, Obj, reinterpret_cast<panda::JSValueRef* const*>(argv), argc);
     }
     if (tryCatch.HasCaught()) {
         HILOG_ERROR("print exception info: ");

@@ -31,22 +31,22 @@ struct SourcePlugin;
 
 class Source : public Base {
 public:
-    Source(const Source &) = delete;
-    Source operator=(const Source &) = delete;
+    Source(const Source&) = delete;
+    Source operator=(const Source&) = delete;
     ~Source() override = default;
 
     Status SetSource(std::shared_ptr<MediaSource> source);
 
-    Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen);
+    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen);
 
     Status GetSize(uint64_t& size);
 
     Seekable GetSeekable();
 
     Status SeekToPos(int64_t offset);
-	
+
     Status SeekToTime(int64_t offset);
-	
+
     Status GetDuration(int64_t& duration);
 
     Status GetBitRates(std::vector<uint32_t>& bitRates);

@@ -50,8 +50,8 @@ public:
         auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
         ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::KEYBOARD_ETS_TAG, targetId);
         // create wrapper node
-        auto wrapperNode = FrameNode::CreateFrameNode(V2::KEYBOARD_ETS_TAG,
-            nodeId, AceType::MakeRefPtr<KeyboardPattern>(targetId));
+        auto wrapperNode =
+            FrameNode::CreateFrameNode(V2::KEYBOARD_ETS_TAG, nodeId, AceType::MakeRefPtr<KeyboardPattern>(targetId));
         auto wrapperLayoutProperty = wrapperNode->GetLayoutProperty<LinearLayoutProperty>();
         CHECK_NULL_RETURN(wrapperLayoutProperty, nullptr);
         wrapperLayoutProperty->UpdateMeasureType(MeasureType::MATCH_PARENT_CROSS_AXIS);

@@ -27,6 +27,7 @@ public:
     static napi_value Constructor(napi_env env);
 
     static napi_value New(napi_env env, napi_callback_info info);
+
 private:
     static napi_value Get(napi_env env, napi_callback_info info);
     static napi_value GetEntries(napi_env env, napi_callback_info info);

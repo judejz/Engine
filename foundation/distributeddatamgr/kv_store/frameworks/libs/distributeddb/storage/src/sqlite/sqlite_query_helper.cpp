@@ -44,28 +44,28 @@ const int MAX_SQLITE_BIND_SIZE = 50000;
 const uint32_t SYMBOL_TYPE_MASK = 0xff00;
 
 const std::map<QueryObjType, std::string> RELATIONAL_SYMBOL_TO_SQL {
-    {QueryObjType::EQUALTO, "= "},
-    {QueryObjType::NOT_EQUALTO, "!= "},
-    {QueryObjType::GREATER_THAN, "> "},
-    {QueryObjType::LESS_THAN, "< "},
-    {QueryObjType::GREATER_THAN_OR_EQUALTO, ">= "},
-    {QueryObjType::LESS_THAN_OR_EQUALTO, "<= "},
-    {QueryObjType::LIKE, " LIKE "},
-    {QueryObjType::NOT_LIKE, " NOT LIKE "},
-    {QueryObjType::IS_NULL, " IS NULL "},
-    {QueryObjType::IS_NOT_NULL, " IS NOT NULL "},
-    {QueryObjType::IN, " IN ("},
-    {QueryObjType::NOT_IN, " NOT IN ("},
+    { QueryObjType::EQUALTO, "= " },
+    { QueryObjType::NOT_EQUALTO, "!= " },
+    { QueryObjType::GREATER_THAN, "> " },
+    { QueryObjType::LESS_THAN, "< " },
+    { QueryObjType::GREATER_THAN_OR_EQUALTO, ">= " },
+    { QueryObjType::LESS_THAN_OR_EQUALTO, "<= " },
+    { QueryObjType::LIKE, " LIKE " },
+    { QueryObjType::NOT_LIKE, " NOT LIKE " },
+    { QueryObjType::IS_NULL, " IS NULL " },
+    { QueryObjType::IS_NOT_NULL, " IS NOT NULL " },
+    { QueryObjType::IN, " IN (" },
+    { QueryObjType::NOT_IN, " NOT IN (" },
 };
 
 const std::map<QueryObjType, std::string> LOGIC_SYMBOL_TO_SQL {
-    {QueryObjType::AND, " AND "},
-    {QueryObjType::OR, " OR "},
-    {QueryObjType::BEGIN_GROUP, "("},
-    {QueryObjType::END_GROUP, ")"},
+    { QueryObjType::AND, " AND " },
+    { QueryObjType::OR, " OR " },
+    { QueryObjType::BEGIN_GROUP, "(" },
+    { QueryObjType::END_GROUP, ")" },
 };
 
-std::string FieldValue2String(const FieldValue &val, QueryValueType type)
+std::string FieldValue2String(const FieldValue& val, QueryValueType type)
 {
     std::stringstream ss;
     switch (type) {
@@ -88,25 +88,29 @@ std::string FieldValue2String(const FieldValue &val, QueryValueType type)
     }
 }
 
-std::string GetSelectAndFromClauseForRDB(const std::string &tableName, const std::vector<std::string> &fieldNames)
+std::string GetSelectAndFromClauseForRDB(const std::string& tableName, const std::vector<std::string>& fieldNames)
 {
     std::string sql = "SELECT b.data_key,"
-        "b.device,"
-        "b.ori_device,"
-        "b.timestamp as " + DBConstant::TIMESTAMP_ALIAS + ","
-        "b.wtimestamp,"
-        "b.flag,"
-        "b.hash_key,";
-    if (fieldNames.empty()) {  // For query check. If column count changed, can be discovered.
+                      "b.device,"
+                      "b.ori_device,"
+                      "b.timestamp as " +
+                      DBConstant::TIMESTAMP_ALIAS +
+                      ","
+                      "b.wtimestamp,"
+                      "b.flag,"
+                      "b.hash_key,";
+    if (fieldNames.empty()) { // For query check. If column count changed, can be discovered.
         sql += "a.*";
     } else {
-        for (const auto &fieldName : fieldNames) {  // For query data.
+        for (const auto& fieldName : fieldNames) { // For query data.
             sql += "a.'" + fieldName + "',";
         }
         sql.pop_back();
     }
-    sql += " FROM '" + tableName + "' AS a INNER JOIN " + DBConstant::RELATIONAL_PREFIX + tableName + "_log AS b "
-        "ON a." + std::string(DBConstant::SQLITE_INNER_ROWID) + "=b.data_key ";
+    sql += " FROM '" + tableName + "' AS a INNER JOIN " + DBConstant::RELATIONAL_PREFIX + tableName +
+           "_log AS b "
+           "ON a." +
+           std::string(DBConstant::SQLITE_INNER_ROWID) + "=b.data_key ";
     return sql;
 }
 
@@ -115,12 +119,17 @@ std::string GetTimeRangeClauseForRDB()
     return " AND (" + DBConstant::TIMESTAMP_ALIAS + ">=? AND " + DBConstant::TIMESTAMP_ALIAS + "<?) ";
 }
 
-std::string GetOuterQueryClauseForRDB(const std::string &subQueryClause)
+std::string GetOuterQueryClauseForRDB(const std::string& subQueryClause)
 {
     return "SELECT * "
-        "FROM ( " + subQueryClause + " ) "
-        "WHERE (" + DBConstant::TIMESTAMP_ALIAS + ">=? AND " + DBConstant::TIMESTAMP_ALIAS + "<?) "
-        "ORDER BY " + DBConstant::TIMESTAMP_ALIAS + ";";
+           "FROM ( " +
+           subQueryClause +
+           " ) "
+           "WHERE (" +
+           DBConstant::TIMESTAMP_ALIAS + ">=? AND " + DBConstant::TIMESTAMP_ALIAS +
+           "<?) "
+           "ORDER BY " +
+           DBConstant::TIMESTAMP_ALIAS + ";";
 }
 
 std::string GetFlagClauseForRDB()
@@ -132,36 +141,25 @@ std::string GetMissQueryFlagClauseForRDB()
 {
     return "WHERE (b.flag&0x23=0x22)";
 }
-}
+} // namespace
 
-SqliteQueryHelper::SqliteQueryHelper(const QueryObjInfo &info)
-    : schema_(info.schema_),
-      queryObjNodes_(info.queryObjNodes_),
-      prefixKey_(info.prefixKey_),
-      suggestIndex_(info.suggestIndex_),
-      tableName_(info.tableName_),
-      keys_(info.keys_),
-      orderByCounts_(info.orderByCounts_),
-      isValid_(info.isValid_),
-      transformed_(false),
-      hasOrderBy_(info.hasOrderBy_),
-      hasLimit_(info.hasLimit_),
-      isOrderByAppeared_(false),
-      hasPrefixKey_(info.hasPrefixKey_),
-      isNeedOrderbyKey_(false),
-      isRelationalQuery_(info.isRelationalQuery_),
-      sortType_(info.sortType_)
+SqliteQueryHelper::SqliteQueryHelper(const QueryObjInfo& info)
+    : schema_(info.schema_), queryObjNodes_(info.queryObjNodes_), prefixKey_(info.prefixKey_),
+      suggestIndex_(info.suggestIndex_), tableName_(info.tableName_), keys_(info.keys_),
+      orderByCounts_(info.orderByCounts_), isValid_(info.isValid_), transformed_(false), hasOrderBy_(info.hasOrderBy_),
+      hasLimit_(info.hasLimit_), isOrderByAppeared_(false), hasPrefixKey_(info.hasPrefixKey_), isNeedOrderbyKey_(false),
+      isRelationalQuery_(info.isRelationalQuery_), sortType_(info.sortType_)
 {}
 
-SymbolType SqliteQueryHelper::GetSymbolType(const QueryObjType &queryObjType)
+SymbolType SqliteQueryHelper::GetSymbolType(const QueryObjType& queryObjType)
 {
     return static_cast<SymbolType>(static_cast<uint32_t>(queryObjType) & SYMBOL_TYPE_MASK);
 }
 
-bool SqliteQueryHelper::FilterSymbolToAddBracketLink(std::string &querySql, bool isNeedLink) const
+bool SqliteQueryHelper::FilterSymbolToAddBracketLink(std::string& querySql, bool isNeedLink) const
 {
     bool isNeedEndBracket = false;
-    for (const auto &iter : queryObjNodes_) {
+    for (const auto& iter : queryObjNodes_) {
         SymbolType symbolType = GetSymbolType(iter.operFlag);
         if (symbolType == SymbolType::COMPARE_SYMBOL || symbolType == SymbolType::RELATIONAL_SYMBOL ||
             symbolType == SymbolType::RANGE_SYMBOL) {
@@ -169,7 +167,7 @@ bool SqliteQueryHelper::FilterSymbolToAddBracketLink(std::string &querySql, bool
             isNeedEndBracket = true;
             break;
         } else if (symbolType == SymbolType::LOGIC_SYMBOL || symbolType == SymbolType::PREFIXKEY_SYMBOL ||
-            symbolType == SymbolType::IN_KEYS_SYMBOL) {
+                   symbolType == SymbolType::IN_KEYS_SYMBOL) {
             continue;
         } else {
             break;
@@ -177,7 +175,6 @@ bool SqliteQueryHelper::FilterSymbolToAddBracketLink(std::string &querySql, bool
     }
     return isNeedEndBracket;
 }
-
 
 int SqliteQueryHelper::ParseQueryObjNodeToSQL(bool isQueryForSync)
 {
@@ -191,7 +188,7 @@ int SqliteQueryHelper::ParseQueryObjNodeToSQL(bool isQueryForSync)
     bool isNeedEndBracket = FilterSymbolToAddBracketLink(querySql_);
 
     int errCode = E_OK;
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         SymbolType symbolType = GetSymbolType(objNode.operFlag);
         if (symbolType == SymbolType::SPECIAL_SYMBOL && isNeedEndBracket) {
             querySql_ += ") ";
@@ -236,9 +233,8 @@ int SqliteQueryHelper::ToQuerySyncSql(bool hasSubQuery, bool useTimestampAlias)
 
     // Order by time when no order by and no limit and no need order by key.
     if (!hasOrderBy_ && !hasLimit_ && !isNeedOrderbyKey_) {
-        querySql_ += (useTimestampAlias ?
-            ("ORDER BY " + DBConstant::TIMESTAMP_ALIAS + " ASC") :
-            "ORDER BY timestamp ASC");
+        querySql_ +=
+            (useTimestampAlias ? ("ORDER BY " + DBConstant::TIMESTAMP_ALIAS + " ASC") : "ORDER BY timestamp ASC");
     }
 
     if (!hasSubQuery) {
@@ -257,7 +253,7 @@ int SqliteQueryHelper::ToGetCountSql()
     bool isNeedEndBracket = FilterSymbolToAddBracketLink(countSql_);
 
     int errCode = E_OK;
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         SymbolType symbolType = GetSymbolType(objNode.operFlag);
         if (symbolType == SymbolType::SPECIAL_SYMBOL && isNeedEndBracket) {
             countSql_ += ") ";
@@ -292,13 +288,13 @@ int SqliteQueryHelper::ToGetCountSql()
     return errCode;
 }
 
-int SqliteQueryHelper::GetQuerySql(std::string &sql, bool onlyRowid)
+int SqliteQueryHelper::GetQuerySql(std::string& sql, bool onlyRowid)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
     }
 
-    const std::string &querySqlForUse = (onlyRowid ? PRE_QUERY_ROWID_SQL : PRE_QUERY_KV_SQL);
+    const std::string& querySqlForUse = (onlyRowid ? PRE_QUERY_ROWID_SQL : PRE_QUERY_KV_SQL);
     sql = AssembleSqlForSuggestIndex(querySqlForUse, FILTER_NATIVE_DATA_SQL);
     sql = !hasPrefixKey_ ? sql : (sql + " AND (key>=? AND key<=?) ");
     sql = keys_.empty() ? sql : (sql + " AND " + MapKeysInToSql(keys_.size()));
@@ -321,7 +317,7 @@ int SqliteQueryHelper::GetQuerySql(std::string &sql, bool onlyRowid)
     return errCode;
 }
 
-int SqliteQueryHelper::GetSyncDataCheckSql(std::string &sql)
+int SqliteQueryHelper::GetSyncDataCheckSql(std::string& sql)
 {
     int errCode = E_OK;
     if (!isValid_) {
@@ -342,7 +338,7 @@ int SqliteQueryHelper::GetSyncDataCheckSql(std::string &sql)
     return errCode;
 }
 
-int SqliteQueryHelper::BindSyncDataCheckStmt(sqlite3_stmt *statement, const Key &hashKey) const
+int SqliteQueryHelper::BindSyncDataCheckStmt(sqlite3_stmt* statement, const Key& hashKey) const
 {
     if (statement == nullptr) {
         return -E_INVALID_ARGS;
@@ -369,7 +365,7 @@ int SqliteQueryHelper::BindSyncDataCheckStmt(sqlite3_stmt *statement, const Key 
         return errCode;
     }
 
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         errCode = BindFieldValue(statement, objNode, index);
         if (errCode != E_OK) {
             LOGE("Get sync data check statement failed when bind field value, errCode = %d", errCode);
@@ -379,7 +375,7 @@ int SqliteQueryHelper::BindSyncDataCheckStmt(sqlite3_stmt *statement, const Key 
     return errCode;
 }
 
-int SqliteQueryHelper::GetCountQuerySql(std::string &sql)
+int SqliteQueryHelper::GetCountQuerySql(std::string& sql)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -397,7 +393,7 @@ int SqliteQueryHelper::GetCountQuerySql(std::string &sql)
     return E_OK;
 }
 
-int SqliteQueryHelper::GetQuerySqlStatement(sqlite3 *dbHandle, const std::string &sql, sqlite3_stmt *&statement)
+int SqliteQueryHelper::GetQuerySqlStatement(sqlite3* dbHandle, const std::string& sql, sqlite3_stmt*& statement)
 {
     int errCode = SQLiteUtils::GetStatement(dbHandle, sql, statement);
     if (errCode != E_OK) {
@@ -422,7 +418,7 @@ int SqliteQueryHelper::GetQuerySqlStatement(sqlite3 *dbHandle, const std::string
         return errCode;
     }
 
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         errCode = BindFieldValue(statement, objNode, index);
         if (errCode != E_OK) {
             SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -433,7 +429,7 @@ int SqliteQueryHelper::GetQuerySqlStatement(sqlite3 *dbHandle, const std::string
     return errCode;
 }
 
-int SqliteQueryHelper::GetQuerySqlStatement(sqlite3 *dbHandle, bool onlyRowid, sqlite3_stmt *&statement)
+int SqliteQueryHelper::GetQuerySqlStatement(sqlite3* dbHandle, bool onlyRowid, sqlite3_stmt*& statement)
 {
     std::string sql;
     int errCode = GetQuerySql(sql, onlyRowid);
@@ -462,7 +458,7 @@ int SqliteQueryHelper::GetQuerySqlStatement(sqlite3 *dbHandle, bool onlyRowid, s
         return errCode;
     }
 
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         errCode = BindFieldValue(statement, objNode, index);
         if (errCode != E_OK) {
             LOGE("[Query] Get statement fail when bind field value, errCode = %d", errCode);
@@ -472,7 +468,7 @@ int SqliteQueryHelper::GetQuerySqlStatement(sqlite3 *dbHandle, bool onlyRowid, s
     return errCode;
 }
 
-int SqliteQueryHelper::GetCountSqlStatement(sqlite3 *dbHandle, sqlite3_stmt *&countStmt)
+int SqliteQueryHelper::GetCountSqlStatement(sqlite3* dbHandle, sqlite3_stmt*& countStmt)
 {
     std::string countSql;
     int errCode = GetCountQuerySql(countSql);
@@ -502,7 +498,7 @@ int SqliteQueryHelper::GetCountSqlStatement(sqlite3 *dbHandle, sqlite3_stmt *&co
         return errCode;
     }
 
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         if (GetSymbolType(objNode.operFlag) == SymbolType::SPECIAL_SYMBOL) {
             continue;
         }
@@ -515,7 +511,7 @@ int SqliteQueryHelper::GetCountSqlStatement(sqlite3 *dbHandle, sqlite3_stmt *&co
     return errCode;
 }
 
-int SqliteQueryHelper::GetSyncDataQuerySql(std::string &sql, bool hasSubQuery)
+int SqliteQueryHelper::GetSyncDataQuerySql(std::string& sql, bool hasSubQuery)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -549,7 +545,7 @@ int SqliteQueryHelper::GetSyncDataQuerySql(std::string &sql, bool hasSubQuery)
     return errCode;
 }
 
-int SqliteQueryHelper::BindTimeRange(sqlite3_stmt *&statement, int &index, uint64_t beginTime, uint64_t endTime) const
+int SqliteQueryHelper::BindTimeRange(sqlite3_stmt*& statement, int& index, uint64_t beginTime, uint64_t endTime) const
 {
     int errCode = SQLiteUtils::BindInt64ToStatement(statement, index++, beginTime);
     if (errCode != E_OK) {
@@ -564,10 +560,10 @@ int SqliteQueryHelper::BindTimeRange(sqlite3_stmt *&statement, int &index, uint6
     return errCode;
 }
 
-int SqliteQueryHelper::BindObjNodes(sqlite3_stmt *&statement, int &index) const
+int SqliteQueryHelper::BindObjNodes(sqlite3_stmt*& statement, int& index) const
 {
     int errCode = E_OK;
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         errCode = BindFieldValue(statement, objNode, index);
         if (errCode != E_OK) {
             SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -578,8 +574,8 @@ int SqliteQueryHelper::BindObjNodes(sqlite3_stmt *&statement, int &index) const
     return errCode;
 }
 
-int SqliteQueryHelper::GetQuerySyncStatement(sqlite3 *dbHandle, uint64_t beginTime, uint64_t endTime,
-    sqlite3_stmt *&statement)
+int SqliteQueryHelper::GetQuerySyncStatement(
+    sqlite3* dbHandle, uint64_t beginTime, uint64_t endTime, sqlite3_stmt*& statement)
 {
     bool hasSubQuery = false;
     if (hasLimit_) {
@@ -639,7 +635,7 @@ int SqliteQueryHelper::GetQuerySyncStatement(sqlite3 *dbHandle, uint64_t beginTi
     return errCode;
 }
 
-std::string SqliteQueryHelper::MapRelationalSymbolToSql(const QueryObjNode &queryNode, bool placeholder) const
+std::string SqliteQueryHelper::MapRelationalSymbolToSql(const QueryObjNode& queryNode, bool placeholder) const
 {
     if (RELATIONAL_SYMBOL_TO_SQL.find(queryNode.operFlag) == RELATIONAL_SYMBOL_TO_SQL.end()) {
         return "";
@@ -651,7 +647,7 @@ std::string SqliteQueryHelper::MapRelationalSymbolToSql(const QueryObjNode &quer
     return sql;
 }
 
-std::string SqliteQueryHelper::MapLogicSymbolToSql(const QueryObjNode &queryNode) const
+std::string SqliteQueryHelper::MapLogicSymbolToSql(const QueryObjNode& queryNode) const
 {
     if (LOGIC_SYMBOL_TO_SQL.find(queryNode.operFlag) == LOGIC_SYMBOL_TO_SQL.end()) {
         return "";
@@ -659,7 +655,7 @@ std::string SqliteQueryHelper::MapLogicSymbolToSql(const QueryObjNode &queryNode
     return LOGIC_SYMBOL_TO_SQL.at(queryNode.operFlag);
 }
 
-std::string SqliteQueryHelper::MapKeywordSymbolToSql(const QueryObjNode &queryNode)
+std::string SqliteQueryHelper::MapKeywordSymbolToSql(const QueryObjNode& queryNode)
 {
     std::string sql;
     switch (queryNode.operFlag) {
@@ -689,7 +685,7 @@ std::string SqliteQueryHelper::MapKeywordSymbolToSql(const QueryObjNode &queryNo
     }
 }
 
-std::string SqliteQueryHelper::MapValueToSql(const QueryObjNode &queryNode, bool placeholder) const
+std::string SqliteQueryHelper::MapValueToSql(const QueryObjNode& queryNode, bool placeholder) const
 {
     std::string resultSql;
     for (size_t i = 0; i < queryNode.fieldValue.size(); i++) {
@@ -701,13 +697,13 @@ std::string SqliteQueryHelper::MapValueToSql(const QueryObjNode &queryNode, bool
     return resultSql;
 }
 
-static bool IsNeedCastWitEmptyValue(const QueryObjNode &queryNode)
+static bool IsNeedCastWitEmptyValue(const QueryObjNode& queryNode)
 {
     return (queryNode.operFlag == QueryObjType::IS_NULL || queryNode.operFlag == QueryObjType::IS_NOT_NULL ||
-        queryNode.operFlag == QueryObjType::IN || queryNode.operFlag == QueryObjType::NOT_IN);
+            queryNode.operFlag == QueryObjType::IN || queryNode.operFlag == QueryObjType::NOT_IN);
 }
 
-std::string SqliteQueryHelper::MapCastFuncSql(const QueryObjNode &queryNode, const std::string &accessStr)
+std::string SqliteQueryHelper::MapCastFuncSql(const QueryObjNode& queryNode, const std::string& accessStr)
 {
     std::string resultSql;
     if (queryNode.fieldValue.empty() && !IsNeedCastWitEmptyValue(queryNode)) {
@@ -718,13 +714,13 @@ std::string SqliteQueryHelper::MapCastFuncSql(const QueryObjNode &queryNode, con
     SchemaUtils::ParseAndCheckFieldPath(queryNode.fieldName, fieldPath);
     FieldType fieldType = FieldType::LEAF_FIELD_INTEGER;
     schema_.CheckQueryableAndGetFieldType(fieldPath, fieldType);
-    resultSql += SchemaObject::GenerateExtractSQL(schema_.GetSchemaType(), fieldPath, fieldType,
-        schema_.GetSkipSize(), accessStr);
+    resultSql += SchemaObject::GenerateExtractSQL(
+        schema_.GetSchemaType(), fieldPath, fieldType, schema_.GetSkipSize(), accessStr);
     isNeedOrderbyKey_ = false; // When index by value, No need order by key!
     return resultSql;
 }
 
-int SqliteQueryHelper::BindFieldValue(sqlite3_stmt *statement, const QueryObjNode &queryNode, int &index) const
+int SqliteQueryHelper::BindFieldValue(sqlite3_stmt* statement, const QueryObjNode& queryNode, int& index) const
 {
     SymbolType symbolType = GetSymbolType(queryNode.operFlag);
     if (symbolType != SymbolType::COMPARE_SYMBOL && symbolType != SymbolType::RELATIONAL_SYMBOL &&
@@ -757,7 +753,7 @@ int SqliteQueryHelper::BindFieldValue(sqlite3_stmt *statement, const QueryObjNod
     return SQLiteUtils::MapSQLiteErrno(errCode);
 }
 
-std::string SqliteQueryHelper::GetFieldShape(const QueryObjNode &queryNode, const std::string &accessStr)
+std::string SqliteQueryHelper::GetFieldShape(const QueryObjNode& queryNode, const std::string& accessStr)
 {
     if (isRelationalQuery_) {
         // For relational query, $. prefix is not permitted, so need not extract json. Return directly will be OK.
@@ -766,8 +762,8 @@ std::string SqliteQueryHelper::GetFieldShape(const QueryObjNode &queryNode, cons
     return MapCastFuncSql(queryNode, accessStr);
 }
 
-int SqliteQueryHelper::ParseQueryExpression(const QueryObjNode &queryNode, std::string &querySql,
-    const std::string &accessStr, bool placeholder)
+int SqliteQueryHelper::ParseQueryExpression(
+    const QueryObjNode& queryNode, std::string& querySql, const std::string& accessStr, bool placeholder)
 {
     SymbolType symbolType = GetSymbolType(queryNode.operFlag);
     if (symbolType == SymbolType::RANGE_SYMBOL && queryNode.fieldValue.size() > MAX_CONDITIONS_SIZE) {
@@ -792,7 +788,7 @@ int SqliteQueryHelper::ParseQueryExpression(const QueryObjNode &queryNode, std::
     return E_OK;
 }
 
-std::string SqliteQueryHelper::AssembleSqlForSuggestIndex(const std::string &baseSql, const std::string &filter) const
+std::string SqliteQueryHelper::AssembleSqlForSuggestIndex(const std::string& baseSql, const std::string& filter) const
 {
     std::string formatIndex = CheckAndFormatSuggestIndex();
     if (formatIndex.empty()) {
@@ -821,7 +817,7 @@ std::string SqliteQueryHelper::CheckAndFormatSuggestIndex() const
     return SchemaUtils::FieldPathString(indexName);
 }
 
-std::string SqliteQueryHelper::MapKeysInSubCondition(const std::string &accessStr) const
+std::string SqliteQueryHelper::MapKeysInSubCondition(const std::string& accessStr) const
 {
     std::string resultStr = "hex(" + accessStr + "key) IN (";
     for (auto iter = keys_.begin(); iter != keys_.end(); iter++) {
@@ -834,17 +830,17 @@ std::string SqliteQueryHelper::MapKeysInSubCondition(const std::string &accessSt
     return resultStr;
 }
 
-int SqliteQueryHelper::GetSubscribeCondition(const std::string &accessStr, std::string &conditionStr)
+int SqliteQueryHelper::GetSubscribeCondition(const std::string& accessStr, std::string& conditionStr)
 {
     if (queryObjNodes_.empty()) {
         conditionStr += " (1 = 1) ";
         return E_OK;
     }
 
-    bool hasQueryByValue = std::any_of(queryObjNodes_.begin(), queryObjNodes_.end(), [](const QueryObjNode &it) {
+    bool hasQueryByValue = std::any_of(queryObjNodes_.begin(), queryObjNodes_.end(), [](const QueryObjNode& it) {
         return GetSymbolType(it.operFlag) == SymbolType::COMPARE_SYMBOL ||
-            GetSymbolType(it.operFlag) == SymbolType::RELATIONAL_SYMBOL ||
-            GetSymbolType(it.operFlag) == SymbolType::RANGE_SYMBOL;
+               GetSymbolType(it.operFlag) == SymbolType::RELATIONAL_SYMBOL ||
+               GetSymbolType(it.operFlag) == SymbolType::RANGE_SYMBOL;
     });
     if (hasQueryByValue) {
         // json_extract_by_path function will return error when value is empty, check it before when query by value
@@ -866,7 +862,7 @@ int SqliteQueryHelper::GetSubscribeCondition(const std::string &accessStr, std::
 
     bool isNeedEndBracket = FilterSymbolToAddBracketLink(conditionStr, hasPrefixKey_ || !keys_.empty());
     int errCode = E_OK;
-    for (const QueryObjNode &objNode : queryObjNodes_) {
+    for (const QueryObjNode& objNode : queryObjNodes_) {
         SymbolType symbolType = GetSymbolType(objNode.operFlag);
         if (symbolType == SymbolType::SPECIAL_SYMBOL && isNeedEndBracket) {
             conditionStr += ") ";
@@ -886,8 +882,8 @@ int SqliteQueryHelper::GetSubscribeCondition(const std::string &accessStr, std::
     return errCode;
 }
 
-int SqliteQueryHelper::GetSubscribeSql(const std::string &subscribeId, TriggerModeEnum mode,
-    std::string &subscribeCondition)
+int SqliteQueryHelper::GetSubscribeSql(
+    const std::string& subscribeId, TriggerModeEnum mode, std::string& subscribeCondition)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -917,7 +913,7 @@ int SqliteQueryHelper::GetSubscribeSql(const std::string &subscribeId, TriggerMo
     return errCode;
 }
 
-int SqliteQueryHelper::GetRelationalMissQuerySql(const std::vector<std::string> &fieldNames, std::string &sql)
+int SqliteQueryHelper::GetRelationalMissQuerySql(const std::vector<std::string>& fieldNames, std::string& sql)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -935,8 +931,8 @@ int SqliteQueryHelper::GetRelationalMissQuerySql(const std::vector<std::string> 
     return E_OK;
 }
 
-int SqliteQueryHelper::GetRelationalSyncDataQuerySql(std::string &sql, bool hasSubQuery,
-    const std::vector<std::string> &fieldNames)
+int SqliteQueryHelper::GetRelationalSyncDataQuerySql(
+    std::string& sql, bool hasSubQuery, const std::vector<std::string>& fieldNames)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -966,8 +962,8 @@ int SqliteQueryHelper::GetRelationalSyncDataQuerySql(std::string &sql, bool hasS
     return errCode;
 }
 
-int SqliteQueryHelper::GetRelationalMissQueryStatement(sqlite3 *dbHandle, uint64_t beginTime, uint64_t endTime,
-    const std::vector<std::string> &fieldNames, sqlite3_stmt *&statement)
+int SqliteQueryHelper::GetRelationalMissQueryStatement(sqlite3* dbHandle, uint64_t beginTime, uint64_t endTime,
+    const std::vector<std::string>& fieldNames, sqlite3_stmt*& statement)
 {
     std::string sql;
     int errCode = GetRelationalMissQuerySql(fieldNames, sql);
@@ -987,19 +983,21 @@ int SqliteQueryHelper::GetRelationalMissQueryStatement(sqlite3 *dbHandle, uint64
 }
 
 namespace {
-std::string GetRelationalSyncDataQueryHeader(const std::vector<std::string> &fieldNames)
+std::string GetRelationalSyncDataQueryHeader(const std::vector<std::string>& fieldNames)
 {
     std::string sql = "SELECT b.data_key,"
-        "b.device,"
-        "b.ori_device,"
-        "b.timestamp as " + DBConstant::TIMESTAMP_ALIAS + ","
-        "b.wtimestamp,"
-        "b.flag,"
-        "b.hash_key,";
-    if (fieldNames.empty()) {  // For query check. If column count changed, can be discovered.
+                      "b.device,"
+                      "b.ori_device,"
+                      "b.timestamp as " +
+                      DBConstant::TIMESTAMP_ALIAS +
+                      ","
+                      "b.wtimestamp,"
+                      "b.flag,"
+                      "b.hash_key,";
+    if (fieldNames.empty()) { // For query check. If column count changed, can be discovered.
         sql += "a.*";
     } else {
-        for (const auto &fieldName : fieldNames) {  // For query data.
+        for (const auto& fieldName : fieldNames) { // For query data.
             sql += "a." + fieldName + ",";
         }
         sql.pop_back();
@@ -1007,32 +1005,34 @@ std::string GetRelationalSyncDataQueryHeader(const std::vector<std::string> &fie
     return sql;
 }
 
-std::string GetRelationalCloudSyncDataQueryHeader(const std::vector<Field> &fields)
+std::string GetRelationalCloudSyncDataQueryHeader(const std::vector<Field>& fields)
 {
     std::string sql = "SELECT b.data_key,"
-        "b.device,"
-        "b.ori_device,"
-        "b.timestamp as " + DBConstant::TIMESTAMP_ALIAS + ","
-        "b.wtimestamp,"
-        "b.flag,"
-        "b.hash_key,"
-        "b.cloud_gid,"
-        "b.version,"
-        "b.status,";
-    if (fields.empty()) {  // For query check. If column count changed, can be discovered.
+                      "b.device,"
+                      "b.ori_device,"
+                      "b.timestamp as " +
+                      DBConstant::TIMESTAMP_ALIAS +
+                      ","
+                      "b.wtimestamp,"
+                      "b.flag,"
+                      "b.hash_key,"
+                      "b.cloud_gid,"
+                      "b.version,"
+                      "b.status,";
+    if (fields.empty()) { // For query check. If column count changed, can be discovered.
         sql += "a.*";
     } else {
-        for (const auto &field : fields) {  // For query data.
+        for (const auto& field : fields) { // For query data.
             sql += "a." + field.colName + ",";
         }
         sql.pop_back();
     }
     return sql;
 }
-}
+} // namespace
 
-int SqliteQueryHelper::GetRelationalSyncDataQuerySqlWithLimit(const std::vector<std::string> &fieldNames,
-    std::string &sql)
+int SqliteQueryHelper::GetRelationalSyncDataQuerySqlWithLimit(
+    const std::vector<std::string>& fieldNames, std::string& sql)
 {
     if (!isValid_) {
         return -E_INVALID_QUERY_FORMAT;
@@ -1058,14 +1058,14 @@ int SqliteQueryHelper::GetRelationalSyncDataQuerySqlWithLimit(const std::vector<
     return E_OK;
 }
 
-int SqliteQueryHelper::GetRelationalQueryStatement(sqlite3 *dbHandle, uint64_t beginTime, uint64_t endTime,
-    const std::vector<std::string> &fieldNames, sqlite3_stmt *&statement)
+int SqliteQueryHelper::GetRelationalQueryStatement(sqlite3* dbHandle, uint64_t beginTime, uint64_t endTime,
+    const std::vector<std::string>& fieldNames, sqlite3_stmt*& statement)
 {
     int errCode = E_OK;
     bool hasSubQuery = false;
     std::string sql;
     if (hasLimit_ && !hasOrderBy_) { // Query with limit and no order by
-        hasSubQuery = true; // Need sub query.
+        hasSubQuery = true;          // Need sub query.
         errCode = GetRelationalSyncDataQuerySqlWithLimit(fieldNames, sql);
     } else if (hasLimit_ || hasOrderBy_) {
         hasSubQuery = true; // Need sub query.
@@ -1134,11 +1134,11 @@ std::string SqliteQueryHelper::MapKeysInToSql(size_t keysNum) const
     return resultSql;
 }
 
-int SqliteQueryHelper::BindKeysToStmt(const std::set<Key> &keys, sqlite3_stmt *&statement, int &index) const
+int SqliteQueryHelper::BindKeysToStmt(const std::set<Key>& keys, sqlite3_stmt*& statement, int& index) const
 {
     if (!keys_.empty()) {
         int errCode = E_OK;
-        for (const auto &key : keys) {
+        for (const auto& key : keys) {
             errCode = SQLiteUtils::BindBlobToStatement(statement, index, key);
             if (errCode != E_OK) {
                 LOGE("[Query] Get statement when bind keys failed, errCode = %d", errCode);
@@ -1150,8 +1150,8 @@ int SqliteQueryHelper::BindKeysToStmt(const std::set<Key> &keys, sqlite3_stmt *&
     return E_OK;
 }
 
-std::string SqliteQueryHelper::GetRelationalCloudQuerySql(const std::vector<Field> &fields,
-    const bool &isCloudForcePush, bool isCompensatedTask, CloudWaterType mode)
+std::string SqliteQueryHelper::GetRelationalCloudQuerySql(
+    const std::vector<Field>& fields, const bool& isCloudForcePush, bool isCompensatedTask, CloudWaterType mode)
 {
     std::string sql = GetRelationalCloudSyncDataQueryHeader(fields);
     AppendCloudQuery(isCloudForcePush, isCompensatedTask, sql, mode);
@@ -1159,24 +1159,24 @@ std::string SqliteQueryHelper::GetRelationalCloudQuerySql(const std::vector<Fiel
     return sql;
 }
 
-std::string SqliteQueryHelper::GetCountRelationalCloudQuerySql(bool isCloudForcePush, bool isCompensatedTask,
-    CloudWaterType mode)
+std::string SqliteQueryHelper::GetCountRelationalCloudQuerySql(
+    bool isCloudForcePush, bool isCompensatedTask, CloudWaterType mode)
 {
     std::string sql = "SELECT COUNT(*) ";
     AppendCloudQuery(isCloudForcePush, isCompensatedTask, sql, mode);
     return sql;
 }
 
-std::string SqliteQueryHelper::GetGidRelationalCloudQuerySql(const std::vector<Field> &fields,
-    bool isCloudForcePush, bool isCompensatedTask)
+std::string SqliteQueryHelper::GetGidRelationalCloudQuerySql(
+    const std::vector<Field>& fields, bool isCloudForcePush, bool isCompensatedTask)
 {
     std::string sql = GetRelationalCloudSyncDataQueryHeader(fields);
     AppendCloudGidQuery(isCloudForcePush, isCompensatedTask, sql);
     return sql;
 }
 
-void SqliteQueryHelper::AppendCloudQuery(bool isCloudForcePush, bool isCompensatedTask, std::string &sql,
-    CloudWaterType mode)
+void SqliteQueryHelper::AppendCloudQuery(
+    bool isCloudForcePush, bool isCompensatedTask, std::string& sql, CloudWaterType mode)
 {
     sql += CloudStorageUtils::GetLeftJoinLogSql(tableName_, false);
     sql += " WHERE ";
@@ -1186,33 +1186,32 @@ void SqliteQueryHelper::AppendCloudQuery(bool isCloudForcePush, bool isCompensat
     } else if (queryObjNodes_.empty() && mode != CloudWaterType::INSERT) { // means unPriorityTask and not insert
         sql += "(b.status != 1) AND ";
     }
-    sql += isCloudForcePush ? " b.timestamp > ? AND (b.flag & 0x04 != 0x04)" :
-        " b.timestamp > ? AND (b.flag & 0x02 = 0x02)";
+    sql += isCloudForcePush ? " b.timestamp > ? AND (b.flag & 0x04 != 0x04)"
+                            : " b.timestamp > ? AND (b.flag & 0x02 = 0x02)";
     sql += " AND (b.flag & 0x08 != 0x08) AND (b.cloud_gid != '' or"; // actually, b.cloud_gid will not be null.
     sql += " (b.cloud_gid == '' and (b.flag & 0x01 = 0))) ";
 }
 
-void SqliteQueryHelper::AppendCloudQueryToGetDiffData(std::string &sql, const CloudWaterType mode, bool isKv)
+void SqliteQueryHelper::AppendCloudQueryToGetDiffData(std::string& sql, const CloudWaterType mode, bool isKv)
 {
     switch (mode) {
         case DistributedDB::CloudWaterType::DELETE:
-            sql += isKv ? " AND (flag & 0x01 == 0x01) " :
-                " AND (b.flag & 0x01 == 0x01) ";
+            sql += isKv ? " AND (flag & 0x01 == 0x01) " : " AND (b.flag & 0x01 == 0x01) ";
             break;
         case DistributedDB::CloudWaterType::UPDATE:
-            sql += isKv ? " AND (flag & 0x01 == 0 AND cloud_gid != '' AND cloud_gid IS NOT NULL) " :
-                " AND (b.flag & 0x01 == 0 AND b.cloud_gid != '') ";
+            sql += isKv ? " AND (flag & 0x01 == 0 AND cloud_gid != '' AND cloud_gid IS NOT NULL) "
+                        : " AND (b.flag & 0x01 == 0 AND b.cloud_gid != '') ";
             break;
         case DistributedDB::CloudWaterType::INSERT:
-            sql += isKv ? " AND (flag & 0x01 == 0 AND (cloud_gid == '' OR cloud_gid IS NULL)) " :
-                " AND (b.flag & 0x01 == 0 AND b.cloud_gid == '') ";
+            sql += isKv ? " AND (flag & 0x01 == 0 AND (cloud_gid == '' OR cloud_gid IS NULL)) "
+                        : " AND (b.flag & 0x01 == 0 AND b.cloud_gid == '') ";
             break;
         default:
             break;
     }
 }
 
-void SqliteQueryHelper::AppendCloudGidQuery(bool isCloudForcePush, bool isCompensatedTask, std::string &sql)
+void SqliteQueryHelper::AppendCloudGidQuery(bool isCloudForcePush, bool isCompensatedTask, std::string& sql)
 {
     sql += CloudStorageUtils::GetLeftJoinLogSql(tableName_, false);
     sql += " WHERE ";
@@ -1220,13 +1219,12 @@ void SqliteQueryHelper::AppendCloudGidQuery(bool isCloudForcePush, bool isCompen
         // deleted data does not have primary key, requires gid to compensate sync
         sql += " (b.status = 1 AND (b.flag & 0x01 = 0x01)) OR ";
     }
-    sql += isCloudForcePush ? " b.timestamp > ? AND (b.flag & 0x04 != 0x04)" :
-        " b.timestamp > ?";
+    sql += isCloudForcePush ? " b.timestamp > ? AND (b.flag & 0x04 != 0x04)" : " b.timestamp > ?";
     sql += " AND (b.cloud_gid != '') "; // actually, b.cloud_gid will not be null.
 }
 
-int SqliteQueryHelper::GetCloudQueryStatement(bool useTimestampAlias, sqlite3 *dbHandle, uint64_t beginTime,
-    std::string &sql, sqlite3_stmt *&statement)
+int SqliteQueryHelper::GetCloudQueryStatement(
+    bool useTimestampAlias, sqlite3* dbHandle, uint64_t beginTime, std::string& sql, sqlite3_stmt*& statement)
 {
     querySql_.clear(); // clear local query sql format
     int errCode = ToQuerySyncSql(false, useTimestampAlias);
@@ -1262,12 +1260,12 @@ int SqliteQueryHelper::GetCloudQueryStatement(bool useTimestampAlias, sqlite3 *d
     return errCode;
 }
 
-std::pair<int, sqlite3_stmt *> SqliteQueryHelper::GetKvCloudQueryStmt(sqlite3 *db, bool forcePush,
-    const CloudWaterType mode, int64_t timeStamp, const std::string &user)
+std::pair<int, sqlite3_stmt*> SqliteQueryHelper::GetKvCloudQueryStmt(
+    sqlite3* db, bool forcePush, const CloudWaterType mode, int64_t timeStamp, const std::string& user)
 {
-    std::pair<int, sqlite3_stmt *> res;
-    sqlite3_stmt *&stmt = res.second;
-    int &errCode = res.first;
+    std::pair<int, sqlite3_stmt*> res;
+    sqlite3_stmt*& stmt = res.second;
+    int& errCode = res.first;
     std::string sql = GetKvCloudQuerySql(false, forcePush);
     AppendCloudQueryToGetDiffData(sql, mode, true);
     AppendKvQueryObjectOnSql(sql);
@@ -1314,7 +1312,7 @@ std::string SqliteQueryHelper::GetKvCloudQuerySql(bool countOnly, bool forcePush
         sql += " AND flag & 0x04 != 0x04 "; // get all data which hasn't pushed
     } else {
         sql += " AND (cloud_flag is null OR cloud_flag & " +
-            std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_UPLOAD_FINISHED)) + " = 0) ";
+               std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_UPLOAD_FINISHED)) + " = 0) ";
     }
     return sql;
 }
@@ -1338,8 +1336,8 @@ std::string SqliteQueryHelper::GetCloudVersionRecordSql(bool isDeviceEmpty)
     return sql;
 }
 
-int SqliteQueryHelper::GetAndBindGidKvCloudQueryStatement(const std::string &user, sqlite3 *dbHandle,
-    sqlite3_stmt *&stmt)
+int SqliteQueryHelper::GetAndBindGidKvCloudQueryStatement(
+    const std::string& user, sqlite3* dbHandle, sqlite3_stmt*& stmt)
 {
     std::string sql = SELECT_CLOUD_GID_SQL;
     AppendKvQueryObjectOnSql(sql);
@@ -1364,8 +1362,8 @@ int SqliteQueryHelper::GetAndBindGidKvCloudQueryStatement(const std::string &use
     return errCode;
 }
 
-int SqliteQueryHelper::GetCountKvCloudDataStatement(sqlite3 *db, bool forcePush, const CloudWaterType mode,
-    sqlite3_stmt *&stmt)
+int SqliteQueryHelper::GetCountKvCloudDataStatement(
+    sqlite3* db, bool forcePush, const CloudWaterType mode, sqlite3_stmt*& stmt)
 {
     std::string sql = SqliteQueryHelper::GetKvCloudQuerySql(true, forcePush);
     SqliteQueryHelper::AppendCloudQueryToGetDiffData(sql, mode, true);
@@ -1377,11 +1375,11 @@ int SqliteQueryHelper::GetCountKvCloudDataStatement(sqlite3 *db, bool forcePush,
     return errCode;
 }
 
-std::pair<int, int64_t> SqliteQueryHelper::BindCountKvCloudDataStatement(sqlite3 *db, bool isMemory,
-    const Timestamp &timestamp, const std::string &user, sqlite3_stmt *&stmt)
+std::pair<int, int64_t> SqliteQueryHelper::BindCountKvCloudDataStatement(
+    sqlite3* db, bool isMemory, const Timestamp& timestamp, const std::string& user, sqlite3_stmt*& stmt)
 {
     ResFinalizer finalizer([stmt]() {
-        sqlite3_stmt *statement = stmt;
+        sqlite3_stmt* statement = stmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -1389,7 +1387,7 @@ std::pair<int, int64_t> SqliteQueryHelper::BindCountKvCloudDataStatement(sqlite3
         }
     });
     std::pair<int, int64_t> res = { E_OK, 0 };
-    auto &[errCode, count] = res;
+    auto& [errCode, count] = res;
     errCode = SQLiteUtils::BindTextToStatement(stmt, BIND_CLOUD_USER, user);
     if (errCode != E_OK) {
         LOGE("[SqliteQueryHelper] Bind user failed %d when get upload count", errCode);
@@ -1416,10 +1414,10 @@ std::pair<int, int64_t> SqliteQueryHelper::BindCountKvCloudDataStatement(sqlite3
     return res;
 }
 
-void SqliteQueryHelper::AppendKvQueryObjectOnSql(std::string &sql)
+void SqliteQueryHelper::AppendKvQueryObjectOnSql(std::string& sql)
 {
     if (!keys_.empty()) {
         sql += " AND " + MapKeysInToSql(keys_.size());
     }
 }
-}
+} // namespace DistributedDB

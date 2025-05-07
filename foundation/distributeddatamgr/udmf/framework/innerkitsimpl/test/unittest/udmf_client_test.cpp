@@ -47,7 +47,7 @@ using namespace OHOS::Security::AccessToken;
 using namespace OHOS::UDMF;
 using namespace OHOS;
 namespace OHOS::Test {
-constexpr int SLEEP_TIME = 50;   // 50 ms
+constexpr int SLEEP_TIME = 50; // 50 ms
 class UdmfClientTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -55,15 +55,15 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    void SetNativeToken(const std::string &processName);
+    void SetNativeToken(const std::string& processName);
     static void AllocHapToken1();
     static void AllocHapToken2();
     void SetHapToken1();
     void SetHapToken2();
 
-    void AddPrivilege(QueryOption &option);
-    void CompareDetails(const UDDetails &details);
-    void GetEmptyData(QueryOption &option);
+    void AddPrivilege(QueryOption& option);
+    void CompareDetails(const UDDetails& details);
+    void GetEmptyData(QueryOption& option);
 
     static constexpr int USER_ID = 100;
     static constexpr int INST_INDEX = 0;
@@ -88,11 +88,9 @@ void UdmfClientTest::SetUp()
     SetHapToken1();
 }
 
-void UdmfClientTest::TearDown()
-{
-}
+void UdmfClientTest::TearDown() {}
 
-void UdmfClientTest::SetNativeToken(const std::string &processName)
+void UdmfClientTest::SetNativeToken(const std::string& processName)
 {
     auto tokenId = AccessTokenKit::GetNativeTokenId(processName);
     SetSelfTokenID(tokenId);
@@ -101,37 +99,24 @@ void UdmfClientTest::SetNativeToken(const std::string &processName)
 void UdmfClientTest::AllocHapToken1()
 {
     HapInfoParams info = {
-        .userID = USER_ID,
-        .bundleName = "ohos.test.demo1",
-        .instIndex = INST_INDEX,
-        .appIDDesc = "ohos.test.demo1"
+        .userID = USER_ID, .bundleName = "ohos.test.demo1", .instIndex = INST_INDEX, .appIDDesc = "ohos.test.demo1"
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_NORMAL,
+    HapPolicyParams policy = { .apl = APL_NORMAL,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo1",
-                .grantMode = 1,
-                .availableLevel = APL_NORMAL,
-                .label = "label",
-                .labelId = 1,
-                .description = "test1",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo1",
+            .grantMode = 1,
+            .availableLevel = APL_NORMAL,
+            .label = "label",
+            .labelId = 1,
+            .description = "test1",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -139,37 +124,24 @@ void UdmfClientTest::AllocHapToken1()
 void UdmfClientTest::AllocHapToken2()
 {
     HapInfoParams info = {
-        .userID = USER_ID,
-        .bundleName = "ohos.test.demo2",
-        .instIndex = INST_INDEX,
-        .appIDDesc = "ohos.test.demo2"
+        .userID = USER_ID, .bundleName = "ohos.test.demo2", .instIndex = INST_INDEX, .appIDDesc = "ohos.test.demo2"
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_NORMAL,
+    HapPolicyParams policy = { .apl = APL_NORMAL,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo2",
-                .grantMode = 1,
-                .availableLevel = APL_NORMAL,
-                .label = "label",
-                .labelId = 1,
-                .description = "test2",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo2",
+            .grantMode = 1,
+            .availableLevel = APL_NORMAL,
+            .label = "label",
+            .labelId = 1,
+            .description = "test2",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -186,7 +158,7 @@ void UdmfClientTest::SetHapToken2()
     SetSelfTokenID(tokenId);
 }
 
-void UdmfClientTest::AddPrivilege(QueryOption &option)
+void UdmfClientTest::AddPrivilege(QueryOption& option)
 {
     Privilege privilege;
     privilege.tokenId = AccessTokenKit::GetHapTokenID(USER_ID, "ohos.test.demo2", INST_INDEX);
@@ -197,9 +169,9 @@ void UdmfClientTest::AddPrivilege(QueryOption &option)
     ASSERT_EQ(status, E_OK);
 }
 
-void UdmfClientTest::CompareDetails(const UDDetails &details)
+void UdmfClientTest::CompareDetails(const UDDetails& details)
 {
-    for (const auto &detail : details) {
+    for (const auto& detail : details) {
         auto key = detail.first;
         EXPECT_EQ(key, "udmf_key");
         auto value = detail.second;
@@ -208,7 +180,7 @@ void UdmfClientTest::CompareDetails(const UDDetails &details)
     }
 }
 
-void UdmfClientTest::GetEmptyData(QueryOption &option)
+void UdmfClientTest::GetEmptyData(QueryOption& option)
 {
     UnifiedData data;
     std::this_thread::sleep_for(std::chrono::milliseconds(SLEEP_TIME));
@@ -217,10 +189,10 @@ void UdmfClientTest::GetEmptyData(QueryOption &option)
 }
 
 /**
-* @tc.name: SetData001
-* @tc.desc: Set data with invalid params
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData001
+ * @tc.desc: Set data with invalid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData001 begin.");
@@ -252,10 +224,10 @@ HWTEST_F(UdmfClientTest, SetData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData002
-* @tc.desc: Set Text record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData002
+ * @tc.desc: Set Text record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData002 begin.");
@@ -284,7 +256,7 @@ HWTEST_F(UdmfClientTest, SetData002, TestSize.Level1)
     auto type = record2->GetType();
     EXPECT_EQ(type, UDType::TEXT);
 
-    auto text2 = static_cast<Text *>(record2.get());
+    auto text2 = static_cast<Text*>(record2.get());
     ASSERT_NE(text2, nullptr);
     CompareDetails(text2->GetDetails());
 
@@ -294,10 +266,10 @@ HWTEST_F(UdmfClientTest, SetData002, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData003
-* @tc.desc: Set PlainText record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData003
+ * @tc.desc: Set PlainText record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData003 begin.");
@@ -328,11 +300,11 @@ HWTEST_F(UdmfClientTest, SetData003, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::PLAIN_TEXT);
 
-    auto text2 = static_cast<Text *>(record2.get());
+    auto text2 = static_cast<Text*>(record2.get());
     ASSERT_NE(text2, nullptr);
     CompareDetails(text2->GetDetails());
 
-    auto plainText2 = static_cast<PlainText *>(record2.get());
+    auto plainText2 = static_cast<PlainText*>(record2.get());
     ASSERT_NE(plainText2, nullptr);
     EXPECT_EQ(plainText1.GetContent(), plainText2->GetContent());
     EXPECT_EQ(plainText1.GetAbstract(), plainText2->GetAbstract());
@@ -343,10 +315,10 @@ HWTEST_F(UdmfClientTest, SetData003, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData004
-* @tc.desc: Set Html record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData004
+ * @tc.desc: Set Html record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData004 begin.");
@@ -377,11 +349,11 @@ HWTEST_F(UdmfClientTest, SetData004, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::HTML);
 
-    auto text2 = static_cast<Text *>(record2.get());
+    auto text2 = static_cast<Text*>(record2.get());
     ASSERT_NE(text2, nullptr);
     CompareDetails(text2->GetDetails());
 
-    auto html2 = static_cast<Html *>(record2.get());
+    auto html2 = static_cast<Html*>(record2.get());
     ASSERT_NE(html2, nullptr);
     EXPECT_EQ(html1.GetHtmlContent(), html2->GetHtmlContent());
     EXPECT_EQ(html1.GetPlainContent(), html2->GetPlainContent());
@@ -392,10 +364,10 @@ HWTEST_F(UdmfClientTest, SetData004, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData005
-* @tc.desc: Set Link record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData005
+ * @tc.desc: Set Link record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData005 begin.");
@@ -426,11 +398,11 @@ HWTEST_F(UdmfClientTest, SetData005, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::HYPERLINK);
 
-    auto text2 = static_cast<Text *>(record2.get());
+    auto text2 = static_cast<Text*>(record2.get());
     ASSERT_NE(text2, nullptr);
     CompareDetails(text2->GetDetails());
 
-    auto link2 = static_cast<Link *>(record2.get());
+    auto link2 = static_cast<Link*>(record2.get());
     ASSERT_NE(link2, nullptr);
     EXPECT_EQ(link1.GetUrl(), link2->GetUrl());
     EXPECT_EQ(link1.GetDescription(), link2->GetDescription());
@@ -441,10 +413,10 @@ HWTEST_F(UdmfClientTest, SetData005, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData006
-* @tc.desc: Set File record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData006
+ * @tc.desc: Set File record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData006, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData006 begin.");
@@ -474,7 +446,7 @@ HWTEST_F(UdmfClientTest, SetData006, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::FILE);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     EXPECT_EQ(file1.GetRemoteUri(), file2->GetRemoteUri());
     CompareDetails(file2->GetDetails());
@@ -485,10 +457,10 @@ HWTEST_F(UdmfClientTest, SetData006, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData007
-* @tc.desc: Set Image record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData007
+ * @tc.desc: Set Image record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData007, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData007 begin.");
@@ -518,11 +490,11 @@ HWTEST_F(UdmfClientTest, SetData007, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::IMAGE);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     CompareDetails(file2->GetDetails());
 
-    auto image2 = static_cast<Image *>(record2.get());
+    auto image2 = static_cast<Image*>(record2.get());
     ASSERT_NE(image2, nullptr);
     EXPECT_EQ(image1.GetRemoteUri(), image2->GetRemoteUri());
 
@@ -532,10 +504,10 @@ HWTEST_F(UdmfClientTest, SetData007, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData008
-* @tc.desc: Set Video record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData008
+ * @tc.desc: Set Video record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData008, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData008 begin.");
@@ -565,11 +537,11 @@ HWTEST_F(UdmfClientTest, SetData008, TestSize.Level1)
     auto type = record2->GetType();
     EXPECT_EQ(type, UDType::VIDEO);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     CompareDetails(file2->GetDetails());
 
-    auto video2 = static_cast<Video *>(record2.get());
+    auto video2 = static_cast<Video*>(record2.get());
     ASSERT_NE(video2, nullptr);
     EXPECT_EQ(video1.GetRemoteUri(), video2->GetRemoteUri());
 
@@ -579,10 +551,10 @@ HWTEST_F(UdmfClientTest, SetData008, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData009
-* @tc.desc: Set Audio record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData009
+ * @tc.desc: Set Audio record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData009, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData009 begin.");
@@ -612,11 +584,11 @@ HWTEST_F(UdmfClientTest, SetData009, TestSize.Level1)
     auto type = record2->GetType();
     EXPECT_EQ(type, UDType::AUDIO);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     CompareDetails(file2->GetDetails());
 
-    auto audio2 = static_cast<Audio *>(record2.get());
+    auto audio2 = static_cast<Audio*>(record2.get());
     ASSERT_NE(audio2, nullptr);
     EXPECT_EQ(audio1.GetRemoteUri(), audio2->GetRemoteUri());
 
@@ -626,10 +598,10 @@ HWTEST_F(UdmfClientTest, SetData009, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData010
-* @tc.desc: Set Folder record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData010
+ * @tc.desc: Set Folder record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData010, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData010 begin.");
@@ -659,11 +631,11 @@ HWTEST_F(UdmfClientTest, SetData010, TestSize.Level1)
     auto type = record2->GetType();
     EXPECT_EQ(type, UDType::FOLDER);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     CompareDetails(file2->GetDetails());
 
-    auto folder2 = static_cast<Folder *>(record2.get());
+    auto folder2 = static_cast<Folder*>(record2.get());
     ASSERT_NE(folder2, nullptr);
     EXPECT_EQ(folder1.GetRemoteUri(), folder2->GetRemoteUri());
 
@@ -673,10 +645,10 @@ HWTEST_F(UdmfClientTest, SetData010, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData011
-* @tc.desc: Set SystemDefined record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData011
+ * @tc.desc: Set SystemDefined record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData011, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData011 begin.");
@@ -705,7 +677,7 @@ HWTEST_F(UdmfClientTest, SetData011, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::SYSTEM_DEFINED_RECORD);
 
-    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord *>(record2.get());
+    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord*>(record2.get());
     ASSERT_NE(systemDefinedRecord2, nullptr);
     CompareDetails(systemDefinedRecord2->GetDetails());
 
@@ -715,10 +687,10 @@ HWTEST_F(UdmfClientTest, SetData011, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData012
-* @tc.desc: Set Form record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData012
+ * @tc.desc: Set Form record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData012, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData012 begin.");
@@ -752,11 +724,11 @@ HWTEST_F(UdmfClientTest, SetData012, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::SYSTEM_DEFINED_FORM);
 
-    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord *>(record2.get());
+    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord*>(record2.get());
     ASSERT_NE(systemDefinedRecord2, nullptr);
     CompareDetails(systemDefinedRecord2->GetDetails());
 
-    auto systemDefinedForm2 = static_cast<SystemDefinedForm *>(record2.get());
+    auto systemDefinedForm2 = static_cast<SystemDefinedForm*>(record2.get());
     ASSERT_NE(systemDefinedForm2, nullptr);
     EXPECT_EQ(systemDefinedForm1.GetFormId(), systemDefinedForm2->GetFormId());
     EXPECT_EQ(systemDefinedForm1.GetFormName(), systemDefinedForm2->GetFormName());
@@ -770,10 +742,10 @@ HWTEST_F(UdmfClientTest, SetData012, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData013
-* @tc.desc: Set AppItem record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData013
+ * @tc.desc: Set AppItem record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData013, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData013 begin.");
@@ -808,11 +780,11 @@ HWTEST_F(UdmfClientTest, SetData013, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::SYSTEM_DEFINED_APP_ITEM);
 
-    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord *>(record2.get());
+    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord*>(record2.get());
     ASSERT_NE(systemDefinedRecord2, nullptr);
     CompareDetails(systemDefinedRecord2->GetDetails());
 
-    auto systemDefinedAppItem2 = static_cast<SystemDefinedAppItem *>(record2.get());
+    auto systemDefinedAppItem2 = static_cast<SystemDefinedAppItem*>(record2.get());
     ASSERT_NE(systemDefinedAppItem2, nullptr);
     EXPECT_EQ(systemDefinedAppItem1.GetAppId(), systemDefinedAppItem2->GetAppId());
     EXPECT_EQ(systemDefinedAppItem1.GetAppName(), systemDefinedAppItem2->GetAppName());
@@ -827,10 +799,10 @@ HWTEST_F(UdmfClientTest, SetData013, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData014
-* @tc.desc: Set PixelMap record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData014
+ * @tc.desc: Set PixelMap record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData014, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData014 begin.");
@@ -861,11 +833,11 @@ HWTEST_F(UdmfClientTest, SetData014, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::SYSTEM_DEFINED_PIXEL_MAP);
 
-    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord *>(record2.get());
+    auto systemDefinedRecord2 = static_cast<SystemDefinedRecord*>(record2.get());
     ASSERT_NE(systemDefinedRecord2, nullptr);
     CompareDetails(systemDefinedRecord2->GetDetails());
 
-    auto systemDefinedPixelMap2 = static_cast<SystemDefinedPixelMap *>(record2.get());
+    auto systemDefinedPixelMap2 = static_cast<SystemDefinedPixelMap*>(record2.get());
     ASSERT_NE(systemDefinedPixelMap2, nullptr);
     auto rawData2 = systemDefinedPixelMap2->GetRawData();
     EXPECT_EQ(rawData1.size(), rawData2.size());
@@ -879,10 +851,10 @@ HWTEST_F(UdmfClientTest, SetData014, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData015
-* @tc.desc: Set Application Defined record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData015
+ * @tc.desc: Set Application Defined record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData015, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData015 begin.");
@@ -911,10 +883,10 @@ HWTEST_F(UdmfClientTest, SetData015, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::APPLICATION_DEFINED_RECORD);
 
-    auto applicationDefinedRecord2 = static_cast<ApplicationDefinedRecord *>(record2.get());
+    auto applicationDefinedRecord2 = static_cast<ApplicationDefinedRecord*>(record2.get());
     ASSERT_NE(applicationDefinedRecord2, nullptr);
-    EXPECT_EQ(applicationDefinedRecord1.GetApplicationDefinedType(),
-              applicationDefinedRecord2->GetApplicationDefinedType());
+    EXPECT_EQ(
+        applicationDefinedRecord1.GetApplicationDefinedType(), applicationDefinedRecord2->GetApplicationDefinedType());
     auto rawData2 = applicationDefinedRecord2->GetRawData();
     EXPECT_EQ(rawData1.size(), rawData2.size());
     for (uint32_t i = 0; i < rawData1.size(); ++i) {
@@ -927,26 +899,21 @@ HWTEST_F(UdmfClientTest, SetData015, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData016
-* @tc.desc: Set multiple record with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData016
+ * @tc.desc: Set multiple record with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData016, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData016 begin.");
 
-    CustomOption customOption = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption customOption = { .intention = Intention::UD_INTENTION_DRAG };
     std::string key;
     UnifiedData inputData;
-    std::vector<std::shared_ptr<UnifiedRecord>> inputRecords = {
-        std::make_shared<Text>(),
-        std::make_shared<PlainText>(),
-        std::make_shared<File>(),
-        std::make_shared<Image>(),
-        std::make_shared<SystemDefinedRecord>(),
-        std::make_shared<SystemDefinedForm>(),
-        std::make_shared<ApplicationDefinedRecord>()
-    };
+    std::vector<std::shared_ptr<UnifiedRecord>> inputRecords = { std::make_shared<Text>(),
+        std::make_shared<PlainText>(), std::make_shared<File>(), std::make_shared<Image>(),
+        std::make_shared<SystemDefinedRecord>(), std::make_shared<SystemDefinedForm>(),
+        std::make_shared<ApplicationDefinedRecord>() };
     inputData.SetRecords(inputRecords);
 
     auto status = UdmfClient::GetInstance().SetData(customOption, inputData, key);
@@ -966,15 +933,15 @@ HWTEST_F(UdmfClientTest, SetData016, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData017
-* @tc.desc: Set 512 records with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData017
+ * @tc.desc: Set 512 records with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData017, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData017 begin.");
 
-    CustomOption customOption = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption customOption = { .intention = Intention::UD_INTENTION_DRAG };
     std::string key;
     UnifiedData inputData;
     std::vector<std::shared_ptr<UnifiedRecord>> inputRecords;
@@ -997,10 +964,10 @@ HWTEST_F(UdmfClientTest, SetData017, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData018
-* @tc.desc: Set one 2MB record of data with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData018
+ * @tc.desc: Set one 2MB record of data with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData018, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData018 begin.");
@@ -1032,10 +999,10 @@ HWTEST_F(UdmfClientTest, SetData018, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData019
-* @tc.desc: Set one over 2MB record of data with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData019
+ * @tc.desc: Set one over 2MB record of data with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData019, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData019 begin.");
@@ -1070,10 +1037,10 @@ HWTEST_F(UdmfClientTest, SetData019, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData020
-* @tc.desc: Set two 2MB record of data with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData020
+ * @tc.desc: Set two 2MB record of data with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData020, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData020 begin.");
@@ -1106,10 +1073,10 @@ HWTEST_F(UdmfClientTest, SetData020, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetData001
-* @tc.desc: Get data with invalid key
-* @tc.type: FUNC
-*/
+ * @tc.name: GetData001
+ * @tc.desc: Get data with invalid key
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetData001 begin.");
@@ -1155,10 +1122,10 @@ HWTEST_F(UdmfClientTest, GetData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetSummary001
-* @tc.desc: Get summary data
-* @tc.type: FUNC
-*/
+ * @tc.name: GetSummary001
+ * @tc.desc: Get summary data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetSummary001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetSummary001 begin.");
@@ -1246,12 +1213,11 @@ HWTEST_F(UdmfClientTest, GetSummary001, TestSize.Level1)
     LOG_INFO(UDMF_TEST, "GetSummary001 end.");
 }
 
-
 /**
-* @tc.name: GetSummary002
-* @tc.desc: Get summary with invalid key
-* @tc.type: FUNC
-*/
+ * @tc.name: GetSummary002
+ * @tc.desc: Get summary with invalid key
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetSummary002, TestSize.Level1)
 {
     LOG_INFO(UDMF_FRAMEWORK, "GetSummary002 begin.");
@@ -1297,10 +1263,10 @@ HWTEST_F(UdmfClientTest, GetSummary002, TestSize.Level1)
 }
 
 /**
-* @tc.name: AddPrivilege001
-* @tc.desc: Add privilege with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: AddPrivilege001
+ * @tc.desc: Add privilege with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, AddPrivilege001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "AddPrivilege001 begin.");
@@ -1331,10 +1297,10 @@ HWTEST_F(UdmfClientTest, AddPrivilege001, TestSize.Level1)
 }
 
 /**
-* @tc.name: AddPrivilege002
-* @tc.desc: Add Privilege with invalid params
-* @tc.type: FUNC
-*/
+ * @tc.name: AddPrivilege002
+ * @tc.desc: Add Privilege with invalid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, AddPrivilege002, TestSize.Level1)
 {
     LOG_INFO(UDMF_FRAMEWORK, "AddPrivilege002 begin.");
@@ -1380,10 +1346,10 @@ HWTEST_F(UdmfClientTest, AddPrivilege002, TestSize.Level1)
 }
 
 /**
-* @tc.name: AddPrivilege003
-* @tc.desc: Add privilege with invalid intention
-* @tc.type: FUNC
-*/
+ * @tc.name: AddPrivilege003
+ * @tc.desc: Add privilege with invalid intention
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, AddPrivilege003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "AddPrivilege003 begin.");
@@ -1413,10 +1379,10 @@ HWTEST_F(UdmfClientTest, AddPrivilege003, TestSize.Level1)
 }
 
 /**
-* @tc.name: AddPrivilege004
-* @tc.desc: Add privilege for unauthorized process with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: AddPrivilege004
+ * @tc.desc: Add privilege for unauthorized process with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, AddPrivilege004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "AddPrivilege004 begin.");
@@ -1446,10 +1412,10 @@ HWTEST_F(UdmfClientTest, AddPrivilege004, TestSize.Level1)
 }
 
 /**
-* @tc.name: AddPrivilege005
-* @tc.desc: Add privilege with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: AddPrivilege005
+ * @tc.desc: Add privilege with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, AddPrivilege005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "AddPrivilege005 begin.");
@@ -1480,7 +1446,7 @@ HWTEST_F(UdmfClientTest, AddPrivilege005, TestSize.Level1)
     UnifiedData data1;
     status = UdmfClient::GetInstance().GetData(option2, data1);
     ASSERT_EQ(status, E_OK);
-    
+
     std::this_thread::sleep_for(std::chrono::milliseconds(SLEEP_TIME));
     UnifiedData data2;
     status = UdmfClient::GetInstance().GetData(option2, data2);
@@ -1489,17 +1455,17 @@ HWTEST_F(UdmfClientTest, AddPrivilege005, TestSize.Level1)
     ASSERT_NE(record2, nullptr);
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::TEXT);
-    auto text2 = static_cast<Text *>(record2.get());
+    auto text2 = static_cast<Text*>(record2.get());
     ASSERT_NE(text2, nullptr);
-    CompareDetails(text2->GetDetails());   // Can be read repeatedly.
+    CompareDetails(text2->GetDetails()); // Can be read repeatedly.
     LOG_INFO(UDMF_TEST, "AddPrivilege005 end.");
 }
 
 /**
-* @tc.name: GetSelfData001
-* @tc.desc: Set File record with valid params and no add privilege and get data by self
-* @tc.type: FUNC
-*/
+ * @tc.name: GetSelfData001
+ * @tc.desc: Set File record with valid params and no add privilege and get data by self
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetSelfData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetSelfData001 begin.");
@@ -1527,7 +1493,7 @@ HWTEST_F(UdmfClientTest, GetSelfData001, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::FILE);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     EXPECT_EQ(file1.GetRemoteUri(), file2->GetRemoteUri());
     CompareDetails(file2->GetDetails());
@@ -1538,10 +1504,10 @@ HWTEST_F(UdmfClientTest, GetSelfData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetSelfData002
-* @tc.desc: Set File record with valid params and add privilege and get data by self
-* @tc.type: FUNC
-*/
+ * @tc.name: GetSelfData002
+ * @tc.desc: Set File record with valid params and add privilege and get data by self
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetSelfData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetSelfData002 begin.");
@@ -1571,7 +1537,7 @@ HWTEST_F(UdmfClientTest, GetSelfData002, TestSize.Level1)
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::FILE);
 
-    auto file2 = static_cast<File *>(record2.get());
+    auto file2 = static_cast<File*>(record2.get());
     ASSERT_NE(file2, nullptr);
     EXPECT_EQ(file1.GetRemoteUri(), file2->GetRemoteUri());
     CompareDetails(file2->GetDetails());
@@ -1582,10 +1548,10 @@ HWTEST_F(UdmfClientTest, GetSelfData002, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData021
-* @tc.desc: Set datas with intention ${UD_INTENTION_DATA_HUB} and manually check db is cleared before set or not
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData021
+ * @tc.desc: Set datas with intention ${UD_INTENTION_DATA_HUB} and manually check db is cleared before set or not
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData021, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData021 begin.");
@@ -1625,10 +1591,10 @@ HWTEST_F(UdmfClientTest, SetData021, TestSize.Level1)
 }
 
 /**
-* @tc.name: UpdateData001
-* @tc.desc: Update data with invalid params
-* @tc.type: FUNC
-*/
+ * @tc.name: UpdateData001
+ * @tc.desc: Update data with invalid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, UpdateData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "UpdateData001 begin.");
@@ -1660,10 +1626,10 @@ HWTEST_F(UdmfClientTest, UpdateData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: UpdateData002
-* @tc.desc: Update data with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: UpdateData002
+ * @tc.desc: Update data with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, UpdateData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "UpdateData002 begin.");
@@ -1695,17 +1661,17 @@ HWTEST_F(UdmfClientTest, UpdateData002, TestSize.Level1)
     ASSERT_NE(record2, nullptr);
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::PLAIN_TEXT);
-    auto plainText2 = static_cast<PlainText *>(record2.get());
+    auto plainText2 = static_cast<PlainText*>(record2.get());
     ASSERT_EQ(plainText2->GetContent(), "content");
 
     LOG_INFO(UDMF_TEST, "UpdateData002 end.");
 }
 
 /**
-* @tc.name: QueryData001
-* @tc.desc: Query data with invalid params
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryData001
+ * @tc.desc: Query data with invalid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryData001 begin.");
@@ -1733,10 +1699,10 @@ HWTEST_F(UdmfClientTest, QueryData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: QueryData002
-* @tc.desc: Query data with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryData002
+ * @tc.desc: Query data with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryData002 begin.");
@@ -1769,7 +1735,7 @@ HWTEST_F(UdmfClientTest, QueryData002, TestSize.Level1)
     ASSERT_NE(record2, nullptr);
     auto type = record2->GetType();
     ASSERT_EQ(type, UDType::PLAIN_TEXT);
-    auto plainText2 = static_cast<PlainText *>(record2.get());
+    auto plainText2 = static_cast<PlainText*>(record2.get());
     ASSERT_EQ(plainText2->GetContent(), "content1");
 
     UnifiedData data2;
@@ -1789,7 +1755,7 @@ HWTEST_F(UdmfClientTest, QueryData002, TestSize.Level1)
     ASSERT_NE(record2, nullptr);
     type = record2->GetType();
     ASSERT_EQ(type, UDType::PLAIN_TEXT);
-    plainText2 = static_cast<PlainText *>(record2.get());
+    plainText2 = static_cast<PlainText*>(record2.get());
     ASSERT_EQ(plainText2->GetContent(), "content2");
 
     unifiedDataSet.clear();
@@ -1803,10 +1769,10 @@ HWTEST_F(UdmfClientTest, QueryData002, TestSize.Level1)
 }
 
 /**
-* @tc.name: DeleteData001
-* @tc.desc: Delete data with invalid params
-* @tc.type: FUNC
-*/
+ * @tc.name: DeleteData001
+ * @tc.desc: Delete data with invalid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, DeleteData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "DeleteData001 begin.");
@@ -1834,10 +1800,10 @@ HWTEST_F(UdmfClientTest, DeleteData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: DeleteData002
-* @tc.desc: Delete data with valid params
-* @tc.type: FUNC
-*/
+ * @tc.name: DeleteData002
+ * @tc.desc: Delete data with valid params
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, DeleteData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "DeleteData002 begin.");
@@ -1882,10 +1848,10 @@ HWTEST_F(UdmfClientTest, DeleteData002, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData022
-* @tc.desc: Set two over 2MB record of data with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData022
+ * @tc.desc: Set two over 2MB record of data with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData022, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData022 begin.");
@@ -1921,10 +1887,10 @@ HWTEST_F(UdmfClientTest, SetData022, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData023
-* @tc.desc: Set 200MB record of data with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData023
+ * @tc.desc: Set 200MB record of data with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData023, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData023 begin.");
@@ -1961,10 +1927,10 @@ HWTEST_F(UdmfClientTest, SetData023, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetData024
-* @tc.desc: Set over 200MB record of data with valid params and get data
-* @tc.type: FUNC
-*/
+ * @tc.name: SetData024
+ * @tc.desc: Set over 200MB record of data with valid params and get data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, SetData024, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SetData024 begin.");
@@ -1997,10 +1963,10 @@ HWTEST_F(UdmfClientTest, SetData024, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetSummary003
-* @tc.desc: Get summary data
-* @tc.type: FUNC
-*/
+ * @tc.name: GetSummary003
+ * @tc.desc: Get summary data
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetSummary003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetSummary003 begin.");
@@ -2051,10 +2017,10 @@ HWTEST_F(UdmfClientTest, GetSummary003, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsRemoteData
-* @tc.desc: is remote data, result false: not remote data, true: remote data.
-* @tc.type: FUNC
-*/
+ * @tc.name: IsRemoteData
+ * @tc.desc: is remote data, result false: not remote data, true: remote data.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, IsRemoteData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsRemoteData001 begin.");
@@ -2092,10 +2058,10 @@ HWTEST_F(UdmfClientTest, IsRemoteData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetTypesLabels001
-* @tc.desc: test GetTypesLabels
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypesLabels001
+ * @tc.desc: test GetTypesLabels
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, GetTypesLabels001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypesLabels001 begin.");
@@ -2108,10 +2074,10 @@ HWTEST_F(UdmfClientTest, GetTypesLabels001, TestSize.Level1)
     PlainText plainText;
     plainText.SetDetails(details);
     std::shared_ptr<UnifiedRecord> record2 = std::make_shared<PlainText>(plainText);
-    std::vector<std::shared_ptr<UnifiedRecord>> records = {record1, record2};
+    std::vector<std::shared_ptr<UnifiedRecord>> records = { record1, record2 };
     data.AddRecords(records);
 
-    std::vector<std::string> types = {"general.text", "general.plain-text"};
+    std::vector<std::string> types = { "general.text", "general.plain-text" };
     ASSERT_EQ(data.GetTypesLabels(), types);
     ASSERT_EQ(data.HasType("general.text"), true);
     ASSERT_EQ(data.HasType("general.plain-text"), true);
@@ -2119,10 +2085,10 @@ HWTEST_F(UdmfClientTest, GetTypesLabels001, TestSize.Level1)
 }
 
 /**
-* @tc.name: QueryUDSData001
-* @tc.desc: QueryUDSData001
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryUDSData001
+ * @tc.desc: QueryUDSData001
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryUDSData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryUDSData001 begin.");
@@ -2158,10 +2124,10 @@ HWTEST_F(UdmfClientTest, QueryUDSData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: QueryUDSData002
-* @tc.desc: QueryUDSData002
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryUDSData002
+ * @tc.desc: QueryUDSData002
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryUDSData002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryUDSData002 begin.");
@@ -2222,10 +2188,10 @@ HWTEST_F(UdmfClientTest, QueryUDSData002, TestSize.Level1)
 }
 
 /**
-* @tc.name: QueryUDSData003
-* @tc.desc: QueryUDSData003
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryUDSData003
+ * @tc.desc: QueryUDSData003
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryUDSData003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryUDSData003 begin.");
@@ -2286,10 +2252,10 @@ HWTEST_F(UdmfClientTest, QueryUDSData003, TestSize.Level1)
 }
 
 /**
-* @tc.name: QueryUDSData004
-* @tc.desc: QueryUDSData004
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryUDSData004
+ * @tc.desc: QueryUDSData004
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryUDSData004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryUDSData004 begin.");
@@ -2350,10 +2316,10 @@ HWTEST_F(UdmfClientTest, QueryUDSData004, TestSize.Level1)
 }
 
 /**
-* @tc.name: QueryUDSData005
-* @tc.desc: QueryUDSData005
-* @tc.type: FUNC
-*/
+ * @tc.name: QueryUDSData005
+ * @tc.desc: QueryUDSData005
+ * @tc.type: FUNC
+ */
 HWTEST_F(UdmfClientTest, QueryUDSData005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "QueryUDSData005 begin.");
@@ -2424,4 +2390,4 @@ HWTEST_F(UdmfClientTest, QueryUDSData005, TestSize.Level1)
     ASSERT_EQ(std::get<int32_t>(obj2->value_["detail2"]), 1234);
     LOG_INFO(UDMF_TEST, "QueryUDSData005 end.");
 }
-} // OHOS::Test
+} // namespace OHOS::Test

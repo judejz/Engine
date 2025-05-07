@@ -55,23 +55,23 @@ private:
 };
 
 /* check condition related to argc/argv, return and logging. */
-#define CHECK_ARGS_RETURN_VOID(ctxt, condition, message)               \
-    do {                                                               \
-        if (!(condition)) {                                            \
-            (ctxt)->status = napi_invalid_arg;                         \
-            (ctxt)->error = std::string(message);                      \
-            ZLOGE("test (" #condition ") failed: " message);           \
-            return;                                                    \
-        }                                                              \
+#define CHECK_ARGS_RETURN_VOID(ctxt, condition, message)     \
+    do {                                                     \
+        if (!(condition)) {                                  \
+            (ctxt)->status = napi_invalid_arg;               \
+            (ctxt)->error = std::string(message);            \
+            ZLOGE("test (" #condition ") failed: " message); \
+            return;                                          \
+        }                                                    \
     } while (0)
 
-#define CHECK_STATUS_RETURN_VOID(ctxt, message)                        \
-    do {                                                               \
-        if ((ctxt)->status != napi_ok) {                               \
-            (ctxt)->error = std::string(message);                      \
-            ZLOGE("test (ctxt->status == napi_ok) failed: " message);  \
-            return;                                                    \
-        }                                                              \
+#define CHECK_STATUS_RETURN_VOID(ctxt, message)                       \
+    do {                                                              \
+        if ((ctxt)->status != napi_ok) {                              \
+            (ctxt)->error = std::string(message);                     \
+            ZLOGE("test (ctxt->status == napi_ok) failed: " message); \
+            return;                                                   \
+        }                                                             \
     } while (0)
 
 /* check condition, return and logging if condition not true. */
@@ -91,13 +91,13 @@ private:
         }                                                    \
     } while (0)
 
-#define ASSERT_CALL(env, theCall, object)                              \
-    do {                                                               \
-        if ((theCall) != napi_ok) {                                    \
-            delete (object);                                           \
-            GET_AND_THROW_LAST_ERROR((env));                           \
-            return nullptr;                                            \
-        }                                                              \
+#define ASSERT_CALL(env, theCall, object)    \
+    do {                                     \
+        if ((theCall) != napi_ok) {          \
+            delete (object);                 \
+            GET_AND_THROW_LAST_ERROR((env)); \
+            return nullptr;                  \
+        }                                    \
     } while (0)
 
 class NapiQueue {
@@ -132,7 +132,7 @@ private:
             }
         }
     };
-    static void GenerateOutput(AsyncContext &ctx, napi_value output);
+    static void GenerateOutput(AsyncContext& ctx, napi_value output);
 };
 } // namespace OHOS::DistributedData
 #endif // OHOS_NAPI_QUEUE_H

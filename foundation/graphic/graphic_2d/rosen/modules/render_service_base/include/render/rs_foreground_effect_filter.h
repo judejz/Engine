@@ -27,8 +27,7 @@ struct ForegroundEffectParam {
     Drawing::Rect src;
     Drawing::Rect dst;
 
-    ForegroundEffectParam(const Drawing::Rect& src, const Drawing::Rect& dst)
-        : src(src), dst(dst) {}
+    ForegroundEffectParam(const Drawing::Rect& src, const Drawing::Rect& dst) : src(src), dst(dst) {}
 };
 class RSB_EXPORT RSForegroundEffectFilter : public RSDrawingFilterOriginal {
 public:
@@ -39,8 +38,8 @@ public:
 
     bool IsValid() const override;
     std::string GetDescription() override;
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
     void PreProcess(std::shared_ptr<Drawing::Image> image) override {};
     void PostProcess(Drawing::Canvas& canvas) override {};
     float GetDirtyExtension() const;
@@ -53,10 +52,10 @@ public:
 
 private:
     float blurScale_ {};
-    float blurRadius_ {}; //kawase blur's blur radius
-    int numberOfPasses_{};
-    float radiusByPasses_{};
-    float unit_{};
+    float blurRadius_ {}; // kawase blur's blur radius
+    int numberOfPasses_ {};
+    float radiusByPasses_ {};
+    float unit_ {};
 
     static constexpr float BASE_BLUR_SCALE = 0.5f; // base downSample radio
     static constexpr uint32_t MAX_PASSES_LARGE_RADIUS = 7;

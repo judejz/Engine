@@ -24,20 +24,19 @@
 namespace DistributedDB {
 #ifdef USE_FFRT
 #define ADAPTER_AUTO_LOCK(n, m)
-#define ADAPTER_WAIT(x) ffrt::wait({x})
+#define ADAPTER_WAIT(x) ffrt::wait({ x })
 #else
 #define ADAPTER_AUTO_LOCK(n, m) std::lock_guard<decltype(m)> n(m)
 #define ADAPTER_WAIT(x) (void)(x)
 #endif
-using TaskHandle = void *;
-using Dependence = void *;
+using TaskHandle = void*;
+using Dependence = void*;
 class ConcurrentAdapter {
 public:
-    static int ScheduleTask(const TaskAction &action, Dependence inDeps = nullptr,
-        Dependence outDeps = nullptr);
-    static TaskHandle ScheduleTaskH(const TaskAction &action, Dependence inDeps = nullptr,
-        Dependence outDeps = nullptr);
+    static int ScheduleTask(const TaskAction& action, Dependence inDeps = nullptr, Dependence outDeps = nullptr);
+    static TaskHandle ScheduleTaskH(
+        const TaskAction& action, Dependence inDeps = nullptr, Dependence outDeps = nullptr);
 };
-}
+} // namespace DistributedDB
 
 #endif // CONCURRENT_ADAPTER_H

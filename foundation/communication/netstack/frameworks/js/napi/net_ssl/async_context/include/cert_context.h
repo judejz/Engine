@@ -24,30 +24,30 @@ class CertContext final : public BaseContext {
 public:
     CertContext() = delete;
 
-    CertContext(napi_env env, EventManager *manager);
+    CertContext(napi_env env, EventManager* manager);
 
     ~CertContext() override;
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
-    CertBlob *GetCertBlob();
+    CertBlob* GetCertBlob();
 
-    CertBlob *GetCertBlobClient();
+    CertBlob* GetCertBlobClient();
 
     [[nodiscard]] int32_t GetErrorCode() const override;
 
     [[nodiscard]] std::string GetErrorMessage() const override;
 
 private:
-    CertBlob *ParseCertBlobFromValue(napi_env env, napi_value value);
+    CertBlob* ParseCertBlobFromValue(napi_env env, napi_value value);
 
-    CertBlob *ParseCertBlobFromData(napi_env env, napi_value value, napi_value typeValue, napi_value dataValue);
+    CertBlob* ParseCertBlobFromData(napi_env env, napi_value value, napi_value typeValue, napi_value dataValue);
 
-    CertBlob *certBlob_;
+    CertBlob* certBlob_;
 
-    CertBlob *certBlobClient_;
+    CertBlob* certBlobClient_;
 };
 } // namespace OHOS::NetStack::Ssl
 

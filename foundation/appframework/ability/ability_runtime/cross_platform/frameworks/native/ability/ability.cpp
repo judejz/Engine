@@ -82,7 +82,7 @@ void Ability::OnForeground(const Want& want)
     DispatchLifecycleOnForeground(want);
 }
 
-void Ability::DispatchLifecycleOnForeground(const Want &want)
+void Ability::DispatchLifecycleOnForeground(const Want& want)
 {
     if (abilityLifecycleExecutor_ == nullptr) {
         HILOG_ERROR("Ability::OnForeground error. abilityLifecycleExecutor_ == nullptr.");

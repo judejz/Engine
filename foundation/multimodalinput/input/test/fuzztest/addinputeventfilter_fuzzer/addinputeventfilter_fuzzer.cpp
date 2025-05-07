@@ -24,7 +24,7 @@
 
 namespace OHOS {
 namespace MMI {
-void AddInputEventFilterFuzzTest(const uint8_t *data, size_t size)
+void AddInputEventFilterFuzzTest(const uint8_t* data, size_t size)
 {
     struct TestFilter : public IInputEventFilter {
         bool OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override
@@ -58,11 +58,11 @@ void AddInputEventFilterFuzzTest(const uint8_t *data, size_t size)
         MMI_HILOGE("Remove filter,success,filterId:%{public}d", filterId);
     }
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::MMI::AddInputEventFilterFuzzTest(data, size);

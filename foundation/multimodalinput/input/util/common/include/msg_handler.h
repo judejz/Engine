@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef MSG_HANDLER_H
 #define MSG_HANDLER_H
 
@@ -39,7 +39,7 @@ public:
     const std::string& GetDebugInfo() const
     {
         std::string str;
-        for (auto &it : callbacks_) {
+        for (auto& it : callbacks_) {
             str += std::to_string(it.first);
             str += ',';
         }
@@ -57,7 +57,7 @@ protected:
 
 protected:
     virtual ~MsgHandler() = default;
-    V *GetMsgCallback(K id)
+    V* GetMsgCallback(K id)
     {
         auto it = callbacks_.find(id);
         if (it == callbacks_.end()) {

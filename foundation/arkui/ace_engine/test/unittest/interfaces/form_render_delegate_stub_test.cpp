@@ -24,9 +24,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace {
-namespace {
-
-} // namespace
+namespace {} // namespace
 class FormRenderDelegateStubTest : public testing::Test {
 public:
     static void SetUpTestCase() {};
@@ -195,4 +193,4 @@ HWTEST_F(FormRenderDelegateStubTest, FormRenderDelegateStubTest_006, TestSize.Le
     EXPECT_EQ(renderDelegate.HandleOnGetRectRelativeToWindow(data, reply), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateStubTest_006 end";
 }
-}
+} // namespace OHOS::Ace

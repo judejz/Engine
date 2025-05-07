@@ -24,78 +24,68 @@
 #define IMG_IS_READY(x, p) (IMG_IS_OK(x) && IMG_NOT_NULL(p))
 
 #define IMG_NAPI_CHECK_RET_D(x, res, msg) \
-do \
-{ \
-    if (!(x)) \
-    { \
-        msg; \
-        return (res); \
-    } \
-} while (0)
+    do {                                  \
+        if (!(x)) {                       \
+            msg;                          \
+            return (res);                 \
+        }                                 \
+    } while (0)
 
 #define IMG_NAPI_CHECK_BUILD_ERROR(x, build, res, result) \
-do \
-{ \
-    if (!(x)) \
-    { \
-        build; \
-        { \
-            res; \
-        } \
-        return (result); \
-    } \
-} while (0)
+    do {                                                  \
+        if (!(x)) {                                       \
+            build;                                        \
+            {                                             \
+                res;                                      \
+            }                                             \
+            return (result);                              \
+        }                                                 \
+    } while (0)
 
 #define IMG_NAPI_CHECK_RET(x, res) \
-do \
-{ \
-    if (!(x)) \
-    { \
-        return (res); \
-    } \
-} while (0)
+    do {                           \
+        if (!(x)) {                \
+            return (res);          \
+        }                          \
+    } while (0)
 
-#define IMG_JS_ARGS(env, info, status, argc, argv, thisVar) \
-do \
-{ \
-    status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr); \
-} while (0)
+#define IMG_JS_ARGS(env, info, status, argc, argv, thisVar)                   \
+    do {                                                                      \
+        status = napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr); \
+    } while (0)
 
-#define IMG_JS_NO_ARGS(env, info, status, thisVar) \
-do \
-{ \
-    status = napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr); \
-} while (0)
+#define IMG_JS_NO_ARGS(env, info, status, thisVar)                                 \
+    do {                                                                           \
+        status = napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr); \
+    } while (0)
 
-#define IMG_CREATE_CREATE_ASYNC_WORK(env, status, workName, exec, complete, aContext, work) \
-do \
-{ \
-    napi_value _resource = nullptr; \
-    napi_create_string_utf8((env), (workName), NAPI_AUTO_LENGTH, &_resource); \
-    (status) = napi_create_async_work(env, nullptr, _resource, (exec), \
-            (complete), static_cast<void*>((aContext).get()), &(work)); \
-    if ((status) == napi_ok) { \
-        (status) = napi_queue_async_work((env), (work)); \
-        if ((status) == napi_ok) { \
-            (aContext).release(); \
-        } \
-    } \
-} while (0)
+#define IMG_CREATE_CREATE_ASYNC_WORK(env, status, workName, exec, complete, aContext, work)              \
+    do {                                                                                                 \
+        napi_value _resource = nullptr;                                                                  \
+        napi_create_string_utf8((env), (workName), NAPI_AUTO_LENGTH, &_resource);                        \
+        (status) = napi_create_async_work(                                                               \
+            env, nullptr, _resource, (exec), (complete), static_cast<void*>((aContext).get()), &(work)); \
+        if ((status) == napi_ok) {                                                                       \
+            (status) = napi_queue_async_work((env), (work));                                             \
+            if ((status) == napi_ok) {                                                                   \
+                (aContext).release();                                                                    \
+            }                                                                                            \
+        }                                                                                                \
+    } while (0)
 
 #define IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, workName, exec, complete, aContext, work, qos) \
-do \
-{ \
-    napi_value _resource = nullptr; \
-    napi_create_string_utf8((env), (workName), NAPI_AUTO_LENGTH, &_resource); \
-    (status) = napi_create_async_work(env, nullptr, _resource, (exec), \
-            (complete), static_cast<void*>((aContext).get()), &(work)); \
-    if ((status) == napi_ok) { \
-        (status) = napi_queue_async_work_with_qos((env), (work), (qos)); \
-        if ((status) == napi_ok) { \
-            (aContext).release(); \
-        } \
-    } \
-} while (0)
+    do {                                                                                                  \
+        napi_value _resource = nullptr;                                                                   \
+        napi_create_string_utf8((env), (workName), NAPI_AUTO_LENGTH, &_resource);                         \
+        (status) = napi_create_async_work(                                                                \
+            env, nullptr, _resource, (exec), (complete), static_cast<void*>((aContext).get()), &(work));  \
+        if ((status) == napi_ok) {                                                                        \
+            (status) = napi_queue_async_work_with_qos((env), (work), (qos));                              \
+            if ((status) == napi_ok) {                                                                    \
+                (aContext).release();                                                                     \
+            }                                                                                             \
+        }                                                                                                 \
+    } while (0)
 
 #define IMG_ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
 
@@ -109,14 +99,14 @@ do \
 #define CREATE_NAPI_INT32(value, root) ImageNapiUtils::CreateNapiInt32(env, (value), (root))
 #define CREATE_NAPI_DOUBLE(value, root) ImageNapiUtils::CreateNapiDouble(env, (value), (root))
 
-#define STATIC_EXEC_FUNC(name) static void name ## Exec(napi_env env, void *data)
-#define STATIC_COMPLETE_FUNC(name) static void name ## Complete(napi_env env, napi_status status, void *data)
-#define STATIC_NAPI_VALUE_FUNC(name) static napi_value name ## NapiValue(napi_env env, void *data, void *ptr)
+#define STATIC_EXEC_FUNC(name) static void name##Exec(napi_env env, void* data)
+#define STATIC_COMPLETE_FUNC(name) static void name##Complete(napi_env env, napi_status status, void* data)
+#define STATIC_NAPI_VALUE_FUNC(name) static napi_value name##NapiValue(napi_env env, void* data, void* ptr)
 
 #define DECORATOR_HILOG(op, fmt, args...) \
-do { \
-    op(LOG_CORE, fmt, ##args); \
-} while (0)
+    do {                                  \
+        op(LOG_CORE, fmt, ##args);        \
+    } while (0)
 
 #define IMAGE_ERR(fmt, ...) DECORATOR_HILOG(HILOG_ERROR, fmt, ##__VA_ARGS__)
 #ifdef IMAGE_DEBUG_FLAG
@@ -139,22 +129,21 @@ namespace OHOS {
 namespace Media {
 class ImageNapiUtils {
 public:
-    static bool GetBufferByName(napi_env env, napi_value root, const char* name, void **res, size_t* len);
-    static bool GetUint32ByName(napi_env env, napi_value root, const char* name, uint32_t *res);
-    static bool GetInt32ByName(napi_env env, napi_value root, const char* name, int32_t *res);
-    static bool GetDoubleByName(napi_env env, napi_value root, const char* name, double *res);
-    static bool GetBoolByName(napi_env env, napi_value root, const char* name, bool *res);
-    static bool GetNodeByName(napi_env env, napi_value root, const char* name, napi_value *res);
-    static bool GetUtf8String(napi_env env, napi_value root, std::string &res, bool eof = true);
+    static bool GetBufferByName(napi_env env, napi_value root, const char* name, void** res, size_t* len);
+    static bool GetUint32ByName(napi_env env, napi_value root, const char* name, uint32_t* res);
+    static bool GetInt32ByName(napi_env env, napi_value root, const char* name, int32_t* res);
+    static bool GetDoubleByName(napi_env env, napi_value root, const char* name, double* res);
+    static bool GetBoolByName(napi_env env, napi_value root, const char* name, bool* res);
+    static bool GetNodeByName(napi_env env, napi_value root, const char* name, napi_value* res);
+    static bool GetUtf8String(napi_env env, napi_value root, std::string& res, bool eof = true);
     static napi_valuetype getType(napi_env env, napi_value root);
-    static bool CreateArrayBuffer(napi_env env, void* src, size_t srcLen, napi_value *res);
-    static bool CreateNapiInt32(napi_env env, int32_t value, napi_value &root);
-    static bool CreateNapiDouble(napi_env env, double value, napi_value &root);
-    static bool ParseImageCreatorReceiverArgs(napi_env env, size_t argc,
-        napi_value argv[], int32_t args[], std::string &errMsg);
+    static bool CreateArrayBuffer(napi_env env, void* src, size_t srcLen, napi_value* res);
+    static bool CreateNapiInt32(napi_env env, int32_t value, napi_value& root);
+    static bool CreateNapiDouble(napi_env env, double value, napi_value& root);
+    static bool ParseImageCreatorReceiverArgs(
+        napi_env env, size_t argc, napi_value argv[], int32_t args[], std::string& errMsg);
     static void HicheckerReport();
-    static void CreateErrorObj(napi_env env, napi_value &errorObj,
-        const int32_t errCode, const std::string errMsg);
+    static void CreateErrorObj(napi_env env, napi_value& errorObj, const int32_t errCode, const std::string errMsg);
     static napi_value ThrowExceptionError(napi_env env, const int32_t errCode, const std::string errMsg);
 };
 } // namespace Media

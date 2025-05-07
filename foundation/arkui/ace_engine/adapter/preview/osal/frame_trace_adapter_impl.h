@@ -25,6 +25,5 @@ public:
     FrameTraceAadpterImpl() = default;
     ~FrameTraceAdapterImpl() override = default;
 };
-}
+} // namespace OHOS::Ace
 #endif
-

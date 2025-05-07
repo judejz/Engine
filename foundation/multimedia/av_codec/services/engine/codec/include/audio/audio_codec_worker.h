@@ -31,11 +31,11 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioCodecWorker : public NoCopyable {
 public:
-    AudioCodecWorker(const std::shared_ptr<AudioBaseCodec> &codec, const std::shared_ptr<AVCodecCallback> &callback);
+    AudioCodecWorker(const std::shared_ptr<AudioBaseCodec>& codec, const std::shared_ptr<AVCodecCallback>& callback);
 
     ~AudioCodecWorker();
 
-    bool PushInputData(const uint32_t &index);
+    bool PushInputData(const uint32_t& index);
 
     bool Configure();
 
@@ -53,18 +53,18 @@ public:
 
     std::shared_ptr<AudioBuffersManager> GetOutputBuffer() const noexcept;
 
-    std::shared_ptr<AudioBufferInfo> GetOutputBufferInfo(const uint32_t &index) const noexcept;
+    std::shared_ptr<AudioBufferInfo> GetOutputBufferInfo(const uint32_t& index) const noexcept;
 
-    std::shared_ptr<AudioBufferInfo> GetInputBufferInfo(const uint32_t &index) const noexcept;
+    std::shared_ptr<AudioBufferInfo> GetInputBufferInfo(const uint32_t& index) const noexcept;
 
 private:
     void ProduceInputBuffer();
     void ConsumerOutputBuffer();
     void Dispose();
     bool Begin();
-    bool HandInputBuffer(int32_t &ret);
-    void ReleaseOutputBuffer(const uint32_t &index, const int32_t &ret);
-    void SetFirstAndEosStatus(std::shared_ptr<AudioBufferInfo> &outBuffer, bool isEos, uint32_t index);
+    bool HandInputBuffer(int32_t& ret);
+    void ReleaseOutputBuffer(const uint32_t& index, const int32_t& ret);
+    void SetFirstAndEosStatus(std::shared_ptr<AudioBufferInfo>& outBuffer, bool isEos, uint32_t index);
     void ReleaseAllInBufferQueue();
     void ReleaseAllInBufferAvaQueue();
     void ResetTask();

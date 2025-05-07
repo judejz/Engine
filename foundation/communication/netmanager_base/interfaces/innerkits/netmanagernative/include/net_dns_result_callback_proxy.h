@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef  NET_DNS_RESULT_CALLBACK_PROXY_H
-#define  NET_DNS_RESULT_CALLBACK_PROXY_H
+#ifndef NET_DNS_RESULT_CALLBACK_PROXY_H
+#define NET_DNS_RESULT_CALLBACK_PROXY_H
 
 #include "iremote_proxy.h"
 #include "i_net_dns_result_callback.h"
@@ -22,7 +22,7 @@ namespace OHOS {
 namespace NetsysNative {
 class NetDnsResultCallbackProxy : public IRemoteProxy<INetDnsResultCallback> {
 public:
-    explicit NetDnsResultCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NetDnsResultCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetDnsResultCallbackProxy() = default;
 
     int32_t OnDnsResultReport(uint32_t size, const std::list<NetDnsResultReport>) override;

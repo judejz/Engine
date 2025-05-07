@@ -23,28 +23,28 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const int MAX_TEST_KEY_SIZE = 1024;
-    const int MAX_TEST_VAL_SIZE = 4194304;
+const int MAX_TEST_KEY_SIZE = 1024;
+const int MAX_TEST_VAL_SIZE = 4194304;
 
-    // select result index for the item for sync database
-    const int SYNC_RES_KEY_INDEX = 0;
-    const int SYNC_RES_VAL_INDEX = 1;
-    const int SYNC_RES_TIME_INDEX = 2;
-    const int SYNC_RES_FLAG_INDEX = 3;
-    const int SYNC_RES_HASH_KEY_INDEX = 6;
+// select result index for the item for sync database
+const int SYNC_RES_KEY_INDEX = 0;
+const int SYNC_RES_VAL_INDEX = 1;
+const int SYNC_RES_TIME_INDEX = 2;
+const int SYNC_RES_FLAG_INDEX = 3;
+const int SYNC_RES_HASH_KEY_INDEX = 6;
 
-    const std::string SYNC_DATA_DEFAULT_SQL = "select * from SYNC_DATA;";
-}
+const std::string SYNC_DATA_DEFAULT_SQL = "select * from SYNC_DATA;";
+} // namespace
 
 /**
-  * @tc.name: GetSyncData001
-  * @tc.desc: To test the function of querying the data in the time stamp range in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetSyncData001
+ * @tc.desc: To test the function of querying the data in the time stamp range in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     /**
      * @tc.steps:step1. Obtain the data within the time stamp range
@@ -72,19 +72,19 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData001(SQLiteSin
     EXPECT_EQ(DistributedDBToolsUnitTest::GetSyncDataTest(inputArg, store, vect, token), E_OK);
 
     EXPECT_EQ(token, nullptr);
-    DataItem item = {key1, value1, 0, 0};
+    DataItem item = { key1, value1, 0, 0 };
     EXPECT_EQ(DistributedDBToolsUnitTest::IsItemValueExist(item, vect), true);
 }
 
 /**
-  * @tc.name: GetSyncData002
-  * @tc.desc: Test the function that the database does not query the data in the time stamp range.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData002(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetSyncData002
+ * @tc.desc: Test the function that the database does not query the data in the time stamp range.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData002(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     /**
      * @tc.steps:step1. Obtain the data within the time stamp range
@@ -115,15 +115,15 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData002(SQLiteSin
 }
 
 /**
-  * @tc.name: GetSyncData003
-  * @tc.desc: To test the function of querying data when the timestamp range
-  *  in the data obtaining interface is invalid.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData003(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetSyncData003
+ * @tc.desc: To test the function of querying data when the timestamp range
+ *  in the data obtaining interface is invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData003(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     /**
      * @tc.steps:step1. Obtain the data within the time stamp range
@@ -133,7 +133,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData003(SQLiteSin
     IOption option;
     option.dataType = IOption::SYNC_DATA;
     Timestamp timeBegin = 1000; // random
-    Timestamp timeEnd  = 700; // random
+    Timestamp timeEnd = 700;    // random
     std::vector<DataItem> vect;
     ContinueToken token = nullptr;
     SyncInputArg inputArg1(timeBegin, timeEnd, MAX_TEST_VAL_SIZE);
@@ -159,14 +159,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData003(SQLiteSin
 }
 
 /**
-  * @tc.name: GetSyncData004
-  * @tc.desc: To the test database Subcon reading, a large number of data records exist in the time stamp range.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData004(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetSyncData004
+ * @tc.desc: To the test database Subcon reading, a large number of data records exist in the time stamp range.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData004(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     Key key;
     Value value;
@@ -174,7 +174,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData004(SQLiteSin
     option.dataType = IOption::SYNC_DATA;
     // The test assumes that there are ten data records
     for (int i = 0; i < 10; i++) {
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key, 100 + i); // random size
+        DistributedDBToolsUnitTest::GetRandomKeyValue(key, 100 + i);    // random size
         DistributedDBToolsUnitTest::GetRandomKeyValue(value, 9900 + i); // random size
         EXPECT_EQ(connection->Put(option, key, value), E_OK);
     }
@@ -218,26 +218,26 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData004(SQLiteSin
     } while (true);
     EXPECT_EQ(token, nullptr);
     EXPECT_EQ(countNum, 10UL); // 10 entries
-    EXPECT_EQ(count, 4); // 4 blocks
+    EXPECT_EQ(count, 4);       // 4 blocks
 }
 
 /**
-  * @tc.name: GetSyncData005
-  * @tc.desc: In the test database, if a large number of data records exist
-  *  in the time stamp range, a packet is read successfully.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData005(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetSyncData005
+ * @tc.desc: In the test database, if a large number of data records exist
+ *  in the time stamp range, a packet is read successfully.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData005(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     Key key;
     Value value;
     IOption option;
     option.dataType = IOption::SYNC_DATA;
-    for (int i = 0; i < 10; i++) { // 10 entries
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key, 100 + i); // about 100 byte
+    for (int i = 0; i < 10; i++) {                                      // 10 entries
+        DistributedDBToolsUnitTest::GetRandomKeyValue(key, 100 + i);    // about 100 byte
         DistributedDBToolsUnitTest::GetRandomKeyValue(value, 9900 + i); // about 9900 byte
         EXPECT_EQ(connection->Put(option, key, value), E_OK);
     }
@@ -260,15 +260,15 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData005(SQLiteSin
 }
 
 /**
-  * @tc.name: GetSyncData006
-  * @tc.desc: To test the function of reading data when the time stamp range in the database
-  *  is greater than the value of blockSize.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData006(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetSyncData006
+ * @tc.desc: To test the function of reading data when the time stamp range in the database
+ *  is greater than the value of blockSize.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData006(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     Key key;
     Value value;
@@ -293,19 +293,19 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetSyncData006(SQLiteSin
     EXPECT_EQ(DistributedDBToolsUnitTest::GetSyncDataTest(inputArg, store, dataItems, token), E_OK);
 
     EXPECT_EQ(token, nullptr);
-    DataItem item = {key, value, 0, 0};
+    DataItem item = { key, value, 0, 0 };
     EXPECT_EQ(DistributedDBToolsUnitTest::IsItemValueExist(item, dataItems), true);
 }
 
 /**
-  * @tc.name: PutSyncData001
-  * @tc.desc: To test the function of synchronizing the new data of the remote device that synchronizes the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: PutSyncData001
+ * @tc.desc: To test the function of synchronizing the new data of the remote device that synchronizes the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -313,7 +313,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData001(SQLiteSin
     store->GetMaxTimestamp(timeBegin);
     Key key1;
     Value value1;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key1, 13); // random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key1, 13);   // random size
     DistributedDBToolsUnitTest::GetRandomKeyValue(value1, 20); // random size
 
     /**
@@ -371,7 +371,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData001(SQLiteSin
     EXPECT_EQ(connection->Get(option, key1, valueRead), E_OK);
     EXPECT_EQ(DistributedDBToolsUnitTest::IsValueEqual(item1.value, valueRead), true);
 
-    DistributedDBToolsUnitTest::GetRandomKeyValue(item1.key, 35); // random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(item1.key, 35);   // random size
     DistributedDBToolsUnitTest::GetRandomKeyValue(item1.value, 47); // random size
     vect.clear();
     vect.push_back(item1);
@@ -392,15 +392,15 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData001(SQLiteSin
 }
 
 /**
-  * @tc.name: PutSyncData002
-  * @tc.desc: To test the function of synchronizing data from the remote device
-  *  to the local device after the data is deleted from the remote device.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData002(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: PutSyncData002
+ * @tc.desc: To test the function of synchronizing data from the remote device
+ *  to the local device after the data is deleted from the remote device.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData002(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -408,7 +408,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData002(SQLiteSin
     store->GetMaxTimestamp(timeBegin);
     Key key1;
     Value value1;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key1, 37); // random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key1, 37);   // random size
     DistributedDBToolsUnitTest::GetRandomKeyValue(value1, 19); // random size
 
     /**
@@ -466,7 +466,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData002(SQLiteSin
     EXPECT_EQ(connection->Get(option, key1, valueRead), -E_NOT_FOUND);
 
     // put remote deleted data which not existed locally.
-    DistributedDBToolsUnitTest::GetRandomKeyValue(item1.key, 35); // random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(item1.key, 35);   // random size
     DistributedDBToolsUnitTest::GetRandomKeyValue(item1.value, 47); // random size
     vect.clear();
     vect.push_back(item1);
@@ -476,15 +476,15 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData002(SQLiteSin
 }
 
 /**
-  * @tc.name: PutSyncData003
-  * @tc.desc: To test the function of synchronizing the mixed data of the added
-  *  and deleted data from the remote device to the local device.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData003(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: PutSyncData003
+ * @tc.desc: To test the function of synchronizing the mixed data of the added
+ *  and deleted data from the remote device to the local device.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData003(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -507,7 +507,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData003(SQLiteSin
      *  through the PutSyncData interface.
      * @tc.expected: step1. Return OK.
      */
-    std::vector<DataItem> vect = {dataItem1, dataItem2};
+    std::vector<DataItem> vect = { dataItem1, dataItem2 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -527,7 +527,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData003(SQLiteSin
      * @tc.expected: step3. The PutSyncData returns OK.
      */
     DataItem dataItem3 = dataItem1;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(dataItem3.key, 38); // random size
+    DistributedDBToolsUnitTest::GetRandomKeyValue(dataItem3.key, 38);   // random size
     DistributedDBToolsUnitTest::GetRandomKeyValue(dataItem3.value, 27); // random size
 
     DataItem dataItem4 = dataItem1;
@@ -535,7 +535,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData003(SQLiteSin
     dataItem4.timestamp += 1;
     dataItem4.writeTimestamp = dataItem4.timestamp;
     DistributedDBToolsUnitTest::CalcHash(dataItem1.key, dataItem4.key);
-    vect = {dataItem4, dataItem3};
+    vect = { dataItem4, dataItem3 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -555,27 +555,27 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::PutSyncData003(SQLiteSin
 }
 
 /**
-  * @tc.name: PutMetaData001
-  * @tc.desc: Test metadata insertion and modification.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::PutMetaData001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: PutMetaData001
+ * @tc.desc: Test metadata insertion and modification.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::PutMetaData001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     TestMetaDataPutAndGet(store, connection);
 }
 
 /**
-  * @tc.name: GetMetaData001
-  * @tc.desc: To test the function of reading the metadata of a key in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetMetaData001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetMetaData001
+ * @tc.desc: To test the function of reading the metadata of a key in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetMetaData001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     /**
      * @tc.steps:step1. Use GetMetaData in NaturalStore to obtain the value of key1.
@@ -586,14 +586,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetMetaData001(SQLiteSin
 }
 
 /**
-  * @tc.name: DeleteMetaData001
-  * @tc.desc: To test the function of deleting the metadata with prefix key in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteMetaData001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: DeleteMetaData001
+ * @tc.desc: To test the function of deleting the metadata with prefix key in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteMetaData001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     /**
      * @tc.steps:step1. Put 2 mete data with prefix key 'a', 2 meta data with prefix key 'b'.
@@ -604,14 +604,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteMetaData001(SQLite
 }
 
 /**
-  * @tc.name: GetCurrentMaxTimestamp001
-  * @tc.desc: To test the function of obtaining the maximum timestamp when a record exists in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetCurrentMaxTimestamp001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: GetCurrentMaxTimestamp001
+ * @tc.desc: To test the function of obtaining the maximum timestamp when a record exists in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetCurrentMaxTimestamp001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     Key key1;
     Value value1;
@@ -649,13 +649,13 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetCurrentMaxTimestamp00
 }
 
 /**
-  * @tc.name: GetCurrentMaxTimestamp002
-  * @tc.desc: Obtain the maximum timestamp when no record exists in the test record library.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::GetCurrentMaxTimestamp002(SQLiteSingleVerNaturalStore *&store)
+ * @tc.name: GetCurrentMaxTimestamp002
+ * @tc.desc: Obtain the maximum timestamp when no record exists in the test record library.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::GetCurrentMaxTimestamp002(SQLiteSingleVerNaturalStore*& store)
 {
     /**
      * @tc.steps:step1. Obtains the maximum timestamp in the current database record.
@@ -667,14 +667,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::GetCurrentMaxTimestamp00
 }
 
 /**
-  * @tc.name: LocalDatabaseOperate001
-  * @tc.desc: Test the function of inserting data in the local database of the NaturalStore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: LocalDatabaseOperate001
+ * @tc.desc: Test the function of inserting data in the local database of the NaturalStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
@@ -682,14 +682,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate001(
 }
 
 /**
-  * @tc.name: LocalDatabaseOperate002
-  * @tc.desc: Test the function of deleting data from the local database of the NaturalStore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate002(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: LocalDatabaseOperate002
+ * @tc.desc: Test the function of deleting data from the local database of the NaturalStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate002(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
@@ -697,14 +697,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate002(
 }
 
 /**
-  * @tc.name: LocalDatabaseOperate003
-  * @tc.desc: To test the function of reading data from the local database of the NaturalStore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate003(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: LocalDatabaseOperate003
+ * @tc.desc: To test the function of reading data from the local database of the NaturalStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate003(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
@@ -712,14 +712,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::LocalDatabaseOperate003(
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate001
-  * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate001
+ * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -727,14 +727,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate001(S
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate002
-  * @tc.desc: test the put operation after data synced from other devices.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate002(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate002
+ * @tc.desc: test the put operation after data synced from other devices.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate002(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -748,7 +748,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate002(S
     /**
      * @tc.steps: step1/2. Add a remote synchronization data record. (key1, value1).
      */
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -777,14 +777,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate002(S
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate003
-  * @tc.desc: test the delete operation in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate003(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate003
+ * @tc.desc: test the delete operation in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate003(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -792,14 +792,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate003(S
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate004
-  * @tc.desc: test the delete for the data from other devices in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate004(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate004
+ * @tc.desc: test the delete for the data from other devices in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate004(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -810,7 +810,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate004(S
     dataItem1.writeTimestamp = dataItem1.timestamp;
     dataItem1.flag = 0;
 
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -839,14 +839,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate004(S
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate005
-  * @tc.desc: test the reading for sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate005(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate005
+ * @tc.desc: test the reading for sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate005(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -854,14 +854,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate005(S
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate006
-  * @tc.desc: test the get entries for sync database
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate006(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: SyncDatabaseOperate006
+ * @tc.desc: test the get entries for sync database
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate006(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -915,14 +915,14 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::SyncDatabaseOperate006(S
 }
 
 /**
-  * @tc.name: ClearRemoteData001
-  * @tc.desc: test the clear data synced from the remote by device.
-  * @tc.type: FUNC
-  * @tc.require: AR000CIFDA AR000CQS3T
-  * @tc.author: wangbingquan
-  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::ClearRemoteData001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+ * @tc.name: ClearRemoteData001
+ * @tc.desc: test the clear data synced from the remote by device.
+ * @tc.type: FUNC
+ * @tc.require: AR000CIFDA AR000CQS3T
+ * @tc.author: wangbingquan
+ */
+void DistributedDBStorageSingleVerNaturalStoreTestCase::ClearRemoteData001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -943,7 +943,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::ClearRemoteData001(SQLit
     /**
      * @tc.steps: step1. New data is inserted to the B end of the device. [keyB, valueB].
      */
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceA"), E_OK);
 
     /**
@@ -991,8 +991,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::ClearRemoteData001(SQLit
  * @tc.require: AR000CKRTC AR000CQE0D
  * @tc.author: sunpeng
  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue001(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue001(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // StoreID::TestGeneralNB
     IOption option;
@@ -1021,7 +1021,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue001(SQ
     int numSelect = GetRawSyncData(url, SYNC_DATA_DEFAULT_SQL, vecSyncData);
 
     bool isFound = false;
-    EXPECT_EQ(numSelect, 2);  // 2 as entry size
+    EXPECT_EQ(numSelect, 2); // 2 as entry size
     isFound = IsSqlinteExistKey(vecSyncData, KEY_1);
     EXPECT_EQ(isFound, false);
     isFound = IsSqlinteExistKey(vecSyncData, KEY_2);
@@ -1036,7 +1036,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue001(SQ
  * @tc.author: sunpeng
  */
 void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyValue001(
-    SQLiteSingleVerNaturalStore *&store, SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // StoreID::TestGeneralNB
     IOption option;
@@ -1060,7 +1060,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
     int numSelect = GetRawSyncData(url, SYNC_DATA_DEFAULT_SQL, vecSyncData);
 
     bool isFound = false;
-    EXPECT_EQ(numSelect, 2);  // 2 as entry size
+    EXPECT_EQ(numSelect, 2); // 2 as entry size
     isFound = IsSqlinteExistKey(vecSyncData, KEY_1);
     EXPECT_EQ(isFound, false);
     isFound = IsSqlinteExistKey(vecSyncData, KEY_2);
@@ -1079,8 +1079,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
  * @tc.require: AR000CKRTC AR000CQE0D
  * @tc.author: sunpeng
  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue002(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue002(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -1116,7 +1116,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue002(SQ
     std::vector<SyncData> vecSyncData;
     int numSelect = GetRawSyncData(url, SYNC_DATA_DEFAULT_SQL, vecSyncData);
 
-    EXPECT_EQ(numSelect, 2);  // 2 as entry size
+    EXPECT_EQ(numSelect, 2); // 2 as entry size
 }
 
 /**
@@ -1126,8 +1126,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue002(SQ
  * @tc.require: AR000CKRTC AR000CQE0D
  * @tc.author: sunpeng
  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue003(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue003(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -1164,7 +1164,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue003(SQ
     dataItem2.timestamp = timestamp + 100UL; // bigger than current timestamp
     dataItem2.writeTimestamp = dataItem2.timestamp;
     dataItem2.flag = 0;
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
 
     /**
      * @tc.steps: step3. Get a new data from remote device B , key1, value3,
@@ -1209,8 +1209,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue003(SQ
  * @tc.require: AR000CKRTC AR000CQE0D
  * @tc.author: sunpeng
  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue004(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue004(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // pre-set data
     IOption option;
@@ -1229,7 +1229,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue004(SQ
      *  pull the action of key1 to local.
      */
     DistributedDBToolsUnitTest::CalcHash(KV_ENTRY_1.key, dataItem1.key);
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -1259,7 +1259,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue004(SQ
  * @tc.author: sunpeng
  */
 void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyValue004(
-    SQLiteSingleVerNaturalStore *&store, SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // pre-set data
     IOption option;
@@ -1278,7 +1278,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
      *  pull the action of key1 to local.
      */
     DistributedDBToolsUnitTest::CalcHash(KV_ENTRY_1.key, dataItem1.key);
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -1304,8 +1304,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
  * @tc.require: AR000CKRTC AR000CQE0D
  * @tc.author: sunpeng
  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue005(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue005(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // pre-set data
     IOption option;
@@ -1326,7 +1326,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue005(SQ
      *  pull the action of key1 to local.
      */
     DistributedDBToolsUnitTest::CalcHash(KV_ENTRY_1.key, dataItem1.key);
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -1349,7 +1349,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue005(SQ
     std::vector<SyncData> vecSyncData;
     int numSelect = GetRawSyncData(url, SYNC_DATA_DEFAULT_SQL, vecSyncData);
 
-    EXPECT_EQ(numSelect, 2);  // 2 as entry size
+    EXPECT_EQ(numSelect, 2); // 2 as entry size
     bool isFound = IsSqlinteExistKey(vecSyncData, KEY_1);
     EXPECT_EQ(isFound, true);
 }
@@ -1362,7 +1362,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue005(SQ
  * @tc.author: sunpeng
  */
 void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyValue005(
-    SQLiteSingleVerNaturalStore *&store, SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // pre-set data
     IOption option;
@@ -1383,7 +1383,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
      *  pull the action of key1 to local.
      */
     DistributedDBToolsUnitTest::CalcHash(KV_ENTRY_1.key, dataItem1.key);
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -1399,7 +1399,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
     std::vector<SyncData> vecSyncData;
     int numSelect = GetRawSyncData(url, SYNC_DATA_DEFAULT_SQL, vecSyncData);
 
-    EXPECT_EQ(numSelect, 2);  // 2 as entry size
+    EXPECT_EQ(numSelect, 2); // 2 as entry size
     bool isFound = IsSqlinteExistKey(vecSyncData, KEY_1);
     EXPECT_EQ(isFound, true);
 
@@ -1416,8 +1416,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::MemoryDbDeleteUserKeyVal
  * @tc.require: AR000CKRTC AR000CQE0D
  * @tc.author: sunpeng
  */
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, const std::string &url)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, const std::string& url)
 {
     // pre-set data
     IOption option;
@@ -1436,7 +1436,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(SQ
      * @tc.steps: step1. Remote device B sync deletes data key1 and pushes to local.
      */
     DistributedDBToolsUnitTest::CalcHash(KV_ENTRY_1.key, dataItem1.key);
-    std::vector<DataItem> vect = {dataItem1};
+    std::vector<DataItem> vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceB"), E_OK);
 
     /**
@@ -1455,7 +1455,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(SQ
      * @tc.steps: step3. Remote device C syncs new data (key1, value2),
      *  timestamp is less than delete timestamp, to local.
      */
-    vect = {dataItem1};
+    vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceC"), E_OK);
 
     /**
@@ -1471,7 +1471,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(SQ
      * @tc.steps: step5. Remote device C syncs new data (key1, value2),
      *  timestamp is bigger than delete timestamp, to local.
      */
-    vect = {dataItem1};
+    vect = { dataItem1 };
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, vect, "deviceD"), E_OK);
 
     /**
@@ -1493,8 +1493,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(SQ
 
 // param [in] dbName:Database name,strSql: The sql statement executed,[out],vecSyncData:SYNC_DATA table data
 // Real query sync-DATA table data via sqlite. return query data row number
-int DistributedDBStorageSingleVerNaturalStoreTestCase::GetRawSyncData(const std::string &dbName,
-    const std::string &strSql, std::vector<SyncData> &vecSyncData)
+int DistributedDBStorageSingleVerNaturalStoreTestCase::GetRawSyncData(
+    const std::string& dbName, const std::string& strSql, std::vector<SyncData>& vecSyncData)
 {
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE;
     flag |= SQLITE_OPEN_CREATE;
@@ -1505,7 +1505,7 @@ int DistributedDBStorageSingleVerNaturalStoreTestCase::GetRawSyncData(const std:
         return -nResult;
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
 
     nResult = sqlite3_prepare(db, strSql.c_str(), -1, &statement, NULL);
     if (nResult != SQLITE_OK) {
@@ -1515,7 +1515,7 @@ int DistributedDBStorageSingleVerNaturalStoreTestCase::GetRawSyncData(const std:
 
     while (sqlite3_step(statement) == SQLITE_ROW) {
         SyncData stuSyncData;
-        const uint8_t *blobValue = static_cast<const uint8_t *>(sqlite3_column_blob(statement, SYNC_RES_KEY_INDEX));
+        const uint8_t* blobValue = static_cast<const uint8_t*>(sqlite3_column_blob(statement, SYNC_RES_KEY_INDEX));
         int valueLength = sqlite3_column_bytes(statement, SYNC_RES_KEY_INDEX);
         if (blobValue == nullptr) {
             stuSyncData.key.clear();
@@ -1524,12 +1524,12 @@ int DistributedDBStorageSingleVerNaturalStoreTestCase::GetRawSyncData(const std:
             stuSyncData.key.assign(blobValue, blobValue + valueLength);
         }
 
-        blobValue = static_cast<const uint8_t *>(sqlite3_column_blob(statement, SYNC_RES_HASH_KEY_INDEX));
+        blobValue = static_cast<const uint8_t*>(sqlite3_column_blob(statement, SYNC_RES_HASH_KEY_INDEX));
         valueLength = sqlite3_column_bytes(statement, SYNC_RES_HASH_KEY_INDEX);
         stuSyncData.hashKey.resize(valueLength);
         stuSyncData.hashKey.assign(blobValue, blobValue + valueLength);
 
-        blobValue = static_cast<const uint8_t *>(sqlite3_column_blob(statement, SYNC_RES_VAL_INDEX));
+        blobValue = static_cast<const uint8_t*>(sqlite3_column_blob(statement, SYNC_RES_VAL_INDEX));
         valueLength = sqlite3_column_bytes(statement, SYNC_RES_VAL_INDEX);
         if (blobValue == nullptr) {
             stuSyncData.value.clear();
@@ -1550,10 +1550,10 @@ int DistributedDBStorageSingleVerNaturalStoreTestCase::GetRawSyncData(const std:
 }
 
 // @Real query sync-DATA table by key, judge is exist.
-bool DistributedDBStorageSingleVerNaturalStoreTestCase::IsSqlinteExistKey(const std::vector<SyncData> &vecSyncData,
-    const std::vector<uint8_t> &key)
+bool DistributedDBStorageSingleVerNaturalStoreTestCase::IsSqlinteExistKey(
+    const std::vector<SyncData>& vecSyncData, const std::vector<uint8_t>& key)
 {
-    for (const auto &iter : vecSyncData) {
+    for (const auto& iter : vecSyncData) {
         if (key == iter.key) {
             return true;
         }
@@ -1561,8 +1561,8 @@ bool DistributedDBStorageSingleVerNaturalStoreTestCase::IsSqlinteExistKey(const 
     return false;
 }
 
-void DistributedDBStorageSingleVerNaturalStoreTestCase::TestMetaDataPutAndGet(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::TestMetaDataPutAndGet(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     Key key1;
     Value value1;
@@ -1652,7 +1652,7 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::TestMetaDataPutAndGet(SQ
      * @tc.steps:step11. Delete key1 and key2 successfully.
      * @tc.expected: step11. Cannot find key1 and key2 in DB anymore.
      */
-    EXPECT_EQ(store->DeleteMetaData(std::vector<Key> {key1, key2}), E_OK);
+    EXPECT_EQ(store->DeleteMetaData(std::vector<Key> { key1, key2 }), E_OK);
     EXPECT_EQ(store->GetMetaData(key1, valueRead), -E_NOT_FOUND);
     EXPECT_EQ(store->GetMetaData(key2, valueRead), -E_NOT_FOUND);
 
@@ -1666,8 +1666,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::TestMetaDataPutAndGet(SQ
     store->ReleaseHandle(handle);
 }
 
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonPutOperate(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, IOption option)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonPutOperate(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, IOption option)
 {
     Key key1;
     Value value1;
@@ -1757,8 +1757,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonPutOperate
     EXPECT_EQ(connection->Put(option, sizeKey, sizeValue), -E_INVALID_ARGS);
 }
 
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonDeleteOperate(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, IOption option)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonDeleteOperate(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, IOption option)
 {
     /**
      * @tc.steps: step2. Set Ioption to the local data and delete the data whose key is key1 (empty).
@@ -1801,8 +1801,8 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonDeleteOper
     EXPECT_EQ(connection->Get(option, key1, valueRead), -E_NOT_FOUND);
 }
 
-void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonGetOperate(SQLiteSingleVerNaturalStore *&store,
-    SQLiteSingleVerNaturalStoreConnection *&connection, IOption option)
+void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonGetOperate(
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection, IOption option)
 {
     /**
      * @tc.steps: step2. Set Ioption to the local data and delete the data whose key is key1 (empty).
@@ -1860,31 +1860,31 @@ void DistributedDBStorageSingleVerNaturalStoreTestCase::DataBaseCommonGetOperate
 }
 
 void DistributedDBStorageSingleVerNaturalStoreTestCase::TestMetaDataDeleteByPrefixKey(
-    SQLiteSingleVerNaturalStore *&store, SQLiteSingleVerNaturalStoreConnection *&connection)
+    SQLiteSingleVerNaturalStore*& store, SQLiteSingleVerNaturalStoreConnection*& connection)
 {
     /**
      * @tc.steps:step1. Put a1, b1, a2, b2.
      * @tc.expected: step1. Return OK.
      */
-    ASSERT_EQ(store->PutMetaData(Key {'a', '1'}, Value {'a', '1'}, false), E_OK);
-    ASSERT_EQ(store->PutMetaData(Key {'b', '1'}, Value {'b', '1'}, false), E_OK);
-    ASSERT_EQ(store->PutMetaData(Key {'a', '2'}, Value {'a', '2'}, false), E_OK);
-    ASSERT_EQ(store->PutMetaData(Key {'b', '2'}, Value {'b', '2'}, false), E_OK);
+    ASSERT_EQ(store->PutMetaData(Key { 'a', '1' }, Value { 'a', '1' }, false), E_OK);
+    ASSERT_EQ(store->PutMetaData(Key { 'b', '1' }, Value { 'b', '1' }, false), E_OK);
+    ASSERT_EQ(store->PutMetaData(Key { 'a', '2' }, Value { 'a', '2' }, false), E_OK);
+    ASSERT_EQ(store->PutMetaData(Key { 'b', '2' }, Value { 'b', '2' }, false), E_OK);
 
     /**
      * @tc.steps:step2. Delete meta data with prefix key 'b'.
      * @tc.expected: step2. Return OK.
      */
-    ASSERT_EQ(store->DeleteMetaDataByPrefixKey(Key {'b'}), E_OK);
-    ASSERT_EQ(store->DeleteMetaDataByPrefixKey(Key {'c'}), E_OK);
+    ASSERT_EQ(store->DeleteMetaDataByPrefixKey(Key { 'b' }), E_OK);
+    ASSERT_EQ(store->DeleteMetaDataByPrefixKey(Key { 'c' }), E_OK);
 
     /**
      * @tc.steps:step3. Get a1, b1, a2, b2.
      * @tc.expected: step3. Get a1, a2 successfully, and get b1, b2 failed.
      */
     Value value;
-    EXPECT_EQ(store->GetMetaData(Key {'a', '1'}, value), E_OK);
-    EXPECT_EQ(store->GetMetaData(Key {'a', '2'}, value), E_OK);
-    EXPECT_EQ(store->GetMetaData(Key {'b', '1'}, value), -E_NOT_FOUND);
-    EXPECT_EQ(store->GetMetaData(Key {'b', '2'}, value), -E_NOT_FOUND);
+    EXPECT_EQ(store->GetMetaData(Key { 'a', '1' }, value), E_OK);
+    EXPECT_EQ(store->GetMetaData(Key { 'a', '2' }, value), E_OK);
+    EXPECT_EQ(store->GetMetaData(Key { 'b', '1' }, value), -E_NOT_FOUND);
+    EXPECT_EQ(store->GetMetaData(Key { 'b', '2' }, value), -E_NOT_FOUND);
 }

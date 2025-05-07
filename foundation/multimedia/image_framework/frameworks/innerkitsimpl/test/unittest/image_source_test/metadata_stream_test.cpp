@@ -102,7 +102,7 @@ private:
 
     int CountOpenFileDescriptors() const
     {
-        DIR *dir;
+        DIR* dir;
         int fdCount = 0;
         std::string dirPath = "/proc/" + std::to_string(getpid()) + "/fd/";
         if ((dir = opendir(dirPath.c_str())) != nullptr) {
@@ -117,7 +117,7 @@ private:
         return fdCount;
     }
 
-    long GetMemoryInfo(const std::string &name) const
+    long GetMemoryInfo(const std::string& name) const
     {
         std::string line;
         std::ifstream statusFile("/proc/self/status");
@@ -141,7 +141,7 @@ private:
 
 int CountOpenFileDescriptors()
 {
-    DIR *dir;
+    DIR* dir;
     int fdCount = 0;
     std::string dirPath = "/proc/" + std::to_string(getpid()) + "/fd/";
     if ((dir = opendir(dirPath.c_str())) != nullptr) {
@@ -156,8 +156,7 @@ int CountOpenFileDescriptors()
     return fdCount;
 }
 
-
-void RemoveFile(const std::string &filePath)
+void RemoveFile(const std::string& filePath)
 {
     int result = remove(filePath.c_str());
     if (result != 0) {
@@ -166,7 +165,7 @@ void RemoveFile(const std::string &filePath)
     }
 }
 
-std::string CreateIfNotExit(const std::string &filePath)
+std::string CreateIfNotExit(const std::string& filePath)
 {
     struct stat buffer;
     if (stat(filePath.c_str(), &buffer) != 0) { // 文件不存在
@@ -188,12 +187,8 @@ public:
     std::string filePathSource = "/data/local/tmp/image/test_exif_test.jpg";
     std::string filePathDest = "/data/local/tmp/image/testfile_dest.png";
     std::string backupFilePathSource = "/data/local/tmp/image/test_exif.jpg";
-    const ssize_t testSize[4] = {
-        1,
-        METADATA_STREAM_PAGE_SIZE + 1,
-        METADATA_STREAM_PAGE_SIZE,
-        METADATA_STREAM_PAGE_SIZE - 1
-    };
+    const ssize_t testSize[4] = { 1, METADATA_STREAM_PAGE_SIZE + 1, METADATA_STREAM_PAGE_SIZE,
+        METADATA_STREAM_PAGE_SIZE - 1 };
     MemoryCheck memoryCheck;
 
     void SetUp() override
@@ -257,14 +252,14 @@ const std::string MetadataStreamTest::tmpDirectory = "/data/local/tmp/image";
 
 class MockFileWrapper : public FileWrapper {
 public:
-    MOCK_METHOD(ssize_t, FWrite, (const void *src, size_t size, ssize_t nmemb, FILE *file), (override));
-    MOCK_METHOD(ssize_t, FRead, (void *destv, size_t size, ssize_t nmemb, FILE *file), (override));
+    MOCK_METHOD(ssize_t, FWrite, (const void* src, size_t size, ssize_t nmemb, FILE* file), (override));
+    MOCK_METHOD(ssize_t, FRead, (void* destv, size_t size, ssize_t nmemb, FILE* file), (override));
 
     MockFileWrapper()
     {
         // Set the default behavior of write to call the system's write function
         ON_CALL(*this, FWrite(_, _, _, _))
-            .WillByDefault(Invoke([](const void *src, size_t size, ssize_t nmemb, FILE *file) {
+            .WillByDefault(Invoke([](const void* src, size_t size, ssize_t nmemb, FILE* file) {
                 size_t result = ::fwrite(src, size, nmemb, file);
                 if (result != static_cast<size_t>(nmemb)) {
                     char errstr[METADATA_STREAM_ERROR_BUFFER_SIZE];
@@ -274,7 +269,7 @@ public:
                 return result;
             }));
         // Set the default behavior of read to call the system's read function
-        ON_CALL(*this, FRead(_, _, _, _)).WillByDefault(Invoke([](void *destv, size_t size, ssize_t nmemb, FILE *file) {
+        ON_CALL(*this, FRead(_, _, _, _)).WillByDefault(Invoke([](void* destv, size_t size, ssize_t nmemb, FILE* file) {
             size_t result = ::fread(destv, size, nmemb, file);
             if (result != static_cast<size_t>(nmemb)) {
                 char errstr[METADATA_STREAM_ERROR_BUFFER_SIZE];
@@ -301,7 +296,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Write001, TestSize.Level3)
     ASSERT_TRUE(stream.Open(OpenMode::ReadWrite));
 
     // Create some data to write
-    byte data[SIZE_10] = {0};
+    byte data[SIZE_10] = { 0 };
 
     ASSERT_EQ(stream.Tell(), 0);
 
@@ -341,7 +336,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Write001, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, FileMetadataStream_Write002, TestSize.Level3)
 {
     FileMetadataStream stream(filePath);
-    byte data[SIZE_10] = {0};
+    byte data[SIZE_10] = { 0 };
     ASSERT_EQ(stream.Write(data, sizeof(data)), -1);
 }
 
@@ -386,7 +381,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Write004, TestSize.Level3)
     }
     // At this point, all data from stream1 has been read, so the write should
     // return 0
-    byte *buf = new byte[stream1.GetSize()];
+    byte* buf = new byte[stream1.GetSize()];
     stream1.Read(buf, stream1.GetSize());
     ASSERT_EQ(stream2.Write(buf, stream1.GetSize()), stream1.GetSize());
     stream1.Flush();
@@ -418,7 +413,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Write005, TestSize.Level3)
     // Test the Write function
     sourceStream.Open();
     destStream.Open();
-    byte *buf = new byte[sourceStream.GetSize()];
+    byte* buf = new byte[sourceStream.GetSize()];
     EXPECT_EQ(sourceStream.Read(buf, sourceStream.GetSize()), -1);
     delete[] buf;
 }
@@ -457,7 +452,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Write007, TestSize.Level3)
     ASSERT_EQ(stream.Seek(0, SeekPos::BEGIN), 0);
     ASSERT_EQ(stream.Tell(), 0);
     // Write the data to the file
-    ASSERT_EQ(stream.Write((byte *)data.c_str(), data.size()), data.size());
+    ASSERT_EQ(stream.Write((byte*)data.c_str(), data.size()), data.size());
     ASSERT_EQ(stream.Tell(), data.size());
     // Flush the file
     stream.Flush();
@@ -483,7 +478,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Write008, TestSize.Level3)
         RemoveFile(filePath);
         FileMetadataStream stream(CreateIfNotExit(filePath));
         ASSERT_TRUE(stream.Open());
-        byte *buf = new byte[size](); // Dynamically allocate the buffer with the current test size
+        byte* buf = new byte[size](); // Dynamically allocate the buffer with the current test size
         ASSERT_EQ(stream.Write(buf, size), size);
         ASSERT_EQ(stream.Flush(), true);
         ASSERT_EQ(stream.GetSize(), size);
@@ -517,7 +512,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Open001, TestSize.Level3)
     FileMetadataStream stream1(CreateIfNotExit(nonExistFilePath));
     ASSERT_TRUE(stream1.Open());
     std::string sourceData = "Hello, world!";
-    stream1.Write((byte *)sourceData.c_str(), sourceData.size());
+    stream1.Write((byte*)sourceData.c_str(), sourceData.size());
     // Read data from stream1
     byte buffer[SIZE_255];
     stream1.Seek(0, SeekPos::BEGIN);
@@ -525,7 +520,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Open001, TestSize.Level3)
     ASSERT_EQ(bytesRead, sourceData.size());
     buffer[bytesRead] = '\0'; // Add string termination character
     // Check if the read data is the same as the written data
-    ASSERT_STREQ((char *)buffer, sourceData.c_str());
+    ASSERT_STREQ((char*)buffer, sourceData.c_str());
     ASSERT_TRUE(stream1.Flush());
     RemoveFile(nonExistFilePath.c_str());
 }
@@ -540,7 +535,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Open002, TestSize.Level3)
 {
     // Get the username of the current user
     uid_t uid = getuid();
-    struct passwd *passwordEntry = getpwuid(uid);
+    struct passwd* passwordEntry = getpwuid(uid);
     if (passwordEntry == nullptr) {
         perror("getpwuid");
         return;
@@ -585,7 +580,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Open003, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, FileMetadataStream_Open004, TestSize.Level3)
 {
     // Test the case where the file does not exist
-    const char *nonExistentFilePath = "/path/to/nonexistent/file";
+    const char* nonExistentFilePath = "/path/to/nonexistent/file";
     FileMetadataStream stream(nonExistentFilePath);
     ASSERT_FALSE(stream.Open(OpenMode::Read));
 }
@@ -656,7 +651,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_MMap001, TestSize.Level3)
     // needed for the test YourResource test_resource; Test the behavior of the
     // MMap function when isWriteable is false
     FileMetadataStream stream(filePathSource);
-    byte *result = stream.GetAddr(false);
+    byte* result = stream.GetAddr(false);
     // Assume that checking whether result is not nullptr, or there is another
     // appropriate verification method
     ASSERT_EQ(result, nullptr);
@@ -686,7 +681,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_MMap002, TestSize.Level3)
     // Test the behavior of the MMap function when isWriteable is true
     FileMetadataStream stream(filePathSource);
     ASSERT_TRUE(stream.Open(OpenMode::ReadWrite));
-    byte *result = stream.GetAddr(true);
+    byte* result = stream.GetAddr(true);
     ASSERT_NE(result, nullptr);
     // Try to write data
     result[0] = 123;
@@ -706,7 +701,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_MMap003, TestSize.Level3)
     // Test whether MMap can actually modify the content of the file
     FileMetadataStream stream(filePathSource);
     ASSERT_TRUE(stream.Open(OpenMode::ReadWrite));
-    byte *result = stream.GetAddr(true);
+    byte* result = stream.GetAddr(true);
     ASSERT_NE(result, nullptr);
 
     // Try to write data
@@ -743,14 +738,14 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom001, TestSize.Level3)
     // Write some known data to src
     std::string data = "Hello, world!";
     ASSERT_EQ(src.Tell(), 0);
-    ASSERT_GE(src.Write((byte *)data.c_str(), data.size()), 0);
+    ASSERT_GE(src.Write((byte*)data.c_str(), data.size()), 0);
     ASSERT_TRUE(src.Flush());
     // Call the Transfer function to transfer data from src to dest
     dest.Open();
     ASSERT_TRUE(dest.CopyFrom(src));
     // Read data from dest and verify that it is the same as the data written to
     // src
-    byte buffer[SIZE_255] = {0};
+    byte buffer[SIZE_255] = { 0 };
 
     ASSERT_EQ(dest.Seek(0, SeekPos::BEGIN), 0);
     ASSERT_EQ(dest.Read(buffer, data.size()), data.size());
@@ -766,15 +761,15 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom002, TestSize.Level3)
     FileMetadataStream dest(CreateIfNotExit(filePathDest));
     ASSERT_TRUE(src.Open());
     ASSERT_EQ(dest.Open(), true);
-    src.Write((byte *)"Hello, world!", 13);
-    char bufSrc[14] = {0};
+    src.Write((byte*)"Hello, world!", 13);
+    char bufSrc[14] = { 0 };
     src.Seek(0, SeekPos::BEGIN);
-    src.Read((byte *)bufSrc, 13);
+    src.Read((byte*)bufSrc, 13);
     ASSERT_STREQ(bufSrc, "Hello, world!");
     ASSERT_TRUE(dest.CopyFrom(src));
     dest.Seek(0, SeekPos::BEGIN);
-    char buf[14] = {0};
-    dest.Read((byte *)buf, 13);
+    char buf[14] = { 0 };
+    dest.Read((byte*)buf, 13);
     ASSERT_STREQ(buf, "Hello, world!");
     ASSERT_EQ(memcmp(src.GetAddr(), dest.GetAddr(), 13), 0);
 }
@@ -785,8 +780,8 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom003, TestSize.Level3)
     FileMetadataStream dest(CreateIfNotExit(filePathDest));
     src.Open();
     dest.Open();
-    char buff[METADATA_STREAM_PAGE_SIZE + 1] = {0};
-    src.Write((byte *)buff, sizeof(buff));
+    char buff[METADATA_STREAM_PAGE_SIZE + 1] = { 0 };
+    src.Write((byte*)buff, sizeof(buff));
     ASSERT_TRUE(dest.CopyFrom(src));
     ASSERT_EQ(src.GetSize(), dest.GetSize());
     ASSERT_EQ(memcmp(src.GetAddr(), dest.GetAddr(), 4097), 0);
@@ -798,8 +793,8 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom004, TestSize.Level3)
     FileMetadataStream dest(CreateIfNotExit(filePathDest));
     src.Open();
     dest.Open();
-    char buff[METADATA_STREAM_PAGE_SIZE - 1] = {0};
-    src.Write((byte *)buff, sizeof(buff));
+    char buff[METADATA_STREAM_PAGE_SIZE - 1] = { 0 };
+    src.Write((byte*)buff, sizeof(buff));
     ASSERT_TRUE(dest.CopyFrom(src));
     ASSERT_EQ(src.GetSize(), dest.GetSize());
     ASSERT_EQ(memcmp(src.GetAddr(), dest.GetAddr(), src.GetSize()), 0);
@@ -812,8 +807,8 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom005, TestSize.Level3)
     BufferMetadataStream dest;
     src.Open();
     dest.Open();
-    char buff[METADATA_STREAM_PAGE_SIZE - 1] = {0};
-    ASSERT_EQ(src.Write((byte *)buff, sizeof(buff)), sizeof(buff));
+    char buff[METADATA_STREAM_PAGE_SIZE - 1] = { 0 };
+    ASSERT_EQ(src.Write((byte*)buff, sizeof(buff)), sizeof(buff));
     ASSERT_TRUE(src.Flush());
     ASSERT_EQ(src.Tell(), sizeof(buff));
     ASSERT_EQ(src.GetSize(), sizeof(buff));
@@ -830,7 +825,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom006, TestSize.Level3)
         BufferMetadataStream dest;
         src.Open();
         dest.Open();
-        byte *buf = new byte[size]();
+        byte* buf = new byte[size]();
         ASSERT_EQ(src.Write(buf, size), size);
         ASSERT_TRUE(src.Flush());
         ASSERT_EQ(src.Tell(), size);
@@ -850,7 +845,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom007, TestSize.Level3)
         BufferMetadataStream src;
         src.Open();
         dest.Open();
-        byte *buf = new byte[size]();
+        byte* buf = new byte[size]();
         ASSERT_EQ(src.Write(buf, size), size);
         ASSERT_TRUE(src.Flush());
         ASSERT_EQ(src.Tell(), size);
@@ -871,7 +866,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom008, TestSize.Level3)
         FileMetadataStream dest(CreateIfNotExit(filePathDest));
         src.Open();
         dest.Open();
-        byte *buf = new byte[size]();
+        byte* buf = new byte[size]();
         ASSERT_EQ(src.Write(buf, size), size);
         ASSERT_TRUE(src.Flush());
         ASSERT_EQ(src.Tell(), size);
@@ -891,7 +886,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom009, TestSize.Level3)
         BufferMetadataStream dest;
         src.Open();
         dest.Open();
-        byte *buf = new byte[size]();
+        byte* buf = new byte[size]();
         ASSERT_EQ(src.Write(buf, size), size);
         ASSERT_TRUE(src.Flush());
         ASSERT_EQ(src.Tell(), size);
@@ -912,7 +907,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CopyFrom010, TestSize.Level3)
         FileMetadataStream dest(CreateIfNotExit(filePathSource));
         src.Open();
         dest.Open();
-        byte *buf = new byte[size]();
+        byte* buf = new byte[size]();
         ASSERT_EQ(src.Write(buf, size), size);
         ASSERT_TRUE(src.Flush());
         ASSERT_EQ(src.Tell(), size);
@@ -1000,7 +995,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR001, TestSize.Level3)
     ASSERT_TRUE(stream.Open(OpenMode::ReadWrite));
     std::string sourceData = "Hello, world!";
     ASSERT_EQ(stream.Seek(5, SeekPos::BEGIN), 5);
-    ASSERT_EQ(stream.Write((byte *)sourceData.c_str(), sourceData.size()), sourceData.size());
+    ASSERT_EQ(stream.Write((byte*)sourceData.c_str(), sourceData.size()), sourceData.size());
 
     FileMetadataStream cloneStream(fileno(stream.fp_));
     ASSERT_TRUE(stream.Flush());
@@ -1013,11 +1008,11 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR001, TestSize.Level3)
     buffer[bytesRead] = '\0'; // Add string termination character
 
     // Check if the read data is the same as the data in the source file
-    ASSERT_STREQ((char *)buffer, sourceData.c_str());
+    ASSERT_STREQ((char*)buffer, sourceData.c_str());
 
     // Write some new data to cloneStream
     std::string newData = "New data";
-    cloneStream.Write((byte *)newData.c_str(), newData.size());
+    cloneStream.Write((byte*)newData.c_str(), newData.size());
 
     // Read the data from cloneStream again
     cloneStream.Seek(0, SeekPos::BEGIN);
@@ -1025,7 +1020,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR001, TestSize.Level3)
     buffer[bytesRead] = '\0'; // Add string termination character
 
     // Check if the read data contains the new data
-    ASSERT_STRNE((char *)buffer, newData.c_str());
+    ASSERT_STRNE((char*)buffer, newData.c_str());
 }
 
 /**
@@ -1051,7 +1046,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR002, TestSize.Level3)
     ASSERT_EQ(stream.Tell(), 0);
 
     // Write data
-    byte writeData[SIZE_10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+    byte writeData[SIZE_10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
     ssize_t bytesWritten = stream.Write(writeData, sizeof(writeData));
     ASSERT_EQ(bytesWritten, sizeof(writeData));
 
@@ -1059,7 +1054,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR002, TestSize.Level3)
     stream.Seek(0, SeekPos::BEGIN);
 
     // Read data
-    byte readData[SIZE_10] = {0};
+    byte readData[SIZE_10] = { 0 };
     ssize_t bytesRead = stream.Read(readData, sizeof(readData));
     ASSERT_EQ(bytesRead, sizeof(readData));
 
@@ -1089,7 +1084,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR003, TestSize.Level3)
     int dupFD = dup(fileDescriptor);
     ASSERT_EQ(fdCount + 2, CountOpenFileDescriptors());
     ASSERT_NE(fileDescriptor, -1);
-    FILE *fileStream = fdopen(dupFD, "r+"); // Change "rb" to "wb" for writing in binary mode
+    FILE* fileStream = fdopen(dupFD, "r+"); // Change "rb" to "wb" for writing in binary mode
     ASSERT_EQ(fdCount + 2, CountOpenFileDescriptors());
     ;
     ASSERT_NE(fileStream, nullptr);
@@ -1134,7 +1129,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR004, TestSize.Level3)
     int dupFD = stream.dupFD_;
     ASSERT_NE(fileDescriptor, -1);
     ASSERT_TRUE(stream.Open(OpenMode::ReadWrite));
-    FILE *fileStream = stream.fp_; // Change "rb" to "wb" for writing in binary mode
+    FILE* fileStream = stream.fp_; // Change "rb" to "wb" for writing in binary mode
     // binary mode
     ASSERT_NE(fileStream, nullptr);
     std::string text = "Hello, world!";
@@ -1161,7 +1156,7 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR004, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR005, TestSize.Level3)
 {
     int fileDescriptor = open(filePathSource.c_str(), O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
-    FileMetadataStream *stream = new FileMetadataStream(fileDescriptor);
+    FileMetadataStream* stream = new FileMetadataStream(fileDescriptor);
     ASSERT_FALSE(stream->IsOpen());
     ASSERT_TRUE(stream->Open());
     delete stream;
@@ -1178,9 +1173,9 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_CONSTRUCTOR005, TestSize.Level3)
  */
 HWTEST_F(MetadataStreamTest, FileMetadataStream_DESTRUCTOR001, TestSize.Level3)
 {
-    FileMetadataStream *stream = new FileMetadataStream("/data/fileNotExist");
+    FileMetadataStream* stream = new FileMetadataStream("/data/fileNotExist");
     ASSERT_FALSE(stream->Open());
-    ASSERT_EQ(stream->Write((byte *)"Hello, the world", 16), -1);
+    ASSERT_EQ(stream->Write((byte*)"Hello, the world", 16), -1);
     stream->GetAddr();
     ASSERT_FALSE(stream->Flush());
     delete stream;
@@ -1199,20 +1194,20 @@ HWTEST_F(MetadataStreamTest, FileMetadataStream_Seek001, TestSize.Level3)
     stream.Open(OpenMode::ReadWrite);
     std::string sourceData = "Hello, world!";
     ASSERT_EQ(stream.Tell(), 0);
-    stream.Write((byte *)sourceData.c_str(), sourceData.size());
+    stream.Write((byte*)sourceData.c_str(), sourceData.size());
     ASSERT_EQ(stream.Tell(), sourceData.size());
     stream.Seek(2, SeekPos::BEGIN);
     ASSERT_EQ(stream.Tell(), 2);
     byte buffer[SIZE_255];
     ssize_t bytesRead = stream.Read(buffer, 1);
     buffer[bytesRead] = '\0'; // Add string termination character
-    ASSERT_STREQ((char *)buffer, "l");
+    ASSERT_STREQ((char*)buffer, "l");
     ASSERT_EQ(stream.Tell(), 3);
     stream.Seek(3, SeekPos::CURRENT);
     ASSERT_EQ(stream.Tell(), 6);
     bytesRead = stream.Read(buffer, 1);
     buffer[bytesRead] = '\0'; // Add string termination character
-    ASSERT_STREQ((char *)buffer, " ");
+    ASSERT_STREQ((char*)buffer, " ");
     stream.Seek(0, SeekPos::END);
     ASSERT_EQ(stream.Tell(), sourceData.size());
 }
@@ -1243,7 +1238,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Read001, TestSize.Level3)
     // Write a string
     std::string sourceData = "Hello, world!";
     ASSERT_EQ(stream.Tell(), 0);
-    stream.Write((byte *)sourceData.c_str(), sourceData.size());
+    stream.Write((byte*)sourceData.c_str(), sourceData.size());
 
     // Read the string
     byte buffer[SIZE_255];
@@ -1252,7 +1247,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Read001, TestSize.Level3)
     buffer[bytesRead] = '\0'; // Add string termination character
 
     // Compare the read string with the written string
-    ASSERT_STREQ((char *)buffer, sourceData.c_str());
+    ASSERT_STREQ((char*)buffer, sourceData.c_str());
 }
 
 /**
@@ -1264,7 +1259,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Read001, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write001, TestSize.Level3)
 {
     BufferMetadataStream stream;
-    byte data[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+    byte data[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
     stream.Open(OpenMode::ReadWrite);
     size_t size = sizeof(data) / sizeof(data[0]);
     int offset = 0;
@@ -1274,7 +1269,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write001, TestSize.Level3)
     offset = stream.Tell();
     ASSERT_EQ(stream.Tell(), size);
     ASSERT_NE(offset, 0);
-    byte readData[10] = {0};
+    byte readData[10] = { 0 };
     stream.Seek(0, SeekPos::BEGIN);
     ASSERT_EQ(stream.Tell(), 0);
     ssize_t bytesRead = stream.Read(readData, size);
@@ -1295,7 +1290,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write002, TestSize.Level3)
 {
     BufferMetadataStream stream;
     stream.Open(OpenMode::ReadWrite);
-    stream.Write((byte *)"Hello, world!", 13);
+    stream.Write((byte*)"Hello, world!", 13);
     ASSERT_EQ(stream.capacity_, METADATA_STREAM_PAGE_SIZE);
     ASSERT_EQ(stream.Tell(), 13);
 }
@@ -1310,7 +1305,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write003, TestSize.Level3)
 {
     BufferMetadataStream stream;
     stream.Open(OpenMode::ReadWrite);
-    byte data[METADATA_STREAM_PAGE_SIZE + 1] = {0};  // Create a 4097-byte data
+    byte data[METADATA_STREAM_PAGE_SIZE + 1] = { 0 };  // Create a 4097-byte data
     stream.Write(data, METADATA_STREAM_PAGE_SIZE + 1); // Write 4097 bytes of data
     ASSERT_GE(stream.capacity_,
         METADATA_STREAM_PAGE_SIZE + 1);                      // Check if the buffer capacity is at least 4097
@@ -1328,7 +1323,7 @@ HWTEST_F(MetadataStreamTest, BufferImageStream_Write004, TestSize.Level3)
     BufferMetadataStream stream;
     stream.Open();
 
-    byte data[METADATA_STREAM_PAGE_SIZE] = {0};  // Create a 4096-byte data
+    byte data[METADATA_STREAM_PAGE_SIZE] = { 0 };  // Create a 4096-byte data
     stream.Write(data, METADATA_STREAM_PAGE_SIZE); // Write 4096 bytes of data
     ASSERT_EQ(stream.capacity_,
         METADATA_STREAM_PAGE_SIZE); // Check if the buffer capacity is 4096
@@ -1345,12 +1340,12 @@ HWTEST_F(MetadataStreamTest, BufferImageStream_Write004, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferImageStream_Write005, TestSize.Level3)
 {
     char text[] = "Hello, world!";
-    BufferMetadataStream stream((byte *)text, sizeof(text), BufferMetadataStream::Fix);
+    BufferMetadataStream stream((byte*)text, sizeof(text), BufferMetadataStream::Fix);
     ASSERT_TRUE(stream.Open());
-    ASSERT_EQ(stream.Write((byte *)"Hi", 2), 2);
+    ASSERT_EQ(stream.Write((byte*)"Hi", 2), 2);
     ASSERT_EQ(stream.Tell(), 2);
     ASSERT_STREQ(text, "Hillo, world!");
-    ASSERT_EQ(stream.Write((byte *)"this is a very long text", 24), -1);
+    ASSERT_EQ(stream.Write((byte*)"this is a very long text", 24), -1);
     ASSERT_STREQ(text, "Hillo, world!");
 }
 
@@ -1359,7 +1354,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write006, TestSize.Level3)
     for (ssize_t size : testSize) {
         BufferMetadataStream stream;
         ASSERT_TRUE(stream.Open());
-        byte *buf = new byte[size](); // Dynamically allocate the buffer with the current test size
+        byte* buf = new byte[size](); // Dynamically allocate the buffer with the current test size
         ASSERT_EQ(stream.Write(buf, size), size);
         ASSERT_EQ(stream.GetSize(), size);
 
@@ -1376,36 +1371,36 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write006, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write007, TestSize.Level3)
 {
     char text[] = "Hello, world!";
-    BufferMetadataStream stream((byte *)text, sizeof(text), BufferMetadataStream::Dynamic);
+    BufferMetadataStream stream((byte*)text, sizeof(text), BufferMetadataStream::Dynamic);
     ASSERT_TRUE(stream.Open());
-    ASSERT_EQ(stream.Write((byte *)"Hi", 2), 2);
+    ASSERT_EQ(stream.Write((byte*)"Hi", 2), 2);
     ASSERT_EQ(stream.Tell(), 2);
     ASSERT_STREQ(text, "Hillo, world!");
     stream.Seek(0, SeekPos::BEGIN);
-    ASSERT_EQ(stream.Write((byte *)"this is a very long text", 25), 25);
-    ASSERT_STREQ((char *)stream.GetAddr(false), "this is a very long text");
+    ASSERT_EQ(stream.Write((byte*)"this is a very long text", 25), 25);
+    ASSERT_STREQ((char*)stream.GetAddr(false), "this is a very long text");
 }
 
 HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write008, TestSize.Level3)
 {
     BufferMetadataStream stream;
-    byte *buf = new byte[13];
+    byte* buf = new byte[13];
     ASSERT_TRUE(stream.Open());
-    stream.Write((uint8_t *)"Hello, world!", 13);
+    stream.Write((uint8_t*)"Hello, world!", 13);
     stream.Seek(4, SeekPos::BEGIN);
-    stream.Write((uint8_t *)"a", 1);
-    stream.Write((uint8_t *)"b", 1);
+    stream.Write((uint8_t*)"a", 1);
+    stream.Write((uint8_t*)"b", 1);
     stream.Seek(0, SeekPos::BEGIN);
     stream.Read(buf, 13);
-    ASSERT_STREQ((char *)buf, "Hellab world!");
+    ASSERT_STREQ((char*)buf, "Hellab world!");
     delete[] buf;
 }
 
 HWTEST_F(MetadataStreamTest, BufferMetadataStream_Write009, TestSize.Level3)
 {
     BufferMetadataStream stream;
-    byte *buf = new byte[2000];
-    byte *buf2 = new byte[500];
+    byte* buf = new byte[2000];
+    byte* buf2 = new byte[500];
     ASSERT_TRUE(stream.Open());
     stream.Write(buf, 2000);
     stream.Write(buf2, 500);
@@ -1435,7 +1430,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Close001, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferMetadataStream_Close002, TestSize.Level3)
 {
     BufferMetadataStream stream;
-    stream.Write((byte *)"Hello, world!", 13);
+    stream.Write((byte*)"Hello, world!", 13);
 }
 
 /**
@@ -1447,7 +1442,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Close002, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferImageStream_Close003, TestSize.Level3)
 {
     BufferMetadataStream stream;
-    stream.Write((byte *)"Hello, world!", 13);
+    stream.Write((byte*)"Hello, world!", 13);
     delete[] stream.Release();
 }
 
@@ -1460,7 +1455,7 @@ HWTEST_F(MetadataStreamTest, BufferImageStream_Close003, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferMetadataStream_Close004, TestSize.Level3)
 {
     BufferMetadataStream stream;
-    stream.Write((byte *)"Hello, world!", 13);
+    stream.Write((byte*)"Hello, world!", 13);
     stream.Close();
 }
 
@@ -1473,7 +1468,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_Close004, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferImageStream_Close005, TestSize.Level3)
 {
     char text[] = "Hello, world!";
-    BufferMetadataStream stream((byte *)text, sizeof(text), BufferMetadataStream::Fix);
+    BufferMetadataStream stream((byte*)text, sizeof(text), BufferMetadataStream::Fix);
 }
 
 /**
@@ -1485,7 +1480,7 @@ HWTEST_F(MetadataStreamTest, BufferImageStream_Close005, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferImageStream_Close006, TestSize.Level3)
 {
     char text[] = "Hello, world!";
-    BufferMetadataStream stream((byte *)text, sizeof(text), BufferMetadataStream::Fix);
+    BufferMetadataStream stream((byte*)text, sizeof(text), BufferMetadataStream::Fix);
     stream.Release();
 }
 
@@ -1498,8 +1493,8 @@ HWTEST_F(MetadataStreamTest, BufferImageStream_Close006, TestSize.Level3)
 HWTEST_F(MetadataStreamTest, BufferImageStream_Close007, TestSize.Level3)
 {
     char text[] = "Hello, world!";
-    BufferMetadataStream stream((byte *)text, sizeof(text), BufferMetadataStream::Dynamic);
-    stream.Write((byte *)"this is a very very long text", 28);
+    BufferMetadataStream stream((byte*)text, sizeof(text), BufferMetadataStream::Dynamic);
+    stream.Write((byte*)"this is a very very long text", 28);
     delete[] stream.Release();
 
     DataBuf dataBuf(10);
@@ -1524,7 +1519,7 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_CopyFrom002, TestSize.Level3)
     BufferMetadataStream dest;
     src.Open();
     dest.Open();
-    src.Write((byte *)"Hello, world!", 13);
+    src.Write((byte*)"Hello, world!", 13);
     ASSERT_TRUE(dest.CopyFrom(src));
     ASSERT_EQ(src.GetSize(), dest.GetSize());
     ASSERT_EQ(memcmp(src.GetAddr(), dest.GetAddr(), src.GetSize()), 0);
@@ -1536,8 +1531,8 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_CopyFrom003, TestSize.Level3)
     BufferMetadataStream dest;
     src.Open();
     dest.Open();
-    char buff[METADATA_STREAM_PAGE_SIZE + 1] = {0};
-    src.Write((byte *)buff, METADATA_STREAM_PAGE_SIZE + 1);
+    char buff[METADATA_STREAM_PAGE_SIZE + 1] = { 0 };
+    src.Write((byte*)buff, METADATA_STREAM_PAGE_SIZE + 1);
     ASSERT_TRUE(dest.CopyFrom(src));
     ASSERT_EQ(src.GetSize(), dest.GetSize());
     ASSERT_EQ(memcmp(src.GetAddr(), dest.GetAddr(), src.GetSize()), 0);
@@ -1549,8 +1544,8 @@ HWTEST_F(MetadataStreamTest, BufferMetadataStream_CopyFrom004, TestSize.Level3)
     BufferMetadataStream dest;
     src.Open();
     dest.Open();
-    char buff[METADATA_STREAM_PAGE_SIZE - 1] = {0};
-    src.Write((byte *)buff, METADATA_STREAM_PAGE_SIZE - 1);
+    char buff[METADATA_STREAM_PAGE_SIZE - 1] = { 0 };
+    src.Write((byte*)buff, METADATA_STREAM_PAGE_SIZE - 1);
     ASSERT_TRUE(dest.CopyFrom(src));
     ASSERT_EQ(src.GetSize(), dest.GetSize());
     ASSERT_EQ(memcmp(src.GetAddr(), dest.GetAddr(), src.GetSize()), 0);

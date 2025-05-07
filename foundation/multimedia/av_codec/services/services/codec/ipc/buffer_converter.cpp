@@ -23,7 +23,7 @@
 #include "surface_type.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "BufferConverter"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "BufferConverter" };
 using AVCodecRect = OHOS::MediaAVCodec::BufferConverter::AVCodecRect;
 using GraphicPixelFormat = OHOS::GraphicPixelFormat;
 using VideoPixelFormat = OHOS::MediaAVCodec::VideoPixelFormat;
@@ -54,15 +54,15 @@ VideoPixelFormat TranslateSurfaceFormat(GraphicPixelFormat surfaceFormat)
     }
 }
 
-int32_t ConvertYUV420SP(uint8_t *dst, uint8_t *src, AVCodecRect *rects, int32_t capacity)
+int32_t ConvertYUV420SP(uint8_t* dst, uint8_t* src, AVCodecRect* rects, int32_t capacity)
 {
-    AVCodecRect &dstRect = rects[0];
-    AVCodecRect &srcRect = rects[1];
-    AVCodecRect &rect = rects[2]; // 2: index
+    AVCodecRect& dstRect = rects[0];
+    AVCodecRect& srcRect = rects[1];
+    AVCodecRect& rect = rects[2]; // 2: index
     int32_t dstSize = (OFFSET_3 * dstRect.wStride * dstRect.hStride) >> 1;
     int32_t ret;
-    CHECK_AND_RETURN_RET_LOG(dstSize <= capacity, 0, "No memory. dstSize:%{public}d, capacity:%{public}d", dstSize,
-                             capacity);
+    CHECK_AND_RETURN_RET_LOG(
+        dstSize <= capacity, 0, "No memory. dstSize:%{public}d, capacity:%{public}d", dstSize, capacity);
     // Y
     for (int32_t i = 0; i < rect.hStride; ++i) {
         ret = memcpy_s(dst, dstRect.wStride, src, rect.wStride);
@@ -84,15 +84,15 @@ int32_t ConvertYUV420SP(uint8_t *dst, uint8_t *src, AVCodecRect *rects, int32_t 
     return dstSize;
 }
 
-int32_t ConvertYUV420P(uint8_t *dst, uint8_t *src, AVCodecRect *rects, int32_t capacity)
+int32_t ConvertYUV420P(uint8_t* dst, uint8_t* src, AVCodecRect* rects, int32_t capacity)
 {
-    AVCodecRect &dstRect = rects[0];
-    AVCodecRect &srcRect = rects[1];
-    AVCodecRect &rect = rects[2]; // 2: index
+    AVCodecRect& dstRect = rects[0];
+    AVCodecRect& srcRect = rects[1];
+    AVCodecRect& rect = rects[2]; // 2: index
     int32_t dstSize = (OFFSET_3 * dstRect.wStride * dstRect.hStride) >> 1;
     int32_t ret;
-    CHECK_AND_RETURN_RET_LOG(dstSize <= capacity, 0, "No memory. dstSize:%{public}d, capacity:%{public}d", dstSize,
-                             capacity);
+    CHECK_AND_RETURN_RET_LOG(
+        dstSize <= capacity, 0, "No memory. dstSize:%{public}d, capacity:%{public}d", dstSize, capacity);
     // Y
     for (int32_t i = 0; i < rect.hStride; ++i) {
         ret = memcpy_s(dst, dstRect.wStride, src, rect.wStride);
@@ -129,15 +129,15 @@ int32_t ConvertYUV420P(uint8_t *dst, uint8_t *src, AVCodecRect *rects, int32_t c
     return dstSize;
 }
 
-int32_t ConverteRGBA8888(uint8_t *dst, uint8_t *src, AVCodecRect *rects, int32_t capacity)
+int32_t ConverteRGBA8888(uint8_t* dst, uint8_t* src, AVCodecRect* rects, int32_t capacity)
 {
-    AVCodecRect &dstRect = rects[0];
-    AVCodecRect &srcRect = rects[1];
-    AVCodecRect &rect = rects[2]; // 2: index
+    AVCodecRect& dstRect = rects[0];
+    AVCodecRect& srcRect = rects[1];
+    AVCodecRect& rect = rects[2]; // 2: index
     int32_t dstSize = dstRect.wStride * dstRect.hStride;
     int32_t ret;
-    CHECK_AND_RETURN_RET_LOG(dstSize <= capacity, 0, "No memory. dstSize:%{public}d, capacity:%{public}d", dstSize,
-                             capacity);
+    CHECK_AND_RETURN_RET_LOG(
+        dstSize <= capacity, 0, "No memory. dstSize:%{public}d, capacity:%{public}d", dstSize, capacity);
     for (int32_t i = 0; i < rect.hStride; ++i) {
         ret = memcpy_s(dst, dstRect.wStride, src, rect.wStride);
         EXPECT_AND_LOGW(ret != 0, "memcpy failed");
@@ -167,10 +167,9 @@ std::shared_ptr<BufferConverter> BufferConverter::Create(AVCodecType type)
 
 BufferConverter::BufferConverter(bool isEncoder)
     : func_(ConvertYUV420SP), isEncoder_(isEncoder), isSharedMemory_(false), needResetFormat_(true)
-{
-}
+{}
 
-int32_t BufferConverter::ReadFromBuffer(std::shared_ptr<AVBuffer> &buffer, std::shared_ptr<AVSharedMemory> &memory)
+int32_t BufferConverter::ReadFromBuffer(std::shared_ptr<AVBuffer>& buffer, std::shared_ptr<AVSharedMemory>& memory)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     if (isSharedMemory_) {
@@ -181,8 +180,8 @@ int32_t BufferConverter::ReadFromBuffer(std::shared_ptr<AVBuffer> &buffer, std::
         return AVCS_ERR_OK;
     }
     CHECK_AND_RETURN_RET_LOG(buffer->memory_->GetAddr() != nullptr, AVCS_ERR_INVALID_VAL, "buffer addr is nullptr");
-    CHECK_AND_RETURN_RET_LOG(memory != nullptr && memory->GetBase() != nullptr, AVCS_ERR_INVALID_VAL,
-                             "shared memory is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        memory != nullptr && memory->GetBase() != nullptr, AVCS_ERR_INVALID_VAL, "shared memory is nullptr");
     int32_t size = buffer->memory_->GetSize();
     if (size <= 0) {
         return AVCS_ERR_OK;
@@ -192,22 +191,22 @@ int32_t BufferConverter::ReadFromBuffer(std::shared_ptr<AVBuffer> &buffer, std::
         CHECK_AND_RETURN_RET_LOG(ret == size, AVCS_ERR_INVALID_VAL, "Read avbuffer's data failed.");
         return AVCS_ERR_OK;
     }
-    AVCodecRect rects[3] = {usrRect_, hwRect_, rect_}; // 1:dstRect, 2:srcRect, 3:rect
+    AVCodecRect rects[3] = { usrRect_, hwRect_, rect_ }; // 1:dstRect, 2:srcRect, 3:rect
     int32_t usrSize = func_(memory->GetBase(), buffer->memory_->GetAddr(), rects, memory->GetSize());
     buffer->memory_->SetSize(usrSize);
     return AVCS_ERR_OK;
 }
 
-int32_t BufferConverter::WriteToBuffer(std::shared_ptr<AVBuffer> &buffer, std::shared_ptr<AVSharedMemory> &memory)
+int32_t BufferConverter::WriteToBuffer(std::shared_ptr<AVBuffer>& buffer, std::shared_ptr<AVSharedMemory>& memory)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     if (isSharedMemory_) {
         return AVCS_ERR_OK;
     }
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr && buffer->memory_ != nullptr && buffer->memory_->GetAddr() != nullptr,
-                             AVCS_ERR_INVALID_VAL, "buffer is nullptr");
-    CHECK_AND_RETURN_RET_LOG(memory != nullptr && memory->GetBase() != nullptr, AVCS_ERR_INVALID_VAL,
-                             "shared memory is nullptr");
+        AVCS_ERR_INVALID_VAL, "buffer is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        memory != nullptr && memory->GetBase() != nullptr, AVCS_ERR_INVALID_VAL, "shared memory is nullptr");
     int32_t size = buffer->memory_->GetSize();
     if (size <= 0) {
         return AVCS_ERR_OK;
@@ -216,7 +215,7 @@ int32_t BufferConverter::WriteToBuffer(std::shared_ptr<AVBuffer> &buffer, std::s
         (void)buffer->memory_->Write(memory->GetBase(), size, 0);
         return AVCS_ERR_OK;
     }
-    AVCodecRect rects[3] = {hwRect_, usrRect_, rect_}; // 1:dstRect, 2:srcRect, 3:rect
+    AVCodecRect rects[3] = { hwRect_, usrRect_, rect_ }; // 1:dstRect, 2:srcRect, 3:rect
     int32_t hwSize = func_(buffer->memory_->GetAddr(), memory->GetBase(), rects, buffer->memory_->GetCapacity());
     buffer->memory_->SetSize(hwSize);
     return AVCS_ERR_OK;
@@ -228,7 +227,7 @@ void BufferConverter::NeedToResetFormatOnce()
     needResetFormat_ = true;
 }
 
-void BufferConverter::GetFormat(Format &format)
+void BufferConverter::GetFormat(Format& format)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     if (isSharedMemory_ || needResetFormat_) {
@@ -246,7 +245,7 @@ void BufferConverter::GetFormat(Format &format)
     }
 }
 
-void BufferConverter::SetFormat(const Format &format)
+void BufferConverter::SetFormat(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     if (isSharedMemory_) {
@@ -288,7 +287,7 @@ void BufferConverter::SetFormat(const Format &format)
         width, rect_.hStride, usrRect_.wStride, usrRect_.hStride, hwRect_.wStride, hwRect_.hStride);
 }
 
-void BufferConverter::SetInputBufferFormat(std::shared_ptr<AVBuffer> &buffer)
+void BufferConverter::SetInputBufferFormat(std::shared_ptr<AVBuffer>& buffer)
 {
     if (!isEncoder_) {
         return;
@@ -300,7 +299,7 @@ void BufferConverter::SetInputBufferFormat(std::shared_ptr<AVBuffer> &buffer)
     needResetFormat_ = !SetBufferFormat(buffer);
 }
 
-void BufferConverter::SetOutputBufferFormat(std::shared_ptr<AVBuffer> &buffer)
+void BufferConverter::SetOutputBufferFormat(std::shared_ptr<AVBuffer>& buffer)
 {
     if (isEncoder_) {
         return;
@@ -364,7 +363,7 @@ inline void BufferConverter::SetHeightStride(const int32_t hStride)
     hwRect_.hStride = hStride;
 }
 
-bool BufferConverter::SetBufferFormat(std::shared_ptr<AVBuffer> &buffer)
+bool BufferConverter::SetBufferFormat(std::shared_ptr<AVBuffer>& buffer)
 {
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr, false, "buffer is nullptr");
     if (buffer->memory_ == nullptr) {
@@ -395,8 +394,8 @@ bool BufferConverter::SetBufferFormat(std::shared_ptr<AVBuffer> &buffer)
     return true;
 }
 
-bool BufferConverter::SetRectValue(const int32_t width, const int32_t height, const int32_t wStride,
-                                   const int32_t hStride)
+bool BufferConverter::SetRectValue(
+    const int32_t width, const int32_t height, const int32_t wStride, const int32_t hStride)
 {
     CHECK_AND_RETURN_RET_LOG(wStride > 0, false, "stride <= 0");
     CHECK_AND_RETURN_RET_LOG(width > 0 && height > 0, false, "width/height <= 0");
@@ -420,14 +419,14 @@ inline int32_t BufferConverter::CalculateUserStride(const int32_t widthHeight)
     return modVal ? (widthHeight + OFFSET_16 - modVal) : widthHeight;
 }
 
-int32_t BufferConverter::GetSliceHeightFromSurfaceBuffer(sptr<SurfaceBuffer> &surfaceBuffer) const
+int32_t BufferConverter::GetSliceHeightFromSurfaceBuffer(sptr<SurfaceBuffer>& surfaceBuffer) const
 {
     int32_t height = surfaceBuffer->GetHeight();
     if (isEncoder_) {
         return height;
     }
-    OH_NativeBuffer_Planes *planes = nullptr;
-    GSError err = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void **>(&planes));
+    OH_NativeBuffer_Planes* planes = nullptr;
+    GSError err = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
     if (err != GSERROR_OK || planes == nullptr) {
         AVCODEC_LOGW("get plane info failed, GSError=%{public}d", err);
         return height;

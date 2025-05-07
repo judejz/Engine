@@ -20,9 +20,9 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetManagerStandard {
-ParseNetHandleContext::ParseNetHandleContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+ParseNetHandleContext::ParseNetHandleContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void ParseNetHandleContext::ParseParams(napi_value *params, size_t paramsCount)
+void ParseNetHandleContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -41,7 +41,7 @@ void ParseNetHandleContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool ParseNetHandleContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool ParseNetHandleContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object) {

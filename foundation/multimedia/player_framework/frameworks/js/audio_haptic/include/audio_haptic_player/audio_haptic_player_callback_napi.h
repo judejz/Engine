@@ -30,11 +30,12 @@ class AudioHapticPlayerCallbackNapi : public AudioHapticPlayerCallback {
 public:
     explicit AudioHapticPlayerCallbackNapi(napi_env env);
     ~AudioHapticPlayerCallbackNapi();
-    void SaveCallbackReference(const std::string &callbackName, napi_value callback);
-    void RemoveCallbackReference(const std::string &callbackName);
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+    void SaveCallbackReference(const std::string& callbackName, napi_value callback);
+    void RemoveCallbackReference(const std::string& callbackName);
+    void OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent) override;
     void OnEndOfStream(void) override;
     void OnError(int32_t errorCode) override;
+
 private:
     struct AudioHapticPlayerJsCallback {
         std::shared_ptr<AutoRef> callback = nullptr;
@@ -42,8 +43,8 @@ private:
         AudioStandard::InterruptEvent interruptEvent;
     };
 
-    void OnInterruptJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb);
-    void OnEndOfStreamJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback> &jsCb);
+    void OnInterruptJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback>& jsCb);
+    void OnEndOfStreamJsCallback(std::unique_ptr<AudioHapticPlayerJsCallback>& jsCb);
 
     std::mutex cbMutex_;
     napi_env env_ = nullptr;

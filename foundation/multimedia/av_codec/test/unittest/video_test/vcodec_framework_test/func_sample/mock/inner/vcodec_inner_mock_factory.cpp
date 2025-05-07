@@ -18,7 +18,7 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<VideoDecMock> VCodecMockFactory::CreateVideoDecMockByMime(const std::string &mime)
+std::shared_ptr<VideoDecMock> VCodecMockFactory::CreateVideoDecMockByMime(const std::string& mime)
 {
     auto videoDec = VideoDecoderFactory::CreateByMime(mime);
     if (videoDec != nullptr) {
@@ -27,7 +27,7 @@ std::shared_ptr<VideoDecMock> VCodecMockFactory::CreateVideoDecMockByMime(const 
     return nullptr;
 }
 
-std::shared_ptr<VideoDecMock> VCodecMockFactory::CreateVideoDecMockByName(const std::string &name)
+std::shared_ptr<VideoDecMock> VCodecMockFactory::CreateVideoDecMockByName(const std::string& name)
 {
     auto videoDec = VideoDecoderFactory::CreateByName(name);
     if (videoDec != nullptr) {
@@ -36,7 +36,7 @@ std::shared_ptr<VideoDecMock> VCodecMockFactory::CreateVideoDecMockByName(const 
     return nullptr;
 }
 
-std::shared_ptr<VideoEncMock> VCodecMockFactory::CreateVideoEncMockByMime(const std::string &mime)
+std::shared_ptr<VideoEncMock> VCodecMockFactory::CreateVideoEncMockByMime(const std::string& mime)
 {
     auto videoEnc = VideoEncoderFactory::CreateByMime(mime);
     if (videoEnc != nullptr) {
@@ -45,7 +45,7 @@ std::shared_ptr<VideoEncMock> VCodecMockFactory::CreateVideoEncMockByMime(const 
     return nullptr;
 }
 
-std::shared_ptr<VideoEncMock> VCodecMockFactory::CreateVideoEncMockByName(const std::string &name)
+std::shared_ptr<VideoEncMock> VCodecMockFactory::CreateVideoEncMockByName(const std::string& name)
 {
     auto videoEnc = VideoEncoderFactory::CreateByName(name);
     if (videoEnc != nullptr) {
@@ -53,5 +53,5 @@ std::shared_ptr<VideoEncMock> VCodecMockFactory::CreateVideoEncMockByName(const 
     }
     return nullptr;
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

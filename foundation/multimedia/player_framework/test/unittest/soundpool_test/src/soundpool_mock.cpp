@@ -27,13 +27,13 @@ void SoundPoolCallbackTest::OnError(int32_t errorCode)
 
 void SoundPoolCallbackTest::OnLoadCompleted(int32_t soundId)
 {
-    cout << "OnLoadCompleted soundId:" << soundId << ", haveLoadedSoundNumInner_: "<< haveLoadedSoundNumInner_ << endl;
+    cout << "OnLoadCompleted soundId:" << soundId << ", haveLoadedSoundNumInner_: " << haveLoadedSoundNumInner_ << endl;
     haveLoadedSoundNumInner_++;
 }
 
 void SoundPoolCallbackTest::OnPlayFinished()
 {
-    cout << "OnPlayFinished haveLoadedSoundNumInner_: "<< havePlayedSoundNumInner_ << endl;
+    cout << "OnPlayFinished haveLoadedSoundNumInner_: " << havePlayedSoundNumInner_ << endl;
     havePlayedSoundNumInner_++;
 }
 
@@ -109,7 +109,7 @@ int32_t SoundPoolMock::Release()
     return soundPool_->Release();
 }
 
-int32_t SoundPoolMock::SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback> &soundPoolCallback)
+int32_t SoundPoolMock::SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback>& soundPoolCallback)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(soundPool_ != nullptr, MSERR_INVALID_OPERATION, "soundPool_ == nullptr");
     return soundPool_->SetSoundPoolCallback(soundPoolCallback);

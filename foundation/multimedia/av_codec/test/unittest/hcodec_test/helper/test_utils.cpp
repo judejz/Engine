@@ -30,9 +30,8 @@ string GetCodecName(bool isEncoder, const string& mime)
         return {};
     }
     AVCodecType targetType = isEncoder ? AVCODEC_TYPE_VIDEO_ENCODER : AVCODEC_TYPE_VIDEO_DECODER;
-    auto it = find_if(caps.begin(), caps.end(), [&mime, targetType](const CapabilityData& cap) {
-        return cap.mimeType == mime && cap.codecType == targetType;
-    });
+    auto it = find_if(caps.begin(), caps.end(),
+        [&mime, targetType](const CapabilityData& cap) { return cap.mimeType == mime && cap.codecType == targetType; });
     if (it != caps.end()) {
         return it->codecName;
     }
@@ -60,8 +59,7 @@ void CostRecorder::Update(steady_clock::time_point begin, const string& apiName)
 void CostRecorder::Print() const
 {
     for (const auto& one : records_) {
-        TLOGI("%s everage cost %.3f ms", one.first.c_str(),
-              one.second.totalCost / US_TO_MS / one.second.totalCnt);
+        TLOGI("%s everage cost %.3f ms", one.first.c_str(), one.second.totalCost / US_TO_MS / one.second.totalCnt);
     }
 }
-}
+} // namespace OHOS::MediaAVCodec

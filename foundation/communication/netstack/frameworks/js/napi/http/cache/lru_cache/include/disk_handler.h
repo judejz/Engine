@@ -26,7 +26,7 @@ public:
 
     explicit DiskHandler(std::string fileName);
 
-    void Write(const std::string &str);
+    void Write(const std::string& str);
 
     void Delete();
 

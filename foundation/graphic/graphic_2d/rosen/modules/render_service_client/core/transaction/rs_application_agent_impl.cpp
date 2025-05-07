@@ -68,5 +68,5 @@ void RSApplicationAgentImpl::OnTransaction(std::shared_ptr<RSTransactionData> tr
     RSUIDirector::RecvMessages(transactionData);
 }
 #endif
-}
-}
+} // namespace Rosen
+} // namespace OHOS

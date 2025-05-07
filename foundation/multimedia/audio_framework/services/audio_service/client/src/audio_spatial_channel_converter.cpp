@@ -31,16 +31,13 @@ static constexpr int32_t INVALID_FORMAT = -1;
 static constexpr uint64_t DEFAULT_LAYOUT = CH_LAYOUT_UNKNOWN;
 
 #if (defined(__aarch64__) || defined(__x86_64__))
-constexpr const char *LD_EFFECT_LIBRARY_PATH[] = {"/system/lib64/"};
+constexpr const char* LD_EFFECT_LIBRARY_PATH[] = { "/system/lib64/" };
 #else
-constexpr const char *LD_EFFECT_LIBRARY_PATH[] = {"/system/lib/"};
+constexpr const char* LD_EFFECT_LIBRARY_PATH[] = { "/system/lib/" };
 #endif
 
-static std::map<uint8_t, int8_t> format2bps = {
-    {SAMPLE_U8, sizeof(uint8_t)},
-    {SAMPLE_S16LE, sizeof(int16_t)},
-    {SAMPLE_S24LE, sizeof(int16_t) + sizeof(int8_t)},
-    {SAMPLE_S32LE, sizeof(int32_t)}};
+static std::map<uint8_t, int8_t> format2bps = { { SAMPLE_U8, sizeof(uint8_t) }, { SAMPLE_S16LE, sizeof(int16_t) },
+    { SAMPLE_S24LE, sizeof(int16_t) + sizeof(int8_t) }, { SAMPLE_S32LE, sizeof(int32_t) } };
 
 static int8_t GetBps(uint8_t format)
 {
@@ -95,13 +92,13 @@ bool AudioSpatialChannelConverter::Init(const AudioStreamParams info, const Conv
     return true;
 }
 
-void AudioSpatialChannelConverter::ConverterChannels(uint8_t &channels, uint64_t &channelLayout)
+void AudioSpatialChannelConverter::ConverterChannels(uint8_t& channels, uint64_t& channelLayout)
 {
     channels = outChannel_;
     channelLayout = outChannelLayout_;
 }
 
-bool AudioSpatialChannelConverter::GetInputBufferSize(size_t &bufferSize)
+bool AudioSpatialChannelConverter::GetInputBufferSize(size_t& bufferSize)
 {
     bufferSize = GetPcmLength(inChannel_, bps_);
     return bufferSize > 0;
@@ -132,7 +129,7 @@ bool AudioSpatialChannelConverter::AllocateMem()
     return outPcmBuf_ != nullptr;
 }
 
-void AudioSpatialChannelConverter::GetOutputBufferStream(uint8_t *&buffer, uint32_t &bufferLen)
+void AudioSpatialChannelConverter::GetOutputBufferStream(uint8_t*& buffer, uint32_t& bufferLen)
 {
     buffer = outPcmBuf_.get();
     bufferLen = static_cast<uint32_t>(GetPcmLength(outChannel_, bps_));
@@ -144,12 +141,12 @@ void AudioSpatialChannelConverter::Process(const BufferDesc bufDesc)
     if (!loadSuccess_) {
         std::copy(bufDesc.buffer, bufDesc.buffer + n, outPcmBuf_.get());
     } else {
-        AudioBuffer inBuffer = {.frameLength = AUDIO_VIVID_SAMPLES,
-            .raw = bufDesc.buffer,
-            .metaData = bufDesc.metaBuffer};
-        AudioBuffer outBuffer = {.frameLength = AUDIO_VIVID_SAMPLES,
-            .raw = outPcmBuf_.get(),
-            .metaData = bufDesc.metaBuffer};
+        AudioBuffer inBuffer = {
+            .frameLength = AUDIO_VIVID_SAMPLES, .raw = bufDesc.buffer, .metaData = bufDesc.metaBuffer
+        };
+        AudioBuffer outBuffer = {
+            .frameLength = AUDIO_VIVID_SAMPLES, .raw = outPcmBuf_.get(), .metaData = bufDesc.metaBuffer
+        };
         if (externalLoader_.ApplyAlgo(inBuffer, outBuffer) != 0) {
             std::fill(outPcmBuf_.get(), outPcmBuf_.get() + n, 0);
         }
@@ -166,9 +163,9 @@ uint32_t AudioSpatialChannelConverter::GetLatency()
     return loadSuccess_ ? externalLoader_.GetLatency() : 0;
 }
 
-static bool ResolveLibrary(const std::string &path, std::string &resovledPath)
+static bool ResolveLibrary(const std::string& path, std::string& resovledPath)
 {
-    for (auto *libDir : LD_EFFECT_LIBRARY_PATH) {
+    for (auto* libDir : LD_EFFECT_LIBRARY_PATH) {
         std::string candidatePath = std::string(libDir) + "/" + path;
         if (access(candidatePath.c_str(), R_OK) == 0) {
             resovledPath = std::move(candidatePath);
@@ -189,21 +186,21 @@ LibLoader::~LibLoader()
     }
 }
 
-bool LibLoader::LoadLibrary(const std::string &relativePath) noexcept
+bool LibLoader::LoadLibrary(const std::string& relativePath) noexcept
 {
     std::string absolutePath;
     // find library in adsolutePath
     bool ret = ResolveLibrary(relativePath, absolutePath);
-    CHECK_AND_RETURN_RET_LOG(ret, false, "<log error> find library falied in effect directories: %{public}s",
-        relativePath.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        ret, false, "<log error> find library falied in effect directories: %{public}s", relativePath.c_str());
 
     libHandle_ = dlopen(absolutePath.c_str(), 1);
     CHECK_AND_RETURN_RET_LOG(libHandle_, false, "<log error> dlopen lib %{public}s Fail", relativePath.c_str());
     AUDIO_INFO_LOG("<log info> dlopen lib %{public}s successful", relativePath.c_str());
     dlerror(); // clear error, only need to check libHandle_ is not nullptr
 
-    AudioEffectLibrary *audioEffectLibHandle = static_cast<AudioEffectLibrary *>(dlsym(libHandle_,
-        AUDIO_EFFECT_LIBRARY_INFO_SYM_AS_STR));
+    AudioEffectLibrary* audioEffectLibHandle =
+        static_cast<AudioEffectLibrary*>(dlsym(libHandle_, AUDIO_EFFECT_LIBRARY_INFO_SYM_AS_STR));
     if (!audioEffectLibHandle) {
         AUDIO_ERR_LOG("<log error> dlsym failed: error: %{public}s, %{public}p", dlerror(), audioEffectLibHandle);
         dlclose(libHandle_);
@@ -216,24 +213,24 @@ bool LibLoader::LoadLibrary(const std::string &relativePath) noexcept
     return true;
 }
 
-void LibLoader::SetIOBufferConfig(bool isInput, uint32_t sampleRate, uint8_t format, uint32_t channels,
-    uint64_t channelLayout)
+void LibLoader::SetIOBufferConfig(
+    bool isInput, uint32_t sampleRate, uint8_t format, uint32_t channels, uint64_t channelLayout)
 {
-    AudioBufferConfig &target = isInput ? ioBufferConfig_.inputCfg : ioBufferConfig_.outputCfg;
-    target = {sampleRate, channels, format, channelLayout, ENCODING_AUDIOVIVID};
+    AudioBufferConfig& target = isInput ? ioBufferConfig_.inputCfg : ioBufferConfig_.outputCfg;
+    target = { sampleRate, channels, format, channelLayout, ENCODING_AUDIOVIVID };
 }
 
 bool LibLoader::AddAlgoHandle(Library library)
 {
-    AudioEffectDescriptor descriptor = {.libraryName = library.name, .effectName = library.name};
+    AudioEffectDescriptor descriptor = { .libraryName = library.name, .effectName = library.name };
     libEntry_ = std::make_unique<AudioEffectLibEntry>();
     libEntry_->libraryName = library.name;
     bool loadLibrarySuccess = LoadLibrary(library.path);
     if (!loadLibrarySuccess) {
         // hisysevent for load engine error
-        std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_EFFECT_ENGINE_ERROR,
-            Media::MediaMonitor::FAULT_EVENT);
+        std::shared_ptr<Media::MediaMonitor::EventBean> bean =
+            std::make_shared<Media::MediaMonitor::EventBean>(Media::MediaMonitor::AUDIO,
+                Media::MediaMonitor::LOAD_EFFECT_ENGINE_ERROR, Media::MediaMonitor::FAULT_EVENT);
         bean->Add("ENGINE_TYPE", Media::MediaMonitor::AUDIO_CONVERTER_ENGINE);
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 
@@ -250,16 +247,16 @@ bool LibLoader::Init()
 {
     int32_t ret = 0;
     uint32_t replyData = 0;
-    AudioEffectTransInfo cmdInfo = {sizeof(AudioEffectConfig), &ioBufferConfig_};
-    AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+    AudioEffectTransInfo cmdInfo = { sizeof(AudioEffectConfig), &ioBufferConfig_ };
+    AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
     ret = (*handle_)->command(handle_, EFFECT_CMD_INIT, &cmdInfo, &replyInfo);
     CHECK_AND_RETURN_RET_LOG(ret == 0, false, "[%{public}s] lib EFFECT_CMD_INIT fail", libEntry_->libraryName.c_str());
     ret = (*handle_)->command(handle_, EFFECT_CMD_ENABLE, &cmdInfo, &replyInfo);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, false, "[%{public}s] lib EFFECT_CMD_ENABLE fail",
-        libEntry_->libraryName.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        ret == 0, false, "[%{public}s] lib EFFECT_CMD_ENABLE fail", libEntry_->libraryName.c_str());
     ret = (*handle_)->command(handle_, EFFECT_CMD_SET_CONFIG, &cmdInfo, &replyInfo);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, false, "[%{public}s] lib EFFECT_CMD_SET_CONFIG fail",
-        libEntry_->libraryName.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        ret == 0, false, "[%{public}s] lib EFFECT_CMD_SET_CONFIG fail", libEntry_->libraryName.c_str());
     latency_ = replyData;
     AUDIO_INFO_LOG("The delay of [%{public}s] lib is %{public}u", libEntry_->libraryName.c_str(), latency_);
     return true;
@@ -270,7 +267,7 @@ uint32_t LibLoader::GetLatency()
     return latency_;
 }
 
-int32_t LibLoader::ApplyAlgo(AudioBuffer &inputBuffer, AudioBuffer &outputBuffer)
+int32_t LibLoader::ApplyAlgo(AudioBuffer& inputBuffer, AudioBuffer& outputBuffer)
 {
     int32_t ret = (*handle_)->process(handle_, &inputBuffer, &outputBuffer);
     CHECK_AND_RETURN_RET_LOG(ret == 0, ret, "converter algo lib process fail");
@@ -281,11 +278,11 @@ bool LibLoader::FlushAlgo()
 {
     int32_t ret = 0;
     int32_t replyData = 0;
-    AudioEffectTransInfo cmdInfo = {sizeof(AudioEffectConfig), &ioBufferConfig_};
-    AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+    AudioEffectTransInfo cmdInfo = { sizeof(AudioEffectConfig), &ioBufferConfig_ };
+    AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
     ret = (*handle_)->command(handle_, EFFECT_CMD_ENABLE, &cmdInfo, &replyInfo);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, false, "[%{public}s] lib EFFECT_CMD_ENABLE fail",
-        libEntry_->libraryName.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        ret == 0, false, "[%{public}s] lib EFFECT_CMD_ENABLE fail", libEntry_->libraryName.c_str());
     return true;
 }
 } // namespace AudioStandard

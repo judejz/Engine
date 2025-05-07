@@ -21,12 +21,11 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetNetworkAccessPolicyContext::SetNetworkAccessPolicyContext(napi_env env, EventManager *manager)
+SetNetworkAccessPolicyContext::SetNetworkAccessPolicyContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager)
-{
-}
+{}
 
-void SetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
+void SetNetworkAccessPolicyContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(GetEnv(), params, paramsCount)) {
         NETMANAGER_BASE_LOGE("check params type failed");
@@ -46,13 +45,13 @@ void SetNetworkAccessPolicyContext::ParseParams(napi_value *params, size_t param
     }
 
     if (paramsCount == PARAM_TRIPLE_OPTIONS) {
-        isReconfirmFlag_ =  NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_2]);
+        isReconfirmFlag_ = NapiUtils::GetBooleanValue(GetEnv(), params[ARG_INDEX_2]);
     }
 
     SetParseOK(true);
 }
 
-bool SetNetworkAccessPolicyContext::CheckParamsType(napi_env env, napi_value *params, size_t paramsCount)
+bool SetNetworkAccessPolicyContext::CheckParamsType(napi_env env, napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
         if (NapiUtils::GetValueType(env, params[ARG_INDEX_0]) == napi_number) {

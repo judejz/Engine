@@ -141,7 +141,7 @@ napi_value JsMatrix::OnGetValue(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     int32_t index = -1;
@@ -169,7 +169,7 @@ napi_value JsMatrix::OnPostRotate(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
 
     double degree = 0.0;
@@ -197,7 +197,7 @@ napi_value JsMatrix::OnPostTranslate(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double dx = 0.0;
@@ -222,7 +222,7 @@ napi_value JsMatrix::OnPreRotate(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
 
     double degree = 0.0;
@@ -250,7 +250,7 @@ napi_value JsMatrix::OnPreScale(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     double sx = 0.0;
@@ -280,7 +280,7 @@ napi_value JsMatrix::OnPreTranslate(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double dx = 0.0;
@@ -306,7 +306,7 @@ napi_value JsMatrix::OnSetRotation(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
 
     double degree = 0.0;
@@ -333,7 +333,7 @@ napi_value JsMatrix::OnSetScale(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     double sx = 0.0;
@@ -362,7 +362,7 @@ napi_value JsMatrix::OnSetTranslation(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double dx = 0.0;
@@ -387,7 +387,7 @@ napi_value JsMatrix::OnSetMatrix(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     uint32_t arrayLength = 0;
@@ -397,8 +397,8 @@ napi_value JsMatrix::OnSetMatrix(napi_env env, napi_callback_info info)
 
     if (arrayLength != ARGC_NINE) { // arrayLength must be an nine number
         ROSEN_LOGE("JsMatrix::OnSetMatrix count of array is not nine : %{public}u", arrayLength);
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "parameter array length verification failed.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "parameter array length verification failed.");
     }
 
     scalar matrixPara[arrayLength];
@@ -418,9 +418,9 @@ napi_value JsMatrix::OnSetMatrix(napi_env env, napi_callback_info info)
         matrixPara[i] = value;
     }
 
-    m_matrix->SetMatrix(matrixPara[ARGC_ZERO], matrixPara[ARGC_ONE], matrixPara[ARGC_TWO],
-        matrixPara[ARGC_THREE], matrixPara[ARGC_FOUR], matrixPara[ARGC_FIVE], matrixPara[ARGC_SIX],
-        matrixPara[ARGC_SEVEN], matrixPara[ARGC_EIGHT]);
+    m_matrix->SetMatrix(matrixPara[ARGC_ZERO], matrixPara[ARGC_ONE], matrixPara[ARGC_TWO], matrixPara[ARGC_THREE],
+        matrixPara[ARGC_FOUR], matrixPara[ARGC_FIVE], matrixPara[ARGC_SIX], matrixPara[ARGC_SEVEN],
+        matrixPara[ARGC_EIGHT]);
     return nullptr;
 }
 
@@ -437,7 +437,7 @@ napi_value JsMatrix::OnPreConcat(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     JsMatrix* jsMatrix = nullptr;
@@ -465,7 +465,7 @@ napi_value JsMatrix::OnIsEqual(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     JsMatrix* jsMatrix = nullptr;
@@ -476,7 +476,7 @@ napi_value JsMatrix::OnIsEqual(napi_env env, napi_callback_info info)
         return CreateJsValue(env, false);
     }
 
-    return CreateJsValue(env, m_matrix->operator == (*jsMatrix->GetMatrix()));
+    return CreateJsValue(env, m_matrix->operator==(*jsMatrix->GetMatrix()));
 }
 
 napi_value JsMatrix::Invert(napi_env env, napi_callback_info info)
@@ -492,7 +492,7 @@ napi_value JsMatrix::OnInvert(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     JsMatrix* jsMatrix = nullptr;
@@ -535,7 +535,7 @@ napi_value JsMatrix::OnMapPoints(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     napi_value srcArray = argv[ARGC_ZERO];
@@ -580,7 +580,7 @@ napi_value JsMatrix::OnPostScale(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     double sx = 0.0;
@@ -651,26 +651,23 @@ napi_value JsMatrix::OnSetPolyToPoly(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
 
     uint32_t count = 0;
     GET_UINT32_PARAM(ARGC_TWO, count);
 
     if (count > POLY_POINT_COUNT_MAX) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Invalid param 'count' > 4");
+        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid param 'count' > 4");
     }
 
     Drawing::Point srcPoints[POLY_POINT_COUNT_MAX];
     if (!ConvertFromJsPointsArray(env, argv[ARGC_ZERO], srcPoints, count)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Invalid 'src' Array<Point> type.");
+        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid 'src' Array<Point> type.");
     }
     Drawing::Point dstPoints[POLY_POINT_COUNT_MAX];
     if (!ConvertFromJsPointsArray(env, argv[ARGC_ONE], dstPoints, count)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Invalid 'dst' Array<Point> type.");
+        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid 'dst' Array<Point> type.");
     }
 
     bool result = m_matrix->SetPolyToPoly(srcPoints, dstPoints, count);
@@ -690,7 +687,7 @@ napi_value JsMatrix::OnSetRectToRect(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
 
     double ltrb[ARGC_FOUR];
@@ -725,7 +722,7 @@ napi_value JsMatrix::OnMapRect(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double src[ARGC_FOUR];
@@ -734,15 +731,15 @@ napi_value JsMatrix::OnMapRect(napi_env env, napi_callback_info info)
             "JsMatrix::OnMapRect Incorrect parameter type for src rect. The types must be numbers.");
     }
     Rect dstRect;
-    Rect srcRect{ src[ARGC_ZERO], src[ARGC_ONE], src[ARGC_TWO], src[ARGC_THREE]};
+    Rect srcRect { src[ARGC_ZERO], src[ARGC_ONE], src[ARGC_TWO], src[ARGC_THREE] };
     auto res = CreateJsValue(env, m_matrix->MapRect(dstRect, srcRect));
     auto objValue = argv[ARGC_ZERO];
     if (napi_set_named_property(env, objValue, "left", CreateJsNumber(env, dstRect.GetLeft())) != napi_ok ||
-        napi_set_named_property(env, objValue, "top",  CreateJsNumber(env, dstRect.GetTop())) != napi_ok ||
+        napi_set_named_property(env, objValue, "top", CreateJsNumber(env, dstRect.GetTop())) != napi_ok ||
         napi_set_named_property(env, objValue, "right", CreateJsNumber(env, dstRect.GetRight())) != napi_ok ||
         napi_set_named_property(env, objValue, "bottom", CreateJsNumber(env, dstRect.GetBottom())) != napi_ok) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "JsMatrix::OnMapRect Cannot fill 'dst' Rect type.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "JsMatrix::OnMapRect Cannot fill 'dst' Rect type.");
     }
     return res;
 }
@@ -756,5 +753,5 @@ std::shared_ptr<Matrix> JsMatrix::GetMatrix()
 {
     return m_matrix;
 }
-}
-}
+} // namespace Drawing
+} // namespace OHOS::Rosen

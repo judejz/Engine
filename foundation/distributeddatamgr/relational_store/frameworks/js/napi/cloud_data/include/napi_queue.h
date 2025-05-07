@@ -29,9 +29,9 @@ namespace OHOS::CloudData {
 using namespace OHOS::Rdb;
 
 constexpr size_t ARGC_MAX = 6;
-using NapiCbInfoParser = std::function<void(size_t argc, napi_value *argv)>;
+using NapiCbInfoParser = std::function<void(size_t argc, napi_value* argv)>;
 using NapiAsyncExecute = std::function<void(void)>;
-using NapiAsyncComplete = std::function<void(napi_value &)>;
+using NapiAsyncComplete = std::function<void(napi_value&)>;
 
 struct ContextBase {
     virtual ~ContextBase();
@@ -52,7 +52,7 @@ struct ContextBase {
     bool isThrowError = false;
 
     napi_value self = nullptr;
-    void *native = nullptr;
+    void* native = nullptr;
 
 private:
     napi_ref callbackRef = nullptr;
@@ -71,8 +71,7 @@ private:
         }                                                        \
     } while (0)
 
-#define ASSERT_ARGS(ctxt, condition, message)                    \
-    ASSERT_VALUE(ctxt, condition, napi_invalid_arg, message)
+#define ASSERT_ARGS(ctxt, condition, message) ASSERT_VALUE(ctxt, condition, napi_invalid_arg, message)
 
 #define ASSERT_STATUS(ctxt, message)                                      \
     do {                                                                  \
@@ -113,7 +112,7 @@ private:
 
 class NapiQueue {
 public:
-    static napi_value AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string &name,
+    static napi_value AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string& name,
         NapiAsyncExecute execute = NapiAsyncExecute(), NapiAsyncComplete complete = NapiAsyncComplete());
 
 private:
@@ -143,7 +142,7 @@ private:
             }
         }
     };
-    static void GenerateOutput(AsyncContext &ctx, napi_value output);
+    static void GenerateOutput(AsyncContext& ctx, napi_value output);
 };
 } // namespace OHOS::CloudData
-#endif //LDBPROJ_NAPI_QUEUE_H
+#endif // LDBPROJ_NAPI_QUEUE_H

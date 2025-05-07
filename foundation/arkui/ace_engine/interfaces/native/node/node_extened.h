@@ -25,7 +25,6 @@
 #include "interfaces/inner_api/drawable_descriptor/drawable_descriptor.h"
 #include "pixelmap_native_impl.h"
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -172,8 +171,7 @@ void UnregisterNodeCustomEventReceiver();
 void HandleInnerCustomEvent(ArkUICustomNodeEvent* origin);
 void HandleCustomEvent(ArkUI_NodeCustomEvent* event);
 int32_t AddNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event));
-int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr,
-    void (*eventReceiver)(ArkUI_NodeCustomEvent* event));
+int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event));
 int32_t SetMeasuredSize(ArkUI_NodeHandle node, int32_t width, int32_t height);
 int32_t SetLayoutPosition(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY);
 int32_t GetLayoutConstraint(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* layoutConstraint);

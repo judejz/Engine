@@ -28,7 +28,7 @@ class JsStrutStyleManager final {
 public:
     JsStrutStyleManager() = default;
     ~JsStrutStyleManager() = default;
-    static void Destructor(napi_env env, void *data, void *hint);
+    static void Destructor(napi_env env, void* data, void* hint);
     static napi_value Init(napi_env env, napi_value exportObj);
     static napi_value IsStrutStyleEqual(napi_env env, napi_callback_info info);
 

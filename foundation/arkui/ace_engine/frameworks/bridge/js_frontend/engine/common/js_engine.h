@@ -120,8 +120,7 @@ public:
         return false;
     }
 
-    virtual bool LoadPageSource(
-        const std::shared_ptr<std::vector<uint8_t>>& content,
+    virtual bool LoadPageSource(const std::shared_ptr<std::vector<uint8_t>>& content,
         const std::function<void(const std::string&, int32_t)>& errorCallback = nullptr)
     {
         return false;
@@ -137,8 +136,8 @@ public:
         return "";
     }
 
-    virtual int32_t LoadNavDestinationSource(const std::string& pageUrl, const std::string& bundleName,
-        const std::string& moduleName, bool isSingleton)
+    virtual int32_t LoadNavDestinationSource(
+        const std::string& pageUrl, const std::string& bundleName, const std::string& moduleName, bool isSingleton)
     {
         return false;
     }
@@ -148,7 +147,7 @@ public:
         return false;
     }
 
-    virtual bool LoadPluginComponent(const std::string &url, const RefPtr<JsAcePage>& page, bool isMainPage)
+    virtual bool LoadPluginComponent(const std::string& url, const RefPtr<JsAcePage>& page, bool isMainPage)
     {
         return false;
     }

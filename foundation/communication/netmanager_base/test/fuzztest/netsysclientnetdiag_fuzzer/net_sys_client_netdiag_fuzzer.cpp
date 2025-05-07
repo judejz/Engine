@@ -31,7 +31,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos;
 constexpr size_t STR_LEN = 10;
@@ -40,9 +40,10 @@ constexpr int32_t NUMBER_ONE = 1;
 bool g_isWaitAsync = false;
 } // namespace
 
-template <class T> T NetDiagGetData()
+template<class T>
+T NetDiagGetData()
 {
-    T object{};
+    T object {};
     size_t netDiagSize = sizeof(object);
     if (g_baseFuzzData == nullptr || netDiagSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -73,7 +74,7 @@ __attribute__((no_sanitize("cfi"))) void Init()
     g_isInited = DelayedSingleton<NetsysNative::NetsysNativeService>::GetInstance()->Init();
 }
 
-__attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, MessageParcel &data)
+__attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, MessageParcel& data)
 {
     if (!g_isInited) {
         Init();
@@ -82,21 +83,21 @@ __attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, Messa
     MessageParcel reply;
     MessageOption option;
 
-    return DelayedSingleton<NetsysNative::NetsysNativeService>::GetInstance()->OnRemoteRequest(code, data, reply,
-                                                                                               option);
+    return DelayedSingleton<NetsysNative::NetsysNativeService>::GetInstance()->OnRemoteRequest(
+        code, data, reply, option);
 }
 
-bool WriteInterfaceToken(MessageParcel &data)
+bool WriteInterfaceToken(MessageParcel& data)
 {
     return data.WriteInterfaceToken(NetsysNative::NetsysNativeServiceStub::GetDescriptor());
 }
 
-bool WriteInterfaceTokenCallback(MessageParcel &data)
+bool WriteInterfaceTokenCallback(MessageParcel& data)
 {
     return data.WriteInterfaceToken(NetsysNative::NotifyCallbackStub::GetDescriptor());
 }
 
-bool IsDataAndSizeValid(const uint8_t *data, size_t size, MessageParcel &dataParcel)
+bool IsDataAndSizeValid(const uint8_t* data, size_t size, MessageParcel& dataParcel)
 {
     if ((data == nullptr) || (size == 0)) {
         return false;
@@ -108,7 +109,7 @@ bool IsDataAndSizeValid(const uint8_t *data, size_t size, MessageParcel &dataPar
     return WriteInterfaceToken(dataParcel);
 }
 
-void NetDiagGetSocketInfoFuzzTest(const uint8_t *data, size_t size)
+void NetDiagGetSocketInfoFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -118,21 +119,21 @@ void NetDiagGetSocketInfoFuzzTest(const uint8_t *data, size_t size)
     NetsysNative::NetDiagProtocolType protoclType =
         static_cast<NetsysNative::NetDiagProtocolType>(NetDiagGetData<uint8_t>() % maxProtoType);
     dataParcel.WriteUint8(static_cast<uint8_t>(protoclType));
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_GET_SOCKETS_INFO),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_GET_SOCKETS_INFO), dataParcel);
 }
 
-void NetDiagGetRouteTableFuzzTest(const uint8_t *data, size_t size)
+void NetDiagGetRouteTableFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
         return;
     }
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_GET_ROUTE_TABLE),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_GET_ROUTE_TABLE), dataParcel);
 }
 
-__attribute__((no_sanitize("cfi"))) void NetDiagUpdateInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
+__attribute__((no_sanitize("cfi"))) void NetDiagUpdateInterfaceConfigFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -156,11 +157,11 @@ __attribute__((no_sanitize("cfi"))) void NetDiagUpdateInterfaceConfigFuzzTest(co
     }
     dataParcel.WriteString(NetDiagGetString(STR_LEN));
     dataParcel.WriteBool(isAdd);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_UPDATE_IFACE_CONFIG),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_UPDATE_IFACE_CONFIG), dataParcel);
 }
 
-void NetDiagSetInterfaceActiveFuzzTest(const uint8_t *data, size_t size)
+void NetDiagSetInterfaceActiveFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -173,11 +174,11 @@ void NetDiagSetInterfaceActiveFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteString(iFaceName);
     dataParcel.WriteBool(isUp);
 
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_SET_IFACE_ACTIVE_STATE),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_SET_IFACE_ACTIVE_STATE), dataParcel);
 }
 
-void NetDiagGetInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
+void NetDiagGetInterfaceConfigFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -186,11 +187,11 @@ void NetDiagGetInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
 
     std::string iFaceName = NetDiagGetString(STR_LEN);
     dataParcel.WriteString(iFaceName);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_GET_IFACE_CONFIG),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETDIAG_GET_IFACE_CONFIG), dataParcel);
 }
 
-__attribute__((no_sanitize("cfi"))) void NetDiagPingFuzzTest(const uint8_t *data, size_t size)
+__attribute__((no_sanitize("cfi"))) void NetDiagPingFuzzTest(const uint8_t* data, size_t size)
 {
     const int maxWaitSecond = 10;
     const int numberTow = 2;
@@ -232,7 +233,7 @@ __attribute__((no_sanitize("cfi"))) void NetDiagPingFuzzTest(const uint8_t *data
 } // namespace NetManagerStandard
 } // namespace OHOS
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetManagerStandard::NetDiagGetSocketInfoFuzzTest(data, size);

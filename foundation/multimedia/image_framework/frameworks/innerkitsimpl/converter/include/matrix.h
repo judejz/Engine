@@ -96,7 +96,7 @@ public:
         PERSPECTIVE = PERSPECTIVE_TYPE,
     };
 
-    using CalcXYProc = void (*)(const Matrix &m, const float x, const float y, Point &result);
+    using CalcXYProc = void (*)(const Matrix& m, const float x, const float y, Point& result);
 
     /** The default is the identity matrix
      * | 1  0  0 |
@@ -105,9 +105,10 @@ public:
      */
     constexpr Matrix() : Matrix(1, 0, 0, 0, 1, 0, 0, 0, 1, IDENTITY) {}
 
-    constexpr Matrix(float sx, float kx, float tx, float ky, float sy, float ty, float p0, float p1, float p2,
-                     uint32_t operType)
-        : fMat_ { sx, kx, tx, ky, sy, ty, p0, p1, p2 }, operType_(operType) {}
+    constexpr Matrix(
+        float sx, float kx, float tx, float ky, float sy, float ty, float p0, float p1, float p2, uint32_t operType)
+        : fMat_ { sx, kx, tx, ky, sy, ty, p0, p1, p2 }, operType_(operType)
+    {}
 
     ~Matrix() = default;
 
@@ -118,38 +119,38 @@ public:
         return GetOperType() == 0;
     }
 
-    Matrix &SetTranslate(const float tx, const float ty);
+    Matrix& SetTranslate(const float tx, const float ty);
 
-    Matrix &SetScale(const float sx, const float sy);
+    Matrix& SetScale(const float sx, const float sy);
 
-    Matrix &SetRotate(const float degrees, const float px = 0.0, const float py = 0.0);
+    Matrix& SetRotate(const float degrees, const float px = 0.0, const float py = 0.0);
 
-    Matrix &SetSinCos(const float sinValue, const float cosValue, const float px, const float py);
+    Matrix& SetSinCos(const float sinValue, const float cosValue, const float px, const float py);
 
-    Matrix &SetConcat(const Matrix &m);
+    Matrix& SetConcat(const Matrix& m);
 
-    Matrix &Reset();
+    Matrix& Reset();
 
     OperType GetOperType() const;
 
     void SetTranslateAndScale(const float tx, const float ty, const float sx, const float sy);
 
-    static void IdentityXY(const Matrix &m, const float sx, const float sy, Point &pt);
+    static void IdentityXY(const Matrix& m, const float sx, const float sy, Point& pt);
 
-    static void ScaleXY(const Matrix &m, const float sx, const float sy, Point &pt);
+    static void ScaleXY(const Matrix& m, const float sx, const float sy, Point& pt);
 
-    static void TransXY(const Matrix &m, const float tx, const float sy, Point &pt);
+    static void TransXY(const Matrix& m, const float tx, const float sy, Point& pt);
 
-    static void RotXY(const Matrix &m, const float rx, const float ry, Point &pt);
+    static void RotXY(const Matrix& m, const float rx, const float ry, Point& pt);
 
     static CalcXYProc GetXYProc(const OperType operType)
     {
         return gCalcXYProcs[static_cast<uint8_t>(operType) & CALCPROC_FACTOR];
     }
 
-    bool Invert(Matrix &invMatrix);
+    bool Invert(Matrix& invMatrix);
 
-    bool InvertForRotate(Matrix &invMatrix);
+    bool InvertForRotate(Matrix& invMatrix);
 
     float GetScaleX() const
     {

@@ -24,9 +24,9 @@
 namespace OHOS::NetManagerStandard {
 class NetworkModule {
 public:
-    static constexpr const char *FUNCTION_GET_TYPE = "getType";
-    static constexpr const char *FUNCTION_SUBSCRIBE = "subscribe";
-    static constexpr const char *FUNCTION_UNSUBSCRIBE = "unsubscribe";
+    static constexpr const char* FUNCTION_GET_TYPE = "getType";
+    static constexpr const char* FUNCTION_SUBSCRIBE = "subscribe";
+    static constexpr const char* FUNCTION_UNSUBSCRIBE = "unsubscribe";
 
     static napi_value InitNetworkModule(napi_env env, napi_value exports);
 

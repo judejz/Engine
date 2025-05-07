@@ -30,9 +30,9 @@ public:
 
     UdpSendContext() = delete;
 
-    explicit UdpSendContext(napi_env env, EventManager *manager);
+    explicit UdpSendContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
     [[nodiscard]] int GetSocketFd() const;
 
@@ -43,7 +43,7 @@ public:
     UDPSendOptions options;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
     bool GetData(napi_value udpSendOptions);
 };

@@ -37,9 +37,9 @@ public:
     AudioFFMpegAacEncoderPlugin();
     ~AudioFFMpegAacEncoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+    int32_t Init(const Format& format) override;
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer) override;
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer) override;
     int32_t Reset() override;
     int32_t Release() override;
     int32_t Flush() override;
@@ -69,25 +69,25 @@ private:
     bool codecContextValid_;
 
 private:
-    bool CheckFormat(const Format &format);
-    bool CheckBitRate(const Format &format) const;
-    void SetFormat(const Format &format) noexcept;
-    int32_t AllocateContext(const std::string &name);
-    int32_t InitContext(const Format &format);
+    bool CheckFormat(const Format& format);
+    bool CheckBitRate(const Format& format) const;
+    void SetFormat(const Format& format) noexcept;
+    int32_t AllocateContext(const std::string& name);
+    int32_t InitContext(const Format& format);
     int32_t OpenContext();
     int32_t InitFrame();
-    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t ReceivePacketSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t PcmFillFrame(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
+    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo>& outBuffer);
+    int32_t ReceivePacketSucc(std::shared_ptr<AudioBufferInfo>& outBuffer);
+    int32_t PcmFillFrame(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
     int32_t CloseCtxLocked();
     int32_t ReAllocateContext();
     bool CheckResample() const;
     bool CheckSampleRate(const int sampleRate);
-    bool CheckSampleFormat(const Format &format);
-    bool CheckChannelLayout(const Format &format, int channels);
-    int32_t GetAdtsHeader(std::string &adtsHeader, int32_t &headerSize, std::shared_ptr<AVCodecContext> ctx,
-                          int aacLength);
+    bool CheckSampleFormat(const Format& format);
+    bool CheckChannelLayout(const Format& format, int channels);
+    int32_t GetAdtsHeader(
+        std::string& adtsHeader, int32_t& headerSize, std::shared_ptr<AVCodecContext> ctx, int aacLength);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

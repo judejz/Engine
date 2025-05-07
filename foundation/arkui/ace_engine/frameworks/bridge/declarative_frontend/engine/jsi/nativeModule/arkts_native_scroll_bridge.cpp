@@ -32,8 +32,7 @@ constexpr int32_t FROWARD_INITIAL_VALUE = 0;
 constexpr int32_t BACKWARD_INITIAL_VALUE = 0;
 
 bool ParsePagination(const EcmaVM* vm, const Local<JSValueRef>& paginationValue,
-    std::vector<ArkUI_Float32>& vPaginationValue,
-    std::vector<int32_t>& vPaginationUnit)
+    std::vector<ArkUI_Float32>& vPaginationValue, std::vector<int32_t>& vPaginationUnit)
 {
     uint32_t pLength = 0;
     if (paginationValue->IsArray(vm)) {
@@ -130,8 +129,8 @@ ArkUINativeModuleValue ScrollBridge::SetFriction(ArkUIRuntimeCallInfo* runtimeCa
     if (!ArkTSUtils::ParseJsDouble(vm, scrollFrictionArg, friction)) {
         GetArkUINodeModifiers()->getScrollModifier()->resetScrollFriction(nativeNode);
     } else {
-        GetArkUINodeModifiers()->getScrollModifier()->setScrollFriction(nativeNode,
-            static_cast<ArkUI_Float32>(friction));
+        GetArkUINodeModifiers()->getScrollModifier()->setScrollFriction(
+            nativeNode, static_cast<ArkUI_Float32>(friction));
     }
     return panda::JSValueRef::Undefined(vm);
 }
@@ -317,8 +316,8 @@ ArkUINativeModuleValue ScrollBridge::SetEdgeEffect(ArkUIRuntimeCallInfo* runtime
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
-    Local<JSValueRef> effectArg = runtimeCallInfo->GetCallArgRef(1);    // 1: index of effect value
-    Local<JSValueRef> isEffectArg = runtimeCallInfo->GetCallArgRef(2);  // 2: index of isEffect value
+    Local<JSValueRef> effectArg = runtimeCallInfo->GetCallArgRef(1);   // 1: index of effect value
+    Local<JSValueRef> isEffectArg = runtimeCallInfo->GetCallArgRef(2); // 2: index of isEffect value
     auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
     int32_t effect = static_cast<int32_t>(EdgeEffect::NONE);
     if (!effectArg->IsUndefined() && !effectArg->IsNull()) {
@@ -391,8 +390,8 @@ ArkUINativeModuleValue ScrollBridge::SetInitialOffset(ArkUIRuntimeCallInfo* runt
     CalcDimension y;
     ArkTSUtils::ParseJsDimensionVpNG(vm, yOffsetArg, y, false);
 
-    GetArkUINodeModifiers()->getScrollModifier()->setScrollInitialOffset(nativeNode, x.Value(),
-        static_cast<int32_t>(x.Unit()), y.Value(), static_cast<int32_t>(y.Unit()));
+    GetArkUINodeModifiers()->getScrollModifier()->setScrollInitialOffset(
+        nativeNode, x.Value(), static_cast<int32_t>(x.Unit()), y.Value(), static_cast<int32_t>(y.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -417,8 +416,8 @@ ArkUINativeModuleValue ScrollBridge::SetFlingSpeedLimit(ArkUIRuntimeCallInfo* ru
     if (!ArkTSUtils::ParseJsDouble(vm, flingSpeedLimitArg, max)) {
         GetArkUINodeModifiers()->getScrollModifier()->resetScrollFlingSpeedLimit(nativeNode);
     } else {
-        GetArkUINodeModifiers()->getScrollModifier()->setScrollFlingSpeedLimit(nativeNode,
-            static_cast<ArkUI_Float32>(max));
+        GetArkUINodeModifiers()->getScrollModifier()->setScrollFlingSpeedLimit(
+            nativeNode, static_cast<ArkUI_Float32>(max));
     }
     return panda::JSValueRef::Undefined(vm);
 }
@@ -472,7 +471,7 @@ ArkUINativeModuleValue ScrollBridge::ResetScrollInitialize(ArkUIRuntimeCallInfo*
 
 ArkUINativeModuleValue ScrollBridge::SetScrollOnScrollStart(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(1);
@@ -508,7 +507,7 @@ ArkUINativeModuleValue ScrollBridge::ResetScrollOnScrollStart(ArkUIRuntimeCallIn
 
 ArkUINativeModuleValue ScrollBridge::SetScrollOnScrollEnd(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(1);
@@ -542,7 +541,7 @@ ArkUINativeModuleValue ScrollBridge::ResetScrollOnScrollEnd(ArkUIRuntimeCallInfo
 
 ArkUINativeModuleValue ScrollBridge::SetScrollOnScrollStop(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::JSValueRef::Undefined(vm));
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> callbackArg = runtimeCallInfo->GetCallArgRef(1);
@@ -590,20 +589,19 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnScroll(ArkUIRuntimeCallInfo* run
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
     std::function<void(OHOS::Ace::Dimension, OHOS::Ace::Dimension)> callback =
         [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
-        OHOS::Ace::Dimension xOffset, OHOS::Ace::Dimension yOffset) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            OHOS::Ace::Dimension xOffset, OHOS::Ace::Dimension yOffset) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
 
-        panda::Local<panda::NumberRef> xOffsetParam = panda::NumberRef::New(
-            vm, static_cast<int32_t>(xOffset.ConvertToVp()));
-        panda::Local<panda::NumberRef> yOffsetParam = panda::NumberRef::New(
-            vm, static_cast<int32_t>(yOffset.ConvertToVp()));
-        panda::Local<panda::JSValueRef> params[2] = { xOffsetParam, yOffsetParam }; // 2: Array .length
-        func->Call(vm, func.ToLocal(), params, 2); // 2: Array length
-    };
-    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnScroll(nativeNode,
-        reinterpret_cast<void*>(&callback));
+            panda::Local<panda::NumberRef> xOffsetParam =
+                panda::NumberRef::New(vm, static_cast<int32_t>(xOffset.ConvertToVp()));
+            panda::Local<panda::NumberRef> yOffsetParam =
+                panda::NumberRef::New(vm, static_cast<int32_t>(yOffset.ConvertToVp()));
+            panda::Local<panda::JSValueRef> params[2] = { xOffsetParam, yOffsetParam }; // 2: Array .length
+            func->Call(vm, func.ToLocal(), params, 2);                                  // 2: Array length
+        };
+    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnScroll(nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -631,19 +629,17 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnScrollEdge(ArkUIRuntimeCallInfo*
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<void(OHOS::Ace::NG::ScrollEdge)> callback =
-        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
-        OHOS::Ace::NG::ScrollEdge edge) {
+    std::function<void(OHOS::Ace::NG::ScrollEdge)> callback = [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+                                                                  OHOS::Ace::NG::ScrollEdge edge) {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
 
         panda::Local<panda::NumberRef> edgeParam = panda::NumberRef::New(vm, static_cast<int32_t>(edge));
         panda::Local<panda::JSValueRef> params[1] = { edgeParam }; // 1: Array length
-        func->Call(vm, func.ToLocal(), params, 1); // 1: Array length
+        func->Call(vm, func.ToLocal(), params, 1);                 // 1: Array length
     };
-    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnScrollEdge(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnScrollEdge(nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -673,22 +669,22 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnDidScroll(ArkUIRuntimeCallInfo* 
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
     std::function<void(Dimension, Dimension, ScrollState)> callback =
         [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
-        Dimension xOffset, Dimension yOffset, ScrollState state) {
-        panda::LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
+            Dimension xOffset, Dimension yOffset, ScrollState state) {
+            panda::LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
 
-        panda::Local<panda::NumberRef> xOffsetParam = panda::NumberRef::New(
-            vm, static_cast<int32_t>(xOffset.ConvertToVp()));
-        panda::Local<panda::NumberRef> yOffsetParam = panda::NumberRef::New(
-            vm, static_cast<int32_t>(yOffset.ConvertToVp()));
-        panda::Local<panda::NumberRef> stateParam = panda::NumberRef::New(vm, static_cast<int32_t>(state));
-         // 3: Array length
-        panda::Local<panda::JSValueRef> params[3] = { xOffsetParam, yOffsetParam, stateParam };
-        func->Call(vm, func.ToLocal(), params, 3); // 3: Array length
-    };
-    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnDidScrollCallBack(nativeNode,
-        reinterpret_cast<void*>(&callback));
+            panda::Local<panda::NumberRef> xOffsetParam =
+                panda::NumberRef::New(vm, static_cast<int32_t>(xOffset.ConvertToVp()));
+            panda::Local<panda::NumberRef> yOffsetParam =
+                panda::NumberRef::New(vm, static_cast<int32_t>(yOffset.ConvertToVp()));
+            panda::Local<panda::NumberRef> stateParam = panda::NumberRef::New(vm, static_cast<int32_t>(state));
+            // 3: Array length
+            panda::Local<panda::JSValueRef> params[3] = { xOffsetParam, yOffsetParam, stateParam };
+            func->Call(vm, func.ToLocal(), params, 3); // 3: Array length
+        };
+    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnDidScrollCallBack(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -717,20 +713,20 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnWillScroll(ArkUIRuntimeCallInfo*
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
     std::function<TwoDimensionScrollResult(Dimension, Dimension, ScrollState, ScrollSource)> callback =
-        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](Dimension xOffset,
-            Dimension yOffset, ScrollState state, ScrollSource scrollState) -> TwoDimensionScrollResult {
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](Dimension xOffset, Dimension yOffset, ScrollState state,
+            ScrollSource scrollState) -> TwoDimensionScrollResult {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
 
-        panda::Local<panda::NumberRef> xOffsetParam = panda::NumberRef::New(
-            vm, static_cast<double>(xOffset.ConvertToVp()));
-        panda::Local<panda::NumberRef> yOffsetParam = panda::NumberRef::New(
-            vm, static_cast<double>(yOffset.ConvertToVp()));
+        panda::Local<panda::NumberRef> xOffsetParam =
+            panda::NumberRef::New(vm, static_cast<double>(xOffset.ConvertToVp()));
+        panda::Local<panda::NumberRef> yOffsetParam =
+            panda::NumberRef::New(vm, static_cast<double>(yOffset.ConvertToVp()));
         panda::Local<panda::NumberRef> stateParam = panda::NumberRef::New(vm, static_cast<double>(state));
         panda::Local<panda::NumberRef> sourceParam = panda::NumberRef::New(vm, static_cast<double>(scrollState));
-         // 4: Array length
-        panda::Local<panda::JSValueRef> params[4] = { xOffsetParam, yOffsetParam, stateParam, sourceParam};
+        // 4: Array length
+        panda::Local<panda::JSValueRef> params[4] = { xOffsetParam, yOffsetParam, stateParam, sourceParam };
         auto result = func->Call(vm, func.ToLocal(), params, 4); // 4: Array length
         NG::TwoDimensionScrollResult scrollRes { .xOffset = xOffset, .yOffset = yOffset };
 
@@ -747,8 +743,8 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnWillScroll(ArkUIRuntimeCallInfo*
         }
         return scrollRes;
     };
-    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnWillScrollCallBack(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    GetArkUINodeModifiers()->getScrollModifier()->setScrollOnWillScrollCallBack(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -776,16 +772,17 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnScrollFrameBegin(ArkUIRuntimeCal
     auto frameNode = reinterpret_cast<FrameNode*>(nativeNode);
     CHECK_NULL_RETURN(frameNode, panda::JSValueRef::Undefined(vm));
     panda::Local<panda::FunctionRef> func = callbackArg->ToObject(vm);
-    std::function<ScrollFrameResult(Dimension, ScrollState)> callback = [vm, frameNode,
-        func = panda::CopyableGlobal(vm, func)](Dimension offset, ScrollState state) -> ScrollFrameResult {
+    std::function<ScrollFrameResult(Dimension, ScrollState)> callback =
+        [vm, frameNode, func = panda::CopyableGlobal(vm, func)](
+            Dimension offset, ScrollState state) -> ScrollFrameResult {
         panda::LocalScope pandaScope(vm);
         panda::TryCatch trycatch(vm);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
 
-        panda::Local<panda::NumberRef> offsetParam = panda::NumberRef::New(
-            vm, static_cast<double>(offset.ConvertToVp()));
+        panda::Local<panda::NumberRef> offsetParam =
+            panda::NumberRef::New(vm, static_cast<double>(offset.ConvertToVp()));
         panda::Local<panda::NumberRef> stateParam = panda::NumberRef::New(vm, static_cast<double>(state));
-         // 2: Array length
+        // 2: Array length
         panda::Local<panda::JSValueRef> params[2] = { offsetParam, stateParam };
         auto value = func->Call(vm, func.ToLocal(), params, 2); // 2: Array length
 
@@ -795,16 +792,16 @@ ArkUINativeModuleValue ScrollBridge::SetScrollOnScrollFrameBegin(ArkUIRuntimeCal
         }
         if (value->IsObject(vm)) {
             auto resultObj = value->ToObject(vm);
-            panda::Local<panda::JSValueRef> remain = resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm,
-                "offsetRemain"));
+            panda::Local<panda::JSValueRef> remain =
+                resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm, "offsetRemain"));
             if (remain->IsNumber()) {
                 scrollRes.offset = Dimension(remain->ToNumber(vm)->Value(), DimensionUnit::VP);
             }
         }
         return scrollRes;
     };
-    GetArkUINodeModifiers()->getScrollModifier()->setOnScrollFrameBeginCallBack(nativeNode,
-        reinterpret_cast<void*>(&callback));
+    GetArkUINodeModifiers()->getScrollModifier()->setOnScrollFrameBeginCallBack(
+        nativeNode, reinterpret_cast<void*>(&callback));
     return panda::JSValueRef::Undefined(vm);
 }
 

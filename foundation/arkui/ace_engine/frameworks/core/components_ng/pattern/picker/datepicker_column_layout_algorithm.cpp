@@ -80,14 +80,16 @@ void DatePickerColumnLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     if (datePickerPattern->GetIsUserSetGradientFont()) {
         gradientFontScale_ = ReCalcItemHeightScale(datePickerPattern->GetGradientHeight(), false);
     }
-    auto height = static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_ *
-         (showCount_ - HIDENODE) + pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_);
+    auto height = static_cast<float>(
+        pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_ * (showCount_ - HIDENODE) +
+        pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_);
 
     auto pickerMaxHeight = layoutConstraint->maxSize.Height();
     if (datePickerPattern->GetIsShowInDialog()) {
         float dialogTitleHeight =
-        static_cast<float>((pickerTheme->GetTitleStyle().GetFontSize() + dialogTheme->GetDividerHeight() +
-                             pickerTheme->GetContentMarginVertical() * 2).ConvertToPx());
+            static_cast<float>((pickerTheme->GetTitleStyle().GetFontSize() + dialogTheme->GetDividerHeight() +
+                                pickerTheme->GetContentMarginVertical() * 2)
+                                   .ConvertToPx());
         float dialogButtonHeight =
             static_cast<float>((pickerTheme->GetButtonHeight() + dialogTheme->GetDividerHeight() +
                                 dialogTheme->GetDividerPadding().Bottom() + pickerTheme->GetContentMarginVertical() * 2)
@@ -111,13 +113,13 @@ void DatePickerColumnLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         child->Measure(layoutChildConstraint);
     }
     MeasureText(layoutWrapper, frameSize);
-    auto gradientPercent = static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx()) *
-        gradientFontScale_ / frameSize.Height();
+    auto gradientPercent =
+        static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx()) * gradientFontScale_ / frameSize.Height();
     InitGradient(gradientPercent, blendNode, columnNode);
 }
 
-void DatePickerColumnLayoutAlgorithm::InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-    const RefPtr<FrameNode> columnNode)
+void DatePickerColumnLayoutAlgorithm::InitGradient(
+    const float& gradientPercent, const RefPtr<FrameNode> blendNode, const RefPtr<FrameNode> columnNode)
 {
     auto blendRenderContext = blendNode->GetRenderContext();
     auto columnRenderContext = columnNode->GetRenderContext();
@@ -158,11 +160,10 @@ void DatePickerColumnLayoutAlgorithm::ChangeTextStyle(uint32_t index, uint32_t s
     auto layoutChildConstraint = layoutWrapper->GetLayoutProperty()->CreateChildConstraint();
     uint32_t selectedIndex = showOptionCount / 2; // the center option is selected.
     if (index == selectedIndex) {
-        frameSize.SetHeight(static_cast<float>(pickerTheme->GetDividerSpacing().ConvertToPx() *
-            dividerSpacingFontScale_));
+        frameSize.SetHeight(
+            static_cast<float>(pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_));
     } else {
-        frameSize.SetHeight(static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx() *
-            gradientFontScale_));
+        frameSize.SetHeight(static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_));
     }
     layoutChildConstraint.selfIdealSize = { frameSize.Width(), frameSize.Height() };
     childLayoutWrapper->Measure(layoutChildConstraint);
@@ -185,7 +186,8 @@ void DatePickerColumnLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 
     auto children = layoutWrapper->GetAllChildrenWithBuild();
     int32_t halfCount = layoutWrapper->GetTotalChildCount() / 2;
-    float childStartCoordinate = static_cast<float>(pickerItemHeight_ / ITEM_HEIGHT_HALF -
+    float childStartCoordinate = static_cast<float>(
+        pickerItemHeight_ / ITEM_HEIGHT_HALF -
         pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_ * halfCount -
         pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_ / ITEM_HEIGHT_HALF);
     uint32_t i = 0;
@@ -224,8 +226,7 @@ const Dimension DatePickerColumnLayoutAlgorithm::AdjustFontSizeScale(const Dimen
     auto pickerTheme = pipeline->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(pickerTheme, fontSizeValue);
 
-    double adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(),
-        pickerTheme->GetMaxTwoFontScale());
+    double adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
     Dimension result = 0.0_vp;
     if (!NearZero(fontScale)) {
         result = fontSizeValue / fontScale * adjustedScale;
@@ -245,19 +246,18 @@ float DatePickerColumnLayoutAlgorithm::ReCalcItemHeightScale(const Dimension& us
         auto systemFontScale = static_cast<double>(pipeline->GetFontScale());
         auto themePadding = pickerTheme->GetPickerDialogFontPadding();
         auto userSetHeightValue = AdjustFontSizeScale(userSetHeight, systemFontScale).ConvertToPx();
-        double adjustedScale = std::clamp(systemFontScale, pickerTheme->GetNormalFontScale(),
-            pickerTheme->GetMaxTwoFontScale());
+        double adjustedScale =
+            std::clamp(systemFontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
         if (!NearZero(adjustedScale)) {
-            userSetHeightValue = userSetHeightValue / adjustedScale * PERCENT_120 +
-                (themePadding.ConvertToPx() * DIVIDER_SIZE);
+            userSetHeightValue =
+                userSetHeightValue / adjustedScale * PERCENT_120 + (themePadding.ConvertToPx() * DIVIDER_SIZE);
         } else {
             return fontScale;
         }
 
-        auto themeHeightLimit = isDividerSpacing ? pickerTheme->GetDividerSpacingLimit() :
-            pickerTheme->GetGradientHeightLimit();
-        auto themeHeight = isDividerSpacing ? pickerTheme->GetDividerSpacing() :
-            pickerTheme->GetGradientHeight();
+        auto themeHeightLimit =
+            isDividerSpacing ? pickerTheme->GetDividerSpacingLimit() : pickerTheme->GetGradientHeightLimit();
+        auto themeHeight = isDividerSpacing ? pickerTheme->GetDividerSpacing() : pickerTheme->GetGradientHeight();
         if (GreatOrEqualCustomPrecision(userSetHeightValue, themeHeightLimit.ConvertToPx())) {
             userSetHeightValue = themeHeightLimit.ConvertToPx();
         } else {

@@ -39,7 +39,7 @@ napi_value JsTextBlob::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("Drawing_napi: Failed to define TextBlob class");
         return nullptr;
@@ -80,10 +80,9 @@ napi_value JsTextBlob::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsTextBlob *jsTextBlob = new JsTextBlob(env, drawingTextBlob);
+    JsTextBlob* jsTextBlob = new JsTextBlob(env, drawingTextBlob);
 
-    status = napi_wrap(env, jsThis, jsTextBlob,
-                       JsTextBlob::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsTextBlob, JsTextBlob::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsTextBlob;
         ROSEN_LOGE("Failed to wrap native instance");
@@ -92,11 +91,11 @@ napi_value JsTextBlob::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsTextBlob::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsTextBlob::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsTextBlob *napi = reinterpret_cast<JsTextBlob *>(nativeObject);
+        JsTextBlob* napi = reinterpret_cast<JsTextBlob*>(nativeObject);
         delete napi;
     }
 }
@@ -104,7 +103,7 @@ void JsTextBlob::Destructor(napi_env env, void *nativeObject, void *finalize)
 napi_value JsTextBlob::MakeFromRunBuffer(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_TWO, ARGC_THREE);
 
     napi_value array = argv[ARGC_ZERO];
@@ -152,7 +151,7 @@ bool JsTextBlob::OnMakeDrawingRect(napi_env& env, napi_value& argv, Rect& drawin
 {
     napi_typeof(env, argv, &isRectNullptr);
     if (isRectNullptr != napi_null) {
-        double ltrb[ARGC_FOUR] = {0};
+        double ltrb[ARGC_FOUR] = { 0 };
         if (!ConvertFromJsRect(env, argv, ltrb, ARGC_FOUR)) {
             return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
                 "Incorrect parameter2 type. The type of left, top, right and bottom must be number.");
@@ -186,7 +185,7 @@ bool JsTextBlob::OnMakeRunBuffer(napi_env& env, TextBlobBuilder::RunBuffer& runB
         }
 
         runBuffer.glyphs[i] = (uint16_t)glyph;
-        runBuffer.pos[2 * i] = positionX; // 2: double
+        runBuffer.pos[2 * i] = positionX;     // 2: double
         runBuffer.pos[2 * i + 1] = positionY; // 2: double
     }
     return true;
@@ -195,7 +194,7 @@ bool JsTextBlob::OnMakeRunBuffer(napi_env& env, TextBlobBuilder::RunBuffer& runB
 napi_value JsTextBlob::MakeFromString(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_TWO, ARGC_THREE);
 
     JsFont* jsFont = nullptr;
@@ -275,8 +274,8 @@ static bool MakePoints(napi_env& env, Point* point, uint32_t size, napi_value& a
     return true;
 }
 
-static napi_value getJsTextBlob(const char* buffer, size_t bufferLen, const Point points[],
-                                const std::shared_ptr<Font>& font, napi_env env)
+static napi_value getJsTextBlob(
+    const char* buffer, size_t bufferLen, const Point points[], const std::shared_ptr<Font>& font, napi_env env)
 {
     std::shared_ptr<TextBlob> textBlob =
         TextBlob::MakeFromPosText(buffer, bufferLen, points, *font, TextEncoding::UTF8);
@@ -294,7 +293,7 @@ static napi_value getJsTextBlob(const char* buffer, size_t bufferLen, const Poin
 
 napi_value JsTextBlob::MakeFromPosText(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     uint32_t len = 0;
@@ -305,7 +304,7 @@ napi_value JsTextBlob::MakeFromPosText(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter0 type.");
     }
 
-    char* buffer = new(std::nothrow) char[bufferLen + 1];
+    char* buffer = new (std::nothrow) char[bufferLen + 1];
     if (!buffer) {
         ROSEN_LOGE("JsTextBlob::MakeFromPosText: failed to create buffer");
         return nullptr;
@@ -327,8 +326,8 @@ napi_value JsTextBlob::MakeFromPosText(napi_env env, napi_callback_info info)
     }
     if (len != pointsSize) {
         delete[] buffer;
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "string length does not match points array length.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "string length does not match points array length.");
     }
 
     JsFont* jsFont = nullptr;
@@ -340,7 +339,7 @@ napi_value JsTextBlob::MakeFromPosText(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    Point* points = new(std::nothrow) Point[pointsSize];
+    Point* points = new (std::nothrow) Point[pointsSize];
     if (!points) {
         delete[] buffer;
         ROSEN_LOGE("JsTextBlob::MakeFromPosText: failed to create Point");

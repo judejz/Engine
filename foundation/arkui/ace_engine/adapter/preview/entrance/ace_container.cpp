@@ -225,8 +225,8 @@ void AceContainer::RunNativeEngineLoop()
         "ArkUIRunNativeEngineLoop");
     // After the JS thread executes frontend ->RunNativeEngineLoop(),
     // it is thrown back into the Platform thread queue to form a loop.
-    taskExecutor_->PostTask([this]() { RunNativeEngineLoop(); },
-        TaskExecutor::TaskType::PLATFORM, "ArkUIRunNativeEngineLoop");
+    taskExecutor_->PostTask(
+        [this]() { RunNativeEngineLoop(); }, TaskExecutor::TaskType::PLATFORM, "ArkUIRunNativeEngineLoop");
 }
 
 void AceContainer::InitializeAppConfig(const std::string& assetPath, const std::string& bundleName,
@@ -312,16 +312,15 @@ void AceContainer::InitializeCallback()
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
 
     auto weak = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
-    auto&& touchEventCallback = [weak, id = instanceId_](
-                                    const TouchEvent& event, const std::function<void()>& ignoreMark,
+    auto&& touchEventCallback = [weak, id = instanceId_](const TouchEvent& event,
+                                    const std::function<void()>& ignoreMark,
                                     const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         auto context = weak.Upgrade();
         if (context == nullptr) {
             return;
         }
-        context->GetTaskExecutor()->PostTask(
-            [context, event]() { context->OnTouchEvent(event); },
+        context->GetTaskExecutor()->PostTask([context, event]() { context->OnTouchEvent(event); },
             TaskExecutor::TaskType::UI, "ArkUIAceContainerTouchEvent");
     };
     aceView_->RegisterTouchEventCallback(touchEventCallback);
@@ -333,37 +332,33 @@ void AceContainer::InitializeCallback()
             return false;
         }
         bool result = false;
-        context->GetTaskExecutor()->PostSyncTask(
-            [context, event, &result]() { result = context->OnKeyEvent(event); },
+        context->GetTaskExecutor()->PostSyncTask([context, event, &result]() { result = context->OnKeyEvent(event); },
             TaskExecutor::TaskType::UI, "ArkUIAceContainerKeyEvent");
         return result;
     };
     aceView_->RegisterKeyEventCallback(keyEventCallback);
 
-    auto&& mouseEventCallback = [weak, id = instanceId_](
-                                    const MouseEvent& event, const std::function<void()>& ignoreMark,
+    auto&& mouseEventCallback = [weak, id = instanceId_](const MouseEvent& event,
+                                    const std::function<void()>& ignoreMark,
                                     const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         auto context = weak.Upgrade();
         if (context == nullptr) {
             return;
         }
-        context->GetTaskExecutor()->PostTask(
-            [context, event]() { context->OnMouseEvent(event); },
+        context->GetTaskExecutor()->PostTask([context, event]() { context->OnMouseEvent(event); },
             TaskExecutor::TaskType::UI, "ArkUIAceContainerMouseEvent");
     };
     aceView_->RegisterMouseEventCallback(mouseEventCallback);
 
-    auto&& axisEventCallback = [weak, id = instanceId_](
-                                   const AxisEvent& event, const std::function<void()>& ignoreMark,
+    auto&& axisEventCallback = [weak, id = instanceId_](const AxisEvent& event, const std::function<void()>& ignoreMark,
                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         auto context = weak.Upgrade();
         if (context == nullptr) {
             return;
         }
-        context->GetTaskExecutor()->PostTask(
-            [context, event]() { context->OnAxisEvent(event); },
+        context->GetTaskExecutor()->PostTask([context, event]() { context->OnAxisEvent(event); },
             TaskExecutor::TaskType::UI, "ArkUIAceContainerAxisEvent");
     };
     aceView_->RegisterAxisEventCallback(axisEventCallback);
@@ -376,8 +371,8 @@ void AceContainer::InitializeCallback()
         }
         bool result = false;
         context->GetTaskExecutor()->PostSyncTask(
-            [context, event, &result]() { result = context->OnRotationEvent(event); },
-            TaskExecutor::TaskType::UI, "ArkUIAceContainerRotationEvent");
+            [context, event, &result]() { result = context->OnRotationEvent(event); }, TaskExecutor::TaskType::UI,
+            "ArkUIAceContainerRotationEvent");
         return result;
     };
     aceView_->RegisterRotationEventCallback(rotationEventCallback);
@@ -429,8 +424,7 @@ void AceContainer::InitializeCallback()
             return;
         }
         ACE_SCOPED_TRACE("DensityChangeCallback(%lf)", density);
-        context->GetTaskExecutor()->PostTask(
-            [context, density]() { context->OnSurfaceDensityChanged(density); },
+        context->GetTaskExecutor()->PostTask([context, density]() { context->OnSurfaceDensityChanged(density); },
             TaskExecutor::TaskType::UI, "ArkUIDensityChanged");
     };
     aceView_->RegisterDensityChangeCallback(densityChangeCallback);
@@ -455,8 +449,7 @@ void AceContainer::InitializeCallback()
             return;
         }
         context->GetTaskExecutor()->PostTask(
-            [context]() { context->OnSurfaceDestroyed(); },
-            TaskExecutor::TaskType::UI, "ArkUISurfaceDestroyed");
+            [context]() { context->OnSurfaceDestroyed(); }, TaskExecutor::TaskType::UI, "ArkUISurfaceDestroyed");
     };
     aceView_->RegisterSurfaceDestroyCallback(surfaceDestroyCallback);
 

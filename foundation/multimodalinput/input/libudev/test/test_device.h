@@ -63,7 +63,7 @@ public:
     {
         libevdev_set_name(evdev_, TEST_NAME);
         libevdev_enable_event_type(evdev_, EV_ABS);
-        input_absinfo info{.maximum = 100};
+        input_absinfo info { .maximum = 100 };
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_X, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Y, &info);
         libevdev_enable_event_type(evdev_, EV_KEY);
@@ -105,7 +105,7 @@ public:
     {
         libevdev_set_name(evdev_, TEST_NAME);
         libevdev_enable_event_type(evdev_, EV_ABS);
-        input_absinfo info{.maximum = 100};
+        input_absinfo info { .maximum = 100 };
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_X, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Y, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Z, &info);
@@ -122,7 +122,7 @@ public:
     {
         libevdev_set_name(evdev_, TEST_NAME);
         libevdev_enable_event_type(evdev_, EV_ABS);
-        input_absinfo info{.maximum = 100};
+        input_absinfo info { .maximum = 100 };
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_X, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Y, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_MT_POSITION_X, &info);
@@ -136,7 +136,7 @@ public:
     {
         libevdev_set_name(evdev_, TEST_NAME);
         libevdev_enable_event_type(evdev_, EV_ABS);
-        input_absinfo info{.maximum = 100};
+        input_absinfo info { .maximum = 100 };
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_X, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Y, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_MT_POSITION_X, &info);
@@ -157,7 +157,7 @@ public:
     {
         libevdev_set_name(evdev_, TEST_NAME);
         libevdev_enable_event_type(evdev_, EV_ABS);
-        input_absinfo info{.maximum = 100};
+        input_absinfo info { .maximum = 100 };
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_X, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Y, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_RX, &info);
@@ -168,7 +168,7 @@ public:
     {
         libevdev_set_name(evdev_, TEST_NAME);
         libevdev_enable_event_type(evdev_, EV_ABS);
-        input_absinfo info{.maximum = 100, .resolution = 10};
+        input_absinfo info { .maximum = 100, .resolution = 10 };
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_X, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_Y, &info);
         libevdev_enable_event_code(evdev_, EV_ABS, ABS_MT_POSITION_X, &info);
@@ -222,7 +222,7 @@ public:
             DefaultSetup();
         }
         auto res = libevdev_uinput_create_from_device(evdev_, LIBEVDEV_UINPUT_OPEN_MANAGED, &uidev_);
-        auto err = std::error_code{errno, std::system_category()};
+        auto err = std::error_code { errno, std::system_category() };
         ASSERT_EQ(res, 0) << "Failed to create uinput device. Error: " << err.message()
                           << (err == std::errc::permission_denied ? ". Run test as ROOT!" : "") << std::endl;
         ASSERT_NE(uidev_, nullptr);

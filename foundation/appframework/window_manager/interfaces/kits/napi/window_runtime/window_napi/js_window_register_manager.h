@@ -25,11 +25,7 @@
 
 namespace OHOS {
 namespace Rosen {
-enum class CaseType {
-    CASE_WINDOW_MANAGER = 0,
-    CASE_WINDOW,
-    CASE_STAGE
-};
+enum class CaseType { CASE_WINDOW_MANAGER = 0, CASE_WINDOW, CASE_STAGE };
 class JsWindowRegisterManager {
 public:
     JsWindowRegisterManager();
@@ -39,6 +35,7 @@ public:
         napi_env env, std::shared_ptr<Window> window, std::string type, CaseType caseType, napi_value value);
     WmErrorCode UnregisterListener(
         napi_env env, std::shared_ptr<Window> window, std::string type, CaseType caseType, napi_value value);
+
 private:
     bool IsEqualRegister(napi_env env, napi_value lhs, napi_ref rref);
     bool IsCallbackRegistered(napi_env env, std::string type, napi_value jsListenerObject);
@@ -46,7 +43,7 @@ private:
         sptr<JsWindowListener> listener, std::shared_ptr<OHOS::Rosen::Window> window, bool isRegister);
     WmErrorCode ProcessSizeChangeRegister(
         sptr<JsWindowListener> listener, std::shared_ptr<Window> window, bool isRegister);
-    using Func_t = WmErrorCode(JsWindowRegisterManager::*)(
+    using Func_t = WmErrorCode (JsWindowRegisterManager::*)(
         sptr<JsWindowListener>, std::shared_ptr<OHOS::Rosen::Window> window, bool);
     std::map<std::string, std::map<napi_ref, sptr<JsWindowListener>>> jsCbMap_;
     std::mutex mtx_;

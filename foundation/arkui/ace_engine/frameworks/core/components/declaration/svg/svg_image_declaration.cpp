@@ -41,26 +41,17 @@ bool SvgImageDeclaration::SetSpecializedAttr(const std::pair<std::string, std::s
             [](const std::string& val, SvgImageDeclaration& declaration) {
                 declaration.SetHeight(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_HREF,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetHref(val);
-            } },
+        { DOM_SVG_HREF, [](const std::string& val, SvgImageDeclaration& declaration) { declaration.SetHref(val); } },
         { DOM_SVG_WIDTH,
             [](const std::string& val, SvgImageDeclaration& declaration) {
                 declaration.SetWidth(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgImageDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
         { DOM_SVG_XLINK_HREF,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetHref(val);
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgImageDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+            [](const std::string& val, SvgImageDeclaration& declaration) { declaration.SetHref(val); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgImageDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
     std::string key = attr.first;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

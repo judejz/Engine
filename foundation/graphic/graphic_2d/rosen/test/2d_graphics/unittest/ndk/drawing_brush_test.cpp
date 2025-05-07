@@ -151,8 +151,7 @@ HWTEST_F(NativeDrawingBrushTest, NativeDrawingBrushTest_brushGetFilter005, TestS
 
     OH_Drawing_FilterSetColorFilter(cFilter_, nullptr);
     OH_Drawing_FilterGetColorFilter(cFilter_, colorFilterTmp);
-    EXPECT_EQ((reinterpret_cast<ColorFilter*>(colorFilterTmp))->GetType(),
-        ColorFilter::FilterType::NO_TYPE);
+    EXPECT_EQ((reinterpret_cast<ColorFilter*>(colorFilterTmp))->GetType(), ColorFilter::FilterType::NO_TYPE);
 
     OH_Drawing_ColorFilter* cColorFilter_ = OH_Drawing_ColorFilterCreateBlendMode(0xFF0000FF, BLEND_MODE_COLOR);
     OH_Drawing_FilterSetColorFilter(cFilter_, cColorFilter_);

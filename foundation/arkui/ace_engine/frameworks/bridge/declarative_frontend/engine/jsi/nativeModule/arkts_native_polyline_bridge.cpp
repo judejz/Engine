@@ -60,8 +60,8 @@ ArkUINativeModuleValue PolylineBridge::SetPoints(ArkUIRuntimeCallInfo* runtimeCa
     }
 
     if (flag) {
-        GetArkUINodeModifiers()->getPolylineModifier()->
-            setPoints(nativeNode, xPointValues.data(), yPointValues.data(), xlength);
+        GetArkUINodeModifiers()->getPolylineModifier()->setPoints(
+            nativeNode, xPointValues.data(), yPointValues.data(), xlength);
     } else {
         GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
     }
@@ -78,4 +78,4 @@ ArkUINativeModuleValue PolylineBridge::ResetPoints(ArkUIRuntimeCallInfo* runtime
     GetArkUINodeModifiers()->getPolylineModifier()->resetPoints(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

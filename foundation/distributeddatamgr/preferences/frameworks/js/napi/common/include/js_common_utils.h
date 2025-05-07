@@ -50,21 +50,22 @@ constexpr const char* GLOBAL_PARSE_SENDABLE = "parseSendable";
 
 bool Equals(napi_env env, napi_value value, napi_ref copy);
 
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, bool &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, float &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, double &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, int32_t &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, int64_t &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<uint8_t> &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::string &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, Object &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, BigInt &output);
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::monostate &value);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, bool& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, float& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, double& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, int32_t& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, int64_t& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<uint8_t>& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::string& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, Object& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, BigInt& output);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::monostate& value);
 
-template<typename T> int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<T> &value);
+template<typename T>
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<T>& value);
 
 template<typename... Types>
-int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::variant<Types...> &value);
+int32_t Convert2NativeValue(napi_env env, napi_value jsValue, std::variant<Types...>& value);
 
 napi_value Convert2JSValue(napi_env env, int32_t value);
 napi_value Convert2JSValue(napi_env env, int64_t value);
@@ -72,26 +73,29 @@ napi_value Convert2JSValue(napi_env env, uint32_t value);
 napi_value Convert2JSValue(napi_env env, bool value);
 napi_value Convert2JSValue(napi_env env, float value);
 napi_value Convert2JSValue(napi_env env, double value);
-napi_value Convert2JSValue(napi_env env, const std::vector<uint8_t> &value);
-napi_value Convert2JSValue(napi_env env, const std::string &value);
-napi_value Convert2JSValue(napi_env env, const OHOS::NativePreferences::Object &value);
-napi_value Convert2JSValue(napi_env env, const BigInt &value);
-napi_value Convert2JSValue(napi_env env, const std::monostate &value);
+napi_value Convert2JSValue(napi_env env, const std::vector<uint8_t>& value);
+napi_value Convert2JSValue(napi_env env, const std::string& value);
+napi_value Convert2JSValue(napi_env env, const OHOS::NativePreferences::Object& value);
+napi_value Convert2JSValue(napi_env env, const BigInt& value);
+napi_value Convert2JSValue(napi_env env, const std::monostate& value);
 
 napi_valuetype GetValueType(napi_env env, napi_value value);
 std::tuple<napi_status, napi_value> JsonStringify(napi_env env, napi_value value);
-napi_value JsonParse(napi_env env, const std::string &inStr, bool sendable = false);
+napi_value JsonParse(napi_env env, const std::string& inStr, bool sendable = false);
 
 template<typename T>
-std::enable_if_t<std::is_class_v<T>, napi_value> Convert2JSValue(napi_env env, const T &value);
+std::enable_if_t<std::is_class_v<T>, napi_value> Convert2JSValue(napi_env env, const T& value);
 template<typename T>
 std::enable_if_t<!std::is_class_v<T>, napi_value> Convert2JSValue(napi_env env, T value);
 
-template<typename T> napi_value Convert2JSValue(napi_env env, const std::vector<T> &value);
+template<typename T>
+napi_value Convert2JSValue(napi_env env, const std::vector<T>& value);
 
-template<typename... Types> napi_value Convert2JSValue(napi_env env, const std::variant<Types...> &value);
+template<typename... Types>
+napi_value Convert2JSValue(napi_env env, const std::variant<Types...>& value);
 
-template<typename T> int32_t GetCPPValue(napi_env env, napi_value jsValue, T &value)
+template<typename T>
+int32_t GetCPPValue(napi_env env, napi_value jsValue, T& value)
 {
     napi_valuetype type;
     napi_typeof(env, jsValue, &type);
@@ -99,7 +103,8 @@ template<typename T> int32_t GetCPPValue(napi_env env, napi_value jsValue, T &va
     return napi_invalid_arg;
 }
 
-template<typename T, typename First, typename... Types> int32_t GetCPPValue(napi_env env, napi_value jsValue, T &value)
+template<typename T, typename First, typename... Types>
+int32_t GetCPPValue(napi_env env, napi_value jsValue, T& value)
 {
     First cValue;
     auto ret = Convert2NativeValue(env, jsValue, cValue);
@@ -110,14 +115,16 @@ template<typename T, typename First, typename... Types> int32_t GetCPPValue(napi
     return GetCPPValue<T, Types...>(env, jsValue, value);
 }
 
-template<typename T> napi_value GetJSValue(napi_env env, const T &value)
+template<typename T>
+napi_value GetJSValue(napi_env env, const T& value)
 {
     return nullptr;
 }
 
-template<typename T, typename First, typename... Types> napi_value GetJSValue(napi_env env, const T &value)
+template<typename T, typename First, typename... Types>
+napi_value GetJSValue(napi_env env, const T& value)
 {
-    auto *val = std::get_if<First>(&value);
+    auto* val = std::get_if<First>(&value);
     if (val != nullptr) {
         return Convert2JSValue(env, *val);
     }
@@ -125,7 +132,8 @@ template<typename T, typename First, typename... Types> napi_value GetJSValue(na
 }
 } // namespace JSUtils
 
-template<typename T> int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<T> &value)
+template<typename T>
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<T>& value)
 {
     bool isArray = false;
     napi_is_array(env, jsValue, &isArray);
@@ -153,12 +161,13 @@ template<typename T> int32_t JSUtils::Convert2NativeValue(napi_env env, napi_val
 }
 
 template<typename... Types>
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::variant<Types...> &value)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::variant<Types...>& value)
 {
     return GetCPPValue<decltype(value), Types...>(env, jsValue, value);
 }
 
-template<typename T> napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<T> &value)
+template<typename T>
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<T>& value)
 {
     napi_value jsValue;
     napi_status status = napi_create_array_with_length(env, value.size(), &jsValue);
@@ -167,12 +176,13 @@ template<typename T> napi_value JSUtils::Convert2JSValue(napi_env env, const std
     }
 
     for (size_t i = 0; i < value.size(); ++i) {
-        napi_set_element(env, jsValue, i, Convert2JSValue(env, static_cast<const T &>(value[i])));
+        napi_set_element(env, jsValue, i, Convert2JSValue(env, static_cast<const T&>(value[i])));
     }
     return jsValue;
 }
 
-template<typename... Types> napi_value JSUtils::Convert2JSValue(napi_env env, const std::variant<Types...> &value)
+template<typename... Types>
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::variant<Types...>& value)
 {
     return GetJSValue<decltype(value), Types...>(env, value);
 }

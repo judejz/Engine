@@ -26,7 +26,7 @@ RSSuperRenderTask::~RSSuperRenderTask()
     }
 }
 
-void RSSuperRenderTask::AddTask(std::unique_ptr<RSRenderTask> &&task)
+void RSSuperRenderTask::AddTask(std::unique_ptr<RSRenderTask>&& task)
 {
     if (task == nullptr) {
         RS_LOGE("task is nullptr");

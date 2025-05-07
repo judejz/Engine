@@ -50,7 +50,7 @@ static constexpr int32_t THREAD_COUNT_FOUR = 4;
 static constexpr int32_t MAX_QUEUE_SIZE = 3;
 static constexpr int32_t SUCCESS_COUNT_JS_FOUR = 4;
 static constexpr int32_t CALL_THREAD_SAFE_SLEEP = 2; // 2s
-static constexpr int32_t FIRST_TASK_SLEEP = 4; // 4s
+static constexpr int32_t FIRST_TASK_SLEEP = 4;       // 4s
 static constexpr int32_t INVALID_NAPI_THREAD_SAFE_PRIORITY = -1;
 static constexpr int32_t ADD_FIRST_NUMBER = 1;
 static constexpr int32_t ADD_SECOND_NUMBER = 2;
@@ -82,9 +82,9 @@ static uv_thread_t g_uvThreadSecondary;
 static uv_thread_t g_uvTheads2;
 static uv_thread_t g_uvTheads3;
 static int32_t g_sendDatas[SEND_DATAS_LENGTH];
-static int32_t  g_callSuccessCount = 0;
-static int32_t  g_callSuccessCountJS = 0;
-static int32_t  g_callSuccessCountJSFour = 0;
+static int32_t g_callSuccessCount = 0;
+static int32_t g_callSuccessCountJS = 0;
+static int32_t g_callSuccessCountJSFour = 0;
 bool acquireFlag = false;
 static int32_t g_receiveCnt = 0;
 static bool g_isTailA = false;
@@ -116,10 +116,7 @@ static void TsFuncCallJsFour(napi_env env, napi_value tsfn_cb, void* context, vo
     TsFuncCallJs(env, tsfn_cb, context, data);
     g_callSuccessCountJSFour++;
 }
-static void TsFuncCallJsMulti(napi_env env,
-                              napi_value tsfn_cb,
-                              void* context,
-                              void* data)
+static void TsFuncCallJsMulti(napi_env env, napi_value tsfn_cb, void* context, void* data)
 {
     HILOG_INFO("TsFuncCallJsMulti called");
 
@@ -191,8 +188,8 @@ static void TsFuncFinalJoinThread(napi_env env, void* data, void* hint)
 {
     HILOG_INFO("TsFuncFinalJoinThread called");
 
-    uv_thread_t *uvThread = reinterpret_cast<uv_thread_t*>(data);
-    CallJsCbData_t *jsData = reinterpret_cast<CallJsCbData_t*>(hint);
+    uv_thread_t* uvThread = reinterpret_cast<uv_thread_t*>(data);
+    CallJsCbData_t* jsData = reinterpret_cast<CallJsCbData_t*>(hint);
 
     uv_thread_join(uvThread);
 
@@ -285,7 +282,7 @@ static void TsFuncDataSourceThreadCountTotal(void* data)
     // set send data
     g_sendData = SEND_DATA_TEST;
     if (acquireFlag) {
-        std::cout<<"acquireFlag  is true"<<std::endl;
+        std::cout << "acquireFlag  is true" << std::endl;
         status = napi_acquire_threadsafe_function(func);
         EXPECT_EQ(status, napi_ok);
         status = napi_call_threadsafe_function(func, &g_sendData, blockMode);
@@ -309,7 +306,7 @@ static void TsFuncDataSourceThreadMulti(void* data)
     // expect thread id not equal
     EXPECT_NE(gettid(), g_mainTid);
 
-    napi_threadsafe_function func =  (napi_threadsafe_function)data;
+    napi_threadsafe_function func = (napi_threadsafe_function)data;
     void* context = nullptr;
 
     auto status = napi_get_threadsafe_function_context(func, &context);
@@ -354,11 +351,8 @@ static void TsFuncDataSourceThreadMulti(void* data)
     }
 }
 
-static void TsFuncThreadInternal(napi_env env,
-                                 napi_threadsafe_function_call_js cb,
-                                 uv_thread_t& uvThread,
-                                 bool secondary,
-                                 bool block)
+static void TsFuncThreadInternal(
+    napi_env env, napi_threadsafe_function_call_js cb, uv_thread_t& uvThread, bool secondary, bool block)
 {
     HILOG_INFO("TsFuncThreadInternal start secondary %d block %d", secondary, block);
 
@@ -372,17 +366,8 @@ static void TsFuncThreadInternal(napi_env env,
     g_jsDataInternal.secondaryThread = (secondary ? true : false);
     g_jsDataInternal.blockOnFull = (block ? napi_tsfn_blocking : napi_tsfn_nonblocking);
 
-    auto status = napi_create_threadsafe_function(env,
-                                                  nullptr,
-                                                  nullptr,
-                                                  resourceName,
-                                                  MAX_QUEUE_SIZE,
-                                                  THREAD_COUNT,
-                                                  &uvThread,
-                                                  TsFuncFinalJoinThread,
-                                                  &g_jsDataInternal,
-                                                  cb,
-                                                  &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, MAX_QUEUE_SIZE, THREAD_COUNT,
+        &uvThread, TsFuncFinalJoinThread, &g_jsDataInternal, cb, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     if (uv_thread_create(&uvThread, TsFuncDataSourceThreadMulti, tsFunc) != 0) {
@@ -436,7 +421,7 @@ static void StopCurrentRunner()
     }
 }
 
-static void CallJs(napi_env env, napi_value jsCb, void *context, void *data)
+static void CallJs(napi_env env, napi_value jsCb, void* context, void* data)
 {
     EXPECT_NE(env, nullptr);
 
@@ -446,7 +431,7 @@ static void CallJs(napi_env env, napi_value jsCb, void *context, void *data)
         return;
     }
     // check data string
-    char *testData = reinterpret_cast<char *>(data);
+    char* testData = reinterpret_cast<char*>(data);
     EXPECT_NE(testData, nullptr) << "testData is nullptr";
     int32_t ret = 0;
     if (g_receiveCnt == SECOND_RECEIVER) {
@@ -471,7 +456,7 @@ static void CallJs(napi_env env, napi_value jsCb, void *context, void *data)
     }
 }
 
-static void CallJsWithDiffPriority(napi_env env, napi_value jsCb, void *context, void *data)
+static void CallJsWithDiffPriority(napi_env env, napi_value jsCb, void* context, void* data)
 {
     EXPECT_NE(env, nullptr);
 
@@ -481,7 +466,7 @@ static void CallJsWithDiffPriority(napi_env env, napi_value jsCb, void *context,
         return;
     }
     // check data string
-    char *testData = reinterpret_cast<char *>(data);
+    char* testData = reinterpret_cast<char*>(data);
     EXPECT_NE(testData, nullptr) << "testData is nullptr";
     int32_t ret = 0;
     if (g_receiveCnt == SECOND_RECEIVER) {
@@ -502,11 +487,17 @@ static void CallJsWithDiffPriority(napi_env env, napi_value jsCb, void *context,
 }
 
 class UnitLoopHandler : public OHOS::AppExecFwk::FileDescriptorListener,
-    public std::enable_shared_from_this<UnitLoopHandler> {
+                        public std::enable_shared_from_this<UnitLoopHandler> {
 public:
     explicit UnitLoopHandler(uv_loop_t* uvLoop) : uvLoop_(uvLoop) {}
-    void OnReadable(int32_t) override { uv_run(uvLoop_, UV_RUN_NOWAIT); }
-    void OnWritable(int32_t) override { uv_run(uvLoop_, UV_RUN_NOWAIT); }
+    void OnReadable(int32_t) override
+    {
+        uv_run(uvLoop_, UV_RUN_NOWAIT);
+    }
+    void OnWritable(int32_t) override
+    {
+        uv_run(uvLoop_, UV_RUN_NOWAIT);
+    }
 
 private:
     uv_loop_t* uvLoop_ = nullptr;
@@ -524,7 +515,10 @@ public:
         GTEST_LOG_(INFO) << "NapiThreadsafeTest TearDownTestCase";
     }
 
-    void SetUp() override { AttachEventHandler(); }
+    void SetUp() override
+    {
+        AttachEventHandler();
+    }
     void TearDown() override {}
 
     void CallThreadSafeWithSamePriorityTest(napi_task_priority priority);
@@ -553,7 +547,7 @@ void NapiThreadsafeTest::AttachEventHandler()
 
 static void CallThreadSafeFunc(napi_threadsafe_function tsfn, napi_task_priority priority)
 {
-    char *testData = (char *)malloc(DATA_LENGTH);
+    char* testData = (char*)malloc(DATA_LENGTH);
     if (testData == nullptr) {
         return;
     }
@@ -567,8 +561,7 @@ static void CallThreadSafeFunc(napi_threadsafe_function tsfn, napi_task_priority
     } else if (priority == napi_priority_idle) {
         strcpy_s(testData, DATA_LENGTH, "hello world from D");
     }
-    auto status =
-        napi_call_threadsafe_function_with_priority(tsfn, testData, priority, true);
+    auto status = napi_call_threadsafe_function_with_priority(tsfn, testData, priority, true);
     EXPECT_EQ(status, napi_ok);
 }
 
@@ -577,38 +570,38 @@ void NapiThreadsafeTest::CallThreadSafeWithSamePriorityTest(napi_task_priority p
     napi_env env = (napi_env)engine_;
     napi_value resourceName = 0;
     napi_create_string_latin1(env, __func__, NAPI_AUTO_LENGTH, &resourceName);
-    CallbackData *callbackData = new CallbackData();
+    CallbackData* callbackData = new CallbackData();
     callbackData->priority = priority;
     napi_value testFunc = nullptr;
     napi_create_function(env, "jsCallback", NAPI_AUTO_LENGTH, JsCallback, nullptr, &testFunc);
 
-    auto status = napi_create_threadsafe_function(env, testFunc, nullptr, resourceName,
-        0, 1, callbackData, nullptr, callbackData, CallJs, &callbackData->tsfn);
+    auto status = napi_create_threadsafe_function(
+        env, testFunc, nullptr, resourceName, 0, 1, callbackData, nullptr, callbackData, CallJs, &callbackData->tsfn);
     EXPECT_EQ(status, napi_ok);
 
     g_receiveCnt = 0;
     napi_create_async_work(
-        env, nullptr, resourceName, [](napi_env env, void* data) {
+        env, nullptr, resourceName,
+        [](napi_env env, void* data) {
             CallbackData* callbackData = (CallbackData*)data;
-            char *testDataA = (char *)malloc(DATA_LENGTH);
+            char* testDataA = (char*)malloc(DATA_LENGTH);
             memset_s(testDataA, DATA_LENGTH, 0, DATA_LENGTH);
             strcpy_s(testDataA, DATA_LENGTH, "hello world from A");
 
-            char *testDataB = (char *)malloc(DATA_LENGTH);
+            char* testDataB = (char*)malloc(DATA_LENGTH);
             memset_s(testDataB, DATA_LENGTH, 0, DATA_LENGTH);
             strcpy_s(testDataB, DATA_LENGTH, "hello world from B");
             // first call function to post a sleep task, then the next execution from event queue which
             // contains two tasks.
-            auto status =
-                napi_call_threadsafe_function_with_priority(callbackData->tsfn, testDataA, napi_priority_immediate,
-                    true);
+            auto status = napi_call_threadsafe_function_with_priority(
+                callbackData->tsfn, testDataA, napi_priority_immediate, true);
             EXPECT_EQ(status, napi_ok);
             std::this_thread::sleep_for(std::chrono::seconds(CALL_THREAD_SAFE_SLEEP));
-            status = napi_call_threadsafe_function_with_priority(callbackData->tsfn, testDataA,
-                callbackData->priority, g_isTailA);
+            status = napi_call_threadsafe_function_with_priority(
+                callbackData->tsfn, testDataA, callbackData->priority, g_isTailA);
             EXPECT_EQ(status, napi_ok);
-            status = napi_call_threadsafe_function_with_priority(callbackData->tsfn, testDataB,
-                callbackData->priority, g_isTailB);
+            status = napi_call_threadsafe_function_with_priority(
+                callbackData->tsfn, testDataB, callbackData->priority, g_isTailB);
             EXPECT_EQ(status, napi_ok);
         },
         [](napi_env env, napi_status status, void* data) {
@@ -627,23 +620,23 @@ void NapiThreadsafeTest::CallThreadSafeWithDiffPriorityTest()
     napi_env env = (napi_env)engine_;
     napi_value resourceName = 0;
     napi_create_string_latin1(env, __func__, NAPI_AUTO_LENGTH, &resourceName);
-    CallbackData *callbackData = new CallbackData();
+    CallbackData* callbackData = new CallbackData();
     napi_value testFunc = nullptr;
     napi_create_function(env, "jsCallback", NAPI_AUTO_LENGTH, JsCallback, nullptr, &testFunc);
 
-    auto status = napi_create_threadsafe_function(env, testFunc, nullptr, resourceName,
-        0, 1, callbackData, nullptr, callbackData, CallJsWithDiffPriority, &callbackData->tsfn);
+    auto status = napi_create_threadsafe_function(env, testFunc, nullptr, resourceName, 0, 1, callbackData, nullptr,
+        callbackData, CallJsWithDiffPriority, &callbackData->tsfn);
     EXPECT_EQ(status, napi_ok);
 
     g_receiveCnt = 0;
     napi_create_async_work(
-        env, nullptr, resourceName, [](napi_env env, void* data) {
+        env, nullptr, resourceName,
+        [](napi_env env, void* data) {
             CallbackData* callbackData = (CallbackData*)data;
             // first call function to post a sleep task, then the next execution from event queue which
             // contains four different priority tasks.
             auto status =
-                napi_call_threadsafe_function_with_priority(callbackData->tsfn, nullptr, napi_priority_immediate,
-                    true);
+                napi_call_threadsafe_function_with_priority(callbackData->tsfn, nullptr, napi_priority_immediate, true);
             EXPECT_EQ(status, napi_ok);
             std::this_thread::sleep_for(std::chrono::seconds(CALL_THREAD_SAFE_SLEEP));
             CallThreadSafeFunc(callbackData->tsfn, napi_priority_immediate);
@@ -667,20 +660,19 @@ void NapiThreadsafeTest::CallThreadSafeWithDiffPriorityMultipleThreadTest()
     napi_env env = (napi_env)engine_;
     napi_value resourceName = 0;
     napi_create_string_latin1(env, __func__, NAPI_AUTO_LENGTH, &resourceName);
-    CallbackData *callbackData = new CallbackData();
+    CallbackData* callbackData = new CallbackData();
     napi_value testFunc = nullptr;
     napi_create_function(env, "jsCallback", NAPI_AUTO_LENGTH, JsCallback, nullptr, &testFunc);
 
-    auto status = napi_create_threadsafe_function(env, testFunc, nullptr, resourceName,
-        0, 1, callbackData, nullptr, callbackData, CallJsWithDiffPriority, &callbackData->tsfn);
+    auto status = napi_create_threadsafe_function(env, testFunc, nullptr, resourceName, 0, 1, callbackData, nullptr,
+        callbackData, CallJsWithDiffPriority, &callbackData->tsfn);
     EXPECT_EQ(status, napi_ok);
 
     g_receiveCnt = 0;
-    auto runFunc = [callbackData](const napi_env &env, int32_t threadIndex) {
+    auto runFunc = [callbackData](const napi_env& env, int32_t threadIndex) {
         if (threadIndex == FIRST_THREAD_INDEX) {
             auto status =
-                napi_call_threadsafe_function_with_priority(callbackData->tsfn, nullptr, napi_priority_immediate,
-                    true);
+                napi_call_threadsafe_function_with_priority(callbackData->tsfn, nullptr, napi_priority_immediate, true);
             EXPECT_EQ(status, napi_ok);
         } else if (threadIndex == SECOND_THREAD_INDEX) {
             CallThreadSafeFunc(callbackData->tsfn, napi_priority_immediate);
@@ -719,17 +711,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest001, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env,
-                                                  nullptr,
-                                                  nullptr,
-                                                  resourceName,
-                                                  0,
-                                                  1,
-                                                  &g_finalData,
-                                                  TsFuncFinal,
-                                                  &g_jsData,
-                                                  TsFuncCallJs,
-                                                  &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, &g_finalData, TsFuncFinal, &g_jsData, TsFuncCallJs, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     if (uv_thread_create(&g_uvThread, TsFuncDataSourceThread, tsFunc) != 0) {
@@ -789,17 +772,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest004, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env,
-                                                  nullptr,
-                                                  nullptr,
-                                                  resourceName,
-                                                  0,
-                                                  10,
-                                                  &g_finalData,
-                                                  TsFuncFinalTest5,
-                                                  &g_jsData,
-                                                  TsFuncCallJs,
-                                                  &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 10, &g_finalData, TsFuncFinalTest5, &g_jsData, TsFuncCallJs, &tsFunc);
     EXPECT_EQ(status, napi_ok);
     status = napi_release_threadsafe_function(tsFunc, napi_tsfn_abort);
     EXPECT_EQ(status, napi_ok);
@@ -829,17 +803,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest005, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env,
-                                                  nullptr,
-                                                  nullptr,
-                                                  resourceName,
-                                                  0,
-                                                  2,
-                                                  &g_finalData,
-                                                  TsFuncFinalTotal,
-                                                  &g_jsData,
-                                                  TsFuncCallJsTwo,
-                                                  &tsFunc);
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 2, &g_finalData, TsFuncFinalTotal, &g_jsData, TsFuncCallJsTwo, &tsFunc);
     EXPECT_EQ(status, napi_ok);
     int threadCount = THREAD_COUNT_FOUR;
     acquireFlag = false;
@@ -873,17 +838,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest006, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env,
-                                                  nullptr,
-                                                  nullptr,
-                                                  resourceName,
-                                                  0,
-                                                  1,
-                                                  &g_finalData,
-                                                  TsFuncFinalTotalFour,
-                                                  &g_jsData,
-                                                  TsFuncCallJsFour,
-                                                  &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1, &g_finalData,
+        TsFuncFinalTotalFour, &g_jsData, TsFuncCallJsFour, &tsFunc);
     EXPECT_EQ(status, napi_ok);
     int threadCount = THREAD_COUNT_FOUR;
     acquireFlag = true;
@@ -917,8 +873,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest007, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, &g_finalData, TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1, &g_finalData,
+        TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_ref_threadsafe_function(env, tsFunc);
@@ -944,8 +900,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest008, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, &g_finalData, TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1, &g_finalData,
+        TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_unref_threadsafe_function(env, tsFunc);
@@ -971,8 +927,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest009, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, &g_finalData, TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1, &g_finalData,
+        TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_unref_threadsafe_function(env, tsFunc);
@@ -1002,8 +958,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest010, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, &g_finalData, TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1, &g_finalData,
+        TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_unref_threadsafe_function(env, tsFunc);
@@ -1034,8 +990,8 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest011, testing::ext::TestSize.Level1)
     g_jsData.id = CALL_JS_CB_DATA_TEST_ID;
     g_finalData.id = FINAL_CB_DATA_TEST_ID;
 
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, &g_finalData, TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
+    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1, &g_finalData,
+        TsFuncFinalCallback, &g_jsData, TsFuncCallJsFour, &tsFunc);
     EXPECT_EQ(status, napi_ok);
 
     status = napi_ref_threadsafe_function(env, tsFunc);
@@ -1056,8 +1012,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeTest011, testing::ext::TestSize.Level1)
 HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityArgsCheckTest001, testing::ext::TestSize.Level1)
 {
     HILOG_INFO("ThreadsafeWithPriorityArgsCheckTest001 start");
-    auto status =
-        napi_call_threadsafe_function_with_priority(nullptr, nullptr, napi_priority_immediate, true);
+    auto status = napi_call_threadsafe_function_with_priority(nullptr, nullptr, napi_priority_immediate, true);
     EXPECT_EQ(status, napi_invalid_arg);
     HILOG_INFO("ThreadsafeWithPriorityArgsCheckTest001 end");
 }
@@ -1074,13 +1029,12 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityArgsCheckTest002, testing::ex
     napi_env env = (napi_env)engine_;
     napi_value resourceName = 0;
     napi_create_string_latin1(env, __func__, NAPI_AUTO_LENGTH, &resourceName);
-    CallbackData *callbackData = new CallbackData();
-    auto status = napi_create_threadsafe_function(env, nullptr, nullptr, resourceName,
-        0, 1, callbackData, nullptr, callbackData, CallJs, &callbackData->tsfn);
+    CallbackData* callbackData = new CallbackData();
+    auto status = napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, callbackData, nullptr, callbackData, CallJs, &callbackData->tsfn);
     EXPECT_EQ(status, napi_ok);
-    status =
-        napi_call_threadsafe_function_with_priority(callbackData->tsfn, nullptr,
-            static_cast<napi_task_priority>(INVALID_NAPI_THREAD_SAFE_PRIORITY), true);
+    status = napi_call_threadsafe_function_with_priority(
+        callbackData->tsfn, nullptr, static_cast<napi_task_priority>(INVALID_NAPI_THREAD_SAFE_PRIORITY), true);
     delete callbackData;
     HILOG_INFO("ThreadsafeWithPriorityArgsCheckTest002 end");
 }
@@ -1096,9 +1050,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest001, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest001 start");
     g_isTailA = true;
     g_isTailB = true;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_immediate);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_immediate); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1118,9 +1070,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest002, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest002 start");
     g_isTailA = false;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_immediate);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_immediate); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1140,9 +1090,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest003, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest003 start");
     g_isTailA = true;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_immediate);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_immediate); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1162,9 +1110,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest004, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest004 start");
     g_isTailA = true;
     g_isTailB = true;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_high);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_high); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1184,9 +1130,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest005, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest005 start");
     g_isTailA = false;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_high);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_high); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1206,9 +1150,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest006, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest006 start");
     g_isTailA = true;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_high);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_high); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1228,9 +1170,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest007, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest007 start");
     g_isTailA = true;
     g_isTailB = true;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_low);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_low); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1250,9 +1190,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest008, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest008 start");
     g_isTailA = false;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_low);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_low); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1272,9 +1210,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest009, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest009 start");
     g_isTailA = true;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_low);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_low); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1282,7 +1218,6 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest009, testing::ext::TestSi
     runner->Run();
     HILOG_INFO("ThreadsafeWithPriorityTest009 end");
 }
-
 
 /**
  * @tc.name: ThreadsafeWithPriorityTest010
@@ -1295,9 +1230,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest010, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest010 start");
     g_isTailA = true;
     g_isTailB = true;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_idle);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_idle); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1317,9 +1250,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest011, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest005 start");
     g_isTailA = false;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_idle);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_idle); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1339,9 +1270,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest012, testing::ext::TestSi
     HILOG_INFO("ThreadsafeWithPriorityTest012 start");
     g_isTailA = true;
     g_isTailB = false;
-    auto task = [test = this]() {
-        test->CallThreadSafeWithSamePriorityTest(napi_priority_idle);
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithSamePriorityTest(napi_priority_idle); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1359,9 +1288,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest012, testing::ext::TestSi
 HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest013, testing::ext::TestSize.Level1)
 {
     HILOG_INFO("ThreadsafeWithPriorityTest013 start");
-    auto task = [test = this]() {
-        test->CallThreadSafeWithDiffPriorityTest();
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithDiffPriorityTest(); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();
@@ -1379,9 +1306,7 @@ HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest013, testing::ext::TestSi
 HWTEST_F(NapiThreadsafeTest, ThreadsafeWithPriorityTest014, testing::ext::TestSize.Level1)
 {
     HILOG_INFO("ThreadsafeWithPriorityTest014 start");
-    auto task = [test = this]() {
-        test->CallThreadSafeWithDiffPriorityMultipleThreadTest();
-    };
+    auto task = [test = this]() { test->CallThreadSafeWithDiffPriorityMultipleThreadTest(); };
     EXPECT_NE(eventHandler_, nullptr);
     eventHandler_->PostTask(task);
     auto runner = eventHandler_->GetEventRunner();

@@ -147,16 +147,16 @@ static int32_t ImageReceiverNapiGetFormat(ImageReceiverNapi* native, struct Imag
     return IMAGE_RESULT_SUCCESS;
 }
 static const std::map<int32_t, ImageReceiverNapiEnvFunc> g_EnvFunctions = {
-    {ENV_FUNC_IMAGE_RECEIVER_CREATE, ImageReceiverNapiCreate},
+    { ENV_FUNC_IMAGE_RECEIVER_CREATE, ImageReceiverNapiCreate },
 };
 static const std::map<int32_t, ImageReceiverNapiCtxFunc> g_CtxFunctions = {
-    {CTX_FUNC_IMAGE_RECEIVER_GET_RECEIVER_ID, ImageReceiverNapiGetReceiverId},
-    {CTX_FUNC_IMAGE_RECEIVER_READ_LATEST_IMAGE, ImageReceiverNapiReadLatestImage},
-    {CTX_FUNC_IMAGE_RECEIVER_READ_NEXT_IMAGE, ImageReceiverNapiReadNextImage},
-    {CTX_FUNC_IMAGE_RECEIVER_ON, ImageReceiverNapiOn},
-    {CTX_FUNC_IMAGE_RECEIVER_GET_SIZE, ImageReceiverNapiGetSize},
-    {CTX_FUNC_IMAGE_RECEIVER_GET_CAPACITY, ImageReceiverNapiGetCapacity},
-    {CTX_FUNC_IMAGE_RECEIVER_GET_FORMAT, ImageReceiverNapiGetFormat},
+    { CTX_FUNC_IMAGE_RECEIVER_GET_RECEIVER_ID, ImageReceiverNapiGetReceiverId },
+    { CTX_FUNC_IMAGE_RECEIVER_READ_LATEST_IMAGE, ImageReceiverNapiReadLatestImage },
+    { CTX_FUNC_IMAGE_RECEIVER_READ_NEXT_IMAGE, ImageReceiverNapiReadNextImage },
+    { CTX_FUNC_IMAGE_RECEIVER_ON, ImageReceiverNapiOn },
+    { CTX_FUNC_IMAGE_RECEIVER_GET_SIZE, ImageReceiverNapiGetSize },
+    { CTX_FUNC_IMAGE_RECEIVER_GET_CAPACITY, ImageReceiverNapiGetCapacity },
+    { CTX_FUNC_IMAGE_RECEIVER_GET_FORMAT, ImageReceiverNapiGetFormat },
 };
 
 MIDK_EXPORT
@@ -197,5 +197,5 @@ ImageReceiverNapi* ImageReceiver_Unwrap(napi_env env, napi_value value)
 #ifdef __cplusplus
 };
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

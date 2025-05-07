@@ -23,17 +23,17 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 struct NapiError {
     int32_t error = 0;
     std::string apiName;
-    void SetApiName(const std::string &Name);
+    void SetApiName(const std::string& Name);
     void SaveError(int32_t ret);
-    void HandleError(napi_env env, napi_value &errorObj);
-    EXPORT static void ThrowError(napi_env env, int32_t err, const std::string &errMsg = "");
-    EXPORT static void ThrowError(napi_env env, int32_t err, const char *func, int32_t line,
-        const std::string &errMsg = "");
+    void HandleError(napi_env env, napi_value& errorObj);
+    EXPORT static void ThrowError(napi_env env, int32_t err, const std::string& errMsg = "");
+    EXPORT static void ThrowError(
+        napi_env env, int32_t err, const char* func, int32_t line, const std::string& errMsg = "");
 };
 } // namespace Media
 } // namespace OHOS
-#endif  // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_NAPI_ERROR_H_
+#endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_NAPI_ERROR_H_

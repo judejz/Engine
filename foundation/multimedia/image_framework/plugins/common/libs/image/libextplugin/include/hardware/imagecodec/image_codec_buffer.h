@@ -16,21 +16,16 @@
 #ifndef IMAGE_CODEC_BUFFER_H
 #define IMAGE_CODEC_BUFFER_H
 
-#include "surface_type.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
+#include "surface_type.h"   // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
 #include "surface_buffer.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_buffer.h
 
 namespace OHOS::ImagePlugin {
-enum YuvSemiPlanarArrangement {
-    PLANE_Y = 0,
-    PLANE_U,
-    PLANE_V,
-    PLANE_BUTT
-};
+enum YuvSemiPlanarArrangement { PLANE_Y = 0, PLANE_U, PLANE_V, PLANE_BUTT };
 
 class ImageCodecBuffer {
 public:
     static std::shared_ptr<ImageCodecBuffer> CreateDmaBuffer(int fd, int32_t capacity, int32_t stride);
-    static std::shared_ptr<ImageCodecBuffer> CreateSurfaceBuffer(const BufferRequestConfig &config);
+    static std::shared_ptr<ImageCodecBuffer> CreateSurfaceBuffer(const BufferRequestConfig& config);
     static std::shared_ptr<ImageCodecBuffer> CreateSurfaceBuffer(sptr<SurfaceBuffer> surface);
 
     virtual ~ImageCodecBuffer() = default;
@@ -48,16 +43,30 @@ public:
         size_ = size;
         offset_ = offset;
     }
-    uint32_t GetBufferFlag() const { return flag_; }
-    int64_t GetPts() const { return pts_; }
-    int32_t GetCapacity() const { return capacity_; }
-    int32_t GetStride() const { return stride_; }
+    uint32_t GetBufferFlag() const
+    {
+        return flag_;
+    }
+    int64_t GetPts() const
+    {
+        return pts_;
+    }
+    int32_t GetCapacity() const
+    {
+        return capacity_;
+    }
+    int32_t GetStride() const
+    {
+        return stride_;
+    }
     virtual bool Init() = 0;
     virtual int32_t GetFileDescriptor() = 0;
     virtual sptr<SurfaceBuffer> GetSurfaceBuffer() = 0;
     virtual uint8_t* GetAddr() = 0;
+
 protected:
     ImageCodecBuffer() = default;
+
 protected:
     int64_t pts_ = 0;
     uint32_t size_ = 0;
@@ -71,10 +80,20 @@ class ImageDmaBuffer : public ImageCodecBuffer {
 public:
     ImageDmaBuffer(int fd, int32_t capacity, int32_t stride);
     ~ImageDmaBuffer();
-    bool Init() override { return true; }
-    int32_t GetFileDescriptor() override { return fd_; }
-    sptr<SurfaceBuffer> GetSurfaceBuffer() override { return nullptr; }
+    bool Init() override
+    {
+        return true;
+    }
+    int32_t GetFileDescriptor() override
+    {
+        return fd_;
+    }
+    sptr<SurfaceBuffer> GetSurfaceBuffer() override
+    {
+        return nullptr;
+    }
     uint8_t* GetAddr() override;
+
 private:
     int32_t fd_ = -1;
     uint8_t* addr_ = nullptr;
@@ -82,15 +101,16 @@ private:
 
 class ImageSurfaceBuffer : public ImageCodecBuffer {
 public:
-    explicit ImageSurfaceBuffer(const BufferRequestConfig &config);
+    explicit ImageSurfaceBuffer(const BufferRequestConfig& config);
     explicit ImageSurfaceBuffer(sptr<SurfaceBuffer> surface);
     ~ImageSurfaceBuffer();
     bool Init() override;
     int32_t GetFileDescriptor() override;
     uint8_t* GetAddr() override;
     sptr<SurfaceBuffer> GetSurfaceBuffer() override;
+
 private:
-    BufferRequestConfig config_{};
+    BufferRequestConfig config_ {};
     sptr<SurfaceBuffer> surfaceBuffer_ = nullptr;
     uint8_t* addr_ = nullptr;
 };

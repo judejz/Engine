@@ -22,8 +22,8 @@ namespace OHOS::Ace::NG::NodeModifier {
 const ArkUICommonModifier* GetCommonModifier();
 const CJUICommonModifier* GetCJUICommonModifier();
 
-void SetOnAppear(ArkUINodeHandle node,  void* extraParam);
-void SetOnDisappear(ArkUINodeHandle node,  void* extraParam);
+void SetOnAppear(ArkUINodeHandle node, void* extraParam);
+void SetOnDisappear(ArkUINodeHandle node, void* extraParam);
 void SetOnAttach(ArkUINodeHandle node, void* extraParam);
 void SetOnDetach(ArkUINodeHandle node, void* extraParam);
 void SetOnFocus(ArkUINodeHandle node, void* extraParam);

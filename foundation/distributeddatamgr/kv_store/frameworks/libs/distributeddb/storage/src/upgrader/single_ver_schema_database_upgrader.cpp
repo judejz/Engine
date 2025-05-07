@@ -18,10 +18,8 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-SingleVerSchemaDatabaseUpgrader::SingleVerSchemaDatabaseUpgrader(const SchemaObject &newSchema)
-    : newSchema_(newSchema)
-{
-}
+SingleVerSchemaDatabaseUpgrader::SingleVerSchemaDatabaseUpgrader(const SchemaObject& newSchema) : newSchema_(newSchema)
+{}
 
 int SingleVerSchemaDatabaseUpgrader::ExecuteUpgrade()
 {
@@ -81,7 +79,7 @@ int SingleVerSchemaDatabaseUpgrader::ExecuteUpgradeSchema()
     return SetDatabaseSchema(newSchema_.ToSchemaString());
 }
 
-int SingleVerSchemaDatabaseUpgrader::RestoreSchemaObjectFromDatabase(SchemaObject &outOriSchema) const
+int SingleVerSchemaDatabaseUpgrader::RestoreSchemaObjectFromDatabase(SchemaObject& outOriSchema) const
 {
     std::string oriDbSchema;
     int errCode = GetDatabaseSchema(oriDbSchema); // If no schema in db should return E_OK with an empty string

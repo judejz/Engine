@@ -23,7 +23,7 @@ constexpr double DENSITY_320 = 320.0;
 constexpr double DENSITY_480 = 480.0;
 constexpr double DENSITY_640 = 640.0;
 constexpr double DPI_BASE = 160.0;
-}
+} // namespace
 
 namespace OHOS::Ace {
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type)

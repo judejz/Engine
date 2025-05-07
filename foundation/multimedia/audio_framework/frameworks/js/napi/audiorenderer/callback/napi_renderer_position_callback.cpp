@@ -25,8 +25,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiRendererPositionCallback::NapiRendererPositionCallback(napi_env env)
-    : env_(env)
+NapiRendererPositionCallback::NapiRendererPositionCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("instance create");
 }
@@ -36,14 +35,13 @@ NapiRendererPositionCallback::~NapiRendererPositionCallback()
     AUDIO_DEBUG_LOG("instance destroy");
 }
 
-void NapiRendererPositionCallback::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiRendererPositionCallback::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
     const int32_t refCount = 1;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr, "creating reference for callback fail");
 
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     if (callbackName == MARK_REACH_CALLBACK_NAME) {
@@ -53,7 +51,7 @@ void NapiRendererPositionCallback::SaveCallbackReference(const std::string &call
     }
 }
 
-void NapiRendererPositionCallback::OnMarkReached(const int64_t &framePosition)
+void NapiRendererPositionCallback::OnMarkReached(const int64_t& framePosition)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     AUDIO_DEBUG_LOG("mark reached");
@@ -67,17 +65,16 @@ void NapiRendererPositionCallback::OnMarkReached(const int64_t &framePosition)
     return OnJsRendererPositionCallback(cb);
 }
 
-void NapiRendererPositionCallback::WorkCallbackRendererPositionDone(uv_work_t *work, int status)
+void NapiRendererPositionCallback::WorkCallbackRendererPositionDone(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<RendererPositionJsCallback> context(
-        static_cast<RendererPositionJsCallback*>(work->data),
-        [work](RendererPositionJsCallback* ptr) {
+        static_cast<RendererPositionJsCallback*>(work->data), [work](RendererPositionJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    RendererPositionJsCallback *event = reinterpret_cast<RendererPositionJsCallback *>(work->data);
+    RendererPositionJsCallback* event = reinterpret_cast<RendererPositionJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
 
@@ -93,8 +90,8 @@ void NapiRendererPositionCallback::WorkCallbackRendererPositionDone(uv_work_t *w
         CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
@@ -110,13 +107,13 @@ void NapiRendererPositionCallback::WorkCallbackRendererPositionDone(uv_work_t *w
     napi_close_handle_scope(env, scope);
 }
 
-void NapiRendererPositionCallback::OnJsRendererPositionCallback(std::unique_ptr<RendererPositionJsCallback> &jsCb)
+void NapiRendererPositionCallback::OnJsRendererPositionCallback(std::unique_ptr<RendererPositionJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr fail");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallBackInterrupt: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -124,10 +121,10 @@ void NapiRendererPositionCallback::OnJsRendererPositionCallback(std::unique_ptr<
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {},
-        WorkCallbackRendererPositionDone, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackRendererPositionDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -135,5 +132,5 @@ void NapiRendererPositionCallback::OnJsRendererPositionCallback(std::unique_ptr<
         jsCb.release();
     }
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

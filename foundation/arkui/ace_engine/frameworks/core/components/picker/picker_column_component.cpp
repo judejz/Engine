@@ -76,8 +76,8 @@ void PickerColumnComponent::Initialize()
         showOptions.emplace_back(option);
     }
 
-    RefPtr<ColumnComponent> column = AceType::MakeRefPtr<ColumnComponent>(
-        FlexAlign::CENTER, FlexAlign::CENTER, showOptions);
+    RefPtr<ColumnComponent> column =
+        AceType::MakeRefPtr<ColumnComponent>(FlexAlign::CENTER, FlexAlign::CENTER, showOptions);
     column->SetMainAxisSize(MainAxisSize::MIN);
     RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>(column);
     RefPtr<ClipComponent> columnClip = AceType::MakeRefPtr<ClipComponent>(display);

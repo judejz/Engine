@@ -43,21 +43,20 @@ constexpr int32_t EXTERNAL_MEMORY = 1;
 constexpr size_t DECODE_VP8CHUNK_MIN_SIZE = 4096;
 } // namespace
 
-WebpDecoder::WebpDecoder()
-{}
+WebpDecoder::WebpDecoder() {}
 
 WebpDecoder::~WebpDecoder()
 {
     Reset();
 }
 
-void WebpDecoder::SetSource(InputDataStream &sourceStream)
+void WebpDecoder::SetSource(InputDataStream& sourceStream)
 {
     stream_ = &sourceStream;
     state_ = WebpDecodingState::SOURCE_INITED;
 }
 
-uint32_t WebpDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t WebpDecoder::GetImageSize(uint32_t index, Size& size)
 {
     if (index >= WEBP_IMAGE_NUM) {
         IMAGE_LOGE("image size:invalid index, index:%{public}u, range:%{public}u.", index, WEBP_IMAGE_NUM);
@@ -81,7 +80,7 @@ uint32_t WebpDecoder::GetImageSize(uint32_t index, Size &size)
     return SUCCESS;
 }
 
-uint32_t WebpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t WebpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     if (index >= WEBP_IMAGE_NUM) {
         IMAGE_LOGE("set option:invalid index, index:%{public}u, range:%{public}u.", index, WEBP_IMAGE_NUM);
@@ -112,8 +111,8 @@ uint32_t WebpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions 
     } else {
         info.alphaType = opts.desireAlphaType;
     }
-    webpMode_ = GetWebpDecodeMode(opts.desiredPixelFormat,
-                                  hasAlpha && (opts.desireAlphaType == AlphaType::IMAGE_ALPHA_TYPE_PREMUL));
+    webpMode_ = GetWebpDecodeMode(
+        opts.desiredPixelFormat, hasAlpha && (opts.desireAlphaType == AlphaType::IMAGE_ALPHA_TYPE_PREMUL));
     info.size = webpSize_;
     info.pixelFormat = outputFormat_;
     opts_ = opts;
@@ -122,7 +121,7 @@ uint32_t WebpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions 
     return SUCCESS;
 }
 
-uint32_t WebpDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t WebpDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("WebpDecoder::Decode, index:%u", index);
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
@@ -148,16 +147,15 @@ uint32_t WebpDecoder::Decode(uint32_t index, DecodeContext &context)
         if (opts_.desiredPixelFormat == PixelFormat::RGB_565) {
             hasAlpha = false;
         }
-        webpMode_ =
-            GetWebpDecodeMode(opts_.desiredPixelFormat,
-                              hasAlpha && opts_.desireAlphaType == AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
+        webpMode_ = GetWebpDecodeMode(
+            opts_.desiredPixelFormat, hasAlpha && opts_.desireAlphaType == AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
         state_ = WebpDecodingState::IMAGE_DECODING;
     }
 
     return DoCommonDecode(context);
 }
 
-uint32_t WebpDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t WebpDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     context.totalProcessProgress = 0;
     if (index >= WEBP_IMAGE_NUM) {
@@ -243,7 +241,7 @@ bool WebpDecoder::IsDataEnough()
     return true;
 }
 
-WEBP_CSP_MODE WebpDecoder::GetWebpDecodeMode(const PixelFormat &pixelFormat, bool premul)
+WEBP_CSP_MODE WebpDecoder::GetWebpDecodeMode(const PixelFormat& pixelFormat, bool premul)
 {
     WEBP_CSP_MODE webpMode = MODE_RGBA;
     outputFormat_ = pixelFormat;
@@ -255,7 +253,7 @@ WEBP_CSP_MODE WebpDecoder::GetWebpDecodeMode(const PixelFormat &pixelFormat, boo
             webpMode = premul ? MODE_rgbA : MODE_RGBA;
             break;
         case PixelFormat::RGB_565:
-            bytesPerPixel_ = 2;  // RGB_565 2 bytes each pixel
+            bytesPerPixel_ = 2; // RGB_565 2 bytes each pixel
             webpMode = MODE_RGB_565;
             break;
         case PixelFormat::UNKNOWN:
@@ -275,7 +273,7 @@ void WebpDecoder::FinishOldDecompress()
     Reset();
 }
 
-uint32_t WebpDecoder::DoCommonDecode(DecodeContext &context)
+uint32_t WebpDecoder::DoCommonDecode(DecodeContext& context)
 {
     WebPDecoderConfig config;
     if (!PreDecodeProc(context, config, false)) {
@@ -309,7 +307,7 @@ uint32_t WebpDecoder::DoCommonDecode(DecodeContext &context)
     return ERR_IMAGE_DECODE_FAILED;
 }
 
-uint32_t WebpDecoder::DoIncrementalDecode(ProgDecodeContext &context) __attribute__((no_sanitize("cfi")))
+uint32_t WebpDecoder::DoIncrementalDecode(ProgDecodeContext& context) __attribute__((no_sanitize("cfi")))
 {
     WebPDecoderConfig config;
     if (!PreDecodeProc(context.decodeContext, config, true)) {
@@ -358,16 +356,16 @@ uint32_t WebpDecoder::DoIncrementalDecode(ProgDecodeContext &context) __attribut
     return SUCCESS;
 }
 
-void WebpDecoder::InitWebpOutput(const DecodeContext &context, WebPDecBuffer &output)
+void WebpDecoder::InitWebpOutput(const DecodeContext& context, WebPDecBuffer& output)
 {
-    output.is_external_memory = EXTERNAL_MEMORY;  // external allocated space
-    output.u.RGBA.rgba = static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+    output.is_external_memory = EXTERNAL_MEMORY; // external allocated space
+    output.u.RGBA.rgba = static_cast<uint8_t*>(context.pixelsBuffer.buffer);
     output.u.RGBA.stride = webpSize_.width * bytesPerPixel_;
     output.u.RGBA.size = context.pixelsBuffer.bufferSize;
     output.colorspace = webpMode_;
 }
 
-bool WebpDecoder::PreDecodeProc(DecodeContext &context, WebPDecoderConfig &config, bool isIncremental)
+bool WebpDecoder::PreDecodeProc(DecodeContext& context, WebPDecoderConfig& config, bool isIncremental)
 {
     if (WebPInitDecoderConfig(&config) == 0) {
         IMAGE_LOGE("init config failed.");
@@ -389,7 +387,7 @@ void WebpDecoder::Reset()
     webpSize_ = { 0, 0 };
 }
 
-static bool SharedMemoryCreate(DecodeContext &context, const uint32_t &byteCount)
+static bool SharedMemoryCreate(DecodeContext& context, const uint32_t& byteCount)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
@@ -412,7 +410,7 @@ static bool SharedMemoryCreate(DecodeContext &context, const uint32_t &byteCount
         return false;
     }
     context.pixelsBuffer.buffer = ptr;
-    void *fdBuffer = new int32_t();
+    void* fdBuffer = new int32_t();
     if (fdBuffer == nullptr) {
         IMAGE_LOGE("malloc fdBuffer fail");
         ::munmap(ptr, byteCount);
@@ -420,7 +418,7 @@ static bool SharedMemoryCreate(DecodeContext &context, const uint32_t &byteCount
         context.pixelsBuffer.buffer = nullptr;
         return false;
     }
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    *static_cast<int32_t*>(fdBuffer) = fd;
     context.pixelsBuffer.context = fdBuffer;
     context.pixelsBuffer.bufferSize = byteCount;
     context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
@@ -429,16 +427,15 @@ static bool SharedMemoryCreate(DecodeContext &context, const uint32_t &byteCount
 #endif
 }
 
-static bool HeapMemoryCreate(DecodeContext &context, const uint32_t &byteCount)
+static bool HeapMemoryCreate(DecodeContext& context, const uint32_t& byteCount)
 {
     if (byteCount == 0 || byteCount > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid value of byteCount");
         return false;
     }
-    void *outputBuffer = malloc(byteCount);
+    void* outputBuffer = malloc(byteCount);
     if (outputBuffer == nullptr) {
-        IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.",
-            static_cast<unsigned long long>(byteCount));
+        IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.", static_cast<unsigned long long>(byteCount));
         return false;
     }
 #ifdef _WIN32
@@ -465,7 +462,7 @@ static bool HeapMemoryCreate(DecodeContext &context, const uint32_t &byteCount)
     return true;
 }
 
-static bool DmaMemoryCreate(DecodeContext &context, const uint32_t &byteCount, const Size &webpSize)
+static bool DmaMemoryCreate(DecodeContext& context, const uint32_t& byteCount, const Size& webpSize)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
@@ -475,7 +472,7 @@ static bool DmaMemoryCreate(DecodeContext &context, const uint32_t &byteCount, c
     BufferRequestConfig requestConfig = {
         .width = webpSize.width,
         .height = webpSize.height,
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -503,7 +500,7 @@ static bool DmaMemoryCreate(DecodeContext &context, const uint32_t &byteCount, c
 #endif
 }
 
-bool WebpDecoder::AllocOutputBuffer(DecodeContext &context, bool isIncremental)
+bool WebpDecoder::AllocOutputBuffer(DecodeContext& context, bool isIncremental)
 {
     if (isIncremental) {
         if (context.pixelsBuffer.buffer != nullptr && context.allocatorType == AllocatorType::HEAP_ALLOC) {

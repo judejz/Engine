@@ -100,8 +100,8 @@ ArkUINativeModuleValue RadioBridge::SetRadioStyle(ArkUIRuntimeCallInfo* runtimeC
         indicatorColorVal = radioTheme->GetPointColor();
     }
 
-    GetArkUINodeModifiers()->getRadioModifier()->setRadioStyle(nativeNode,
-        checkedBackgroundColorVal.GetValue(), uncheckedBorderColorVal.GetValue(), indicatorColorVal.GetValue());
+    GetArkUINodeModifiers()->getRadioModifier()->setRadioStyle(nativeNode, checkedBackgroundColorVal.GetValue(),
+        uncheckedBorderColorVal.GetValue(), indicatorColorVal.GetValue());
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -140,7 +140,7 @@ ArkUINativeModuleValue RadioBridge::ResetRadioWidth(ArkUIRuntimeCallInfo* runtim
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); //0 is node arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); // 0 is node arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     GetArkUINodeModifiers()->getRadioModifier()->resetRadioWidth(nativeNode);
     return panda::JSValueRef::Undefined(vm);
@@ -171,7 +171,7 @@ ArkUINativeModuleValue RadioBridge::ResetRadioHeight(ArkUIRuntimeCallInfo* runti
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); //0 is node arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); // 0 is node arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     GetArkUINodeModifiers()->getRadioModifier()->resetRadioHeight(nativeNode);
     return panda::JSValueRef::Undefined(vm);
@@ -181,9 +181,9 @@ ArkUINativeModuleValue RadioBridge::SetRadioSize(ArkUIRuntimeCallInfo* runtimeCa
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);     //0 is node arguments
-    Local<JSValueRef> widthArg = runtimeCallInfo->GetCallArgRef(1);  //1 is width value
-    Local<JSValueRef> heightArg = runtimeCallInfo->GetCallArgRef(2); //2 is height value
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);   // 0 is node arguments
+    Local<JSValueRef> widthArg = runtimeCallInfo->GetCallArgRef(1);  // 1 is width value
+    Local<JSValueRef> heightArg = runtimeCallInfo->GetCallArgRef(2); // 2 is height value
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
 
     CalcDimension width;
@@ -215,7 +215,7 @@ ArkUINativeModuleValue RadioBridge::ResetRadioSize(ArkUIRuntimeCallInfo* runtime
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); //0 is node arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); // 0 is node arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     GetArkUINodeModifiers()->getRadioModifier()->resetRadioSize(nativeNode);
     return panda::JSValueRef::Undefined(vm);
@@ -225,8 +225,8 @@ ArkUINativeModuleValue RadioBridge::SetRadioHoverEffect(ArkUIRuntimeCallInfo* ru
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);  //0 is node arguments
-    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(1); //1 is Jsvalue
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);  // 0 is node arguments
+    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(1); // 1 is Jsvalue
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
 
     if (valueArg->IsUndefined() || !valueArg->IsNumber()) {
@@ -242,21 +242,21 @@ ArkUINativeModuleValue RadioBridge::ResetRadioHoverEffect(ArkUIRuntimeCallInfo* 
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); //0 is node arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); // 0 is node arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     GetArkUINodeModifiers()->getRadioModifier()->resetRadioHoverEffect(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RadioBridge::SetRadioPadding(ArkUIRuntimeCallInfo *runtimeCallInfo)
+ArkUINativeModuleValue RadioBridge::SetRadioPadding(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);   //0 is node arguments
-    Local<JSValueRef> topArg = runtimeCallInfo->GetCallArgRef(1);    //1 is top arguments
-    Local<JSValueRef> rightArg = runtimeCallInfo->GetCallArgRef(2);  //2 is right arguments
-    Local<JSValueRef> bottomArg = runtimeCallInfo->GetCallArgRef(3); //3 is bottom arguments
-    Local<JSValueRef> leftArg = runtimeCallInfo->GetCallArgRef(4);   //4 is left arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);   // 0 is node arguments
+    Local<JSValueRef> topArg = runtimeCallInfo->GetCallArgRef(1);    // 1 is top arguments
+    Local<JSValueRef> rightArg = runtimeCallInfo->GetCallArgRef(2);  // 2 is right arguments
+    Local<JSValueRef> bottomArg = runtimeCallInfo->GetCallArgRef(3); // 3 is bottom arguments
+    Local<JSValueRef> leftArg = runtimeCallInfo->GetCallArgRef(4);   // 4 is left arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
 
     struct ArkUISizeType top = { 0.0, static_cast<int8_t>(DimensionUnit::VP) };
@@ -277,11 +277,11 @@ ArkUINativeModuleValue RadioBridge::SetRadioPadding(ArkUIRuntimeCallInfo *runtim
     return panda::JSValueRef::Undefined(vm);
 }
 
-ArkUINativeModuleValue RadioBridge::ResetRadioPadding(ArkUIRuntimeCallInfo *runtimeCallInfo)
+ArkUINativeModuleValue RadioBridge::ResetRadioPadding(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); //0 is node arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0); // 0 is node arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     GetArkUINodeModifiers()->getRadioModifier()->resetRadioPadding(nativeNode);
     return panda::JSValueRef::Undefined(vm);
@@ -291,9 +291,9 @@ ArkUINativeModuleValue RadioBridge::SetRadioResponseRegion(ArkUIRuntimeCallInfo*
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);   //0 is node arguments
-    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(1);  //1 is JsValue
-    Local<JSValueRef> lengthArg = runtimeCallInfo->GetCallArgRef(2); //2 is length arguments
+    Local<JSValueRef> nodeArg = runtimeCallInfo->GetCallArgRef(0);   // 0 is node arguments
+    Local<JSValueRef> valueArg = runtimeCallInfo->GetCallArgRef(1);  // 1 is JsValue
+    Local<JSValueRef> lengthArg = runtimeCallInfo->GetCallArgRef(2); // 2 is length arguments
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     uint32_t length = static_cast<uint32_t>(lengthArg->Int32Value(vm));
     ArkUI_Float32 regionArray[length];
@@ -302,8 +302,7 @@ ArkUINativeModuleValue RadioBridge::SetRadioResponseRegion(ArkUIRuntimeCallInfo*
         GetArkUINodeModifiers()->getRadioModifier()->resetRadioResponseRegion(nativeNode);
         return panda::JSValueRef::Undefined(vm);
     }
-    GetArkUINodeModifiers()->getRadioModifier()->setRadioResponseRegion(
-        nativeNode, regionArray, regionUnits, length);
+    GetArkUINodeModifiers()->getRadioModifier()->setRadioResponseRegion(nativeNode, regionArray, regionUnits, length);
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -311,7 +310,7 @@ ArkUINativeModuleValue RadioBridge::ResetRadioResponseRegion(ArkUIRuntimeCallInf
 {
     EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
-    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0); //0 is node arguments
+    Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0); // 0 is node arguments
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
     GetArkUINodeModifiers()->getRadioModifier()->resetRadioResponseRegion(nativeNode);
     return panda::JSValueRef::Undefined(vm);
@@ -335,12 +334,12 @@ ArkUINativeModuleValue RadioBridge::SetContentModifierBuilder(ArkUIRuntimeCallIn
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
-            const char* keysOfRadio[] = { "value", "checked", "enabled", "triggerChange"};
+            const char* keysOfRadio[] = { "value", "checked", "enabled", "triggerChange" };
             Local<JSValueRef> valuesOfRadio[] = { panda::StringRef::NewFromUtf8(vm, config.value_.c_str()),
                 panda::BooleanRef::New(vm, config.checked_), panda::BooleanRef::New(vm, config.enabled_),
-                panda::FunctionRef::New(vm, JsRadioChangeCallback)};
-            auto radio = panda::ObjectRef::NewWithNamedProperties(vm,
-                ArraySize(keysOfRadio), keysOfRadio, valuesOfRadio);
+                panda::FunctionRef::New(vm, JsRadioChangeCallback) };
+            auto radio =
+                panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keysOfRadio), keysOfRadio, valuesOfRadio);
             radio->SetNativePointerFieldCount(vm, 1);
             radio->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[NUM_2] = { context, radio };
@@ -363,4 +362,4 @@ ArkUINativeModuleValue RadioBridge::SetContentModifierBuilder(ArkUIRuntimeCallIn
         });
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

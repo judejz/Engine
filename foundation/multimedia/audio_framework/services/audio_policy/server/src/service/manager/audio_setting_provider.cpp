@@ -33,7 +33,7 @@ const std::string SETTING_URI_PROXY = "datashare:///com.ohos.settingsdata/entry/
 const std::string SETTING_USER_URI_PROXY = "datashare:///com.ohos.settingsdata/entry/settingsdata/USER_SETTINGSDATA_";
 const std::string SETTING_USER_SECURE_URI_PROXY =
     "datashare:///com.ohos.settingsdata/entry/settingsdata/USER_SETTINGSDATA_SECURE_";
-constexpr const char *SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
+constexpr const char* SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
 constexpr int32_t RETRY_TIMES = 5;
 constexpr int64_t SLEEP_TIME = 1;
 
@@ -50,7 +50,7 @@ void AudioSettingObserver::OnChange()
     }
 }
 
-void AudioSettingObserver::SetKey(const std::string &key)
+void AudioSettingObserver::SetKey(const std::string& key)
 {
     key_ = key;
 }
@@ -60,13 +60,12 @@ const std::string& AudioSettingObserver::GetKey()
     return key_;
 }
 
-void AudioSettingObserver::SetUpdateFunc(UpdateFunc &func)
+void AudioSettingObserver::SetUpdateFunc(UpdateFunc& func)
 {
     update_ = func;
 }
 
-AudioSettingProvider& AudioSettingProvider::GetInstance(
-    int32_t systemAbilityId)
+AudioSettingProvider& AudioSettingProvider::GetInstance(int32_t systemAbilityId)
 {
     if (instance_ == nullptr) {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -78,8 +77,7 @@ AudioSettingProvider& AudioSettingProvider::GetInstance(
     return *instance_;
 }
 
-ErrCode AudioSettingProvider::GetIntValue(const std::string &key, int32_t &value,
-    std::string tableType)
+ErrCode AudioSettingProvider::GetIntValue(const std::string& key, int32_t& value, std::string tableType)
 {
     int64_t valueLong;
     ErrCode ret = GetLongValue(key, valueLong, tableType);
@@ -90,8 +88,7 @@ ErrCode AudioSettingProvider::GetIntValue(const std::string &key, int32_t &value
     return ERR_OK;
 }
 
-ErrCode AudioSettingProvider::GetLongValue(const std::string &key, int64_t &value,
-    std::string tableType)
+ErrCode AudioSettingProvider::GetLongValue(const std::string& key, int64_t& value, std::string tableType)
 {
     std::string valueStr;
     ErrCode ret = GetStringValue(key, valueStr, tableType);
@@ -102,8 +99,7 @@ ErrCode AudioSettingProvider::GetLongValue(const std::string &key, int64_t &valu
     return ERR_OK;
 }
 
-ErrCode AudioSettingProvider::GetBoolValue(const std::string &key, bool &value,
-    std::string tableType)
+ErrCode AudioSettingProvider::GetBoolValue(const std::string& key, bool& value, std::string tableType)
 {
     std::string valueStr;
     ErrCode ret = GetStringValue(key, valueStr, tableType);
@@ -114,26 +110,24 @@ ErrCode AudioSettingProvider::GetBoolValue(const std::string &key, bool &value,
     return ERR_OK;
 }
 
-ErrCode AudioSettingProvider::PutIntValue(const std::string &key, int32_t value,
-    std::string tableType, bool needNotify)
+ErrCode AudioSettingProvider::PutIntValue(const std::string& key, int32_t value, std::string tableType, bool needNotify)
 {
     return PutStringValue(key, std::to_string(value), tableType, needNotify);
 }
 
-ErrCode AudioSettingProvider::PutLongValue(const std::string &key, int64_t value,
-    std::string tableType, bool needNotify)
+ErrCode AudioSettingProvider::PutLongValue(
+    const std::string& key, int64_t value, std::string tableType, bool needNotify)
 {
     return PutStringValue(key, std::to_string(value), tableType, needNotify);
 }
 
-ErrCode AudioSettingProvider::PutBoolValue(const std::string &key, bool value,
-    std::string tableType, bool needNotify)
+ErrCode AudioSettingProvider::PutBoolValue(const std::string& key, bool value, std::string tableType, bool needNotify)
 {
     std::string valueStr = value ? "true" : "false";
     return PutStringValue(key, valueStr, tableType, needNotify);
 }
 
-bool AudioSettingProvider::IsValidKey(const std::string &key)
+bool AudioSettingProvider::IsValidKey(const std::string& key)
 {
     std::string value;
     ErrCode ret = GetStringValue(key, value);
@@ -141,7 +135,7 @@ bool AudioSettingProvider::IsValidKey(const std::string &key)
 }
 
 sptr<AudioSettingObserver> AudioSettingProvider::CreateObserver(
-    const std::string &key, AudioSettingObserver::UpdateFunc &func)
+    const std::string& key, AudioSettingObserver::UpdateFunc& func)
 {
     sptr<AudioSettingObserver> observer = new AudioSettingObserver();
     observer->SetKey(key);
@@ -149,7 +143,7 @@ sptr<AudioSettingObserver> AudioSettingProvider::CreateObserver(
     return observer;
 }
 
-void AudioSettingProvider::ExecRegisterCb(const sptr<AudioSettingObserver> &observer)
+void AudioSettingProvider::ExecRegisterCb(const sptr<AudioSettingObserver>& observer)
 {
     if (observer == nullptr) {
         AUDIO_ERR_LOG("observer is nullptr");
@@ -158,7 +152,7 @@ void AudioSettingProvider::ExecRegisterCb(const sptr<AudioSettingObserver> &obse
     observer->OnChange();
 }
 
-ErrCode AudioSettingProvider::RegisterObserver(const sptr<AudioSettingObserver> &observer)
+ErrCode AudioSettingProvider::RegisterObserver(const sptr<AudioSettingObserver>& observer)
 {
     std::string callingIdentity = IPCSkeleton::ResetCallingIdentity();
     auto uri = AssembleUri(observer->GetKey());
@@ -177,7 +171,7 @@ ErrCode AudioSettingProvider::RegisterObserver(const sptr<AudioSettingObserver> 
     return ERR_OK;
 }
 
-ErrCode AudioSettingProvider::UnregisterObserver(const sptr<AudioSettingObserver> &observer)
+ErrCode AudioSettingProvider::UnregisterObserver(const sptr<AudioSettingObserver>& observer)
 {
     std::string callingIdentity = IPCSkeleton::ResetCallingIdentity();
     auto uri = AssembleUri(observer->GetKey());
@@ -208,8 +202,7 @@ void AudioSettingProvider::Initialize(int32_t systemAbilityId)
     remoteObj_ = remoteObj;
 }
 
-ErrCode AudioSettingProvider::GetStringValue(const std::string &key,
-    std::string &value, std::string tableType)
+ErrCode AudioSettingProvider::GetStringValue(const std::string& key, std::string& value, std::string tableType)
 {
     std::string callingIdentity = IPCSkeleton::ResetCallingIdentity();
     auto helper = CreateDataShareHelper(tableType);
@@ -217,7 +210,7 @@ ErrCode AudioSettingProvider::GetStringValue(const std::string &key,
         IPCSkeleton::SetCallingIdentity(callingIdentity);
         return ERR_NO_INIT;
     }
-    std::vector<std::string> columns = {SETTING_COLUMN_VALUE};
+    std::vector<std::string> columns = { SETTING_COLUMN_VALUE };
     DataShare::DataSharePredicates predicates;
     predicates.EqualTo(SETTING_COLUMN_KEYWORD, key);
     Uri uri(AssembleUri(key, tableType));
@@ -250,8 +243,8 @@ ErrCode AudioSettingProvider::GetStringValue(const std::string &key,
     return ERR_OK;
 }
 
-ErrCode AudioSettingProvider::PutStringValue(const std::string &key, const std::string &value,
-    std::string tableType, bool needNotify)
+ErrCode AudioSettingProvider::PutStringValue(
+    const std::string& key, const std::string& value, std::string tableType, bool needNotify)
 {
     std::string callingIdentity = IPCSkeleton::ResetCallingIdentity();
     auto helper = CreateDataShareHelper(tableType);
@@ -301,8 +294,7 @@ int32_t AudioSettingProvider::GetCurrentUserId()
     return currentuserId;
 }
 
-std::shared_ptr<DataShare::DataShareHelper> AudioSettingProvider::CreateDataShareHelper(
-    std::string tableType)
+std::shared_ptr<DataShare::DataShareHelper> AudioSettingProvider::CreateDataShareHelper(std::string tableType)
 {
 #ifdef SUPPORT_USER_ACCOUNT
     int32_t currentuserId = GetCurrentUserId();
@@ -316,12 +308,10 @@ std::shared_ptr<DataShare::DataShareHelper> AudioSettingProvider::CreateDataShar
     std::string SettingSystemUrlProxy = "";
     // deal with multi useraccount table
     if (currentuserId > 0 && tableType == "system") {
-        SettingSystemUrlProxy =
-            SETTING_USER_URI_PROXY + std::to_string(currentuserId) + "?Proxy=true";
+        SettingSystemUrlProxy = SETTING_USER_URI_PROXY + std::to_string(currentuserId) + "?Proxy=true";
         helper = DataShare::DataShareHelper::Creator(remoteObj_, SettingSystemUrlProxy, SETTINGS_DATA_EXT_URI);
     } else if (currentuserId > 0 && tableType == "secure") {
-        SettingSystemUrlProxy =
-            SETTING_USER_SECURE_URI_PROXY + std::to_string(currentuserId) + "?Proxy=true";
+        SettingSystemUrlProxy = SETTING_USER_SECURE_URI_PROXY + std::to_string(currentuserId) + "?Proxy=true";
         helper = DataShare::DataShareHelper::Creator(remoteObj_, SettingSystemUrlProxy, SETTINGS_DATA_EXT_URI);
     } else {
         helper = DataShare::DataShareHelper::Creator(remoteObj_, SETTING_URI_PROXY, SETTINGS_DATA_EXT_URI);
@@ -333,8 +323,7 @@ std::shared_ptr<DataShare::DataShareHelper> AudioSettingProvider::CreateDataShar
     return helper;
 }
 
-bool AudioSettingProvider::ReleaseDataShareHelper(
-    std::shared_ptr<DataShare::DataShareHelper> &helper)
+bool AudioSettingProvider::ReleaseDataShareHelper(std::shared_ptr<DataShare::DataShareHelper>& helper)
 {
     if (!helper->Release()) {
         AUDIO_WARNING_LOG("release helper fail");
@@ -343,7 +332,7 @@ bool AudioSettingProvider::ReleaseDataShareHelper(
     return true;
 }
 
-Uri AudioSettingProvider::AssembleUri(const std::string &key, std::string tableType)
+Uri AudioSettingProvider::AssembleUri(const std::string& key, std::string tableType)
 {
 #ifdef SUPPORT_USER_ACCOUNT
     int32_t currentuserId = GetCurrentUserId();

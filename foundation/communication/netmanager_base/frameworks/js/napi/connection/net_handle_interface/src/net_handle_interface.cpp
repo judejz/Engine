@@ -27,11 +27,11 @@ napi_value NetHandleInterface::GetAddressesByName(napi_env env, napi_callback_in
 {
     return ModuleTemplate::Interface<GetAddressByNameContext>(
         env, info, FUNCTION_GET_ADDRESSES_BY_NAME,
-        [](napi_env theEnv, napi_value thisVal, GetAddressByNameContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, GetAddressByNameContext* context) -> bool {
             context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
             return true;
         },
-    ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
+        ConnectionAsyncWork::NetHandleAsyncWork::ExecGetAddressesByName,
         ConnectionAsyncWork::NetHandleAsyncWork::GetAddressesByNameCallback);
 }
 
@@ -39,7 +39,7 @@ napi_value NetHandleInterface::GetAddressByName(napi_env env, napi_callback_info
 {
     return ModuleTemplate::Interface<GetAddressByNameContext>(
         env, info, FUNCTION_GET_ADDRESSES_BY_NAME,
-        [](napi_env theEnv, napi_value thisVal, GetAddressByNameContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, GetAddressByNameContext* context) -> bool {
             context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
             return true;
         },
@@ -51,7 +51,7 @@ napi_value NetHandleInterface::BindSocket(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<BindSocketContext>(
         env, info, FUNCTION_BIND_SOCKET,
-        [](napi_env theEnv, napi_value thisVal, BindSocketContext *context) -> bool {
+        [](napi_env theEnv, napi_value thisVal, BindSocketContext* context) -> bool {
             context->netId_ = NapiUtils::GetInt32Property(theEnv, thisVal, PROPERTY_NET_ID);
             return true;
         },

@@ -24,7 +24,6 @@ namespace OHOS {
 namespace AbilityRuntime {
 class JsModuleReader {
 public:
-
     explicit JsModuleReader(const std::string& bundleName);
     ~JsModuleReader() = default;
 
@@ -33,7 +32,7 @@ public:
     JsModuleReader& operator=(const JsModuleReader&) = default;
     JsModuleReader& operator=(JsModuleReader&&) = default;
 
-    bool operator()(const std::string& inputPath, uint8_t **buff, size_t *buffSize, std::string& errorMsg);
+    bool operator()(const std::string& inputPath, uint8_t** buff, size_t* buffSize, std::string& errorMsg);
 
 private:
     std::string GetModuleName(const std::string& inputPath) const;

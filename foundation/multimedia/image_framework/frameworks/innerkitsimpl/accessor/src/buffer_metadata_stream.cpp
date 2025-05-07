@@ -45,7 +45,7 @@ BufferMetadataStream::BufferMetadataStream()
     originData_ = nullptr;
 }
 
-BufferMetadataStream::BufferMetadataStream(byte *originData, size_t size, MemoryMode mode)
+BufferMetadataStream::BufferMetadataStream(byte* originData, size_t size, MemoryMode mode)
 {
     buffer_ = originData;
     this->originData_ = originData;
@@ -60,13 +60,13 @@ BufferMetadataStream::~BufferMetadataStream()
     Close();
 }
 
-ssize_t BufferMetadataStream::Write(uint8_t *data, ssize_t size)
+ssize_t BufferMetadataStream::Write(uint8_t* data, ssize_t size)
 {
     // Check if the new data will fit into the current buffer
     if (currentOffset_ + static_cast<long>(size) > capacity_) {
         if (memoryMode_ == Fix) {
             IMAGE_LOGE("BufferMetadataStream::Write failed, data size exceeds buffer capacity, "
-                "currentOffset:%{public}ld, size:%{public}ld, capacity:%{public}ld",
+                       "currentOffset:%{public}ld, size:%{public}ld, capacity:%{public}ld",
                 currentOffset_, static_cast<long>(size), capacity_);
             return -1;
         }
@@ -76,13 +76,13 @@ ssize_t BufferMetadataStream::Write(uint8_t *data, ssize_t size)
         long newCapacity = CalculateNewCapacity(currentOffset_, size);
         if (newCapacity > METADATA_STREAM_MAX_CAPACITY) {
             IMAGE_LOGE("BufferMetadataStream::Write failed, new capacity exceeds maximum capacity, "
-                "newCapacity:%{public}ld, maxCapacity:%{public}d",
+                       "newCapacity:%{public}ld, maxCapacity:%{public}d",
                 newCapacity, METADATA_STREAM_MAX_CAPACITY);
             return -1;
         }
 
         // Allocate the new buffer
-        byte *newBuffer = new (std::nothrow) byte[newCapacity];
+        byte* newBuffer = new (std::nothrow) byte[newCapacity];
 
         // Check if the allocation was successful
         if (newBuffer == nullptr) {
@@ -130,7 +130,7 @@ ssize_t BufferMetadataStream::Write(uint8_t *data, ssize_t size)
     return size;
 }
 
-ssize_t BufferMetadataStream::Read(uint8_t *buf, ssize_t size)
+ssize_t BufferMetadataStream::Read(uint8_t* buf, ssize_t size)
 {
     if (buffer_ == nullptr || currentOffset_ == bufferSize_) {
         return -1;
@@ -138,7 +138,7 @@ ssize_t BufferMetadataStream::Read(uint8_t *buf, ssize_t size)
 
     if (currentOffset_ > bufferSize_) {
         IMAGE_LOGE("BufferMetadataStream::Read failed, current offset exceeds buffer size, "
-            "currentOffset:%{public}ld, bufferSize:%{public}ld",
+                   "currentOffset:%{public}ld, bufferSize:%{public}ld",
             currentOffset_, bufferSize_);
         return -1;
     }
@@ -156,7 +156,7 @@ int BufferMetadataStream::ReadByte()
     }
     if (currentOffset_ >= bufferSize_) {
         IMAGE_LOGE("BufferMetadataStream::ReadByte failed, current offset exceeds buffer size, "
-            "currentOffset:%{public}ld, bufferSize:%{public}ld",
+                   "currentOffset:%{public}ld, bufferSize:%{public}ld",
             currentOffset_, bufferSize_);
         return -1;
     }
@@ -224,12 +224,12 @@ bool BufferMetadataStream::Flush()
     return true;
 }
 
-byte *BufferMetadataStream::GetAddr(bool isWriteable)
+byte* BufferMetadataStream::GetAddr(bool isWriteable)
 {
     return buffer_;
 }
 
-bool BufferMetadataStream::CopyFrom(MetadataStream &src)
+bool BufferMetadataStream::CopyFrom(MetadataStream& src)
 {
     if (!src.IsOpen()) {
         IMAGE_LOGE("BufferMetadataStream::CopyFrom failed, source stream is not open");
@@ -242,7 +242,7 @@ bool BufferMetadataStream::CopyFrom(MetadataStream &src)
         if (src.GetSize() > static_cast<ssize_t>(capacity_)) {
             // If the memory is fixed and the source size is too large, do not copy the data
             IMAGE_LOGE("BufferMetadataStream::CopyFrom failed, source size is larger than capacity, "
-                "source size:%{public}zu, capacity:%{public}ld",
+                       "source size:%{public}zu, capacity:%{public}ld",
                 src.GetSize(), capacity_);
             return false;
         }
@@ -255,7 +255,7 @@ bool BufferMetadataStream::CopyFrom(MetadataStream &src)
             buffer_ = nullptr;
         }
         ssize_t estimatedSize = ((src.GetSize() + METADATA_STREAM_PAGE_SIZE - 1) / METADATA_STREAM_PAGE_SIZE) *
-            METADATA_STREAM_PAGE_SIZE; // Ensure it is a multiple of 32k
+                                METADATA_STREAM_PAGE_SIZE; // Ensure it is a multiple of 32k
         buffer_ = new (std::nothrow) byte[estimatedSize];
         if (buffer_ == nullptr) {
             IMAGE_LOGE("BufferMetadataStream::CopyFrom failed, insufficient memory for buffer allocation");
@@ -274,14 +274,14 @@ bool BufferMetadataStream::CopyFrom(MetadataStream &src)
     return true;
 }
 
-bool BufferMetadataStream::ReadAndWriteData(MetadataStream &src)
+bool BufferMetadataStream::ReadAndWriteData(MetadataStream& src)
 {
     src.Seek(0, SeekPos::BEGIN);
     ssize_t buffer_size = std::min((ssize_t)METADATA_STREAM_PAGE_SIZE, src.GetSize());
     if (buffer_size > METADATA_STREAM_PAGE_SIZE) {
         return false;
     }
-    byte *tempBuffer = new (std::nothrow) byte[buffer_size];
+    byte* tempBuffer = new (std::nothrow) byte[buffer_size];
     if (tempBuffer == nullptr) {
         IMAGE_LOGE("BufferMetadataStream::ReadAndWriteData failed, insufficient memory for temporary buffer");
         return false;
@@ -317,9 +317,9 @@ ssize_t BufferMetadataStream::GetSize()
     return bufferSize_;
 }
 
-byte *BufferMetadataStream::Release()
+byte* BufferMetadataStream::Release()
 {
-    byte *ret = buffer_;
+    byte* ret = buffer_;
     buffer_ = nullptr;
     capacity_ = 0;
     bufferSize_ = 0;
@@ -343,19 +343,19 @@ long BufferMetadataStream::CalculateNewCapacity(long currentOffset, ssize_t size
             break;
         case THIRD_EXPANSION:
             newCapacity = ((currentOffset + size + METADATA_STREAM_CAPACITY_2MB - 1) / METADATA_STREAM_CAPACITY_2MB) *
-                METADATA_STREAM_CAPACITY_2MB;
+                          METADATA_STREAM_CAPACITY_2MB;
             break;
         case FOURTH_EXPANSION:
             newCapacity = ((currentOffset + size + METADATA_STREAM_CAPACITY_5MB - 1) / METADATA_STREAM_CAPACITY_5MB) *
-                METADATA_STREAM_CAPACITY_5MB;
+                          METADATA_STREAM_CAPACITY_5MB;
             break;
         case FIFTH_EXPANSION:
             newCapacity = ((currentOffset + size + METADATA_STREAM_CAPACITY_15MB - 1) / METADATA_STREAM_CAPACITY_15MB) *
-                METADATA_STREAM_CAPACITY_15MB;
+                          METADATA_STREAM_CAPACITY_15MB;
             break;
         default:
             newCapacity = ((currentOffset + size + METADATA_STREAM_CAPACITY_30MB - 1) / METADATA_STREAM_CAPACITY_30MB) *
-                METADATA_STREAM_CAPACITY_30MB;
+                          METADATA_STREAM_CAPACITY_30MB;
             break;
     }
     return newCapacity;

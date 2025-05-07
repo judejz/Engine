@@ -23,18 +23,13 @@
 namespace OHOS {
 namespace UDMF {
 constexpr const char* FLEXIBLE_TYPE_FLAG = "flex.z";
-enum FlexibleTypeAttr : int32_t {
-    BELONGINGTO_TYPE = 0,
-    MIMETYPE,
-    FILE_EXTENTSION,
-    INVALID_BUT
-};
+enum FlexibleTypeAttr : int32_t { BELONGINGTO_TYPE = 0, MIMETYPE, FILE_EXTENTSION, INVALID_BUT };
 class API_EXPORT FlexibleType {
 public:
-    static std::string EscapeStr(const std::string &chs);
-    static bool ParseFlexibleUtd(const std::string &typeId, TypeDescriptorCfg &flexibleTypeDescriptorCfg);
-    static std::string GenFlexibleUtd(const std::string &mimeType, const std::string &fileExtension,
-                                     const std::string &belongsTo);
+    static std::string EscapeStr(const std::string& chs);
+    static bool ParseFlexibleUtd(const std::string& typeId, TypeDescriptorCfg& flexibleTypeDescriptorCfg);
+    static std::string GenFlexibleUtd(
+        const std::string& mimeType, const std::string& fileExtension, const std::string& belongsTo);
     static constexpr size_t MAX_TYPE_SIZE = 128;
     static constexpr size_t ATTRIBUTE_PAIR_SIZE = 2;
 };

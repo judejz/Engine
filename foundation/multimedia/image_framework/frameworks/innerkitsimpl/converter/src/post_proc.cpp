@@ -72,7 +72,7 @@ static const map<PixelFormat, AVPixelFormat> PIXEL_FORMAT_MAP = {
 };
 #endif
 
-uint32_t PostProc::DecodePostProc(const DecodeOptions &opts, PixelMap &pixelMap, FinalOutputStep finalOutputStep)
+uint32_t PostProc::DecodePostProc(const DecodeOptions& opts, PixelMap& pixelMap, FinalOutputStep finalOutputStep)
 {
     ImageInfo srcImageInfo;
     pixelMap.GetImageInfo(srcImageInfo);
@@ -117,8 +117,8 @@ uint32_t PostProc::DecodePostProc(const DecodeOptions &opts, PixelMap &pixelMap,
     return SUCCESS;
 }
 
-void PostProc::GetDstImageInfo(const DecodeOptions &opts, PixelMap &pixelMap,
-                               ImageInfo srcImageInfo, ImageInfo &dstImageInfo)
+void PostProc::GetDstImageInfo(
+    const DecodeOptions& opts, PixelMap& pixelMap, ImageInfo srcImageInfo, ImageInfo& dstImageInfo)
 {
     dstImageInfo.size = opts.desiredSize;
     dstImageInfo.pixelFormat = opts.desiredPixelFormat;
@@ -140,7 +140,7 @@ void PostProc::GetDstImageInfo(const DecodeOptions &opts, PixelMap &pixelMap,
     }
 }
 
-bool PostProc::CenterScale(const Size &size, PixelMap &pixelMap)
+bool PostProc::CenterScale(const Size& size, PixelMap& pixelMap)
 {
     int32_t srcWidth = pixelMap.GetWidth();
     int32_t srcHeight = pixelMap.GetHeight();
@@ -148,7 +148,8 @@ bool PostProc::CenterScale(const Size &size, PixelMap &pixelMap)
     int32_t targetHeight = size.height;
     if (targetWidth <= 0 || targetHeight <= 0 || srcWidth <= 0 || srcHeight <= 0) {
         IMAGE_LOGE("[PostProc]params invalid, targetWidth:%{public}d, targetHeight:%{public}d, "
-            "srcWidth:%{public}d, srcHeight:%{public}d", targetWidth, targetHeight, srcWidth, srcHeight);
+                   "srcWidth:%{public}d, srcHeight:%{public}d",
+            targetWidth, targetHeight, srcWidth, srcHeight);
         return false;
     }
     float widthScale = static_cast<float>(targetWidth) / static_cast<float>(srcWidth);
@@ -182,24 +183,24 @@ bool PostProc::CenterScale(const Size &size, PixelMap &pixelMap)
     }
     if (srcWidth < targetWidth || srcHeight < targetHeight) {
         IMAGE_LOGE("[PostProc]src size [%{public}d, %{public}d] must less than dst size [%{public}d,"
-            "%{public}d]", srcWidth, srcHeight, targetWidth, targetHeight);
+                   "%{public}d]",
+            srcWidth, srcHeight, targetWidth, targetHeight);
         return false;
     }
 
     return CenterDisplay(pixelMap, srcWidth, srcHeight, targetWidth, targetHeight);
 }
 
-bool PostProc::CopyPixels(PixelMap& pixelMap, uint8_t* dstPixels, const Size& dstSize,
-                          const int32_t srcWidth, const int32_t srcHeight,
-                          int32_t srcRowStride, int32_t targetRowStride)
+bool PostProc::CopyPixels(PixelMap& pixelMap, uint8_t* dstPixels, const Size& dstSize, const int32_t srcWidth,
+    const int32_t srcHeight, int32_t srcRowStride, int32_t targetRowStride)
 {
     int32_t targetWidth = dstSize.width;
     int32_t targetHeight = dstSize.height;
     int32_t left = max(0, srcWidth - targetWidth) / HALF;
     int32_t top = max(0, srcHeight - targetHeight) / HALF;
     int32_t pixelBytes = pixelMap.GetPixelBytes();
-    uint8_t *dstStartPixel = nullptr;
-    uint8_t *srcStartPixel = nullptr;
+    uint8_t* dstStartPixel = nullptr;
+    uint8_t* srcStartPixel = nullptr;
     int32_t targetRowBytes = targetWidth * pixelBytes;
     if (targetRowStride <= 0) {
         targetRowStride = targetRowBytes;
@@ -208,7 +209,7 @@ bool PostProc::CopyPixels(PixelMap& pixelMap, uint8_t* dstPixels, const Size& ds
     if (srcRowStride <= 0) {
         srcRowStride = srcRowBytes;
     }
-    uint8_t *srcPixels = const_cast<uint8_t *>(pixelMap.GetPixels()) + top * srcRowStride + left * pixelBytes;
+    uint8_t* srcPixels = const_cast<uint8_t*>(pixelMap.GetPixels()) + top * srcRowStride + left * pixelBytes;
     uint32_t copyRowBytes = static_cast<uint32_t>(std::min(srcWidth, targetWidth) * pixelBytes);
     for (int32_t scanLine = 0; scanLine < std::min(srcHeight, targetHeight); scanLine++) {
         dstStartPixel = dstPixels + scanLine * targetRowStride;
@@ -222,8 +223,8 @@ bool PostProc::CopyPixels(PixelMap& pixelMap, uint8_t* dstPixels, const Size& ds
     return true;
 }
 
-bool PostProc::CenterDisplay(PixelMap &pixelMap, int32_t srcWidth, int32_t srcHeight, int32_t targetWidth,
-                             int32_t targetHeight)
+bool PostProc::CenterDisplay(
+    PixelMap& pixelMap, int32_t srcWidth, int32_t srcHeight, int32_t targetWidth, int32_t targetHeight)
 {
     ImageInfo dstImageInfo;
     pixelMap.GetImageInfo(dstImageInfo);
@@ -235,8 +236,8 @@ bool PostProc::CenterDisplay(PixelMap &pixelMap, int32_t srcWidth, int32_t srcHe
         return false;
     }
     int32_t bufferSize = pixelMap.GetByteCount();
-    uint8_t *dstPixels = nullptr;
-    void *nativeBuffer = nullptr;
+    uint8_t* dstPixels = nullptr;
+    void* nativeBuffer = nullptr;
     int fd = 0;
     int targetRowStride = 0;
     if (pixelMap.GetAllocatorType() == AllocatorType::HEAP_ALLOC) {
@@ -257,26 +258,26 @@ bool PostProc::CenterDisplay(PixelMap &pixelMap, int32_t srcWidth, int32_t srcHe
         ReleaseBuffer(pixelMap.GetAllocatorType(), fd, bufferSize, &dstPixels, nativeBuffer);
         return false;
     }
-    void *fdBuffer = nullptr;
+    void* fdBuffer = nullptr;
     if (pixelMap.GetAllocatorType() == AllocatorType::HEAP_ALLOC) {
         pixelMap.SetPixelsAddr(dstPixels, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
     } else if (pixelMap.GetAllocatorType() == AllocatorType::DMA_ALLOC) {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-        sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (pixelMap.GetFd()));
-        sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (nativeBuffer));
+        sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(pixelMap.GetFd()));
+        sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(nativeBuffer));
         VpeUtils::CopySurfaceBufferInfo(sourceSurfaceBuffer, dstSurfaceBuffer);
 #endif
         pixelMap.SetPixelsAddr(dstPixels, nativeBuffer, bufferSize, AllocatorType::DMA_ALLOC, nullptr);
     } else {
         fdBuffer = new int32_t();
-        *static_cast<int32_t *>(fdBuffer) = fd;
+        *static_cast<int32_t*>(fdBuffer) = fd;
         pixelMap.SetPixelsAddr(dstPixels, fdBuffer, bufferSize, AllocatorType::SHARE_MEM_ALLOC, nullptr);
     }
     return true;
 }
 
-bool PostProc::ProcessScanlineFilter(ScanlineFilter &scanlineFilter, const Rect &cropRect, PixelMap &pixelMap,
-                                     uint8_t *resultData, uint32_t rowBytes)
+bool PostProc::ProcessScanlineFilter(
+    ScanlineFilter& scanlineFilter, const Rect& cropRect, PixelMap& pixelMap, uint8_t* resultData, uint32_t rowBytes)
 {
     auto srcData = pixelMap.GetPixels();
     int32_t scanLine = 0;
@@ -290,7 +291,7 @@ bool PostProc::ProcessScanlineFilter(ScanlineFilter &scanlineFilter, const Rect 
             break;
         }
         uint32_t ret = scanlineFilter.FilterLine(resultData + ((scanLine - cropRect.top) * rowBytes), rowBytes,
-                                                 srcData + (scanLine * pixelMap.GetRowBytes()));
+            srcData + (scanLine * pixelMap.GetRowBytes()));
         if (ret != SUCCESS) {
             IMAGE_LOGE("[PostProc]scan line failed, ret:%{public}u", ret);
             return false;
@@ -300,11 +301,11 @@ bool PostProc::ProcessScanlineFilter(ScanlineFilter &scanlineFilter, const Rect 
     return true;
 }
 
-uint32_t PostProc::CheckScanlineFilter(const Rect &cropRect, ImageInfo &dstImageInfo, PixelMap &pixelMap,
-                                       int32_t pixelBytes, ScanlineFilter &scanlineFilter)
+uint32_t PostProc::CheckScanlineFilter(const Rect& cropRect, ImageInfo& dstImageInfo, PixelMap& pixelMap,
+    int32_t pixelBytes, ScanlineFilter& scanlineFilter)
 {
     uint64_t bufferSize = static_cast<uint64_t>(dstImageInfo.size.width) * dstImageInfo.size.height * pixelBytes;
-    uint8_t *resultData = nullptr;
+    uint8_t* resultData = nullptr;
     int fd = 0;
     if (decodeOpts_.allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
         resultData = AllocSharedMemory(dstImageInfo.size, bufferSize, fd, pixelMap.GetUniqueId());
@@ -318,8 +319,7 @@ uint32_t PostProc::CheckScanlineFilter(const Rect &cropRect, ImageInfo &dstImage
         }
     }
     if (ImageUtils::CheckMulOverflow(dstImageInfo.size.width, pixelBytes)) {
-        IMAGE_LOGE("[PostProc]size.width:%{public}d, is too large",
-            dstImageInfo.size.width);
+        IMAGE_LOGE("[PostProc]size.width:%{public}d, is too large", dstImageInfo.size.width);
         ReleaseBuffer(decodeOpts_.allocatorType, fd, bufferSize, &resultData);
         return ERR_IMAGE_CROP;
     }
@@ -339,14 +339,14 @@ uint32_t PostProc::CheckScanlineFilter(const Rect &cropRect, ImageInfo &dstImage
         pixelMap.SetPixelsAddr(resultData, nullptr, bufferSize, decodeOpts_.allocatorType, nullptr);
         return result;
     }
-    void *fdBuffer = new int32_t();
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    void* fdBuffer = new int32_t();
+    *static_cast<int32_t*>(fdBuffer) = fd;
     pixelMap.SetPixelsAddr(resultData, fdBuffer, bufferSize, decodeOpts_.allocatorType, nullptr);
     return result;
 }
 
-uint32_t PostProc::ConvertProc(const Rect &cropRect, ImageInfo &dstImageInfo, PixelMap &pixelMap,
-                               ImageInfo &srcImageInfo)
+uint32_t PostProc::ConvertProc(
+    const Rect& cropRect, ImageInfo& dstImageInfo, PixelMap& pixelMap, ImageInfo& srcImageInfo)
 {
     bool hasPixelConvert = HasPixelConvert(srcImageInfo, dstImageInfo);
     uint32_t ret = NeedScanlineFilter(cropRect, srcImageInfo.size, hasPixelConvert);
@@ -370,20 +370,19 @@ uint32_t PostProc::ConvertProc(const Rect &cropRect, ImageInfo &dstImageInfo, Pi
         return ERR_IMAGE_CROP;
     }
     if (ImageUtils::CheckMulOverflow(dstImageInfo.size.width, dstImageInfo.size.height, pixelBytes)) {
-        IMAGE_LOGE("[PostProc]size.width:%{public}d, size.height:%{public}d is too large",
-            dstImageInfo.size.width, dstImageInfo.size.height);
+        IMAGE_LOGE("[PostProc]size.width:%{public}d, size.height:%{public}d is too large", dstImageInfo.size.width,
+            dstImageInfo.size.height);
         return ERR_IMAGE_CROP;
     }
     return CheckScanlineFilter(cropRect, dstImageInfo, pixelMap, pixelBytes, scanlineFilter);
 }
 
-uint32_t PostProc::PixelConvertProc(ImageInfo &dstImageInfo, PixelMap &pixelMap,
-                                    ImageInfo &srcImageInfo)
+uint32_t PostProc::PixelConvertProc(ImageInfo& dstImageInfo, PixelMap& pixelMap, ImageInfo& srcImageInfo)
 {
     uint32_t ret;
     int fd = 0;
     uint64_t bufferSize = 0;
-    uint8_t *resultData = nullptr;
+    uint8_t* resultData = nullptr;
 
     // as no crop, the size is same as src
     dstImageInfo.size = srcImageInfo.size;
@@ -409,26 +408,26 @@ uint32_t PostProc::PixelConvertProc(ImageInfo &dstImageInfo, PixelMap &pixelMap,
         return ret;
     }
 
-    void *fdBuffer = new int32_t();
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    void* fdBuffer = new int32_t();
+    *static_cast<int32_t*>(fdBuffer) = fd;
     pixelMap.SetPixelsAddr(resultData, fdBuffer, bufferSize, decodeOpts_.allocatorType, nullptr);
     return ret;
 }
 
-uint32_t PostProc::AllocBuffer(ImageInfo imageInfo, uint8_t **resultData, uint64_t &bufferSize, int &fd, uint32_t id)
+uint32_t PostProc::AllocBuffer(ImageInfo imageInfo, uint8_t** resultData, uint64_t& bufferSize, int& fd, uint32_t id)
 {
     int32_t pixelBytes = ImageUtils::GetPixelBytes(imageInfo.pixelFormat);
     if (pixelBytes == 0) {
         return ERR_IMAGE_CROP;
     }
     if (ImageUtils::CheckMulOverflow(imageInfo.size.width, imageInfo.size.height, pixelBytes)) {
-        IMAGE_LOGE("[PostProc]size.width:%{public}d, size.height:%{public}d is too large",
-            imageInfo.size.width, imageInfo.size.height);
+        IMAGE_LOGE("[PostProc]size.width:%{public}d, size.height:%{public}d is too large", imageInfo.size.width,
+            imageInfo.size.height);
         return ERR_IMAGE_CROP;
     }
     bufferSize = static_cast<uint64_t>(imageInfo.size.width) * imageInfo.size.height * pixelBytes;
-    IMAGE_LOGD("[PostProc]size.width:%{public}d, size.height:%{public}d, bufferSize:%{public}lld",
-        imageInfo.size.width, imageInfo.size.height, static_cast<long long>(bufferSize));
+    IMAGE_LOGD("[PostProc]size.width:%{public}d, size.height:%{public}d, bufferSize:%{public}lld", imageInfo.size.width,
+        imageInfo.size.height, static_cast<long long>(bufferSize));
     if (decodeOpts_.allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
         *resultData = AllocSharedMemory(imageInfo.size, bufferSize, fd, id);
         if (*resultData == nullptr) {
@@ -443,13 +442,13 @@ uint32_t PostProc::AllocBuffer(ImageInfo imageInfo, uint8_t **resultData, uint64
     return SUCCESS;
 }
 
-bool PostProc::AllocHeapBuffer(uint64_t bufferSize, uint8_t **buffer)
+bool PostProc::AllocHeapBuffer(uint64_t bufferSize, uint8_t** buffer)
 {
     if (bufferSize == 0 || bufferSize > MALLOC_MAX_LENTH) {
         IMAGE_LOGE("[PostProc]Invalid value of bufferSize");
         return false;
     }
-    *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    *buffer = static_cast<uint8_t*>(malloc(bufferSize));
     if (*buffer == nullptr) {
         IMAGE_LOGE("[PostProc]alloc covert color buffersize[%{public}llu] failed.",
             static_cast<unsigned long long>(bufferSize));
@@ -474,16 +473,15 @@ bool PostProc::AllocHeapBuffer(uint64_t bufferSize, uint8_t **buffer)
 #endif
 }
 
-uint8_t *PostProc::AllocSharedMemory(const Size &size, const uint64_t bufferSize, int &fd, uint32_t uniqueId)
+uint8_t* PostProc::AllocSharedMemory(const Size& size, const uint64_t bufferSize, int& fd, uint32_t uniqueId)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
-        return nullptr;
+    return nullptr;
 #else
     std::string name = "Parcel RawData, uniqueId: " + std::to_string(getpid()) + '_' + std::to_string(uniqueId);
     fd = AshmemCreate(name.c_str(), bufferSize);
     if (fd < 0) {
-        IMAGE_LOGE("[PostProc]AllocSharedMemory fd error, bufferSize %{public}lld",
-            static_cast<long long>(bufferSize));
+        IMAGE_LOGE("[PostProc]AllocSharedMemory fd error, bufferSize %{public}lld", static_cast<long long>(bufferSize));
         return nullptr;
     }
     int result = AshmemSetProt(fd, PROT_READ | PROT_WRITE);
@@ -494,36 +492,35 @@ uint8_t *PostProc::AllocSharedMemory(const Size &size, const uint64_t bufferSize
     }
     void* ptr = ::mmap(nullptr, bufferSize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
     if (ptr == MAP_FAILED) {
-        IMAGE_LOGE("[PostProc]mmap error, errno: %{public}s, fd %{public}d, bufferSize %{public}lld",
-            strerror(errno), fd, (long long)bufferSize);
+        IMAGE_LOGE("[PostProc]mmap error, errno: %{public}s, fd %{public}d, bufferSize %{public}lld", strerror(errno),
+            fd, (long long)bufferSize);
         ::close(fd);
         return nullptr;
     }
-    return reinterpret_cast<uint8_t *>(ptr);
+    return reinterpret_cast<uint8_t*>(ptr);
 #endif
 }
 
-uint8_t *PostProc::AllocDmaMemory(ImageInfo info, const uint64_t bufferSize,
-                                  void **nativeBuffer, int &targetRowStride)
+uint8_t* PostProc::AllocDmaMemory(ImageInfo info, const uint64_t bufferSize, void** nativeBuffer, int& targetRowStride)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
     return nullptr;
 #else
-    MemoryData memoryData = {nullptr, (uint32_t)bufferSize, "PostProc", {info.size.width, info.size.height}};
+    MemoryData memoryData = { nullptr, (uint32_t)bufferSize, "PostProc", { info.size.width, info.size.height } };
     memoryData.format = info.pixelFormat;
     auto dstMemory = MemoryManager::CreateMemory(AllocatorType::DMA_ALLOC, memoryData);
     if (dstMemory == nullptr) {
         return nullptr;
     }
     *nativeBuffer = dstMemory->extend.data;
-    auto sbBuffer = reinterpret_cast<SurfaceBuffer *>(dstMemory->extend.data);
+    auto sbBuffer = reinterpret_cast<SurfaceBuffer*>(dstMemory->extend.data);
     targetRowStride = sbBuffer->GetStride();
-    return (uint8_t *)dstMemory->data.data;
+    return (uint8_t*)dstMemory->data.data;
 #endif
 }
 
-void PostProc::ReleaseBuffer(AllocatorType allocatorType, int fd,
-                             uint64_t dataSize, uint8_t **buffer, void *nativeBuffer)
+void PostProc::ReleaseBuffer(
+    AllocatorType allocatorType, int fd, uint64_t dataSize, uint8_t** buffer, void* nativeBuffer)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
@@ -553,7 +550,7 @@ void PostProc::ReleaseBuffer(AllocatorType allocatorType, int fd,
     }
 }
 
-uint32_t PostProc::NeedScanlineFilter(const Rect &cropRect, const Size &srcSize, const bool &hasPixelConvert)
+uint32_t PostProc::NeedScanlineFilter(const Rect& cropRect, const Size& srcSize, const bool& hasPixelConvert)
 {
     CropValue value = GetCropValue(cropRect, srcSize);
     if (value == CropValue::NOCROP && !hasPixelConvert) {
@@ -561,13 +558,14 @@ uint32_t PostProc::NeedScanlineFilter(const Rect &cropRect, const Size &srcSize,
         return SUCCESS;
     } else if (value == CropValue::INVALID) {
         IMAGE_LOGE("[PostProc]invalid corp region, top:%{public}d, left:%{public}d, "
-            "width:%{public}d, height:%{public}d", cropRect.top, cropRect.left, cropRect.width, cropRect.height);
+                   "width:%{public}d, height:%{public}d",
+            cropRect.top, cropRect.left, cropRect.width, cropRect.height);
         return ERR_IMAGE_CROP;
     }
     return NEED_NEXT;
 }
 
-void PostProc::ConvertPixelMapToPixmapInfo(PixelMap &pixelMap, PixmapInfo &pixmapInfo)
+void PostProc::ConvertPixelMapToPixmapInfo(PixelMap& pixelMap, PixmapInfo& pixmapInfo)
 {
     pixmapInfo.imageInfo.size.width = pixelMap.GetWidth();
     pixmapInfo.imageInfo.size.height = pixelMap.GetHeight();
@@ -575,22 +573,22 @@ void PostProc::ConvertPixelMapToPixmapInfo(PixelMap &pixelMap, PixmapInfo &pixma
     pixmapInfo.imageInfo.colorSpace = pixelMap.GetColorSpace();
     pixmapInfo.imageInfo.alphaType = pixelMap.GetAlphaType();
     pixmapInfo.imageInfo.baseDensity = pixelMap.GetBaseDensity();
-    pixmapInfo.data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    pixmapInfo.data = const_cast<uint8_t*>(pixelMap.GetPixels());
     pixmapInfo.bufferSize = pixelMap.GetByteCount();
 }
 
-bool PostProc::RotatePixelMap(float rotateDegrees, PixelMap &pixelMap)
+bool PostProc::RotatePixelMap(float rotateDegrees, PixelMap& pixelMap)
 {
     BasicTransformer trans;
     PixmapInfo input(false);
     ConvertPixelMapToPixmapInfo(pixelMap, input);
     // Default rotation at the center of the image, so divide 2
     trans.SetRotateParam(rotateDegrees, static_cast<float>(input.imageInfo.size.width) * FHALF,
-                         static_cast<float>(input.imageInfo.size.height) * FHALF);
+        static_cast<float>(input.imageInfo.size.height) * FHALF);
     return Transform(trans, input, pixelMap);
 }
 
-bool PostProc::ScalePixelMap(const Size &size, PixelMap &pixelMap)
+bool PostProc::ScalePixelMap(const Size& size, PixelMap& pixelMap)
 {
     int32_t srcWidth = pixelMap.GetWidth();
     int32_t srcHeight = pixelMap.GetHeight();
@@ -603,7 +601,7 @@ bool PostProc::ScalePixelMap(const Size &size, PixelMap &pixelMap)
     return ScalePixelMap(scaleX, scaleY, pixelMap);
 }
 
-bool PostProc::ScalePixelMap(float scaleX, float scaleY, PixelMap &pixelMap)
+bool PostProc::ScalePixelMap(float scaleX, float scaleY, PixelMap& pixelMap)
 {
     // returns directly with a scale of 1.0
     if ((fabs(scaleX - 1.0f) < EPSILON) && (fabs(scaleY - 1.0f) < EPSILON)) {
@@ -611,7 +609,7 @@ bool PostProc::ScalePixelMap(float scaleX, float scaleY, PixelMap &pixelMap)
     }
     return pixelMap.resize(scaleX, scaleY);
 }
-bool PostProc::TranslatePixelMap(float tX, float tY, PixelMap &pixelMap)
+bool PostProc::TranslatePixelMap(float tX, float tY, PixelMap& pixelMap)
 {
     BasicTransformer trans;
     PixmapInfo input(false);
@@ -621,7 +619,7 @@ bool PostProc::TranslatePixelMap(float tX, float tY, PixelMap &pixelMap)
     return Transform(trans, input, pixelMap);
 }
 
-bool PostProc::Transform(BasicTransformer &trans, const PixmapInfo &input, PixelMap &pixelMap)
+bool PostProc::Transform(BasicTransformer& trans, const PixmapInfo& input, PixelMap& pixelMap)
 {
     if (pixelMap.IsTransformered()) {
         IMAGE_LOGE("[PostProc]Transform pixelmap is transforming");
@@ -632,7 +630,7 @@ bool PostProc::Transform(BasicTransformer &trans, const PixmapInfo &input, Pixel
     output.uniqueId = pixelMap.GetUniqueId();
     uint32_t ret;
     if (decodeOpts_.allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
-        typedef uint8_t *(*AllocMemory)(const Size &size, const uint64_t bufferSize, int &fd, uint32_t uniqueId);
+        typedef uint8_t* (*AllocMemory)(const Size& size, const uint64_t bufferSize, int& fd, uint32_t uniqueId);
         AllocMemory allcFunc = AllocSharedMemory;
         ret = trans.TransformPixmap(input, output, allcFunc);
     } else {
@@ -652,7 +650,7 @@ bool PostProc::Transform(BasicTransformer &trans, const PixmapInfo &input, Pixel
     return true;
 }
 
-CropValue PostProc::GetCropValue(const Rect &rect, const Size &size)
+CropValue PostProc::GetCropValue(const Rect& rect, const Size& size)
 {
     bool isSameSize = (rect.top == 0 && rect.left == 0 && rect.height == size.height && rect.width == size.width);
     if (!IsHasCrop(rect) || isSameSize) {
@@ -666,7 +664,7 @@ CropValue PostProc::GetCropValue(const Rect &rect, const Size &size)
     return CropValue::VALID;
 }
 
-CropValue PostProc::ValidCropValue(Rect &rect, const Size &size)
+CropValue PostProc::ValidCropValue(Rect& rect, const Size& size)
 {
     CropValue res = GetCropValue(rect, size);
     if (res == CropValue::INVALID) {
@@ -681,19 +679,19 @@ CropValue PostProc::ValidCropValue(Rect &rect, const Size &size)
     return res;
 }
 
-bool PostProc::IsHasCrop(const Rect &rect)
+bool PostProc::IsHasCrop(const Rect& rect)
 {
     return (rect.top != 0 || rect.left != 0 || rect.width != 0 || rect.height != 0);
 }
 
-bool PostProc::HasPixelConvert(const ImageInfo &srcImageInfo, ImageInfo &dstImageInfo)
+bool PostProc::HasPixelConvert(const ImageInfo& srcImageInfo, ImageInfo& dstImageInfo)
 {
     dstImageInfo.alphaType = ImageUtils::GetValidAlphaTypeByFormat(dstImageInfo.alphaType, dstImageInfo.pixelFormat);
     return (dstImageInfo.pixelFormat != srcImageInfo.pixelFormat || dstImageInfo.alphaType != srcImageInfo.alphaType);
 }
 
-void PostProc::SetScanlineCropAndConvert(const Rect &cropRect, ImageInfo &dstImageInfo, ImageInfo &srcImageInfo,
-                                         ScanlineFilter &scanlineFilter, bool hasPixelConvert)
+void PostProc::SetScanlineCropAndConvert(const Rect& cropRect, ImageInfo& dstImageInfo, ImageInfo& srcImageInfo,
+    ScanlineFilter& scanlineFilter, bool hasPixelConvert)
 {
     if (hasPixelConvert) {
         scanlineFilter.SetPixelConvert(srcImageInfo, dstImageInfo);
@@ -711,7 +709,7 @@ void PostProc::SetScanlineCropAndConvert(const Rect &cropRect, ImageInfo &dstIma
 }
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-bool GetScaleFormat(const PixelFormat &format, AVPixelFormat &pixelFormat)
+bool GetScaleFormat(const PixelFormat& format, AVPixelFormat& pixelFormat)
 {
     if (format != PixelFormat::UNKNOWN) {
         auto formatPair = PIXEL_FORMAT_MAP.find(format);
@@ -723,7 +721,7 @@ bool GetScaleFormat(const PixelFormat &format, AVPixelFormat &pixelFormat)
     return false;
 }
 
-int GetInterpolation(const AntiAliasingOption &option)
+int GetInterpolation(const AntiAliasingOption& option)
 {
     switch (option) {
         case AntiAliasingOption::NONE:
@@ -751,13 +749,13 @@ int GetInterpolation(const AntiAliasingOption &option)
     }
 }
 
-bool PostProc::ScalePixelMapEx(const Size &desiredSize, PixelMap &pixelMap, const AntiAliasingOption &option)
+bool PostProc::ScalePixelMapEx(const Size& desiredSize, PixelMap& pixelMap, const AntiAliasingOption& option)
 {
     ImageTrace imageTrace("PixelMap ScalePixelMapEx");
     IMAGE_LOGD("ScalePixelMapEx pixelMap: width = %{public}d, height = %{public}d, pixelFormat = %{public}d, "
-        "allocatorType = %{public}d; desiredSize: width = %{public}d, height = %{public}d",
-        pixelMap.GetWidth(), pixelMap.GetHeight(), pixelMap.GetPixelFormat(),
-        pixelMap.GetAllocatorType(), desiredSize.width, desiredSize.height);
+               "allocatorType = %{public}d; desiredSize: width = %{public}d, height = %{public}d",
+        pixelMap.GetWidth(), pixelMap.GetHeight(), pixelMap.GetPixelFormat(), pixelMap.GetAllocatorType(),
+        desiredSize.width, desiredSize.height);
 
     ImageInfo imgInfo;
     pixelMap.GetImageInfo(imgInfo);
@@ -772,40 +770,42 @@ bool PostProc::ScalePixelMapEx(const Size &desiredSize, PixelMap &pixelMap, cons
         IMAGE_LOGE("pixelMap format is invalid, format: %{public}d", imgInfo.pixelFormat);
         return false;
     }
-    uint64_t dstBufferSizeOverflow =
-        static_cast<uint64_t>(desiredSize.width) * static_cast<uint64_t>(desiredSize.height) *
-        static_cast<uint64_t>(ImageUtils::GetPixelBytes(imgInfo.pixelFormat));
+    uint64_t dstBufferSizeOverflow = static_cast<uint64_t>(desiredSize.width) *
+                                     static_cast<uint64_t>(desiredSize.height) *
+                                     static_cast<uint64_t>(ImageUtils::GetPixelBytes(imgInfo.pixelFormat));
     if (dstBufferSizeOverflow > UINT_MAX) {
         IMAGE_LOGE("ScalePixelMapEx target size too large");
         return false;
     }
     uint32_t dstBufferSize = static_cast<uint32_t>(dstBufferSizeOverflow);
-    MemoryData memoryData = {nullptr, dstBufferSize, "ScalePixelMapEx ImageData", desiredSize};
-    
-    auto mem = MemoryManager::CreateMemory(pixelMap.GetAllocatorType() == AllocatorType::CUSTOM_ALLOC ?
-        AllocatorType::DEFAULT : pixelMap.GetAllocatorType(), memoryData);
+    MemoryData memoryData = { nullptr, dstBufferSize, "ScalePixelMapEx ImageData", desiredSize };
+
+    auto mem = MemoryManager::CreateMemory(pixelMap.GetAllocatorType() == AllocatorType::CUSTOM_ALLOC
+                                               ? AllocatorType::DEFAULT
+                                               : pixelMap.GetAllocatorType(),
+        memoryData);
     if (mem == nullptr) {
         IMAGE_LOGE("ScalePixelMapEx CreateMemory failed");
         return false;
     }
 
-    const uint8_t *srcPixels[FFMPEG_NUM] = {};
-    uint8_t *dstPixels[FFMPEG_NUM] = {};
+    const uint8_t* srcPixels[FFMPEG_NUM] = {};
+    uint8_t* dstPixels[FFMPEG_NUM] = {};
     srcPixels[0] = pixelMap.GetPixels();
-    dstPixels[0] = reinterpret_cast<uint8_t *>(mem->data.data);
+    dstPixels[0] = reinterpret_cast<uint8_t*>(mem->data.data);
     int srcRowStride[FFMPEG_NUM] = {};
     int dstRowStride[FFMPEG_NUM] = {};
     srcRowStride[0] = pixelMap.GetRowStride();
-    dstRowStride[0] = (mem->GetType() == AllocatorType::DMA_ALLOC) ?
-        reinterpret_cast<SurfaceBuffer*>(mem->extend.data)->GetStride() :
-        desiredSize.width * ImageUtils::GetPixelBytes(imgInfo.pixelFormat);
+    dstRowStride[0] = (mem->GetType() == AllocatorType::DMA_ALLOC)
+                          ? reinterpret_cast<SurfaceBuffer*>(mem->extend.data)->GetStride()
+                          : desiredSize.width * ImageUtils::GetPixelBytes(imgInfo.pixelFormat);
 
-    void *inBuf = nullptr;
+    void* inBuf = nullptr;
     if (srcWidth % HALF != 0 && pixelMap.GetAllocatorType() == AllocatorType::SHARE_MEM_ALLOC) {
         // Workaround for crash on odd number width, caused by FFmpeg 5.0 upgrade
         uint64_t byteCount = static_cast<uint64_t>(srcRowStride[0]) * static_cast<uint64_t>(srcHeight);
         uint64_t allocSize = static_cast<uint64_t>(srcWidth + 1) * static_cast<uint64_t>(srcHeight) *
-            static_cast<uint64_t>(ImageUtils::GetPixelBytes(imgInfo.pixelFormat));
+                             static_cast<uint64_t>(ImageUtils::GetPixelBytes(imgInfo.pixelFormat));
         if (srcRowStride[0] <= 0 || byteCount > UINT_MAX || allocSize < byteCount) {
             mem->Release();
             IMAGE_LOGE("ScalePixelMapEx invalid srcRowStride or pixelMap size too large");
@@ -824,7 +824,7 @@ bool PostProc::ScalePixelMapEx(const Size &desiredSize, PixelMap &pixelMap, cons
         }
     }
 
-    SwsContext *swsContext = sws_getContext(srcWidth, srcHeight, pixelFormat, desiredSize.width, desiredSize.height,
+    SwsContext* swsContext = sws_getContext(srcWidth, srcHeight, pixelFormat, desiredSize.width, desiredSize.height,
         pixelFormat, GetInterpolation(option), nullptr, nullptr, nullptr);
     if (swsContext == nullptr) {
         if (inBuf != nullptr) {

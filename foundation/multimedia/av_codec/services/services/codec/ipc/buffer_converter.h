@@ -32,14 +32,14 @@ public:
     explicit BufferConverter(bool isEncoder);
     ~BufferConverter() = default;
     static std::shared_ptr<BufferConverter> Create(AVCodecType type);
-    int32_t ReadFromBuffer(std::shared_ptr<AVBuffer> &buffer, std::shared_ptr<AVSharedMemory> &memory);
-    int32_t WriteToBuffer(std::shared_ptr<AVBuffer> &buffer, std::shared_ptr<AVSharedMemory> &memory);
+    int32_t ReadFromBuffer(std::shared_ptr<AVBuffer>& buffer, std::shared_ptr<AVSharedMemory>& memory);
+    int32_t WriteToBuffer(std::shared_ptr<AVBuffer>& buffer, std::shared_ptr<AVSharedMemory>& memory);
 
     void NeedToResetFormatOnce();
-    void GetFormat(Format &format);
-    void SetFormat(const Format &format);
-    void SetInputBufferFormat(std::shared_ptr<AVBuffer> &buffer);
-    void SetOutputBufferFormat(std::shared_ptr<AVBuffer> &buffer);
+    void GetFormat(Format& format);
+    void SetFormat(const Format& format);
+    void SetInputBufferFormat(std::shared_ptr<AVBuffer>& buffer);
+    void SetOutputBufferFormat(std::shared_ptr<AVBuffer>& buffer);
     typedef struct AVCodecRect {
         int32_t wStride = 0;
         int32_t hStride = 0;
@@ -52,13 +52,12 @@ private:
     void SetWidthStride(const int32_t wStride);
     void SetHeightStride(const int32_t hStride);
 
-    bool SetBufferFormat(std::shared_ptr<AVBuffer> &buffer);
-    bool SetRectValue(const int32_t width, const int32_t height, const int32_t wStride,
-                                   const int32_t hStride);
-    int32_t GetSliceHeightFromSurfaceBuffer(sptr<SurfaceBuffer> &surfaceBuffer) const;
+    bool SetBufferFormat(std::shared_ptr<AVBuffer>& buffer);
+    bool SetRectValue(const int32_t width, const int32_t height, const int32_t wStride, const int32_t hStride);
+    int32_t GetSliceHeightFromSurfaceBuffer(sptr<SurfaceBuffer>& surfaceBuffer) const;
 
     static int32_t CalculateUserStride(const int32_t widthHeight);
-    std::function<int32_t(uint8_t *, uint8_t *, AVCodecRect *, int32_t)> func_;
+    std::function<int32_t(uint8_t*, uint8_t*, AVCodecRect*, int32_t)> func_;
     AVCodecRect rect_;
     AVCodecRect hwRect_;
     AVCodecRect usrRect_;

@@ -38,15 +38,15 @@ namespace OHOS {
 namespace MMI {
 
 class TouchDrawingManager {
-struct Bubble {
-    int32_t innerCircleRadius { 0 };
-    int32_t outerCircleRadius { 0 };
-    float outerCircleWidth { 0 };
-};
-struct DevMode {
-    std::string SwitchName;
-    bool isShow { false };
-};
+    struct Bubble {
+        int32_t innerCircleRadius { 0 };
+        int32_t outerCircleRadius { 0 };
+        float outerCircleWidth { 0 };
+    };
+    struct DevMode {
+        std::string SwitchName;
+        bool isShow { false };
+    };
 #ifndef USE_ROSEN_DRAWING
     using RosenCanvas = Rosen::RSRecordingCanvas;
 #else
@@ -54,14 +54,16 @@ struct DevMode {
 #endif
 
     DECLARE_DELAYED_SINGLETON(TouchDrawingManager);
+
 public:
     DISALLOW_COPY_AND_MOVE(TouchDrawingManager);
     void TouchDrawHandler(const std::shared_ptr<PointerEvent>& pointerEvent);
     void UpdateLabels();
     void UpdateDisplayInfo(const DisplayInfo& displayInfo);
-    void GetOriginalTouchScreenCoordinates(Direction direction, int32_t width, int32_t height,
-        int32_t &physicalX, int32_t &physicalY);
+    void GetOriginalTouchScreenCoordinates(
+        Direction direction, int32_t width, int32_t height, int32_t& physicalX, int32_t& physicalY);
     void SetPointerPositionState(bool state);
+
 private:
     void CreateObserver();
     void InitCanvasNode(std::shared_ptr<Rosen::RSCanvasNode>& canvasNode);
@@ -70,24 +72,25 @@ private:
     void DrawBubble();
     void DrawPointerPositionHandler();
     void DrawTracker(int32_t x, int32_t y, int32_t pointerId);
-    void DrawCrosshairs(RosenCanvas *canvas, int32_t x, int32_t y);
+    void DrawCrosshairs(RosenCanvas* canvas, int32_t x, int32_t y);
     void DrawLabels();
-    void DrawRectItem(RosenCanvas* canvas, const std::string &text,
-        Rosen::Drawing::Rect &rect, const Rosen::Drawing::Color &color);
+    void DrawRectItem(
+        RosenCanvas* canvas, const std::string& text, Rosen::Drawing::Rect& rect, const Rosen::Drawing::Color& color);
     void UpdatePointerPosition();
-    void UpdateLastPointerItem(int32_t pointerId, PointerEvent::PointerItem &pointerItem);
+    void UpdateLastPointerItem(int32_t pointerId, PointerEvent::PointerItem& pointerItem);
     void UpdateVelocity();
     void UpdateDisplayCoord();
     void ClearPointerPosition();
     void ClearTracker();
     void ClearLabels();
-    template <class T>
+    template<class T>
     void CreateBubbleObserver(T& item);
-    template <class T>
+    template<class T>
     void CreatePointerObserver(T& item);
-    template <class T>
+    template<class T>
     std::string FormatNumber(T& number, int32_t precision);
     bool IsValidAction(const int32_t action);
+
 private:
     std::shared_ptr<Rosen::RSSurfaceNode> surfaceNode_ { nullptr };
     std::shared_ptr<Rosen::RSCanvasNode> bubbleCanvasNode_ { nullptr };
@@ -116,15 +119,15 @@ private:
     double yVelocity_ { 0.0 };
     double pressure_ { 0.0 };
     double itemRectW_ { 0.0 };
-    bool hasBubbleObserver_{ false };
-    bool hasPointerObserver_{ false };
+    bool hasBubbleObserver_ { false };
+    bool hasPointerObserver_ { false };
     bool isFirstDownAction_ { false };
     bool isDownAction_ { false };
     bool isFirstDraw_ { true };
-    std::shared_ptr<PointerEvent> pointerEvent_{ nullptr };
-    std::list<PointerEvent::PointerItem> lastPointerItem_ { };
+    std::shared_ptr<PointerEvent> pointerEvent_ { nullptr };
+    std::list<PointerEvent::PointerItem> lastPointerItem_ {};
     PointerEvent::PointerItem currentPointerItem_;
-    RosenCanvas *trackerCanvas_;
+    RosenCanvas* trackerCanvas_;
 };
 #define TOUCH_DRAWING_MGR ::OHOS::DelayedSingleton<TouchDrawingManager>::GetInstance()
 } // namespace MMI

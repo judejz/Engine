@@ -51,8 +51,8 @@ void RSColorFilterDrawable::Draw(const RSRenderContent& content, RSPaintFilterCa
     canvas.ResetMatrix();
     static Drawing::SamplingOptions options(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NONE);
     canvas.AttachBrush(brush_);
-    Drawing::Rect clipBoundsRect = {clipBounds.GetLeft(), clipBounds.GetTop(),
-        clipBounds.GetRight(), clipBounds.GetBottom()};
+    Drawing::Rect clipBoundsRect = { clipBounds.GetLeft(), clipBounds.GetTop(), clipBounds.GetRight(),
+        clipBounds.GetBottom() };
     canvas.DrawImageRect(*imageSnapshot, clipBoundsRect, options);
     canvas.DetachBrush();
 }

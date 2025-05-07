@@ -24,12 +24,9 @@ namespace OHOS {
 namespace AudioStandard {
 class OHAudioSessionCallback : public AudioSessionCallback {
 public:
-    explicit OHAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback)
-        : callback_(callback)
-    {
-    }
+    explicit OHAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback) : callback_(callback) {}
 
-    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent) override;
+    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent) override;
 
     OH_AudioSession_DeactivatedCallback GetCallback()
     {
@@ -43,6 +40,7 @@ public:
             callback_ = nullptr;
         }
     }
+
 private:
     OH_AudioSession_DeactivatedCallback callback_;
 };
@@ -59,7 +57,7 @@ public:
         return ohAudioSessionManager_;
     }
 
-    OH_AudioCommon_Result ActivateAudioSession(const AudioSessionStrategy &strategy);
+    OH_AudioCommon_Result ActivateAudioSession(const AudioSessionStrategy& strategy);
 
     OH_AudioCommon_Result DeactivateAudioSession();
 
@@ -71,10 +69,10 @@ public:
 
 private:
     OHAudioSessionManager();
-    
-    static OHAudioSessionManager *ohAudioSessionManager_;
 
-    AudioSessionManager *audioSessionManager_ = AudioSessionManager::GetInstance();
+    static OHAudioSessionManager* ohAudioSessionManager_;
+
+    AudioSessionManager* audioSessionManager_ = AudioSessionManager::GetInstance();
 };
 
 OHAudioSessionManager* OHAudioSessionManager::ohAudioSessionManager_ = nullptr;

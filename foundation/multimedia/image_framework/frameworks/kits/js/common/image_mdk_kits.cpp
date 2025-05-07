@@ -19,7 +19,7 @@
 #include <map>
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_0 = 0;
 }
 
 namespace OHOS {
@@ -118,10 +118,10 @@ static int32_t ImageNapiGetComponent(ImageNapi* native, struct ImageNapiArgs* ar
 }
 
 static const std::map<int32_t, ImageNapiCtxFunc> g_CtxFunctions = {
-    {CTX_FUNC_IMAGE_CLIP_RECT, ImageNapiClipRect},
-    {CTX_FUNC_IMAGE_SIZE, ImageNapiSize},
-    {CTX_FUNC_IMAGE_FORMAT, ImageNapiFormat},
-    {CTX_FUNC_IMAGE_GET_COMPONENT, ImageNapiGetComponent},
+    { CTX_FUNC_IMAGE_CLIP_RECT, ImageNapiClipRect },
+    { CTX_FUNC_IMAGE_SIZE, ImageNapiSize },
+    { CTX_FUNC_IMAGE_FORMAT, ImageNapiFormat },
+    { CTX_FUNC_IMAGE_GET_COMPONENT, ImageNapiGetComponent },
 };
 
 MIDK_EXPORT
@@ -152,5 +152,5 @@ ImageNapi* ImageNapi_Unwrap(napi_env env, napi_value value)
 #ifdef __cplusplus
 };
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

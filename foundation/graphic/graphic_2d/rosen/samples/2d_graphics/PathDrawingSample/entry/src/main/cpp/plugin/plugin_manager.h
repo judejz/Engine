@@ -26,14 +26,14 @@ class PluginManager {
 public:
     ~PluginManager();
 
-    static PluginManager *GetInstance();
+    static PluginManager* GetInstance();
 
-    void SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent);
-    SampleBitMap *GetRender(std::string &id);
+    void SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent);
+    SampleBitMap* GetRender(std::string& id);
     void Export(napi_env env, napi_value exports);
-private:
 
-    std::unordered_map<std::string, OH_NativeXComponent *> nativeXComponentMap_;
-    std::unordered_map<std::string, SampleBitMap *> pluginRenderMap_;
+private:
+    std::unordered_map<std::string, OH_NativeXComponent*> nativeXComponentMap_;
+    std::unordered_map<std::string, SampleBitMap*> pluginRenderMap_;
 };
 #endif // PLUGIN_MANAGER_H

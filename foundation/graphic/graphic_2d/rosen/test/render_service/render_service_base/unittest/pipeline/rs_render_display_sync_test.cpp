@@ -59,7 +59,7 @@ HWTEST_F(RSRenderDisplaySyncTest, SetExpectedFrameRateRange, TestSize.Level1)
     uint64_t id = 1;
     auto displaySync = std::make_shared<RSRenderDisplaySync>(id);
     ASSERT_NE(displaySync, nullptr);
-    FrameRateRange range = {0, 120, 60};
+    FrameRateRange range = { 0, 120, 60 };
     displaySync->SetExpectedFrameRateRange(range);
     EXPECT_EQ(displaySync->GetExpectedFrameRange(), range);
 }
@@ -75,7 +75,7 @@ HWTEST_F(RSRenderDisplaySyncTest, SetAnimateResult, TestSize.Level1)
     uint64_t id = 1;
     auto displaySync = std::make_shared<RSRenderDisplaySync>(id);
     ASSERT_NE(displaySync, nullptr);
-    std::tuple<bool, bool, bool> result = {true, false, true};
+    std::tuple<bool, bool, bool> result = { true, false, true };
     displaySync->SetAnimateResult(result);
     EXPECT_EQ(displaySync->GetAnimateResult(), result);
 }
@@ -92,7 +92,7 @@ HWTEST_F(RSRenderDisplaySyncTest, OnFrameSkip, TestSize.Level1)
     auto displaySync = std::make_shared<RSRenderDisplaySync>(id);
     ASSERT_NE(displaySync, nullptr);
 
-    FrameRateRange range = {0, 120, 60};
+    FrameRateRange range = { 0, 120, 60 };
     displaySync->SetExpectedFrameRateRange(range);
 
     uint64_t timestamp = 107265354180;
@@ -154,27 +154,27 @@ HWTEST_F(RSRenderDisplaySyncTest, GetNearestFrameRate, TestSize.Level1)
     int32_t result = sync.GetNearestFrameRate(30, {});
     EXPECT_EQ(result, 0);
 
-    result = sync.GetNearestFrameRate(60, {30, 60, 90});
+    result = sync.GetNearestFrameRate(60, { 30, 60, 90 });
     EXPECT_EQ(result, 60);
 
-    result = sync.GetNearestFrameRate(5, {30, 60, 90});
+    result = sync.GetNearestFrameRate(5, { 30, 60, 90 });
     EXPECT_EQ(result, 0);
     {
         RSRenderDisplaySync sync(id);
-        int32_t result = sync.GetNearestFrameRate(100, {30, 60, 90});
+        int32_t result = sync.GetNearestFrameRate(100, { 30, 60, 90 });
         EXPECT_EQ(result, 0);
     }
     {
         RSRenderDisplaySync sync(id);
-        int32_t result = sync.GetNearestFrameRate(70, {60, 75, 90});
+        int32_t result = sync.GetNearestFrameRate(70, { 60, 75, 90 });
         EXPECT_EQ(result, 75);
     }
     {
         RSRenderDisplaySync sync(id);
-        int32_t result = sync.GetNearestFrameRate(80, {60, 75, 90});
+        int32_t result = sync.GetNearestFrameRate(80, { 60, 75, 90 });
         EXPECT_EQ(result, 75);
     }
-    result = sync.GetNearestFrameRate(70, {60, 80});
+    result = sync.GetNearestFrameRate(70, { 60, 80 });
     EXPECT_EQ(result, 80);
 }
 } // namespace OHOS::Rosen

@@ -33,7 +33,7 @@ public:
 |0,0,0,0      0,0,0,0  0,0,0,0|
 |255,0,0,255  0,0,0,0  255,163,213,234|
  */
-void ConstructPixmapInfo(PixmapInfo &pixmapInfo)
+void ConstructPixmapInfo(PixmapInfo& pixmapInfo)
 {
     pixmapInfo.imageInfo.size.width = 3;
     pixmapInfo.imageInfo.size.height = 4;
@@ -220,8 +220,8 @@ HWTEST_F(ImageTransformTest, ImageTransformTest003, TestSize.Level3)
 
     PixmapInfo outPutInfo(inPutInfo);
     BasicTransformer trans;
-    trans.SetRotateParam(180, (float)(inPutInfo.imageInfo.size.width / 2),
-                         (float)(inPutInfo.imageInfo.size.height / 2));
+    trans.SetRotateParam(
+        180, (float)(inPutInfo.imageInfo.size.width / 2), (float)(inPutInfo.imageInfo.size.height / 2));
     trans.TransformPixmap(inPutInfo, outPutInfo);
 
     ASSERT_NE(outPutInfo.data, nullptr);

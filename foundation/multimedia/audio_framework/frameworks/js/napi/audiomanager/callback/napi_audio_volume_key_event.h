@@ -31,9 +31,9 @@ public:
     explicit NapiAudioVolumeKeyEvent(napi_env env);
     virtual ~NapiAudioVolumeKeyEvent();
     void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
     bool ContainSameJsCallback(napi_value args);
-    
+
 private:
     struct AudioVolumeKeyEventJsCallback {
         std::shared_ptr<AutoRef> callback = nullptr;
@@ -41,7 +41,7 @@ private:
         VolumeEvent volumeEvent;
     };
 
-    void OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolumeKeyEventJsCallback> &jsCb);
+    void OnJsCallbackVolumeEvent(std::unique_ptr<AudioVolumeKeyEventJsCallback>& jsCb);
 
     std::shared_ptr<AutoRef> audioVolumeKeyEventJsCallback_ = nullptr;
     std::mutex mutex_;

@@ -48,22 +48,22 @@ public:
     int32_t ColorSpaceConverterDecomposeImage(VpeSurfaceBuffers& sb);
     int32_t ColorSpaceConverterImageProcess(sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& output);
     int32_t DetailEnhancerImageProcess(sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& output, int32_t level);
-    static bool SetSbColorSpaceType(sptr<SurfaceBuffer>& buffer,
-        const HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceType);
-    static bool GetSbColorSpaceType(const sptr<SurfaceBuffer>& buffer,
-        HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceType);
-    static bool SetSbMetadataType(sptr<SurfaceBuffer>& buffer,
-        const HDI::Display::Graphic::Common::V1_0::CM_HDR_Metadata_Type& metadataType);
-    static bool GetSbMetadataType(const sptr<SurfaceBuffer>& buffer,
-        HDI::Display::Graphic::Common::V1_0::CM_HDR_Metadata_Type& metadataType);
+    static bool SetSbColorSpaceType(
+        sptr<SurfaceBuffer>& buffer, const HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceType);
+    static bool GetSbColorSpaceType(
+        const sptr<SurfaceBuffer>& buffer, HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType& colorSpaceType);
+    static bool SetSbMetadataType(
+        sptr<SurfaceBuffer>& buffer, const HDI::Display::Graphic::Common::V1_0::CM_HDR_Metadata_Type& metadataType);
+    static bool GetSbMetadataType(
+        const sptr<SurfaceBuffer>& buffer, HDI::Display::Graphic::Common::V1_0::CM_HDR_Metadata_Type& metadataType);
     static bool SetSbDynamicMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& dynamicMetadata);
     static bool GetSbDynamicMetadata(const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& dynamicMetadata);
     static bool SetSbStaticMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& staticMetadata);
     static bool GetSbStaticMetadata(const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& staticMetadata);
     static void SetSurfaceBufferInfo(sptr<SurfaceBuffer>& buffer, bool isGainmap, ImageHdrType type,
         HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType color, HdrMetadata& metadata);
-    static void SetSurfaceBufferInfo(sptr<SurfaceBuffer>& buffer,
-        HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType color);
+    static void SetSurfaceBufferInfo(
+        sptr<SurfaceBuffer>& buffer, HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType color);
     static bool SetSbColorSpaceDefault(sptr<SurfaceBuffer>& buffer);
     static void CopySurfaceBufferInfo(sptr<SurfaceBuffer>& source, sptr<SurfaceBuffer>& dst);
 #endif

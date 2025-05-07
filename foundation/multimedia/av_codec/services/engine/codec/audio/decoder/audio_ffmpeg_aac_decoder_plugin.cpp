@@ -27,23 +27,24 @@ namespace {
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 8;
 constexpr AVSampleFormat DEFAULT_FFMPEG_SAMPLE_FORMAT = AV_SAMPLE_FMT_FLT;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAacDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAacDecoderPlugin" };
 constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 8192;
 constexpr int32_t OUTPUT_BUFFER_SIZE_DEFAULT = 4 * 1024 * 8;
 constexpr std::string_view AUDIO_CODEC_NAME = "aac";
-static std::set<int32_t> supportedSampleRate = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000,
-                                                11025, 8000, 7350};
+static std::set<int32_t> supportedSampleRate = { 96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000,
+    11025, 8000, 7350 };
 static std::set<OHOS::MediaAVCodec::AudioSampleFormat> supportedSampleFormats = {
-    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE,
-    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE};
-static std::set<int32_t> supportedSampleRates = {7350, 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000,
-                                                 64000, 88200, 96000};
-}
+    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE
+};
+static std::set<int32_t> supportedSampleRates = { 7350, 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000,
+    64000, 88200, 96000 };
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 AudioFFMpegAacDecoderPlugin::AudioFFMpegAacDecoderPlugin()
-    : basePlugin(std::make_unique<AudioFfmpegDecoderPlugin>()), channels_(0) {}
+    : basePlugin(std::make_unique<AudioFfmpegDecoderPlugin>()), channels_(0)
+{}
 
 AudioFFMpegAacDecoderPlugin::~AudioFFMpegAacDecoderPlugin()
 {
@@ -53,7 +54,7 @@ AudioFFMpegAacDecoderPlugin::~AudioFFMpegAacDecoderPlugin()
     }
 }
 
-bool AudioFFMpegAacDecoderPlugin::CheckAdts(const Format &format)
+bool AudioFFMpegAacDecoderPlugin::CheckAdts(const Format& format)
 {
     int type;
     if (format.GetIntValue(MediaDescriptionKey::MD_KEY_AAC_IS_ADTS, type)) {
@@ -70,7 +71,7 @@ bool AudioFFMpegAacDecoderPlugin::CheckAdts(const Format &format)
     return true;
 }
 
-bool AudioFFMpegAacDecoderPlugin::CheckSampleFormat(const Format &format)
+bool AudioFFMpegAacDecoderPlugin::CheckSampleFormat(const Format& format)
 {
     int32_t sampleFormat;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, sampleFormat)) {
@@ -97,7 +98,7 @@ bool AudioFFMpegAacDecoderPlugin::CheckSampleFormat(const Format &format)
     return true;
 }
 
-bool AudioFFMpegAacDecoderPlugin::CheckChannelCount(const Format &format)
+bool AudioFFMpegAacDecoderPlugin::CheckChannelCount(const Format& format)
 {
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, channels_)) {
         AVCODEC_LOGE("parameter channel_count missing");
@@ -110,7 +111,7 @@ bool AudioFFMpegAacDecoderPlugin::CheckChannelCount(const Format &format)
     return true;
 }
 
-bool AudioFFMpegAacDecoderPlugin::CheckSampleRate(const Format &format) const
+bool AudioFFMpegAacDecoderPlugin::CheckSampleRate(const Format& format) const
 {
     int32_t sampleRate;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, sampleRate)) {
@@ -124,7 +125,7 @@ bool AudioFFMpegAacDecoderPlugin::CheckSampleRate(const Format &format) const
     return true;
 }
 
-bool AudioFFMpegAacDecoderPlugin::CheckFormat(const Format &format)
+bool AudioFFMpegAacDecoderPlugin::CheckFormat(const Format& format)
 {
     if (!CheckAdts(format) || !CheckChannelCount(format) || !CheckSampleFormat(format) || !CheckSampleRate(format)) {
         return false;
@@ -132,7 +133,7 @@ bool AudioFFMpegAacDecoderPlugin::CheckFormat(const Format &format)
     return true;
 }
 
-int32_t AudioFFMpegAacDecoderPlugin::Init(const Format &format)
+int32_t AudioFFMpegAacDecoderPlugin::Init(const Format& format)
 {
     if (!CheckFormat(format)) {
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
@@ -150,12 +151,12 @@ int32_t AudioFFMpegAacDecoderPlugin::Init(const Format &format)
     return basePlugin->OpenContext();
 }
 
-int32_t AudioFFMpegAacDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegAacDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-int32_t AudioFFMpegAacDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegAacDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     return basePlugin->ProcessRecieveData(outBuffer);
 }

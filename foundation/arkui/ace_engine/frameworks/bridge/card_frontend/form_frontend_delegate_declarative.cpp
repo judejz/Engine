@@ -90,7 +90,7 @@ void FormFrontendDelegateDeclarative::RegisterFont(const std::string& familyName
         TAG_LOGE(AceLogTag::ACE_FORM, "%{public}s is not system form", formBundleName.c_str());
         return;
     }
-    
+
     FrontendDelegateDeclarative::RegisterFont(familyName, familySrc, bundleName, moduleName);
 #endif
 }

@@ -24,13 +24,16 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 /// Indicates that the available capability type is an fixed value.
-template <typename T> using FixedCapability = T;
+template<typename T>
+using FixedCapability = T;
 
 /// Indicates that the available capability type is an interval value.
-template <typename T> using IntervalCapability  = std::pair<T, T>;
+template<typename T>
+using IntervalCapability = std::pair<T, T>;
 
 /// Indicates that the available capability types are discrete values.
-template <typename T> using DiscreteCapability = std::vector<T>;
+template<typename T>
+using DiscreteCapability = std::vector<T>;
 
 /**
  * @brief The Capability describes the input and output capabilities of the plugin.
@@ -77,7 +80,7 @@ struct Capability {
      *
      * @param m mime string
      */
-    explicit Capability(std::string  m):mime(std::move(m)){}
+    explicit Capability(std::string m) : mime(std::move(m)) {}
 
     /**
      * @brief Append one fix key into KeyMap

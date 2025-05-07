@@ -29,8 +29,8 @@ constexpr int32_t END_SIZE = 3;
 constexpr int32_t MIN_SIZE = HEAD_SIZE + END_SIZE + 3;
 constexpr mode_t MODE = 0755;
 constexpr int32_t RIGHT = 16;
-constexpr const char *REPLACE_CHAIN = "***";
-constexpr const char *DEFAULT_ANONYMOUS = "******";
+constexpr const char* REPLACE_CHAIN = "***";
+constexpr const char* DEFAULT_ANONYMOUS = "******";
 StoreUtil::DBSecurity StoreUtil::GetDBSecurity(int32_t secLevel)
 {
     if (secLevel < SecurityLevel::NO_LABEL || secLevel > SecurityLevel::S4) {
@@ -97,7 +97,7 @@ uint32_t StoreUtil::GetObserverMode(SubscribeType subType)
     return mode;
 }
 
-std::string StoreUtil::Anonymous(const std::string &name)
+std::string StoreUtil::Anonymous(const std::string& name)
 {
     if (name.length() <= HEAD_SIZE) {
         return DEFAULT_ANONYMOUS;
@@ -110,7 +110,7 @@ std::string StoreUtil::Anonymous(const std::string &name)
     return (name.substr(0, HEAD_SIZE) + REPLACE_CHAIN + name.substr(name.length() - END_SIZE, END_SIZE));
 }
 
-uint32_t StoreUtil::Anonymous(const void *ptr)
+uint32_t StoreUtil::Anonymous(const void* ptr)
 {
     uint32_t hash = (uintptr_t(ptr) & 0xFFFFFFFF);
     hash = (hash & 0xFFFF) ^ ((hash >> RIGHT) & 0xFFFF);
@@ -162,7 +162,7 @@ Status StoreUtil::ConvertStatus(DBStatus status)
     }
     return Status::ERROR;
 }
-bool StoreUtil::InitPath(const std::string &path)
+bool StoreUtil::InitPath(const std::string& path)
 {
     if (access(path.c_str(), F_OK) == 0) {
         return true;
@@ -182,7 +182,7 @@ bool StoreUtil::InitPath(const std::string &path)
     return true;
 }
 
-bool StoreUtil::CreateFile(const std::string &name)
+bool StoreUtil::CreateFile(const std::string& name)
 {
     umask(DEFAULT_UMASK);
     int fp = open(name.c_str(), (O_WRONLY | O_CREAT));
@@ -194,15 +194,15 @@ bool StoreUtil::CreateFile(const std::string &name)
     return true;
 }
 
-std::vector<std::string> StoreUtil::GetSubPath(const std::string &path)
+std::vector<std::string> StoreUtil::GetSubPath(const std::string& path)
 {
     std::vector<std::string> subPaths;
-    DIR *dirp = opendir(path.c_str());
+    DIR* dirp = opendir(path.c_str());
     if (dirp == nullptr) {
         ZLOGE("opendir error:%{public}d, path:%{public}s", errno, path.c_str());
         return subPaths;
     }
-    struct dirent *dp;
+    struct dirent* dp;
     while ((dp = readdir(dirp)) != nullptr) {
         subPaths.push_back(dp->d_name);
     }
@@ -210,15 +210,15 @@ std::vector<std::string> StoreUtil::GetSubPath(const std::string &path)
     return subPaths;
 }
 
-std::vector<StoreUtil::FileInfo> StoreUtil::GetFiles(const std::string &path)
+std::vector<StoreUtil::FileInfo> StoreUtil::GetFiles(const std::string& path)
 {
     std::vector<FileInfo> fileInfos;
-    DIR *dirp = opendir(path.c_str());
+    DIR* dirp = opendir(path.c_str());
     if (dirp == nullptr) {
         ZLOGE("opendir error:%{public}d, path:%{public}s", errno, path.c_str());
         return fileInfos;
     }
-    struct dirent *dp;
+    struct dirent* dp;
     while ((dp = readdir(dirp)) != nullptr) {
         struct stat fileStat;
         auto fullName = path + "/" + dp->d_name;
@@ -232,7 +232,7 @@ std::vector<StoreUtil::FileInfo> StoreUtil::GetFiles(const std::string &path)
     return fileInfos;
 }
 
-bool StoreUtil::Rename(const std::string &oldName, const std::string &newName)
+bool StoreUtil::Rename(const std::string& oldName, const std::string& newName)
 {
     if (oldName.empty() || newName.empty()) {
         return false;
@@ -247,7 +247,7 @@ bool StoreUtil::Rename(const std::string &oldName, const std::string &newName)
     return true;
 }
 
-bool StoreUtil::IsFileExist(const std::string &name)
+bool StoreUtil::IsFileExist(const std::string& name)
 {
     if (name.empty()) {
         return false;
@@ -258,7 +258,7 @@ bool StoreUtil::IsFileExist(const std::string &name)
     return true;
 }
 
-bool StoreUtil::Remove(const std::string &path)
+bool StoreUtil::Remove(const std::string& path)
 {
     if (access(path.c_str(), F_OK) != 0) {
         return true;

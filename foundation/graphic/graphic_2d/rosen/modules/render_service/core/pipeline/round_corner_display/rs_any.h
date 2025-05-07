@@ -23,14 +23,18 @@
 
 struct RsAny {
     RsAny(void) {}
-    RsAny(const RsAny &that) : m_ptr(that.Clone()) {}
-    RsAny(RsAny &&that) : m_ptr(std::move(that.m_ptr)) {}
+    RsAny(const RsAny& that) : m_ptr(that.Clone()) {}
+    RsAny(RsAny&& that) : m_ptr(std::move(that.m_ptr)) {}
 
-    template<typename U, class = typename std::enable_if<
-        !std::is_same<typename std::decay<U>::type, RsAny>::value, U>::type> RsAny(U &&value) : m_ptr(
-        new Derived<typename std::decay<U>::type>(std::forward<U>(value))) {}
+    template<typename U,
+        class = typename std::enable_if<!std::is_same<typename std::decay<U>::type, RsAny>::value, U>::type>
+    RsAny(U&& value) : m_ptr(new Derived<typename std::decay<U>::type>(std::forward<U>(value)))
+    {}
 
-    bool IsNULL() const { return !bool(m_ptr); }
+    bool IsNULL() const
+    {
+        return !bool(m_ptr);
+    }
 
     template<class U>
     U& anyCast()
@@ -47,7 +51,7 @@ struct RsAny {
         f(args...);
     }
 
-    RsAny& operator=(const RsAny &a)
+    RsAny& operator=(const RsAny& a)
     {
         if (m_ptr == a.m_ptr) {
             return *this;
@@ -68,7 +72,8 @@ private:
     template<typename T>
     struct Derived : Base {
         template<typename U>
-        Derived(U&& value) : m_value(std::forward<U>(value)) {}
+        Derived(U&& value) : m_value(std::forward<U>(value))
+        {}
 
         BaseUPtr Clone() const
         {

@@ -31,8 +31,8 @@ namespace {
 constexpr bool TEST_BOOL_VALUE = false;
 constexpr int32_t TEST_INT32_VALUE = 1;
 constexpr uint32_t TEST_UINT32_VALUE = 1;
-constexpr const char *TEST_STRING_VALUE = "test";
-constexpr const char *TEST_DOMAIN = "test.com";
+constexpr const char* TEST_STRING_VALUE = "test";
+constexpr const char* TEST_DOMAIN = "test.com";
 } // namespace
 
 class INetFactoryResetCallbackTest : public IRemoteStub<INetFactoryResetCallback> {
@@ -54,7 +54,7 @@ public:
     void TearDown();
     static inline std::shared_ptr<NetConnServiceStub> instance_ = std::make_shared<MockNetConnServiceStub>();
     static inline sptr<INetSupplierCallback> supplierCallback_ = new (std::nothrow) NetSupplierCallbackStub();
-    static int32_t SendRemoteRequest(MessageParcel &data, ConnInterfaceCode code);
+    static int32_t SendRemoteRequest(MessageParcel& data, ConnInterfaceCode code);
 };
 
 void NetConnServiceStubTest::SetUpTestCase() {}
@@ -65,7 +65,7 @@ void NetConnServiceStubTest::SetUp() {}
 
 void NetConnServiceStubTest::TearDown() {}
 
-int32_t NetConnServiceStubTest::SendRemoteRequest(MessageParcel &data, ConnInterfaceCode code)
+int32_t NetConnServiceStubTest::SendRemoteRequest(MessageParcel& data, ConnInterfaceCode code)
 {
     MessageParcel reply;
     MessageOption option;
@@ -1039,7 +1039,7 @@ HWTEST_F(NetConnServiceStubTest, OnEnableVnicNetwork001, TestSize.Level1)
         return;
     }
 
-    for (const auto &uid: uids) {
+    for (const auto& uid : uids) {
         if (!data.WriteInt32(uid)) {
             return;
         }

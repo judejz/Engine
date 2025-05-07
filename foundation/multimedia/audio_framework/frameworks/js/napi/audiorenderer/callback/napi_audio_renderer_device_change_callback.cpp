@@ -20,8 +20,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioRendererDeviceChangeCallback::NapiAudioRendererDeviceChangeCallback(napi_env env)
-    : env_(env)
+NapiAudioRendererDeviceChangeCallback::NapiAudioRendererDeviceChangeCallback(napi_env env) : env_(env)
 {
     AUDIO_INFO_LOG("instance create");
 }
@@ -41,8 +40,8 @@ void NapiAudioRendererDeviceChangeCallback::AddCallbackReference(napi_value args
 
     for (auto ref = callbacks_.begin(); ref != callbacks_.end(); ++ref) {
         napi_get_reference_value(env_, *ref, &copyValue);
-        CHECK_AND_RETURN_LOG(napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok,
-            "get napi_strict_equals failed");
+        CHECK_AND_RETURN_LOG(
+            napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok, "get napi_strict_equals failed");
         CHECK_AND_RETURN_LOG(!isEquals, "js Callback already exist");
     }
 
@@ -73,8 +72,8 @@ void NapiAudioRendererDeviceChangeCallback::RemoveCallbackReference(napi_env env
     for (auto ref = callbacks_.begin(); ref != callbacks_.end(); ++ref) {
         napi_get_reference_value(env, *ref, &copyValue);
         CHECK_AND_RETURN_LOG(copyValue != nullptr, "copyValue is nullptr");
-        CHECK_AND_RETURN_LOG(napi_strict_equals(env, args, copyValue, &isEquals) == napi_ok,
-            "get napi_strict_equals failed");
+        CHECK_AND_RETURN_LOG(
+            napi_strict_equals(env, args, copyValue, &isEquals) == napi_ok, "get napi_strict_equals failed");
 
         if (isEquals == true) {
             AUDIO_INFO_LOG("found JS Callback, delete it!");
@@ -104,8 +103,8 @@ int32_t NapiAudioRendererDeviceChangeCallback::GetCallbackListSize() const
     return callbacks_.size();
 }
 
-void NapiAudioRendererDeviceChangeCallback::OnOutputDeviceChange(const DeviceInfo &deviceInfo,
-    const AudioStreamDeviceChangeReason reason)
+void NapiAudioRendererDeviceChangeCallback::OnOutputDeviceChange(
+    const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     for (auto ref = callbacks_.begin(); ref != callbacks_.end(); ++ref) {
@@ -113,7 +112,7 @@ void NapiAudioRendererDeviceChangeCallback::OnOutputDeviceChange(const DeviceInf
     }
 }
 
-void NapiAudioRendererDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *work, int status)
+void NapiAudioRendererDeviceChangeCallback::WorkCallbackCompleted(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<AudioRendererDeviceChangeJsCallback> context(
@@ -121,11 +120,11 @@ void NapiAudioRendererDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *wor
         [work](AudioRendererDeviceChangeJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
 
-    AudioRendererDeviceChangeJsCallback *event = reinterpret_cast<AudioRendererDeviceChangeJsCallback*>(work->data);
-    CHECK_AND_RETURN_LOG((event != nullptr) && (event->callback_ != nullptr),
-        "OnJsCallbackRendererDeviceInfo: No memory");
+    AudioRendererDeviceChangeJsCallback* event = reinterpret_cast<AudioRendererDeviceChangeJsCallback*>(work->data);
+    CHECK_AND_RETURN_LOG(
+        (event != nullptr) && (event->callback_ != nullptr), "OnJsCallbackRendererDeviceInfo: No memory");
 
     napi_env env = event->env_;
     napi_ref callback = event->callback_;
@@ -139,8 +138,7 @@ void NapiAudioRendererDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *wor
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
         nstatus = NapiParamUtils::SetValueDeviceInfo(env, event->deviceInfo_, args[0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
-            " fail to convert to jsobj");
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr, " fail to convert to jsobj");
 
         const size_t argCount = 1;
         napi_value result = nullptr;
@@ -150,18 +148,18 @@ void NapiAudioRendererDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *wor
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioRendererDeviceChangeCallback::OnJsCallbackRendererDeviceInfo(napi_ref method,
-    const DeviceInfo &deviceInfo)
+void NapiAudioRendererDeviceChangeCallback::OnJsCallbackRendererDeviceInfo(
+    napi_ref method, const DeviceInfo& deviceInfo)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "OnJsCallbackRendererDeviceInfo loop_ is nullptr");
     CHECK_AND_RETURN_LOG(method != nullptr, "OnJsCallbackRendererDeviceInfo method is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackRendererDeviceInfo: No memoryr");
 
-    work->data = new AudioRendererDeviceChangeJsCallback {method, env_, deviceInfo};
+    work->data = new AudioRendererDeviceChangeJsCallback { method, env_, deviceInfo };
     if (work->data == nullptr) {
         AUDIO_ERR_LOG("OnJsCallbackRendererDeviceInfo failed: No memory");
         delete work;
@@ -169,7 +167,8 @@ void NapiAudioRendererDeviceChangeCallback::OnJsCallbackRendererDeviceInfo(napi_
     }
 
     AUDIO_ERR_LOG("OnJsCallbackRendererDeviceInfo");
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackCompleted, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackCompleted, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         if (work != nullptr) {
@@ -202,14 +201,13 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::AddCallbackReference(n
 
     for (auto ref = callbacks_.begin(); ref != callbacks_.end(); ++ref) {
         napi_get_reference_value(env_, *ref, &copyValue);
-        CHECK_AND_RETURN_LOG(napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok,
-            "get napi_strict_equals failed");
+        CHECK_AND_RETURN_LOG(
+            napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok, "get napi_strict_equals failed");
         CHECK_AND_RETURN_LOG(!isEquals, "js Callback already exist");
     }
 
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr, "creating reference for callback fail");
 
     callbacks_.push_back(callback);
     AUDIO_INFO_LOG("successful");
@@ -234,8 +232,8 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::RemoveCallbackReferenc
     for (auto ref = callbacks_.begin(); ref != callbacks_.end(); ++ref) {
         napi_get_reference_value(env, *ref, &copyValue);
         CHECK_AND_RETURN_LOG(copyValue != nullptr, "copyValue is nullptr");
-        CHECK_AND_RETURN_LOG(napi_strict_equals(env, args, copyValue, &isEquals) == napi_ok,
-            "get napi_strict_equals failed");
+        CHECK_AND_RETURN_LOG(
+            napi_strict_equals(env, args, copyValue, &isEquals) == napi_ok, "get napi_strict_equals failed");
 
         if (isEquals == true) {
             AUDIO_INFO_LOG("found JS Callback, delete it!");
@@ -265,8 +263,8 @@ int32_t NapiAudioRendererOutputDeviceChangeWithInfoCallback::GetCallbackListSize
     return callbacks_.size();
 }
 
-void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnOutputDeviceChange(const DeviceInfo &deviceInfo,
-    const AudioStreamDeviceChangeReason reason)
+void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnOutputDeviceChange(
+    const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     for (auto ref = callbacks_.begin(); ref != callbacks_.end(); ++ref) {
@@ -274,20 +272,20 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnOutputDeviceChange(c
     }
 }
 
-void NapiAudioRendererOutputDeviceChangeWithInfoCallback::WorkCallbackCompleted(uv_work_t *work, int status)
+void NapiAudioRendererOutputDeviceChangeWithInfoCallback::WorkCallbackCompleted(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<AudioRendererOutputDeviceChangeWithInfoJsCallback> context(
         static_cast<AudioRendererOutputDeviceChangeWithInfoJsCallback*>(work->data),
-        [work](AudioRendererOutputDeviceChangeWithInfoJsCallback *ptr) {
+        [work](AudioRendererOutputDeviceChangeWithInfoJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
 
-    AudioRendererOutputDeviceChangeWithInfoJsCallback *event
-        = reinterpret_cast<AudioRendererOutputDeviceChangeWithInfoJsCallback*>(work->data);
-    CHECK_AND_RETURN_LOG((event != nullptr) && (event->callback_ != nullptr),
-        "OnJsCallbackRendererDeviceInfo: No memory");
+    AudioRendererOutputDeviceChangeWithInfoJsCallback* event =
+        reinterpret_cast<AudioRendererOutputDeviceChangeWithInfoJsCallback*>(work->data);
+    CHECK_AND_RETURN_LOG(
+        (event != nullptr) && (event->callback_ != nullptr), "OnJsCallbackRendererDeviceInfo: No memory");
 
     napi_env env = event->env_;
     napi_ref callback = event->callback_;
@@ -304,14 +302,12 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::WorkCallbackCompleted(
         napi_create_object(env, &args[PARAM0]);
         napi_value deviceObj = nullptr;
         nstatus = NapiParamUtils::SetValueDeviceInfo(env, event->deviceInfo_, deviceObj);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && deviceObj != nullptr,
-            " fail to convert to jsobj");
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && deviceObj != nullptr, " fail to convert to jsobj");
         napi_set_named_property(env, args[PARAM0], "devices", deviceObj);
 
-        nstatus = NapiParamUtils::SetValueInt32(env, "changeReason", static_cast<const int32_t> (event->reason_),
-            args[PARAM0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && deviceObj != nullptr,
-            " fail to convert to jsobj");
+        nstatus = NapiParamUtils::SetValueInt32(
+            env, "changeReason", static_cast<const int32_t>(event->reason_), args[PARAM0]);
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && deviceObj != nullptr, " fail to convert to jsobj");
 
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
@@ -320,18 +316,18 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::WorkCallbackCompleted(
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnJsCallbackOutputDeviceInfo(napi_ref method,
-    const DeviceInfo &deviceInfo, AudioStreamDeviceChangeReason reason)
+void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnJsCallbackOutputDeviceInfo(
+    napi_ref method, const DeviceInfo& deviceInfo, AudioStreamDeviceChangeReason reason)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "OnJsCallbackOutputDeviceInfo loop_ is nullptr");
     CHECK_AND_RETURN_LOG(method != nullptr, "OnJsCallbackOutputDeviceInfo method is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackOutputDeviceInfo: No memoryr");
 
-    work->data = new AudioRendererOutputDeviceChangeWithInfoJsCallback {method, env_, deviceInfo, reason};
+    work->data = new AudioRendererOutputDeviceChangeWithInfoJsCallback { method, env_, deviceInfo, reason };
     if (work->data == nullptr) {
         AUDIO_ERR_LOG("OnJsCallbackOutputDeviceInfo failed: No memory");
         delete work;
@@ -339,7 +335,8 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnJsCallbackOutputDevi
     }
 
     AUDIO_INFO_LOG("OnJsCallback");
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackCompleted, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackCompleted, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         if (work != nullptr) {
@@ -350,5 +347,5 @@ void NapiAudioRendererOutputDeviceChangeWithInfoCallback::OnJsCallbackOutputDevi
         }
     }
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

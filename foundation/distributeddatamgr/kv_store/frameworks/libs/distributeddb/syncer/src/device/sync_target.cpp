@@ -53,7 +53,7 @@ int SyncTarget::GetMode() const
     return mode_;
 }
 
-void SyncTarget::SetSyncOperation(SyncOperation *operation)
+void SyncTarget::SetSyncOperation(SyncOperation* operation)
 {
     if ((operation != nullptr) && !operation->IsKilled()) {
         operation_ = operation;
@@ -63,7 +63,7 @@ void SyncTarget::SetSyncOperation(SyncOperation *operation)
     operation_ = operation;
 }
 
-void SyncTarget::GetSyncOperation(SyncOperation *&operation) const
+void SyncTarget::GetSyncOperation(SyncOperation*& operation) const
 {
     if (operation_ == nullptr) {
         LOGD("GetSyncOperation is nullptr");
@@ -84,4 +84,3 @@ uint32_t SyncTarget::GetResponseSessionId() const
     return 0;
 }
 } // namespace DistributedDB
-

@@ -121,8 +121,7 @@ ArkUINativeModuleValue RectBridge::ResetRadius(ArkUIRuntimeCallInfo* runtimeCall
 }
 
 void RectBridge::SetRadiusWithArray(const EcmaVM* vm, const Local<JSValueRef>& jsValue,
-    std::vector<ArkUI_Float32>& radiusValues,
-    std::vector<int32_t>& radiusUnits,
+    std::vector<ArkUI_Float32>& radiusValues, std::vector<int32_t>& radiusUnits,
     std::vector<uint32_t>& radiusValidPairs)
 {
     if (!jsValue->IsArray(vm)) {

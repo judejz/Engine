@@ -33,45 +33,44 @@ std::string InitRdConfig();
 
 int TransferGrdErrno(int err);
 
-std::vector<uint8_t> KvItemToBlob(GRD_KVItemT &item);
+std::vector<uint8_t> KvItemToBlob(GRD_KVItemT& item);
 
-int GetCollNameFromType(SingleVerDataType type, std::string &collName);
+int GetCollNameFromType(SingleVerDataType type, std::string& collName);
 
-int RdKVPut(GRD_DB *db, const char *collectionName, const Key &key, const Value &value);
+int RdKVPut(GRD_DB* db, const char* collectionName, const Key& key, const Value& value);
 
-int RdKVGet(GRD_DB *db, const char *collectionName, const Key &key, Value &value);
+int RdKVGet(GRD_DB* db, const char* collectionName, const Key& key, Value& value);
 
-int RdKVDel(GRD_DB *db, const char *collectionName, const Key &key);
+int RdKVDel(GRD_DB* db, const char* collectionName, const Key& key);
 
-int RdKVScan(GRD_DB *db, const char *collectionName, const Key &key, GRD_KvScanModeE mode,
-    GRD_ResultSet **resultSet);
+int RdKVScan(GRD_DB* db, const char* collectionName, const Key& key, GRD_KvScanModeE mode, GRD_ResultSet** resultSet);
 
-int RdKVRangeScan(GRD_DB *db, const char *collectionName, const Key &beginKey, const Key &endKey,
-    GRD_ResultSet **resultSet);
+int RdKVRangeScan(
+    GRD_DB* db, const char* collectionName, const Key& beginKey, const Key& endKey, GRD_ResultSet** resultSet);
 
-int RdKvFetch(GRD_ResultSet *resultSet, Key &key, Value &value);
+int RdKvFetch(GRD_ResultSet* resultSet, Key& key, Value& value);
 
-int RdFreeResultSet(GRD_ResultSet *resultSet);
+int RdFreeResultSet(GRD_ResultSet* resultSet);
 
-int RdDBClose(GRD_DB *db, uint32_t flags);
+int RdDBClose(GRD_DB* db, uint32_t flags);
 
-int RdKVBatchPrepare(uint16_t itemNum, GRD_KVBatchT **batch);
+int RdKVBatchPrepare(uint16_t itemNum, GRD_KVBatchT** batch);
 
-int RdKVBatchPushback(GRD_KVBatchT *batch, const Key &key, const Value &value);
+int RdKVBatchPushback(GRD_KVBatchT* batch, const Key& key, const Value& value);
 
-int RdKVBatchPut(GRD_DB *db, const char *kvTableName, GRD_KVBatchT *batch);
+int RdKVBatchPut(GRD_DB* db, const char* kvTableName, GRD_KVBatchT* batch);
 
-int RdFlush(GRD_DB *db, uint32_t flags);
+int RdFlush(GRD_DB* db, uint32_t flags);
 
-int RdKVBatchDel(GRD_DB *db, const char *kvTableName, GRD_KVBatchT *batch);
+int RdKVBatchDel(GRD_DB* db, const char* kvTableName, GRD_KVBatchT* batch);
 
-int RdKVBatchDestroy(GRD_KVBatchT *batch);
+int RdKVBatchDestroy(GRD_KVBatchT* batch);
 
-int RdDbOpen(const char *dbPath, const char *configStr, uint32_t flags, GRD_DB *&db);
+int RdDbOpen(const char* dbPath, const char* configStr, uint32_t flags, GRD_DB*& db);
 
-int RdIndexPreload(GRD_DB *&db, const char *collectionName);
+int RdIndexPreload(GRD_DB*& db, const char* collectionName);
 
-bool CheckRdOption(const KvStoreNbDelegate::Option &option,
-    const std::function<void(DBStatus, KvStoreNbDelegate *)> &callback);
+bool CheckRdOption(
+    const KvStoreNbDelegate::Option& option, const std::function<void(DBStatus, KvStoreNbDelegate*)>& callback);
 } // namespace DistributedDB
 #endif // RD_UTILS_H

@@ -27,11 +27,11 @@ public:
         return nullptr;
     }
 
-    inline bool PostTask(const Callback &callback)
+    inline bool PostTask(const Callback& callback)
     {
         return false;
     }
 };
-}
-} // namespace OHOS::AppDataMgrJsKit
+} // namespace AppExecFwk
+} // namespace OHOS
 #endif // DISTRIBUTEDDATAMGR_APPDATAMGR_EVENT_HANDLER_H

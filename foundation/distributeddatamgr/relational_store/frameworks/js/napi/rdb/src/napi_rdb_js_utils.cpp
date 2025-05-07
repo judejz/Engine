@@ -24,7 +24,7 @@ using namespace OHOS::Rdb;
 using namespace NativeRdb;
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, Asset &output)
+int32_t Convert2Value(napi_env env, napi_value jsValue, Asset& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -44,7 +44,7 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, Asset &output)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Asset &value)
+napi_value Convert2JSValue(napi_env env, const Asset& value)
 {
     napi_value object = nullptr;
     NAPI_CALL_BASE(env, napi_create_object(env, &object), object);
@@ -59,12 +59,12 @@ napi_value Convert2JSValue(napi_env env, const Asset &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const RowEntity &rowEntity)
+napi_value Convert2JSValue(napi_env env, const RowEntity& rowEntity)
 {
     napi_value ret = nullptr;
     NAPI_CALL(env, napi_create_object(env, &ret));
-    auto &values = rowEntity.Get();
-    for (auto const &[key, object] : values) {
+    auto& values = rowEntity.Get();
+    for (auto const& [key, object] : values) {
         napi_value value = JSUtils::Convert2JSValue(env, object.value);
         NAPI_CALL(env, napi_set_named_property(env, ret, key.c_str(), value));
     }
@@ -72,7 +72,7 @@ napi_value Convert2JSValue(napi_env env, const RowEntity &rowEntity)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject &valueObject)
+int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject& valueObject)
 {
     auto status = Convert2Value(env, jsValue, valueObject.value);
     if (status != napi_ok) {

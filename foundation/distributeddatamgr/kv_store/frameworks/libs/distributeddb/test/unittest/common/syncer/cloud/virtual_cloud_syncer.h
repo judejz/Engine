@@ -24,36 +24,37 @@ public:
 
     int DoDownload(TaskId taskId, bool isFirstDownload) override;
 
-    int DoDownloadInNeed(const CloudTaskInfo &taskInfo, const bool needUpload, bool isFirstDownload) override;
+    int DoDownloadInNeed(const CloudTaskInfo& taskInfo, const bool needUpload, bool isFirstDownload) override;
 
     int DoUpload(TaskId taskId, bool lastTable, LockAction lockAction) override;
 
     void SetSyncAction(bool doDownload, bool doUpload);
 
-    void SetDownloadFunc(const std::function<int (void)> &);
+    void SetDownloadFunc(const std::function<int(void)>&);
 
-    void SetDownloadInNeedFunc(const std::function<int ()> &);
+    void SetDownloadInNeedFunc(const std::function<int()>&);
 
     void SetTaskNeedUpload();
 
-    void SetUploadFunc(const std::function<int (void)> &);
+    void SetUploadFunc(const std::function<int(void)>&);
 
     void Notify(bool notifyIfError = false);
 
     size_t GetQueueCount();
 
-    void SetCurrentTaskInfo(const SyncProcessCallback &callback, CloudSyncer::TaskId taskId);
+    void SetCurrentTaskInfo(const SyncProcessCallback& callback, CloudSyncer::TaskId taskId);
 
-    int CallTagStatusByStrategy(bool isExist, const DataInfoWithLog &localInfo, const LogInfo &cloudInfo,
-        OpType &strategyOpResult);
+    int CallTagStatusByStrategy(
+        bool isExist, const DataInfoWithLog& localInfo, const LogInfo& cloudInfo, OpType& strategyOpResult);
 
     void PauseCurrentTask();
+
 private:
-    std::function<int (void)> downloadFunc_;
-    std::function<int (void)> downloadInNeedFunc_;
-    std::function<int (void)> uploadFunc_;
+    std::function<int(void)> downloadFunc_;
+    std::function<int(void)> downloadInNeedFunc_;
+    std::function<int(void)> uploadFunc_;
     std::atomic<bool> doDownload_;
     std::atomic<bool> doUpload_;
 };
-}
+} // namespace DistributedDB
 #endif // VIRTUAL_CLOUD_SYNCER_H

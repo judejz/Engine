@@ -35,9 +35,10 @@ public:
     void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
     int32_t GetBufferAge() override;
     void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
+
 private:
     std::shared_ptr<vulkan::VulkanWindow> vulkanWindow_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

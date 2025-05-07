@@ -36,19 +36,19 @@ public:
     static napi_value CreateSpatializationManagerWrapper(napi_env env);
 
 private:
-struct AudioSpatializationManagerAsyncContext : public ContextBase {
-    sptr<AudioDeviceDescriptor> deviceDescriptor = new(std::nothrow) AudioDeviceDescriptor();
-    bool spatializationEnable;
-    bool headTrackingEnable;
-    int32_t intValue;
-    AudioSpatialDeviceState spatialDeviceState;
-};
+    struct AudioSpatializationManagerAsyncContext : public ContextBase {
+        sptr<AudioDeviceDescriptor> deviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();
+        bool spatializationEnable;
+        bool headTrackingEnable;
+        int32_t intValue;
+        AudioSpatialDeviceState spatialDeviceState;
+    };
     static bool CheckContextStatus(std::shared_ptr<AudioSpatializationManagerAsyncContext> context);
-    static bool CheckAudioSpatializationManagerStatus(NapiAudioSpatializationManager *napi,
-    std::shared_ptr<AudioSpatializationManagerAsyncContext> context);
-    static NapiAudioSpatializationManager* GetParamWithSync(const napi_env &env, napi_callback_info info,
-        size_t &argc, napi_value *args);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static bool CheckAudioSpatializationManagerStatus(
+        NapiAudioSpatializationManager* napi, std::shared_ptr<AudioSpatializationManagerAsyncContext> context);
+    static NapiAudioSpatializationManager* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value IsSpatializationEnabled(napi_env env, napi_callback_info info);
     static napi_value SetSpatializationEnabled(napi_env env, napi_callback_info info);
@@ -63,24 +63,22 @@ struct AudioSpatializationManagerAsyncContext : public ContextBase {
     static napi_value SetSpatializationSceneType(napi_env env, napi_callback_info info);
     static napi_value On(napi_env env, napi_callback_info info);
     static napi_value Off(napi_env env, napi_callback_info info);
-    static void RegisterCallback(napi_env env, napi_value jsThis,
-        napi_value *args, const std::string &cbName);
-    static void RegisterSpatializationEnabledChangeCallback(napi_env env, napi_value *args,
-        const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager);
-    static void RegisterHeadTrackingEnabledChangeCallback(napi_env env, napi_value *args,
-        const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager);
-    static void UnRegisterCallback(napi_env env, napi_value jsThis,
-        napi_value *args, const std::string &cbName);
+    static void RegisterCallback(napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName);
+    static void RegisterSpatializationEnabledChangeCallback(napi_env env, napi_value* args, const std::string& cbName,
+        NapiAudioSpatializationManager* napiAudioSpatializationManager);
+    static void RegisterHeadTrackingEnabledChangeCallback(napi_env env, napi_value* args, const std::string& cbName,
+        NapiAudioSpatializationManager* napiAudioSpatializationManager);
+    static void UnRegisterCallback(napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName);
     static void UnregisterSpatializationEnabledChangeCallback(napi_env env, napi_value callback,
-        const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager);
+        const std::string& cbName, NapiAudioSpatializationManager* napiAudioSpatializationManager);
     static void UnregisterHeadTrackingEnabledChangeCallback(napi_env env, napi_value callback,
-        const std::string &cbName, NapiAudioSpatializationManager *napiAudioSpatializationManager);
-    static napi_value updateSpatializationEnabled(napi_env env, const std::size_t argc,
-    std::shared_ptr<AudioSpatializationManagerAsyncContext> &context);
-    static napi_value updateHeadTrackingEnabled(napi_env env, const std::size_t argc,
-    std::shared_ptr<AudioSpatializationManagerAsyncContext> &context);
+        const std::string& cbName, NapiAudioSpatializationManager* napiAudioSpatializationManager);
+    static napi_value updateSpatializationEnabled(
+        napi_env env, const std::size_t argc, std::shared_ptr<AudioSpatializationManagerAsyncContext>& context);
+    static napi_value updateHeadTrackingEnabled(
+        napi_env env, const std::size_t argc, std::shared_ptr<AudioSpatializationManagerAsyncContext>& context);
 
-    AudioSpatializationManager *audioSpatializationMngr_;
+    AudioSpatializationManager* audioSpatializationMngr_;
     std::shared_ptr<AudioSpatializationEnabledChangeCallback> spatializationEnabledChangeCallbackNapi_ = nullptr;
     std::shared_ptr<AudioHeadTrackingEnabledChangeCallback> headTrackingEnabledChangeCallbackNapi_ = nullptr;
 

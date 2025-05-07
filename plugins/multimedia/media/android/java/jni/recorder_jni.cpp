@@ -24,9 +24,9 @@ namespace OHOS::Plugin {
 namespace {
 const char RECORDER_CLASS_NAME[] = "ohos/ace/plugin/recorderplugin/RecorderPlugin";
 static const JNINativeMethod METHODS[] = {
-    {"nativeInit", "()V", reinterpret_cast<void *>(RecorderJni::NativeInit)},
-    {"nativeOnError", "(JII)V", reinterpret_cast<void *>(RecorderJni::NativeOnError)},
-    {"nativeOnInfo", "(JII)V", reinterpret_cast<void *>(RecorderJni::NativeOnInfo)},
+    { "nativeInit", "()V", reinterpret_cast<void*>(RecorderJni::NativeInit) },
+    { "nativeOnError", "(JII)V", reinterpret_cast<void*>(RecorderJni::NativeOnError) },
+    { "nativeOnInfo", "(JII)V", reinterpret_cast<void*>(RecorderJni::NativeOnInfo) },
 };
 
 static const char METHOD_CREATE_MEDIA_RECORDER[] = "createMediaRecorder";
@@ -106,11 +106,11 @@ struct {
     jmethodID setOrientationHint;
     jobject globalRef;
 } g_recorderPluginClass;
-}  // namespace
+} // namespace
 std::map<long, std::shared_ptr<Media::RecorderCallback>> RecorderJni::recorderCallbacks_;
-bool RecorderJni::Register(void *env)
+bool RecorderJni::Register(void* env)
 {
-    auto *jniEnv = static_cast<JNIEnv *>(env);
+    auto* jniEnv = static_cast<JNIEnv*>(env);
     CHECK_NULL_RETURN(jniEnv, false);
     jclass cls = jniEnv->FindClass(RECORDER_CLASS_NAME);
     CHECK_NULL_RETURN(cls, false);
@@ -123,7 +123,7 @@ bool RecorderJni::Register(void *env)
     return true;
 }
 
-void RecorderJni::NativeInit(JNIEnv *env, jobject jobj)
+void RecorderJni::NativeInit(JNIEnv* env, jobject jobj)
 {
     CHECK_NULL_VOID(env);
     g_recorderPluginClass.globalRef = env->NewGlobalRef(jobj);
@@ -131,12 +131,12 @@ void RecorderJni::NativeInit(JNIEnv *env, jobject jobj)
     jclass cls = env->GetObjectClass(jobj);
     CHECK_NULL_VOID(cls);
 
-    g_recorderPluginClass.createMediaRecorder = env->GetMethodID(
-        cls, METHOD_CREATE_MEDIA_RECORDER, SIGNATURE_CREATE_MEDIA_RECORDER);
+    g_recorderPluginClass.createMediaRecorder =
+        env->GetMethodID(cls, METHOD_CREATE_MEDIA_RECORDER, SIGNATURE_CREATE_MEDIA_RECORDER);
     CHECK_NULL_VOID(g_recorderPluginClass.createMediaRecorder);
 
-    g_recorderPluginClass.releaseMediaRecorder = env->GetMethodID(
-        cls, METHOD_RELEASE_MEDIA_RECORDER, SIGNATURE_RELEASE_MEDIA_RECORDER);
+    g_recorderPluginClass.releaseMediaRecorder =
+        env->GetMethodID(cls, METHOD_RELEASE_MEDIA_RECORDER, SIGNATURE_RELEASE_MEDIA_RECORDER);
     CHECK_NULL_VOID(g_recorderPluginClass.releaseMediaRecorder);
 
     g_recorderPluginClass.prepare = env->GetMethodID(cls, METHOD_PREPARE, SIGNATURE_PREPARE);
@@ -163,16 +163,16 @@ void RecorderJni::NativeInit(JNIEnv *env, jobject jobj)
     g_recorderPluginClass.setVideoSize = env->GetMethodID(cls, METHOD_SET_VIDEO_SIZE, SIGNATURE_SET_VIDEO_SIZE);
     CHECK_NULL_VOID(g_recorderPluginClass.setVideoSize);
 
-    g_recorderPluginClass.setVideoEncoder = env->GetMethodID(
-        cls, METHOD_SET_VIDEO_ENCODER, SIGNATURE_SET_VIDEO_ENCODER);
+    g_recorderPluginClass.setVideoEncoder =
+        env->GetMethodID(cls, METHOD_SET_VIDEO_ENCODER, SIGNATURE_SET_VIDEO_ENCODER);
     CHECK_NULL_VOID(g_recorderPluginClass.setVideoEncoder);
 
-    g_recorderPluginClass.setVideoEncodingBitRate = env->GetMethodID(
-        cls, METHOD_SET_VIDEO_ENCODING_BIT_RATE, SIGNATURE_SET_VIDEO_ENCODING_BIT_RATE);
+    g_recorderPluginClass.setVideoEncodingBitRate =
+        env->GetMethodID(cls, METHOD_SET_VIDEO_ENCODING_BIT_RATE, SIGNATURE_SET_VIDEO_ENCODING_BIT_RATE);
     CHECK_NULL_VOID(g_recorderPluginClass.setVideoEncodingBitRate);
 
-    g_recorderPluginClass.setVideoFrameRate = env->GetMethodID(
-        cls, METHOD_SET_VIDEO_FRAME_RATE, SIGNATURE_SET_VIDEO_FRAME_RATE);
+    g_recorderPluginClass.setVideoFrameRate =
+        env->GetMethodID(cls, METHOD_SET_VIDEO_FRAME_RATE, SIGNATURE_SET_VIDEO_FRAME_RATE);
     CHECK_NULL_VOID(g_recorderPluginClass.setVideoFrameRate);
 
     g_recorderPluginClass.setVideoSource = env->GetMethodID(cls, METHOD_SET_VIDEO_SOURCE, SIGNATURE_SET_VIDEO_SOURCE);
@@ -184,24 +184,24 @@ void RecorderJni::NativeInit(JNIEnv *env, jobject jobj)
     g_recorderPluginClass.setAudioSource = env->GetMethodID(cls, METHOD_SET_AUDIO_SOURCE, SIGNATURE_SET_AUDIO_SOURCE);
     CHECK_NULL_VOID(g_recorderPluginClass.setAudioSource);
 
-    g_recorderPluginClass.setAudioSamplingRate = env->GetMethodID(
-        cls, METHOD_SET_AUDIO_SAMPLING_RATE, SIGNATURE_SET_AUDIO_SAMPLING_RATE);
+    g_recorderPluginClass.setAudioSamplingRate =
+        env->GetMethodID(cls, METHOD_SET_AUDIO_SAMPLING_RATE, SIGNATURE_SET_AUDIO_SAMPLING_RATE);
     CHECK_NULL_VOID(g_recorderPluginClass.setAudioSamplingRate);
 
-    g_recorderPluginClass.setAudioEncodingBitRate = env->GetMethodID(
-        cls, METHOD_SET_AUDIO_ENCODING_BIT_RATE, SIGNATURE_SET_AUDIO_ENCODING_BIT_RATE);
+    g_recorderPluginClass.setAudioEncodingBitRate =
+        env->GetMethodID(cls, METHOD_SET_AUDIO_ENCODING_BIT_RATE, SIGNATURE_SET_AUDIO_ENCODING_BIT_RATE);
     CHECK_NULL_VOID(g_recorderPluginClass.setAudioEncodingBitRate);
 
-    g_recorderPluginClass.setAudioEncoder = env->GetMethodID(
-        cls, METHOD_SET_AUDIO_ENCODER, SIGNATURE_SET_AUDIO_ENCODER);
+    g_recorderPluginClass.setAudioEncoder =
+        env->GetMethodID(cls, METHOD_SET_AUDIO_ENCODER, SIGNATURE_SET_AUDIO_ENCODER);
     CHECK_NULL_VOID(g_recorderPluginClass.setAudioEncoder);
 
-    g_recorderPluginClass.setAudioChannels = env->GetMethodID(
-        cls, METHOD_SET_AUDIO_CHANNELS, SIGNATURE_SET_AUDIO_CHANNELS);
+    g_recorderPluginClass.setAudioChannels =
+        env->GetMethodID(cls, METHOD_SET_AUDIO_CHANNELS, SIGNATURE_SET_AUDIO_CHANNELS);
     CHECK_NULL_VOID(g_recorderPluginClass.setAudioChannels);
 
-    g_recorderPluginClass.setOutputFormat = env->GetMethodID(
-        cls, METHOD_SET_OUTPUT_FORMAT, SIGNATURE_SET_OUTPUT_FORMAT);
+    g_recorderPluginClass.setOutputFormat =
+        env->GetMethodID(cls, METHOD_SET_OUTPUT_FORMAT, SIGNATURE_SET_OUTPUT_FORMAT);
     CHECK_NULL_VOID(g_recorderPluginClass.setOutputFormat);
 
     g_recorderPluginClass.setOutputFile = env->GetMethodID(cls, METHOD_SET_OUTPUT_FILE, SIGNATURE_SET_OUTPUT_FILE);
@@ -210,21 +210,21 @@ void RecorderJni::NativeInit(JNIEnv *env, jobject jobj)
     g_recorderPluginClass.setLocation = env->GetMethodID(cls, METHOD_SET_LOCATION, SIGNATURE_SET_LOCATION);
     CHECK_NULL_VOID(g_recorderPluginClass.setLocation);
 
-    g_recorderPluginClass.setOrientationHint = env->GetMethodID(
-        cls, METHOD_SET_ORIENTTATION_HINT, SIGNATURE_SET_ORIENTTATION_HINT);
+    g_recorderPluginClass.setOrientationHint =
+        env->GetMethodID(cls, METHOD_SET_ORIENTTATION_HINT, SIGNATURE_SET_ORIENTTATION_HINT);
     CHECK_NULL_VOID(g_recorderPluginClass.setOrientationHint);
 
     env->DeleteLocalRef(cls);
     return;
 }
 
-static jstring StringToJavaString(JNIEnv* env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
-void RecorderJni::NativeOnError(JNIEnv *env, jobject jobj, jlong key, jint what, jint extra)
+void RecorderJni::NativeOnError(JNIEnv* env, jobject jobj, jlong key, jint what, jint extra)
 {
     auto iter = recorderCallbacks_.find((long)key);
     if (iter == recorderCallbacks_.end()) {
@@ -234,7 +234,7 @@ void RecorderJni::NativeOnError(JNIEnv *env, jobject jobj, jlong key, jint what,
     (iter->second)->OnError((Media::RecorderErrorType)what, (int32_t)extra);
 }
 
-void RecorderJni::NativeOnInfo(JNIEnv *env, jobject jobj, jlong key, jint what, jint extra)
+void RecorderJni::NativeOnInfo(JNIEnv* env, jobject jobj, jlong key, jint what, jint extra)
 {
     auto iter = recorderCallbacks_.find((long)key);
     if (iter == recorderCallbacks_.end()) {
@@ -251,8 +251,7 @@ void RecorderJni::CreateMediaRecorder(long key)
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.createMediaRecorder);
 
-    env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.createMediaRecorder, (jlong)key);
+    env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.createMediaRecorder, (jlong)key);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call CreateMediaRecorder has exception");
         env->ExceptionDescribe();
@@ -268,8 +267,7 @@ void RecorderJni::ReleaseMediaRecorder(long key)
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.releaseMediaRecorder);
 
-    env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.releaseMediaRecorder, (jlong)key);
+    env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.releaseMediaRecorder, (jlong)key);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call ReleaseMediaRecorder has exception");
         env->ExceptionDescribe();
@@ -287,8 +285,7 @@ int32_t RecorderJni::SetVideoSource(long key, Media::VideoSourceType source)
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoSource, Media::MSERR_UNKNOWN);
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoSource,
-        (jlong)key, (jint)source);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoSource, (jlong)key, (jint)source);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetVideoSource has exception");
         env->ExceptionDescribe();
@@ -306,8 +303,7 @@ int32_t RecorderJni::SetVideoEncoder(long key, Media::VideoCodecFormat encoder)
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoEncoder, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoEncoder,
-        (jlong)key, (jint)encoder);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoEncoder, (jlong)key, (jint)encoder);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetVideoEncoder has exception");
         env->ExceptionDescribe();
@@ -325,8 +321,7 @@ int32_t RecorderJni::SetVideoSize(long key, int32_t width, int32_t height)
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoSource, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoSize,
-        (jlong)key, (jint)width, (jint)height);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoSize, (jlong)key, (jint)width, (jint)height);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetVideoSize has exception");
         env->ExceptionDescribe();
@@ -344,8 +339,7 @@ int32_t RecorderJni::SetVideoFrameRate(long key, int32_t frameRate)
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoFrameRate, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoFrameRate,
-        (jlong)key, (jint)frameRate);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoFrameRate, (jlong)key, (jint)frameRate);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetVideoFrameRate has exception");
         env->ExceptionDescribe();
@@ -363,8 +357,7 @@ int32_t RecorderJni::SetVideoEncodingBitRate(long key, int32_t rate)
     CHECK_NULL_RETURN(g_recorderPluginClass.setVideoEncodingBitRate, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoEncodingBitRate,
-        (jlong)key, (jint)rate);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setVideoEncodingBitRate, (jlong)key, (jint)rate);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetVideoEncodingBitRate has exception");
         env->ExceptionDescribe();
@@ -374,9 +367,7 @@ int32_t RecorderJni::SetVideoEncodingBitRate(long key, int32_t rate)
     return Media::MSERR_OK;
 }
 
-int32_t RecorderJni::SetVideoIsHdr(long key, bool isHdr)
-{
-}
+int32_t RecorderJni::SetVideoIsHdr(long key, bool isHdr) {}
 
 sptr<OHOS::Surface> RecorderJni::GetSurface(long key)
 {
@@ -385,8 +376,8 @@ sptr<OHOS::Surface> RecorderJni::GetSurface(long key)
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, nullptr);
     CHECK_NULL_RETURN(g_recorderPluginClass.getSurface, nullptr);
 
-    jobject jsurface = env->CallObjectMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.getSurface, (jlong)key);
+    jobject jsurface =
+        env->CallObjectMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.getSurface, (jlong)key);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call GetSurface has exception");
         env->ExceptionDescribe();
@@ -404,8 +395,7 @@ int32_t RecorderJni::SetAudioSource(long key, Media::AudioSourceType source)
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioSource, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioSource,
-        (jlong)key, (jint)source);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioSource, (jlong)key, (jint)source);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetAudioSource has exception");
         env->ExceptionDescribe();
@@ -423,8 +413,7 @@ int32_t RecorderJni::SetAudioEncoder(long key, Media::AudioCodecFormat encoder)
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioEncoder, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioEncoder,
-        (jlong)key, (jint)encoder);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioEncoder, (jlong)key, (jint)encoder);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetAudioEncoder has exception");
         env->ExceptionDescribe();
@@ -442,8 +431,7 @@ int32_t RecorderJni::SetAudioSampleRate(long key, int32_t rate)
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioSamplingRate, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioSamplingRate,
-        (jlong)key, (jint)rate);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioSamplingRate, (jlong)key, (jint)rate);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetAudioSampleRate has exception");
         env->ExceptionDescribe();
@@ -460,9 +448,7 @@ int32_t RecorderJni::SetAudioChannels(long key, int32_t num)
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioChannels, Media::MSERR_UNKNOWN);
 
-    env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioChannels,
-        (jlong)key, (jint)num);
+    env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioChannels, (jlong)key, (jint)num);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetAudioChannels has exception");
         env->ExceptionDescribe();
@@ -480,8 +466,7 @@ int32_t RecorderJni::SetAudioEncodingBitRate(long key, int32_t bitRate)
     CHECK_NULL_RETURN(g_recorderPluginClass.setAudioEncodingBitRate, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioEncodingBitRate,
-        (jlong)key, (jint)bitRate);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setAudioEncodingBitRate, (jlong)key, (jint)bitRate);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetAudioEncodingBitRate has exception");
         env->ExceptionDescribe();
@@ -499,8 +484,7 @@ int32_t RecorderJni::SetOutputFormat(long key, Media::OutputFormatType format)
     CHECK_NULL_RETURN(g_recorderPluginClass.setOutputFormat, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setOutputFormat,
-        (jlong)key, (jint)format);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setOutputFormat, (jlong)key, (jint)format);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetOutputFormat has exception");
         env->ExceptionDescribe();
@@ -517,15 +501,14 @@ int32_t RecorderJni::SetOutputFile(long key, int32_t fd)
     CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.setOutputFile, Media::MSERR_UNKNOWN);
 
-    char filePath[PATH_MAX] = {'\0'};
-    char buf[128] = {'\0'};
+    char filePath[PATH_MAX] = { '\0' };
+    char buf[128] = { '\0' };
 
     snprintf(buf, sizeof(buf), "proc/self/fd/%d", fd);
     CHECK_NULL_RETURN(readlink(buf, filePath, PATH_MAX) >= 0, Media::MSERR_SERVICE_DIED);
 
-    env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setOutputFile,
-        (jlong)key, StringToJavaString(env, filePath));
+    env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.setOutputFile, (jlong)key,
+        StringToJavaString(env, filePath));
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetOutputFile has exception");
         env->ExceptionDescribe();
@@ -542,9 +525,8 @@ void RecorderJni::SetLocation(long key, float latitude, float longitude)
     CHECK_NULL_VOID(g_recorderPluginClass.globalRef);
     CHECK_NULL_VOID(g_recorderPluginClass.setLocation);
 
-    env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setLocation,
-        (jlong)key, (jfloat)latitude, (jfloat)longitude);
+    env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.setLocation, (jlong)key,
+        (jfloat)latitude, (jfloat)longitude);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetLocation has exception");
         env->ExceptionDescribe();
@@ -561,8 +543,7 @@ void RecorderJni::SetOrientationHint(long key, int32_t rotation)
     CHECK_NULL_VOID(g_recorderPluginClass.setOrientationHint);
 
     env->CallVoidMethod(
-        g_recorderPluginClass.globalRef, g_recorderPluginClass.setOrientationHint,
-        (jlong)key, (jint)rotation);
+        g_recorderPluginClass.globalRef, g_recorderPluginClass.setOrientationHint, (jlong)key, (jint)rotation);
     if (env->ExceptionCheck()) {
         LOGE("RecorderJni JNI: call SetOrientationHint has exception");
         env->ExceptionDescribe();
@@ -575,7 +556,7 @@ int32_t RecorderJni::Prepare(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.prepare, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.prepare, (jlong)key);
@@ -592,7 +573,7 @@ int32_t RecorderJni::Start(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.start, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.start, (jlong)key);
@@ -609,7 +590,7 @@ int32_t RecorderJni::Pause(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.pause, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.pause, (jlong)key);
@@ -626,7 +607,7 @@ int32_t RecorderJni::Resume(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.resume, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.resume, (jlong)key);
@@ -643,7 +624,7 @@ int32_t RecorderJni::Stop(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.stop, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.stop, (jlong)key);
@@ -660,7 +641,7 @@ int32_t RecorderJni::Reset(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.reset, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.reset, (jlong)key);
@@ -677,7 +658,7 @@ int32_t RecorderJni::Release(long key)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef,  Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_recorderPluginClass.globalRef, Media::MSERR_UNKNOWN);
     CHECK_NULL_RETURN(g_recorderPluginClass.release, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(g_recorderPluginClass.globalRef, g_recorderPluginClass.release, (jlong)key);
@@ -690,7 +671,7 @@ int32_t RecorderJni::Release(long key)
     return Media::MSERR_OK;
 }
 
-int32_t RecorderJni::SetRecorderCallback(long key, const std::shared_ptr<Media::RecorderCallback> &callback)
+int32_t RecorderJni::SetRecorderCallback(long key, const std::shared_ptr<Media::RecorderCallback>& callback)
 {
     auto iter = recorderCallbacks_.find(key);
     if (iter != recorderCallbacks_.end()) {

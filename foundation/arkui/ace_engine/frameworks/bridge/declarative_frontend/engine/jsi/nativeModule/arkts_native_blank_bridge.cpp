@@ -109,4 +109,4 @@ ArkUINativeModuleValue BlankBridge::ResetBlankMin(ArkUIRuntimeCallInfo* runtimeC
     GetArkUINodeModifiers()->getBlankModifier()->resetBlankMin(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

@@ -68,7 +68,7 @@ public:
 private:
     void MainLoop();
     uint32_t GenerateMsgId();
-    void HandleMessage(const MsgInfo &info);
+    void HandleMessage(const MsgInfo& info);
     using TimeUs = int64_t;
     static TimeUs GetNowUs();
 
@@ -79,10 +79,10 @@ private:
     bool threadNeedStop_ = false;
     bool dataQueueRunning_ = false;
 
-    std::map<TimeUs, MsgInfo> commandQueue_;  // msg will be sorted by timeUs
-    std::map<TimeUs, MsgInfo> dataQueue_;  // msg will be sorted by timeUs
+    std::map<TimeUs, MsgInfo> commandQueue_; // msg will be sorted by timeUs
+    std::map<TimeUs, MsgInfo> dataQueue_;    // msg will be sorted by timeUs
     std::condition_variable threadCond_;
-    Filter *filter_;
+    Filter* filter_;
 };
 } // namespace Pipeline
 } // namespace Media

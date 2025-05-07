@@ -65,7 +65,7 @@ void DoPrivateFun(PngDecoder* pngDecoder)
     PngImageInfo info;
     pngDecoder->ReadIncrementalHead(nullptr, info);
     png_byte chunkData[] = { 0, 0, 0, 0, 'I', 'D', 'A', 'T' };
-    pngDecoder->IsChunk(const_cast<png_byte *>(&chunkData[0]), "IDAT");
+    pngDecoder->IsChunk(const_cast<png_byte*>(&chunkData[0]), "IDAT");
     IMAGE_LOGI("%{public}s SUCCESS", __func__);
 }
 
@@ -118,14 +118,14 @@ void CreateImageSourceByFDFuzz001(const uint8_t* data, size_t size)
     close(fd);
 }
 
-void CreateImageSourceByNinePatchFuzz001(const uint8_t *data, size_t size)
+void CreateImageSourceByNinePatchFuzz001(const uint8_t* data, size_t size)
 {
     if (data == nullptr || size == 0) {
         return;
     }
     NinePatchListener ninepath;
     const std::string tag = "npTc";
-    ninepath.ReadChunk(tag, reinterpret_cast<void *>(const_cast<uint8_t *>(data)), size);
+    ninepath.ReadChunk(tag, reinterpret_cast<void*>(const_cast<uint8_t*>(data)), size);
 
     float scaleX = 1.0;
     float scaleY = 2.0;
@@ -138,7 +138,7 @@ void CreateImageSourceByNinePatchFuzz001(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Media::CreateImageSourceByFDFuzz001(data, size);

@@ -28,7 +28,7 @@ using namespace OHOS::AppExecFwk;
 namespace {
 std::unordered_map<ARKTS_Env, ARKTS_Loop> g_eventHandlers_;
 std::mutex g_eventHandlerMutex_;
-}
+} // namespace
 #endif
 
 ARKTS_Loop ARKTS_GetOrCreateEventHandler(ARKTS_Env env)
@@ -68,7 +68,7 @@ static ARKTS_Loop ARKTS_GetEventHandler(ARKTS_Env env)
 void ARKTS_InitEventHandle(ARKTS_Env env)
 {
     ARKTS_ASSERT_V(env, "env is null");
-    void (ARKTS_GetOrCreateEventHandler(env));
+    void(ARKTS_GetOrCreateEventHandler(env));
 }
 
 void ARKTS_DisposeEventHandler(ARKTS_Env env)
@@ -90,9 +90,7 @@ void ARKTSInner_CreateAsyncTask(ARKTS_Env env, ARKTS_AsyncCallback callback, voi
         LOGE("event handler not initialized");
         return;
     }
-    handler->PostTask([env, callback, data] {
-        callback(env, data);
-    });
+    handler->PostTask([env, callback, data] { callback(env, data); });
 #endif
 }
 

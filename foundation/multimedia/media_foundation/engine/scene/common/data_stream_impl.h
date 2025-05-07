@@ -56,11 +56,11 @@ public:
     void SetSize(size_t size) override;
 
 private:
-    bool isEos_ {false};
-    uint8_t* address_ {nullptr};
-    size_t capacity_ {0};
-    size_t size_ {0};
+    bool isEos_ { false };
+    uint8_t* address_ { nullptr };
+    size_t capacity_ { 0 };
+    size_t size_ { 0 };
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // MEDIA_DATA_STREAM_IMPL

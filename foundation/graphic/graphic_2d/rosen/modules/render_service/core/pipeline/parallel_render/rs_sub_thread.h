@@ -72,7 +72,7 @@ private:
     std::shared_ptr<AppExecFwk::EventRunner> runner_ = nullptr;
     std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
     uint32_t threadIndex_ = UNI_RENDER_THREAD_INDEX;
-    RenderContext *renderContext_ = nullptr;
+    RenderContext* renderContext_ = nullptr;
 #ifdef RS_ENABLE_GL
     EGLContext eglShareContext_ = EGL_NO_CONTEXT;
 #endif
@@ -81,5 +81,5 @@ private:
     std::queue<std::shared_ptr<Drawing::Surface>> tmpSurfaces_;
     std::atomic<unsigned int> doingCacheProcessNum_ = 0;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_CORE_PIPELINE_PARALLEL_RENDER_RS_SUB_THREAD_H

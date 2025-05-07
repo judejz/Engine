@@ -34,8 +34,7 @@ using namespace VideoProcessingEngine;
 namespace Pipeline {
 
 static AutoRegisterFilter<VideoResizeFilter> g_registerVideoResizeFilter("builtin.transcoder.videoresize",
-    FilterType::FILTERTYPE_VIDRESIZE,
-    [](const std::string& name, const FilterType type) {
+    FilterType::FILTERTYPE_VIDRESIZE, [](const std::string& name, const FilterType type) {
         return std::make_shared<VideoResizeFilter>(name, FilterType::FILTERTYPE_VIDRESIZE);
     });
 
@@ -43,12 +42,11 @@ class VideoResizeFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit VideoResizeFilterLinkCallback(std::shared_ptr<VideoResizeFilter> videoResizeFilter)
         : videoResizeFilter_(std::move(videoResizeFilter))
-    {
-    }
+    {}
 
     ~VideoResizeFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto resizeFilter = videoResizeFilter_.lock()) {
             resizeFilter->OnLinkedResult(queue, meta);
@@ -57,7 +55,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto resizeFilter = videoResizeFilter_.lock()) {
             resizeFilter->OnUnlinkedResult(meta);
@@ -66,7 +64,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto resizeFilter = videoResizeFilter_.lock()) {
             resizeFilter->OnUpdatedResult(meta);
@@ -74,6 +72,7 @@ public:
             MEDIA_LOG_I("invalid resizeFilter");
         }
     }
+
 private:
     std::weak_ptr<VideoResizeFilter> videoResizeFilter_;
 };
@@ -83,16 +82,11 @@ class ResizeDetailEnhancerVideoCallback : public DetailEnhancerVideoCallback {
 public:
     explicit ResizeDetailEnhancerVideoCallback(std::shared_ptr<VideoResizeFilter> videoResizeFilter)
         : videoResizeFilter_(std::move(videoResizeFilter))
-    {
-    }
+    {}
 
-    void OnError(VPEAlgoErrCode errorCode) override
-    {
-    }
+    void OnError(VPEAlgoErrCode errorCode) override {}
 
-    void OnState(VPEAlgoState state) override
-    {
-    }
+    void OnState(VPEAlgoState state) override {}
 
     void OnOutputBufferAvailable(uint32_t index, DetailEnhBufferFlag flag) override
     {
@@ -105,12 +99,13 @@ public:
             MEDIA_LOG_I("invalid videoResizeFilter");
         }
     }
+
 private:
     std::weak_ptr<VideoResizeFilter> videoResizeFilter_;
 };
 #endif
 
-VideoResizeFilter::VideoResizeFilter(std::string name, FilterType type): Filter(name, type)
+VideoResizeFilter::VideoResizeFilter(std::string name, FilterType type) : Filter(name, type)
 {
     filterType_ = type;
     MEDIA_LOG_I("video resize filter create");
@@ -121,14 +116,14 @@ VideoResizeFilter::~VideoResizeFilter()
     MEDIA_LOG_I("video resize filter destroy");
 }
 
-Status VideoResizeFilter::SetCodecFormat(const std::shared_ptr<Meta> &format)
+Status VideoResizeFilter::SetCodecFormat(const std::shared_ptr<Meta>& format)
 {
     MEDIA_LOG_I("SetCodecFormat");
     return Status::OK;
 }
 
-void VideoResizeFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void VideoResizeFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     eventReceiver_ = receiver;
@@ -142,14 +137,14 @@ void VideoResizeFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
     } else {
         MEDIA_LOG_I("Init videoEnhancer fail");
         if (eventReceiver_) {
-            eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
         return;
     }
 #else
     MEDIA_LOG_E("Init videoEnhancer fail, no VPE module");
     if (eventReceiver_) {
-        eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     return;
 #endif
@@ -162,7 +157,7 @@ void VideoResizeFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
     }
 }
 
-Status VideoResizeFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status VideoResizeFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     configureParameter_ = parameter;
@@ -171,12 +166,12 @@ Status VideoResizeFilter::Configure(const std::shared_ptr<Meta> &parameter)
         MEDIA_LOG_E("Configure videoEnhancer is null");
         return Status::ERROR_NULL_POINTER;
     }
-    const DetailEnhancerParameters parameter_ = {"", DetailEnhancerLevel::DETAIL_ENH_LEVEL_MEDIUM};
+    const DetailEnhancerParameters parameter_ = { "", DetailEnhancerLevel::DETAIL_ENH_LEVEL_MEDIUM };
     int32_t ret = videoEnhancer_->SetParameter(parameter_, SourceType::VIDEO);
     if (ret != 0) {
         MEDIA_LOG_E("videoEnhancer SetParameter fail");
         if (eventReceiver_) {
-            eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
         return Status::ERROR_UNKNOWN;
     } else {
@@ -185,7 +180,7 @@ Status VideoResizeFilter::Configure(const std::shared_ptr<Meta> &parameter)
 #else
     MEDIA_LOG_E("no VPE module");
     if (eventReceiver_) {
-        eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     return Status::ERROR_UNKNOWN;
 #endif
@@ -207,7 +202,7 @@ sptr<Surface> VideoResizeFilter::GetInputSurface()
 #else
     MEDIA_LOG_E("no VPE module");
     if (eventReceiver_) {
-        eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     return nullptr;
 #endif
@@ -231,7 +226,7 @@ Status VideoResizeFilter::SetOutputSurface(sptr<Surface> surface, int32_t width,
     if (ret != 0) {
         MEDIA_LOG_E("videoEnhancer SetOutputSurface fail");
         if (eventReceiver_) {
-            eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
         return Status::ERROR_UNKNOWN;
     }
@@ -239,7 +234,7 @@ Status VideoResizeFilter::SetOutputSurface(sptr<Surface> surface, int32_t width,
 #else
     MEDIA_LOG_E("no VPE module");
     if (eventReceiver_) {
-        eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     return Status::ERROR_UNKNOWN;
 #endif
@@ -253,8 +248,8 @@ Status VideoResizeFilter::DoPrepare()
     }
     switch (filterType_) {
         case FilterType::FILTERTYPE_VIDRESIZE:
-            filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-                StreamType::STREAMTYPE_RAW_VIDEO);
+            filterCallback_->OnCallback(
+                shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_RAW_VIDEO);
             break;
         default:
             break;
@@ -278,7 +273,7 @@ Status VideoResizeFilter::DoStart()
     if (ret != 0) {
         MEDIA_LOG_E("videoEnhancer Start fail");
         if (eventReceiver_) {
-            eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
         return Status::ERROR_UNKNOWN;
     }
@@ -286,7 +281,7 @@ Status VideoResizeFilter::DoStart()
 #else
     MEDIA_LOG_E("no VPE module");
     if (eventReceiver_) {
-        eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     return Status::ERROR_UNKNOWN;
 #endif
@@ -321,7 +316,7 @@ Status VideoResizeFilter::DoStop()
     if (ret != 0) {
         MEDIA_LOG_E("videoEnhancer Stop fail");
         if (eventReceiver_) {
-            eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
         return Status::ERROR_UNKNOWN;
     }
@@ -329,7 +324,7 @@ Status VideoResizeFilter::DoStop()
 #else
     MEDIA_LOG_E("no VPE module");
     if (eventReceiver_) {
-        eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     return Status::ERROR_UNKNOWN;
 #endif
@@ -359,13 +354,12 @@ Status VideoResizeFilter::NotifyNextFilterEos()
     return Status::OK;
 }
 
-void VideoResizeFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void VideoResizeFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     bool isEos = false;
     if (parameter->Find(Tag::MEDIA_END_OF_STREAM) != parameter->end() &&
-        parameter->Get<Tag::MEDIA_END_OF_STREAM>(isEos) &&
-        parameter->Get<Tag::USER_FRAME_PTS>(eosPts_)) {
+        parameter->Get<Tag::MEDIA_END_OF_STREAM>(isEos) && parameter->Get<Tag::USER_FRAME_PTS>(eosPts_)) {
         if (isEos) {
 #ifdef USE_VIDEO_PROCESSING_ENGINE
             MEDIA_LOG_I("lastBuffer PTS: " PUBLIC_LOG_D64, eosPts_);
@@ -384,27 +378,26 @@ void VideoResizeFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
         MEDIA_LOG_E("videoEnhancer is null");
         return;
     }
-    const DetailEnhancerParameters parameter_ = {"", DetailEnhancerLevel::DETAIL_ENH_LEVEL_MEDIUM};
+    const DetailEnhancerParameters parameter_ = { "", DetailEnhancerLevel::DETAIL_ENH_LEVEL_MEDIUM };
     int32_t ret = videoEnhancer_->SetParameter(parameter_, SourceType::VIDEO);
     if (ret != 0) {
         MEDIA_LOG_E("videoEnhancer SetParameter fail");
         if (eventReceiver_) {
-            eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR,
-                MSERR_UNSUPPORT_VID_PARAMS});
+            eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNSUPPORT_VID_PARAMS });
         }
     }
 #else
     MEDIA_LOG_E("no VPE module");
-    eventReceiver_->OnEvent({"video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+    eventReceiver_->OnEvent({ "video_resize_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
 #endif
 }
 
-void VideoResizeFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void VideoResizeFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
 }
 
-Status VideoResizeFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status VideoResizeFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     nextFilter_ = nextFilter;
@@ -413,19 +406,19 @@ Status VideoResizeFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, St
         std::make_shared<VideoResizeFilterLinkCallback>(shared_from_this());
     auto ret = nextFilter->OnLinked(outType, configureParameter_, filterLinkCallback);
     if (ret != Status::OK && eventReceiver_) {
-        eventReceiver_->OnEvent({"VideoResizeFilter::LinkNext error", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+        eventReceiver_->OnEvent({ "VideoResizeFilter::LinkNext error", EventType::EVENT_ERROR, MSERR_UNKNOWN });
     }
     FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "OnLinked failed");
     return Status::OK;
 }
 
-Status VideoResizeFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status VideoResizeFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status VideoResizeFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status VideoResizeFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -437,16 +430,16 @@ FilterType VideoResizeFilter::GetFilterType()
     return filterType_;
 }
 
-Status VideoResizeFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status VideoResizeFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     onLinkedResultCallback_ = callback;
     return Status::OK;
 }
 
-Status VideoResizeFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status VideoResizeFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
@@ -458,8 +451,8 @@ Status VideoResizeFilter::OnUnLinked(StreamType inType, const std::shared_ptr<Fi
     return Status::OK;
 }
 
-void VideoResizeFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void VideoResizeFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult enter");
     if (onLinkedResultCallback_) {
@@ -467,16 +460,16 @@ void VideoResizeFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &output
     }
 }
 
-void VideoResizeFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void VideoResizeFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
-    (void) meta;
+    (void)meta;
 }
 
-void VideoResizeFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void VideoResizeFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
-    (void) meta;
+    (void)meta;
 }
 
 void VideoResizeFilter::OnOutputBufferAvailable(uint32_t index, uint32_t flag)
@@ -502,7 +495,7 @@ void VideoResizeFilter::ReleaseBuffer()
         }
 #ifdef USE_VIDEO_PROCESSING_ENGINE
         if (videoEnhancer_) {
-            for (auto &index : indexs) {
+            for (auto& index : indexs) {
                 bool isRender = (index.second != static_cast<uint32_t>(DETAIL_ENH_BUFFER_FLAG_EOS));
                 videoEnhancer_->ReleaseOutputBuffer(index.first, isRender);
             }
@@ -511,18 +504,18 @@ void VideoResizeFilter::ReleaseBuffer()
     }
 }
 
-void VideoResizeFilter::SetFaultEvent(const std::string &errMsg, int32_t ret)
+void VideoResizeFilter::SetFaultEvent(const std::string& errMsg, int32_t ret)
 {
     MEDIA_LOG_I("SetFaultEvent");
 }
 
-void VideoResizeFilter::SetFaultEvent(const std::string &errMsg)
+void VideoResizeFilter::SetFaultEvent(const std::string& errMsg)
 {
     MEDIA_LOG_I("SetFaultEvent");
 }
 
-void VideoResizeFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void VideoResizeFilter::SetCallingInfo(
+    int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;
@@ -530,5 +523,5 @@ void VideoResizeFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
     instanceId_ = instanceId;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

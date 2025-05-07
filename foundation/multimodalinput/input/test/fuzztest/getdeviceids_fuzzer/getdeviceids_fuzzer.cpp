@@ -25,13 +25,11 @@ namespace OHOS {
 namespace MMI {
 void GetDeviceIdsFuzzTest(const uint8_t* data, size_t /* size */)
 {
-    auto fun = [](std::vector<int32_t> isdevice) {
-        MMI_HILOGD("Get deviceIds success");
-    };
+    auto fun = [](std::vector<int32_t> isdevice) { MMI_HILOGD("Get deviceIds success"); };
     InputManager::GetInstance()->GetDeviceIds(fun);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -40,4 +38,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::GetDeviceIdsFuzzTest(data, size);
     return 0;
 }
-

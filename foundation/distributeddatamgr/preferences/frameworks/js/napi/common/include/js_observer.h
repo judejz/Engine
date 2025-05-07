@@ -27,6 +27,7 @@ public:
     napi_ref GetCallback();
     void ClearCallback();
     napi_env GetEnv();
+
 protected:
     void AsyncCall(UvQueue::NapiArgsGenerator genArgs = UvQueue::NapiArgsGenerator());
 

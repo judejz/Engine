@@ -25,13 +25,11 @@ static std::shared_ptr<ResourceManager> sysResMgr = nullptr;
 static std::mutex sysMgrMutex;
 
 #if defined(__ARKUI_CROSS__)
-napi_value ResourceManagerAddon::Create(
-    napi_env env, const std::string& bundleName, const std::shared_ptr<ResourceManager>& resMgr,
-    std::shared_ptr<AbilityRuntime::Platform::Context> context)
+napi_value ResourceManagerAddon::Create(napi_env env, const std::string& bundleName,
+    const std::shared_ptr<ResourceManager>& resMgr, std::shared_ptr<AbilityRuntime::Platform::Context> context)
 #else
-napi_value ResourceManagerAddon::Create(
-    napi_env env, const std::string& bundleName, const std::shared_ptr<ResourceManager>& resMgr,
-    std::shared_ptr<AbilityRuntime::Context> context)
+napi_value ResourceManagerAddon::Create(napi_env env, const std::string& bundleName,
+    const std::shared_ptr<ResourceManager>& resMgr, std::shared_ptr<AbilityRuntime::Context> context)
 #endif
 {
     std::shared_ptr<ResourceManagerAddon> addon = std::make_shared<ResourceManagerAddon>(bundleName, resMgr, context);
@@ -45,7 +43,7 @@ napi_value ResourceManagerAddon::CreateOverrideAddon(napi_env env, const std::sh
     return WrapResourceManager(env, addon);
 }
 
-napi_value ResourceManagerAddon::WrapResourceManager(napi_env env, std::shared_ptr<ResourceManagerAddon> &addon)
+napi_value ResourceManagerAddon::WrapResourceManager(napi_env env, std::shared_ptr<ResourceManagerAddon>& addon)
 {
     if (!Init(env)) {
         HiLog::Error(LABEL, "Failed to init resource manager addon");
@@ -66,8 +64,8 @@ napi_value ResourceManagerAddon::WrapResourceManager(napi_env env, std::shared_p
     }
 
     auto addonPtr = std::make_unique<std::shared_ptr<ResourceManagerAddon>>(addon);
-    status = napi_wrap(env, result, reinterpret_cast<void *>(addonPtr.get()), ResourceManagerAddon::Destructor,
-        nullptr, nullptr);
+    status = napi_wrap(
+        env, result, reinterpret_cast<void*>(addonPtr.get()), ResourceManagerAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         HiLog::Error(LABEL, "Failed to wrape in Create");
         return nullptr;
@@ -81,8 +79,8 @@ napi_value ResourceManagerAddon::GetSystemResMgr(napi_env env)
     if (sysResMgr == nullptr) {
         std::lock_guard<std::mutex> lock(sysMgrMutex);
         if (sysResMgr == nullptr) {
-            std::shared_ptr<Global::Resource::ResourceManager>
-                systemResManager(Global::Resource::GetSystemResourceManager());
+            std::shared_ptr<Global::Resource::ResourceManager> systemResManager(
+                Global::Resource::GetSystemResourceManager());
             if (systemResManager == nullptr) {
                 ResourceManagerNapiUtils::NapiThrow(env, ERROR_CODE_SYSTEM_RES_MANAGER_GET_FAILED);
                 return nullptr;
@@ -94,14 +92,14 @@ napi_value ResourceManagerAddon::GetSystemResMgr(napi_env env)
     return WrapResourceManager(env, addon);
 }
 #if defined(__ARKUI_CROSS__)
-ResourceManagerAddon::ResourceManagerAddon(
-    const std::string& bundleName, const std::shared_ptr<ResourceManager>& resMgr,
-    const std::shared_ptr<AbilityRuntime::Platform::Context>& context, bool isSystem)
+ResourceManagerAddon::ResourceManagerAddon(const std::string& bundleName,
+    const std::shared_ptr<ResourceManager>& resMgr, const std::shared_ptr<AbilityRuntime::Platform::Context>& context,
+    bool isSystem)
     : bundleName_(bundleName), resMgr_(resMgr), context_(context), isSystem_(isSystem)
 #else
-ResourceManagerAddon::ResourceManagerAddon(
-    const std::string& bundleName, const std::shared_ptr<ResourceManager>& resMgr,
-    const std::shared_ptr<AbilityRuntime::Context>& context, bool isSystem)
+ResourceManagerAddon::ResourceManagerAddon(const std::string& bundleName,
+    const std::shared_ptr<ResourceManager>& resMgr, const std::shared_ptr<AbilityRuntime::Context>& context,
+    bool isSystem)
     : bundleName_(bundleName), resMgr_(resMgr), context_(context), isSystem_(isSystem)
 #endif
 {
@@ -119,20 +117,16 @@ ResourceManagerAddon::~ResourceManagerAddon()
     HiLog::Info(LABEL, "~ResourceManagerAddon %{public}s", bundleName_.c_str());
 }
 
-void ResourceManagerAddon::Destructor(napi_env env, void *nativeObject, void *hint)
+void ResourceManagerAddon::Destructor(napi_env env, void* nativeObject, void* hint)
 {
     std::unique_ptr<std::shared_ptr<ResourceManagerAddon>> addonPtr;
     addonPtr.reset(static_cast<std::shared_ptr<ResourceManagerAddon>*>(nativeObject));
 }
 
-napi_property_descriptor ResourceManagerAddon::properties[] = {
-    DECLARE_NAPI_FUNCTION("getString", GetString),
-    DECLARE_NAPI_FUNCTION("getStringByName", GetStringByName),
-    DECLARE_NAPI_FUNCTION("getStringArray", GetStringArray),
-    DECLARE_NAPI_FUNCTION("getStringArrayByName", GetStringArrayByName),
-    DECLARE_NAPI_FUNCTION("getMedia", GetMedia),
-    DECLARE_NAPI_FUNCTION("getMediaByName", GetMediaByName),
-    DECLARE_NAPI_FUNCTION("getMediaBase64", GetMediaBase64),
+napi_property_descriptor ResourceManagerAddon::properties[] = { DECLARE_NAPI_FUNCTION("getString", GetString),
+    DECLARE_NAPI_FUNCTION("getStringByName", GetStringByName), DECLARE_NAPI_FUNCTION("getStringArray", GetStringArray),
+    DECLARE_NAPI_FUNCTION("getStringArrayByName", GetStringArrayByName), DECLARE_NAPI_FUNCTION("getMedia", GetMedia),
+    DECLARE_NAPI_FUNCTION("getMediaByName", GetMediaByName), DECLARE_NAPI_FUNCTION("getMediaBase64", GetMediaBase64),
     DECLARE_NAPI_FUNCTION("getMediaBase64ByName", GetMediaBase64ByName),
     DECLARE_NAPI_FUNCTION("getConfiguration", GetConfiguration),
     DECLARE_NAPI_FUNCTION("getDeviceCapability", GetDeviceCapability),
@@ -142,36 +136,28 @@ napi_property_descriptor ResourceManagerAddon::properties[] = {
     DECLARE_NAPI_FUNCTION("getRawFileDescriptor", GetRawFileDescriptor),
     DECLARE_NAPI_FUNCTION("closeRawFileDescriptor", CloseRawFileDescriptor),
     DECLARE_NAPI_FUNCTION("getStringSync", GetStringSync),
-    DECLARE_NAPI_FUNCTION("getStringByNameSync", GetStringByNameSync),
-    DECLARE_NAPI_FUNCTION("getBoolean", GetBoolean),
-    DECLARE_NAPI_FUNCTION("getNumber", GetNumber),
-    DECLARE_NAPI_FUNCTION("getBooleanByName", GetBooleanByName),
-    DECLARE_NAPI_FUNCTION("getNumberByName", GetNumberByName),
-    DECLARE_NAPI_FUNCTION("release", Release),
+    DECLARE_NAPI_FUNCTION("getStringByNameSync", GetStringByNameSync), DECLARE_NAPI_FUNCTION("getBoolean", GetBoolean),
+    DECLARE_NAPI_FUNCTION("getNumber", GetNumber), DECLARE_NAPI_FUNCTION("getBooleanByName", GetBooleanByName),
+    DECLARE_NAPI_FUNCTION("getNumberByName", GetNumberByName), DECLARE_NAPI_FUNCTION("release", Release),
     DECLARE_NAPI_FUNCTION("getStringValue", GetStringValue),
     DECLARE_NAPI_FUNCTION("getStringArrayValue", GetStringArrayValue),
     DECLARE_NAPI_FUNCTION("getPluralStringValue", GetPluralStringValue),
     DECLARE_NAPI_FUNCTION("getMediaContent", GetMediaContent),
     DECLARE_NAPI_FUNCTION("getMediaContentBase64", GetMediaContentBase64),
-    DECLARE_NAPI_FUNCTION("getRawFileContent", GetRawFileContent),
-    DECLARE_NAPI_FUNCTION("getRawFd", GetRawFd),
+    DECLARE_NAPI_FUNCTION("getRawFileContent", GetRawFileContent), DECLARE_NAPI_FUNCTION("getRawFd", GetRawFd),
     DECLARE_NAPI_FUNCTION("closeRawFd", CloseRawFd),
     DECLARE_NAPI_FUNCTION("getDrawableDescriptor", GetDrawableDescriptor),
     DECLARE_NAPI_FUNCTION("getDrawableDescriptorByName", GetDrawableDescriptorByName),
-    DECLARE_NAPI_FUNCTION("getRawFileList", GetRawFileList),
-    DECLARE_NAPI_FUNCTION("getColor", GetColor),
-    DECLARE_NAPI_FUNCTION("getColorByName", GetColorByName),
-    DECLARE_NAPI_FUNCTION("getColorSync", GetColorSync),
-    DECLARE_NAPI_FUNCTION("getColorByNameSync", GetColorByNameSync),
-    DECLARE_NAPI_FUNCTION("addResource", AddResource),
+    DECLARE_NAPI_FUNCTION("getRawFileList", GetRawFileList), DECLARE_NAPI_FUNCTION("getColor", GetColor),
+    DECLARE_NAPI_FUNCTION("getColorByName", GetColorByName), DECLARE_NAPI_FUNCTION("getColorSync", GetColorSync),
+    DECLARE_NAPI_FUNCTION("getColorByNameSync", GetColorByNameSync), DECLARE_NAPI_FUNCTION("addResource", AddResource),
     DECLARE_NAPI_FUNCTION("removeResource", RemoveResource),
     DECLARE_NAPI_FUNCTION("getMediaContentBase64Sync", GetMediaContentBase64Sync),
     DECLARE_NAPI_FUNCTION("getMediaContentSync", GetMediaContentSync),
     DECLARE_NAPI_FUNCTION("getPluralStringValueSync", GetPluralStringValueSync),
     DECLARE_NAPI_FUNCTION("getStringArrayValueSync", GetStringArrayValueSync),
     DECLARE_NAPI_FUNCTION("getRawFileContentSync", GetRawFileContentSync),
-    DECLARE_NAPI_FUNCTION("getRawFdSync", GetRawFdSync),
-    DECLARE_NAPI_FUNCTION("closeRawFdSync", CloseRawFdSync),
+    DECLARE_NAPI_FUNCTION("getRawFdSync", GetRawFdSync), DECLARE_NAPI_FUNCTION("closeRawFdSync", CloseRawFdSync),
     DECLARE_NAPI_FUNCTION("getRawFileListSync", GetRawFileListSync),
     DECLARE_NAPI_FUNCTION("getPluralStringByNameSync", GetPluralStringByNameSync),
     DECLARE_NAPI_FUNCTION("getMediaBase64ByNameSync", GetMediaBase64ByNameSync),
@@ -179,14 +165,11 @@ napi_property_descriptor ResourceManagerAddon::properties[] = {
     DECLARE_NAPI_FUNCTION("getStringArrayByNameSync", GetStringArrayByNameSync),
     DECLARE_NAPI_FUNCTION("getConfigurationSync", GetConfigurationSync),
     DECLARE_NAPI_FUNCTION("getDeviceCapabilitySync", GetDeviceCapabilitySync),
-    DECLARE_NAPI_FUNCTION("getLocales", GetLocales),
-    DECLARE_NAPI_FUNCTION("getSymbol", GetSymbol),
-    DECLARE_NAPI_FUNCTION("getSymbolByName", GetSymbolByName),
-    DECLARE_NAPI_FUNCTION("isRawDir", IsRawDir),
+    DECLARE_NAPI_FUNCTION("getLocales", GetLocales), DECLARE_NAPI_FUNCTION("getSymbol", GetSymbol),
+    DECLARE_NAPI_FUNCTION("getSymbolByName", GetSymbolByName), DECLARE_NAPI_FUNCTION("isRawDir", IsRawDir),
     DECLARE_NAPI_FUNCTION("getOverrideResourceManager", GetOverrideResourceManager),
     DECLARE_NAPI_FUNCTION("getOverrideConfiguration", GetOverrideConfiguration),
-    DECLARE_NAPI_FUNCTION("updateOverrideConfiguration", UpdateOverrideConfiguration)
-};
+    DECLARE_NAPI_FUNCTION("updateOverrideConfiguration", UpdateOverrideConfiguration) };
 
 bool ResourceManagerAddon::Init(napi_env env)
 {
@@ -232,8 +215,8 @@ napi_value ResourceManagerAddon::Release(napi_env env, napi_callback_info info)
     return undefined;
 }
 
-napi_value ResourceManagerAddon::AddonGetResource(napi_env env, napi_callback_info info, const std::string& name,
-    FunctionType type)
+napi_value ResourceManagerAddon::AddonGetResource(
+    napi_env env, napi_callback_info info, const std::string& name, FunctionType type)
 {
     auto addon = ResMgrDataContext::GetResourceManagerAddon(env, info);
     if (addon == nullptr) {

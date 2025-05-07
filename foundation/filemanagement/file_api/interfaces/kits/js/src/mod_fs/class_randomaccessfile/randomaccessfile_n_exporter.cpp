@@ -41,26 +41,26 @@ static tuple<bool, RandomAccessFileEntity*> GetRAFEntity(napi_env env, napi_valu
 
 static int DoReadRAF(napi_env env, void* buf, size_t len, int fd, int64_t offset)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (read_req == nullptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
     }
-    uv_buf_t iov = uv_buf_init(static_cast<char *>(buf), len);
+    uv_buf_t iov = uv_buf_init(static_cast<char*>(buf), len);
     int ret = uv_fs_read(nullptr, read_req.get(), fd, &iov, 1, offset, nullptr);
     return ret;
 }
 
 static int DoWriteRAF(napi_env env, void* buf, size_t len, int fd, int64_t offset)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> write_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (write_req == nullptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
     }
-    uv_buf_t iov = uv_buf_init(static_cast<char *>(buf), len);
+    uv_buf_t iov = uv_buf_init(static_cast<char*>(buf), len);
     int ret = uv_fs_write(nullptr, write_req.get(), fd, &iov, 1, offset, nullptr);
     return ret;
 }
@@ -148,8 +148,7 @@ napi_value RandomAccessFileNExporter::ReadSync(napi_env env, napi_callback_info 
         NError(EIO).ThrowErr(env);
         return nullptr;
     }
-    auto [succ, buf, len, offset] =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
+    auto [succ, buf, len, offset] = CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
     if (!succ) {
         HILOGE("Invalid buffer/options");
         NError(EINVAL).ThrowErr(env);
@@ -174,10 +173,10 @@ struct AsyncIORafReadArg {
     ~AsyncIORafReadArg() = default;
 };
 
-static napi_value ReadExec(napi_env env, NFuncArg &funcArg, RandomAccessFileEntity* rafEntity)
+static napi_value ReadExec(napi_env env, NFuncArg& funcArg, RandomAccessFileEntity* rafEntity)
 {
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t offset = 0;
     tie(succ, buf, len, offset) = CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
@@ -215,8 +214,8 @@ static napi_value ReadExec(napi_env env, NFuncArg &funcArg, RandomAccessFileEnti
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(readProcedureName, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -233,7 +232,7 @@ napi_value RandomAccessFileNExporter::Read(napi_env env, napi_callback_info info
         NError(EINVAL).ThrowErr(env);
         return nullptr;
     }
-    auto[succ, rafEntity] = GetRAFEntity(env, funcArg.GetThisVar());
+    auto [succ, rafEntity] = GetRAFEntity(env, funcArg.GetThisVar());
     if (!succ) {
         HILOGE("Failed to get entity of RandomAccessFile");
         NError(EIO).ThrowErr(env);
@@ -280,10 +279,10 @@ struct AsyncIORafWriteArg {
     ~AsyncIORafWriteArg() = default;
 };
 
-static napi_value WriteExec(napi_env env, NFuncArg &funcArg, RandomAccessFileEntity* rafEntity)
+static napi_value WriteExec(napi_env env, NFuncArg& funcArg, RandomAccessFileEntity* rafEntity)
 {
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t offset = 0;
     tie(succ, ignore, buf, len, offset) =
@@ -325,8 +324,8 @@ static napi_value WriteExec(napi_env env, NFuncArg &funcArg, RandomAccessFileEnt
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(writeProcedureName, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -343,7 +342,7 @@ napi_value RandomAccessFileNExporter::Write(napi_env env, napi_callback_info inf
         NError(EINVAL).ThrowErr(env);
         return nullptr;
     }
-    auto[succ, rafEntity] = GetRAFEntity(env, funcArg.GetThisVar());
+    auto [succ, rafEntity] = GetRAFEntity(env, funcArg.GetThisVar());
     if (!succ) {
         HILOGE("Failed to get entity of RandomAccessFile");
         NError(EIO).ThrowErr(env);
@@ -354,8 +353,8 @@ napi_value RandomAccessFileNExporter::Write(napi_env env, napi_callback_info inf
 
 static NError CloseFd(int fd)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> close_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> close_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!close_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -419,12 +418,12 @@ napi_value RandomAccessFileNExporter::Constructor(napi_env env, napi_callback_in
     return funcArg.GetThisVar();
 }
 
-static napi_value CreateStream(napi_env env, const string &streamName, RandomAccessFileEntity *rafEntity, int flags)
+static napi_value CreateStream(napi_env env, const string& streamName, RandomAccessFileEntity* rafEntity, int flags)
 {
     auto dstFd = dup(rafEntity->fd.get()->GetFD());
     if (dstFd < 0) {
         HILOGE("Failed to get valid fd, fail reason: %{public}s, fd: %{public}d", strerror(errno),
-               rafEntity->fd.get()->GetFD());
+            rafEntity->fd.get()->GetFD());
         NError(errno).ThrowErr(env);
         return nullptr;
     }
@@ -459,7 +458,7 @@ static napi_value CreateStream(napi_env env, const string &streamName, RandomAcc
         options.AddProp("mode", NVal::CreateInt32(env, flags).val_);
     }
 
-    napi_value argv[NARG_CNT::TWO] = {filePath, options.val_};
+    napi_value argv[NARG_CNT::TWO] = { filePath, options.val_ };
     napi_status status = napi_new_instance(env, constructor, NARG_CNT::TWO, argv, &streamObj);
     if (status != napi_ok) {
         HILOGE("create stream obj fail");
@@ -539,8 +538,8 @@ bool RandomAccessFileNExporter::Export()
     string className = GetClassName();
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className,
-        RandomAccessFileNExporter::Constructor, move(props));
+    tie(succ, classValue) =
+        NClass::DefineClass(exports_.env_, className, RandomAccessFileNExporter::Constructor, move(props));
     if (!succ) {
         HILOGE("INNER BUG. Failed to define class");
         NError(EIO).ThrowErr(exports_.env_);

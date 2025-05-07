@@ -22,7 +22,6 @@
 #include "window_option.h"
 #include "image_type.h"
 
-
 using namespace std;
 using namespace OHOS;
 using namespace Media;
@@ -30,15 +29,11 @@ using namespace PlayerTestParam;
 
 namespace OHOS {
 namespace Media {
-AVMetadataFetchFrameAtTimeFuzzer::AVMetadataFetchFrameAtTimeFuzzer()
-{
-}
+AVMetadataFetchFrameAtTimeFuzzer::AVMetadataFetchFrameAtTimeFuzzer() {}
 
-AVMetadataFetchFrameAtTimeFuzzer::~AVMetadataFetchFrameAtTimeFuzzer()
-{
-}
+AVMetadataFetchFrameAtTimeFuzzer::~AVMetadataFetchFrameAtTimeFuzzer() {}
 
-bool AVMetadataFetchFrameAtTimeFuzzer::FuzzAVMetadataFetchFrameAtTime(uint8_t *data, size_t size)
+bool AVMetadataFetchFrameAtTimeFuzzer::FuzzAVMetadataFetchFrameAtTime(uint8_t* data, size_t size)
 {
     constexpr int32_t AV_METADATA_QUERY_OPTION_LIST = 4;
     constexpr int32_t AV_COLOR_FORMAT_LIST = 11;
@@ -54,33 +49,19 @@ bool AVMetadataFetchFrameAtTimeFuzzer::FuzzAVMetadataFetchFrameAtTime(uint8_t *d
         return false;
     }
 
-    int32_t avMetadataQueryOption[AV_METADATA_QUERY_OPTION_LIST] {
-        AV_META_QUERY_NEXT_SYNC,
-        AV_META_QUERY_PREVIOUS_SYNC,
-        AV_META_QUERY_CLOSEST_SYNC,
-        AV_META_QUERY_CLOSEST
-    };
+    int32_t avMetadataQueryOption[AV_METADATA_QUERY_OPTION_LIST] { AV_META_QUERY_NEXT_SYNC, AV_META_QUERY_PREVIOUS_SYNC,
+        AV_META_QUERY_CLOSEST_SYNC, AV_META_QUERY_CLOSEST };
 
     int32_t option = avMetadataQueryOption[ProduceRandomNumberCrypt() % AV_METADATA_QUERY_OPTION_LIST];
-    PixelFormat colorFormats[AV_COLOR_FORMAT_LIST] {
-        PixelFormat::UNKNOWN,
-        PixelFormat::ARGB_8888,
-        PixelFormat::RGB_565,
-        PixelFormat::RGBA_8888,
-        PixelFormat::BGRA_8888,
-        PixelFormat::RGB_888,
-        PixelFormat::ALPHA_8,
-        PixelFormat::RGBA_F16,
-        PixelFormat::NV21,
-        PixelFormat::NV12,
-        PixelFormat::CMYK
-    };
+    PixelFormat colorFormats[AV_COLOR_FORMAT_LIST] { PixelFormat::UNKNOWN, PixelFormat::ARGB_8888, PixelFormat::RGB_565,
+        PixelFormat::RGBA_8888, PixelFormat::BGRA_8888, PixelFormat::RGB_888, PixelFormat::ALPHA_8,
+        PixelFormat::RGBA_F16, PixelFormat::NV21, PixelFormat::NV12, PixelFormat::CMYK };
     PixelFormat colorFormat = colorFormats[ProduceRandomNumberCrypt() % AV_COLOR_FORMAT_LIST];
 
-    struct PixelMapParams pixelMapParams = {ProduceRandomNumberCrypt(), ProduceRandomNumberCrypt(), colorFormat};
-    
+    struct PixelMapParams pixelMapParams = { ProduceRandomNumberCrypt(), ProduceRandomNumberCrypt(), colorFormat };
+
     std::shared_ptr<PixelMap> retFetchFrameAtTime =
-        avmetadata->FetchFrameAtTime(*reinterpret_cast<int64_t *>(data), option, pixelMapParams);
+        avmetadata->FetchFrameAtTime(*reinterpret_cast<int64_t*>(data), option, pixelMapParams);
 
     if (retFetchFrameAtTime != 0) {
         avmetadata->Release();
@@ -89,9 +70,9 @@ bool AVMetadataFetchFrameAtTimeFuzzer::FuzzAVMetadataFetchFrameAtTime(uint8_t *d
     avmetadata->Release();
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestAVMetadataFetchFrameAtTime(uint8_t *data, size_t size)
+bool FuzzTestAVMetadataFetchFrameAtTime(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return 0;
@@ -103,10 +84,10 @@ bool FuzzTestAVMetadataFetchFrameAtTime(uint8_t *data, size_t size)
     AVMetadataFetchFrameAtTimeFuzzer metadata;
     return metadata.FuzzAVMetadataFetchFrameAtTime(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestAVMetadataFetchFrameAtTime(data, size);

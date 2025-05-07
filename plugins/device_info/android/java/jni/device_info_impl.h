@@ -26,7 +26,7 @@ public:
     DeviceInfoImpl() = default;
     ~DeviceInfoImpl() override = default;
 
-    const std::string GetDeviceInfo(int id, const std::string &defValue) override;
+    const std::string GetDeviceInfo(int id, const std::string& defValue) override;
     int GetDeviceInfo(int id, int defValue) override;
 };
 } // namespace OHOS::Plugin

@@ -71,7 +71,7 @@ double ConvertToDouble(const shared_ptr<JsRuntime>& runtime, const shared_ptr<Js
     return value->ToDouble(runtime);
 }
 
-}
+} // namespace
 
 shared_ptr<JsValue> Combine(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& thisObj,
     const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
@@ -274,7 +274,7 @@ shared_ptr<JsValue> SetPolyToPoly(const shared_ptr<JsRuntime>& runtime, const sh
     }
     int32_t srcIndex = argv[0]->GetProperty(runtime, "srcIndex")->ToInt32(runtime);
     int32_t dstIndex = argv[0]->GetProperty(runtime, "dstIndex")->ToInt32(runtime);
-    int32_t pointCount = srcJsValue->GetArrayLength(runtime)/2;
+    int32_t pointCount = srcJsValue->GetArrayLength(runtime) / 2;
     if (pointCountJSValue->IsInt32(runtime)) {
         pointCount = pointCountJSValue->ToInt32(runtime);
     }

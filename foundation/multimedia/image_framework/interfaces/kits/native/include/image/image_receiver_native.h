@@ -73,7 +73,7 @@ typedef struct OH_ImageReceiverOptions OH_ImageReceiverOptions;
  *
  * @since 12
  */
-typedef void (*OH_ImageReceiver_OnCallback)(OH_ImageReceiverNative *receiver);
+typedef void (*OH_ImageReceiver_OnCallback)(OH_ImageReceiverNative* receiver);
 
 /**
  * @brief Creates an <b>OH_ImageReceiverOptions</b> object at the application layer.
@@ -84,7 +84,7 @@ typedef void (*OH_ImageReceiver_OnCallback)(OH_ImageReceiverNative *receiver);
  * returns {@link Image_ErrorCode} IMAGE_ALLOC_FAILED - if alloc failed.
  * @since 12
  */
-Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions **options);
+Image_ErrorCode OH_ImageReceiverOptions_Create(OH_ImageReceiverOptions** options);
 
 /**
  * @brief Get size of an {@link OH_ImageReceiverOptions} object.

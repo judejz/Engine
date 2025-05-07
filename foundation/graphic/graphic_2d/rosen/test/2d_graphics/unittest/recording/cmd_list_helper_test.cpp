@@ -201,8 +201,8 @@ HWTEST_F(CmdListHelperTest, AddVerticesToCmdList, TestSize.Level1)
     int indexCount = 0;
     int vertexCount = 1;
     Drawing::BuilderFlags flags = Drawing::BuilderFlags::HAS_COLORS_BUILDER_FLAG;
-    Vertices::Builder build(Drawing::VertexMode::TRIANGLESSTRIP_VERTEXMODE,
-                            vertexCount, indexCount, static_cast<uint32_t>(flags));
+    Vertices::Builder build(
+        Drawing::VertexMode::TRIANGLESSTRIP_VERTEXMODE, vertexCount, indexCount, static_cast<uint32_t>(flags));
 
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     auto handle = CmdListHelper::AddVerticesToCmdList(*cmdList, *build.Detach());
@@ -219,12 +219,12 @@ HWTEST_F(CmdListHelperTest, AddVerticesToCmdList, TestSize.Level1)
 HWTEST_F(CmdListHelperTest, ImageObject, TestSize.Level1)
 {
     class ImageObject : public Drawing::ExtendImageObject {
-        public:
+    public:
         ImageObject() = default;
         ~ImageObject() override {};
-        
-        void Playback(Canvas& canvas, const Rect& rect,
-            const SamplingOptions& sampling, bool isBackground = false) override {};
+
+        void Playback(
+            Canvas& canvas, const Rect& rect, const SamplingOptions& sampling, bool isBackground = false) override {};
     };
     std::shared_ptr<ExtendImageObject> object = std::make_shared<ImageObject>();
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
@@ -242,12 +242,11 @@ HWTEST_F(CmdListHelperTest, ImageObject, TestSize.Level1)
 HWTEST_F(CmdListHelperTest, ImageBaseObj, TestSize.Level1)
 {
     class ImageBaseObj : public Drawing::ExtendImageBaseObj {
-        public:
+    public:
         ImageBaseObj() = default;
         ~ImageBaseObj() override {};
-        
-        void Playback(Canvas& canvas, const Rect& rect,
-            const SamplingOptions& sampling) override {};
+
+        void Playback(Canvas& canvas, const Rect& rect, const SamplingOptions& sampling) override {};
     };
     std::shared_ptr<ExtendImageBaseObj> object = std::make_shared<ImageBaseObj>();
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
@@ -279,7 +278,7 @@ HWTEST_F(CmdListHelperTest, Symbol, TestSize.Level1)
  */
 HWTEST_F(CmdListHelperTest, SymbolLayers, TestSize.Level1)
 {
-    DrawingSymbolLayers symbolLayers{};
+    DrawingSymbolLayers symbolLayers {};
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     auto handle = CmdListHelper::AddSymbolLayersToCmdList(*cmdList, symbolLayers);
     DrawingSymbolLayers obj = CmdListHelper::GetSymbolLayersFromCmdList(*cmdList, handle);
@@ -288,7 +287,7 @@ HWTEST_F(CmdListHelperTest, SymbolLayers, TestSize.Level1)
     symbolLayers.layers.emplace_back(layers);
     DrawingRenderGroup group;
     symbolLayers.renderGroups.push_back(group);
-    
+
     handle = CmdListHelper::AddSymbolLayersToCmdList(*cmdList, symbolLayers);
     obj = CmdListHelper::GetSymbolLayersFromCmdList(*cmdList, handle);
     EXPECT_EQ(obj.symbolGlyphId, 0);
@@ -479,7 +478,7 @@ HWTEST_F(CmdListHelperTest, AllSurfaceBuffer, TestSize.Level1)
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     std::vector<sptr<SurfaceBuffer>> objectList;
     uint32_t id = cmdList->GetAllSurfaceBuffer(objectList);
-    
+
     auto cmdList1 = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     id = cmdList1->SetupSurfaceBuffer(objectList);
     EXPECT_EQ(id, 0);
@@ -583,7 +582,7 @@ HWTEST_F(CmdListHelperTest, Image, TestSize.Level1)
     handle.offset = TEST_INVALIED_ID;
     sptr = cmdList->GetImage(handle);
     EXPECT_EQ(sptr, nullptr);
-    
+
     Bitmap bmp;
     BitmapFormat format { COLORTYPE_RGBA_8888, ALPHATYPE_OPAQUE };
     bmp.Build(10, 10, format);
@@ -605,7 +604,7 @@ HWTEST_F(CmdListHelperTest, SetUpBitmapData, TestSize.Level1)
 {
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     char str[TEST_MEM_SIZE];
-    bool set = cmdList->SetUpBitmapData(static_cast<void *>(str), TEST_MEM_SIZE);
+    bool set = cmdList->SetUpBitmapData(static_cast<void*>(str), TEST_MEM_SIZE);
     EXPECT_EQ(set, true);
 }
 
@@ -620,7 +619,7 @@ HWTEST_F(CmdListHelperTest, AllObject, TestSize.Level1)
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     std::vector<std::shared_ptr<ExtendImageObject>> objectList;
     uint32_t id = cmdList->GetAllObject(objectList);
-    
+
     auto cmdList1 = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     id = cmdList1->SetupObject(objectList);
     EXPECT_EQ(id, 0);
@@ -637,7 +636,7 @@ HWTEST_F(CmdListHelperTest, AllBaseObj, TestSize.Level1)
     auto cmdList = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     std::vector<std::shared_ptr<ExtendImageBaseObj>> objectList;
     uint32_t id = cmdList->GetAllBaseObj(objectList);
-    
+
     auto cmdList1 = DrawCmdList::CreateFromData({ nullptr, 0 }, false);
     id = cmdList1->SetupBaseObj(objectList);
     EXPECT_EQ(id, 0);

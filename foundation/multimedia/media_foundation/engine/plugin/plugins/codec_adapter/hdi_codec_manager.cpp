@@ -44,7 +44,7 @@ HdiCodecManager::~HdiCodecManager()
 }
 
 int32_t HdiCodecManager::CreateComponent(const Plugin::Any& component, uint32_t& id, const std::string& name,
-                                         const Plugin::Any& appData, const Plugin::Any& callbacks)
+    const Plugin::Any& appData, const Plugin::Any& callbacks)
 {
     MEDIA_LOG_I("CreateComponent Start");
     if (!mgr_) {
@@ -53,7 +53,7 @@ int32_t HdiCodecManager::CreateComponent(const Plugin::Any& component, uint32_t&
     }
     auto codecComponent = Plugin::AnyCast<CodecComponentType**>(component);
     FALSE_RETURN_V_MSG(codecComponent != nullptr, HDF_FAILURE, "component is nullptr");
-    return mgr_->CreateComponent(codecComponent, &id, const_cast<char *>(name.c_str()),
+    return mgr_->CreateComponent(codecComponent, &id, const_cast<char*>(name.c_str()),
         Plugin::AnyCast<int64_t>(appData), Plugin::AnyCast<CodecCallbackType*>(callbacks));
 }
 
@@ -77,8 +77,8 @@ Status HdiCodecManager::RegisterCodecPlugins(const std::shared_ptr<OHOS::Media::
     for (auto codecCapability : codecCapabilitys_) {
         if (codecCapability.pluginType != PluginType::VIDEO_DECODER &&
             codecCapability.pluginType != PluginType::VIDEO_ENCODER) {
-            MEDIA_LOG_W("Plugin does not belong to video codec, pluginType: " PUBLIC_LOG_D32,
-                        codecCapability.pluginType);
+            MEDIA_LOG_W(
+                "Plugin does not belong to video codec, pluginType: " PUBLIC_LOG_D32, codecCapability.pluginType);
             continue;
         }
         CodecPluginDef def;
@@ -89,7 +89,7 @@ Status HdiCodecManager::RegisterCodecPlugins(const std::shared_ptr<OHOS::Media::
         def.inCaps = codecCapability.inCaps;
         def.outCaps = codecCapability.outCaps;
         auto pluginMime = codecCapability.pluginMime;
-        def.creator = [pluginMime] (const std::string& name) -> std::shared_ptr<CodecPlugin> {
+        def.creator = [pluginMime](const std::string& name) -> std::shared_ptr<CodecPlugin> {
             return std::make_shared<HdiCodecAdapter>(name, pluginMime);
         };
         if (reg->AddPlugin(def) != Status::OK) {
@@ -134,7 +134,7 @@ void HdiCodecManager::AddHdiCap(const CodecCompCapability& hdiCap)
         if (pluginType == PluginType::VIDEO_DECODER) {
             incapBuilder.SetMime(mime);
             if (mime == MEDIA_MIME_VIDEO_H264 || mime == MEDIA_MIME_VIDEO_H265) {
-                incapBuilder.SetVideoBitStreamFormatList({VideoBitStreamFormat::ANNEXB});
+                incapBuilder.SetVideoBitStreamFormatList({ VideoBitStreamFormat::ANNEXB });
             }
             outcapBuilder.SetMime(MEDIA_MIME_VIDEO_RAW);
             outcapBuilder.SetVideoPixelFormatList(GetCodecFormats(hdiCap.port.video));

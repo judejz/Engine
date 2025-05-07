@@ -121,8 +121,8 @@ HWTEST_F(TlsCertificateTest, CaFromData, TestSize.Level2)
     TLSCertificate tlsCertificate = TLSCertificate(CA_CRT_FILE, CA_CERT);
     bool isFilePath = tlsCertificate.CertificateFromData(CA_CRT_FILE, CA_CERT);
 
-    BIO *bio = BIO_new_mem_buf(CA_CRT_FILE, -1);
-    X509 *x509Ca = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
+    BIO* bio = BIO_new_mem_buf(CA_CRT_FILE, -1);
+    X509* x509Ca = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
     BIO_free(bio);
     bool setLocalCertRawData = tlsCertificate.SetLocalCertRawData(x509Ca);
     EXPECT_TRUE(setLocalCertRawData);
@@ -139,8 +139,8 @@ HWTEST_F(TlsCertificateTest, CaFromData, TestSize.Level2)
     bool localCertToString = tlsCertificate.LocalCertToString(x509Ca);
     EXPECT_TRUE(localCertToString);
 
-    BIO *bioCrt = BIO_new_mem_buf(CLIENT_FILE, -1);
-    X509 *x509Crt = PEM_read_bio_X509(bioCrt, nullptr, nullptr, nullptr);
+    BIO* bioCrt = BIO_new_mem_buf(CLIENT_FILE, -1);
+    X509* x509Crt = PEM_read_bio_X509(bioCrt, nullptr, nullptr, nullptr);
     BIO_free(bioCrt);
     bool analysisCert = tlsCertificate.AnalysisCertificate(CertType::LOCAL_CERT, x509Crt);
     EXPECT_TRUE(analysisCert);
@@ -152,7 +152,7 @@ HWTEST_F(TlsCertificateTest, CaFromData, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, AnalysisCertificateTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.AnalysisCertificate(CertType::LOCAL_CERT, x509);
     EXPECT_FALSE(ret);
 }
@@ -160,7 +160,7 @@ HWTEST_F(TlsCertificateTest, AnalysisCertificateTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, CaCertToStringTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.CaCertToString(x509);
     EXPECT_FALSE(ret);
 }
@@ -168,7 +168,7 @@ HWTEST_F(TlsCertificateTest, CaCertToStringTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, LocalCertToStringTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.LocalCertToString(x509);
     EXPECT_FALSE(ret);
 }
@@ -176,7 +176,7 @@ HWTEST_F(TlsCertificateTest, LocalCertToStringTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, SetX509VersionTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.SetX509Version(x509);
     EXPECT_FALSE(ret);
 }
@@ -184,7 +184,7 @@ HWTEST_F(TlsCertificateTest, SetX509VersionTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, SetSerialNumberTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.SetSerialNumber(x509);
     EXPECT_FALSE(ret);
 }
@@ -192,7 +192,7 @@ HWTEST_F(TlsCertificateTest, SetSerialNumberTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, SetNotValidTimeTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.SetNotValidTime(x509);
     EXPECT_FALSE(ret);
 }
@@ -200,7 +200,7 @@ HWTEST_F(TlsCertificateTest, SetNotValidTimeTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, SetSignatureAlgorithmTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.SetSignatureAlgorithm(x509);
     EXPECT_FALSE(ret);
 }
@@ -208,7 +208,7 @@ HWTEST_F(TlsCertificateTest, SetSignatureAlgorithmTest, TestSize.Level2)
 HWTEST_F(TlsCertificateTest, SetLocalCertRawDataTest, TestSize.Level2)
 {
     TLSCertificate tlsCertificate = TLSCertificate(CLIENT_FILE, LOCAL_CERT);
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     bool ret = tlsCertificate.SetLocalCertRawData(x509);
     EXPECT_FALSE(ret);
 }

@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class RosenFontManager : public FontManager {
-DECLARE_ACE_TYPE(RosenFontManager, FontManager);
+    DECLARE_ACE_TYPE(RosenFontManager, FontManager);
 
 public:
     RosenFontManager() = default;

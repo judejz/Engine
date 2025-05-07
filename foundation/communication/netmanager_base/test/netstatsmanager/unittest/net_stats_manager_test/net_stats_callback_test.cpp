@@ -36,7 +36,7 @@ void NetStatsCallbackTest::WaitFor(int32_t timeoutSecond)
     cv_.wait_for(callbackLock, std::chrono::seconds(timeoutSecond));
 }
 
-int32_t NetStatsCallbackTest::NetIfaceStatsChanged(const std::string &iface)
+int32_t NetStatsCallbackTest::NetIfaceStatsChanged(const std::string& iface)
 {
     NETMGR_LOG_D("unittest NetIfaceStatsChanged, iface[%{public}s]", iface.c_str());
 
@@ -46,7 +46,7 @@ int32_t NetStatsCallbackTest::NetIfaceStatsChanged(const std::string &iface)
     return 0;
 }
 
-int32_t NetStatsCallbackTest::NetUidStatsChanged(const std::string &iface, uint32_t uid)
+int32_t NetStatsCallbackTest::NetUidStatsChanged(const std::string& iface, uint32_t uid)
 {
     NETMGR_LOG_D("unittest NetIfaceStatsChanged, iface[%{public}s], uid[%{public}d]", iface.c_str(), uid);
     iface_ = iface;

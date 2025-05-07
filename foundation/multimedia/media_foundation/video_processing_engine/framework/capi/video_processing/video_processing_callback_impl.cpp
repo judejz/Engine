@@ -26,7 +26,7 @@ VideoProcessing_ErrorCode VideoProcessing_Callback::Create(VideoProcessing_Callb
         return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
     }
 
-    *instance = new(std::nothrow) VideoProcessing_Callback();
+    *instance = new (std::nothrow) VideoProcessing_Callback();
     if (*instance == nullptr) {
         VPE_LOGE("Out of memory!");
         return VIDEO_PROCESSING_ERROR_NO_MEMORY;

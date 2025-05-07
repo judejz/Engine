@@ -73,12 +73,10 @@ enum AuthCtrlCmdid {
     AUTH_CTRL_MAX_NR
 };
 
-#define BASIC_AUTH_CTRL_OPERATION \
-    _IOWR(AUTH_CTRL_IPC_MAGIC, BASIC_AUTH_CTRL, struct AuthCtrlData)
+#define BASIC_AUTH_CTRL_OPERATION _IOWR(AUTH_CTRL_IPC_MAGIC, BASIC_AUTH_CTRL, struct AuthCtrlData)
 
 #ifdef QOS_EXT_ENABLE
-#define ENHANCE_AUTH_CTRL_OPERATION \
-    _IOWR(AUTH_CTRL_IPC_MAGIC, ENHANCE_AUTH_CTRL, struct AuthCtrlData)
+#define ENHANCE_AUTH_CTRL_OPERATION _IOWR(AUTH_CTRL_IPC_MAGIC, ENHANCE_AUTH_CTRL, struct AuthCtrlData)
 #endif
 
 /*
@@ -129,17 +127,14 @@ enum QosPolicyType {
     QOS_POLICY_MAX_NR,
 };
 
-#define QOS_FLAG_NICE               0X01
-#define QOS_FLAG_LATENCY_NICE       0X02
-#define QOS_FLAG_UCLAMP             0x04
-#define QOS_FLAG_RT                 0x08
+#define QOS_FLAG_NICE 0X01
+#define QOS_FLAG_LATENCY_NICE 0X02
+#define QOS_FLAG_UCLAMP 0x04
+#define QOS_FLAG_RT 0x08
 
-#define QOS_FLAG_ALL    (QOS_FLAG_NICE          | \
-            QOS_FLAG_LATENCY_NICE       | \
-            QOS_FLAG_UCLAMP     | \
-            QOS_FLAG_RT)
+#define QOS_FLAG_ALL (QOS_FLAG_NICE | QOS_FLAG_LATENCY_NICE | QOS_FLAG_UCLAMP | QOS_FLAG_RT)
 
-#define SCHED_RESET_ON_FORK         0x40000000
+#define SCHED_RESET_ON_FORK 0x40000000
 
 struct QosPolicyDatas {
     int policyType;
@@ -147,31 +142,24 @@ struct QosPolicyDatas {
     struct QosPolicyData policys[NR_QOS];
 };
 
-enum QosCtrlCmdid {
-    QOS_CTRL = 1,
-    QOS_POLICY = 2,
-    QOS_CTRL_MAX_NR
-};
+enum QosCtrlCmdid { QOS_CTRL = 1, QOS_POLICY = 2, QOS_CTRL_MAX_NR };
 
-#define QOS_CTRL_BASIC_OPERATION \
-    _IOWR(QOS_CTRL_IPC_MAGIC, QOS_CTRL, struct QosCtrlData)
-#define QOS_CTRL_POLICY_OPERATION \
-    _IOWR(QOS_CTRL_IPC_MAGIC, QOS_POLICY, struct QosPolicyDatas)
+#define QOS_CTRL_BASIC_OPERATION _IOWR(QOS_CTRL_IPC_MAGIC, QOS_CTRL, struct QosCtrlData)
+#define QOS_CTRL_POLICY_OPERATION _IOWR(QOS_CTRL_IPC_MAGIC, QOS_POLICY, struct QosPolicyDatas)
 
 /*
  * RTG
  */
-#define AF_RTG_ALL          0x1fff
-#define AF_RTG_DELEGATED    0x1fff
+#define AF_RTG_ALL 0x1fff
+#define AF_RTG_DELEGATED 0x1fff
 
 struct RtgEnableData {
     int enable;
     int len;
-    char *data;
+    char* data;
 };
 
-#define CMD_ID_SET_ENABLE \
-    _IOWR(RTG_SCHED_IPC_MAGIC, SET_RTG_ENABLE, struct RtgEnableData)
+#define CMD_ID_SET_ENABLE _IOWR(RTG_SCHED_IPC_MAGIC, SET_RTG_ENABLE, struct RtgEnableData)
 
 /*
  * interface
@@ -187,9 +175,9 @@ int QosApply(unsigned int level);
 int QosApplyForOther(unsigned int level, int tid);
 int QosLeave(void);
 int QosLeaveForOther(int tid);
-int QosPolicySet(const struct QosPolicyDatas *policyDatas);
-int QosGet(int &level);
-int QosGetForOther(int tid, int &level);
+int QosPolicySet(const struct QosPolicyDatas* policyDatas);
+int QosGet(int& level);
+int QosGetForOther(int tid, int& level);
 
 #ifdef __cplusplus
 }

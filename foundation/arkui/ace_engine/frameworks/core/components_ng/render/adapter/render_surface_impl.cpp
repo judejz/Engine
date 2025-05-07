@@ -22,7 +22,6 @@
 #include "base/utils/utils.h"
 #include "core/common/container.h"
 
-
 namespace OHOS::Ace::NG {
 
 RenderSurfaceImpl::~RenderSurfaceImpl()
@@ -38,9 +37,9 @@ void RenderSurfaceImpl::InitSurface()
     CHECK_NULL_VOID(container);
     auto uiTaskExecutor = SingleTaskExecutor::Make(container->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     auto errorCallback = [weak = WeakClaim(this), uiTaskExecutor](
-        const std::string& errorId, const std::string& param) {
-            uiTaskExecutor.PostTask([weak, errorId, param] {}, "ArkUIInitSurfaceError");
-        };
+                             const std::string& errorId, const std::string& param) {
+        uiTaskExecutor.PostTask([weak, errorId, param] {}, "ArkUIInitSurfaceError");
+    };
     extSurface_ = AceType::MakeRefPtr<ExtSurface>(container->GetPipelineContext(), errorCallback);
 
     extSurface_->Create([weak = WeakClaim(this), errorCallback](int64_t id) mutable {

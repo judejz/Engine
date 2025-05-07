@@ -28,8 +28,8 @@ namespace Media {
 namespace Pipeline {
 constexpr uint8_t PARAM_GET = 0x01;
 constexpr uint8_t PARAM_SET = 0x02;
-using PluginParaAllowedMap = std::map<Plugin::Tag,
-    std::pair<std::function<bool(Plugin::Tag, const Plugin::ValueType&)>, uint8_t>>;
+using PluginParaAllowedMap =
+    std::map<Plugin::Tag, std::pair<std::function<bool(Plugin::Tag, const Plugin::ValueType&)>, uint8_t>>;
 
 class PluginParameterTable {
 public:
@@ -44,7 +44,7 @@ private:
     void InitMuxerTable();
     void InitVideoTable();
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_FILTER_PLUGIN_SETTINGS_H

@@ -32,7 +32,6 @@
 namespace OHOS::Ace::Platform {
 
 class ACE_FORCE_EXPORT AceApplicationInfoImpl : public AceApplicationInfo {
-
 public:
     AceApplicationInfoImpl();
     ~AceApplicationInfoImpl() override;
@@ -42,14 +41,14 @@ public:
     void Initialize(JNIEnv* env, jobject info);
 
     void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-                   const std::string& keywordsAndValues) override;
+        const std::string& keywordsAndValues) override;
 
     void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override;
 
     bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override;
 
     std::string GetJsEngineParam(const std::string& key) const override;
-    
+
     double GetLifeTime() const override;
 
     void SetJsEngineParam(const std::string& key, const std::string& value);
@@ -61,7 +60,6 @@ public:
     }
 
 private:
-
     JniEnvironment::JavaGlobalRef object_;
     jmethodID changeLocale_ = nullptr;
     jmethodID getLocaleFallback_ = nullptr;

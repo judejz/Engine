@@ -61,13 +61,13 @@ typedef enum HWE_Kernel {
 typedef enum HWE_Kernel {
     KERNEL_TYPE_C = 0,
     KERNEL_TYPE_INTRINSICS,
-    KERNEL_TYPE_TOTAL  // total type number of kernel
+    KERNEL_TYPE_TOTAL // total type number of kernel
 } HWE_KernelType;
 #else
 typedef enum HWE_Kernel {
     KERNEL_TYPE_C = 0,
     KERNEL_TYPE_ASM,
-    KERNEL_TYPE_TOTAL  // total type number of kernel
+    KERNEL_TYPE_TOTAL // total type number of kernel
 } HWE_KernelType;
 #endif
 
@@ -87,7 +87,6 @@ HWE_KernelType HWE_DetectSimdCapibility(void);
 #endif
 #endif
 
-
 #if defined(_WIN32)
 #define HWE_SPIN_COUNT 0
 #define HWE_PTHREAD_MUTEX_INITIALIZER \
@@ -97,21 +96,21 @@ HWE_KernelType HWE_DetectSimdCapibility(void);
 
 typedef CRITICAL_SECTION HWE_PthreadMutex;
 typedef struct HWE_PthreadCond {
-    void *ptr;
+    void* ptr;
 } HWE_PthreadCond;
 typedef struct HWE_Pthread {
-    void *handle;
-    void *(*func)(void *arg);
-    void *arg;
-    void *ret;
+    void* handle;
+    void* (*func)(void* arg);
+    void* arg;
+    void* ret;
     signed char isInit;
 } HWE_Pthread;
 typedef struct HWE_Win32ThreadControl {
     HWE_PthreadMutex staticMutex;
-    void(WINAPI *condBroadcast)(HWE_PthreadCond *cond);
-    void(WINAPI *condInit)(HWE_PthreadCond *cond);
-    void(WINAPI *condSignal)(HWE_PthreadCond *cond);
-    BOOL(WINAPI *condWait)(HWE_PthreadCond *cond, HWE_PthreadMutex *mutex, DWORD milliseconds);
+    void(WINAPI* condBroadcast)(HWE_PthreadCond* cond);
+    void(WINAPI* condInit)(HWE_PthreadCond* cond);
+    void(WINAPI* condSignal)(HWE_PthreadCond* cond);
+    BOOL(WINAPI* condWait)(HWE_PthreadCond* cond, HWE_PthreadMutex* mutex, DWORD milliseconds);
 } HWE_Win32ThreadControl;
 typedef struct HWE_Win32Cond {
     HWE_PthreadMutex mtxBroadcast;
@@ -122,15 +121,15 @@ typedef struct HWE_Win32Cond {
     volatile int32_t isBroadcast;
 } HWE_Win32Cond;
 
-int32_t HWE_PthreadMutexInit(HWE_PthreadMutex *mutex);
-int32_t HWE_PthreadMutexLock(HWE_PthreadMutex *mutex);
-int32_t HWE_PthreadMutexUnLock(HWE_PthreadMutex *mutex);
-int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex *mutex);
-int32_t HWE_PthreadCondInit(HWE_PthreadCond *cond);
-int32_t HWE_PthreadCondDestroy(HWE_PthreadCond *cond);
-int32_t HWE_PthreadCondWait(HWE_PthreadCond *cond, HWE_PthreadMutex *mutex);
-int32_t HWE_PthreadCondSignal(HWE_PthreadCond *cond);
-int32_t HWE_PthreadCondBroadcast(HWE_PthreadCond *cond);
+int32_t HWE_PthreadMutexInit(HWE_PthreadMutex* mutex);
+int32_t HWE_PthreadMutexLock(HWE_PthreadMutex* mutex);
+int32_t HWE_PthreadMutexUnLock(HWE_PthreadMutex* mutex);
+int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex* mutex);
+int32_t HWE_PthreadCondInit(HWE_PthreadCond* cond);
+int32_t HWE_PthreadCondDestroy(HWE_PthreadCond* cond);
+int32_t HWE_PthreadCondWait(HWE_PthreadCond* cond, HWE_PthreadMutex* mutex);
+int32_t HWE_PthreadCondSignal(HWE_PthreadCond* cond);
+int32_t HWE_PthreadCondBroadcast(HWE_PthreadCond* cond);
 int32_t HWE_PthreadJoin(HWE_Pthread thread);
 #else
 typedef struct HWE_PthreadMutexType {
@@ -150,7 +149,7 @@ typedef struct HWE_PthreadType {
 
 // detect cpu simd capibility
 
-static HWE_INLINE int32_t HWE_PthreadMutexInit(HWE_PthreadMutex *mutex)
+static HWE_INLINE int32_t HWE_PthreadMutexInit(HWE_PthreadMutex* mutex)
 {
     int32_t ret = pthread_mutex_init(&mutex->mutex, nullptr);
     mutex->isInit = (ret == 0) ? TRUE : FALSE;
@@ -160,17 +159,17 @@ static HWE_INLINE int32_t HWE_PthreadMutexInit(HWE_PthreadMutex *mutex)
     return ret;
 }
 
-static HWE_INLINE int32_t HWE_PthreadMutexLock(HWE_PthreadMutex *mutex)
+static HWE_INLINE int32_t HWE_PthreadMutexLock(HWE_PthreadMutex* mutex)
 {
     return mutex->isInit ? pthread_mutex_lock(&mutex->mutex) : -1;
 }
 
-static HWE_INLINE int32_t HWE_PthreadMutexUnLock(HWE_PthreadMutex *mutex)
+static HWE_INLINE int32_t HWE_PthreadMutexUnLock(HWE_PthreadMutex* mutex)
 {
     return mutex->isInit ? pthread_mutex_unlock(&mutex->mutex) : -1;
 }
 
-static HWE_INLINE int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex *mutex)
+static HWE_INLINE int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex* mutex)
 {
     if (mutex->isInit) {
         mutex->isInit = 0;
@@ -181,7 +180,7 @@ static HWE_INLINE int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex *mutex)
     }
 }
 
-static HWE_INLINE int32_t HWE_PthreadCondInit(HWE_PthreadCond *cond)
+static HWE_INLINE int32_t HWE_PthreadCondInit(HWE_PthreadCond* cond)
 {
     int32_t ret = pthread_cond_init(&cond->cond, nullptr);
     cond->isInit = (ret == 0) ? TRUE : FALSE;
@@ -191,7 +190,7 @@ static HWE_INLINE int32_t HWE_PthreadCondInit(HWE_PthreadCond *cond)
     return ret;
 }
 
-static HWE_INLINE int32_t HWE_PthreadCondDestroy(HWE_PthreadCond *cond)
+static HWE_INLINE int32_t HWE_PthreadCondDestroy(HWE_PthreadCond* cond)
 {
     if (cond->isInit) {
         cond->isInit = 0;
@@ -202,17 +201,17 @@ static HWE_INLINE int32_t HWE_PthreadCondDestroy(HWE_PthreadCond *cond)
     }
 }
 
-static HWE_INLINE int32_t HWE_PthreadCondWait(HWE_PthreadCond *cond, HWE_PthreadMutex *mutex)
+static HWE_INLINE int32_t HWE_PthreadCondWait(HWE_PthreadCond* cond, HWE_PthreadMutex* mutex)
 {
     return (cond->isInit && mutex->isInit) ? pthread_cond_wait(&cond->cond, &mutex->mutex) : -1;
 }
 
-static HWE_INLINE int32_t HWE_PthreadCondSignal(HWE_PthreadCond *cond)
+static HWE_INLINE int32_t HWE_PthreadCondSignal(HWE_PthreadCond* cond)
 {
     return cond->isInit ? pthread_cond_signal(&cond->cond) : -1;
 }
 
-static HWE_INLINE int32_t HWE_PthreadCondBroadcast(HWE_PthreadCond *cond)
+static HWE_INLINE int32_t HWE_PthreadCondBroadcast(HWE_PthreadCond* cond)
 {
     return cond->isInit ? pthread_cond_broadcast(&cond->cond) : -1;
 }
@@ -230,16 +229,16 @@ static HWE_INLINE int32_t HWE_PthreadJoin(HWE_Pthread thread)
 
 #endif
 
-int32_t HWE_SetThreadAffinityMask(const HWE_Pthread *thread, uint32_t cpuNum, const uint32_t *cpuIdxArray);
-int32_t HWE_SetThreadPriority(const HWE_Pthread *thread, int32_t schedPriority);
+int32_t HWE_SetThreadAffinityMask(const HWE_Pthread* thread, uint32_t cpuNum, const uint32_t* cpuIdxArray);
+int32_t HWE_SetThreadPriority(const HWE_Pthread* thread, int32_t schedPriority);
 
-static HWE_INLINE void *HWE_Malloc(size_t size)
+static HWE_INLINE void* HWE_Malloc(size_t size)
 {
     if (size == 0 || size >= INT_MAX) {
         return nullptr;
     }
 
-    void *p = malloc(size);
+    void* p = malloc(size);
 
     if (p != nullptr) {
         RecordMallocMemCount();

@@ -33,8 +33,7 @@ bool NAPIUtils::JsonStringToNapiValues(napi_env env, const std::string& str, siz
     return true;
 }
 
-bool NAPIUtils::NapiValuesToJsonString(napi_env env, const size_t& argc,
-    const napi_value* argv, std::string& str)
+bool NAPIUtils::NapiValuesToJsonString(napi_env env, const size_t& argc, const napi_value* argv, std::string& str)
 {
     Json json = Json {};
     for (size_t i = 0; i < argc; i++) {

@@ -233,8 +233,7 @@ std::shared_ptr<AnimationUtils::InteractiveAnimation> AnimationUtils::CreateInte
     auto wrappedOnFinish = GetWrappedCallback(callback);
     Rosen::RSAnimationTimingProtocol timingProtocol;
     Rosen::RSAnimationTimingCurve curve;
-    interactiveAnimation->interactiveAnimation_ =
-        Rosen::RSInteractiveImplictAnimator::Create(timingProtocol, curve);
+    interactiveAnimation->interactiveAnimation_ = Rosen::RSInteractiveImplictAnimator::Create(timingProtocol, curve);
     CHECK_NULL_RETURN(interactiveAnimation->interactiveAnimation_, nullptr);
     if (addCallback) {
         interactiveAnimation->interactiveAnimation_->AddAnimation(addCallback);

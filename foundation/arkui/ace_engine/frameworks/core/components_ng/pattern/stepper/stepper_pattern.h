@@ -104,7 +104,7 @@ public:
 
     void OnColorConfigurationUpdate() override;
     void OnLanguageConfigurationUpdate() override;
-  
+
 private:
     void OnAttachToFrameNode() override;
     int32_t TotalCount() const;

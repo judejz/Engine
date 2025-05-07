@@ -135,45 +135,25 @@ void SetSymbolSpanId(ArkUINodeHandle node, ArkUI_Uint32 symbolId)
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::InitialSymbol(frameNode, symbolId);
 }
-}
+} // namespace
 
 namespace NodeModifier {
 const ArkUISymbolSpanModifier* GetSymbolSpanModifier()
 {
-    static const ArkUISymbolSpanModifier modifier = {
-        SetSymbolSpanFontColor,
-        ResetSymbolSpanFontColor,
-        SetSymbolSpanFontSize,
-        ResetSymbolSpanFontSize,
-        SetSymbolSpanFontWeightStr,
-        SetSymbolSpanFontWeight,
-        ResetSymbolSpanFontWeight,
-        SetSymbolSpanRenderingStrategy,
-        ResetSymbolSpanRenderingStrategy,
-        SetSymbolSpanEffectStrategy,
-        ResetSymbolSpanEffectStrategy,
-        SetSymbolSpanId
-    };
+    static const ArkUISymbolSpanModifier modifier = { SetSymbolSpanFontColor, ResetSymbolSpanFontColor,
+        SetSymbolSpanFontSize, ResetSymbolSpanFontSize, SetSymbolSpanFontWeightStr, SetSymbolSpanFontWeight,
+        ResetSymbolSpanFontWeight, SetSymbolSpanRenderingStrategy, ResetSymbolSpanRenderingStrategy,
+        SetSymbolSpanEffectStrategy, ResetSymbolSpanEffectStrategy, SetSymbolSpanId };
 
     return &modifier;
 }
 
 const CJUISymbolSpanModifier* GetCJUISymbolSpanModifier()
 {
-    static const CJUISymbolSpanModifier modifier = {
-        SetSymbolSpanFontColor,
-        ResetSymbolSpanFontColor,
-        SetSymbolSpanFontSize,
-        ResetSymbolSpanFontSize,
-        SetSymbolSpanFontWeightStr,
-        SetSymbolSpanFontWeight,
-        ResetSymbolSpanFontWeight,
-        SetSymbolSpanRenderingStrategy,
-        ResetSymbolSpanRenderingStrategy,
-        SetSymbolSpanEffectStrategy,
-        ResetSymbolSpanEffectStrategy,
-        SetSymbolSpanId
-    };
+    static const CJUISymbolSpanModifier modifier = { SetSymbolSpanFontColor, ResetSymbolSpanFontColor,
+        SetSymbolSpanFontSize, ResetSymbolSpanFontSize, SetSymbolSpanFontWeightStr, SetSymbolSpanFontWeight,
+        ResetSymbolSpanFontWeight, SetSymbolSpanRenderingStrategy, ResetSymbolSpanRenderingStrategy,
+        SetSymbolSpanEffectStrategy, ResetSymbolSpanEffectStrategy, SetSymbolSpanId };
 
     return &modifier;
 }

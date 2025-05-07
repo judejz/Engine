@@ -106,7 +106,7 @@ void JSInteractableView::JsOnKeyPreIme(const JSCallbackInfo& args)
     RefPtr<JsKeyFunction> JsOnPreImeEvent = AceType::MakeRefPtr<JsKeyFunction>(JSRef<JSFunc>::Cast(args[0]));
     auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onPreImeEvent = [execCtx = args.GetExecutionContext(), func = std::move(JsOnPreImeEvent), node = frameNode](
-                          KeyEventInfo& info) -> bool {
+                             KeyEventInfo& info) -> bool {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx, false);
         ACE_SCORING_EVENT("onKeyPreIme");
         PipelineContext::SetCallBackNode(node);
@@ -204,8 +204,7 @@ void JSInteractableView::JsOnClick(const JSCallbackInfo& info)
         ReportClickEvent(node);
 #endif
     };
-    auto onClick = [execCtx = info.GetExecutionContext(), func = jsOnClickFunc, node = weak](
-                       const ClickInfo* info) {
+    auto onClick = [execCtx = info.GetExecutionContext(), func = jsOnClickFunc, node = weak](const ClickInfo* info) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onClick");
         PipelineContext::SetCallBackNode(node);

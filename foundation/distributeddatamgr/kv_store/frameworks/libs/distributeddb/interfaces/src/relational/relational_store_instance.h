@@ -28,26 +28,26 @@ public:
     RelationalStoreInstance();
     ~RelationalStoreInstance() = default;
 
-    static RelationalStoreConnection *GetDatabaseConnection(const RelationalDBProperties &properties, int &errCode);
-    static RelationalStoreInstance *GetInstance();
+    static RelationalStoreConnection* GetDatabaseConnection(const RelationalDBProperties& properties, int& errCode);
+    static RelationalStoreInstance* GetInstance();
 
-    static int ReleaseDataBaseConnection(RelationalStoreConnection *connection);
+    static int ReleaseDataBaseConnection(RelationalStoreConnection* connection);
 
     // public for test mock
-    static IRelationalStore *GetDataBase(const RelationalDBProperties &properties, int &errCode);
+    static IRelationalStore* GetDataBase(const RelationalDBProperties& properties, int& errCode);
 
     void Dump(int fd);
+
 private:
+    IRelationalStore* OpenDatabase(const RelationalDBProperties& properties, int& errCode);
 
-    IRelationalStore *OpenDatabase(const RelationalDBProperties &properties, int &errCode);
+    void RemoveKvDBFromCache(const RelationalDBProperties& properties);
+    void SaveRelationalDBToCache(IRelationalStore* store, const RelationalDBProperties& properties);
 
-    void RemoveKvDBFromCache(const RelationalDBProperties &properties);
-    void SaveRelationalDBToCache(IRelationalStore *store, const RelationalDBProperties &properties);
+    void EnterDBOpenCloseProcess(const std::string& identifier);
+    void ExitDBOpenCloseProcess(const std::string& identifier);
 
-    void EnterDBOpenCloseProcess(const std::string &identifier);
-    void ExitDBOpenCloseProcess(const std::string &identifier);
-
-    static RelationalStoreInstance *instance_;
+    static RelationalStoreInstance* instance_;
     static std::mutex instanceLock_;
 
     std::string appId_;

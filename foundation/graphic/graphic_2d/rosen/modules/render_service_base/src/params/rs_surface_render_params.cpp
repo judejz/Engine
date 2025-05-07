@@ -381,8 +381,8 @@ void RSSurfaceRenderParams::OnSync(const std::unique_ptr<RSRenderParams>& target
     targetSurfaceParams->isSkipLayer_ = isSkipLayer_;
     targetSurfaceParams->isProtectedLayer_ = isProtectedLayer_;
     targetSurfaceParams->animateState_ = animateState_;
-    targetSurfaceParams->skipLayerIds_= skipLayerIds_;
-    targetSurfaceParams->securityLayerIds_= securityLayerIds_;
+    targetSurfaceParams->skipLayerIds_ = skipLayerIds_;
+    targetSurfaceParams->securityLayerIds_ = securityLayerIds_;
     targetSurfaceParams->protectedLayerIds_ = protectedLayerIds_;
     targetSurfaceParams->name_ = name_;
     targetSurfaceParams->surfaceCacheContentStatic_ = surfaceCacheContentStatic_;

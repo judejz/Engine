@@ -31,10 +31,10 @@ struct PlImageInfo {
 };
 
 struct PlImageBuffer {
-    void *buffer = nullptr;
+    void* buffer = nullptr;
     uint32_t bufferSize = 0;
     uint32_t dataSize = 0;
-    void *context = nullptr;
+    void* context = nullptr;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

@@ -61,8 +61,7 @@ JSRef<JSObject> JsGestureFunction::CreateGestureEvent(const GestureEvent& info)
     gestureInfoObj->SetProperty<double>(
         "velocity", PipelineBase::Px2VpWithCurrentDensity(info.GetVelocity().GetVelocityValue()));
     gestureInfoObj->SetPropertyObject(
-        "getModifierKeyState",
-        JSRef<JSFunc>::New<FunctionCallback>(NG::ArkTSUtils::JsGetModifierKeyState));
+        "getModifierKeyState", JSRef<JSFunc>::New<FunctionCallback>(NG::ArkTSUtils::JsGetModifierKeyState));
     gestureInfoObj->SetPropertyObject("fingerList", CreateFingerListArray(info));
     gestureInfoObj->SetProperty<double>("deviceId", info.GetDeviceId());
 
@@ -70,7 +69,7 @@ JSRef<JSObject> JsGestureFunction::CreateGestureEvent(const GestureEvent& info)
     gestureInfoObj->SetPropertyObject("target", target);
     gestureInfoObj->SetProperty<float>("axisVertical", info.GetVerticalAxis());
     gestureInfoObj->SetProperty<float>("axisHorizontal", info.GetHorizontalAxis());
-    gestureInfoObj->Wrap<GestureEvent>(const_cast<GestureEvent*> (&info));
+    gestureInfoObj->Wrap<GestureEvent>(const_cast<GestureEvent*>(&info));
     return gestureInfoObj;
 }
 
@@ -104,7 +103,7 @@ JSRef<JSObject> JsGestureFunction::CreateFingerInfo(const FingerInfo& fingerInfo
     JSRef<JSObject> fingerInfoObj = JSRef<JSObject>::New();
     const OHOS::Ace::Offset& globalLocation = fingerInfo.globalLocation_;
     const OHOS::Ace::Offset& localLocation = fingerInfo.localLocation_;
-    const OHOS::Ace::Offset& screenLocation  = fingerInfo.screenLocation_;
+    const OHOS::Ace::Offset& screenLocation = fingerInfo.screenLocation_;
     fingerInfoObj->SetProperty<int32_t>("id", fingerInfo.fingerId_);
     fingerInfoObj->SetProperty<double>("globalX", PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetX()));
     fingerInfoObj->SetProperty<double>("globalY", PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetY()));

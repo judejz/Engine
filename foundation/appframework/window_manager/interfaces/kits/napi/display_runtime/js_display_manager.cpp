@@ -75,18 +75,18 @@ static napi_value InitDisplayState(napi_env env)
         return nullptr;
     }
 
-    napi_set_named_property(env, objValue, "STATE_UNKNOWN",
-        CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_UNKNOWN)));
-    napi_set_named_property(env, objValue, "STATE_OFF",
-        CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_OFF)));
-    napi_set_named_property(env, objValue, "STATE_ON",
-        CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_ON)));
-    napi_set_named_property(env, objValue, "STATE_DOZE",
-        CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_DOZE)));
+    napi_set_named_property(
+        env, objValue, "STATE_UNKNOWN", CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_UNKNOWN)));
+    napi_set_named_property(
+        env, objValue, "STATE_OFF", CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_OFF)));
+    napi_set_named_property(
+        env, objValue, "STATE_ON", CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_ON)));
+    napi_set_named_property(
+        env, objValue, "STATE_DOZE", CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_DOZE)));
     napi_set_named_property(env, objValue, "STATE_DOZE_SUSPEND",
         CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_DOZE_SUSPEND)));
-    napi_set_named_property(env, objValue, "STATE_VR",
-        CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_VR)));
+    napi_set_named_property(
+        env, objValue, "STATE_VR", CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_VR)));
     napi_set_named_property(env, objValue, "STATE_ON_SUSPEND",
         CreateJsValue(env, static_cast<int32_t>(DisplayStateMode::STATE_ON_SUSPEND)));
     return objValue;
@@ -102,10 +102,10 @@ static napi_value InitOrientation(napi_env env)
         return nullptr;
     }
 
-    napi_set_named_property(env, obj, "PORTRAIT",
-        CreateJsValue(env, static_cast<uint32_t>(DisplayOrientation::PORTRAIT)));
-    napi_set_named_property(env, obj, "LANDSCAPE",
-        CreateJsValue(env, static_cast<uint32_t>(DisplayOrientation::LANDSCAPE)));
+    napi_set_named_property(
+        env, obj, "PORTRAIT", CreateJsValue(env, static_cast<uint32_t>(DisplayOrientation::PORTRAIT)));
+    napi_set_named_property(
+        env, obj, "LANDSCAPE", CreateJsValue(env, static_cast<uint32_t>(DisplayOrientation::LANDSCAPE)));
     napi_set_named_property(env, obj, "PORTRAIT_INVERTED",
         CreateJsValue(env, static_cast<uint32_t>(DisplayOrientation::PORTRAIT_INVERTED)));
     napi_set_named_property(env, obj, "LANDSCAPE_INVERTED",
@@ -151,14 +151,14 @@ static napi_value InitDisplayError(napi_env env)
 
     napi_set_named_property(env, obj, "DM_ERROR_INIT_DMS_PROXY_LOCKED",
         CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_INIT_DMS_PROXY_LOCKED)));
-    napi_set_named_property(env, obj, "DM_ERROR_IPC_FAILED",
-        CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_IPC_FAILED)));
+    napi_set_named_property(
+        env, obj, "DM_ERROR_IPC_FAILED", CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_IPC_FAILED)));
     napi_set_named_property(env, obj, "DM_ERROR_REMOTE_CREATE_FAILED",
         CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_REMOTE_CREATE_FAILED)));
-    napi_set_named_property(env, obj, "DM_ERROR_NULLPTR",
-        CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_NULLPTR)));
-    napi_set_named_property(env, obj, "DM_ERROR_INVALID_PARAM",
-        CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_INVALID_PARAM)));
+    napi_set_named_property(
+        env, obj, "DM_ERROR_NULLPTR", CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_NULLPTR)));
+    napi_set_named_property(
+        env, obj, "DM_ERROR_INVALID_PARAM", CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_INVALID_PARAM)));
     napi_set_named_property(env, obj, "DM_ERROR_WRITE_INTERFACE_TOKEN_FAILED",
         CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_WRITE_INTERFACE_TOKEN_FAILED)));
     napi_set_named_property(env, obj, "DM_ERROR_DEATH_RECIPIENT",
@@ -173,8 +173,8 @@ static napi_value InitDisplayError(napi_env env)
         CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_UNREGISTER_AGENT_FAILED)));
     napi_set_named_property(env, obj, "DM_ERROR_INVALID_CALLING",
         CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_INVALID_CALLING)));
-    napi_set_named_property(env, obj, "DM_ERROR_UNKNOWN",
-        CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_UNKNOWN)));
+    napi_set_named_property(
+        env, obj, "DM_ERROR_UNKNOWN", CreateJsValue(env, static_cast<int32_t>(DMError::DM_ERROR_UNKNOWN)));
     return obj;
 }
 
@@ -193,9 +193,9 @@ napi_value JsDisplayManagerInit(napi_env env, napi_value exportObj)
     napi_set_named_property(env, exportObj, "Orientation", InitOrientation(env));
     napi_set_named_property(env, exportObj, "DmErrorCode", InitDisplayErrorCode(env));
     napi_set_named_property(env, exportObj, "DMError", InitDisplayError(env));
-    BindNativeFunction(env, exportObj, "getDefaultDisplaySync",
-        "JsDisplayManager", JsDisplayManager::GetDefaultDisplaySync);
+    BindNativeFunction(
+        env, exportObj, "getDefaultDisplaySync", "JsDisplayManager", JsDisplayManager::GetDefaultDisplaySync);
     return CreateJsUndefined(env);
 }
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS

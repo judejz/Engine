@@ -35,10 +35,9 @@ namespace OHOS {
 namespace NetManagerStandard {
 class ProbeThread : public virtual RefBase, public std::enable_shared_from_this<ProbeThread> {
 public:
-
-    ProbeThread(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo,
-        std::shared_ptr<TinyCountDownLatch> latch, std::shared_ptr<TinyCountDownLatch> latchAll,
-        ProbeType probeType, std::string httpUrl, std::string httpsUrl);
+    ProbeThread(uint32_t netId, NetBearType bearType, const NetLinkInfo& netLinkInfo,
+        std::shared_ptr<TinyCountDownLatch> latch, std::shared_ptr<TinyCountDownLatch> latchAll, ProbeType probeType,
+        std::string httpUrl, std::string httpsUrl);
 
     /**
      * Destroy the ProbeThread
@@ -56,41 +55,41 @@ public:
      * Update global http proxy
      *
      */
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
+    void UpdateGlobalHttpProxy(const HttpProxy& httpProxy);
 
     /*
      * send http probe
-    */
+     */
     void SendHttpProbe(ProbeType probeType);
 
     /*
      * Get Http detection Result
-    */
+     */
     NetHttpProbeResult GetHttpProbeResult();
 
     /*
      * Get Https detection result
-    */
+     */
     NetHttpProbeResult GetHttpsProbeResult();
 
     /*
      * set detection without proxy
-    */
+     */
     void ProbeWithoutGlobalHttpProxy();
 
     /*
      * check http result whether portal or success
-    */
+     */
     bool IsConclusiveResult();
 
     /*
      * check whether thread is detecting
-    */
+     */
     bool IsDetecting();
 
     /*
      * get current probe type
-    */
+     */
     ProbeType GetProbeType();
 
 private:

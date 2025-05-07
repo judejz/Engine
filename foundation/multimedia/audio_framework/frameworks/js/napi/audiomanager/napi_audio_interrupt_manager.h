@@ -44,8 +44,8 @@ private:
     };
 
     static napi_value Construct(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
-    AudioSystemManager *audioSystemMngr_;
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
+    AudioSystemManager* audioSystemMngr_;
 
     napi_env env_;
 };

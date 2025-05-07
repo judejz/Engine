@@ -26,7 +26,7 @@
 
 using namespace OHOS::DistributedKv;
 namespace OHOS {
-void ClientDevFuzz(const std::string &strBase)
+void ClientDevFuzz(const std::string& strBase)
 {
     DeviceInfo clientDev;
     clientDev.deviceId = strBase;
@@ -38,7 +38,7 @@ void ClientDevFuzz(const std::string &strBase)
     ITypesUtil::Unmarshal(parcel, serverDev);
 }
 
-void EntryFuzz(const std::string &strBase)
+void EntryFuzz(const std::string& strBase)
 {
     Entry entryIn;
     entryIn.key = strBase;
@@ -49,7 +49,7 @@ void EntryFuzz(const std::string &strBase)
     ITypesUtil::Unmarshal(parcel, entryOut);
 }
 
-void BlobFuzz(const std::string &strBase)
+void BlobFuzz(const std::string& strBase)
 {
     Blob blobIn = strBase;
     MessageParcel parcel;
@@ -58,7 +58,7 @@ void BlobFuzz(const std::string &strBase)
     ITypesUtil::Unmarshal(parcel, blobOut);
 }
 
-void VecFuzz(const std::vector<uint8_t> &vec)
+void VecFuzz(const std::vector<uint8_t>& vec)
 {
     std::vector<uint8_t> vecIn(vec);
     MessageParcel parcel;
@@ -67,13 +67,10 @@ void VecFuzz(const std::vector<uint8_t> &vec)
     ITypesUtil::Unmarshal(parcel, vecOut);
 }
 
-void OptionsFuzz(const std::string &strBase)
+void OptionsFuzz(const std::string& strBase)
 {
     Options optionsIn = {
-        .createIfMissing = true,
-        .encrypt = false,
-        .autoSync = true,
-        .kvStoreType = KvStoreType::SINGLE_VERSION
+        .createIfMissing = true, .encrypt = false, .autoSync = true, .kvStoreType = KvStoreType::SINGLE_VERSION
     };
     optionsIn.area = EL1;
     optionsIn.baseDir = strBase;
@@ -92,7 +89,7 @@ void SyncPolicyFuzz(uint32_t base)
     ITypesUtil::Unmarshal(parcel, syncPolicyOut);
 }
 
-void ChangeNotificationFuzz(const std::string &strBase, bool boolBase)
+void ChangeNotificationFuzz(const std::string& strBase, bool boolBase)
 {
     Entry insert;
     Entry update;
@@ -137,7 +134,7 @@ void IntFuzz(size_t valBase)
     ITypesUtil::Unmarshal(parcel, uint64Out);
 }
 
-void StringFuzz(const std::string &strBase)
+void StringFuzz(const std::string& strBase)
 {
     MessageParcel parcel;
     std::string strIn = strBase;
@@ -146,7 +143,7 @@ void StringFuzz(const std::string &strBase)
     ITypesUtil::Unmarshal(parcel, strOut);
 }
 
-void GetTotalSizeFuzz(const std::string &strBase, uint32_t size)
+void GetTotalSizeFuzz(const std::string& strBase, uint32_t size)
 {
     Entry entry;
     entry.key = strBase;
@@ -159,12 +156,12 @@ void GetTotalSizeFuzz(const std::string &strBase, uint32_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     bool fuzzBool = ((size % 2) == 0);
     uint32_t fuzzUInt32 = static_cast<uint32_t>(size);
-    std::string fuzzStr(reinterpret_cast<const char *>(data), size);
+    std::string fuzzStr(reinterpret_cast<const char*>(data), size);
     std::vector<uint8_t> fuzzVec(fuzzStr.begin(), fuzzStr.end());
 
     OHOS::ClientDevFuzz(fuzzStr);

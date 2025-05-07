@@ -24,10 +24,9 @@ static constexpr const int PARAM_NO_OPTIONS = 0;
 static constexpr const int PARAM_HAS_OPTIONS = 1;
 
 namespace OHOS::NetManagerStandard {
-SubscribeContext::SubscribeContext(napi_env env, EventManager *manager)
+SubscribeContext::SubscribeContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager), failCallback_(nullptr)
-{
-}
+{}
 
 SubscribeContext::~SubscribeContext()
 {
@@ -36,7 +35,7 @@ SubscribeContext::~SubscribeContext()
     }
 }
 
-void SubscribeContext::ParseParams(napi_value *params, size_t paramsCount)
+void SubscribeContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -50,7 +49,7 @@ void SubscribeContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool SubscribeContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool SubscribeContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NO_OPTIONS) {
         return true;

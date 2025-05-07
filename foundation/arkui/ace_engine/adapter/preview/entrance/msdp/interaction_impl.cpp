@@ -38,8 +38,8 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
     return -1;
 }
 
-int32_t InteractionImpl::StartDrag(const DragDataCore& dragData,
-    std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
+int32_t InteractionImpl::StartDrag(
+    const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
 {
     return -1;
 }
@@ -54,8 +54,8 @@ int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previ
     return -1;
 }
 
-int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(const OHOS::Ace::PreviewStyle& previewStyle,
-    const OHOS::Ace::PreviewAnimation& animation)
+int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
+    const OHOS::Ace::PreviewStyle& previewStyle, const OHOS::Ace::PreviewAnimation& animation)
 {
     return -1;
 }

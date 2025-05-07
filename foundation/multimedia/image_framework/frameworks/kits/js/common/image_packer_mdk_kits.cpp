@@ -25,9 +25,9 @@
 #define LOG_TAG "ImagePackerMdk"
 
 namespace {
-    constexpr size_t SIZE_ZERO = 0;
-    constexpr int INVALID_FD = -1;
-}
+constexpr size_t SIZE_ZERO = 0;
+constexpr int INVALID_FD = -1;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -103,7 +103,7 @@ static std::shared_ptr<ImageSource> GetNativeImageSouce(napi_env env, napi_value
     return nullptr;
 }
 
-static int32_t DoStartPacking(std::shared_ptr<ImagePacker> &packer, struct ImagePackerArgs* args)
+static int32_t DoStartPacking(std::shared_ptr<ImagePacker>& packer, struct ImagePackerArgs* args)
 {
     if (args == nullptr || args->inOpts == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -122,8 +122,7 @@ static int32_t DoStartPacking(std::shared_ptr<ImagePacker> &packer, struct Image
     return IMAGE_RESULT_BAD_PARAMETER;
 }
 
-static int32_t DoAddImage(std::shared_ptr<ImagePacker> &packer,
-    PackingSourceType type, struct ImagePackerArgs* args)
+static int32_t DoAddImage(std::shared_ptr<ImagePacker>& packer, PackingSourceType type, struct ImagePackerArgs* args)
 {
     if (args == nullptr || args->inOpts == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -184,10 +183,9 @@ static int32_t DoNativePacking(struct ImagePackerArgs* args)
 }
 static int32_t ImagePackerNapiPackToData(struct ImagePackerArgs* args)
 {
-    if (args == nullptr || args->inEnv == nullptr ||
-        args->inNapi == nullptr || args->inVal == nullptr ||
-        args->inOpts == nullptr || args->outData == nullptr ||
-        args->dataSize == nullptr || *(args->dataSize) == SIZE_ZERO) {
+    if (args == nullptr || args->inEnv == nullptr || args->inNapi == nullptr || args->inVal == nullptr ||
+        args->inOpts == nullptr || args->outData == nullptr || args->dataSize == nullptr ||
+        *(args->dataSize) == SIZE_ZERO) {
         IMAGE_LOGE("ImagePackerNapiPackToData bad parameter");
         return IMAGE_RESULT_BAD_PARAMETER;
     }
@@ -196,8 +194,7 @@ static int32_t ImagePackerNapiPackToData(struct ImagePackerArgs* args)
 
 static int32_t ImagePackerNapiPackToFile(struct ImagePackerArgs* args)
 {
-    if (args == nullptr || args->inEnv == nullptr ||
-        args->inNapi == nullptr || args->inVal == nullptr ||
+    if (args == nullptr || args->inEnv == nullptr || args->inNapi == nullptr || args->inVal == nullptr ||
         args->inOpts == nullptr || args->inNum0 <= INVALID_FD) {
         IMAGE_LOGE("ImagePackerNapiPackToFile bad parameter");
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -206,9 +203,9 @@ static int32_t ImagePackerNapiPackToFile(struct ImagePackerArgs* args)
 }
 
 static const std::map<int32_t, ImagePackerNativeFunc> g_CtxFunctions = {
-    {ENV_FUNC_IMAGEPACKER_CREATE, ImagePackerNapiCreate},
-    {CTX_FUNC_IMAGEPACKER_PACKTODATA, ImagePackerNapiPackToData},
-    {CTX_FUNC_IMAGEPACKER_PACKTOFILE, ImagePackerNapiPackToFile},
+    { ENV_FUNC_IMAGEPACKER_CREATE, ImagePackerNapiCreate },
+    { CTX_FUNC_IMAGEPACKER_PACKTODATA, ImagePackerNapiPackToData },
+    { CTX_FUNC_IMAGEPACKER_PACKTOFILE, ImagePackerNapiPackToFile },
 };
 
 MIDK_EXPORT
@@ -239,5 +236,5 @@ ImagePackerNapi* ImagePackerNapi_Unwrap(napi_env env, napi_value value)
 #ifdef __cplusplus
 };
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

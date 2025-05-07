@@ -35,7 +35,7 @@ namespace OHOS {
 namespace Media {
 struct SendableImageReceiverCommonArgs;
 struct SendableImageReceiverAsyncContext;
-using Context = SendableImageReceiverAsyncContext* ;
+using Context = SendableImageReceiverAsyncContext*;
 using CompleteCallback = void (*)(napi_env env, napi_status status, Context context);
 struct SendableImageReceiverCreateArgs {
     int32_t width;
@@ -48,9 +48,8 @@ public:
     SendableImageReceiverNapi();
     ~SendableImageReceiverNapi();
     static napi_value Init(napi_env env, napi_value exports);
-    static void DoCallBack(std::shared_ptr<SendableImageReceiverAsyncContext> &context,
-                           std::string name,
-                           CompleteCallback callBack);
+    static void DoCallBack(
+        std::shared_ptr<SendableImageReceiverAsyncContext>& context, std::string name, CompleteCallback callBack);
     ImageReceiver* GetNative();
     static napi_value CreateImageReceiverJsObject(napi_env env, struct SendableImageReceiverCreateArgs args);
     void NativeRelease();
@@ -61,7 +60,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     static napi_value JSCreateImageReceiver(napi_env env, napi_callback_info info);
     static napi_value JsGetSize(napi_env env, napi_callback_info info);
@@ -73,8 +72,8 @@ private:
     static napi_value JsOn(napi_env env, napi_callback_info info);
     static napi_value JsRelease(napi_env env, napi_callback_info info);
 
-    static bool GetNativeFromEnv(napi_env env, napi_callback_info info, std::shared_ptr<ImageReceiver> &native);
-    static napi_value JSCommonProcess(SendableImageReceiverCommonArgs &args);
+    static bool GetNativeFromEnv(napi_env env, napi_callback_info info, std::shared_ptr<ImageReceiver>& native);
+    static napi_value JSCommonProcess(SendableImageReceiverCommonArgs& args);
 #ifdef IMAGE_DEBUG_FLAG
     static napi_value JsTest(napi_env env, napi_callback_info info);
     static napi_value JsCheckDeviceTest(napi_env env, napi_callback_info info);
@@ -93,7 +92,7 @@ struct SendableImageReceiverAsyncContext {
     napi_async_work work = nullptr;
     napi_deferred deferred = nullptr;
     napi_ref callbackRef = nullptr;
-    SendableImageReceiverNapi *constructor_ = nullptr;
+    SendableImageReceiverNapi* constructor_ = nullptr;
     uint32_t status;
 };
 struct SendableImageReceiverInnerContext {
@@ -107,7 +106,7 @@ struct SendableImageReceiverInnerContext {
     std::unique_ptr<SendableImageReceiverAsyncContext> context = nullptr;
 };
 
-using CommonFunc = bool (*)(SendableImageReceiverCommonArgs &args, SendableImageReceiverInnerContext &ic);
+using CommonFunc = bool (*)(SendableImageReceiverCommonArgs& args, SendableImageReceiverInnerContext& ic);
 
 enum class CallType : uint32_t {
     STATIC = 0,

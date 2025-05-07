@@ -36,7 +36,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static DirEntity *GetDirEntity(napi_env env, napi_callback_info info)
+static DirEntity* GetDirEntity(napi_env env, napi_callback_info info)
 {
     NFuncArg funcArg(env, info);
     if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
@@ -54,7 +54,7 @@ static DirEntity *GetDirEntity(napi_env env, napi_callback_info info)
 
 napi_value DirNExporter::CloseSync(napi_env env, napi_callback_info info)
 {
-    DirEntity *dirEntity = GetDirEntity(env, info);
+    DirEntity* dirEntity = GetDirEntity(env, info);
     if (!dirEntity || !dirEntity->dir_) {
         UniError(EBADF).ThrowErr(env, "Dir has been closed yet");
         return nullptr;
@@ -86,7 +86,7 @@ napi_value DirNExporter::Close(napi_env env, napi_callback_info info)
 
     auto cbExec = [dirEntity](napi_env env) -> UniError {
         lock_guard(dirEntity->lock_);
-        DIR *dir = dirEntity->dir_.release();
+        DIR* dir = dirEntity->dir_.release();
         int ret = closedir(dir);
         if (ret == -1) {
             return UniError(errno);
@@ -166,13 +166,13 @@ napi_value DirNExporter::Read(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    DIR *dir = dirEntity->dir_.get();
+    DIR* dir = dirEntity->dir_.get();
     auto arg = make_shared<DirReadArgs>(NVal(env, funcArg.GetThisVar()));
     auto cbExec = [arg, dir, dirEntity](napi_env env) -> UniError {
         struct dirent tmpDirent;
         lock_guard(dirEntity->lock_);
         errno = 0;
-        dirent *res = nullptr;
+        dirent* res = nullptr;
         do {
             res = readdir(dir);
             if (res == nullptr && errno) {
@@ -192,9 +192,7 @@ napi_value DirNExporter::Read(napi_env env, napi_callback_info info)
         arg->dirRes = tmpDirent;
         return UniError(ERRNO_NOERR);
     };
-    auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
-        return DoReadComplete(env, err, arg);
-    };
+    auto cbCompl = [arg](napi_env env, UniError err) -> NVal { return DoReadComplete(env, err, arg); };
     NVal thisVar(env, funcArg.GetThisVar());
     const string procedureName = "fileioDirRead";
     if (funcArg.GetArgc() == NARG_CNT::ZERO) {
@@ -213,18 +211,18 @@ napi_value DirNExporter::ReadSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    DirEntity *dirEntity = GetDirEntity(env, info);
+    DirEntity* dirEntity = GetDirEntity(env, info);
     if (!dirEntity || !dirEntity->dir_) {
         UniError(EBADF).ThrowErr(env, "Dir has been closed yet");
         return nullptr;
     }
-    DIR *dir = dirEntity->dir_.get();
+    DIR* dir = dirEntity->dir_.get();
 
     struct dirent tmpDirent;
     {
         lock_guard(dirEntity->lock_);
         errno = 0;
-        dirent *res = nullptr;
+        dirent* res = nullptr;
         do {
             res = readdir(dir);
             if (res == nullptr && errno) {
@@ -267,7 +265,7 @@ struct DirListFileArgs {
     ~DirListFileArgs() = default;
 };
 
-static DirEntity *CheckDirEntity(napi_env env, napi_value dir_entity)
+static DirEntity* CheckDirEntity(napi_env env, napi_value dir_entity)
 {
     auto dirEntity = NClass::GetEntityOf<DirEntity>(env, dir_entity);
     if (!dirEntity) {
@@ -285,7 +283,7 @@ static DirEntity *CheckDirEntity(napi_env env, napi_value dir_entity)
 static tuple<bool, int> ParseJsListNum(napi_env env, napi_value listNumFromJs)
 {
     auto [succ, listNum] = NVal(env, listNumFromJs).ToInt32();
-    return {succ, listNum};
+    return { succ, listNum };
 }
 
 static napi_value DoListFileVector2NV(napi_env env, vector<dirent> dirents)
@@ -335,12 +333,12 @@ napi_value DirNExporter::ListFile(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    DIR *dir = dirEntity->dir_.get();
+    DIR* dir = dirEntity->dir_.get();
     auto arg = make_shared<DirListFileArgs>();
     int listNum = num;
     auto cbExec = [arg, dir, dirEntity, listNum](napi_env env) -> UniError {
         lock_guard(dirEntity->lock_);
-        dirent *res = nullptr;
+        dirent* res = nullptr;
         int listCount = 0;
         do {
             errno = 0;
@@ -358,9 +356,7 @@ napi_value DirNExporter::ListFile(napi_env env, napi_callback_info info)
         } while (listCount < listNum || listNum == 0);
         return UniError(ERRNO_NOERR);
     };
-    auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
-        return DoListFileCompile(env, err, arg);
-    };
+    auto cbCompl = [arg](napi_env env, UniError err) -> NVal { return DoListFileCompile(env, err, arg); };
     NVal thisVar(env, funcArg.GetThisVar());
 
     if (funcArg.GetArgc() == NARG_CNT::ONE) {
@@ -391,7 +387,7 @@ napi_value DirNExporter::ListFileSync(napi_env env, napi_callback_info info)
     vector<dirent> dirents;
     {
         lock_guard(dirEntity->lock_);
-        dirent *res = nullptr;
+        dirent* res = nullptr;
         int listCount = 0;
         auto dir = dirEntity->dir_.get();
         do {

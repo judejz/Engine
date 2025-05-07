@@ -44,7 +44,7 @@ public:
     void SetSoftwareVersion(uint32_t swVersion);
     uint32_t GetSoftwareVersion() const;
 
-    void SetSchema(const std::string &schema);
+    void SetSchema(const std::string& schema);
     std::string GetSchema() const;
 
     void SetSchemaType(uint32_t schemaType);
@@ -63,7 +63,7 @@ public:
 
     DbAbility GetDbAbility() const;
 
-    void SetDbAbility(const DbAbility &dbAbility);
+    void SetDbAbility(const DbAbility& dbAbility);
 
     void SetSchemaVersion(uint64_t schemaVersion);
 
@@ -96,7 +96,7 @@ public:
     void SetAckCode(int32_t ackCode);
     int32_t GetAckCode() const;
 
-    void SetSchema(const std::string &schema);
+    void SetSchema(const std::string& schema);
     std::string GetSchema() const;
 
     void SetSchemaType(uint32_t schemaType);
@@ -121,13 +121,13 @@ public:
 
     DbAbility GetDbAbility() const;
 
-    void SetDbAbility(const DbAbility &dbAbility);
+    void SetDbAbility(const DbAbility& dbAbility);
 
     void SetSchemaVersion(uint64_t schemaVersion);
 
     uint64_t GetSchemaVersion() const;
 
-    void SetRelationalSyncOpinion(const RelationalSyncOpinion &relationalSyncOpinion);
+    void SetRelationalSyncOpinion(const RelationalSyncOpinion& relationalSyncOpinion);
 
     RelationalSyncOpinion GetRelationalSyncOpinion() const;
 
@@ -156,114 +156,110 @@ public:
 
     // Start Ability Sync
     int SyncStart(uint32_t sessionId, uint32_t sequenceId, uint16_t remoteCommunicatorVersion,
-        const CommErrHandler &handler = nullptr, const ISyncTaskContext *context = nullptr);
+        const CommErrHandler& handler = nullptr, const ISyncTaskContext* context = nullptr);
 
-    int Initialize(ICommunicator *inCommunicator, ISyncInterface *inStorage,
-        const std::shared_ptr<Metadata> &inMetadata, const std::string &deviceId);
+    int Initialize(ICommunicator* inCommunicator, ISyncInterface* inStorage,
+        const std::shared_ptr<Metadata>& inMetadata, const std::string& deviceId);
 
-    int AckRecv(const Message *message, ISyncTaskContext *context);
+    int AckRecv(const Message* message, ISyncTaskContext* context);
 
-    int RequestRecv(const Message *message, ISyncTaskContext *context);
+    int RequestRecv(const Message* message, ISyncTaskContext* context);
 
-    int AckNotifyRecv(const Message *message, ISyncTaskContext *context);
+    int AckNotifyRecv(const Message* message, ISyncTaskContext* context);
 
     bool GetAbilitySyncFinishedStatus() const;
 
-    void SetAbilitySyncFinishedStatus(bool syncFinished, ISyncTaskContext &context);
+    void SetAbilitySyncFinishedStatus(bool syncFinished, ISyncTaskContext& context);
 
-    void InitAbilitySyncFinishStatus(ISyncTaskContext &context);
+    void InitAbilitySyncFinishStatus(ISyncTaskContext& context);
 
     static int RegisterTransformFunc();
 
-    static uint32_t CalculateLen(const Message *inMsg);
+    static uint32_t CalculateLen(const Message* inMsg);
 
-    static int Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg); // register to communicator
+    static int Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg); // register to communicator
 
-    static int DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg); // register to communicator
+    static int DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg); // register to communicator
 
 private:
-    static int RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+    static int RequestPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg);
 
-    static int AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+    static int AckPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg);
 
-    static int RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+    static int RequestPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg);
 
-    static int AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+    static int AckPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg);
 
-    static int RequestPacketCalculateLen(const Message *inMsg, uint32_t &len);
+    static int RequestPacketCalculateLen(const Message* inMsg, uint32_t& len);
 
-    static int AckPacketCalculateLen(const Message *inMsg, uint32_t &len);
+    static int AckPacketCalculateLen(const Message* inMsg, uint32_t& len);
 
-    static int RequestPacketDeSerializationTailPart(Parcel &parcel, AbilitySyncRequestPacket *packet,
-        uint32_t version);
+    static int RequestPacketDeSerializationTailPart(Parcel& parcel, AbilitySyncRequestPacket* packet, uint32_t version);
 
-    static int AckPacketDeSerializationTailPart(Parcel &parcel, AbilitySyncAckPacket *packet, uint32_t version);
+    static int AckPacketDeSerializationTailPart(Parcel& parcel, AbilitySyncAckPacket* packet, uint32_t version);
 
-    bool SecLabelCheck(const AbilitySyncRequestPacket *packet) const;
+    bool SecLabelCheck(const AbilitySyncRequestPacket* packet) const;
 
-    static void HandleVersionV3RequestParam(const AbilitySyncRequestPacket *packet, ISyncTaskContext *context);
+    static void HandleVersionV3RequestParam(const AbilitySyncRequestPacket* packet, ISyncTaskContext* context);
 
-    static void HandleVersionV3AckSecOptionParam(const AbilitySyncAckPacket *packet,
-        ISyncTaskContext *context);
+    static void HandleVersionV3AckSecOptionParam(const AbilitySyncAckPacket* packet, ISyncTaskContext* context);
 
-    int HandleVersionV3AckSchemaParam(const AbilitySyncAckPacket *recvPacket,
-        AbilitySyncAckPacket &sendPacket,  ISyncTaskContext *context, bool sendOpinion,
-        std::pair<bool, bool> &schemaSyncStatus);
+    int HandleVersionV3AckSchemaParam(const AbilitySyncAckPacket* recvPacket, AbilitySyncAckPacket& sendPacket,
+        ISyncTaskContext* context, bool sendOpinion, std::pair<bool, bool>& schemaSyncStatus);
 
-    int HandleKvAckSchemaParam(const AbilitySyncAckPacket *recvPacket,
-        ISyncTaskContext *context, AbilitySyncAckPacket &sendPacket, std::pair<bool, bool> &schemaSyncStatus);
+    int HandleKvAckSchemaParam(const AbilitySyncAckPacket* recvPacket, ISyncTaskContext* context,
+        AbilitySyncAckPacket& sendPacket, std::pair<bool, bool>& schemaSyncStatus);
 
-    int HandleRelationAckSchemaParam(const AbilitySyncAckPacket *recvPacket,
-        AbilitySyncAckPacket &sendPacket, ISyncTaskContext *context, bool sendOpinion,
-        std::pair<bool, bool> &schemaSyncStatus);
+    int HandleRelationAckSchemaParam(const AbilitySyncAckPacket* recvPacket, AbilitySyncAckPacket& sendPacket,
+        ISyncTaskContext* context, bool sendOpinion, std::pair<bool, bool>& schemaSyncStatus);
 
-    void GetPacketSecOption(const ISyncTaskContext *context, SecurityOption &option) const;
+    void GetPacketSecOption(const ISyncTaskContext* context, SecurityOption& option) const;
 
-    int SetAbilityRequestBodyInfo(uint16_t remoteCommunicatorVersion, const ISyncTaskContext *context,
-        AbilitySyncRequestPacket &packet) const;
+    int SetAbilityRequestBodyInfo(
+        uint16_t remoteCommunicatorVersion, const ISyncTaskContext* context, AbilitySyncRequestPacket& packet) const;
 
-    int SetAbilityAckBodyInfo(const ISyncTaskContext *context, int ackCode, bool isAckNotify,
-        AbilitySyncAckPacket &ackPacket) const;
+    int SetAbilityAckBodyInfo(
+        const ISyncTaskContext* context, int ackCode, bool isAckNotify, AbilitySyncAckPacket& ackPacket) const;
 
-    static void SetAbilityAckSchemaInfo(AbilitySyncAckPacket &ackPacket, const ISchema &schemaObj);
+    static void SetAbilityAckSchemaInfo(AbilitySyncAckPacket& ackPacket, const ISchema& schemaObj);
 
-    static void SetAbilityAckSyncOpinionInfo(AbilitySyncAckPacket &ackPacket, SyncOpinion localOpinion);
+    static void SetAbilityAckSyncOpinionInfo(AbilitySyncAckPacket& ackPacket, SyncOpinion localOpinion);
 
-    static int GetDbAbilityInfo(DbAbility &dbAbility);
+    static int GetDbAbilityInfo(DbAbility& dbAbility);
 
-    int AckMsgCheck(const Message *message, ISyncTaskContext *context) const;
+    int AckMsgCheck(const Message* message, ISyncTaskContext* context) const;
 
     bool IsSingleKvVer() const;
 
     bool IsSingleRelationalVer() const;
 
-    int SendAck(const ISyncTaskContext *context, const Message *message, int ackCode, bool isAckNotify,
-        AbilitySyncAckPacket &ackPacket);
+    int SendAck(const ISyncTaskContext* context, const Message* message, int ackCode, bool isAckNotify,
+        AbilitySyncAckPacket& ackPacket);
 
-    int SendAckWithEmptySchema(const ISyncTaskContext *context, const Message *message, int ackCode, bool isAckNotify);
+    int SendAckWithEmptySchema(const ISyncTaskContext* context, const Message* message, int ackCode, bool isAckNotify);
 
-    int SendAck(const Message *inMsg, const AbilitySyncAckPacket &ackPacket, bool isAckNotify);
+    int SendAck(const Message* inMsg, const AbilitySyncAckPacket& ackPacket, bool isAckNotify);
 
-    int HandleRequestRecv(const Message *message, ISyncTaskContext *context, bool isCompatible);
+    int HandleRequestRecv(const Message* message, ISyncTaskContext* context, bool isCompatible);
 
-    SyncOpinion MakeKvSyncOpinion(const AbilitySyncRequestPacket *packet, const std::string &remoteSchema,
-        ISyncTaskContext *context);
+    SyncOpinion MakeKvSyncOpinion(
+        const AbilitySyncRequestPacket* packet, const std::string& remoteSchema, ISyncTaskContext* context);
 
-    RelationalSyncOpinion MakeRelationSyncOpinion(const AbilitySyncRequestPacket *packet,
-        const std::string &remoteSchema) const;
+    RelationalSyncOpinion MakeRelationSyncOpinion(
+        const AbilitySyncRequestPacket* packet, const std::string& remoteSchema) const;
 
-    int AckRecvWithHighVersion(const Message *message, ISyncTaskContext *context, const AbilitySyncAckPacket *packet);
+    int AckRecvWithHighVersion(const Message* message, ISyncTaskContext* context, const AbilitySyncAckPacket* packet);
 
-    void InitRemoteDBAbility(ISyncTaskContext &context);
+    void InitRemoteDBAbility(ISyncTaskContext& context);
 
-    void RecordAbilitySyncFinish(uint64_t remoteSchemaVersion, ISyncTaskContext &context);
+    void RecordAbilitySyncFinish(uint64_t remoteSchemaVersion, ISyncTaskContext& context);
 
     static int32_t TransformSecLabelIfNeed(int32_t originLabel, int targetLabel);
 
     static bool IsBothKvAndOptAbilitySync(uint32_t remoteVersion, SchemaType localType, uint8_t remoteType);
 
-    ICommunicator *communicator_;
-    ISyncInterface *storageInterface_;
+    ICommunicator* communicator_;
+    ISyncInterface* storageInterface_;
     std::shared_ptr<Metadata> metadata_;
     std::string deviceId_;
     bool syncFinished_;

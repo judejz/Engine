@@ -707,7 +707,7 @@ public:
         }
         focusCallbackEvents_->onJSFrameNodeKeyEventCallback_ = std::move(onKeyCallback);
     }
-    
+
     OnKeyCallbackFunc GetOnJSFrameNodeKeyCallback()
     {
         return focusCallbackEvents_ ? focusCallbackEvents_->onJSFrameNodeKeyEventCallback_ : nullptr;
@@ -995,7 +995,7 @@ public:
             return moveStep == FocusStep::TAB ? FocusStep::RIGHT : FocusStep::LEFT;
         }
     }
-    
+
     static double GetProjectAreaOnRect(const RectF& rect, const RectF& projectRect, FocusStep step);
 
     void SetFocusScopeId(const std::string& focusScopeId, bool isGroup);
@@ -1089,7 +1089,7 @@ private:
     bool RequestFocusByPriorityInScope();
     bool IsInFocusGroup();
     bool IsNestingFocusGroup();
-    void SetLastWeakFocusNodeWholeScope(const std::string &focusScopeId);
+    void SetLastWeakFocusNodeWholeScope(const std::string& focusScopeId);
 
     void RaiseZIndex(); // Recover z-index in ClearFocusState
 

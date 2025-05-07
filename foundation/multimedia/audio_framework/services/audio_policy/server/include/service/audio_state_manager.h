@@ -31,22 +31,22 @@ public:
     }
 
     // Set media render device selected by the user
-    void SetPerferredMediaRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    void SetPerferredMediaRenderDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
 
     // Set call render device selected by the user
-    void SetPerferredCallRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    void SetPerferredCallRenderDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
 
     // Set call capture device selected by the user
-    void SetPerferredCallCaptureDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    void SetPerferredCallCaptureDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
 
     // Set ring render device selected by the user
-    void SetPerferredRingRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    void SetPerferredRingRenderDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
 
     // Set record capture device selected by the user
-    void SetPerferredRecordCaptureDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    void SetPerferredRecordCaptureDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
 
     // Set tone render device selected by the user
-    void SetPerferredToneRenderDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor);
+    void SetPerferredToneRenderDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor);
 
     // Get media render device selected by the user
     unique_ptr<AudioDeviceDescriptor> GetPreferredMediaRenderDevice();
@@ -69,12 +69,12 @@ public:
 private:
     AudioStateManager() {};
     ~AudioStateManager() {};
-    sptr<AudioDeviceDescriptor> perferredMediaRenderDevice_ = new(std::nothrow) AudioDeviceDescriptor();
-    sptr<AudioDeviceDescriptor> perferredCallRenderDevice_ = new(std::nothrow) AudioDeviceDescriptor();
-    sptr<AudioDeviceDescriptor> perferredCallCaptureDevice_ = new(std::nothrow) AudioDeviceDescriptor();
-    sptr<AudioDeviceDescriptor> perferredRingRenderDevice_ = new(std::nothrow) AudioDeviceDescriptor();
-    sptr<AudioDeviceDescriptor> perferredRecordCaptureDevice_ = new(std::nothrow) AudioDeviceDescriptor();
-    sptr<AudioDeviceDescriptor> perferredToneRenderDevice_ = new(std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> perferredMediaRenderDevice_ = new (std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> perferredCallRenderDevice_ = new (std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> perferredCallCaptureDevice_ = new (std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> perferredRingRenderDevice_ = new (std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> perferredRecordCaptureDevice_ = new (std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> perferredToneRenderDevice_ = new (std::nothrow) AudioDeviceDescriptor();
     std::mutex mutex_;
 };
 
@@ -82,4 +82,3 @@ private:
 } // namespace OHOS
 
 #endif // ST_AUDIO_STATE_MANAGER_H
-

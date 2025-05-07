@@ -62,14 +62,14 @@ public:
      * @param dataLength  The size of font data.
      * @return  A pointer to typeface.
      */
-    Typeface* LoadThemeFont(const std::string& familyName, const std::string& themeName,
-        const uint8_t* data, size_t dataLength);
+    Typeface* LoadThemeFont(
+        const std::string& familyName, const std::string& themeName, const uint8_t* data, size_t dataLength);
 
     /*
      * @brief             Load theme font typeface.
      * @param themeName   Theme name.
      * @param typeface    Typeface
-    */
+     */
     void LoadThemeFont(const std::string& themeName, std::shared_ptr<Drawing::Typeface> typeface);
 #endif
 
@@ -82,9 +82,8 @@ public:
      * @param character   The given character.
      * @return            If find, return typeface. else, return nullptr.
      */
-    Typeface* MatchFamilyStyleCharacter(const char familyName[], const FontStyle& fontStyle,
-                                        const char* bcp47[], int bcp47Count,
-                                        int32_t character) const;
+    Typeface* MatchFamilyStyleCharacter(const char familyName[], const FontStyle& fontStyle, const char* bcp47[],
+        int bcp47Count, int32_t character) const;
 
     /**
      * @brief             Find a fontStyleSet for the given familyName.

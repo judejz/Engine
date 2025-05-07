@@ -29,15 +29,15 @@ class Text;
 class TextNapi {
 public:
     static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
+    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out);
     static napi_value GetDetails(napi_env env, napi_callback_info info);
     static napi_value SetDetails(napi_env env, napi_callback_info info);
     std::shared_ptr<Text> value_;
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static TextNapi *GetText(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
+    static void Destructor(napi_env env, void* data, void* hint);
+    static TextNapi* GetText(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
 };
 } // namespace UDMF
 } // namespace OHOS

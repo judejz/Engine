@@ -31,11 +31,11 @@
 namespace OHOS {
 namespace Media {
 namespace {
-    // The default position of the cursor
-    static const int INVILID_CODE = -1;
-    static const int SUCCESS_CODE = 0;
-    static int CURSOR_INDEX = -1;
-    static const std::map<std::string, std::string> ALBUM_COLUMN_MAP = {
+// The default position of the cursor
+static const int INVILID_CODE = -1;
+static const int SUCCESS_CODE = 0;
+static int CURSOR_INDEX = -1;
+static const std::map<std::string, std::string> ALBUM_COLUMN_MAP = {
     { "bucket_id", Media::PhotoAlbumColumns::ALBUM_ID },
     { "bucket_display_name", Media::PhotoAlbumColumns::ALBUM_NAME },
     { "count(_data)", Media::PhotoAlbumColumns::ALBUM_COUNT },
@@ -67,7 +67,7 @@ static jstring StringToJavaString(JNIEnv* env, const std::string& string)
     return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
-static void jstringListToStdStringVector(JNIEnv *env, jobject list, std::vector<std::string> &columnNames)
+static void jstringListToStdStringVector(JNIEnv* env, jobject list, std::vector<std::string>& columnNames)
 {
     jclass listClass = env->FindClass("java/util/List");
     jmethodID sizeMethod = env->GetMethodID(listClass, "size", "()I");
@@ -77,7 +77,7 @@ static void jstringListToStdStringVector(JNIEnv *env, jobject list, std::vector<
     for (jsize i = 0; i < listSize; ++i) {
         jobject element = env->CallObjectMethod(list, getMethod, i);
         jstring jstr = (jstring)element;
-        const char *str = env->GetStringUTFChars(jstr, nullptr);
+        const char* str = env->GetStringUTFChars(jstr, nullptr);
         auto it = ALBUM_COLUMN_MAP.find(str);
         if (it != ALBUM_COLUMN_MAP.end()) {
             columnNames.push_back(it->second);
@@ -129,8 +129,8 @@ AlbumResultSet::AlbumResultSet(JNIEnv* env, jobject jobj)
     g_pluginClass.size = env->GetMethodID(QueryMapCls, "size", "()I");
     CHECK_NULL_VOID(g_pluginClass.size);
 
-    g_pluginClass.getAsBoolean = env->GetMethodID(QueryMapCls, "getAsBoolean",
-        "(Landroid/content/ContentValues;Ljava/lang/String;)[B");
+    g_pluginClass.getAsBoolean =
+        env->GetMethodID(QueryMapCls, "getAsBoolean", "(Landroid/content/ContentValues;Ljava/lang/String;)[B");
     CHECK_NULL_VOID(g_pluginClass.getAsBoolean);
 
     g_pluginClass.IsAtLastRow = env->GetMethodID(QueryMapCls, "IsAtLastRow", "()Z");
@@ -147,8 +147,7 @@ AlbumResultSet::AlbumResultSet(JNIEnv* env, jobject jobj)
         env->GetMethodID(ContentValuesCls, "getAsInteger", "(Ljava/lang/String;)Ljava/lang/Integer;");
     CHECK_NULL_VOID(g_pluginClass.getAsInteger);
 
-    g_pluginClass.getAsLong =
-        env->GetMethodID(ContentValuesCls, "getAsLong", "(Ljava/lang/String;)Ljava/lang/Long;");
+    g_pluginClass.getAsLong = env->GetMethodID(ContentValuesCls, "getAsLong", "(Ljava/lang/String;)Ljava/lang/Long;");
     CHECK_NULL_VOID(g_pluginClass.getAsLong);
 
     g_pluginClass.getAsDouble =
@@ -164,7 +163,7 @@ AlbumResultSet::~AlbumResultSet()
     Close();
 }
 
-int AlbumResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
+int AlbumResultSet::GetAllColumnNames(std::vector<std::string>& columnNames)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -184,7 +183,7 @@ int AlbumResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
     return 0;
 }
 
-int AlbumResultSet::GetRowCount(int &count)
+int AlbumResultSet::GetRowCount(int& count)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -219,7 +218,7 @@ int AlbumResultSet::GoToRow(int position)
     return 0;
 }
 
-int AlbumResultSet::GetBlob(int columnIndex, std::vector<uint8_t> &value)
+int AlbumResultSet::GetBlob(int columnIndex, std::vector<uint8_t>& value)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -244,7 +243,7 @@ int AlbumResultSet::GetBlob(int columnIndex, std::vector<uint8_t> &value)
     return 0;
 }
 
-int AlbumResultSet::GetString(int columnIndex, std::string &value)
+int AlbumResultSet::GetString(int columnIndex, std::string& value)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -254,8 +253,8 @@ int AlbumResultSet::GetString(int columnIndex, std::string &value)
     }
     std::string str = getAndroidName(columnIndex);
     jstring jcolumnName = StringToJavaString(env, str);
-    jstring columnValue = static_cast<jstring>(env->CallObjectMethod(
-        g_pluginClass.currentValue, g_pluginClass.getAsString, jcolumnName));
+    jstring columnValue =
+        static_cast<jstring>(env->CallObjectMethod(g_pluginClass.currentValue, g_pluginClass.getAsString, jcolumnName));
     value = env->GetStringUTFChars(columnValue, NULL);
     if (env->ExceptionCheck()) {
         LOGE(" JNI: call createPhoto failed");
@@ -265,7 +264,7 @@ int AlbumResultSet::GetString(int columnIndex, std::string &value)
     return 0;
 }
 
-int AlbumResultSet::GetInt(int columnIndex, int &value)
+int AlbumResultSet::GetInt(int columnIndex, int& value)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -275,8 +274,7 @@ int AlbumResultSet::GetInt(int columnIndex, int &value)
     }
     std::string str = getAndroidName(columnIndex);
     jstring jcolumnName = StringToJavaString(env, str);
-    jobject jValue = env->CallObjectMethod(
-        g_pluginClass.currentValue, g_pluginClass.getAsInteger, jcolumnName);
+    jobject jValue = env->CallObjectMethod(g_pluginClass.currentValue, g_pluginClass.getAsInteger, jcolumnName);
     jclass IntegerClass = env->FindClass("java/lang/Integer");
     jmethodID intMethod = env->GetMethodID(IntegerClass, "intValue", "()I");
     value = env->CallIntMethod(jValue, intMethod);
@@ -288,7 +286,7 @@ int AlbumResultSet::GetInt(int columnIndex, int &value)
     return 0;
 }
 
-int AlbumResultSet::GetLong(int columnIndex, int64_t &value)
+int AlbumResultSet::GetLong(int columnIndex, int64_t& value)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -298,8 +296,7 @@ int AlbumResultSet::GetLong(int columnIndex, int64_t &value)
     }
     std::string str = getAndroidName(columnIndex);
     jstring jcolumnName = StringToJavaString(env, str);
-    jobject jValue = env->CallObjectMethod(
-        g_pluginClass.currentValue, g_pluginClass.getAsLong, jcolumnName);
+    jobject jValue = env->CallObjectMethod(g_pluginClass.currentValue, g_pluginClass.getAsLong, jcolumnName);
     jclass LongClass = env->FindClass("java/lang/Long");
     jmethodID LongMethod = env->GetMethodID(LongClass, "longValue", "()J");
     value = env->CallLongMethod(jValue, LongMethod);
@@ -311,7 +308,7 @@ int AlbumResultSet::GetLong(int columnIndex, int64_t &value)
     return 0;
 }
 
-int AlbumResultSet::GetDouble(int columnIndex, double &value)
+int AlbumResultSet::GetDouble(int columnIndex, double& value)
 {
     jint result = INVILID_CODE;
     auto env = ARKUI_X_Plugin_GetJniEnv();
@@ -321,8 +318,7 @@ int AlbumResultSet::GetDouble(int columnIndex, double &value)
     }
     std::string str = getAndroidName(columnIndex);
     jstring jcolumnName = StringToJavaString(env, str);
-    jobject jValue = env->CallObjectMethod(
-        g_pluginClass.currentValue, g_pluginClass.getAsDouble, jcolumnName);
+    jobject jValue = env->CallObjectMethod(g_pluginClass.currentValue, g_pluginClass.getAsDouble, jcolumnName);
     jclass DoubleClass = env->FindClass("java/lang/Double");
     jmethodID DoubleMethod = env->GetMethodID(DoubleClass, "doubleValue", "()D");
     value = env->CallDoubleMethod(jValue, DoubleMethod);
@@ -412,7 +408,7 @@ int AlbumResultSet::GoToNextRow()
     return 0;
 }
 
-int AlbumResultSet::IsAtLastRow(bool &result)
+int AlbumResultSet::IsAtLastRow(bool& result)
 {
     auto env = ARKUI_X_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.IsAtLastRow)) {
@@ -428,7 +424,7 @@ int AlbumResultSet::IsAtLastRow(bool &result)
     return SUCCESS_CODE;
 }
 
-int AlbumResultSet::GetColumnCount(int &count)
+int AlbumResultSet::GetColumnCount(int& count)
 {
     jint result = INVILID_CODE;
     if (columnNames_.empty()) {
@@ -446,7 +442,7 @@ int AlbumResultSet::GetColumnCount(int &count)
     return 0;
 }
 
-int AlbumResultSet::GetColumnIndex(const std::string &columnName, int &columnIndex)
+int AlbumResultSet::GetColumnIndex(const std::string& columnName, int& columnIndex)
 {
     jint result = INVILID_CODE;
     std::string name = columnName;
@@ -466,7 +462,7 @@ int AlbumResultSet::GetColumnIndex(const std::string &columnName, int &columnInd
     return INVILID_CODE;
 }
 
-int AlbumResultSet::GetColumnName(int columnIndex, std::string &columnName)
+int AlbumResultSet::GetColumnName(int columnIndex, std::string& columnName)
 {
     if (columnIndex >= columnNames_.size()) {
         return INVILID_CODE;
@@ -474,5 +470,5 @@ int AlbumResultSet::GetColumnName(int columnIndex, std::string &columnName)
     columnName = columnNames_[columnIndex];
     return 0;
 }
-} // namespace DataShare
+} // namespace Media
 } // namespace OHOS

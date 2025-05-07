@@ -23,9 +23,8 @@
 #include "utils/log.h"
 
 class NativeAsyncHookContext;
-static panda::JSValueRef* InternalMakeCallback(NativeEngine* engine, panda::FunctionRef* funRef,
-                                               panda::JSValueRef* obj, panda::JSValueRef *const argv[],
-                                               size_t argc, NativeAsyncHookContext* asyncContext);
+static panda::JSValueRef* InternalMakeCallback(NativeEngine* engine, panda::FunctionRef* funRef, panda::JSValueRef* obj,
+    panda::JSValueRef* const argv[], size_t argc, NativeAsyncHookContext* asyncContext);
 
 enum CallbackScopeCode {
     CALLBACK_SCOPE_OK = 0,
@@ -35,10 +34,9 @@ enum CallbackScopeCode {
 
 class NativeAsyncHookContext {
 public:
-    NativeAsyncHookContext(NativeEngine* env,
-                           panda::Local<panda::ObjectRef> resourceObject,
-                           const panda::Local<panda::StringRef> resourceName,
-                           bool isExternalResource) : env_(env), resource_(env->GetEcmaVm(), resourceObject)
+    NativeAsyncHookContext(NativeEngine* env, panda::Local<panda::ObjectRef> resourceObject,
+        const panda::Local<panda::StringRef> resourceName, bool isExternalResource)
+        : env_(env), resource_(env->GetEcmaVm(), resourceObject)
     {
         asyncId_ = env->NewAsyncId();
         triggerAsyncId_ = env->GetDefaultTriggerAsyncId();
@@ -48,11 +46,7 @@ public:
             resource_.SetWeakCallback(reinterpret_cast<void*>(this), FreeGlobalCallBack, NativeFinalizeCallBack);
         }
 
-        NativeAsyncWrap::EmitAsyncInit(env,
-                                       resourceObject,
-                                       resourceName,
-                                       asyncId_,
-                                       triggerAsyncId_);
+        NativeAsyncWrap::EmitAsyncInit(env, resourceObject, resourceName, asyncId_, triggerAsyncId_);
     }
 
     ~NativeAsyncHookContext()
@@ -73,7 +67,7 @@ public:
 
     inline AsyncIdInfo GetAsyncIdInfo()
     {
-        return {asyncId_, triggerAsyncId_};
+        return { asyncId_, triggerAsyncId_ };
     }
 
     inline NativeCallbackScope* OpenCallbackScope()
@@ -115,15 +109,16 @@ public:
         }
     }
 
-    panda::JSValueRef* MakeCallback(panda::FunctionRef* funRef, panda::JSValueRef* obj,
-                                    panda::JSValueRef *const argv[], size_t argc)
+    panda::JSValueRef* MakeCallback(
+        panda::FunctionRef* funRef, panda::JSValueRef* obj, panda::JSValueRef* const argv[], size_t argc)
     {
         EnsureReference();
         panda::JSValueRef* rst = InternalMakeCallback(env_, funRef, obj, argv, argc, this);
         return rst;
     }
+
 private:
-    NativeEngine* env_ {nullptr};
+    NativeEngine* env_ { nullptr };
     double asyncId_ = 0;
     double triggerAsyncId_ = 0;
     panda::Global<panda::ObjectRef> resource_;
@@ -135,10 +130,8 @@ static panda::FunctionRef* AsyncHooksCallbackTrampoline()
     return nullptr; // not support async_hook yet, and the actions need to be improved in the future
 }
 
-static void CloseScope(NativeAsyncHookContext* nativeAsyncContext,
-                       NativeCallbackScopeManager* callbackScopeMgr,
-                       NativeCallbackScope* callbackScope,
-                       NativeEngine* engine)
+static void CloseScope(NativeAsyncHookContext* nativeAsyncContext, NativeCallbackScopeManager* callbackScopeMgr,
+    NativeCallbackScope* callbackScope, NativeEngine* engine)
 {
     if (nativeAsyncContext != nullptr) {
         nativeAsyncContext->CloseCallbackScope(engine, callbackScope);
@@ -149,9 +142,8 @@ static void CloseScope(NativeAsyncHookContext* nativeAsyncContext,
     }
 }
 
-static panda::JSValueRef* InternalMakeCallback(NativeEngine* engine, panda::FunctionRef* funRef,
-                                               panda::JSValueRef* obj, panda::JSValueRef* const argv[],
-                                               size_t argc, NativeAsyncHookContext* asyncContext)
+static panda::JSValueRef* InternalMakeCallback(NativeEngine* engine, panda::FunctionRef* funRef, panda::JSValueRef* obj,
+    panda::JSValueRef* const argv[], size_t argc, NativeAsyncHookContext* asyncContext)
 {
     auto vm = engine->GetEcmaVm();
     if (funRef == nullptr) {
@@ -168,8 +160,8 @@ static panda::JSValueRef* InternalMakeCallback(NativeEngine* engine, panda::Func
     NativeCallbackScope* callbackScope;
     if (asyncContext == nullptr) {
         callbackScopeMgr = engine->GetCallbackScopeManager();
-        callbackScope = callbackScopeMgr->Open(engine,
-            panda::Local<panda::ObjectRef>(reinterpret_cast<uintptr_t>(obj)), {0, 0});
+        callbackScope =
+            callbackScopeMgr->Open(engine, panda::Local<panda::ObjectRef>(reinterpret_cast<uintptr_t>(obj)), { 0, 0 });
     } else {
         callbackScope = asyncContext->OpenCallbackScope();
     }
@@ -192,9 +184,8 @@ static panda::JSValueRef* InternalMakeCallback(NativeEngine* engine, panda::Func
     return callBackRst;
 }
 
-panda::JSValueRef* MakeCallback(NativeEngine* engine, panda::FunctionRef* funRef,
-                                panda::JSValueRef* obj, size_t argc,
-                                panda::JSValueRef* const argv[], NativeAsyncHookContext* asyncContext)
+panda::JSValueRef* MakeCallback(NativeEngine* engine, panda::FunctionRef* funRef, panda::JSValueRef* obj, size_t argc,
+    panda::JSValueRef* const argv[], NativeAsyncHookContext* asyncContext)
 {
     auto vm = engine->GetEcmaVm();
     panda::JSValueRef* rst = InternalMakeCallback(engine, funRef, obj, argv, argc, asyncContext);

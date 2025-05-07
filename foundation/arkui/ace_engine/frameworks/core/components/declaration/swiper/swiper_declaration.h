@@ -386,23 +386,14 @@ public:
 
     bool operator==(const SwiperDeclaration& swiper) const
     {
-        return GetDuration() == swiper.GetDuration() &&
-            GetAxis() == swiper.GetAxis() &&
-            IsLoop() == swiper.IsLoop() &&
-            IsAutoPlay() == swiper.IsAutoPlay() &&
-            GetAutoPlayInterval() == swiper.GetAutoPlayInterval() &&
-            GetCachedSize() == swiper.GetCachedSize() &&
-            IsAnimationOpacity() == swiper.IsAnimationOpacity() &&
-            GetEdgeEffect() == swiper.GetEdgeEffect() &&
-            GetDigitalIndicator() == swiper.GetDigitalIndicator() &&
-            GetDisplayMode() == swiper.GetDisplayMode() &&
-            GetAnimationCurve() == swiper.GetAnimationCurve() &&
-            GetItemSpace() == swiper.GetItemSpace() &&
-            GetFadeColor() == swiper.GetFadeColor() &&
-            GetPreviousMargin() == swiper.GetPreviousMargin() &&
-            GetNextMargin() == swiper.GetNextMargin() &&
-            IsShowIndicator() == swiper.IsShowIndicator() &&
-            GetDisplayCount() == swiper.GetDisplayCount();
+        return GetDuration() == swiper.GetDuration() && GetAxis() == swiper.GetAxis() && IsLoop() == swiper.IsLoop() &&
+               IsAutoPlay() == swiper.IsAutoPlay() && GetAutoPlayInterval() == swiper.GetAutoPlayInterval() &&
+               GetCachedSize() == swiper.GetCachedSize() && IsAnimationOpacity() == swiper.IsAnimationOpacity() &&
+               GetEdgeEffect() == swiper.GetEdgeEffect() && GetDigitalIndicator() == swiper.GetDigitalIndicator() &&
+               GetDisplayMode() == swiper.GetDisplayMode() && GetAnimationCurve() == swiper.GetAnimationCurve() &&
+               GetItemSpace() == swiper.GetItemSpace() && GetFadeColor() == swiper.GetFadeColor() &&
+               GetPreviousMargin() == swiper.GetPreviousMargin() && GetNextMargin() == swiper.GetNextMargin() &&
+               IsShowIndicator() == swiper.IsShowIndicator() && GetDisplayCount() == swiper.GetDisplayCount();
     }
 
 protected:

@@ -16,7 +16,7 @@
 #include "hash.h"
 
 namespace DistributedDB {
-uint64_t Hash::HashFunc(const std::string &input)
+uint64_t Hash::HashFunc(const std::string& input)
 {
     uint64_t hash = 0;
     size_t idx = 0;
@@ -28,7 +28,7 @@ uint64_t Hash::HashFunc(const std::string &input)
     return hash;
 }
 
-uint32_t Hash::Hash32Func(const std::string &input)
+uint32_t Hash::Hash32Func(const std::string& input)
 {
     uint32_t hash = 0;
     size_t idx = 0;

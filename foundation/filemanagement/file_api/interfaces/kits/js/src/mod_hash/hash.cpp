@@ -29,12 +29,12 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static HASH_ALGORITHM_TYPE GetHashAlgorithm(const string &alg)
+static HASH_ALGORITHM_TYPE GetHashAlgorithm(const string& alg)
 {
     return (algorithmMaps.find(alg) != algorithmMaps.end()) ? algorithmMaps.at(alg) : HASH_ALGORITHM_TYPE_UNSUPPORTED;
 }
 
-static tuple<bool, unique_ptr<char[]>, HASH_ALGORITHM_TYPE, bool> GetHashArgs(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, unique_ptr<char[]>, HASH_ALGORITHM_TYPE, bool> GetHashArgs(napi_env env, const NFuncArg& funcArg)
 {
     bool isPromise = false;
     auto [resGetFirstArg, path, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
@@ -86,7 +86,7 @@ napi_value Hash::Async(napi_env env, napi_callback_info info)
     auto arg = make_shared<string>();
     auto cbExec = [fpath = string(fpath.release()), arg, algType = algType, env = env]() -> NError {
         int ret = EIO;
-        string &res = *arg;
+        string& res = *arg;
         if (algType == HASH_ALGORITHM_TYPE_MD5) {
             tie(ret, res) = DistributedFS::HashFile::HashWithMD5(fpath);
         } else if (algType == HASH_ALGORITHM_TYPE_SHA1) {

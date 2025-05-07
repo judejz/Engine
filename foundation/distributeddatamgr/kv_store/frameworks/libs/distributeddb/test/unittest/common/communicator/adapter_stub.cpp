@@ -25,9 +25,9 @@
 using namespace DistributedDB;
 
 namespace {
-    const uint32_t STUB_MTU_SIZE = 5 * 1024 * 1024; // 5 M, 1024 is scale
-    const uint32_t STUB_TIME_OUT = 5 * 1000; // 5 S, 1000 is scale
-}
+const uint32_t STUB_MTU_SIZE = 5 * 1024 * 1024; // 5 M, 1024 is scale
+const uint32_t STUB_TIME_OUT = 5 * 1000;        // 5 S, 1000 is scale
+} // namespace
 
 /*
  * Override Part
@@ -52,7 +52,7 @@ uint32_t AdapterStub::GetMtuSize()
     return STUB_MTU_SIZE;
 }
 
-uint32_t AdapterStub::GetMtuSize(const std::string &target)
+uint32_t AdapterStub::GetMtuSize(const std::string& target)
 {
     (void)target;
     return GetMtuSize();
@@ -63,19 +63,19 @@ uint32_t AdapterStub::GetTimeout()
     return STUB_TIME_OUT;
 }
 
-uint32_t AdapterStub::GetTimeout(const std::string &target)
+uint32_t AdapterStub::GetTimeout(const std::string& target)
 {
     (void)target;
     return GetTimeout();
 }
 
-int AdapterStub::GetLocalIdentity(std::string &outTarget)
+int AdapterStub::GetLocalIdentity(std::string& outTarget)
 {
     outTarget = localTarget_;
     return E_OK;
 }
 
-int AdapterStub::SendBytes(const std::string &dstTarget, const uint8_t *bytes, uint32_t length, uint32_t totalLength)
+int AdapterStub::SendBytes(const std::string& dstTarget, const uint8_t* bytes, uint32_t length, uint32_t totalLength)
 {
     LOGI("[UT][Stub][Send] Send length=%" PRIu32 " to dstTarget=%s begin.", length, dstTarget.c_str());
     ApplySendBlock();
@@ -115,38 +115,37 @@ int AdapterStub::SendBytes(const std::string &dstTarget, const uint8_t *bytes, u
 
     ApplySendBitError(bytes, length);
 
-    AdapterStub *toAdapter = targetMapAdapter_[dstTarget];
+    AdapterStub* toAdapter = targetMapAdapter_[dstTarget];
     toAdapter->DeliverBytes(localTarget_, bytes, length);
     LOGI("[UT][Stub][Send] Send to dstTarget=%s end.", dstTarget.c_str());
     return E_OK;
 }
 
-int AdapterStub::RegBytesReceiveCallback(const BytesReceiveCallback &onReceive, const Finalizer &inOper)
+int AdapterStub::RegBytesReceiveCallback(const BytesReceiveCallback& onReceive, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onReceiveLockGuard(onReceiveMutex_);
     return RegCallBack(onReceive, onReceiveHandle_, inOper, onReceiveFinalizer_);
 }
 
-int AdapterStub::RegTargetChangeCallback(const TargetChangeCallback &onChange, const Finalizer &inOper)
+int AdapterStub::RegTargetChangeCallback(const TargetChangeCallback& onChange, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onChangeLockGuard(onChangeMutex_);
     return RegCallBack(onChange, onChangeHandle_, inOper, onChangeFinalizer_);
 }
 
-int AdapterStub::RegSendableCallback(const SendableCallback &onSendable, const Finalizer &inOper)
+int AdapterStub::RegSendableCallback(const SendableCallback& onSendable, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onSendableLockGuard(onSendableMutex_);
     return RegCallBack(onSendable, onSendableHandle_, inOper, onSendableFinalizer_);
 }
 
-
-bool AdapterStub::IsDeviceOnline(const std::string &device)
+bool AdapterStub::IsDeviceOnline(const std::string& device)
 {
     (void)device;
     return true;
 }
 
-std::shared_ptr<ExtendHeaderHandle> AdapterStub::GetExtendHeaderHandle(const ExtendInfo &paramInfo)
+std::shared_ptr<ExtendHeaderHandle> AdapterStub::GetExtendHeaderHandle(const ExtendInfo& paramInfo)
 {
     std::shared_ptr<ExtendHeaderHandle> handle = std::make_shared<ExtendHeaderHandleTest>(paramInfo);
     return handle;
@@ -154,7 +153,7 @@ std::shared_ptr<ExtendHeaderHandle> AdapterStub::GetExtendHeaderHandle(const Ext
 /*
  * Extended Part
  */
-void AdapterStub::ConnectAdapterStub(AdapterStub *thisStub, AdapterStub *thatStub)
+void AdapterStub::ConnectAdapterStub(AdapterStub* thisStub, AdapterStub* thatStub)
 {
     LOGI("[UT][Stub][ConnectAdapter] thisStub=%s, thatStub=%s.", thisStub->GetLocalTarget().c_str(),
         thatStub->GetLocalTarget().c_str());
@@ -162,7 +161,7 @@ void AdapterStub::ConnectAdapterStub(AdapterStub *thisStub, AdapterStub *thatStu
     thatStub->Connect(thisStub);
 }
 
-void AdapterStub::DisconnectAdapterStub(AdapterStub *thisStub, AdapterStub *thatStub)
+void AdapterStub::DisconnectAdapterStub(AdapterStub* thisStub, AdapterStub* thatStub)
 {
     LOGI("[UT][Stub][DisconnectAdapter] thisStub=%s, thatStub=%s.", thisStub->GetLocalTarget().c_str(),
         thatStub->GetLocalTarget().c_str());
@@ -170,17 +169,14 @@ void AdapterStub::DisconnectAdapterStub(AdapterStub *thisStub, AdapterStub *that
     thatStub->Disconnect(thisStub);
 }
 
-AdapterStub::AdapterStub(const std::string &inLocalTarget)
-    : localTarget_(inLocalTarget)
-{
-}
+AdapterStub::AdapterStub(const std::string& inLocalTarget) : localTarget_(inLocalTarget) {}
 
-const std::string &AdapterStub::GetLocalTarget()
+const std::string& AdapterStub::GetLocalTarget()
 {
     return localTarget_;
 }
 
-void AdapterStub::Connect(AdapterStub *inStub)
+void AdapterStub::Connect(AdapterStub* inStub)
 {
     LOGI("[UT][Stub][Connect] thisStub=%s, thatStub=%s.", localTarget_.c_str(), inStub->GetLocalTarget().c_str());
     std::lock_guard<std::mutex> onChangeLockGuard(onChangeMutex_);
@@ -191,7 +187,7 @@ void AdapterStub::Connect(AdapterStub *inStub)
     }
 }
 
-void AdapterStub::Disconnect(AdapterStub *inStub)
+void AdapterStub::Disconnect(AdapterStub* inStub)
 {
     LOGI("[UT][Stub][Disconnect] thisStub=%s, thatStub=%s.", localTarget_.c_str(), inStub->GetLocalTarget().c_str());
     std::lock_guard<std::mutex> onChangeLockGuard(onChangeMutex_);
@@ -201,7 +197,7 @@ void AdapterStub::Disconnect(AdapterStub *inStub)
     }
 }
 
-void AdapterStub::DeliverBytes(const std::string &srcTarget, const uint8_t *bytes, uint32_t length)
+void AdapterStub::DeliverBytes(const std::string& srcTarget, const uint8_t* bytes, uint32_t length)
 {
     std::lock_guard<std::mutex> onReceiveLockGuard(onReceiveMutex_);
     if (onReceiveHandle_) {
@@ -212,10 +208,10 @@ void AdapterStub::DeliverBytes(const std::string &srcTarget, const uint8_t *byte
     }
 }
 
-void AdapterStub::CheckAndGetDataHeadInfo(const uint8_t *data, uint32_t totalLen, uint32_t &headLength,
-    std::string &userId)
+void AdapterStub::CheckAndGetDataHeadInfo(
+    const uint8_t* data, uint32_t totalLen, uint32_t& headLength, std::string& userId)
 {
-    auto info = reinterpret_cast<const ExtendHeadInfo *>(data);
+    auto info = reinterpret_cast<const ExtendHeadInfo*>(data);
     NetToHost(info->magic);
     if (info->magic == ExtendHeaderHandleTest::MAGIC_NUM) {
         NetToHost(info->length);
@@ -248,13 +244,13 @@ void AdapterStub::SimulateSendBlockClear()
     LOGI("[UT][Stub][UnBlock] After UnLock.");
 }
 
-void AdapterStub::SimulateSendRetry(const std::string &dstTarget)
+void AdapterStub::SimulateSendRetry(const std::string& dstTarget)
 {
     std::lock_guard<std::mutex> retryLockGuard(retryMutex_);
     targetRetrySet_.insert(dstTarget);
 }
 
-void AdapterStub::SimulateSendRetryClear(const std::string &dstTarget)
+void AdapterStub::SimulateSendRetryClear(const std::string& dstTarget)
 {
     {
         std::lock_guard<std::mutex> retryLockGuard(retryMutex_);
@@ -339,7 +335,7 @@ void AdapterStub::ApplySendBlock()
     LOGI("[UT][Stub][ApplyBlock] After Lock&UnLock.");
 }
 
-bool AdapterStub::QuerySendRetry(const std::string &dstTarget)
+bool AdapterStub::QuerySendRetry(const std::string& dstTarget)
 {
     std::lock_guard<std::mutex> retryLockGuard(retryMutex_);
     if (targetRetrySet_.count(dstTarget) == 0) {
@@ -365,20 +361,20 @@ bool AdapterStub::QuerySendTotalLoss()
     return isTotalLossSimulated_;
 }
 
-void AdapterStub::ForkSendBytes(const DistributedDB::OnSendBytes &onSendBytes)
+void AdapterStub::ForkSendBytes(const DistributedDB::OnSendBytes& onSendBytes)
 {
     std::lock_guard<std::mutex> autoLock(sendBytesMutex_);
     onSendBytes_ = onSendBytes;
 }
 
 namespace {
-uint64_t CalculateXorSum(const uint8_t *bytes, uint32_t length)
+uint64_t CalculateXorSum(const uint8_t* bytes, uint32_t length)
 {
     if (length % sizeof(uint64_t) != 0) {
         return 0;
     }
     int count = static_cast<int>(length / static_cast<uint32_t>(sizeof(uint64_t)));
-    auto array = reinterpret_cast<const uint64_t *>(bytes);
+    auto array = reinterpret_cast<const uint64_t*>(bytes);
     uint64_t outSum = 0;
     for (int i = 0; i < count; i++) {
         outSum ^= array[i];
@@ -386,16 +382,16 @@ uint64_t CalculateXorSum(const uint8_t *bytes, uint32_t length)
     return outSum;
 }
 const uint32_t LENGTH_BEFORE_SUM_RANGE = sizeof(uint64_t) + sizeof(uint64_t);
-}
+} // namespace
 
-void AdapterStub::ApplySendBitError(const uint8_t *bytes, uint32_t length)
+void AdapterStub::ApplySendBitError(const uint8_t* bytes, uint32_t length)
 {
     // Change field in CommPhyHeader
     if (length < sizeof(CommPhyHeader)) {
         return;
     }
-    auto edibleBytes = const_cast<uint8_t *>(bytes);
-    auto phyHeader = reinterpret_cast<CommPhyHeader *>(edibleBytes);
+    auto edibleBytes = const_cast<uint8_t*>(bytes);
+    auto phyHeader = reinterpret_cast<CommPhyHeader*>(edibleBytes);
     if (doChangeMagicFlag_) {
         phyHeader->magic = HostToNet(magicField_);
     }
@@ -419,10 +415,10 @@ void AdapterStub::ApplySendBitError(const uint8_t *bytes, uint32_t length)
         return;
     }
     edibleBytes += (sizeof(CommPhyHeader) + sizeof(CommDivergeHeader));
-    auto msgHeader = reinterpret_cast<MessageHeader *>(edibleBytes);
+    auto msgHeader = reinterpret_cast<MessageHeader*>(edibleBytes);
     if (doChangeMessageIdFlag_) {
         msgHeader->messageId = HostToNet(messageIdField_);
-        phyHeader->checkSum = HostToNet(CalculateXorSum(bytes + LENGTH_BEFORE_SUM_RANGE,
-            length - LENGTH_BEFORE_SUM_RANGE));
+        phyHeader->checkSum =
+            HostToNet(CalculateXorSum(bytes + LENGTH_BEFORE_SUM_RANGE, length - LENGTH_BEFORE_SUM_RANGE));
     }
 }

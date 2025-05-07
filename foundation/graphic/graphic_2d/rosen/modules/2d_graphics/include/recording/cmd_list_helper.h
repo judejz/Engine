@@ -39,8 +39,7 @@ public:
     static OpDataHandle AddImageToCmdList(CmdList& cmdList, const std::shared_ptr<Image>& image);
     static std::shared_ptr<Image> GetImageFromCmdList(const CmdList& cmdList, const OpDataHandle& imageHandle);
     static OpDataHandle AddVerticesToCmdList(CmdList& cmdList, const Vertices& vertices);
-    static std::shared_ptr<Vertices> GetVerticesFromCmdList(const CmdList& cmdList,
-        const OpDataHandle& opDataHandle);
+    static std::shared_ptr<Vertices> GetVerticesFromCmdList(const CmdList& cmdList, const OpDataHandle& opDataHandle);
     static ImageHandle AddBitmapToCmdList(CmdList& cmdList, const Bitmap& bitmap);
     static std::shared_ptr<Bitmap> GetBitmapFromCmdList(const CmdList& cmdList, const ImageHandle& bitmapHandle);
     static OpDataHandle DRAWING_API AddImageObjectToCmdList(
@@ -58,8 +57,7 @@ public:
 
     static uint32_t DRAWING_API AddDrawFuncObjToCmdList(
         CmdList& cmdList, const std::shared_ptr<ExtendDrawFuncObj>& object);
-    static std::shared_ptr<ExtendDrawFuncObj> GetDrawFuncObjFromCmdList(
-        const CmdList& cmdList, uint32_t objectHandle);
+    static std::shared_ptr<ExtendDrawFuncObj> GetDrawFuncObjFromCmdList(const CmdList& cmdList, uint32_t objectHandle);
 
     template<typename RecordingType, typename CommonType>
     static CmdListHandle AddRecordedToCmdList(CmdList& cmdList, const CommonType& recorded)
@@ -181,8 +179,8 @@ public:
     }
 
     static OpDataHandle AddTextBlobToCmdList(CmdList& cmdList, const TextBlob* textBlob, void* ctx = nullptr);
-    static std::shared_ptr<TextBlob> GetTextBlobFromCmdList(const CmdList& cmdList,
-        const OpDataHandle& textBlobHandle, uint64_t globalUniqueId = 0);
+    static std::shared_ptr<TextBlob> GetTextBlobFromCmdList(
+        const CmdList& cmdList, const OpDataHandle& textBlobHandle, uint64_t globalUniqueId = 0);
 
     static OpDataHandle AddDataToCmdList(CmdList& cmdList, const Data* data);
     static std::shared_ptr<Data> GetDataFromCmdList(const CmdList& cmdList, const OpDataHandle& imageHandle);
@@ -194,33 +192,33 @@ public:
     static std::shared_ptr<Region> GetRegionFromCmdList(const CmdList& cmdList, const OpDataHandle& regionHandle);
 
     static OpDataHandle AddColorSpaceToCmdList(CmdList& cmdList, const std::shared_ptr<ColorSpace> colorSpace);
-    static std::shared_ptr<ColorSpace> GetColorSpaceFromCmdList(const CmdList& cmdList,
-        const OpDataHandle& imageHandle);
+    static std::shared_ptr<ColorSpace> GetColorSpaceFromCmdList(
+        const CmdList& cmdList, const OpDataHandle& imageHandle);
 
     static FlattenableHandle AddShaderEffectToCmdList(CmdList& cmdList, std::shared_ptr<ShaderEffect> shaderEffect);
-    static std::shared_ptr<ShaderEffect> GetShaderEffectFromCmdList(const CmdList& cmdList,
-        const FlattenableHandle& shaderEffectHandle);
+    static std::shared_ptr<ShaderEffect> GetShaderEffectFromCmdList(
+        const CmdList& cmdList, const FlattenableHandle& shaderEffectHandle);
 
     static FlattenableHandle AddPathEffectToCmdList(CmdList& cmdList, std::shared_ptr<PathEffect> pathEffect);
-    static std::shared_ptr<PathEffect> GetPathEffectFromCmdList(const CmdList& cmdList,
-        const FlattenableHandle& pathEffectHandle);
+    static std::shared_ptr<PathEffect> GetPathEffectFromCmdList(
+        const CmdList& cmdList, const FlattenableHandle& pathEffectHandle);
 
     static FlattenableHandle AddMaskFilterToCmdList(CmdList& cmdList, std::shared_ptr<MaskFilter> maskFilter);
-    static std::shared_ptr<MaskFilter> GetMaskFilterFromCmdList(const CmdList& cmdList,
-        const FlattenableHandle& maskFilterHandle);
+    static std::shared_ptr<MaskFilter> GetMaskFilterFromCmdList(
+        const CmdList& cmdList, const FlattenableHandle& maskFilterHandle);
 
     static FlattenableHandle AddColorFilterToCmdList(CmdList& cmdList, std::shared_ptr<ColorFilter> colorFilter);
-    static std::shared_ptr<ColorFilter> GetColorFilterFromCmdList(const CmdList& cmdList,
-        const FlattenableHandle& colorFilterHandle);
+    static std::shared_ptr<ColorFilter> GetColorFilterFromCmdList(
+        const CmdList& cmdList, const FlattenableHandle& colorFilterHandle);
 
     static FlattenableHandle AddImageFilterToCmdList(CmdList& cmdList, const ImageFilter* imageFilter);
     static FlattenableHandle AddImageFilterToCmdList(CmdList& cmdList, std::shared_ptr<ImageFilter> imageFilter);
-    static std::shared_ptr<ImageFilter> GetImageFilterFromCmdList(const CmdList& cmdList,
-        const FlattenableHandle& imageFilterHandle);
+    static std::shared_ptr<ImageFilter> GetImageFilterFromCmdList(
+        const CmdList& cmdList, const FlattenableHandle& imageFilterHandle);
 
     static OpDataHandle AddBlurDrawLooperToCmdList(CmdList& cmdList, std::shared_ptr<BlurDrawLooper> blurDrawLooper);
-    static std::shared_ptr<BlurDrawLooper> GetBlurDrawLooperFromCmdList(const CmdList& cmdList,
-        const OpDataHandle& blurDrawLooperHandle);
+    static std::shared_ptr<BlurDrawLooper> GetBlurDrawLooperFromCmdList(
+        const CmdList& cmdList, const OpDataHandle& blurDrawLooperHandle);
 
     static LatticeHandle AddLatticeToCmdList(CmdList& cmdList, const Lattice& lattice);
     static Lattice GetLatticeFromCmdList(const CmdList& cmdList, const LatticeHandle& latticeHandle);
@@ -229,19 +227,18 @@ public:
     static DrawingHMSymbolData GetSymbolFromCmdList(const CmdList& cmdList, const SymbolOpHandle& symbolHandle);
 
     static SymbolLayersHandle AddSymbolLayersToCmdList(CmdList& cmdList, const DrawingSymbolLayers& symbolLayers);
-    static DrawingSymbolLayers GetSymbolLayersFromCmdList(const CmdList& cmdList,
-        const SymbolLayersHandle& symbolLayersHandle);
+    static DrawingSymbolLayers GetSymbolLayersFromCmdList(
+        const CmdList& cmdList, const SymbolLayersHandle& symbolLayersHandle);
 
     static RenderGroupHandle AddRenderGroupToCmdList(CmdList& cmdList, const DrawingRenderGroup& group);
-    static DrawingRenderGroup GetRenderGroupFromCmdList(const CmdList& cmdList,
-        const RenderGroupHandle& renderGroupHandle);
+    static DrawingRenderGroup GetRenderGroupFromCmdList(
+        const CmdList& cmdList, const RenderGroupHandle& renderGroupHandle);
 
     static GroupInfoHandle AddGroupInfoToCmdList(CmdList& cmdList, const DrawingGroupInfo& groupInfo);
     static DrawingGroupInfo GetGroupInfoFromCmdList(const CmdList& cmdList, const GroupInfoHandle& groupInfoHandle);
 #ifdef ROSEN_OHOS
     static uint32_t AddSurfaceBufferToCmdList(CmdList& cmdList, const sptr<SurfaceBuffer>& imageFilter);
-    static sptr<SurfaceBuffer> GetSurfaceBufferFromCmdList(
-        const CmdList& cmdList, uint32_t imageFilterHandle);
+    static sptr<SurfaceBuffer> GetSurfaceBufferFromCmdList(const CmdList& cmdList, uint32_t imageFilterHandle);
 #endif
     static uint32_t AddExtendObjectToCmdList(CmdList& cmdList, std::shared_ptr<ExtendObject>);
     static std::shared_ptr<ExtendObject> GetExtendObjectFromCmdList(const CmdList& cmdList, uint32_t index);

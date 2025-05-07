@@ -60,7 +60,7 @@ HWTEST_F(UDSClientTest, ConnectTo_02, TestSize.Level1)
 
 HWTEST_F(UDSClientTest, SendMsg_001, TestSize.Level1)
 {
-    const char *buf = nullptr;
+    const char* buf = nullptr;
     size_t size = 0;
 
     UDSClientUnitTest udsClientUt;
@@ -70,7 +70,7 @@ HWTEST_F(UDSClientTest, SendMsg_001, TestSize.Level1)
 
 HWTEST_F(UDSClientTest, SendMsg_002, TestSize.Level1)
 {
-    const char *buf = "1234#";
+    const char* buf = "1234#";
     size_t size = 5;
 
     UDSClientUnitTest udsClientUt;

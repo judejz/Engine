@@ -86,16 +86,16 @@ void TouchInfoToString(const BaseEventInfo& info, std::string& eventParam)
         for (const auto& location : touchList) {
             auto globalLocation = location.GetGlobalLocation();
             eventParam.append("\"globalX\":")
-                    .append(std::to_string(globalLocation.GetX()))
-                    .append(",\"globalY\":")
-                    .append(std::to_string(globalLocation.GetY()))
-                    .append(",");
+                .append(std::to_string(globalLocation.GetX()))
+                .append(",\"globalY\":")
+                .append(std::to_string(globalLocation.GetY()))
+                .append(",");
             auto localLocation = location.GetLocalLocation();
             eventParam.append("\"localX\":")
-                    .append(std::to_string(localLocation.GetX()))
-                    .append(",\"localY\":")
-                    .append(std::to_string(localLocation.GetY()))
-                    .append(",");
+                .append(std::to_string(localLocation.GetX()))
+                .append(",\"localY\":")
+                .append(std::to_string(localLocation.GetY()))
+                .append(",");
             eventParam.append("\"size\":").append(std::to_string(location.GetSize())).append(",");
         }
         if (eventParam.back() == ',') {
@@ -106,16 +106,16 @@ void TouchInfoToString(const BaseEventInfo& info, std::string& eventParam)
         for (const auto& change : changeTouch) {
             auto globalLocation = change.GetGlobalLocation();
             eventParam.append("\"globalX\":")
-                    .append(std::to_string(globalLocation.GetX()))
-                    .append(",\"globalY\":")
-                    .append(std::to_string(globalLocation.GetY()))
-                    .append(",");
+                .append(std::to_string(globalLocation.GetX()))
+                .append(",\"globalY\":")
+                .append(std::to_string(globalLocation.GetY()))
+                .append(",");
             auto localLocation = change.GetLocalLocation();
             eventParam.append("\"localX\":")
-                    .append(std::to_string(localLocation.GetX()))
-                    .append(",\"localY\":")
-                    .append(std::to_string(localLocation.GetY()))
-                    .append(",");
+                .append(std::to_string(localLocation.GetX()))
+                .append(",\"localY\":")
+                .append(std::to_string(localLocation.GetY()))
+                .append(",");
             eventParam.append("\"size\":").append(std::to_string(change.GetSize())).append(",");
         }
         if (eventParam.back() == ',') {
@@ -132,35 +132,35 @@ void MouseInfoToString(const BaseEventInfo& info, std::string& eventParam)
     if (mouseInfo) {
         auto globalMouse = mouseInfo->GetGlobalMouse();
         eventParam.append("\"globalX\":")
-                .append(std::to_string(globalMouse.x))
-                .append(",\"globalY\":")
-                .append(std::to_string(globalMouse.y))
-                .append(",\"globalZ\":")
-                .append(std::to_string(globalMouse.z))
-                .append(",\"localX\":")
-                .append(std::to_string(globalMouse.x))
-                .append(",\"localY\":")
-                .append(std::to_string(globalMouse.y))
-                .append(",\"localZ\":")
-                .append(std::to_string(globalMouse.z))
-                .append(",\"deltaX\":")
-                .append(std::to_string(globalMouse.deltaX))
-                .append(",\"deltaY\":")
-                .append(std::to_string(globalMouse.deltaY))
-                .append(",\"deltaZ\":")
-                .append(std::to_string(globalMouse.deltaZ))
-                .append(",\"scrollX\":")
-                .append(std::to_string(globalMouse.scrollX))
-                .append(",\"scrollY\":")
-                .append(std::to_string(globalMouse.scrollY))
-                .append(",\"scrollZ\":")
-                .append(std::to_string(globalMouse.scrollZ))
-                .append(",\"action\":")
-                .append(std::to_string(static_cast<int32_t>(globalMouse.action)))
-                .append(",\"button\":")
-                .append(std::to_string(static_cast<int32_t>(globalMouse.button)))
-                .append(",\"pressedButtons\":")
-                .append(std::to_string(globalMouse.pressedButtons));
+            .append(std::to_string(globalMouse.x))
+            .append(",\"globalY\":")
+            .append(std::to_string(globalMouse.y))
+            .append(",\"globalZ\":")
+            .append(std::to_string(globalMouse.z))
+            .append(",\"localX\":")
+            .append(std::to_string(globalMouse.x))
+            .append(",\"localY\":")
+            .append(std::to_string(globalMouse.y))
+            .append(",\"localZ\":")
+            .append(std::to_string(globalMouse.z))
+            .append(",\"deltaX\":")
+            .append(std::to_string(globalMouse.deltaX))
+            .append(",\"deltaY\":")
+            .append(std::to_string(globalMouse.deltaY))
+            .append(",\"deltaZ\":")
+            .append(std::to_string(globalMouse.deltaZ))
+            .append(",\"scrollX\":")
+            .append(std::to_string(globalMouse.scrollX))
+            .append(",\"scrollY\":")
+            .append(std::to_string(globalMouse.scrollY))
+            .append(",\"scrollZ\":")
+            .append(std::to_string(globalMouse.scrollZ))
+            .append(",\"action\":")
+            .append(std::to_string(static_cast<int32_t>(globalMouse.action)))
+            .append(",\"button\":")
+            .append(std::to_string(static_cast<int32_t>(globalMouse.button)))
+            .append(",\"pressedButtons\":")
+            .append(std::to_string(globalMouse.pressedButtons));
     }
     eventParam.append("}}");
 }
@@ -184,9 +184,8 @@ void CJEventHandler::HandleAsyncEvent(const OHOS::Ace::EventMarker& eventMarker)
         eventMarker.GetData().pageId, eventMarker.GetData().eventId.c_str(), eventMarker.GetData().eventType.c_str());
 
     std::string param = eventMarker.GetData().GetEventParam();
-    frontend->GetTaskExecutor()->PostTask([eventMarker] {
-            eventMarker.CallUiFunction();
-        }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
+    frontend->GetTaskExecutor()->PostTask(
+        [eventMarker] { eventMarker.CallUiFunction(); }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
 
     AccessibilityEvent accessibilityEvent;
     accessibilityEvent.nodeId = StringUtils::StringToInt(eventMarker.GetData().eventId);
@@ -216,9 +215,9 @@ void CJEventHandler::HandleAsyncEvent(const OHOS::Ace::EventMarker& eventMarker,
     } else {
         param.append(eventParam);
     }
-    frontend->GetTaskExecutor()->PostTask([eventMarker, info = CopyEventInfo(info)] {
-            eventMarker.CallUiArgFunction(info.get());
-        }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
+    frontend->GetTaskExecutor()->PostTask(
+        [eventMarker, info = CopyEventInfo(info)] { eventMarker.CallUiArgFunction(info.get()); },
+        TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
 
     AccessibilityEvent accessibilityEvent;
     accessibilityEvent.nodeId = StringUtils::StringToInt(eventMarker.GetData().eventId);
@@ -231,9 +230,8 @@ void CJEventHandler::HandleAsyncEvent(const EventMarker& eventMarker, const std:
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
 
-    frontend->GetTaskExecutor()->PostTask([eventMarker, info] {
-            eventMarker.CallUiArgFunction(info.get());
-        }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
+    frontend->GetTaskExecutor()->PostTask([eventMarker, info] { eventMarker.CallUiArgFunction(info.get()); },
+        TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
 }
 
 void CJEventHandler::HandleAsyncEvent(const EventMarker& eventMarker, int32_t param)
@@ -272,9 +270,8 @@ void CJEventHandler::HandleAsyncEvent(const EventMarker& eventMarker, const std:
         fixParam = fixParam.substr(startPos, endPos - startPos + 1);
     }
 
-    frontend->GetTaskExecutor()->PostTask([eventMarker, fixParam] {
-            eventMarker.CallUiStrFunction(fixParam);
-        }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
+    frontend->GetTaskExecutor()->PostTask([eventMarker, fixParam] { eventMarker.CallUiStrFunction(fixParam); },
+        TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
 
     AccessibilityEvent accessibilityEvent;
     accessibilityEvent.nodeId = StringUtils::StringToInt(eventMarker.GetData().eventId);
@@ -290,18 +287,18 @@ void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const KeyEv
     CHECK_NULL_VOID(frontend);
 
     std::string param = std::string("\"")
-            .append(eventMarker.GetData().eventType)
-            .append("\",{\"code\":")
-            .append(std::to_string(static_cast<int32_t>(info.code)))
-            .append(",\"action\":")
-            .append(std::to_string(static_cast<int32_t>(info.action)))
-            .append(",\"repeatCount\":")
-            .append(std::to_string(static_cast<int32_t>(info.repeatTime)))
-            .append(",\"timestamp\":")
-            .append(std::to_string(info.timeStamp.time_since_epoch().count()))
-            .append(",\"key\":\"")
-            .append(info.key)
-            .append("\"},");
+                            .append(eventMarker.GetData().eventType)
+                            .append("\",{\"code\":")
+                            .append(std::to_string(static_cast<int32_t>(info.code)))
+                            .append(",\"action\":")
+                            .append(std::to_string(static_cast<int32_t>(info.action)))
+                            .append(",\"repeatCount\":")
+                            .append(std::to_string(static_cast<int32_t>(info.repeatTime)))
+                            .append(",\"timestamp\":")
+                            .append(std::to_string(info.timeStamp.time_since_epoch().count()))
+                            .append(",\"key\":\"")
+                            .append(info.key)
+                            .append("\"},");
 
     result = false;
 
@@ -324,15 +321,13 @@ void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, bool& resul
     frontend->GetAccessibilityManager()->SendAccessibilityAsyncEvent(accessibilityEvent);
 }
 
-void CJEventHandler::HandleSyncEvent(
-    const EventMarker& eventMarker, const std::shared_ptr<BaseEventInfo>& info)
+void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const std::shared_ptr<BaseEventInfo>& info)
 {
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
 
-    frontend->GetTaskExecutor()->PostTask([eventMarker, info] {
-            eventMarker.CallUiArgFunction(info.get());
-        }, TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
+    frontend->GetTaskExecutor()->PostTask([eventMarker, info] { eventMarker.CallUiArgFunction(info.get()); },
+        TaskExecutor::TaskType::UI, "CJHandleAsyncEvent");
 }
 
 void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const BaseEventInfo& info, bool& result)
@@ -346,8 +341,7 @@ void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const BaseE
     frontend->GetAccessibilityManager()->SendAccessibilityAsyncEvent(accessibilityEvent);
 }
 
-void CJEventHandler::HandleSyncEvent(
-    const EventMarker& eventMarker, const std::string& param, std::string& result)
+void CJEventHandler::HandleSyncEvent(const EventMarker& eventMarker, const std::string& param, std::string& result)
 {
     auto frontend = frontend_.Upgrade();
     CHECK_NULL_VOID(frontend);
@@ -360,7 +354,6 @@ void CJEventHandler::HandleSyncEvent(
 
 void CJEventHandler::HandleSyncEvent(
     const EventMarker& eventMarker, const std::string& componentId, const int32_t nodeId, const bool isDestroy)
-{
-}
+{}
 
-}
+} // namespace OHOS::Ace::Framework

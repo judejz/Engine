@@ -76,8 +76,8 @@ RRect RSPropertyDrawableUtils::GetInnerRRectForDrawingBorder(
     return isOutline ? properties.GetRRect() : properties.GetInnerRRect();
 }
 
-Color RSPropertyDrawableUtils::GetColorForShadowSyn(Drawing::Canvas* canvas, Drawing::Path& path, const Color& color,
-    const int& colorStrategy)
+Color RSPropertyDrawableUtils::GetColorForShadowSyn(
+    Drawing::Canvas* canvas, Drawing::Path& path, const Color& color, const int& colorStrategy)
 {
     RSColor colorPicked;
     auto shadowAlpha = color.GetAlpha();
@@ -90,8 +90,8 @@ Color RSPropertyDrawableUtils::GetColorForShadowSyn(Drawing::Canvas* canvas, Dra
     return Color(colorPicked.GetRed(), colorPicked.GetGreen(), colorPicked.GetBlue(), shadowAlpha);
 }
 
-std::shared_ptr<Drawing::Image> RSPropertyDrawableUtils::GetShadowRegionImage(Drawing::Canvas* canvas,
-    Drawing::Path& drPath, Drawing::Matrix& matrix)
+std::shared_ptr<Drawing::Image> RSPropertyDrawableUtils::GetShadowRegionImage(
+    Drawing::Canvas* canvas, Drawing::Path& drPath, Drawing::Matrix& matrix)
 {
     Drawing::Rect clipBounds = drPath.GetBounds();
     Drawing::RectI clipIBounds = { static_cast<int>(clipBounds.GetLeft()), static_cast<int>(clipBounds.GetTop()),
@@ -103,7 +103,7 @@ std::shared_ptr<Drawing::Image> RSPropertyDrawableUtils::GetShadowRegionImage(Dr
     }
     static int deviceWidth = drSurface->Width();
     static int deviceHeight = drSurface->Height();
-    Drawing::Rect regionRect = {0, 0, clipIBounds.GetWidth(), clipIBounds.GetHeight()};
+    Drawing::Rect regionRect = { 0, 0, clipIBounds.GetWidth(), clipIBounds.GetHeight() };
     Drawing::Rect regionRectDev;
     matrix.MapRect(regionRectDev, regionRect);
     int32_t fLeft = std::clamp(int(regionRectDev.GetLeft()), 0, deviceWidth - 1);
@@ -162,8 +162,8 @@ bool RSPropertyDrawableUtils::PickColorSyn(Drawing::Canvas* canvas, Drawing::Pat
     return true;
 }
 
-std::shared_ptr<Drawing::Image> RSPropertyDrawableUtils::GpuScaleImage(Drawing::Canvas* canvas,
-    const std::shared_ptr<Drawing::Image> image)
+std::shared_ptr<Drawing::Image> RSPropertyDrawableUtils::GpuScaleImage(
+    Drawing::Canvas* canvas, const std::shared_ptr<Drawing::Image> image)
 {
     std::string shaderString(R"(
         uniform shader imageInput;
@@ -186,17 +186,17 @@ std::shared_ptr<Drawing::Image> RSPropertyDrawableUtils::GpuScaleImage(Drawing::
     Drawing::ImageInfo pcInfo;
     Drawing::Matrix matrix;
     matrix.SetScale(1.0, 1.0);
-    if (image->GetWidth() * image->GetHeight() < 10000) { // 10000 = 100 * 100 pixels
-        pcInfo = Drawing::ImageInfo::MakeN32Premul(10, 10); // 10 * 10 pixels
+    if (image->GetWidth() * image->GetHeight() < 10000) {                     // 10000 = 100 * 100 pixels
+        pcInfo = Drawing::ImageInfo::MakeN32Premul(10, 10);                   // 10 * 10 pixels
         matrix.SetScale(10.0 / image->GetWidth(), 10.0 / image->GetHeight()); // 10.0 pixels
     } else {
-        pcInfo = Drawing::ImageInfo::MakeN32Premul(100, 100); // 100 * 100 pixels
-        matrix.SetScale(100.0 / image->GetWidth(), 100.0 / image->GetHeight());  // 100.0 pixels
+        pcInfo = Drawing::ImageInfo::MakeN32Premul(100, 100);                   // 100 * 100 pixels
+        matrix.SetScale(100.0 / image->GetWidth(), 100.0 / image->GetHeight()); // 100.0 pixels
     }
-    effectBulider->SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(
-        *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, matrix));
-    std::shared_ptr<Drawing::Image> tmpColorImg = effectBulider->MakeImage(
-        canvas->GetGPUContext().get(), nullptr, pcInfo, false);
+    effectBulider->SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
+                                              Drawing::TileMode::CLAMP, linear, matrix));
+    std::shared_ptr<Drawing::Image> tmpColorImg =
+        effectBulider->MakeImage(canvas->GetGPUContext().get(), nullptr, pcInfo, false);
 
     return tmpColorImg;
 }
@@ -261,9 +261,9 @@ void RSPropertyDrawableUtils::CeilMatrixTrans(Drawing::Canvas* canvas)
     canvas->SetMatrix(matrix);
 }
 
-void RSPropertyDrawableUtils::DrawFilter(Drawing::Canvas* canvas,
-    const std::shared_ptr<RSFilter>& rsFilter, const std::unique_ptr<RSFilterCacheManager>& cacheManager,
-    const bool isForegroundFilter, bool shouldClearFilteredCache)
+void RSPropertyDrawableUtils::DrawFilter(Drawing::Canvas* canvas, const std::shared_ptr<RSFilter>& rsFilter,
+    const std::unique_ptr<RSFilterCacheManager>& cacheManager, const bool isForegroundFilter,
+    bool shouldClearFilteredCache)
 {
     if (!RSSystemProperties::GetBlurEnabled()) {
         ROSEN_LOGD("RSPropertyDrawableUtils::DrawFilter close blur.");
@@ -299,14 +299,13 @@ void RSPropertyDrawableUtils::DrawFilter(Drawing::Canvas* canvas,
     if (paintFilterCanvas == nullptr) {
         return;
     }
-    RSAutoCanvasRestore autoCanvasStore(paintFilterCanvas, isForegroundFilter ?
-        RSPaintFilterCanvas::SaveType::kAlpha : RSPaintFilterCanvas::SaveType::kNone);
+    RSAutoCanvasRestore autoCanvasStore(paintFilterCanvas,
+        isForegroundFilter ? RSPaintFilterCanvas::SaveType::kAlpha : RSPaintFilterCanvas::SaveType::kNone);
     if (isForegroundFilter) {
         paintFilterCanvas->SetAlpha(1.0);
     }
     auto imageClipIBounds = clipIBounds;
-    std::shared_ptr<RSShaderFilter> magnifierShaderFilter =
-        filter->GetShaderFilterWithType(RSShaderFilter::MAGNIFIER);
+    std::shared_ptr<RSShaderFilter> magnifierShaderFilter = filter->GetShaderFilterWithType(RSShaderFilter::MAGNIFIER);
     if (magnifierShaderFilter != nullptr) {
         auto tmpFilter = std::static_pointer_cast<RSMagnifierShaderFilter>(magnifierShaderFilter);
         auto canvasMatrix = canvas->GetTotalMatrix();
@@ -318,14 +317,13 @@ void RSPropertyDrawableUtils::DrawFilter(Drawing::Canvas* canvas,
     // Optional use cacheManager to draw filter
     if (!paintFilterCanvas->GetDisableFilterCache() && cacheManager != nullptr && RSProperties::FilterCacheEnabled) {
         std::shared_ptr<RSShaderFilter> rsShaderFilter =
-        filter->GetShaderFilterWithType(RSShaderFilter::LINEAR_GRADIENT_BLUR);
+            filter->GetShaderFilterWithType(RSShaderFilter::LINEAR_GRADIENT_BLUR);
         if (rsShaderFilter != nullptr) {
             auto tmpFilter = std::static_pointer_cast<RSLinearGradientBlurShaderFilter>(rsShaderFilter);
             tmpFilter->IsOffscreenCanvas(true);
             filter->SetSnapshotOutset(false);
         }
-        cacheManager->DrawFilter(*paintFilterCanvas, filter,
-            { false, shouldClearFilteredCache });
+        cacheManager->DrawFilter(*paintFilterCanvas, filter, { false, shouldClearFilteredCache });
         cacheManager->CompactFilterCache(shouldClearFilteredCache); // flag for clear witch cache after drawing
         return;
     }
@@ -379,8 +377,8 @@ void RSPropertyDrawableUtils::BeginForegroundFilter(RSPaintFilterCanvas& canvas,
     canvas.AddCanvas(offscreenCanvas.get());
 }
 
-void RSPropertyDrawableUtils::DrawForegroundFilter(RSPaintFilterCanvas& canvas,
-    const std::shared_ptr<RSFilter>& rsFilter)
+void RSPropertyDrawableUtils::DrawForegroundFilter(
+    RSPaintFilterCanvas& canvas, const std::shared_ptr<RSFilter>& rsFilter)
 {
     RS_OPTIONAL_TRACE_NAME("DrawForegroundFilter restore");
     auto surface = canvas.GetSurface();
@@ -404,8 +402,9 @@ void RSPropertyDrawableUtils::DrawForegroundFilter(RSPaintFilterCanvas& canvas,
     }
     auto foregroundFilter = std::static_pointer_cast<RSDrawingFilterOriginal>(rsFilter);
 
-    foregroundFilter->DrawImageRect(canvas, imageSnapshot, Drawing::Rect(0, 0, imageSnapshot->GetWidth(),
-        imageSnapshot->GetHeight()), Drawing::Rect(0, 0, imageSnapshot->GetWidth(), imageSnapshot->GetHeight()));
+    foregroundFilter->DrawImageRect(canvas, imageSnapshot,
+        Drawing::Rect(0, 0, imageSnapshot->GetWidth(), imageSnapshot->GetHeight()),
+        Drawing::Rect(0, 0, imageSnapshot->GetWidth(), imageSnapshot->GetHeight()));
 }
 
 int RSPropertyDrawableUtils::GetAndResetBlurCnt()
@@ -415,9 +414,9 @@ int RSPropertyDrawableUtils::GetAndResetBlurCnt()
     return blurCnt;
 }
 
-void RSPropertyDrawableUtils::DrawBackgroundEffect(
-    RSPaintFilterCanvas* canvas, const std::shared_ptr<RSFilter>& rsFilter,
-    const std::unique_ptr<RSFilterCacheManager>& cacheManager, bool shouldClearFilteredCache)
+void RSPropertyDrawableUtils::DrawBackgroundEffect(RSPaintFilterCanvas* canvas,
+    const std::shared_ptr<RSFilter>& rsFilter, const std::unique_ptr<RSFilterCacheManager>& cacheManager,
+    bool shouldClearFilteredCache)
 {
     if (rsFilter == nullptr) {
         ROSEN_LOGE("RSPropertyDrawableUtils::DrawBackgroundEffect null filter");
@@ -542,8 +541,7 @@ void RSPropertyDrawableUtils::DrawLightUpEffect(Drawing::Canvas* canvas, const f
 void RSPropertyDrawableUtils::DrawDynamicDim(Drawing::Canvas* canvas, const float dynamicDimDegree)
 {
     if (!ROSEN_GE(dynamicDimDegree, 0.0) || !ROSEN_LNE(dynamicDimDegree, 1.0)) {
-        ROSEN_LOGE(
-            "RSPropertyDrawableUtils::DrawDynamicDim Invalid dynamicDimDegree %{public}f", dynamicDimDegree);
+        ROSEN_LOGE("RSPropertyDrawableUtils::DrawDynamicDim Invalid dynamicDimDegree %{public}f", dynamicDimDegree);
         return;
     }
 
@@ -613,7 +611,7 @@ std::shared_ptr<Drawing::ShaderEffect> RSPropertyDrawableUtils::MakeDynamicDimSh
             return nullptr;
         }
     }
-    std::shared_ptr<Drawing::ShaderEffect> children[] = {imageShader};
+    std::shared_ptr<Drawing::ShaderEffect> children[] = { imageShader };
     size_t childCount = 1;
     auto data = std::make_shared<Drawing::Data>();
     data->BuildWithCopy(&dynamicDimDeg, sizeof(dynamicDimDeg));
@@ -733,7 +731,9 @@ std::shared_ptr<Drawing::RuntimeBlenderBuilder> RSPropertyDrawableUtils::MakeDyn
     )";
     if (dynamicBrightnessBlenderEffect_ == nullptr) {
         dynamicBrightnessBlenderEffect_ = Drawing::RuntimeEffect::CreateForBlender(prog);
-        if (dynamicBrightnessBlenderEffect_ == nullptr) { return nullptr; }
+        if (dynamicBrightnessBlenderEffect_ == nullptr) {
+            return nullptr;
+        }
     }
     return std::make_shared<Drawing::RuntimeBlenderBuilder>(dynamicBrightnessBlenderEffect_);
 }
@@ -793,8 +793,8 @@ void RSPropertyDrawableUtils::DrawPixelStretch(Drawing::Canvas* canvas, const st
     canvas->Save();
     canvas->ClipRect(Rect2DrawingRect(boundsRect), Drawing::ClipOp::INTERSECT, false);
     auto tmpBounds = canvas->GetDeviceClipBounds();
-    RS_OPTIONAL_TRACE_NAME_FMT_LEVEL(TRACE_LEVEL_TWO,
-        "RSPropertyDrawableUtils::DrawPixelStretch, tmpBounds: %s", tmpBounds.ToString().c_str());
+    RS_OPTIONAL_TRACE_NAME_FMT_LEVEL(
+        TRACE_LEVEL_TWO, "RSPropertyDrawableUtils::DrawPixelStretch, tmpBounds: %s", tmpBounds.ToString().c_str());
     canvas->Restore();
     Drawing::Rect clipBounds(
         tmpBounds.GetLeft(), tmpBounds.GetTop(), tmpBounds.GetRight() - 1, tmpBounds.GetBottom() - 1);
@@ -876,8 +876,8 @@ void RSPropertyDrawableUtils::DrawPixelStretch(Drawing::Canvas* canvas, const st
     }
 }
 
-Drawing::Path RSPropertyDrawableUtils::CreateShadowPath(const std::shared_ptr<RSPath> rsPath,
-    const std::shared_ptr<RSPath>& clipBounds, const RRect& rrect)
+Drawing::Path RSPropertyDrawableUtils::CreateShadowPath(
+    const std::shared_ptr<RSPath> rsPath, const std::shared_ptr<RSPath>& clipBounds, const RRect& rrect)
 {
     Drawing::Path path;
     if (rsPath && rsPath->GetDrawingPath().IsValid()) {
@@ -905,11 +905,11 @@ void RSPropertyDrawableUtils::DrawShadow(Drawing::Canvas* canvas, Drawing::Path&
         canvas->ClipPath(path, Drawing::ClipOp::DIFFERENCE, true);
     }
     path.Offset(offsetX, offsetY);
-    Drawing::Point3 planeParams = {0.0f, 0.0f, elevation};
-    std::vector<Drawing::Point> pt{{path.GetBounds().GetLeft() + path.GetBounds().GetWidth() / 2,
-        path.GetBounds().GetTop() + path.GetBounds().GetHeight() / 2}};
+    Drawing::Point3 planeParams = { 0.0f, 0.0f, elevation };
+    std::vector<Drawing::Point> pt { { path.GetBounds().GetLeft() + path.GetBounds().GetWidth() / 2,
+        path.GetBounds().GetTop() + path.GetBounds().GetHeight() / 2 } };
     canvas->GetTotalMatrix().MapPoints(pt, pt, 1);
-    Drawing::Point3 lightPos = {pt[0].GetX(), pt[0].GetY(), DEFAULT_LIGHT_HEIGHT};
+    Drawing::Point3 lightPos = { pt[0].GetX(), pt[0].GetY(), DEFAULT_LIGHT_HEIGHT };
     Color ambientColor = Color::FromArgbInt(DEFAULT_AMBIENT_COLOR);
     ambientColor.MultiplyAlpha(canvas->GetAlpha());
     spotColor.MultiplyAlpha(canvas->GetAlpha());
@@ -926,8 +926,7 @@ void RSPropertyDrawableUtils::DrawShadowMaskFilter(Drawing::Canvas* canvas, Draw
         spotColor.GetAlpha(), spotColor.GetRed(), spotColor.GetGreen(), spotColor.GetBlue()));
     brush.SetAntiAlias(true);
     Drawing::Filter filter;
-    filter.SetMaskFilter(
-        Drawing::MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL, radius));
+    filter.SetMaskFilter(Drawing::MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL, radius));
     brush.SetFilter(filter);
     canvas->AttachBrush(brush);
     canvas->DrawPath(path);
@@ -947,8 +946,7 @@ void RSPropertyDrawableUtils::DrawUseEffect(RSPaintFilterCanvas* canvas)
     canvas->SetMatrix(effectData->cachedMatrix_);
     auto visibleRect = canvas->GetVisibleRect();
     visibleRect.Round();
-    auto visibleIRect = Drawing::RectI(
-        static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
+    auto visibleIRect = Drawing::RectI(static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
         static_cast<int>(visibleRect.GetRight()), static_cast<int>(visibleRect.GetBottom()));
     if (!visibleIRect.IsEmpty()) {
         canvas->ClipIRect(visibleIRect, Drawing::ClipOp::INTERSECT);
@@ -961,27 +959,22 @@ void RSPropertyDrawableUtils::DrawUseEffect(RSPaintFilterCanvas* canvas)
     canvas->DrawImage(*effectData->cachedImage_, static_cast<float>(effectData->cachedRect_.GetLeft()),
         static_cast<float>(effectData->cachedRect_.GetTop()), Drawing::SamplingOptions());
     RS_OPTIONAL_TRACE_NAME_FMT("RSPropertyDrawableUtils::DrawUseEffect cachedRect_:%s, DeviceClipBounds:%s, "
-        "IdentityMatrix: %d", effectData->cachedRect_.ToString().c_str(),
-        canvas->GetDeviceClipBounds().ToString().c_str(), effectData->cachedMatrix_.IsIdentity());
+                               "IdentityMatrix: %d",
+        effectData->cachedRect_.ToString().c_str(), canvas->GetDeviceClipBounds().ToString().c_str(),
+        effectData->cachedMatrix_.IsIdentity());
     canvas->DetachBrush();
 }
 
 bool RSPropertyDrawableUtils::IsDangerousBlendMode(int blendMode, int blendApplyType)
 {
     static const uint32_t fastDangerousBit =
-        (1 << static_cast<int>(Drawing::BlendMode::CLEAR)) +
-        (1 << static_cast<int>(Drawing::BlendMode::SRC_OUT)) +
-        (1 << static_cast<int>(Drawing::BlendMode::DST_OUT)) +
-        (1 << static_cast<int>(Drawing::BlendMode::XOR));
+        (1 << static_cast<int>(Drawing::BlendMode::CLEAR)) + (1 << static_cast<int>(Drawing::BlendMode::SRC_OUT)) +
+        (1 << static_cast<int>(Drawing::BlendMode::DST_OUT)) + (1 << static_cast<int>(Drawing::BlendMode::XOR));
     static const uint32_t offscreenDangerousBit =
-        (1 << static_cast<int>(Drawing::BlendMode::CLEAR)) +
-        (1 << static_cast<int>(Drawing::BlendMode::SRC)) +
-        (1 << static_cast<int>(Drawing::BlendMode::SRC_IN)) +
-        (1 << static_cast<int>(Drawing::BlendMode::DST_IN)) +
-        (1 << static_cast<int>(Drawing::BlendMode::SRC_OUT)) +
-        (1 << static_cast<int>(Drawing::BlendMode::DST_OUT)) +
-        (1 << static_cast<int>(Drawing::BlendMode::DST_ATOP)) +
-        (1 << static_cast<int>(Drawing::BlendMode::XOR)) +
+        (1 << static_cast<int>(Drawing::BlendMode::CLEAR)) + (1 << static_cast<int>(Drawing::BlendMode::SRC)) +
+        (1 << static_cast<int>(Drawing::BlendMode::SRC_IN)) + (1 << static_cast<int>(Drawing::BlendMode::DST_IN)) +
+        (1 << static_cast<int>(Drawing::BlendMode::SRC_OUT)) + (1 << static_cast<int>(Drawing::BlendMode::DST_OUT)) +
+        (1 << static_cast<int>(Drawing::BlendMode::DST_ATOP)) + (1 << static_cast<int>(Drawing::BlendMode::XOR)) +
         (1 << static_cast<int>(Drawing::BlendMode::MODULATE));
     uint32_t tmp = 1 << blendMode;
     if (blendApplyType == static_cast<int>(RSColorBlendApplyType::FAST)) {
@@ -990,8 +983,8 @@ bool RSPropertyDrawableUtils::IsDangerousBlendMode(int blendMode, int blendApply
     return tmp & offscreenDangerousBit;
 }
 
-void RSPropertyDrawableUtils::BeginBlender(RSPaintFilterCanvas& canvas, std::shared_ptr<Drawing::Blender> blender,
-    int blendModeApplyType, bool isDangerous)
+void RSPropertyDrawableUtils::BeginBlender(
+    RSPaintFilterCanvas& canvas, std::shared_ptr<Drawing::Blender> blender, int blendModeApplyType, bool isDangerous)
 {
     if (isDangerous && !canvas.HasOffscreenLayer()) {
         Drawing::SaveLayerOps maskLayerRec(nullptr, nullptr, 0);
@@ -1029,14 +1022,14 @@ void RSPropertyDrawableUtils::EndBlender(RSPaintFilterCanvas& canvas, int blendM
 Color RSPropertyDrawableUtils::CalculateInvertColor(const Color& backgroundColor)
 {
     uint32_t a = backgroundColor.GetAlpha();
-    uint32_t r = 255 - backgroundColor.GetRed(); // 255 max red channel value
+    uint32_t r = 255 - backgroundColor.GetRed();   // 255 max red channel value
     uint32_t g = 255 - backgroundColor.GetGreen(); // 255 max green channel value
-    uint32_t b = 255 - backgroundColor.GetBlue(); // 255 max blue channel value
+    uint32_t b = 255 - backgroundColor.GetBlue();  // 255 max blue channel value
     return Color(r, g, b, a);
 }
 
-Color RSPropertyDrawableUtils::GetInvertBackgroundColor(RSPaintFilterCanvas& canvas, bool needClipToBounds,
-    const Vector4f& boundsRect, const Color& backgroundColor)
+Color RSPropertyDrawableUtils::GetInvertBackgroundColor(
+    RSPaintFilterCanvas& canvas, bool needClipToBounds, const Vector4f& boundsRect, const Color& backgroundColor)
 {
     Drawing::AutoCanvasRestore acr(canvas, true);
     if (!needClipToBounds) {
@@ -1054,13 +1047,13 @@ Color RSPropertyDrawableUtils::GetInvertBackgroundColor(RSPaintFilterCanvas& can
         return Color(0);
     }
     auto colorPicker = RSPropertiesPainter::CalcAverageColor(imageSnapshot);
-    return RSPropertyDrawableUtils::CalculateInvertColor(Color(
-        Drawing::Color::ColorQuadGetR(colorPicker), Drawing::Color::ColorQuadGetG(colorPicker),
-        Drawing::Color::ColorQuadGetB(colorPicker), Drawing::Color::ColorQuadGetA(colorPicker)));
+    return RSPropertyDrawableUtils::CalculateInvertColor(
+        Color(Drawing::Color::ColorQuadGetR(colorPicker), Drawing::Color::ColorQuadGetG(colorPicker),
+            Drawing::Color::ColorQuadGetB(colorPicker), Drawing::Color::ColorQuadGetA(colorPicker)));
 }
 
-bool RSPropertyDrawableUtils::GetGravityMatrix(const Gravity& gravity, const Drawing::Rect& rect, const float& w,
-    const float& h, Drawing::Matrix& mat)
+bool RSPropertyDrawableUtils::GetGravityMatrix(
+    const Gravity& gravity, const Drawing::Rect& rect, const float& w, const float& h, Drawing::Matrix& mat)
 {
     if (w == rect.GetWidth() && h == rect.GetHeight()) {
         return false;
@@ -1119,8 +1112,8 @@ bool RSPropertyDrawableUtils::GetGravityMatrix(const Gravity& gravity, const Dra
                 return false;
             }
             mat.PreScale(scale, scale);
-            mat.PreTranslate((rect.GetWidth() / scale - w) / PARAM_DOUBLE,
-                (rect.GetHeight() / scale - h) / PARAM_DOUBLE);
+            mat.PreTranslate(
+                (rect.GetWidth() / scale - w) / PARAM_DOUBLE, (rect.GetHeight() / scale - h) / PARAM_DOUBLE);
             return true;
         }
         case Gravity::RESIZE_ASPECT_TOP_LEFT: {
@@ -1152,8 +1145,8 @@ bool RSPropertyDrawableUtils::GetGravityMatrix(const Gravity& gravity, const Dra
                 return false;
             }
             mat.PreScale(scale, scale);
-            mat.PreTranslate((rect.GetWidth() / scale - w) / PARAM_DOUBLE,
-                (rect.GetHeight() / scale - h) / PARAM_DOUBLE);
+            mat.PreTranslate(
+                (rect.GetWidth() / scale - w) / PARAM_DOUBLE, (rect.GetHeight() / scale - h) / PARAM_DOUBLE);
             return true;
         }
         case Gravity::RESIZE_ASPECT_FILL_TOP_LEFT: {

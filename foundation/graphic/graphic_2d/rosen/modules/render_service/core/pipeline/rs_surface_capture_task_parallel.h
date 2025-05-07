@@ -30,10 +30,11 @@ class DmaMem {
 public:
     DmaMem() = default;
     ~DmaMem();
-    sptr<SurfaceBuffer> DmaMemAlloc(Drawing::ImageInfo &dstInfo, const std::unique_ptr<Media::PixelMap>& pixelMap);
-    std::shared_ptr<Drawing::Surface> GetSurfaceFromSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer,
-        std::shared_ptr<Drawing::GPUContext> gpuContext);
+    sptr<SurfaceBuffer> DmaMemAlloc(Drawing::ImageInfo& dstInfo, const std::unique_ptr<Media::PixelMap>& pixelMap);
+    std::shared_ptr<Drawing::Surface> GetSurfaceFromSurfaceBuffer(
+        sptr<SurfaceBuffer> surfaceBuffer, std::shared_ptr<Drawing::GPUContext> gpuContext);
     void ReleaseDmaMemory();
+
 private:
     OHNativeWindowBuffer* nativeWindowBuffer_ = nullptr;
 };
@@ -42,14 +43,15 @@ private:
 class RSSurfaceCaptureTaskParallel {
 public:
     explicit RSSurfaceCaptureTaskParallel(NodeId nodeId, const RSSurfaceCaptureConfig& captureConfig)
-        : nodeId_(nodeId), captureConfig_(captureConfig) {}
+        : nodeId_(nodeId), captureConfig_(captureConfig)
+    {}
     ~RSSurfaceCaptureTaskParallel() = default;
 
     // Confirm whether the node is occlusive which should apply modifiers
     static void CheckModifiers(NodeId id);
     // Do capture pipeline task
-    static void Capture(NodeId id,
-        sptr<RSISurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig);
+    static void Capture(
+        NodeId id, sptr<RSISurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig);
 
 #ifdef RS_ENABLE_UNI_RENDER
     static std::function<void()> CreateSurfaceSyncCopyTask(std::shared_ptr<Drawing::Surface> surface,
@@ -58,7 +60,7 @@ public:
 #endif
 
     bool CreateResources();
-    
+
     bool Run(sptr<RSISurfaceCaptureCallback> callback);
 
 private:

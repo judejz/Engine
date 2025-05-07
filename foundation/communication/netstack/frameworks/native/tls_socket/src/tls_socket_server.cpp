@@ -49,44 +49,43 @@ constexpr int SSL_ERROR_RETURN = -1;
 constexpr int REMOTE_CERT_LEN = 8192;
 constexpr int COMMON_NAME_BUF_SIZE = 256;
 constexpr int LISETEN_COUNT = 516;
-constexpr const char *SPLIT_HOST_NAME = ".";
-constexpr const char *SPLIT_ALT_NAMES = ",";
-constexpr const char *DNS = "DNS:";
-constexpr const char *HOST_NAME = "hostname: ";
-constexpr const char *IP_ADDRESS = "IP Address:";
-constexpr const char *SIGN_NID_RSA = "RSA+";
-constexpr const char *SIGN_NID_RSA_PSS = "RSA-PSS+";
-constexpr const char *SIGN_NID_DSA = "DSA+";
-constexpr const char *SIGN_NID_ECDSA = "ECDSA+";
-constexpr const char *SIGN_NID_ED = "Ed25519+";
-constexpr const char *SIGN_NID_ED_FOUR_FOUR_EIGHT = "Ed448+";
-constexpr const char *SIGN_NID_UNDEF_ADD = "UNDEF+";
-constexpr const char *PROTOCOL_UNKNOW = "UNKNOW_PROTOCOL";
-constexpr const char *SIGN_NID_UNDEF = "UNDEF";
-constexpr const char *OPERATOR_PLUS_SIGN = "+";
-constexpr const char *UNKNOW_REASON = "Unknown reason";
-constexpr const char *IP = "IP: ";
-static constexpr const char *TLS_SOCKET_SERVER_READ = "OS_NET_TSAccRD";
-const std::regex JSON_STRING_PATTERN{R"(/^"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/)"};
-const std::regex PATTERN{
-    "((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|"
-    "2[0-4][0-9]|[01]?[0-9][0-9]?)"};
+constexpr const char* SPLIT_HOST_NAME = ".";
+constexpr const char* SPLIT_ALT_NAMES = ",";
+constexpr const char* DNS = "DNS:";
+constexpr const char* HOST_NAME = "hostname: ";
+constexpr const char* IP_ADDRESS = "IP Address:";
+constexpr const char* SIGN_NID_RSA = "RSA+";
+constexpr const char* SIGN_NID_RSA_PSS = "RSA-PSS+";
+constexpr const char* SIGN_NID_DSA = "DSA+";
+constexpr const char* SIGN_NID_ECDSA = "ECDSA+";
+constexpr const char* SIGN_NID_ED = "Ed25519+";
+constexpr const char* SIGN_NID_ED_FOUR_FOUR_EIGHT = "Ed448+";
+constexpr const char* SIGN_NID_UNDEF_ADD = "UNDEF+";
+constexpr const char* PROTOCOL_UNKNOW = "UNKNOW_PROTOCOL";
+constexpr const char* SIGN_NID_UNDEF = "UNDEF";
+constexpr const char* OPERATOR_PLUS_SIGN = "+";
+constexpr const char* UNKNOW_REASON = "Unknown reason";
+constexpr const char* IP = "IP: ";
+static constexpr const char* TLS_SOCKET_SERVER_READ = "OS_NET_TSAccRD";
+const std::regex JSON_STRING_PATTERN { R"(/^"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/)" };
+const std::regex PATTERN { "((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|"
+                           "2[0-4][0-9]|[01]?[0-9][0-9]?)" };
 int g_userCounter = 0;
 
-bool IsIP(const std::string &ip)
+bool IsIP(const std::string& ip)
 {
     std::regex pattern(PATTERN);
     std::smatch res;
     return regex_match(ip, res, pattern);
 }
 
-std::vector<std::string> SplitHostName(std::string &hostName)
+std::vector<std::string> SplitHostName(std::string& hostName)
 {
     transform(hostName.begin(), hostName.end(), hostName.begin(), ::tolower);
     return CommonUtils::Split(hostName, SPLIT_HOST_NAME);
 }
 
-bool SeekIntersection(std::vector<std::string> &vecA, std::vector<std::string> &vecB)
+bool SeekIntersection(std::vector<std::string>& vecA, std::vector<std::string>& vecB)
 {
     std::vector<std::string> result;
     set_intersection(vecA.begin(), vecA.end(), vecB.begin(), vecB.end(), inserter(result, result.begin()));
@@ -98,7 +97,7 @@ int ConvertErrno()
     return TlsSocket::TlsSocketError::TLS_ERR_SYS_BASE + errno;
 }
 
-int ConvertSSLError(ssl_st *ssl)
+int ConvertSSLError(ssl_st* ssl)
 {
     if (!ssl) {
         return TlsSocket::TLS_ERR_SSL_NULL;
@@ -113,11 +112,11 @@ std::string MakeErrnoString()
 
 std::string MakeSSLErrorString(int error)
 {
-    char err[MAX_ERR_LENGTH] = {0};
+    char err[MAX_ERR_LENGTH] = { 0 };
     ERR_error_string_n(error - TlsSocket::TlsSocketError::TLS_ERR_SYS_BASE, err, sizeof(err));
     return err;
 }
-std::vector<std::string> SplitEscapedAltNames(std::string &altNames)
+std::vector<std::string> SplitEscapedAltNames(std::string& altNames)
 {
     std::vector<std::string> result;
     std::string currentToken;
@@ -132,7 +131,7 @@ std::vector<std::string> SplitEscapedAltNames(std::string &altNames)
             std::string altNameSubStr = altNames.substr(nextQuote);
             bool ret = regex_match(altNameSubStr, match, jsonStringPattern);
             if (!ret) {
-                return {""};
+                return { "" };
             }
             currentToken += result[0];
             offset = nextQuote + result[0].length();
@@ -154,22 +153,22 @@ std::vector<std::string> SplitEscapedAltNames(std::string &altNames)
 } // namespace
 #endif
 
-void TLSServerSendOptions::SetSocket(const int &socketFd)
+void TLSServerSendOptions::SetSocket(const int& socketFd)
 {
     socketFd_ = socketFd;
 }
 
-void TLSServerSendOptions::SetSendData(const std::string &data)
+void TLSServerSendOptions::SetSendData(const std::string& data)
 {
     data_ = data;
 }
 
-const int &TLSServerSendOptions::GetSocket() const
+const int& TLSServerSendOptions::GetSocket() const
 {
     return socketFd_;
 }
 
-const std::string &TLSServerSendOptions::GetSendData() const
+const std::string& TLSServerSendOptions::GetSendData() const
 {
     return data_;
 }
@@ -186,7 +185,7 @@ TLSSocketServer::~TLSSocketServer()
     }
 }
 
-void TLSSocketServer::Listen(const TlsSocket::TLSConnectOptions &tlsListenOptions, const ListenCallback &callback)
+void TLSSocketServer::Listen(const TlsSocket::TLSConnectOptions& tlsListenOptions, const ListenCallback& callback)
 {
     if (!CommonUtils::HasInternetPermission()) {
         CallListenCallback(PERMISSION_DENIED_CODE, callback);
@@ -210,7 +209,7 @@ void TLSSocketServer::Listen(const TlsSocket::TLSConnectOptions &tlsListenOption
     PollThread(tlsListenOptions);
 }
 
-bool TLSSocketServer::ExecBind(const Socket::NetAddress &address, const ListenCallback &callback)
+bool TLSSocketServer::ExecBind(const Socket::NetAddress& address, const ListenCallback& callback)
 {
     MakeIpSocket(address.GetSaFamily());
     if (listenSocketFd_ < 0) {
@@ -220,9 +219,9 @@ bool TLSSocketServer::ExecBind(const Socket::NetAddress &address, const ListenCa
         CallListenCallback(resErr, callback);
         return false;
     }
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len;
     GetAddr(address, &addr4, &addr6, &addr, &len);
     if (addr == nullptr) {
@@ -258,7 +257,7 @@ bool TLSSocketServer::ExecBind(const Socket::NetAddress &address, const ListenCa
     return true;
 }
 
-void TLSSocketServer::ExecAccept(const TlsSocket::TLSConnectOptions &tlsAcceptOptions, const ListenCallback &callback)
+void TLSSocketServer::ExecAccept(const TlsSocket::TLSConnectOptions& tlsAcceptOptions, const ListenCallback& callback)
 {
     if (listenSocketFd_ < 0) {
         int resErr = ConvertErrno();
@@ -284,7 +283,7 @@ void TLSSocketServer::ExecAccept(const TlsSocket::TLSConnectOptions &tlsAcceptOp
     CallListenCallback(TlsSocket::TLSSOCKET_SUCCESS, callback);
 }
 
-bool TLSSocketServer::Send(const TLSServerSendOptions &data, const TlsSocket::SendCallback &callback)
+bool TLSSocketServer::Send(const TLSServerSendOptions& data, const TlsSocket::SendCallback& callback)
 {
     int socketFd = data.GetSocket();
     std::string info = data.GetSendData();
@@ -322,7 +321,7 @@ void TLSSocketServer::CallSendCallback(int32_t err, TlsSocket::SendCallback call
     }
 }
 
-void TLSSocketServer::Close(const int socketFd, const TlsSocket::CloseCallback &callback)
+void TLSSocketServer::Close(const int socketFd, const TlsSocket::CloseCallback& callback)
 {
     {
         std::lock_guard<std::mutex> its_lock(connectMutex_);
@@ -348,10 +347,10 @@ void TLSSocketServer::Close(const int socketFd, const TlsSocket::CloseCallback &
     callback(TlsSocket::TLS_ERR_SYS_EINVAL);
 }
 
-void TLSSocketServer::Stop(const TlsSocket::CloseCallback &callback)
+void TLSSocketServer::Stop(const TlsSocket::CloseCallback& callback)
 {
     std::lock_guard<std::mutex> its_lock(connectMutex_);
-    for (const auto &c : clientIdConnections_) {
+    for (const auto& c : clientIdConnections_) {
         c.second->Close();
     }
     clientIdConnections_.clear();
@@ -360,7 +359,7 @@ void TLSSocketServer::Stop(const TlsSocket::CloseCallback &callback)
     callback(TlsSocket::TLSSOCKET_SUCCESS);
 }
 
-void TLSSocketServer::GetRemoteAddress(const int socketFd, const TlsSocket::GetRemoteAddressCallback &callback)
+void TLSSocketServer::GetRemoteAddress(const int socketFd, const TlsSocket::GetRemoteAddressCallback& callback)
 {
     auto connect_iterator = clientIdConnections_.find(socketFd);
     if (connect_iterator == clientIdConnections_.end()) {
@@ -374,7 +373,7 @@ void TLSSocketServer::GetRemoteAddress(const int socketFd, const TlsSocket::GetR
     callback(TlsSocket::TLSSOCKET_SUCCESS, address);
 }
 
-void TLSSocketServer::GetLocalAddress(const int socketFd, const TlsSocket::GetLocalAddressCallback &callback)
+void TLSSocketServer::GetLocalAddress(const int socketFd, const TlsSocket::GetLocalAddressCallback& callback)
 {
     auto connect_iterator = clientIdConnections_.find(socketFd);
     if (connect_iterator == clientIdConnections_.end()) {
@@ -388,7 +387,7 @@ void TLSSocketServer::GetLocalAddress(const int socketFd, const TlsSocket::GetLo
     callback(TlsSocket::TLSSOCKET_SUCCESS, localAddress);
 }
 
-void TLSSocketServer::GetState(const TlsSocket::GetStateCallback &callback)
+void TLSSocketServer::GetState(const TlsSocket::GetStateCallback& callback)
 {
     int opt;
     socklen_t optLen = sizeof(int);
@@ -399,7 +398,7 @@ void TLSSocketServer::GetState(const TlsSocket::GetStateCallback &callback)
         CallGetStateCallback(ConvertErrno(), state, callback);
         return;
     }
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     Socket::SocketStateBase state;
     int ret = getsockname(listenSocketFd_, &sockAddr, &len);
@@ -412,8 +411,8 @@ void TLSSocketServer::GetState(const TlsSocket::GetStateCallback &callback)
     CallGetStateCallback(TlsSocket::TLSSOCKET_SUCCESS, state, callback);
 }
 
-void TLSSocketServer::CallGetStateCallback(int32_t err, const Socket::SocketStateBase &state,
-                                           TlsSocket::GetStateCallback callback)
+void TLSSocketServer::CallGetStateCallback(
+    int32_t err, const Socket::SocketStateBase& state, TlsSocket::GetStateCallback callback)
 {
     TlsSocket::GetStateCallback CallBackfunc = nullptr;
     {
@@ -427,8 +426,8 @@ void TLSSocketServer::CallGetStateCallback(int32_t err, const Socket::SocketStat
         CallBackfunc(err, state);
     }
 }
-bool TLSSocketServer::SetExtraOptions(const Socket::TCPExtraOptions &tcpExtraOptions,
-                                      const TlsSocket::SetExtraOptionsCallback &callback)
+bool TLSSocketServer::SetExtraOptions(
+    const Socket::TCPExtraOptions& tcpExtraOptions, const TlsSocket::SetExtraOptionsCallback& callback)
 {
     if (tcpExtraOptions.IsKeepAlive()) {
         int keepalive = 1;
@@ -451,7 +450,7 @@ bool TLSSocketServer::SetExtraOptions(const Socket::TCPExtraOptions &tcpExtraOpt
         }
     }
 
-    linger soLinger = {0};
+    linger soLinger = { 0 };
     soLinger.l_onoff = tcpExtraOptions.socketLinger.IsOn();
     soLinger.l_linger = (int)tcpExtraOptions.socketLinger.GetLinger();
     if (setsockopt(listenSocketFd_, SOL_SOCKET, SO_LINGER, &soLinger, sizeof(soLinger)) < 0) {
@@ -461,10 +460,10 @@ bool TLSSocketServer::SetExtraOptions(const Socket::TCPExtraOptions &tcpExtraOpt
     return true;
 }
 
-void TLSSocketServer::SetLocalTlsConfiguration(const TlsSocket::TLSConnectOptions &config)
+void TLSSocketServer::SetLocalTlsConfiguration(const TlsSocket::TLSConnectOptions& config)
 {
-    TLSServerConfiguration_.SetPrivateKey(config.GetTlsSecureOptions().GetKey(),
-                                          config.GetTlsSecureOptions().GetKeyPass());
+    TLSServerConfiguration_.SetPrivateKey(
+        config.GetTlsSecureOptions().GetKey(), config.GetTlsSecureOptions().GetKeyPass());
     TLSServerConfiguration_.SetLocalCertificate(config.GetTlsSecureOptions().GetCert());
     TLSServerConfiguration_.SetCaCertificate(config.GetTlsSecureOptions().GetCaChain());
 
@@ -476,9 +475,9 @@ void TLSSocketServer::SetLocalTlsConfiguration(const TlsSocket::TLSConnectOption
     }
 }
 
-void TLSSocketServer::GetCertificate(const TlsSocket::GetCertificateCallback &callback)
+void TLSSocketServer::GetCertificate(const TlsSocket::GetCertificateCallback& callback)
 {
-    const auto &cert = TLSServerConfiguration_.GetCertificate();
+    const auto& cert = TLSServerConfiguration_.GetCertificate();
     NETSTACK_LOGI("cert der is %{public}d", cert.encodingFormat);
     if (!cert.data.Length()) {
         CallOnErrorCallback(-1, "cert not data Length");
@@ -488,7 +487,7 @@ void TLSSocketServer::GetCertificate(const TlsSocket::GetCertificateCallback &ca
     callback(TlsSocket::TLSSOCKET_SUCCESS, cert);
 }
 
-void TLSSocketServer::GetRemoteCertificate(const int socketFd, const TlsSocket::GetRemoteCertificateCallback &callback)
+void TLSSocketServer::GetRemoteCertificate(const int socketFd, const TlsSocket::GetRemoteCertificateCallback& callback)
 {
     auto connect_iterator = clientIdConnections_.find(socketFd);
     if (connect_iterator == clientIdConnections_.end()) {
@@ -498,7 +497,7 @@ void TLSSocketServer::GetRemoteCertificate(const int socketFd, const TlsSocket::
         return;
     }
     auto connect = connect_iterator->second;
-    const auto &remoteCert = connect->GetRemoteCertRawData();
+    const auto& remoteCert = connect->GetRemoteCertRawData();
     if (!remoteCert.data.Length()) {
         int resErr = ConvertSSLError(connect->GetSSL());
         NETSTACK_LOGE("GetRemoteCertificate errno %{public}d, %{public}s", resErr, MakeSSLErrorString(resErr).c_str());
@@ -509,7 +508,7 @@ void TLSSocketServer::GetRemoteCertificate(const int socketFd, const TlsSocket::
     callback(TlsSocket::TLSSOCKET_SUCCESS, remoteCert);
 }
 
-void TLSSocketServer::GetProtocol(const TlsSocket::GetProtocolCallback &callback)
+void TLSSocketServer::GetProtocol(const TlsSocket::GetProtocolCallback& callback)
 {
     if (TLSServerConfiguration_.GetProtocol() == TlsSocket::TLS_V1_3) {
         callback(TlsSocket::TLSSOCKET_SUCCESS, TlsSocket::PROTOCOL_TLS_V13);
@@ -518,7 +517,7 @@ void TLSSocketServer::GetProtocol(const TlsSocket::GetProtocolCallback &callback
     callback(TlsSocket::TLSSOCKET_SUCCESS, TlsSocket::PROTOCOL_TLS_V12);
 }
 
-void TLSSocketServer::GetCipherSuite(const int socketFd, const TlsSocket::GetCipherSuiteCallback &callback)
+void TLSSocketServer::GetCipherSuite(const int socketFd, const TlsSocket::GetCipherSuiteCallback& callback)
 {
     auto connect_iterator = clientIdConnections_.find(socketFd);
     if (connect_iterator == clientIdConnections_.end()) {
@@ -539,8 +538,8 @@ void TLSSocketServer::GetCipherSuite(const int socketFd, const TlsSocket::GetCip
     callback(TlsSocket::TLSSOCKET_SUCCESS, cipherSuite);
 }
 
-void TLSSocketServer::GetSignatureAlgorithms(const int socketFd,
-                                             const TlsSocket::GetSignatureAlgorithmsCallback &callback)
+void TLSSocketServer::GetSignatureAlgorithms(
+    const int socketFd, const TlsSocket::GetSignatureAlgorithmsCallback& callback)
 {
     auto connect_iterator = clientIdConnections_.find(socketFd);
     if (connect_iterator == clientIdConnections_.end()) {
@@ -561,23 +560,23 @@ void TLSSocketServer::GetSignatureAlgorithms(const int socketFd,
     callback(TlsSocket::TLSSOCKET_SUCCESS, signatureAlgorithms);
 }
 
-void TLSSocketServer::Connection::OnMessage(const OnMessageCallback &onMessageCallback)
+void TLSSocketServer::Connection::OnMessage(const OnMessageCallback& onMessageCallback)
 {
     onMessageCallback_ = onMessageCallback;
 }
 
-void TLSSocketServer::Connection::OnClose(const OnCloseCallback &onCloseCallback)
+void TLSSocketServer::Connection::OnClose(const OnCloseCallback& onCloseCallback)
 {
     onCloseCallback_ = onCloseCallback;
 }
 
-void TLSSocketServer::OnConnect(const OnConnectCallback &onConnectCallback)
+void TLSSocketServer::OnConnect(const OnConnectCallback& onConnectCallback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     onConnectCallback_ = onConnectCallback;
 }
 
-void TLSSocketServer::OnError(const TlsSocket::OnErrorCallback &onErrorCallback)
+void TLSSocketServer::OnError(const TlsSocket::OnErrorCallback& onErrorCallback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     onErrorCallback_ = onErrorCallback;
@@ -598,7 +597,7 @@ void TLSSocketServer::OffConnect()
     }
 }
 
-void TLSSocketServer::Connection::OnError(const TlsSocket::OnErrorCallback &onErrorCallback)
+void TLSSocketServer::Connection::OnError(const TlsSocket::OnErrorCallback& onErrorCallback)
 {
     onErrorCallback_ = onErrorCallback;
 }
@@ -615,7 +614,7 @@ void TLSSocketServer::Connection::OffError()
     onErrorCallback_ = nullptr;
 }
 
-void TLSSocketServer::Connection::CallOnErrorCallback(int32_t err, const std::string &errString)
+void TLSSocketServer::Connection::CallOnErrorCallback(int32_t err, const std::string& errString)
 {
     TlsSocket::OnErrorCallback CallBackfunc = nullptr;
     {
@@ -651,7 +650,7 @@ void TLSSocketServer::MakeIpSocket(sa_family_t family)
     listenSocketFd_ = sock;
 }
 
-void TLSSocketServer::CallOnErrorCallback(int32_t err, const std::string &errString)
+void TLSSocketServer::CallOnErrorCallback(int32_t err, const std::string& errString)
 {
     TlsSocket::OnErrorCallback CallBackfunc = nullptr;
     {
@@ -665,8 +664,8 @@ void TLSSocketServer::CallOnErrorCallback(int32_t err, const std::string &errStr
         CallBackfunc(err, errString);
     }
 }
-void TLSSocketServer::GetAddr(const Socket::NetAddress &address, sockaddr_in *addr4, sockaddr_in6 *addr6,
-                              sockaddr **addr, socklen_t *len)
+void TLSSocketServer::GetAddr(
+    const Socket::NetAddress& address, sockaddr_in* addr4, sockaddr_in6* addr6, sockaddr** addr, socklen_t* len)
 {
     if (!addr6 || !addr4 || !len) {
         return;
@@ -676,13 +675,13 @@ void TLSSocketServer::GetAddr(const Socket::NetAddress &address, sockaddr_in *ad
         addr4->sin_family = AF_INET;
         addr4->sin_port = htons(address.GetPort());
         addr4->sin_addr.s_addr = inet_addr(address.GetAddress().c_str());
-        *addr = reinterpret_cast<sockaddr *>(addr4);
+        *addr = reinterpret_cast<sockaddr*>(addr4);
         *len = sizeof(sockaddr_in);
     } else if (family == AF_INET6) {
         addr6->sin6_family = AF_INET6;
         addr6->sin6_port = htons(address.GetPort());
         inet_pton(AF_INET6, address.GetAddress().c_str(), &addr6->sin6_addr);
-        *addr = reinterpret_cast<sockaddr *>(addr6);
+        *addr = reinterpret_cast<sockaddr*>(addr6);
         *len = sizeof(sockaddr_in6);
     }
 }
@@ -692,7 +691,7 @@ int TLSSocketServer::GetListenSocketFd()
     return listenSocketFd_;
 }
 
-void TLSSocketServer::SetLocalAddress(const Socket::NetAddress &address)
+void TLSSocketServer::SetLocalAddress(const Socket::NetAddress& address)
 {
     localAddress_ = address;
 }
@@ -744,7 +743,7 @@ void TLSSocketServer::Connection::SetLocalAddress(const Socket::NetAddress addre
     localAddress_ = address;
 }
 
-const TlsSocket::X509CertRawData &TLSSocketServer::Connection::GetRemoteCertRawData() const
+const TlsSocket::X509CertRawData& TLSSocketServer::Connection::GetRemoteCertRawData() const
 {
     return remoteRawData_;
 }
@@ -754,7 +753,7 @@ TLSSocketServer::Connection::~Connection()
     Close();
 }
 
-bool TLSSocketServer::Connection::TlsAcceptToHost(int sock, const TlsSocket::TLSConnectOptions &options)
+bool TLSSocketServer::Connection::TlsAcceptToHost(int sock, const TlsSocket::TLSConnectOptions& options)
 {
     SetTlsConfiguration(options);
     std::string cipherSuite = options.GetTlsSecureOptions().GetCipherSuite();
@@ -774,16 +773,16 @@ bool TLSSocketServer::Connection::TlsAcceptToHost(int sock, const TlsSocket::TLS
     return StartTlsAccept(options);
 }
 
-void TLSSocketServer::Connection::SetTlsConfiguration(const TlsSocket::TLSConnectOptions &config)
+void TLSSocketServer::Connection::SetTlsConfiguration(const TlsSocket::TLSConnectOptions& config)
 {
-    connectionConfiguration_.SetPrivateKey(config.GetTlsSecureOptions().GetKey(),
-                                           config.GetTlsSecureOptions().GetKeyPass());
+    connectionConfiguration_.SetPrivateKey(
+        config.GetTlsSecureOptions().GetKey(), config.GetTlsSecureOptions().GetKeyPass());
     connectionConfiguration_.SetLocalCertificate(config.GetTlsSecureOptions().GetCert());
     connectionConfiguration_.SetCaCertificate(config.GetTlsSecureOptions().GetCaChain());
     connectionConfiguration_.SetNetAddress(config.GetNetAddress());
 }
 
-bool TLSSocketServer::Connection::Send(const std::string &data)
+bool TLSSocketServer::Connection::Send(const std::string& data)
 {
     if (!ssl_) {
         NETSTACK_LOGE("ssl is null");
@@ -797,14 +796,14 @@ bool TLSSocketServer::Connection::Send(const std::string &data)
     if (len < 0) {
         int resErr = ConvertSSLError(GetSSL());
         NETSTACK_LOGE("data '%{public}s' send failed!The error code is %{public}d, The error message is'%{public}s'",
-                      data.c_str(), resErr, MakeSSLErrorString(resErr).c_str());
+            data.c_str(), resErr, MakeSSLErrorString(resErr).c_str());
         return false;
     }
     NETSTACK_LOGD("data '%{public}s' Sent successfully,sent in total %{public}d bytes!", data.c_str(), len);
     return true;
 }
 
-int TLSSocketServer::Connection::Recv(char *buffer, int maxBufferSize)
+int TLSSocketServer::Connection::Recv(char* buffer, int maxBufferSize)
 {
     if (!ssl_) {
         NETSTACK_LOGE("ssl is null");
@@ -823,7 +822,7 @@ bool TLSSocketServer::Connection::Close()
     if (result < 0) {
         int resErr = ConvertSSLError(GetSSL());
         NETSTACK_LOGE("Error in shutdown, errno is %{public}d, error info is %{public}s", resErr,
-                      MakeSSLErrorString(resErr).c_str());
+            MakeSSLErrorString(resErr).c_str());
     }
     SSL_free(ssl_);
     ssl_ = nullptr;
@@ -840,7 +839,7 @@ bool TLSSocketServer::Connection::Close()
     return true;
 }
 
-bool TLSSocketServer::Connection::SetAlpnProtocols(const std::vector<std::string> &alpnProtocols)
+bool TLSSocketServer::Connection::SetAlpnProtocols(const std::vector<std::string>& alpnProtocols)
 {
     if (!ssl_) {
         NETSTACK_LOGE("ssl is null");
@@ -848,12 +847,12 @@ bool TLSSocketServer::Connection::SetAlpnProtocols(const std::vector<std::string
     }
     size_t pos = 0;
     size_t len = std::accumulate(alpnProtocols.begin(), alpnProtocols.end(), static_cast<size_t>(0),
-                                 [](size_t init, const std::string &alpnProt) { return init + alpnProt.length(); });
+        [](size_t init, const std::string& alpnProt) { return init + alpnProt.length(); });
     auto result = std::make_unique<unsigned char[]>(alpnProtocols.size() + len);
-    for (const auto &str : alpnProtocols) {
+    for (const auto& str : alpnProtocols) {
         len = str.length();
         result[pos++] = len;
-        if (!strcpy_s(reinterpret_cast<char *>(&result[pos]), len, str.c_str())) {
+        if (!strcpy_s(reinterpret_cast<char*>(&result[pos]), len, str.c_str())) {
             NETSTACK_LOGE("strcpy_s failed");
             return false;
         }
@@ -865,13 +864,13 @@ bool TLSSocketServer::Connection::SetAlpnProtocols(const std::vector<std::string
     if (SSL_set_alpn_protos(ssl_, result.get(), pos)) {
         int resErr = ConvertSSLError(GetSSL());
         NETSTACK_LOGE("Failed to set negotiable protocol list, errno is %{public}d, error info is %{public}s", resErr,
-                      MakeSSLErrorString(resErr).c_str());
+            MakeSSLErrorString(resErr).c_str());
         return false;
     }
     return true;
 }
 
-void TLSSocketServer::Connection::MakeRemoteInfo(Socket::SocketRemoteInfo &remoteInfo)
+void TLSSocketServer::Connection::MakeRemoteInfo(Socket::SocketRemoteInfo& remoteInfo)
 {
     remoteInfo.SetAddress(address_.GetAddress());
     remoteInfo.SetPort(address_.GetPort());
@@ -889,7 +888,7 @@ std::vector<std::string> TLSSocketServer::Connection::GetCipherSuite() const
         NETSTACK_LOGE("ssl in null");
         return {};
     }
-    STACK_OF(SSL_CIPHER) *sk = SSL_get_ciphers(ssl_);
+    STACK_OF(SSL_CIPHER)* sk = SSL_get_ciphers(ssl_);
     if (!sk) {
         NETSTACK_LOGE("get ciphers failed");
         return {};
@@ -897,7 +896,7 @@ std::vector<std::string> TLSSocketServer::Connection::GetCipherSuite() const
     TlsSocket::CipherSuite cipherSuite;
     std::vector<std::string> cipherSuiteVec;
     for (int i = 0; i < sk_SSL_CIPHER_num(sk); i++) {
-        const SSL_CIPHER *c = sk_SSL_CIPHER_value(sk, i);
+        const SSL_CIPHER* c = sk_SSL_CIPHER_value(sk, i);
         cipherSuite.cipherName_ = SSL_CIPHER_get_name(c);
         cipherSuiteVec.push_back(cipherSuite.cipherName_);
     }
@@ -909,7 +908,7 @@ std::string TLSSocketServer::Connection::GetRemoteCertificate() const
     return remoteCert_;
 }
 
-const TlsSocket::X509CertRawData &TLSSocketServer::Connection::GetCertificate() const
+const TlsSocket::X509CertRawData& TLSSocketServer::Connection::GetCertificate() const
 {
     return connectionConfiguration_.GetCertificate();
 }
@@ -967,17 +966,17 @@ bool TLSSocketServer::Connection::SetSharedSigals()
                 sig_with_md = SIGN_NID_ED_FOUR_FOUR_EIGHT;
                 break;
             default:
-                const char *sn = OBJ_nid2sn(sign_nid);
+                const char* sn = OBJ_nid2sn(sign_nid);
                 sig_with_md = (sn != nullptr) ? (std::string(sn) + OPERATOR_PLUS_SIGN) : SIGN_NID_UNDEF_ADD;
         }
-        const char *sn_hash = OBJ_nid2sn(hash_nid);
+        const char* sn_hash = OBJ_nid2sn(hash_nid);
         sig_with_md += (sn_hash != nullptr) ? std::string(sn_hash) : SIGN_NID_UNDEF;
         signatureAlgorithms_.push_back(sig_with_md);
     }
     return true;
 }
 
-ssl_st *TLSSocketServer::Connection::GetSSL() const
+ssl_st* TLSSocketServer::Connection::GetSSL() const
 {
     return ssl_;
 }
@@ -1017,7 +1016,7 @@ int TLSSocketServer::Connection::GetClientID()
     return clientID_;
 }
 
-bool TLSSocketServer::Connection::StartTlsAccept(const TlsSocket::TLSConnectOptions &options)
+bool TLSSocketServer::Connection::StartTlsAccept(const TlsSocket::TLSConnectOptions& options)
 {
     if (!CreatTlsContext()) {
         NETSTACK_LOGE("failed to create tls context");
@@ -1046,7 +1045,7 @@ bool TLSSocketServer::Connection::CreatTlsContext()
     return true;
 }
 
-bool TLSSocketServer::Connection::StartShakingHands(const TlsSocket::TLSConnectOptions &options)
+bool TLSSocketServer::Connection::StartShakingHands(const TlsSocket::TLSConnectOptions& options)
 {
     if (!ssl_) {
         NETSTACK_LOGE("ssl is null");
@@ -1056,12 +1055,12 @@ bool TLSSocketServer::Connection::StartShakingHands(const TlsSocket::TLSConnectO
     if (result == -1) {
         int errorStatus = ConvertSSLError(ssl_);
         NETSTACK_LOGE("SSL connect is error, errno is %{public}d, error info is %{public}s", errorStatus,
-                      MakeSSLErrorString(errorStatus).c_str());
+            MakeSSLErrorString(errorStatus).c_str());
         return false;
     }
 
-    std::vector<std::string> SslProtocolVer({SSL_get_version(ssl_)});
-    connectionConfiguration_.SetProtocol({SslProtocolVer});
+    std::vector<std::string> SslProtocolVer({ SSL_get_version(ssl_) });
+    connectionConfiguration_.SetProtocol({ SslProtocolVer });
 
     std::string list = SSL_get_cipher_list(ssl_, 0);
     NETSTACK_LOGI("SSL_get_cipher_list: %{public}s", list.c_str());
@@ -1083,7 +1082,7 @@ bool TLSSocketServer::Connection::StartShakingHands(const TlsSocket::TLSConnectO
         if (!checkServerIdentity) {
             CheckServerIdentityLegal(hostName_, peerX509_);
         } else {
-            checkServerIdentity(hostName_, {remoteCert_});
+            checkServerIdentity(hostName_, { remoteCert_ });
         }
     }
     return true;
@@ -1100,16 +1099,16 @@ bool TLSSocketServer::Connection::GetRemoteCertificateFromPeer()
     if (peerX509_ == nullptr) {
         int resErr = ConvertSSLError(GetSSL());
         NETSTACK_LOGE("open fail errno, errno is %{public}d, error info is %{public}s", resErr,
-                      MakeSSLErrorString(resErr).c_str());
+            MakeSSLErrorString(resErr).c_str());
         return false;
     }
-    BIO *bio = BIO_new(BIO_s_mem());
+    BIO* bio = BIO_new(BIO_s_mem());
     if (!bio) {
         NETSTACK_LOGE("TlsSocket::SetRemoteCertificate bio is null");
         return false;
     }
     X509_print(bio, peerX509_);
-    char data[REMOTE_CERT_LEN] = {0};
+    char data[REMOTE_CERT_LEN] = { 0 };
     if (!BIO_read(bio, data, REMOTE_CERT_LEN)) {
         NETSTACK_LOGE("BIO_read function returns error");
         BIO_free(bio);
@@ -1131,7 +1130,7 @@ bool TLSSocketServer::Connection::SetRemoteCertRawData()
         NETSTACK_LOGE("Failed to convert peerX509 to der format");
         return false;
     }
-    unsigned char *der = nullptr;
+    unsigned char* der = nullptr;
     (void)i2d_X509(peerX509_, &der);
     TlsSocket::SecureData data(der, length);
     remoteRawData_.data = data;
@@ -1140,12 +1139,12 @@ bool TLSSocketServer::Connection::SetRemoteCertRawData()
     return true;
 }
 
-static bool StartsWith(const std::string &s, const std::string &prefix)
+static bool StartsWith(const std::string& s, const std::string& prefix)
 {
     return s.size() >= prefix.size() && s.compare(0, prefix.size(), prefix) == 0;
 }
-void CheckIpAndDnsName(const std::string &hostName, std::vector<std::string> &dnsNames, std::vector<std::string> &ips,
-                       const X509 *x509Certificates, std::tuple<bool, std::string> &result)
+void CheckIpAndDnsName(const std::string& hostName, std::vector<std::string>& dnsNames, std::vector<std::string>& ips,
+    const X509* x509Certificates, std::tuple<bool, std::string>& result)
 {
     bool valid = false;
     std::string reason = UNKNOW_REASON;
@@ -1155,7 +1154,7 @@ void CheckIpAndDnsName(const std::string &hostName, std::vector<std::string> &dn
         if (it == ips.end()) {
             reason = IP + hostName + " is not in the cert's list";
         }
-        result = {valid, reason};
+        result = { valid, reason };
         return;
     }
     std::string tempHostName = "" + hostName;
@@ -1166,8 +1165,8 @@ void CheckIpAndDnsName(const std::string &hostName, std::vector<std::string> &dn
             valid = SeekIntersection(hostParts, dnsNames);
             tmpStr = ". is not in the cert's altnames";
         } else {
-            char commonNameBuf[COMMON_NAME_BUF_SIZE] = {0};
-            X509_NAME *pSubName = nullptr;
+            char commonNameBuf[COMMON_NAME_BUF_SIZE] = { 0 };
+            X509_NAME* pSubName = nullptr;
             int len = X509_NAME_get_text_by_NID(pSubName, NID_commonName, commonNameBuf, COMMON_NAME_BUF_SIZE);
             if (len > 0) {
                 std::vector<std::string> commonNameVec;
@@ -1180,51 +1179,51 @@ void CheckIpAndDnsName(const std::string &hostName, std::vector<std::string> &dn
             reason = HOST_NAME + tempHostName + tmpStr;
         }
 
-        result = {valid, reason};
+        result = { valid, reason };
         return;
     }
     reason = "Cert does not contain a DNS name";
-    result = {valid, reason};
+    result = { valid, reason };
 }
 
-std::string TLSSocketServer::Connection::CheckServerIdentityLegal(const std::string &hostName,
-                                                                  const X509 *x509Certificates)
+std::string TLSSocketServer::Connection::CheckServerIdentityLegal(
+    const std::string& hostName, const X509* x509Certificates)
 {
-    X509_NAME *subjectName = X509_get_subject_name(x509Certificates);
+    X509_NAME* subjectName = X509_get_subject_name(x509Certificates);
     if (!subjectName) {
         return "subject name is null";
     }
-    char subNameBuf[BUF_SIZE] = {0};
+    char subNameBuf[BUF_SIZE] = { 0 };
     X509_NAME_oneline(subjectName, subNameBuf, BUF_SIZE);
     int index = X509_get_ext_by_NID(x509Certificates, NID_subject_alt_name, -1);
     if (index < 0) {
         return "X509 get ext nid error";
     }
-    X509_EXTENSION *ext = X509_get_ext(x509Certificates, index);
+    X509_EXTENSION* ext = X509_get_ext(x509Certificates, index);
     if (ext == nullptr) {
         return "X509 get ext error";
     }
-    ASN1_OBJECT *obj = nullptr;
+    ASN1_OBJECT* obj = nullptr;
     obj = X509_EXTENSION_get_object(ext);
-    char subAltNameBuf[BUF_SIZE] = {0};
+    char subAltNameBuf[BUF_SIZE] = { 0 };
     OBJ_obj2txt(subAltNameBuf, BUF_SIZE, obj, 0);
     NETSTACK_LOGD("extions obj : %{public}s\n", subAltNameBuf);
 
     return CheckServerIdentityLegal(hostName, ext, x509Certificates);
 }
 
-std::string TLSSocketServer::Connection::CheckServerIdentityLegal(const std::string &hostName, X509_EXTENSION *ext,
-                                                                  const X509 *x509Certificates)
+std::string TLSSocketServer::Connection::CheckServerIdentityLegal(
+    const std::string& hostName, X509_EXTENSION* ext, const X509* x509Certificates)
 {
-    ASN1_OCTET_STRING *extData = X509_EXTENSION_get_data(ext);
+    ASN1_OCTET_STRING* extData = X509_EXTENSION_get_data(ext);
     if (!extData) {
         NETSTACK_LOGE("extData is nullptr");
         return "";
     }
 
-    std::string altNames = reinterpret_cast<char *>(extData->data);
+    std::string altNames = reinterpret_cast<char*>(extData->data);
     std::string hostname = "" + hostName;
-    BIO *bio = BIO_new(BIO_s_file());
+    BIO* bio = BIO_new(BIO_s_file());
     if (!bio) {
         return "bio is null";
     }
@@ -1241,7 +1240,7 @@ std::string TLSSocketServer::Connection::CheckServerIdentityLegal(const std::str
         } else {
             splitAltNames = CommonUtils::Split(altNames, SPLIT_ALT_NAMES);
         }
-        for (auto const &iter : splitAltNames) {
+        for (auto const& iter : splitAltNames) {
             if (StartsWith(iter, DNS)) {
                 dnsNames.push_back(iter.substr(DNS_NAME_IDX));
             } else if (StartsWith(iter, IP_ADDRESS)) {
@@ -1299,7 +1298,7 @@ int TLSSocketServer::RecvRemoteInfo(int socketFd, int index)
                     return len;
                 }
 #if defined(CROSS_PLATFORM)
-                if (len == 0 &&  errno == 0) {
+                if (len == 0 && errno == 0) {
                     NETSTACK_LOGI("A client left");
                 }
 #endif
@@ -1314,8 +1313,8 @@ int TLSSocketServer::RecvRemoteInfo(int socketFd, int index)
     return -1;
 }
 
-void TLSSocketServer::Connection::CallOnMessageCallback(int32_t socketFd, const std::string &data,
-                                                        const Socket::SocketRemoteInfo &remoteInfo)
+void TLSSocketServer::Connection::CallOnMessageCallback(
+    int32_t socketFd, const std::string& data, const Socket::SocketRemoteInfo& remoteInfo)
 {
     OnMessageCallback CallBackfunc = nullptr;
     {
@@ -1366,26 +1365,26 @@ void TLSSocketServer::CallOnConnectCallback(const int32_t socketFd, std::shared_
     }
 }
 
-bool TLSSocketServer::GetTlsConnectionLocalAddress(int acceptSockFD, Socket::NetAddress &localAddress)
+bool TLSSocketServer::GetTlsConnectionLocalAddress(int acceptSockFD, Socket::NetAddress& localAddress)
 {
-    struct sockaddr_storage addr{};
+    struct sockaddr_storage addr {};
     socklen_t addrLen = sizeof(addr);
-    if (getsockname(acceptSockFD, (struct sockaddr *)&addr, &addrLen) < 0) {
+    if (getsockname(acceptSockFD, (struct sockaddr*)&addr, &addrLen) < 0) {
         if (acceptSockFD > 0) {
             close(acceptSockFD);
             CallOnErrorCallback(errno, strerror(errno));
             return false;
         }
     }
-    char ipStr[INET6_ADDRSTRLEN] = {0};
+    char ipStr[INET6_ADDRSTRLEN] = { 0 };
     if (addr.ss_family == AF_INET) {
-        auto *addr_in = (struct sockaddr_in *)&addr;
+        auto* addr_in = (struct sockaddr_in*)&addr;
         inet_ntop(AF_INET, &addr_in->sin_addr, ipStr, sizeof(ipStr));
         localAddress.SetFamilyBySaFamily(AF_INET);
         localAddress.SetRawAddress(ipStr);
         localAddress.SetPort(ntohs(addr_in->sin_port));
     } else if (addr.ss_family == AF_INET6) {
-        auto *addr_in6 = (struct sockaddr_in6 *)&addr;
+        auto* addr_in6 = (struct sockaddr_in6*)&addr;
         inet_ntop(AF_INET6, &addr_in6->sin6_addr, ipStr, sizeof(ipStr));
         localAddress.SetFamilyBySaFamily(AF_INET6);
         localAddress.SetRawAddress(ipStr);
@@ -1394,12 +1393,12 @@ bool TLSSocketServer::GetTlsConnectionLocalAddress(int acceptSockFD, Socket::Net
     return true;
 }
 
-void TLSSocketServer::ProcessTcpAccept(const TlsSocket::TLSConnectOptions &tlsListenOptions, int clientID)
+void TLSSocketServer::ProcessTcpAccept(const TlsSocket::TLSConnectOptions& tlsListenOptions, int clientID)
 {
 #if !defined(CROSS_PLATFORM)
     struct sockaddr_in clientAddress;
     socklen_t clientAddrLength = sizeof(clientAddress);
-    int connectFD = accept(listenSocketFd_, (struct sockaddr *)&clientAddress, &clientAddrLength);
+    int connectFD = accept(listenSocketFd_, (struct sockaddr*)&clientAddress, &clientAddrLength);
     if (connectFD < 0) {
         int resErr = ConvertErrno();
         NETSTACK_LOGE("Server accept new client ERROR");
@@ -1410,7 +1409,7 @@ void TLSSocketServer::ProcessTcpAccept(const TlsSocket::TLSConnectOptions &tlsLi
     std::shared_ptr<Connection> connection = std::make_shared<Connection>();
     Socket::NetAddress netAddress;
     Socket::NetAddress localAddress;
-    char clientIp[INET6_ADDRSTRLEN] = {0};
+    char clientIp[INET6_ADDRSTRLEN] = { 0 };
     inet_ntop(address_.GetSaFamily(), &clientAddress.sin_addr, clientIp, INET_ADDRSTRLEN);
     int clientPort = ntohs(clientAddress.sin_port);
     netAddress.SetRawAddress(clientIp);
@@ -1423,8 +1422,8 @@ void TLSSocketServer::ProcessTcpAccept(const TlsSocket::TLSConnectOptions &tlsLi
     SetTlsConnectionSecureOptions(tlsListenOptions, clientID, connectFD, connection);
 #endif
 }
-void TLSSocketServer::SetTlsConnectionSecureOptions(const TlsSocket::TLSConnectOptions &tlsListenOptions, int clientID,
-                                                    int connectFD, std::shared_ptr<Connection> &connection)
+void TLSSocketServer::SetTlsConnectionSecureOptions(const TlsSocket::TLSConnectOptions& tlsListenOptions, int clientID,
+    int connectFD, std::shared_ptr<Connection>& connection)
 {
     connection->SetClientID(clientID);
     auto res = connection->TlsAcceptToHost(connectFD, tlsListenOptions);
@@ -1459,7 +1458,7 @@ void TLSSocketServer::SetTlsConnectionSecureOptions(const TlsSocket::TLSConnectO
     NETSTACK_LOGI("New client come in, fd is %{public}d", connectFD);
 }
 
-void TLSSocketServer::InitPollList(int &listendFd)
+void TLSSocketServer::InitPollList(int& listendFd)
 {
     for (int i = 1; i <= USER_LIMIT; ++i) {
         fds_[i].fd = -1;
@@ -1470,7 +1469,7 @@ void TLSSocketServer::InitPollList(int &listendFd)
     fds_[0].revents = 0;
 }
 
-void TLSSocketServer::DropFdFromPollList(int &fd_index)
+void TLSSocketServer::DropFdFromPollList(int& fd_index)
 {
     if (g_userCounter < 0) {
         NETSTACK_LOGE("g_userCounter  = %{public}d", g_userCounter);
@@ -1485,11 +1484,11 @@ void TLSSocketServer::DropFdFromPollList(int &fd_index)
     NETSTACK_LOGE("CallOnConnectCallback  g_userCounter  = %{public}d", g_userCounter);
 }
 
-void TLSSocketServer::PollThread(const TlsSocket::TLSConnectOptions &tlsListenOptions)
+void TLSSocketServer::PollThread(const TlsSocket::TLSConnectOptions& tlsListenOptions)
 {
     int on = 1;
     isRunning_ = true;
-    ioctl(listenSocketFd_, FIONBIO, (char *)&on);
+    ioctl(listenSocketFd_, FIONBIO, (char*)&on);
     NETSTACK_LOGE("PollThread  start working %{public}d", isRunning_);
     std::thread thread_([this, tlsOption = tlsListenOptions]() {
 #if defined(MAC_PLATFORM) || defined(IOS_PLATFORM)
@@ -1532,19 +1531,18 @@ void TLSSocketServer::PollThread(const TlsSocket::TLSConnectOptions &tlsListenOp
 }
 
 std::shared_ptr<TLSSocketServer::Connection> TLSSocketServer::GetConnectionByClientEventManager(
-    const EventManager *eventManager)
+    const EventManager* eventManager)
 {
     std::lock_guard<std::mutex> its_lock(connectMutex_);
-    auto it = std::find_if(clientIdConnections_.begin(), clientIdConnections_.end(), [eventManager](const auto& pair) {
-        return pair.second->GetEventManager().get() == eventManager;
-    });
+    auto it = std::find_if(clientIdConnections_.begin(), clientIdConnections_.end(),
+        [eventManager](const auto& pair) { return pair.second->GetEventManager().get() == eventManager; });
     if (it == clientIdConnections_.end()) {
         return nullptr;
     }
     return it->second;
 }
 
-void TLSSocketServer::CloseConnectionByEventManager(EventManager *eventManager)
+void TLSSocketServer::CloseConnectionByEventManager(EventManager* eventManager)
 {
     std::shared_ptr<Connection> ptrConnection = GetConnectionByClientEventManager(eventManager);
 
@@ -1553,7 +1551,7 @@ void TLSSocketServer::CloseConnectionByEventManager(EventManager *eventManager)
     }
 }
 
-void TLSSocketServer::DeleteConnectionByEventManager(EventManager *eventManager)
+void TLSSocketServer::DeleteConnectionByEventManager(EventManager* eventManager)
 {
     std::lock_guard<std::mutex> its_lock(connectMutex_);
     for (auto it = clientIdConnections_.begin(); it != clientIdConnections_.end(); ++it) {

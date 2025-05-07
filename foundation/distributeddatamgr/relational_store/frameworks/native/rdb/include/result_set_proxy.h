@@ -22,24 +22,24 @@
 namespace OHOS::NativeRdb {
 class ResultSetProxy : public IRemoteProxy<IResultSet> {
 public:
-    explicit ResultSetProxy(const sptr<IRemoteObject> &impl);
+    explicit ResultSetProxy(const sptr<IRemoteObject>& impl);
     ~ResultSetProxy();
-    int GetColumnCount(int &count) override;
-    int GetColumnType(int columnIndex, ColumnType &columnType) override;
-    int GetRowCount(int &count) override;
-    int GetRowIndex(int &position) const override;
+    int GetColumnCount(int& count) override;
+    int GetColumnType(int columnIndex, ColumnType& columnType) override;
+    int GetRowCount(int& count) override;
+    int GetRowIndex(int& position) const override;
     int GoTo(int offset) override;
     int GoToRow(int position) override;
     int GoToFirstRow() override;
     int GoToLastRow() override;
     int GoToNextRow() override;
     int GoToPreviousRow() override;
-    int IsEnded(bool &result) override;
-    int IsStarted(bool &result) const override;
-    int IsAtFirstRow(bool &result) const override;
-    int IsAtLastRow(bool &result) override;
-    int Get(int32_t col, ValueObject &value) override;
-    int GetSize(int columnIndex, size_t &size) override;
+    int IsEnded(bool& result) override;
+    int IsStarted(bool& result) const override;
+    int IsAtFirstRow(bool& result) const override;
+    int IsAtLastRow(bool& result) override;
+    int Get(int32_t col, ValueObject& value) override;
+    int GetSize(int columnIndex, size_t& size) override;
     int Close() override;
 
 protected:
@@ -49,10 +49,10 @@ private:
     // the max capacity for ipc is 800KB.
     static const size_t MAX_IPC_CAPACITY = 800 * 1024;
     template<typename... T>
-    int Send(uint32_t code, T &...output) const;
+    int Send(uint32_t code, T&... output) const;
 
     template<typename... T>
-    int SendRequest(uint32_t code, MessageParcel &reply, const T &...input) const;
+    int SendRequest(uint32_t code, MessageParcel& reply, const T&... input) const;
 
     sptr<IRemoteObject> remote_;
 };

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_HILOG_LOG_CPP_H
 #define MOCK_NATIVE_INCLUDE_HILOG_LOG_CPP_H
 
@@ -26,16 +25,16 @@ namespace HiviewDFX {
 typedef struct HiLogLabel {
     LogType type;
     unsigned int domain;
-    const char *tag;
+    const char* tag;
 } HiLogLabel;
 
 class HiLog final {
 public:
-    static int Debug(const HiLogLabel &label, const char *fmt, ...) __attribute__((__format__(os_log, 2, 3)));
-    static int Info(const HiLogLabel &label, const char *fmt, ...) __attribute__((__format__(os_log, 2, 3)));
-    static int Warn(const HiLogLabel &label, const char *fmt, ...) __attribute__((__format__(os_log, 2, 3)));
-    static int Error(const HiLogLabel &label, const char *fmt, ...) __attribute__((__format__(os_log, 2, 3)));
-    static int Fatal(const HiLogLabel &label, const char *fmt, ...) __attribute__((__format__(os_log, 2, 3)));
+    static int Debug(const HiLogLabel& label, const char* fmt, ...) __attribute__((__format__(os_log, 2, 3)));
+    static int Info(const HiLogLabel& label, const char* fmt, ...) __attribute__((__format__(os_log, 2, 3)));
+    static int Warn(const HiLogLabel& label, const char* fmt, ...) __attribute__((__format__(os_log, 2, 3)));
+    static int Error(const HiLogLabel& label, const char* fmt, ...) __attribute__((__format__(os_log, 2, 3)));
+    static int Fatal(const HiLogLabel& label, const char* fmt, ...) __attribute__((__format__(os_log, 2, 3)));
 };
 } // namespace HiviewDFX
 } // namespace OHOS

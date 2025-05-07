@@ -34,7 +34,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 #define DTEST_LOG std::cout << __func__ << ":" << __LINE__ << ":"
-constexpr const char *ETH_IFACE_NAME = "lo";
+constexpr const char* ETH_IFACE_NAME = "lo";
 constexpr int64_t TEST_UID = 1010;
 constexpr uint64_t STATS_CODE = 100;
 static constexpr uint64_t TEST_COOKIE = 1;
@@ -48,7 +48,7 @@ public:
         return 0;
     }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override
     {
         if (!reply.WriteInt32(NETSYS_SUCCESS)) {
             return NETMANAGER_ERROR;
@@ -105,17 +105,17 @@ public:
         return true;
     }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient) override
     {
         return true;
     }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient) override
     {
         return true;
     }
 
-    bool Marshalling(Parcel &parcel) const override
+    bool Marshalling(Parcel& parcel) const override
     {
         return true;
     }
@@ -125,7 +125,7 @@ public:
         return nullptr;
     }
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override
+    int Dump(int fd, const std::vector<std::u16string>& args) override
     {
         return 0;
     }

@@ -22,12 +22,11 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetStack::Fetch {
-FetchContext::FetchContext(napi_env env, EventManager *manager)
+FetchContext::FetchContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager), successCallback_(nullptr), failCallback_(nullptr), completeCallback_(nullptr)
-{
-}
+{}
 
-void FetchContext::ParseParams(napi_value *params, size_t paramsCount)
+void FetchContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     SetNeedPromise(false);
 
@@ -73,7 +72,7 @@ void FetchContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool FetchContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool FetchContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == 1) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_object;
@@ -91,7 +90,7 @@ void FetchContext::ParseHeader(napi_value optionsValue)
         return;
     }
     auto names = NapiUtils::GetPropertyNames(GetEnv(), header);
-    std::for_each(names.begin(), names.end(), [header, this](const std::string &name) {
+    std::for_each(names.begin(), names.end(), [header, this](const std::string& name) {
         auto value = NapiUtils::GetStringPropertyUtf8(GetEnv(), header, name);
         if (!value.empty()) {
             request.SetHeader(CommonUtils::ToLower(name), value);
@@ -181,7 +180,7 @@ bool FetchContext::GetUrlParam(napi_value data)
             bool encodeValue = FetchExec::EncodeUrlParam(value);
             if (encodeName || encodeValue) {
                 request.SetHeader(CommonUtils::ToLower(FetchConstant::HTTP_CONTENT_TYPE),
-                                  FetchConstant::HTTP_CONTENT_TYPE_URL_ENCODE);
+                    FetchConstant::HTTP_CONTENT_TYPE_URL_ENCODE);
             }
             extraParam +=
                 name + FetchConstant::HTTP_URL_NAME_VALUE_SEPARATOR + value + FetchConstant::HTTP_URL_PARAM_SEPARATOR;

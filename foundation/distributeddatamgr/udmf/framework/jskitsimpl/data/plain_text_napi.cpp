@@ -11,7 +11,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
-*/
+ */
 #define LOG_TAG "PlainTextNapi"
 #include "plain_text_napi.h"
 
@@ -45,37 +45,37 @@ napi_value PlainTextNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *plainText = new (std::nothrow) PlainTextNapi();
+    auto* plainText = new (std::nothrow) PlainTextNapi();
     ASSERT_ERR(ctxt->env, plainText != nullptr, Status::E_ERROR, "no memory for plain text!");
     plainText->value_ = std::make_shared<PlainText>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, plainText, Destructor, nullptr, nullptr), plainText);
     return ctxt->self;
 }
 
-void PlainTextNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void PlainTextNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *plainText = new (std::nothrow) PlainTextNapi();
+    auto* plainText = new (std::nothrow) PlainTextNapi();
     ASSERT_ERR_VOID(env, plainText != nullptr, Status::E_ERROR, "no memory for plain text!");
     plainText->value_ = std::static_pointer_cast<PlainText>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, plainText, Destructor, nullptr, nullptr), plainText);
 }
 
-void PlainTextNapi::Destructor(napi_env env, void *data, void *hint)
+void PlainTextNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi finalize.");
-    auto *plainText = static_cast<PlainTextNapi *>(data);
+    auto* plainText = static_cast<PlainTextNapi*>(data);
     ASSERT_VOID(plainText != nullptr, "finalize null!");
     delete plainText;
 }
 
-PlainTextNapi *PlainTextNapi::GetPlainText(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
+PlainTextNapi* PlainTextNapi::GetPlainText(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<PlainTextNapi *>(ctxt->native);
+    return static_cast<PlainTextNapi*>(ctxt->native);
 }
 
 napi_value PlainTextNapi::GetContent(napi_env env, napi_callback_info info)
@@ -83,8 +83,7 @@ napi_value PlainTextNapi::GetContent(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto plainText = GetPlainText(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, plainText->value_->GetContent(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set text content failed!");
     return ctxt->output;
@@ -95,18 +94,17 @@ napi_value PlainTextNapi::SetContent(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string content;
-    auto input = [env, ctxt, &content](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &content](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], content);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter content type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter content type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto plainText = static_cast<PlainTextNapi *>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    auto plainText = static_cast<PlainTextNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR, "invalid object!");
     plainText->value_->SetContent(content);
     return nullptr;
 }
@@ -116,8 +114,7 @@ napi_value PlainTextNapi::GetAbstract(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto plainText = GetPlainText(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, plainText->value_->GetAbstract(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set abstract failed!");
     return ctxt->output;
@@ -128,18 +125,17 @@ napi_value PlainTextNapi::SetAbstract(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "PlainTextNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string abstract;
-    auto input = [env, ctxt, &abstract](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &abstract](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], abstract);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter abstract type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter abstract type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto plainText = static_cast<PlainTextNapi *>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR,
-        "invalid object!");
+    auto plainText = static_cast<PlainTextNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (plainText != nullptr && plainText->value_ != nullptr), Status::E_ERROR, "invalid object!");
     plainText->value_->SetAbstract(abstract);
     return nullptr;
 }

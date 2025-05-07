@@ -35,8 +35,8 @@ constexpr char CHARACTER_WHITESPACE = ' ';
 constexpr const char* CHARACTER_STRING_WHITESPACE = " ";
 constexpr const char* EGL_KHR_SURFACELESS_CONTEXT = "EGL_KHR_surfaceless_context";
 
-constexpr size_t DEFAULT_SKIA_CACHE_SIZE        = 96 * (1 << 20);
-constexpr int DEFAULT_SKIA_CACHE_COUNT          = 2 * (1 << 12);
+constexpr size_t DEFAULT_SKIA_CACHE_SIZE = 96 * (1 << 20);
+constexpr int DEFAULT_SKIA_CACHE_COUNT = 2 * (1 << 12);
 
 // use functor to call gel*KHR API
 static PFNEGLSETDAMAGEREGIONKHRPROC GetEGLSetDamageRegionKHRFunc()
@@ -75,18 +75,12 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, void* native_display, 
 
 RenderContext::RenderContext()
 #ifndef USE_ROSEN_DRAWING
-    : grContext_(nullptr),
-      skSurface_(nullptr),
+    : grContext_(nullptr), skSurface_(nullptr),
 #else
-    : drGPUContext_(nullptr),
-      surface_(nullptr),
+    : drGPUContext_(nullptr), surface_(nullptr),
 #endif
-      nativeWindow_(nullptr),
-      eglDisplay_(EGL_NO_DISPLAY),
-      eglContext_(EGL_NO_CONTEXT),
-      eglSurface_(EGL_NO_SURFACE),
-      config_(nullptr),
-      mHandler_(nullptr)
+      nativeWindow_(nullptr), eglDisplay_(EGL_NO_DISPLAY), eglContext_(EGL_NO_CONTEXT), eglSurface_(EGL_NO_SURFACE),
+      config_(nullptr), mHandler_(nullptr)
 {}
 
 RenderContext::~RenderContext()
@@ -121,10 +115,9 @@ void RenderContext::CreatePbufferSurface()
 {
     const char* extensions = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
 
-    if ((extensions != nullptr) &&
-        (!CheckEglExtension(extensions, EGL_KHR_SURFACELESS_CONTEXT)) &&
+    if ((extensions != nullptr) && (!CheckEglExtension(extensions, EGL_KHR_SURFACELESS_CONTEXT)) &&
         (pbufferSurface_ == EGL_NO_SURFACE)) {
-        EGLint attribs[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+        EGLint attribs[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
         pbufferSurface_ = eglCreatePbufferSurface(eglDisplay_, config_, attribs);
         if (pbufferSurface_ == EGL_NO_SURFACE) {
             ROSEN_LOGE("Failed to create pbuffer surface");
@@ -215,7 +208,7 @@ void RenderContext::MakeSelfCurrent()
 EGLContext RenderContext::CreateShareContext()
 {
     std::unique_lock<std::mutex> lock(shareContextMutex_);
-    static const EGLint context_attribs[] = {EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE};
+    static const EGLint context_attribs[] = { EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE };
     auto eglShareContext = eglCreateContext(eglDisplay_, config_, eglContext_, context_attribs);
     lock.unlock();
     return eglShareContext;
@@ -293,8 +286,8 @@ bool RenderContext::SetUpGrContext(sk_sp<GrDirectContext> skContext)
     int cacheLimitsTimes = 2;
     grContext->getResourceCacheLimits(&maxResources, &maxResourcesSize);
     if (maxResourcesSize > 0) {
-        grContext->setResourceCacheLimits(cacheLimitsTimes * maxResources, cacheLimitsTimes *
-            std::fmin(maxResourcesSize, DEFAULT_SKIA_CACHE_SIZE));
+        grContext->setResourceCacheLimits(
+            cacheLimitsTimes * maxResources, cacheLimitsTimes * std::fmin(maxResourcesSize, DEFAULT_SKIA_CACHE_SIZE));
     } else {
         grContext->setResourceCacheLimits(DEFAULT_SKIA_CACHE_COUNT, DEFAULT_SKIA_CACHE_SIZE);
     }
@@ -382,8 +375,8 @@ bool RenderContext::SetUpGpuContext(std::shared_ptr<Drawing::GPUContext> drawing
     drGPUContext->GetResourceCacheLimits(&maxResources, &maxResourcesSize);
     if (maxResourcesSize > 0) {
         int cacheLimitsTimes = 2;
-        drGPUContext->SetResourceCacheLimits(cacheLimitsTimes * maxResources, cacheLimitsTimes *
-            std::fmin(maxResourcesSize, DEFAULT_SKIA_CACHE_SIZE));
+        drGPUContext->SetResourceCacheLimits(
+            cacheLimitsTimes * maxResources, cacheLimitsTimes * std::fmin(maxResourcesSize, DEFAULT_SKIA_CACHE_SIZE));
     } else {
         drGPUContext->SetResourceCacheLimits(DEFAULT_SKIA_CACHE_COUNT, DEFAULT_SKIA_CACHE_SIZE);
     }
@@ -410,8 +403,8 @@ std::shared_ptr<Drawing::Surface> RenderContext::AcquireSurface(int width, int h
         // COLOR_GAMUT_SRGB to let the branch to default, then skColorSpace is set to nullptr
         case GRAPHIC_COLOR_GAMUT_DISPLAY_P3:
         case GRAPHIC_COLOR_GAMUT_DCI_P3:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB,
-                Drawing::CMSMatrixType::DCIP3);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
             bufferInfo.Format = GL_RGBA16F;
             bufferInfo.colorType = Drawing::COLORTYPE_RGBA_F16;
             break;
@@ -479,9 +472,7 @@ void RenderContext::DamageFrame(int32_t left, int32_t top, int32_t width, int32_
     }
 }
 
-void RenderContext::DamageFrame(const std::vector<RectI> &rects)
-{
-}
+void RenderContext::DamageFrame(const std::vector<RectI>& rects) {}
 
 void RenderContext::ClearRedundantResources()
 {

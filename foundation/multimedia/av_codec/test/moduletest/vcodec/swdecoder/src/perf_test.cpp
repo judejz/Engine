@@ -45,24 +45,24 @@ public:
     int32_t Stop();
 
 protected:
-    OH_AVCodec *vdec_;
+    OH_AVCodec* vdec_;
     bool createCodecSuccess_ = false;
     const string CODEC_NAME = "video_decoder.avc";
-    const char *INP_DIR = "/data/test/media/1920_1080_20M_30.h264";
+    const char* INP_DIR = "/data/test/media/1920_1080_20M_30.h264";
 
-    const char *INP_DIR_720_30 = "/data/test/media/1280_720_10M_30.h264";
-    const char *INP_DIR_720_60 = "/data/test/media/1280_720_10M_60.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_20M_30.h264";
-    const char *INP_DIR_1080_60 = "/data/test/media/1920_1080_20M_60.h264";
-    const char *INP_DIR_2160_30 = "/data/test/media/3840_2160_30M_30.h264";
-    const char *INP_DIR_2160_60 = "/data/test/media/3840_2160_30M_60.h264";
+    const char* INP_DIR_720_30 = "/data/test/media/1280_720_10M_30.h264";
+    const char* INP_DIR_720_60 = "/data/test/media/1280_720_10M_60.h264";
+    const char* INP_DIR_1080_30 = "/data/test/media/1920_1080_20M_30.h264";
+    const char* INP_DIR_1080_60 = "/data/test/media/1920_1080_20M_60.h264";
+    const char* INP_DIR_2160_30 = "/data/test/media/3840_2160_30M_30.h264";
+    const char* INP_DIR_2160_60 = "/data/test/media/3840_2160_30M_60.h264";
 
-    const char *INP_DIR_720_30_1 = "/data/test/media/1280_720_10M_30_1.h264";
-    const char *INP_DIR_720_60_1 = "/data/test/media/1280_720_10M_60_1.h264";
-    const char *INP_DIR_1080_30_1 = "/data/test/media/1920_1080_20M_30_1.h264";
-    const char *INP_DIR_1080_60_1 = "/data/test/media/1920_1080_20M_60_1.h264";
-    const char *INP_DIR_2160_30_1 = "/data/test/media/3840_2160_30M_30_1.h264";
-    const char *INP_DIR_2160_60_1 = "/data/test/media/3840_2160_30M_60_1.h264";
+    const char* INP_DIR_720_30_1 = "/data/test/media/1280_720_10M_30_1.h264";
+    const char* INP_DIR_720_60_1 = "/data/test/media/1280_720_10M_60_1.h264";
+    const char* INP_DIR_1080_30_1 = "/data/test/media/1920_1080_20M_30_1.h264";
+    const char* INP_DIR_1080_60_1 = "/data/test/media/1920_1080_20M_60_1.h264";
+    const char* INP_DIR_2160_30_1 = "/data/test/media/3840_2160_30M_30_1.h264";
+    const char* INP_DIR_2160_60_1 = "/data/test/media/3840_2160_30M_60_1.h264";
     int64_t nanosInSecond = 1000000000L;
     int64_t nanosInMicro = 1000L;
 };
@@ -408,7 +408,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_1600, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0500, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_720_30_1;
@@ -438,7 +438,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0500, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0600, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_720_30;
         } else {
@@ -465,7 +465,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0600, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0700, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_720_60_1;
@@ -495,7 +495,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0700, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0800, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_720_60;
         } else {
@@ -522,7 +522,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0800, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0900, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_1080_30_1;
@@ -552,7 +552,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_0900, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1000, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_1080_30;
         } else {
@@ -579,7 +579,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1000, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1100, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_1080_60_1;
@@ -609,7 +609,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1100, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1200, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_1080_60;
         } else {
@@ -636,7 +636,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1200, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1300, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_2160_30_1;
@@ -666,7 +666,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1300, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1400, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_2160_30;
         } else {
@@ -693,7 +693,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1400, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1500, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_2160_60_1;
@@ -723,7 +723,7 @@ HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1500, TestSize.Level3)
 HWTEST_F(SwdecPerfNdkTest, VIDEO_SWDEC_PERFORMANCE_MORE_1600, TestSize.Level3)
 {
     for (int i = 0; i < 2; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         if (i == 1) {
             vDecSample->INP_DIR = INP_DIR_2160_60;
         } else {

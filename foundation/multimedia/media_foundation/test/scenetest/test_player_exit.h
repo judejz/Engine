@@ -22,29 +22,26 @@ using namespace OHOS::Media::Test;
 // Run these http tests, should run hfs.exe and add resource folder to it.
 
 // @fixture(tags=audio_play_fast)
-FIXTURE(TestPlayerExit)
+FIXTURE(TestPlayerExit) { bool StartPlayer(std::string url) { std::unique_ptr<TestPlayer> player = TestPlayer::Create();
+ASSERT_EQ(0, player->SetSource(TestSource(url)));
+ASSERT_EQ(0, player->Prepare());
+ASSERT_EQ(0, player->Play());
+while (player->IsPlaying()) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+}
+return true;
+}
+
+TEST(Test play local source two times)
 {
-    bool StartPlayer(std::string url)
-    {
-        std::unique_ptr<TestPlayer> player = TestPlayer::Create();
-        ASSERT_EQ(0, player->SetSource(TestSource(url)));
-        ASSERT_EQ(0, player->Prepare());
-        ASSERT_EQ(0, player->Play());
-        while (player->IsPlaying()) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-        }
-        return true;
-    }
+    ASSERT_TRUE(StartPlayer(RESOURCE_DIR "/MP3/MP3_48000_32_SHORT.mp3"));
+    ASSERT_TRUE(StartPlayer(RESOURCE_DIR "/MP3/MP3_48000_32_SHORT.mp3"));
+}
 
-    TEST(Test play local source two times)
-    {
-        ASSERT_TRUE(StartPlayer(RESOURCE_DIR "/MP3/MP3_48000_32_SHORT.mp3"));
-        ASSERT_TRUE(StartPlayer(RESOURCE_DIR "/MP3/MP3_48000_32_SHORT.mp3"));
-    }
-
-    TEST(Test play http non live source two times)
-    {
-        ASSERT_TRUE(StartPlayer("http://localhost/resource-src/media/MP3/MP3_48000_32_SHORT.mp3"));
-        ASSERT_TRUE(StartPlayer("http://localhost/resource-src/media/MP3/MP3_48000_32_SHORT.mp3"));
-    }
-};
+TEST(Test play http non live source two times)
+{
+    ASSERT_TRUE(StartPlayer("http://localhost/resource-src/media/MP3/MP3_48000_32_SHORT.mp3"));
+    ASSERT_TRUE(StartPlayer("http://localhost/resource-src/media/MP3/MP3_48000_32_SHORT.mp3"));
+}
+}
+;

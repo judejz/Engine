@@ -24,28 +24,27 @@ constexpr int32_t MILLISECONDS_TO_SECONDS = 1000;
 } // namespace
 
 const std::map<OHOS::Media::PlayerStates, std::string> STATE_MAP = {
-    {OHOS::Media::PlayerStates::PLAYER_STATE_ERROR, "Error"},
-    {OHOS::Media::PlayerStates::PLAYER_IDLE, "Idle"},
-    {OHOS::Media::PlayerStates::PLAYER_INITIALIZED, "Initialized"},
-    {OHOS::Media::PlayerStates::PLAYER_PREPARED, "Prepared"},
-    {OHOS::Media::PlayerStates::PLAYER_STARTED, "Started"},
-    {OHOS::Media::PlayerStates::PLAYER_PAUSED, "Paused"},
-    {OHOS::Media::PlayerStates::PLAYER_STOPPED, "Stopped"},
-    {OHOS::Media::PlayerStates::PLAYER_PLAYBACK_COMPLETE, "Complete"},
+    { OHOS::Media::PlayerStates::PLAYER_STATE_ERROR, "Error" },
+    { OHOS::Media::PlayerStates::PLAYER_IDLE, "Idle" },
+    { OHOS::Media::PlayerStates::PLAYER_INITIALIZED, "Initialized" },
+    { OHOS::Media::PlayerStates::PLAYER_PREPARED, "Prepared" },
+    { OHOS::Media::PlayerStates::PLAYER_STARTED, "Started" },
+    { OHOS::Media::PlayerStates::PLAYER_PAUSED, "Paused" },
+    { OHOS::Media::PlayerStates::PLAYER_STOPPED, "Stopped" },
+    { OHOS::Media::PlayerStates::PLAYER_PLAYBACK_COMPLETE, "Complete" },
 };
 
 struct MediaCallback : public OHOS::Media::PlayerCallback {
-
 public:
     MediaCallback() = default;
     ~MediaCallback() = default;
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override
+    void OnError(int32_t errorCode, const std::string& errorMsg) override
     {
-        std::cout << "OnError callback, errorCode: "<< errorCode << "errorMsg: " << errorMsg.c_str() << std::endl;
+        std::cout << "OnError callback, errorCode: " << errorCode << "errorMsg: " << errorMsg.c_str() << std::endl;
     }
 
-    void OnInfo(OHOS::Media::PlayerOnInfoType type, int32_t extra, const OHOS::Media::Format &InfoBody = {}) override
+    void OnInfo(OHOS::Media::PlayerOnInfoType type, int32_t extra, const OHOS::Media::Format& InfoBody = {}) override
     {
         switch (type) {
             case OHOS::Media::INFO_TYPE_SEEKDONE:
@@ -66,7 +65,7 @@ public:
                 break;
             default:
                 break;
-            }
+        }
     }
 
 private:

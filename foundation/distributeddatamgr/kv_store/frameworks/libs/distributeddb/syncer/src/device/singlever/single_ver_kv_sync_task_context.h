@@ -21,7 +21,6 @@
 namespace DistributedDB {
 class SingleVerKvSyncTaskContext : public SingleVerSyncTaskContext {
 public:
-
     explicit SingleVerKvSyncTaskContext();
 
     DISABLE_COPY_ASSIGN_MOVE(SingleVerKvSyncTaskContext);
@@ -29,8 +28,9 @@ public:
     std::string GetQuerySyncId() const override;
     std::string GetDeleteSyncId() const override;
 
-    void SetSyncStrategy(const SyncStrategy &strategy, bool isSchemaSync);
-    std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const override;
+    void SetSyncStrategy(const SyncStrategy& strategy, bool isSchemaSync);
+    std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject& querySyncObject) const override;
+
 protected:
     ~SingleVerKvSyncTaskContext() override;
 
@@ -38,5 +38,5 @@ protected:
     SyncStrategy syncStrategy_;
     std::atomic<bool> isSchemaSync_ = false;
 };
-}
+} // namespace DistributedDB
 #endif // SINGLE_VER_KV_SYNC_TASK_CONTEXT_H

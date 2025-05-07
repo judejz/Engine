@@ -367,7 +367,7 @@ extern const char* OH_PLAYER_IS_LIVE_STREAM;
  * @useinstead {@link OH_AVPlayerOnInfoCallback}
  * @version 1.0
  */
-typedef void (*OH_AVPlayerOnInfo)(OH_AVPlayer *player, AVPlayerOnInfoType type, int32_t extra);
+typedef void (*OH_AVPlayerOnInfo)(OH_AVPlayer* player, AVPlayerOnInfoType type, int32_t extra);
 
 /**
  * @brief Called when a player info event is received.
@@ -378,8 +378,8 @@ typedef void (*OH_AVPlayerOnInfo)(OH_AVPlayer *player, AVPlayerOnInfoType type, 
  * @param userData Pointer to user specific data.
  * @since 12
  */
-typedef void (*OH_AVPlayerOnInfoCallback)(OH_AVPlayer *player, AVPlayerOnInfoType type, OH_AVFormat* infoBody,
-    void *userData);
+typedef void (*OH_AVPlayerOnInfoCallback)(
+    OH_AVPlayer* player, AVPlayerOnInfoType type, OH_AVFormat* infoBody, void* userData);
 
 /**
  * @brief Called when an error occurred for versions above api9
@@ -392,7 +392,7 @@ typedef void (*OH_AVPlayerOnInfoCallback)(OH_AVPlayer *player, AVPlayerOnInfoTyp
  * @useinstead {@link OH_AVPlayerOnInfoCallback} {@link OH_AVPlayerOnError}
  * @version 1.0
  */
-typedef void (*OH_AVPlayerOnError)(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg);
+typedef void (*OH_AVPlayerOnError)(OH_AVPlayer* player, int32_t errorCode, const char* errorMsg);
 
 /**
  * @brief Called when an error occurred.
@@ -403,8 +403,8 @@ typedef void (*OH_AVPlayerOnError)(OH_AVPlayer *player, int32_t errorCode, const
  * @param userData Pointer to user specific data.
  * @since 12
  */
-typedef void (*OH_AVPlayerOnErrorCallback)(OH_AVPlayer *player, int32_t errorCode, const char *errorMsg,
-    void *userData);
+typedef void (*OH_AVPlayerOnErrorCallback)(
+    OH_AVPlayer* player, int32_t errorCode, const char* errorMsg, void* userData);
 
 /**
  * @brief A collection of all callback function pointers in OH_AVPlayer. Register an instance of this

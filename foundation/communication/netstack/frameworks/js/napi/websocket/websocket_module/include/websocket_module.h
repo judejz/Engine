@@ -23,11 +23,11 @@ class WebSocketModule final {
 public:
     class WebSocket {
     public:
-        static constexpr const char *FUNCTION_CONNECT = "connect";
-        static constexpr const char *FUNCTION_SEND = "send";
-        static constexpr const char *FUNCTION_CLOSE = "close";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_OFF = "off";
+        static constexpr const char* FUNCTION_CONNECT = "connect";
+        static constexpr const char* FUNCTION_SEND = "send";
+        static constexpr const char* FUNCTION_CLOSE = "close";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_OFF = "off";
 
         static napi_value Connect(napi_env env, napi_callback_info info);
 
@@ -40,8 +40,8 @@ public:
         static napi_value Off(napi_env env, napi_callback_info info);
     };
 
-    static constexpr const char *FUNCTION_CREATE_WEB_SOCKET = "createWebSocket";
-    static constexpr const char *INTERFACE_WEB_SOCKET = "WebSocket";
+    static constexpr const char* FUNCTION_CREATE_WEB_SOCKET = "createWebSocket";
+    static constexpr const char* INTERFACE_WEB_SOCKET = "WebSocket";
 
     static napi_value InitWebSocketModule(napi_env env, napi_value exports);
 
@@ -50,7 +50,7 @@ private:
 
     static void DefineWebSocketClass(napi_env env, napi_value exports);
 
-    static void FinalizeWebSocketInstance(napi_env env, void *data, void *hint);
+    static void FinalizeWebSocketInstance(napi_env env, void* data, void* hint);
 
     static void InitWebSocketProperties(napi_env env, napi_value exports);
 };

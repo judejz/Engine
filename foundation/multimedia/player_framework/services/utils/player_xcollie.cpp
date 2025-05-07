@@ -24,12 +24,12 @@
 #endif
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerXCollie"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerXCollie" };
 }
 
 namespace OHOS {
 namespace Media {
-PlayerXCollie &PlayerXCollie::GetInstance()
+PlayerXCollie& PlayerXCollie::GetInstance()
 {
     static PlayerXCollie instance;
     return instance;
@@ -40,14 +40,14 @@ PlayerXCollie::~PlayerXCollie()
     MEDIA_LOGI("~PlayerXCollie()");
     std::lock_guard<std::mutex> lock(mutex_);
 #ifdef HICOLLIE_ENABLE
-    for (const auto &iter : dfxDumper_) {
+    for (const auto& iter : dfxDumper_) {
         HiviewDFX::XCollie::GetInstance().CancelTimer(iter.first);
     }
 #endif
     dfxDumper_.clear();
 }
 
-void PlayerXCollie::TimerCallback(void *data)
+void PlayerXCollie::TimerCallback(void* data)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     threadDeadlockCount_++;
@@ -62,7 +62,7 @@ int32_t PlayerXCollie::Dump(int32_t fd)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     std::string dumpString = "------------------XCollieDfx------------------\n";
-    for (const auto &iter : dfxDumper_) {
+    for (const auto& iter : dfxDumper_) {
         dumpString += "WaitTask-----";
         dumpString += iter.second;
         dumpString += "-----\n";
@@ -74,12 +74,10 @@ int32_t PlayerXCollie::Dump(int32_t fd)
     return MSERR_OK;
 }
 
-int32_t PlayerXCollie::SetTimer(const std::string &name, bool recovery, uint32_t timeout)
+int32_t PlayerXCollie::SetTimer(const std::string& name, bool recovery, uint32_t timeout)
 {
 #ifdef HICOLLIE_ENABLE
-    auto func = [this](void *data) {
-        this->TimerCallback(data);
-    };
+    auto func = [this](void* data) { this->TimerCallback(data); };
 
     unsigned int flag = HiviewDFX::XCOLLIE_FLAG_LOG | HiviewDFX::XCOLLIE_FLAG_NOOP;
     if (recovery) {
@@ -96,7 +94,7 @@ int32_t PlayerXCollie::SetTimer(const std::string &name, bool recovery, uint32_t
 #endif
 }
 
-int32_t PlayerXCollie::SetTimerByLog(const std::string &name, uint32_t timeout)
+int32_t PlayerXCollie::SetTimerByLog(const std::string& name, uint32_t timeout)
 {
 #ifdef HICOLLIE_ENABLE
     unsigned int flag = HiviewDFX::XCOLLIE_FLAG_LOG;

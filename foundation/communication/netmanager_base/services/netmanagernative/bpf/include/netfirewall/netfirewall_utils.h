@@ -57,7 +57,7 @@ union tcp_flags {
  * @param protocol layer 4 protocol number
  * @return true if match, otherwise false
  */
-static __always_inline bool is_l4_protocol(struct __sk_buff *skb, __u32 l3_nhoff, __u8 protocol)
+static __always_inline bool is_l4_protocol(struct __sk_buff* skb, __u32 l3_nhoff, __u8 protocol)
 {
     if (skb->family == AF_INET) {
         struct iphdr iph = { 0 };
@@ -82,7 +82,7 @@ static __always_inline bool is_l4_protocol(struct __sk_buff *skb, __u32 l3_nhoff
  * @param skb struct __sk_buff
  * @return layer 3 network header offset
  */
-static __always_inline __u32 get_l3_nhoff(struct __sk_buff *skb)
+static __always_inline __u32 get_l3_nhoff(struct __sk_buff* skb)
 {
     return L3_NHOFF;
 }
@@ -94,7 +94,7 @@ static __always_inline __u32 get_l3_nhoff(struct __sk_buff *skb)
  * @param skb struct __sk_buff
  * @return layer 4 network header offset
  */
-static __always_inline __u32 get_l4_nhoff(struct __sk_buff *skb)
+static __always_inline __u32 get_l4_nhoff(struct __sk_buff* skb)
 {
     return L4_NHOFF(skb->family == AF_INET);
 }
@@ -107,7 +107,7 @@ static __always_inline __u32 get_l4_nhoff(struct __sk_buff *skb)
  * @param flags union tcp_flags
  * @return __always_inline
  */
-static __always_inline int load_tcp_flags(struct __sk_buff *skb, __u32 l4_nhoff, union tcp_flags *flags)
+static __always_inline int load_tcp_flags(struct __sk_buff* skb, __u32 l4_nhoff, union tcp_flags* flags)
 {
     return bpf_skb_load_bytes(skb, l4_nhoff + TCP_FLAGS_OFFSET, flags, TCP_FLAGS_SIZE);
 }
@@ -120,7 +120,7 @@ static __always_inline int load_tcp_flags(struct __sk_buff *skb, __u32 l4_nhoff,
  * @param protocol out layer 4 protocol
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l4_protocol(const struct __sk_buff *skb, __u32 l3_nhoff, __u8 *protocol)
+static __always_inline bool load_l4_protocol(const struct __sk_buff* skb, __u32 l3_nhoff, __u8* protocol)
 {
     if (skb->family == AF_INET) {
         struct iphdr iph = { 0 };
@@ -148,7 +148,7 @@ static __always_inline bool load_l4_protocol(const struct __sk_buff *skb, __u32 
  * @param daddr out daddr
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l3_v4_addrs(const struct __sk_buff *skb, __u32 l3_nhoff, __be32 *saddr, __be32 *daddr)
+static __always_inline bool load_l3_v4_addrs(const struct __sk_buff* skb, __u32 l3_nhoff, __be32* saddr, __be32* daddr)
 {
     if (skb->family != AF_INET) {
         return false;
@@ -172,8 +172,8 @@ static __always_inline bool load_l3_v4_addrs(const struct __sk_buff *skb, __u32 
  * @param daddr out daddr
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l3_v6_addrs(const struct __sk_buff *skb, __u32 l3_nhoff, struct in6_addr *saddr,
-    struct in6_addr *daddr)
+static __always_inline bool load_l3_v6_addrs(
+    const struct __sk_buff* skb, __u32 l3_nhoff, struct in6_addr* saddr, struct in6_addr* daddr)
 {
     if (skb->family != AF_INET6) {
         return false;
@@ -198,8 +198,8 @@ static __always_inline bool load_l3_v6_addrs(const struct __sk_buff *skb, __u32 
  * @param code out icmp code
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_icmp_info(const struct __sk_buff *skb, __u32 l4_nhoff, __u8 protocol, __u8 *type,
-    __u8 *code)
+static __always_inline bool load_icmp_info(
+    const struct __sk_buff* skb, __u32 l4_nhoff, __u8 protocol, __u8* type, __u8* code)
 {
     bool res = true;
     switch (protocol) {
@@ -235,8 +235,8 @@ static __always_inline bool load_icmp_info(const struct __sk_buff *skb, __u32 l4
  * @param dport out dport
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l4_ports(const struct __sk_buff *skb, __u32 l4_nhoff, __u8 protocol, __be16 *sport,
-    __be16 *dport)
+static __always_inline bool load_l4_ports(
+    const struct __sk_buff* skb, __u32 l4_nhoff, __u8 protocol, __be16* sport, __be16* dport)
 {
     bool res = true;
     switch (protocol) {
@@ -268,7 +268,7 @@ static __always_inline bool load_l4_ports(const struct __sk_buff *skb, __u32 l4_
  * @param rst out rst packet
  * @return true if success or false if an error occurred
  */
-static __always_inline bool load_l4_header_flags(const struct __sk_buff *skb, __u32 l4_nhoff, __u16 *rst)
+static __always_inline bool load_l4_header_flags(const struct __sk_buff* skb, __u32 l4_nhoff, __u16* rst)
 {
     struct tcphdr tcph = { 0 };
     bpf_skb_load_bytes(skb, l4_nhoff, &tcph, sizeof(struct tcphdr));

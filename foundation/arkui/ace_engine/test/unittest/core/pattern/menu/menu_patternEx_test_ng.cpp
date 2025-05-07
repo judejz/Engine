@@ -88,13 +88,13 @@ constexpr float OFFSET_FORTH = 300.0f;
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
 constexpr float GREATER_WINDOW_MENU_HEIGHT = 1190.0f;
 constexpr double DIP_SCALE = 1.5;
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
 constexpr double CONST_DOUBLE_ZREO = 0.0;
 constexpr float PAN_MAX_VELOCITY = 2000.0f;
-const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" },
-    { "", "" }, { "", "icon4_new" } };
+const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" },
+    { "", "" } };
+const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" }, { "", "" },
+    { "", "icon4_new" } };
 const V2::ItemDivider ITEM_DIVIDER = { Dimension(5.f), Dimension(10), Dimension(20), Color(0x000000) };
 constexpr double MENU_OFFSET_X = 10.0;
 constexpr double MENU_OFFSET_Y = 10.0;
@@ -833,7 +833,6 @@ HWTEST_F(MenuPattern1TestNg, MenuPatternTestNg017, TestSize.Level1)
     auto menuPattern = menuNode->GetPattern<MenuPattern>();
     ASSERT_NE(menuPattern, nullptr);
     ASSERT_EQ(menuPattern->GetOptions().size(), 3);
-
 
     menuPattern->UpdateSelectParam(CREATE_VALUE_NEW);
     ASSERT_EQ(menuPattern->GetOptions().size(), 4);
@@ -1925,7 +1924,7 @@ HWTEST_F(MenuPattern1TestNg, MenuPatternTestNg044, TestSize.Level1)
     MneuModelInstance.SetFontStyle(Ace::FontStyle::ITALIC);
     MneuModelInstance.SetBorderRadius(Dimension(2));
     MneuModelInstance.SetWidth(Dimension(10));
-    std::vector<std::string> myFamilies = {"Smith"};
+    std::vector<std::string> myFamilies = { "Smith" };
     MneuModelInstance.SetFontFamily(myFamilies);
     MneuModelInstance.SetBorderRadius(Dimension(1), Dimension(2), Dimension(3), Dimension(4));
     MneuModelInstance.SetItemDivider(ITEM_DIVIDER);
@@ -1967,7 +1966,7 @@ HWTEST_F(MenuPattern1TestNg, MenuPatternTestNg045, TestSize.Level1)
 
     auto menuNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(menuNode, nullptr);
-    FrameNode *frameNode = menuNode.GetRawPtr();
+    FrameNode* frameNode = menuNode.GetRawPtr();
     CHECK_NULL_VOID(frameNode);
     MneuModelInstance.SetFontSize(frameNode, Dimension(25.0));
     MneuModelInstance.SetFontWeight(frameNode, FontWeight::BOLD);
@@ -1975,7 +1974,7 @@ HWTEST_F(MenuPattern1TestNg, MenuPatternTestNg045, TestSize.Level1)
     MneuModelInstance.SetFontStyle(frameNode, Ace::FontStyle::ITALIC);
     MneuModelInstance.SetBorderRadius(frameNode, Dimension(2));
     MneuModelInstance.SetWidth(frameNode, Dimension(10));
-    std::vector<std::string> myFamilies = {"Smith"};
+    std::vector<std::string> myFamilies = { "Smith" };
     MneuModelInstance.SetFontFamily(frameNode, myFamilies);
     MneuModelInstance.SetBorderRadius(frameNode, Dimension(1), Dimension(2), Dimension(3), Dimension(4));
     MneuModelInstance.SetItemDivider(frameNode, ITEM_DIVIDER);

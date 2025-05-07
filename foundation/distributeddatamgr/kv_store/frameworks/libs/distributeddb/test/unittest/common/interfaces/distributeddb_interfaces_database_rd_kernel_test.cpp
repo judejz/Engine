@@ -32,61 +32,58 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    enum {
-        SCHEMA_TYPE1 = 1,
-        SCHEMA_TYPE2
-    };
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
+enum { SCHEMA_TYPE1 = 1, SCHEMA_TYPE2 };
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
 
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
 
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-    static const char *g_syncMMapFile = "./share_mem";
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+static const char* g_syncMMapFile = "./share_mem";
 #ifndef OMIT_JSON
-    void GenerateValidSchemaString(std::string &string, int num = SCHEMA_TYPE1)
-    {
-        switch (num) {
-            case SCHEMA_TYPE1:
-                string = "{\"SCHEMA_VERSION\":\"1.0\","
-                         "\"SCHEMA_MODE\":\"STRICT\","
-                         "\"SCHEMA_DEFINE\":{"
-                         "\"field_name1\":\"BOOL\","
-                         "\"field_name2\":{"
-                         "\"field_name3\":\"INTEGER, NOT NULL\","
-                         "\"field_name4\":\"LONG, DEFAULT 100\","
-                         "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                         "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-                         "\"field_name7\":[],"
-                         "\"field_name8\":{}"
-                         "}"
-                         "},"
-                         "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
-                break;
-            case SCHEMA_TYPE2:
-                string = "{\"SCHEMA_VERSION\":\"1.0\","
-                         "\"SCHEMA_MODE\":\"STRICT\","
-                         "\"SCHEMA_DEFINE\":{"
-                         "\"field_name1\":\"LONG, DEFAULT 100\","
-                         "\"field_name2\":{"
-                         "\"field_name3\":\"INTEGER, NOT NULL\","
-                         "\"field_name4\":\"LONG, DEFAULT 100\","
-                         "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                         "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\""
-                         "}"
-                         "},"
-                         "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
-                break;
-            default:
-                return;
-        }
+void GenerateValidSchemaString(std::string& string, int num = SCHEMA_TYPE1)
+{
+    switch (num) {
+        case SCHEMA_TYPE1:
+            string = "{\"SCHEMA_VERSION\":\"1.0\","
+                     "\"SCHEMA_MODE\":\"STRICT\","
+                     "\"SCHEMA_DEFINE\":{"
+                     "\"field_name1\":\"BOOL\","
+                     "\"field_name2\":{"
+                     "\"field_name3\":\"INTEGER, NOT NULL\","
+                     "\"field_name4\":\"LONG, DEFAULT 100\","
+                     "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                     "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                     "\"field_name7\":[],"
+                     "\"field_name8\":{}"
+                     "}"
+                     "},"
+                     "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
+            break;
+        case SCHEMA_TYPE2:
+            string = "{\"SCHEMA_VERSION\":\"1.0\","
+                     "\"SCHEMA_MODE\":\"STRICT\","
+                     "\"SCHEMA_DEFINE\":{"
+                     "\"field_name1\":\"LONG, DEFAULT 100\","
+                     "\"field_name2\":{"
+                     "\"field_name3\":\"INTEGER, NOT NULL\","
+                     "\"field_name4\":\"LONG, DEFAULT 100\","
+                     "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                     "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\""
+                     "}"
+                     "},"
+                     "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
+            break;
+        default:
+            return;
     }
-#endif
 }
+#endif
+} // namespace
 
 class DistributedDBInterfacesDatabaseRdKernelTest : public testing::Test {
 public:
@@ -122,12 +119,12 @@ void DistributedDBInterfacesDatabaseRdKernelTest::TearDown(void)
 }
 
 /**
-  * @tc.name: GetKvStore003
-  * @tc.desc: Get kv store through different SecurityOption, abnormal or normal.
-  * @tc.type: FUNC
-  * @tc.require: AR000EV1G2
-  * @tc.author: liuwenkai
-  */
+ * @tc.name: GetKvStore003
+ * @tc.desc: Get kv store through different SecurityOption, abnormal or normal.
+ * @tc.type: FUNC
+ * @tc.require: AR000EV1G2
+ * @tc.author: liuwenkai
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore003, TestSize.Level1)
 {
     /**
@@ -156,7 +153,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore003, TestSize.Le
     g_mgr.GetKvStore("distributed_getkvstore_003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
-    KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
 
     /**
      * @tc.steps: step3. Obtain the kvStore through the GetKvStore interface of the delegate manager
@@ -170,10 +167,10 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore003, TestSize.Le
     EXPECT_TRUE(g_kvDelegateStatus != OK);
 
     /**
-    * @tc.steps: step4. Obtain the kvStore through the GetKvStore interface of the delegate manager
-    *  using the parameter secOption(normal and same as last).
-    * @tc.expected: step4. Returns a non-null kvstore and error code is OK.
-    */
+     * @tc.steps: step4. Obtain the kvStore through the GetKvStore interface of the delegate manager
+     *  using the parameter secOption(normal and same as last).
+     * @tc.expected: step4. Returns a non-null kvstore and error code is OK.
+     */
     option.secOption.securityLabel = S3;
     option.secOption.securityFlag = 0;
     g_mgr.GetKvStore("distributed_getkvstore_003", option, g_kvNbDelegateCallback);
@@ -190,12 +187,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore003, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore004
-  * @tc.desc: Get kv store parameters with Observer and Notifier, then trigger callback.
-  * @tc.type: FUNC
-  * @tc.require: AR000EV1G2
-  * @tc.author: liuwenkai
-  */
+ * @tc.name: GetKvStore004
+ * @tc.desc: Get kv store parameters with Observer and Notifier, then trigger callback.
+ * @tc.type: FUNC
+ * @tc.require: AR000EV1G2
+ * @tc.author: liuwenkai
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore004, TestSize.Level1)
 {
     /**
@@ -205,7 +202,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore004, TestSize.Le
      */
     KvStoreNbDelegate::Option option;
     option.storageEngineType = GAUSSDB_RD;
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_NE(observer, nullptr);
     Key key;
     Value value1;
@@ -247,12 +244,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore004, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore005
-  * @tc.desc: Get kv store parameters with rd shared mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore005
+ * @tc.desc: Get kv store parameters with rd shared mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore005, TestSize.Level1)
 {
     /**
@@ -293,12 +290,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore005, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore006
-  * @tc.desc: Get kv store parameters with rd shared mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore006
+ * @tc.desc: Get kv store parameters with rd shared mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore006, TestSize.Level1)
 {
     /**
@@ -315,7 +312,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore006, TestSize.Le
     g_mgr.GetKvStore("distributed_getkvstore_006", option, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-    Entry entry = {{'1', '2'}};
+    Entry entry = { { '1', '2' } };
     EXPECT_EQ(g_kvNbDelegatePtr->Put(entry.key, entry.value), OK);
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
 
@@ -332,9 +329,9 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore006, TestSize.Le
      * @tc.expected: step4. return not ok
      */
     EXPECT_EQ(g_kvNbDelegatePtr->Put(entry.key, entry.value), NO_PERMISSION);
-    EXPECT_EQ(g_kvNbDelegatePtr->PutBatch({entry}), NO_PERMISSION);
+    EXPECT_EQ(g_kvNbDelegatePtr->PutBatch({ entry }), NO_PERMISSION);
     EXPECT_EQ(g_kvNbDelegatePtr->Delete(entry.key), NO_PERMISSION);
-    EXPECT_EQ(g_kvNbDelegatePtr->DeleteBatch({entry.key}), NO_PERMISSION);
+    EXPECT_EQ(g_kvNbDelegatePtr->DeleteBatch({ entry.key }), NO_PERMISSION);
     /**
      * @tc.steps: step5. read db handle get entry and close
      * @tc.expected: step5. return not ok
@@ -346,12 +343,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore006, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore007
-  * @tc.desc: Get kv store parameters with wrong rd shared mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore007
+ * @tc.desc: Get kv store parameters with wrong rd shared mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore007, TestSize.Level1)
 {
     /**
@@ -367,12 +364,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore007, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore008
-  * @tc.desc: Get kv store parameters with use Integrity check
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore008
+ * @tc.desc: Get kv store parameters with use Integrity check
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore008, TestSize.Level1)
 {
     /**
@@ -392,10 +389,10 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore008, TestSize.Le
      * @tc.steps: step2. make db damaged and open db
      * @tc.expected: step2. open ok
      */
-    std::string identifier = KvStoreDelegateManager::GetKvStoreIdentifier(USER_ID, APP_ID,
-        "distributed_getkvstore_009");
-    std::string dbFliePath = DistributedDBToolsUnitTest::GetKvNbStoreDirectory(identifier,
-        "single_ver/main/gen_natural_store.db", g_testDir);
+    std::string identifier =
+        KvStoreDelegateManager::GetKvStoreIdentifier(USER_ID, APP_ID, "distributed_getkvstore_009");
+    std::string dbFliePath = DistributedDBToolsUnitTest::GetKvNbStoreDirectory(
+        identifier, "single_ver/main/gen_natural_store.db", g_testDir);
     DistributedDBToolsUnitTest::ModifyDatabaseFile(dbFliePath);
 
     g_mgr.GetKvStore("distributed_getkvstore_009", option, g_kvNbDelegateCallback);
@@ -405,12 +402,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore008, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore009
-  * @tc.desc: Get kv store parameters use Integrity check and RmCorruptedDb
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore009
+ * @tc.desc: Get kv store parameters use Integrity check and RmCorruptedDb
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore009, TestSize.Level1)
 {
     /**
@@ -432,12 +429,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore009, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore010
-  * @tc.desc: Get kv store parameters when crcCheck is true and not create db
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore010
+ * @tc.desc: Get kv store parameters when crcCheck is true and not create db
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore010, TestSize.Level1)
 {
     /**
@@ -455,12 +452,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore010, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStore013
-  * @tc.desc: Get kv store parameters in readOnly mode and RmCorruptedDb is true
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: GetKvStore013
+ * @tc.desc: Get kv store parameters in readOnly mode and RmCorruptedDb is true
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore013, TestSize.Level1)
 {
     /**
@@ -478,12 +475,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStore013, TestSize.Le
 }
 
 /**
-  * @tc.name: GetKvStoreWithInvalidOption001
-  * @tc.desc: Get kv store with invalid option.storageEngineType
-  * @tc.type:
-  * @tc.require:
-  * @tc.author: wanyi
-  */
+ * @tc.name: GetKvStoreWithInvalidOption001
+ * @tc.desc: Get kv store with invalid option.storageEngineType
+ * @tc.type:
+ * @tc.require:
+ * @tc.author: wanyi
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStoreWithInvalidOption001, TestSize.Level1)
 {
     /**
@@ -507,12 +504,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetKvStoreWithInvalidOptio
 }
 
 /**
-  * @tc.name: RepeatCloseKvStore001
-  * @tc.desc: Close the kv store repeatedly and check the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C2F0C AR000CQDV7
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: RepeatCloseKvStore001
+ * @tc.desc: Close the kv store repeatedly and check the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C2F0C AR000CQDV7
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, RepeatCloseKvStore001, TestSize.Level2)
 {
     /**
@@ -562,12 +559,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, RepeatCloseKvStore001, Tes
 }
 #ifndef OMIT_JSON
 /**
-  * @tc.name: CreatKvStoreWithSchema001
-  * @tc.desc: Create non-memory KvStore with schema, check if create success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: CreatKvStoreWithSchema001
+ * @tc.desc: Create non-memory KvStore with schema, check if create success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, CreatKvStoreWithSchema001, TestSize.Level1)
 {
     /**
@@ -584,12 +581,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, CreatKvStoreWithSchema001,
 }
 #endif
 /**
-  * @tc.name: OpenKvStoreWithStoreOnly001
-  * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: OpenKvStoreWithStoreOnly001
+ * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, OpenKvStoreWithStoreOnly001, TestSize.Level1)
 {
     /**
@@ -621,12 +618,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, OpenKvStoreWithStoreOnly00
 }
 
 /**
-  * @tc.name: GetDBWhileOpened001
-  * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
-  * @tc.type: FUNC
-  * @tc.require: AR000E8S2V
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetDBWhileOpened001
+ * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
+ * @tc.type: FUNC
+ * @tc.require: AR000E8S2V
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetDBWhileOpened001, TestSize.Level1)
 {
     /**
@@ -674,88 +671,88 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, GetDBWhileOpened001, TestS
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
 namespace {
-    void OpenCloseDatabase(const std::string &storeId)
-    {
-        KvStoreNbDelegate::Option option;
-        option.storageEngineType = GAUSSDB_RD;
-        DBStatus status;
-        KvStoreNbDelegate *delegate = nullptr;
-        auto nbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-            placeholders::_1, placeholders::_2, std::ref(status), std::ref(delegate));
-        int totalNum = 0;
-        for (size_t i = 0; i < 100; i++) { // cycle 100 times.
-            g_mgr.GetKvStore(storeId, option, nbDelegateCallback);
-            if (delegate != nullptr) {
-                totalNum++;
-            }
-            g_mgr.CloseKvStore(delegate);
-            delegate = nullptr;
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+void OpenCloseDatabase(const std::string& storeId)
+{
+    KvStoreNbDelegate::Option option;
+    option.storageEngineType = GAUSSDB_RD;
+    DBStatus status;
+    KvStoreNbDelegate* delegate = nullptr;
+    auto nbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(delegate));
+    int totalNum = 0;
+    for (size_t i = 0; i < 100; i++) { // cycle 100 times.
+        g_mgr.GetKvStore(storeId, option, nbDelegateCallback);
+        if (delegate != nullptr) {
+            totalNum++;
         }
-        LOGD("Succeed %d times", totalNum);
+        g_mgr.CloseKvStore(delegate);
+        delegate = nullptr;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
-
-    void FreqOpenClose001()
-    {
-        std::string storeId = "FrqOpenClose001";
-        std::thread t1(OpenCloseDatabase, storeId);
-        std::thread t2(OpenCloseDatabase, storeId);
-        std::thread t3(OpenCloseDatabase, storeId);
-        std::thread t4(OpenCloseDatabase, storeId);
-        t1.join();
-        t2.join();
-        t3.join();
-        t4.join();
-        EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
-    }
-
-    void FreqOpenCloseDel001()
-    {
-        std::string storeId = "FrqOpenCloseDelete001";
-        std::thread t1(OpenCloseDatabase, storeId);
-        std::thread t2([&]() {
-            for (int i = 0; i < 10000; i++) { // loop 10000 times
-                DBStatus status = g_mgr.DeleteKvStore(storeId);
-                LOGI("delete res %d", status);
-                EXPECT_TRUE(status == OK || status == BUSY || status == NOT_FOUND);
-            }
-        });
-        t1.join();
-        t2.join();
-    }
+    LOGD("Succeed %d times", totalNum);
 }
 
+void FreqOpenClose001()
+{
+    std::string storeId = "FrqOpenClose001";
+    std::thread t1(OpenCloseDatabase, storeId);
+    std::thread t2(OpenCloseDatabase, storeId);
+    std::thread t3(OpenCloseDatabase, storeId);
+    std::thread t4(OpenCloseDatabase, storeId);
+    t1.join();
+    t2.join();
+    t3.join();
+    t4.join();
+    EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
+}
+
+void FreqOpenCloseDel001()
+{
+    std::string storeId = "FrqOpenCloseDelete001";
+    std::thread t1(OpenCloseDatabase, storeId);
+    std::thread t2([&]() {
+        for (int i = 0; i < 10000; i++) { // loop 10000 times
+            DBStatus status = g_mgr.DeleteKvStore(storeId);
+            LOGI("delete res %d", status);
+            EXPECT_TRUE(status == OK || status == BUSY || status == NOT_FOUND);
+        }
+    });
+    t1.join();
+    t2.join();
+}
+} // namespace
+
 /**
-  * @tc.name: FreqOpenCloseDel001
-  * @tc.desc: Open/close/delete the kv store concurrently.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: FreqOpenCloseDel001
+ * @tc.desc: Open/close/delete the kv store concurrently.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, FreqOpenCloseDel001, TestSize.Level2)
 {
     ASSERT_NO_FATAL_FAILURE(FreqOpenCloseDel001());
 }
 
 /**
-  * @tc.name: FreqOpenClose001
-  * @tc.desc: Open and close the kv store concurrently.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: FreqOpenClose001
+ * @tc.desc: Open and close the kv store concurrently.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, FreqOpenClose001, TestSize.Level2)
 {
     ASSERT_NO_FATAL_FAILURE(FreqOpenClose001());
 }
 
 /**
-  * @tc.name: CheckKvStoreDir001
-  * @tc.desc: Delete the kv store with the option that createDirByStoreIdOnly is true.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CheckKvStoreDir001
+ * @tc.desc: Delete the kv store with the option that createDirByStoreIdOnly is true.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, CheckKvStoreDir001, TestSize.Level1)
 {
     /**
@@ -837,9 +834,9 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, CompressionRate2, TestSize
      * @tc.expected: step2. Open kv store failed. Returns NOT_SUPPORT.
      */
     DBStatus status;
-    KvStoreNbDelegate *delegate = nullptr;
-    auto callback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(delegate));
+    KvStoreNbDelegate* delegate = nullptr;
+    auto callback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2,
+        std::ref(status), std::ref(delegate));
 
     option.compressionRate = 80; // 80 compression rate.
     g_mgr.GetKvStore(storeId, option, callback);
@@ -874,10 +871,8 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, DataInterceptor1, TestSize
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    auto interceptorCallback = [] (InterceptedData &data, const std::string &sourceID,
-        const std::string &targetId) -> int {
-        return OK;
-    };
+    auto interceptorCallback = [](InterceptedData& data, const std::string& sourceID,
+                                   const std::string& targetId) -> int { return OK; };
 
     EXPECT_EQ(g_kvNbDelegatePtr->SetPushDataInterceptor(interceptorCallback), NOT_SUPPORT);
 
@@ -886,7 +881,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, DataInterceptor1, TestSize
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
 
-int *GetProcessSyncMemory(int *fd)
+int* GetProcessSyncMemory(int* fd)
 {
     *fd = open(g_syncMMapFile, O_RDWR | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR);
     if (*fd <= 0) {
@@ -895,7 +890,7 @@ int *GetProcessSyncMemory(int *fd)
     if (ftruncate(*fd, sizeof(int)) < 0) {
         return NULL;
     }
-    int *step = (int *)mmap(NULL, sizeof(int), PROT_READ | PROT_WRITE, MAP_SHARED, *fd, 0);
+    int* step = (int*)mmap(NULL, sizeof(int), PROT_READ | PROT_WRITE, MAP_SHARED, *fd, 0);
     if (step == MAP_FAILED) {
         return NULL;
     }
@@ -903,17 +898,17 @@ int *GetProcessSyncMemory(int *fd)
     return step;
 }
 
-void ClearProcessSyncMemory(int fd, int *buffer)
+void ClearProcessSyncMemory(int fd, int* buffer)
 {
     ASSERT_GE(munmap(buffer, sizeof(int)), 0);
     ASSERT_EQ(close(fd), 0);
     ASSERT_GE(unlink(g_syncMMapFile), 0);
 }
 
-void WaitCondition(int *X, int Y)
+void WaitCondition(int* X, int Y)
 {
     while (*X != Y) {
-        usleep(10000);  // sleep 10000 microseconds
+        usleep(10000); // sleep 10000 microseconds
     }
 }
 
@@ -939,7 +934,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, MultiProcessOpenDb001, Tes
      * @tc.expected: step1. OK
      */
     int fd = 0;
-    int *step = GetProcessSyncMemory(&fd);
+    int* step = GetProcessSyncMemory(&fd);
     /**
      * @tc.steps: step2. use 2 process to get kv store
      * @tc.expected: step2. Returns OK and OVER_MAX_LIMITS
@@ -953,10 +948,10 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, MultiProcessOpenDb001, Tes
         WaitCondition(step, 1);
 
         KvStoreDelegateManager mgr1(APP_ID, USER_ID);
-        KvStoreNbDelegate *delegate1 = nullptr;
+        KvStoreNbDelegate* delegate1 = nullptr;
         mgr1.SetKvStoreConfig(g_config);
-        auto delegateCallback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(result), std::ref(delegate1));
+        auto delegateCallback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+            placeholders::_2, std::ref(result), std::ref(delegate1));
         mgr1.GetKvStore("multiprocess_getkvstore_001", writeOption, delegateCallback1);
         ASSERT_TRUE(delegate1 != nullptr);
 
@@ -975,10 +970,10 @@ HWTEST_F(DistributedDBInterfacesDatabaseRdKernelTest, MultiProcessOpenDb001, Tes
         WaitCondition(step, 1);
 
         KvStoreDelegateManager mgr2(APP_ID, USER_ID);
-        KvStoreNbDelegate *delegate2 = nullptr;
+        KvStoreNbDelegate* delegate2 = nullptr;
         mgr2.SetKvStoreConfig(g_config);
-        auto delegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(result), std::ref(delegate2));
+        auto delegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+            placeholders::_2, std::ref(result), std::ref(delegate2));
         mgr2.GetKvStore("multiprocess_getkvstore_001", writeOption, delegateCallback2);
 
         if (result != OK) {

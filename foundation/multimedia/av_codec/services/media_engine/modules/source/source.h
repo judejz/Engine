@@ -37,7 +37,7 @@ using MediaSource = OHOS::Media::Plugins::MediaSource;
 
 class CallbackImpl : public Plugins::Callback {
 public:
-    void OnEvent(const Plugins::PluginEvent &event) override
+    void OnEvent(const Plugins::PluginEvent& event) override
     {
         callbackWrap_->OnEvent(event);
     }
@@ -58,7 +58,7 @@ public:
     }
 
 private:
-    Callback* callbackWrap_ {nullptr};
+    Callback* callbackWrap_ { nullptr };
 };
 
 class Source : public Plugins::Callback {
@@ -76,9 +76,9 @@ public:
     Status SetReadBlockingFlag(bool isReadBlockingAllowed);
     Plugins::Seekable GetSeekable();
 
-    Status GetSize(uint64_t &fileSize);
+    Status GetSize(uint64_t& fileSize);
 
-    void OnEvent(const Plugins::PluginEvent &event) override;
+    void OnEvent(const Plugins::PluginEvent& event) override;
     void SetSelectBitRateFlag(bool flag) override;
     bool CanAutoSelectBitRate() override;
 
@@ -98,6 +98,7 @@ public:
     Status GetDownloadInfo(DownloadInfo& downloadInfo);
     Status GetPlaybackInfo(PlaybackInfo& playbackInfo);
     Status SelectStream(int32_t streamID);
+
 private:
     Status InitPlugin(const std::shared_ptr<MediaSource>& source);
     static std::string GetUriSuffix(const std::string& uri);
@@ -108,18 +109,18 @@ private:
     void ClearData();
 
     std::string protocol_;
-    bool seekToTimeFlag_{false};
+    bool seekToTimeFlag_ { false };
     std::string uri_;
     Plugins::Seekable seekable_;
 
     std::shared_ptr<Plugins::SourcePlugin> plugin_;
 
-    std::shared_ptr<Plugins::PluginInfo> pluginInfo_{};
-    bool isPluginReady_ {false};
-    bool isAboveWaterline_ {false};
+    std::shared_ptr<Plugins::PluginInfo> pluginInfo_ {};
+    bool isPluginReady_ { false };
+    bool isAboveWaterline_ { false };
 
     std::shared_ptr<CallbackImpl> mediaDemuxerCallback_;
-    std::atomic<bool> isInterruptNeeded_{false};
+    std::atomic<bool> isInterruptNeeded_ { false };
 };
 } // namespace Media
 } // namespace OHOS

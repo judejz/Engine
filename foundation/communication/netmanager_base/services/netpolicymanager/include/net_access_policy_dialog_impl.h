@@ -21,7 +21,6 @@
 #include <mutex>
 #include <iostream>
 
-
 #include "ability_connect_callback_interface.h"
 #include "ability_connect_callback_stub.h"
 
@@ -46,24 +45,25 @@ public:
     {
         return uiExtensionType_;
     }
+
 private:
     class DialogAbilityConnection : public OHOS::AAFwk::AbilityConnectionStub {
     public:
-        void OnAbilityConnectDone(const AppExecFwk::ElementName &element, const sptr<IRemoteObject> &remoteObject,
-                                  int resultCode) override;
-        void OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int resultCode) override;
+        void OnAbilityConnectDone(
+            const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int resultCode) override;
+        void OnAbilityDisconnectDone(const AppExecFwk::ElementName& element, int resultCode) override;
 
     private:
         std::mutex mutex_;
     };
 
-    sptr<OHOS::AAFwk::IAbilityConnection> dialogConnectionCallback_{nullptr};
+    sptr<OHOS::AAFwk::IAbilityConnection> dialogConnectionCallback_ { nullptr };
     static std::string bundleName_;
     static std::string abilityName_;
     static std::string uiExtensionType_;
 };
 
-extern "C" __attribute__((visibility("default"))) INetAccessPolicyDialog *GetNetAccessPolicyDialog();
+extern "C" __attribute__((visibility("default"))) INetAccessPolicyDialog* GetNetAccessPolicyDialog();
 } // namespace NetManagerStandard
 } // namespace OHOS
 

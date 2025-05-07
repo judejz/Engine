@@ -89,7 +89,11 @@ public:
 
     void InteractiveSetFraction(float fraction);
 
-    virtual bool IsSupportInteractiveAnimator() { return true; }
+    virtual bool IsSupportInteractiveAnimator()
+    {
+        return true;
+    }
+
 protected:
     enum class AnimationState {
         INITIALIZED,

@@ -30,7 +30,7 @@
 #include "avscreen_capture_napi.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaEnumNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaEnumNapi" };
 }
 
 namespace OHOS {
@@ -69,7 +69,7 @@ static const std::vector<struct JsEnumInt> g_AVErrorCode = {
     { "AVERR_TIMEOUT", MediaServiceExtErrCodeAPI9::MSERR_EXT_API9_TIMEOUT },
     { "AVERR_SERVICE_DIED", MediaServiceExtErrCodeAPI9::MSERR_EXT_API9_SERVICE_DIED },
     { "AVERR_UNSUPPORT_FORMAT", MediaServiceExtErrCodeAPI9::MSERR_EXT_API9_UNSUPPORT_FORMAT },
-    { "AVERR_AUDIO_INTERRUPTED", MediaServiceExtErrCodeAPI9::MSERR_EXT_API9_AUDIO_INTERRUPTED},
+    { "AVERR_AUDIO_INTERRUPTED", MediaServiceExtErrCodeAPI9::MSERR_EXT_API9_AUDIO_INTERRUPTED },
 };
 
 static const std::vector<struct JsEnumInt> g_avDataSourceError = {
@@ -85,11 +85,9 @@ static const std::vector<struct JsEnumInt> g_bufferingInfoType = {
 };
 
 static const std::vector<struct JsEnumInt> g_recorderAudioEncoder = {
-    { "DEFAULT", AudioCodecFormat::AUDIO_DEFAULT },
-    { "AMR_NB", 1 }, // Provides implementation only
-    { "AMR_WB", 2 }, // Provides implementation only
-    { "AAC_LC", AudioCodecFormat::AAC_LC },
-    { "HE_AAC", 4 }, // Provides implementation only
+    { "DEFAULT", AudioCodecFormat::AUDIO_DEFAULT }, { "AMR_NB", 1 }, // Provides implementation only
+    { "AMR_WB", 2 },                                                 // Provides implementation only
+    { "AAC_LC", AudioCodecFormat::AAC_LC }, { "HE_AAC", 4 },         // Provides implementation only
 };
 
 static const std::vector<struct JsEnumInt> g_recorderAudioOutputFormat = {
@@ -166,9 +164,8 @@ static const std::vector<struct JsEnumInt> g_hdrType = {
 };
 
 static const std::vector<struct JsEnumInt> g_seekMode = {
-    { "SEEK_NEXT_SYNC", PlayerSeekMode::SEEK_NEXT_SYNC },
-    { "SEEK_PREV_SYNC", PlayerSeekMode::SEEK_PREVIOUS_SYNC },
-    { "SEEK_CLOSEST", 2 }, // 2 is consistent with the SeekMode defination in ohos.multimedia.media.d.ts.
+    { "SEEK_NEXT_SYNC", PlayerSeekMode::SEEK_NEXT_SYNC }, { "SEEK_PREV_SYNC", PlayerSeekMode::SEEK_PREVIOUS_SYNC },
+    { "SEEK_CLOSEST", 2 },    // 2 is consistent with the SeekMode defination in ohos.multimedia.media.d.ts.
     { "SEEK_CONTINUOUS", 3 }, // 3 is consistent with the SeekMode defination in ohos.multimedia.media.d.ts.
 };
 
@@ -203,9 +200,9 @@ static const std::vector<struct JsEnumInt> g_avImageQueryOptions = {
 };
 
 static const std::vector<struct JsEnumInt> g_pixelFormat = {
-    { "RGB_565", 2 }, // PixelFormat::RGB_565
+    { "RGB_565", 2 },   // PixelFormat::RGB_565
     { "RGBA_8888", 3 }, // PixelFormat::RGBA_8888
-    { "RGB_888", 5 }, // PixelFormat::RGB_888
+    { "RGB_888", 5 },   // PixelFormat::RGB_888
 };
 
 static const std::vector<struct JsEnumInt> g_videoEncodeBitrateMode = {
@@ -333,40 +330,21 @@ static const std::vector<struct JsEnumString> g_codecMimeType = {
     { "AUDIO_G711MU", "audio/g711mu" },
 };
 
-static const std::vector<struct JsEnumString> g_mediaDescriptionKey = {
-    { "MD_KEY_TRACK_INDEX", "track_index" },
-    { "MD_KEY_TRACK_TYPE", "track_type" },
-    { "MD_KEY_CODEC_MIME", "codec_mime" },
-    { "MD_KEY_DURATION", "duration" },
-    { "MD_KEY_BITRATE", "bitrate" },
-    { "MD_KEY_MAX_INPUT_SIZE", "max_input_size" },
-    { "MD_KEY_MAX_ENCODER_FPS", "max_encoder_fps" },
-    { "MD_KEY_WIDTH", "width" },
-    { "MD_KEY_HEIGHT", "height" },
-    { "MD_KEY_PIXEL_FORMAT", "pixel_format" },
-    { "MD_KEY_AUDIO_SAMPLE_FORMAT", "audio_sample_format" },
-    { "MD_KEY_FRAME_RATE", "frame_rate" },
-    { "MD_KEY_CAPTURE_RATE", "capture_rate" },
-    { "MD_KEY_I_FRAME_INTERVAL", "i_frame_interval" },
-    { "MD_KEY_REQUEST_I_FRAME", "req_i_frame" },
-    { "MD_KEY_REPEAT_FRAME_AFTER", "repeat_frame_after" },
-    { "MD_KEY_SUSPEND_INPUT_SURFACE", "suspend_input_surface" },
-    { "MD_KEY_VIDEO_ENCODE_BITRATE_MODE", "video_encode_bitrate_mode" },
-    { "MD_KEY_PROFILE", "codec_profile" },
-    { "MD_KEY_QUALITY", "codec_quality" },
-    { "MD_KEY_RECT_TOP", "rect_top" },
-    { "MD_KEY_RECT_BOTTOM", "rect_bottom" },
-    { "MD_KEY_RECT_LEFT", "rect_left" },
-    { "MD_KEY_RECT_RIGHT", "rect_right" },
-    { "MD_KEY_COLOR_STANDARD", "color_standard" },
-    { "MD_KEY_AUD_CHANNEL_COUNT", "channel_count" },
-    { "MD_KEY_AUD_SAMPLE_RATE", "sample_rate" },
-    { "MD_KEY_CUSTOM", "vendor.custom" },
-    { "MD_KEY_LANGUAGE", "language" },
-    { "MD_KEY_AUD_SAMPLE_DEPTH", "sample_depth" },
-    { "MD_KEY_TRACK_NAME", "track_name" },
-    { "MD_KEY_HDR_TYPE", "hdr_type" }
-};
+static const std::vector<struct JsEnumString> g_mediaDescriptionKey = { { "MD_KEY_TRACK_INDEX", "track_index" },
+    { "MD_KEY_TRACK_TYPE", "track_type" }, { "MD_KEY_CODEC_MIME", "codec_mime" }, { "MD_KEY_DURATION", "duration" },
+    { "MD_KEY_BITRATE", "bitrate" }, { "MD_KEY_MAX_INPUT_SIZE", "max_input_size" },
+    { "MD_KEY_MAX_ENCODER_FPS", "max_encoder_fps" }, { "MD_KEY_WIDTH", "width" }, { "MD_KEY_HEIGHT", "height" },
+    { "MD_KEY_PIXEL_FORMAT", "pixel_format" }, { "MD_KEY_AUDIO_SAMPLE_FORMAT", "audio_sample_format" },
+    { "MD_KEY_FRAME_RATE", "frame_rate" }, { "MD_KEY_CAPTURE_RATE", "capture_rate" },
+    { "MD_KEY_I_FRAME_INTERVAL", "i_frame_interval" }, { "MD_KEY_REQUEST_I_FRAME", "req_i_frame" },
+    { "MD_KEY_REPEAT_FRAME_AFTER", "repeat_frame_after" }, { "MD_KEY_SUSPEND_INPUT_SURFACE", "suspend_input_surface" },
+    { "MD_KEY_VIDEO_ENCODE_BITRATE_MODE", "video_encode_bitrate_mode" }, { "MD_KEY_PROFILE", "codec_profile" },
+    { "MD_KEY_QUALITY", "codec_quality" }, { "MD_KEY_RECT_TOP", "rect_top" }, { "MD_KEY_RECT_BOTTOM", "rect_bottom" },
+    { "MD_KEY_RECT_LEFT", "rect_left" }, { "MD_KEY_RECT_RIGHT", "rect_right" },
+    { "MD_KEY_COLOR_STANDARD", "color_standard" }, { "MD_KEY_AUD_CHANNEL_COUNT", "channel_count" },
+    { "MD_KEY_AUD_SAMPLE_RATE", "sample_rate" }, { "MD_KEY_CUSTOM", "vendor.custom" },
+    { "MD_KEY_LANGUAGE", "language" }, { "MD_KEY_AUD_SAMPLE_DEPTH", "sample_depth" },
+    { "MD_KEY_TRACK_NAME", "track_name" }, { "MD_KEY_HDR_TYPE", "hdr_type" } };
 
 static const std::vector<struct JsEnumInt> g_screenCaptureRecordPreset = {
     { "SCREEN_RECORD_PRESET_H264_AAC_MP4", AVScreenCaptureRecorderPreset::SCREEN_RECORD_PRESET_H264_AAC_MP4 },
@@ -389,7 +367,7 @@ static const std::vector<struct JsEnumInt> g_screenCaptureStateCode = {
 };
 
 static const std::map<std::string_view, const std::vector<struct JsEnumInt>&> g_intEnumClassMap = {
-    { "AVErrorCode", g_AVErrorCode},
+    { "AVErrorCode", g_AVErrorCode },
     { "MediaErrorCode", g_mediaErrorCode },
     { "AVDataSourceError", g_avDataSourceError },
     { "BufferingInfoType", g_bufferingInfoType },
@@ -403,7 +381,7 @@ static const std::map<std::string_view, const std::vector<struct JsEnumInt>&> g_
     { "AudioSourceType", g_audioSourceType },
     { "VideoSourceType", g_videoSourceType },
     { "FrameFlags", g_frameFlags },
-    { "HdrType", g_hdrType},
+    { "HdrType", g_hdrType },
     { "SeekMode", g_seekMode },
     { "SwitchMode", g_switchMode },
     { "AVCodecType", g_AVCodecType },
@@ -414,14 +392,14 @@ static const std::map<std::string_view, const std::vector<struct JsEnumInt>&> g_
     { "HEVCProfile", g_HEVCProfile },
     { "MPEG2Profile", g_MPEG2Profile },
     { "MPEG4Profile", g_MPEG4Profile },
-    { "H263Profile", g_H263Profile},
+    { "H263Profile", g_H263Profile },
     { "VP8Profile", g_VP8Profile },
-    { "VideoScaleType", g_VideoScaleType},
-    { "StateChangeReason", g_stateChangeReason},
-    { "AVScreenCaptureRecordPreset", g_screenCaptureRecordPreset},
-    { "AVScreenCaptureStateCode", g_screenCaptureStateCode},
-    { "FileGenerationMode", g_fileGenerationMode},
-    { "MetaSourceType", g_metaSourceType},
+    { "VideoScaleType", g_VideoScaleType },
+    { "StateChangeReason", g_stateChangeReason },
+    { "AVScreenCaptureRecordPreset", g_screenCaptureRecordPreset },
+    { "AVScreenCaptureStateCode", g_screenCaptureStateCode },
+    { "FileGenerationMode", g_fileGenerationMode },
+    { "MetaSourceType", g_metaSourceType },
 };
 
 static const std::map<std::string_view, const std::vector<struct JsEnumString>&> g_stringEnumClassMap = {
@@ -435,8 +413,8 @@ static const std::map<std::string_view, const std::vector<struct JsEnumString>&>
 napi_value MediaEnumNapi::JsEnumIntInit(napi_env env, napi_value exports)
 {
     for (auto it = g_intEnumClassMap.begin(); it != g_intEnumClassMap.end(); it++) {
-        auto &enumClassName = it->first;
-        auto &enumItemVec = it->second;
+        auto& enumClassName = it->first;
+        auto& enumItemVec = it->second;
         int32_t vecSize = enumItemVec.size();
         std::vector<napi_value> value;
         value.resize(vecSize);
@@ -447,8 +425,8 @@ napi_value MediaEnumNapi::JsEnumIntInit(napi_env env, napi_value exports)
         std::vector<napi_property_descriptor> property;
         property.resize(vecSize);
         for (int32_t index = 0; index < vecSize; ++index) {
-            property[index] = napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(
-                enumItemVec[index].enumName.data(), value[index]);
+            property[index] =
+                napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(enumItemVec[index].enumName.data(), value[index]);
         }
 
         auto napiConstructor = [](napi_env env, napi_callback_info info) {
@@ -471,8 +449,8 @@ napi_value MediaEnumNapi::JsEnumIntInit(napi_env env, napi_value exports)
 napi_value MediaEnumNapi::JsEnumStringInit(napi_env env, napi_value exports)
 {
     for (auto it = g_stringEnumClassMap.begin(); it != g_stringEnumClassMap.end(); it++) {
-        auto &enumType = it->first;
-        auto &enumValue = it->second;
+        auto& enumType = it->first;
+        auto& enumValue = it->second;
         int32_t vecSize = enumValue.size();
         std::vector<napi_value> value;
         value.resize(vecSize);
@@ -483,8 +461,8 @@ napi_value MediaEnumNapi::JsEnumStringInit(napi_env env, napi_value exports)
         std::vector<napi_property_descriptor> property;
         property.resize(vecSize);
         for (int32_t index = 0; index < vecSize; ++index) {
-            property[index] = napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(
-                enumValue[index].enumName.data(), value[index]);
+            property[index] =
+                napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(enumValue[index].enumName.data(), value[index]);
         }
 
         auto constructor = [](napi_env env, napi_callback_info info) {
@@ -494,8 +472,8 @@ napi_value MediaEnumNapi::JsEnumStringInit(napi_env env, napi_value exports)
         };
 
         napi_value result = nullptr;
-        napi_status status = napi_define_class(env, enumType.data(), NAPI_AUTO_LENGTH, constructor,
-            nullptr, property.size(), property.data(), &result);
+        napi_status status = napi_define_class(
+            env, enumType.data(), NAPI_AUTO_LENGTH, constructor, nullptr, property.size(), property.data(), &result);
         CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "Failed to define enum");
 
         status = napi_set_named_property(env, exports, enumType.data(), result);

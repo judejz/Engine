@@ -47,7 +47,7 @@ public:
         ViewAbstractModel::GetInstance()->SetBackgroundColor(themeColors.value().CompBackgroundTertiary());
     }
 
-    static bool ObtainCancelIconColor(Color &color)
+    static bool ObtainCancelIconColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->IconSecondary();
@@ -56,7 +56,7 @@ public:
         return false;
     }
 
-    static bool ObtainSearchButtonFontColor(Color &color)
+    static bool ObtainSearchButtonFontColor(Color& color)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             color = themeColors->FontEmphasize();

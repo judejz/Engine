@@ -70,37 +70,37 @@ private:
     static napi_value GetPreferredInputDeviceForCapturerInfoSync(napi_env env, napi_callback_info info);
     static napi_value GetAvailableMicrophones(napi_env env, napi_callback_info info);
     static napi_value GetAvailableDevices(napi_env env, napi_callback_info info);
-    static napi_value RegisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *args,
-        const std::string &cbName);
-    static void RegisterDeviceChangeCallback(napi_env env, size_t argc, napi_value *args, const std::string &cbName,
-        NapiAudioRoutingManager *napiRoutingMgr);
-    static void RegisterPreferredOutputDeviceChangeCallback(napi_env env, size_t argc, napi_value *args,
-        const std::string &cbName, NapiAudioRoutingManager *napiRoutingMgr);
-    static void RegisterPreferredInputDeviceChangeCallback(napi_env env, size_t argc, napi_value *args,
-        const std::string &cbName, NapiAudioRoutingManager *napiRoutingMgr);
-    static void RegisterAvaiableDeviceChangeCallback(napi_env env, size_t argc, napi_value *args,
-        const std::string &cbName, NapiAudioRoutingManager *napiRoutingMgr);
-    static void UnregisterDeviceChangeCallback(napi_env env, napi_value callback,
-        NapiAudioRoutingManager *napiRoutingMgr);
-    static void UnregisterPreferredOutputDeviceChangeCallback(napi_env env, napi_value callback,
-        NapiAudioRoutingManager *napiRoutingMgr);
-    static void UnregisterPreferredInputDeviceChangeCallback(napi_env env, napi_value callback,
-        NapiAudioRoutingManager *napiRoutingMgr);
-    static void UnregisterAvailableDeviceChangeCallback(napi_env env, napi_value callback,
-        NapiAudioRoutingManager *napiRoutingMgr);
-    static napi_value UnregisterCallback(napi_env env, napi_value jsThis, const std::string &callbackName,
-        napi_value callback);
+    static napi_value RegisterCallback(
+        napi_env env, napi_value jsThis, size_t argc, napi_value* args, const std::string& cbName);
+    static void RegisterDeviceChangeCallback(napi_env env, size_t argc, napi_value* args, const std::string& cbName,
+        NapiAudioRoutingManager* napiRoutingMgr);
+    static void RegisterPreferredOutputDeviceChangeCallback(napi_env env, size_t argc, napi_value* args,
+        const std::string& cbName, NapiAudioRoutingManager* napiRoutingMgr);
+    static void RegisterPreferredInputDeviceChangeCallback(napi_env env, size_t argc, napi_value* args,
+        const std::string& cbName, NapiAudioRoutingManager* napiRoutingMgr);
+    static void RegisterAvaiableDeviceChangeCallback(napi_env env, size_t argc, napi_value* args,
+        const std::string& cbName, NapiAudioRoutingManager* napiRoutingMgr);
+    static void UnregisterDeviceChangeCallback(
+        napi_env env, napi_value callback, NapiAudioRoutingManager* napiRoutingMgr);
+    static void UnregisterPreferredOutputDeviceChangeCallback(
+        napi_env env, napi_value callback, NapiAudioRoutingManager* napiRoutingMgr);
+    static void UnregisterPreferredInputDeviceChangeCallback(
+        napi_env env, napi_value callback, NapiAudioRoutingManager* napiRoutingMgr);
+    static void UnregisterAvailableDeviceChangeCallback(
+        napi_env env, napi_value callback, NapiAudioRoutingManager* napiRoutingMgr);
+    static napi_value UnregisterCallback(
+        napi_env env, napi_value jsThis, const std::string& callbackName, napi_value callback);
     static napi_value Construct(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
 
     static bool CheckContextStatus(std::shared_ptr<AudioRoutingManagerAsyncContext> context);
-    static bool CheckAudioRoutingManagerStatus(NapiAudioRoutingManager *napi,
-        std::shared_ptr<AudioRoutingManagerAsyncContext> context);
-    static NapiAudioRoutingManager* GetParamWithSync(const napi_env &env, napi_callback_info info,
-        size_t &argc, napi_value *args);
+    static bool CheckAudioRoutingManagerStatus(
+        NapiAudioRoutingManager* napi, std::shared_ptr<AudioRoutingManagerAsyncContext> context);
+    static NapiAudioRoutingManager* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
 
-    AudioSystemManager *audioMngr_;
-    AudioRoutingManager *audioRoutingMngr_ = nullptr;
+    AudioSystemManager* audioMngr_;
+    AudioRoutingManager* audioRoutingMngr_ = nullptr;
     std::shared_ptr<AudioManagerDeviceChangeCallback> deviceChangeCallbackNapi_ = nullptr;
     std::shared_ptr<AudioManagerMicStateChangeCallback> micStateChangeCallbackNapi_ = nullptr;
     std::shared_ptr<AudioPreferredOutputDeviceChangeCallback> preferredOutputDeviceCallbackNapi_ = nullptr;

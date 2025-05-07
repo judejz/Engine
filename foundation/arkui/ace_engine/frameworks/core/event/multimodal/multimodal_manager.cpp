@@ -123,7 +123,7 @@ void MultiModalManager::OpenChannel(const RefPtr<PipelineContext>& context)
                     LOGE("scene is null!");
                     return;
                 }
-            scene->OnNotifyMultimodalEvent(event);
+                scene->OnNotifyMultimodalEvent(event);
             },
             TaskExecutor::TaskType::UI, "ArkUINotifyMultimodalEvent");
     };

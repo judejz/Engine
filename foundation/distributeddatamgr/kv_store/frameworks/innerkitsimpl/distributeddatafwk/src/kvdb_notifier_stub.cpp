@@ -30,8 +30,7 @@
 
 namespace OHOS {
 namespace DistributedKv {
-const KVDBNotifierStub::Handler
-    KVDBNotifierStub::HANDLERS[static_cast<uint32_t>(KVDBNotifierCode::TRANS_BUTT)] = {
+const KVDBNotifierStub::Handler KVDBNotifierStub::HANDLERS[static_cast<uint32_t>(KVDBNotifierCode::TRANS_BUTT)] = {
     &KVDBNotifierStub::OnSyncCompleted,
     &KVDBNotifierStub::OnCloudSyncCompleted,
     &KVDBNotifierStub::OnOnRemoteChange,
@@ -39,7 +38,7 @@ const KVDBNotifierStub::Handler
 };
 
 int32_t KVDBNotifierStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     ZLOGI("code:%{public}u, callingPid:%{public}d", code, IPCSkeleton::GetCallingPid());
     std::u16string local = KVDBNotifierStub::GetDescriptor();
@@ -52,8 +51,7 @@ int32_t KVDBNotifierStub::OnRemoteRequest(
         code < static_cast<uint32_t>(KVDBNotifierCode::TRANS_BUTT) && HANDLERS[code] != nullptr) {
         return (this->*HANDLERS[code])(data, reply);
     }
-    ZLOGE("not support code:%{public}u, BUTT:%{public}d",
-        code, static_cast<uint32_t>(KVDBNotifierCode::TRANS_BUTT));
+    ZLOGE("not support code:%{public}u, BUTT:%{public}d", code, static_cast<uint32_t>(KVDBNotifierCode::TRANS_BUTT));
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
@@ -107,5 +105,5 @@ int32_t KVDBNotifierStub::OnOnSwitchChange(MessageParcel& data, MessageParcel& r
     OnSwitchChange(std::move(notification));
     return ERR_NONE;
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

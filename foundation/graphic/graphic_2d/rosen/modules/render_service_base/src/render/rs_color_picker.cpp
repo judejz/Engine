@@ -35,16 +35,16 @@
 namespace OHOS {
 namespace Rosen {
 
-std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(const std::shared_ptr<Drawing::Pixmap>& pixmap,
-    uint32_t &errorCode)
+std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(
+    const std::shared_ptr<Drawing::Pixmap>& pixmap, uint32_t& errorCode)
 {
     if (pixmap == nullptr) {
         ROSEN_LOGE("[ColorPicker]failed to create ColorPicker with null pixmap.");
         errorCode = RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE;
         return nullptr;
     }
-    
-    RSColorPicker *colorPicker = new (std::nothrow) RSColorPicker(pixmap);
+
+    RSColorPicker* colorPicker = new (std::nothrow) RSColorPicker(pixmap);
     if (colorPicker == nullptr) {
         ROSEN_LOGE("[ColorPicker]failed to create ColorPicker with pixmap.");
         errorCode = RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE;
@@ -55,8 +55,8 @@ std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(const std::share
     return std::shared_ptr<RSColorPicker>(colorPicker);
 }
 
-std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(const std::shared_ptr<Drawing::Pixmap>& pixmap,
-    double* coordinates, uint32_t &errorCode)
+std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(
+    const std::shared_ptr<Drawing::Pixmap>& pixmap, double* coordinates, uint32_t& errorCode)
 {
     if (pixmap == nullptr) {
         ROSEN_LOGE("[ColorPicker]failed to create ColorPicker with null pixmap.");
@@ -64,7 +64,7 @@ std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(const std::share
         return nullptr;
     }
 
-    RSColorPicker *colorPicker = new (std::nothrow) RSColorPicker(pixmap, coordinates);
+    RSColorPicker* colorPicker = new (std::nothrow) RSColorPicker(pixmap, coordinates);
     if (colorPicker == nullptr) {
         ROSEN_LOGE("[ColorPicker]failed to create ColorPicker with pixmap.");
         errorCode = RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE;
@@ -75,11 +75,12 @@ std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(const std::share
     return std::shared_ptr<RSColorPicker>(colorPicker);
 }
 
-RSColorPicker::RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap):RSColorExtract(pixmap) {}
-RSColorPicker::RSColorPicker(
-    std::shared_ptr<Drawing::Pixmap> pixmap, double* coordinates):RSColorExtract(pixmap, coordinates) {}
+RSColorPicker::RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap) : RSColorExtract(pixmap) {}
+RSColorPicker::RSColorPicker(std::shared_ptr<Drawing::Pixmap> pixmap, double* coordinates)
+    : RSColorExtract(pixmap, coordinates)
+{}
 
-uint32_t RSColorPicker::GetLargestProportionColor(Drawing::ColorQuad &color) const
+uint32_t RSColorPicker::GetLargestProportionColor(Drawing::ColorQuad& color) const
 {
     if (featureColors_.empty()) {
         return RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE;
@@ -88,13 +89,13 @@ uint32_t RSColorPicker::GetLargestProportionColor(Drawing::ColorQuad &color) con
     return RS_COLOR_PICKER_SUCCESS;
 }
 
-uint32_t RSColorPicker::GetHighestSaturationColor(Drawing::ColorQuad &color) const
+uint32_t RSColorPicker::GetHighestSaturationColor(Drawing::ColorQuad& color) const
 {
     if (featureColors_.empty()) {
         return RS_COLOR_PICKER_ERR_EFFECT_INVALID_VALUE;
     }
     uint32_t colorPicked = 0;
-    HSV hsv = {0};
+    HSV hsv = { 0 };
     double maxSaturation = 0.0;
     for (size_t i = 0; i < featureColors_.size(); i++) {
         hsv = RGB2HSV(featureColors_[i].first);
@@ -107,7 +108,7 @@ uint32_t RSColorPicker::GetHighestSaturationColor(Drawing::ColorQuad &color) con
     return RS_COLOR_PICKER_SUCCESS;
 }
 
-uint32_t RSColorPicker::GetAverageColor(Drawing::ColorQuad &color) const
+uint32_t RSColorPicker::GetAverageColor(Drawing::ColorQuad& color) const
 {
     uint32_t colorPicked = 0;
     uint32_t redSum = 0;
@@ -158,9 +159,9 @@ HSV RSColorPicker::RGB2HSV(uint32_t rgb) const
     double minComponent, maxComponent;
     double delta;
     HSV hsv;
-    r = GetARGB32ColorR(rgb) / 255.0;  // 255.0 is used to normalize color to [0, 1].
-    g = GetARGB32ColorG(rgb) / 255.0;  // 255.0 is used to normalize color to [0, 1].
-    b = GetARGB32ColorB(rgb) / 255.0;  // 255.0 is used to normalize color to [0, 1].
+    r = GetARGB32ColorR(rgb) / 255.0; // 255.0 is used to normalize color to [0, 1].
+    g = GetARGB32ColorG(rgb) / 255.0; // 255.0 is used to normalize color to [0, 1].
+    b = GetARGB32ColorB(rgb) / 255.0; // 255.0 is used to normalize color to [0, 1].
     if (r > g) {
         maxComponent = std::max(r, b);
         minComponent = std::min(g, b);
@@ -193,11 +194,11 @@ HSV RSColorPicker::RGB2HSV(uint32_t rgb) const
             h = 60 * (r - g) / delta + 240; // 60,240 is used to calculate color's hue, ranging between 0 and 360.
         }
     }
-    hsv.h = (int)(h + 0.5); // Hue add 0.5 to round up.
+    hsv.h = (int)(h + 0.5);                        // Hue add 0.5 to round up.
     hsv.h = (hsv.h > 359) ? (hsv.h - 360) : hsv.h; // 359 is used to adjust hue to range [0, 360].
-    hsv.h = (hsv.h < 0) ? (hsv.h + 360) : hsv.h; // Adjust hue to range [0, 360].
-    hsv.s = s * 100; // Adjust saturation to range [0, 100].
-    hsv.v = v * 100; // Adjust value to range [0, 100].
+    hsv.h = (hsv.h < 0) ? (hsv.h + 360) : hsv.h;   // Adjust hue to range [0, 360].
+    hsv.s = s * 100;                               // Adjust saturation to range [0, 100].
+    hsv.v = v * 100;                               // Adjust value to range [0, 100].
 
     return hsv;
 }
@@ -205,19 +206,19 @@ HSV RSColorPicker::RGB2HSV(uint32_t rgb) const
 void RSColorPicker::AdjustHSVToDefinedIterval(HSV& hsv) const
 {
     if (hsv.h > 360) { // Adjust hue to range [0, 360].
-        hsv.h = 360; // Adjust hue to range [0, 360].
+        hsv.h = 360;   // Adjust hue to range [0, 360].
     }
     if (hsv.h < 0) {
         hsv.h = 0;
     }
     if (hsv.s > 100) { // Adjust saturation to range [0, 100].
-        hsv.s = 100; // Adjust saturation to range [0, 100].
+        hsv.s = 100;   // Adjust saturation to range [0, 100].
     }
     if (hsv.s < 0) {
         hsv.s = 0;
     }
     if (hsv.v > 100) { // Adjust value to range [0, 100].
-        hsv.v = 100; // Adjust value to range [0, 100].
+        hsv.v = 100;   // Adjust value to range [0, 100].
     }
     if (hsv.v < 0) {
         hsv.v = 0;
@@ -236,9 +237,9 @@ uint32_t RSColorPicker::HSVtoRGB(HSV hsv) const
     float rgb_max = hsv.v * 2.55f;
 
     /**
-    * Each time the saturation decreases from 100, the minimum value that RGB can achieve increases
-    * linearly by 1/100 from 0 to the maximum value set by the brightness.
-    */
+     * Each time the saturation decreases from 100, the minimum value that RGB can achieve increases
+     * linearly by 1/100 from 0 to the maximum value set by the brightness.
+     */
     float rgb_min = rgb_max * (100 - hsv.s) / 100.0f;
 
     int i = hsv.h / 60;

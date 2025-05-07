@@ -42,14 +42,14 @@ constexpr uint32_t BUFFER_MEMSIZE_RATE = 1024;
 constexpr uint32_t BUFFER_MEMSIZE_FORMAT = 2;
 constexpr uint32_t MAXIMUM_LENGTH_OF_APP_FRAMEWORK = 64;
 constexpr uint32_t INVALID_SEQUENCE = 0xFFFFFFFF;
-}
+} // namespace
 
 static const std::map<BufferState, std::string> BufferStateStrs = {
-    {BUFFER_STATE_RELEASED,                    "0 <released>"},
-    {BUFFER_STATE_REQUESTED,                   "1 <requested>"},
-    {BUFFER_STATE_FLUSHED,                     "2 <flushed>"},
-    {BUFFER_STATE_ACQUIRED,                    "3 <acquired>"},
-    {BUFFER_STATE_ATTACHED,                    "4 <attached>"},
+    { BUFFER_STATE_RELEASED, "0 <released>" },
+    { BUFFER_STATE_REQUESTED, "1 <requested>" },
+    { BUFFER_STATE_FLUSHED, "2 <flushed>" },
+    { BUFFER_STATE_ACQUIRED, "3 <acquired>" },
+    { BUFFER_STATE_ATTACHED, "4 <attached>" },
 };
 
 static uint64_t GetUniqueIdImpl()
@@ -74,7 +74,7 @@ static bool IsLocalRender()
     return result;
 }
 
-BufferQueue::BufferQueue(const std::string &name, bool isShared)
+BufferQueue::BufferQueue(const std::string& name, bool isShared)
     : name_(name), uniqueId_(GetUniqueIdImpl()), isShared_(isShared), isLocalRender_(IsLocalRender())
 {
     BLOGND("BufferQueue ctor, Queue id: %{public}" PRIu64 " isShared: %{public}d", uniqueId_, isShared);
@@ -87,7 +87,7 @@ BufferQueue::BufferQueue(const std::string &name, bool isShared)
 BufferQueue::~BufferQueue()
 {
     BLOGND("~BufferQueue dtor, Queue id: %{public}" PRIu64, uniqueId_);
-    for (auto &[id, _] : bufferQueueCache_) {
+    for (auto& [id, _] : bufferQueueCache_) {
         if (onBufferDeleteForRSMainThread_ != nullptr) {
             onBufferDeleteForRSMainThread_(id);
         }
@@ -102,7 +102,7 @@ uint32_t BufferQueue::GetUsedSize()
     return static_cast<uint32_t>(bufferQueueCache_.size());
 }
 
-GSError BufferQueue::GetProducerInitInfo(ProducerInitInfo &info)
+GSError BufferQueue::GetProducerInitInfo(ProducerInitInfo& info)
 {
     info.name = name_;
     info.width = defaultWidth_;
@@ -111,8 +111,7 @@ GSError BufferQueue::GetProducerInitInfo(ProducerInitInfo &info)
     return GSERROR_OK;
 }
 
-GSError BufferQueue::PopFromFreeList(sptr<SurfaceBuffer> &buffer,
-    const BufferRequestConfig &config)
+GSError BufferQueue::PopFromFreeList(sptr<SurfaceBuffer>& buffer, const BufferRequestConfig& config)
 {
     if (isShared_ == true && GetUsedSize() > 0) {
         buffer = bufferQueueCache_.begin()->second.buffer;
@@ -149,7 +148,7 @@ GSError BufferQueue::PopFromFreeList(sptr<SurfaceBuffer> &buffer,
     return GSERROR_OK;
 }
 
-GSError BufferQueue::PopFromDirtyList(sptr<SurfaceBuffer> &buffer)
+GSError BufferQueue::PopFromDirtyList(sptr<SurfaceBuffer>& buffer)
 {
     if (isShared_ == true && GetUsedSize() > 0) {
         buffer = bufferQueueCache_.begin()->second.buffer;
@@ -166,12 +165,12 @@ GSError BufferQueue::PopFromDirtyList(sptr<SurfaceBuffer> &buffer)
     }
 }
 
-GSError BufferQueue::CheckRequestConfig(const BufferRequestConfig &config)
+GSError BufferQueue::CheckRequestConfig(const BufferRequestConfig& config)
 {
     uint32_t align = config.strideAlignment;
     if (align < SURFACE_MIN_STRIDE_ALIGNMENT || align > SURFACE_MAX_STRIDE_ALIGNMENT) {
         BLOGN_INVALID("config.strideAlignment [%{public}d, %{public}d], now is %{public}d",
-                      SURFACE_MIN_STRIDE_ALIGNMENT, SURFACE_MAX_STRIDE_ALIGNMENT, align);
+            SURFACE_MIN_STRIDE_ALIGNMENT, SURFACE_MAX_STRIDE_ALIGNMENT, align);
         return GSERROR_INVALID_ARGUMENTS;
     }
 
@@ -190,19 +189,19 @@ GSError BufferQueue::CheckRequestConfig(const BufferRequestConfig &config)
 
     if (config.transform < GraphicTransformType::GRAPHIC_ROTATE_NONE ||
         config.transform >= GraphicTransformType::GRAPHIC_ROTATE_BUTT) {
-        BLOGN_INVALID("config.transform [0, %{public}d), now is %{public}d",
-            GraphicTransformType::GRAPHIC_ROTATE_BUTT, config.transform);
+        BLOGN_INVALID("config.transform [0, %{public}d), now is %{public}d", GraphicTransformType::GRAPHIC_ROTATE_BUTT,
+            config.transform);
         return GSERROR_INVALID_ARGUMENTS;
     }
     return GSERROR_OK;
 }
 
-GSError BufferQueue::CheckFlushConfig(const BufferFlushConfigWithDamages &config)
+GSError BufferQueue::CheckFlushConfig(const BufferFlushConfigWithDamages& config)
 {
     for (decltype(config.damages.size()) i = 0; i < config.damages.size(); i++) {
         if (config.damages[i].w < 0 || config.damages[i].h < 0) {
             BLOGN_INVALID("config.damages width and height should >= 0, "
-                "now damages[%{public}zu].w is %{public}d, .h is %{public}d",
+                          "now damages[%{public}zu].w is %{public}d, .h is %{public}d",
                 i, config.damages[i].w, config.damages[i].h);
             return GSERROR_INVALID_ARGUMENTS;
         }
@@ -217,10 +216,8 @@ bool BufferQueue::QueryIfBufferAvailable()
     return ret;
 }
 
-static GSError DelegatorDequeueBuffer(wptr<ConsumerSurfaceDelegator>& delegator,
-                                      const BufferRequestConfig& config,
-                                      sptr<BufferExtraData>& bedata,
-                                      struct IBufferProducer::RequestBufferReturnValue& retval)
+static GSError DelegatorDequeueBuffer(wptr<ConsumerSurfaceDelegator>& delegator, const BufferRequestConfig& config,
+    sptr<BufferExtraData>& bedata, struct IBufferProducer::RequestBufferReturnValue& retval)
 {
     auto consumerDelegator = delegator.promote();
     if (consumerDelegator == nullptr) {
@@ -245,7 +242,7 @@ static GSError DelegatorDequeueBuffer(wptr<ConsumerSurfaceDelegator>& delegator,
 }
 
 static void SetReturnValue(sptr<SurfaceBuffer>& buffer, sptr<BufferExtraData>& bedata,
-                           struct IBufferProducer::RequestBufferReturnValue& retval)
+    struct IBufferProducer::RequestBufferReturnValue& retval)
 {
     retval.sequence = buffer->GetSeqNum();
     bedata = buffer->GetExtraData();
@@ -286,14 +283,14 @@ GSError BufferQueue::RequestBufferCheckStatus()
         }
         if (!GetStatusLocked()) {
             ScopedBytrace func("RequestBufferCheckStatus status wrong, surface name: " + name_ + " queueId: " +
-                std::to_string(uniqueId_) + " status: " + std::to_string(GetStatusLocked()));
+                               std::to_string(uniqueId_) + " status: " + std::to_string(GetStatusLocked()));
             BLOGN_FAILURE_RET(GSERROR_NO_CONSUMER);
         }
     }
     std::lock_guard<std::mutex> lockGuard(listenerMutex_);
     if (listener_ == nullptr && listenerClazz_ == nullptr) {
-        ScopedBytrace func("RequestBufferCheckStatus no listener, surface name: " + name_ + " queueId: " +
-            std::to_string(uniqueId_));
+        ScopedBytrace func(
+            "RequestBufferCheckStatus no listener, surface name: " + name_ + " queueId: " + std::to_string(uniqueId_));
         BLOGN_FAILURE_RET(SURFACE_ERROR_CONSUMER_UNREGISTER_LISTENER);
     }
 
@@ -303,21 +300,21 @@ GSError BufferQueue::RequestBufferCheckStatus()
 bool BufferQueue::WaitForCondition()
 {
     return (!freeList_.empty() && !(freeList_.size() == 1 && freeList_.front() == acquireLastFlushedBufSequence_)) ||
-        (GetUsedSize() < GetQueueSize()) || !GetStatusLocked();
+           (GetUsedSize() < GetQueueSize()) || !GetStatusLocked();
 }
 
 void BufferQueue::RequestBufferDebugInfo()
 {
     ScopedBytrace trace("lockLastFlushedBuffer seq: " + std::to_string(acquireLastFlushedBufSequence_));
-    for (auto &[id, ele] : bufferQueueCache_) {
+    for (auto& [id, ele] : bufferQueueCache_) {
         std::string eleInfo = "buffer id: " + std::to_string(id) + " state: " + std::to_string(ele.state);
         ScopedBytrace eleTrace(eleInfo);
     }
     BLOGND("all buffer are using, Queue id: %{public}" PRIu64, uniqueId_);
 }
 
-GSError BufferQueue::RequestBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-    struct IBufferProducer::RequestBufferReturnValue &retval)
+GSError BufferQueue::RequestBuffer(const BufferRequestConfig& config, sptr<BufferExtraData>& bedata,
+    struct IBufferProducer::RequestBufferReturnValue& retval)
 {
     if (wpCSurfaceDelegator_ != nullptr) {
         return DelegatorDequeueBuffer(wpCSurfaceDelegator_, config, bedata, retval);
@@ -329,7 +326,7 @@ GSError BufferQueue::RequestBuffer(const BufferRequestConfig &config, sptr<Buffe
     }
 
     ScopedBytrace func("RequestBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " queueSize: " + std::to_string(GetQueueSize()));
+                       " queueSize: " + std::to_string(GetQueueSize()));
     // check param
     ret = CheckRequestConfig(config);
     if (ret != GSERROR_OK) {
@@ -347,8 +344,7 @@ GSError BufferQueue::RequestBuffer(const BufferRequestConfig &config, sptr<Buffe
 
     // check queue size
     if (GetUsedSize() >= GetQueueSize()) {
-        waitReqCon_.wait_for(lock, std::chrono::milliseconds(config.timeout),
-            [this]() { return WaitForCondition(); });
+        waitReqCon_.wait_for(lock, std::chrono::milliseconds(config.timeout), [this]() { return WaitForCondition(); });
         if (!GetStatusLocked() && !isBatch_) {
             ScopedBytrace status("Status wrong, status: " + std::to_string(GetStatusLocked()));
             BLOGN_FAILURE_RET(GSERROR_NO_CONSUMER);
@@ -370,8 +366,8 @@ GSError BufferQueue::RequestBuffer(const BufferRequestConfig &config, sptr<Buffe
         BLOGND("Success alloc Buffer[%{public}d %{public}d] id: %{public}d id: %{public}" PRIu64, config.width,
             config.height, retval.sequence, uniqueId_);
     } else {
-        BLOGNE("Fail to alloc or map Buffer[%{public}d %{public}d] ret: %{public}d, id: %{public}" PRIu64,
-            config.width, config.height, ret, uniqueId_);
+        BLOGNE("Fail to alloc or map Buffer[%{public}d %{public}d] ret: %{public}d, id: %{public}" PRIu64, config.width,
+            config.height, ret, uniqueId_);
     }
 
     return ret;
@@ -392,7 +388,7 @@ GSError BufferQueue::SetProducerCacheCleanFlagLocked(bool flag)
 
 bool BufferQueue::CheckProducerCacheList()
 {
-    for (auto &[id, _] : bufferQueueCache_) {
+    for (auto& [id, _] : bufferQueueCache_) {
         if (std::find(producerCacheList_.begin(), producerCacheList_.end(), id) == producerCacheList_.end()) {
             return false;
         }
@@ -400,8 +396,8 @@ bool BufferQueue::CheckProducerCacheList()
     return true;
 }
 
-GSError BufferQueue::ReallocBuffer(const BufferRequestConfig &config,
-    struct IBufferProducer::RequestBufferReturnValue &retval)
+GSError BufferQueue::ReallocBuffer(
+    const BufferRequestConfig& config, struct IBufferProducer::RequestBufferReturnValue& retval)
 {
     if (isShared_) {
         BLOGNE("is shared mode");
@@ -422,16 +418,17 @@ GSError BufferQueue::ReallocBuffer(const BufferRequestConfig &config,
     return GSERROR_OK;
 }
 
-GSError BufferQueue::ReuseBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-    struct IBufferProducer::RequestBufferReturnValue &retval)
+GSError BufferQueue::ReuseBuffer(const BufferRequestConfig& config, sptr<BufferExtraData>& bedata,
+    struct IBufferProducer::RequestBufferReturnValue& retval)
 {
     if (retval.buffer == nullptr) {
         BLOGNE("input buffer is null");
         return SURFACE_ERROR_UNKOWN;
     }
-    ScopedBytrace func("ReuseBuffer config width: " + std::to_string(config.width) + " height: " +
-        std::to_string(config.height) + " strideAlignment: " + std::to_string(config.strideAlignment) +
-        " format: " + std::to_string(config.format) + " id: " + std::to_string(retval.buffer->GetSeqNum()));
+    ScopedBytrace func(
+        "ReuseBuffer config width: " + std::to_string(config.width) + " height: " + std::to_string(config.height) +
+        " strideAlignment: " + std::to_string(config.strideAlignment) + " format: " + std::to_string(config.format) +
+        " id: " + std::to_string(retval.buffer->GetSeqNum()));
     retval.sequence = retval.buffer->GetSeqNum();
     if (bufferQueueCache_.find(retval.sequence) == bufferQueueCache_.end()) {
         BLOGNE("buffer queue cache not find the buffer(%{public}u)", retval.sequence);
@@ -451,13 +448,13 @@ GSError BufferQueue::ReuseBuffer(const BufferRequestConfig &config, sptr<BufferE
     bedata = retval.buffer->GetExtraData();
     SetSurfaceBufferHebcMetaLocked(retval.buffer);
 
-    auto &dbs = retval.deletingBuffers;
+    auto& dbs = retval.deletingBuffers;
     dbs.insert(dbs.end(), deletingList_.begin(), deletingList_.end());
     deletingList_.clear();
 
     if (needRealloc || isShared_ || producerCacheClean_ || retval.buffer->GetConsumerAttachBufferFlag()) {
-        BLOGND("RequestBuffer Succ realloc Buffer[%{public}d %{public}d] with new config "\
-            "qid: %{public}d attachFlag: %{public}d id: %{public}" PRIu64,
+        BLOGND("RequestBuffer Succ realloc Buffer[%{public}d %{public}d] with new config "
+               "qid: %{public}d attachFlag: %{public}d id: %{public}" PRIu64,
             config.width, config.height, retval.sequence, retval.buffer->GetConsumerAttachBufferFlag(), uniqueId_);
         if (producerCacheClean_) {
             producerCacheList_.push_back(retval.sequence);
@@ -467,8 +464,8 @@ GSError BufferQueue::ReuseBuffer(const BufferRequestConfig &config, sptr<BufferE
         }
         retval.buffer->SetConsumerAttachBufferFlag(false);
     } else {
-        BLOGND("RequestBuffer Succ Buffer[%{public}d %{public}d] in seq id: %{public}d "\
-            "qid: %{public}" PRIu64 " releaseFence: %{public}d",
+        BLOGND("RequestBuffer Succ Buffer[%{public}d %{public}d] in seq id: %{public}d "
+               "qid: %{public}" PRIu64 " releaseFence: %{public}d",
             config.width, config.height, retval.sequence, uniqueId_, retval.fence->Get());
         retval.buffer = nullptr;
     }
@@ -484,7 +481,7 @@ GSError BufferQueue::ReuseBuffer(const BufferRequestConfig &config, sptr<BufferE
 GSError BufferQueue::CancelBuffer(uint32_t sequence, sptr<BufferExtraData> bedata)
 {
     ScopedBytrace func("CancelBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " sequence: " + std::to_string(sequence));
+                       " sequence: " + std::to_string(sequence));
     if (isShared_) {
         BLOGN_FAILURE_RET(GSERROR_INVALID_OPERATING);
     }
@@ -522,7 +519,7 @@ GSError BufferQueue::CheckBufferQueueCache(uint32_t sequence)
     }
 
     if (isShared_ == false) {
-        auto &state = bufferQueueCache_[sequence].state;
+        auto& state = bufferQueueCache_[sequence].state;
         if (state != BUFFER_STATE_REQUESTED && state != BUFFER_STATE_ATTACHED) {
             BLOGN_FAILURE_ID(sequence, "invalid state %{public}d", state);
             return SURFACE_ERROR_BUFFER_STATE_INVALID;
@@ -558,11 +555,11 @@ GSError BufferQueue::DelegatorQueueBuffer(uint32_t sequence, sptr<SyncFence> fen
     return ret;
 }
 
-GSError BufferQueue::FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-    sptr<SyncFence> fence, const BufferFlushConfigWithDamages &config)
+GSError BufferQueue::FlushBuffer(
+    uint32_t sequence, sptr<BufferExtraData> bedata, sptr<SyncFence> fence, const BufferFlushConfigWithDamages& config)
 {
     ScopedBytrace func("FlushBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " sequence: " + std::to_string(sequence));
+                       " sequence: " + std::to_string(sequence));
     {
         std::lock_guard<std::mutex> lockGuard(mutex_);
         if (!GetStatusLocked()) {
@@ -604,8 +601,8 @@ GSError BufferQueue::FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata
             listenerClazz_->OnBufferAvailable();
         }
     }
-    BLOGND("Success Buffer seq id: %{public}d Queue id: %{public}" PRIu64 " AcquireFence:%{public}d",
-        sequence, uniqueId_, fence->Get());
+    BLOGND("Success Buffer seq id: %{public}d Queue id: %{public}" PRIu64 " AcquireFence:%{public}d", sequence,
+        uniqueId_, fence->Get());
 
     if (wpCSurfaceDelegator_ != nullptr) {
         sret = DelegatorQueueBuffer(sequence, fence);
@@ -613,8 +610,8 @@ GSError BufferQueue::FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata
     return sret;
 }
 
-GSError BufferQueue::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
-    sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix, bool needRecordSequence)
+GSError BufferQueue::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16],
+    uint32_t matrixSize, bool isUseNewMatrix, bool needRecordSequence)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (needRecordSequence && acquireLastFlushedBufSequence_ != INVALID_SEQUENCE) {
@@ -625,7 +622,7 @@ GSError BufferQueue::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
         BLOGNE("buffer queue cache ont find the buffer(%{public}u)", lastFlusedSequence_);
         return SURFACE_ERROR_UNKOWN;
     }
-    auto &state = bufferQueueCache_[lastFlusedSequence_].state;
+    auto& state = bufferQueueCache_[lastFlusedSequence_].state;
     if (state == BUFFER_STATE_REQUESTED) {
         BLOGN_FAILURE_ID(lastFlusedSequence_, "invalid state %{public}d", state);
         return SURFACE_ERROR_BUFFER_STATE_INVALID;
@@ -650,14 +647,14 @@ GSError BufferQueue::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
 
     if (needRecordSequence) {
         acquireLastFlushedBufSequence_ = lastFlusedSequence_;
-        ScopedBytrace trace("GetLastFlushedBuffer(needRecordSequence) name: " + name_ +
-            " queueId: " + std::to_string(uniqueId_) + " seq: " + std::to_string(acquireLastFlushedBufSequence_));
+        ScopedBytrace trace("GetLastFlushedBuffer(needRecordSequence) name: " + name_ + " queueId: " +
+                            std::to_string(uniqueId_) + " seq: " + std::to_string(acquireLastFlushedBufSequence_));
     }
     return GSERROR_OK;
 }
 
-GSError BufferQueue::AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-    float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
+GSError BufferQueue::AcquireLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
 {
     return GetLastFlushedBuffer(buffer, fence, matrix, matrixSize, isUseNewMatrix, true);
 }
@@ -665,11 +662,11 @@ GSError BufferQueue::AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<
 GSError BufferQueue::ReleaseLastFlushedBuffer(uint32_t sequence)
 {
     ScopedBytrace trace("ReleaseLastFlushedBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " seq: " + std::to_string(sequence));
+                        " seq: " + std::to_string(sequence));
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (acquireLastFlushedBufSequence_ == INVALID_SEQUENCE || acquireLastFlushedBufSequence_ != sequence) {
-        BLOGE("ReleaseLastFlushedBuffer lastFlushBuffer:%{public}d sequence:%{public}d",
-            acquireLastFlushedBufSequence_, sequence);
+        BLOGE("ReleaseLastFlushedBuffer lastFlushBuffer:%{public}d sequence:%{public}d", acquireLastFlushedBufSequence_,
+            sequence);
         return SURFACE_ERROR_BUFFER_STATE_INVALID;
     }
     acquireLastFlushedBufSequence_ = INVALID_SEQUENCE;
@@ -677,11 +674,11 @@ GSError BufferQueue::ReleaseLastFlushedBuffer(uint32_t sequence)
     return GSERROR_OK;
 }
 
-GSError BufferQueue::DoFlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-    sptr<SyncFence> fence, const BufferFlushConfigWithDamages &config)
+GSError BufferQueue::DoFlushBuffer(
+    uint32_t sequence, sptr<BufferExtraData> bedata, sptr<SyncFence> fence, const BufferFlushConfigWithDamages& config)
 {
     ScopedBytrace bufferName("DoFlushBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " seq: " + std::to_string(sequence));
+                             " seq: " + std::to_string(sequence));
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
         BLOGE("bufferQueueCache not find sequence:%{public}u", sequence);
@@ -729,13 +726,13 @@ GSError BufferQueue::DoFlushBuffer(uint32_t sequence, sptr<BufferExtraData> beda
             DumpToFileAsync(GetRealPid(), name_, bufferQueueCache_[sequence].buffer);
         }
     }
-    
+
     CountTrace(HITRACE_TAG_GRAPHIC_AGP, name_, static_cast<int32_t>(dirtyList_.size()));
     return GSERROR_OK;
 }
 
-GSError BufferQueue::AcquireBuffer(sptr<SurfaceBuffer> &buffer,
-    sptr<SyncFence> &fence, int64_t &timestamp, std::vector<Rect> &damages)
+GSError BufferQueue::AcquireBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, std::vector<Rect>& damages)
 {
     ScopedBytrace func("AcquireBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_));
     // dequeue from dirty list
@@ -749,10 +746,10 @@ GSError BufferQueue::AcquireBuffer(sptr<SurfaceBuffer> &buffer,
         timestamp = bufferQueueCache_[sequence].timestamp;
         damages = bufferQueueCache_[sequence].damages;
         ScopedBytrace info("acquire buffer sequence: " + std::to_string(sequence));
-        BLOGND("Success Buffer seq id: %{public}d Queue id: %{public}" PRIu64 " AcquireFence:%{public}d",
-            sequence, uniqueId_, fence->Get());
+        BLOGND("Success Buffer seq id: %{public}d Queue id: %{public}" PRIu64 " AcquireFence:%{public}d", sequence,
+            uniqueId_, fence->Get());
     } else if (ret == GSERROR_NO_BUFFER) {
-        for (auto &[id, ele] : bufferQueueCache_) {
+        for (auto& [id, ele] : bufferQueueCache_) {
             std::string eleInfo = "buffer id: " + std::to_string(id) + " state: " + std::to_string(ele.state);
             ScopedBytrace eleTrace(eleInfo);
         }
@@ -763,7 +760,7 @@ GSError BufferQueue::AcquireBuffer(sptr<SurfaceBuffer> &buffer,
     return ret;
 }
 
-void BufferQueue::ListenerBufferReleasedCb(sptr<SurfaceBuffer> &buffer, const sptr<SyncFence> &fence)
+void BufferQueue::ListenerBufferReleasedCb(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence)
 {
     {
         std::lock_guard<std::mutex> lockGuard(onBufferReleaseMutex_);
@@ -781,13 +778,13 @@ void BufferQueue::ListenerBufferReleasedCb(sptr<SurfaceBuffer> &buffer, const sp
     }
 
     if (listener != nullptr) {
-        ScopedBytrace func("onBufferReleasedForProducer sequence: "  + std::to_string(buffer->GetSeqNum()));
+        ScopedBytrace func("onBufferReleasedForProducer sequence: " + std::to_string(buffer->GetSeqNum()));
         if (listener->OnBufferReleased() != GSERROR_OK) {
             BLOGN_FAILURE_ID(buffer->GetSeqNum(), "OnBufferReleased failed, Queue id: %{public}" PRIu64 "", uniqueId_);
         }
         if (listener->OnBufferReleasedWithFence(buffer, fence) != GSERROR_OK) {
-            BLOGN_FAILURE_ID(buffer->GetSeqNum(), "OnBufferReleasedWithFence failed, Queue id: %{public}" PRIu64 "",
-                             uniqueId_);
+            BLOGN_FAILURE_ID(
+                buffer->GetSeqNum(), "OnBufferReleasedWithFence failed, Queue id: %{public}" PRIu64 "", uniqueId_);
         }
     }
     std::lock_guard<std::mutex> lockGuard(mutex_);
@@ -796,7 +793,7 @@ void BufferQueue::ListenerBufferReleasedCb(sptr<SurfaceBuffer> &buffer, const sp
     }
 }
 
-GSError BufferQueue::ReleaseBuffer(sptr<SurfaceBuffer> &buffer, const sptr<SyncFence>& fence)
+GSError BufferQueue::ReleaseBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence)
 {
     if (buffer == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -804,7 +801,7 @@ GSError BufferQueue::ReleaseBuffer(sptr<SurfaceBuffer> &buffer, const sptr<SyncF
 
     uint32_t sequence = buffer->GetSeqNum();
     ScopedBytrace bufferName("ReleaseBuffer name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " seq: " + std::to_string(sequence));
+                             " seq: " + std::to_string(sequence));
     {
         std::lock_guard<std::mutex> lockGuard(mutex_);
         if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
@@ -814,7 +811,7 @@ GSError BufferQueue::ReleaseBuffer(sptr<SurfaceBuffer> &buffer, const sptr<SyncF
         }
 
         if (isShared_ == false) {
-            const auto &state = bufferQueueCache_[sequence].state;
+            const auto& state = bufferQueueCache_[sequence].state;
             if (state != BUFFER_STATE_ACQUIRED && state != BUFFER_STATE_ATTACHED) {
                 ScopedBytrace bufferNotFound("invalid state: " + std::to_string(state));
                 BLOGND("invalid state:%{public}d", state);
@@ -831,7 +828,8 @@ GSError BufferQueue::ReleaseBuffer(sptr<SurfaceBuffer> &buffer, const sptr<SyncF
         } else {
             freeList_.push_back(sequence);
             BLOGND("Succ push Buffer seq id: %{public}d Qid: %{public}" PRIu64 " to free list,"
-                " releaseFence: %{public}d", sequence, uniqueId_, fence->Get());
+                   " releaseFence: %{public}d",
+                sequence, uniqueId_, fence->Get());
         }
         waitReqCon_.notify_all();
         waitAttachCon_.notify_all();
@@ -841,14 +839,13 @@ GSError BufferQueue::ReleaseBuffer(sptr<SurfaceBuffer> &buffer, const sptr<SyncF
     return GSERROR_OK;
 }
 
-GSError BufferQueue::AllocBuffer(sptr<SurfaceBuffer> &buffer,
-    const BufferRequestConfig &config)
+GSError BufferQueue::AllocBuffer(sptr<SurfaceBuffer>& buffer, const BufferRequestConfig& config)
 {
     sptr<SurfaceBuffer> bufferImpl = new SurfaceBufferImpl();
     uint32_t sequence = bufferImpl->GetSeqNum();
     ScopedBytrace func("AllocBuffer config width: " + std::to_string(config.width) + " height: " +
-        std::to_string(config.height) + " strideAlignment: " + std::to_string(config.strideAlignment) +
-        " format: " + std::to_string(config.format) + " id: " + std::to_string(sequence));
+                       std::to_string(config.height) + " strideAlignment: " + std::to_string(config.strideAlignment) +
+                       " format: " + std::to_string(config.format) + " id: " + std::to_string(sequence));
 
     BufferRequestConfig updateConfig = config;
     updateConfig.usage |= defaultUsage_;
@@ -943,7 +940,7 @@ void BufferQueue::DeleteBuffersLocked(int32_t count)
     }
 }
 
-GSError BufferQueue::AttachBufferUpdateStatus(std::unique_lock<std::mutex> &lock, uint32_t sequence, int32_t timeOut)
+GSError BufferQueue::AttachBufferUpdateStatus(std::unique_lock<std::mutex>& lock, uint32_t sequence, int32_t timeOut)
 {
     BufferState state = bufferQueueCache_[sequence].state;
     if (state == BUFFER_STATE_RELEASED) {
@@ -976,14 +973,14 @@ void BufferQueue::AttachBufferUpdateBufferInfo(sptr<SurfaceBuffer>& buffer)
 
 GSError BufferQueue::AttachBufferToQueue(sptr<SurfaceBuffer> buffer, InvokerType invokerType)
 {
-    ScopedBytrace func("AttachBufferToQueue name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " sequence: " + std::to_string(buffer->GetSeqNum()) + " invokerType" + std::to_string(invokerType));
+    ScopedBytrace func("AttachBufferToQueue name: " + name_ + " queueId: " + std::to_string(uniqueId_) + " sequence: " +
+                       std::to_string(buffer->GetSeqNum()) + " invokerType" + std::to_string(invokerType));
     {
         std::lock_guard<std::mutex> lockGuard(mutex_);
         uint32_t sequence = buffer->GetSeqNum();
         if (GetUsedSize() >= GetQueueSize()) {
-            BLOGN_FAILURE_ID(sequence, "buffer queue size:%{public}u, used size:%{public}u",
-                GetQueueSize(), GetUsedSize());
+            BLOGN_FAILURE_ID(
+                sequence, "buffer queue size:%{public}u, used size:%{public}u", GetQueueSize(), GetUsedSize());
             return SURFACE_ERROR_BUFFER_QUEUE_FULL;
         }
         if (bufferQueueCache_.find(sequence) != bufferQueueCache_.end()) {
@@ -1012,7 +1009,8 @@ GSError BufferQueue::AttachBufferToQueue(sptr<SurfaceBuffer> buffer, InvokerType
 GSError BufferQueue::DetachBufferFromQueue(sptr<SurfaceBuffer> buffer, InvokerType invokerType)
 {
     ScopedBytrace func("DetachBufferFromQueue name: " + name_ + " queueId: " + std::to_string(uniqueId_) +
-        " sequence: " + std::to_string(buffer->GetSeqNum()) + " invokerType" + std::to_string(invokerType));
+                       " sequence: " + std::to_string(buffer->GetSeqNum()) + " invokerType" +
+                       std::to_string(invokerType));
     {
         std::lock_guard<std::mutex> lockGuard(mutex_);
         uint32_t sequence = buffer->GetSeqNum();
@@ -1036,7 +1034,7 @@ GSError BufferQueue::DetachBufferFromQueue(sptr<SurfaceBuffer> buffer, InvokerTy
     return GSERROR_OK;
 }
 
-GSError BufferQueue::AttachBuffer(sptr<SurfaceBuffer> &buffer, int32_t timeOut)
+GSError BufferQueue::AttachBuffer(sptr<SurfaceBuffer>& buffer, int32_t timeOut)
 {
     ScopedBytrace func(__func__);
     {
@@ -1092,7 +1090,7 @@ GSError BufferQueue::AttachBuffer(sptr<SurfaceBuffer> &buffer, int32_t timeOut)
     }
 }
 
-GSError BufferQueue::DetachBuffer(sptr<SurfaceBuffer> &buffer)
+GSError BufferQueue::DetachBuffer(sptr<SurfaceBuffer>& buffer)
 {
     ScopedBytrace func(__func__);
     if (isShared_) {
@@ -1160,8 +1158,8 @@ GSError BufferQueue::SetQueueSize(uint32_t queueSize)
     }
 
     if (queueSize > SURFACE_MAX_QUEUE_SIZE) {
-        BLOGN_INVALID("invalid queueSize[%{public}u] > SURFACE_MAX_QUEUE_SIZE[%{public}d]",
-            queueSize, SURFACE_MAX_QUEUE_SIZE);
+        BLOGN_INVALID(
+            "invalid queueSize[%{public}u] > SURFACE_MAX_QUEUE_SIZE[%{public}d]", queueSize, SURFACE_MAX_QUEUE_SIZE);
         return GSERROR_INVALID_ARGUMENTS;
     }
 
@@ -1181,20 +1179,20 @@ GSError BufferQueue::SetQueueSize(uint32_t queueSize)
     return GSERROR_OK;
 }
 
-GSError BufferQueue::GetName(std::string &name)
+GSError BufferQueue::GetName(std::string& name)
 {
     name = name_;
     return GSERROR_OK;
 }
 
-GSError BufferQueue::RegisterConsumerListener(sptr<IBufferConsumerListener> &listener)
+GSError BufferQueue::RegisterConsumerListener(sptr<IBufferConsumerListener>& listener)
 {
     std::lock_guard<std::mutex> lockGuard(listenerMutex_);
     listener_ = listener;
     return GSERROR_OK;
 }
 
-GSError BufferQueue::RegisterConsumerListener(IBufferConsumerListenerClazz *listener)
+GSError BufferQueue::RegisterConsumerListener(IBufferConsumerListenerClazz* listener)
 {
     std::lock_guard<std::mutex> lockGuard(listenerMutex_);
     listenerClazz_ = listener;
@@ -1259,8 +1257,8 @@ GSError BufferQueue::SetDefaultWidthAndHeight(int32_t width, int32_t height)
         return GSERROR_INVALID_ARGUMENTS;
     }
 
-    BLOGD("SetDefaultWidthAndHeight(width: %{public}d, height: %{public}d), uniqueId: %{public}" PRIu64 ".",
-        width, height, uniqueId_);
+    BLOGD("SetDefaultWidthAndHeight(width: %{public}d, height: %{public}d), uniqueId: %{public}" PRIu64 ".", width,
+        height, uniqueId_);
     std::lock_guard<std::mutex> lockGuard(mutex_);
     defaultWidth_ = width;
     defaultHeight_ = height;
@@ -1295,7 +1293,7 @@ uint64_t BufferQueue::GetDefaultUsage()
 
 void BufferQueue::ClearLocked()
 {
-    for (auto &[id, _] : bufferQueueCache_) {
+    for (auto& [id, _] : bufferQueueCache_) {
         if (onBufferDeleteForRSMainThread_ != nullptr) {
             onBufferDeleteForRSMainThread_(id);
         }
@@ -1335,12 +1333,10 @@ GSError BufferQueue::CleanCache(bool cleanAll)
         std::lock_guard<std::mutex> lockGuard(listenerMutex_);
         if (cleanAll) {
             if (listener_ != nullptr) {
-                ScopedBytrace bufferIPCSend("OnGoBackground name: " + name_ +
-                    " queueId: " + std::to_string(uniqueId_));
+                ScopedBytrace bufferIPCSend("OnGoBackground name: " + name_ + " queueId: " + std::to_string(uniqueId_));
                 listener_->OnGoBackground();
             } else if (listenerClazz_ != nullptr) {
-                ScopedBytrace bufferIPCSend("OnGoBackground name: " + name_ +
-                    " queueId: " + std::to_string(uniqueId_));
+                ScopedBytrace bufferIPCSend("OnGoBackground name: " + name_ + " queueId: " + std::to_string(uniqueId_));
                 listenerClazz_->OnGoBackground();
             }
         } else {
@@ -1367,7 +1363,7 @@ GSError BufferQueue::OnConsumerDied()
     return GSERROR_OK;
 }
 
-GSError BufferQueue::IsSurfaceBufferInCache(uint32_t seqNum, bool &isInCache)
+GSError BufferQueue::IsSurfaceBufferInCache(uint32_t seqNum, bool& isInCache)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (bufferQueueCache_.find(seqNum) != bufferQueueCache_.end()) {
@@ -1484,8 +1480,8 @@ std::string BufferQueue::GetSurfaceAppFrameworkType() const
     return appFrameworkType_;
 }
 
-GSError BufferQueue::IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos,
-                                      std::vector<bool> &supporteds) const
+GSError BufferQueue::IsSupportedAlloc(
+    const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds) const
 {
     supporteds.clear();
     for (uint32_t index = 0; index < infos.size(); index++) {
@@ -1526,7 +1522,7 @@ GSError BufferQueue::SetScalingMode(ScalingMode scalingMode)
     return GSERROR_OK;
 }
 
-GSError BufferQueue::GetScalingMode(uint32_t sequence, ScalingMode &scalingMode)
+GSError BufferQueue::GetScalingMode(uint32_t sequence, ScalingMode& scalingMode)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
@@ -1536,7 +1532,7 @@ GSError BufferQueue::GetScalingMode(uint32_t sequence, ScalingMode &scalingMode)
     return GSERROR_OK;
 }
 
-GSError BufferQueue::SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData> &metaData)
+GSError BufferQueue::SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData>& metaData)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (metaData.size() == 0) {
@@ -1552,15 +1548,14 @@ GSError BufferQueue::SetMetaData(uint32_t sequence, const std::vector<GraphicHDR
     return GSERROR_OK;
 }
 
-GSError BufferQueue::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                                    const std::vector<uint8_t> &metaData)
+GSError BufferQueue::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (key < GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X ||
         key > GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR_VIVID) {
         BLOGN_INVALID("key [%{public}d, %{public}d), now is %{public}d",
-                      GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X,
-                      GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR_VIVID, key);
+            GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X, GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR_VIVID,
+            key);
         return GSERROR_INVALID_ARGUMENTS;
     }
     if (metaData.size() == 0) {
@@ -1577,7 +1572,7 @@ GSError BufferQueue::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key
     return GSERROR_OK;
 }
 
-GSError BufferQueue::QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type)
+GSError BufferQueue::QueryMetaDataType(uint32_t sequence, HDRMetaDataType& type)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
@@ -1587,7 +1582,7 @@ GSError BufferQueue::QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type)
     return GSERROR_OK;
 }
 
-GSError BufferQueue::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData> &metaData)
+GSError BufferQueue::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData>& metaData)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
@@ -1598,8 +1593,7 @@ GSError BufferQueue::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaDa
     return GSERROR_OK;
 }
 
-GSError BufferQueue::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &key,
-                                    std::vector<uint8_t> &metaData)
+GSError BufferQueue::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
@@ -1611,7 +1605,7 @@ GSError BufferQueue::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &ke
     return GSERROR_OK;
 }
 
-GSError BufferQueue::SetTunnelHandle(const sptr<SurfaceTunnelHandle> &handle)
+GSError BufferQueue::SetTunnelHandle(const sptr<SurfaceTunnelHandle>& handle)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     bool tunnelHandleChange = false;
@@ -1650,7 +1644,7 @@ sptr<SurfaceTunnelHandle> BufferQueue::GetTunnelHandle()
     return tunnelHandle_;
 }
 
-GSError BufferQueue::SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp &timestamp)
+GSError BufferQueue::SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp& timestamp)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
@@ -1660,15 +1654,17 @@ GSError BufferQueue::SetPresentTimestamp(uint32_t sequence, const GraphicPresent
     return GSERROR_OK;
 }
 
-GSError BufferQueue::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t &time)
+GSError BufferQueue::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (bufferQueueCache_.find(sequence) == bufferQueueCache_.end()) {
         return GSERROR_NO_ENTRY;
     }
     if (type != bufferQueueCache_.at(sequence).presentTimestamp.type) {
-        BLOGN_FAILURE_ID(sequence, "PresentTimestampType [%{public}d] is not supported, the supported type "\
-        "is [%{public}d]", type, bufferQueueCache_.at(sequence).presentTimestamp.type);
+        BLOGN_FAILURE_ID(sequence,
+            "PresentTimestampType [%{public}d] is not supported, the supported type "
+            "is [%{public}d]",
+            type, bufferQueueCache_.at(sequence).presentTimestamp.type);
         return GSERROR_NO_ENTRY;
     }
     switch (type) {
@@ -1686,7 +1682,7 @@ GSError BufferQueue::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimest
         }
     }
 }
-void BufferQueue::DumpMetadata(std::string &result, BufferElement element)
+void BufferQueue::DumpMetadata(std::string& result, BufferElement element)
 {
     HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceType colorSpaceType;
     MetadataHelper::GetColorSpaceType(element.buffer, colorSpaceType);
@@ -1712,30 +1708,23 @@ void BufferQueue::DumpMetadata(std::string &result, BufferElement element)
     result += std::to_string(hdrMetadataType) + "],";
 }
 
-void BufferQueue::DumpCache(std::string &result)
+void BufferQueue::DumpCache(std::string& result)
 {
     for (auto it = bufferQueueCache_.begin(); it != bufferQueueCache_.end(); it++) {
         BufferElement element = it->second;
         if (BufferStateStrs.find(element.state) != BufferStateStrs.end()) {
-            result += "        sequence = " + std::to_string(it->first) +
-                ", state = " + std::to_string(element.state) +
-                ", timestamp = " + std::to_string(element.timestamp);
+            result += "        sequence = " + std::to_string(it->first) + ", state = " + std::to_string(element.state) +
+                      ", timestamp = " + std::to_string(element.timestamp);
         }
         for (decltype(element.damages.size()) i = 0; i < element.damages.size(); i++) {
-            result += ", damagesRect = [" + std::to_string(i) + "] = [" +
-            std::to_string(element.damages[i].x) + ", " +
-            std::to_string(element.damages[i].y) + ", " +
-            std::to_string(element.damages[i].w) + ", " +
-            std::to_string(element.damages[i].h) + "],";
+            result += ", damagesRect = [" + std::to_string(i) + "] = [" + std::to_string(element.damages[i].x) + ", " +
+                      std::to_string(element.damages[i].y) + ", " + std::to_string(element.damages[i].w) + ", " +
+                      std::to_string(element.damages[i].h) + "],";
         }
-        result += " config = [" + std::to_string(element.config.width) + "x" +
-            std::to_string(element.config.height) + ", " +
-            std::to_string(element.config.strideAlignment) + ", " +
-            std::to_string(element.config.format) +", " +
-            std::to_string(element.config.usage) + ", " +
-            std::to_string(element.config.timeout) + ", " +
-            std::to_string(element.config.colorGamut) + ", " +
-            std::to_string(element.config.transform) + "],";
+        result += " config = [" + std::to_string(element.config.width) + "x" + std::to_string(element.config.height) +
+                  ", " + std::to_string(element.config.strideAlignment) + ", " + std::to_string(element.config.format) +
+                  ", " + std::to_string(element.config.usage) + ", " + std::to_string(element.config.timeout) + ", " +
+                  std::to_string(element.config.colorGamut) + ", " + std::to_string(element.config.transform) + "],";
         DumpMetadata(result, element);
         result += " scalingMode = " + std::to_string(element.scalingMode) + ",";
         result += " HDR = " + std::to_string(element.hdrMetaDataType) + ", ";
@@ -1743,7 +1732,7 @@ void BufferQueue::DumpCache(std::string &result)
         double bufferMemSize = 0;
         if (element.buffer != nullptr) {
             result += " bufferWith = " + std::to_string(element.buffer->GetWidth()) +
-                    ", bufferHeight = " + std::to_string(element.buffer->GetHeight());
+                      ", bufferHeight = " + std::to_string(element.buffer->GetHeight());
             bufferMemSize = static_cast<double>(element.buffer->GetSize()) / BUFFER_MEMSIZE_RATE;
         }
 
@@ -1756,7 +1745,7 @@ void BufferQueue::DumpCache(std::string &result)
     }
 }
 
-void BufferQueue::Dump(std::string &result)
+void BufferQueue::Dump(std::string& result)
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     std::ostringstream ss;
@@ -1794,16 +1783,13 @@ void BufferQueue::Dump(std::string &result)
     std::string str = ss.str();
     result.append("\nBufferQueue:\n");
     result += "      default-size = [" + std::to_string(defaultWidth_) + "x" + std::to_string(defaultHeight_) + "]" +
-        ", FIFO = " + std::to_string(queueSize_) +
-        ", name = " + name_ +
-        ", uniqueId = " + std::to_string(uniqueId_) +
-        ", usedBufferListLen = " + std::to_string(GetUsedSize()) +
-        ", freeBufferListLen = " + std::to_string(freeList_.size()) +
-        ", dirtyBufferListLen = " + std::to_string(dirtyList_.size()) +
-        ", totalBuffersMemSize = " + str + "(KiB)" +
-        ", hdrWhitePointBrightness = " + std::to_string(hdrWhitePointBrightness_) +
-        ", sdrWhitePointBrightness = " + std::to_string(sdrWhitePointBrightness_) +
-        ", lockLastFlushedBuffer seq = " + std::to_string(acquireLastFlushedBufSequence_) + "\n";
+              ", FIFO = " + std::to_string(queueSize_) + ", name = " + name_ +
+              ", uniqueId = " + std::to_string(uniqueId_) + ", usedBufferListLen = " + std::to_string(GetUsedSize()) +
+              ", freeBufferListLen = " + std::to_string(freeList_.size()) +
+              ", dirtyBufferListLen = " + std::to_string(dirtyList_.size()) + ", totalBuffersMemSize = " + str +
+              "(KiB)" + ", hdrWhitePointBrightness = " + std::to_string(hdrWhitePointBrightness_) +
+              ", sdrWhitePointBrightness = " + std::to_string(sdrWhitePointBrightness_) +
+              ", lockLastFlushedBuffer seq = " + std::to_string(acquireLastFlushedBufSequence_) + "\n";
 
     result.append("      bufferQueueCache:\n");
     DumpCache(result);

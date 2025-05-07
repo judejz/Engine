@@ -117,7 +117,7 @@ static void InitSharedLibsSonames()
     }
     g_sharedLibsSonames[cursor] = '\0';
 }
-}
+} // namespace
 
 extern "C" {
 void DynamicInitNamespace(Dl_namespace* ns, void* parent, const char* entries, const char* name)
@@ -173,7 +173,7 @@ void DynamicInitNamespace(Dl_namespace* ns, void* parent, const char* entries, c
     HasInited.insert(std::string(name));
 }
 
-void* DynamicLoadLibrary(Dl_namespace *ns, const char* dlPath, unsigned int mode)
+void* DynamicLoadLibrary(Dl_namespace* ns, const char* dlPath, unsigned int mode)
 {
     if (ns == nullptr) {
         dlns_get("cj_app", ns);

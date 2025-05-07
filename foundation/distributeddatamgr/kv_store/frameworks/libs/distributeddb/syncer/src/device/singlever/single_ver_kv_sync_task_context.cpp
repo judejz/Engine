@@ -16,13 +16,9 @@
 #include "single_ver_kv_sync_task_context.h"
 
 namespace DistributedDB {
-SingleVerKvSyncTaskContext::SingleVerKvSyncTaskContext()
-    : SingleVerSyncTaskContext(), syncStrategy_{}
-{}
+SingleVerKvSyncTaskContext::SingleVerKvSyncTaskContext() : SingleVerSyncTaskContext(), syncStrategy_ {} {}
 
-SingleVerKvSyncTaskContext::~SingleVerKvSyncTaskContext()
-{
-}
+SingleVerKvSyncTaskContext::~SingleVerKvSyncTaskContext() {}
 
 std::string SingleVerKvSyncTaskContext::GetQuerySyncId() const
 {
@@ -35,7 +31,7 @@ std::string SingleVerKvSyncTaskContext::GetDeleteSyncId() const
     return GetDeviceId();
 }
 
-void SingleVerKvSyncTaskContext::SetSyncStrategy(const SyncStrategy &strategy, bool isSchemaSync)
+void SingleVerKvSyncTaskContext::SetSyncStrategy(const SyncStrategy& strategy, bool isSchemaSync)
 {
     std::lock_guard<std::mutex> autoLock(syncStrategyMutex_);
     syncStrategy_.permitSync = strategy.permitSync;
@@ -45,10 +41,10 @@ void SingleVerKvSyncTaskContext::SetSyncStrategy(const SyncStrategy &strategy, b
     isSchemaSync_ = isSchemaSync;
 }
 
-std::pair<bool, bool> SingleVerKvSyncTaskContext::GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const
+std::pair<bool, bool> SingleVerKvSyncTaskContext::GetSchemaSyncStatus(QuerySyncObject& querySyncObject) const
 {
     std::lock_guard<std::mutex> autoLock(syncStrategyMutex_);
-    (void) querySyncObject;
-    return {syncStrategy_.permitSync, isSchemaSync_};
+    (void)querySyncObject;
+    return { syncStrategy_.permitSync, isSchemaSync_ };
 }
-}
+} // namespace DistributedDB

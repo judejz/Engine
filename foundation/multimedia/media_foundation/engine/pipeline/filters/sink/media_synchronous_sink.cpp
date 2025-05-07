@@ -19,7 +19,7 @@
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-void MediaSynchronousSink::Init(EventReceiver *receiver, FilterCallback *callback)
+void MediaSynchronousSink::Init(EventReceiver* receiver, FilterCallback* callback)
 {
     FilterBase::Init(receiver, callback);
     auto syncCenter = syncCenter_.lock();
@@ -60,8 +60,8 @@ ErrorCode MediaSynchronousSink::WriteToPluginRefTimeSync(const AVBufferPtr& buff
     }
     if (waitForPrerolled_) {
         OSAL::ScopedLock lock(prerollMutex_);
-        if (!prerollCond_.WaitFor(lock, Plugin::HstTime2Ms(waitPrerolledTimeout_),
-            [&] { return waitForPrerolled_.load(); })) {
+        if (!prerollCond_.WaitFor(
+                lock, Plugin::HstTime2Ms(waitPrerolledTimeout_), [&] { return waitForPrerolled_.load(); })) {
             MEDIA_LOG_W(PUBLIC_LOG_S " wait for preroll timeout", GetName().c_str());
         }
         // no need to wait for preroll next time

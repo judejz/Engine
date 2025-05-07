@@ -38,11 +38,11 @@ struct DestroySemaphoreInfo {
     VkSemaphore mSemaphore;
 
     int mRefs = 2;
-    DestroySemaphoreInfo(PFN_vkDestroySemaphore destroyFunction, VkDevice device,
-                        VkSemaphore semaphore)
-        : mDestroyFunction(destroyFunction), mDevice(device), mSemaphore(semaphore) {}
+    DestroySemaphoreInfo(PFN_vkDestroySemaphore destroyFunction, VkDevice device, VkSemaphore semaphore)
+        : mDestroyFunction(destroyFunction), mDevice(device), mSemaphore(semaphore)
+    {}
 
-    static void DestroySemaphore(void *context)
+    static void DestroySemaphore(void* context)
     {
         if (context == nullptr) {
             return;
@@ -87,6 +87,7 @@ public:
         }
         mSurfaceMap.clear();
     }
+
 private:
     struct NativeWindow* mNativeWindow = nullptr;
     int mWidth = -1;
@@ -96,10 +97,10 @@ private:
     std::list<NativeWindowBuffer*> mSurfaceList;
     std::unordered_map<NativeWindowBuffer*, NativeBufferUtils::NativeSurfaceInfo> mSurfaceMap;
     std::shared_ptr<Drawing::GPUContext> mSkContext = nullptr;
-    int32_t RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer,
-        int32_t width, int32_t height, int& fenceFd, bool useAFBC, bool isProtected = false);
-    void CreateVkSemaphore(VkSemaphore& semaphore,
-        RsVulkanContext& vkContext, NativeBufferUtils::NativeSurfaceInfo& nativeSurface);
+    int32_t RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer, int32_t width, int32_t height,
+        int& fenceFd, bool useAFBC, bool isProtected = false);
+    void CreateVkSemaphore(
+        VkSemaphore& semaphore, RsVulkanContext& vkContext, NativeBufferUtils::NativeSurfaceInfo& nativeSurface);
 };
 
 } // namespace Rosen

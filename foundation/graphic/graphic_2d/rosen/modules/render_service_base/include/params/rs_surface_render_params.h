@@ -47,12 +47,11 @@ struct RSLayerInfo {
     bool arsrTag = true;
     bool operator==(const RSLayerInfo& layerInfo) const
     {
-        return (srcRect == layerInfo.srcRect) && (dstRect == layerInfo.dstRect) &&
-            (boundRect == layerInfo.boundRect) && (matrix == layerInfo.matrix) && (gravity == layerInfo.gravity) &&
-            (zOrder == layerInfo.zOrder) && (blendType == layerInfo.blendType) &&
-            (transformType == layerInfo.transformType) && (ROSEN_EQ(alpha, layerInfo.alpha)) &&
-            (layerSource == layerInfo.layerSource) && (layerType == layerInfo.layerType) &&
-            (arsrTag == layerInfo.arsrTag);
+        return (srcRect == layerInfo.srcRect) && (dstRect == layerInfo.dstRect) && (boundRect == layerInfo.boundRect) &&
+               (matrix == layerInfo.matrix) && (gravity == layerInfo.gravity) && (zOrder == layerInfo.zOrder) &&
+               (blendType == layerInfo.blendType) && (transformType == layerInfo.transformType) &&
+               (ROSEN_EQ(alpha, layerInfo.alpha)) && (layerSource == layerInfo.layerSource) &&
+               (layerType == layerInfo.layerType) && (arsrTag == layerInfo.arsrTag);
     }
 #endif
 };
@@ -101,7 +100,7 @@ public:
         auto node = ancestorDisplayNode.lock();
         ancestorDisplayDrawable_ = node ? node->GetRenderDrawable() : nullptr;
     }
-  
+
     RSRenderNode::WeakPtr GetAncestorDisplayNode() const
     {
         return ancestorDisplayNode_;
@@ -421,12 +420,14 @@ public:
         hasFingerprint_ = hasFingerprint;
         needSync_ = true;
     }
-    bool GetFingerprint() override {
+    bool GetFingerprint() override
+    {
         return false;
     }
 
     void SetRootIdOfCaptureWindow(NodeId rootIdOfCaptureWindow) override;
     NodeId GetRootIdOfCaptureWindow() const override;
+
 protected:
 private:
     RSSurfaceNodeType rsSurfaceNodeType_ = RSSurfaceNodeType::DEFAULT;
@@ -467,7 +468,7 @@ private:
     sptr<SurfaceBuffer> buffer_ = nullptr;
     sptr<SurfaceBuffer> preBuffer_ = nullptr;
     sptr<SyncFence> acquireFence_ = SyncFence::INVALID_FENCE;
-    Rect damageRect_ = {0, 0, 0, 0};
+    Rect damageRect_ = { 0, 0, 0, 0 };
 #endif
     bool isHardwareEnabled_ = false;
     bool isLastFrameHardwareEnabled_ = false;
@@ -481,11 +482,11 @@ private:
     bool isSubSurfaceNode_ = false;
     Gravity uiFirstFrameGravity_ = Gravity::TOP_LEFT;
     bool isNodeToBeCaptured_ = false;
-    std::set<NodeId> skipLayerIds_= {};
-    std::set<NodeId> securityLayerIds_= {};
-    std::set<NodeId> protectedLayerIds_= {};
+    std::set<NodeId> skipLayerIds_ = {};
+    std::set<NodeId> securityLayerIds_ = {};
+    std::set<NodeId> protectedLayerIds_ = {};
     std::set<int32_t> bufferCacheSet_ = {};
-    std::string name_= "";
+    std::string name_ = "";
     Vector4f overDrawBufferNodeCornerRadius_;
     bool isGpuOverDrawBufferOptimizeNode_ = false;
     bool isSkipDraw_ = false;

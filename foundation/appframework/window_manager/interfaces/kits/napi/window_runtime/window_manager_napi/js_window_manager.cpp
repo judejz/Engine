@@ -121,8 +121,8 @@ napi_value JsWindowManager::OnCreateWindow(napi_env env, napi_callback_info info
     return result;
 }
 
-template <class T>
-static bool ParseJsValue(napi_env env, napi_value jsObject, const std::string &name, T &data)
+template<class T>
+static bool ParseJsValue(napi_env env, napi_value jsObject, const std::string& name, T& data)
 {
     napi_value value = nullptr;
     napi_status status = napi_get_named_property(env, jsObject, name.c_str(), &value);
@@ -232,7 +232,7 @@ static void GetTopWindowTask(void* contextPtr, napi_env env, NapiAsyncTask& task
     WLOGI("WindowManager:GetTopWindowTask: GetTopWindow[%{public}p]", window.get());
     if (window == nullptr) {
         task.Reject(env, CreateWindowsJsError(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY),
-            "Get top window failed"));
+                             "Get top window failed"));
         WLOGE("WindowManager:GetTopWindowTask : Get top window failed");
         return;
     }

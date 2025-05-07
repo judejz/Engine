@@ -35,7 +35,7 @@ napi_value WebSocketModule::InitWebSocketModule(napi_env env, napi_value exports
     std::call_once(g_isAtomicServiceFlag, []() {
         g_appIsAtomicService = CommonUtils::IsAtomicService(g_appBundleName);
         NETSTACK_LOGI("IsAtomicService  bundleName is %{public}s, isAtomicService is %{public}d",
-                      g_appBundleName.c_str(), g_appIsAtomicService);
+            g_appBundleName.c_str(), g_appIsAtomicService);
     });
     return exports;
 }
@@ -65,10 +65,10 @@ void WebSocketModule::InitWebSocketProperties(napi_env env, napi_value exports)
     NapiUtils::DefineProperties(env, exports, properties);
 }
 
-void WebSocketModule::FinalizeWebSocketInstance(napi_env env, void *data, void *hint)
+void WebSocketModule::FinalizeWebSocketInstance(napi_env env, void* data, void* hint)
 {
     NETSTACK_LOGI("websocket handle is finalized");
-    auto sharedManager = reinterpret_cast<std::shared_ptr<EventManager> *>(data);
+    auto sharedManager = reinterpret_cast<std::shared_ptr<EventManager>*>(data);
     delete sharedManager;
 }
 
@@ -76,7 +76,7 @@ napi_value WebSocketModule::WebSocket::Connect(napi_env env, napi_callback_info 
 {
     return ModuleTemplate::InterfaceWithSharedManager<ConnectContext>(
         env, info, "WebSocketConnect",
-        [](napi_env, napi_value, ConnectContext *context) -> bool {
+        [](napi_env, napi_value, ConnectContext* context) -> bool {
             context->SetAtomicService(g_appIsAtomicService);
             context->SetBundleName(g_appBundleName);
             return true;
@@ -98,18 +98,17 @@ napi_value WebSocketModule::WebSocket::Close(napi_env env, napi_callback_info in
 
 napi_value WebSocketModule::WebSocket::On(napi_env env, napi_callback_info info)
 {
-    ModuleTemplate::OnSharedManager(env, info,
-                                    {EventName::EVENT_OPEN, EventName::EVENT_MESSAGE, EventName::EVENT_CLOSE}, true);
+    ModuleTemplate::OnSharedManager(
+        env, info, { EventName::EVENT_OPEN, EventName::EVENT_MESSAGE, EventName::EVENT_CLOSE }, true);
     return ModuleTemplate::OnSharedManager(
-        env, info, {EventName::EVENT_ERROR, EventName::EVENT_HEADER_RECEIVE, EventName::EVENT_DATA_END}, false);
+        env, info, { EventName::EVENT_ERROR, EventName::EVENT_HEADER_RECEIVE, EventName::EVENT_DATA_END }, false);
 }
 
 napi_value WebSocketModule::WebSocket::Off(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::OffSharedManager(env, info,
-                                            {EventName::EVENT_OPEN, EventName::EVENT_MESSAGE, EventName::EVENT_CLOSE,
-                                             EventName::EVENT_ERROR, EventName::EVENT_DATA_END,
-                                             EventName::EVENT_HEADER_RECEIVE});
+        { EventName::EVENT_OPEN, EventName::EVENT_MESSAGE, EventName::EVENT_CLOSE, EventName::EVENT_ERROR,
+            EventName::EVENT_DATA_END, EventName::EVENT_HEADER_RECEIVE });
 }
 
 static napi_module g_websocketModule = {
@@ -119,7 +118,7 @@ static napi_module g_websocketModule = {
     .nm_register_func = WebSocketModule::InitWebSocketModule,
     .nm_modname = "net.webSocket",
     .nm_priv = nullptr,
-    .reserved = {nullptr},
+    .reserved = { nullptr },
 };
 
 extern "C" __attribute__((constructor)) void RegisterWebSocketModule(void)

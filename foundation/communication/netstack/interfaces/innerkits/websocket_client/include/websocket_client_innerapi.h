@@ -36,22 +36,22 @@ namespace WebSocketClient {
 
 struct CloseResult {
     unsigned int code;
-    const char *reason;
+    const char* reason;
 };
 
 struct CloseOption {
     unsigned int code;
-    const char *reason;
+    const char* reason;
 };
 
 struct ErrorResult {
     unsigned int errorCode;
-    const char *errorMessage;
+    const char* errorMessage;
 };
 
 struct OpenResult {
     unsigned int status;
-    const char *message;
+    const char* message;
 };
 
 struct OpenOptions {
@@ -62,26 +62,26 @@ class WebSocketClient {
 public:
     WebSocketClient();
     ~WebSocketClient();
-    typedef void (*OnMessageCallback)(WebSocketClient *client, const std::string &data, size_t length);
-    typedef void (*OnCloseCallback)(WebSocketClient *client, CloseResult closeResult);
-    typedef void (*OnErrorCallback)(WebSocketClient *client, ErrorResult error);
-    typedef void (*OnOpenCallback)(WebSocketClient *client, OpenResult openResult);
+    typedef void (*OnMessageCallback)(WebSocketClient* client, const std::string& data, size_t length);
+    typedef void (*OnCloseCallback)(WebSocketClient* client, CloseResult closeResult);
+    typedef void (*OnErrorCallback)(WebSocketClient* client, ErrorResult error);
+    typedef void (*OnOpenCallback)(WebSocketClient* client, OpenResult openResult);
 
     int Connect(std::string URL, OpenOptions Options);
-    int Send(char *data, size_t length);
+    int Send(char* data, size_t length);
     int Close(CloseOption options);
-    int Registcallback(OnOpenCallback OnOpen, OnMessageCallback onMessage, OnErrorCallback OnError,
-                       OnCloseCallback onclose);
+    int Registcallback(
+        OnOpenCallback OnOpen, OnMessageCallback onMessage, OnErrorCallback OnError, OnCloseCallback onclose);
     int Destroy();
 
     OnMessageCallback onMessageCallback_ = nullptr;
     OnCloseCallback onCloseCallback_ = nullptr;
     OnErrorCallback onErrorCallback_ = nullptr;
     OnOpenCallback onOpenCallback_ = nullptr;
-    ClientContext *GetClientContext() const;
+    ClientContext* GetClientContext() const;
 
 private:
-    ClientContext *clientContext;
+    ClientContext* clientContext;
 };
 } // namespace WebSocketClient
 } // namespace NetStack

@@ -19,13 +19,9 @@
 
 namespace OHOS {
 namespace Media {
-ConditionVariable::ConditionVariable() noexcept : condInited_(true)
-{
-}
+ConditionVariable::ConditionVariable() noexcept : condInited_(true) {}
 
-ConditionVariable::~ConditionVariable() noexcept
-{
-}
+ConditionVariable::~ConditionVariable() noexcept {}
 
 void ConditionVariable::NotifyOne() noexcept
 {

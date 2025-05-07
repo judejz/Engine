@@ -61,8 +61,7 @@ bool KeyboardPattern::CheckChildPosition(const RefPtr<FrameNode>& frameNode)
 
 void KeyboardPattern::DumpInfo()
 {
-    DumpLog::GetInstance().AddDesc(std::string("TargetId: ")
-                                        .append(std::to_string(targetId_)));
+    DumpLog::GetInstance().AddDesc(std::string("TargetId: ").append(std::to_string(targetId_)));
 }
 
 void KeyboardPattern::OnModifyDone()
@@ -89,8 +88,8 @@ void KeyboardPattern::OnAreaChangedInner()
         auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipeline);
         Rect keyboardRect = Rect(0.0f, 0.0f, 0.0f, customHeight);
-        TAG_LOGI(ACE_KEYBOARD, "customKeyboardHeight Change to %{public}f, safeHeight: %{public}f",
-            customHeight, safeHeight_);
+        TAG_LOGI(ACE_KEYBOARD, "customKeyboardHeight Change to %{public}f, safeHeight: %{public}f", customHeight,
+            safeHeight_);
         pipeline->OnVirtualKeyboardAreaChange(keyboardRect, nullptr, safeHeight_, supportAvoidance_, true);
     }
     keyboardHeight_ = customHeight;
@@ -105,8 +104,8 @@ void KeyboardPattern::SetKeyboardAreaChange(bool keyboardAvoidance)
         auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipeline);
         Rect keyboardRect = Rect(0.0f, 0.0f, 0.0f, keyboardHeight);
-        TAG_LOGI(ACE_KEYBOARD, "customKeyboardHeight Change to %{public}f, safeHeight: %{public}f",
-            keyboardHeight, safeHeight_);
+        TAG_LOGI(ACE_KEYBOARD, "customKeyboardHeight Change to %{public}f, safeHeight: %{public}f", keyboardHeight,
+            safeHeight_);
         pipeline->OnVirtualKeyboardAreaChange(keyboardRect, nullptr, safeHeight_, supportAvoidance_, true);
     }
 }

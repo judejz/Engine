@@ -28,7 +28,7 @@ class HEncoderBufferUnitTest : public testing::Test {
 public:
     static void SetUpTestCase()
     {
-        ASSERT_TRUE(CreateFakeYuv(INPUT_FILE_PATH, W, H, 4));  // 4 frames
+        ASSERT_TRUE(CreateFakeYuv(INPUT_FILE_PATH, W, H, 4)); // 4 frames
     }
 
     void SetUp() override
@@ -202,10 +202,11 @@ HWTEST_F(HEncoderBufferUnitTest, encode_buffer_264_codecbase_setparam, TestSize.
         .frameRate = 30,
         .timeout = 100,
         .isBufferMode = true,
-        .setParameterParamsMap = {{2, SetParameterParams{
-            .requestIdr = true,
-            .qpRange = QPRange{13, 42},
-        }}},
+        .setParameterParamsMap = { { 2,
+            SetParameterParams {
+                .requestIdr = true,
+                .qpRange = QPRange { 13, 42 },
+            } } },
     };
     bool ret = TesterCommon::Run(opt);
     ASSERT_TRUE(ret);

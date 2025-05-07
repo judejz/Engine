@@ -20,7 +20,7 @@
 #include "media_errors.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "CommonNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "CommonNapi" };
 }
 
 namespace OHOS {
@@ -31,7 +31,7 @@ std::string CommonNapi::GetStringArgument(napi_env env, napi_value value, size_t
     size_t bufLength = 0;
     napi_status status = napi_get_value_string_utf8(env, value, nullptr, 0, &bufLength);
     if (status == napi_ok && bufLength > 0 && bufLength < maxLength) {
-        char *buffer = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+        char* buffer = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
         CHECK_AND_RETURN_RET_LOG(buffer != nullptr, strValue, "no memory");
         status = napi_get_value_string_utf8(env, value, buffer, bufLength + 1, &bufLength);
         if (status == napi_ok) {
@@ -60,7 +60,7 @@ bool CommonNapi::CheckhasNamedProperty(napi_env env, napi_value arg, std::string
     return exist && (napiStatus == napi_ok);
 }
 
-bool CommonNapi::GetPropertyInt32(napi_env env, napi_value configObj, const std::string &type, int32_t &result)
+bool CommonNapi::GetPropertyInt32(napi_env env, napi_value configObj, const std::string& type, int32_t& result)
 {
     napi_value item = nullptr;
     bool exist = false;
@@ -68,12 +68,12 @@ bool CommonNapi::GetPropertyInt32(napi_env env, napi_value configObj, const std:
     CHECK_AND_RETURN_RET_LOG(napiStatus == napi_ok && exist, false, "can not find %{public}s property", type.c_str());
     CHECK_AND_RETURN_RET_LOG(napi_get_named_property(env, configObj, type.c_str(), &item) == napi_ok, false,
         "get %{public}s property fail", type.c_str());
-    CHECK_AND_RETURN_RET_LOG(napi_get_value_int32(env, item, &result) == napi_ok, false,
-        "get %{public}s property value fail", type.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        napi_get_value_int32(env, item, &result) == napi_ok, false, "get %{public}s property value fail", type.c_str());
     return true;
 }
 
-bool CommonNapi::GetPropertyUint32(napi_env env, napi_value configObj, const std::string &type, uint32_t &result)
+bool CommonNapi::GetPropertyUint32(napi_env env, napi_value configObj, const std::string& type, uint32_t& result)
 {
     napi_value item = nullptr;
     bool exist = false;
@@ -87,7 +87,7 @@ bool CommonNapi::GetPropertyUint32(napi_env env, napi_value configObj, const std
     return true;
 }
 
-bool CommonNapi::GetPropertyInt64(napi_env env, napi_value configObj, const std::string &type, int64_t &result)
+bool CommonNapi::GetPropertyInt64(napi_env env, napi_value configObj, const std::string& type, int64_t& result)
 {
     napi_value item = nullptr;
     bool exist = false;
@@ -109,7 +109,7 @@ bool CommonNapi::GetPropertyInt64(napi_env env, napi_value configObj, const std:
     return true;
 }
 
-bool CommonNapi::GetPropertyDouble(napi_env env, napi_value configObj, const std::string &type, double &result)
+bool CommonNapi::GetPropertyDouble(napi_env env, napi_value configObj, const std::string& type, double& result)
 {
     napi_value item = nullptr;
     bool exist = false;
@@ -131,7 +131,7 @@ bool CommonNapi::GetPropertyDouble(napi_env env, napi_value configObj, const std
     return true;
 }
 
-std::string CommonNapi::GetPropertyString(napi_env env, napi_value configObj, const std::string &type)
+std::string CommonNapi::GetPropertyString(napi_env env, napi_value configObj, const std::string& type)
 {
     std::string invalid = "";
     bool exist = false;
@@ -150,7 +150,7 @@ std::string CommonNapi::GetPropertyString(napi_env env, napi_value configObj, co
     return GetStringArgument(env, item);
 }
 
-napi_status CommonNapi::GetPropertyRecord(napi_env env, napi_value configObj, Meta &meta, std::string type)
+napi_status CommonNapi::GetPropertyRecord(napi_env env, napi_value configObj, Meta& meta, std::string type)
 {
     bool exist = false;
     napi_value in = nullptr;
@@ -174,8 +174,8 @@ napi_status CommonNapi::GetPropertyRecord(napi_env env, napi_value configObj, Me
     status = napi_get_property_names(env, in, &dataList);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, status, "get property names failed");
     status = napi_get_array_length(env, dataList, &count);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && count <= MAX_COUNT,
-        napi_invalid_arg, "get length failed or more than 500");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && count <= MAX_COUNT, napi_invalid_arg, "get length failed or more than 500");
 
     napi_value jsKey = nullptr;
     napi_value jsValue = nullptr;
@@ -201,7 +201,7 @@ napi_status CommonNapi::GetPropertyRecord(napi_env env, napi_value configObj, Me
     return napi_ok;
 }
 
-bool CommonNapi::GetFdArgument(napi_env env, napi_value value, AVFileDescriptor &rawFd)
+bool CommonNapi::GetFdArgument(napi_env env, napi_value value, AVFileDescriptor& rawFd)
 {
     CHECK_AND_RETURN_RET(GetPropertyInt32(env, value, "fd", rawFd.fd) == true, false);
 
@@ -213,8 +213,8 @@ bool CommonNapi::GetFdArgument(napi_env env, napi_value value, AVFileDescriptor 
         rawFd.length = -1; // -1 means use default value
     }
 
-    MEDIA_LOGD("get fd argument, fd = %{public}d, offset = %{public}" PRIi64 ", size = %{public}" PRIi64 "",
-        rawFd.fd, rawFd.offset, rawFd.length);
+    MEDIA_LOGD("get fd argument, fd = %{public}d, offset = %{public}" PRIi64 ", size = %{public}" PRIi64 "", rawFd.fd,
+        rawFd.offset, rawFd.length);
 
     return true;
 }
@@ -245,7 +245,7 @@ bool CommonNapi::GetPropertyMap(napi_env env, napi_value value, std::map<std::st
     return true;
 }
 
-bool CommonNapi::GetPlayStrategy(napi_env env, napi_value value, AVPlayStrategyTmp &playStrategy)
+bool CommonNapi::GetPlayStrategy(napi_env env, napi_value value, AVPlayStrategyTmp& playStrategy)
 {
     if (!GetPropertyUint32(env, value, "preferredWidth", playStrategy.preferredWidth)) {
         playStrategy.preferredWidth = 0; // use default value
@@ -265,7 +265,7 @@ bool CommonNapi::GetPlayStrategy(napi_env env, napi_value value, AVPlayStrategyT
     return true;
 }
 
-napi_status CommonNapi::FillErrorArgs(napi_env env, int32_t errCode, const napi_value &args)
+napi_status CommonNapi::FillErrorArgs(napi_env env, int32_t errCode, const napi_value& args)
 {
     napi_value codeStr = nullptr;
     napi_status status = napi_create_string_utf8(env, "code", NAPI_AUTO_LENGTH, &codeStr);
@@ -274,8 +274,8 @@ napi_status CommonNapi::FillErrorArgs(napi_env env, int32_t errCode, const napi_
     napi_value errCodeVal = nullptr;
     int32_t errCodeInt = errCode;
     status = napi_create_int32(env, errCodeInt, &errCodeVal);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && errCodeVal != nullptr, napi_invalid_arg,
-        "create error code number val fail");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && errCodeVal != nullptr, napi_invalid_arg, "create error code number val fail");
 
     status = napi_set_property(env, args, codeStr, errCodeVal);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, napi_invalid_arg, "set error code property fail");
@@ -286,15 +286,15 @@ napi_status CommonNapi::FillErrorArgs(napi_env env, int32_t errCode, const napi_
 
     napi_value errNameVal = nullptr;
     status = napi_create_string_utf8(env, "BusinessError", NAPI_AUTO_LENGTH, &errNameVal);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && errNameVal != nullptr, napi_invalid_arg,
-        "create BusinessError str fail");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && errNameVal != nullptr, napi_invalid_arg, "create BusinessError str fail");
 
     status = napi_set_property(env, args, nameStr, errNameVal);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, napi_invalid_arg, "set error name property fail");
     return napi_ok;
 }
 
-napi_status CommonNapi::CreateError(napi_env env, int32_t errCode, const std::string &errMsg, napi_value &errVal)
+napi_status CommonNapi::CreateError(napi_env env, int32_t errCode, const std::string& errMsg, napi_value& errVal)
 {
     napi_get_undefined(env, &errVal);
 
@@ -365,7 +365,7 @@ napi_ref CommonNapi::CreateReference(napi_env env, napi_value arg)
     return ref;
 }
 
-napi_deferred CommonNapi::CreatePromise(napi_env env, napi_ref ref, napi_value &result)
+napi_deferred CommonNapi::CreatePromise(napi_env env, napi_ref ref, napi_value& result)
 {
     napi_deferred deferred = nullptr;
     if (ref == nullptr) {
@@ -375,7 +375,7 @@ napi_deferred CommonNapi::CreatePromise(napi_env env, napi_ref ref, napi_value &
     return deferred;
 }
 
-bool CommonNapi::SetPropertyByValueType(napi_env env, napi_value &obj, std::shared_ptr<Meta> &meta, std::string key)
+bool CommonNapi::SetPropertyByValueType(napi_env env, napi_value& obj, std::shared_ptr<Meta>& meta, std::string key)
 {
     CHECK_AND_RETURN_RET(obj != nullptr && meta != nullptr, false);
     CHECK_AND_RETURN_RET(meta->Find(key) != meta->end(), false);
@@ -406,7 +406,7 @@ bool CommonNapi::SetPropertyByValueType(napi_env env, napi_value &obj, std::shar
     return true;
 }
 
-bool CommonNapi::AddRangeProperty(napi_env env, napi_value obj, const std::string &name, int32_t min, int32_t max)
+bool CommonNapi::AddRangeProperty(napi_env env, napi_value obj, const std::string& name, int32_t min, int32_t max)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -427,8 +427,8 @@ bool CommonNapi::AddRangeProperty(napi_env env, napi_value obj, const std::strin
     return true;
 }
 
-bool CommonNapi::AddArrayProperty(napi_env env, napi_value obj, const std::string &name,
-    const std::vector<int32_t> &vec)
+bool CommonNapi::AddArrayProperty(
+    napi_env env, napi_value obj, const std::string& name, const std::vector<int32_t>& vec)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -452,7 +452,7 @@ bool CommonNapi::AddArrayProperty(napi_env env, napi_value obj, const std::strin
     return true;
 }
 
-bool CommonNapi::AddArrayInt(napi_env env, napi_value &array, const std::vector<int32_t> &vec)
+bool CommonNapi::AddArrayInt(napi_env env, napi_value& array, const std::vector<int32_t>& vec)
 {
     if (vec.size() == 0) {
         return false;
@@ -470,7 +470,7 @@ bool CommonNapi::AddArrayInt(napi_env env, napi_value &array, const std::vector<
     return true;
 }
 
-bool CommonNapi::SetPropertyInt32(napi_env env, napi_value &obj, const std::string &key, int32_t value)
+bool CommonNapi::SetPropertyInt32(napi_env env, napi_value& obj, const std::string& key, int32_t value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -488,7 +488,7 @@ bool CommonNapi::SetPropertyInt32(napi_env env, napi_value &obj, const std::stri
     return true;
 }
 
-bool CommonNapi::SetPropertyInt64(napi_env env, napi_value &obj, const std::string &key, int64_t value)
+bool CommonNapi::SetPropertyInt64(napi_env env, napi_value& obj, const std::string& key, int64_t value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -506,7 +506,7 @@ bool CommonNapi::SetPropertyInt64(napi_env env, napi_value &obj, const std::stri
     return true;
 }
 
-bool CommonNapi::SetPropertyDouble(napi_env env, napi_value &obj, const std::string &key, double value)
+bool CommonNapi::SetPropertyDouble(napi_env env, napi_value& obj, const std::string& key, double value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -524,7 +524,7 @@ bool CommonNapi::SetPropertyDouble(napi_env env, napi_value &obj, const std::str
     return true;
 }
 
-bool CommonNapi::SetPropertyBool(napi_env env, napi_value &obj, const std::string &key, bool value)
+bool CommonNapi::SetPropertyBool(napi_env env, napi_value& obj, const std::string& key, bool value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -542,7 +542,7 @@ bool CommonNapi::SetPropertyBool(napi_env env, napi_value &obj, const std::strin
     return true;
 }
 
-bool CommonNapi::SetPropertyString(napi_env env, napi_value &obj, const std::string &key, const std::string &value)
+bool CommonNapi::SetPropertyString(napi_env env, napi_value& obj, const std::string& key, const std::string& value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -560,7 +560,7 @@ bool CommonNapi::SetPropertyString(napi_env env, napi_value &obj, const std::str
     return true;
 }
 
-napi_value CommonNapi::CreateFormatBuffer(napi_env env, Format &format)
+napi_value CommonNapi::CreateFormatBuffer(napi_env env, Format& format)
 {
     napi_value buffer = nullptr;
     int32_t intValue = 0;
@@ -568,7 +568,7 @@ napi_value CommonNapi::CreateFormatBuffer(napi_env env, Format &format)
     napi_status status = napi_create_object(env, &buffer);
     CHECK_AND_RETURN_RET(status == napi_ok, nullptr);
 
-    for (auto &iter : format.GetFormatMap()) {
+    for (auto& iter : format.GetFormatMap()) {
         switch (format.GetValueType(std::string_view(iter.first))) {
             case FORMAT_TYPE_INT32:
                 if (format.GetIntValue(iter.first, intValue)) {
@@ -577,16 +577,15 @@ napi_value CommonNapi::CreateFormatBuffer(napi_env env, Format &format)
                 break;
             case FORMAT_TYPE_INT64:
                 int64_t longValue;
-                if (format.GetLongValue(iter.first, longValue) &&
-                    longValue >= INT32_MIN && longValue <= INT32_MAX) {
+                if (format.GetLongValue(iter.first, longValue) && longValue >= INT32_MIN && longValue <= INT32_MAX) {
                     intValue = static_cast<int32_t>(longValue);
                     CHECK_AND_RETURN_RET(SetPropertyInt32(env, buffer, iter.first, intValue) == true, nullptr);
                 }
                 break;
             case FORMAT_TYPE_DOUBLE:
                 double doubleValue;
-                if (format.GetDoubleValue(iter.first, doubleValue) &&
-                    doubleValue >= INT32_MIN && doubleValue <= INT32_MAX) {
+                if (format.GetDoubleValue(iter.first, doubleValue) && doubleValue >= INT32_MIN &&
+                    doubleValue <= INT32_MAX) {
                     intValue = static_cast<int32_t>(doubleValue);
                     CHECK_AND_RETURN_RET(SetPropertyInt32(env, buffer, iter.first, intValue) == true, nullptr);
                 }
@@ -605,7 +604,7 @@ napi_value CommonNapi::CreateFormatBuffer(napi_env env, Format &format)
     return buffer;
 }
 
-bool CommonNapi::CreateFormatBufferByRef(napi_env env, Format &format, napi_value &result)
+bool CommonNapi::CreateFormatBufferByRef(napi_env env, Format& format, napi_value& result)
 {
     int32_t intValue = 0;
     int64_t longValue = 0;
@@ -613,7 +612,7 @@ bool CommonNapi::CreateFormatBufferByRef(napi_env env, Format &format, napi_valu
     napi_status status = napi_create_object(env, &result);
     CHECK_AND_RETURN_RET(status == napi_ok, false);
 
-    for (auto &iter : format.GetFormatMap()) {
+    for (auto& iter : format.GetFormatMap()) {
         switch (format.GetValueType(std::string_view(iter.first))) {
             case FORMAT_TYPE_INT32:
                 if (format.GetIntValue(iter.first, intValue)) {
@@ -639,7 +638,7 @@ bool CommonNapi::CreateFormatBufferByRef(napi_env env, Format &format, napi_valu
     return true;
 }
 
-bool CommonNapi::AddNumberPropInt32(napi_env env, napi_value obj, const std::string &key, int32_t value)
+bool CommonNapi::AddNumberPropInt32(napi_env env, napi_value obj, const std::string& key, int32_t value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -657,7 +656,7 @@ bool CommonNapi::AddNumberPropInt32(napi_env env, napi_value obj, const std::str
     return true;
 }
 
-bool CommonNapi::AddNumberPropInt64(napi_env env, napi_value obj, const std::string &key, int64_t value)
+bool CommonNapi::AddNumberPropInt64(napi_env env, napi_value obj, const std::string& key, int64_t value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -675,7 +674,7 @@ bool CommonNapi::AddNumberPropInt64(napi_env env, napi_value obj, const std::str
     return true;
 }
 
-napi_status MediaJsResultStringVector::GetJsResult(napi_env env, napi_value &result)
+napi_status MediaJsResultStringVector::GetJsResult(napi_env env, napi_value& result)
 {
     napi_status status;
     size_t size = value_.size();
@@ -684,16 +683,16 @@ napi_status MediaJsResultStringVector::GetJsResult(napi_env env, napi_value &res
         std::string format = value_[i];
         napi_value value = nullptr;
         status = napi_create_string_utf8(env, format.c_str(), NAPI_AUTO_LENGTH, &value);
-        CHECK_AND_RETURN_RET_LOG(status == napi_ok, status,
-            "Failed to call napi_create_string_utf8, with element %{public}u", i);
+        CHECK_AND_RETURN_RET_LOG(
+            status == napi_ok, status, "Failed to call napi_create_string_utf8, with element %{public}u", i);
         status = napi_set_element(env, result, i, value);
-        CHECK_AND_RETURN_RET_LOG(status == napi_ok, status,
-            "Failed to call napi_set_element, with element %{public}u", i);
+        CHECK_AND_RETURN_RET_LOG(
+            status == napi_ok, status, "Failed to call napi_set_element, with element %{public}u", i);
     }
     return napi_ok;
 }
 
-napi_status MediaJsResultIntArray::GetJsResult(napi_env env, napi_value &result)
+napi_status MediaJsResultIntArray::GetJsResult(napi_env env, napi_value& result)
 {
     napi_status status;
     size_t size = value_.size();
@@ -702,16 +701,16 @@ napi_status MediaJsResultIntArray::GetJsResult(napi_env env, napi_value &result)
         int32_t index = value_[i];
         napi_value value = nullptr;
         status = napi_create_int32(env, index, &value);
-        CHECK_AND_RETURN_RET_LOG(status == napi_ok, status,
-            "Failed to call napi_create_int32, with element %{public}u", i);
+        CHECK_AND_RETURN_RET_LOG(
+            status == napi_ok, status, "Failed to call napi_create_int32, with element %{public}u", i);
         status = napi_set_element(env, result, i, value);
-        CHECK_AND_RETURN_RET_LOG(status == napi_ok, status,
-            "Failed to call napi_set_element, with element %{public}u", i);
+        CHECK_AND_RETURN_RET_LOG(
+            status == napi_ok, status, "Failed to call napi_set_element, with element %{public}u", i);
     }
     return napi_ok;
 }
 
-napi_status MediaJsResultArray::GetJsResult(napi_env env, napi_value &result)
+napi_status MediaJsResultArray::GetJsResult(napi_env env, napi_value& result)
 {
     // create Description
     napi_status status = napi_create_array(env, &result);
@@ -730,8 +729,7 @@ napi_status MediaJsResultArray::GetJsResult(napi_env env, napi_value &result)
     return napi_ok;
 }
 
-MediaAsyncContext::MediaAsyncContext(napi_env env)
-    : env_(env)
+MediaAsyncContext::MediaAsyncContext(napi_env env) : env_(env)
 {
     MEDIA_LOGD("MediaAsyncContext Create 0x%{public}06" PRIXPTR "", FAKE_POINTER(this));
 }
@@ -741,7 +739,7 @@ MediaAsyncContext::~MediaAsyncContext()
     MEDIA_LOGD("MediaAsyncContext Destroy 0x%{public}06" PRIXPTR "", FAKE_POINTER(this));
 }
 
-void MediaAsyncContext::SignError(int32_t code, const std::string &message, bool del)
+void MediaAsyncContext::SignError(int32_t code, const std::string& message, bool del)
 {
     errMessage = message;
     errCode = code;
@@ -750,15 +748,15 @@ void MediaAsyncContext::SignError(int32_t code, const std::string &message, bool
     MEDIA_LOGE("SignError: %{public}s", message.c_str());
 }
 
-void MediaAsyncContext::CompleteCallback(napi_env env, napi_status status, void *data)
+void MediaAsyncContext::CompleteCallback(napi_env env, napi_status status, void* data)
 {
     MEDIA_LOGD("CompleteCallback In");
-    auto asyncContext = reinterpret_cast<MediaAsyncContext *>(data);
+    auto asyncContext = reinterpret_cast<MediaAsyncContext*>(data);
     CHECK_AND_RETURN_LOG(asyncContext != nullptr, "asyncContext is nullptr!");
 
     std::string memoryTag = asyncContext->memoryTagHead + asyncContext->memoryTagTail;
-    MEDIA_LOGD("MediaAsyncContext Create 0x%{public}06" PRIXPTR " memoryTag = %{public}s",
-        FAKE_POINTER(data), memoryTag.c_str());
+    MEDIA_LOGD("MediaAsyncContext Create 0x%{public}06" PRIXPTR " memoryTag = %{public}s", FAKE_POINTER(data),
+        memoryTag.c_str());
 
     if (status != napi_ok) {
         asyncContext->SignError(MSERR_EXT_UNKNOWN, "napi_create_async_work status != napi_ok");
@@ -793,7 +791,7 @@ void MediaAsyncContext::CompleteCallback(napi_env env, napi_status status, void 
     }
 }
 
-void MediaAsyncContext::Callback(napi_env env, const MediaAsyncContext *context, const napi_value *args)
+void MediaAsyncContext::Callback(napi_env env, const MediaAsyncContext* context, const napi_value* args)
 {
     if (context->deferred) {
         if (context->errFlag) {
@@ -818,12 +816,12 @@ void MediaAsyncContext::Callback(napi_env env, const MediaAsyncContext *context,
     }
 }
 
-void MediaAsyncContext::CheckCtorResult(napi_env env, napi_value &result, MediaAsyncContext *ctx, napi_value &args)
+void MediaAsyncContext::CheckCtorResult(napi_env env, napi_value& result, MediaAsyncContext* ctx, napi_value& args)
 {
     CHECK_AND_RETURN(ctx != nullptr);
     if (ctx->ctorFlag) {
-        void *instance = nullptr;
-        if (napi_unwrap(env, result, reinterpret_cast<void **>(&instance)) != napi_ok || instance == nullptr) {
+        void* instance = nullptr;
+        if (napi_unwrap(env, result, reinterpret_cast<void**>(&instance)) != napi_ok || instance == nullptr) {
             MEDIA_LOGE("Failed to create instance");
             ctx->errFlag = true;
             (void)CommonNapi::CreateError(env, MSERR_EXT_API9_NO_MEMORY,
@@ -833,7 +831,7 @@ void MediaAsyncContext::CheckCtorResult(napi_env env, napi_value &result, MediaA
     }
 }
 
-bool CommonNapi::AddStringProperty(napi_env env, napi_value obj, const std::string &key, const std::string &value)
+bool CommonNapi::AddStringProperty(napi_env env, napi_value obj, const std::string& key, const std::string& value)
 {
     CHECK_AND_RETURN_RET(obj != nullptr, false);
 
@@ -851,7 +849,7 @@ bool CommonNapi::AddStringProperty(napi_env env, napi_value obj, const std::stri
     return true;
 }
 
-bool CommonNapi::GetPropertyBool(napi_env env, napi_value configObj, const std::string &type, bool &result)
+bool CommonNapi::GetPropertyBool(napi_env env, napi_value configObj, const std::string& type, bool& result)
 {
     bool exist = false;
     napi_status status = napi_has_named_property(env, configObj, type.c_str(), &exist);
@@ -872,7 +870,7 @@ bool CommonNapi::GetPropertyBool(napi_env env, napi_value configObj, const std::
 }
 
 void CommonNapi::ConvertDeviceInfoToAudioDeviceDescriptor(
-    sptr<AudioStandard::AudioDeviceDescriptor> audioDeviceDescriptor, const AudioStandard::DeviceInfo &deviceInfo)
+    sptr<AudioStandard::AudioDeviceDescriptor> audioDeviceDescriptor, const AudioStandard::DeviceInfo& deviceInfo)
 {
     CHECK_AND_RETURN_LOG(audioDeviceDescriptor != nullptr, "audioDeviceDescriptor is nullptr");
     audioDeviceDescriptor->deviceRole_ = deviceInfo.deviceRole;
@@ -892,8 +890,8 @@ void CommonNapi::ConvertDeviceInfoToAudioDeviceDescriptor(
     audioDeviceDescriptor->audioStreamInfo_.channels = deviceInfo.audioStreamInfo.channels;
 }
 
-napi_status CommonNapi::SetDeviceDescriptor(const napi_env &env, const AudioStandard::AudioDeviceDescriptor &deviceInfo,
-    napi_value &result)
+napi_status CommonNapi::SetDeviceDescriptor(
+    const napi_env& env, const AudioStandard::AudioDeviceDescriptor& deviceInfo, napi_value& result)
 {
     (void)napi_create_object(env, &result);
     SetPropertyInt32(env, result, "deviceRole", static_cast<int32_t>(deviceInfo.deviceRole_));
@@ -911,7 +909,7 @@ napi_status CommonNapi::SetDeviceDescriptor(const napi_env &env, const AudioStan
     size_t size = deviceInfo.audioStreamInfo_.samplingRate.size();
     napi_create_array_with_length(env, size, &sampleRates);
     size_t count = 0;
-    for (const auto &samplingRate : deviceInfo.audioStreamInfo_.samplingRate) {
+    for (const auto& samplingRate : deviceInfo.audioStreamInfo_.samplingRate) {
         napi_create_int32(env, samplingRate, &value);
         napi_set_element(env, sampleRates, count, value);
         count++;
@@ -922,7 +920,7 @@ napi_status CommonNapi::SetDeviceDescriptor(const napi_env &env, const AudioStan
     size = deviceInfo.audioStreamInfo_.channels.size();
     napi_create_array_with_length(env, size, &channelCounts);
     count = 0;
-    for (const auto &channels : deviceInfo.audioStreamInfo_.channels) {
+    for (const auto& channels : deviceInfo.audioStreamInfo_.channels) {
         napi_create_int32(env, channels, &value);
         napi_set_element(env, channelCounts, count, value);
         count++;
@@ -944,8 +942,8 @@ napi_status CommonNapi::SetDeviceDescriptor(const napi_env &env, const AudioStan
     return napi_ok;
 }
 
-napi_status CommonNapi::SetDeviceDescriptors(const napi_env &env,
-    const std::vector<sptr<AudioStandard::AudioDeviceDescriptor>> &deviceDescriptors, napi_value &result)
+napi_status CommonNapi::SetDeviceDescriptors(const napi_env& env,
+    const std::vector<sptr<AudioStandard::AudioDeviceDescriptor>>& deviceDescriptors, napi_value& result)
 {
     napi_status status = napi_create_array_with_length(env, deviceDescriptors.size(), &result);
     for (size_t i = 0; i < deviceDescriptors.size(); i++) {
@@ -958,14 +956,14 @@ napi_status CommonNapi::SetDeviceDescriptors(const napi_env &env,
     return status;
 }
 
-napi_status CommonNapi::SetValueDeviceInfo(const napi_env &env, const AudioStandard::DeviceInfo &deviceInfo,
-    napi_value &result)
+napi_status CommonNapi::SetValueDeviceInfo(
+    const napi_env& env, const AudioStandard::DeviceInfo& deviceInfo, napi_value& result)
 {
     std::vector<sptr<AudioStandard::AudioDeviceDescriptor>> deviceDescriptors;
     sptr<AudioStandard::AudioDeviceDescriptor> audioDeviceDescriptor =
-        new(std::nothrow) AudioStandard::AudioDeviceDescriptor();
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptor != nullptr, napi_generic_failure,
-        "audioDeviceDescriptor malloc failed");
+        new (std::nothrow) AudioStandard::AudioDeviceDescriptor();
+    CHECK_AND_RETURN_RET_LOG(
+        audioDeviceDescriptor != nullptr, napi_generic_failure, "audioDeviceDescriptor malloc failed");
     ConvertDeviceInfoToAudioDeviceDescriptor(audioDeviceDescriptor, deviceInfo);
     deviceDescriptors.push_back(std::move(audioDeviceDescriptor));
     SetDeviceDescriptors(env, deviceDescriptors, result);

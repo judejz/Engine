@@ -41,9 +41,7 @@ ColorExtract::ColorExtract(std::shared_ptr<Media::PixelMap> pixmap)
     }
     colorValLen_ = static_cast<uint32_t>(pixmap->GetWidth() * pixmap->GetHeight());
     auto colorVal = new uint32_t[colorValLen_]();
-    std::shared_ptr<uint32_t> colorShared(colorVal, [](uint32_t *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<uint32_t> colorShared(colorVal, [](uint32_t* ptr) { delete[] ptr; });
     colorVal_ = std::move(colorShared);
     uint32_t realColorCnt = 0;
     for (int i = 0; i < pixmap->GetHeight(); i++) {
@@ -73,18 +71,16 @@ ColorExtract::ColorExtract(std::shared_ptr<Media::PixelMap> pixmap, double* coor
         EFFECT_LOG_I("[ColorExtract]failed to construct ColorExtract with zero pixmap width or height.");
         return;
     }
-    uint32_t left = static_cast<uint32_t>(pixmap->GetWidth() * coordinates[0]); // 0 is index of left
-    uint32_t top = static_cast<uint32_t>(pixmap->GetHeight() * coordinates[1]); // 1 is index of top
-    uint32_t right = static_cast<uint32_t>(pixmap->GetWidth() * coordinates[2]); // 2 is index of right
+    uint32_t left = static_cast<uint32_t>(pixmap->GetWidth() * coordinates[0]);    // 0 is index of left
+    uint32_t top = static_cast<uint32_t>(pixmap->GetHeight() * coordinates[1]);    // 1 is index of top
+    uint32_t right = static_cast<uint32_t>(pixmap->GetWidth() * coordinates[2]);   // 2 is index of right
     uint32_t bottom = static_cast<uint32_t>(pixmap->GetHeight() * coordinates[3]); // 3 is index of bottom
-    colorValLen_ = (right - left) * (bottom -top);
+    colorValLen_ = (right - left) * (bottom - top);
     if (colorValLen_ <= 0) {
         return;
     }
     auto colorVal = new uint32_t[colorValLen_]();
-    std::shared_ptr<uint32_t> colorShared(colorVal, [](uint32_t *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<uint32_t> colorShared(colorVal, [](uint32_t* ptr) { delete[] ptr; });
     colorVal_ = std::move(colorShared);
     uint32_t realColorCnt = 0;
     for (uint32_t i = top; i < bottom; i++) {
@@ -149,7 +145,6 @@ uint8_t ColorExtract::GetARGB32ColorB(unsigned int color)
     return (color >> ARGB_B_SHIFT) & ARGB_MASK;
 }
 
-
 uint32_t ColorExtract::QuantizeFromRGB888(uint32_t color)
 {
     uint32_t r = ModifyWordWidth(GetARGB32ColorR(color), 8, QUANTIZE_WORD_WIDTH);
@@ -157,7 +152,6 @@ uint32_t ColorExtract::QuantizeFromRGB888(uint32_t color)
     uint32_t b = ModifyWordWidth(GetARGB32ColorB(color), 8, QUANTIZE_WORD_WIDTH);
     return (r << (QUANTIZE_WORD_WIDTH + QUANTIZE_WORD_WIDTH)) | (g << QUANTIZE_WORD_WIDTH) | b;
 }
-
 
 uint32_t ColorExtract::ApproximateToRGB888(uint32_t r, uint32_t g, uint32_t b)
 {
@@ -172,19 +166,17 @@ uint32_t ColorExtract::ApproximateToRGB888(uint32_t color)
     return ApproximateToRGB888(QuantizedRed(color), QuantizedGreen(color), QuantizedBlue(color));
 }
 
-
 std::vector<std::pair<uint32_t, uint32_t>> ColorExtract::QuantizePixels(int colorNum)
 {
     // Create a priority queue which is sorted by volume descending.
-    std::priority_queue<VBox, std::vector<VBox>, std::less<VBox> > q;
+    std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>> q;
     VBox v(0, distinctColorCount_ - 1, this);
     q.push(v);
     SplitBoxes(q, colorNum);
     return GenerateAverageColors(q);
 }
 
-
-void ColorExtract::SplitBoxes(std::priority_queue<VBox, std::vector<VBox>, std::less<VBox> > &queue, int maxSize)
+void ColorExtract::SplitBoxes(std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>>& queue, int maxSize)
 {
     while (queue.size() < static_cast<uint32_t>(maxSize)) {
         VBox vBox = queue.top();
@@ -199,10 +191,13 @@ void ColorExtract::SplitBoxes(std::priority_queue<VBox, std::vector<VBox>, std::
     return;
 }
 
-bool ColorExtract::cmp(std::pair<uint32_t, uint32_t>&a, std::pair<uint32_t, uint32_t>&b) {return a.second > b.second;}
+bool ColorExtract::cmp(std::pair<uint32_t, uint32_t>& a, std::pair<uint32_t, uint32_t>& b)
+{
+    return a.second > b.second;
+}
 
-std::vector<std::pair<uint32_t, uint32_t>> ColorExtract::GenerateAverageColors(std::priority_queue<VBox, \
-                                            std::vector<VBox>, std::less<VBox> > &queue)
+std::vector<std::pair<uint32_t, uint32_t>> ColorExtract::GenerateAverageColors(
+    std::priority_queue<VBox, std::vector<VBox>, std::less<VBox>>& queue)
 {
     std::vector<std::pair<uint32_t, uint32_t>> featureColors;
     while (!queue.empty()) {
@@ -210,7 +205,7 @@ std::vector<std::pair<uint32_t, uint32_t>> ColorExtract::GenerateAverageColors(s
         queue.pop();
         featureColors.push_back(vBox.GetAverageColor());
     }
-    return  featureColors;
+    return featureColors;
 }
 
 void ColorExtract::SetFeatureColorNum(int N)
@@ -233,7 +228,7 @@ uint32_t ColorExtract::CalcGrayMsd() const
     if (colorValLen_ == 0) {
         return 0;
     }
-    uint32_t *colorVal = colorVal_.get();
+    uint32_t* colorVal = colorVal_.get();
     long long int graySum = 0;
     long long int grayVar = 0;
     for (uint32_t i = 0; i < colorValLen_; i++) {
@@ -251,7 +246,7 @@ float ColorExtract::NormalizeRgb(uint32_t val)
 {
     float res = static_cast<float>(val) / 255;
     if (res <= 0.03928) { // 0.03928 is used to normalize rgb;
-        res /= 12.92; // 12.92 is used to normalize rgb;
+        res /= 12.92;     // 12.92 is used to normalize rgb;
     } else {
         res = pow((res + 0.055) / 1.055, 2.4); // 0.055, 1.055, 2.4 is used to normalize rgb;
     }
@@ -274,14 +269,14 @@ float ColorExtract::CalcContrastToWhite() const
     if (colorValLen_ == 0) {
         return 0.0;
     }
-    uint32_t *colorVal = colorVal_.get();
+    uint32_t* colorVal = colorVal_.get();
     float lightDegree = 0;
     float luminanceSum = 0;
     for (uint32_t i = 0; i < colorValLen_; i++) {
         luminanceSum += CalcRelativeLum(colorVal[i]);
     }
     float luminanceAve = luminanceSum / colorValLen_;
-     // 0.05 is used to ensure denominator is not 0;
+    // 0.05 is used to ensure denominator is not 0;
     lightDegree = (1 + 0.05) / (luminanceAve + 0.05);
     return lightDegree;
 }
@@ -291,12 +286,10 @@ void ColorExtract::GetNFeatureColors(int colorNum)
     if (colorValLen_ == 0) {
         return;
     }
-    uint32_t *colorVal = colorVal_.get();
+    uint32_t* colorVal = colorVal_.get();
     uint32_t histLen = (1 << (QUANTIZE_WORD_WIDTH * 3));
     auto hist = new uint32_t[histLen]();
-    std::shared_ptr<uint32_t> histShared(hist, [](uint32_t *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<uint32_t> histShared(hist, [](uint32_t* ptr) { delete[] ptr; });
     hist_ = move(histShared);
     for (uint32_t i = 0; i < colorValLen_; i++) {
         uint32_t quantizedColor = QuantizeFromRGB888(colorVal[i]);
@@ -311,9 +304,7 @@ void ColorExtract::GetNFeatureColors(int colorNum)
 
     // Create an array consisting of only distinct colors
     auto colors = new uint32_t[distinctColorCount_]();
-    std::shared_ptr<uint32_t> colorsShared(colors, [](uint32_t *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<uint32_t> colorsShared(colors, [](uint32_t* ptr) { delete[] ptr; });
     colors_ = move(colorsShared);
 
     int distinctColorIndex = 0;
@@ -324,10 +315,10 @@ void ColorExtract::GetNFeatureColors(int colorNum)
     }
 
     if (distinctColorCount_ < colorNum) {
-        //The picture has fewer colors than the maximum requested, just return the colors.
+        // The picture has fewer colors than the maximum requested, just return the colors.
         for (int i = 0; i < distinctColorCount_; ++i) {
-            std::pair<uint32_t, uint32_t> featureColor = \
-                    std::make_pair(ApproximateToRGB888(colors[i]), hist[colors[i]]);
+            std::pair<uint32_t, uint32_t> featureColor =
+                std::make_pair(ApproximateToRGB888(colors[i]), hist[colors[i]]);
             featureColors_.push_back(featureColor);
         }
     } else {

@@ -249,8 +249,8 @@ std::string ThemeConstants::GetPluralString(uint32_t key, int count) const
     }
     auto stringPair = valueWrapper.GetValue<std::string>("");
     if (!stringPair.first) {
-        TAG_LOGW(AceLogTag::ACE_THEME, "Get theme pluralString error: %{public}u, type: %{public}u", key,
-            valueWrapper.type);
+        TAG_LOGW(
+            AceLogTag::ACE_THEME, "Get theme pluralString error: %{public}u, type: %{public}u", key, valueWrapper.type);
     }
     return stringPair.second;
 }

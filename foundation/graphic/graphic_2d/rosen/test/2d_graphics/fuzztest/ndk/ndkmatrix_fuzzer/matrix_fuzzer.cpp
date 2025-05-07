@@ -62,10 +62,10 @@ void NativeMatrixTest001(const uint8_t* data, size_t size)
     OH_Drawing_Matrix* matrixFour = OH_Drawing_MatrixCreateTranslation(x, y);
     OH_Drawing_Rect* rectOne = OH_Drawing_RectCreate(left, top, right, bottom);
     OH_Drawing_Rect* rectTwo = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_MatrixSetRectToRect(nullptr,
-        rectOne, rectTwo, static_cast<OH_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
-    OH_Drawing_MatrixSetRectToRect(matrix,
-        rectOne, rectTwo, static_cast<OH_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
+    OH_Drawing_MatrixSetRectToRect(
+        nullptr, rectOne, rectTwo, static_cast<OH_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
+    OH_Drawing_MatrixSetRectToRect(
+        matrix, rectOne, rectTwo, static_cast<OH_Drawing_ScaleToFit>(fitMode % FIT_MODE_ENUM_SIZE));
     OH_Drawing_MatrixMapRect(nullptr, rectOne, rectTwo);
     OH_Drawing_MatrixMapRect(matrix, nullptr, rectTwo);
     OH_Drawing_MatrixMapRect(matrix, rectOne, rectTwo);
@@ -191,11 +191,11 @@ void NativeMatrixTest004(const uint8_t* data, size_t size)
     uint32_t arraySize = GetObject<uint32_t>() % MAX_ARRAY_SIZE;
     OH_Drawing_Point2D* pointOne = new OH_Drawing_Point2D[arraySize];
     for (size_t i = 0; i < arraySize; i++) {
-        pointOne[i] = {GetObject<float>(), GetObject<float>()};
+        pointOne[i] = { GetObject<float>(), GetObject<float>() };
     }
     OH_Drawing_Point2D* pointTwo = new OH_Drawing_Point2D[arraySize];
     for (size_t i = 0; i < arraySize; i++) {
-        pointTwo[i] = {GetObject<float>(), GetObject<float>()};
+        pointTwo[i] = { GetObject<float>(), GetObject<float>() };
     }
 
     OH_Drawing_MatrixSetPolyToPoly(nullptr, pointOne, pointTwo, arraySize);

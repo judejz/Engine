@@ -27,36 +27,19 @@
 #include "test_common.h"
 #include "common/log_common.h"
 
-char g_verbs[] = {
-    0, 1, 1, 1, 4,
-    0, 1, 1, 1, 4,
-    0, 1, 1, 1, 4,
-    0, 1, 1, 1, 4
-};
+char g_verbs[] = { 0, 1, 1, 1, 4, 0, 1, 1, 1, 4, 0, 1, 1, 1, 4, 0, 1, 1, 1, 4 };
 
-static void test4(OH_Drawing_Canvas *canvas)
+static void test4(OH_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
     OH_Drawing_BrushSetAntiAlias(brush, true);
     OH_Drawing_CanvasAttachBrush(canvas, brush);
-    OH_Drawing_Point2D pts[] = {
-        {10, 160}, {610, 160}, {610, 160}, {10, 160},
-        {610, 160},
-        {610, 160},
-        {610, 199},
-        {610, 199},
-        {10, 198},
-        {610, 198},
-        {610, 199},
-        {10, 199},
-        {10, 160},
-        {10, 160},
-        {10, 199},
-        {10, 199}
-    };
+    OH_Drawing_Point2D pts[] = { { 10, 160 }, { 610, 160 }, { 610, 160 }, { 10, 160 }, { 610, 160 }, { 610, 160 },
+        { 610, 199 }, { 610, 199 }, { 10, 198 }, { 610, 198 }, { 610, 199 }, { 10, 199 }, { 10, 160 }, { 10, 160 },
+        { 10, 199 }, { 10, 199 } };
 
-    OH_Drawing_Path *path = OH_Drawing_PathCreate();
-    OH_Drawing_Point2D *ptPtr = pts;
+    OH_Drawing_Path* path = OH_Drawing_PathCreate();
+    OH_Drawing_Point2D* ptPtr = pts;
     for (size_t i = 0; i < sizeof(g_verbs); ++i) {
         switch (g_verbs[i]) {
             case 0: // SkPath::kMove_Verb:
@@ -74,7 +57,7 @@ static void test4(OH_Drawing_Canvas *canvas)
                 break;
         }
     }
-    OH_Drawing_Rect *clip = OH_Drawing_RectCreate(0, 130, 772, 531); // 0, 130, 772, 531正方形
+    OH_Drawing_Rect* clip = OH_Drawing_RectCreate(0, 130, 772, 531); // 0, 130, 772, 531正方形
     OH_Drawing_CanvasClipRect(canvas, clip, OH_Drawing_CanvasClipOp::INTERSECT, true);
     OH_Drawing_CanvasDrawPath(canvas, path);
     OH_Drawing_CanvasDetachBrush(canvas);
@@ -102,12 +85,12 @@ constexpr OH_Drawing_BlendMode gModes[] = {
 const float W = 64;
 const float H = 64;
 
-static float drawCell(OH_Drawing_Canvas *canvas, OH_Drawing_BlendMode mode, uint8_t a0, uint8_t a1)
+static float drawCell(OH_Drawing_Canvas* canvas, OH_Drawing_BlendMode mode, uint8_t a0, uint8_t a1)
 {
-    OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
     OH_Drawing_BrushSetAntiAlias(brush, true);
 
-    OH_Drawing_Rect *r = OH_Drawing_RectCreate(W / 10, H / 10, W - W / 10, H - H / 10); // 10正方形
+    OH_Drawing_Rect* r = OH_Drawing_RectCreate(W / 10, H / 10, W - W / 10, H - H / 10); // 10正方形
 
     OH_Drawing_BrushSetColor(brush, 0xFF0000FF);
     OH_Drawing_BrushSetAlpha(brush, a0);
@@ -120,7 +103,7 @@ static float drawCell(OH_Drawing_Canvas *canvas, OH_Drawing_BlendMode mode, uint
     OH_Drawing_CanvasAttachBrush(canvas, brush);
 
     float offset = 1.0 / 3;
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(W / 4 + offset, H / 4 + offset, W / 4 + offset + W / 2,
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(W / 4 + offset, H / 4 + offset, W / 4 + offset + W / 2,
         H / 4 + offset + H / 2); // 4,2正方形
     OH_Drawing_CanvasDrawRect(canvas, rect);
     OH_Drawing_CanvasDetachBrush(canvas);
@@ -130,24 +113,24 @@ static float drawCell(OH_Drawing_Canvas *canvas, OH_Drawing_BlendMode mode, uint
     return H;
 }
 
-OH_Drawing_ShaderEffect *make_bg_shader()
+OH_Drawing_ShaderEffect* make_bg_shader()
 {
     OH_Drawing_BitmapFormat format = { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_Bitmap *bitmap = OH_Drawing_BitmapCreate();
+    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     OH_Drawing_BitmapBuild(bitmap, 2, 2, &format); // 2,2 width and height
     *DrawBitmapGetAddr32(bitmap, 0, 0) = 0xFFFFFFFF;
     *DrawBitmapGetAddr32(bitmap, 1, 1) = 0xFFFFFFFF;
     *DrawBitmapGetAddr32(bitmap, 1, 0) = 0xFFCECFCE;
     *DrawBitmapGetAddr32(bitmap, 0, 1) = 0xFFCECFCE;
 
-    OH_Drawing_Image *image = OH_Drawing_ImageCreate();
+    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
     OH_Drawing_ImageBuildFromBitmap(image, bitmap);
-    OH_Drawing_SamplingOptions *option = OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode::FILTER_MODE_NEAREST,
-        OH_Drawing_MipmapMode::MIPMAP_MODE_NONE);
+    OH_Drawing_SamplingOptions* option = OH_Drawing_SamplingOptionsCreate(
+        OH_Drawing_FilterMode::FILTER_MODE_NEAREST, OH_Drawing_MipmapMode::MIPMAP_MODE_NONE);
 
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreateScale(6, 6, 0, 0);
-    OH_Drawing_ShaderEffect *shaderEffect = OH_Drawing_ShaderEffectCreateImageShader(image, OH_Drawing_TileMode::REPEAT,
-        OH_Drawing_TileMode::REPEAT, option, matrix);
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreateScale(6, 6, 0, 0);
+    OH_Drawing_ShaderEffect* shaderEffect = OH_Drawing_ShaderEffectCreateImageShader(
+        image, OH_Drawing_TileMode::REPEAT, OH_Drawing_TileMode::REPEAT, option, matrix);
     OH_Drawing_BitmapDestroy(bitmap);
     OH_Drawing_ImageDestroy(image);
     OH_Drawing_MatrixDestroy(matrix);
@@ -164,16 +147,16 @@ AARectModes::AARectModes()
 
 AARectModes::~AARectModes() {}
 
-void AARectModes::OnTestFunction(OH_Drawing_Canvas *canvas)
+void AARectModes::OnTestFunction(OH_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Brush *bgBrush = OH_Drawing_BrushCreate();
-    OH_Drawing_ShaderEffect *shaderEffect = make_bg_shader();
+    OH_Drawing_Brush* bgBrush = OH_Drawing_BrushCreate();
+    OH_Drawing_ShaderEffect* shaderEffect = make_bg_shader();
     OH_Drawing_BrushSetShaderEffect(bgBrush, shaderEffect);
     if (false)
         test4(canvas);
 
-    OH_Drawing_Rect *bounds = OH_Drawing_RectCreate(0, 0, W, H);
-    uint8_t gAlphaValue[] = {0xFF, 0x88, 0x88};
+    OH_Drawing_Rect* bounds = OH_Drawing_RectCreate(0, 0, W, H);
+    uint8_t gAlphaValue[] = { 0xFF, 0x88, 0x88 };
     OH_Drawing_CanvasTranslate(canvas, 4.0, 4.0); // 4.0距离
 
     for (int alpha = 0; alpha < 4; ++alpha) { // 4max
@@ -202,7 +185,7 @@ void AARectModes::OnTestFunction(OH_Drawing_Canvas *canvas)
     OH_Drawing_ShaderEffectDestroy(shaderEffect);
 }
 
-void AARectModes::OnTestStability(OH_Drawing_Canvas *canvas)
+void AARectModes::OnTestStability(OH_Drawing_Canvas* canvas)
 {
     for (size_t i = 0; i < testCount_; i++) {
         OnTestFunction(canvas);

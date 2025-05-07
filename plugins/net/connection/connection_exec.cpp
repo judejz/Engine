@@ -37,7 +37,7 @@ constexpr int32_t RESOURCE_UNAVALIEBLE_CODE = 11;
 constexpr int32_t NET_UNREACHABLE_CODE = 101;
 } // namespace
 
-napi_value ConnectionExec::CreateNetHandle(napi_env env, NetHandle *handle)
+napi_value ConnectionExec::CreateNetHandle(napi_env env, NetHandle* handle)
 {
     napi_value netHandle = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, netHandle) != napi_object) {
@@ -45,32 +45,28 @@ napi_value ConnectionExec::CreateNetHandle(napi_env env, NetHandle *handle)
     }
 
     std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_FUNCTION(NetHandleInterface::FUNCTION_GET_ADDRESSES_BY_NAME,
-                              NetHandleInterface::GetAddressesByName),
-        DECLARE_NAPI_FUNCTION(NetHandleInterface::FUNCTION_GET_ADDRESS_BY_NAME,
-                              NetHandleInterface::GetAddressByName),
-        DECLARE_NAPI_FUNCTION(NetHandleInterface::FUNCTION_BIND_SOCKET,
-                              NetHandleInterface::BindSocket),
+        DECLARE_NAPI_FUNCTION(
+            NetHandleInterface::FUNCTION_GET_ADDRESSES_BY_NAME, NetHandleInterface::GetAddressesByName),
+        DECLARE_NAPI_FUNCTION(NetHandleInterface::FUNCTION_GET_ADDRESS_BY_NAME, NetHandleInterface::GetAddressByName),
+        DECLARE_NAPI_FUNCTION(NetHandleInterface::FUNCTION_BIND_SOCKET, NetHandleInterface::BindSocket),
     };
     NapiUtils::DefineProperties(env, netHandle, properties);
     NapiUtils::SetUint32Property(env, netHandle, NetHandleInterface::PROPERTY_NET_ID, handle->GetNetId());
     return netHandle;
 }
 
-napi_value ConnectionExec::CreateNetCapabilities(napi_env env, NetAllCapabilities *capabilities)
+napi_value ConnectionExec::CreateNetCapabilities(napi_env env, NetAllCapabilities* capabilities)
 {
     napi_value netCapabilities = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, netCapabilities) != napi_object) {
         return NapiUtils::GetUndefined(env);
     }
 
-    NapiUtils::SetUint32Property(env, netCapabilities, KEY_LINK_UP_BAND_WIDTH_KPS,
-                                 capabilities->linkUpBandwidthKbps_);
-    NapiUtils::SetUint32Property(env, netCapabilities, KEY_LINK_DOWN_BAND_WIDTH_KPS,
-                                 capabilities->linkDownBandwidthKbps_);
+    NapiUtils::SetUint32Property(env, netCapabilities, KEY_LINK_UP_BAND_WIDTH_KPS, capabilities->linkUpBandwidthKbps_);
+    NapiUtils::SetUint32Property(
+        env, netCapabilities, KEY_LINK_DOWN_BAND_WIDTH_KPS, capabilities->linkDownBandwidthKbps_);
     if (!capabilities->netCaps_.empty() && capabilities->netCaps_.size() <= MAX_ARRAY_LENGTH) {
-        napi_value networkCap =
-            NapiUtils::CreateArray(env, std::min(capabilities->netCaps_.size(), MAX_ARRAY_LENGTH));
+        napi_value networkCap = NapiUtils::CreateArray(env, std::min(capabilities->netCaps_.size(), MAX_ARRAY_LENGTH));
         auto it = capabilities->netCaps_.begin();
         for (uint32_t index = 0; index < MAX_ARRAY_LENGTH && it != capabilities->netCaps_.end(); ++index, ++it) {
             NapiUtils::SetArrayElement(env, networkCap, index, NapiUtils::CreateUint32(env, *it));
@@ -89,7 +85,7 @@ napi_value ConnectionExec::CreateNetCapabilities(napi_env env, NetAllCapabilitie
     return netCapabilities;
 }
 
-napi_value ConnectionExec::CreateConnectionProperties(napi_env env, NetLinkInfo *linkInfo)
+napi_value ConnectionExec::CreateConnectionProperties(napi_env env, NetLinkInfo* linkInfo)
 {
     napi_value connectionProperties = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, connectionProperties) != napi_object) {
@@ -104,17 +100,17 @@ napi_value ConnectionExec::CreateConnectionProperties(napi_env env, NetLinkInfo 
     return connectionProperties;
 }
 
-bool ConnectionExec::ExecGetAddressByName(GetAddressByNameContext *context)
+bool ConnectionExec::ExecGetAddressByName(GetAddressByNameContext* context)
 {
     return NetHandleExec::ExecGetAddressesByName(context);
 }
 
-napi_value ConnectionExec::GetAddressByNameCallback(GetAddressByNameContext *context)
+napi_value ConnectionExec::GetAddressByNameCallback(GetAddressByNameContext* context)
 {
     return NetHandleExec::GetAddressesByNameCallback(context);
 }
 
-bool ConnectionExec::ExecGetDefaultNet(GetDefaultNetContext *context)
+bool ConnectionExec::ExecGetDefaultNet(GetDefaultNetContext* context)
 {
     auto ret = DelayedSingleton<NetConnClient>::GetInstance()->GetDefaultNet(context->netHandle_);
     if (ret != NETMANAGER_SUCCESS) {
@@ -124,12 +120,12 @@ bool ConnectionExec::ExecGetDefaultNet(GetDefaultNetContext *context)
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::GetDefaultNetCallback(GetDefaultNetContext *context)
+napi_value ConnectionExec::GetDefaultNetCallback(GetDefaultNetContext* context)
 {
     return CreateNetHandle(context->GetEnv(), &context->netHandle_);
 }
 
-bool ConnectionExec::ExecHasDefaultNet(HasDefaultNetContext *context)
+bool ConnectionExec::ExecHasDefaultNet(HasDefaultNetContext* context)
 {
     auto ret = DelayedSingleton<NetConnClient>::GetInstance()->HasDefaultNet(context->hasDefaultNet_);
     NETMANAGER_BASE_LOGI("ExecHasDefaultNet ret %{public}d", ret);
@@ -140,12 +136,12 @@ bool ConnectionExec::ExecHasDefaultNet(HasDefaultNetContext *context)
     return true;
 }
 
-napi_value ConnectionExec::HasDefaultNetCallback(HasDefaultNetContext *context)
+napi_value ConnectionExec::HasDefaultNetCallback(HasDefaultNetContext* context)
 {
     return NapiUtils::GetBoolean(context->GetEnv(), context->hasDefaultNet_);
 }
 
-bool ConnectionExec::ExecIsDefaultNetMetered(IsDefaultNetMeteredContext *context)
+bool ConnectionExec::ExecIsDefaultNetMetered(IsDefaultNetMeteredContext* context)
 {
     auto ret = DelayedSingleton<NetConnClient>::GetInstance()->IsDefaultNetMetered(context->isMetered_);
     if (ret != NETMANAGER_SUCCESS) {
@@ -156,64 +152,64 @@ bool ConnectionExec::ExecIsDefaultNetMetered(IsDefaultNetMeteredContext *context
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::IsDefaultNetMeteredCallback(IsDefaultNetMeteredContext *context)
+napi_value ConnectionExec::IsDefaultNetMeteredCallback(IsDefaultNetMeteredContext* context)
 {
     return NapiUtils::GetBoolean(context->GetEnv(), context->isMetered_);
 }
 
-bool ConnectionExec::ExecGetNetCapabilities(GetNetCapabilitiesContext *context)
+bool ConnectionExec::ExecGetNetCapabilities(GetNetCapabilitiesContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
     }
-    auto ret = DelayedSingleton<NetConnClient>::GetInstance()->GetNetCapabilities(context->netHandle_,
-                                                                                  context->capabilities_);
+    auto ret =
+        DelayedSingleton<NetConnClient>::GetInstance()->GetNetCapabilities(context->netHandle_, context->capabilities_);
     context->SetErrorCode(ret);
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::GetNetCapabilitiesCallback(GetNetCapabilitiesContext *context)
+napi_value ConnectionExec::GetNetCapabilitiesCallback(GetNetCapabilitiesContext* context)
 {
     return CreateNetCapabilities(context->GetEnv(), &context->capabilities_);
 }
 
-bool ConnectionExec::ExecGetConnectionProperties(GetConnectionPropertiesContext *context)
+bool ConnectionExec::ExecGetConnectionProperties(GetConnectionPropertiesContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
     }
-    auto ret = DelayedSingleton<NetConnClient>::GetInstance()->GetConnectionProperties(context->netHandle_,
-                                                                                       context->linkInfo_);
+    auto ret = DelayedSingleton<NetConnClient>::GetInstance()->GetConnectionProperties(
+        context->netHandle_, context->linkInfo_);
     context->SetErrorCode(ret);
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::GetConnectionPropertiesCallback(GetConnectionPropertiesContext *context)
+napi_value ConnectionExec::GetConnectionPropertiesCallback(GetConnectionPropertiesContext* context)
 {
     return CreateConnectionProperties(context->GetEnv(), &context->linkInfo_);
 }
 
-bool ConnectionExec::ExecGetAllNets(GetAllNetsContext *context)
+bool ConnectionExec::ExecGetAllNets(GetAllNetsContext* context)
 {
     int32_t ret = DelayedSingleton<NetConnClient>::GetInstance()->GetAllNets(context->netHandleList_);
     context->SetErrorCode(ret);
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::GetAllNetsCallback(GetAllNetsContext *context)
+napi_value ConnectionExec::GetAllNetsCallback(GetAllNetsContext* context)
 {
     napi_value array = NapiUtils::CreateArray(context->GetEnv(), context->netHandleList_.size());
     uint32_t index = 0;
     std::for_each(context->netHandleList_.begin(), context->netHandleList_.end(),
-                  [array, &index, context](const sptr<NetHandle> &handle) {
-                      NapiUtils::SetArrayElement(context->GetEnv(), array, index,
-                                                 CreateNetHandle(context->GetEnv(), handle.GetRefPtr()));
-                      ++index;
-                  });
+        [array, &index, context](const sptr<NetHandle>& handle) {
+            NapiUtils::SetArrayElement(
+                context->GetEnv(), array, index, CreateNetHandle(context->GetEnv(), handle.GetRefPtr()));
+            ++index;
+        });
     return array;
 }
 
-bool ConnectionExec::ExecEnableAirplaneMode(EnableAirplaneModeContext *context)
+bool ConnectionExec::ExecEnableAirplaneMode(EnableAirplaneModeContext* context)
 {
     int32_t res = DelayedSingleton<NetConnClient>::GetInstance()->SetAirplaneMode(true);
     if (res != NETMANAGER_SUCCESS) {
@@ -223,12 +219,12 @@ bool ConnectionExec::ExecEnableAirplaneMode(EnableAirplaneModeContext *context)
     return res == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::EnableAirplaneModeCallback(EnableAirplaneModeContext *context)
+napi_value ConnectionExec::EnableAirplaneModeCallback(EnableAirplaneModeContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecDisableAirplaneMode(DisableAirplaneModeContext *context)
+bool ConnectionExec::ExecDisableAirplaneMode(DisableAirplaneModeContext* context)
 {
     int32_t res = DelayedSingleton<NetConnClient>::GetInstance()->SetAirplaneMode(false);
     if (res != NETMANAGER_SUCCESS) {
@@ -238,12 +234,12 @@ bool ConnectionExec::ExecDisableAirplaneMode(DisableAirplaneModeContext *context
     return res == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::DisableAirplaneModeCallback(DisableAirplaneModeContext *context)
+napi_value ConnectionExec::DisableAirplaneModeCallback(DisableAirplaneModeContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecReportNetConnected(ReportNetConnectedContext *context)
+bool ConnectionExec::ExecReportNetConnected(ReportNetConnectedContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
@@ -256,12 +252,12 @@ bool ConnectionExec::ExecReportNetConnected(ReportNetConnectedContext *context)
     return res == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::ReportNetConnectedCallback(ReportNetConnectedContext *context)
+napi_value ConnectionExec::ReportNetConnectedCallback(ReportNetConnectedContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecReportNetDisconnected(ReportNetConnectedContext *context)
+bool ConnectionExec::ExecReportNetDisconnected(ReportNetConnectedContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
@@ -274,12 +270,12 @@ bool ConnectionExec::ExecReportNetDisconnected(ReportNetConnectedContext *contex
     return res == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::ReportNetDisconnectedCallback(ReportNetConnectedContext *context)
+napi_value ConnectionExec::ReportNetDisconnectedCallback(ReportNetConnectedContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecGetGlobalHttpProxy(GetHttpProxyContext *context)
+bool ConnectionExec::ExecGetGlobalHttpProxy(GetHttpProxyContext* context)
 {
     int32_t errorCode = DelayedSingleton<NetConnClient>::GetInstance()->GetGlobalHttpProxy(context->httpProxy_);
     if (errorCode != NET_CONN_SUCCESS) {
@@ -289,7 +285,7 @@ bool ConnectionExec::ExecGetGlobalHttpProxy(GetHttpProxyContext *context)
     return true;
 }
 
-bool ConnectionExec::ExecGetDefaultHttpProxy(GetHttpProxyContext *context)
+bool ConnectionExec::ExecGetDefaultHttpProxy(GetHttpProxyContext* context)
 {
     int32_t errorCode = DelayedSingleton<NetConnClient>::GetInstance()->GetDefaultHttpProxy(context->httpProxy_);
     if (errorCode != NET_CONN_SUCCESS) {
@@ -299,7 +295,7 @@ bool ConnectionExec::ExecGetDefaultHttpProxy(GetHttpProxyContext *context)
     return true;
 }
 
-napi_value ConnectionExec::GetDefaultHttpProxyCallback(GetHttpProxyContext *context)
+napi_value ConnectionExec::GetDefaultHttpProxyCallback(GetHttpProxyContext* context)
 {
     napi_value host = NapiUtils::CreateStringUtf8(context->GetEnv(), context->httpProxy_.GetHost());
     napi_value port = NapiUtils::CreateInt32(context->GetEnv(), context->httpProxy_.GetPort());
@@ -317,7 +313,7 @@ napi_value ConnectionExec::GetDefaultHttpProxyCallback(GetHttpProxyContext *cont
     return httpProxy;
 }
 
-napi_value ConnectionExec::GetGlobalHttpProxyCallback(GetHttpProxyContext *context)
+napi_value ConnectionExec::GetGlobalHttpProxyCallback(GetHttpProxyContext* context)
 {
     napi_value host = NapiUtils::CreateStringUtf8(context->GetEnv(), context->httpProxy_.GetHost());
     napi_value port = NapiUtils::CreateInt32(context->GetEnv(), context->httpProxy_.GetPort());
@@ -335,7 +331,7 @@ napi_value ConnectionExec::GetGlobalHttpProxyCallback(GetHttpProxyContext *conte
     return httpProxy;
 }
 
-bool ConnectionExec::ExecSetGlobalHttpProxy(SetGlobalHttpProxyContext *context)
+bool ConnectionExec::ExecSetGlobalHttpProxy(SetGlobalHttpProxyContext* context)
 {
     int32_t errorCode = DelayedSingleton<NetConnClient>::GetInstance()->SetGlobalHttpProxy(context->httpProxy_);
     if (errorCode != NET_CONN_SUCCESS) {
@@ -345,12 +341,12 @@ bool ConnectionExec::ExecSetGlobalHttpProxy(SetGlobalHttpProxyContext *context)
     return true;
 }
 
-napi_value ConnectionExec::SetGlobalHttpProxyCallback(SetGlobalHttpProxyContext *context)
+napi_value ConnectionExec::SetGlobalHttpProxyCallback(SetGlobalHttpProxyContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecGetAppNet(GetAppNetContext *context)
+bool ConnectionExec::ExecGetAppNet(GetAppNetContext* context)
 {
     NETMANAGER_BASE_LOGI("into");
     int32_t netId = 0;
@@ -364,13 +360,13 @@ bool ConnectionExec::ExecGetAppNet(GetAppNetContext *context)
     return true;
 }
 
-napi_value ConnectionExec::GetAppNetCallback(GetAppNetContext *context)
+napi_value ConnectionExec::GetAppNetCallback(GetAppNetContext* context)
 {
     NETMANAGER_BASE_LOGI("into");
     return CreateNetHandle(context->GetEnv(), &context->netHandle_);
 }
 
-bool ConnectionExec::ExecSetAppNet(SetAppNetContext *context)
+bool ConnectionExec::ExecSetAppNet(SetAppNetContext* context)
 {
     NETMANAGER_BASE_LOGI("into");
     int32_t errorCode = DelayedSingleton<NetConnClient>::GetInstance()->SetAppNet(context->netHandle_.GetNetId());
@@ -382,13 +378,13 @@ bool ConnectionExec::ExecSetAppNet(SetAppNetContext *context)
     return true;
 }
 
-napi_value ConnectionExec::SetAppNetCallback(SetAppNetContext *context)
+napi_value ConnectionExec::SetAppNetCallback(SetAppNetContext* context)
 {
     NETMANAGER_BASE_LOGI("into");
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecSetCustomDNSRule(SetCustomDNSRuleContext *context)
+bool ConnectionExec::ExecSetCustomDNSRule(SetCustomDNSRuleContext* context)
 {
     if (context == nullptr) {
         NETMANAGER_BASE_LOGE("context is nullptr");
@@ -430,12 +426,12 @@ bool ConnectionExec::ExecSetCustomDNSRule(SetCustomDNSRuleContext *context)
     return true;
 }
 
-napi_value ConnectionExec::SetCustomDNSRuleCallback(SetCustomDNSRuleContext *context)
+napi_value ConnectionExec::SetCustomDNSRuleCallback(SetCustomDNSRuleContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecDeleteCustomDNSRule(DeleteCustomDNSRuleContext *context)
+bool ConnectionExec::ExecDeleteCustomDNSRule(DeleteCustomDNSRuleContext* context)
 {
     if (context == nullptr) {
         NETMANAGER_BASE_LOGE("context is nullptr");
@@ -460,12 +456,12 @@ bool ConnectionExec::ExecDeleteCustomDNSRule(DeleteCustomDNSRuleContext *context
     return true;
 }
 
-napi_value ConnectionExec::DeleteCustomDNSRuleCallback(DeleteCustomDNSRuleContext *context)
+napi_value ConnectionExec::DeleteCustomDNSRuleCallback(DeleteCustomDNSRuleContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecDeleteCustomDNSRules(DeleteCustomDNSRulesContext *context)
+bool ConnectionExec::ExecDeleteCustomDNSRules(DeleteCustomDNSRulesContext* context)
 {
     if (context == nullptr) {
         NETMANAGER_BASE_LOGE("context is nullptr");
@@ -484,12 +480,12 @@ bool ConnectionExec::ExecDeleteCustomDNSRules(DeleteCustomDNSRulesContext *conte
     return true;
 }
 
-napi_value ConnectionExec::DeleteCustomDNSRulesCallback(DeleteCustomDNSRulesContext *context)
+napi_value ConnectionExec::DeleteCustomDNSRulesCallback(DeleteCustomDNSRulesContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::ExecFactoryResetNetwork(FactoryResetNetworkContext *context)
+bool ConnectionExec::ExecFactoryResetNetwork(FactoryResetNetworkContext* context)
 {
     NETMANAGER_BASE_LOGI("ExecFactoryResetNetwork into");
     int32_t errorCode = DelayedSingleton<NetConnClient>::GetInstance()->FactoryResetNetwork();
@@ -501,7 +497,7 @@ bool ConnectionExec::ExecFactoryResetNetwork(FactoryResetNetworkContext *context
     return true;
 }
 
-napi_value ConnectionExec::FactoryResetNetworkCallback(FactoryResetNetworkContext *context)
+napi_value ConnectionExec::FactoryResetNetworkCallback(FactoryResetNetworkContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
@@ -520,12 +516,12 @@ int32_t TransErrorCode(int32_t error)
     }
 }
 
-bool ConnectionExec::NetHandleExec::ExecGetAddressesByName(GetAddressByNameContext *context)
+bool ConnectionExec::NetHandleExec::ExecGetAddressesByName(GetAddressByNameContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
     }
-    addrinfo *res = nullptr;
+    addrinfo* res = nullptr;
     int status = getaddrinfo(context->host_.c_str(), nullptr, nullptr, &res);
     if (status < 0) {
         NETMANAGER_BASE_LOGE("getaddrinfo errno %{public}d %{public}s", errno, strerror(errno));
@@ -534,16 +530,16 @@ bool ConnectionExec::NetHandleExec::ExecGetAddressesByName(GetAddressByNameConte
         return false;
     }
 
-    for (addrinfo *tmp = res; tmp != nullptr; tmp = tmp->ai_next) {
+    for (addrinfo* tmp = res; tmp != nullptr; tmp = tmp->ai_next) {
         std::string host;
         if (tmp->ai_family == AF_INET) {
-            auto addr = reinterpret_cast<sockaddr_in *>(tmp->ai_addr);
-            char ip[MAX_IPV4_STR_LEN] = {0};
+            auto addr = reinterpret_cast<sockaddr_in*>(tmp->ai_addr);
+            char ip[MAX_IPV4_STR_LEN] = { 0 };
             inet_ntop(AF_INET, &addr->sin_addr, ip, sizeof(ip));
             host = ip;
         } else if (tmp->ai_family == AF_INET6) {
-            auto addr = reinterpret_cast<sockaddr_in6 *>(tmp->ai_addr);
-            char ip[MAX_IPV6_STR_LEN] = {0};
+            auto addr = reinterpret_cast<sockaddr_in6*>(tmp->ai_addr);
+            char ip[MAX_IPV6_STR_LEN] = { 0 };
             inet_ntop(AF_INET6, &addr->sin6_addr, ip, sizeof(ip));
             host = ip;
         }
@@ -557,7 +553,7 @@ bool ConnectionExec::NetHandleExec::ExecGetAddressesByName(GetAddressByNameConte
     return true;
 }
 
-napi_value ConnectionExec::NetHandleExec::GetAddressesByNameCallback(GetAddressByNameContext *context)
+napi_value ConnectionExec::NetHandleExec::GetAddressesByNameCallback(GetAddressByNameContext* context)
 {
     napi_value addresses = NapiUtils::CreateArray(context->GetEnv(), context->addresses_.size());
     for (uint32_t index = 0; index < context->addresses_.size(); ++index) {
@@ -567,12 +563,12 @@ napi_value ConnectionExec::NetHandleExec::GetAddressesByNameCallback(GetAddressB
     return addresses;
 }
 
-bool ConnectionExec::NetHandleExec::ExecGetAddressByName(GetAddressByNameContext *context)
+bool ConnectionExec::NetHandleExec::ExecGetAddressByName(GetAddressByNameContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
     }
-    addrinfo *res = nullptr;
+    addrinfo* res = nullptr;
     int status = getaddrinfo(context->host_.c_str(), nullptr, nullptr, &res);
     if (status < 0) {
         NETMANAGER_BASE_LOGE("getaddrinfo errno %{public}d %{public}s", errno, strerror(errno));
@@ -584,13 +580,13 @@ bool ConnectionExec::NetHandleExec::ExecGetAddressByName(GetAddressByNameContext
     if (res != nullptr) {
         std::string host;
         if (res->ai_family == AF_INET) {
-            auto addr = reinterpret_cast<sockaddr_in *>(res->ai_addr);
-            char ip[MAX_IPV4_STR_LEN] = {0};
+            auto addr = reinterpret_cast<sockaddr_in*>(res->ai_addr);
+            char ip[MAX_IPV4_STR_LEN] = { 0 };
             inet_ntop(AF_INET, &addr->sin_addr, ip, sizeof(ip));
             host = ip;
         } else if (res->ai_family == AF_INET6) {
-            auto addr = reinterpret_cast<sockaddr_in6 *>(res->ai_addr);
-            char ip[MAX_IPV6_STR_LEN] = {0};
+            auto addr = reinterpret_cast<sockaddr_in6*>(res->ai_addr);
+            char ip[MAX_IPV6_STR_LEN] = { 0 };
             inet_ntop(AF_INET6, &addr->sin6_addr, ip, sizeof(ip));
             host = ip;
         }
@@ -604,7 +600,7 @@ bool ConnectionExec::NetHandleExec::ExecGetAddressByName(GetAddressByNameContext
     return true;
 }
 
-napi_value ConnectionExec::NetHandleExec::GetAddressByNameCallback(GetAddressByNameContext *context)
+napi_value ConnectionExec::NetHandleExec::GetAddressByNameCallback(GetAddressByNameContext* context)
 {
     if (context->addresses_.empty()) {
         return NapiUtils::GetUndefined(context->GetEnv());
@@ -612,7 +608,7 @@ napi_value ConnectionExec::NetHandleExec::GetAddressByNameCallback(GetAddressByN
     return MakeNetAddressJsValue(context->GetEnv(), context->addresses_[0]);
 }
 
-napi_value ConnectionExec::NetHandleExec::MakeNetAddressJsValue(napi_env env, const NetAddress &address)
+napi_value ConnectionExec::NetHandleExec::MakeNetAddressJsValue(napi_env env, const NetAddress& address)
 {
     napi_value obj = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, obj) != napi_object) {
@@ -625,7 +621,7 @@ napi_value ConnectionExec::NetHandleExec::MakeNetAddressJsValue(napi_env env, co
     return obj;
 }
 
-bool ConnectionExec::NetHandleExec::ExecBindSocket(BindSocketContext *context)
+bool ConnectionExec::NetHandleExec::ExecBindSocket(BindSocketContext* context)
 {
     if (!context->IsParseOK()) {
         return false;
@@ -639,34 +635,34 @@ bool ConnectionExec::NetHandleExec::ExecBindSocket(BindSocketContext *context)
     return res == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::NetHandleExec::BindSocketCallback(BindSocketContext *context)
+napi_value ConnectionExec::NetHandleExec::BindSocketCallback(BindSocketContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-void ConnectionExec::NetHandleExec::SetAddressInfo(const char *host, addrinfo *info, NetAddress &address)
+void ConnectionExec::NetHandleExec::SetAddressInfo(const char* host, addrinfo* info, NetAddress& address)
 {
     address.SetAddress(host);
     address.SetFamilyBySaFamily(info->ai_addr->sa_family);
     if (info->ai_addr->sa_family == AF_INET) {
-        auto addr4 = reinterpret_cast<sockaddr_in *>(info->ai_addr);
+        auto addr4 = reinterpret_cast<sockaddr_in*>(info->ai_addr);
         address.SetPort(addr4->sin_port);
     } else if (info->ai_addr->sa_family == AF_INET6) {
-        auto addr6 = reinterpret_cast<sockaddr_in6 *>(info->ai_addr);
+        auto addr6 = reinterpret_cast<sockaddr_in6*>(info->ai_addr);
         address.SetPort(addr6->sin6_port);
     }
 }
 
-bool ConnectionExec::NetConnectionExec::ExecRegister(RegisterContext *context)
+bool ConnectionExec::NetConnectionExec::ExecRegister(RegisterContext* context)
 {
-    EventManager *manager = context->GetManager();
-    auto conn = static_cast<NetConnection *>(manager->GetData());
+    EventManager* manager = context->GetManager();
+    auto conn = static_cast<NetConnection*>(manager->GetData());
     sptr<INetConnCallback> callback = conn->GetObserver();
 
     if (conn->hasNetSpecifier_ && conn->hasTimeout_) {
         sptr<NetSpecifier> specifier = new NetSpecifier(conn->netSpecifier_);
-        int32_t ret = DelayedSingleton<NetConnClient>::GetInstance()->RegisterNetConnCallback(specifier, callback,
-                                                                                              conn->timeout_);
+        int32_t ret = DelayedSingleton<NetConnClient>::GetInstance()->RegisterNetConnCallback(
+            specifier, callback, conn->timeout_);
         NETMANAGER_BASE_LOGI("Register result hasNetSpecifier_ and hasTimeout_ %{public}d", ret);
         context->SetErrorCode(ret);
         return ret == NETMANAGER_SUCCESS;
@@ -686,15 +682,15 @@ bool ConnectionExec::NetConnectionExec::ExecRegister(RegisterContext *context)
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::NetConnectionExec::RegisterCallback(RegisterContext *context)
+napi_value ConnectionExec::NetConnectionExec::RegisterCallback(RegisterContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-bool ConnectionExec::NetConnectionExec::ExecUnregister(UnregisterContext *context)
+bool ConnectionExec::NetConnectionExec::ExecUnregister(UnregisterContext* context)
 {
-    EventManager *manager = context->GetManager();
-    auto conn = static_cast<NetConnection *>(manager->GetData());
+    EventManager* manager = context->GetManager();
+    auto conn = static_cast<NetConnection*>(manager->GetData());
     sptr<INetConnCallback> callback = conn->GetObserver();
 
     int32_t ret = DelayedSingleton<NetConnClient>::GetInstance()->UnregisterNetConnCallback(callback);
@@ -703,12 +699,12 @@ bool ConnectionExec::NetConnectionExec::ExecUnregister(UnregisterContext *contex
     return ret == NETMANAGER_SUCCESS;
 }
 
-napi_value ConnectionExec::NetConnectionExec::UnregisterCallback(RegisterContext *context)
+napi_value ConnectionExec::NetConnectionExec::UnregisterCallback(RegisterContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-void ConnectionExec::FillLinkAddress(napi_env env, napi_value connectionProperties, NetLinkInfo *linkInfo)
+void ConnectionExec::FillLinkAddress(napi_env env, napi_value connectionProperties, NetLinkInfo* linkInfo)
 {
     if (!linkInfo->netAddrList_.empty() && linkInfo->netAddrList_.size() <= MAX_ARRAY_LENGTH) {
         napi_value linkAddresses =
@@ -729,7 +725,7 @@ void ConnectionExec::FillLinkAddress(napi_env env, napi_value connectionProperti
     }
 }
 
-void ConnectionExec::FillRouoteList(napi_env env, napi_value connectionProperties, NetLinkInfo *linkInfo)
+void ConnectionExec::FillRouoteList(napi_env env, napi_value connectionProperties, NetLinkInfo* linkInfo)
 {
     if (!linkInfo->routeList_.empty() && linkInfo->routeList_.size() <= MAX_ARRAY_LENGTH) {
         napi_value routes = NapiUtils::CreateArray(env, std::min(linkInfo->routeList_.size(), MAX_ARRAY_LENGTH));
@@ -757,7 +753,7 @@ void ConnectionExec::FillRouoteList(napi_env env, napi_value connectionPropertie
     }
 }
 
-void ConnectionExec::FillDns(napi_env env, napi_value connectionProperties, NetLinkInfo *linkInfo)
+void ConnectionExec::FillDns(napi_env env, napi_value connectionProperties, NetLinkInfo* linkInfo)
 {
     if (!linkInfo->dnsList_.empty() && linkInfo->dnsList_.size() <= MAX_ARRAY_LENGTH) {
         napi_value dnsList = NapiUtils::CreateArray(env, std::min(linkInfo->dnsList_.size(), MAX_ARRAY_LENGTH));

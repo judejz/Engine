@@ -16,7 +16,6 @@
 
 #include "http_proxy.h"
 
-
 namespace OHOS {
 namespace NetManagerStandard {
 using namespace testing::ext;
@@ -39,7 +38,7 @@ void NetProxyFromStringTest::TearDown() {}
 
 HWTEST_F(NetProxyFromStringTest, ProxyToStringAndFromString001, TestSize.Level1)
 {
-    HttpProxy proxy {"192.168.1.1", 8080, {}};
+    HttpProxy proxy { "192.168.1.1", 8080, {} };
     auto proxyStr = proxy.ToString();
     auto newProxyOpt = HttpProxy::FromString(proxyStr);
     ASSERT_TRUE(newProxyOpt.has_value());
@@ -48,7 +47,7 @@ HWTEST_F(NetProxyFromStringTest, ProxyToStringAndFromString001, TestSize.Level1)
 
 HWTEST_F(NetProxyFromStringTest, ProxyToStringAndFromString002, TestSize.Level1)
 {
-    HttpProxy proxy {"192.168.33.15", 8081, {"fake.domen", "another.domen"}};
+    HttpProxy proxy { "192.168.33.15", 8081, { "fake.domen", "another.domen" } };
     auto proxyStr = proxy.ToString();
     auto newProxyOpt = HttpProxy::FromString(proxyStr);
     ASSERT_TRUE(newProxyOpt.has_value());
@@ -77,7 +76,7 @@ HWTEST_F(NetProxyFromStringTest, WithoutDomain, TestSize.Level1)
 {
     auto newProxyOpt = HttpProxy::FromString("\t0\t");
     ASSERT_TRUE(newProxyOpt.has_value());
-    auto proxy = HttpProxy{"", 0, {}};
+    auto proxy = HttpProxy { "", 0, {} };
     ASSERT_EQ(*newProxyOpt, proxy);
 }
 
@@ -85,7 +84,7 @@ HWTEST_F(NetProxyFromStringTest, ExclusionList001, TestSize.Level1)
 {
     auto newProxyOpt = HttpProxy::FromString("fake.domain\t0\texclude.this");
     ASSERT_TRUE(newProxyOpt.has_value());
-    auto proxy = HttpProxy{"fake.domain", 0, {"exclude.this"}};
+    auto proxy = HttpProxy { "fake.domain", 0, { "exclude.this" } };
     ASSERT_EQ(*newProxyOpt, proxy);
 }
 
@@ -93,7 +92,7 @@ HWTEST_F(NetProxyFromStringTest, ExclusionList002, TestSize.Level1)
 {
     auto newProxyOpt = HttpProxy::FromString("fake.domain\t0\texclude.this");
     ASSERT_TRUE(newProxyOpt.has_value());
-    auto proxy = HttpProxy{"fake.domain", 0, {"exclude.this"}};
+    auto proxy = HttpProxy { "fake.domain", 0, { "exclude.this" } };
     ASSERT_EQ(*newProxyOpt, proxy);
 }
 
@@ -101,7 +100,7 @@ HWTEST_F(NetProxyFromStringTest, ExclusionList003, TestSize.Level1)
 {
     auto newProxyOpt = HttpProxy::FromString("fake.domain\t0\texclude.this,and.this");
     ASSERT_TRUE(newProxyOpt.has_value());
-    auto proxy = HttpProxy{"fake.domain", 0, {"exclude.this", "and.this"}};
+    auto proxy = HttpProxy { "fake.domain", 0, { "exclude.this", "and.this" } };
     ASSERT_EQ(*newProxyOpt, proxy);
 }
 
@@ -109,7 +108,7 @@ HWTEST_F(NetProxyFromStringTest, ExclusionList004, TestSize.Level1)
 {
     auto newProxyOpt = HttpProxy::FromString("fake.domain\t0\texclude.this,and.this,");
     ASSERT_TRUE(newProxyOpt.has_value());
-    auto proxy = HttpProxy{"fake.domain", 0, {"exclude.this", "and.this"}};
+    auto proxy = HttpProxy { "fake.domain", 0, { "exclude.this", "and.this" } };
     ASSERT_EQ(*newProxyOpt, proxy);
 }
 

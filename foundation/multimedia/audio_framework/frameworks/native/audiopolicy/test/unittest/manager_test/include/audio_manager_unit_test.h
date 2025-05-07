@@ -43,29 +43,27 @@ class AudioManagerCallbackImpl : public AudioManagerCallback {
 public:
     AudioManagerCallbackImpl() {}
     ~AudioManagerCallbackImpl() {}
-    void OnInterrupt(const InterruptAction &interruptAction) override {}
+    void OnInterrupt(const InterruptAction& interruptAction) override {}
 };
 
 class AudioManagerAvailableDeviceChangeCallbackImpl : public AudioManagerAvailableDeviceChangeCallback {
 public:
     AudioManagerAvailableDeviceChangeCallbackImpl() {}
     ~AudioManagerAvailableDeviceChangeCallbackImpl() {}
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage,
-        const DeviceChangeAction &deviceChangeAction) override {}
+    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction) override {}
 };
 
 class AudioDistributedRoutingRoleCallbackTest : public AudioDistributedRoutingRoleCallback {
 public:
     AudioDistributedRoutingRoleCallbackTest() {}
     ~AudioDistributedRoutingRoleCallbackTest() {}
-    void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor *descriptor,
-        const CastType type) override {}
+    void OnDistributedRoutingRoleChange(const AudioDeviceDescriptor* descriptor, const CastType type) override {}
 };
 
 class AudioFocusInfoChangeCallbackTest : public AudioFocusInfoChangeCallback {
 public:
     ~AudioFocusInfoChangeCallbackTest() = default;
-    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) override;
+    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) override;
 };
 } // namespace AudioStandard
 } // namespace OHOS

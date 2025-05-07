@@ -16,13 +16,14 @@
 #ifndef DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H
 #define DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H
 
-# include <iostream>
+#include <iostream>
 
 namespace OHOS {
-template <typename T>
+template<typename T>
 class sptr {
 private:
     T* ptr;
+
 public:
     sptr(T* p) : ptr(p) {}
     ~sptr()
@@ -54,6 +55,6 @@ public:
 namespace NativeRdb {
 __attribute__((visibility("default"))) int gettid();
 }
-}
+} // namespace OHOS
 
-#endif //DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H
+#endif // DISTRIBUTEDDATAMGR_RELATIONAL_STORE_MOCK_H

@@ -18,7 +18,7 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticCommonNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticCommonNapi" };
 }
 
 namespace OHOS {
@@ -35,12 +35,12 @@ void AudioHapticCommonNapi::ThrowError(napi_env env, int32_t code)
     napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
 }
 
-void AudioHapticCommonNapi::ThrowError(napi_env env, int32_t code, const std::string &errMessage)
+void AudioHapticCommonNapi::ThrowError(napi_env env, int32_t code, const std::string& errMessage)
 {
     napi_throw_error(env, (std::to_string(code)).c_str(), errMessage.c_str());
 }
 
-std::string AudioHapticCommonNapi::GetMessageByCode(int32_t &code)
+std::string AudioHapticCommonNapi::GetMessageByCode(int32_t& code)
 {
     std::string errMessage;
     switch (code) {
@@ -73,7 +73,7 @@ std::string AudioHapticCommonNapi::GetStringArgument(napi_env env, napi_value va
     size_t bufLength = 0;
     napi_status status = napi_get_value_string_utf8(env, value, nullptr, 0, &bufLength);
     if (status == napi_ok && bufLength > 0 && bufLength < PATH_MAX) {
-        char *buffer = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+        char* buffer = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
         CHECK_AND_RETURN_RET_LOG(buffer != nullptr, strValue, "GetStringArgument: no memory");
         status = napi_get_value_string_utf8(env, value, buffer, bufLength + 1, &bufLength);
         if (status == napi_ok) {

@@ -44,18 +44,29 @@
 
 namespace OHOS {
 namespace Bpf {
-static constexpr const char *SECTION_NAMES[] = {
-    "kprobe/", "kretprobe/", "tracepoint/", "raw_tracepoint/", "xdp",        "perf_event/",       "socket",
-    "cgroup/", "sockops",    "sk_skb",      "sk_msg",          "cgroup_skb", "xdp_packet_parser",
+static constexpr const char* SECTION_NAMES[] = {
+    "kprobe/",
+    "kretprobe/",
+    "tracepoint/",
+    "raw_tracepoint/",
+    "xdp",
+    "perf_event/",
+    "socket",
+    "cgroup/",
+    "sockops",
+    "sk_skb",
+    "sk_msg",
+    "cgroup_skb",
+    "xdp_packet_parser",
 };
 
 static constexpr struct {
-    const char *event;
+    const char* event;
     bpf_prog_type progType;
 } PROG_TYPES[] = {
-    {"socket", BPF_PROG_TYPE_SOCKET_FILTER},
-    {"cgroup_skb", BPF_PROG_TYPE_CGROUP_SKB},
-    {"xdp_packet_parser", BPF_PROG_TYPE_XDP},
+    { "socket", BPF_PROG_TYPE_SOCKET_FILTER },
+    { "cgroup_skb", BPF_PROG_TYPE_CGROUP_SKB },
+    { "xdp_packet_parser", BPF_PROG_TYPE_XDP },
 };
 
 enum ELfLoadError {
@@ -90,7 +101,7 @@ struct BpfMapData {
 
     int32_t fd;
     std::string name;
-    BpfLoadMapDef def{};
+    BpfLoadMapDef def {};
 };
 
 class BpfLoader {
@@ -118,7 +129,7 @@ private:
 
     bool SetRlimit();
 
-    bool IsMouted(const std::string &dir);
+    bool IsMouted(const std::string& dir);
 
     bool MountFs();
 
@@ -128,19 +139,19 @@ private:
 
     bool CreateMaps();
 
-    bool ApplyRelocation(bpf_insn *insn, ELFIO::section *section);
+    bool ApplyRelocation(bpf_insn* insn, ELFIO::section* section);
 
-    bool LoadProg(const std::string &event, const bpf_insn *insn, size_t insnCnt);
+    bool LoadProg(const std::string& event, const bpf_insn* insn, size_t insnCnt);
 
     bool ParseRelocation();
 
     bool LoadProgs();
 
-    int32_t BpfCreateMapNode(const BpfMapData &map);
+    int32_t BpfCreateMapNode(const BpfMapData& map);
 
-    int32_t BpfLoadProgram(bpf_prog_type type, const bpf_insn *insns, size_t insnsCnt);
+    int32_t BpfLoadProgram(bpf_prog_type type, const bpf_insn* insns, size_t insnsCnt);
 
-    bpf_prog_type ConvertEventToProgType(const std::string &event);
+    bpf_prog_type ConvertEventToProgType(const std::string& event);
 
     std::string path_;
     ELFIO::elfio elfIo_;

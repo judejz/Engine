@@ -25,7 +25,6 @@ namespace Rosen {
 
 RSSurfaceOhosRaster::RSSurfaceOhosRaster(const sptr<Surface>& producer) : RSSurfaceOhos(producer) {}
 
-
 void RSSurfaceOhosRaster::SetSurfaceBufferUsage(uint64_t usage)
 {
     bufferUsage_ = usage;
@@ -36,8 +35,8 @@ void RSSurfaceOhosRaster::SetSurfacePixelFormat(int32_t pixelFormat)
     pixelFormat_ = pixelFormat;
 }
 
-std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosRaster::RequestFrame(int32_t width, int32_t height,
-    uint64_t uiTimestamp, bool useAFBC, bool isProtected)
+std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosRaster::RequestFrame(
+    int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC, bool isProtected)
 {
     if (producer_ == nullptr) {
         ROSEN_LOGE("RSSurfaceOhosRaster::RequestFrame, producer is nullptr");
@@ -70,13 +69,13 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosRaster::RequestFrame(int32_t width,
 
 void RSSurfaceOhosRaster::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
 {
-    auto frameOhosRaster =  static_cast<RSSurfaceFrameOhosRaster *>(frame.get());
+    auto frameOhosRaster = static_cast<RSSurfaceFrameOhosRaster*>(frame.get());
     if (frameOhosRaster == nullptr || frameOhosRaster->GetBuffer() == nullptr) {
         RS_LOGE("RSSurfaceOhosRaster::SetUiTimeStamp: buffer is nullptr");
         return;
     }
 
-    struct timespec curTime = {0, 0};
+    struct timespec curTime = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &curTime);
     // 1000000000 is used for transfer second to nsec
     uint64_t duration = static_cast<uint64_t>(curTime.tv_sec) * 1000000000 + static_cast<uint64_t>(curTime.tv_nsec);

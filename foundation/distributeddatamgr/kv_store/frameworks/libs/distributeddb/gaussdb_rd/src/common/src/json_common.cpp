@@ -20,7 +20,7 @@
 #include "rd_log_print.h"
 
 namespace DocumentDB {
-ValueObject JsonCommon::GetValueInSameLevel(JsonObject &node, const std::string &field)
+ValueObject JsonCommon::GetValueInSameLevel(JsonObject& node, const std::string& field)
 {
     while (!node.IsNull()) {
         if (node.GetItemField() == field) {
@@ -36,7 +36,7 @@ ValueObject JsonCommon::GetValueInSameLevel(JsonObject &node, const std::string 
     return ValueObject();
 }
 
-ValueObject JsonCommon::GetValueInSameLevel(JsonObject &node, const std::string &field, bool &isFieldExist)
+ValueObject JsonCommon::GetValueInSameLevel(JsonObject& node, const std::string& field, bool& isFieldExist)
 {
     while (!node.IsNull()) {
         if (node.GetItemField() == field) {
@@ -55,7 +55,7 @@ ValueObject JsonCommon::GetValueInSameLevel(JsonObject &node, const std::string 
     return ValueObject();
 }
 
-void JsonCommon::CheckLeafNode(const JsonObject &node, std::vector<ValueObject> &leafValue)
+void JsonCommon::CheckLeafNode(const JsonObject& node, std::vector<ValueObject>& leafValue)
 {
     if (node.GetChild().IsNull()) {
         ValueObject itemValue = node.GetItemValue();
@@ -71,7 +71,7 @@ void JsonCommon::CheckLeafNode(const JsonObject &node, std::vector<ValueObject> 
     }
 }
 
-std::vector<ValueObject> JsonCommon::GetLeafValue(const JsonObject &node)
+std::vector<ValueObject> JsonCommon::GetLeafValue(const JsonObject& node)
 {
     std::vector<ValueObject> leafValue;
     if (node.IsNull()) {
@@ -82,7 +82,7 @@ std::vector<ValueObject> JsonCommon::GetLeafValue(const JsonObject &node)
     return leafValue;
 }
 
-bool JsonCommon::CheckNode(JsonObject &node)
+bool JsonCommon::CheckNode(JsonObject& node)
 {
     std::queue<JsonObject> jsonQueue;
     jsonQueue.push(node);
@@ -123,12 +123,12 @@ bool JsonCommon::CheckNode(JsonObject &node)
     return true;
 }
 
-bool JsonCommon::CheckJsonField(JsonObject &jsonObj)
+bool JsonCommon::CheckJsonField(JsonObject& jsonObj)
 {
     return CheckNode(jsonObj);
 }
 
-bool JsonCommon::CheckProjectionNode(JsonObject &node, bool isFirstLevel, int &errCode)
+bool JsonCommon::CheckProjectionNode(JsonObject& node, bool isFirstLevel, int& errCode)
 {
     std::queue<JsonObject> jsonQueue;
     jsonQueue.push(node);
@@ -169,14 +169,14 @@ bool JsonCommon::CheckProjectionNode(JsonObject &node, bool isFirstLevel, int &e
     return true;
 }
 
-bool JsonCommon::CheckProjectionField(JsonObject &jsonObj, int &errCode)
+bool JsonCommon::CheckProjectionField(JsonObject& jsonObj, int& errCode)
 {
     bool isFirstLevel = true;
     return CheckProjectionNode(jsonObj, isFirstLevel, errCode);
 }
 
 namespace {
-int SplitFieldName(const std::string &fieldName, std::vector<std::string> &allFieldsName, int &insertCount)
+int SplitFieldName(const std::string& fieldName, std::vector<std::string>& allFieldsName, int& insertCount)
 {
     std::string tempParseName;
     std::string priFieldName = fieldName;
@@ -198,8 +198,8 @@ int SplitFieldName(const std::string &fieldName, std::vector<std::string> &allFi
 }
 } // namespace
 
-int JsonCommon::ParseNode(JsonObject &node, std::vector<std::string> singlePath,
-    std::vector<std::vector<std::string>> &resultPath, bool isFirstLevel)
+int JsonCommon::ParseNode(JsonObject& node, std::vector<std::string> singlePath,
+    std::vector<std::vector<std::string>>& resultPath, bool isFirstLevel)
 {
     while (!node.IsNull()) {
         int insertCount = 0;
@@ -233,7 +233,7 @@ int JsonCommon::ParseNode(JsonObject &node, std::vector<std::string> singlePath,
     return E_OK;
 }
 
-std::vector<std::vector<std::string>> JsonCommon::ParsePath(const JsonObject &root, int &errCode)
+std::vector<std::vector<std::string>> JsonCommon::ParsePath(const JsonObject& root, int& errCode)
 {
     std::vector<std::vector<std::string>> resultPath;
     JsonObject projectionJson = root.GetChild();
@@ -243,13 +243,13 @@ std::vector<std::vector<std::string>> JsonCommon::ParsePath(const JsonObject &ro
 }
 
 namespace {
-JsonFieldPath SplitePath(const JsonFieldPath &path, bool &isCollapse)
+JsonFieldPath SplitePath(const JsonFieldPath& path, bool& isCollapse)
 {
     if (path.size() != 1) { // only first level has collapse field
         return path;
     }
     JsonFieldPath splitPath;
-    const std::string &str = path[0];
+    const std::string& str = path[0];
     size_t start = 0;
     size_t end = 0;
     while ((end = str.find('.', start)) != std::string::npos) {
@@ -263,13 +263,13 @@ JsonFieldPath SplitePath(const JsonFieldPath &path, bool &isCollapse)
     return splitPath;
 }
 
-JsonFieldPath ExpendPathForField(const JsonFieldPath &path, bool &isCollapse)
+JsonFieldPath ExpendPathForField(const JsonFieldPath& path, bool& isCollapse)
 {
     JsonFieldPath splitPath;
     if (path.empty()) {
         return path;
     }
-    const std::string &str = path.back();
+    const std::string& str = path.back();
     size_t start = 0;
     size_t end = 0;
     while ((end = str.find('.', start)) != std::string::npos) {
@@ -286,8 +286,8 @@ JsonFieldPath ExpendPathForField(const JsonFieldPath &path, bool &isCollapse)
     return splitPath;
 }
 
-void JsonObjectIterator(const JsonObject &obj, const JsonFieldPath &path,
-    std::function<bool(const JsonFieldPath &path, const JsonObject &father, const JsonObject &item)> AppendFoo)
+void JsonObjectIterator(const JsonObject& obj, const JsonFieldPath& path,
+    std::function<bool(const JsonFieldPath& path, const JsonObject& father, const JsonObject& item)> AppendFoo)
 {
     JsonObject child = obj.GetChild();
     while (!child.IsNull()) {
@@ -300,8 +300,8 @@ void JsonObjectIterator(const JsonObject &obj, const JsonFieldPath &path,
     }
 }
 
-void JsonObjectIterator(const JsonObject &obj, JsonFieldPath path,
-    std::function<bool(JsonFieldPath &path, const JsonObject &item)> matchFoo)
+void JsonObjectIterator(const JsonObject& obj, JsonFieldPath path,
+    std::function<bool(JsonFieldPath& path, const JsonObject& item)> matchFoo)
 {
     JsonObject child = obj.GetChild();
     while (!child.IsNull()) {
@@ -314,15 +314,13 @@ void JsonObjectIterator(const JsonObject &obj, JsonFieldPath path,
     }
 }
 
-bool IsNumber(const std::string &str)
+bool IsNumber(const std::string& str)
 {
-    return std::all_of(str.begin(), str.end(), [](char c) {
-        return std::isdigit(c);
-    });
+    return std::all_of(str.begin(), str.end(), [](char c) { return std::isdigit(c); });
 }
 
-bool AddSpliteHitField(const JsonObject &src, const JsonObject &item, JsonFieldPath &hitPath,
-    JsonFieldPath &abandonPath, int &externErrCode)
+bool AddSpliteHitField(const JsonObject& src, const JsonObject& item, JsonFieldPath& hitPath,
+    JsonFieldPath& abandonPath, int& externErrCode)
 {
     if (hitPath.empty()) {
         return true;
@@ -362,7 +360,7 @@ bool AddSpliteHitField(const JsonObject &src, const JsonObject &item, JsonFieldP
     return false;
 }
 
-bool AddSpliteField(const JsonObject &src, const JsonObject &item, const JsonFieldPath &itemPath, int &externErrCode)
+bool AddSpliteField(const JsonObject& src, const JsonObject& item, const JsonFieldPath& itemPath, int& externErrCode)
 {
     int errCode = E_OK;
     JsonFieldPath abandonPath;
@@ -410,8 +408,8 @@ bool AddSpliteField(const JsonObject &src, const JsonObject &item, const JsonFie
     return false;
 }
 
-bool JsonValueReplace(const JsonObject &src, const JsonFieldPath &fatherPath, const JsonObject &father,
-    const JsonObject &item, int &externErrCode)
+bool JsonValueReplace(const JsonObject& src, const JsonFieldPath& fatherPath, const JsonObject& father,
+    const JsonObject& item, int& externErrCode)
 {
     int errCode = E_OK;
     JsonFieldPath granPaPath = fatherPath;
@@ -451,8 +449,8 @@ bool JsonValueReplace(const JsonObject &src, const JsonFieldPath &fatherPath, co
     return true;
 }
 
-bool JsonNodeReplace(const JsonObject &src, const JsonFieldPath &itemPath, const JsonObject &father,
-    const JsonObject &item, int &externErrCode)
+bool JsonNodeReplace(const JsonObject& src, const JsonFieldPath& itemPath, const JsonObject& father,
+    const JsonObject& item, int& externErrCode)
 {
     int errCode = E_OK;
     JsonFieldPath fatherPath = itemPath;
@@ -500,8 +498,8 @@ bool JsonNodeReplace(const JsonObject &src, const JsonFieldPath &itemPath, const
     return true;
 }
 
-bool JsonNodeAppend(const JsonObject &src, const JsonFieldPath &path, const JsonObject &father, const JsonObject &item,
-    int &externErrCode)
+bool JsonNodeAppend(const JsonObject& src, const JsonFieldPath& path, const JsonObject& father, const JsonObject& item,
+    int& externErrCode)
 {
     bool isCollapse = false;
     JsonFieldPath itemPath = ExpendPathForField(path, isCollapse);
@@ -540,12 +538,12 @@ bool JsonNodeAppend(const JsonObject &src, const JsonFieldPath &path, const Json
 }
 } // namespace
 
-int JsonCommon::Append(const JsonObject &src, const JsonObject &add, bool isReplace)
+int JsonCommon::Append(const JsonObject& src, const JsonObject& add, bool isReplace)
 {
     int externErrCode = E_OK;
     JsonObjectIterator(add, {},
-        [&src, &externErrCode, &isReplace](const JsonFieldPath &path,
-            const JsonObject &father, const JsonObject &item) {
+        [&src, &externErrCode, &isReplace](
+            const JsonFieldPath& path, const JsonObject& father, const JsonObject& item) {
             bool isCollapse = false; // Whether there is a path generated by the dot operator, such as t1.t2.t3
             JsonFieldPath itemPath = ExpendPathForField(path, isCollapse);
             if (src.IsFieldExists(itemPath)) {
@@ -573,7 +571,7 @@ int JsonCommon::Append(const JsonObject &src, const JsonObject &add, bool isRepl
     return externErrCode;
 }
 
-bool JsonCommon::isValueEqual(const ValueObject &srcValue, const ValueObject &targetValue)
+bool JsonCommon::isValueEqual(const ValueObject& srcValue, const ValueObject& targetValue)
 {
     if (srcValue.GetValueType() == targetValue.GetValueType()) {
         switch (srcValue.GetValueType()) {
@@ -590,7 +588,7 @@ bool JsonCommon::isValueEqual(const ValueObject &srcValue, const ValueObject &ta
     return false;
 }
 
-bool JsonCommon::IsArrayMatch(const JsonObject &src, const JsonObject &target, int &isAlreadyMatched)
+bool JsonCommon::IsArrayMatch(const JsonObject& src, const JsonObject& target, int& isAlreadyMatched)
 {
     JsonObject srcChild = src.GetChild();
     JsonObject targetObj = target;
@@ -608,8 +606,8 @@ bool JsonCommon::IsArrayMatch(const JsonObject &src, const JsonObject &target, i
     return isMatch;
 }
 
-bool JsonCommon::IsObjectItemMatch(const JsonObject &srcItem, const JsonObject &item, int &isAlreadyMatched,
-    bool &isCollapse, int &isMatchFlag)
+bool JsonCommon::IsObjectItemMatch(
+    const JsonObject& srcItem, const JsonObject& item, int& isAlreadyMatched, bool& isCollapse, int& isMatchFlag)
 {
     if (srcItem.GetType() == JsonObject::Type::JSON_ARRAY && item.GetType() == JsonObject::Type::JSON_ARRAY &&
         !isAlreadyMatched) {
@@ -642,8 +640,8 @@ bool JsonCommon::IsObjectItemMatch(const JsonObject &srcItem, const JsonObject &
     return true; // Both array or object
 }
 
-bool JsonCommon::JsonEqualJudge(const JsonFieldPath &itemPath, const JsonObject &src, const JsonObject &item,
-    bool &isCollapse, int &isMatchFlag)
+bool JsonCommon::JsonEqualJudge(
+    const JsonFieldPath& itemPath, const JsonObject& src, const JsonObject& item, bool& isCollapse, int& isMatchFlag)
 {
     int errCode = E_OK;
     JsonObject srcItem = src.FindItemPowerMode(itemPath, errCode);
@@ -671,11 +669,11 @@ bool JsonCommon::JsonEqualJudge(const JsonFieldPath &itemPath, const JsonObject 
     return IsObjectItemMatch(srcItem, item, isAlreadyMatched, isCollapse, isMatchFlag);
 }
 
-bool JsonCommon::IsJsonNodeMatch(const JsonObject &src, const JsonObject &target, int &errCode)
+bool JsonCommon::IsJsonNodeMatch(const JsonObject& src, const JsonObject& target, int& errCode)
 {
     errCode = E_OK;
     int isMatchFlag = true;
-    JsonObjectIterator(target, {}, [&src, &isMatchFlag, &errCode](const JsonFieldPath &path, const JsonObject &item) {
+    JsonObjectIterator(target, {}, [&src, &isMatchFlag, &errCode](const JsonFieldPath& path, const JsonObject& item) {
         int isAlreadyMatched = 0;
         bool isCollapse = false;
         if (isMatchFlag == false) {

@@ -71,5 +71,5 @@ std::shared_ptr<Filter> FilterFactory::GetFilter(std::string filterType)
     }
     return nullptr;
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

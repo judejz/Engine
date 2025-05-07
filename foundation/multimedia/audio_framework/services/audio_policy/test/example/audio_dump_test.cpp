@@ -29,13 +29,13 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace AudioDumpTest {
-    const int FIRST_ARG = 1;
-    const int SECOND_ARG = 2;
-}
+const int FIRST_ARG = 1;
+const int SECOND_ARG = 2;
+} // namespace AudioDumpTest
 
 const string AudioDumpKey = "PCM_DUMP";
 const string AudioDumpType = "R_AND_D";
-const set<string> SupportInput = {"0", "1"};
+const set<string> SupportInput = { "0", "1" };
 
 static void PrintUsage(void)
 {
@@ -56,17 +56,17 @@ static bool IsSupportInputArgs(string& input)
 
 static void AudioDumpCmd(int opt)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     vector<pair<string, string>> kvpairs;
     if (opt) {
-        kvpairs.push_back({AudioDumpType, "true"});
+        kvpairs.push_back({ AudioDumpType, "true" });
     } else {
-        kvpairs.push_back({AudioDumpType, "false"});
+        kvpairs.push_back({ AudioDumpType, "false" });
     }
     audioSystemMgr->SetExtraParameters(AudioDumpKey, kvpairs);
 }
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     int opt = 0;
     if (argc < AudioDumpTest::SECOND_ARG) {

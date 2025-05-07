@@ -22,10 +22,10 @@
 #include "net_conn_callback_observer.h"
 
 namespace OHOS::NetManagerStandard {
-RegisterContext::RegisterContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
+RegisterContext::RegisterContext(napi_env env, EventManager* manager) : BaseContext(env, manager)
 {
     if (manager) {
-        auto conn = static_cast<NetConnection *>(manager->GetData());
+        auto conn = static_cast<NetConnection*>(manager->GetData());
         if (conn) {
             callback_ = conn->GetObserver();
             conn_ = *conn;
@@ -43,7 +43,7 @@ NetConnection RegisterContext::GetConn()
     return conn_;
 }
 
-void RegisterContext::ParseParams(napi_value *params, size_t paramsCount)
+void RegisterContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -56,7 +56,7 @@ void RegisterContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool RegisterContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool RegisterContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         return true;

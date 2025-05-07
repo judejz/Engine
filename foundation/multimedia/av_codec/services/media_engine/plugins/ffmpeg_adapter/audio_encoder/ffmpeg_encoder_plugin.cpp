@@ -32,29 +32,29 @@ using namespace OHOS::Media::Plugins;
 using namespace OHOS::Media::Plugins::Ffmpeg;
 using namespace OHOS::MediaAVCodec;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "FFmpegEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "FFmpegEncoderPlugin" };
 
 std::vector<std::string_view> codecVec = {
     AVCodecCodecName::AUDIO_ENCODER_AAC_NAME,
     AVCodecCodecName::AUDIO_ENCODER_FLAC_NAME,
 };
 
-void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap);
+void SetDefinition(size_t index, CodecPluginDef& definition, Capability& cap);
 
-void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap)
+void SetDefinition(size_t index, CodecPluginDef& definition, Capability& cap)
 {
     switch (index) {
         case 0: // 0:aac
             cap.SetMime(MimeType::AUDIO_AAC);
             definition.name = AVCodecCodecName::AUDIO_ENCODER_AAC_NAME;
-            definition.SetCreator([](const std::string &name) -> std::shared_ptr<CodecPlugin> {
+            definition.SetCreator([](const std::string& name) -> std::shared_ptr<CodecPlugin> {
                 return std::make_shared<FFmpegAACEncoderPlugin>(name);
             });
             break;
         case 1: // 1:flac
             cap.SetMime(MimeType::AUDIO_FLAC);
             definition.name = AVCodecCodecName::AUDIO_ENCODER_FLAC_NAME;
-            definition.SetCreator([](const std::string &name) -> std::shared_ptr<CodecPlugin> {
+            definition.SetCreator([](const std::string& name) -> std::shared_ptr<CodecPlugin> {
                 return std::make_shared<FFmpegFlacEncoderPlugin>(name);
             });
             break;
@@ -63,7 +63,7 @@ void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap)
     }
 }
 
-Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register> &reg)
+Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
 {
     for (size_t i = 0; i < codecVec.size(); i++) {
         CodecPluginDef definition;

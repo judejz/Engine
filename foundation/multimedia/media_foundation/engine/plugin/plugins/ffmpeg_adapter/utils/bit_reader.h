@@ -31,20 +31,18 @@ public:
 
     BitReader(const uint8_t* begin, const uint8_t* end);
 
-    template <typename T>
+    template<typename T>
     BitReader(const T* buffer, size_t bufferSize) : BitReader(buffer, buffer + bufferSize)
-    {
-    }
+    {}
 
-    template <typename T>
+    template<typename T>
     BitReader(const T* begin, const T* end)
         : BitReader(reinterpret_cast<const uint8_t*>(begin), reinterpret_cast<const uint8_t*>(end)) // NOLINT: cast
-    {
-    }
+    {}
 
     ~BitReader();
 
-    template <typename T, typename std::enable_if<std::is_unsigned<T>::value, bool>::type = true>
+    template<typename T, typename std::enable_if<std::is_unsigned<T>::value, bool>::type = true>
     bool ReadBits(uint8_t bits, T& val)
     {
         if (GetAvailableBits() < bits) {
@@ -74,20 +72,20 @@ public:
 
     bool SeekTo(size_t bitPos);
 
-    template <typename T>
+    template<typename T>
     bool PeekBits(uint8_t bits, T& val)
     {
         auto tmp = *this;
         return tmp.ReadBits<T>(bits, val);
     }
 
-    template <typename T>
+    template<typename T>
     void Reset(const T* buffer, size_t bufferSize)
     {
         Reset(buffer, buffer + bufferSize);
     }
 
-    template <typename T>
+    template<typename T>
     void Reset(const T* begin, const T* end)
     {
         Reset(reinterpret_cast<const uint8_t*>(begin), reinterpret_cast<const uint8_t*>(end)); // NOLINT: cast
@@ -99,7 +97,7 @@ private:
     const uint8_t* begin_;
     const uint8_t* cur_;
     const uint8_t* end_;
-    uint8_t availBits_{8};
+    uint8_t availBits_ { 8 };
 };
 } // namespace Ffmpeg
 } // namespace Plugin

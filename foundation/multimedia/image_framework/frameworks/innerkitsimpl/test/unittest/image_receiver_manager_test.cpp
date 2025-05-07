@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include <gtest/gtest.h>
 #include <fstream>
 #include <surface.h>
@@ -75,12 +75,12 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager002, TestSize.Level3)
 HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager003 start";
-    auto iva = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    auto iva = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ImageReceiverManager& imageReceiverManager = ImageReceiverManager::getInstance();
     std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
-    std::string surfaceId = iva->GetReceiverSurface() == nullptr ? "1":
-        std::to_string(iva->GetReceiverSurface()->GetUniqueId());
+    std::string surfaceId =
+        iva->GetReceiverSurface() == nullptr ? "1" : std::to_string(iva->GetReceiverSurface()->GetUniqueId());
     ASSERT_EQ(receiverKey, surfaceId);
     auto surface = imageReceiverManager.getSurfaceByKeyId("");
     bool result = (surface == nullptr);
@@ -96,8 +96,8 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager003, TestSize.Level3)
 HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 start";
-    auto iva = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    auto iva = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ImageReceiverManager& imageReceiverManager = ImageReceiverManager::getInstance();
     std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
     auto surface = imageReceiverManager.getSurfaceByKeyId(receiverKey);
@@ -105,5 +105,5 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager004, TestSize.Level3)
     ASSERT_EQ(result, true);
     GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

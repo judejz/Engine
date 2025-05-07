@@ -31,10 +31,7 @@ constexpr int COPYDIR_DEFAULT_PERM = 0770;
 constexpr int DISMATCH = 0;
 constexpr int MATCH = 1;
 
-enum ModeOfCopyDir {
-    DIRMODE_FILE_COPY_THROW_ERR = 0,
-    DIRMODE_FILE_COPY_REPLACE
-};
+enum ModeOfCopyDir { DIRMODE_FILE_COPY_THROW_ERR = 0, DIRMODE_FILE_COPY_REPLACE };
 
 class CopyDir final {
 public:

@@ -21,8 +21,8 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 constexpr size_t MAX_INTERFACE_CONFIG_SIZE = 16;
-constexpr const char *IFACE_LINK_UP = "up";
-constexpr const char *IFACE_RUNNING = "running";
+constexpr const char* IFACE_LINK_UP = "up";
+constexpr const char* IFACE_RUNNING = "running";
 } // namespace
 
 bool NetInterfaceConfiguration::IsInterfaceUp()
@@ -35,7 +35,7 @@ bool NetInterfaceConfiguration::IsInterfaceRunning()
     return (std::find(flags_.begin(), flags_.end(), IFACE_RUNNING) != flags_.end());
 }
 
-bool NetInterfaceConfiguration::Marshalling(Parcel &parcel) const
+bool NetInterfaceConfiguration::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(ifName_)) {
         return false;
@@ -58,7 +58,7 @@ bool NetInterfaceConfiguration::Marshalling(Parcel &parcel) const
     }
 
     size_t size = 0;
-    for (const auto &flag : flags_) {
+    for (const auto& flag : flags_) {
         if (!parcel.WriteString(flag)) {
             return false;
         }
@@ -70,7 +70,7 @@ bool NetInterfaceConfiguration::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetInterfaceConfiguration::Unmarshalling(Parcel &parcel, NetInterfaceConfiguration &config)
+bool NetInterfaceConfiguration::Unmarshalling(Parcel& parcel, NetInterfaceConfiguration& config)
 {
     if (!parcel.ReadString(config.ifName_)) {
         return false;

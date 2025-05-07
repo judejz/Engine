@@ -45,9 +45,9 @@ constexpr auto PNG_CHUNK_LENGTH_SIZE = 4;
 constexpr auto PNG_CHUNK_TYPE_SIZE = 4;
 constexpr auto PNG_CHUNK_CRC_SIZE = 4;
 constexpr auto PNG_SIGN_SIZE = 8;
-}
+} // namespace
 
-PngExifMetadataAccessor::PngExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
+PngExifMetadataAccessor::PngExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : AbstractExifMetadataAccessor(stream)
 {}
 
@@ -70,13 +70,12 @@ bool PngExifMetadataAccessor::IsPngType() const
     return !memcmp(buf, pngSignature, PNG_SIGN_SIZE);
 }
 
-ssize_t PngExifMetadataAccessor::ReadChunk(DataBuf &buffer) const
+ssize_t PngExifMetadataAccessor::ReadChunk(DataBuf& buffer) const
 {
     return imageStream_->Read(buffer.Data(), buffer.Size());
 }
 
-bool PngExifMetadataAccessor::FindTiffFromText(const DataBuf &data, const std::string chunkType,
-    DataBuf &tiffData)
+bool PngExifMetadataAccessor::FindTiffFromText(const DataBuf& data, const std::string chunkType, DataBuf& tiffData)
 {
     PngImageChunkUtils::TextChunkType txtType;
     if (chunkType == PNG_CHUNK_TEXT) {
@@ -98,7 +97,7 @@ bool PngExifMetadataAccessor::FindTiffFromText(const DataBuf &data, const std::s
     return true;
 }
 
-bool PngExifMetadataAccessor::ProcessExifData(DataBuf &blob, std::string chunkType, uint32_t chunkLength)
+bool PngExifMetadataAccessor::ProcessExifData(DataBuf& blob, std::string chunkType, uint32_t chunkLength)
 {
     DataBuf chunkData(chunkLength);
     if (chunkLength > 0) {
@@ -114,7 +113,7 @@ bool PngExifMetadataAccessor::ProcessExifData(DataBuf &blob, std::string chunkTy
     return true;
 }
 
-bool PngExifMetadataAccessor::ReadBlob(DataBuf &blob)
+bool PngExifMetadataAccessor::ReadBlob(DataBuf& blob)
 {
     if (!imageStream_->IsOpen()) {
         IMAGE_LOGE("The output image stream is not open");
@@ -140,8 +139,8 @@ bool PngExifMetadataAccessor::ReadBlob(DataBuf &blob)
             IMAGE_LOGE("Chunk length is larger than the remaining image size");
             return false;
         }
-        std::string chunkType(reinterpret_cast<const char *>(chunkHead.CData(PNG_CHUNK_LENGTH_SIZE)),
-            PNG_CHUNK_TYPE_SIZE);
+        std::string chunkType(
+            reinterpret_cast<const char*>(chunkHead.CData(PNG_CHUNK_LENGTH_SIZE)), PNG_CHUNK_TYPE_SIZE);
         if (chunkType == PNG_CHUNK_IEND) {
             return false;
         }
@@ -169,7 +168,7 @@ uint32_t PngExifMetadataAccessor::Read()
         IMAGE_LOGD("Failed to read the blob.");
         return ERR_IMAGE_SOURCE_DATA;
     }
-    ExifData *exifData;
+    ExifData* exifData;
     size_t byteOrderPos = TiffParser::FindTiffPos(tiffBuf);
     if (byteOrderPos == std::numeric_limits<size_t>::max()) {
         IMAGE_LOGE("Cannot find TIFF byte order in Exif metadata.");
@@ -185,14 +184,14 @@ uint32_t PngExifMetadataAccessor::Read()
     return SUCCESS;
 }
 
-bool PngExifMetadataAccessor::GetExifEncodedBlob(uint8_t **dataBlob, uint32_t &size)
+bool PngExifMetadataAccessor::GetExifEncodedBlob(uint8_t** dataBlob, uint32_t& size)
 {
     if (this->Get() == nullptr) {
         IMAGE_LOGE("Exif metadata empty");
         return false;
     }
 
-    ExifData *exifData = this->Get()->GetExifData();
+    ExifData* exifData = this->Get()->GetExifData();
     TiffParser::Encode(dataBlob, size, exifData);
 
     if (dataBlob == nullptr || *dataBlob == nullptr) {
@@ -208,7 +207,7 @@ bool PngExifMetadataAccessor::GetExifEncodedBlob(uint8_t **dataBlob, uint32_t &s
     return ((size > 0) && (size <= PNG_CHUNK_DATA_MAX));
 }
 
-bool PngExifMetadataAccessor::WriteData(BufferMetadataStream &bufStream, uint8_t *data, uint32_t size)
+bool PngExifMetadataAccessor::WriteData(BufferMetadataStream& bufStream, uint8_t* data, uint32_t size)
 {
     if (bufStream.Write(data, size) != size) {
         IMAGE_LOGE("Write the bufStream failed");
@@ -217,8 +216,8 @@ bool PngExifMetadataAccessor::WriteData(BufferMetadataStream &bufStream, uint8_t
     return true;
 }
 
-bool PngExifMetadataAccessor::WriteExifData(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size,
-                                            DataBuf &chunkBuf, std::string chunkType)
+bool PngExifMetadataAccessor::WriteExifData(
+    BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size, DataBuf& chunkBuf, std::string chunkType)
 {
     if ((dataBlob == nullptr) || (size == 0)) {
         return false;
@@ -240,9 +239,8 @@ bool PngExifMetadataAccessor::WriteExifData(BufferMetadataStream &bufStream, uin
         byte crc[PNG_CHUNK_CRC_SIZE];
         UL2Data(crc, tmp, bigEndian);
         if (!(WriteData(bufStream, length, PNG_CHUNK_LENGTH_SIZE) &&
-            WriteData(bufStream, typeExif, PNG_CHUNK_TYPE_SIZE) &&
-            WriteData(bufStream, dataBlob, size) &&
-            WriteData(bufStream, crc, PNG_CHUNK_CRC_SIZE))) {
+                WriteData(bufStream, typeExif, PNG_CHUNK_TYPE_SIZE) && WriteData(bufStream, dataBlob, size) &&
+                WriteData(bufStream, crc, PNG_CHUNK_CRC_SIZE))) {
             return false;
         }
     } else if (chunkType == PNG_CHUNK_TEXT || chunkType == PNG_CHUNK_ZTXT || chunkType == PNG_CHUNK_ITXT) {
@@ -255,7 +253,7 @@ bool PngExifMetadataAccessor::WriteExifData(BufferMetadataStream &bufStream, uin
     return true;
 }
 
-bool PngExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size)
+bool PngExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size)
 {
     const size_t imgSize = static_cast<size_t>(imageStream_->GetSize());
     DataBuf chunkHead(PNG_CHUNK_HEAD_SIZE);
@@ -284,8 +282,8 @@ bool PngExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStream
             IMAGE_LOGE("Read chunk head error.");
             return false;
         }
-        std::string chunkType(reinterpret_cast<const char*>(chunkHead.CData(PNG_CHUNK_LENGTH_SIZE)),
-                              PNG_CHUNK_TYPE_SIZE);
+        std::string chunkType(
+            reinterpret_cast<const char*>(chunkHead.CData(PNG_CHUNK_LENGTH_SIZE)), PNG_CHUNK_TYPE_SIZE);
         if (chunkType == PNG_CHUNK_IEND) {
             return WriteData(bufStream, chunkBuf.Data(), chunkBuf.Size());
         }
@@ -303,7 +301,7 @@ bool PngExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStream
     return false;
 }
 
-uint32_t PngExifMetadataAccessor::UpdateData(uint8_t *dataBlob, uint32_t size)
+uint32_t PngExifMetadataAccessor::UpdateData(uint8_t* dataBlob, uint32_t size)
 {
     BufferMetadataStream tmpBufStream;
     if (!tmpBufStream.Open(OpenMode::ReadWrite)) {
@@ -326,7 +324,7 @@ uint32_t PngExifMetadataAccessor::UpdateData(uint8_t *dataBlob, uint32_t size)
 
 uint32_t PngExifMetadataAccessor::Write()
 {
-    uint8_t *dataBlob = nullptr;
+    uint8_t* dataBlob = nullptr;
     uint32_t size = 0;
 
     if (!imageStream_->IsOpen()) {
@@ -354,9 +352,9 @@ uint32_t PngExifMetadataAccessor::Write()
     return result;
 }
 
-uint32_t PngExifMetadataAccessor::WriteBlob(DataBuf &blob)
+uint32_t PngExifMetadataAccessor::WriteBlob(DataBuf& blob)
 {
-    byte *dataBlob = nullptr;
+    byte* dataBlob = nullptr;
     uint32_t size = 0;
 
     imageStream_->Seek(0, SeekPos::BEGIN);
@@ -376,14 +374,14 @@ uint32_t PngExifMetadataAccessor::WriteBlob(DataBuf &blob)
         return ERR_MEDIA_VALUE_INVALID;
     }
 
-    dataBlob = const_cast<byte *>(blob.CData());
+    dataBlob = const_cast<byte*>(blob.CData());
     size = blob.Size();
 
     return UpdateData(dataBlob, size);
 }
 
-uint32_t PngExifMetadataAccessor::GetFilterArea(const std::vector<std::string> &exifKeys,
-    std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+uint32_t PngExifMetadataAccessor::GetFilterArea(
+    const std::vector<std::string>& exifKeys, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
 {
     uint32_t ret = Read();
     if (ret != SUCCESS) {

@@ -39,12 +39,7 @@ enum class IndexerCollapsingMode {
     SEVEN // 7 + 1 collapsing mode
 };
 
-enum class PopupListGradientStatus {
-    NONE,
-    TOP,
-    BOTTOM,
-    BOTH
-};
+enum class PopupListGradientStatus { NONE, TOP, BOTTOM, BOTH };
 
 class IndexerPattern : public Pattern {
     DECLARE_ACE_TYPE(IndexerPattern, Pattern);
@@ -96,7 +91,7 @@ public:
 
     bool IsMeasureBoundary() const override;
     void UpdateChildBoundary(RefPtr<FrameNode>& frameNode);
- 
+
 private:
     void OnModifyDone() override;
     void InitArrayValue(bool& autoCollapseModeChanged, bool& itemCountChanged);
@@ -198,8 +193,8 @@ private:
     bool isPopup_ = false;
     bool isPopupHover_ = false;
 
-     // the array of displayed items, ths second param in the pair
-     // indicates whether the item should be hidden and displayed as dot
+    // the array of displayed items, ths second param in the pair
+    // indicates whether the item should be hidden and displayed as dot
     std::vector<std::pair<std::string, bool>> arrayValue_;
     // full array of items, used in auto-collapse mode
     std::vector<std::string> fullArrayValue_;

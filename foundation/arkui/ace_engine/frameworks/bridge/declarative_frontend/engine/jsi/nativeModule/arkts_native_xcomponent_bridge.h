@@ -77,10 +77,10 @@ public:
 
 private:
     static XComponentType ConvertToXComponentType(const std::string& type);
-    static void SetControllerCallback(ArkUIRuntimeCallInfo *runtimeCallInfo);
-    static void HandleImageAIOptions(ArkUIRuntimeCallInfo *runtimeCallInfo);
-    static void HandleDetachCallback(ArkUIRuntimeCallInfo *runtimeCallInfo);
+    static void SetControllerCallback(ArkUIRuntimeCallInfo* runtimeCallInfo);
+    static void HandleImageAIOptions(ArkUIRuntimeCallInfo* runtimeCallInfo);
+    static void HandleDetachCallback(ArkUIRuntimeCallInfo* runtimeCallInfo);
 };
-}
+} // namespace OHOS::Ace::NG
 
-#endif  // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JSI_NATIVEMODULE_ARKTS_NATIVE_XCOMPONENT_BRIDGE_H
+#endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_ENGINE_JSI_NATIVEMODULE_ARKTS_NATIVE_XCOMPONENT_BRIDGE_H

@@ -402,14 +402,16 @@ bool JsiPaEngine::Initialize(BackendType type, SrcLanguage language)
         return false;
     }
 
-    PostTask([weakEngine = AceType::WeakClaim(this), type, language] {
-        auto paEngine = weakEngine.Upgrade();
-        if (paEngine == nullptr) {
-            LOGE("Pa engine is invalid.");
-            return;
-        }
-        paEngine->InitializeInner(type, language);
-    }, "ArkUIPaEngineInit");
+    PostTask(
+        [weakEngine = AceType::WeakClaim(this), type, language] {
+            auto paEngine = weakEngine.Upgrade();
+            if (paEngine == nullptr) {
+                LOGE("Pa engine is invalid.");
+                return;
+            }
+            paEngine->InitializeInner(type, language);
+        },
+        "ArkUIPaEngineInit");
     return true;
 }
 

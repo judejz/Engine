@@ -60,7 +60,7 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_001, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_002, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates1 = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates1 = new DataAbilityPredicates();
 
     predicates1->EqualTo("stringValue", "ABCDEFGHIJKLMN")
         ->BeginWrap()
@@ -98,13 +98,13 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_002, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_003, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates = new DataAbilityPredicates();
     predicates->SetWhereClause("`name` = ? ");
     std::vector<std::string> whereArgsArray = { "zhangsan", "lisi" };
     predicates->SetWhereArgs(whereArgsArray);
     predicates->SetOrder("ASC");
     OHOS::Parcel outParcel(0);
-    OHOS::Parcel &coutParcel = outParcel;
+    OHOS::Parcel& coutParcel = outParcel;
     bool isMarshalling = predicates->Marshalling(coutParcel);
     EXPECT_EQ(true, isMarshalling);
 
@@ -185,10 +185,10 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_007, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_008, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates = new DataAbilityPredicates();
     predicates->SetWhereClause("`name` = ? ");
     OHOS::Parcel outParcel(0);
-    OHOS::Parcel &coutParcel = outParcel;
+    OHOS::Parcel& coutParcel = outParcel;
     bool isMarshalling = predicates->Marshalling(coutParcel);
     OHOS::sptr<DataAbilityPredicates> createdPredicates = new DataAbilityPredicates(&outParcel);
     EXPECT_EQ(true, isMarshalling);
@@ -204,13 +204,13 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_008, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_009, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates = new DataAbilityPredicates();
     predicates->SetWhereClause("`name` = ? ");
     std::vector<std::string> whereArgsArray = { "zhangsan", "lisi" };
     predicates->SetWhereArgs(whereArgsArray);
     predicates->SetOrder("ASC");
     OHOS::Parcel outParcel(0);
-    OHOS::Parcel &coutParcel = outParcel;
+    OHOS::Parcel& coutParcel = outParcel;
     bool isMarshalling = predicates->Marshalling(coutParcel);
     EXPECT_EQ(true, isMarshalling);
 
@@ -231,12 +231,12 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_009, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_010, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates = new DataAbilityPredicates();
     std::vector<std::string> group = { "salary" };
     predicates->GreaterThan("age", "20")->OrderByAsc("age")->GroupBy(group)->Limit(3)->Offset(1);
 
     OHOS::Parcel outParcel(0);
-    OHOS::Parcel &coutParcel = outParcel;
+    OHOS::Parcel& coutParcel = outParcel;
     bool isMarshalling = predicates->Marshalling(coutParcel);
     EXPECT_EQ(true, isMarshalling);
 
@@ -258,8 +258,8 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_010, TestSize.Level1)
     EXPECT_EQ(order, predicates->GetOrder());
     int limit = outParcel.ReadInt32() != g_invalidObjectFlag ? outParcel.ReadInt32() : AbsPredicates::INIT_LIMIT_VALUE;
     EXPECT_EQ(true, predicates->GetLimit() == limit);
-    int offset = outParcel.ReadInt32() != g_invalidObjectFlag ? outParcel.ReadInt32()
-                                                              : AbsPredicates::INIT_OFFSET_VALUE;
+    int offset =
+        outParcel.ReadInt32() != g_invalidObjectFlag ? outParcel.ReadInt32() : AbsPredicates::INIT_OFFSET_VALUE;
     EXPECT_EQ(offset, predicates->GetOffset());
 
     predicates->Unmarshalling(coutParcel);
@@ -277,10 +277,10 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_010, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_011, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates = new DataAbilityPredicates();
 
     OHOS::Parcel outParcel(0);
-    OHOS::Parcel &coutParcel = outParcel;
+    OHOS::Parcel& coutParcel = outParcel;
     bool isMarshalling = predicates->Marshalling(coutParcel);
     EXPECT_EQ(true, isMarshalling);
 
@@ -302,8 +302,8 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_011, TestSize.Level1)
     EXPECT_EQ(order, predicates->GetOrder());
     int limit = outParcel.ReadInt32() != g_invalidObjectFlag ? outParcel.ReadInt32() : AbsPredicates::INIT_LIMIT_VALUE;
     EXPECT_EQ(limit, predicates->GetLimit());
-    int offset = outParcel.ReadInt32() != g_invalidObjectFlag ? outParcel.ReadInt32()
-                                                              : AbsPredicates::INIT_OFFSET_VALUE;
+    int offset =
+        outParcel.ReadInt32() != g_invalidObjectFlag ? outParcel.ReadInt32() : AbsPredicates::INIT_OFFSET_VALUE;
     EXPECT_EQ(offset, predicates->GetOffset());
 
     outParcel.FlushBuffer();
@@ -357,9 +357,9 @@ HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_012, TestSize.Level1)
  */
 HWTEST_F(DataAbilityPredicatesTest, DataAbilityPredicates_013, TestSize.Level1)
 {
-    DataAbilityPredicates *predicates = new DataAbilityPredicates();
+    DataAbilityPredicates* predicates = new DataAbilityPredicates();
     OHOS::Parcel outParcel(0);
-    OHOS::Parcel &coutParcel = outParcel;
+    OHOS::Parcel& coutParcel = outParcel;
     predicates->Unmarshalling(coutParcel);
     EXPECT_EQ(true, OHOS::NativeRdb::DataAbilityPredicates::result);
 

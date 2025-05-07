@@ -34,14 +34,14 @@ struct JsonParser {
             cJSON_Delete(json_);
         }
     }
-    operator cJSON *()
+    operator cJSON*()
     {
         return json_;
     }
-    cJSON *json_ { nullptr };
+    cJSON* json_ { nullptr };
 };
 
-void GetJsonData(cJSON *json, const std::string &key, std::string &val)
+void GetJsonData(cJSON* json, const std::string& key, std::string& val)
 {
     if (!cJSON_IsObject(json)) {
         MMI_HILOGE("The json is not object");
@@ -56,8 +56,8 @@ void GetJsonData(cJSON *json, const std::string &key, std::string &val)
     return;
 }
 
-template <class T>
-void GetJsonData(cJSON *json, const std::string &key, T &val)
+template<class T>
+void GetJsonData(cJSON* json, const std::string& key, T& val)
 {
     if (!cJSON_IsObject(json)) {
         MMI_HILOGE("The json is not object");
@@ -72,7 +72,7 @@ void GetJsonData(cJSON *json, const std::string &key, T &val)
     return;
 }
 
-void GetJsonData(cJSON *json, const std::string& key, std::vector<int32_t>& vals)
+void GetJsonData(cJSON* json, const std::string& key, std::vector<int32_t>& vals)
 {
     if (!cJSON_IsObject(json)) {
         MMI_HILOGE("The json is not object");
@@ -187,29 +187,18 @@ std::string Pos::ToString() const
 std::string DeviceEvent::ToString() const
 {
     std::ostringstream ss;
-    ss << "{eventType:" << eventType
-        << ",event:[";
-    for (const auto &item : event) {
+    ss << "{eventType:" << eventType << ",event:[";
+    for (const auto& item : event) {
         ss << item << ",";
     }
-    ss << "],keyValue:" << keyValue
-        << ",blockTime:" << blockTime
-        << ",ringEvents:[";
-    for (const auto &item : ringEvents) {
+    ss << "],keyValue:" << keyValue << ",blockTime:" << blockTime << ",ringEvents:[";
+    for (const auto& item : ringEvents) {
         ss << item << ",";
     }
-    ss << "],direction:" << direction
-        << ",distance:" << distance
-        << ",xPos:" << xPos
-        << ",yPos:" << yPos
-        << ",tiltX:" << tiltX
-        << ",tiltY:" << tiltY
-        << ",pressure:" << pressure
-        << ",trackingId:" << trackingId
-        << ",reportType:" << reportType
-        << ",keyStatus:" << keyStatus
-        << ",posXY:";
-    for (const auto &item : posXY) {
+    ss << "],direction:" << direction << ",distance:" << distance << ",xPos:" << xPos << ",yPos:" << yPos
+       << ",tiltX:" << tiltX << ",tiltY:" << tiltY << ",pressure:" << pressure << ",trackingId:" << trackingId
+       << ",reportType:" << reportType << ",keyStatus:" << keyStatus << ",posXY:";
+    for (const auto& item : posXY) {
         ss << item.ToString() << ",";
     }
     ss << "}" << std::endl;
@@ -219,10 +208,8 @@ std::string DeviceEvent::ToString() const
 std::string DeviceItem::ToString() const
 {
     std::ostringstream ss;
-    ss << "{deviceName:" << deviceName
-        << ",deviceIndex:" << deviceIndex
-        << ",events:[";
-    for (const auto &item : events) {
+    ss << "{deviceName:" << deviceName << ",deviceIndex:" << deviceIndex << ",events:[";
+    for (const auto& item : events) {
         ss << item.ToString() << ",";
     }
     ss << "]" << std::endl;
@@ -254,7 +241,7 @@ DeviceItems DataInit(const std::string& fileData, bool logStatus)
         DeviceItem deviceItem;
         deviceItem.deviceName = deviceName->valuestring;
         GetJsonData(deviceInfo, "deviceIndex", deviceItem.deviceIndex);
-        cJSON *events = nullptr;
+        cJSON* events = nullptr;
         if (cJSON_HasObjectItem(deviceInfo, "events")) {
             events = cJSON_GetObjectItem(deviceInfo, "events");
         } else if (cJSON_HasObjectItem(deviceInfo, "singleEvent")) {

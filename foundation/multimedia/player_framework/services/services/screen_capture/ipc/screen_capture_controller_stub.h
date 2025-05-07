@@ -30,18 +30,18 @@ public:
 
     int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice) override;
     int32_t DestroyStub() override;
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
     ScreenCaptureControllerStub();
     int32_t Init();
-    int32_t ReportAVScreenCaptureUserChoice(MessageParcel &data, MessageParcel &reply);
-    int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
+    int32_t ReportAVScreenCaptureUserChoice(MessageParcel& data, MessageParcel& reply);
+    int32_t DestroyStub(MessageParcel& data, MessageParcel& reply);
 
     std::mutex mutex_;
     std::shared_ptr<IScreenCaptureController> screenCaptureControllerServer_ = nullptr;
-    using screenCaptureControllerStubFuncs =
-        int32_t(ScreenCaptureControllerStub::*)(MessageParcel &data, MessageParcel &reply);
+    using screenCaptureControllerStubFuncs = int32_t (ScreenCaptureControllerStub::*)(
+        MessageParcel& data, MessageParcel& reply);
     std::map<uint32_t, screenCaptureControllerStubFuncs> screenCaptureControllerStubFuncs_;
 };
 } // namespace Media

@@ -31,7 +31,7 @@ static const std::string SYSTEM_TONE_PLAYER_NAPI_CLASS_NAME = "SystemTonePlayer"
 class SystemTonePlayerNapi {
 public:
     static napi_value Init(napi_env env, napi_value exports);
-    static napi_value GetSystemTonePlayerInstance(napi_env env, std::shared_ptr<SystemTonePlayer> &systemTonePlayer);
+    static napi_value GetSystemTonePlayerInstance(napi_env env, std::shared_ptr<SystemTonePlayer>& systemTonePlayer);
 
     SystemTonePlayerNapi();
     ~SystemTonePlayerNapi();
@@ -45,13 +45,13 @@ private:
     static napi_value Start(napi_env env, napi_callback_info info);
     static napi_value Stop(napi_env env, napi_callback_info info);
     static napi_value Release(napi_env env, napi_callback_info info);
-    static void AsyncStart(napi_env env, void *data);
-    static void AsyncStop(napi_env env, void *data);
-    static void AsyncRelease(napi_env env, void *data);
+    static void AsyncStart(napi_env env, void* data);
+    static void AsyncStop(napi_env env, void* data);
+    static void AsyncRelease(napi_env env, void* data);
 
     static void CommonAsyncCallbackComplete(napi_env env, napi_status status, void* data);
-    static void GetTitleAsyncCallbackComplete(napi_env env, napi_status status, void *data);
-    static void StartAsyncCallbackComplete(napi_env env, napi_status status, void *data);
+    static void GetTitleAsyncCallbackComplete(napi_env env, napi_status status, void* data);
+    static void StartAsyncCallbackComplete(napi_env env, napi_status status, void* data);
 
     napi_env env_;
     std::shared_ptr<SystemTonePlayer> systemTonePlayer_;
@@ -66,10 +66,10 @@ struct SystemTonePlayerAsyncContext {
     napi_deferred deferred;
     napi_ref callbackRef;
     bool status;
-    SystemTonePlayerNapi *objectInfo;
+    SystemTonePlayerNapi* objectInfo;
     std::string title;
     int32_t streamID;
-    SystemToneOptions systemToneOptions {false, false};
+    SystemToneOptions systemToneOptions { false, false };
 };
 } // namespace Media
 } // namespace OHOS

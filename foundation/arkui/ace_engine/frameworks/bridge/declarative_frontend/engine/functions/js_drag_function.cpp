@@ -200,9 +200,7 @@ void JsDragEvent::SetData(const JSCallbackInfo& args)
     dragEvent_->SetData(udData);
 }
 
-void JsDragEvent::GetData(const JSCallbackInfo& args)
-{
-}
+void JsDragEvent::GetData(const JSCallbackInfo& args) {}
 
 void JsDragEvent::GetSummary(const JSCallbackInfo& args)
 {
@@ -269,9 +267,7 @@ void JsDragEvent::SetDragInfo(const JSCallbackInfo& args)
     dragEvent_->SetData(udData);
 }
 
-void JsDragEvent::GetDragInfo(const JSCallbackInfo& args)
-{
-}
+void JsDragEvent::GetDragInfo(const JSCallbackInfo& args) {}
 
 OHOS::Ace::DragBehavior convertDragBehavior(int32_t dragBehavior)
 {
@@ -318,8 +314,8 @@ void JsDragEvent::GetVelocityY(const JSCallbackInfo& args)
 
 void JsDragEvent::GetVelocity(const JSCallbackInfo& args)
 {
-    auto jsValue = JSVal(
-        ToJSValue(PipelineBase::Px2VpWithCurrentDensity(dragEvent_->GetVelocity().GetVelocityValue())));
+    auto jsValue =
+        JSVal(ToJSValue(PipelineBase::Px2VpWithCurrentDensity(dragEvent_->GetVelocity().GetVelocityValue())));
     auto jsValueRef = JSRef<JSVal>::Make(jsValue);
     args.SetReturnValue(jsValueRef);
 }
@@ -327,8 +323,7 @@ void JsDragEvent::GetVelocity(const JSCallbackInfo& args)
 void JsDragEvent::GetModifierKeyState(const JSCallbackInfo& args)
 {
     bool ret = false;
-    auto keyState = NG::ArkTSUtils::GetModifierKeyState(args.GetJsiRuntimeCallInfo(),
-        dragEvent_->GetPressedKeyCodes());
+    auto keyState = NG::ArkTSUtils::GetModifierKeyState(args.GetJsiRuntimeCallInfo(), dragEvent_->GetPressedKeyCodes());
     if (keyState->IsTrue()) {
         ret = true;
     }

@@ -23,14 +23,15 @@ namespace OHOS {
 namespace NetStack {
 namespace Websocket {
 namespace {
-const uint8_t *g_netstackFuzzData = nullptr;
+const uint8_t* g_netstackFuzzData = nullptr;
 size_t g_netstackFuzzSize = 0;
 size_t g_netstackFuzzPos = 0;
 constexpr size_t STR_LEN = 255;
 
-template <class T> T GetData()
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_netstackFuzzData == nullptr || objectSize > g_netstackFuzzSize - g_netstackFuzzPos) {
         return object;
@@ -43,7 +44,7 @@ template <class T> T GetData()
     return object;
 }
 
-inline void SetGlobalFuzzData(const uint8_t *data, size_t size)
+inline void SetGlobalFuzzData(const uint8_t* data, size_t size)
 {
     g_netstackFuzzData = data;
     g_netstackFuzzSize = size;
@@ -66,7 +67,7 @@ std::string GetStringFromData(int strlen)
 }
 } // namespace
 
-void ExecConnectFuzzTest(const uint8_t *data, size_t size)
+void ExecConnectFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -78,7 +79,7 @@ void ExecConnectFuzzTest(const uint8_t *data, size_t size)
     WebSocketExec::ExecConnect(&context);
 }
 
-void ExecSendFuzzTest(const uint8_t *data, size_t size)
+void ExecSendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -90,7 +91,7 @@ void ExecSendFuzzTest(const uint8_t *data, size_t size)
     WebSocketExec::ExecSend(&context);
 }
 
-void ExecCloseFuzzTest(const uint8_t *data, size_t size)
+void ExecCloseFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -102,40 +103,40 @@ void ExecCloseFuzzTest(const uint8_t *data, size_t size)
     WebSocketExec::ExecClose(&context);
 }
 
-void SetWebsocketProxyTypeFuzzTest(const uint8_t *data, size_t size)
+void SetWebsocketProxyTypeFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
     napi_env env(GetData<napi_env>());
-    EventManager *manager(GetData<EventManager *>());
+    EventManager* manager(GetData<EventManager*>());
     ConnectContext context(env, manager);
     WebsocketProxyType proxyType(GetData<WebsocketProxyType>());
     context.SetWebsocketProxyType(proxyType);
 }
 
-void SetSpecifiedWebsocketProxyFuzzTest(const uint8_t *data, size_t size)
+void SetSpecifiedWebsocketProxyFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
     napi_env env(GetData<napi_env>());
-    EventManager *manager(GetData<EventManager *>());
+    EventManager* manager(GetData<EventManager*>());
     ConnectContext context(env, manager);
     std::string str = GetStringFromData(STR_LEN);
     context.SetSpecifiedWebsocketProxy(str, size, str);
 }
 
-void SetWebsocketProtocolFuzzTest(const uint8_t *data, size_t size)
+void SetWebsocketProtocolFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
     napi_env env(GetData<napi_env>());
-    EventManager *manager(GetData<EventManager *>());
+    EventManager* manager(GetData<EventManager*>());
     ConnectContext context(env, manager);
     std::string str = GetStringFromData(STR_LEN);
     context.SetProtocol(str);
@@ -145,7 +146,7 @@ void SetWebsocketProtocolFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::Websocket::ExecConnectFuzzTest(data, size);

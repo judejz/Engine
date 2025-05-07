@@ -30,16 +30,16 @@ namespace NetManagerStandard {
 class GetUidsByPolicyContext final : public BaseContext {
 public:
     GetUidsByPolicyContext() = delete;
-    explicit GetUidsByPolicyContext(napi_env env, EventManager *manager);
+    explicit GetUidsByPolicyContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     uint32_t policy_ = 0;
     std::vector<uint32_t> uidTogether_;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

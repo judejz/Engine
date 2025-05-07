@@ -31,7 +31,7 @@ namespace NetManagerStandard {
 class GetTrafficStatsByUidNetworkContext final : public BaseContext {
 public:
     GetTrafficStatsByUidNetworkContext() = delete;
-    explicit GetTrafficStatsByUidNetworkContext(napi_env env, EventManager *manager);
+    explicit GetTrafficStatsByUidNetworkContext(napi_env env, EventManager* manager);
 
     void SetUid(uint32_t uid);
     void SetNetBearType(uint32_t bearerType);
@@ -44,14 +44,14 @@ public:
     uint32_t GetEndTime() const;
     uint32_t GetSimId() const;
 
-    std::vector<NetStatsInfoSequence> &GetNetStatsInfoSequence();
+    std::vector<NetStatsInfoSequence>& GetNetStatsInfoSequence();
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
-    bool CheckNetworkParams(napi_value *params, size_t paramsCount);
+    bool CheckNetworkParams(napi_value* params, size_t paramsCount);
 
 private:
     uint32_t uid_ = 0;

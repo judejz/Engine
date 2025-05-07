@@ -28,8 +28,8 @@ class RectF;
 
 typedef RectF Rect;
 
-#define DRAWING_MAX_S32_FITS_IN_FLOAT    2147483520
-#define DRAWING_MIN_S32_FITS_IN_FLOAT    (-DRAWING_MAX_S32_FITS_IN_FLOAT)
+#define DRAWING_MAX_S32_FITS_IN_FLOAT 2147483520
+#define DRAWING_MIN_S32_FITS_IN_FLOAT (-DRAWING_MAX_S32_FITS_IN_FLOAT)
 
 static inline int32_t DrawingFloatSaturate2Int(float x)
 {
@@ -238,15 +238,14 @@ inline bool RectI::Join(const RectI& other)
 
 inline bool RectI::Contains(const RectI& other) const
 {
-    return !other.IsEmpty() && !this->IsEmpty() &&
-        left_ <= other.left_ && top_ <= other.top_ &&
-        right_ >= other.right_ && bottom_ >= other.bottom_;
+    return !other.IsEmpty() && !this->IsEmpty() && left_ <= other.left_ && top_ <= other.top_ &&
+           right_ >= other.right_ && bottom_ >= other.bottom_;
 }
 
 inline std::string RectI::ToString() const
 {
     return std::string("(") + std::to_string(left_) + ", " + std::to_string(top_) + ", " +
-        std::to_string(right_ - left_) + ", " + std::to_string(bottom_ - top_) + ")";
+           std::to_string(right_ - left_) + ", " + std::to_string(bottom_ - top_) + ")";
 }
 
 inline bool operator==(const RectI& r1, const RectI& r2)
@@ -423,7 +422,7 @@ inline RectI RectF::RoundOut()
 inline bool RectF::Intersect(const RectF& other)
 {
     RectF rectF(left_ > other.left_ ? left_ : other.left_, top_ > other.top_ ? top_ : other.top_,
-                right_ < other.right_ ? right_ : other.right_, bottom_ < other.bottom_ ? bottom_ : other.bottom_);
+        right_ < other.right_ ? right_ : other.right_, bottom_ < other.bottom_ ? bottom_ : other.bottom_);
     if (!rectF.IsValid()) {
         return false;
     }
@@ -448,19 +447,19 @@ inline bool RectF::Join(const RectF& other)
 inline std::string RectF::ToString() const
 {
     return std::string("(") + std::to_string(left_) + ", " + std::to_string(top_) + ", " +
-        std::to_string(right_ - left_) + ", " + std::to_string(bottom_ - top_) + ")";
+           std::to_string(right_ - left_) + ", " + std::to_string(bottom_ - top_) + ")";
 }
 
 inline bool operator==(const RectF& r1, const RectF& r2)
 {
     return IsScalarAlmostEqual(r1.left_, r2.left_) && IsScalarAlmostEqual(r1.right_, r2.right_) &&
-        IsScalarAlmostEqual(r1.top_, r2.top_) && IsScalarAlmostEqual(r1.bottom_, r2.bottom_);
+           IsScalarAlmostEqual(r1.top_, r2.top_) && IsScalarAlmostEqual(r1.bottom_, r2.bottom_);
 }
 
 inline bool operator!=(const RectF& r1, const RectF& r2)
 {
     return !IsScalarAlmostEqual(r1.left_, r2.left_) || !IsScalarAlmostEqual(r1.right_, r2.right_) ||
-        !IsScalarAlmostEqual(r1.top_, r2.top_) || !IsScalarAlmostEqual(r1.bottom_, r2.bottom_);
+           !IsScalarAlmostEqual(r1.top_, r2.top_) || !IsScalarAlmostEqual(r1.bottom_, r2.bottom_);
 }
 } // namespace Drawing
 } // namespace Rosen

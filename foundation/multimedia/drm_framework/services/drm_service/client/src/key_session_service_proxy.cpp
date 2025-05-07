@@ -20,13 +20,13 @@
 
 namespace OHOS {
 namespace DrmStandard {
-MediaKeySessionServiceProxy::MediaKeySessionServiceProxy(const sptr<IRemoteObject> &impl)
+MediaKeySessionServiceProxy::MediaKeySessionServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IMediaKeySessionService>(impl)
 {
     DRM_INFO_LOG("MediaKeySessionServiceProxy Initialized");
 }
 
-int32_t MediaKeySessionServiceProxy::GetMediaDecryptModule(sptr<IMediaDecryptModuleService> &decryptModule)
+int32_t MediaKeySessionServiceProxy::GetMediaDecryptModule(sptr<IMediaDecryptModuleService>& decryptModule)
 {
     DRM_INFO_LOG("GetMediaDecryptModule enter.");
     MessageParcel data;
@@ -55,7 +55,7 @@ int32_t MediaKeySessionServiceProxy::GetMediaDecryptModule(sptr<IMediaDecryptMod
 }
 
 int32_t MediaKeySessionServiceProxy::GetContentProtectionLevel(
-    IMediaKeySessionService::ContentProtectionLevel *securityLevel)
+    IMediaKeySessionService::ContentProtectionLevel* securityLevel)
 {
     DRM_INFO_LOG("GetContentProtectionLevel enter.");
     MessageParcel data;
@@ -97,8 +97,8 @@ int32_t MediaKeySessionServiceProxy::Release()
 }
 
 int32_t MediaKeySessionServiceProxy::GenerateMediaKeyRequest(
-    IMediaKeySessionService::MediaKeyRequestInfo &licenseRequestInfo,
-    IMediaKeySessionService::MediaKeyRequest &licenseRequest)
+    IMediaKeySessionService::MediaKeyRequestInfo& licenseRequestInfo,
+    IMediaKeySessionService::MediaKeyRequest& licenseRequest)
 {
     DRM_INFO_LOG("GenerateMediaKeyRequest enter.");
     MessageParcel data;
@@ -131,16 +131,16 @@ int32_t MediaKeySessionServiceProxy::GenerateMediaKeyRequest(
         DRM_ERR_LOG("GenerateMediaKeyRequest Write initData.size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseRequestInfo.initData.size() < DATA_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of initData is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseRequestInfo.initData.size() < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of initData is too large.");
     if (licenseRequestInfo.initData.size() != 0) {
         if (!data.WriteBuffer(licenseRequestInfo.initData.data(), licenseRequestInfo.initData.size())) {
             DRM_ERR_LOG("GenerateMediaKeyRequest Write initData.size failed.");
             return IPC_PROXY_ERR;
         }
     }
-    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(MEDIA_KEY_SESSION_GENERATE_LICENSE_REQUEST, data,
-        reply, option);
+    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SESSION_GENERATE_LICENSE_REQUEST, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("GenerateMediaKeyRequest failed, errcode: %{public}d", ret);
         return ret;
@@ -150,7 +150,7 @@ int32_t MediaKeySessionServiceProxy::GenerateMediaKeyRequest(
     int32_t dataSize = reply.ReadInt32();
     DRM_CHECK_AND_RETURN_RET_LOG(dataSize < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of initData is too large.");
     if (dataSize != 0) {
-        const uint8_t *mDataBuf = static_cast<const uint8_t *>(reply.ReadUnpadBuffer(dataSize));
+        const uint8_t* mDataBuf = static_cast<const uint8_t*>(reply.ReadUnpadBuffer(dataSize));
         if (mDataBuf == nullptr) {
             DRM_ERR_LOG("read licenseRequest.mData failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -160,8 +160,8 @@ int32_t MediaKeySessionServiceProxy::GenerateMediaKeyRequest(
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::ProcessMediaKeyResponse(std::vector<uint8_t> &licenseId,
-    std::vector<uint8_t> &licenseResponse)
+int32_t MediaKeySessionServiceProxy::ProcessMediaKeyResponse(
+    std::vector<uint8_t>& licenseId, std::vector<uint8_t>& licenseResponse)
 {
     DRM_INFO_LOG("ProcessMediaKeyResponse enter.");
     MessageParcel data;
@@ -176,25 +176,25 @@ int32_t MediaKeySessionServiceProxy::ProcessMediaKeyResponse(std::vector<uint8_t
         DRM_ERR_LOG("ProcessMediaKeyResponse Write licenseResponse size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseResponse.size() < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of response is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseResponse.size() < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR, "The size of response is too large.");
     if (licenseResponse.size() != 0) {
         if (!data.WriteBuffer(licenseResponse.data(), licenseResponse.size())) {
             DRM_ERR_LOG("ProcessMediaKeyResponse write licenseResponse failed.");
             return IPC_PROXY_ERR;
         }
     }
-    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(MEDIA_KEY_SESSION_PROCESS_LICENSE_RESPONSE, data,
-        reply, option);
+    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SESSION_PROCESS_LICENSE_RESPONSE, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("ProcessMediaKeyResponse failed, ret: %{public}d", ret);
         return ret;
     }
     int32_t licenseIdSize = reply.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseIdSize != 0) {
-        const uint8_t *licenseIdBuf = static_cast<const uint8_t *>(reply.ReadUnpadBuffer(licenseIdSize));
+        const uint8_t* licenseIdBuf = static_cast<const uint8_t*>(reply.ReadUnpadBuffer(licenseIdSize));
         if (licenseIdBuf == nullptr) {
             DRM_ERR_LOG("ProcessMediaKeyResponse read licenseId failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -204,8 +204,8 @@ int32_t MediaKeySessionServiceProxy::ProcessMediaKeyResponse(std::vector<uint8_t
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::GenerateOfflineReleaseRequest(std::vector<uint8_t> &licenseId,
-    std::vector<uint8_t> &releaseRequest)
+int32_t MediaKeySessionServiceProxy::GenerateOfflineReleaseRequest(
+    std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseRequest)
 {
     DRM_INFO_LOG("GenerateOfflineReleaseRequest enter.");
     MessageParcel data;
@@ -220,8 +220,8 @@ int32_t MediaKeySessionServiceProxy::GenerateOfflineReleaseRequest(std::vector<u
         DRM_ERR_LOG("GenerateOfflineReleaseRequest Write licenseId size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseId.size() != 0) {
         if (!data.WriteBuffer(licenseId.data(), licenseId.size())) {
             DRM_ERR_LOG("ProcessMediaKeyResponse write licenseId failed.");
@@ -229,8 +229,8 @@ int32_t MediaKeySessionServiceProxy::GenerateOfflineReleaseRequest(std::vector<u
         }
     }
 
-    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(MEDIA_KEY_SESSION_GENERATE_OFFLINE_RELEASE_REQUEST,
-        data, reply, option);
+    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SESSION_GENERATE_OFFLINE_RELEASE_REQUEST, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("GenerateOfflineReleaseRequest failed, ret: %{public}d", ret);
         return ret;
@@ -238,7 +238,7 @@ int32_t MediaKeySessionServiceProxy::GenerateOfflineReleaseRequest(std::vector<u
     int32_t requestSize = reply.ReadInt32();
     DRM_CHECK_AND_RETURN_RET_LOG(requestSize < REQUEST_MAX_LEN, DRM_MEMORY_ERROR, "The size of request is too large.");
     if (requestSize != 0) {
-        const uint8_t *requestBuf = static_cast<const uint8_t *>(reply.ReadBuffer(requestSize));
+        const uint8_t* requestBuf = static_cast<const uint8_t*>(reply.ReadBuffer(requestSize));
         if (requestBuf == nullptr) {
             DRM_ERR_LOG("ProcessMediaKeyResponse read licenseId failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -248,8 +248,8 @@ int32_t MediaKeySessionServiceProxy::GenerateOfflineReleaseRequest(std::vector<u
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::ProcessOfflineReleaseResponse(std::vector<uint8_t> &licenseId,
-    std::vector<uint8_t> &releaseReponse)
+int32_t MediaKeySessionServiceProxy::ProcessOfflineReleaseResponse(
+    std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseReponse)
 {
     DRM_INFO_LOG("ProcessOfflineReleaseResponse enter.");
     MessageParcel data;
@@ -265,8 +265,8 @@ int32_t MediaKeySessionServiceProxy::ProcessOfflineReleaseResponse(std::vector<u
         DRM_ERR_LOG("ProcessOfflineReleaseResponse Write licenseId size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseId.size() != 0) {
         if (!data.WriteBuffer(licenseId.data(), licenseId.size())) {
             DRM_ERR_LOG("ProcessOfflineReleaseResponse write licenseId failed.");
@@ -277,16 +277,16 @@ int32_t MediaKeySessionServiceProxy::ProcessOfflineReleaseResponse(std::vector<u
         DRM_ERR_LOG("ProcessOfflineReleaseResponse Write releaseReponse size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(releaseReponse.size() < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of response is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        releaseReponse.size() < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR, "The size of response is too large.");
     if (releaseReponse.size() != 0) {
         if (!data.WriteBuffer(releaseReponse.data(), releaseReponse.size())) {
             DRM_ERR_LOG("ProcessOfflineReleaseResponse write releaseReponse failed.");
             return IPC_PROXY_ERR;
         }
     }
-    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(MEDIA_KEY_SESSION_PROCESS_OFFLINE_RELEASE_RESPONSE,
-        data, reply, option);
+    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SESSION_PROCESS_OFFLINE_RELEASE_RESPONSE, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("ProcessOfflineReleaseResponse failed, errcode: %{public}d", ret);
         return ret;
@@ -294,7 +294,7 @@ int32_t MediaKeySessionServiceProxy::ProcessOfflineReleaseResponse(std::vector<u
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::CheckMediaKeyStatus(std::map<std::string, std::string> &licenseStatus)
+int32_t MediaKeySessionServiceProxy::CheckMediaKeyStatus(std::map<std::string, std::string>& licenseStatus)
 {
     DRM_INFO_LOG("GenerateOfflineReleaseRequest enter.");
     MessageParcel data;
@@ -306,8 +306,8 @@ int32_t MediaKeySessionServiceProxy::CheckMediaKeyStatus(std::map<std::string, s
         return IPC_PROXY_ERR;
     }
 
-    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(MEDIA_KEY_SESSION_GENERATE_CHECK_LICENSE_STATUS,
-        data, reply, option);
+    int32_t ret = MediaKeySessionServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SESSION_GENERATE_CHECK_LICENSE_STATUS, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("GenerateOfflineReleaseRequest failed, errcode: %{public}d", ret);
         return ret;
@@ -321,7 +321,7 @@ int32_t MediaKeySessionServiceProxy::CheckMediaKeyStatus(std::map<std::string, s
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::RestoreOfflineMediaKeys(std::vector<uint8_t> &licenseId)
+int32_t MediaKeySessionServiceProxy::RestoreOfflineMediaKeys(std::vector<uint8_t>& licenseId)
 {
     DRM_INFO_LOG("RestoreOfflineMediaKeys enter.");
     MessageParcel data;
@@ -337,8 +337,8 @@ int32_t MediaKeySessionServiceProxy::RestoreOfflineMediaKeys(std::vector<uint8_t
         DRM_ERR_LOG("RestoreOfflineMediaKeys Write licenseId size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseId.size() != 0) {
         if (!data.WriteBuffer(licenseId.data(), licenseId.size())) {
             DRM_ERR_LOG("RestoreOfflineMediaKeys write licenseId failed.");
@@ -376,7 +376,7 @@ int32_t MediaKeySessionServiceProxy::ClearMediaKeys()
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::RequireSecureDecoderModule(std::string &mimeType, bool *status)
+int32_t MediaKeySessionServiceProxy::RequireSecureDecoderModule(std::string& mimeType, bool* status)
 {
     DRM_INFO_LOG("RequireSecureDecoderModule enter.");
     MessageParcel data;
@@ -402,7 +402,7 @@ int32_t MediaKeySessionServiceProxy::RequireSecureDecoderModule(std::string &mim
     return ret;
 }
 
-int32_t MediaKeySessionServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t MediaKeySessionServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     DRM_INFO_LOG("RequireSecureDecoderModule enter.");
     MessageParcel data;
@@ -419,7 +419,7 @@ int32_t MediaKeySessionServiceProxy::SetListenerObject(const sptr<IRemoteObject>
     return reply.ReadInt32();
 }
 
-int32_t MediaKeySessionServiceProxy::SetCallback(sptr<IMediaKeySessionServiceCallback> &callback)
+int32_t MediaKeySessionServiceProxy::SetCallback(sptr<IMediaKeySessionServiceCallback>& callback)
 {
     DRM_INFO_LOG("SetCallback enter.");
     MessageParcel data;
@@ -446,5 +446,5 @@ int32_t MediaKeySessionServiceProxy::SetCallback(sptr<IMediaKeySessionServiceCal
     }
     return ret;
 }
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

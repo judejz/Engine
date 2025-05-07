@@ -45,20 +45,17 @@ const std::string TRACE_POINT_ASYNCWORKCALLBACK = "napi::NativeAsyncWork::AsyncW
 using namespace OHOS::HiviewDFX;
 #endif
 
-NativeAsyncWork::NativeAsyncWork(NativeEngine* engine,
-                                 NativeAsyncExecuteCallback execute,
-                                 NativeAsyncCompleteCallback complete,
-                                 const std::string &asyncResourceName,
-                                 void* data)
+NativeAsyncWork::NativeAsyncWork(NativeEngine* engine, NativeAsyncExecuteCallback execute,
+    NativeAsyncCompleteCallback complete, const std::string& asyncResourceName, void* data)
     : work_({ 0 }), engine_(engine), execute_(execute), complete_(complete), data_(data)
 {
     work_.data = this;
     (void)asyncResourceName;
 #ifdef ENABLE_HITRACE
     if (!g_ParamUpdated) {
-        char napiTraceIdEnabled[TRACEID_PARAM_SIZE] = {0};
-        int ret = GetParameter("persist.hiviewdfx.napitraceid.enabled", "false",
-            napiTraceIdEnabled, sizeof(napiTraceIdEnabled));
+        char napiTraceIdEnabled[TRACEID_PARAM_SIZE] = { 0 };
+        int ret = GetParameter(
+            "persist.hiviewdfx.napitraceid.enabled", "false", napiTraceIdEnabled, sizeof(napiTraceIdEnabled));
         if (ret > 0 && strcmp(napiTraceIdEnabled, "true") == 0) {
             g_napiTraceIdEnabled = true;
         }
@@ -74,9 +71,9 @@ NativeAsyncWork::NativeAsyncWork(NativeEngine* engine,
     if (thisId.IsValid()) {
         taskTraceId_ = HiTraceChain::CreateSpan();
     }
-    char traceStr[TRACE_BUFFER_SIZE] = {0};
-    if (sprintf_s(traceStr, sizeof(traceStr),
-        "name:%s, traceid:0x%x", asyncResourceName.c_str(), taskTraceId_.GetChainId()) < 0) {
+    char traceStr[TRACE_BUFFER_SIZE] = { 0 };
+    if (sprintf_s(traceStr, sizeof(traceStr), "name:%s, traceid:0x%x", asyncResourceName.c_str(),
+            taskTraceId_.GetChainId()) < 0) {
         HILOG_ERROR("Get traceStr fail");
     }
     traceDescription_ = traceStr;

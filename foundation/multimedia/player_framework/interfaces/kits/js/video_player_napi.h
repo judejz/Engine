@@ -31,7 +31,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     /**
      * createVideoPlayer(callback: AsyncCallback<VideoPlayer>): void
      * createVideoPlayer(): Promise<VideoPlayer>
@@ -161,12 +161,12 @@ private:
      * on(type: 'error', callback: ErrorCallback): void
      */
     static napi_value On(napi_env env, napi_callback_info info);
-    static void AsyncGetTrackDescription(napi_env env, void *data);
-    static void AsyncSetDisplaySurface(napi_env env, void *data);
-    static void CompleteAsyncWork(napi_env env, napi_status status, void *data);
-    static int32_t ProcessWork(napi_env env, napi_status status, void *data);
+    static void AsyncGetTrackDescription(napi_env env, void* data);
+    static void AsyncSetDisplaySurface(napi_env env, void* data);
+    static void CompleteAsyncWork(napi_env env, napi_status status, void* data);
+    static int32_t ProcessWork(napi_env env, napi_status status, void* data);
     void ErrorCallback(MediaServiceExtErrCode errCode, std::string errMsg = "unknown");
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void CancelCallback();
     VideoPlayerNapi();
     ~VideoPlayerNapi();

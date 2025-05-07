@@ -27,12 +27,12 @@
 #define LOG_TAG "ImageSourceMdk"
 
 namespace {
-    constexpr size_t SIZE_ZERO = 0;
-    constexpr int32_t INVALID_FD = -1;
-    constexpr uint32_t DEFAULT_INDEX = 0;
-    constexpr uint32_t INVALID_SAMPLE_SIZE = 0;
-    constexpr int8_t INT8_TRUE = 1;
-}
+constexpr size_t SIZE_ZERO = 0;
+constexpr int32_t INVALID_FD = -1;
+constexpr uint32_t DEFAULT_INDEX = 0;
+constexpr uint32_t INVALID_SAMPLE_SIZE = 0;
+constexpr int8_t INT8_TRUE = 1;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -49,7 +49,7 @@ static ImageSource* GetNativeImageSource(struct ImageSourceArgs* args)
     return args->napi->nativeImgSrc.get();
 }
 
-static void ParseImageSourceOps(SourceOptions &opts, struct OhosImageSourceOps* ops)
+static void ParseImageSourceOps(SourceOptions& opts, struct OhosImageSourceOps* ops)
 {
     opts.baseDensity = ops->density;
     opts.pixelFormat = static_cast<PixelFormat>(ops->pixelFormat);
@@ -57,7 +57,7 @@ static void ParseImageSourceOps(SourceOptions &opts, struct OhosImageSourceOps* 
     opts.size.height = ops->size.height;
 }
 
-static void ParseDecodingOps(DecodeOptions &decOps, struct OhosImageDecodingOps* ops)
+static void ParseDecodingOps(DecodeOptions& decOps, struct OhosImageDecodingOps* ops)
 {
     if (ops->sampleSize != INVALID_SAMPLE_SIZE) {
         decOps.sampleSize = ops->sampleSize;
@@ -76,7 +76,7 @@ static void ParseDecodingOps(DecodeOptions &decOps, struct OhosImageDecodingOps*
     decOps.fitDensity = ops->fitDensity;
 }
 
-static void ParseImageSourceInfo(struct OhosImageSourceInfo* source, ImageInfo &info)
+static void ParseImageSourceInfo(struct OhosImageSourceInfo* source, ImageInfo& info)
 {
     source->alphaType = static_cast<int32_t>(info.alphaType);
     source->colorSpace = static_cast<int32_t>(info.colorSpace);
@@ -86,11 +86,10 @@ static void ParseImageSourceInfo(struct OhosImageSourceInfo* source, ImageInfo &
     source->size.height = info.size.height;
 }
 
-static std::string UrlToPath(const std::string &path)
+static std::string UrlToPath(const std::string& path)
 {
     const std::string filePrefix = "file://";
-    if (path.size() > filePrefix.size() &&
-        (path.compare(0, filePrefix.size(), filePrefix) == 0)) {
+    if (path.size() > filePrefix.size() && (path.compare(0, filePrefix.size(), filePrefix) == 0)) {
         return path.substr(filePrefix.size());
     }
     return path;
@@ -113,8 +112,8 @@ static ImageSourceNapi* UnwrapNativeObject(napi_env env, napi_value value)
     return nullptr;
 }
 
-static int32_t ImageSourceNativeCreate(struct OhosImageSource* source,
-    struct OhosImageSourceOps* ops, std::shared_ptr<ImageSource> &result, ImageResource &resource)
+static int32_t ImageSourceNativeCreate(struct OhosImageSource* source, struct OhosImageSourceOps* ops,
+    std::shared_ptr<ImageSource>& result, ImageResource& resource)
 {
     if (source == nullptr) {
         IMAGE_LOGE("ImageSourceNativeCreate source nullptr");
@@ -141,8 +140,7 @@ static int32_t ImageSourceNativeCreate(struct OhosImageSource* source,
         resource.fd = source->fd;
     } else if (source->buffer != nullptr && source->bufferSize != SIZE_ZERO) {
         IMAGE_LOGD("ImageSourceNativeCreate by buffer");
-        nativeImageSource = ImageSource::CreateImageSource(source->buffer,
-            source->bufferSize, opts, errorCode);
+        nativeImageSource = ImageSource::CreateImageSource(source->buffer, source->bufferSize, opts, errorCode);
         resource.type = ImageResourceType::IMAGE_RESOURCE_BUFFER;
         resource.buffer = source->buffer;
         resource.bufferSize = source->bufferSize;
@@ -156,8 +154,7 @@ static int32_t ImageSourceNativeCreate(struct OhosImageSource* source,
     return IMAGE_RESULT_BAD_PARAMETER;
 }
 
-static int32_t ImageSourceCreateNapi(napi_env env, napi_value* res,
-    std::shared_ptr<ImageSource> imageSource,
+static int32_t ImageSourceCreateNapi(napi_env env, napi_value* res, std::shared_ptr<ImageSource> imageSource,
     std::shared_ptr<IncrementalPixelMap> incrementalPixelMap, ImageResource* resource)
 {
     if (ImageSourceNapi::CreateImageSourceNapi(env, res) != SUCCESS) {
@@ -273,8 +270,8 @@ static int32_t ImageSourceNapiCreateFromFd(struct ImageSourceArgs* args)
 
 static int32_t ImageSourceNapiCreateFromData(struct ImageSourceArgs* args)
 {
-    if (args == nullptr || args->inEnv == nullptr ||
-        args->dataArray.data == nullptr || args->dataArray.dataSize == SIZE_ZERO) {
+    if (args == nullptr || args->inEnv == nullptr || args->dataArray.data == nullptr ||
+        args->dataArray.dataSize == SIZE_ZERO) {
         return IMAGE_RESULT_BAD_PARAMETER;
     }
     SourceOptions opts;
@@ -283,8 +280,8 @@ static int32_t ImageSourceNapiCreateFromData(struct ImageSourceArgs* args)
     }
     IMAGE_LOGD("ImageSourceNapiCreateFromData");
     uint32_t errorCode = ERR_MEDIA_INVALID_VALUE;
-    std::unique_ptr<ImageSource> nativeImageSource = ImageSource::CreateImageSource(
-        args->dataArray.data, args->dataArray.dataSize, opts, errorCode);
+    std::unique_ptr<ImageSource> nativeImageSource =
+        ImageSource::CreateImageSource(args->dataArray.data, args->dataArray.dataSize, opts, errorCode);
     if (nativeImageSource == nullptr) {
         IMAGE_LOGD("ImageSourceNapiCreateFromData create failed:%{public}d", errorCode);
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -307,10 +304,10 @@ static int32_t ImageSourceNapiCreateFromData(struct ImageSourceArgs* args)
     return IMAGE_RESULT_SUCCESS;
 }
 
-static bool isValidRawFile(RawFileDescriptor &rawFile)
+static bool isValidRawFile(RawFileDescriptor& rawFile)
 {
     return rawFile.fd != INVALID_FD && rawFile.start >= static_cast<long>(SIZE_ZERO) &&
-        rawFile.length > static_cast<long>(SIZE_ZERO);
+           rawFile.length > static_cast<long>(SIZE_ZERO);
 }
 
 static int32_t ImageSourceNapiCreateFromRawFile(struct ImageSourceArgs* args)
@@ -326,8 +323,8 @@ static int32_t ImageSourceNapiCreateFromRawFile(struct ImageSourceArgs* args)
     IMAGE_LOGD("ImageSourceNapiCreateFromRawFile");
     uint32_t errorCode = ERR_MEDIA_INVALID_VALUE;
     int32_t rawFileLength = rawFile.start + rawFile.length;
-    std::unique_ptr<ImageSource> nativeImageSource = ImageSource::CreateImageSource(
-        rawFile.fd, rawFile.start, rawFileLength, opts, errorCode);
+    std::unique_ptr<ImageSource> nativeImageSource =
+        ImageSource::CreateImageSource(rawFile.fd, rawFile.start, rawFileLength, opts, errorCode);
     if (nativeImageSource == nullptr) {
         IMAGE_LOGD("ImageSourceNapiCreateFromRawFile create failed:%{public}d", errorCode);
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -379,14 +376,14 @@ static int32_t ImageSourceNapiCreateIncremental(struct ImageSourceArgs* args)
         ParseDecodingOps(decodeOpts, args->decodingOps);
         index = args->decodingOps->index;
     }
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(
-        index, decodeOpts, errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap =
+        imageSource->CreateIncrementalPixelMap(index, decodeOpts, errorCode);
     if (incPixelMap == nullptr) {
         IMAGE_LOGE("ImageSourceNapiCreateIncremental native incremental pixelmap failed");
         return IMAGE_RESULT_BAD_PARAMETER;
     }
-    if (ImageSourceCreateNapi(args->inEnv, args->outVal,
-        std::move(imageSource), std::move(incPixelMap), nullptr) != SUCCESS) {
+    if (ImageSourceCreateNapi(args->inEnv, args->outVal, std::move(imageSource), std::move(incPixelMap), nullptr) !=
+        SUCCESS) {
         IMAGE_LOGE("ImageSourceNapiCreateIncremental napi create failed");
         args->outVal = nullptr;
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -424,7 +421,7 @@ static int32_t ImageSourceNapiGetSupportedFormats(struct ImageSourceArgs* args)
 
     auto formatList = formats->supportedFormatList;
     size_t i = 0;
-    for (const std::string& formatStr: formatSet) {
+    for (const std::string& formatStr : formatSet) {
         if (i >= formatCount) {
             break;
         }
@@ -517,7 +514,7 @@ static int32_t ImageSourceNapiCreatePixelmapList(struct ImageSourceArgs* args)
     }
     napi_create_array(args->inEnv, args->outVal);
     size_t i = DEFAULT_INDEX;
-    for (auto &item : *pixelMapList) {
+    for (auto& item : *pixelMapList) {
         auto napiPixelMap = PixelMapNapi::CreatePixelMap(args->inEnv, std::move(item));
         napi_set_element(args->inEnv, *(args->outVal), i, napiPixelMap);
         i++;
@@ -596,8 +593,7 @@ static int32_t ImageSourceNapiGetImageInfo(struct ImageSourceArgs* args)
     return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t ImageSourceNapiGetImageProperty(
-    struct ImageSourceArgs* args) __attribute__((no_sanitize("cfi")))
+static int32_t ImageSourceNapiGetImageProperty(struct ImageSourceArgs* args) __attribute__((no_sanitize("cfi")))
 {
     auto native = GetNativeImageSource(args);
     if (native == nullptr) {
@@ -637,8 +633,8 @@ static int32_t ImageSourceNapiGetImageProperty(
     return IMAGE_RESULT_SUCCESS;
 }
 
-static int32_t NativePropertyModify(ImageSource* native, ImageResource &imageResource,
-    std::string &key, std::string &val)
+static int32_t NativePropertyModify(
+    ImageSource* native, ImageResource& imageResource, std::string& key, std::string& val)
 {
     auto type = imageResource.type;
     uint32_t errorCode = SUCCESS;
@@ -651,11 +647,11 @@ static int32_t NativePropertyModify(ImageSource* native, ImageResource &imageRes
     } else if (type == ImageResourceType::IMAGE_RESOURCE_PATH && !imageResource.path.empty()) {
         IMAGE_LOGD("NativePropertyModify path resource");
         errorCode = native->ModifyImageProperty(DEFAULT_INDEX, key, val, imageResource.path);
-    } else if (type == ImageResourceType::IMAGE_RESOURCE_BUFFER &&
-        imageResource.buffer != nullptr && imageResource.bufferSize > SIZE_ZERO) {
+    } else if (type == ImageResourceType::IMAGE_RESOURCE_BUFFER && imageResource.buffer != nullptr &&
+               imageResource.bufferSize > SIZE_ZERO) {
         IMAGE_LOGD("NativePropertyModify buffer resource");
-        errorCode = native->ModifyImageProperty(DEFAULT_INDEX, key, val,
-            imageResource.buffer, imageResource.bufferSize);
+        errorCode =
+            native->ModifyImageProperty(DEFAULT_INDEX, key, val, imageResource.buffer, imageResource.bufferSize);
     } else {
         IMAGE_LOGE("NativePropertyModify %{public}d resource error", type);
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -742,24 +738,23 @@ static int32_t ImageSourceNapiUpdateData(struct ImageSourceArgs* args)
     return ProcessIncrementalPixelMap(args, completed);
 }
 
-static const std::map<int32_t, ImageSourceNapiFunc> g_Functions = {
-    {ENV_FUNC_IMAGE_SOURCE_CREATE, ImageSourceNapiCreate},
-    {ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_URI, ImageSourceNapiCreateFromUri},
-    {ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_FD, ImageSourceNapiCreateFromFd},
-    {ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_DATA, ImageSourceNapiCreateFromData},
-    {ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_RAW_FILE, ImageSourceNapiCreateFromRawFile},
-    {ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL, ImageSourceNapiCreateIncremental},
-    {ENV_FUNC_IMAGE_SOURCE_UNWRAP, ImageSourceNapiUnwrap},
-    {STA_FUNC_IMAGE_SOURCE_GET_SUPPORTED_FORMATS, ImageSourceNapiGetSupportedFormats},
-    {CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP, ImageSourceNapiCreatePixelmap},
-    {CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP_LIST, ImageSourceNapiCreatePixelmapList},
-    {CTX_FUNC_IMAGE_SOURCE_GET_DELAY_TIME, ImageSourceNapiGetDelayTime},
-    {CTX_FUNC_IMAGE_SOURCE_GET_FRAME_COUNT, ImageSourceNapiGetFrameCount},
-    {CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_INFO, ImageSourceNapiGetImageInfo},
-    {CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_PROPERTY, ImageSourceNapiGetImageProperty},
-    {CTX_FUNC_IMAGE_SOURCE_MODIFY_IMAGE_PROPERTY, ImageSourceNapiModifyImageProperty},
-    {CTX_FUNC_IMAGE_SOURCE_UPDATE_DATA, ImageSourceNapiUpdateData}
-};
+static const std::map<int32_t, ImageSourceNapiFunc> g_Functions = { { ENV_FUNC_IMAGE_SOURCE_CREATE,
+                                                                        ImageSourceNapiCreate },
+    { ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_URI, ImageSourceNapiCreateFromUri },
+    { ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_FD, ImageSourceNapiCreateFromFd },
+    { ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_DATA, ImageSourceNapiCreateFromData },
+    { ENV_FUNC_IMAGE_SOURCE_CREATE_FROM_RAW_FILE, ImageSourceNapiCreateFromRawFile },
+    { ENV_FUNC_IMAGE_SOURCE_CREATE_INCREMENTAL, ImageSourceNapiCreateIncremental },
+    { ENV_FUNC_IMAGE_SOURCE_UNWRAP, ImageSourceNapiUnwrap },
+    { STA_FUNC_IMAGE_SOURCE_GET_SUPPORTED_FORMATS, ImageSourceNapiGetSupportedFormats },
+    { CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP, ImageSourceNapiCreatePixelmap },
+    { CTX_FUNC_IMAGE_SOURCE_CREATE_PIXELMAP_LIST, ImageSourceNapiCreatePixelmapList },
+    { CTX_FUNC_IMAGE_SOURCE_GET_DELAY_TIME, ImageSourceNapiGetDelayTime },
+    { CTX_FUNC_IMAGE_SOURCE_GET_FRAME_COUNT, ImageSourceNapiGetFrameCount },
+    { CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_INFO, ImageSourceNapiGetImageInfo },
+    { CTX_FUNC_IMAGE_SOURCE_GET_IMAGE_PROPERTY, ImageSourceNapiGetImageProperty },
+    { CTX_FUNC_IMAGE_SOURCE_MODIFY_IMAGE_PROPERTY, ImageSourceNapiModifyImageProperty },
+    { CTX_FUNC_IMAGE_SOURCE_UPDATE_DATA, ImageSourceNapiUpdateData } };
 
 MIDK_EXPORT
 int32_t ImageSourceNativeCall(int32_t mode, struct ImageSourceArgs* args)
@@ -773,5 +768,5 @@ int32_t ImageSourceNativeCall(int32_t mode, struct ImageSourceArgs* args)
 #ifdef __cplusplus
 };
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

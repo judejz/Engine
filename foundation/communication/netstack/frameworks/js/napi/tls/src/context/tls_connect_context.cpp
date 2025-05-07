@@ -28,26 +28,26 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 namespace {
-constexpr const char *ALPN_PROTOCOLS = "ALPNProtocols";
-constexpr const char *SECURE_OPTIONS = "secureOptions";
-constexpr const char *CA_NAME = "ca";
-constexpr const char *CERT_NAME = "cert";
-constexpr const char *KEY_NAME = "key";
-constexpr const char *PASSWD_NAME = "passwd";
-constexpr const char *PROTOCOLS_NAME = "protocols";
-constexpr const char *SIGNATURE_ALGORITHMS = "signatureAlgorithms";
-constexpr const char *USE_REMOTE_CIPHER_PREFER = "useRemoteCipherPrefer";
-constexpr const char *CIPHER_SUITE = "cipherSuite";
-constexpr const char *ADDRESS_NAME = "address";
-constexpr const char *FAMILY_NAME = "family";
-constexpr const char *PORT_NAME = "port";
-constexpr const char *VERIFY_MODE_NAME = "isBidirectionalAuthentication";
-constexpr const char *SKIP_REMOTE_VALIDATION = "skipRemoteValidation";
+constexpr const char* ALPN_PROTOCOLS = "ALPNProtocols";
+constexpr const char* SECURE_OPTIONS = "secureOptions";
+constexpr const char* CA_NAME = "ca";
+constexpr const char* CERT_NAME = "cert";
+constexpr const char* KEY_NAME = "key";
+constexpr const char* PASSWD_NAME = "passwd";
+constexpr const char* PROTOCOLS_NAME = "protocols";
+constexpr const char* SIGNATURE_ALGORITHMS = "signatureAlgorithms";
+constexpr const char* USE_REMOTE_CIPHER_PREFER = "useRemoteCipherPrefer";
+constexpr const char* CIPHER_SUITE = "cipherSuite";
+constexpr const char* ADDRESS_NAME = "address";
+constexpr const char* FAMILY_NAME = "family";
+constexpr const char* PORT_NAME = "port";
+constexpr const char* VERIFY_MODE_NAME = "isBidirectionalAuthentication";
+constexpr const char* SKIP_REMOTE_VALIDATION = "skipRemoteValidation";
 constexpr uint32_t CA_CHAIN_LENGTH = 1000;
 constexpr uint32_t PROTOCOLS_SIZE = 10;
 constexpr std::string_view PARSE_ERROR = "options is not type of TLSConnectOptions";
 
-bool ReadNecessaryOptions(napi_env env, napi_value secureOptions, TLSSecureOptions &secureOption)
+bool ReadNecessaryOptions(napi_env env, napi_value secureOptions, TLSSecureOptions& secureOption)
 {
     if (!NapiUtils::HasNamedProperty(env, secureOptions, CA_NAME)) {
         NETSTACK_LOGD("use default ca certification");
@@ -90,9 +90,9 @@ bool ReadNecessaryOptions(napi_env env, napi_value secureOptions, TLSSecureOptio
 }
 } // namespace
 
-TLSConnectContext::TLSConnectContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSConnectContext::TLSConnectContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TLSConnectContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSConnectContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -106,7 +106,7 @@ void TLSConnectContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool TLSConnectContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSConnectContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_object) {
@@ -134,7 +134,7 @@ bool TLSConnectContext::CheckParamsType(napi_value *params, size_t paramsCount)
     return false;
 }
 
-TLSConnectOptions TLSConnectContext::ReadTLSConnectOptions(napi_env env, napi_value *params)
+TLSConnectOptions TLSConnectContext::ReadTLSConnectOptions(napi_env env, napi_value* params)
 {
     TLSConnectOptions options;
     Socket::NetAddress address = ReadNetAddress(GetEnv(), params);
@@ -163,7 +163,7 @@ TLSConnectOptions TLSConnectContext::ReadTLSConnectOptions(napi_env env, napi_va
     return options;
 }
 
-TLSSecureOptions TLSConnectContext::ReadTLSSecureOptions(napi_env env, napi_value *params)
+TLSSecureOptions TLSConnectContext::ReadTLSSecureOptions(napi_env env, napi_value* params)
 {
     TLSSecureOptions secureOption;
 
@@ -217,7 +217,7 @@ TLSSecureOptions TLSConnectContext::ReadTLSSecureOptions(napi_env env, napi_valu
     return secureOption;
 }
 
-Socket::NetAddress TLSConnectContext::ReadNetAddress(napi_env env, napi_value *params)
+Socket::NetAddress TLSConnectContext::ReadNetAddress(napi_env env, napi_value* params)
 {
     Socket::NetAddress address;
     napi_value netAddress = NapiUtils::GetNamedProperty(GetEnv(), params[0], ADDRESS_NAME);

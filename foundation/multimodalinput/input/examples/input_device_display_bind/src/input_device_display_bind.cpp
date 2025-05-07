@@ -25,18 +25,14 @@
 #include "input_manager.h"
 
 constexpr int32_t INVALID_ID = -1;
-enum Option {
-    QUERY = 'q',
-    SET = 's',
-    HELP = 'h'
-};
+enum Option { QUERY = 'q', SET = 's', HELP = 'h' };
 
-void PrintHelp(const std::string &title = {})
+void PrintHelp(const std::string& title = {})
 {
     std::cout << title << std::endl;
     printf("Usage\n"
-        "-q     --query                             Query input device and display infomation\n"
-        "-s     --set 'inputDeivceId displayId'     Set inputDeivceId and displayId of the input device\n");
+           "-q     --query                             Query input device and display infomation\n"
+           "-s     --set 'inputDeivceId displayId'     Set inputDeivceId and displayId of the input device\n");
 }
 
 void QueryDisplayBindInfo()
@@ -53,7 +49,7 @@ void QueryDisplayBindInfo()
     std::array<std::string, len> arr0 = { "No.", "Input device Id", "Input device Name", "Display id", "Display name" };
     arrStrings.push_back(arr0);
     for (size_t i = 0; i < infos.size(); ++i) {
-        const auto &info = infos[i];
+        const auto& info = infos[i];
         std::array<std::string, len> arr;
         arr[0] = std::to_string(i + 1);
         arr[1] = (info.inputDeviceId == INVALID_ID) ? "" : std::to_string(info.inputDeviceId);
@@ -62,15 +58,15 @@ void QueryDisplayBindInfo()
         arr[4] = info.displayName;
         arrStrings.push_back(arr);
     }
-    std::array<size_t, len> arrWidth{};
-    for (const auto &[a, b, c, d, e] : arrStrings) {
+    std::array<size_t, len> arrWidth {};
+    for (const auto& [a, b, c, d, e] : arrStrings) {
         arrWidth[0] = std::max(arrWidth[0], a.length());
         arrWidth[1] = std::max(arrWidth[1], b.length());
         arrWidth[2] = std::max(arrWidth[2], c.length());
         arrWidth[3] = std::max(arrWidth[3], d.length());
         arrWidth[4] = std::max(arrWidth[4], e.length());
     }
-    for (const auto &[a, b, c, d, e] : arrStrings) {
+    for (const auto& [a, b, c, d, e] : arrStrings) {
         std::cout << "|"
                   << " " << std::setw(arrWidth[0]) << std::setfill(' ') << std::left << a << " "
                   << "|"
@@ -106,12 +102,8 @@ void SetDisplayBind(const char* optarg)
 
 void HandleOptions(int argc, char* argv[])
 {
-    static struct option headOptions[] = {
-        {"query", no_argument, nullptr, 'q'},
-        {"set", required_argument, nullptr, 's'},
-        {"help", no_argument, nullptr, 'h'},
-        {nullptr, 0, nullptr, 0}
-    };
+    static struct option headOptions[] = { { "query", no_argument, nullptr, 'q' },
+        { "set", required_argument, nullptr, 's' }, { "help", no_argument, nullptr, 'h' }, { nullptr, 0, nullptr, 0 } };
 
     if (argc < 2) {
         PrintHelp();

@@ -28,14 +28,14 @@ using DevInfo = OHOS::DistributedHardware::DmDeviceInfo;
 constexpr int32_t DM_OK = 0;
 constexpr int32_t DM_ERROR = -1;
 constexpr size_t DevManager::MAX_ID_LEN;
-constexpr const char *PKG_NAME_EX = "_distributed_data";
+constexpr const char* PKG_NAME_EX = "_distributed_data";
 class DmDeathCallback : public DmInitCallback {
 public:
-    explicit DmDeathCallback(DevManager &devManager) : devManager_(devManager){};
+    explicit DmDeathCallback(DevManager& devManager) : devManager_(devManager) {};
     void OnRemoteDied() override;
 
 private:
-    DevManager &devManager_;
+    DevManager& devManager_;
 };
 
 void DmDeathCallback::OnRemoteDied()
@@ -44,14 +44,14 @@ void DmDeathCallback::OnRemoteDied()
     devManager_.RegisterDevCallback();
 }
 
-DevManager::DevManager(const std::string &pkgName) : PKG_NAME(pkgName + PKG_NAME_EX)
+DevManager::DevManager(const std::string& pkgName) : PKG_NAME(pkgName + PKG_NAME_EX)
 {
     RegisterDevCallback();
 }
 
 int32_t DevManager::Init()
 {
-    auto &deviceManager = DeviceManager::GetInstance();
+    auto& deviceManager = DeviceManager::GetInstance();
     auto deviceInitCallback = std::make_shared<DmDeathCallback>(*this);
     return deviceManager.InitDeviceManager(PKG_NAME, deviceInitCallback);
 }
@@ -75,23 +75,23 @@ std::function<void()> DevManager::Retry()
     };
 }
 
-DevManager &DevManager::GetInstance()
+DevManager& DevManager::GetInstance()
 {
     static DevManager instance(std::to_string(getpid()));
     return instance;
 }
 
-std::string DevManager::ToUUID(const std::string &networkId)
+std::string DevManager::ToUUID(const std::string& networkId)
 {
     return GetDevInfoFromBucket(networkId).uuid;
 }
 
-std::string DevManager::ToNetworkId(const std::string &uuid)
+std::string DevManager::ToNetworkId(const std::string& uuid)
 {
     return GetDevInfoFromBucket(uuid).networkId;
 }
 
-DevManager::DetailInfo DevManager::GetDevInfoFromBucket(const std::string &id)
+DevManager::DetailInfo DevManager::GetDevInfoFromBucket(const std::string& id)
 {
     DetailInfo detailInfo;
     if (!deviceInfos_.Get(id, detailInfo)) {
@@ -111,7 +111,7 @@ void DevManager::UpdateBucket()
         ZLOGD("no remote device");
     }
     detailInfos.emplace_back(GetLocalDevice());
-    for (const auto &detailInfo : detailInfos) {
+    for (const auto& detailInfo : detailInfos) {
         if (detailInfo.uuid.empty() || detailInfo.networkId.empty()) {
             continue;
         }
@@ -145,12 +145,11 @@ std::string DevManager::GetUnEncryptedUuid()
     }
     UnEncryptedLocalInfo_.uuid = std::move(uuid);
     ZLOGI("[GetUnEncryptedUuid] uuid:%{public}s, networkId:%{public}s",
-        StoreUtil::Anonymous(UnEncryptedLocalInfo_.uuid).c_str(),
-        StoreUtil::Anonymous(networkId).c_str());
+        StoreUtil::Anonymous(UnEncryptedLocalInfo_.uuid).c_str(), StoreUtil::Anonymous(networkId).c_str());
     return UnEncryptedLocalInfo_.uuid;
 }
 
-const DevManager::DetailInfo &DevManager::GetLocalDevice()
+const DevManager::DetailInfo& DevManager::GetLocalDevice()
 {
     std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
     if (!localInfo_.uuid.empty()) {
@@ -188,7 +187,7 @@ std::vector<DevManager::DetailInfo> DevManager::GetRemoteDevices()
         return {};
     }
     std::vector<DetailInfo> dtInfos;
-    for (auto &device : dmInfos) {
+    for (auto& device : dmInfos) {
         DetailInfo dtInfo;
         auto networkId = std::string(device.networkId);
         std::string uuid;

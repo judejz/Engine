@@ -34,31 +34,31 @@ using namespace testing;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    constexpr uint32_t MIN_DEVICE_COUNT = 2;
-    constexpr uint32_t MIN_DEVICE_ID = 1;
-    constexpr uint32_t MIN_DEVICE_NUM = 1;
-    constexpr uint32_t CONTENT_TYPE_UPPER_INVALID = 1000;
-    constexpr uint32_t STREAM_USAGE_UPPER_INVALID = 1000;
-    constexpr uint32_t STREAM_TYPE_UPPER_INVALID = 1000;
-    constexpr uint32_t CONTENT_TYPE_LOWER_INVALID = -1;
-    constexpr uint32_t STREAM_USAGE_LOWER_INVALID = -1;
-    constexpr uint32_t STREAM_TYPE_LOWER_INVALID = -1;
-    constexpr int32_t MAX_VOL = 15;
-    constexpr int32_t MIN_VOL = 0;
-    constexpr int32_t INV_CHANNEL = -1;
-    constexpr int32_t AUDIO_ERR = -3;
-    constexpr float DISCOUNT_VOLUME = 0.5;
-    constexpr float INVALID_VOLUME = -1.0;
-    constexpr float VOLUME_MIN = 0;
-    constexpr float VOLUME_MAX = 1.0;
-    constexpr int32_t CAPTURER_FLAG = 0;
-    int g_isCallbackReceived = false;
-    std::mutex g_mutex;
-    std::condition_variable g_condVar;
-    std::list<std::pair<AudioInterrupt, AudioFocuState>> g_audioFocusInfoList;
-    static constexpr char CONFIG_FILE[] = "/vendor/etc/audio/audio_policy_config.xml";
-    static constexpr char CONFIG_FILE_NEW[] = "/chip_prod/etc/audio/audio_policy_config.xml";
-}
+constexpr uint32_t MIN_DEVICE_COUNT = 2;
+constexpr uint32_t MIN_DEVICE_ID = 1;
+constexpr uint32_t MIN_DEVICE_NUM = 1;
+constexpr uint32_t CONTENT_TYPE_UPPER_INVALID = 1000;
+constexpr uint32_t STREAM_USAGE_UPPER_INVALID = 1000;
+constexpr uint32_t STREAM_TYPE_UPPER_INVALID = 1000;
+constexpr uint32_t CONTENT_TYPE_LOWER_INVALID = -1;
+constexpr uint32_t STREAM_USAGE_LOWER_INVALID = -1;
+constexpr uint32_t STREAM_TYPE_LOWER_INVALID = -1;
+constexpr int32_t MAX_VOL = 15;
+constexpr int32_t MIN_VOL = 0;
+constexpr int32_t INV_CHANNEL = -1;
+constexpr int32_t AUDIO_ERR = -3;
+constexpr float DISCOUNT_VOLUME = 0.5;
+constexpr float INVALID_VOLUME = -1.0;
+constexpr float VOLUME_MIN = 0;
+constexpr float VOLUME_MAX = 1.0;
+constexpr int32_t CAPTURER_FLAG = 0;
+int g_isCallbackReceived = false;
+std::mutex g_mutex;
+std::condition_variable g_condVar;
+std::list<std::pair<AudioInterrupt, AudioFocuState>> g_audioFocusInfoList;
+static constexpr char CONFIG_FILE[] = "/vendor/etc/audio/audio_policy_config.xml";
+static constexpr char CONFIG_FILE_NEW[] = "/chip_prod/etc/audio/audio_policy_config.xml";
+} // namespace
 
 void AudioManagerUnitTest::SetUpTestCase(void) {}
 void AudioManagerUnitTest::TearDownTestCase(void) {}
@@ -99,7 +99,7 @@ void AudioManagerUnitTest::WaitForCallback()
 }
 
 void AudioFocusInfoChangeCallbackTest::OnAudioFocusInfoChange(
-    const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+    const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
     g_audioFocusInfoList.clear();
     g_audioFocusInfoList = focusInfoList;
@@ -107,10 +107,10 @@ void AudioFocusInfoChangeCallbackTest::OnAudioFocusInfoChange(
 }
 
 /**
-* @tc.name   : Test GetDevices API
-* @tc.number : GetConnectedDevicesList_001
-* @tc.desc   : Test GetDevices interface. Returns list of all input and output devices
-*/
+ * @tc.name   : Test GetDevices API
+ * @tc.number : GetConnectedDevicesList_001
+ * @tc.desc   : Test GetDevices interface. Returns list of all input and output devices
+ */
 HWTEST(AudioManagerUnitTest, GetConnectedDevicesList_001, TestSize.Level1)
 {
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::ALL_DEVICES_FLAG);
@@ -119,10 +119,10 @@ HWTEST(AudioManagerUnitTest, GetConnectedDevicesList_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetDevices API
-* @tc.number : GetConnectedDevicesList_002
-* @tc.desc   : Test GetDevices interface. Returns list of input devices
-*/
+ * @tc.name   : Test GetDevices API
+ * @tc.number : GetConnectedDevicesList_002
+ * @tc.desc   : Test GetDevices interface. Returns list of input devices
+ */
 HWTEST(AudioManagerUnitTest, GetConnectedDevicesList_002, TestSize.Level1)
 {
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
@@ -137,10 +137,10 @@ HWTEST(AudioManagerUnitTest, GetConnectedDevicesList_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetDevices API
-* @tc.number : GetConnectedDevicesList_003
-* @tc.desc   : Test GetDevices interface. Returns list of output devices
-*/
+ * @tc.name   : Test GetDevices API
+ * @tc.number : GetConnectedDevicesList_003
+ * @tc.desc   : Test GetDevices interface. Returns list of output devices
+ */
 HWTEST(AudioManagerUnitTest, GetConnectedDevicesList_003, TestSize.Level1)
 {
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
@@ -151,25 +151,25 @@ HWTEST(AudioManagerUnitTest, GetConnectedDevicesList_003, TestSize.Level1)
             continue;
         }
         EXPECT_GE(outputDevice->deviceId_, MIN_DEVICE_ID);
-        EXPECT_THAT(outputDevice->audioStreamInfo_.samplingRate, Each(AllOf(Le(SAMPLE_RATE_96000),
-            Ge(SAMPLE_RATE_8000))));
+        EXPECT_THAT(
+            outputDevice->audioStreamInfo_.samplingRate, Each(AllOf(Le(SAMPLE_RATE_96000), Ge(SAMPLE_RATE_8000))));
         EXPECT_EQ(outputDevice->audioStreamInfo_.encoding, AudioEncodingType::ENCODING_PCM);
         EXPECT_THAT(outputDevice->audioStreamInfo_.channels, Each(AllOf(Le(CHANNEL_8), Ge(MONO))));
     }
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_001
-* @tc.desc    : Test SelectOutputDevice interface.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_001
+ * @tc.desc    : Test SelectOutputDevice interface.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_001, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     outputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(outputDevice);
@@ -178,17 +178,17 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_001, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_002
-* @tc.desc    : Test SelectOutputDevice interface.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_002
+ * @tc.desc    : Test SelectOutputDevice interface.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_002, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     outputDevice->networkId_ = std::string("");
     deviceDescriptorVector.push_back(outputDevice);
@@ -197,24 +197,24 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_002, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_003
-* @tc.desc    : Test SelectOutputDevice interface.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_003
+ * @tc.desc    : Test SelectOutputDevice interface.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_003, TestSize.Level1)
 {
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     audioRendererFilter->uid = 20010041;
-    audioRendererFilter->rendererInfo.contentType   = ContentType::CONTENT_TYPE_MUSIC;
-    audioRendererFilter->rendererInfo.streamUsage   = StreamUsage::STREAM_USAGE_MEDIA;
+    audioRendererFilter->rendererInfo.contentType = ContentType::CONTENT_TYPE_MUSIC;
+    audioRendererFilter->rendererInfo.streamUsage = StreamUsage::STREAM_USAGE_MEDIA;
     audioRendererFilter->rendererInfo.rendererFlags = 0;
     audioRendererFilter->streamId = 0;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     outputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(outputDevice);
@@ -230,17 +230,17 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_003, TestSize.Level1)
  */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_004, TestSize.Level1)
 {
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     audioRendererFilter->uid = -1;
-    audioRendererFilter->rendererInfo.contentType   = ContentType::CONTENT_TYPE_MUSIC;
-    audioRendererFilter->rendererInfo.streamUsage   = StreamUsage::STREAM_USAGE_MEDIA;
+    audioRendererFilter->rendererInfo.contentType = ContentType::CONTENT_TYPE_MUSIC;
+    audioRendererFilter->rendererInfo.streamUsage = StreamUsage::STREAM_USAGE_MEDIA;
     audioRendererFilter->rendererInfo.rendererFlags = 0;
     audioRendererFilter->streamId = 0;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     outputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(outputDevice);
@@ -249,11 +249,11 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_004, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_005
-* @tc.desc    : Test SelectOutputDevice interface, set deviceDescriptorVector.size() to zero.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_005
+ * @tc.desc    : Test SelectOutputDevice interface, set deviceDescriptorVector.size() to zero.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_005, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
@@ -262,17 +262,17 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_005, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_006
-* @tc.desc    : Test SelectOutputDevice interface, set networkId_ to "".
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_006
+ * @tc.desc    : Test SelectOutputDevice interface, set networkId_ to "".
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_006, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::INPUT_DEVICE;
     outputDevice->networkId_ = std::string("");
     deviceDescriptorVector.push_back(outputDevice);
@@ -281,18 +281,18 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_006, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_007
-* @tc.desc    : Test SelectOutputDevice interface, set audioRendererFilter to nullptr.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_007
+ * @tc.desc    : Test SelectOutputDevice interface, set audioRendererFilter to nullptr.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_007, TestSize.Level1)
 {
     sptr<AudioRendererFilter> audioRendererFilter = nullptr;
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     outputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(outputDevice);
@@ -301,17 +301,17 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_007, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_008
-* @tc.desc    : Test SelectOutputDevice interface, set audioDeviceDescriptors[0] to nullptr.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_008
+ * @tc.desc    : Test SelectOutputDevice interface, set audioDeviceDescriptors[0] to nullptr.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_008, TestSize.Level1)
 {
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     audioRendererFilter->uid = 20010041;
-    audioRendererFilter->rendererInfo.contentType   = ContentType::CONTENT_TYPE_MUSIC;
-    audioRendererFilter->rendererInfo.streamUsage   = StreamUsage::STREAM_USAGE_MEDIA;
+    audioRendererFilter->rendererInfo.contentType = ContentType::CONTENT_TYPE_MUSIC;
+    audioRendererFilter->rendererInfo.streamUsage = StreamUsage::STREAM_USAGE_MEDIA;
     audioRendererFilter->rendererInfo.rendererFlags = 0;
     audioRendererFilter->streamId = 0;
 
@@ -322,23 +322,23 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_008, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_009
-* @tc.desc    : Test SelectOutputDevice interface, set deviceRole_ to INPUT_DEVICE.
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_009
+ * @tc.desc    : Test SelectOutputDevice interface, set deviceRole_ to INPUT_DEVICE.
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_009, TestSize.Level1)
 {
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     audioRendererFilter->uid = 20010041;
-    audioRendererFilter->rendererInfo.contentType   = ContentType::CONTENT_TYPE_MUSIC;
-    audioRendererFilter->rendererInfo.streamUsage   = StreamUsage::STREAM_USAGE_MEDIA;
+    audioRendererFilter->rendererInfo.contentType = ContentType::CONTENT_TYPE_MUSIC;
+    audioRendererFilter->rendererInfo.streamUsage = StreamUsage::STREAM_USAGE_MEDIA;
     audioRendererFilter->rendererInfo.rendererFlags = 0;
     audioRendererFilter->streamId = 0;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::INPUT_DEVICE;
     outputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(outputDevice);
@@ -347,23 +347,23 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_009, TestSize.Level1)
 }
 
 /**
-* @tc.name    : Test SelectOutputDevice API
-* @tc.number  : SelectOutputDevice_010
-* @tc.desc    : Test SelectOutputDevice interface, set networkId_ to "".
-* @tc.require : issueI5NZAQ
-*/
+ * @tc.name    : Test SelectOutputDevice API
+ * @tc.number  : SelectOutputDevice_010
+ * @tc.desc    : Test SelectOutputDevice interface, set networkId_ to "".
+ * @tc.require : issueI5NZAQ
+ */
 HWTEST(AudioManagerUnitTest, SelectOutputDevice_010, TestSize.Level1)
 {
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     audioRendererFilter->uid = 20010041;
-    audioRendererFilter->rendererInfo.contentType   = ContentType::CONTENT_TYPE_MUSIC;
-    audioRendererFilter->rendererInfo.streamUsage   = StreamUsage::STREAM_USAGE_MEDIA;
+    audioRendererFilter->rendererInfo.contentType = ContentType::CONTENT_TYPE_MUSIC;
+    audioRendererFilter->rendererInfo.streamUsage = StreamUsage::STREAM_USAGE_MEDIA;
     audioRendererFilter->rendererInfo.rendererFlags = 0;
     audioRendererFilter->streamId = 0;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::OUTPUT_DEVICES_FLAG);
-    auto outputDevice =  audioDeviceDescriptors[0];
+    auto outputDevice = audioDeviceDescriptors[0];
     outputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     outputDevice->networkId_ = "";
     deviceDescriptorVector.push_back(outputDevice);
@@ -372,16 +372,16 @@ HWTEST(AudioManagerUnitTest, SelectOutputDevice_010, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_001
-* @tc.desc   : Test SelectInputDevice interface. deviceRole_ set to INPUT_DEVICE
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_001
+ * @tc.desc   : Test SelectInputDevice interface. deviceRole_ set to INPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_001, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
-    auto inputDevice =  audioDeviceDescriptors[0];
+    auto inputDevice = audioDeviceDescriptors[0];
     inputDevice->deviceRole_ = DeviceRole::INPUT_DEVICE;
     inputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(inputDevice);
@@ -390,16 +390,16 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_002
-* @tc.desc   : Test SelectInputDevice interface. deviceRole_ set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_002
+ * @tc.desc   : Test SelectInputDevice interface. deviceRole_ set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_002, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
 
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
-    auto inputDevice =  audioDeviceDescriptors[0];
+    auto inputDevice = audioDeviceDescriptors[0];
     inputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     inputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(inputDevice);
@@ -408,10 +408,10 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_003
-* @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector[0] set to nullptr
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_003
+ * @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector[0] set to nullptr
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_003, TestSize.Level1)
 {
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
@@ -420,18 +420,18 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_004
-* @tc.desc   : Test SelectInputDevice interface. normal
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_004
+ * @tc.desc   : Test SelectInputDevice interface. normal
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_004, TestSize.Level1)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = 20010041;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
-    auto inputDevice =  audioDeviceDescriptors[0];
+    auto inputDevice = audioDeviceDescriptors[0];
     inputDevice->deviceRole_ = DeviceRole::INPUT_DEVICE;
     inputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(inputDevice);
@@ -440,17 +440,17 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_005
-* @tc.desc   : Test SelectInputDevice interface. audioCapturerFilter set to nullptr
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_005
+ * @tc.desc   : Test SelectInputDevice interface. audioCapturerFilter set to nullptr
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_005, TestSize.Level1)
 {
     sptr<AudioCapturerFilter> audioCapturerFilter = nullptr;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
-    auto inputDevice =  audioDeviceDescriptors[0];
+    auto inputDevice = audioDeviceDescriptors[0];
     inputDevice->deviceRole_ = DeviceRole::INPUT_DEVICE;
     inputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(inputDevice);
@@ -459,13 +459,13 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_005, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_006
-* @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector.size() set to 0
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_006
+ * @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector.size() set to 0
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_006, TestSize.Level1)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = 20010041;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
@@ -474,13 +474,13 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_006, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_007
-* @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector[0] set to nullptr
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_007
+ * @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector[0] set to nullptr
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_007, TestSize.Level1)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = 20010041;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
@@ -490,13 +490,13 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_007, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_008
-* @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector[0] set to nullptr
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_008
+ * @tc.desc   : Test SelectInputDevice interface. deviceDescriptorVector[0] set to nullptr
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_008, TestSize.Level1)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = 20010041;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
@@ -506,18 +506,18 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_008, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_009
-* @tc.desc   : Test SelectInputDevice interface. deviceRole_ set to DeviceRole::OUTPUT_DEVICE
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_009
+ * @tc.desc   : Test SelectInputDevice interface. deviceRole_ set to DeviceRole::OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_009, TestSize.Level1)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = 20010041;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
-    auto inputDevice =  audioDeviceDescriptors[0];
+    auto inputDevice = audioDeviceDescriptors[0];
     inputDevice->deviceRole_ = DeviceRole::OUTPUT_DEVICE;
     inputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(inputDevice);
@@ -526,18 +526,18 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_009, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SelectInputDevice API
-* @tc.number : SelectInputDevice_010
-* @tc.desc   : Test SelectInputDevice interface. uid set to -1
-*/
+ * @tc.name   : Test SelectInputDevice API
+ * @tc.number : SelectInputDevice_010
+ * @tc.desc   : Test SelectInputDevice interface. uid set to -1
+ */
 HWTEST(AudioManagerUnitTest, SelectInputDevice_010, TestSize.Level1)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = -1;
 
     vector<sptr<AudioDeviceDescriptor>> deviceDescriptorVector;
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetDevices(DeviceFlag::INPUT_DEVICES_FLAG);
-    auto inputDevice =  audioDeviceDescriptors[0];
+    auto inputDevice = audioDeviceDescriptors[0];
     inputDevice->deviceRole_ = DeviceRole::INPUT_DEVICE;
     inputDevice->networkId_ = LOCAL_NETWORK_ID;
     deviceDescriptorVector.push_back(inputDevice);
@@ -546,10 +546,10 @@ HWTEST(AudioManagerUnitTest, SelectInputDevice_010, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetActiveOutputDeviceDescriptors API
-* @tc.number : GetActiveOutputDeviceDescriptors_001
-* @tc.desc   : Test GetActiveOutputDeviceDescriptors interface.
-*/
+ * @tc.name   : Test GetActiveOutputDeviceDescriptors API
+ * @tc.number : GetActiveOutputDeviceDescriptors_001
+ * @tc.desc   : Test GetActiveOutputDeviceDescriptors interface.
+ */
 HWTEST(AudioManagerUnitTest, GetActiveOutputDeviceDescriptors_001, TestSize.Level1)
 {
     auto audioDeviceDescriptors = AudioSystemManager::GetInstance()->GetActiveOutputDeviceDescriptors();
@@ -558,10 +558,10 @@ HWTEST(AudioManagerUnitTest, GetActiveOutputDeviceDescriptors_001, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test RegisterVolumeKeyEventCallback API
-* @tc.number : RegisterVolumeKeyEventCallback_001
-* @tc.desc   : Test RegisterVolumeKeyEventCallback interface.
-*/
+ * @tc.name   : Test RegisterVolumeKeyEventCallback API
+ * @tc.number : RegisterVolumeKeyEventCallback_001
+ * @tc.desc   : Test RegisterVolumeKeyEventCallback interface.
+ */
 HWTEST(AudioManagerUnitTest, RegisterVolumeKeyEventCallback_001, TestSize.Level1)
 {
     int32_t clientPid = 1;
@@ -571,10 +571,10 @@ HWTEST(AudioManagerUnitTest, RegisterVolumeKeyEventCallback_001, TestSize.Level1
 }
 
 /**
-* @tc.name   : Test SetAudioManagerCallback API
-* @tc.number : SetAudioManagerCallback_001
-* @tc.desc   : Test SetAudioManagerCallback interface.
-*/
+ * @tc.name   : Test SetAudioManagerCallback API
+ * @tc.number : SetAudioManagerCallback_001
+ * @tc.desc   : Test SetAudioManagerCallback interface.
+ */
 HWTEST(AudioManagerUnitTest, SetAudioManagerCallback_001, TestSize.Level1)
 {
     AudioVolumeType streamType = AudioVolumeType::STREAM_VOICE_CALL;
@@ -584,10 +584,10 @@ HWTEST(AudioManagerUnitTest, SetAudioManagerCallback_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test UnsetAudioManagerCallback API
-* @tc.number : UnsetAudioManagerCallback_001
-* @tc.desc   : Test UnsetAudioManagerCallback interface.
-*/
+ * @tc.name   : Test UnsetAudioManagerCallback API
+ * @tc.number : UnsetAudioManagerCallback_001
+ * @tc.desc   : Test UnsetAudioManagerCallback interface.
+ */
 HWTEST(AudioManagerUnitTest, UnsetAudioManagerCallback_001, TestSize.Level1)
 {
     AudioVolumeType streamType = AudioVolumeType::STREAM_VOICE_CALL;
@@ -596,10 +596,10 @@ HWTEST(AudioManagerUnitTest, UnsetAudioManagerCallback_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test ActivateAudioInterrupt API
-* @tc.number : ActivateAudioInterrupt_001
-* @tc.desc   : Test ActivateAudioInterrupt interface.
-*/
+ * @tc.name   : Test ActivateAudioInterrupt API
+ * @tc.number : ActivateAudioInterrupt_001
+ * @tc.desc   : Test ActivateAudioInterrupt interface.
+ */
 HWTEST(AudioManagerUnitTest, ActivateAudioInterrupt_001, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -611,10 +611,10 @@ HWTEST(AudioManagerUnitTest, ActivateAudioInterrupt_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test DeactivateAudioInterrupt API
-* @tc.number : DeactivateAudioInterrupt_001
-* @tc.desc   : Test DeactivateAudioInterrupt interface.
-*/
+ * @tc.name   : Test DeactivateAudioInterrupt API
+ * @tc.number : DeactivateAudioInterrupt_001
+ * @tc.desc   : Test DeactivateAudioInterrupt interface.
+ */
 HWTEST(AudioManagerUnitTest, DeactivateAudioInterrupt_001, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -626,10 +626,10 @@ HWTEST(AudioManagerUnitTest, DeactivateAudioInterrupt_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test RequestIndependentInterrupt API
-* @tc.number : RequestIndependentInterrupt_001
-* @tc.desc   : Test RequestIndependentInterrupt interface.
-*/
+ * @tc.name   : Test RequestIndependentInterrupt API
+ * @tc.number : RequestIndependentInterrupt_001
+ * @tc.desc   : Test RequestIndependentInterrupt interface.
+ */
 HWTEST(AudioManagerUnitTest, RequestIndependentInterrupt_001, TestSize.Level1)
 {
     FocusType FocusType = FocusType::FOCUS_TYPE_RECORDING;
@@ -638,10 +638,10 @@ HWTEST(AudioManagerUnitTest, RequestIndependentInterrupt_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test AbandonIndependentInterrupt API
-* @tc.number : AbandonIndependentInterrupt_001
-* @tc.desc   : Test AbandonIndependentInterrupt interface.
-*/
+ * @tc.name   : Test AbandonIndependentInterrupt API
+ * @tc.number : AbandonIndependentInterrupt_001
+ * @tc.desc   : Test AbandonIndependentInterrupt interface.
+ */
 HWTEST(AudioManagerUnitTest, AbandonIndependentInterrupt_001, TestSize.Level1)
 {
     FocusType FocusType = FocusType::FOCUS_TYPE_RECORDING;
@@ -650,11 +650,11 @@ HWTEST(AudioManagerUnitTest, AbandonIndependentInterrupt_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_001
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_NONE,
-* deviceRole set to DEVICE_ROLE_NONE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_001
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_NONE,
+ * deviceRole set to DEVICE_ROLE_NONE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_001, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_NONE;
@@ -664,11 +664,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_002
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_INVALID,
-* deviceRole set to DEVICE_ROLE_NONE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_002
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_INVALID,
+ * deviceRole set to DEVICE_ROLE_NONE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_002, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_INVALID;
@@ -678,11 +678,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_003
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_DEFAULT,
-* deviceRole set to INPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_003
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_DEFAULT,
+ * deviceRole set to INPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_003, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_DEFAULT;
@@ -692,11 +692,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_004
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_DEFAULT,
-* deviceRole set to DEVICE_ROLE_NONE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_004
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_DEFAULT,
+ * deviceRole set to DEVICE_ROLE_NONE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_004, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_DEFAULT;
@@ -706,11 +706,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_005
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_SPEAKER,
-* deviceRole set to DEVICE_ROLE_NONE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_005
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_SPEAKER,
+ * deviceRole set to DEVICE_ROLE_NONE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_005, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_SPEAKER;
@@ -720,11 +720,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_005, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_006
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_MIC,
-* deviceRole set to DEVICE_ROLE_NONE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_006
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_MIC,
+ * deviceRole set to DEVICE_ROLE_NONE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_006, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_MIC;
@@ -734,11 +734,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_006, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_007
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_WIRED_HEADSET,
-* deviceRole set to INPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_007
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_WIRED_HEADSET,
+ * deviceRole set to INPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_007, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_WIRED_HEADSET;
@@ -748,11 +748,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_007, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_008
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_WIRED_HEADSET,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_008
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_WIRED_HEADSET,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_008, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_WIRED_HEADSET;
@@ -762,11 +762,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_008, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_009
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_USB_HEADSET,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_009
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_USB_HEADSET,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_009, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_USB_HEADSET;
@@ -776,11 +776,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_009, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_010
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_FILE_SINK,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_010
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_FILE_SINK,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_010, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_FILE_SINK;
@@ -790,11 +790,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_010, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_011
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_FILE_SOURCE,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_011
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_FILE_SOURCE,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_011, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_FILE_SOURCE;
@@ -804,11 +804,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_011, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_012
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_BLUETOOTH_SCO,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_012
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_BLUETOOTH_SCO,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_012, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_BLUETOOTH_SCO;
@@ -818,11 +818,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_012, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_013
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_BLUETOOTH_A2DP,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_013
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_BLUETOOTH_A2DP,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_013, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_BLUETOOTH_A2DP;
@@ -832,11 +832,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_013, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_014
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_MAX,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_014
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_MAX,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_014, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_MAX;
@@ -846,11 +846,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_014, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_015
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_DEFAULT,
-* deviceRole set to OUTPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_015
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_DEFAULT,
+ * deviceRole set to OUTPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_015, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_DEFAULT;
@@ -860,11 +860,11 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_015, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetPinValueFromType API
-* @tc.number : GetPinValueFromType_016
-* @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_USB_HEADSET,
-* deviceRole set to INPUT_DEVICE
-*/
+ * @tc.name   : Test GetPinValueFromType API
+ * @tc.number : GetPinValueFromType_016
+ * @tc.desc   : Test GetPinValueFromType interface. deviceType set to DEVICE_TYPE_USB_HEADSET,
+ * deviceRole set to INPUT_DEVICE
+ */
 HWTEST(AudioManagerUnitTest, GetPinValueFromType_016, TestSize.Level1)
 {
     DeviceType deviceType = DeviceType::DEVICE_TYPE_USB_HEADSET;
@@ -874,10 +874,10 @@ HWTEST(AudioManagerUnitTest, GetPinValueFromType_016, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_001
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_NONE
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_001
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_NONE
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_001, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_NONE;
@@ -886,10 +886,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_002
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_SPEAKER
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_002
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_SPEAKER
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_002, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_SPEAKER;
@@ -898,10 +898,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_003
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_HEADSET
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_003
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_HEADSET
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_003, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_HEADSET;
@@ -910,10 +910,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_004
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_LINEOUT
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_004
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_LINEOUT
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_004, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_LINEOUT;
@@ -922,10 +922,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_005
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_HDMI
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_005
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_HDMI
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_005, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_HDMI;
@@ -934,10 +934,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_005, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_006
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_USB
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_006
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_USB
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_006, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_USB;
@@ -946,10 +946,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_006, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_007
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_USB_EXT
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_007
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_USB_EXT
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_007, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_USB_EXT;
@@ -958,10 +958,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_007, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_008
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_DAUDIO_DEFAULT
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_008
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_OUT_DAUDIO_DEFAULT
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_008, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_OUT_DAUDIO_DEFAULT;
@@ -970,10 +970,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_008, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_009
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_MIC
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_009
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_MIC
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_009, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_IN_MIC;
@@ -982,10 +982,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_009, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_010
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_HS_MIC
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_010
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_HS_MIC
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_010, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_IN_HS_MIC;
@@ -994,10 +994,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_010, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_011
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_LINEIN
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_011
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_LINEIN
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_011, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_IN_LINEIN;
@@ -1006,10 +1006,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_011, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_012
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_USB_EXT
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_012
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_USB_EXT
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_012, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_IN_USB_EXT;
@@ -1018,10 +1018,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_012, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_013
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_DAUDIO_DEFAULT
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_013
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to AUDIO_PIN_IN_DAUDIO_DEFAULT
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_013, TestSize.Level1)
 {
     AudioPin pin = AudioPin::AUDIO_PIN_IN_DAUDIO_DEFAULT;
@@ -1030,10 +1030,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_013, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetTypeValueFromPin API
-* @tc.number : GetTypeValueFromPin_014
-* @tc.desc   : Test GetTypeValueFromPin interface. pin set to INVALID data
-*/
+ * @tc.name   : Test GetTypeValueFromPin API
+ * @tc.number : GetTypeValueFromPin_014
+ * @tc.desc   : Test GetTypeValueFromPin interface. pin set to INVALID data
+ */
 HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_014, TestSize.Level1)
 {
     int32_t invalid_value = 1000;
@@ -1043,10 +1043,10 @@ HWTEST(AudioManagerUnitTest, GetTypeValueFromPin_014, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetDeviceActive API
-* @tc.number : SetDeviceActive_001
-* @tc.desc   : Test SetDeviceActive interface. Activate bluetooth sco device by deactivating speaker
-*/
+ * @tc.name   : Test SetDeviceActive API
+ * @tc.number : SetDeviceActive_001
+ * @tc.desc   : Test SetDeviceActive interface. Activate bluetooth sco device by deactivating speaker
+ */
 HWTEST(AudioManagerUnitTest, SetDeviceActive_001, TestSize.Level1)
 {
     auto isActive = AudioSystemManager::GetInstance()->IsDeviceActive(ActiveDeviceType::SPEAKER);
@@ -1054,10 +1054,10 @@ HWTEST(AudioManagerUnitTest, SetDeviceActive_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetDeviceActive API
-* @tc.number : SetDeviceActive_002
-* @tc.desc   : Test SetDeviceActive interface. Speaker should not be disable since its the only active device
-*/
+ * @tc.name   : Test SetDeviceActive API
+ * @tc.number : SetDeviceActive_002
+ * @tc.desc   : Test SetDeviceActive interface. Speaker should not be disable since its the only active device
+ */
 HWTEST(AudioManagerUnitTest, SetDeviceActive_002, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetDeviceActive(ActiveDeviceType::SPEAKER, false);
@@ -1068,10 +1068,10 @@ HWTEST(AudioManagerUnitTest, SetDeviceActive_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetDeviceActive API
-* @tc.number : SetDeviceActive_003
-* @tc.desc   : Test SetDeviceActive interface. Actiavting invalid device should fail
-*/
+ * @tc.name   : Test SetDeviceActive API
+ * @tc.number : SetDeviceActive_003
+ * @tc.desc   : Test SetDeviceActive interface. Actiavting invalid device should fail
+ */
 HWTEST(AudioManagerUnitTest, SetDeviceActive_003, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetDeviceActive(ActiveDeviceType::ACTIVE_DEVICE_TYPE_NONE, true);
@@ -1086,10 +1086,10 @@ HWTEST(AudioManagerUnitTest, SetDeviceActive_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test IsDeviceActive API
-* @tc.number : IsDeviceActive_001
-* @tc.desc   : Test IsDeviceActive interface. Activate device by ACTIVE_DEVICE_TYPE_NONE
-*/
+ * @tc.name   : Test IsDeviceActive API
+ * @tc.number : IsDeviceActive_001
+ * @tc.desc   : Test IsDeviceActive interface. Activate device by ACTIVE_DEVICE_TYPE_NONE
+ */
 HWTEST(AudioManagerUnitTest, IsDeviceActive_001, TestSize.Level1)
 {
     auto isActive = AudioSystemManager::GetInstance()->IsDeviceActive(ActiveDeviceType::ACTIVE_DEVICE_TYPE_NONE);
@@ -1097,10 +1097,10 @@ HWTEST(AudioManagerUnitTest, IsDeviceActive_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test IsStreamActive API
-* @tc.number : IsStreamActive_001
-* @tc.desc   : Test IsStreamActive interface. set AudioVolumeType return true
-*/
+ * @tc.name   : Test IsStreamActive API
+ * @tc.number : IsStreamActive_001
+ * @tc.desc   : Test IsStreamActive interface. set AudioVolumeType return true
+ */
 HWTEST(AudioManagerUnitTest, IsStreamActive_001, TestSize.Level1)
 {
     auto isActive = AudioSystemManager::GetInstance()->IsStreamActive(AudioVolumeType::STREAM_MUSIC);
@@ -1114,10 +1114,10 @@ HWTEST(AudioManagerUnitTest, IsStreamActive_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test IsStreamActive API
-* @tc.number : IsStreamActive_002
-* @tc.desc   : Test IsStreamActive interface. set AudioVolumeType return false
-*/
+ * @tc.name   : Test IsStreamActive API
+ * @tc.number : IsStreamActive_002
+ * @tc.desc   : Test IsStreamActive interface. set AudioVolumeType return false
+ */
 HWTEST(AudioManagerUnitTest, IsStreamActive_002, TestSize.Level1)
 {
     auto isActive = AudioSystemManager::GetInstance()->IsStreamActive(AudioVolumeType::STREAM_DEFAULT);
@@ -1125,10 +1125,10 @@ HWTEST(AudioManagerUnitTest, IsStreamActive_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test IsStreamMute API
-* @tc.number : IsStreamMute_001
-* @tc.desc   : Test IsStreamMute interface. set AudioVolumeType return false
-*/
+ * @tc.name   : Test IsStreamMute API
+ * @tc.number : IsStreamMute_001
+ * @tc.desc   : Test IsStreamMute interface. set AudioVolumeType return false
+ */
 HWTEST(AudioManagerUnitTest, IsStreamMute_001, TestSize.Level1)
 {
     auto isActive = AudioSystemManager::GetInstance()->IsStreamMute(AudioVolumeType::STREAM_DEFAULT);
@@ -1136,10 +1136,10 @@ HWTEST(AudioManagerUnitTest, IsStreamMute_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test ReconfigureChannel API
-* @tc.number : ReconfigureChannel_001
-* @tc.desc   : Test ReconfigureAudioChannel interface. Change sink and source channel count on runtime
-*/
+ * @tc.name   : Test ReconfigureChannel API
+ * @tc.number : ReconfigureChannel_001
+ * @tc.desc   : Test ReconfigureAudioChannel interface. Change sink and source channel count on runtime
+ */
 HWTEST(AudioManagerUnitTest, ReconfigureChannel_001, TestSize.Level1)
 {
     int32_t ret = SUCCESS;
@@ -1164,10 +1164,10 @@ HWTEST(AudioManagerUnitTest, ReconfigureChannel_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test ReconfigureChannel API
-* @tc.number : ReconfigureChannel_002
-* @tc.desc   : Test ReconfigureAudioChannel interface. Change sink and source channel count on runtime
-*/
+ * @tc.name   : Test ReconfigureChannel API
+ * @tc.number : ReconfigureChannel_002
+ * @tc.desc   : Test ReconfigureAudioChannel interface. Change sink and source channel count on runtime
+ */
 HWTEST(AudioManagerUnitTest, ReconfigureChannel_002, TestSize.Level1)
 {
     int32_t ret = SUCCESS;
@@ -1186,10 +1186,10 @@ HWTEST(AudioManagerUnitTest, ReconfigureChannel_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test ReconfigureChannel API
-* @tc.number : ReconfigureChannel_003
-* @tc.desc   : Test ReconfigureAudioChannel interface. Check for wrong channel count
-*/
+ * @tc.name   : Test ReconfigureChannel API
+ * @tc.number : ReconfigureChannel_003
+ * @tc.desc   : Test ReconfigureAudioChannel interface. Check for wrong channel count
+ */
 HWTEST(AudioManagerUnitTest, ReconfigureChannel_003, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetDeviceActive(ActiveDeviceType::FILE_SINK_DEVICE, false);
@@ -1215,10 +1215,10 @@ HWTEST(AudioManagerUnitTest, ReconfigureChannel_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetAudioManagerInterruptCallback API
-* @tc.number : SetAudioManagerInterruptCallback_001
-* @tc.desc   : Test SetAudioManagerInterruptCallback interface with valid parameters
-*/
+ * @tc.name   : Test SetAudioManagerInterruptCallback API
+ * @tc.number : SetAudioManagerInterruptCallback_001
+ * @tc.desc   : Test SetAudioManagerInterruptCallback interface with valid parameters
+ */
 HWTEST(AudioManagerUnitTest, SetAudioManagerInterruptCallback_001, TestSize.Level1)
 {
     shared_ptr<AudioManagerCallback> interruptCallback = make_shared<AudioManagerCallbackImpl>();
@@ -1227,10 +1227,10 @@ HWTEST(AudioManagerUnitTest, SetAudioManagerInterruptCallback_001, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test SetAudioManagerInterruptCallback API
-* @tc.number : SetAudioManagerInterruptCallback_002
-* @tc.desc   : Test SetAudioManagerInterruptCallback interface with null callback pointer as parameter
-*/
+ * @tc.name   : Test SetAudioManagerInterruptCallback API
+ * @tc.number : SetAudioManagerInterruptCallback_002
+ * @tc.desc   : Test SetAudioManagerInterruptCallback interface with null callback pointer as parameter
+ */
 HWTEST(AudioManagerUnitTest, SetAudioManagerInterruptCallback_002, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetAudioManagerInterruptCallback(nullptr);
@@ -1238,10 +1238,10 @@ HWTEST(AudioManagerUnitTest, SetAudioManagerInterruptCallback_002, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test SetAudioManagerInterruptCallback API
-* @tc.number : SetAudioManagerInterruptCallback_003
-* @tc.desc   : Test SetAudioManagerInterruptCallback interface with Multiple Set
-*/
+ * @tc.name   : Test SetAudioManagerInterruptCallback API
+ * @tc.number : SetAudioManagerInterruptCallback_003
+ * @tc.desc   : Test SetAudioManagerInterruptCallback interface with Multiple Set
+ */
 HWTEST(AudioManagerUnitTest, SetAudioManagerInterruptCallback_003, TestSize.Level1)
 {
     shared_ptr<AudioManagerCallback> interruptCallback = make_shared<AudioManagerCallbackImpl>();
@@ -1255,10 +1255,10 @@ HWTEST(AudioManagerUnitTest, SetAudioManagerInterruptCallback_003, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test UnsetAudioManagerInterruptCallback API
-* @tc.number : UnsetAudioManagerInterruptCallback_001
-* @tc.desc   : Test UnsetAudioManagerInterruptCallback interface with Set and Unset callback
-*/
+ * @tc.name   : Test UnsetAudioManagerInterruptCallback API
+ * @tc.number : UnsetAudioManagerInterruptCallback_001
+ * @tc.desc   : Test UnsetAudioManagerInterruptCallback interface with Set and Unset callback
+ */
 HWTEST(AudioManagerUnitTest, UnsetAudioManagerInterruptCallback_001, TestSize.Level1)
 {
     shared_ptr<AudioManagerCallback> interruptCallback = make_shared<AudioManagerCallbackImpl>();
@@ -1269,10 +1269,10 @@ HWTEST(AudioManagerUnitTest, UnsetAudioManagerInterruptCallback_001, TestSize.Le
 }
 
 /**
-* @tc.name   : Test UnsetAudioManagerInterruptCallback API
-* @tc.number : UnsetAudioManagerInterruptCallback_002
-* @tc.desc   : Test UnsetAudioManagerInterruptCallback interface with Multiple Unset
-*/
+ * @tc.name   : Test UnsetAudioManagerInterruptCallback API
+ * @tc.number : UnsetAudioManagerInterruptCallback_002
+ * @tc.desc   : Test UnsetAudioManagerInterruptCallback interface with Multiple Unset
+ */
 HWTEST(AudioManagerUnitTest, UnsetAudioManagerInterruptCallback_002, TestSize.Level1)
 {
     shared_ptr<AudioManagerCallback> interruptCallback = make_shared<AudioManagerCallbackImpl>();
@@ -1285,10 +1285,10 @@ HWTEST(AudioManagerUnitTest, UnsetAudioManagerInterruptCallback_002, TestSize.Le
 }
 
 /**
-* @tc.name   : Test UnsetAudioManagerInterruptCallback API
-* @tc.number : UnsetAudioManagerInterruptCallback_003
-* @tc.desc   : Test UnsetAudioManagerInterruptCallback interface without set interrupt call
-*/
+ * @tc.name   : Test UnsetAudioManagerInterruptCallback API
+ * @tc.number : UnsetAudioManagerInterruptCallback_003
+ * @tc.desc   : Test UnsetAudioManagerInterruptCallback interface without set interrupt call
+ */
 HWTEST(AudioManagerUnitTest, UnsetAudioManagerInterruptCallback_003, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->UnsetAudioManagerInterruptCallback();
@@ -1296,10 +1296,10 @@ HWTEST(AudioManagerUnitTest, UnsetAudioManagerInterruptCallback_003, TestSize.Le
 }
 
 /**
-* @tc.name   : Test RequestAudioFocus API
-* @tc.number : RequestAudioFocus_001
-* @tc.desc   : Test RequestAudioFocus interface with valid parameters
-*/
+ * @tc.name   : Test RequestAudioFocus API
+ * @tc.number : RequestAudioFocus_001
+ * @tc.desc   : Test RequestAudioFocus interface with valid parameters
+ */
 HWTEST(AudioManagerUnitTest, RequestAudioFocus_001, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1314,10 +1314,10 @@ HWTEST(AudioManagerUnitTest, RequestAudioFocus_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test RequestAudioFocus API
-* @tc.number : RequestAudioFocus_002
-* @tc.desc   : Test RequestAudioFocus interface with invalid parameters
-*/
+ * @tc.name   : Test RequestAudioFocus API
+ * @tc.number : RequestAudioFocus_002
+ * @tc.desc   : Test RequestAudioFocus interface with invalid parameters
+ */
 HWTEST(AudioManagerUnitTest, RequestAudioFocus_002, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1333,11 +1333,11 @@ HWTEST(AudioManagerUnitTest, RequestAudioFocus_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test RequestAudioFocus API
-* @tc.number : RequestAudioFocus_003
-* @tc.desc   : Test RequestAudioFocus interface with boundary values for content type, stream usage
-*             and stream type
-*/
+ * @tc.name   : Test RequestAudioFocus API
+ * @tc.number : RequestAudioFocus_003
+ * @tc.desc   : Test RequestAudioFocus interface with boundary values for content type, stream usage
+ *             and stream type
+ */
 HWTEST(AudioManagerUnitTest, RequestAudioFocus_003, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1384,10 +1384,10 @@ HWTEST(AudioManagerUnitTest, RequestAudioFocus_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test RequestAudioFocus API
-* @tc.number : RequestAudioFocus_004
-* @tc.desc   : Test RequestAudioFocus interface with back to back requests
-*/
+ * @tc.name   : Test RequestAudioFocus API
+ * @tc.number : RequestAudioFocus_004
+ * @tc.desc   : Test RequestAudioFocus interface with back to back requests
+ */
 HWTEST(AudioManagerUnitTest, RequestAudioFocus_004, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1409,10 +1409,10 @@ HWTEST(AudioManagerUnitTest, RequestAudioFocus_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test AbandonAudioFocus API
-* @tc.number : AbandonAudioFocus_001
-* @tc.desc   : Test AbandonAudioFocus interface with valid parameters
-*/
+ * @tc.name   : Test AbandonAudioFocus API
+ * @tc.number : AbandonAudioFocus_001
+ * @tc.desc   : Test AbandonAudioFocus interface with valid parameters
+ */
 HWTEST(AudioManagerUnitTest, AbandonAudioFocus_001, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1429,10 +1429,10 @@ HWTEST(AudioManagerUnitTest, AbandonAudioFocus_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test AbandonAudioFocus API
-* @tc.number : AbandonAudioFocus_002
-* @tc.desc   : Test AbandonAudioFocus interface with invalid parameters
-*/
+ * @tc.name   : Test AbandonAudioFocus API
+ * @tc.number : AbandonAudioFocus_002
+ * @tc.desc   : Test AbandonAudioFocus interface with invalid parameters
+ */
 HWTEST(AudioManagerUnitTest, AbandonAudioFocus_002, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1451,10 +1451,10 @@ HWTEST(AudioManagerUnitTest, AbandonAudioFocus_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test AbandonAudioFocus API
-* @tc.number : AbandonAudioFocus_003
-* @tc.desc   : Test AbandonAudioFocus interface with invalid parameters
-*/
+ * @tc.name   : Test AbandonAudioFocus API
+ * @tc.number : AbandonAudioFocus_003
+ * @tc.desc   : Test AbandonAudioFocus interface with invalid parameters
+ */
 HWTEST(AudioManagerUnitTest, AbandonAudioFocus_003, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1491,7 +1491,6 @@ HWTEST(AudioManagerUnitTest, AbandonAudioFocus_003, TestSize.Level1)
     ret = AudioSystemManager::GetInstance()->RequestAudioFocus(audioInterrupt);
     EXPECT_NE(SUCCESS, ret);
 
-
     audioInterrupt.contentType = CONTENT_TYPE_UNKNOWN;
     audioInterrupt.streamUsage = STREAM_USAGE_UNKNOWN;
     audioInterrupt.audioFocusType.streamType = STREAM_VOICE_CALL;
@@ -1510,10 +1509,10 @@ HWTEST(AudioManagerUnitTest, AbandonAudioFocus_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test AbandonAudioFocus API
-* @tc.number : AbandonAudioFocus_004
-* @tc.desc   : Test AbandonAudioFocus interface multiple requests
-*/
+ * @tc.name   : Test AbandonAudioFocus API
+ * @tc.number : AbandonAudioFocus_004
+ * @tc.desc   : Test AbandonAudioFocus interface multiple requests
+ */
 HWTEST(AudioManagerUnitTest, AbandonAudioFocus_004, TestSize.Level1)
 {
     AudioInterrupt audioInterrupt;
@@ -1539,10 +1538,10 @@ HWTEST(AudioManagerUnitTest, AbandonAudioFocus_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test AudioVolume API
-* @tc.number : AudioVolume_001
-* @tc.desc   : Test AudioVolume manager interface multiple requests
-*/
+ * @tc.name   : Test AudioVolume API
+ * @tc.number : AudioVolume_001
+ * @tc.desc   : Test AudioVolume manager interface multiple requests
+ */
 HWTEST(AudioManagerUnitTest, AudioVolume_001, TestSize.Level1)
 {
     int32_t volume = 10;
@@ -1573,10 +1572,10 @@ HWTEST(AudioManagerUnitTest, AudioVolume_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetVolume API
-* @tc.number : SetVolumeTest_001
-* @tc.desc   : Test setting volume of ringtone stream with max volume
-*/
+ * @tc.name   : Test SetVolume API
+ * @tc.number : SetVolumeTest_001
+ * @tc.desc   : Test setting volume of ringtone stream with max volume
+ */
 HWTEST(AudioManagerUnitTest, SetVolumeTest_001, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetVolume(AudioVolumeType::STREAM_RING, MAX_VOL);
@@ -1587,10 +1586,10 @@ HWTEST(AudioManagerUnitTest, SetVolumeTest_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetVolume API
-* @tc.number : SetVolumeTest_002
-* @tc.desc   : Test setting volume of ringtone stream with min volume
-*/
+ * @tc.name   : Test SetVolume API
+ * @tc.number : SetVolumeTest_002
+ * @tc.desc   : Test setting volume of ringtone stream with min volume
+ */
 HWTEST(AudioManagerUnitTest, SetVolumeTest_002, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetVolume(AudioVolumeType::STREAM_RING, MIN_VOL);
@@ -1601,10 +1600,10 @@ HWTEST(AudioManagerUnitTest, SetVolumeTest_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetVolume API
-* @tc.number : SetVolumeTest_003
-* @tc.desc   : Test setting volume of media stream with max volume
-*/
+ * @tc.name   : Test SetVolume API
+ * @tc.number : SetVolumeTest_003
+ * @tc.desc   : Test setting volume of media stream with max volume
+ */
 HWTEST(AudioManagerUnitTest, SetVolumeTest_003, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetVolume(AudioVolumeType::STREAM_MUSIC, MAX_VOL);
@@ -1618,10 +1617,10 @@ HWTEST(AudioManagerUnitTest, SetVolumeTest_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetVolume API
-* @tc.number : SetVolumeTest_004
-* @tc.desc   : Test setting volume of default stream with max volume
-*/
+ * @tc.name   : Test SetVolume API
+ * @tc.number : SetVolumeTest_004
+ * @tc.desc   : Test setting volume of default stream with max volume
+ */
 HWTEST(AudioManagerUnitTest, SetVolumeTest_004, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetVolume(AudioVolumeType::STREAM_DEFAULT, MAX_VOL);
@@ -1631,10 +1630,10 @@ HWTEST(AudioManagerUnitTest, SetVolumeTest_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetRingerModeCallbak API
-* @tc.number : SetRingerModeCallbak_001
-* @tc.desc   : Test setting of callback to nullptr
-*/
+ * @tc.name   : Test SetRingerModeCallbak API
+ * @tc.number : SetRingerModeCallbak_001
+ * @tc.desc   : Test setting of callback to nullptr
+ */
 HWTEST(AudioManagerUnitTest, SetRingerModeCallbak_001, TestSize.Level1)
 {
     int32_t clientId = 1;
@@ -1644,10 +1643,10 @@ HWTEST(AudioManagerUnitTest, SetRingerModeCallbak_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetRingerMode API
-* @tc.number : SetRingerModeTest_001
-* @tc.desc   : Test setting of ringer mode to SILENT
-*/
+ * @tc.name   : Test SetRingerMode API
+ * @tc.number : SetRingerModeTest_001
+ * @tc.desc   : Test setting of ringer mode to SILENT
+ */
 HWTEST(AudioManagerUnitTest, SetRingerModeTest_001, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetRingerMode(AudioRingerMode::RINGER_MODE_SILENT);
@@ -1658,10 +1657,10 @@ HWTEST(AudioManagerUnitTest, SetRingerModeTest_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetRingerMode API
-* @tc.number : SetRingerModeTest_002
-* @tc.desc   : Test setting of ringer mode to NORMAL
-*/
+ * @tc.name   : Test SetRingerMode API
+ * @tc.number : SetRingerModeTest_002
+ * @tc.desc   : Test setting of ringer mode to NORMAL
+ */
 HWTEST(AudioManagerUnitTest, SetRingerModeTest_002, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetRingerMode(AudioRingerMode::RINGER_MODE_NORMAL);
@@ -1672,10 +1671,10 @@ HWTEST(AudioManagerUnitTest, SetRingerModeTest_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetRingerMode API
-* @tc.number : SetRingerModeTest_003
-* @tc.desc   : Test setting of ringer mode to VIBRATE
-*/
+ * @tc.name   : Test SetRingerMode API
+ * @tc.number : SetRingerModeTest_003
+ * @tc.desc   : Test setting of ringer mode to VIBRATE
+ */
 HWTEST(AudioManagerUnitTest, SetRingerModeTest_003, TestSize.Level1)
 {
     auto ret = AudioSystemManager::GetInstance()->SetRingerMode(AudioRingerMode::RINGER_MODE_VIBRATE);
@@ -1686,10 +1685,10 @@ HWTEST(AudioManagerUnitTest, SetRingerModeTest_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMicrophoneMute API
-* @tc.number : SetMicrophoneMute_001
-* @tc.desc   : Test muting of microphone to true
-*/
+ * @tc.name   : Test SetMicrophoneMute API
+ * @tc.number : SetMicrophoneMute_001
+ * @tc.desc   : Test muting of microphone to true
+ */
 HWTEST(AudioManagerUnitTest, SetMicrophoneMute_001, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMicrophoneMute(true);
@@ -1700,27 +1699,28 @@ HWTEST(AudioManagerUnitTest, SetMicrophoneMute_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMicrophoneMute API
-* @tc.number : SetMicrophoneMute_002
-* @tc.desc   : Test muting of microphone to false
-*/
+ * @tc.name   : Test SetMicrophoneMute API
+ * @tc.number : SetMicrophoneMute_002
+ * @tc.desc   : Test muting of microphone to false
+ */
 HWTEST(AudioManagerUnitTest, SetMicrophoneMute_002, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMicrophoneMute(false);
     EXPECT_EQ(SUCCESS, ret);
 
-    ret =  AudioSystemManager::GetInstance()->GetGroupManager(DEFAULT_VOLUME_GROUP_ID)->
-        SetMicrophoneMutePersistent(false, PolicyType::PRIVACY_POLCIY_TYPE);
+    ret = AudioSystemManager::GetInstance()
+              ->GetGroupManager(DEFAULT_VOLUME_GROUP_ID)
+              ->SetMicrophoneMutePersistent(false, PolicyType::PRIVACY_POLCIY_TYPE);
     EXPECT_EQ(SUCCESS, ret);
     bool isMicrophoneMuted = AudioSystemManager::GetInstance()->IsMicrophoneMute();
     EXPECT_EQ(isMicrophoneMuted, false);
 }
 
 /**
-* @tc.name   : Test SetMute API
-* @tc.number : SetMute_001
-* @tc.desc   : Test mute functionality of ring stream
-*/
+ * @tc.name   : Test SetMute API
+ * @tc.number : SetMute_001
+ * @tc.desc   : Test mute functionality of ring stream
+ */
 HWTEST(AudioManagerUnitTest, SetMute_001, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMute(AudioVolumeType::STREAM_RING, true);
@@ -1728,10 +1728,10 @@ HWTEST(AudioManagerUnitTest, SetMute_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMute API
-* @tc.number : SetMute_002
-* @tc.desc   : Test unmute functionality of ring stream
-*/
+ * @tc.name   : Test SetMute API
+ * @tc.number : SetMute_002
+ * @tc.desc   : Test unmute functionality of ring stream
+ */
 HWTEST(AudioManagerUnitTest, SetMute_002, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMute(AudioVolumeType::STREAM_RING, false);
@@ -1739,10 +1739,10 @@ HWTEST(AudioManagerUnitTest, SetMute_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMute API
-* @tc.number : SetMute_003
-* @tc.desc   : Test mute functionality of music stream
-*/
+ * @tc.name   : Test SetMute API
+ * @tc.number : SetMute_003
+ * @tc.desc   : Test mute functionality of music stream
+ */
 HWTEST(AudioManagerUnitTest, SetMute_003, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMute(AudioVolumeType::STREAM_MUSIC, true);
@@ -1750,10 +1750,10 @@ HWTEST(AudioManagerUnitTest, SetMute_003, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMute API
-* @tc.number : SetMute_004
-* @tc.desc   : Test unmute functionality of music stream
-*/
+ * @tc.name   : Test SetMute API
+ * @tc.number : SetMute_004
+ * @tc.desc   : Test unmute functionality of music stream
+ */
 HWTEST(AudioManagerUnitTest, SetMute_004, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMute(AudioVolumeType::STREAM_MUSIC, false);
@@ -1761,10 +1761,10 @@ HWTEST(AudioManagerUnitTest, SetMute_004, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMute API
-* @tc.number : SetMute_005
-* @tc.desc   : Test mute functionality of default stream
-*/
+ * @tc.name   : Test SetMute API
+ * @tc.number : SetMute_005
+ * @tc.desc   : Test mute functionality of default stream
+ */
 HWTEST(AudioManagerUnitTest, SetMute_005, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMute(AudioVolumeType::STREAM_DEFAULT, true);
@@ -1772,10 +1772,10 @@ HWTEST(AudioManagerUnitTest, SetMute_005, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetMute API
-* @tc.number : SetMute_006
-* @tc.desc   : Test unmute functionality of default stream
-*/
+ * @tc.name   : Test SetMute API
+ * @tc.number : SetMute_006
+ * @tc.desc   : Test unmute functionality of default stream
+ */
 HWTEST(AudioManagerUnitTest, SetMute_006, TestSize.Level1)
 {
     int32_t ret = AudioSystemManager::GetInstance()->SetMute(AudioVolumeType::STREAM_DEFAULT, false);
@@ -2073,26 +2073,26 @@ HWTEST(AudioManagerUnitTest, GetSingleStreamVolume_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test SetPauseOrResumeStream API
-* @tc.number : SetPauseOrResumeStream_001
-* @tc.desc   : Test Puase functionality of media stream
-*/
+ * @tc.name   : Test SetPauseOrResumeStream API
+ * @tc.number : SetPauseOrResumeStream_001
+ * @tc.desc   : Test Puase functionality of media stream
+ */
 HWTEST(AudioManagerUnitTest, SetPauseOrResumeStream_001, TestSize.Level1)
 {
-    int32_t ret = AudioSystemManager::GetInstance()->UpdateStreamState(0,
-        StreamSetState::STREAM_PAUSE, STREAM_USAGE_MEDIA);
+    int32_t ret =
+        AudioSystemManager::GetInstance()->UpdateStreamState(0, StreamSetState::STREAM_PAUSE, STREAM_USAGE_MEDIA);
     EXPECT_EQ(SUCCESS, ret);
 }
 
 /**
-* @tc.name   : Test SetPauseOrResumeStream API
-* @tc.number : SetPauseOrResumeStream_002
-* @tc.desc   : Test Resume functionality of media stream
-*/
+ * @tc.name   : Test SetPauseOrResumeStream API
+ * @tc.number : SetPauseOrResumeStream_002
+ * @tc.desc   : Test Resume functionality of media stream
+ */
 HWTEST(AudioManagerUnitTest, SetPauseOrResumeStream_002, TestSize.Level1)
 {
-    int32_t ret = AudioSystemManager::GetInstance()->UpdateStreamState(0,
-        StreamSetState::STREAM_RESUME, STREAM_USAGE_MEDIA);
+    int32_t ret =
+        AudioSystemManager::GetInstance()->UpdateStreamState(0, StreamSetState::STREAM_RESUME, STREAM_USAGE_MEDIA);
     EXPECT_EQ(SUCCESS, ret);
 }
 
@@ -2479,10 +2479,10 @@ HWTEST(AudioManagerUnitTest, RegisterFocusInfoChangeCallback_005, TestSize.Level
 }
 
 /**
-* @tc.name   : Test GetAudioEffectInfoArray API
-* @tc.number : GetAudioEffectInfoArray_001
-* @tc.desc   : Test GetAudioEffectInfoArray interface.
-*/
+ * @tc.name   : Test GetAudioEffectInfoArray API
+ * @tc.number : GetAudioEffectInfoArray_001
+ * @tc.desc   : Test GetAudioEffectInfoArray interface.
+ */
 HWTEST(AudioManagerUnitTest, GetAudioEffectInfoArray_001, TestSize.Level1)
 {
     // STREAM_MUSIC
@@ -2524,31 +2524,31 @@ HWTEST(AudioManagerUnitTest, GetAudioEffectInfoArray_001, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetAudioEffectInfoArray API
-* @tc.number : GetAudioEffectInfoArray_002
-* @tc.desc   : Test GetAudioEffectInfoArray interface.
-*/
+ * @tc.name   : Test GetAudioEffectInfoArray API
+ * @tc.number : GetAudioEffectInfoArray_002
+ * @tc.desc   : Test GetAudioEffectInfoArray interface.
+ */
 HWTEST(AudioManagerUnitTest, GetAudioEffectInfoArray_002, TestSize.Level1)
 {
     // STREAM_MUSIC
     int32_t ret;
     AudioSceneEffectInfo audioSceneEffectInfo = {};
     StreamUsage streamUsage = STREAM_USAGE_ALARM;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_VOICE_MESSAGE;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_NOTIFICATION_RINGTONE;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
@@ -2569,75 +2569,75 @@ HWTEST(AudioManagerUnitTest, GetAudioEffectInfoArray_002, TestSize.Level1)
 }
 
 /**
-* @tc.name   : Test GetAudioEffectInfoArray API
-* @tc.number : GetAudioEffectInfoArray_003
-* @tc.desc   : Test GetAudioEffectInfoArray interface.
-*/
+ * @tc.name   : Test GetAudioEffectInfoArray API
+ * @tc.number : GetAudioEffectInfoArray_003
+ * @tc.desc   : Test GetAudioEffectInfoArray interface.
+ */
 HWTEST(AudioManagerUnitTest, GetAudioEffectInfoArray_003, TestSize.Level1)
 {
     int32_t ret;
     AudioSceneEffectInfo audioSceneEffectInfo = {};
     StreamUsage streamUsage = STREAM_USAGE_ACCESSIBILITY;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_SYSTEM;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_GAME;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_AUDIOBOOK;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_NAVIGATION;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 }
 
 /**
-* @tc.name   : Test GetAudioEffectInfoArray API
-* @tc.number : GetAudioEffectInfoArray_004
-* @tc.desc   : Test GetAudioEffectInfoArray interface.
-*/
+ * @tc.name   : Test GetAudioEffectInfoArray API
+ * @tc.number : GetAudioEffectInfoArray_004
+ * @tc.desc   : Test GetAudioEffectInfoArray interface.
+ */
 HWTEST(AudioManagerUnitTest, GetAudioEffectInfoArray_004, TestSize.Level1)
 {
     // STREAM_MUSIC
     int32_t ret;
     AudioSceneEffectInfo audioSceneEffectInfo = {};
     StreamUsage streamUsage = STREAM_USAGE_DTMF;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_ENFORCED_TONE;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
 
     audioSceneEffectInfo = {};
     streamUsage = STREAM_USAGE_ULTRASONIC;
-    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo,  streamUsage);
+    ret = AudioStreamManager::GetInstance()->GetEffectInfoArray(audioSceneEffectInfo, streamUsage);
     EXPECT_EQ(SUCCESS, ret);
     EXPECT_EQ(EFFECT_NONE, audioSceneEffectInfo.mode[0]);
     EXPECT_EQ(EFFECT_DEFAULT, audioSceneEffectInfo.mode[1]);
@@ -2660,13 +2660,13 @@ HWTEST(AudioManagerUnitTest, SetDeviceAbsVolumeSupported_001, TestSize.Level1)
             continue;
         }
         EXPECT_GE(outputDevice->deviceId_, MIN_DEVICE_ID);
-        EXPECT_THAT(outputDevice->audioStreamInfo_.samplingRate, Each(AllOf(Le(SAMPLE_RATE_96000),
-            Ge(SAMPLE_RATE_8000))));
+        EXPECT_THAT(
+            outputDevice->audioStreamInfo_.samplingRate, Each(AllOf(Le(SAMPLE_RATE_96000), Ge(SAMPLE_RATE_8000))));
         EXPECT_EQ(outputDevice->audioStreamInfo_.encoding, AudioEncodingType::ENCODING_PCM);
         EXPECT_THAT(outputDevice->audioStreamInfo_.channels, Each(AllOf(Le(CHANNEL_8), Ge(MONO))));
-        EXPECT_EQ(true, (outputDevice->audioStreamInfo_.format >= SAMPLE_U8)
-            && ((outputDevice->audioStreamInfo_.format <= SAMPLE_F32LE)));
-        if ((outputDevice->macAddress_).c_str()!= nullptr) {
+        EXPECT_EQ(true, (outputDevice->audioStreamInfo_.format >= SAMPLE_U8) &&
+                            ((outputDevice->audioStreamInfo_.format <= SAMPLE_F32LE)));
+        if ((outputDevice->macAddress_).c_str() != nullptr) {
             ret = AudioSystemManager::GetInstance()->SetDeviceAbsVolumeSupported(outputDevice->macAddress_, support);
             EXPECT_EQ(SUCCESS, ret);
 
@@ -2709,8 +2709,8 @@ HWTEST(AudioManagerUnitTest, SetAvailableDeviceChangeCallback_002, TestSize.Leve
 {
     int32_t ret;
     AudioDeviceUsage usage = MEDIA_INPUT_DEVICES;
-    shared_ptr<AudioManagerAvailableDeviceChangeCallback> callback
-        = make_shared<AudioManagerAvailableDeviceChangeCallbackImpl>();
+    shared_ptr<AudioManagerAvailableDeviceChangeCallback> callback =
+        make_shared<AudioManagerAvailableDeviceChangeCallbackImpl>();
     ret = AudioSystemManager::GetInstance()->SetAvailableDeviceChangeCallback(usage, callback);
     EXPECT_EQ(SUCCESS, ret);
 
@@ -2742,8 +2742,7 @@ HWTEST(AudioManagerUnitTest, SetDistributedRoutingRoleCallback_001, TestSize.Lev
 HWTEST(AudioManagerUnitTest, SetDistributedRoutingRoleCallback_002, TestSize.Level1)
 {
     int32_t ret;
-    shared_ptr<AudioDistributedRoutingRoleCallback> callback
-        = make_shared<AudioDistributedRoutingRoleCallbackTest>();
+    shared_ptr<AudioDistributedRoutingRoleCallback> callback = make_shared<AudioDistributedRoutingRoleCallbackTest>();
     ret = AudioSystemManager::GetInstance()->SetDistributedRoutingRoleCallback(callback);
     EXPECT_EQ(SUCCESS, ret);
 
@@ -2775,10 +2774,10 @@ bool GetOffloadAvailable()
 }
 
 /**
-* @tc.name   : Test ConfigDistributedRoutingRole API
-* @tc.number : ConfigDistributedRoutingRoleTest_001
-* @tc.desc   : Test ConfigDistributedRoutingRole inner api, when audioDeviceDescriptors is INPUT_DEVICES
-*/
+ * @tc.name   : Test ConfigDistributedRoutingRole API
+ * @tc.number : ConfigDistributedRoutingRoleTest_001
+ * @tc.desc   : Test ConfigDistributedRoutingRole inner api, when audioDeviceDescriptors is INPUT_DEVICES
+ */
 HWTEST(AudioManagerUnitTest, ConfigDistributedRoutingRoleTest_001, TestSize.Level1)
 {
     int32_t ret;
@@ -2791,10 +2790,10 @@ HWTEST(AudioManagerUnitTest, ConfigDistributedRoutingRoleTest_001, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test ConfigDistributedRoutingRole API
-* @tc.number : ConfigDistributedRoutingRoleTest_002
-* @tc.desc   : Test ConfigDistributedRoutingRole inner api, when audioDeviceDescriptors is OUTPUT_DEVICES
-*/
+ * @tc.name   : Test ConfigDistributedRoutingRole API
+ * @tc.number : ConfigDistributedRoutingRoleTest_002
+ * @tc.desc   : Test ConfigDistributedRoutingRole inner api, when audioDeviceDescriptors is OUTPUT_DEVICES
+ */
 HWTEST(AudioManagerUnitTest, ConfigDistributedRoutingRoleTest_002, TestSize.Level1)
 {
     int32_t ret;
@@ -2807,10 +2806,10 @@ HWTEST(AudioManagerUnitTest, ConfigDistributedRoutingRoleTest_002, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test ConfigDistributedRoutingRole API
-* @tc.number : ConfigDistributedRoutingRoleTest_003
-* @tc.desc   : Test ConfigDistributedRoutingRole inner api, when networkid is REMOTE_NETWORK_ID
-*/
+ * @tc.name   : Test ConfigDistributedRoutingRole API
+ * @tc.number : ConfigDistributedRoutingRoleTest_003
+ * @tc.desc   : Test ConfigDistributedRoutingRole inner api, when networkid is REMOTE_NETWORK_ID
+ */
 HWTEST(AudioManagerUnitTest, ConfigDistributedRoutingRoleTest_003, TestSize.Level1)
 {
     int32_t ret;
@@ -2824,10 +2823,10 @@ HWTEST(AudioManagerUnitTest, ConfigDistributedRoutingRoleTest_003, TestSize.Leve
 }
 
 /**
-* @tc.name   : Test SetCallDeviceActive API
-* @tc.number : SetCallDeviceActive_001
-* @tc.desc   : Test SetCallDeviceActive interface.
-*/
+ * @tc.name   : Test SetCallDeviceActive API
+ * @tc.number : SetCallDeviceActive_001
+ * @tc.desc   : Test SetCallDeviceActive interface.
+ */
 HWTEST(AudioManagerUnitTest, SetCallDeviceActive_001, TestSize.Level1)
 {
     // On bootup sco won't be connected. Hence setup should fail.

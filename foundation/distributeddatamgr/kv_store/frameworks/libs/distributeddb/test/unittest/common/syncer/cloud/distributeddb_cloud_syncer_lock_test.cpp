@@ -51,11 +51,12 @@ const string COL_ASSET = "asset";
 const string COL_ASSETS = "assets";
 const string COL_AGE = "age";
 const int64_t WAIT_TIME = 5;
-const std::vector<Field> CLOUD_FIELDS = {{COL_ID, TYPE_INDEX<int64_t>, true}, {COL_NAME, TYPE_INDEX<std::string>},
-    {COL_ASSET, TYPE_INDEX<Asset>}, {COL_ASSETS, TYPE_INDEX<Assets>}};
+const std::vector<Field> CLOUD_FIELDS = { { COL_ID, TYPE_INDEX<int64_t>, true }, { COL_NAME, TYPE_INDEX<std::string> },
+    { COL_ASSET, TYPE_INDEX<Asset> }, { COL_ASSETS, TYPE_INDEX<Assets> } };
 const string CREATE_SINGLE_PRIMARY_KEY_TABLE = "CREATE TABLE IF NOT EXISTS " + ASSETS_TABLE_NAME + "(" + COL_ID +
-    " INTEGER PRIMARY KEY," + COL_NAME + " TEXT ," + COL_ASSET + " ASSET," + COL_ASSETS + " ASSETS" + ");";
-const Asset ASSET_COPY = {.version = 1,
+                                               " INTEGER PRIMARY KEY," + COL_NAME + " TEXT ," + COL_ASSET + " ASSET," +
+                                               COL_ASSETS + " ASSETS" + ");";
+const Asset ASSET_COPY = { .version = 1,
     .name = "Phone",
     .assetId = "0",
     .subpath = "/local/sync",
@@ -63,29 +64,30 @@ const Asset ASSET_COPY = {.version = 1,
     .modifyTime = "123456",
     .createTime = "",
     .size = "256",
-    .hash = "ASE"};
+    .hash = "ASE" };
 const Assets ASSETS_COPY1 = { ASSET_COPY };
 
 string g_storePath;
 string g_testDir;
-RelationalStoreObserverUnitTest *g_observer = nullptr;
+RelationalStoreObserverUnitTest* g_observer = nullptr;
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-RelationalStoreDelegate *g_delegate = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
 std::shared_ptr<VirtualCloudDb> g_virtualCloudDb;
 std::shared_ptr<VirtualAssetLoader> g_virtualAssetLoader;
 std::shared_ptr<VirtualCloudDataTranslate> g_virtualCloudDataTranslate;
 SyncProcess g_syncProcess;
 std::condition_variable g_processCondition;
 std::mutex g_processMutex;
-IRelationalStore *g_store = nullptr;
-ICloudSyncStorageHook *g_cloudStoreHook = nullptr;
+IRelationalStore* g_store = nullptr;
+ICloudSyncStorageHook* g_cloudStoreHook = nullptr;
 int64_t g_nameId;
-using CloudSyncStatusCallback = std::function<void(const std::map<std::string, SyncProcess> &onProcess)>;
+using CloudSyncStatusCallback = std::function<void(const std::map<std::string, SyncProcess>& onProcess)>;
 
-void GetCloudDbSchema(DataBaseSchema &dataBaseSchema)
+void GetCloudDbSchema(DataBaseSchema& dataBaseSchema)
 {
-    TableSchema assetsTableSchema = {.name = ASSETS_TABLE_NAME, .sharedTableName = ASSETS_TABLE_NAME_SHARED,
-        .fields = CLOUD_FIELDS};
+    TableSchema assetsTableSchema = {
+        .name = ASSETS_TABLE_NAME, .sharedTableName = ASSETS_TABLE_NAME_SHARED, .fields = CLOUD_FIELDS
+    };
     dataBaseSchema.tables.push_back(assetsTableSchema);
 }
 
@@ -108,18 +110,18 @@ public:
 
 protected:
     void Init();
-    const RelationalSyncAbleStorage *GetRelationalStore();
-    void InsertLocalData(int64_t begin, int64_t count, const std::string &tableName, bool isAssetNull = true);
+    const RelationalSyncAbleStorage* GetRelationalStore();
+    void InsertLocalData(int64_t begin, int64_t count, const std::string& tableName, bool isAssetNull = true);
     void GenerateDataRecords(
-        int64_t begin, int64_t count, int64_t gidStart, std::vector<VBucket> &record, std::vector<VBucket> &extend);
-    void InsertCloudDBData(int64_t begin, int64_t count, int64_t gidStart, const std::string &tableName);
-    void UpdateCloudDBData(int64_t begin, int64_t count, int64_t gidStart, int64_t versionStart,
-        const std::string &tableName);
-    void DeleteCloudDBData(int64_t beginGid, int64_t count, const std::string &tableName);
-    void CallSync(const CloudSyncOption &option, DBStatus expectResult = OK);
+        int64_t begin, int64_t count, int64_t gidStart, std::vector<VBucket>& record, std::vector<VBucket>& extend);
+    void InsertCloudDBData(int64_t begin, int64_t count, int64_t gidStart, const std::string& tableName);
+    void UpdateCloudDBData(
+        int64_t begin, int64_t count, int64_t gidStart, int64_t versionStart, const std::string& tableName);
+    void DeleteCloudDBData(int64_t beginGid, int64_t count, const std::string& tableName);
+    void CallSync(const CloudSyncOption& option, DBStatus expectResult = OK);
 
     void TestConflictSync001(bool isUpdate);
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
 };
 
 void DistributedDBCloudSyncerLockTest::SetUpTestCase(void)
@@ -141,7 +143,7 @@ void DistributedDBCloudSyncerLockTest::SetUp(void)
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
     LOGD("Test dir is %s", g_testDir.c_str());
     Init();
-    g_cloudStoreHook = (ICloudSyncStorageHook *) GetRelationalStore();
+    g_cloudStoreHook = (ICloudSyncStorageHook*)GetRelationalStore();
     ASSERT_NE(g_cloudStoreHook, nullptr);
 }
 
@@ -164,8 +166,9 @@ void DistributedDBCloudSyncerLockTest::Init()
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_SINGLE_PRIMARY_KEY_TABLE), SQLITE_OK);
     g_observer = new (std::nothrow) RelationalStoreObserverUnitTest();
     ASSERT_NE(g_observer, nullptr);
-    ASSERT_EQ(g_mgr.OpenStore(g_storePath, STORE_ID, RelationalStoreDelegate::Option{.observer = g_observer},
-        g_delegate), DBStatus::OK);
+    ASSERT_EQ(
+        g_mgr.OpenStore(g_storePath, STORE_ID, RelationalStoreDelegate::Option { .observer = g_observer }, g_delegate),
+        DBStatus::OK);
     ASSERT_NE(g_delegate, nullptr);
     ASSERT_EQ(g_delegate->CreateDistributedTable(ASSETS_TABLE_NAME, CLOUD_COOPERATION), DBStatus::OK);
     g_virtualCloudDb = make_shared<VirtualCloudDb>();
@@ -188,12 +191,11 @@ const RelationalSyncAbleStorage* DistributedDBCloudSyncerLockTest::GetRelational
     if (g_store == nullptr) {
         return nullptr;
     }
-    return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+    return static_cast<SQLiteRelationalStore*>(g_store)->GetStorageEngine();
 }
 
-
 void DistributedDBCloudSyncerLockTest::GenerateDataRecords(
-    int64_t begin, int64_t count, int64_t gidStart, std::vector<VBucket> &record, std::vector<VBucket> &extend)
+    int64_t begin, int64_t count, int64_t gidStart, std::vector<VBucket>& record, std::vector<VBucket>& extend)
 {
     for (int64_t i = begin; i < begin + count; i++) {
         Assets assets;
@@ -219,8 +221,8 @@ void DistributedDBCloudSyncerLockTest::GenerateDataRecords(
     }
 }
 
-void DistributedDBCloudSyncerLockTest::InsertLocalData(int64_t begin, int64_t count,
-    const std::string &tableName, bool isAssetNull)
+void DistributedDBCloudSyncerLockTest::InsertLocalData(
+    int64_t begin, int64_t count, const std::string& tableName, bool isAssetNull)
 {
     int errCode;
     std::vector<VBucket> record;
@@ -228,7 +230,7 @@ void DistributedDBCloudSyncerLockTest::InsertLocalData(int64_t begin, int64_t co
     GenerateDataRecords(begin, count, 0, record, extend);
     const string sql = "insert or replace into " + tableName + " values (?,?,?,?);";
     for (VBucket vBucket : record) {
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
         ASSERT_EQ(SQLiteUtils::BindInt64ToStatement(stmt, 1, std::get<int64_t>(vBucket[COL_ID])), E_OK); // 1 is id
         ASSERT_EQ(SQLiteUtils::BindTextToStatement(stmt, 2, std::get<string>(vBucket[COL_NAME])), E_OK); // 2 is name
@@ -238,16 +240,16 @@ void DistributedDBCloudSyncerLockTest::InsertLocalData(int64_t begin, int64_t co
             std::vector<uint8_t> assetBlob = g_virtualCloudDataTranslate->AssetToBlob(ASSET_COPY);
             ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 3, assetBlob, false), E_OK); // 3 is asset
         }
-        std::vector<uint8_t> assetsBlob = g_virtualCloudDataTranslate->AssetsToBlob(
-            std::get<Assets>(vBucket[COL_ASSETS]));
+        std::vector<uint8_t> assetsBlob =
+            g_virtualCloudDataTranslate->AssetsToBlob(std::get<Assets>(vBucket[COL_ASSETS]));
         ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 4, assetsBlob, false), E_OK); // 4 is assets
         EXPECT_EQ(SQLiteUtils::StepWithRetry(stmt), SQLiteUtils::MapSQLiteErrno(SQLITE_DONE));
         SQLiteUtils::ResetStatement(stmt, true, errCode);
     }
 }
 
-void DistributedDBCloudSyncerLockTest::InsertCloudDBData(int64_t begin, int64_t count, int64_t gidStart,
-    const std::string &tableName)
+void DistributedDBCloudSyncerLockTest::InsertCloudDBData(
+    int64_t begin, int64_t count, int64_t gidStart, const std::string& tableName)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     std::vector<VBucket> record;
@@ -257,22 +259,21 @@ void DistributedDBCloudSyncerLockTest::InsertCloudDBData(int64_t begin, int64_t 
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
 }
 
-void DistributedDBCloudSyncerLockTest::UpdateCloudDBData(int64_t begin, int64_t count, int64_t gidStart,
-    int64_t versionStart, const std::string &tableName)
+void DistributedDBCloudSyncerLockTest::UpdateCloudDBData(
+    int64_t begin, int64_t count, int64_t gidStart, int64_t versionStart, const std::string& tableName)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     std::vector<VBucket> record;
     std::vector<VBucket> extend;
     GenerateDataRecords(begin, count, gidStart, record, extend);
-    for (auto &entry: extend) {
+    for (auto& entry : extend) {
         entry[CloudDbConstant::VERSION_FIELD] = std::to_string(versionStart++);
     }
     ASSERT_EQ(g_virtualCloudDb->BatchUpdate(tableName, std::move(record), extend), DBStatus::OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
 }
 
-void DistributedDBCloudSyncerLockTest::DeleteCloudDBData(int64_t beginGid, int64_t count,
-    const std::string &tableName)
+void DistributedDBCloudSyncerLockTest::DeleteCloudDBData(int64_t beginGid, int64_t count, const std::string& tableName)
 {
     Timestamp now = TimeHelper::GetSysCurrentTime();
     std::vector<VBucket> extend;
@@ -287,8 +288,8 @@ void DistributedDBCloudSyncerLockTest::DeleteCloudDBData(int64_t beginGid, int64
     std::this_thread::sleep_for(std::chrono::milliseconds(count));
 }
 
-CloudSyncOption PrepareOption(const Query &query, LockAction action, bool isPriorityTask = false,
-    bool isCompensatedSyncOnly = false)
+CloudSyncOption PrepareOption(
+    const Query& query, LockAction action, bool isPriorityTask = false, bool isCompensatedSyncOnly = false)
 {
     CloudSyncOption option;
     option.devices = { "CLOUD" };
@@ -301,14 +302,14 @@ CloudSyncOption PrepareOption(const Query &query, LockAction action, bool isPrio
     return option;
 }
 
-void DistributedDBCloudSyncerLockTest::CallSync(const CloudSyncOption &option, DBStatus expectResult)
+void DistributedDBCloudSyncerLockTest::CallSync(const CloudSyncOption& option, DBStatus expectResult)
 {
     std::mutex dataMutex;
     std::condition_variable cv;
     bool finish = false;
     SyncProcess last;
-    auto callback = [&last, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&last, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> autoLock(dataMutex);
@@ -322,9 +323,7 @@ void DistributedDBCloudSyncerLockTest::CallSync(const CloudSyncOption &option, D
     ASSERT_EQ(g_delegate->Sync(option, callback), expectResult);
     if (expectResult == OK) {
         std::unique_lock<std::mutex> uniqueLock(dataMutex);
-        cv.wait(uniqueLock, [&finish]() {
-            return finish;
-        });
+        cv.wait(uniqueLock, [&finish]() { return finish; });
     }
     g_syncProcess = last;
 }
@@ -366,8 +365,9 @@ void DistributedDBCloudSyncerLockTest::TestConflictSync001(bool isUpdate)
      */
     CallSync(option);
     sql = "select count(*) from " + ASSETS_TABLE_NAME + " where name = 'name30' AND id = '1';";
-    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(1), nullptr), SQLITE_OK);
+    EXPECT_EQ(
+        sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(1), nullptr),
+        SQLITE_OK);
 }
 
 /**
@@ -422,9 +422,10 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, RDBConflictCloudSync001, TestSize.Lev
      */
     CallSync(option);
     std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-        " where flag&0x02=0 AND version='20' AND cloud_gid = '1';";
-    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(1), nullptr), SQLITE_OK);
+                      " where flag&0x02=0 AND version='20' AND cloud_gid = '1';";
+    EXPECT_EQ(
+        sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(1), nullptr),
+        SQLITE_OK);
 }
 
 /**
@@ -488,9 +489,9 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, RDBConflictCloudSync004, TestSize.Lev
      * @tc.steps:step3. set hook for batch insert, return CLOUD_VERSION_CONFLICT err
      * @tc.expected: step3. return ok.
      */
-    g_virtualCloudDb->ForkInsertConflict([](const std::string &tableName, VBucket &extend, VBucket &record,
-        std::vector<VirtualCloudDb::CloudData> &cloudDataVec) {
-        for (auto &[cloudRecord, cloudExtend]: cloudDataVec) {
+    g_virtualCloudDb->ForkInsertConflict([](const std::string& tableName, VBucket& extend, VBucket& record,
+                                             std::vector<VirtualCloudDb::CloudData>& cloudDataVec) {
+        for (auto& [cloudRecord, cloudExtend] : cloudDataVec) {
             int64_t cloudPk;
             CloudStorageUtils::GetValueFromVBucket<int64_t>(COL_ID, record, cloudPk);
             int64_t localPk;
@@ -501,8 +502,8 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, RDBConflictCloudSync004, TestSize.Lev
             std::string localVersion;
             CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::VERSION_FIELD, extend, localVersion);
             std::string cloudVersion;
-            CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::VERSION_FIELD, cloudExtend,
-                cloudVersion);
+            CloudStorageUtils::GetValueFromVBucket<std::string>(
+                CloudDbConstant::VERSION_FIELD, cloudExtend, cloudVersion);
             if (localVersion != cloudVersion) {
                 extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::CLOUD_VERSION_CONFLICT);
                 return CLOUD_VERSION_CONFLICT;
@@ -517,9 +518,10 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, RDBConflictCloudSync004, TestSize.Lev
      */
     CallSync(option);
     sql = "select count(*) from " + ASSETS_TABLE_NAME + " where name = 'name30' AND id = '20';";
-    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(1), nullptr), SQLITE_OK);
-    for (const auto &table : g_syncProcess.tableProcess) {
+    EXPECT_EQ(
+        sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(1), nullptr),
+        SQLITE_OK);
+    for (const auto& table : g_syncProcess.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.failCount, 0u);
     }
 }
@@ -567,16 +569,16 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, QueryCursorTest002, TestSize.Level0)
     int count = 10;
     InsertCloudDBData(0, count, 0, ASSETS_TABLE_NAME);
     InsertLocalData(0, count, ASSETS_TABLE_NAME, true);
-    std::vector<int> idVec = {2, 3};
-    CloudSyncOption option = PrepareOption(Query::Select().From(ASSETS_TABLE_NAME).In("id", idVec),
-        LockAction::DOWNLOAD, true);
+    std::vector<int> idVec = { 2, 3 };
+    CloudSyncOption option =
+        PrepareOption(Query::Select().From(ASSETS_TABLE_NAME).In("id", idVec), LockAction::DOWNLOAD, true);
     int index = 0;
 
     /**
      * @tc.steps:step2. sync and check cursor
      * @tc.expected: step2. return ok.
      */
-    g_virtualCloudDb->ForkQuery([&index](const std::string &, VBucket &extend) {
+    g_virtualCloudDb->ForkQuery([&index](const std::string&, VBucket& extend) {
         if (index == 1) {
             std::string cursor;
             CloudStorageUtils::GetValueFromVBucket(CloudDbConstant::CURSOR_FIELD, extend, cursor);
@@ -612,8 +614,8 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, RecordConflictTest001, TestSize.Level
     CallSync(option);
     {
         std::unique_lock<std::mutex> lock(g_processMutex);
-        bool result = g_processCondition.wait_for(lock, std::chrono::seconds(WAIT_TIME),
-            [&callCount]() { return callCount == 2; }); // 2 is compensated sync
+        bool result = g_processCondition.wait_for(
+            lock, std::chrono::seconds(WAIT_TIME), [&callCount]() { return callCount == 2; }); // 2 is compensated sync
         ASSERT_EQ(result, true);
     }
 
@@ -622,14 +624,13 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, RecordConflictTest001, TestSize.Level
      * @tc.expected: step2. return ok.
      */
     g_virtualAssetLoader->SetDownloadStatus(DBStatus::OK);
-    g_virtualAssetLoader->ForkDownload([](std::map<std::string, Assets> &assets) {
-        EXPECT_EQ(assets.find(COL_ASSET) != assets.end(), true);
-    });
+    g_virtualAssetLoader->ForkDownload(
+        [](std::map<std::string, Assets>& assets) { EXPECT_EQ(assets.find(COL_ASSET) != assets.end(), true); });
     CallSync(option);
     {
         std::unique_lock<std::mutex> lock(g_processMutex);
-        bool result = g_processCondition.wait_for(lock, std::chrono::seconds(WAIT_TIME),
-            [&callCount]() { return callCount == 4; }); // 4 is compensated sync
+        bool result = g_processCondition.wait_for(
+            lock, std::chrono::seconds(WAIT_TIME), [&callCount]() { return callCount == 4; }); // 4 is compensated sync
         ASSERT_EQ(result, true);
     }
     g_cloudStoreHook->SetSyncFinishHook(nullptr);
@@ -672,10 +673,10 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, QueryCursorTest003, TestSize.Level0)
      * @tc.expected: step4. return ok.
      */
     InsertLocalData(0, 1, ASSETS_TABLE_NAME, true);
-    std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-        " where cursor='41';";
-    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(1), nullptr), SQLITE_OK);
+    std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " where cursor='41';";
+    EXPECT_EQ(
+        sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(1), nullptr),
+        SQLITE_OK);
 }
 
 /**
@@ -699,7 +700,7 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, QueryCursorTest004, TestSize.Level0)
      * @tc.steps:step2. set tracker table before saving cloud data
      * @tc.expected: step2. return ok.
      */
-    g_virtualCloudDb->ForkQuery([](const std::string &table, VBucket &) {
+    g_virtualCloudDb->ForkQuery([](const std::string& table, VBucket&) {
         TrackerSchema schema = {
             .tableName = ASSETS_TABLE_NAME, .extendColName = COL_NAME, .trackerColNames = { COL_ID }
         };
@@ -713,9 +714,10 @@ HWTEST_F(DistributedDBCloudSyncerLockTest, QueryCursorTest004, TestSize.Level0)
      * @tc.expected: step3. return ok.
      */
     std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-        " where data_key='0' and extend_field='name10' and cursor='32';";
-    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(1), nullptr), SQLITE_OK);
+                      " where data_key='0' and extend_field='name10' and cursor='32';";
+    EXPECT_EQ(
+        sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(1), nullptr),
+        SQLITE_OK);
 }
 } // namespace
 #endif // RELATIONAL_STORE

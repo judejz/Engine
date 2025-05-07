@@ -57,4 +57,4 @@ HWTEST_F(EglCoreTest, EglCoreInit002, Level2)
 
     gWrapperHook.isLoad = temp;
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

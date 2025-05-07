@@ -46,11 +46,10 @@ public:
     static void AddChildEvent(const RefPtr<TextFieldComponent>& component, int32_t pageId, const std::string& nodeId,
         const std::vector<std::string>& events);
 
-    static void InitDefaultValue(const RefPtr<BoxComponent>& boxComponent,
-                                 const RefPtr<TextFieldComponent>& component, const RefPtr<TextFieldTheme>& theme);
+    static void InitDefaultValue(const RefPtr<BoxComponent>& boxComponent, const RefPtr<TextFieldComponent>& component,
+        const RefPtr<TextFieldTheme>& theme);
 
-    static void SetDisableStyle(
-        const RefPtr<TextFieldComponent>& component, const RefPtr<TextFieldTheme>& theme);
+    static void SetDisableStyle(const RefPtr<TextFieldComponent>& component, const RefPtr<TextFieldTheme>& theme);
 
     static void InitController(const RefPtr<TextFieldComponent>& component);
 

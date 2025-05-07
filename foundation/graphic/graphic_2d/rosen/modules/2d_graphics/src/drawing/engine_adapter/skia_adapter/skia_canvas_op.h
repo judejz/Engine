@@ -25,8 +25,8 @@ namespace Drawing {
 class SkiaCanvasOp : public SkCanvasVirtualEnforcer<SkNWayCanvas> {
 public:
     explicit SkiaCanvasOp(SkCanvas* canvas)
-        : SkCanvasVirtualEnforcer<SkNWayCanvas>(canvas->imageInfo().width(),
-        canvas->imageInfo().height()) {}
+        : SkCanvasVirtualEnforcer<SkNWayCanvas>(canvas->imageInfo().width(), canvas->imageInfo().height())
+    {}
 
     virtual ~SkiaCanvasOp() = default;
 

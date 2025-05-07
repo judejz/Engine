@@ -30,4 +30,4 @@ int UtilsSetEnv(const char* path);
 #endif
 #endif /* __cplusplus */
 
-#endif  // KV_STORE_ENV_API_H
+#endif // KV_STORE_ENV_API_H

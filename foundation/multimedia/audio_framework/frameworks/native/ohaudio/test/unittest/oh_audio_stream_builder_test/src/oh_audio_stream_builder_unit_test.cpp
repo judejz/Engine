@@ -21,48 +21,41 @@ namespace OHOS {
 namespace AudioStandard {
 
 namespace {
-    const int32_t SAMPLING_RATE_44100 = 44100;
-    const int32_t SAMPLING_RATE_48000 = 48000;
-    const int32_t SAMPLING_RATE_88200 = 88200;
-    const int32_t SAMPLING_RATE_176400 = 176400;
-    const int32_t SAMPLING_RATE_192000 = 192000;
-    const int32_t SAMPLING_RATE_WRONG_NUM = -1;
+const int32_t SAMPLING_RATE_44100 = 44100;
+const int32_t SAMPLING_RATE_48000 = 48000;
+const int32_t SAMPLING_RATE_88200 = 88200;
+const int32_t SAMPLING_RATE_176400 = 176400;
+const int32_t SAMPLING_RATE_192000 = 192000;
+const int32_t SAMPLING_RATE_WRONG_NUM = -1;
 
-    const int32_t CHANNEL_COUNT_1 = 1;
-    const int32_t CHANNEL_COUNT_16 = 16;
-    const int32_t CHANNEL_COUNT_18 = 18;
+const int32_t CHANNEL_COUNT_1 = 1;
+const int32_t CHANNEL_COUNT_16 = 16;
+const int32_t CHANNEL_COUNT_18 = 18;
 
-    FILE *g_file;
-    bool g_readEnd = false;
-}
+FILE* g_file;
+bool g_readEnd = false;
+} // namespace
 
 const int32_t SAMPLING_RATE = 48000; // 48000:SAMPLING_RATE value
-const int32_t CHANNEL_COUNT = 2; // 2:CHANNEL_COUNT value
+const int32_t CHANNEL_COUNT = 2;     // 2:CHANNEL_COUNT value
 const int32_t g_latencyMode = 0;
 const int32_t g_sampleFormat = 1;
 const int32_t g_frameSize = 240; // 240:g_frameSize value
 
-static int32_t AudioRendererOnWriteDataInterrupt(OH_AudioRenderer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioRendererOnWriteDataInterrupt(
+    OH_AudioRenderer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     return 0;
 }
 
-static int32_t AudioRendererInterruptEvent(OH_AudioRenderer* renderer,
-    void* userData,
-    OH_AudioInterrupt_ForceType type,
-    OH_AudioInterrupt_Hint hint)
+static int32_t AudioRendererInterruptEvent(
+    OH_AudioRenderer* renderer, void* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint)
 {
     printf("AudioRendererInterruptEvent type = %d, hint = %d\n", type, hint);
     return 0;
 }
 
-static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     size_t readCount = fread(buffer, bufferLen, 1, g_file);
     if (!readCount) {
@@ -77,8 +70,8 @@ static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer,
     return 0;
 }
 
-static int32_t AudioRendererWriteDataWithMetadataCallback(OH_AudioRenderer *renderer,
-    void *userData, void *audioData, int32_t audioDataSize, void *metadata, int32_t metadataSize)
+static int32_t AudioRendererWriteDataWithMetadataCallback(OH_AudioRenderer* renderer, void* userData, void* audioData,
+    int32_t audioDataSize, void* metadata, int32_t metadataSize)
 {
     size_t readCount = fread(audioData, audioDataSize, 1, g_file);
     if (!readCount) {
@@ -102,40 +95,31 @@ static int32_t AudioRendererWriteDataWithMetadataCallback(OH_AudioRenderer *rend
     return 0;
 }
 
-static int32_t AudioCapturerOnReadData(
-    OH_AudioCapturer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     printf("callback success\n");
     return 0;
 }
 
-static OH_AudioData_Callback_Result OnWriteDataCallbackWithValidData(OH_AudioRenderer* renderer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static OH_AudioData_Callback_Result OnWriteDataCallbackWithValidData(
+    OH_AudioRenderer* renderer, void* userData, void* buffer, int32_t bufferLen)
 {
     return AUDIO_DATA_CALLBACK_RESULT_VALID;
 }
 
-static OH_AudioData_Callback_Result OnWriteDataCallbackWithInvalidData(OH_AudioRenderer* renderer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static OH_AudioData_Callback_Result OnWriteDataCallbackWithInvalidData(
+    OH_AudioRenderer* renderer, void* userData, void* buffer, int32_t bufferLen)
 {
     return AUDIO_DATA_CALLBACK_RESULT_INVALID;
 }
 
+void OHAudioStreamBuilderUnitTest::SetUpTestCase(void) {}
 
-void OHAudioStreamBuilderUnitTest::SetUpTestCase(void) { }
+void OHAudioStreamBuilderUnitTest::TearDownTestCase(void) {}
 
-void OHAudioStreamBuilderUnitTest::TearDownTestCase(void) { }
+void OHAudioStreamBuilderUnitTest::SetUp(void) {}
 
-void OHAudioStreamBuilderUnitTest::SetUp(void) { }
-
-void OHAudioStreamBuilderUnitTest::TearDown(void) { }
+void OHAudioStreamBuilderUnitTest::TearDown(void) {}
 
 /**
  * @tc.name  : Test OH_AudioStreamBuilder_Create API via legal state, AUDIOSTREAM_TYPE_RENDERER.
@@ -578,7 +562,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetParameter_014, Tes
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
 
-    OH_AudioStream_SourceType sourceType = AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION ;
+    OH_AudioStream_SourceType sourceType = AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION;
     result = OH_AudioStreamBuilder_SetCapturerInfo(builder, sourceType);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
 
@@ -599,7 +583,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetParameter_015, Tes
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
 
-    OH_AudioStream_SourceType sourceType = AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION ;
+    OH_AudioStream_SourceType sourceType = AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION;
     result = OH_AudioStreamBuilder_SetCapturerInfo(builder, sourceType);
     EXPECT_TRUE(result == AUDIOSTREAM_ERROR_INVALID_PARAM);
 
@@ -882,7 +866,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererInfo_003, 
  */
 HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetChannelLayout_001, TestSize.Level0)
 {
-    OH_AudioStreamBuilder *builder;
+    OH_AudioStreamBuilder* builder;
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_RENDERER;
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
@@ -903,7 +887,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetChannelLayout_001,
  */
 HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback_001, TestSize.Level0)
 {
-    OH_AudioStreamBuilder *builder;
+    OH_AudioStreamBuilder* builder;
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_RENDERER;
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
@@ -973,7 +957,6 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetInterruptMode_002,
     sleep(1);
     result = OH_AudioRenderer_Start(audioRenderer2);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
-
 
     // 5. stop and release client
     OH_AudioRenderer_Stop(audioRenderer2);
@@ -1199,7 +1182,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetInterruptMode_006,
  */
 HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataCallback_001, TestSize.Level0)
 {
-    OH_AudioStreamBuilder *builder;
+    OH_AudioStreamBuilder* builder;
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_RENDERER;
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
@@ -1220,7 +1203,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataC
  */
 HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataCallback_002, TestSize.Level0)
 {
-    OH_AudioStreamBuilder *builder;
+    OH_AudioStreamBuilder* builder;
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_RENDERER;
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
@@ -1241,7 +1224,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataC
  */
 HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataCallback_003, TestSize.Level0)
 {
-    OH_AudioStreamBuilder *builder;
+    OH_AudioStreamBuilder* builder;
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_CAPTURER;
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);
@@ -1262,7 +1245,7 @@ HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataC
  */
 HWTEST(OHAudioStreamBuilderUnitTest, OH_AudioStreamBuilder_SetRendererWriteDataCallback_004, TestSize.Level0)
 {
-    OH_AudioStreamBuilder *builder;
+    OH_AudioStreamBuilder* builder;
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_CAPTURER;
     OH_AudioStream_Result result = OH_AudioStreamBuilder_Create(&builder, type);
     EXPECT_EQ(result, AUDIOSTREAM_SUCCESS);

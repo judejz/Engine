@@ -31,9 +31,9 @@ namespace Rosen {
 class Util {
 public:
     static void SplitString(const std::string& str, std::vector<std::string>& vec, const std::string& pattern);
-    static bool GetContextInfo(napi_env env, napi_value thisVar,
-        std::string &contextId, std::vector<std::string> &info);
-    static WebGLRenderingContextBasicBase *GetContextObject(napi_env env, napi_value thisVar);
+    static bool GetContextInfo(
+        napi_env env, napi_value thisVar, std::string& contextId, std::vector<std::string>& info);
+    static WebGLRenderingContextBasicBase* GetContextObject(napi_env env, napi_value thisVar);
 
     static inline int32_t StringToInt(const std::string& value)
     {

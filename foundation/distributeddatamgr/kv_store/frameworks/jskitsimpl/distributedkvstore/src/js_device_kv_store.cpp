@@ -37,14 +37,11 @@ static std::string GetDeviceKey(const std::string& deviceId, const std::string& 
     return oss.str();
 }
 
-JsDeviceKVStore::JsDeviceKVStore(const std::string& storeId)
-    : JsSingleKVStore(storeId)
-{
-}
+JsDeviceKVStore::JsDeviceKVStore(const std::string& storeId) : JsSingleKVStore(storeId) {}
 
 napi_value JsDeviceKVStore::Constructor(napi_env env)
 {
-    auto lambda = []() -> std::vector<napi_property_descriptor>{
+    auto lambda = []() -> std::vector<napi_property_descriptor> {
         std::vector<napi_property_descriptor> properties = {
             DECLARE_NAPI_FUNCTION("put", JsSingleKVStore::Put),
             DECLARE_NAPI_FUNCTION("delete", JsSingleKVStore::Delete),
@@ -65,7 +62,7 @@ napi_value JsDeviceKVStore::Constructor(napi_env env)
             DECLARE_NAPI_FUNCTION("closeResultSet", JsSingleKVStore::CloseResultSet),
             DECLARE_NAPI_FUNCTION("removeDeviceData", JsSingleKVStore::RemoveDeviceData),
             DECLARE_NAPI_FUNCTION("sync", JsSingleKVStore::Sync),
-            DECLARE_NAPI_FUNCTION("on", JsSingleKVStore::OnEvent), /* same to JsSingleKVStore */
+            DECLARE_NAPI_FUNCTION("on", JsSingleKVStore::OnEvent),  /* same to JsSingleKVStore */
             DECLARE_NAPI_FUNCTION("off", JsSingleKVStore::OffEvent) /* same to JsSingleKVStore */
         };
         return properties;
@@ -90,8 +87,8 @@ napi_value JsDeviceKVStore::Get(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<GetContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
         // number 2 means: required 2 arguments, <deviceId> + <key>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         if (argc > 1) {
             ctxt->status = JSUtil::GetValue(env, argv[0], ctxt->deviceId);
             ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
@@ -115,8 +112,8 @@ napi_value JsDeviceKVStore::Get(napi_env env, napi_callback_info info)
         Status status = kvStore->Get(key, value);
         ZLOGD("kvStore->Get return %{public}d", status);
         ctxt->value = isSchemaStore ? value.ToString() : JSUtil::Blob2VariantValue(value);
-        ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ?
-            napi_ok : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     auto output = [env, ctxt](napi_value& result) {
         ctxt->status = JSUtil::SetValue(env, ctxt->value, result);
@@ -152,8 +149,8 @@ static JSUtil::StatusMsg GetVariantArgs(napi_env env, size_t argc, napi_value* a
         bool result = false;
         statusMsg = napi_instanceof(env, argv[pos], JsQuery::Constructor(env), &result);
         if ((statusMsg.status == napi_ok) && (result != false)) {
-            JsQuery *jsQuery = nullptr;
-            statusMsg = JSUtil::Unwrap(env, argv[pos], reinterpret_cast<void **>(&jsQuery), JsQuery::Constructor(env));
+            JsQuery* jsQuery = nullptr;
+            statusMsg = JSUtil::Unwrap(env, argv[pos], reinterpret_cast<void**>(&jsQuery), JsQuery::Constructor(env));
             if (jsQuery == nullptr) {
                 va.errMsg = "Parameter error:The parameters query must be string";
                 return napi_invalid_arg;
@@ -192,8 +189,8 @@ napi_value JsDeviceKVStore::GetEntries(napi_env env, napi_callback_info info)
     };
     auto ctxt = std::make_shared<GetEntriesContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = GetVariantArgs(env, argc, argv, ctxt->va);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, ctxt->va.errMsg);
     };
@@ -204,8 +201,8 @@ napi_value JsDeviceKVStore::GetEntries(napi_env env, napi_callback_info info)
         auto kvStore = reinterpret_cast<JsDeviceKVStore*>(ctxt->native)->GetKvStorePtr();
         Status status = kvStore->GetEntries(ctxt->va.dataQuery, ctxt->entries);
         ZLOGD("kvStore->GetEntries() return %{public}d", status);
-        ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ?
-            napi_ok : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     auto output = [env, ctxt](napi_value& result) {
         auto isSchemaStore = reinterpret_cast<JsDeviceKVStore*>(ctxt->native)->IsSchemaStore();
@@ -235,18 +232,19 @@ napi_value JsDeviceKVStore::GetResultSet(napi_env env, napi_callback_info info)
     };
     auto ctxt = std::make_shared<GetResultSetContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         JSUtil::StatusMsg statusMsg = GetVariantArgs(env, argc, argv, ctxt->va);
         ctxt->status = statusMsg.status;
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, ctxt->va.errMsg);
         ASSERT_PERMISSION_ERR(ctxt,
             !JSUtil::IsSystemApi(statusMsg.jsApiType) ||
-                reinterpret_cast<JsSingleKVStore *>(ctxt->native)->IsSystemApp(), Status::PERMISSION_DENIED, "");
-        ctxt->ref = JSUtil::NewWithRef(env, 0, nullptr, reinterpret_cast<void **>(&ctxt->resultSet),
-            JsKVStoreResultSet::Constructor(env));
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->resultSet != nullptr, Status::INVALID_ARGUMENT,
-            "Parameter error:resultSet is null");
+                reinterpret_cast<JsSingleKVStore*>(ctxt->native)->IsSystemApp(),
+            Status::PERMISSION_DENIED, "");
+        ctxt->ref = JSUtil::NewWithRef(
+            env, 0, nullptr, reinterpret_cast<void**>(&ctxt->resultSet), JsKVStoreResultSet::Constructor(env));
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->resultSet != nullptr, Status::INVALID_ARGUMENT, "Parameter error:resultSet is null");
     };
     ctxt->GetCbInfo(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "GetResultSet exit");
@@ -256,8 +254,8 @@ napi_value JsDeviceKVStore::GetResultSet(napi_env env, napi_callback_info info)
         auto kvStore = reinterpret_cast<JsDeviceKVStore*>(ctxt->native)->GetKvStorePtr();
         Status status = kvStore->GetResultSet(ctxt->va.dataQuery, kvResultSet);
         ZLOGD("kvStore->GetResultSet() return %{public}d", status);
-        ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ?
-            napi_ok : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
         ctxt->resultSet->SetInstance(kvResultSet);
         bool isSchema = reinterpret_cast<JsDeviceKVStore*>(ctxt->native)->IsSchemaStore();
         ctxt->resultSet->SetSchema(isSchema);
@@ -286,8 +284,8 @@ napi_value JsDeviceKVStore::GetResultSize(napi_env env, napi_callback_info info)
     };
     auto ctxt = std::make_shared<ResultSizeContext>();
     auto input = [env, ctxt](size_t argc, napi_value* argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = GetVariantArgs(env, argc, argv, ctxt->va);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status != napi_invalid_arg, Status::INVALID_ARGUMENT, ctxt->va.errMsg);
     };
@@ -299,8 +297,8 @@ napi_value JsDeviceKVStore::GetResultSize(napi_env env, napi_callback_info info)
         auto kvStore = reinterpret_cast<JsDeviceKVStore*>(ctxt->native)->GetKvStorePtr();
         Status status = kvStore->GetCount(ctxt->va.dataQuery, ctxt->resultSize);
         ZLOGD("kvStore->GetCount() return %{public}d", status);
-        ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ?
-            napi_ok : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     auto output = [env, ctxt](napi_value& result) {
         ctxt->status = JSUtil::SetValue(env, static_cast<int32_t>(ctxt->resultSize), result);
@@ -316,8 +314,8 @@ napi_value JsDeviceKVStore::New(napi_env env, napi_callback_info info)
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &storeId](size_t argc, napi_value* argv) {
         // required 2 arguments :: <storeId> <options>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 2, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = JSUtil::GetValue(env, argv[0], storeId);
         ASSERT_BUSINESS_ERR(ctxt, (ctxt->status == napi_ok) && !storeId.empty(), Status::INVALID_ARGUMENT,
             "The type of storeId must be string.");

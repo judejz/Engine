@@ -43,9 +43,10 @@ public:
     {
         return std::string("contentSize: ").append(contentSize_.ToString()).append(", drawTime: ").append(drawTime_);
     }
+
 private:
-   Size contentSize_;
-   std::string drawTime_;
+    Size contentSize_;
+    std::string drawTime_;
 };
 
 class SvgNode;
@@ -127,6 +128,7 @@ public:
     }
     SvgDumpInfo& GetDumpInfo();
     std::string GetCurrentTimeString();
+
 private:
     std::unordered_map<std::string, WeakPtr<SvgNode>> idMapper_;
     uint32_t animatorNeedFinishCnt_ = 0;

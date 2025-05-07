@@ -34,39 +34,39 @@ namespace NetManagerStandard {
 using NetDetectionHandler = std::function<void(uint32_t supplierId, NetDetectionStatus netState)>;
 class Network : public virtual RefBase, public INetMonitorCallback, public std::enable_shared_from_this<Network> {
 public:
-    Network(int32_t netId, uint32_t supplierId, const NetDetectionHandler &handler, NetBearType bearerType,
-            const std::shared_ptr<NetConnEventHandler> &eventHandler);
+    Network(int32_t netId, uint32_t supplierId, const NetDetectionHandler& handler, NetBearType bearerType,
+        const std::shared_ptr<NetConnEventHandler>& eventHandler);
     ~Network() = default;
-    bool operator==(const Network &network) const;
+    bool operator==(const Network& network) const;
     int32_t GetNetId() const;
     uint32_t GetSupplierId() const;
     bool UpdateBasicNetwork(bool isAvailable_);
-    bool UpdateNetLinkInfo(const NetLinkInfo &netLinkInfo);
+    bool UpdateNetLinkInfo(const NetLinkInfo& netLinkInfo);
     NetLinkInfo GetNetLinkInfo() const;
     std::string GetIfaceName() const;
     std::string GetIdent() const;
-    void UpdateIpAddrs(const NetLinkInfo &newNetLinkInfo);
-    void HandleUpdateIpAddrs(const NetLinkInfo &newNetLinkInfo);
-    void UpdateInterfaces(const NetLinkInfo &newNetLinkInfo);
-    void UpdateRoutes(const NetLinkInfo &newNetLinkInfo);
-    void UpdateDns(const NetLinkInfo &netLinkInfo);
-    void UpdateMtu(const NetLinkInfo &netLinkInfo);
-    void UpdateTcpBufferSize(const NetLinkInfo &netLinkInfo);
-    void UpdateStatsCached(const NetLinkInfo &netLinkInfo);
-    void RegisterNetDetectionCallback(const sptr<INetDetectionCallback> &callback);
-    int32_t UnRegisterNetDetectionCallback(const sptr<INetDetectionCallback> &callback);
+    void UpdateIpAddrs(const NetLinkInfo& newNetLinkInfo);
+    void HandleUpdateIpAddrs(const NetLinkInfo& newNetLinkInfo);
+    void UpdateInterfaces(const NetLinkInfo& newNetLinkInfo);
+    void UpdateRoutes(const NetLinkInfo& newNetLinkInfo);
+    void UpdateDns(const NetLinkInfo& netLinkInfo);
+    void UpdateMtu(const NetLinkInfo& netLinkInfo);
+    void UpdateTcpBufferSize(const NetLinkInfo& netLinkInfo);
+    void UpdateStatsCached(const NetLinkInfo& netLinkInfo);
+    void RegisterNetDetectionCallback(const sptr<INetDetectionCallback>& callback);
+    int32_t UnRegisterNetDetectionCallback(const sptr<INetDetectionCallback>& callback);
     void StartNetDetection(bool needReport);
-    void SetNetCaps(const std::set<NetCap> &netCaps);
+    void SetNetCaps(const std::set<NetCap>& netCaps);
     void SetDefaultNetWork();
     void ClearDefaultNetWorkNetId();
     bool IsConnecting() const;
     bool IsConnected() const;
     void UpdateNetConnState(NetConnState netConnState);
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
+    void UpdateGlobalHttpProxy(const HttpProxy& httpProxy);
     void NetDetectionForDnsHealth(bool dnsHealthSuccess);
 
-    void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect) override;
-    
+    void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect) override;
+
     bool ResumeNetworkInfo();
 
 private:
@@ -76,15 +76,15 @@ private:
     bool ReleaseBasicNetwork();
     bool ReleaseVirtualNetwork();
     void InitNetMonitor();
-    void HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect);
-    void NotifyNetDetectionResult(NetDetectionResultCode detectionResult, const std::string &urlRedirect);
+    void HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect);
+    void NotifyNetDetectionResult(NetDetectionResultCode detectionResult, const std::string& urlRedirect);
     NetDetectionResultCode NetDetectionResultConvert(int32_t internalRet);
-    void SendConnectionChangedBroadcast(const NetConnState &netConnState) const;
-    void SendSupplierFaultHiSysEvent(NetConnSupplerFault errorType, const std::string &errMsg);
+    void SendConnectionChangedBroadcast(const NetConnState& netConnState) const;
+    void SendSupplierFaultHiSysEvent(NetConnSupplerFault errorType, const std::string& errMsg);
     void ResetNetlinkInfo();
     bool IsDetectionForDnsSuccess(NetDetectionStatus netDetectionState, bool dnsHealthSuccess);
     bool IsDetectionForDnsFail(NetDetectionStatus netDetectionState, bool dnsHealthSuccess);
-    bool IsAddrInOtherNetwork(const INetAddr &netAddr);
+    bool IsAddrInOtherNetwork(const INetAddr& netAddr);
     bool IsIfaceNameInUse();
     bool IsNat464Prefered();
     std::string GetNetCapabilitiesAsString(const uint32_t supplierId) const;

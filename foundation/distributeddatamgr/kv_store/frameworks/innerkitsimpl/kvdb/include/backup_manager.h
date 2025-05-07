@@ -43,38 +43,39 @@ public:
         ROLLBACK,
         CLEAN_TMP,
     };
-    static BackupManager &GetInstance();
-    void Init(const std::string &baseDir);
-    void Prepare(const std::string &path, const std::string &storeId);
-    Status Backup(const std::string &name, const std::string &baseDir,
-        const std::string &storeId, std::shared_ptr<DBStore> dbStore);
-    Status Restore(const std::string &name, const std::string &baseDir,
-        const std::string &appId, const std::string &storeId, std::shared_ptr<DBStore> dbStore);
-    Status DeleteBackup(std::map<std::string, Status> &deleteList,
-        const std::string &baseDir, const std::string &storeId);
+    static BackupManager& GetInstance();
+    void Init(const std::string& baseDir);
+    void Prepare(const std::string& path, const std::string& storeId);
+    Status Backup(const std::string& name, const std::string& baseDir, const std::string& storeId,
+        std::shared_ptr<DBStore> dbStore);
+    Status Restore(const std::string& name, const std::string& baseDir, const std::string& appId,
+        const std::string& storeId, std::shared_ptr<DBStore> dbStore);
+    Status DeleteBackup(
+        std::map<std::string, Status>& deleteList, const std::string& baseDir, const std::string& storeId);
+
 private:
     BackupManager();
     ~BackupManager();
 
-    void KeepData(const std::string &name, bool isCreated);
-    void RollBackData(const std::string &name, bool isCreated);
-    void CleanTmpData(const std::string &name);
-    StoreUtil::FileInfo GetBackupFileInfo(const std::string &name,
-        const std::string &baseDir, const std::string &storeId);
-    DBPassword GetRestorePassword(const std::string &name, const std::string &baseDir,
-        const std::string &appId, const std::string &storeId);
-    bool HaveResidueFile(const std::vector<StoreUtil::FileInfo> &files);
-    bool HaveResidueKey(const std::vector<StoreUtil::FileInfo> &files, std::string storeId);
-    std::string GetBackupName(const std::string &fileName);
-    void SetResidueInfo(ResidueInfo &residueInfo, const std::vector<StoreUtil::FileInfo> &files,
-        const std::string &name, const std::string &postFix);
-    std::map<std::string, ResidueInfo> BuildResidueInfo(const std::vector<StoreUtil::FileInfo> &files,
-        const std::vector<StoreUtil::FileInfo> &keys, const std::string &storeId);
-    ClearType GetClearType(const ResidueInfo &residueInfo);
-    void ClearResidueFile(std::map<std::string, ResidueInfo> residueInfo,
-        const std::string &baseDir, const std::string &storeId);
-    bool IsEndWith(const std::string &fullString, const std::string &end);
-    bool IsBeginWith(const std::string &fullString, const std::string &begin);
+    void KeepData(const std::string& name, bool isCreated);
+    void RollBackData(const std::string& name, bool isCreated);
+    void CleanTmpData(const std::string& name);
+    StoreUtil::FileInfo GetBackupFileInfo(
+        const std::string& name, const std::string& baseDir, const std::string& storeId);
+    DBPassword GetRestorePassword(
+        const std::string& name, const std::string& baseDir, const std::string& appId, const std::string& storeId);
+    bool HaveResidueFile(const std::vector<StoreUtil::FileInfo>& files);
+    bool HaveResidueKey(const std::vector<StoreUtil::FileInfo>& files, std::string storeId);
+    std::string GetBackupName(const std::string& fileName);
+    void SetResidueInfo(ResidueInfo& residueInfo, const std::vector<StoreUtil::FileInfo>& files,
+        const std::string& name, const std::string& postFix);
+    std::map<std::string, ResidueInfo> BuildResidueInfo(const std::vector<StoreUtil::FileInfo>& files,
+        const std::vector<StoreUtil::FileInfo>& keys, const std::string& storeId);
+    ClearType GetClearType(const ResidueInfo& residueInfo);
+    void ClearResidueFile(
+        std::map<std::string, ResidueInfo> residueInfo, const std::string& baseDir, const std::string& storeId);
+    bool IsEndWith(const std::string& fullString, const std::string& end);
+    bool IsBeginWith(const std::string& fullString, const std::string& begin);
 
     static constexpr int MAX_BACKUP_NUM = 5;
 };

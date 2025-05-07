@@ -102,8 +102,7 @@ void PageRouterManager::RunPage(const std::string& url, const std::string& param
             ContainerScope scope(instanceId);
             auto pageRouterManager = weak.Upgrade();
             CHECK_NULL_VOID(pageRouterManager);
-            taskExecutor->PostTask(
-                [pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
+            taskExecutor->PostTask([pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
                 TaskExecutor::TaskType::JS, "ArkUIPageRouterLoadOhmUrl");
         };
 
@@ -148,8 +147,7 @@ void PageRouterManager::RunPage(const std::shared_ptr<std::vector<uint8_t>>& con
     ContainerScope scope(instanceId);
     auto pageRouterManager = AceType::Claim(this);
     CHECK_NULL_VOID(pageRouterManager);
-    taskExecutor->PostTask(
-        [pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
+    taskExecutor->PostTask([pageRouterManager, info]() { pageRouterManager->LoadOhmUrl(info); },
         TaskExecutor::TaskType::JS, "ArkUIPageRouterLoadOhmUrlContent");
 #endif
 }
@@ -627,8 +625,8 @@ RefPtr<Framework::RevSourceMap> PageRouterManager::GetCurrentPageSourceMap(const
             judgePath = DEBUG_PATH + moduleName + ETS_PATH +
                         pagePath.substr(0, pagePath.size() - JS_FILE_EXTENSION_LENGTH) + TS_SUFFIX;
         } else {
-            judgePath = moduleName + ETS_PATH +
-                        pagePath.substr(0, pagePath.size() - JS_FILE_EXTENSION_LENGTH) + ETS_SUFFIX;
+            judgePath =
+                moduleName + ETS_PATH + pagePath.substr(0, pagePath.size() - JS_FILE_EXTENSION_LENGTH) + ETS_SUFFIX;
         }
         if (Framework::GetAssetContentImpl(assetManager, "sourceMaps.map", jsSourceMap)) {
             auto jsonPages = JsonUtil::ParseJsonString(jsSourceMap);
@@ -787,8 +785,7 @@ void PageRouterManager::StartPush(const RouterPageInfo& target)
             ContainerScope scope(instanceId);
             auto pageRouterManager = weak.Upgrade();
             CHECK_NULL_VOID(pageRouterManager);
-            taskExecutor->PostTask(
-                [pageRouterManager, target]() { pageRouterManager->PushOhmUrl(target); },
+            taskExecutor->PostTask([pageRouterManager, target]() { pageRouterManager->PushOhmUrl(target); },
                 TaskExecutor::TaskType::JS, "ArkUIPageRouterPushOhmUrl");
         };
 
@@ -1025,10 +1022,9 @@ void PageRouterManager::BackToIndexCheckAlert(int32_t index, const std::string& 
     StartBackToIndex(index, params);
 }
 
-void PageRouterManager::LoadPage(int32_t pageId, const RouterPageInfo& target, bool needHideLast, bool needTransition,
-    bool  /*isPush*/)
-{
-}
+void PageRouterManager::LoadPage(
+    int32_t pageId, const RouterPageInfo& target, bool needHideLast, bool needTransition, bool /*isPush*/)
+{}
 
 UIContentErrorCode PageRouterManager::LoadCard(int32_t pageId, const RouterPageInfo& target, const std::string& params,
     int64_t cardId, bool /* isRestore */, bool needHideLast, const std::string& entryPoint)
@@ -1194,8 +1190,8 @@ void PageRouterManager::PopPageToIndex(int32_t index, const std::string& params,
     pageInfo->ReplacePageParams(tempParam);
 }
 
-bool PageRouterManager::OnPageReady(const RefPtr<FrameNode>& pageNode, bool needHideLast, bool needTransition,
-    bool isCardRouter, int64_t cardId)
+bool PageRouterManager::OnPageReady(
+    const RefPtr<FrameNode>& pageNode, bool needHideLast, bool needTransition, bool isCardRouter, int64_t cardId)
 {
     Recorder::NodeDataCache::Get().OnPageReady();
     auto container = Container::Current();
@@ -1313,9 +1309,7 @@ bool PageRouterManager::CheckOhmUrlValid(const std::string& ohmUrl)
     return false;
 }
 
-void PageRouterManager::ThrowError(const std::string& msg, int32_t code)
-{
-}
+void PageRouterManager::ThrowError(const std::string& msg, int32_t code) {}
 
 int32_t PageRouterManager::GetPageIndex(const WeakPtr<FrameNode>& page)
 {

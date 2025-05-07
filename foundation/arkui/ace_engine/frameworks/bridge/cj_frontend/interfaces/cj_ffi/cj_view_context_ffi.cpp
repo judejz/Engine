@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "cj_view_context_ffi.h"
 #include <functional>
 #include <memory>
@@ -37,9 +36,9 @@ using namespace OHOS::Ace::Framework;
 
 namespace OHOS::Ace::Framework {
 namespace {
-    constexpr uint32_t DEFAULT_DURATION = 1000; // ms
-    constexpr int64_t MICROSEC_TO_MILLISEC = 1000;
-}
+constexpr uint32_t DEFAULT_DURATION = 1000; // ms
+constexpr int64_t MICROSEC_TO_MILLISEC = 1000;
+} // namespace
 
 int64_t GetFormAnimationTimeInterval(const RefPtr<PipelineBase>& pipelineContext)
 {
@@ -51,11 +50,11 @@ bool CheckIfSetFormAnimationDuration(const RefPtr<PipelineBase>& pipelineContext
 {
     CHECK_NULL_RETURN(pipelineContext, false);
     return pipelineContext->IsFormAnimationFinishCallback() && pipelineContext->IsFormRender() &&
-        option.GetDuration() > (DEFAULT_DURATION - GetFormAnimationTimeInterval(pipelineContext));
+           option.GetDuration() > (DEFAULT_DURATION - GetFormAnimationTimeInterval(pipelineContext));
 }
 
-void AnimateToForStageMode(const RefPtr<PipelineBase>& pipelineContext, AnimationOption& option,
-    void (*callback)(), const std::function<void()>& onFinishEvent, bool immediately)
+void AnimateToForStageMode(const RefPtr<PipelineBase>& pipelineContext, AnimationOption& option, void (*callback)(),
+    const std::function<void()>& onFinishEvent, bool immediately)
 {
     auto triggerId = Container::CurrentIdSafely();
     AceEngine::Get().NotifyContainers([triggerId, option](const RefPtr<Container>& container) {
@@ -177,8 +176,8 @@ void FfiOHOSAceFrameworkViewContextAnimationTo(NativeAnimateParam animateParam, 
                     CHECK_NULL_VOID(container);
                     auto pipelineContext = container->GetPipelineContext();
                     CHECK_NULL_VOID(pipelineContext);
-                    AnimateToForStageMode(pipelineContext, animateOpt, callback,
-                                          animateOpt.GetOnFinishEvent(), isImmediately);
+                    AnimateToForStageMode(
+                        pipelineContext, animateOpt, callback, animateOpt.GetOnFinishEvent(), isImmediately);
                 },
                 TaskExecutor::TaskType::UI, "CJAnimationTo");
             return;
@@ -196,4 +195,4 @@ void FfiOHOSAceFrameworkViewContextAnimationTo(NativeAnimateParam animateParam, 
     }
 }
 }
-}
+} // namespace OHOS::Ace::Framework

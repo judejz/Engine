@@ -42,10 +42,10 @@ constexpr uint32_t FLAT_ANGLE = 180;
 constexpr int32_t DEFAULT_BRIGHTNESS = 500;
 constexpr float NO_RATIO = 1.0f;
 static const int GLOBAL_ALPHA_MAX = 255;
-}
+} // namespace
 
-bool RSUniRenderComposerAdapter::Init(const ScreenInfo& screenInfo, int32_t offsetX, int32_t offsetY,
-    float mirrorAdaptiveCoefficient)
+bool RSUniRenderComposerAdapter::Init(
+    const ScreenInfo& screenInfo, int32_t offsetX, int32_t offsetY, float mirrorAdaptiveCoefficient)
 {
     hdiBackend_ = HdiBackend::GetInstance();
     if (hdiBackend_ == nullptr) {
@@ -68,17 +68,17 @@ bool RSUniRenderComposerAdapter::Init(const ScreenInfo& screenInfo, int32_t offs
     mirrorAdaptiveCoefficient_ = mirrorAdaptiveCoefficient;
     screenInfo_ = screenInfo;
 
-    GraphicIRect damageRect {0, 0, static_cast<int32_t>(screenInfo_.width), static_cast<int32_t>(screenInfo_.height)};
+    GraphicIRect damageRect { 0, 0, static_cast<int32_t>(screenInfo_.width), static_cast<int32_t>(screenInfo_.height) };
     std::vector<GraphicIRect> damageRects;
     damageRects.emplace_back(damageRect);
     output_->SetOutputDamages(damageRects);
     bool directClientCompEnableStatus = RSSystemProperties::GetDirectClientCompEnableStatus();
     output_->SetDirectClientCompEnableStatus(directClientCompEnableStatus);
 
-#if (defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK))
+#if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
     // enable direct GPU composition.
     output_->SetLayerCompCapacity(LAYER_COMPOSITION_CAPACITY);
-#else // (defined RS_ENABLE_GL)
+#else  // (defined RS_ENABLE_GL)
     output_->SetLayerCompCapacity(LAYER_COMPOSITION_CAPACITY_INVALID);
 #endif // (defined RS_ENABLE_GL)
     return true;
@@ -116,19 +116,18 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(DrawableV2::RSDisplayRe
         return info;
     }
     const auto& buffer = surfaceHandler->GetBuffer(); // we guarantee the buffer is valid.
-    info.srcRect = GraphicIRect {0, 0, buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight()};
-    info.dstRect = GraphicIRect {0, 0, static_cast<int32_t>(screenInfo_.GetRotatedPhyWidth()),
-        static_cast<int32_t>(screenInfo_.GetRotatedPhyHeight())};
+    info.srcRect = GraphicIRect { 0, 0, buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight() };
+    info.dstRect = GraphicIRect { 0, 0, static_cast<int32_t>(screenInfo_.GetRotatedPhyWidth()),
+        static_cast<int32_t>(screenInfo_.GetRotatedPhyHeight()) };
     auto bound = params->GetBounds();
-    info.boundRect = {0, 0,
-        static_cast<int32_t>(bound.GetWidth()), static_cast<int32_t>(bound.GetHeight())};
-    info.visibleRect = GraphicIRect {info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h};
+    info.boundRect = { 0, 0, static_cast<int32_t>(bound.GetWidth()), static_cast<int32_t>(bound.GetHeight()) };
+    info.visibleRect = GraphicIRect { info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h };
     std::vector<GraphicIRect> dirtyRects;
     // layer damage always relative to the top-left, no matter gl or vk
     std::vector<RectI> flipDirtyRects =
         RSUniRenderUtil::GetFilpDirtyRects(displayDrawable.GetDirtyRects(), screenInfo_);
     for (const auto& rect : flipDirtyRects) {
-        dirtyRects.emplace_back(GraphicIRect {rect.left_, rect.top_, rect.width_, rect.height_});
+        dirtyRects.emplace_back(GraphicIRect { rect.left_, rect.top_, rect.width_, rect.height_ });
     }
     if (dirtyRects.empty()) {
         dirtyRects.emplace_back(info.srcRect);
@@ -144,11 +143,11 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(DrawableV2::RSDisplayRe
     info.blendType = GRAPHIC_BLEND_SRCOVER;
     info.needClient = RSSystemProperties::IsForceClient();
     auto matrix = params->GetMatrix();
-    info.matrix = GraphicMatrix {matrix.Get(Drawing::Matrix::Index::SCALE_X),
+    info.matrix = GraphicMatrix { matrix.Get(Drawing::Matrix::Index::SCALE_X),
         matrix.Get(Drawing::Matrix::Index::SKEW_X), matrix.Get(Drawing::Matrix::Index::TRANS_X),
         matrix.Get(Drawing::Matrix::Index::SKEW_Y), matrix.Get(Drawing::Matrix::Index::SCALE_Y),
         matrix.Get(Drawing::Matrix::Index::TRANS_Y), matrix.Get(Drawing::Matrix::Index::PERSP_0),
-        matrix.Get(Drawing::Matrix::Index::PERSP_1), matrix.Get(Drawing::Matrix::Index::PERSP_2)};
+        matrix.Get(Drawing::Matrix::Index::PERSP_1), matrix.Get(Drawing::Matrix::Index::PERSP_2) };
     info.gravity = static_cast<int32_t>(Gravity::RESIZE);
 
     const auto curDisplayParam = static_cast<RSDisplayRenderParams*>(displayDrawable.GetRenderParams().get());
@@ -164,15 +163,15 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(RSRcdSurfaceRenderNode&
     const RectI& dstRect = node.GetDstRect();
     const auto& srcRect = node.GetSrcRect();
     ComposeInfo info {};
-    info.srcRect = GraphicIRect {srcRect.left_, srcRect.top_, srcRect.width_, srcRect.height_};
-    info.dstRect = GraphicIRect {static_cast<int32_t>(dstRect.left_ * screenInfo_.GetRogWidthRatio()),
+    info.srcRect = GraphicIRect { srcRect.left_, srcRect.top_, srcRect.width_, srcRect.height_ };
+    info.dstRect = GraphicIRect { static_cast<int32_t>(dstRect.left_ * screenInfo_.GetRogWidthRatio()),
         static_cast<int32_t>(dstRect.top_ * screenInfo_.GetRogHeightRatio()),
         static_cast<int32_t>(dstRect.width_ * screenInfo_.GetRogWidthRatio()),
-        static_cast<int32_t>(dstRect.height_ * screenInfo_.GetRogHeightRatio())};
+        static_cast<int32_t>(dstRect.height_ * screenInfo_.GetRogHeightRatio()) };
     info.boundRect = info.dstRect;
     info.visibleRect = info.dstRect;
     std::vector<GraphicIRect> dirtyRects;
-    dirtyRects.emplace_back(GraphicIRect {0, 0, 0, 0});
+    dirtyRects.emplace_back(GraphicIRect { 0, 0, 0, 0 });
     info.dirtyRects = dirtyRects;
     info.zOrder = static_cast<int32_t>(node.GetGlobalZOrder());
     info.alpha.enGlobalAlpha = true;
@@ -182,7 +181,7 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(RSRcdSurfaceRenderNode&
     info.fence = node.GetAcquireFence();
     info.blendType = GRAPHIC_BLEND_SRCOVER;
     info.needClient = false;
-    info.matrix = GraphicMatrix {1.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 1.f};
+    info.matrix = GraphicMatrix { 1.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 1.f };
     info.gravity = static_cast<int32_t>(Gravity::RESIZE);
 
     info.displayNit = DEFAULT_BRIGHTNESS;
@@ -191,9 +190,7 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(RSRcdSurfaceRenderNode&
 }
 
 void RSUniRenderComposerAdapter::SetComposeInfoToLayer(
-    const LayerInfoPtr& layer,
-    const ComposeInfo& info,
-    const sptr<IConsumerSurface>& surface) const
+    const LayerInfoPtr& layer, const ComposeInfo& info, const sptr<IConsumerSurface>& surface) const
 {
     if (layer == nullptr) {
         return;
@@ -205,8 +202,8 @@ void RSUniRenderComposerAdapter::SetComposeInfoToLayer(
     layer->SetAlpha(info.alpha);
     layer->SetLayerSize(info.dstRect);
     layer->SetBoundSize(info.boundRect);
-    layer->SetCompositionType(info.needClient ?
-        GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT : GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE);
+    layer->SetCompositionType(info.needClient ? GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT
+                                              : GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE);
     std::vector<GraphicIRect> visibleRegions;
     visibleRegions.emplace_back(info.visibleRect);
     layer->SetVisibleRegions(visibleRegions);
@@ -236,15 +233,15 @@ void RSUniRenderComposerAdapter::SetBufferColorSpace(DrawableV2::RSDisplayRender
 
     using namespace HDI::Display::Graphic::Common::V1_0;
     static const std::map<GraphicColorGamut, CM_ColorSpaceType> RS_TO_COMMON_COLOR_SPACE_TYPE_MAP {
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL},
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL},
-        {GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB},
-        {GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB},
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL },
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL },
+        { GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB },
+        { GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB },
     };
 
     GraphicColorGamut rsColorSpace = rsSurface->GetColorSpace();
@@ -262,8 +259,8 @@ void RSUniRenderComposerAdapter::SetBufferColorSpace(DrawableV2::RSDisplayRender
     }
 }
 
-void RSUniRenderComposerAdapter::SetMetaDataInfoToLayer(const LayerInfoPtr& layer, const sptr<SurfaceBuffer>& buffer,
-                                                        const sptr<IConsumerSurface>& surface) const
+void RSUniRenderComposerAdapter::SetMetaDataInfoToLayer(
+    const LayerInfoPtr& layer, const sptr<SurfaceBuffer>& buffer, const sptr<IConsumerSurface>& surface) const
 {
     HDRMetaDataType type;
     if (!layer || !surface || !buffer) {
@@ -300,13 +297,13 @@ void RSUniRenderComposerAdapter::SetMetaDataInfoToLayer(const LayerInfoPtr& laye
         case HDRMetaDataType::HDR_NOT_USED: {
             break;
         }
-        default:  {
+        default: {
             break;
         }
     }
 }
 
-void RSUniRenderComposerAdapter::GetComposerInfoSrcRect(ComposeInfo &info, const RSSurfaceRenderNode& node)
+void RSUniRenderComposerAdapter::GetComposerInfoSrcRect(ComposeInfo& info, const RSSurfaceRenderNode& node)
 {
     auto consumer = node.GetRSSurfaceHandler()->GetConsumer();
     if (!consumer || !info.buffer) {
@@ -374,9 +371,9 @@ void RSUniRenderComposerAdapter::GetComposerInfoSrcRect(ComposeInfo &info, const
         info.srcRect = { 0, 0, 0, 0 };
     }
 
-    RS_LOGD("RsDebug RSUniRenderComposerAdapter::GetComposerInfoSrcRect surfaceNode id:%{public}" PRIu64 ","\
+    RS_LOGD("RsDebug RSUniRenderComposerAdapter::GetComposerInfoSrcRect surfaceNode id:%{public}" PRIu64 ","
             "srcRect [%{public}d %{public}d %{public}d %{public}d]",
-            node.GetId(), info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h);
+        node.GetId(), info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h);
 }
 
 void RSUniRenderComposerAdapter::GetComposerInfoSrcRect(
@@ -443,9 +440,9 @@ void RSUniRenderComposerAdapter::GetComposerInfoSrcRect(
         info.srcRect = { 0, 0, 0, 0 };
     }
 
-    RS_LOGD("RsDebug RSUniRenderComposerAdapter::GetComposerInfoSrcRect surfaceNode id:%{public}" PRIu64 ","\
+    RS_LOGD("RsDebug RSUniRenderComposerAdapter::GetComposerInfoSrcRect surfaceNode id:%{public}" PRIu64 ","
             "srcRect [%{public}d %{public}d %{public}d %{public}d]",
-            surfaceDrawable.GetId(), info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h);
+        surfaceDrawable.GetId(), info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h);
 }
 
 bool RSUniRenderComposerAdapter::GetComposerInfoNeedClient(const ComposeInfo& info, RSRenderParams& params) const
@@ -479,8 +476,8 @@ void RSUniRenderComposerAdapter::DealWithNodeGravity(const RSSurfaceRenderNode& 
     translateMatrix.Translate(node.GetTotalMatrix().Get(Drawing::Matrix::Index::TRANS_X),
         std::ceil(node.GetTotalMatrix().Get(Drawing::Matrix::Index::TRANS_Y)));
     Drawing::Matrix gravityMatrix;
-    (void)RSPropertiesPainter::GetGravityMatrix(frameGravity,
-        RectF {0.0f, 0.0f, boundsWidth, boundsHeight}, frameWidth, frameHeight, gravityMatrix);
+    (void)RSPropertiesPainter::GetGravityMatrix(
+        frameGravity, RectF { 0.0f, 0.0f, boundsWidth, boundsHeight }, frameWidth, frameHeight, gravityMatrix);
     // create a canvas to calculate new dstRect and new srcRect
     int32_t screenWidth = screenInfo_.phyWidth;
     int32_t screenHeight = screenInfo_.phyHeight;
@@ -504,18 +501,17 @@ void RSUniRenderComposerAdapter::DealWithNodeGravity(const RSSurfaceRenderNode& 
     int top = std::clamp<int>(localRect.GetTop(), 0, frameHeight);
     int width = std::clamp<int>(localRect.GetWidth(), 0, frameWidth - left);
     int height = std::clamp<int>(localRect.GetHeight(), 0, frameHeight - top);
-    GraphicIRect newSrcRect = {left, top, width, height};
+    GraphicIRect newSrcRect = { left, top, width, height };
 
     // log and apply new dstRect and srcRect
     RS_LOGD("RsDebug DealWithNodeGravity: name[%{public}s], gravity[%{public}d], oldDstRect[%{public}d %{public}d"
-        " %{public}d %{public}d], newDstRect[%{public}d %{public}d %{public}d %{public}d], oldSrcRect[%{public}d"
-        " %{public}d %{public}d %{public}d], newSrcRect[%{public}d %{public}d %{public}d %{public}d].",
-        node.GetName().c_str(), static_cast<int>(frameGravity),
-        info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h,
-        newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight(),
-        info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h,
-        newSrcRect.x, newSrcRect.y, newSrcRect.w, newSrcRect.h);
-    info.dstRect = {newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight()};
+            " %{public}d %{public}d], newDstRect[%{public}d %{public}d %{public}d %{public}d], oldSrcRect[%{public}d"
+            " %{public}d %{public}d %{public}d], newSrcRect[%{public}d %{public}d %{public}d %{public}d].",
+        node.GetName().c_str(), static_cast<int>(frameGravity), info.dstRect.x, info.dstRect.y, info.dstRect.w,
+        info.dstRect.h, newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight(),
+        info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h, newSrcRect.x, newSrcRect.y, newSrcRect.w,
+        newSrcRect.h);
+    info.dstRect = { newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight() };
     info.srcRect = newSrcRect;
 }
 
@@ -547,8 +543,8 @@ void RSUniRenderComposerAdapter::DealWithNodeGravity(
     translateMatrix.Translate(params->GetTotalMatrix().Get(Drawing::Matrix::Index::TRANS_X),
         std::ceil(params->GetTotalMatrix().Get(Drawing::Matrix::Index::TRANS_Y)));
     Drawing::Matrix gravityMatrix;
-    (void)RSPropertiesPainter::GetGravityMatrix(frameGravity,
-        RectF {0.0f, 0.0f, boundsWidth, boundsHeight}, frameWidth, frameHeight, gravityMatrix);
+    (void)RSPropertiesPainter::GetGravityMatrix(
+        frameGravity, RectF { 0.0f, 0.0f, boundsWidth, boundsHeight }, frameWidth, frameHeight, gravityMatrix);
     // create a canvas to calculate new dstRect and new srcRect
     int32_t screenWidth = screenInfo_.phyWidth;
     int32_t screenHeight = screenInfo_.phyHeight;
@@ -572,18 +568,17 @@ void RSUniRenderComposerAdapter::DealWithNodeGravity(
     int top = std::clamp<int>(localRect.GetTop(), 0, frameHeight);
     int width = std::clamp<int>(localRect.GetWidth(), 0, frameWidth - left);
     int height = std::clamp<int>(localRect.GetHeight(), 0, frameHeight - top);
-    GraphicIRect newSrcRect = {left, top, width, height};
+    GraphicIRect newSrcRect = { left, top, width, height };
 
     // log and apply new dstRect and srcRect
     RS_LOGD("RsDebug DealWithNodeGravity: name[%{public}s], gravity[%{public}d], oldDstRect[%{public}d %{public}d"
-        " %{public}d %{public}d], newDstRect[%{public}d %{public}d %{public}d %{public}d], oldSrcRect[%{public}d"
-        " %{public}d %{public}d %{public}d], newSrcRect[%{public}d %{public}d %{public}d %{public}d].",
-        surfaceDrawable.GetName().c_str(), static_cast<int>(frameGravity),
-        info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h,
-        newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight(),
-        info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h,
-        newSrcRect.x, newSrcRect.y, newSrcRect.w, newSrcRect.h);
-    info.dstRect = {newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight()};
+            " %{public}d %{public}d], newDstRect[%{public}d %{public}d %{public}d %{public}d], oldSrcRect[%{public}d"
+            " %{public}d %{public}d %{public}d], newSrcRect[%{public}d %{public}d %{public}d %{public}d].",
+        surfaceDrawable.GetName().c_str(), static_cast<int>(frameGravity), info.dstRect.x, info.dstRect.y,
+        info.dstRect.w, info.dstRect.h, newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(),
+        newDstRect.GetHeight(), info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h, newSrcRect.x,
+        newSrcRect.y, newSrcRect.w, newSrcRect.h);
+    info.dstRect = { newDstRect.GetLeft(), newDstRect.GetTop(), newDstRect.GetWidth(), newDstRect.GetHeight() };
     info.srcRect = newSrcRect;
 }
 
@@ -610,19 +605,19 @@ RectI RSUniRenderComposerAdapter::SrcRectRotateTransform(RSSurfaceRenderNode& no
         case GraphicTransformType::GRAPHIC_ROTATE_270: {
             left = std::max(top, 0);
             top = std::max(boundsWidth - width - srcRect.GetLeft(), 0);
-            srcRect = RectI {left, top, height, width};
+            srcRect = RectI { left, top, height, width };
             break;
         }
         case GraphicTransformType::GRAPHIC_ROTATE_180: {
             left = std::max(boundsWidth - width - left, 0);
             top = std::max(boundsHeight - height - top, 0);
-            srcRect = RectI {left, top, width, height};
+            srcRect = RectI { left, top, width, height };
             break;
         }
         case GraphicTransformType::GRAPHIC_ROTATE_90: {
             left = std::max(boundsHeight - height - top, 0);
             top = std::max(srcRect.GetLeft(), 0);
-            srcRect = RectI {left, top, height, width};
+            srcRect = RectI { left, top, height, width };
             break;
         }
         default: {
@@ -630,8 +625,8 @@ RectI RSUniRenderComposerAdapter::SrcRectRotateTransform(RSSurfaceRenderNode& no
         }
     }
     RS_LOGD("BuildComposeInfo: srcRect transformed info NodeId:%{public}" PRIu64 ", XYWH:%{public}u,"
-        "%{public}u,%{public}u,%{public}u", node.GetId(),
-        srcRect.GetLeft(), srcRect.GetTop(), srcRect.GetWidth(), srcRect.GetHeight());
+            "%{public}u,%{public}u,%{public}u",
+        node.GetId(), srcRect.GetLeft(), srcRect.GetTop(), srcRect.GetWidth(), srcRect.GetHeight());
     return srcRect;
 }
 
@@ -643,7 +638,7 @@ RectI RSUniRenderComposerAdapter::SrcRectRotateTransform(DrawableV2::RSSurfaceRe
         return {};
     }
     const auto& srcGraphicRect = params->GetLayerInfo().srcRect;
-    RectI srcRect = {srcGraphicRect.x, srcGraphicRect.y, srcGraphicRect.w, srcGraphicRect.h};
+    RectI srcRect = { srcGraphicRect.x, srcGraphicRect.y, srcGraphicRect.w, srcGraphicRect.h };
     int left = srcRect.GetLeft();
     int top = srcRect.GetTop();
     int width = srcRect.GetWidth();
@@ -661,19 +656,19 @@ RectI RSUniRenderComposerAdapter::SrcRectRotateTransform(DrawableV2::RSSurfaceRe
         case GraphicTransformType::GRAPHIC_ROTATE_270: {
             left = std::max(top, 0);
             top = std::max(boundsWidth - width - srcRect.GetLeft(), 0);
-            srcRect = RectI {left, top, height, width};
+            srcRect = RectI { left, top, height, width };
             break;
         }
         case GraphicTransformType::GRAPHIC_ROTATE_180: {
             left = std::max(boundsWidth - width - left, 0);
             top = std::max(boundsHeight - height - top, 0);
-            srcRect = RectI {left, top, width, height};
+            srcRect = RectI { left, top, width, height };
             break;
         }
         case GraphicTransformType::GRAPHIC_ROTATE_90: {
             left = std::max(boundsHeight - height - top, 0);
             top = std::max(srcRect.GetLeft(), 0);
-            srcRect = RectI {left, top, height, width};
+            srcRect = RectI { left, top, height, width };
             break;
         }
         default: {
@@ -681,8 +676,8 @@ RectI RSUniRenderComposerAdapter::SrcRectRotateTransform(DrawableV2::RSSurfaceRe
         }
     }
     RS_LOGD("BuildComposeInfo: srcRect transformed info NodeId:%{public}" PRIu64 ", XYWH:%{public}u,"
-        "%{public}u,%{public}u,%{public}u", surfaceDrawable.GetId(),
-        srcRect.GetLeft(), srcRect.GetTop(), srcRect.GetWidth(), srcRect.GetHeight());
+            "%{public}u,%{public}u,%{public}u",
+        surfaceDrawable.GetId(), srcRect.GetLeft(), srcRect.GetTop(), srcRect.GetWidth(), srcRect.GetHeight());
     return srcRect;
 }
 
@@ -699,13 +694,12 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(RSSurfaceRenderNode& no
     auto surfaceHandler = node.GetRSSurfaceHandler();
     const auto& dstRect = node.GetDstRect();
     const auto srcRect = SrcRectRotateTransform(node);
-    info.srcRect = GraphicIRect {srcRect.left_, srcRect.top_, srcRect.width_, srcRect.height_};
-    info.dstRect = GraphicIRect {
-        static_cast<int32_t>(static_cast<float>(dstRect.left_) * screenInfo_.GetRogWidthRatio()),
-        static_cast<int32_t>(static_cast<float>(dstRect.top_) * screenInfo_.GetRogHeightRatio()),
-        static_cast<int32_t>(static_cast<float>(dstRect.width_) * screenInfo_.GetRogWidthRatio()),
-        static_cast<int32_t>(static_cast<float>(dstRect.height_) * screenInfo_.GetRogHeightRatio())
-    };
+    info.srcRect = GraphicIRect { srcRect.left_, srcRect.top_, srcRect.width_, srcRect.height_ };
+    info.dstRect =
+        GraphicIRect { static_cast<int32_t>(static_cast<float>(dstRect.left_) * screenInfo_.GetRogWidthRatio()),
+            static_cast<int32_t>(static_cast<float>(dstRect.top_) * screenInfo_.GetRogHeightRatio()),
+            static_cast<int32_t>(static_cast<float>(dstRect.width_) * screenInfo_.GetRogWidthRatio()),
+            static_cast<int32_t>(static_cast<float>(dstRect.height_) * screenInfo_.GetRogHeightRatio()) };
     info.zOrder = surfaceHandler->GetGlobalZOrder();
     info.alpha.enGlobalAlpha = true;
     info.alpha.gAlpha = node.GetGlobalAlpha() * 255; // map gAlpha from float(0, 1) to uint8_t(0, 255).
@@ -723,18 +717,18 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(RSSurfaceRenderNode& no
     info.visibleRect = info.dstRect;
     std::vector<GraphicIRect> dirtyRects;
     const Rect& dirtyRect = surfaceHandler->GetDamageRegion();
-    dirtyRects.emplace_back(GraphicIRect {dirtyRect.x, dirtyRect.y, dirtyRect.w, dirtyRect.h});
+    dirtyRects.emplace_back(GraphicIRect { dirtyRect.x, dirtyRect.y, dirtyRect.w, dirtyRect.h });
     info.dirtyRects = dirtyRects;
     auto totalMatrix = node.GetTotalMatrix();
-    info.matrix = GraphicMatrix {totalMatrix.Get(Drawing::Matrix::Index::SCALE_X),
+    info.matrix = GraphicMatrix { totalMatrix.Get(Drawing::Matrix::Index::SCALE_X),
         totalMatrix.Get(Drawing::Matrix::Index::SKEW_X), totalMatrix.Get(Drawing::Matrix::Index::TRANS_X),
         totalMatrix.Get(Drawing::Matrix::Index::SKEW_Y), totalMatrix.Get(Drawing::Matrix::Index::SCALE_Y),
         totalMatrix.Get(Drawing::Matrix::Index::TRANS_Y), totalMatrix.Get(Drawing::Matrix::Index::PERSP_0),
-        totalMatrix.Get(Drawing::Matrix::Index::PERSP_1), totalMatrix.Get(Drawing::Matrix::Index::PERSP_2)};
+        totalMatrix.Get(Drawing::Matrix::Index::PERSP_1), totalMatrix.Get(Drawing::Matrix::Index::PERSP_2) };
 
     const auto& property = node.GetRenderProperties();
-    info.boundRect = { 0, 0,
-        static_cast<int32_t>(property.GetBoundsWidth()), static_cast<int32_t>(property.GetBoundsHeight())};
+    info.boundRect = { 0, 0, static_cast<int32_t>(property.GetBoundsWidth()),
+        static_cast<int32_t>(property.GetBoundsHeight()) };
 
     info.displayNit = node.GetDisplayNit();
     info.brightnessRatio = node.GetBrightnessRatio();
@@ -750,7 +744,7 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(DrawableV2::RSSurfaceRe
     }
     const auto& dstRect = params->GetLayerInfo().dstRect;
     const auto srcRect = SrcRectRotateTransform(surfaceDrawable);
-    info.srcRect = GraphicIRect {srcRect.left_, srcRect.top_, srcRect.width_, srcRect.height_};
+    info.srcRect = GraphicIRect { srcRect.left_, srcRect.top_, srcRect.width_, srcRect.height_ };
     info.dstRect = GraphicIRect { static_cast<int32_t>(static_cast<float>(dstRect.x) * screenInfo_.GetRogWidthRatio()),
         static_cast<int32_t>(static_cast<float>(dstRect.y) * screenInfo_.GetRogHeightRatio()),
         static_cast<int32_t>(static_cast<float>(dstRect.w) * screenInfo_.GetRogWidthRatio()),
@@ -772,17 +766,17 @@ ComposeInfo RSUniRenderComposerAdapter::BuildComposeInfo(DrawableV2::RSSurfaceRe
     info.visibleRect = info.dstRect;
     std::vector<GraphicIRect> dirtyRects;
     const Rect& dirtyRect = params->GetBufferDamage();
-    dirtyRects.emplace_back(GraphicIRect {dirtyRect.x, dirtyRect.y, dirtyRect.w, dirtyRect.h});
+    dirtyRects.emplace_back(GraphicIRect { dirtyRect.x, dirtyRect.y, dirtyRect.w, dirtyRect.h });
     info.dirtyRects = dirtyRects;
     auto totalMatrix = params->GetTotalMatrix();
-    info.matrix = GraphicMatrix {totalMatrix.Get(Drawing::Matrix::Index::SCALE_X),
+    info.matrix = GraphicMatrix { totalMatrix.Get(Drawing::Matrix::Index::SCALE_X),
         totalMatrix.Get(Drawing::Matrix::Index::SKEW_X), totalMatrix.Get(Drawing::Matrix::Index::TRANS_X),
         totalMatrix.Get(Drawing::Matrix::Index::SKEW_Y), totalMatrix.Get(Drawing::Matrix::Index::SCALE_Y),
         totalMatrix.Get(Drawing::Matrix::Index::TRANS_Y), totalMatrix.Get(Drawing::Matrix::Index::PERSP_0),
-        totalMatrix.Get(Drawing::Matrix::Index::PERSP_1), totalMatrix.Get(Drawing::Matrix::Index::PERSP_2)};
+        totalMatrix.Get(Drawing::Matrix::Index::PERSP_1), totalMatrix.Get(Drawing::Matrix::Index::PERSP_2) };
 
-    info.boundRect = { 0, 0,
-        static_cast<int32_t>(params->GetBounds().GetWidth()), static_cast<int32_t>(params->GetBounds().GetHeight())};
+    info.boundRect = { 0, 0, static_cast<int32_t>(params->GetBounds().GetWidth()),
+        static_cast<int32_t>(params->GetBounds().GetHeight()) };
 
     info.displayNit = surfaceDrawable.GetDisplayNit();
     info.brightnessRatio = surfaceDrawable.GetBrightnessRatio();
@@ -801,8 +795,9 @@ bool RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer(RSSurfaceRenderNod
     }
     const auto& buffer = surfaceHandler->GetBuffer();
     if (buffer == nullptr) {
-        RS_LOGD("RsDebug RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer:"\
-            " node(%{public}" PRIu64 ") has no available buffer.", node.GetId());
+        RS_LOGD("RsDebug RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer:"
+                " node(%{public}" PRIu64 ") has no available buffer.",
+            node.GetId());
         return false;
     }
     const auto& dstRect = node.GetDstRect();
@@ -815,8 +810,9 @@ bool RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer(RSSurfaceRenderNod
 
     auto& geoPtr = (node.GetRenderProperties().GetBoundsGeometry());
     if (geoPtr == nullptr) {
-        RS_LOGW("RsDebug RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer:"\
-            " node(%{public}" PRIu64 ")'s geoPtr is nullptr!", node.GetId());
+        RS_LOGW("RsDebug RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer:"
+                " node(%{public}" PRIu64 ")'s geoPtr is nullptr!",
+            node.GetId());
         return false;
     }
     return true;
@@ -836,8 +832,9 @@ bool RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer(
     }
     const auto& buffer = params->GetBuffer();
     if (buffer == nullptr) {
-        RS_LOGD("RsDebug RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer:"\
-            " node(%{public}" PRIu64 ") has no available buffer.", surfaceDrawable.GetId());
+        RS_LOGD("RsDebug RSUniRenderComposerAdapter::CheckStatusBeforeCreateLayer:"
+                " node(%{public}" PRIu64 ") has no available buffer.",
+            surfaceDrawable.GetId());
         return false;
     }
     const auto& dstRect = params->GetLayerInfo().dstRect;
@@ -858,17 +855,18 @@ void RSUniRenderComposerAdapter::LayerCrop(const LayerInfoPtr& layer) const
     GraphicIRect originSrcRect = srcRect;
 
     RectI dstRectI(dstRect.x, dstRect.y, dstRect.w, dstRect.h);
-    RectI screenRectI(0, 0, static_cast<int32_t>(screenInfo_.phyWidth),
-        static_cast<int32_t>(screenInfo_.phyHeight));
+    RectI screenRectI(0, 0, static_cast<int32_t>(screenInfo_.phyWidth), static_cast<int32_t>(screenInfo_.phyHeight));
     RectI resDstRect = dstRectI.IntersectRect(screenRectI);
     if (resDstRect == dstRectI) {
         return;
     }
-    dstRect = {resDstRect.left_, resDstRect.top_, resDstRect.width_, resDstRect.height_};
-    srcRect.x = (resDstRect.IsEmpty() || dstRectI.IsEmpty()) ? 0 : std::ceil((resDstRect.left_ - dstRectI.left_) *
-        originSrcRect.w / dstRectI.width_);
-    srcRect.y = (resDstRect.IsEmpty() || dstRectI.IsEmpty()) ? 0 : std::ceil((resDstRect.top_ - dstRectI.top_) *
-        originSrcRect.h / dstRectI.height_);
+    dstRect = { resDstRect.left_, resDstRect.top_, resDstRect.width_, resDstRect.height_ };
+    srcRect.x = (resDstRect.IsEmpty() || dstRectI.IsEmpty())
+                    ? 0
+                    : std::ceil((resDstRect.left_ - dstRectI.left_) * originSrcRect.w / dstRectI.width_);
+    srcRect.y = (resDstRect.IsEmpty() || dstRectI.IsEmpty())
+                    ? 0
+                    : std::ceil((resDstRect.top_ - dstRectI.top_) * originSrcRect.h / dstRectI.height_);
     srcRect.w = dstRectI.IsEmpty() ? 0 : originSrcRect.w * resDstRect.width_ / dstRectI.width_;
     srcRect.h = dstRectI.IsEmpty() ? 0 : originSrcRect.h * resDstRect.height_ / dstRectI.height_;
     layer->SetLayerSize(dstRect);
@@ -877,7 +875,7 @@ void RSUniRenderComposerAdapter::LayerCrop(const LayerInfoPtr& layer) const
     layer->SetDirtyRegions(dirtyRegions);
     layer->SetCropRect(srcRect);
     RS_LOGD("RsDebug RSUniRenderComposerAdapter::LayerCrop layer has been cropped dst[%{public}d %{public}d %{public}d"
-        " %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
+            " %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
         dstRect.x, dstRect.y, dstRect.w, dstRect.h, srcRect.x, srcRect.y, srcRect.w, srcRect.h);
 }
 
@@ -939,7 +937,7 @@ void RSUniRenderComposerAdapter::LayerScaleDown(const LayerInfoPtr& layer, RSSur
     layer->SetDirtyRegions(dirtyRegions);
     layer->SetCropRect(srcRect);
     RS_LOGD("RsDebug RSUniRenderComposerAdapter::LayerScaleDown layer has been scaledown dst[%{public}d %{public}d"
-        " %{public}d %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
+            " %{public}d %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
         dstRect.x, dstRect.y, dstRect.w, dstRect.h, srcRect.x, srcRect.y, srcRect.w, srcRect.h);
 }
 
@@ -1004,7 +1002,7 @@ void RSUniRenderComposerAdapter::LayerScaleDown(
     layer->SetDirtyRegions(dirtyRegions);
     layer->SetCropRect(srcRect);
     RS_LOGD("RsDebug RSUniRenderComposerAdapter::LayerScaleDown layer has been scaledown dst[%{public}d %{public}d"
-        " %{public}d %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
+            " %{public}d %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
         dstRect.x, dstRect.y, dstRect.w, dstRect.h, srcRect.x, srcRect.y, srcRect.w, srcRect.h);
 }
 
@@ -1058,7 +1056,7 @@ void RSUniRenderComposerAdapter::LayerScaleFit(const LayerInfoPtr& layer) const
     dstRect.w = static_cast<int32_t>(newWidth);
     layer->SetLayerSize(dstRect);
     RS_LOGD("RsDebug RSUniRenderComposerAdapter::LayerScaleFit layer has been scalefit dst[%{public}d %{public}d"
-        " %{public}d %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
+            " %{public}d %{public}d] src[%{public}d %{public}d %{public}d %{public}d]",
         dstRect.x, dstRect.y, dstRect.w, dstRect.h, srcRect.x, srcRect.y, srcRect.w, srcRect.h);
 }
 
@@ -1073,9 +1071,7 @@ bool RSUniRenderComposerAdapter::IsOutOfScreenRegion(const ComposeInfo& info) co
     }
 
     const auto& dstRect = info.dstRect;
-    if (dstRect.x + dstRect.w <= 0 ||
-        dstRect.x >= boundWidth ||
-        dstRect.y + dstRect.h <= 0 ||
+    if (dstRect.x + dstRect.w <= 0 || dstRect.x >= boundWidth || dstRect.y + dstRect.h <= 0 ||
         dstRect.y >= boundHeight) {
         return true;
     }
@@ -1101,17 +1097,17 @@ LayerInfoPtr RSUniRenderComposerAdapter::CreateBufferLayer(
             surfaceDrawable.GetId());
         return nullptr;
     }
-    RS_TRACE_NAME_FMT("CreateLayer:%s XYWH[%d %d %d %d]", surfaceDrawable.GetName().c_str(),
-        info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h);
+    RS_TRACE_NAME_FMT("CreateLayer:%s XYWH[%d %d %d %d]", surfaceDrawable.GetName().c_str(), info.dstRect.x,
+        info.dstRect.y, info.dstRect.w, info.dstRect.h);
     if (info.buffer) {
         RS_LOGD("RsDebug RSUniRenderComposerAdapter::CreateBufferLayer surfaceNode id:%{public}" PRIu64 " name:"
-            "[%{public}s] dst [%{public}d %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d]"
-            " rawbuffer [%{public}d %{public}d] surfaceBuffer [%{public}d %{public}d], z:%{public}d,"
-            " globalZOrder:%{public}d, blendType = %{public}d",
-        surfaceDrawable.GetId(), surfaceDrawable.GetName().c_str(), info.dstRect.x, info.dstRect.y, info.dstRect.w,
-        info.dstRect.h, info.srcRect.w, info.srcRect.h, info.buffer->GetWidth(), info.buffer->GetHeight(),
-        info.buffer->GetSurfaceBufferWidth(), info.buffer->GetSurfaceBufferHeight(), params->GetLayerInfo().zOrder,
-        info.zOrder, info.blendType);
+                "[%{public}s] dst [%{public}d %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d]"
+                " rawbuffer [%{public}d %{public}d] surfaceBuffer [%{public}d %{public}d], z:%{public}d,"
+                " globalZOrder:%{public}d, blendType = %{public}d",
+            surfaceDrawable.GetId(), surfaceDrawable.GetName().c_str(), info.dstRect.x, info.dstRect.y, info.dstRect.w,
+            info.dstRect.h, info.srcRect.w, info.srcRect.h, info.buffer->GetWidth(), info.buffer->GetHeight(),
+            info.buffer->GetSurfaceBufferWidth(), info.buffer->GetSurfaceBufferHeight(), params->GetLayerInfo().zOrder,
+            info.zOrder, info.blendType);
     }
     LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
     // planning surfaceNode prebuffer is set to hdilayerInfo, enable release prebuffer when HWC composition is ready
@@ -1153,14 +1149,13 @@ LayerInfoPtr RSUniRenderComposerAdapter::CreateBufferLayer(RSSurfaceRenderNode& 
             node.GetId());
         return nullptr;
     }
-    RS_TRACE_NAME_FMT("CreateLayer:%s XYWH[%d %d %d %d]", node.GetName().c_str(),
-        info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h);
+    RS_TRACE_NAME_FMT("CreateLayer:%s XYWH[%d %d %d %d]", node.GetName().c_str(), info.dstRect.x, info.dstRect.y,
+        info.dstRect.w, info.dstRect.h);
     if (info.buffer) {
-        RS_LOGD(
-            "RsDebug RSUniRenderComposerAdapter::CreateBufferLayer surfaceNode id:%{public}" PRIu64 " name:"
-            "[%{public}s] dst [%{public}d %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d]"
-            " rawbuffer [%{public}d %{public}d] surfaceBuffer [%{public}d %{public}d], z:%{public}f,"
-            " globalZOrder:%{public}d, blendType = %{public}d",
+        RS_LOGD("RsDebug RSUniRenderComposerAdapter::CreateBufferLayer surfaceNode id:%{public}" PRIu64 " name:"
+                "[%{public}s] dst [%{public}d %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d]"
+                " rawbuffer [%{public}d %{public}d] surfaceBuffer [%{public}d %{public}d], z:%{public}f,"
+                " globalZOrder:%{public}d, blendType = %{public}d",
             node.GetId(), node.GetName().c_str(), info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h,
             info.srcRect.w, info.srcRect.h, info.buffer->GetWidth(), info.buffer->GetHeight(),
             info.buffer->GetSurfaceBufferWidth(), info.buffer->GetSurfaceBufferHeight(),
@@ -1214,22 +1209,22 @@ LayerInfoPtr RSUniRenderComposerAdapter::CreateLayer(DrawableV2::RSDisplayRender
             return nullptr;
         }
     }
-    if (!RSBaseRenderUtil::ConsumeAndUpdateBuffer(*surfaceHandler, true) ||
-        !surfaceHandler->GetBuffer()) {
+    if (!RSBaseRenderUtil::ConsumeAndUpdateBuffer(*surfaceHandler, true) || !surfaceHandler->GetBuffer()) {
         RS_LOGE("RSUniRenderComposerAdapter::CreateLayer RSDisplayRenderNodeDrawable consume buffer failed. %{public}d",
             !surfaceHandler->GetBuffer());
         return nullptr;
     }
     ComposeInfo info = BuildComposeInfo(displayDrawable);
-    RS_OPTIONAL_TRACE_NAME_FMT("CreateLayer displayDrawable zorder:%d bufferFormat:%d", info.zOrder,
-        surfaceHandler->GetBuffer()->GetFormat());
+    RS_OPTIONAL_TRACE_NAME_FMT(
+        "CreateLayer displayDrawable zorder:%d bufferFormat:%d", info.zOrder, surfaceHandler->GetBuffer()->GetFormat());
     if (info.buffer) {
-        RS_LOGD("RSUniRenderComposerAdapter::CreateLayer displayDrawable id:%{public}" PRIu64 " dst [%{public}d"
+        RS_LOGD(
+            "RSUniRenderComposerAdapter::CreateLayer displayDrawable id:%{public}" PRIu64 " dst [%{public}d"
             " %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d] rawbuffer [%{public}d %{public}d]"
             " surfaceBuffer [%{public}d %{public}d], globalZOrder:%{public}d, blendType = %{public}d, bufferFormat:%d",
-            displayDrawable.GetId(), info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h,
-            info.srcRect.w, info.srcRect.h, info.buffer->GetWidth(), info.buffer->GetHeight(),
-            info.buffer->GetSurfaceBufferWidth(), info.buffer->GetSurfaceBufferHeight(), info.zOrder, info.blendType,
+            displayDrawable.GetId(), info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h, info.srcRect.w,
+            info.srcRect.h, info.buffer->GetWidth(), info.buffer->GetHeight(), info.buffer->GetSurfaceBufferWidth(),
+            info.buffer->GetSurfaceBufferHeight(), info.zOrder, info.blendType,
             surfaceHandler->GetBuffer()->GetFormat());
     }
     LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
@@ -1258,16 +1253,16 @@ LayerInfoPtr RSUniRenderComposerAdapter::CreateLayer(RSDisplayRenderNode& node)
     }
     RS_LOGD("RSUniRenderComposerAdapter::CreateLayer displayNode id:%{public}" PRIu64 " available buffer:%{public}d",
         node.GetId(), surfaceHandler->GetAvailableBufferCount());
-    if (!RSBaseRenderUtil::ConsumeAndUpdateBuffer(*surfaceHandler, true) ||
-        !surfaceHandler->GetBuffer()) {
+    if (!RSBaseRenderUtil::ConsumeAndUpdateBuffer(*surfaceHandler, true) || !surfaceHandler->GetBuffer()) {
         RS_LOGE("RSUniRenderComposerAdapter::CreateLayer consume buffer failed.");
         return nullptr;
     }
     ComposeInfo info = BuildComposeInfo(*displayDrawable);
-    RS_OPTIONAL_TRACE_NAME_FMT("CreateLayer displayNode zorder:%d bufferFormat:%d", info.zOrder,
-        surfaceHandler->GetBuffer()->GetFormat());
+    RS_OPTIONAL_TRACE_NAME_FMT(
+        "CreateLayer displayNode zorder:%d bufferFormat:%d", info.zOrder, surfaceHandler->GetBuffer()->GetFormat());
     if (info.buffer) {
-        RS_LOGD("RSUniRenderComposerAdapter::CreateLayer displayNode id:%{public}" PRIu64 " dst [%{public}d %{public}d"
+        RS_LOGD(
+            "RSUniRenderComposerAdapter::CreateLayer displayNode id:%{public}" PRIu64 " dst [%{public}d %{public}d"
             " %{public}d %{public}d] SrcRect [%{public}d %{public}d] rawbuffer [%{public}d %{public}d] surfaceBuffer"
             " [%{public}d %{public}d], globalZOrder:%{public}d, blendType = %{public}d, bufferFormat:%d",
             node.GetId(), info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h, info.srcRect.w,
@@ -1319,13 +1314,12 @@ LayerInfoPtr RSUniRenderComposerAdapter::CreateLayer(RSRcdSurfaceRenderNode& nod
     ComposeInfo info = BuildComposeInfo(node);
     if (info.buffer) {
         RS_LOGD("RSUniRenderComposerAdapter::ProcessRcdSurface rcdSurfaceNode id:%{public}" PRIu64 " DstRect"
-            " [%{public}d %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d %{public}d %{public}d]"
-            " rawbuffer [%{public}d %{public}d] surfaceBuffer [%{public}d %{public}d], z-Order:%{public}d,"
-            " blendType = %{public}d",
-            node.GetId(), info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h,
-            info.srcRect.x, info.srcRect.y, info.srcRect.w, info.srcRect.h,
-            info.buffer->GetWidth(), info.buffer->GetHeight(), info.buffer->GetSurfaceBufferWidth(),
-            info.buffer->GetSurfaceBufferHeight(), info.zOrder, info.blendType);
+                " [%{public}d %{public}d %{public}d %{public}d] SrcRect [%{public}d %{public}d %{public}d %{public}d]"
+                " rawbuffer [%{public}d %{public}d] surfaceBuffer [%{public}d %{public}d], z-Order:%{public}d,"
+                " blendType = %{public}d",
+            node.GetId(), info.dstRect.x, info.dstRect.y, info.dstRect.w, info.dstRect.h, info.srcRect.x,
+            info.srcRect.y, info.srcRect.w, info.srcRect.h, info.buffer->GetWidth(), info.buffer->GetHeight(),
+            info.buffer->GetSurfaceBufferWidth(), info.buffer->GetSurfaceBufferHeight(), info.zOrder, info.blendType);
     }
     LayerInfoPtr layer = HdiLayerInfo::CreateHdiLayerInfo();
     SetComposeInfoToLayer(layer, info, node.GetConsumer());
@@ -1368,7 +1362,8 @@ static void SetLayerTransform(const LayerInfoPtr& layer, RSSurfaceRenderNode& no
     int surfaceNodeRotation = GetSurfaceNodeRotation(node);
     auto transform = RSBaseRenderUtil::GetSurfaceBufferTransformType(layer->GetSurface(), layer->GetBuffer());
     int totalRotation = (RSBaseRenderUtil::RotateEnumToInt(screenRotation) + surfaceNodeRotation +
-        RSBaseRenderUtil::RotateEnumToInt(RSBaseRenderUtil::GetRotateTransform(transform))) % 360;
+                            RSBaseRenderUtil::RotateEnumToInt(RSBaseRenderUtil::GetRotateTransform(transform))) %
+                        360;
     GraphicTransformType rotateEnum =
         RSBaseRenderUtil::RotateEnumToInt(totalRotation, RSBaseRenderUtil::GetFlipTransform(transform));
     layer->SetTransform(rotateEnum);
@@ -1382,7 +1377,8 @@ static void SetLayerTransform(const LayerInfoPtr& layer, DrawableV2::RSRenderNod
     int surfaceNodeRotation = GetSurfaceNodeRotation(drawable);
     auto transform = RSBaseRenderUtil::GetSurfaceBufferTransformType(layer->GetSurface(), layer->GetBuffer());
     int totalRotation = (RSBaseRenderUtil::RotateEnumToInt(screenRotation) + surfaceNodeRotation +
-        RSBaseRenderUtil::RotateEnumToInt(RSBaseRenderUtil::GetRotateTransform(transform))) % 360;
+                            RSBaseRenderUtil::RotateEnumToInt(RSBaseRenderUtil::GetRotateTransform(transform))) %
+                        360;
     GraphicTransformType rotateEnum =
         RSBaseRenderUtil::RotateEnumToInt(totalRotation, RSBaseRenderUtil::GetFlipTransform(transform));
     layer->SetTransform(rotateEnum);
@@ -1399,37 +1395,38 @@ static void SetLayerSize(const LayerInfoPtr& layer, const ScreenInfo& screenInfo
         case ScreenRotation::ROTATION_90: {
             RS_LOGD("RsDebug ScreenRotation 90,Before Rotate layer size [%{public}d %{public}d %{public}d %{public}d]",
                 rect.x, rect.y, rect.w, rect.h);
-            layer->SetLayerSize(GraphicIRect {rect.y, screenHeight - rect.x - rect.w, rect.h, rect.w});
+            layer->SetLayerSize(GraphicIRect { rect.y, screenHeight - rect.x - rect.w, rect.h, rect.w });
             RS_LOGD("RsDebug ScreenRotation 90, After Rotate layer size [%{public}d %{public}d %{public}d %{public}d]",
                 layer->GetLayerSize().x, layer->GetLayerSize().y, layer->GetLayerSize().w, layer->GetLayerSize().h);
             break;
         }
         case ScreenRotation::ROTATION_180: {
             RS_LOGD("RsDebug ScreenRotation 180, Before Rotate layer size [%{public}d %{public}d %{public}d"
-                " %{public}d]", rect.x, rect.y, rect.w, rect.h);
+                    " %{public}d]",
+                rect.x, rect.y, rect.w, rect.h);
             layer->SetLayerSize(
-                GraphicIRect {screenWidth - rect.x - rect.w, screenHeight - rect.y - rect.h, rect.w, rect.h});
+                GraphicIRect { screenWidth - rect.x - rect.w, screenHeight - rect.y - rect.h, rect.w, rect.h });
             RS_LOGD("RsDebug ScreenRotation 180,After Rotate layer size [%{public}d %{public}d %{public}d %{public}d]",
                 layer->GetLayerSize().x, layer->GetLayerSize().y, layer->GetLayerSize().w, layer->GetLayerSize().h);
             break;
         }
         case ScreenRotation::ROTATION_270: {
             RS_LOGD("RsDebug ScreenRotation 270, Before Rotate layer size [%{public}d %{public}d %{public}d"
-                " %{public}d]", rect.x, rect.y, rect.w, rect.h);
-            layer->SetLayerSize(GraphicIRect {screenWidth - rect.y - rect.h, rect.x, rect.h, rect.w});
+                    " %{public}d]",
+                rect.x, rect.y, rect.w, rect.h);
+            layer->SetLayerSize(GraphicIRect { screenWidth - rect.y - rect.h, rect.x, rect.h, rect.w });
             RS_LOGD("RsDebug ScreenRotation 270,After Rotate layer size [%{public}d %{public}d %{public}d %{public}d]",
                 layer->GetLayerSize().x, layer->GetLayerSize().y, layer->GetLayerSize().w, layer->GetLayerSize().h);
             break;
         }
-        default:  {
+        default: {
             break;
         }
     }
 }
 
 // private func, guarantee the layer is valid
-void RSUniRenderComposerAdapter::LayerRotate(
-    const LayerInfoPtr& layer, RSSurfaceRenderNode& node) const
+void RSUniRenderComposerAdapter::LayerRotate(const LayerInfoPtr& layer, RSSurfaceRenderNode& node) const
 {
     auto surface = layer->GetSurface();
     if (surface == nullptr) {
@@ -1438,7 +1435,6 @@ void RSUniRenderComposerAdapter::LayerRotate(
     SetLayerSize(layer, screenInfo_);
     SetLayerTransform(layer, node, surface, screenInfo_.rotation);
 }
-
 
 void RSUniRenderComposerAdapter::LayerRotate(
     const LayerInfoPtr& layer, DrawableV2::RSRenderNodeDrawableAdapter& drawable) const

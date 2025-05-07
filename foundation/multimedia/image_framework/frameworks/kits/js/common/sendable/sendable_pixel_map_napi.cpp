@@ -34,21 +34,21 @@
 #define LOG_TAG "SendablePixelMapNapi"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-    constexpr uint32_t NUM_3 = 3;
-    constexpr uint32_t NUM_4 = 4;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+constexpr uint32_t NUM_3 = 3;
+constexpr uint32_t NUM_4 = 4;
+} // namespace
 
 namespace OHOS {
 namespace Media {
 static const std::string CREATE_PIXEL_MAP_FROM_PARCEL = "CreateSendablPixelMapFromParcel";
 static const std::string MARSHALLING = "marshalling";
 static const std::map<std::string, std::set<uint32_t>> ETS_API_ERROR_CODE = {
-    {CREATE_PIXEL_MAP_FROM_PARCEL, {62980096, 62980105, 62980115, 62980097,
-        62980177, 62980178, 62980179, 62980180, 62980246}},
-    {MARSHALLING, {62980115, 62980097, 62980096}}
+    { CREATE_PIXEL_MAP_FROM_PARCEL,
+        { 62980096, 62980105, 62980115, 62980097, 62980177, 62980178, 62980179, 62980180, 62980246 } },
+    { MARSHALLING, { 62980115, 62980097, 62980096 } }
 };
 static const std::string CLASS_NAME = "SendablePixelMap";
 static const std::int32_t NEW_INSTANCE_ARGC = 1;
@@ -72,7 +72,7 @@ struct PixelMapAsyncContext {
     napi_ref callbackRef;
     napi_ref error = nullptr;
     uint32_t status;
-    SendablePixelMapNapi *nConstructor;
+    SendablePixelMapNapi* nConstructor;
     void* colorsBuffer;
     size_t colorsBufferSize;
     InitializationOptions opts;
@@ -265,9 +265,9 @@ static bool parsePositionArea(napi_env env, napi_value root, PositionArea* area)
     return true;
 }
 
-static void CommonCallbackRoutine(napi_env env, PixelMapAsyncContext* &asyncContext, const napi_value &valueParam)
+static void CommonCallbackRoutine(napi_env env, PixelMapAsyncContext*& asyncContext, const napi_value& valueParam)
 {
-    napi_value result[NUM_2] = {0};
+    napi_value result[NUM_2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -331,7 +331,7 @@ STATIC_COMPLETE_FUNC(GeneralError)
     CommonCallbackRoutine(env, context, result);
 }
 
-SendablePixelMapNapi::SendablePixelMapNapi():env_(nullptr)
+SendablePixelMapNapi::SendablePixelMapNapi() : env_(nullptr)
 {
     static std::atomic<uint32_t> currentId = 0;
     uniqueId_ = currentId.fetch_add(1, std::memory_order_relaxed);
@@ -342,32 +342,20 @@ SendablePixelMapNapi::~SendablePixelMapNapi()
     release();
 }
 
-static napi_value DoInitAfter(napi_env env,
-                              napi_value exports,
-                              napi_value constructor,
-                              size_t property_count,
-                              const napi_property_descriptor* properties)
+static napi_value DoInitAfter(napi_env env, napi_value exports, napi_value constructor, size_t property_count,
+    const napi_property_descriptor* properties)
 {
     napi_value global = nullptr;
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_get_global(env, &global)),
-        nullptr, IMAGE_LOGE("Init:get global fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_get_global(env, &global)), nullptr, IMAGE_LOGE("Init:get global fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_set_named_property(env, global, CLASS_NAME.c_str(), constructor)),
-        nullptr, IMAGE_LOGE("Init:set global named property fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_set_named_property(env, global, CLASS_NAME.c_str(), constructor)), nullptr,
+        IMAGE_LOGE("Init:set global named property fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_set_named_property(env, exports, CLASS_NAME.c_str(), constructor)),
-        nullptr, IMAGE_LOGE("set named property fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_set_named_property(env, exports, CLASS_NAME.c_str(), constructor)), nullptr,
+        IMAGE_LOGE("set named property fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_properties(env, exports, property_count, properties)),
-        nullptr, IMAGE_LOGE("define properties fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_properties(env, exports, property_count, properties)), nullptr,
+        IMAGE_LOGE("define properties fail"));
     return exports;
 }
 
@@ -428,19 +416,14 @@ napi_value SendablePixelMapNapi::Init(napi_env env, napi_value exports)
 
     napi_value constructor = nullptr;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_define_sendable_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH,
-            Constructor, nullptr, IMG_ARRAY_SIZE(props), props, nullptr, &constructor)),
-        nullptr, IMAGE_LOGE("define class fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_define_sendable_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor,
+                             nullptr, IMG_ARRAY_SIZE(props), props, nullptr, &constructor)),
+        nullptr, IMAGE_LOGE("define class fail"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(
-        napi_create_reference(env, constructor, 1, &sConstructor_)),
-        nullptr, IMAGE_LOGE("create reference fail")
-    );
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_create_reference(env, constructor, 1, &sConstructor_)), nullptr,
+        IMAGE_LOGE("create reference fail"));
 
-    auto result = DoInitAfter(env, exports, constructor,
-        IMG_ARRAY_SIZE(static_prop), static_prop);
+    auto result = DoInitAfter(env, exports, constructor, IMG_ARRAY_SIZE(static_prop), static_prop);
 
     IMAGE_LOGD("Init success");
     return result;
@@ -472,8 +455,7 @@ std::shared_ptr<PixelMap> SendablePixelMapNapi::GetSendablePixelMap(napi_env env
         IMAGE_LOGE("GetPixelMap napi unwrap failed");
         return nullptr;
     }
-    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi), nullptr,
-        IMAGE_LOGE("GetPixelMap pixmapNapi is nullptr"));
+    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi), nullptr, IMAGE_LOGE("GetPixelMap pixmapNapi is nullptr"));
 
     auto pixelmapNapiPtr = pixelMapNapi.release();
     if (pixelmapNapiPtr == nullptr) {
@@ -501,8 +483,8 @@ void SendablePixelMapNapi::UnlockPixelMap()
     }
 }
 
-static napi_status NewPixelNapiInstance(napi_env &env, napi_value &constructor,
-    std::shared_ptr<PixelMap> &pixelMap, napi_value &result)
+static napi_status NewPixelNapiInstance(
+    napi_env& env, napi_value& constructor, std::shared_ptr<PixelMap>& pixelMap, napi_value& result)
 {
     napi_status status;
     if (pixelMap == nullptr) {
@@ -540,14 +522,14 @@ napi_value SendablePixelMapNapi::Constructor(napi_env env, napi_callback_info in
     pPixelMapNapi->env_ = env;
     if (PixelMapContainer::GetInstance().Find(pixelMapId)) {
         pPixelMapNapi->nativePixelMap_ = PixelMapContainer::GetInstance()[pixelMapId];
-        IMAGE_LOGD("Constructor in napi_id:%{public}d, id:%{public}d",
-            pPixelMapNapi->GetUniqueId(), pPixelMapNapi->nativePixelMap_->GetUniqueId());
+        IMAGE_LOGD("Constructor in napi_id:%{public}d, id:%{public}d", pPixelMapNapi->GetUniqueId(),
+            pPixelMapNapi->nativePixelMap_->GetUniqueId());
     } else {
         IMAGE_LOGE("Constructor nativePixelMap is nullptr");
     }
 
-    status = napi_wrap_sendable(env, thisVar, reinterpret_cast<void*>(pPixelMapNapi.get()),
-        SendablePixelMapNapi::Destructor, nullptr);
+    status = napi_wrap_sendable(
+        env, thisVar, reinterpret_cast<void*>(pPixelMapNapi.get()), SendablePixelMapNapi::Destructor, nullptr);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), undefineVar, IMAGE_LOGE("Failure wrapping js to native napi"));
 
     pPixelMapNapi.release();
@@ -555,7 +537,7 @@ napi_value SendablePixelMapNapi::Constructor(napi_env env, napi_callback_info in
     return thisVar;
 }
 
-void SendablePixelMapNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void SendablePixelMapNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     if (nativeObject != nullptr) {
         std::lock_guard<std::mutex> lock(pixelMapCrossThreadMutex_);
@@ -565,7 +547,7 @@ void SendablePixelMapNapi::Destructor(napi_env env, void *nativeObject, void *fi
     }
 }
 
-static void BuildContextError(napi_env env, napi_ref &error, const std::string errMsg, const int32_t errCode)
+static void BuildContextError(napi_env env, napi_ref& error, const std::string errMsg, const int32_t errCode)
 {
     IMAGE_LOGE("%{public}s", errMsg.c_str());
     napi_value tmpError;
@@ -578,8 +560,7 @@ STATIC_EXEC_FUNC(CreateSendablePixelMap)
     auto context = static_cast<PixelMapAsyncContext*>(data);
     auto colors = static_cast<uint32_t*>(context->colorsBuffer);
     if (context->opts.pixelFormat == PixelFormat::RGBA_1010102 ||
-        context->opts.pixelFormat == PixelFormat::YCBCR_P010 ||
-        context->opts.pixelFormat == PixelFormat::YCRCB_P010) {
+        context->opts.pixelFormat == PixelFormat::YCBCR_P010 || context->opts.pixelFormat == PixelFormat::YCRCB_P010) {
         context->rPixelMap = nullptr;
     } else {
         if (colors == nullptr) {
@@ -598,7 +579,7 @@ STATIC_EXEC_FUNC(CreateSendablePixelMap)
     }
 }
 
-void SendablePixelMapNapi::CreateSendablePixelMapComplete(napi_env env, napi_status status, void *data)
+void SendablePixelMapNapi::CreateSendablePixelMapComplete(napi_env env, napi_status status, void* data)
 {
     napi_value constructor = nullptr;
     napi_value result = nullptr;
@@ -654,14 +635,13 @@ napi_value SendablePixelMapNapi::CreatePremultipliedSendablePixelMap(napi_env en
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     size_t argCount = NUM_3;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
 
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount >= NUM_2,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "Invalid args count"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "Invalid args count"),
         IMAGE_LOGE("Invalid args count %{public}zu", argCount));
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
 
@@ -673,8 +653,7 @@ napi_value SendablePixelMapNapi::CreatePremultipliedSendablePixelMap(napi_env en
             BuildContextError(env, asyncContext->error, "input image type mismatch", ERR_IMAGE_GET_DATA_ABNORMAL);
         }
     } else {
-        BuildContextError(env, asyncContext->error, "input image type mismatch",
-            ERR_IMAGE_GET_DATA_ABNORMAL);
+        BuildContextError(env, asyncContext->error, "input image type mismatch", ERR_IMAGE_GET_DATA_ABNORMAL);
     }
 
     IMG_NAPI_CHECK_RET_D(asyncContext->error == nullptr, nullptr, IMAGE_LOGE("input image type mismatch"));
@@ -687,15 +666,15 @@ napi_value SendablePixelMapNapi::CreatePremultipliedSendablePixelMap(napi_env en
 
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->error == nullptr,
         BuildContextError(env, asyncContext->error, "CreatePremultipliedPixelMapError", ERR_IMAGE_GET_DATA_ABNORMAL),
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreatePremultipliedPixelMapGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "CreatePremultipliedPixelMapGeneralError", [](napi_env env, void* data) {},
+            GeneralErrorComplete, asyncContext, asyncContext->work),
         result);
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreatePremultipliedPixelMap",
-        CreatePremultipliedPixelMapExec, EmptyResultComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreatePremultipliedPixelMap", CreatePremultipliedPixelMapExec,
+        EmptyResultComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -706,14 +685,13 @@ napi_value SendablePixelMapNapi::CreateUnpremultipliedSendablePixelMap(napi_env 
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     size_t argCount = NUM_3;
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
 
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount >= NUM_2,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "Invalid args count"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "Invalid args count"),
         IMAGE_LOGE("Invalid args count %{public}zu", argCount));
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
 
@@ -725,8 +703,7 @@ napi_value SendablePixelMapNapi::CreateUnpremultipliedSendablePixelMap(napi_env 
             BuildContextError(env, asyncContext->error, "input image type mismatch", ERR_IMAGE_GET_DATA_ABNORMAL);
         }
     } else {
-        BuildContextError(env, asyncContext->error, "input image type mismatch",
-            ERR_IMAGE_GET_DATA_ABNORMAL);
+        BuildContextError(env, asyncContext->error, "input image type mismatch", ERR_IMAGE_GET_DATA_ABNORMAL);
     }
 
     IMG_NAPI_CHECK_RET_D(asyncContext->error == nullptr, nullptr, IMAGE_LOGE("input image type mismatch"));
@@ -739,15 +716,15 @@ napi_value SendablePixelMapNapi::CreateUnpremultipliedSendablePixelMap(napi_env 
 
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->error == nullptr,
         BuildContextError(env, asyncContext->error, "CreateUnpremultipliedPixelMapError", ERR_IMAGE_GET_DATA_ABNORMAL),
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateUnpremultipliedPixelMapGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "CreateUnpremultipliedPixelMapGeneralError", [](napi_env env, void* data) {},
+            GeneralErrorComplete, asyncContext, asyncContext->work),
         result);
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateUnpremultipliedPixelMap",
-        CreateUnpremultipliedPixelMapExec, EmptyResultComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateUnpremultipliedPixelMap", CreateUnpremultipliedPixelMapExec,
+        EmptyResultComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -766,7 +743,7 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMap(napi_env env, napi_callb
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_4] = {0};
+    napi_value argValue[NUM_4] = { 0 };
     size_t argCount = NUM_4;
     IMAGE_LOGD("CreateSendablePixelMap IN");
 
@@ -777,13 +754,13 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMap(napi_env env, napi_callb
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
 
-    status = napi_get_arraybuffer_info(env, argValue[NUM_0], &(asyncContext->colorsBuffer),
-        &(asyncContext->colorsBufferSize));
+    status = napi_get_arraybuffer_info(
+        env, argValue[NUM_0], &(asyncContext->colorsBuffer), &(asyncContext->colorsBufferSize));
 
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("colors mismatch"));
 
-    IMG_NAPI_CHECK_RET_D(parseInitializationOptions(env, argValue[1], &(asyncContext->opts)),
-        nullptr, IMAGE_LOGE("InitializationOptions mismatch"));
+    IMG_NAPI_CHECK_RET_D(parseInitializationOptions(env, argValue[1], &(asyncContext->opts)), nullptr,
+        IMAGE_LOGE("InitializationOptions mismatch"));
 
     if (argCount == NUM_3 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
@@ -795,11 +772,10 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMap(napi_env env, napi_callb
         napi_get_undefined(env, &result);
     }
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateSendablePixelMap",
-        CreateSendablePixelMapExec, CreateSendablePixelMapComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateSendablePixelMap", CreateSendablePixelMapExec,
+        CreateSendablePixelMapComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -815,27 +791,26 @@ napi_value SendablePixelMapNapi::ConvertFromPixelMap(napi_env env, napi_callback
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
     IMAGE_LOGD("ConvertFromPixelMap IN2");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     if (!IMG_IS_OK(status)) {
-        return ImageNapiUtils::ThrowExceptionError(env,
-            COMMON_ERR_INVALID_PARAMETER, "ConvertFromPixelMap Invalid parameter");
+        return ImageNapiUtils::ThrowExceptionError(
+            env, COMMON_ERR_INVALID_PARAMETER, "ConvertFromPixelMap Invalid parameter");
     }
     PixelMapNapi* pixelMapNapi = nullptr;
     NapiUnwrap(env, argValue[0], reinterpret_cast<void**>(&pixelMapNapi), false);
     if (!(IMG_NOT_NULL(pixelMapNapi) && IMG_NOT_NULL(pixelMapNapi->GetPixelNapiInner()))) {
-        return ImageNapiUtils::ThrowExceptionError(env,
-            ERR_IMAGE_INIT_ABNORMAL, "ConvertFromPixelMap napi_unwrap failed");
+        return ImageNapiUtils::ThrowExceptionError(
+            env, ERR_IMAGE_INIT_ABNORMAL, "ConvertFromPixelMap napi_unwrap failed");
     }
 
     std::shared_ptr<PixelMap> nativePixelMap = pixelMapNapi->GetPixelNapiInner();
     pixelMapNapi->ReleasePixelNapiInner();
     result = CreateSendablePixelMap(env, nativePixelMap);
     if (!IMG_NOT_NULL(result)) {
-        return ImageNapiUtils::ThrowExceptionError(env,
-            ERR_IMAGE_INIT_ABNORMAL, "ConvertFromPixelMap wrap failed");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INIT_ABNORMAL, "ConvertFromPixelMap wrap failed");
     }
     return result;
 }
@@ -852,27 +827,26 @@ napi_value SendablePixelMapNapi::ConvertToPixelMap(napi_env env, napi_callback_i
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
     IMAGE_LOGD("ConvertToPixelMap IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     if (!IMG_IS_OK(status)) {
-        return ImageNapiUtils::ThrowExceptionError(env,
-            COMMON_ERR_INVALID_PARAMETER, "ConvertToPixelMap Invalid parameter");
+        return ImageNapiUtils::ThrowExceptionError(
+            env, COMMON_ERR_INVALID_PARAMETER, "ConvertToPixelMap Invalid parameter");
     }
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     NapiUnwrap(env, argValue[0], reinterpret_cast<void**>(&pixelMapNapi));
     if (!(IMG_NOT_NULL(pixelMapNapi) && IMG_NOT_NULL(pixelMapNapi->nativePixelMap_))) {
-        return ImageNapiUtils::ThrowExceptionError(env,
-            ERR_IMAGE_INIT_ABNORMAL, "ConvertToPixelMap napi_unwrap failed");
+        return ImageNapiUtils::ThrowExceptionError(
+            env, ERR_IMAGE_INIT_ABNORMAL, "ConvertToPixelMap napi_unwrap failed");
     }
 
     std::shared_ptr<PixelMap> nativePixelMap = pixelMapNapi->nativePixelMap_;
     pixelMapNapi->ReleasePixelNapiInner();
     result = PixelMapNapi::CreatePixelMap(env, nativePixelMap);
     if (!IMG_NOT_NULL(result)) {
-        return ImageNapiUtils::ThrowExceptionError(env,
-            ERR_IMAGE_INIT_ABNORMAL, "ConvertToPixelMap wrap failed");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INIT_ABNORMAL, "ConvertToPixelMap wrap failed");
     }
     return result;
 }
@@ -890,7 +864,7 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMapSync(napi_env env, napi_c
     napi_value constructor = nullptr;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
     IMAGE_LOGD("CreatePixelMap IN");
 
@@ -901,20 +875,19 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMapSync(napi_env env, napi_c
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
 
     IMG_NAPI_CHECK_RET_D(argCount == NUM_2 || argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "Invalid args count"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "Invalid args count"),
         IMAGE_LOGE("Invalid args count %{public}zu", argCount));
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
 
     if (argCount == NUM_2) {
-        status = napi_get_arraybuffer_info(env, argValue[NUM_0], &(asyncContext->colorsBuffer),
-        &(asyncContext->colorsBufferSize));
+        status = napi_get_arraybuffer_info(
+            env, argValue[NUM_0], &(asyncContext->colorsBuffer), &(asyncContext->colorsBufferSize));
         IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("colors mismatch"));
-        IMG_NAPI_CHECK_RET_D(parseInitializationOptions(env, argValue[1], &(asyncContext->opts)),
-            nullptr, IMAGE_LOGE("InitializationOptions mismatch"));
+        IMG_NAPI_CHECK_RET_D(parseInitializationOptions(env, argValue[1], &(asyncContext->opts)), nullptr,
+            IMAGE_LOGE("InitializationOptions mismatch"));
     } else if (argCount == NUM_1) {
-        IMG_NAPI_CHECK_RET_D(parseInitializationOptions(env, argValue[NUM_0], &(asyncContext->opts)),
-            nullptr, IMAGE_LOGE("InitializationOptions mismatch"));
+        IMG_NAPI_CHECK_RET_D(parseInitializationOptions(env, argValue[NUM_0], &(asyncContext->opts)), nullptr,
+            IMAGE_LOGE("InitializationOptions mismatch"));
     }
     CreateSendablePixelMapExec(env, static_cast<void*>((asyncContext).get()));
     status = napi_get_reference_value(env, sConstructor_, &constructor);
@@ -930,10 +903,10 @@ STATIC_EXEC_FUNC(CreateSendablePixelMapFromSurface)
 {
     auto context = static_cast<PixelMapAsyncContext*>(data);
     IMAGE_LOGD("CreateSendablePixelMapFromSurface id:%{public}s,area:%{public}d,%{public}d,%{public}d,%{public}d",
-        context->surfaceId.c_str(), context->area.region.left, context->area.region.top,
-        context->area.region.height, context->area.region.width);
+        context->surfaceId.c_str(), context->area.region.left, context->area.region.top, context->area.region.height,
+        context->area.region.width);
 
-    auto &rsClient = Rosen::RSInterfaces::GetInstance();
+    auto& rsClient = Rosen::RSInterfaces::GetInstance();
     OHOS::Rect r = {
         .x = context->area.region.left,
         .y = context->area.region.top,
@@ -951,7 +924,7 @@ STATIC_EXEC_FUNC(CreateSendablePixelMapFromSurface)
     }
 }
 
-void SendablePixelMapNapi::CreateSendablePixelMapFromSurfaceComplete(napi_env env, napi_status status, void *data)
+void SendablePixelMapNapi::CreateSendablePixelMapFromSurfaceComplete(napi_env env, napi_status status, void* data)
 {
     napi_value constructor = nullptr;
     napi_value result = nullptr;
@@ -976,7 +949,7 @@ static std::string GetStringArgument(napi_env env, napi_value value)
     size_t bufLength = 0;
     napi_status status = napi_get_value_string_utf8(env, value, nullptr, NUM_0, &bufLength);
     if (status == napi_ok && bufLength > NUM_0 && bufLength < PATH_MAX) {
-        char *buffer = reinterpret_cast<char *>(malloc((bufLength + NUM_1) * sizeof(char)));
+        char* buffer = reinterpret_cast<char*>(malloc((bufLength + NUM_1) * sizeof(char)));
         if (buffer == nullptr) {
             IMAGE_LOGE("No memory");
             return strValue;
@@ -1013,7 +986,7 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMapFromSurface(napi_env env,
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_4] = {0};
+    napi_value argValue[NUM_4] = { 0 };
     size_t argCount = NUM_4;
     IMAGE_LOGD("CreateSendablePixelMapFromSurface IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
@@ -1032,14 +1005,14 @@ napi_value SendablePixelMapNapi::CreateSendablePixelMapFromSurface(napi_env env,
     }
     IMG_NAPI_CHECK_BUILD_ERROR(ret,
         BuildContextError(env, asyncContext->error, "image invalid parameter", ERR_IMAGE_GET_DATA_ABNORMAL),
-        IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateSendablePixelMapFromSurfaceGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "CreateSendablePixelMapFromSurfaceGeneralError", [](napi_env env, void* data) {},
+            GeneralErrorComplete, asyncContext, asyncContext->work),
         result);
     IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateSendablePixelMapFromSurface",
-        CreateSendablePixelMapFromSurfaceExec, CreateSendablePixelMapFromSurfaceComplete,
-        asyncContext, asyncContext->work);
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+        CreateSendablePixelMapFromSurfaceExec, CreateSendablePixelMapFromSurfaceComplete, asyncContext,
+        asyncContext->work);
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 #endif
@@ -1083,7 +1056,7 @@ STATIC_EXEC_FUNC(Unmarshalling)
     }
 }
 
-void SendablePixelMapNapi::UnmarshallingComplete(napi_env env, napi_status status, void *data)
+void SendablePixelMapNapi::UnmarshallingComplete(napi_env env, napi_status status, void* data)
 {
     napi_value constructor = nullptr;
     napi_value result = nullptr;
@@ -1118,15 +1091,14 @@ napi_value SendablePixelMapNapi::Unmarshalling(napi_env env, napi_callback_info 
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_4] = {0};
+    napi_value argValue[NUM_4] = { 0 };
     size_t argCount = NUM_4;
     IMAGE_LOGD("Unmarshalling IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     // we are static method!
     // thisVar is nullptr here
     if (!IMG_IS_OK(status)) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Fail to napi_get_cb_info");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Fail to napi_get_cb_info");
     }
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
 
@@ -1134,10 +1106,9 @@ napi_value SendablePixelMapNapi::Unmarshalling(napi_env env, napi_callback_info 
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
     }
 
-    NapiUnwrap(env, argValue[NUM_0], (void **)&napi_messageSequence_sendable, false);
+    NapiUnwrap(env, argValue[NUM_0], (void**)&napi_messageSequence_sendable, false);
     if (napi_messageSequence_sendable == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERROR, "napi_messageSequence_sendable unwrapped is nullptr");
+        return ImageNapiUtils::ThrowExceptionError(env, ERROR, "napi_messageSequence_sendable unwrapped is nullptr");
     }
 
     if (asyncContext->callbackRef == nullptr) {
@@ -1146,22 +1117,20 @@ napi_value SendablePixelMapNapi::Unmarshalling(napi_env env, napi_callback_info 
         napi_get_undefined(env, &result);
     }
 
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "Unmarshalling",
-        UnmarshallingExec, UnmarshallingComplete, asyncContext, asyncContext->work);
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "Unmarshalling", UnmarshallingExec, UnmarshallingComplete, asyncContext, asyncContext->work);
 
     if (!IMG_IS_OK(status)) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERROR, "Fail to create async work");
+        return ImageNapiUtils::ThrowExceptionError(env, ERROR, "Fail to create async work");
     }
     return result;
 }
 
-napi_value SendablePixelMapNapi::ThrowExceptionError(napi_env env,
-    const std::string &tag, const std::uint32_t &code, const std::string &info)
+napi_value SendablePixelMapNapi::ThrowExceptionError(
+    napi_env env, const std::string& tag, const std::uint32_t& code, const std::string& info)
 {
     auto errNode = ETS_API_ERROR_CODE.find(tag);
-    if (errNode != ETS_API_ERROR_CODE.end() &&
-        errNode->second.find(code) != errNode->second.end()) {
+    if (errNode != ETS_API_ERROR_CODE.end() && errNode->second.find(code) != errNode->second.end()) {
         return ImageNapiUtils::ThrowExceptionError(env, code, info);
     }
     return ImageNapiUtils::ThrowExceptionError(env, ERROR, "Operation failed");
@@ -1178,28 +1147,28 @@ napi_value SendablePixelMapNapi::CreateSendablPixelMapFromParcel(napi_env env, n
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = NUM_1;
     IMAGE_LOGD("CreateSendablPixelMapFromParcel IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     if (!IMG_IS_OK(status) || argCount != NUM_1) {
-        return SendablePixelMapNapi::ThrowExceptionError(env,
-            CREATE_PIXEL_MAP_FROM_PARCEL, ERR_IMAGE_INVALID_PARAMETER, "Fail to napi_get_cb_info");
+        return SendablePixelMapNapi::ThrowExceptionError(
+            env, CREATE_PIXEL_MAP_FROM_PARCEL, ERR_IMAGE_INVALID_PARAMETER, "Fail to napi_get_cb_info");
     }
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
-    NapiUnwrap(env, argValue[NUM_0], (void **)&napi_messageSequence_sendable, false);
+    NapiUnwrap(env, argValue[NUM_0], (void**)&napi_messageSequence_sendable, false);
     IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(napi_messageSequence_sendable), result,
         IMAGE_LOGE("CreateSendablPixelMapFromParcel pixmapNapi unwrapped is nullptr"));
     auto messageParcel = napi_messageSequence_sendable->GetMessageParcel();
     if (messageParcel == nullptr) {
-        return SendablePixelMapNapi::ThrowExceptionError(env,
-            CREATE_PIXEL_MAP_FROM_PARCEL, ERR_IPC, "get pacel failed");
+        return SendablePixelMapNapi::ThrowExceptionError(
+            env, CREATE_PIXEL_MAP_FROM_PARCEL, ERR_IPC, "get pacel failed");
     }
     PIXEL_MAP_ERR error;
     auto pixelmap = PixelMap::Unmarshalling(*messageParcel, error);
     if (!IMG_NOT_NULL(pixelmap)) {
-        return SendablePixelMapNapi::ThrowExceptionError(env,
-            CREATE_PIXEL_MAP_FROM_PARCEL, error.errorCode, error.errorInfo);
+        return SendablePixelMapNapi::ThrowExceptionError(
+            env, CREATE_PIXEL_MAP_FROM_PARCEL, error.errorCode, error.errorInfo);
     }
     std::shared_ptr<OHOS::Media::PixelMap> pixelPtr(pixelmap);
     napi_value constructor = nullptr;
@@ -1209,8 +1178,8 @@ napi_value SendablePixelMapNapi::CreateSendablPixelMapFromParcel(napi_env env, n
     }
     if (!IMG_IS_OK(status)) {
         IMAGE_LOGE("New instance could not be obtained");
-        return SendablePixelMapNapi::ThrowExceptionError(env,
-            CREATE_PIXEL_MAP_FROM_PARCEL, ERR_IMAGE_NAPI_ERROR, "New instance could not be obtained");
+        return SendablePixelMapNapi::ThrowExceptionError(
+            env, CREATE_PIXEL_MAP_FROM_PARCEL, ERR_IMAGE_NAPI_ERROR, "New instance could not be obtained");
     }
     return result;
 }
@@ -1232,12 +1201,10 @@ napi_value SendablePixelMapNapi::GetIsEditable(napi_env env, napi_callback_info 
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("GetIsEditable fail to unwrap context"));
-    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi), result,
-        IMAGE_LOGE("SendablePixelMapNapi unwrapped is nullptr"));
-    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi->nativePixelMap_), result,
-        IMAGE_LOGE("nativePixelMap_ is nullptr"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("GetIsEditable fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi), result, IMAGE_LOGE("SendablePixelMapNapi unwrapped is nullptr"));
+    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi->nativePixelMap_), result, IMAGE_LOGE("nativePixelMap_ is nullptr"));
     bool isEditable = pixelMapNapi->nativePixelMap_->IsEditable();
 
     napi_get_boolean(env, isEditable, &result);
@@ -1262,10 +1229,9 @@ napi_value SendablePixelMapNapi::GetIsStrideAlignment(napi_env env, napi_callbac
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi),
-        result, IMAGE_LOGE("GetIsStrideAlignment fail to unwrap context"));
-    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi), result,
-        IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("GetIsStrideAlignment fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi), result, IMAGE_LOGE("fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(pixelMapNapi->nativePixelMap_), result,
         IMAGE_LOGE("SendablePixelMapNapi->nativePixelMap_ is nullptr"));
     bool isDMA = pixelMapNapi->nativePixelMap_->IsStrideAlignment();
@@ -1283,7 +1249,7 @@ napi_value SendablePixelMapNapi::ReadPixelsToBuffer(napi_env env, napi_callback_
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
 
     IMAGE_LOGD("ReadPixelsToBuffer IN");
@@ -1293,15 +1259,14 @@ napi_value SendablePixelMapNapi::ReadPixelsToBuffer(napi_env env, napi_callback_
 
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("ReadPixelsToBuffer fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor), nullptr,
+        IMAGE_LOGE("ReadPixelsToBuffer fail to unwrap context"));
     asyncContext->rPixelMap = asyncContext->nConstructor->nativePixelMap_;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap), nullptr, IMAGE_LOGE("empty native pixelmap"));
 
-    status = napi_get_arraybuffer_info(env, argValue[NUM_0],
-        &(asyncContext->colorsBuffer), &(asyncContext->colorsBufferSize));
+    status = napi_get_arraybuffer_info(
+        env, argValue[NUM_0], &(asyncContext->colorsBuffer), &(asyncContext->colorsBufferSize));
 
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("colors mismatch"));
 
@@ -1317,18 +1282,21 @@ napi_value SendablePixelMapNapi::ReadPixelsToBuffer(napi_env env, napi_callback_
 
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->nConstructor->GetPixelNapiEditable(),
         BuildContextError(env, asyncContext->error, "pixelmap has crossed threads . ReadPixelsToBuffer failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ReadPixelsToBufferGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+            ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "ReadPixelsToBufferGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            asyncContext, asyncContext->work),
         result);
-    IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "ReadPixelsToBuffer",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(
+        env, status, "ReadPixelsToBuffer",
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
-            context->status = context->rPixelMap->ReadPixels(
-                context->colorsBufferSize, static_cast<uint8_t*>(context->colorsBuffer));
-        }, EmptyResultComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
+            context->status =
+                context->rPixelMap->ReadPixels(context->colorsBufferSize, static_cast<uint8_t*>(context->colorsBuffer));
+        },
+        EmptyResultComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1342,7 +1310,7 @@ napi_value SendablePixelMapNapi::ReadPixelsToBufferSync(napi_env env, napi_callb
     uint32_t status = SUCCESS;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     void* colorsBuffer = nullptr;
     size_t colorsBufferSize = 0;
 
@@ -1350,26 +1318,23 @@ napi_value SendablePixelMapNapi::ReadPixelsToBufferSync(napi_env env, napi_callb
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "ReadPixelsToBuffeSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "ReadPixelsToBuffeSync failed"),
         IMAGE_LOGE("ReadPixelsToBuffeSync failed, invalid parameter"));
 
-    napiStatus = napi_get_arraybuffer_info(env, argValue[NUM_0],
-        &colorsBuffer, &colorsBufferSize);
+    napiStatus = napi_get_arraybuffer_info(env, argValue[NUM_0], &colorsBuffer, &colorsBufferSize);
     IMG_NAPI_CHECK_RET_D(napiStatus == napi_ok, result, IMAGE_LOGE("get arraybuffer info failed"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("ReadPixelsToBufferSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("ReadPixelsToBufferSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . ReadPixelsToBuffeSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . ReadPixelsToBuffeSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . ReadPixelsToBuffeSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
-        status = pixelMapNapi->nativePixelMap_->ReadPixels(
-            colorsBufferSize, static_cast<uint8_t*>(colorsBuffer));
+        status = pixelMapNapi->nativePixelMap_->ReadPixels(colorsBufferSize, static_cast<uint8_t*>(colorsBuffer));
         if (status != SUCCESS) {
             IMAGE_LOGE("ReadPixels failed");
         }
@@ -1388,7 +1353,7 @@ napi_value SendablePixelMapNapi::ReadPixels(napi_env env, napi_callback_info inf
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
 
     IMAGE_LOGD("ReadPixels IN");
@@ -1398,16 +1363,15 @@ napi_value SendablePixelMapNapi::ReadPixels(napi_env env, napi_callback_info inf
 
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("ReadPixels fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->nConstructor), nullptr, IMAGE_LOGE("ReadPixels fail to unwrap context"));
 
     asyncContext->rPixelMap = asyncContext->nConstructor->nativePixelMap_;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap), nullptr, IMAGE_LOGE("empty native pixelmap"));
 
-    IMG_NAPI_CHECK_RET_D(parsePositionArea(env, argValue[NUM_0], &(asyncContext->area)),
-        nullptr, IMAGE_LOGE("fail to parse position area"));
+    IMG_NAPI_CHECK_RET_D(parsePositionArea(env, argValue[NUM_0], &(asyncContext->area)), nullptr,
+        IMAGE_LOGE("fail to parse position area"));
 
     if (argCount == NUM_2 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
@@ -1420,20 +1384,23 @@ napi_value SendablePixelMapNapi::ReadPixels(napi_env env, napi_callback_info inf
     }
 
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, asyncContext->error, "pixelmap has crossed threads . ReadPixels failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ReadPixelsGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+        BuildContextError(
+            env, asyncContext->error, "pixelmap has crossed threads . ReadPixels failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "ReadPixelsGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete, asyncContext,
+            asyncContext->work),
         result);
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "ReadPixels",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "ReadPixels",
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             auto area = context->area;
             context->status = context->rPixelMap->ReadPixels(
                 area.size, area.offset, area.stride, area.region, static_cast<uint8_t*>(area.pixels));
-        }, EmptyResultComplete, asyncContext, asyncContext->work);
+        },
+        EmptyResultComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1445,7 +1412,7 @@ napi_value SendablePixelMapNapi::ReadPixelsSync(napi_env env, napi_callback_info
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = NUM_1;
     PositionArea area;
     IMAGE_LOGD("ReadPixelsSync IN");
@@ -1453,29 +1420,27 @@ napi_value SendablePixelMapNapi::ReadPixelsSync(napi_env env, napi_callback_info
 
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "Invalid args count"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "Invalid args count"),
         IMAGE_LOGE("Invalid args count %{public}zu", argCount));
-    IMG_NAPI_CHECK_RET_D(parsePositionArea(env, argValue[NUM_0], &area),
-        nullptr, IMAGE_LOGE("fail to parse position area"));
+    IMG_NAPI_CHECK_RET_D(
+        parsePositionArea(env, argValue[NUM_0], &area), nullptr, IMAGE_LOGE("fail to parse position area"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("ReadPixelsSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("ReadPixelsSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . ReadPixelsToBuffeSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . ReadPixelsToBuffeSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . ReadPixelsToBuffeSync failed"));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi->nativePixelMap_),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi->nativePixelMap_), nullptr, IMAGE_LOGE("empty native pixelmap"));
 
     auto nativeStatus = pixelMapNapi->nativePixelMap_->ReadPixels(
         area.size, area.offset, area.stride, area.region, static_cast<uint8_t*>(area.pixels));
 
-    IMG_NAPI_CHECK_RET_D(nativeStatus == SUCCESS,
-        nullptr, IMAGE_LOGE("fail to read pixels"));
+    IMG_NAPI_CHECK_RET_D(nativeStatus == SUCCESS, nullptr, IMAGE_LOGE("fail to read pixels"));
     return result;
 }
 
@@ -1488,7 +1453,7 @@ napi_value SendablePixelMapNapi::WritePixels(napi_env env, napi_callback_info in
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
 
     IMAGE_LOGD("WritePixels IN");
@@ -1498,15 +1463,14 @@ napi_value SendablePixelMapNapi::WritePixels(napi_env env, napi_callback_info in
 
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("WritePixels fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->nConstructor), nullptr, IMAGE_LOGE("WritePixels fail to unwrap context"));
     asyncContext->rPixelMap = asyncContext->nConstructor->nativePixelMap_;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap), nullptr, IMAGE_LOGE("empty native pixelmap"));
 
-    IMG_NAPI_CHECK_RET_D(parsePositionArea(env, argValue[NUM_0], &(asyncContext->area)),
-        nullptr, IMAGE_LOGE("fail to parse position area"));
+    IMG_NAPI_CHECK_RET_D(parsePositionArea(env, argValue[NUM_0], &(asyncContext->area)), nullptr,
+        IMAGE_LOGE("fail to parse position area"));
 
     if (argCount == NUM_2 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
@@ -1518,20 +1482,23 @@ napi_value SendablePixelMapNapi::WritePixels(napi_env env, napi_callback_info in
         napi_get_undefined(env, &result);
     }
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, asyncContext->error, "pixelmap has crossed threads . WritePixels failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, status, "WritePixelsGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+        BuildContextError(
+            env, asyncContext->error, "pixelmap has crossed threads . WritePixels failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "WritePixelsGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete, asyncContext,
+            asyncContext->work),
         result);
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "WritePixels",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "WritePixels",
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             auto area = context->area;
             context->status = context->rPixelMap->WritePixels(
                 static_cast<uint8_t*>(area.pixels), area.size, area.offset, area.stride, area.region);
-        }, EmptyResultComplete, asyncContext, asyncContext->work);
+        },
+        EmptyResultComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1544,32 +1511,30 @@ napi_value SendablePixelMapNapi::WritePixelsSync(napi_env env, napi_callback_inf
     uint32_t status = SUCCESS;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     PositionArea area;
     IMAGE_LOGD("WritePixelsSyncIN");
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to arg info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "Invalid args count"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "Invalid args count"),
         IMAGE_LOGE("Invalid args count %{public}zu", argCount));
-    IMG_NAPI_CHECK_RET_D(parsePositionArea(env, argValue[NUM_0], &area),
-        nullptr, IMAGE_LOGE("fail to parse position area"));
+    IMG_NAPI_CHECK_RET_D(
+        parsePositionArea(env, argValue[NUM_0], &area), nullptr, IMAGE_LOGE("fail to parse position area"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     napiStatus = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(napiStatus, pixelMapNapi), result,
-        IMAGE_LOGE("WritePixelsSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(napiStatus, pixelMapNapi), result, IMAGE_LOGE("WritePixelsSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . WritePixelsSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . WritePixelsSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . WritePixelsSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
         status = pixelMapNapi->nativePixelMap_->WritePixels(
             static_cast<uint8_t*>(area.pixels), area.size, area.offset, area.stride, area.region);
-        IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr,
-            IMAGE_LOGE("fail to write pixels"));
+        IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to write pixels"));
     } else {
         IMAGE_LOGE("Null native ref");
     }
@@ -1586,7 +1551,7 @@ napi_value SendablePixelMapNapi::WriteBufferToPixels(napi_env env, napi_callback
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
 
     IMAGE_LOGD("WriteBufferToPixels IN");
@@ -1596,18 +1561,16 @@ napi_value SendablePixelMapNapi::WriteBufferToPixels(napi_env env, napi_callback
 
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("WriteBufferToPixels fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor), nullptr,
+        IMAGE_LOGE("WriteBufferToPixels fail to unwrap context"));
 
     asyncContext->rPixelMap = asyncContext->nConstructor->nativePixelMap_;
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
-    status = napi_get_arraybuffer_info(env, argValue[NUM_0],
-        &(asyncContext->colorsBuffer), &(asyncContext->colorsBufferSize));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap), nullptr, IMAGE_LOGE("empty native pixelmap"));
+    status = napi_get_arraybuffer_info(
+        env, argValue[NUM_0], &(asyncContext->colorsBuffer), &(asyncContext->colorsBufferSize));
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to get buffer info"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to get buffer info"));
 
     if (argCount == NUM_2 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
@@ -1620,18 +1583,21 @@ napi_value SendablePixelMapNapi::WriteBufferToPixels(napi_env env, napi_callback
     }
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->nConstructor->GetPixelNapiEditable(),
         BuildContextError(env, asyncContext->error, "pixelmap has crossed threads . WriteBufferToPixels failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, status, "WriteBufferToPixelsGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+            ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "WriteBufferToPixelsGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            asyncContext, asyncContext->work),
         result);
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "WriteBufferToPixels",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "WriteBufferToPixels",
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
-            context->status = context->rPixelMap->WritePixels(static_cast<uint8_t*>(context->colorsBuffer),
-                context->colorsBufferSize);
-        }, EmptyResultComplete, asyncContext, asyncContext->work);
+            context->status = context->rPixelMap->WritePixels(
+                static_cast<uint8_t*>(context->colorsBuffer), context->colorsBufferSize);
+        },
+        EmptyResultComplete, asyncContext, asyncContext->work);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1645,7 +1611,7 @@ napi_value SendablePixelMapNapi::WriteBufferToPixelsSync(napi_env env, napi_call
     uint32_t status = SUCCESS;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     void* colorsBuffer = nullptr;
     size_t colorsBufferSize = 0;
 
@@ -1653,26 +1619,23 @@ napi_value SendablePixelMapNapi::WriteBufferToPixelsSync(napi_env env, napi_call
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "WriteBufferToPixelsSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "WriteBufferToPixelsSync failed"),
         IMAGE_LOGE("WriteBufferToPixelsSync failed, invalid parameter"));
 
-    napiStatus = napi_get_arraybuffer_info(env, argValue[NUM_0],
-        &colorsBuffer, &colorsBufferSize);
+    napiStatus = napi_get_arraybuffer_info(env, argValue[NUM_0], &colorsBuffer, &colorsBufferSize);
     IMG_NAPI_CHECK_RET_D(napiStatus == napi_ok, result, IMAGE_LOGE("get arraybuffer info failed"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("WriteBufferToPixelsSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("WriteBufferToPixelsSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . WriteBufferToPixelsSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . WriteBufferToPixelsSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . WriteBufferToPixelsSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
-        status = pixelMapNapi->nativePixelMap_->WritePixels(
-            static_cast<uint8_t*>(colorsBuffer), colorsBufferSize);
+        status = pixelMapNapi->nativePixelMap_->WritePixels(static_cast<uint8_t*>(colorsBuffer), colorsBufferSize);
         if (status != SUCCESS) {
             IMAGE_LOGE("WritePixels failed");
         }
@@ -1714,8 +1677,8 @@ STATIC_NAPI_VALUE_FUNC(GetImageInfo)
     napi_create_int32(env, static_cast<int32_t>(rPixelMap->GetRowStride()), &strideValue);
     napi_set_named_property(env, result, "stride", strideValue);
     napi_value encodedFormatValue = nullptr;
-    napi_create_string_utf8(env, imageInfo->encodedFormat.c_str(),
-        imageInfo->encodedFormat.length(), &encodedFormatValue);
+    napi_create_string_utf8(
+        env, imageInfo->encodedFormat.c_str(), imageInfo->encodedFormat.length(), &encodedFormatValue);
     napi_set_named_property(env, result, "mimeType", encodedFormatValue);
     napi_value isHdrValue = nullptr;
     napi_get_boolean(env, rPixelMap->IsHdr(), &isHdrValue);
@@ -1747,18 +1710,17 @@ napi_value SendablePixelMapNapi::GetImageInfo(napi_env env, napi_callback_info i
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     IMAGE_LOGD("GetImageInfo IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("GetImageInfo fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->nConstructor), nullptr, IMAGE_LOGE("GetImageInfo fail to unwrap context"));
     asyncContext->rPixelMap = asyncContext->nConstructor->nativePixelMap_;
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap), nullptr, IMAGE_LOGE("empty native pixelmap"));
     if (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
     }
@@ -1768,18 +1730,21 @@ napi_value SendablePixelMapNapi::GetImageInfo(napi_env env, napi_callback_info i
         napi_get_undefined(env, &result);
     }
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, asyncContext->error, "pixelmap has crossed threads . GetImageInfo failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetImageInfoGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+        BuildContextError(
+            env, asyncContext->error, "pixelmap has crossed threads . GetImageInfo failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "GetImageInfoGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            asyncContext, asyncContext->work),
         result);
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "GetImageInfo",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "GetImageInfo",
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             context->rPixelMap->GetImageInfo(context->imageInfo);
             context->status = SUCCESS;
-        }, GetImageInfoComplete, asyncContext, asyncContext->work);
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+        },
+        GetImageInfoComplete, asyncContext, asyncContext->work);
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -1798,11 +1763,11 @@ napi_value SendablePixelMapNapi::GetImageInfoSync(napi_env env, napi_callback_in
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     napiStatus = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(napiStatus, pixelMapNapi), result,
-        IMAGE_LOGE("GetImageInfoSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(napiStatus, pixelMapNapi), result, IMAGE_LOGE("GetImageInfoSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . GetImageInfoSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . GetImageInfoSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . GetImageInfoSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -1833,11 +1798,10 @@ napi_value SendablePixelMapNapi::GetBytesNumberPerRow(napi_env env, napi_callbac
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . GetBytesNumberPerRow failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . GetBytesNumberPerRow failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . GetBytesNumberPerRow failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -1870,11 +1834,11 @@ napi_value SendablePixelMapNapi::GetPixelBytesNumber(napi_env env, napi_callback
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("GetPixelBytesNumber fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("GetPixelBytesNumber fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . GetPixelBytesNumber failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . GetPixelBytesNumber failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . GetPixelBytesNumber failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -1906,11 +1870,11 @@ napi_value SendablePixelMapNapi::IsSupportAlpha(napi_env env, napi_callback_info
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("IsSupportAlpha fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("IsSupportAlpha fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . IsSupportAlpha failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . IsSupportAlpha failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . IsSupportAlpha failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -1934,7 +1898,7 @@ napi_value SendablePixelMapNapi::SetAlphaAble(napi_env env, napi_callback_info i
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = NUM_1;
     bool isAlphaAble = false;
 
@@ -1948,11 +1912,10 @@ napi_value SendablePixelMapNapi::SetAlphaAble(napi_env env, napi_callback_info i
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("SetAlphaAble fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("SetAlphaAble fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . SetAlphaAble failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . SetAlphaAble failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . SetAlphaAble failed"));
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
         AlphaType alphaType = pixelMapNapi->nativePixelMap_->GetAlphaType();
@@ -1967,7 +1930,7 @@ napi_value SendablePixelMapNapi::SetAlphaAble(napi_env env, napi_callback_info i
     return result;
 }
 
-static void CreateAlphaPixelmapComplete(napi_env env, napi_status status, void *data)
+static void CreateAlphaPixelmapComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -1990,18 +1953,17 @@ napi_value SendablePixelMapNapi::CreateAlphaPixelmap(napi_env env, napi_callback
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = 1;
     IMAGE_LOGD("CreateAlphaPixelmap IN");
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to napi_get_cb_info"));
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("CreateAlphaPixelmap fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor), nullptr,
+        IMAGE_LOGE("CreateAlphaPixelmap fail to unwrap context"));
     asyncContext->rPixelMap = asyncContext->nConstructor->nativePixelMap_;
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap),
-        nullptr, IMAGE_LOGE("empty native pixelmap"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->rPixelMap), nullptr, IMAGE_LOGE("empty native pixelmap"));
     if (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
     }
@@ -2012,20 +1974,23 @@ napi_value SendablePixelMapNapi::CreateAlphaPixelmap(napi_env env, napi_callback
     }
     IMG_NAPI_CHECK_BUILD_ERROR(asyncContext->nConstructor->GetPixelNapiEditable(),
         BuildContextError(env, asyncContext->error, "pixelmap has crossed threads . CreateAlphaPixelmap failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateAlphaPixelmapGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, asyncContext, asyncContext->work),
+            ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, status, "CreateAlphaPixelmapGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            asyncContext, asyncContext->work),
         result);
-    IMG_CREATE_CREATE_ASYNC_WORK(env, status, "CreateAlphaPixelmap",
-        [](napi_env env, void *data) {
+    IMG_CREATE_CREATE_ASYNC_WORK(
+        env, status, "CreateAlphaPixelmap",
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             InitializationOptions opts;
             opts.pixelFormat = PixelFormat::ALPHA_8;
             auto tmpPixelMap = PixelMap::Create(*(context->rPixelMap), opts);
             context->alphaMap = std::move(tmpPixelMap);
             context->status = SUCCESS;
-        }, CreateAlphaPixelmapComplete, asyncContext, asyncContext->work);
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+        },
+        CreateAlphaPixelmapComplete, asyncContext, asyncContext->work);
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -2042,17 +2007,16 @@ napi_value SendablePixelMapNapi::CreateAlphaPixelmapSync(napi_env env, napi_call
     IMG_JS_ARGS(env, info, napiStatus, argCount, nullptr, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_0,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "CreateAlphaPixelmapSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "CreateAlphaPixelmapSync failed"),
         IMAGE_LOGE("CreateAlphaPixelmapSync failed, invalid parameter"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     napiStatus = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(napiStatus, pixelMapNapi), result,
-        IMAGE_LOGE("CreateAlphaPixelmapSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(napiStatus, pixelMapNapi), result, IMAGE_LOGE("CreateAlphaPixelmapSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . CreateAlphaPixelmapSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . CreateAlphaPixelmapSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . CreateAlphaPixelmapSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2083,11 +2047,10 @@ napi_value SendablePixelMapNapi::GetDensity(napi_env env, napi_callback_info inf
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("GetDensity fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("GetDensity fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . GetDensity failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . GetDensity failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . GetDensity failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2110,7 +2073,7 @@ napi_value SendablePixelMapNapi::SetDensity(napi_env env, napi_callback_info inf
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     size_t argCount = NUM_1;
     uint32_t density = 0;
 
@@ -2118,18 +2081,16 @@ napi_value SendablePixelMapNapi::SetDensity(napi_env env, napi_callback_info inf
     IMG_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), result, IMAGE_LOGE("fail to napi_get_cb_info"));
 
-    NAPI_ASSERT(env,
-        (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_number),
+    NAPI_ASSERT(env, (argCount == NUM_1 && ImageNapiUtils::getType(env, argValue[NUM_0]) == napi_number),
         "Density input mismatch");
     NAPI_ASSERT(env, napi_get_value_uint32(env, argValue[NUM_0], &density) == napi_ok, "Could not parse density");
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("SetDensity fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("SetDensity fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . SetDensity failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . SetDensity failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . SetDensity failed"));
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
         ImageInfo imageinfo;
@@ -2151,7 +2112,7 @@ napi_value SendablePixelMapNapi::Release(napi_env env, napi_callback_info info)
     int32_t refCount = 1;
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[1] = {0};
+    napi_value argValue[1] = { 0 };
     size_t argCount = 1;
 
     IMAGE_LOGD("Release IN");
@@ -2161,8 +2122,8 @@ napi_value SendablePixelMapNapi::Release(napi_env env, napi_callback_info info)
 
     std::unique_ptr<PixelMapAsyncContext> asyncContext = std::make_unique<PixelMapAsyncContext>();
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&asyncContext->nConstructor));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, asyncContext->nConstructor),
-        nullptr, IMAGE_LOGE("Release fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(status, asyncContext->nConstructor), nullptr, IMAGE_LOGE("Release fail to unwrap context"));
 
     if (argCount == 1 && ImageNapiUtils::getType(env, argValue[argCount - 1]) == napi_function) {
         napi_create_reference(env, argValue[argCount - 1], refCount, &asyncContext->callbackRef);
@@ -2177,19 +2138,17 @@ napi_value SendablePixelMapNapi::Release(napi_env env, napi_callback_info info)
         asyncContext->status = ERROR;
     } else {
         if (asyncContext->nConstructor->nativePixelMap_ != nullptr) {
-            IMAGE_LOGD("Release in napi_id:%{public}d, id:%{public}d",
-                asyncContext->nConstructor->GetUniqueId(),
+            IMAGE_LOGD("Release in napi_id:%{public}d, id:%{public}d", asyncContext->nConstructor->GetUniqueId(),
                 asyncContext->nConstructor->nativePixelMap_->GetUniqueId());
             asyncContext->nConstructor->nativePixelMap_.reset();
         }
         asyncContext->status = SUCCESS;
     }
-    IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(env, status, "Release",
-        [](napi_env env, void *data) {
-        }, EmptyResultComplete, asyncContext, asyncContext->work, napi_qos_user_initiated);
+    IMG_CREATE_CREATE_ASYNC_WORK_WITH_QOS(
+        env, status, "Release", [](napi_env env, void* data) {}, EmptyResultComplete, asyncContext, asyncContext->work,
+        napi_qos_user_initiated);
 
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status),
-        nullptr, IMAGE_LOGE("fail to create async work"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(status), nullptr, IMAGE_LOGE("fail to create async work"));
     return result;
 }
 
@@ -2229,8 +2188,7 @@ static void SetAlphaExec(napi_env env, PixelMapAsyncContext* context)
     }
     if (context->status == SUCCESS) {
         if (context->rPixelMap != nullptr) {
-            context->status = context->rPixelMap->SetAlpha(
-                static_cast<float>(context->alpha));
+            context->status = context->rPixelMap->SetAlpha(static_cast<float>(context->alpha));
         } else {
             IMAGE_LOGE("Null native ref");
             context->status = ERR_IMAGE_INIT_ABNORMAL;
@@ -2245,7 +2203,7 @@ napi_value SendablePixelMapNapi::SetAlpha(napi_env env, napi_callback_info info)
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     nVal.argv = argValue;
 
     IMAGE_LOGD("SetAlpha IN");
@@ -2258,8 +2216,7 @@ napi_value SendablePixelMapNapi::SetAlpha(napi_env env, napi_callback_info info)
         IMAGE_LOGE("Invalid args count %{public}zu", nVal.argc);
         nVal.context->status = ERR_IMAGE_INVALID_PARAMETER;
     } else {
-        if (napi_ok !=
-            napi_get_value_double(env, nVal.argv[NUM_0], &(nVal.context->alpha))) {
+        if (napi_ok != napi_get_value_double(env, nVal.argv[NUM_0], &(nVal.context->alpha))) {
             IMAGE_LOGE("Arg 0 type mismatch");
             nVal.context->status = ERR_IMAGE_INVALID_PARAMETER;
         }
@@ -2272,17 +2229,21 @@ napi_value SendablePixelMapNapi::SetAlpha(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(nVal.context->deferred), &(nVal.result));
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . SetAlpha failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "SetAlphaGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+        BuildContextError(
+            env, nVal.context->error, "pixelmap has crossed threads . SetAlpha failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "SetAlphaGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            nVal.context, nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "SetAlpha", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource,
-        [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             SetAlphaExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work(env, nVal.context->work);
@@ -2302,32 +2263,29 @@ napi_value SendablePixelMapNapi::SetAlphaSync(napi_env env, napi_callback_info i
     uint32_t status = SUCCESS;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     double alpha = 0;
 
     IMAGE_LOGD("SetAlphaSync IN");
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "SetAlphaSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "SetAlphaSync failed"),
         IMAGE_LOGE("SetAlphaSync failed, invalid parameter"));
-    napiStatus= napi_get_value_double(env, argValue[NUM_0], &alpha);
+    napiStatus = napi_get_value_double(env, argValue[NUM_0], &alpha);
 
     IMG_NAPI_CHECK_RET_D(napiStatus == napi_ok, result, IMAGE_LOGE("get arraybuffer info failed"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("SetAlphaSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("SetAlphaSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . SetAlphaSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . SetAlphaSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . SetAlphaSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
-        status = pixelMapNapi->nativePixelMap_->SetAlpha(
-            static_cast<float>(alpha));
+        status = pixelMapNapi->nativePixelMap_->SetAlpha(static_cast<float>(alpha));
         if (status != SUCCESS) {
             IMAGE_LOGE("SetAlphaSync failed");
         }
@@ -2361,7 +2319,7 @@ napi_value SendablePixelMapNapi::Scale(napi_env env, napi_callback_info info)
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_3;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("Scale IN");
     if (!prepareNapiEnv(env, info, &nVal)) {
@@ -2390,17 +2348,21 @@ napi_value SendablePixelMapNapi::Scale(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(nVal.context->deferred), &(nVal.result));
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . Scale failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "ScaleGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+        BuildContextError(
+            env, nVal.context->error, "pixelmap has crossed threads . Scale failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "ScaleGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete, nVal.context,
+            nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "Scale", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource,
-        [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             ScaleExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work_with_qos(env, nVal.context->work, napi_qos_user_initiated);
@@ -2419,7 +2381,7 @@ napi_value SendablePixelMapNapi::ScaleSync(napi_env env, napi_callback_info info
     napi_status napiStatus;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     double xArg = 0;
     double yArg = 0;
     IMAGE_LOGD("ScaleSync IN");
@@ -2428,20 +2390,19 @@ napi_value SendablePixelMapNapi::ScaleSync(napi_env env, napi_callback_info info
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to arg info"));
 
     IMG_NAPI_CHECK_RET_D(argCount == NUM_2,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "Invalid args count"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "Invalid args count"),
         IMAGE_LOGE("Invalid args count %{public}zu", argCount));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_get_value_double(env, argValue[NUM_0], &xArg)),
-        result, IMAGE_LOGE("Arg 0 type mismatch"));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napi_get_value_double(env, argValue[NUM_1], &yArg)),
-        result, IMAGE_LOGE("Arg 1 type mismatch"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_OK(napi_get_value_double(env, argValue[NUM_0], &xArg)), result, IMAGE_LOGE("Arg 0 type mismatch"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_OK(napi_get_value_double(env, argValue[NUM_1], &yArg)), result, IMAGE_LOGE("Arg 1 type mismatch"));
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     napiStatus = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(napiStatus, pixelMapNapi), result,
-        IMAGE_LOGE("ScaleSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(napiStatus, pixelMapNapi), result, IMAGE_LOGE("ScaleSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . ScaleSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . ScaleSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . ScaleSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2476,7 +2437,7 @@ napi_value SendablePixelMapNapi::Translate(napi_env env, napi_callback_info info
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_3;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("Translate IN");
     if (!prepareNapiEnv(env, info, &nVal)) {
@@ -2505,17 +2466,21 @@ napi_value SendablePixelMapNapi::Translate(napi_env env, napi_callback_info info
         napi_create_promise(env, &(nVal.context->deferred), &(nVal.result));
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . Translate failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "TranslateGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+        BuildContextError(
+            env, nVal.context->error, "pixelmap has crossed threads . Translate failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "TranslateGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            nVal.context, nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "Translate", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource,
-        [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             TranslateExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work(env, nVal.context->work);
@@ -2534,7 +2499,7 @@ napi_value SendablePixelMapNapi::TranslateSync(napi_env env, napi_callback_info 
     napi_status napiStatus;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     double x = 0;
     double y = 0;
 
@@ -2542,8 +2507,7 @@ napi_value SendablePixelMapNapi::TranslateSync(napi_env env, napi_callback_info 
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_2,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "TranslateSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "TranslateSync failed"),
         IMAGE_LOGE("TranslateSync failed, invalid parameter"));
 
     if (napi_ok != napi_get_value_double(env, argValue[NUM_0], &x) ||
@@ -2554,11 +2518,11 @@ napi_value SendablePixelMapNapi::TranslateSync(napi_env env, napi_callback_info 
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     napiStatus = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(napiStatus, pixelMapNapi), result,
-        IMAGE_LOGE("TranslateSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(napiStatus, pixelMapNapi), result, IMAGE_LOGE("TranslateSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . TranslateSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . TranslateSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . TranslateSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2593,7 +2557,7 @@ napi_value SendablePixelMapNapi::Rotate(napi_env env, napi_callback_info info)
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("Rotate IN");
     if (!prepareNapiEnv(env, info, &nVal)) {
@@ -2618,17 +2582,21 @@ napi_value SendablePixelMapNapi::Rotate(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(nVal.context->deferred), &(nVal.result));
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . Rotate failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "RotateGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+        BuildContextError(
+            env, nVal.context->error, "pixelmap has crossed threads . Rotate failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "RotateGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete, nVal.context,
+            nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "Rotate", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource,
-        [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             RotateExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work(env, nVal.context->work);
@@ -2647,26 +2615,25 @@ napi_value SendablePixelMapNapi::RotateSync(napi_env env, napi_callback_info inf
     napi_status napiStatus;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     double angle = 0;
 
     IMAGE_LOGD("RotateSync IN");
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "RotateSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "RotateSync failed"),
         IMAGE_LOGE("RotateSync failed, invalid parameter"));
     napiStatus = napi_get_value_double(env, argValue[NUM_0], &angle);
     IMG_NAPI_CHECK_RET_D(napiStatus == napi_ok, result, IMAGE_LOGE("get arraybuffer info failed"));
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     napiStatus = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(napiStatus, pixelMapNapi), result,
-        IMAGE_LOGE("RotateSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(
+        IMG_IS_READY(napiStatus, pixelMapNapi), result, IMAGE_LOGE("RotateSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . RotateSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . RotateSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . RotateSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2700,7 +2667,7 @@ napi_value SendablePixelMapNapi::Flip(napi_env env, napi_callback_info info)
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_3;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("Flip IN");
     if (!prepareNapiEnv(env, info, &nVal)) {
@@ -2729,17 +2696,21 @@ napi_value SendablePixelMapNapi::Flip(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(nVal.context->deferred), &(nVal.result));
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . Flip failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "FlipGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+        BuildContextError(
+            env, nVal.context->error, "pixelmap has crossed threads . Flip failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "FlipGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete, nVal.context,
+            nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "Flip", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource,
-        [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             FlipExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work(env, nVal.context->work);
@@ -2759,7 +2730,7 @@ napi_value SendablePixelMapNapi::FlipSync(napi_env env, napi_callback_info info)
     uint32_t status = SUCCESS;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     bool xBarg = 0;
     bool yBarg = 0;
 
@@ -2767,8 +2738,7 @@ napi_value SendablePixelMapNapi::FlipSync(napi_env env, napi_callback_info info)
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_2,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "FlipSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "FlipSync failed"),
         IMAGE_LOGE("FlipSync failed, invalid parameter"));
 
     if (napi_ok != napi_get_value_bool(env, argValue[NUM_0], &xBarg)) {
@@ -2784,11 +2754,10 @@ napi_value SendablePixelMapNapi::FlipSync(napi_env env, napi_callback_info info)
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("FlipSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("FlipSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . FlipSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . FlipSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . FlipSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2822,7 +2791,7 @@ napi_value SendablePixelMapNapi::Crop(napi_env env, napi_callback_info info)
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("Crop IN");
     if (!prepareNapiEnv(env, info, &nVal)) {
@@ -2847,17 +2816,21 @@ napi_value SendablePixelMapNapi::Crop(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(nVal.context->deferred), &(nVal.result));
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
-        BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . Crop failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "CropGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+        BuildContextError(
+            env, nVal.context->error, "pixelmap has crossed threads . Crop failed", ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "CropGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete, nVal.context,
+            nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "CropExec", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource,
-        [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             CropExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work(env, nVal.context->work);
@@ -2877,15 +2850,14 @@ napi_value SendablePixelMapNapi::CropSync(napi_env env, napi_callback_info info)
     uint32_t status = SUCCESS;
     napi_value thisVar = nullptr;
     size_t argCount = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     Rect region;
 
     IMAGE_LOGD("CropSync IN");
     IMG_JS_ARGS(env, info, napiStatus, argCount, argValue, thisVar);
     IMG_NAPI_CHECK_RET_D(IMG_IS_OK(napiStatus), result, IMAGE_LOGE("fail to napi_get_cb_info"));
     IMG_NAPI_CHECK_RET_D(argCount == NUM_1,
-        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER,
-        "CropSync failed"),
+        ImageNapiUtils::ThrowExceptionError(env, COMMON_ERR_INVALID_PARAMETER, "CropSync failed"),
         IMAGE_LOGE("CropSync failed, invalid parameter"));
     if (!parseRegion(env, argValue[NUM_0], &region)) {
         IMAGE_LOGE("Region type mismatch");
@@ -2894,11 +2866,10 @@ napi_value SendablePixelMapNapi::CropSync(napi_env env, napi_callback_info info)
 
     SendablePixelMapNapi* pixelMapNapi = nullptr;
     status = NapiUnwrap(env, thisVar, reinterpret_cast<void**>(&pixelMapNapi));
-    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result,
-        IMAGE_LOGE("CropSync fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_IS_READY(status, pixelMapNapi), result, IMAGE_LOGE("CropSync fail to unwrap context"));
     IMG_NAPI_CHECK_RET_D(pixelMapNapi->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . CropSync failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . CropSync failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . CropSync failed"));
 
     if (pixelMapNapi->nativePixelMap_ != nullptr) {
@@ -2920,32 +2891,27 @@ napi_value SendablePixelMapNapi::GetColorSpace(napi_env env, napi_callback_info 
     IMAGE_LOGD("GetColorSpace IN");
     napi_get_undefined(env, &nVal.result);
     if (!prepareNapiEnv(env, info, &nVal)) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Fail to unwrap context");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Fail to unwrap context");
     }
     if (nVal.argc != NUM_0) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Invalid args count");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Invalid args count");
     }
     IMG_NAPI_CHECK_RET_D(nVal.context->nConstructor->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . GetColorSpace failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . GetColorSpace failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . GetColorSpace failed"));
 #ifdef IMAGE_COLORSPACE_FLAG
     if (nVal.context->nConstructor->nativePixelMap_ == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_DATA_ABNORMAL, "Invalid native pixelmap");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_ABNORMAL, "Invalid native pixelmap");
     }
     auto grCS = nVal.context->nConstructor->nativePixelMap_->InnerGetGrColorSpacePtr();
     if (grCS == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_DATA_UNSUPPORT, "No colorspace in pixelmap");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_DATA_UNSUPPORT, "No colorspace in pixelmap");
     }
     auto resultValue = ColorManager::CreateJsColorSpaceObject(env, grCS);
     nVal.result = reinterpret_cast<napi_value>(resultValue);
 #else
-    return ImageNapiUtils::ThrowExceptionError(
-        env, ERR_INVALID_OPERATION, "Unsupported operation");
+    return ImageNapiUtils::ThrowExceptionError(env, ERR_INVALID_OPERATION, "Unsupported operation");
 #endif
     return nVal.result;
 }
@@ -2955,32 +2921,28 @@ napi_value SendablePixelMapNapi::SetColorSpace(napi_env env, napi_callback_info 
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("SetColorSpace IN");
     napi_get_undefined(env, &nVal.result);
     if (!prepareNapiEnv(env, info, &nVal)) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Fail to unwrap context");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Fail to unwrap context");
     }
     if (nVal.argc != NUM_1) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Invalid args count");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Invalid args count");
     }
     IMG_NAPI_CHECK_RET_D(nVal.context->nConstructor->GetPixelNapiEditable(),
-        ImageNapiUtils::ThrowExceptionError(env, ERR_RESOURCE_UNAVAILABLE,
-        "Pixelmap has crossed threads . SetColorSpace failed"),
+        ImageNapiUtils::ThrowExceptionError(
+            env, ERR_RESOURCE_UNAVAILABLE, "Pixelmap has crossed threads . SetColorSpace failed"),
         IMAGE_LOGE("Pixelmap has crossed threads . SetColorSpace failed"));
 #ifdef IMAGE_COLORSPACE_FLAG
     nVal.context->colorSpace = ColorManager::GetColorSpaceByJSObject(env, nVal.argv[NUM_0]);
     if (nVal.context->colorSpace == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "ColorSpace mismatch");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "ColorSpace mismatch");
     }
     nVal.context->nConstructor->nativePixelMap_->InnerSetColorSpace(*(nVal.context->colorSpace));
 #else
-    return ImageNapiUtils::ThrowExceptionError(
-        env, ERR_INVALID_OPERATION, "Unsupported operation");
+    return ImageNapiUtils::ThrowExceptionError(env, ERR_INVALID_OPERATION, "Unsupported operation");
 #endif
     return nVal.result;
 }
@@ -2990,29 +2952,25 @@ napi_value SendablePixelMapNapi::Marshalling(napi_env env, napi_callback_info in
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_1;
-    napi_value argValue[NUM_1] = {0};
+    napi_value argValue[NUM_1] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("Marshalling IN");
 
     if (!prepareNapiEnv(env, info, &nVal)) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Fail to unwrap context");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Fail to unwrap context");
     }
     nVal.context->rPixelMap = nVal.context->nConstructor->nativePixelMap_;
     if (nVal.argc != NUM_0 && nVal.argc != NUM_1) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IMAGE_INVALID_PARAMETER, "Invalid args count");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IMAGE_INVALID_PARAMETER, "Invalid args count");
     }
-    NAPI_MessageSequence *napiSequence = nullptr;
+    NAPI_MessageSequence* napiSequence = nullptr;
     napi_get_cb_info(env, info, &nVal.argc, nVal.argv, nullptr, nullptr);
     NapiUnwrap(env, nVal.argv[0], reinterpret_cast<void**>(&napiSequence));
-    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(napiSequence), nullptr,
-        IMAGE_LOGE("Marshalling fail to unwrap context"));
+    IMG_NAPI_CHECK_RET_D(IMG_NOT_NULL(napiSequence), nullptr, IMAGE_LOGE("Marshalling fail to unwrap context"));
     auto messageParcel = napiSequence->GetMessageParcel();
     bool st = nVal.context->rPixelMap->Marshalling(*messageParcel);
     if (!st) {
-        return ImageNapiUtils::ThrowExceptionError(
-            env, ERR_IPC, "marshalling pixel map to parcel failed.");
+        return ImageNapiUtils::ThrowExceptionError(env, ERR_IPC, "marshalling pixel map to parcel failed.");
     }
     return nVal.result;
 }
@@ -3057,7 +3015,7 @@ napi_value SendablePixelMapNapi::ApplyColorSpace(napi_env env, napi_callback_inf
     std::unique_lock<std::shared_mutex> lock(mutex_);
     NapiValues nVal;
     nVal.argc = NUM_2;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     nVal.argv = argValue;
     IMAGE_LOGD("ApplyColorSpace IN");
     if (!prepareNapiEnv(env, info, &nVal)) {
@@ -3080,15 +3038,20 @@ napi_value SendablePixelMapNapi::ApplyColorSpace(napi_env env, napi_callback_inf
     }
     IMG_NAPI_CHECK_BUILD_ERROR(nVal.context->nConstructor->GetPixelNapiEditable(),
         BuildContextError(env, nVal.context->error, "pixelmap has crossed threads . ApplyColorSpace failed",
-        ERR_RESOURCE_UNAVAILABLE), IMG_CREATE_CREATE_ASYNC_WORK(env, nVal.status, "ApplyColorSpaceGeneralError",
-        [](napi_env env, void *data) {}, GeneralErrorComplete, nVal.context, nVal.context->work),
+            ERR_RESOURCE_UNAVAILABLE),
+        IMG_CREATE_CREATE_ASYNC_WORK(
+            env, nVal.status, "ApplyColorSpaceGeneralError", [](napi_env env, void* data) {}, GeneralErrorComplete,
+            nVal.context, nVal.context->work),
         nVal.result);
     napi_value _resource = nullptr;
     napi_create_string_utf8(env, "ApplyColorSpace", NAPI_AUTO_LENGTH, &_resource);
-    nVal.status = napi_create_async_work(env, nullptr, _resource, [](napi_env env, void *data) {
+    nVal.status = napi_create_async_work(
+        env, nullptr, _resource,
+        [](napi_env env, void* data) {
             auto context = static_cast<PixelMapAsyncContext*>(data);
             ApplyColorSpaceExec(env, context);
-        }, EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
+        },
+        EmptyResultComplete, static_cast<void*>(nVal.context.get()), &(nVal.context->work));
 
     if (nVal.status == napi_ok) {
         nVal.status = napi_queue_async_work(env, nVal.context->work);
@@ -3108,5 +3071,5 @@ void SendablePixelMapNapi::release()
         isRelease = true;
     }
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

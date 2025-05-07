@@ -23,25 +23,23 @@ using namespace OHOS;
 using namespace OHOS::Media;
 #define FUZZ_PROJECT_NAME "hwdecoderapi11_fuzzer"
 
-static VDecApi11FuzzSample *g_vDecSample = nullptr;
+static VDecApi11FuzzSample* g_vDecSample = nullptr;
 constexpr uint32_t DEFAULT_WIDTH = 1920;
 constexpr uint32_t DEFAULT_HEIGHT = 1080;
 constexpr double DEFAULT_FRAME_RATE = 30.0;
 constexpr uint32_t SPS_SIZE = 0x19;
 constexpr uint32_t PPS_SIZE = 0x05;
 constexpr uint32_t START_CODE_SIZE = 4;
-constexpr uint8_t SPS[SPS_SIZE + START_CODE_SIZE] = {0x00, 0x00, 0x00, 0x01, 0x67, 0x64, 0x00, 0x28, 0xAC,
-                                                     0xB4, 0x03, 0xC0, 0x11, 0x3F, 0x2E, 0x02, 0x20, 0x00,
-                                                     0x00, 0x03, 0x00, 0x20, 0x00, 0x00, 0x07, 0x81, 0xE3,
-                                                     0x06, 0x54};
-constexpr uint8_t PPS[PPS_SIZE + START_CODE_SIZE] = {0x00, 0x00, 0x00, 0x01, 0x68, 0xEF, 0x0F, 0x2C, 0x8B};
+constexpr uint8_t SPS[SPS_SIZE + START_CODE_SIZE] = { 0x00, 0x00, 0x00, 0x01, 0x67, 0x64, 0x00, 0x28, 0xAC, 0xB4, 0x03,
+    0xC0, 0x11, 0x3F, 0x2E, 0x02, 0x20, 0x00, 0x00, 0x03, 0x00, 0x20, 0x00, 0x00, 0x07, 0x81, 0xE3, 0x06, 0x54 };
+constexpr uint8_t PPS[PPS_SIZE + START_CODE_SIZE] = { 0x00, 0x00, 0x00, 0x01, 0x68, 0xEF, 0x0F, 0x2C, 0x8B };
 bool g_isSurfMode = true;
 
 namespace OHOS {
 
 void RunNormalDecoder()
 {
-    VDecApi11FuzzSample *vDecSample = new VDecApi11FuzzSample();
+    VDecApi11FuzzSample* vDecSample = new VDecApi11FuzzSample();
     vDecSample->defaultWidth = DEFAULT_WIDTH;
     vDecSample->defaultHeight = DEFAULT_HEIGHT;
     vDecSample->defaultFrameRate = DEFAULT_FRAME_RATE;
@@ -66,7 +64,7 @@ void RunNormalDecoder()
 }
 
 bool g_needRunNormalDecoder = true;
-bool HwdecoderApi11FuzzTest(const uint8_t *data, size_t size)
+bool HwdecoderApi11FuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int32_t)) {
         return false;
@@ -76,7 +74,7 @@ bool HwdecoderApi11FuzzTest(const uint8_t *data, size_t size)
         g_needRunNormalDecoder = false;
         RunNormalDecoder();
     }
-    int32_t data_ = *reinterpret_cast<const int32_t *>(data);
+    int32_t data_ = *reinterpret_cast<const int32_t*>(data);
     if (!g_vDecSample) {
         g_vDecSample = new VDecApi11FuzzSample();
         g_vDecSample->defaultWidth = DEFAULT_WIDTH;
@@ -104,7 +102,7 @@ bool HwdecoderApi11FuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::HwdecoderApi11FuzzTest(data, size);

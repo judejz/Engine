@@ -19,7 +19,7 @@
 using namespace std;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtoneOptionsNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtoneOptionsNapi" };
 }
 
 namespace OHOS {
@@ -29,16 +29,14 @@ thread_local napi_ref RingtoneOptionsNapi::sConstructor_ = nullptr;
 float RingtoneOptionsNapi::sVolume_ = 1;
 bool RingtoneOptionsNapi::sLoop_ = true;
 
-RingtoneOptionsNapi::RingtoneOptionsNapi()
-    : env_(nullptr) {
-}
+RingtoneOptionsNapi::RingtoneOptionsNapi() : env_(nullptr) {}
 
 RingtoneOptionsNapi::~RingtoneOptionsNapi() = default;
 
-void RingtoneOptionsNapi::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void RingtoneOptionsNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<RingtoneOptionsNapi *>(nativeObject);
+        auto obj = static_cast<RingtoneOptionsNapi*>(nativeObject);
         delete obj;
         obj = nullptr;
     }
@@ -52,21 +50,19 @@ napi_value RingtoneOptionsNapi::Init(napi_env env, napi_value exports)
     napi_get_undefined(env, &result);
 
     napi_property_descriptor ringtone_options_properties[] = {
-        DECLARE_NAPI_GETTER_SETTER("volume", GetVolume, SetVolume),
-        DECLARE_NAPI_GETTER_SETTER("loop", GetLoop, SetLoop)
+        DECLARE_NAPI_GETTER_SETTER("volume", GetVolume, SetVolume), DECLARE_NAPI_GETTER_SETTER("loop", GetLoop, SetLoop)
     };
 
-    status = napi_define_class(env, RINGTONE_OPTIONS_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct,
-                               nullptr, sizeof(ringtone_options_properties) / sizeof(ringtone_options_properties[0]),
-                               ringtone_options_properties, &constructor);
+    status = napi_define_class(env, RINGTONE_OPTIONS_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct, nullptr,
+        sizeof(ringtone_options_properties) / sizeof(ringtone_options_properties[0]), ringtone_options_properties,
+        &constructor);
     if (status != napi_ok) {
         return result;
     }
 
     status = napi_create_reference(env, constructor, 1, &sConstructor_);
     if (status == napi_ok) {
-        status = napi_set_named_property(env, exports, RINGTONE_OPTIONS_NAPI_CLASS_NAME.c_str(),
-                                         constructor);
+        status = napi_set_named_property(env, exports, RINGTONE_OPTIONS_NAPI_CLASS_NAME.c_str(), constructor);
         if (status == napi_ok) {
             return exports;
         }
@@ -89,8 +85,8 @@ napi_value RingtoneOptionsNapi::Construct(napi_env env, napi_callback_info info)
             obj->env_ = env;
             obj->volume_ = sVolume_;
             obj->loop_ = sLoop_;
-            status = napi_wrap(env, jsThis, static_cast<void*>(obj.get()),
-                               RingtoneOptionsNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, jsThis, static_cast<void*>(obj.get()), RingtoneOptionsNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return jsThis;
@@ -129,7 +125,7 @@ napi_value RingtoneOptionsNapi::CreateRingtoneOptionsWrapper(napi_env env, float
 napi_value RingtoneOptionsNapi::GetVolume(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    RingtoneOptionsNapi *ringtoneOptionsNapi = nullptr;
+    RingtoneOptionsNapi* ringtoneOptionsNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
@@ -141,7 +137,7 @@ napi_value RingtoneOptionsNapi::GetVolume(napi_env env, napi_callback_info info)
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&ringtoneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&ringtoneOptionsNapi);
     if (status == napi_ok) {
         status = napi_create_double(env, ringtoneOptionsNapi->volume_, &jsResult);
         if (status == napi_ok) {
@@ -155,7 +151,7 @@ napi_value RingtoneOptionsNapi::GetVolume(napi_env env, napi_callback_info info)
 napi_value RingtoneOptionsNapi::SetVolume(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    RingtoneOptionsNapi *ringtoneOptionsNapi = nullptr;
+    RingtoneOptionsNapi* ringtoneOptionsNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -169,7 +165,7 @@ napi_value RingtoneOptionsNapi::SetVolume(napi_env env, napi_callback_info info)
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&ringtoneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&ringtoneOptionsNapi);
     if (status == napi_ok) {
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_number) {
@@ -189,7 +185,7 @@ napi_value RingtoneOptionsNapi::SetVolume(napi_env env, napi_callback_info info)
 napi_value RingtoneOptionsNapi::GetLoop(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    RingtoneOptionsNapi *ringtoneOptionsNapi = nullptr;
+    RingtoneOptionsNapi* ringtoneOptionsNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
@@ -201,7 +197,7 @@ napi_value RingtoneOptionsNapi::GetLoop(napi_env env, napi_callback_info info)
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&ringtoneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&ringtoneOptionsNapi);
     if (status == napi_ok) {
         status = napi_get_boolean(env, ringtoneOptionsNapi->loop_, &jsResult);
         if (status == napi_ok) {
@@ -215,7 +211,7 @@ napi_value RingtoneOptionsNapi::GetLoop(napi_env env, napi_callback_info info)
 napi_value RingtoneOptionsNapi::SetLoop(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    RingtoneOptionsNapi *ringtoneOptionsNapi = nullptr;
+    RingtoneOptionsNapi* ringtoneOptionsNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -229,7 +225,7 @@ napi_value RingtoneOptionsNapi::SetLoop(napi_env env, napi_callback_info info)
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&ringtoneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&ringtoneOptionsNapi);
     if (status == napi_ok) {
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_boolean) {
@@ -245,5 +241,5 @@ napi_value RingtoneOptionsNapi::SetLoop(napi_env env, napi_callback_info info)
 
     return jsResult;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

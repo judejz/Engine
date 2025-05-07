@@ -229,8 +229,7 @@ double PluginFrontendDelegate::MeasureText(const MeasureContext& context)
     return 0;
 }
 
-void PluginFrontendDelegate::ShowToast(const NG::ToastInfo& toastInfo)
-{}
+void PluginFrontendDelegate::ShowToast(const NG::ToastInfo& toastInfo) {}
 
 void PluginFrontendDelegate::ShowDialog(const std::string& title, const std::string& message,
     const std::vector<ButtonInfo>& buttons, bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,

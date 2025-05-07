@@ -26,9 +26,7 @@ namespace Media {
 namespace Test {
 class PlayExecutorStub : public PlayExecutor {
 public:
-    PlayExecutorStub() noexcept : isLooping_(false), stateMachine_(nullptr)
-    {
-    }
+    PlayExecutorStub() noexcept : isLooping_(false), stateMachine_(nullptr) {}
     bool IsSingleLoop() override
     {
         return isLooping_;
@@ -76,9 +74,7 @@ protected:
         stateMachine.Start();
     }
 
-    void TearDown() override
-    {
-    }
+    void TearDown() override {}
 
     static StateMachine stateMachine;
 };

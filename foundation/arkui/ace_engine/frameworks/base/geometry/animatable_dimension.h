@@ -39,8 +39,7 @@ public:
         : CalcDimension(value, unit), animationOption_(option)
     {}
 
-    explicit AnimatableDimension(
-        const std::string& value, DimensionUnit unit = DimensionUnit::CALC,
+    explicit AnimatableDimension(const std::string& value, DimensionUnit unit = DimensionUnit::CALC,
         const AnimationOption& option = AnimationOption())
         : CalcDimension(value, unit), animationOption_(option)
     {}

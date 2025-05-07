@@ -41,14 +41,13 @@ public:
         virtual void UvWork()
         {
             std::shared_ptr<AutoRef> ref = callback.lock();
-            CHECK_AND_RETURN_LOG(ref != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(ref->env_, scope);
             };
 
@@ -60,8 +59,7 @@ public:
             // Call back function
             napi_value result = nullptr;
             status = napi_call_function(ref->env_, nullptr, jsCallback, 0, nullptr, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
         virtual void JsCallback()
         {
@@ -76,14 +74,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> errorRef = callback.lock();
-            CHECK_AND_RETURN_LOG(errorRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(errorRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(errorRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(errorRef->env_, scope);
             };
 
@@ -92,14 +89,14 @@ public:
             CHECK_AND_RETURN_LOG(napiStatus == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[1] = {nullptr};
+            napi_value args[1] = { nullptr };
             (void)CommonNapi::CreateError(errorRef->env_, errorCode, errorMsg, args[0]);
 
             // Call back function
             napi_value result = nullptr;
             napiStatus = napi_call_function(errorRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(napiStatus == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(
+                napiStatus == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -108,14 +105,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> intRef = callback.lock();
-            CHECK_AND_RETURN_LOG(intRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(intRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(intRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(intRef->env_, scope);
             };
 
@@ -124,13 +120,12 @@ public:
             CHECK_AND_RETURN_LOG(status == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[1] = {nullptr}; // callback: (int)
+            napi_value args[1] = { nullptr }; // callback: (int)
             (void)napi_create_int32(intRef->env_, value, &args[0]);
 
             napi_value result = nullptr;
             status = napi_call_function(intRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -139,14 +134,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> intVecRef = callback.lock();
-            CHECK_AND_RETURN_LOG(intVecRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(intVecRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(intVecRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(intVecRef->env_, scope);
             };
 
@@ -155,15 +149,14 @@ public:
             CHECK_AND_RETURN_LOG(status == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[2] = {nullptr}; // callback: (int, int)
+            napi_value args[2] = { nullptr }; // callback: (int, int)
             (void)napi_create_int32(intVecRef->env_, valueVec[0], &args[0]);
             (void)napi_create_int32(intVecRef->env_, valueVec[1], &args[1]);
 
             const int32_t argCount = static_cast<int32_t>(valueVec.size());
             napi_value result = nullptr;
             status = napi_call_function(intVecRef->env_, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -172,14 +165,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> intArrayRef = callback.lock();
-            CHECK_AND_RETURN_LOG(intArrayRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(intArrayRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(intArrayRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(intArrayRef->env_, scope);
             };
 
@@ -198,10 +190,9 @@ public:
             }
 
             napi_value result = nullptr;
-            napi_value args[1] = {array};
+            napi_value args[1] = { array };
             status = napi_call_function(intArrayRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -210,14 +201,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> doubleRef = callback.lock();
-            CHECK_AND_RETURN_LOG(doubleRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(doubleRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(doubleRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(doubleRef->env_, scope);
             };
 
@@ -226,13 +216,12 @@ public:
             CHECK_AND_RETURN_LOG(status == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[1] = {nullptr};
+            napi_value args[1] = { nullptr };
             (void)napi_create_double(doubleRef->env_, value, &args[0]);
 
             napi_value result = nullptr;
             status = napi_call_function(doubleRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -241,14 +230,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> subtitleRef = callback.lock();
-            CHECK_AND_RETURN_LOG(subtitleRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(subtitleRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(subtitleRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(subtitleRef->env_, scope);
             };
 
@@ -258,13 +246,12 @@ public:
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
             // callback: (textInfo: TextInfoDescriptor)
-            napi_value args[1] = {nullptr};
+            napi_value args[1] = { nullptr };
             napi_create_object(subtitleRef->env_, &args[0]);
             (void)CommonNapi::SetPropertyString(subtitleRef->env_, args[0], "text", text);
             napi_value result = nullptr;
             status = napi_call_function(subtitleRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s fail to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s fail to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -273,14 +260,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> mapRef = callback.lock();
-            CHECK_AND_RETURN_LOG(mapRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(mapRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(mapRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(mapRef->env_, scope);
             };
 
@@ -315,8 +301,7 @@ public:
             napi_value args[argCount] = { napiMap };
             napi_value result = nullptr;
             status = napi_call_function(mapRef->env_, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -325,14 +310,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> propertyIntRef = callback.lock();
-            CHECK_AND_RETURN_LOG(propertyIntRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(propertyIntRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(propertyIntRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(propertyIntRef->env_, scope);
             };
 
@@ -341,16 +325,15 @@ public:
             CHECK_AND_RETURN_LOG(status == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[1] = {nullptr};
+            napi_value args[1] = { nullptr };
             napi_create_object(propertyIntRef->env_, &args[0]);
-            for (auto &it : valueMap) {
+            for (auto& it : valueMap) {
                 CommonNapi::SetPropertyInt32(propertyIntRef->env_, args[0], it.first, it.second);
             }
 
             napi_value result = nullptr;
             status = napi_call_function(propertyIntRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s fail to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s fail to napi_call_function", callbackName.c_str());
         }
     };
 
@@ -360,14 +343,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> stateChangeRef = callback.lock();
-            CHECK_AND_RETURN_LOG(stateChangeRef != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(stateChangeRef != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(stateChangeRef->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(stateChangeRef->env_, scope);
             };
 
@@ -378,43 +360,46 @@ public:
 
             const int32_t argCount = 2;
             // callback: (state: AVPlayerState, reason: StateChangeReason)
-            napi_value args[argCount] = {nullptr};
+            napi_value args[argCount] = { nullptr };
             (void)napi_create_string_utf8(stateChangeRef->env_, state.c_str(), NAPI_AUTO_LENGTH, &args[0]);
             (void)napi_create_int32(stateChangeRef->env_, reason, &args[1]);
 
             napi_value result = nullptr;
             status = napi_call_function(stateChangeRef->env_, nullptr, jsCallback, argCount, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s fail to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s fail to napi_call_function", callbackName.c_str());
         }
     };
 
-    static void CompleteCallback(napi_env env, NapiCallback::Base *jsCb)
+    static void CompleteCallback(napi_env env, NapiCallback::Base* jsCb)
     {
-        ON_SCOPE_EXIT(0) {
+        ON_SCOPE_EXIT(0)
+        {
             delete jsCb;
         };
 
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         napi_get_uv_event_loop(env, &loop);
         CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to napi_get_uv_event_loop");
 
-        uv_work_t *work = new(std::nothrow) uv_work_t;
+        uv_work_t* work = new (std::nothrow) uv_work_t;
         CHECK_AND_RETURN_LOG(work != nullptr, "Fail to new uv_work_t");
 
-        work->data = reinterpret_cast<void *>(jsCb);
+        work->data = reinterpret_cast<void*>(jsCb);
         // async callback, jsWork and jsWork->data should be heap object.
-        int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-            CHECK_AND_RETURN_LOG(work != nullptr, "Work thread is nullptr");
-            (void)status;
-            NapiCallback::Base *cb = reinterpret_cast<NapiCallback::Base *>(work->data);
-            if (cb != nullptr) {
-                MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work_with_qos start", cb->callbackName.c_str());
-                cb->UvWork();
-                delete cb;
-            }
-            delete work;
-        }, uv_qos_user_initiated);
+        int ret = uv_queue_work_with_qos(
+            loop, work, [](uv_work_t* work) {},
+            [](uv_work_t* work, int status) {
+                CHECK_AND_RETURN_LOG(work != nullptr, "Work thread is nullptr");
+                (void)status;
+                NapiCallback::Base* cb = reinterpret_cast<NapiCallback::Base*>(work->data);
+                if (cb != nullptr) {
+                    MEDIA_LOGD("JsCallBack %{public}s, uv_queue_work_with_qos start", cb->callbackName.c_str());
+                    cb->UvWork();
+                    delete cb;
+                }
+                delete work;
+            },
+            uv_qos_user_initiated);
         if (ret != 0) {
             MEDIA_LOGE("Failed to execute libuv work queue");
             delete jsCb;
@@ -434,7 +419,8 @@ public:
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(trackChangeRef->env_, &scope);
             CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(trackChangeRef->env_, scope);
             };
 
@@ -444,7 +430,7 @@ public:
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
             const int32_t argCount = 2; // 2 prapm, callback: (index: number, isSelect: boolean)
-            napi_value args[argCount] = {nullptr};
+            napi_value args[argCount] = { nullptr };
             (void)napi_create_int32(trackChangeRef->env_, number, &args[0]);
             (void)napi_get_boolean(trackChangeRef->env_, isSelect, &args[1]);
 
@@ -468,7 +454,8 @@ public:
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(subtitleRef->env_, &scope);
             CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(subtitleRef->env_, scope);
             };
 
@@ -477,7 +464,7 @@ public:
             CHECK_AND_RETURN_LOG(status == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[1] = {nullptr};
+            napi_value args[1] = { nullptr };
             napi_create_object(subtitleRef->env_, &args[0]);
             CommonNapi::SetPropertyString(subtitleRef->env_, args[0], "text", valueMap.text);
             CommonNapi::SetPropertyInt32(subtitleRef->env_, args[0], "startTime", valueMap.pts);
@@ -499,7 +486,8 @@ public:
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(deviceChangeRef->env_, &scope);
             CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(deviceChangeRef->env_, scope);
             };
 
@@ -513,14 +501,12 @@ public:
             napi_create_object(deviceChangeRef->env_, &args[0]);
             napi_value deviceObj = nullptr;
             status = CommonNapi::SetValueDeviceInfo(deviceChangeRef->env_, deviceInfo, deviceObj);
-            CHECK_AND_RETURN_LOG(status == napi_ok && deviceObj != nullptr,
-                " fail to convert to jsobj");
+            CHECK_AND_RETURN_LOG(status == napi_ok && deviceObj != nullptr, " fail to convert to jsobj");
             napi_set_named_property(deviceChangeRef->env_, args[0], "devices", deviceObj);
 
-            bool res = CommonNapi::SetPropertyInt32(deviceChangeRef->env_, args[0], "changeReason",
-                static_cast<const int32_t> (reason));
-            CHECK_AND_RETURN_LOG(res && deviceObj != nullptr,
-                " fail to convert to jsobj");
+            bool res = CommonNapi::SetPropertyInt32(
+                deviceChangeRef->env_, args[0], "changeReason", static_cast<const int32_t>(reason));
+            CHECK_AND_RETURN_LOG(res && deviceObj != nullptr, " fail to convert to jsobj");
 
             napi_value result = nullptr;
             status = napi_call_function(deviceChangeRef->env_, nullptr, jsCallback, argCount, args, &result);
@@ -538,7 +524,8 @@ public:
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(trackInfoRef->env_, &scope);
             CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(trackInfoRef->env_, scope);
             };
 
@@ -557,65 +544,60 @@ public:
             }
 
             napi_value result = nullptr;
-            napi_value args[1] = {array};
+            napi_value args[1] = { array };
             status = napi_call_function(trackInfoRef->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 };
 
-AVPlayerCallback::AVPlayerCallback(napi_env env, AVPlayerNotify *listener)
-    : env_(env), listener_(listener)
+AVPlayerCallback::AVPlayerCallback(napi_env env, AVPlayerNotify* listener) : env_(env), listener_(listener)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
     onInfoFuncs_ = {
         { INFO_TYPE_STATE_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnStateChangeCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnStateChangeCb(extra, infoBody); } },
         { INFO_TYPE_VOLUME_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnVolumeChangeCb(extra, infoBody); } },
-        { INFO_TYPE_SEEKDONE,
-            [this](const int32_t extra, const Format &infoBody) { OnSeekDoneCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnVolumeChangeCb(extra, infoBody); } },
+        { INFO_TYPE_SEEKDONE, [this](const int32_t extra, const Format& infoBody) { OnSeekDoneCb(extra, infoBody); } },
         { INFO_TYPE_SPEEDDONE,
-            [this](const int32_t extra, const Format &infoBody) { OnSpeedDoneCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnSpeedDoneCb(extra, infoBody); } },
         { INFO_TYPE_BITRATEDONE,
-            [this](const int32_t extra, const Format &infoBody) { OnBitRateDoneCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnBitRateDoneCb(extra, infoBody); } },
         { INFO_TYPE_POSITION_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnPositionUpdateCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnPositionUpdateCb(extra, infoBody); } },
         { INFO_TYPE_DURATION_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnDurationUpdateCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnDurationUpdateCb(extra, infoBody); } },
         { INFO_TYPE_BUFFERING_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnBufferingUpdateCb(extra, infoBody); } },
-        { INFO_TYPE_MESSAGE,
-            [this](const int32_t extra, const Format &infoBody) { OnMessageCb(extra, infoBody);} },
+            [this](const int32_t extra, const Format& infoBody) { OnBufferingUpdateCb(extra, infoBody); } },
+        { INFO_TYPE_MESSAGE, [this](const int32_t extra, const Format& infoBody) { OnMessageCb(extra, infoBody); } },
         { INFO_TYPE_RESOLUTION_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnVideoSizeChangedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnVideoSizeChangedCb(extra, infoBody); } },
         { INFO_TYPE_INTERRUPT_EVENT,
-            [this](const int32_t extra, const Format &infoBody) { OnAudioInterruptCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnAudioInterruptCb(extra, infoBody); } },
         { INFO_TYPE_BITRATE_COLLECT,
-             [this](const int32_t extra, const Format &infoBody) { OnBitRateCollectedCb(extra, infoBody); } },
-        { INFO_TYPE_EOS,
-            [this](const int32_t extra, const Format &infoBody) { OnEosCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnBitRateCollectedCb(extra, infoBody); } },
+        { INFO_TYPE_EOS, [this](const int32_t extra, const Format& infoBody) { OnEosCb(extra, infoBody); } },
         { INFO_TYPE_IS_LIVE_STREAM,
-            [this](const int32_t extra, const Format &infoBody) { NotifyIsLiveStream(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { NotifyIsLiveStream(extra, infoBody); } },
         { INFO_TYPE_SUBTITLE_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnSubtitleUpdateCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnSubtitleUpdateCb(extra, infoBody); } },
         { INFO_TYPE_TRACKCHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnTrackChangedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnTrackChangedCb(extra, infoBody); } },
         { INFO_TYPE_TRACK_INFO_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnTrackInfoUpdate(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnTrackInfoUpdate(extra, infoBody); } },
         { INFO_TYPE_DRM_INFO_UPDATED,
-            [this](const int32_t extra, const Format &infoBody) { OnDrmInfoUpdatedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnDrmInfoUpdatedCb(extra, infoBody); } },
         { INFO_TYPE_SET_DECRYPT_CONFIG_DONE,
-            [this](const int32_t extra, const Format &infoBody) { OnSetDecryptConfigDoneCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnSetDecryptConfigDoneCb(extra, infoBody); } },
         { INFO_TYPE_SUBTITLE_UPDATE_INFO,
-            [this](const int32_t extra, const Format &infoBody) { OnSubtitleInfoCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnSubtitleInfoCb(extra, infoBody); } },
         { INFO_TYPE_AUDIO_DEVICE_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnAudioDeviceChangeCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnAudioDeviceChangeCb(extra, infoBody); } },
     };
 }
 
-void AVPlayerCallback::OnAudioDeviceChangeCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnAudioDeviceChangeCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -624,13 +606,13 @@ void AVPlayerCallback::OnAudioDeviceChangeCb(const int32_t extra, const Format &
         return;
     }
 
-    NapiCallback::DeviceChangeNapi *cb = new(std::nothrow) NapiCallback::DeviceChangeNapi();
+    NapiCallback::DeviceChangeNapi* cb = new (std::nothrow) NapiCallback::DeviceChangeNapi();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new DeviceChangeNapi");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_AUDIO_DEVICE_CHANGE);
     cb->callbackName = AVPlayerEvent::EVENT_AUDIO_DEVICE_CHANGE;
 
-    uint8_t *parcelBuffer = nullptr;
+    uint8_t* parcelBuffer = nullptr;
     size_t parcelSize;
     infoBody.GetBuffer(PlayerKeys::AUDIO_DEVICE_CHANGE, &parcelBuffer, parcelSize);
     Parcel parcel;
@@ -652,13 +634,11 @@ AVPlayerCallback::~AVPlayerCallback()
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void AVPlayerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void AVPlayerCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MediaServiceExtErrCodeAPI9 errorCodeApi9 = MSErrorToExtErrorAPI9(static_cast<MediaServiceErrCode>(errorCode));
-    if (errorCodeApi9 == MSERR_EXT_API9_NO_PERMISSION ||
-        errorCodeApi9 == MSERR_EXT_API9_NO_MEMORY ||
-        errorCodeApi9 == MSERR_EXT_API9_TIMEOUT ||
-        errorCodeApi9 == MSERR_EXT_API9_SERVICE_DIED ||
+    if (errorCodeApi9 == MSERR_EXT_API9_NO_PERMISSION || errorCodeApi9 == MSERR_EXT_API9_NO_MEMORY ||
+        errorCodeApi9 == MSERR_EXT_API9_TIMEOUT || errorCodeApi9 == MSERR_EXT_API9_SERVICE_DIED ||
         errorCodeApi9 == MSERR_EXT_API9_UNSUPPORT_FORMAT) {
         Format infoBody;
         AVPlayerCallback::OnInfo(INFO_TYPE_STATE_CHANGE, PLAYER_STATE_ERROR, infoBody);
@@ -666,7 +646,7 @@ void AVPlayerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
     AVPlayerCallback::OnErrorCb(errorCodeApi9, errorMsg);
 }
 
-void AVPlayerCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg)
+void AVPlayerCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg)
 {
     std::string message = MSExtAVErrorToString(errorCode) + errorMsg;
     MEDIA_LOGE("OnErrorCb:errorCode %{public}d, errorMsg %{public}s", errorCode, message.c_str());
@@ -676,7 +656,7 @@ void AVPlayerCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std
         return;
     }
 
-    NapiCallback::Error *cb = new(std::nothrow) NapiCallback::Error();
+    NapiCallback::Error* cb = new (std::nothrow) NapiCallback::Error();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Error");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_ERROR);
@@ -686,19 +666,18 @@ void AVPlayerCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MEDIA_LOGD("OnInfo is called, PlayerOnInfoType: %{public}d", type);
     if (onInfoFuncs_.count(type) > 0) {
         onInfoFuncs_[type](extra, infoBody);
     } else {
-        MEDIA_LOGD("0x%{public}06" PRIXPTR " OnInfo: no member func supporting, %{public}d",
-            FAKE_POINTER(this), type);
+        MEDIA_LOGD("0x%{public}06" PRIXPTR " OnInfo: no member func supporting, %{public}d", FAKE_POINTER(this), type);
     }
 }
 
-void AVPlayerCallback::NotifyIsLiveStream(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::NotifyIsLiveStream(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     (void)infoBody;
@@ -707,7 +686,7 @@ void AVPlayerCallback::NotifyIsLiveStream(const int32_t extra, const Format &inf
     }
 }
 
-bool AVPlayerCallback::IsValidState(PlayerStates state, std::string &stateStr)
+bool AVPlayerCallback::IsValidState(PlayerStates state, std::string& stateStr)
 {
     switch (state) {
         case PlayerStates::PLAYER_IDLE:
@@ -743,7 +722,7 @@ bool AVPlayerCallback::IsValidState(PlayerStates state, std::string &stateStr)
     return true;
 }
 
-void AVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format& infoBody)
 {
     PlayerStates state = static_cast<PlayerStates>(extra);
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instance OnStateChanged is called, current state: %{public}d",
@@ -761,7 +740,7 @@ void AVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format &infoBo
                 MEDIA_LOGW("can not find state change callback!");
                 return;
             }
-            NapiCallback::StateChange *cb = new(std::nothrow) NapiCallback::StateChange();
+            NapiCallback::StateChange* cb = new (std::nothrow) NapiCallback::StateChange();
             CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new StateChange");
 
             int32_t reason = StateChangeReason::USER;
@@ -777,7 +756,7 @@ void AVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format &infoBo
     }
 }
 
-void AVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -791,7 +770,7 @@ void AVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format &infoB
         return;
     }
 
-    NapiCallback::Double *cb = new(std::nothrow) NapiCallback::Double();
+    NapiCallback::Double* cb = new (std::nothrow) NapiCallback::Double();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Double");
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_VOLUME_CHANGE);
     cb->callbackName = AVPlayerEvent::EVENT_VOLUME_CHANGE;
@@ -799,18 +778,18 @@ void AVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format &infoB
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnSeekDoneCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnSeekDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
     int32_t currentPositon = extra;
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " OnSeekDone is called, currentPositon: %{public}d",
-        FAKE_POINTER(this), currentPositon);
+    MEDIA_LOGI("0x%{public}06" PRIXPTR " OnSeekDone is called, currentPositon: %{public}d", FAKE_POINTER(this),
+        currentPositon);
     if (refMap_.find(AVPlayerEvent::EVENT_SEEK_DONE) == refMap_.end()) {
         MEDIA_LOGW("0x%{public}06" PRIXPTR " can not find seekdone callback!", FAKE_POINTER(this));
         return;
     }
-    NapiCallback::Int *cb = new(std::nothrow) NapiCallback::Int();
+    NapiCallback::Int* cb = new (std::nothrow) NapiCallback::Int();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Int");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_SEEK_DONE);
@@ -819,7 +798,7 @@ void AVPlayerCallback::OnSeekDoneCb(const int32_t extra, const Format &infoBody)
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -830,7 +809,7 @@ void AVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format &infoBody
         return;
     }
 
-    NapiCallback::Int *cb = new(std::nothrow) NapiCallback::Int();
+    NapiCallback::Int* cb = new (std::nothrow) NapiCallback::Int();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Int");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_SPEED_DONE);
@@ -839,7 +818,7 @@ void AVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format &infoBody
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -850,7 +829,7 @@ void AVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format &infoBo
         return;
     }
 
-    NapiCallback::Int *cb = new(std::nothrow) NapiCallback::Int();
+    NapiCallback::Int* cb = new (std::nothrow) NapiCallback::Int();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Int");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_BITRATE_DONE);
@@ -859,7 +838,7 @@ void AVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format &infoBo
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -874,7 +853,7 @@ void AVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Format &inf
         MEDIA_LOGD("can not find timeupdate callback!");
         return;
     }
-    NapiCallback::Int *cb = new(std::nothrow) NapiCallback::Int();
+    NapiCallback::Int* cb = new (std::nothrow) NapiCallback::Int();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Int");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_TIME_UPDATE);
@@ -883,13 +862,13 @@ void AVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Format &inf
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
     int32_t duration = extra;
-    MEDIA_LOGI("0x%{public}06" PRIXPTR " OnDurationUpdateCb is called, duration: %{public}d",
-        FAKE_POINTER(this), duration);
+    MEDIA_LOGI(
+        "0x%{public}06" PRIXPTR " OnDurationUpdateCb is called, duration: %{public}d", FAKE_POINTER(this), duration);
 
     if (listener_ != nullptr) {
         listener_->NotifyDuration(duration);
@@ -900,7 +879,7 @@ void AVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Format &inf
         return;
     }
 
-    NapiCallback::Int *cb = new(std::nothrow) NapiCallback::Int();
+    NapiCallback::Int* cb = new (std::nothrow) NapiCallback::Int();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Int");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_DURATION_UPDATE);
@@ -909,14 +888,14 @@ void AVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Format &inf
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnSubtitleUpdateCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnSubtitleUpdateCb(const int32_t extra, const Format& infoBody)
 {
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
     if (refMap_.find(AVPlayerEvent::EVENT_SUBTITLE_TEXT_UPDATE) == refMap_.end()) {
         MEDIA_LOGW("can not find subtitle update callback!");
         return;
     }
-    NapiCallback::SubtitleProperty *cb = new(std::nothrow) NapiCallback::SubtitleProperty();
+    NapiCallback::SubtitleProperty* cb = new (std::nothrow) NapiCallback::SubtitleProperty();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new SubtitleProperty");
     if (infoBody.ContainKey(PlayerKeys::SUBTITLE_TEXT)) {
         (void)infoBody.GetStringValue(PlayerKeys::SUBTITLE_TEXT, cb->text);
@@ -926,7 +905,7 @@ void AVPlayerCallback::OnSubtitleUpdateCb(const int32_t extra, const Format &inf
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -954,7 +933,7 @@ void AVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Format &in
     }
 
     MEDIA_LOGD("OnBufferingUpdateCb is called, buffering type: %{public}d value: %{public}d", bufferingType, val);
-    NapiCallback::IntVec *cb = new(std::nothrow) NapiCallback::IntVec();
+    NapiCallback::IntVec* cb = new (std::nothrow) NapiCallback::IntVec();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new IntVec");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_BUFFERING_UPDATE);
@@ -964,7 +943,7 @@ void AVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Format &in
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnMessageCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnMessageCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -983,7 +962,7 @@ void AVPlayerCallback::OnStartRenderFrameCb() const
         return;
     }
 
-    NapiCallback::Base *cb = new(std::nothrow) NapiCallback::Base();
+    NapiCallback::Base* cb = new (std::nothrow) NapiCallback::Base();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Base");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_START_RENDER_FRAME);
@@ -991,7 +970,7 @@ void AVPlayerCallback::OnStartRenderFrameCb() const
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -1010,7 +989,7 @@ void AVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const Format &i
         MEDIA_LOGW("can not find video size changed callback!");
         return;
     }
-    NapiCallback::IntVec *cb = new(std::nothrow) NapiCallback::IntVec();
+    NapiCallback::IntVec* cb = new (std::nothrow) NapiCallback::IntVec();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new IntVec");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_VIDEO_SIZE_CHANGE);
@@ -1020,7 +999,7 @@ void AVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const Format &i
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -1029,7 +1008,7 @@ void AVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Format &inf
         return;
     }
 
-    NapiCallback::PropertyInt *cb = new(std::nothrow) NapiCallback::PropertyInt();
+    NapiCallback::PropertyInt* cb = new (std::nothrow) NapiCallback::PropertyInt();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new PropertyInt");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_AUDIO_INTERRUPT);
@@ -1049,7 +1028,7 @@ void AVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Format &inf
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -1060,8 +1039,8 @@ void AVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format &i
 
     std::vector<int32_t> bitrateVec;
     if (infoBody.ContainKey(std::string(PlayerKeys::PLAYER_AVAILABLE_BITRATES))) {
-        uint8_t *addr = nullptr;
-        size_t size  = 0;
+        uint8_t* addr = nullptr;
+        size_t size = 0;
         infoBody.GetBuffer(std::string(PlayerKeys::PLAYER_AVAILABLE_BITRATES), &addr, size);
         CHECK_AND_RETURN_LOG(addr != nullptr, "bitrate addr is nullptr");
 
@@ -1071,7 +1050,7 @@ void AVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format &i
                 break;
             }
 
-            uint32_t bitrate = *(static_cast<uint32_t *>(static_cast<void *>(addr)));
+            uint32_t bitrate = *(static_cast<uint32_t*>(static_cast<void*>(addr)));
             MEDIA_LOGI("bitrate = %{public}u", bitrate);
             addr += sizeof(uint32_t);
             size -= sizeof(uint32_t);
@@ -1079,7 +1058,7 @@ void AVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format &i
         }
     }
 
-    NapiCallback::IntArray *cb = new(std::nothrow) NapiCallback::IntArray();
+    NapiCallback::IntArray* cb = new (std::nothrow) NapiCallback::IntArray();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new IntArray");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_AVAILABLE_BITRATES);
@@ -1088,7 +1067,7 @@ void AVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format &i
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     MEDIA_LOGI("AVPlayerCallback OnDrmInfoUpdatedCb is called");
@@ -1105,8 +1084,8 @@ void AVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format &inf
         return;
     }
 
-    uint8_t *drmInfoAddr = nullptr;
-    size_t size  = 0;
+    uint8_t* drmInfoAddr = nullptr;
+    size_t size = 0;
     int32_t infoCount = 0;
     infoBody.GetBuffer(std::string(PlayerKeys::PLAYER_DRM_INFO_ADDR), &drmInfoAddr, size);
     CHECK_AND_RETURN_LOG(drmInfoAddr != nullptr && size > 0, "get drminfo buffer failed");
@@ -1114,7 +1093,7 @@ void AVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format &inf
     CHECK_AND_RETURN_LOG(infoCount > 0, "get drminfo count is illegal");
 
     std::multimap<std::string, std::vector<uint8_t>> drmInfoMap;
-    DrmInfoItem *drmInfos = reinterpret_cast<DrmInfoItem*>(drmInfoAddr);
+    DrmInfoItem* drmInfos = reinterpret_cast<DrmInfoItem*>(drmInfoAddr);
     CHECK_AND_RETURN_LOG(drmInfos != nullptr, "cast drmInfos nullptr");
     for (int32_t i = 0; i < infoCount; i++) {
         DrmInfoItem temp = drmInfos[i];
@@ -1131,7 +1110,7 @@ void AVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format &inf
     if (listener_ != nullptr) {
         listener_->NotifyDrmInfoUpdated(drmInfoMap);
     }
-    NapiCallback::ObjectArray *cb = new(std::nothrow) NapiCallback::ObjectArray();
+    NapiCallback::ObjectArray* cb = new (std::nothrow) NapiCallback::ObjectArray();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new ObjectArray");
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_DRM_INFO_UPDATE);
     cb->callbackName = AVPlayerEvent::EVENT_DRM_INFO_UPDATE;
@@ -1139,7 +1118,7 @@ void AVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format &inf
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnSetDecryptConfigDoneCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnSetDecryptConfigDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     MEDIA_LOGI("AVPlayerCallback OnSetDecryptConfigDoneCb is called");
@@ -1148,7 +1127,7 @@ void AVPlayerCallback::OnSetDecryptConfigDoneCb(const int32_t extra, const Forma
         return;
     }
 
-    NapiCallback::Base *cb = new(std::nothrow) NapiCallback::Base();
+    NapiCallback::Base* cb = new (std::nothrow) NapiCallback::Base();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Base");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_SET_DECRYPT_CONFIG_DONE);
@@ -1156,7 +1135,7 @@ void AVPlayerCallback::OnSetDecryptConfigDoneCb(const int32_t extra, const Forma
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     int32_t pts = -1;
@@ -1167,10 +1146,10 @@ void AVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format &infoB
     infoBody.GetIntValue(std::string(PlayerKeys::SUBTITLE_DURATION), duration);
     MEDIA_LOGI("OnSubtitleInfoCb pts %{public}d, duration = %{public}d", pts, duration);
 
-    CHECK_AND_RETURN_LOG(refMap_.find(AVPlayerEvent::EVENT_SUBTITLE_UPDATE) != refMap_.end(),
-        "can not find Subtitle callback!");
+    CHECK_AND_RETURN_LOG(
+        refMap_.find(AVPlayerEvent::EVENT_SUBTITLE_UPDATE) != refMap_.end(), "can not find Subtitle callback!");
 
-    NapiCallback::SubtitleInfo *cb = new(std::nothrow) NapiCallback::SubtitleInfo();
+    NapiCallback::SubtitleInfo* cb = new (std::nothrow) NapiCallback::SubtitleInfo();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Subtitle");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_SUBTITLE_UPDATE);
@@ -1182,7 +1161,7 @@ void AVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format &infoB
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnEosCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnEosCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isloaded_.load(), "current source is unready");
@@ -1193,7 +1172,7 @@ void AVPlayerCallback::OnEosCb(const int32_t extra, const Format &infoBody)
         return;
     }
 
-    NapiCallback::Base *cb = new(std::nothrow) NapiCallback::Base();
+    NapiCallback::Base* cb = new (std::nothrow) NapiCallback::Base();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Base");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_END_OF_STREAM);
@@ -1201,7 +1180,7 @@ void AVPlayerCallback::OnEosCb(const int32_t extra, const Format &infoBody)
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     int32_t index = -1;
@@ -1209,11 +1188,11 @@ void AVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format &infoB
     infoBody.GetIntValue(std::string(PlayerKeys::PLAYER_TRACK_INDEX), index);
     infoBody.GetIntValue(std::string(PlayerKeys::PLAYER_IS_SELECT), isSelect);
     MEDIA_LOGI("OnTrackChangedCb index %{public}d, isSelect = %{public}d", index, isSelect);
- 
-    CHECK_AND_RETURN_LOG(refMap_.find(AVPlayerEvent::EVENT_TRACKCHANGE) != refMap_.end(),
-        "can not find trackChange callback!");
 
-    NapiCallback::TrackChange *cb = new(std::nothrow) NapiCallback::TrackChange();
+    CHECK_AND_RETURN_LOG(
+        refMap_.find(AVPlayerEvent::EVENT_TRACKCHANGE) != refMap_.end(), "can not find trackChange callback!");
+
+    NapiCallback::TrackChange* cb = new (std::nothrow) NapiCallback::TrackChange();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new TrackChange");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_TRACKCHANGE);
@@ -1223,17 +1202,17 @@ void AVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format &infoB
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::OnTrackInfoUpdate(const int32_t extra, const Format &infoBody)
+void AVPlayerCallback::OnTrackInfoUpdate(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     std::vector<Format> trackInfo;
     (void)infoBody.GetFormatVector(std::string(PlayerKeys::PLAYER_TRACK_INFO), trackInfo);
     MEDIA_LOGI("OnTrackInfoUpdate callback");
- 
+
     CHECK_AND_RETURN_LOG(refMap_.find(AVPlayerEvent::EVENT_TRACK_INFO_UPDATE) != refMap_.end(),
         "can not find trackInfoUpdate callback!");
 
-    NapiCallback::TrackInfoUpdate *cb = new(std::nothrow) NapiCallback::TrackInfoUpdate();
+    NapiCallback::TrackInfoUpdate* cb = new (std::nothrow) NapiCallback::TrackInfoUpdate();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new TrackInfoUpdate");
 
     cb->callback = refMap_.at(AVPlayerEvent::EVENT_TRACK_INFO_UPDATE);
@@ -1242,7 +1221,7 @@ void AVPlayerCallback::OnTrackInfoUpdate(const int32_t extra, const Format &info
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVPlayerCallback::SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref)
+void AVPlayerCallback::SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[name] = ref;
@@ -1254,7 +1233,7 @@ void AVPlayerCallback::ClearCallbackReference()
     refMap_.clear();
 }
 
-void AVPlayerCallback::ClearCallbackReference(const std::string &name)
+void AVPlayerCallback::ClearCallbackReference(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_.erase(name);

@@ -26,8 +26,8 @@ public:
     ~DrawBitmapRect4() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
     bool fUseIRect;
-    OH_Drawing_Bitmap *fBigBitmap;
+    OH_Drawing_Bitmap* fBigBitmap;
 };
 #endif // AA_RECT_MODES_H

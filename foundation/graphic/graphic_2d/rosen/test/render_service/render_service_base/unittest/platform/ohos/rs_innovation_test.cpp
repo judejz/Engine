@@ -45,7 +45,7 @@ void RSInnovationTest::TearDown() {}
  */
 HWTEST_F(RSInnovationTest, CloseInnovationSoTest, TestSize.Level1)
 {
-    RSInnovation::OpenInnovationSo(); 
+    RSInnovation::OpenInnovationSo();
     RSInnovation::CloseInnovationSo();
     ASSERT_EQ(RSInnovation::innovationHandle, NULL);
     int value = 1;

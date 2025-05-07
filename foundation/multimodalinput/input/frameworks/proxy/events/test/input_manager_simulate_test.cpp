@@ -284,7 +284,7 @@ HWTEST_F(InputManagerSimulateTest, InputManagerSimulateTest_SimulateKeyEvent_005
 HWTEST_F(InputManagerSimulateTest, InputManagerSimulateTest_SimulatePointerEvent_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent001()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent001() };
     pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
     ASSERT_TRUE(pointerEvent != nullptr);
 #ifdef OHOS_BUILD_ENABLE_TOUCH
@@ -301,7 +301,7 @@ HWTEST_F(InputManagerSimulateTest, InputManagerSimulateTest_SimulatePointerEvent
 HWTEST_F(InputManagerSimulateTest, InputManagerSimulateTest_SimulatePointerEvent_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent002()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent002() };
     pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
     ASSERT_TRUE(pointerEvent != nullptr);
 #ifdef OHOS_BUILD_ENABLE_TOUCH
@@ -318,7 +318,7 @@ HWTEST_F(InputManagerSimulateTest, InputManagerSimulateTest_SimulatePointerEvent
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_003, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent003()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent003() };
     pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
     ASSERT_TRUE(pointerEvent != nullptr);
 #ifdef OHOS_BUILD_ENABLE_TOUCH
@@ -354,7 +354,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_005, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent005()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent005() };
     pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
     ASSERT_TRUE(pointerEvent != nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -371,7 +371,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_006, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent006()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent006() };
     pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
     ASSERT_TRUE(pointerEvent != nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -388,7 +388,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_007, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent007()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent007() };
     pointerEvent->AddFlag(PointerEvent::EVENT_FLAG_NO_INTERCEPT);
     ASSERT_TRUE(pointerEvent != nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -424,7 +424,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_009, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent009()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent009() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
     SimulateInputEventUtilTest(pointerEvent);
@@ -440,7 +440,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_010, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent010()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent010() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
     SimulateInputEventUtilTest(pointerEvent);
@@ -565,7 +565,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePointerEvent_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePencil2Event_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent011()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent011() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_TOUCH
     SimulateInputEventUtilTest(pointerEvent);
@@ -581,7 +581,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePencil2Event_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePencil2Event_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent012()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent012() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_TOUCH
     SimulateInputEventUtilTest(pointerEvent);
@@ -597,7 +597,7 @@ HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePencil2Event_0
 HWTEST_F(InputManagerSimulateTest, MultimodalEventHandler_SimulatePencil2Event_003, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent013()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent013() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_TOUCH
     SimulateInputEventUtilTest(pointerEvent);
@@ -648,7 +648,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_001, TestSize.Level
     pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
     InputManagerUtil::TestInterceptorIdAndPointerEvent(interceptorId, pointerEvent);
 }
 
@@ -677,7 +677,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_002, TestSize.Level
     pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
     InputManagerUtil::TestInterceptorIdAndPointerEvent(interceptorId, pointerEvent);
 }
 
@@ -706,7 +706,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_003, TestSize.Level
     pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
     InputManagerUtil::TestInterceptorIdAndPointerEvent(interceptorId, pointerEvent);
 }
 
@@ -734,7 +734,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_004, TestSize.Level
     pointerEvent->SetPointerId(0);
     pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHPAD);
 
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+    const std::vector<int32_t>::size_type N_TEST_CASES { SIZE_TYPE_CASE };
     std::vector<int32_t> ids(N_TEST_CASES);
     auto interceptor = GetPtr<InputEventCallback>();
 
@@ -795,7 +795,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_005, TestSize.Level
     pointerEvent->AddPointerItem(item);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
     InputManagerUtil::TestInterceptorIdAndPointerEvent(interceptorId, pointerEvent);
 }
 
@@ -829,7 +829,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_006, TestSize.Level
     pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId));
 #else
@@ -864,7 +864,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_007, TestSize.Level
     injectDownEvent->AddPressedKeyItems(kitDown);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId));
 #else
@@ -1001,7 +1001,7 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_010, TestSize.Level
     injectDownEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
 
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId));
 #else
@@ -1048,8 +1048,8 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_011, TestSize.Level
 
     auto interceptor = GetPtr<InputEventCallback>();
     uint32_t touchTags = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_MAX);
-    int32_t interceptorId{
-        InputManager::GetInstance()->AddInterceptor(interceptor, INTERCEPTOR_PRIORITY_ONE, touchTags)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(
+        interceptor, INTERCEPTOR_PRIORITY_ONE, touchTags) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId));
 #else
@@ -1149,10 +1149,10 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_013, TestSize.Level
     auto interceptor1 = GetPtr<PriorityHighCallback>();
     auto interceptor2 = GetPtr<PriorityMiddleCallback>();
     uint32_t touchTags = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_MAX);
-    int32_t interceptorId1{
-        InputManager::GetInstance()->AddInterceptor(interceptor1, INTERCEPTOR_PRIORITY_ONE, touchTags)};
-    int32_t interceptorId2{
-        InputManager::GetInstance()->AddInterceptor(interceptor2, INTERCEPTOR_PRIORITY_TWO, touchTags)};
+    int32_t interceptorId1 { InputManager::GetInstance()->AddInterceptor(
+        interceptor1, INTERCEPTOR_PRIORITY_ONE, touchTags) };
+    int32_t interceptorId2 { InputManager::GetInstance()->AddInterceptor(
+        interceptor2, INTERCEPTOR_PRIORITY_TWO, touchTags) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId1));
     EXPECT_TRUE(IsValidHandlerId(interceptorId2));
@@ -1205,10 +1205,10 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_014, TestSize.Level
     auto interceptor2 = GetPtr<PriorityMiddleCallback>();
     auto interceptor1 = GetPtr<PriorityHighCallback>();
     uint32_t touchTags = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_MAX);
-    int32_t interceptorId2{
-        InputManager::GetInstance()->AddInterceptor(interceptor2, INTERCEPTOR_PRIORITY_TWO, touchTags)};
-    int32_t interceptorId1{
-        InputManager::GetInstance()->AddInterceptor(interceptor1, INTERCEPTOR_PRIORITY_ONE, touchTags)};
+    int32_t interceptorId2 { InputManager::GetInstance()->AddInterceptor(
+        interceptor2, INTERCEPTOR_PRIORITY_TWO, touchTags) };
+    int32_t interceptorId1 { InputManager::GetInstance()->AddInterceptor(
+        interceptor1, INTERCEPTOR_PRIORITY_ONE, touchTags) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId1));
     EXPECT_TRUE(IsValidHandlerId(interceptorId2));
@@ -1259,10 +1259,10 @@ HWTEST_F(InputManagerSimulateTest, TestInputEventInterceptor_015, TestSize.Level
     injectDownEvent->SetKeyCode(KeyEvent::KEYCODE_VOLUME_DOWN);
 
     uint32_t touchTags = CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_MAX);
-    int32_t interceptorId1{InputManager::GetInstance()->AddInterceptor(
-        GetPtr<PriorityHighCallback>(), INTERCEPTOR_PRIORITY_TWO, touchTags)};
-    int32_t interceptorId2{InputManager::GetInstance()->AddInterceptor(
-        GetPtr<PriorityMiddleCallback>(), INTERCEPTOR_PRIORITY_THREE, touchTags)};
+    int32_t interceptorId1 { InputManager::GetInstance()->AddInterceptor(
+        GetPtr<PriorityHighCallback>(), INTERCEPTOR_PRIORITY_TWO, touchTags) };
+    int32_t interceptorId2 { InputManager::GetInstance()->AddInterceptor(
+        GetPtr<PriorityMiddleCallback>(), INTERCEPTOR_PRIORITY_THREE, touchTags) };
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
     EXPECT_TRUE(IsValidHandlerId(interceptorId1));
     EXPECT_TRUE(IsValidHandlerId(interceptorId2));
@@ -1329,7 +1329,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_001, 
     CALL_TEST_DEBUG;
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_NE(callbackPtr, nullptr);
-    int32_t monitorId{InputManagerUtil::TestAddMonitor(callbackPtr)};
+    int32_t monitorId { InputManagerUtil::TestAddMonitor(callbackPtr) };
 #ifdef OHOS_BUILD_ENABLE_MONITOR
     EXPECT_TRUE(monitorId >= MIN_HANDLER_ID);
 #else
@@ -1340,7 +1340,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_001, 
     int64_t stepTime = GetSysClockTime();
     auto pointerEvent = PointerEvent::Create();
     ASSERT_TRUE(pointerEvent != nullptr);
-    PointerEvent::PointerItem item{};
+    PointerEvent::PointerItem item {};
     item.SetPointerId(DEFAULT_POINTER_ID);
     item.SetDownTime(stepTime);
     item.SetPressed(true);
@@ -1367,7 +1367,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_002, 
     CALL_TEST_DEBUG;
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_NE(callbackPtr, nullptr);
-    int32_t monitorId{InputManagerUtil::TestAddMonitor(callbackPtr)};
+    int32_t monitorId { InputManagerUtil::TestAddMonitor(callbackPtr) };
 #ifdef OHOS_BUILD_ENABLE_MONITOR
     EXPECT_TRUE(monitorId >= MIN_HANDLER_ID);
 #else
@@ -1378,7 +1378,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_002, 
     int64_t measureTime = GetSysClockTime();
     auto pointerEvent = PointerEvent::Create();
     ASSERT_TRUE(pointerEvent != nullptr);
-    PointerEvent::PointerItem item{};
+    PointerEvent::PointerItem item {};
     item.SetPointerId(DEFAULT_POINTER_ID);
     item.SetDownTime(measureTime);
     item.SetPressed(true);
@@ -1405,7 +1405,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_003, 
     CALL_TEST_DEBUG;
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_NE(callbackPtr, nullptr);
-    int32_t monitorId{InputManagerUtil::TestAddMonitor(callbackPtr)};
+    int32_t monitorId { InputManagerUtil::TestAddMonitor(callbackPtr) };
 #ifdef OHOS_BUILD_ENABLE_MONITOR
     EXPECT_TRUE(monitorId >= MIN_HANDLER_ID);
 #else
@@ -1416,7 +1416,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_003, 
     int64_t deedTime = GetSysClockTime();
     auto pointerEvent = PointerEvent::Create();
     ASSERT_TRUE(pointerEvent != nullptr);
-    PointerEvent::PointerItem item{};
+    PointerEvent::PointerItem item {};
     item.SetPointerId(DEFAULT_POINTER_ID);
     item.SetDownTime(deedTime);
     item.SetPressed(false);
@@ -1443,7 +1443,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_004, 
     CALL_TEST_DEBUG;
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_NE(callbackPtr, nullptr);
-    int32_t monitorId{InputManagerUtil::TestAddMonitor(callbackPtr)};
+    int32_t monitorId { InputManagerUtil::TestAddMonitor(callbackPtr) };
 #ifdef OHOS_BUILD_ENABLE_MONITOR
     EXPECT_TRUE(monitorId >= MIN_HANDLER_ID);
 #else
@@ -1454,7 +1454,7 @@ HWTEST_F(InputManagerSimulateTest, InputManager_TouchPadSimulateInputEvent_004, 
     int64_t actionTime = GetSysClockTime();
     auto pointerEvent = PointerEvent::Create();
     ASSERT_TRUE(pointerEvent != nullptr);
-    PointerEvent::PointerItem item{};
+    PointerEvent::PointerItem item {};
     item.SetPointerId(DEFAULT_POINTER_ID);
     item.SetDownTime(actionTime);
     item.SetPressed(true);

@@ -27,8 +27,7 @@ public:
     ~PlayerSetVolumeFuzzer();
     bool FuzzSetVolume(uint8_t* data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzPlayerSetVolume(uint8_t* data, size_t size);
-}
+} // namespace OHOS
 #endif
-

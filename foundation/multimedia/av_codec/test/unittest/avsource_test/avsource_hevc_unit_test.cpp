@@ -62,66 +62,80 @@ string g_doubleVividUri = TEST_URI_PATH + string("audiovivid_hdrvivid_2s.mp4");
 string g_mp4265InfoParsePath = TEST_FILE_PATH + string("test_265_B_Gop25_4sec.mp4");
 
 std::map<std::string, std::map<std::string, int32_t>> infoMap = {
-    {"hdrVivid", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN_10)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_4)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT2020)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }},
-    {"mp4Hevc", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_31)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT709)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }},
-    {"mkvHevcAcc", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_41)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_UNSPECIFIED)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_UNSPECIFIED)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_UNSPECIFIED)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }},
-    {"tsHevcAac", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_4)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_UNSPECIFIED)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_UNSPECIFIED)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_UNSPECIFIED)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }},
-    {"HevcFlv", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN_10)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_31)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT2020)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }},
-    {"Hevcfmp4", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_31)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_UNSPECIFIED)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_UNSPECIFIED)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_UNSPECIFIED)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }},
-    {"doubleVivid", {
-        {"profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN_10)},
-        {"level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_4)},
-        {"colorRange", 0}, {"colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL)},
-        {"colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG)},
-        {"colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT2020)},
-        {"chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT)},
-    }}
+    { "hdrVivid",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN_10) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_4) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT2020) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } },
+    { "mp4Hevc",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_31) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT709) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } },
+    { "mkvHevcAcc",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_41) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_UNSPECIFIED) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_UNSPECIFIED) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_UNSPECIFIED) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } },
+    { "tsHevcAac",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_4) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_UNSPECIFIED) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_UNSPECIFIED) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_UNSPECIFIED) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } },
+    { "HevcFlv",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN_10) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_31) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT2020) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } },
+    { "Hevcfmp4",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_31) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_UNSPECIFIED) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_UNSPECIFIED) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_UNSPECIFIED) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } },
+    { "doubleVivid",
+        {
+            { "profile", static_cast<int32_t>(OH_HEVCProfile::HEVC_PROFILE_MAIN_10) },
+            { "level", static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_4) },
+            { "colorRange", 0 },
+            { "colorMatrix", static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT2020_NCL) },
+            { "colorTrans", static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_HLG) },
+            { "colorPrim", static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT2020) },
+            { "chromaLoc", static_cast<int32_t>(ChromaLocation::CHROMA_LOC_LEFT) },
+        } }
 };
 } // namespace
 
-void AVSourceUnitTest::InitResource(const std::string &path, bool local)
+void AVSourceUnitTest::InitResource(const std::string& path, bool local)
 {
     printf("---- %s ------\n", path.c_str());
     if (local) {
@@ -159,8 +173,8 @@ void AVSourceUnitTest::CheckHevcInfo(const std::string resName)
             ASSERT_EQ(formatVal_.profile, infoMap[resName]["profile"]);
             ASSERT_TRUE(format_->GetIntValue(MediaDescriptionKey::MD_KEY_COLOR_PRIMARIES, formatVal_.colorPri));
             ASSERT_EQ(formatVal_.colorPri, infoMap[resName]["colorPrim"]);
-            ASSERT_TRUE(format_->GetIntValue(MediaDescriptionKey::MD_KEY_TRANSFER_CHARACTERISTICS,
-                formatVal_.colorTrans));
+            ASSERT_TRUE(
+                format_->GetIntValue(MediaDescriptionKey::MD_KEY_TRANSFER_CHARACTERISTICS, formatVal_.colorTrans));
             ASSERT_EQ(formatVal_.colorTrans, infoMap[resName]["colorTrans"]);
             ASSERT_TRUE(format_->GetIntValue(MediaDescriptionKey::MD_KEY_MATRIX_COEFFICIENTS, formatVal_.colorMatrix));
             ASSERT_EQ(formatVal_.colorMatrix, infoMap[resName]["colorMatrix"]);
@@ -174,13 +188,13 @@ void AVSourceUnitTest::CheckHevcInfo(const std::string resName)
             ASSERT_EQ(formatVal_.level, infoMap[resName]["level"]);
 #endif
             if (resName == "hdrVivid" || resName == "doubleVivid") {
-                ASSERT_TRUE(format_->GetIntValue(MediaDescriptionKey::MD_KEY_VIDEO_IS_HDR_VIVID,
-                    formatVal_.isHdrVivid));
+                ASSERT_TRUE(
+                    format_->GetIntValue(MediaDescriptionKey::MD_KEY_VIDEO_IS_HDR_VIVID, formatVal_.isHdrVivid));
                 printf("isHdrVivid = %d\n", formatVal_.isHdrVivid);
                 ASSERT_EQ(formatVal_.isHdrVivid, 1);
             } else {
-                ASSERT_FALSE(format_->GetIntValue(MediaDescriptionKey::MD_KEY_VIDEO_IS_HDR_VIVID,
-                    formatVal_.isHdrVivid));
+                ASSERT_FALSE(
+                    format_->GetIntValue(MediaDescriptionKey::MD_KEY_VIDEO_IS_HDR_VIVID, formatVal_.isHdrVivid));
             }
         }
     }

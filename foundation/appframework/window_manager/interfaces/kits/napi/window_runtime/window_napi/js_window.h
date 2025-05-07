@@ -25,8 +25,8 @@
 namespace OHOS {
 namespace Rosen {
 napi_value CreateJsWindowObject(napi_env env, std::shared_ptr<Rosen::Window>& Window);
-napi_ref FindJsWindowObject(const std::string &windowName);
-void RemoveJsWindowObject(napi_env env, const std::string &windowName);
+napi_ref FindJsWindowObject(const std::string& windowName);
+void RemoveJsWindowObject(napi_env env, const std::string& windowName);
 class JsWindow {
 public:
     explicit JsWindow(std::shared_ptr<Rosen::Window>& Window);
@@ -84,6 +84,6 @@ private:
     std::shared_ptr<Rosen::Window> windowToken_;
     std::unique_ptr<JsWindowRegisterManager> registerManager_ = nullptr;
 };
-}  // namespace Rosen
-}  // namespace OHOS
-#endif  // OHOS_JS_WINDOW_H
+} // namespace Rosen
+} // namespace OHOS
+#endif // OHOS_JS_WINDOW_H

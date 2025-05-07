@@ -23,15 +23,15 @@ class SocketModuleExports {
 public:
     class UDPSocket {
     public:
-        static constexpr const char *FUNCTION_BIND = "bind";
-        static constexpr const char *FUNCTION_SEND = "send";
-        static constexpr const char *FUNCTION_CLOSE = "close";
-        static constexpr const char *FUNCTION_GET_STATE = "getState";
-        static constexpr const char *FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
-        static constexpr const char *FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
-        static constexpr const char *FUNCTION_GET_SOCKET_FD = "getSocketFd";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_OFF = "off";
+        static constexpr const char* FUNCTION_BIND = "bind";
+        static constexpr const char* FUNCTION_SEND = "send";
+        static constexpr const char* FUNCTION_CLOSE = "close";
+        static constexpr const char* FUNCTION_GET_STATE = "getState";
+        static constexpr const char* FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
+        static constexpr const char* FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
+        static constexpr const char* FUNCTION_GET_SOCKET_FD = "getSocketFd";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_OFF = "off";
 
         static napi_value Bind(napi_env env, napi_callback_info info);
         static napi_value Send(napi_env env, napi_callback_info info);
@@ -127,17 +127,17 @@ public:
 
     class TCPSocket {
     public:
-        static constexpr const char *FUNCTION_BIND = "bind";
-        static constexpr const char *FUNCTION_CONNECT = "connect";
-        static constexpr const char *FUNCTION_SEND = "send";
-        static constexpr const char *FUNCTION_CLOSE = "close";
-        static constexpr const char *FUNCTION_GET_REMOTE_ADDRESS = "getRemoteAddress";
-        static constexpr const char *FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
-        static constexpr const char *FUNCTION_GET_STATE = "getState";
-        static constexpr const char *FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
-        static constexpr const char *FUNCTION_GET_SOCKET_FD = "getSocketFd";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_OFF = "off";
+        static constexpr const char* FUNCTION_BIND = "bind";
+        static constexpr const char* FUNCTION_CONNECT = "connect";
+        static constexpr const char* FUNCTION_SEND = "send";
+        static constexpr const char* FUNCTION_CLOSE = "close";
+        static constexpr const char* FUNCTION_GET_REMOTE_ADDRESS = "getRemoteAddress";
+        static constexpr const char* FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
+        static constexpr const char* FUNCTION_GET_STATE = "getState";
+        static constexpr const char* FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
+        static constexpr const char* FUNCTION_GET_SOCKET_FD = "getSocketFd";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_OFF = "off";
 
         static napi_value Bind(napi_env env, napi_callback_info info);
         static napi_value Connect(napi_env env, napi_callback_info info);
@@ -154,13 +154,13 @@ public:
 
     class TCPConnection {
     public:
-        static constexpr const char *PROPERTY_CLIENT_ID = "clientId";
-        static constexpr const char *FUNCTION_SEND = "send";
-        static constexpr const char *FUNCTION_CLOSE = "close";
-        static constexpr const char *FUNCTION_GET_REMOTE_ADDRESS = "getRemoteAddress";
-        static constexpr const char *FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_OFF = "off";
+        static constexpr const char* PROPERTY_CLIENT_ID = "clientId";
+        static constexpr const char* FUNCTION_SEND = "send";
+        static constexpr const char* FUNCTION_CLOSE = "close";
+        static constexpr const char* FUNCTION_GET_REMOTE_ADDRESS = "getRemoteAddress";
+        static constexpr const char* FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_OFF = "off";
 
         static napi_value Send(napi_env env, napi_callback_info info);
         static napi_value Close(napi_env env, napi_callback_info info);
@@ -172,12 +172,12 @@ public:
 
     class TCPServerSocket {
     public:
-        static constexpr const char *FUNCTION_LISTEN = "listen";
-        static constexpr const char *FUNCTION_GET_STATE = "getState";
-        static constexpr const char *FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
-        static constexpr const char *FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_OFF = "off";
+        static constexpr const char* FUNCTION_LISTEN = "listen";
+        static constexpr const char* FUNCTION_GET_STATE = "getState";
+        static constexpr const char* FUNCTION_GET_LOCAL_ADDRESS = "getLocalAddress";
+        static constexpr const char* FUNCTION_SET_EXTRA_OPTIONS = "setExtraOptions";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_OFF = "off";
 
         static napi_value Listen(napi_env env, napi_callback_info info);
         static napi_value GetState(napi_env env, napi_callback_info info);
@@ -187,19 +187,19 @@ public:
         static napi_value Off(napi_env env, napi_callback_info info);
     };
 
-    static constexpr const char *FUNCTION_CONSTRUCTOR_UDP_SOCKET_INSTANCE = "constructUDPSocketInstance";
-    static constexpr const char *FUNCTION_CONSTRUCTOR_MULTICAST_SOCKET_INSTANCE = "constructMulticastSocketInstance";
-    static constexpr const char *FUNCTION_CONSTRUCTOR_TCP_SOCKET_INSTANCE = "constructTCPSocketInstance";
-    static constexpr const char *FUNCTION_CONSTRUCTOR_TCP_SOCKET_SERVER_INSTANCE = "constructTCPSocketServerInstance";
-    static constexpr const char *FUNCTION_CONSTRUCTOR_LOCAL_SOCKET_INSTANCE = "constructLocalSocketInstance";
-    static constexpr const char *FUNCTION_CONSTRUCTOR_LOCAL_SOCKET_SERVER_INSTANCE =
+    static constexpr const char* FUNCTION_CONSTRUCTOR_UDP_SOCKET_INSTANCE = "constructUDPSocketInstance";
+    static constexpr const char* FUNCTION_CONSTRUCTOR_MULTICAST_SOCKET_INSTANCE = "constructMulticastSocketInstance";
+    static constexpr const char* FUNCTION_CONSTRUCTOR_TCP_SOCKET_INSTANCE = "constructTCPSocketInstance";
+    static constexpr const char* FUNCTION_CONSTRUCTOR_TCP_SOCKET_SERVER_INSTANCE = "constructTCPSocketServerInstance";
+    static constexpr const char* FUNCTION_CONSTRUCTOR_LOCAL_SOCKET_INSTANCE = "constructLocalSocketInstance";
+    static constexpr const char* FUNCTION_CONSTRUCTOR_LOCAL_SOCKET_SERVER_INSTANCE =
         "constructLocalSocketServerInstance";
-    static constexpr const char *INTERFACE_UDP_SOCKET = "UDPSocket";
-    static constexpr const char *INTERFACE_MULTICAST_SOCKET = "MulticastSocket";
-    static constexpr const char *INTERFACE_TCP_SOCKET = "TCPSocket";
-    static constexpr const char *INTERFACE_TCP_SOCKET_SERVER = "TCPSocketServer";
-    static constexpr const char *INTERFACE_LOCAL_SOCKET = "LocalSocket";
-    static constexpr const char *INTERFACE_LOCAL_SOCKET_SERVER = "LocalSocketServer";
+    static constexpr const char* INTERFACE_UDP_SOCKET = "UDPSocket";
+    static constexpr const char* INTERFACE_MULTICAST_SOCKET = "MulticastSocket";
+    static constexpr const char* INTERFACE_TCP_SOCKET = "TCPSocket";
+    static constexpr const char* INTERFACE_TCP_SOCKET_SERVER = "TCPSocketServer";
+    static constexpr const char* INTERFACE_LOCAL_SOCKET = "LocalSocket";
+    static constexpr const char* INTERFACE_LOCAL_SOCKET_SERVER = "LocalSocketServer";
 
     static napi_value InitSocketModule(napi_env env, napi_value exports);
 

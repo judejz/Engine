@@ -29,7 +29,7 @@ public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
 
-    static bool InsertData(std::shared_ptr<RdbStore> &store, const uint8_t *data, size_t size);
+    static bool InsertData(std::shared_ptr<RdbStore>& store, const uint8_t* data, size_t size);
 
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store_;
@@ -39,8 +39,8 @@ const std::string RdbStoreFuzzTest::DATABASE_NAME = "/data/test/rdbStoreFuzz.db"
 
 class RdbTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 const std::string RdbTestOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXISTS test "
@@ -48,12 +48,12 @@ const std::string RdbTestOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE IF NOT 
                                                            "name TEXT NOT NULL, age INTEGER, salary REAL, "
                                                            "blobType BLOB)";
 
-int RdbTestOpenCallback::OnCreate(RdbStore &store)
+int RdbTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int RdbTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int RdbTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -76,7 +76,7 @@ void RdbStoreFuzzTest::TearDownTestCase(void)
     }
 }
 
-bool RdbStoreFuzzTest::InsertData(std::shared_ptr<RdbStore> &store, const uint8_t *data, size_t size)
+bool RdbStoreFuzzTest::InsertData(std::shared_ptr<RdbStore>& store, const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
@@ -98,13 +98,13 @@ bool RdbStoreFuzzTest::InsertData(std::shared_ptr<RdbStore> &store, const uint8_
     return store->Insert(id, tableName, values);
 }
 
-bool RdbInsertFuzz(const uint8_t *data, size_t size)
+bool RdbInsertFuzz(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
     bool result = true;
 
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
@@ -116,13 +116,13 @@ bool RdbInsertFuzz(const uint8_t *data, size_t size)
     return result;
 }
 
-bool RdbDeleteFuzz(const uint8_t *data, size_t size)
+bool RdbDeleteFuzz(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
 
     bool result = true;
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
@@ -142,13 +142,13 @@ bool RdbDeleteFuzz(const uint8_t *data, size_t size)
     return result;
 }
 
-bool RdbUpdateFuzz(const uint8_t *data, size_t size)
+bool RdbUpdateFuzz(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
     bool result = true;
 
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
@@ -169,7 +169,7 @@ bool RdbUpdateFuzz(const uint8_t *data, size_t size)
     values.PutDouble("salary", valSalary);
     values.PutBlob("blobType", std::vector<uint8_t>(data, data + size));
 
-    errCode = store->Update(changedRows, tableName, values, whereClause, std::vector<std::string>{ valName });
+    errCode = store->Update(changedRows, tableName, values, whereClause, std::vector<std::string> { valName });
     if (errCode != E_OK) {
         result = false;
     }
@@ -177,13 +177,13 @@ bool RdbUpdateFuzz(const uint8_t *data, size_t size)
     return result;
 }
 
-int RdbDoLockRowFuzz(const uint8_t *data, size_t size, bool isLock)
+int RdbDoLockRowFuzz(const uint8_t* data, size_t size, bool isLock)
 {
     if (data == nullptr) {
         return false;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
 
     bool result = true;
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
@@ -204,17 +204,17 @@ int RdbDoLockRowFuzz(const uint8_t *data, size_t size, bool isLock)
     return result;
 }
 
-bool RdbLockRowFuzz(const uint8_t *data, size_t size)
+bool RdbLockRowFuzz(const uint8_t* data, size_t size)
 {
     return RdbDoLockRowFuzz(data, size, true);
 }
 
-bool RdbUnlockRowFuzz(const uint8_t *data, size_t size)
+bool RdbUnlockRowFuzz(const uint8_t* data, size_t size)
 {
     return RdbDoLockRowFuzz(data, size, false);
 }
 
-void RdbSetLockedRowPredicates(AbsRdbPredicates &predicates)
+void RdbSetLockedRowPredicates(AbsRdbPredicates& predicates)
 {
     predicates.Clear();
     predicates.BeginWrap();
@@ -224,13 +224,13 @@ void RdbSetLockedRowPredicates(AbsRdbPredicates &predicates)
     predicates.EndWrap();
 }
 
-void RdbQueryLockedRowFuzz1(const uint8_t *data, size_t size)
+void RdbQueryLockedRowFuzz1(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
     if (errCode != E_OK) {
         return;
@@ -270,13 +270,13 @@ void RdbQueryLockedRowFuzz1(const uint8_t *data, size_t size)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbQueryLockedRowFuzz2(const uint8_t *data, size_t size)
+void RdbQueryLockedRowFuzz2(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
     if (errCode != E_OK) {
         return;
@@ -323,13 +323,13 @@ void RdbQueryLockedRowFuzz2(const uint8_t *data, size_t size)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbQueryFuzz1(const uint8_t *data, size_t size)
+void RdbQueryFuzz1(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
 
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
     if (errCode != E_OK) {
@@ -378,13 +378,13 @@ void RdbQueryFuzz1(const uint8_t *data, size_t size)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbQueryFuzz2(const uint8_t *data, size_t size)
+void RdbQueryFuzz2(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return;
     }
 
-    std::shared_ptr<RdbStore> &store = RdbStoreFuzzTest::store_;
+    std::shared_ptr<RdbStore>& store = RdbStoreFuzzTest::store_;
 
     int errCode = RdbStoreFuzzTest::InsertData(store, data, size);
     if (errCode != E_OK) {
@@ -436,7 +436,7 @@ void RdbQueryFuzz2(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::RdbStoreFuzzTest::SetUpTestCase();

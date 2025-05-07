@@ -36,13 +36,14 @@ public:
         TAG_CAPTURE,
     };
     RSTagTracker(Drawing::GPUContext* gpuContext, RSTagTracker::TAGTYPE tagType);
-    RSTagTracker(Drawing::GPUContext* gpuContext, NodeId nodeId,
-        RSTagTracker::TAGTYPE tagType, const std::string& name);
+    RSTagTracker(
+        Drawing::GPUContext* gpuContext, NodeId nodeId, RSTagTracker::TAGTYPE tagType, const std::string& name);
     RSTagTracker(Drawing::GPUContext* gpuContext, Drawing::GPUResourceTag& tag);
     void SetTagEnd();
     ~RSTagTracker();
     static void UpdateReleaseResourceEnabled(bool releaseResEnabled);
     static std::string TagType2String(TAGTYPE type);
+
 private:
     bool isSetTagEnd_ = false;
     Drawing::GPUContext* gpuContext_ = nullptr;

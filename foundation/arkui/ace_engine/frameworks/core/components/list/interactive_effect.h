@@ -34,9 +34,9 @@ const float ANIMATION_END_TIME = 1.0f;
 
 enum class ItemState {
     FOCUS = 0, // center position of list on watch
-    BLUR, // not FOCUS, and not neighbor to FOCUS on watch
-    NEARBY, // neighbor to FOCUS on watch
-    CLICK, // instant state when item clicked
+    BLUR,      // not FOCUS, and not neighbor to FOCUS on watch
+    NEARBY,    // neighbor to FOCUS on watch
+    CLICK,     // instant state when item clicked
     NONE,
 };
 
@@ -113,8 +113,8 @@ protected:
     bool NeedClickAnimation();
     void BuildClickAlphaAnimation(const RefPtr<KeyframeAnimation<double>>& alphaAnimation);
     void CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue, double endValue);
-    void StartTouchAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<double>>& doubleAnimation, int32_t startDelay = 0);
+    void StartTouchAnimation(
+        RefPtr<Animator> controller, RefPtr<KeyframeAnimation<double>>& doubleAnimation, int32_t startDelay = 0);
 
     double focusDuration_ = DEFAULT_FOCUS_DURATION; // focus animation duration, ms
     double clickDuration_ = DEFAULT_CLICK_DURATION; // click animation duration, ms

@@ -72,7 +72,7 @@ int32_t ScreenCaptureNativeMock::SetScreenCaptureCallback(const std::shared_ptr<
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
     (void)isErrorCallBackEnabled; // Inner is not support to set New ErrorCallBack
-    (void)isDataCallBackEnabled; // Inner is not support to set New DataCallBack
+    (void)isDataCallBackEnabled;  // Inner is not support to set New DataCallBack
     isStateChangeCallBackEnabled_ = isStateChangeCallBackEnabled;
     if (callback != nullptr) {
         cb_ = std::make_shared<ScreenCaptureNativeCallbackMock>(callback, screenCapture_);
@@ -134,7 +134,7 @@ int32_t ScreenCaptureNativeMock::Release()
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
     std::shared_ptr<ScreenCaptureCallBack> cb = cb_;
-    ScreenCaptureNativeCallbackMock *callback = static_cast<ScreenCaptureNativeCallbackMock *>(cb.get());
+    ScreenCaptureNativeCallbackMock* callback = static_cast<ScreenCaptureNativeCallbackMock*>(cb.get());
     if (callback != nullptr) {
         callback->OnRelease();
         cb_ = nullptr;
@@ -160,7 +160,7 @@ int32_t ScreenCaptureNativeMock::ResizeCanvas(int32_t width, int32_t height)
     return screenCapture_->ResizeCanvas(width, height);
 }
 
-int32_t ScreenCaptureNativeMock::SkipPrivacyMode(int32_t *windowIDs, int32_t windowCount)
+int32_t ScreenCaptureNativeMock::SkipPrivacyMode(int32_t* windowIDs, int32_t windowCount)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
     std::vector<uint64_t> vec;
@@ -170,15 +170,15 @@ int32_t ScreenCaptureNativeMock::SkipPrivacyMode(int32_t *windowIDs, int32_t win
     return screenCapture_->SkipPrivacyMode(vec);
 }
 
-int32_t ScreenCaptureNativeMock::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer,
-    AudioCaptureSourceType type)
+int32_t ScreenCaptureNativeMock::AcquireAudioBuffer(
+    std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
     return screenCapture_->AcquireAudioBuffer(audioBuffer, type);
 }
 
-sptr<OHOS::SurfaceBuffer> ScreenCaptureNativeMock::AcquireVideoBuffer(int32_t &fence, int64_t &timestamp,
-    OHOS::Rect &damage)
+sptr<OHOS::SurfaceBuffer> ScreenCaptureNativeMock::AcquireVideoBuffer(
+    int32_t& fence, int64_t& timestamp, OHOS::Rect& damage)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, nullptr, "screenCapture_ == nullptr");
     return screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
@@ -196,7 +196,7 @@ int32_t ScreenCaptureNativeMock::ReleaseVideoBuffer()
     return screenCapture_->ReleaseVideoBuffer();
 }
 
-int32_t ScreenCaptureNativeMock::ExcludeWindowContent(int32_t *windowIDs, int32_t windowCount)
+int32_t ScreenCaptureNativeMock::ExcludeWindowContent(int32_t* windowIDs, int32_t windowCount)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
     ScreenCaptureContentFilter filter;

@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-bool StatsInfoUnmarshallingVector(Parcel &parcel, std::vector<NetStatsInfo> &stats);
+bool StatsInfoUnmarshallingVector(Parcel& parcel, std::vector<NetStatsInfo>& stats);
 } // namespace NetManagerStandard
 
 namespace NetsysNative {
@@ -32,7 +32,7 @@ static constexpr int32_t MAX_DNS_CONFIG_SIZE = 4;
 static constexpr int32_t MAX_INTERFACE_CONFIG_SIZE = 16;
 
 namespace {
-bool WriteNatDataToMessage(MessageParcel &data, const std::string &downstreamIface, const std::string &upstreamIface)
+bool WriteNatDataToMessage(MessageParcel& data, const std::string& downstreamIface, const std::string& upstreamIface)
 {
     if (!data.WriteInterfaceToken(NetsysNativeServiceProxy::GetDescriptor())) {
         NETNATIVE_LOGI("WriteInterfaceToken failed");
@@ -48,7 +48,7 @@ bool WriteNatDataToMessage(MessageParcel &data, const std::string &downstreamIfa
 }
 } // namespace
 
-bool NetsysNativeServiceProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetsysNativeServiceProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetsysNativeServiceProxy::GetDescriptor())) {
         NETNATIVE_LOGI("WriteInterfaceToken failed");
@@ -58,8 +58,7 @@ bool NetsysNativeServiceProxy::WriteInterfaceToken(MessageParcel &data)
 }
 
 int32_t NetsysNativeServiceProxy::SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-                                                    const std::vector<std::string> &servers,
-                                                    const std::vector<std::string> &domains)
+    const std::vector<std::string>& servers, const std::vector<std::string>& domains)
 {
     NETNATIVE_LOGI("Begin to SetResolverConfig %{public}d", retryCount);
     MessageParcel data;
@@ -82,9 +81,9 @@ int32_t NetsysNativeServiceProxy::SetResolverConfig(uint16_t netId, uint16_t bas
     }
     std::vector<std::string> vServers;
     vServers.assign(servers.begin(), servers.end());
-    NETNATIVE_LOGI("PROXY: SetResolverConfig Write Servers  String_SIZE: %{public}d",
-                   static_cast<int32_t>(vServers.size()));
-    for (auto &vServer : vServers) {
+    NETNATIVE_LOGI(
+        "PROXY: SetResolverConfig Write Servers  String_SIZE: %{public}d", static_cast<int32_t>(vServers.size()));
+    for (auto& vServer : vServers) {
         data.WriteString(vServer);
     }
 
@@ -95,16 +94,16 @@ int32_t NetsysNativeServiceProxy::SetResolverConfig(uint16_t netId, uint16_t bas
 
     std::vector<std::string> vDomains;
     vDomains.assign(domains.begin(), domains.end());
-    NETNATIVE_LOGI("PROXY: SetResolverConfig Write Domains String_SIZE: %{public}d",
-                   static_cast<int32_t>(vDomains.size()));
-    for (auto &vDomain : vDomains) {
+    NETNATIVE_LOGI(
+        "PROXY: SetResolverConfig Write Domains String_SIZE: %{public}d", static_cast<int32_t>(vDomains.size()));
+    for (auto& vDomain : vDomains) {
         data.WriteString(vDomain);
     }
 
     MessageParcel reply;
     MessageOption option;
-    int ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_RESOLVER_CONFIG),
-        data, reply, option);
+    int ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_RESOLVER_CONFIG), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, ret code: [%{public}d]", ret);
         return IPC_INVOKER_ERR;
@@ -112,9 +111,8 @@ int32_t NetsysNativeServiceProxy::SetResolverConfig(uint16_t netId, uint16_t bas
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-                                                    std::vector<std::string> &domains, uint16_t &baseTimeoutMsec,
-                                                    uint8_t &retryCount)
+int32_t NetsysNativeServiceProxy::GetResolverConfig(uint16_t netId, std::vector<std::string>& servers,
+    std::vector<std::string>& domains, uint16_t& baseTimeoutMsec, uint8_t& retryCount)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -125,8 +123,8 @@ int32_t NetsysNativeServiceProxy::GetResolverConfig(uint16_t netId, std::vector<
     }
     MessageParcel reply;
     MessageOption option;
-    int ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_RESOLVER_CONFIG), data,
-        reply, option);
+    int ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_RESOLVER_CONFIG), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, ret code: [%{public}d]", ret);
         return IPC_INVOKER_ERR;
@@ -174,8 +172,8 @@ int32_t NetsysNativeServiceProxy::CreateNetworkCache(uint16_t netId)
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_CREATE_NETWORK_CACHE), data,
-        reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_CREATE_NETWORK_CACHE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, result code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -196,8 +194,8 @@ int32_t NetsysNativeServiceProxy::DestroyNetworkCache(uint16_t netId)
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DESTROY_NETWORK_CACHE), data,
-        reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DESTROY_NETWORK_CACHE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, result code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -205,8 +203,8 @@ int32_t NetsysNativeServiceProxy::DestroyNetworkCache(uint16_t netId)
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetAddrInfo(const std::string &hostName, const std::string &serverName,
-                                              const AddrInfo &hints, uint16_t netId, std::vector<AddrInfo> &res)
+int32_t NetsysNativeServiceProxy::GetAddrInfo(const std::string& hostName, const std::string& serverName,
+    const AddrInfo& hints, uint16_t netId, std::vector<AddrInfo>& res)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(hostName) || !data.WriteString(serverName) ||
@@ -216,8 +214,8 @@ int32_t NetsysNativeServiceProxy::GetAddrInfo(const std::string &hostName, const
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_ADDR_INFO), data,
-        reply, option);
+    int result =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_ADDR_INFO), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, result code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -247,7 +245,7 @@ int32_t NetsysNativeServiceProxy::GetAddrInfo(const std::string &hostName, const
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::SetInterfaceMtu(const std::string &interfaceName, int32_t mtu)
+int32_t NetsysNativeServiceProxy::SetInterfaceMtu(const std::string& interfaceName, int32_t mtu)
 {
     NETNATIVE_LOGI("Begin to SetInterfaceMtu");
     MessageParcel data;
@@ -263,8 +261,8 @@ int32_t NetsysNativeServiceProxy::SetInterfaceMtu(const std::string &interfaceNa
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_MTU), data,
-        reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_MTU), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -272,7 +270,7 @@ int32_t NetsysNativeServiceProxy::SetInterfaceMtu(const std::string &interfaceNa
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::SetTcpBufferSizes(const std::string &tcpBufferSizes)
+int32_t NetsysNativeServiceProxy::SetTcpBufferSizes(const std::string& tcpBufferSizes)
 {
     NETNATIVE_LOGI("Begin to SetTcpBufferSizes");
     MessageParcel data;
@@ -285,8 +283,8 @@ int32_t NetsysNativeServiceProxy::SetTcpBufferSizes(const std::string &tcpBuffer
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_TCP_BUFFER_SIZES), data,
-        reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_TCP_BUFFER_SIZES), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, result code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -294,7 +292,7 @@ int32_t NetsysNativeServiceProxy::SetTcpBufferSizes(const std::string &tcpBuffer
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetInterfaceMtu(const std::string &interfaceName)
+int32_t NetsysNativeServiceProxy::GetInterfaceMtu(const std::string& interfaceName)
 {
     NETNATIVE_LOGI("Begin to GetInterfaceMtu");
     MessageParcel data;
@@ -307,8 +305,8 @@ int32_t NetsysNativeServiceProxy::GetInterfaceMtu(const std::string &interfaceNa
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_GET_MTU), data,
-        reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_GET_MTU), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -316,7 +314,7 @@ int32_t NetsysNativeServiceProxy::GetInterfaceMtu(const std::string &interfaceNa
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::RegisterNotifyCallback(sptr<INotifyCallback> &callback)
+int32_t NetsysNativeServiceProxy::RegisterNotifyCallback(sptr<INotifyCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to RegisterNotifyCallback");
     MessageParcel data;
@@ -332,8 +330,8 @@ int32_t NetsysNativeServiceProxy::RegisterNotifyCallback(sptr<INotifyCallback> &
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_REGISTER_NOTIFY_CALLBACK),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_REGISTER_NOTIFY_CALLBACK), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -341,7 +339,7 @@ int32_t NetsysNativeServiceProxy::RegisterNotifyCallback(sptr<INotifyCallback> &
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::UnRegisterNotifyCallback(sptr<INotifyCallback> &callback)
+int32_t NetsysNativeServiceProxy::UnRegisterNotifyCallback(sptr<INotifyCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to UnRegisterNotifyCallback");
     MessageParcel data;
@@ -359,8 +357,8 @@ int32_t NetsysNativeServiceProxy::UnRegisterNotifyCallback(sptr<INotifyCallback>
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UNREGISTER_NOTIFY_CALLBACK),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UNREGISTER_NOTIFY_CALLBACK), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -368,8 +366,8 @@ int32_t NetsysNativeServiceProxy::UnRegisterNotifyCallback(sptr<INotifyCallback>
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetworkAddRoute(int32_t netId, const std::string &interfaceName,
-                                                  const std::string &destination, const std::string &nextHop)
+int32_t NetsysNativeServiceProxy::NetworkAddRoute(
+    int32_t netId, const std::string& interfaceName, const std::string& destination, const std::string& nextHop)
 {
     NETNATIVE_LOGI("Begin to NetworkAddRoute");
     MessageParcel data;
@@ -391,8 +389,8 @@ int32_t NetsysNativeServiceProxy::NetworkAddRoute(int32_t netId, const std::stri
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -400,8 +398,8 @@ int32_t NetsysNativeServiceProxy::NetworkAddRoute(int32_t netId, const std::stri
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetworkRemoveRoute(int32_t netId, const std::string &interfaceName,
-                                                     const std::string &destination, const std::string &nextHop)
+int32_t NetsysNativeServiceProxy::NetworkRemoveRoute(
+    int32_t netId, const std::string& interfaceName, const std::string& destination, const std::string& nextHop)
 {
     NETNATIVE_LOGI("Begin to NetworkRemoveRoute");
     MessageParcel data;
@@ -423,8 +421,8 @@ int32_t NetsysNativeServiceProxy::NetworkRemoveRoute(int32_t netId, const std::s
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -432,7 +430,7 @@ int32_t NetsysNativeServiceProxy::NetworkRemoveRoute(int32_t netId, const std::s
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetworkAddRouteParcel(int32_t netId, const RouteInfoParcel &routeInfo)
+int32_t NetsysNativeServiceProxy::NetworkAddRouteParcel(int32_t netId, const RouteInfoParcel& routeInfo)
 {
     NETNATIVE_LOGI("Begin to NetworkAddRouteParcel");
     MessageParcel data;
@@ -454,8 +452,8 @@ int32_t NetsysNativeServiceProxy::NetworkAddRouteParcel(int32_t netId, const Rou
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE_PARCEL),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE_PARCEL), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -463,7 +461,7 @@ int32_t NetsysNativeServiceProxy::NetworkAddRouteParcel(int32_t netId, const Rou
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetworkRemoveRouteParcel(int32_t netId, const RouteInfoParcel &routeInfo)
+int32_t NetsysNativeServiceProxy::NetworkRemoveRouteParcel(int32_t netId, const RouteInfoParcel& routeInfo)
 {
     NETNATIVE_LOGI("Begin to NetworkRemoveRouteParcel");
     MessageParcel data;
@@ -485,8 +483,8 @@ int32_t NetsysNativeServiceProxy::NetworkRemoveRouteParcel(int32_t netId, const 
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE_PARCEL),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE_PARCEL), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -507,8 +505,8 @@ int32_t NetsysNativeServiceProxy::NetworkSetDefault(int32_t netId)
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_SET_DEFAULT),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_SET_DEFAULT), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -526,8 +524,8 @@ int32_t NetsysNativeServiceProxy::NetworkGetDefault()
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_GET_DEFAULT),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_GET_DEFAULT), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -545,8 +543,8 @@ int32_t NetsysNativeServiceProxy::NetworkClearDefault()
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_CLEAR_DEFAULT),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_CLEAR_DEFAULT), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -554,8 +552,8 @@ int32_t NetsysNativeServiceProxy::NetworkClearDefault()
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetProcSysNet(int32_t family, int32_t which, const std::string &ifname,
-                                                const std::string &parameter, std::string &value)
+int32_t NetsysNativeServiceProxy::GetProcSysNet(
+    int32_t family, int32_t which, const std::string& ifname, const std::string& parameter, std::string& value)
 {
     NETNATIVE_LOGI("Begin to GetSysProcNet");
     MessageParcel data;
@@ -577,8 +575,8 @@ int32_t NetsysNativeServiceProxy::GetProcSysNet(int32_t family, int32_t which, c
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_PROC_SYS_NET),
-        data, reply, option);
+    int result =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_PROC_SYS_NET), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -594,8 +592,8 @@ int32_t NetsysNativeServiceProxy::GetProcSysNet(int32_t family, int32_t which, c
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::SetProcSysNet(int32_t family, int32_t which, const std::string &ifname,
-                                                const std::string &parameter, std::string &value)
+int32_t NetsysNativeServiceProxy::SetProcSysNet(
+    int32_t family, int32_t which, const std::string& ifname, const std::string& parameter, std::string& value)
 {
     NETNATIVE_LOGI("Begin to SetSysProcNet");
     MessageParcel data;
@@ -619,8 +617,8 @@ int32_t NetsysNativeServiceProxy::SetProcSysNet(int32_t family, int32_t which, c
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_PROC_SYS_NET),
-        data, reply, option);
+    int result =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_PROC_SYS_NET), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -649,8 +647,8 @@ int32_t NetsysNativeServiceProxy::SetInternetPermission(uint32_t uid, uint8_t al
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_INTERNET_PERMISSION),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_INTERNET_PERMISSION), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -674,8 +672,8 @@ int32_t NetsysNativeServiceProxy::NetworkCreatePhysical(int32_t netId, int32_t p
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_CREATE_PHYSICAL),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_CREATE_PHYSICAL), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -696,8 +694,8 @@ int32_t NetsysNativeServiceProxy::NetworkCreateVirtual(int32_t netId, bool hasDn
     if (remote == nullptr) {
         return IPC_PROXY_NULL_INVOKER_ERR;
     }
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_CREATE_VIRTUAL), data,
-                                      reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_CREATE_VIRTUAL), data, reply, option);
     if (ERR_NONE != ret) {
         NETNATIVE_LOGE("NetworkCreateVirtual proxy SendRequest failed, error code: [%{public}d]", ret);
         return IPC_INVOKER_ERR;
@@ -709,7 +707,7 @@ int32_t NetsysNativeServiceProxy::NetworkCreateVirtual(int32_t netId, bool hasDn
     return result;
 }
 
-int32_t NetsysNativeServiceProxy::NetworkAddUids(int32_t netId, const std::vector<UidRange> &uidRanges)
+int32_t NetsysNativeServiceProxy::NetworkAddUids(int32_t netId, const std::vector<UidRange>& uidRanges)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteInt32(netId)) {
@@ -745,7 +743,7 @@ int32_t NetsysNativeServiceProxy::NetworkAddUids(int32_t netId, const std::vecto
     return result;
 }
 
-int32_t NetsysNativeServiceProxy::NetworkDelUids(int32_t netId, const std::vector<UidRange> &uidRanges)
+int32_t NetsysNativeServiceProxy::NetworkDelUids(int32_t netId, const std::vector<UidRange>& uidRanges)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteInt32(netId)) {
@@ -781,8 +779,8 @@ int32_t NetsysNativeServiceProxy::NetworkDelUids(int32_t netId, const std::vecto
     return result;
 }
 
-int32_t NetsysNativeServiceProxy::AddInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                                      int32_t prefixLength)
+int32_t NetsysNativeServiceProxy::AddInterfaceAddress(
+    const std::string& interfaceName, const std::string& addrString, int32_t prefixLength)
 {
     NETNATIVE_LOGI("Begin to AddInterfaceAddress");
     MessageParcel data;
@@ -793,14 +791,14 @@ int32_t NetsysNativeServiceProxy::AddInterfaceAddress(const std::string &interfa
 
     MessageParcel reply;
     MessageOption option;
-    Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_ADD_ADDRESS), data, reply,
-                          option);
+    Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_ADD_ADDRESS), data, reply, option);
 
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                                      int32_t prefixLength)
+int32_t NetsysNativeServiceProxy::DelInterfaceAddress(
+    const std::string& interfaceName, const std::string& addrString, int32_t prefixLength)
 {
     NETNATIVE_LOGI("Begin to DelInterfaceAddress");
     MessageParcel data;
@@ -811,8 +809,8 @@ int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string &interfa
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_DEL_ADDRESS),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_DEL_ADDRESS), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -820,8 +818,8 @@ int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string &interfa
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                                      int32_t prefixLength, const std::string &netCapabilities)
+int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string& interfaceName, const std::string& addrString,
+    int32_t prefixLength, const std::string& netCapabilities)
 {
     NETNATIVE_LOGI("Begin to DelInterfaceAddress");
     MessageParcel data;
@@ -832,8 +830,8 @@ int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string &interfa
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_DEL_ADDRESS),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_DEL_ADDRESS), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -841,7 +839,7 @@ int32_t NetsysNativeServiceProxy::DelInterfaceAddress(const std::string &interfa
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress)
+int32_t NetsysNativeServiceProxy::InterfaceSetIpAddress(const std::string& ifaceName, const std::string& ipAddress)
 {
     NETNATIVE_LOGI("Begin to InterfaceSetIpAddress");
     MessageParcel data;
@@ -853,8 +851,8 @@ int32_t NetsysNativeServiceProxy::InterfaceSetIpAddress(const std::string &iface
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_IP_ADDRESS),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_IP_ADDRESS), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -862,7 +860,7 @@ int32_t NetsysNativeServiceProxy::InterfaceSetIpAddress(const std::string &iface
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::InterfaceSetIffUp(const std::string &ifaceName)
+int32_t NetsysNativeServiceProxy::InterfaceSetIffUp(const std::string& ifaceName)
 {
     NETNATIVE_LOGI("Begin to InterfaceSetIffUp");
     MessageParcel data;
@@ -874,8 +872,8 @@ int32_t NetsysNativeServiceProxy::InterfaceSetIffUp(const std::string &ifaceName
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_IFF_UP),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_IFF_UP), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -883,8 +881,8 @@ int32_t NetsysNativeServiceProxy::InterfaceSetIffUp(const std::string &ifaceName
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetworkAddInterface(int32_t netId, const std::string &iface,
-                                                      NetBearType netBearerType)
+int32_t NetsysNativeServiceProxy::NetworkAddInterface(
+    int32_t netId, const std::string& iface, NetBearType netBearerType)
 {
     NETNATIVE_LOGI("Begin to NetworkAddInterface");
     MessageParcel data;
@@ -903,8 +901,8 @@ int32_t NetsysNativeServiceProxy::NetworkAddInterface(int32_t netId, const std::
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ADD_INTERFACE),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ADD_INTERFACE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -912,7 +910,7 @@ int32_t NetsysNativeServiceProxy::NetworkAddInterface(int32_t netId, const std::
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetworkRemoveInterface(int32_t netId, const std::string &iface)
+int32_t NetsysNativeServiceProxy::NetworkRemoveInterface(int32_t netId, const std::string& iface)
 {
     NETNATIVE_LOGI("Begin to NetworkRemoveInterface");
     MessageParcel data;
@@ -928,8 +926,8 @@ int32_t NetsysNativeServiceProxy::NetworkRemoveInterface(int32_t netId, const st
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_INTERFACE),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_INTERFACE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -950,8 +948,8 @@ int32_t NetsysNativeServiceProxy::NetworkDestroy(int32_t netId)
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_DESTROY),
-        data, reply, option);
+    int result =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_DESTROY), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -959,8 +957,8 @@ int32_t NetsysNativeServiceProxy::NetworkDestroy(int32_t netId)
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix,
-                                             const std::set<int32_t> &uids)
+int32_t NetsysNativeServiceProxy::CreateVnic(
+    uint16_t mtu, const std::string& tunAddr, int32_t prefix, const std::set<int32_t>& uids)
 {
     NETNATIVE_LOGI("Begin to CreateVnic");
     MessageParcel data;
@@ -984,7 +982,7 @@ int32_t NetsysNativeServiceProxy::CreateVnic(uint16_t mtu, const std::string &tu
         return NETMANAGER_ERR_READ_DATA_FAIL;
     }
 
-    for (const auto &uid: uids) {
+    for (const auto& uid : uids) {
         if (!data.WriteInt32(uid)) {
             return NETMANAGER_ERR_READ_DATA_FAIL;
         }
@@ -1020,7 +1018,7 @@ int32_t NetsysNativeServiceProxy::DestroyVnic()
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetFwmarkForNetwork(int32_t netId, MarkMaskParcel &markMaskParcel)
+int32_t NetsysNativeServiceProxy::GetFwmarkForNetwork(int32_t netId, MarkMaskParcel& markMaskParcel)
 {
     NETNATIVE_LOGI("Begin to GetFwmarkForNetwork");
     MessageParcel data;
@@ -1039,8 +1037,8 @@ int32_t NetsysNativeServiceProxy::GetFwmarkForNetwork(int32_t netId, MarkMaskPar
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_FWMARK_FOR_NETWORK),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_FWMARK_FOR_NETWORK), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1048,7 +1046,7 @@ int32_t NetsysNativeServiceProxy::GetFwmarkForNetwork(int32_t netId, MarkMaskPar
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::SetInterfaceConfig(const InterfaceConfigurationParcel &cfg)
+int32_t NetsysNativeServiceProxy::SetInterfaceConfig(const InterfaceConfigurationParcel& cfg)
 {
     NETNATIVE_LOGI("Begin to SetInterfaceConfig");
     MessageParcel data;
@@ -1073,15 +1071,15 @@ int32_t NetsysNativeServiceProxy::SetInterfaceConfig(const InterfaceConfiguratio
     }
     std::vector<std::string> vCflags;
     vCflags.assign(cfg.flags.begin(), cfg.flags.end());
-    NETNATIVE_LOGI("PROXY: SetInterfaceConfig Write flags String_SIZE: %{public}d",
-                   static_cast<int32_t>(vCflags.size()));
+    NETNATIVE_LOGI(
+        "PROXY: SetInterfaceConfig Write flags String_SIZE: %{public}d", static_cast<int32_t>(vCflags.size()));
     for (std::vector<std::string>::iterator it = vCflags.begin(); it != vCflags.end(); ++it) {
         data.WriteString(*it);
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_CONFIG),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_SET_CONFIG), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1089,7 +1087,7 @@ int32_t NetsysNativeServiceProxy::SetInterfaceConfig(const InterfaceConfiguratio
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetInterfaceConfig(InterfaceConfigurationParcel &cfg)
+int32_t NetsysNativeServiceProxy::GetInterfaceConfig(InterfaceConfigurationParcel& cfg)
 {
     NETNATIVE_LOGI("Begin to GetInterfaceConfig");
     MessageParcel data;
@@ -1104,8 +1102,8 @@ int32_t NetsysNativeServiceProxy::GetInterfaceConfig(InterfaceConfigurationParce
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_GET_CONFIG),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_GET_CONFIG), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1132,7 +1130,7 @@ int32_t NetsysNativeServiceProxy::GetInterfaceConfig(InterfaceConfigurationParce
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::InterfaceGetList(std::vector<std::string> &ifaces)
+int32_t NetsysNativeServiceProxy::InterfaceGetList(std::vector<std::string>& ifaces)
 {
     NETNATIVE_LOGI("NetsysNativeServiceProxy Begin to InterfaceGetList");
     MessageParcel data;
@@ -1143,8 +1141,8 @@ int32_t NetsysNativeServiceProxy::InterfaceGetList(std::vector<std::string> &ifa
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_GET_LIST),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_INTERFACE_GET_LIST), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1166,7 +1164,7 @@ int32_t NetsysNativeServiceProxy::InterfaceGetList(std::vector<std::string> &ifa
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::StartDhcpClient(const std::string &iface, bool bIpv6)
+int32_t NetsysNativeServiceProxy::StartDhcpClient(const std::string& iface, bool bIpv6)
 {
     NETNATIVE_LOGI("Begin to StartDhcpClient");
     MessageParcel data;
@@ -1183,8 +1181,8 @@ int32_t NetsysNativeServiceProxy::StartDhcpClient(const std::string &iface, bool
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_START_DHCP_CLIENT),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_START_DHCP_CLIENT), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1194,7 +1192,7 @@ int32_t NetsysNativeServiceProxy::StartDhcpClient(const std::string &iface, bool
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::StopDhcpClient(const std::string &iface, bool bIpv6)
+int32_t NetsysNativeServiceProxy::StopDhcpClient(const std::string& iface, bool bIpv6)
 {
     NETNATIVE_LOGI("Begin to StopDhcpClient");
     MessageParcel data;
@@ -1223,7 +1221,7 @@ int32_t NetsysNativeServiceProxy::StopDhcpClient(const std::string &iface, bool 
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::StartDhcpService(const std::string &iface, const std::string &ipv4addr)
+int32_t NetsysNativeServiceProxy::StartDhcpService(const std::string& iface, const std::string& ipv4addr)
 {
     NETNATIVE_LOGI("Begin to StartDhcpService");
     MessageParcel data;
@@ -1240,8 +1238,8 @@ int32_t NetsysNativeServiceProxy::StartDhcpService(const std::string &iface, con
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_START_DHCP_SERVICE),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_START_DHCP_SERVICE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1251,7 +1249,7 @@ int32_t NetsysNativeServiceProxy::StartDhcpService(const std::string &iface, con
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::StopDhcpService(const std::string &iface)
+int32_t NetsysNativeServiceProxy::StopDhcpService(const std::string& iface)
 {
     NETNATIVE_LOGI("Begin to StopDhcpService");
     MessageParcel data;
@@ -1264,8 +1262,8 @@ int32_t NetsysNativeServiceProxy::StopDhcpService(const std::string &iface)
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_STOP_DHCP_SERVICE),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_STOP_DHCP_SERVICE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1275,7 +1273,7 @@ int32_t NetsysNativeServiceProxy::StopDhcpService(const std::string &iface)
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::IpEnableForwarding(const std::string &requestor)
+int32_t NetsysNativeServiceProxy::IpEnableForwarding(const std::string& requestor)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(requestor)) {
@@ -1284,8 +1282,8 @@ int32_t NetsysNativeServiceProxy::IpEnableForwarding(const std::string &requesto
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPENABLE_FORWARDING),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPENABLE_FORWARDING), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1295,7 +1293,7 @@ int32_t NetsysNativeServiceProxy::IpEnableForwarding(const std::string &requesto
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::IpDisableForwarding(const std::string &requestor)
+int32_t NetsysNativeServiceProxy::IpDisableForwarding(const std::string& requestor)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(requestor)) {
@@ -1304,8 +1302,8 @@ int32_t NetsysNativeServiceProxy::IpDisableForwarding(const std::string &request
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPDISABLE_FORWARDING),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPDISABLE_FORWARDING), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1315,7 +1313,7 @@ int32_t NetsysNativeServiceProxy::IpDisableForwarding(const std::string &request
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::EnableNat(const std::string &downstreamIface, const std::string &upstreamIface)
+int32_t NetsysNativeServiceProxy::EnableNat(const std::string& downstreamIface, const std::string& upstreamIface)
 {
     MessageParcel data;
     if (!WriteNatDataToMessage(data, downstreamIface, upstreamIface)) {
@@ -1324,8 +1322,8 @@ int32_t NetsysNativeServiceProxy::EnableNat(const std::string &downstreamIface, 
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_ENABLE_NAT),
-        data, reply, option);
+    int result =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_ENABLE_NAT), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1335,7 +1333,7 @@ int32_t NetsysNativeServiceProxy::EnableNat(const std::string &downstreamIface, 
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::DisableNat(const std::string &downstreamIface, const std::string &upstreamIface)
+int32_t NetsysNativeServiceProxy::DisableNat(const std::string& downstreamIface, const std::string& upstreamIface)
 {
     MessageParcel data;
     if (!WriteNatDataToMessage(data, downstreamIface, upstreamIface)) {
@@ -1344,8 +1342,8 @@ int32_t NetsysNativeServiceProxy::DisableNat(const std::string &downstreamIface,
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DISABLE_NAT),
-        data, reply, option);
+    int result =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DISABLE_NAT), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1355,7 +1353,7 @@ int32_t NetsysNativeServiceProxy::DisableNat(const std::string &downstreamIface,
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::IpfwdAddInterfaceForward(const std::string &fromIface, const std::string &toIface)
+int32_t NetsysNativeServiceProxy::IpfwdAddInterfaceForward(const std::string& fromIface, const std::string& toIface)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(fromIface) || !data.WriteString(toIface)) {
@@ -1364,8 +1362,8 @@ int32_t NetsysNativeServiceProxy::IpfwdAddInterfaceForward(const std::string &fr
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPFWD_ADD_INTERFACE_FORWARD),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPFWD_ADD_INTERFACE_FORWARD), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1375,7 +1373,7 @@ int32_t NetsysNativeServiceProxy::IpfwdAddInterfaceForward(const std::string &fr
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::IpfwdRemoveInterfaceForward(const std::string &fromIface, const std::string &toIface)
+int32_t NetsysNativeServiceProxy::IpfwdRemoveInterfaceForward(const std::string& fromIface, const std::string& toIface)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(fromIface) || !data.WriteString(toIface)) {
@@ -1384,9 +1382,8 @@ int32_t NetsysNativeServiceProxy::IpfwdRemoveInterfaceForward(const std::string 
 
     MessageParcel reply;
     MessageOption option;
-    int result =
-        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPFWD_REMOVE_INTERFACE_FORWARD),
-            data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_IPFWD_REMOVE_INTERFACE_FORWARD), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1414,8 +1411,8 @@ int32_t NetsysNativeServiceProxy::BandwidthEnableDataSaver(bool enable)
     if (remote == nullptr) {
         return IPC_PROXY_NULL_INVOKER_ERR;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_BANDWIDTH_ENABLE_DATA_SAVER),
-                                        data, reply, option);
+    int32_t error = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_BANDWIDTH_ENABLE_DATA_SAVER), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1424,7 +1421,7 @@ int32_t NetsysNativeServiceProxy::BandwidthEnableDataSaver(bool enable)
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::BandwidthSetIfaceQuota(const std::string &ifName, int64_t bytes)
+int32_t NetsysNativeServiceProxy::BandwidthSetIfaceQuota(const std::string& ifName, int64_t bytes)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1446,8 +1443,8 @@ int32_t NetsysNativeServiceProxy::BandwidthSetIfaceQuota(const std::string &ifNa
     if (remote == nullptr) {
         return IPC_PROXY_NULL_INVOKER_ERR;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_BANDWIDTH_SET_IFACE_QUOTA),
-                                        data, reply, option);
+    int32_t error = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_BANDWIDTH_SET_IFACE_QUOTA), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1456,7 +1453,7 @@ int32_t NetsysNativeServiceProxy::BandwidthSetIfaceQuota(const std::string &ifNa
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::BandwidthRemoveIfaceQuota(const std::string &ifName)
+int32_t NetsysNativeServiceProxy::BandwidthRemoveIfaceQuota(const std::string& ifName)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1474,8 +1471,8 @@ int32_t NetsysNativeServiceProxy::BandwidthRemoveIfaceQuota(const std::string &i
     if (remote == nullptr) {
         return IPC_PROXY_NULL_INVOKER_ERR;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_IFACE_QUOTA),
-                                        data, reply, option);
+    int32_t error = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_IFACE_QUOTA), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1508,7 +1505,7 @@ int32_t NetsysNativeServiceProxy::BandwidthRemoveAllowedList(uint32_t uid)
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t> &uids)
+int32_t NetsysNativeServiceProxy::FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t>& uids)
 {
     MessageParcel data;
     uint32_t uidSize = uids.size();
@@ -1548,7 +1545,7 @@ int32_t NetsysNativeServiceProxy::FirewallSetUidsAllowedListChain(uint32_t chain
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t> &uids)
+int32_t NetsysNativeServiceProxy::FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t>& uids)
 {
     MessageParcel data;
     uint32_t uidSize = uids.size();
@@ -1610,8 +1607,8 @@ int32_t NetsysNativeServiceProxy::FirewallEnableChain(uint32_t chain, bool enabl
     if (remote == nullptr) {
         return IPC_PROXY_NULL_INVOKER_ERR;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_FIREWALL_ENABLE_CHAIN), data,
-                                        reply, option);
+    int32_t error = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_FIREWALL_ENABLE_CHAIN), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1620,8 +1617,8 @@ int32_t NetsysNativeServiceProxy::FirewallEnableChain(uint32_t chain, bool enabl
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t> &uids,
-                                                     uint32_t firewallRule)
+int32_t NetsysNativeServiceProxy::FirewallSetUidRule(
+    uint32_t chain, const std::vector<uint32_t>& uids, uint32_t firewallRule)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1647,8 +1644,8 @@ int32_t NetsysNativeServiceProxy::FirewallSetUidRule(uint32_t chain, const std::
     if (remote == nullptr) {
         return IPC_PROXY_NULL_INVOKER_ERR;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_FIREWALL_SET_UID_RULE), data,
-                                        reply, option);
+    int32_t error = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_FIREWALL_SET_UID_RULE), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1687,8 +1684,8 @@ int32_t NetsysNativeServiceProxy::StartDnsProxyListen()
 
     MessageParcel reply;
     MessageOption option;
-    int32_t error = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_START_DNS_PROXY_LISTEN),
-                                          data, reply, option);
+    int32_t error = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_START_DNS_PROXY_LISTEN), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;
@@ -1705,8 +1702,8 @@ int32_t NetsysNativeServiceProxy::StopDnsProxyListen()
 
     MessageParcel reply;
     MessageOption option;
-    int32_t error = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_STOP_DNS_PROXY_LISTEN),
-                                          data, reply, option);
+    int32_t error = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_STOP_DNS_PROXY_LISTEN), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed, error code: [%{public}d]", error);
         return error;
@@ -1714,8 +1711,8 @@ int32_t NetsysNativeServiceProxy::StopDnsProxyListen()
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::GetNetworkSharingTraffic(const std::string &downIface, const std::string &upIface,
-                                                           NetworkSharingTraffic &traffic)
+int32_t NetsysNativeServiceProxy::GetNetworkSharingTraffic(
+    const std::string& downIface, const std::string& upIface, NetworkSharingTraffic& traffic)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1730,8 +1727,8 @@ int32_t NetsysNativeServiceProxy::GetNetworkSharingTraffic(const std::string &do
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_SHARING_NETWORK_TRAFFIC),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_SHARING_NETWORK_TRAFFIC), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -1749,7 +1746,7 @@ int32_t NetsysNativeServiceProxy::GetNetworkSharingTraffic(const std::string &do
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::GetTotalStats(uint64_t &stats, uint32_t type)
+int32_t NetsysNativeServiceProxy::GetTotalStats(uint64_t& stats, uint32_t type)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1760,8 +1757,8 @@ int32_t NetsysNativeServiceProxy::GetTotalStats(uint64_t &stats, uint32_t type)
     }
     MessageParcel reply;
     MessageOption option;
-    if (ERR_NONE != Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_TOTAL_STATS), data,
-                                          reply, option)) {
+    if (ERR_NONE != Remote()->SendRequest(
+                        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_TOTAL_STATS), data, reply, option)) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
     }
@@ -1783,7 +1780,7 @@ int32_t NetsysNativeServiceProxy::GetTotalStats(uint64_t &stats, uint32_t type)
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceProxy::GetUidStats(uint64_t &stats, uint32_t type, uint32_t uid)
+int32_t NetsysNativeServiceProxy::GetUidStats(uint64_t& stats, uint32_t type, uint32_t uid)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1821,7 +1818,7 @@ int32_t NetsysNativeServiceProxy::GetUidStats(uint64_t &stats, uint32_t type, ui
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceProxy::GetIfaceStats(uint64_t &stats, uint32_t type, const std::string &interfaceName)
+int32_t NetsysNativeServiceProxy::GetIfaceStats(uint64_t& stats, uint32_t type, const std::string& interfaceName)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1835,8 +1832,8 @@ int32_t NetsysNativeServiceProxy::GetIfaceStats(uint64_t &stats, uint32_t type, 
     }
     MessageParcel reply;
     MessageOption option;
-    if (ERR_NONE != Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_IFACE_STATS), data,
-                                          reply, option)) {
+    if (ERR_NONE != Remote()->SendRequest(
+                        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_IFACE_STATS), data, reply, option)) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
     }
@@ -1859,7 +1856,7 @@ int32_t NetsysNativeServiceProxy::GetIfaceStats(uint64_t &stats, uint32_t type, 
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceProxy::GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats)
+int32_t NetsysNativeServiceProxy::GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1867,10 +1864,8 @@ int32_t NetsysNativeServiceProxy::GetAllSimStatsInfo(std::vector<OHOS::NetManage
     }
     MessageParcel reply;
     MessageOption option;
-    auto result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_ALL_SIM_STATS_INFO),
-                                        data,
-                                        reply,
-                                        option);
+    auto result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_ALL_SIM_STATS_INFO), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1904,8 +1899,8 @@ int32_t NetsysNativeServiceProxy::DeleteSimStatsInfo(uint32_t uid)
     }
     MessageParcel reply;
     MessageOption option;
-    auto result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DELETE_SIM_STATS_INFO),
-                                        data, reply, option);
+    auto result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DELETE_SIM_STATS_INFO), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1922,7 +1917,7 @@ int32_t NetsysNativeServiceProxy::DeleteSimStatsInfo(uint32_t uid)
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceProxy::GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats)
+int32_t NetsysNativeServiceProxy::GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -1930,8 +1925,8 @@ int32_t NetsysNativeServiceProxy::GetAllStatsInfo(std::vector<OHOS::NetManagerSt
     }
     MessageParcel reply;
     MessageOption option;
-    if (ERR_NONE != Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_ALL_STATS_INFO), data,
-                                          reply, option)) {
+    if (ERR_NONE != Remote()->SendRequest(
+                        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_ALL_STATS_INFO), data, reply, option)) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
     }
@@ -1964,8 +1959,8 @@ int32_t NetsysNativeServiceProxy::DeleteStatsInfo(uint32_t uid)
     }
     MessageParcel reply;
     MessageOption option;
-    auto result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DELETE_STATS_INFO), data,
-                                        reply, option);
+    auto result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DELETE_STATS_INFO), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -1982,8 +1977,8 @@ int32_t NetsysNativeServiceProxy::DeleteStatsInfo(uint32_t uid)
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceProxy::SetIptablesCommandForRes(const std::string &cmd, std::string &respond,
-                                                           IptablesType ipType)
+int32_t NetsysNativeServiceProxy::SetIptablesCommandForRes(
+    const std::string& cmd, std::string& respond, IptablesType ipType)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -2001,8 +1996,8 @@ int32_t NetsysNativeServiceProxy::SetIptablesCommandForRes(const std::string &cm
         NETNATIVE_LOGE("SetIptablesCommandForRes Remote pointer is null");
         return ERR_FLATTEN_OBJECT;
     }
-    int32_t error = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_IPTABLES_CMD_FOR_RES),
-                                          data, reply, option);
+    int32_t error = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_IPTABLES_CMD_FOR_RES), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("SetIptablesCommandForRes proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -2048,8 +2043,8 @@ int32_t NetsysNativeServiceProxy::DealBandwidth(uint32_t uid, uint32_t code)
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::NetDiagPingHost(const NetDiagPingOption &pingOption,
-                                                  const sptr<INetDiagCallback> &callback)
+int32_t NetsysNativeServiceProxy::NetDiagPingHost(
+    const NetDiagPingOption& pingOption, const sptr<INetDiagCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to NetDiagPingHost");
     if (callback == nullptr) {
@@ -2075,8 +2070,8 @@ int32_t NetsysNativeServiceProxy::NetDiagPingHost(const NetDiagPingOption &pingO
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_PING_HOST),
-        data, reply, option);
+    int result =
+        remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_PING_HOST), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2089,7 +2084,7 @@ int32_t NetsysNativeServiceProxy::NetDiagPingHost(const NetDiagPingOption &pingO
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::NetDiagGetRouteTable(std::list<NetDiagRouteTable> &routeTables)
+int32_t NetsysNativeServiceProxy::NetDiagGetRouteTable(std::list<NetDiagRouteTable>& routeTables)
 {
     NETNATIVE_LOGI("Begin to NetDiagGetRouteTable");
     MessageParcel data;
@@ -2104,8 +2099,8 @@ int32_t NetsysNativeServiceProxy::NetDiagGetRouteTable(std::list<NetDiagRouteTab
 
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_GET_ROUTE_TABLE),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_GET_ROUTE_TABLE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2135,7 +2130,7 @@ int32_t NetsysNativeServiceProxy::NetDiagGetRouteTable(std::list<NetDiagRouteTab
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::NetDiagGetSocketsInfo(NetDiagProtocolType socketType, NetDiagSocketsInfo &socketsInfo)
+int32_t NetsysNativeServiceProxy::NetDiagGetSocketsInfo(NetDiagProtocolType socketType, NetDiagSocketsInfo& socketsInfo)
 {
     NETNATIVE_LOGI("Begin to NetDiagGetSocketsInfo");
     MessageParcel data;
@@ -2153,8 +2148,8 @@ int32_t NetsysNativeServiceProxy::NetDiagGetSocketsInfo(NetDiagProtocolType sock
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_GET_SOCKETS_INFO),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_GET_SOCKETS_INFO), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2174,8 +2169,8 @@ int32_t NetsysNativeServiceProxy::NetDiagGetSocketsInfo(NetDiagProtocolType sock
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::NetDiagGetInterfaceConfig(std::list<NetDiagIfaceConfig> &configs,
-                                                            const std::string &ifaceName)
+int32_t NetsysNativeServiceProxy::NetDiagGetInterfaceConfig(
+    std::list<NetDiagIfaceConfig>& configs, const std::string& ifaceName)
 {
     NETNATIVE_LOGI("Begin to NetDiagGetInterfaceConfig");
     MessageParcel data;
@@ -2193,8 +2188,8 @@ int32_t NetsysNativeServiceProxy::NetDiagGetInterfaceConfig(std::list<NetDiagIfa
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_GET_IFACE_CONFIG),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_GET_IFACE_CONFIG), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2224,8 +2219,8 @@ int32_t NetsysNativeServiceProxy::NetDiagGetInterfaceConfig(std::list<NetDiagIfa
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::NetDiagUpdateInterfaceConfig(const NetDiagIfaceConfig &config,
-                                                               const std::string &ifaceName, bool add)
+int32_t NetsysNativeServiceProxy::NetDiagUpdateInterfaceConfig(
+    const NetDiagIfaceConfig& config, const std::string& ifaceName, bool add)
 {
     NETNATIVE_LOGI("Begin to NetDiagUpdateInterfaceConfig");
     MessageParcel data;
@@ -2249,8 +2244,8 @@ int32_t NetsysNativeServiceProxy::NetDiagUpdateInterfaceConfig(const NetDiagIfac
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_UPDATE_IFACE_CONFIG),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_UPDATE_IFACE_CONFIG), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2263,7 +2258,7 @@ int32_t NetsysNativeServiceProxy::NetDiagUpdateInterfaceConfig(const NetDiagIfac
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up)
+int32_t NetsysNativeServiceProxy::NetDiagSetInterfaceActiveState(const std::string& ifaceName, bool up)
 {
     NETNATIVE_LOGI("Begin to NetDiagSetInterfaceActiveState");
     MessageParcel data;
@@ -2284,8 +2279,8 @@ int32_t NetsysNativeServiceProxy::NetDiagSetInterfaceActiveState(const std::stri
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_SET_IFACE_ACTIVE_STATE),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETDIAG_SET_IFACE_ACTIVE_STATE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2298,8 +2293,8 @@ int32_t NetsysNativeServiceProxy::NetDiagSetInterfaceActiveState(const std::stri
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                               const std::string &ifName)
+int32_t NetsysNativeServiceProxy::AddStaticArp(
+    const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(ipAddr) || !data.WriteString(macAddr) ||
@@ -2314,8 +2309,8 @@ int32_t NetsysNativeServiceProxy::AddStaticArp(const std::string &ipAddr, const 
         NETNATIVE_LOGE("AddStaticArp Remote is null");
         return ERR_FLATTEN_OBJECT;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_ADD_STATIC_ARP),
-                                        data, reply, option);
+    int32_t error =
+        remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_ADD_STATIC_ARP), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("AddStaticArp proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -2328,8 +2323,8 @@ int32_t NetsysNativeServiceProxy::AddStaticArp(const std::string &ipAddr, const 
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                               const std::string &ifName)
+int32_t NetsysNativeServiceProxy::DelStaticArp(
+    const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data) || !data.WriteString(ipAddr) || !data.WriteString(macAddr) ||
@@ -2344,8 +2339,8 @@ int32_t NetsysNativeServiceProxy::DelStaticArp(const std::string &ipAddr, const 
         NETNATIVE_LOGE("DelStaticArp Remote is null");
         return ERR_FLATTEN_OBJECT;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DEL_STATIC_ARP),
-                                        data, reply, option);
+    int32_t error =
+        remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DEL_STATIC_ARP), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("DelStaticArp proxy SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -2359,7 +2354,7 @@ int32_t NetsysNativeServiceProxy::DelStaticArp(const std::string &ipAddr, const 
 }
 
 int32_t NetsysNativeServiceProxy::RegisterDnsResultCallback(
-    const sptr<OHOS::NetsysNative::INetDnsResultCallback> &callback, uint32_t timeStep)
+    const sptr<OHOS::NetsysNative::INetDnsResultCallback>& callback, uint32_t timeStep)
 {
     NETNATIVE_LOGI("Begin to RegisterDnsResultCallback");
     if (callback == nullptr) {
@@ -2384,8 +2379,8 @@ int32_t NetsysNativeServiceProxy::RegisterDnsResultCallback(
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_REGISTER_DNS_RESULT_LISTENER),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_REGISTER_DNS_RESULT_LISTENER), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2399,7 +2394,7 @@ int32_t NetsysNativeServiceProxy::RegisterDnsResultCallback(
 }
 
 int32_t NetsysNativeServiceProxy::UnregisterDnsResultCallback(
-    const sptr<OHOS::NetsysNative::INetDnsResultCallback> &callback)
+    const sptr<OHOS::NetsysNative::INetDnsResultCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to UnregisterDnsResultCallback");
     if (callback == nullptr) {
@@ -2421,8 +2416,8 @@ int32_t NetsysNativeServiceProxy::UnregisterDnsResultCallback(
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_RESULT_LISTENER),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_RESULT_LISTENER), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2436,7 +2431,7 @@ int32_t NetsysNativeServiceProxy::UnregisterDnsResultCallback(
 }
 
 int32_t NetsysNativeServiceProxy::RegisterDnsHealthCallback(
-    const sptr<OHOS::NetsysNative::INetDnsHealthCallback> &callback)
+    const sptr<OHOS::NetsysNative::INetDnsHealthCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to RegisterDnsHealthCallback");
     if (callback == nullptr) {
@@ -2458,8 +2453,8 @@ int32_t NetsysNativeServiceProxy::RegisterDnsHealthCallback(
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_REGISTER_DNS_HEALTH_LISTENER),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_REGISTER_DNS_HEALTH_LISTENER), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2473,7 +2468,7 @@ int32_t NetsysNativeServiceProxy::RegisterDnsHealthCallback(
 }
 
 int32_t NetsysNativeServiceProxy::UnregisterDnsHealthCallback(
-    const sptr<OHOS::NetsysNative::INetDnsHealthCallback> &callback)
+    const sptr<OHOS::NetsysNative::INetDnsHealthCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to UnregisterDnsHealthCallback");
     if (callback == nullptr) {
@@ -2495,8 +2490,8 @@ int32_t NetsysNativeServiceProxy::UnregisterDnsHealthCallback(
     }
     MessageParcel reply;
     MessageOption option;
-    int result = remote->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_HEALTH_LISTENER),
-        data, reply, option);
+    int result = remote->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_HEALTH_LISTENER), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2509,7 +2504,7 @@ int32_t NetsysNativeServiceProxy::UnregisterDnsHealthCallback(
     return ret;
 }
 
-int32_t NetsysNativeServiceProxy::GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie)
+int32_t NetsysNativeServiceProxy::GetCookieStats(uint64_t& stats, uint32_t type, uint64_t cookie)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -2523,8 +2518,8 @@ int32_t NetsysNativeServiceProxy::GetCookieStats(uint64_t &stats, uint32_t type,
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t res = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_COOKIE_STATS),
-                                        data, reply, option);
+    int32_t res =
+        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_COOKIE_STATS), data, reply, option);
     if (res != ERR_NONE) {
         NETNATIVE_LOGE("GetCookieStats SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -2552,8 +2547,8 @@ int32_t NetsysNativeServiceProxy::GetNetworkSharingType(std::set<uint32_t>& shar
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_NETWORK_SHARING_TYPE),
-                                        data, reply, option);
+    int32_t ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_GET_NETWORK_SHARING_TYPE), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("GetNetworkSharingType SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -2597,8 +2592,8 @@ int32_t NetsysNativeServiceProxy::UpdateNetworkSharingType(uint32_t type, bool i
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UPDATE_NETWORK_SHARING_TYPE),
-                                        data, reply, option);
+    int32_t ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_UPDATE_NETWORK_SHARING_TYPE), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("UpdateNetworkSharingType SendRequest failed");
         return ERR_FLATTEN_OBJECT;
@@ -2614,12 +2609,11 @@ int32_t NetsysNativeServiceProxy::UpdateNetworkSharingType(uint32_t type, bool i
 }
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-int32_t NetsysNativeServiceProxy::SetFirewallRules(NetFirewallRuleType type,
-                                                   const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
-                                                   bool isFinish)
+int32_t NetsysNativeServiceProxy::SetFirewallRules(
+    NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish)
 {
-    NETNATIVE_LOGI("NetsysNativeServiceProxy::SetFirewallRules: ruleList size=%{public}zu type=%{public}d",
-                   ruleList.size(), type);
+    NETNATIVE_LOGI(
+        "NetsysNativeServiceProxy::SetFirewallRules: ruleList size=%{public}zu type=%{public}d", ruleList.size(), type);
     auto it = ruleList.begin();
     uint32_t pageSize = type == NetFirewallRuleType::RULE_IP ? FIREWALL_IPC_IP_RULE_PAGE_SIZE : FIREWALL_RULE_SIZE_MAX;
     uint32_t offset = 0;
@@ -2647,8 +2641,8 @@ int32_t NetsysNativeServiceProxy::SetFirewallRules(NetFirewallRuleType type,
         }
         MessageParcel reply;
         MessageOption option;
-        int32_t ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_SET_RULES),
-                                            data, reply, option);
+        int32_t ret = Remote()->SendRequest(
+            static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_SET_RULES), data, reply, option);
         if (ret != ERR_NONE) {
             NETNATIVE_LOGE("SetFirewallRules SendRequest failed");
             return ret;
@@ -2660,8 +2654,8 @@ int32_t NetsysNativeServiceProxy::SetFirewallRules(NetFirewallRuleType type,
 
 int32_t NetsysNativeServiceProxy::SetFirewallDefaultAction(FirewallRuleAction inDefault, FirewallRuleAction outDefault)
 {
-    NETNATIVE_LOGI("NetsysNativeServiceProxy::SetFirewallDefaultAction in=%{public}d out=%{public}d", inDefault,
-                   outDefault);
+    NETNATIVE_LOGI(
+        "NetsysNativeServiceProxy::SetFirewallDefaultAction in=%{public}d out=%{public}d", inDefault, outDefault);
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
         return ERR_FLATTEN_OBJECT;
@@ -2718,8 +2712,8 @@ int32_t NetsysNativeServiceProxy::ClearFirewallRules(NetFirewallRuleType type)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_CLEAR_RULES),
-        data, reply, option);
+    int32_t ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_CLEAR_RULES), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("ClearFirewallRules SendRequest failed");
         return ret;
@@ -2728,7 +2722,7 @@ int32_t NetsysNativeServiceProxy::ClearFirewallRules(NetFirewallRuleType type)
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetsysNativeServiceProxy::RegisterNetFirewallCallback(const sptr<INetFirewallCallback> &callback)
+int32_t NetsysNativeServiceProxy::RegisterNetFirewallCallback(const sptr<INetFirewallCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to RegisterFirewallCallback");
     if (callback == nullptr) {
@@ -2744,8 +2738,8 @@ int32_t NetsysNativeServiceProxy::RegisterNetFirewallCallback(const sptr<INetFir
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_REGISTER), data,
-        reply, option);
+    int32_t ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_REGISTER), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("RegisterFirewallCallback SendRequest failed");
         return ret;
@@ -2754,7 +2748,7 @@ int32_t NetsysNativeServiceProxy::RegisterNetFirewallCallback(const sptr<INetFir
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetsysNativeServiceProxy::UnRegisterNetFirewallCallback(const sptr<INetFirewallCallback> &callback)
+int32_t NetsysNativeServiceProxy::UnRegisterNetFirewallCallback(const sptr<INetFirewallCallback>& callback)
 {
     NETNATIVE_LOGI("Begin to UnRegisterNetFirewallCallback");
     if (callback == nullptr) {
@@ -2770,8 +2764,8 @@ int32_t NetsysNativeServiceProxy::UnRegisterNetFirewallCallback(const sptr<INetF
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_UNREGISTER),
-        data, reply, option);
+    int32_t ret = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NET_FIREWALL_UNREGISTER), data, reply, option);
     if (ret != ERR_NONE) {
         NETNATIVE_LOGE("UnRegisterNetFirewallCallback SendRequest failed");
         return ret;
@@ -2781,7 +2775,7 @@ int32_t NetsysNativeServiceProxy::UnRegisterNetFirewallCallback(const sptr<INetF
 }
 #endif
 
-int32_t NetsysNativeServiceProxy::SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on)
+int32_t NetsysNativeServiceProxy::SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on)
 {
     NETNATIVE_LOGI("Begin to SetIpv6PrivacyExtensions");
     MessageParcel data;
@@ -2797,9 +2791,8 @@ int32_t NetsysNativeServiceProxy::SetIpv6PrivacyExtensions(const std::string &in
 
     MessageParcel reply;
     MessageOption option;
-    int result =
-        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_SET_IPV6_PRIVCAY_EXTENSION),
-            data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_SET_IPV6_PRIVCAY_EXTENSION), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2807,7 +2800,7 @@ int32_t NetsysNativeServiceProxy::SetIpv6PrivacyExtensions(const std::string &in
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::SetEnableIpv6(const std::string &interfaceName, const uint32_t on)
+int32_t NetsysNativeServiceProxy::SetEnableIpv6(const std::string& interfaceName, const uint32_t on)
 {
     NETNATIVE_LOGI("Begin to SetEnableIpv6");
     MessageParcel data;
@@ -2823,8 +2816,8 @@ int32_t NetsysNativeServiceProxy::SetEnableIpv6(const std::string &interfaceName
 
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ENABLE_IPV6),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NETWORK_ENABLE_IPV6), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2832,8 +2825,8 @@ int32_t NetsysNativeServiceProxy::SetEnableIpv6(const std::string &interfaceName
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::SetNetworkAccessPolicy(uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag,
-                                                         bool isBroker)
+int32_t NetsysNativeServiceProxy::SetNetworkAccessPolicy(
+    uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag, bool isBroker)
 {
     NETNATIVE_LOGI("SetNetworkAccessPolicy");
     MessageParcel data;
@@ -2862,8 +2855,8 @@ int32_t NetsysNativeServiceProxy::SetNetworkAccessPolicy(uint32_t uid, NetworkAc
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_NETWORK_ACCESS_POLICY),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_NETWORK_ACCESS_POLICY), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2885,8 +2878,8 @@ int32_t NetsysNativeServiceProxy::DeleteNetworkAccessPolicy(uint32_t uid)
     }
     MessageParcel reply;
     MessageOption option;
-    int result = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DEL_NETWORK_ACCESS_POLICY),
-        data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_DEL_NETWORK_ACCESS_POLICY), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2904,8 +2897,7 @@ int32_t NetsysNativeServiceProxy::ClearFirewallAllRules()
 
     MessageParcel reply;
     MessageOption option;
-    Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_CLEAR_FIREWALL_RULE), data, reply,
-                          option);
+    Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_CLEAR_FIREWALL_RULE), data, reply, option);
 
     return reply.ReadInt32();
 }
@@ -2931,9 +2923,8 @@ int32_t NetsysNativeServiceProxy::NotifyNetBearerTypeChange(std::set<NetBearType
 
     MessageParcel reply;
     MessageOption option;
-    int result =
-        Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NOTIFY_NETWORK_BEARER_TYPE_CHANGE),
-            data, reply, option);
+    int result = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_NOTIFY_NETWORK_BEARER_TYPE_CHANGE), data, reply, option);
     if (result != ERR_NONE) {
         NETNATIVE_LOGE("SendRequest failed, error code: [%{public}d]", result);
         return IPC_INVOKER_ERR;
@@ -2941,8 +2932,8 @@ int32_t NetsysNativeServiceProxy::NotifyNetBearerTypeChange(std::set<NetBearType
     return reply.ReadInt32();
 }
 
-int32_t NetsysNativeServiceProxy::StartClat(const std::string &interfaceName, int32_t netId,
-                                            const std::string &nat64PrefixStr)
+int32_t NetsysNativeServiceProxy::StartClat(
+    const std::string& interfaceName, int32_t netId, const std::string& nat64PrefixStr)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -2978,7 +2969,7 @@ int32_t NetsysNativeServiceProxy::StartClat(const std::string &interfaceName, in
     return result;
 }
 
-int32_t NetsysNativeServiceProxy::StopClat(const std::string &interfaceName)
+int32_t NetsysNativeServiceProxy::StopClat(const std::string& interfaceName)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -3008,7 +2999,7 @@ int32_t NetsysNativeServiceProxy::StopClat(const std::string &interfaceName)
     return result;
 }
 
-int32_t NetsysNativeServiceProxy::SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status)
+int32_t NetsysNativeServiceProxy::SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -3035,8 +3026,8 @@ int32_t NetsysNativeServiceProxy::SetNicTrafficAllowed(const std::vector<std::st
         NETNATIVE_LOGE("SetNicTrafficAllowed remote pointer is null");
         return ERR_FLATTEN_OBJECT;
     }
-    int32_t error = Remote()->SendRequest(static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_NIC_TRAFFIC_ALLOWED),
-        data, reply, option);
+    int32_t error = Remote()->SendRequest(
+        static_cast<uint32_t>(NetsysInterfaceCode::NETSYS_SET_NIC_TRAFFIC_ALLOWED), data, reply, option);
     if (error != ERR_NONE) {
         NETNATIVE_LOGE("SetNicTrafficAllowed proxy sendRequest failed");
         return ERR_FLATTEN_OBJECT;

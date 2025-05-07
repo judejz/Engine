@@ -26,10 +26,9 @@ namespace OHOS {
 namespace ImagePlugin {
 class AbsImageDecompressComponent {
 public:
-
     AbsImageDecompressComponent() = default;
     virtual ~AbsImageDecompressComponent() = default;
-    virtual uint32_t Decompress(void *decompressInfo, InputDataStream *stream, DecodeContext &context) = 0;
+    virtual uint32_t Decompress(void* decompressInfo, InputDataStream* stream, DecodeContext& context) = 0;
     // define multiple subservices for this interface
     static constexpr uint16_t SERVICE_DEFAULT = 0;
 };

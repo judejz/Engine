@@ -22,9 +22,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-UpdateRemindPolicyContext::UpdateRemindPolicyContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+UpdateRemindPolicyContext::UpdateRemindPolicyContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void UpdateRemindPolicyContext::ParseParams(napi_value *params, size_t paramsCount)
+void UpdateRemindPolicyContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("Check params failed");
@@ -42,7 +42,7 @@ void UpdateRemindPolicyContext::ParseParams(napi_value *params, size_t paramsCou
     SetParseOK(true);
 }
 
-bool UpdateRemindPolicyContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool UpdateRemindPolicyContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_TRIPLE_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number &&

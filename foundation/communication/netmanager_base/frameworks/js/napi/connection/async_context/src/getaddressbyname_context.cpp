@@ -20,13 +20,12 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetManagerStandard {
-GetAddressByNameContext::GetAddressByNameContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager)
+GetAddressByNameContext::GetAddressByNameContext(napi_env env, EventManager* manager) : BaseContext(env, manager)
 {
     netId_ = 0;
 }
 
-void GetAddressByNameContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetAddressByNameContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -42,7 +41,7 @@ void GetAddressByNameContext::ParseParams(napi_value *params, size_t paramsCount
     SetParseOK(true);
 }
 
-bool GetAddressByNameContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetAddressByNameContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string) {
@@ -55,7 +54,7 @@ bool GetAddressByNameContext::CheckParamsType(napi_value *params, size_t paramsC
 
     if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
+            NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
             return true;
         }
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {

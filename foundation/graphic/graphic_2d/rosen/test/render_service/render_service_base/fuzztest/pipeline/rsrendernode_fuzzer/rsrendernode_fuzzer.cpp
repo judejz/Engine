@@ -84,7 +84,6 @@ struct DrawBuffer {
     int32_t h;
 };
 
-
 bool RSBaseRenderNodeFuzzTest(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
@@ -148,8 +147,8 @@ bool RSCanvasRenderNodeFuzzTest(const uint8_t* data, size_t size)
     NodeId id = GetData<NodeId>();
     DrawBuffer drawBuffer = GetData<DrawBuffer>();
     RSModifierType type = GetData<RSModifierType>();
-    std::shared_ptr<Drawing::DrawCmdList> drawCmds = Drawing::DrawCmdList::CreateFromData(
-        { &drawBuffer, sizeof(DrawBuffer) }, true);
+    std::shared_ptr<Drawing::DrawCmdList> drawCmds =
+        Drawing::DrawCmdList::CreateFromData({ &drawBuffer, sizeof(DrawBuffer) }, true);
     Drawing::Canvas tmpCanvas;
     float alpha = GetData<float>();
     RSPaintFilterCanvas canvas(&tmpCanvas, alpha);
@@ -298,8 +297,8 @@ bool RSDrawCmdListFuzzTest(const uint8_t* data, size_t size)
     RSPaintFilterCanvas canvas(&drCanvas, alpha);
 
     // test
-    std::shared_ptr<Drawing::DrawCmdList> list = Drawing::DrawCmdList::CreateFromData(
-        { &drawBuffer, sizeof(DrawBuffer) }, true);
+    std::shared_ptr<Drawing::DrawCmdList> list =
+        Drawing::DrawCmdList::CreateFromData({ &drawBuffer, sizeof(DrawBuffer) }, true);
     list->Playback(drCanvas, &rect);
     list->Playback(canvas, &rect);
     return true;

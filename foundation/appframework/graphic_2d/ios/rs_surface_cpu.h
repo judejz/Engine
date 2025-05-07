@@ -56,8 +56,9 @@ public:
     void ResetBufferAge() override;
     GraphicColorGamut GetColorSpace() const override;
     void SetColorSpace(GraphicColorGamut colorSpace) override;
+
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
+    void YInvert(void* addr, int32_t width, int32_t height);
     bool SetupGrContext();
 
     sk_sp<SkColorSpace> skColorSpace_ = nullptr;

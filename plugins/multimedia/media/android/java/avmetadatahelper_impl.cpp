@@ -21,7 +21,7 @@
 #include "avmetadatahelper_jni.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AVMetadatahelperImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVMetadatahelperImpl" };
 }
 
 namespace OHOS {
@@ -46,7 +46,7 @@ AVMetadataHelperImpl::~AVMetadataHelperImpl()
     MEDIA_LOGD("AVMetadataHelperImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t AVMetadataHelperImpl::SetHelperCallback(const std::shared_ptr<HelperCallback> &callback)
+int32_t AVMetadataHelperImpl::SetHelperCallback(const std::shared_ptr<HelperCallback>& callback)
 {
     MEDIA_LOGD("AVMetadataHelperImpl:0x%{public}06" PRIXPTR " SetHelperCallback in", FAKE_POINTER(this));
 
@@ -54,17 +54,17 @@ int32_t AVMetadataHelperImpl::SetHelperCallback(const std::shared_ptr<HelperCall
     return Plugin::AVMetadataHelperJni::SetHelperCallback((long)this, callback);
 }
 
-int32_t AVMetadataHelperImpl::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataHelperImpl::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperImpl::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataHelperImpl::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperImpl::SetSource(const std::string &uri, int32_t usage)
+int32_t AVMetadataHelperImpl::SetSource(const std::string& uri, int32_t usage)
 {
     CHECK_AND_RETURN_RET_LOG(!uri.empty(), MSERR_INVALID_VAL, "uri is empty.");
 
@@ -73,15 +73,13 @@ int32_t AVMetadataHelperImpl::SetSource(const std::string &uri, int32_t usage)
 
 int32_t AVMetadataHelperImpl::SetSource(int32_t fd, int64_t offset, int64_t size, int32_t usage)
 {
-    MEDIA_LOGI("Set file source fd: %{public}d, offset: %{public}" PRIu64 ", size: %{public}" PRIu64,
-        fd, offset, size);
-    CHECK_AND_RETURN_RET_LOG(fd > 0 && offset >= 0 && size >= -1, MSERR_INVALID_VAL,
-        "invalid param");
+    MEDIA_LOGI("Set file source fd: %{public}d, offset: %{public}" PRIu64 ", size: %{public}" PRIu64, fd, offset, size);
+    CHECK_AND_RETURN_RET_LOG(fd > 0 && offset >= 0 && size >= -1, MSERR_INVALID_VAL, "invalid param");
 
     return Plugin::AVMetadataHelperJni::SetSource((long)this, fd, offset, size, usage);
 }
 
-int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGD("AVMetadataHelperImpl:0x%{public}06" PRIXPTR " SetSource in(dataSrc)", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(dataSrc != nullptr, MSERR_INVALID_VAL, "failed to create data source");
@@ -107,13 +105,13 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperImpl::FetchArtPicture()
 }
 
 std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameAtTime(
-    int64_t timeUs, int32_t option, const PixelMapParams &param)
+    int64_t timeUs, int32_t option, const PixelMapParams& param)
 {
     return nullptr;
 }
 
-std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameYuv(int64_t timeUs,
-    int32_t option, const PixelMapParams &param)
+std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameYuv(
+    int64_t timeUs, int32_t option, const PixelMapParams& param)
 {
     return nullptr;
 }

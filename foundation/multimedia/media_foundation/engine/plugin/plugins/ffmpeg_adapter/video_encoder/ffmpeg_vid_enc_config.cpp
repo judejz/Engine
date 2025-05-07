@@ -25,12 +25,12 @@
 
 namespace {
 #define ASSIGN_IF_NOT_NULL(exec, target) \
-do { \
-    auto tmp = (exec); \
-    if (tmp != nullptr) { \
-        (target) = *tmp; \
-    } \
-} while (0) \
+    do {                                 \
+        auto tmp = (exec);               \
+        if (tmp != nullptr) {            \
+            (target) = *tmp;             \
+        }                                \
+    } while (0)
 
 using namespace OHOS::Media::Plugin;
 using namespace Ffmpeg;
@@ -40,7 +40,7 @@ const size_t DEFAULT_FRAMERATE = 60;
 const size_t DEFAULT_GOP_SIZE = 10;
 const size_t DEFAULT_BIT_PER_CODED_SAMPLE = 24;
 
-template <typename T>
+template<typename T>
 const T* FindTagInMap(Tag tag, const std::map<Tag, ValueType>& tagStore)
 {
     auto ite = tagStore.find(tag);
@@ -88,8 +88,8 @@ Status SetVideoPixelFormat(AVCodecContext& codecContext, const std::map<Tag, Val
 {
     VideoPixelFormat pixelFormat = VideoPixelFormat::UNKNOWN;
     ASSIGN_IF_NOT_NULL(FindTagInMap<VideoPixelFormat>(Tag::VIDEO_PIXEL_FORMAT, tagStore), pixelFormat);
-    FALSE_RETURN_V_MSG_E(pixelFormat != VideoPixelFormat::UNKNOWN,
-        Status::ERROR_INVALID_PARAMETER,  "pixel format is invalid");
+    FALSE_RETURN_V_MSG_E(
+        pixelFormat != VideoPixelFormat::UNKNOWN, Status::ERROR_INVALID_PARAMETER, "pixel format is invalid");
     codecContext.pix_fmt = ConvertPixelFormatToFFmpeg(pixelFormat);
     int32_t bpp = 0;
     const AVPixFmtDescriptor* desc = av_pix_fmt_desc_get(codecContext.pix_fmt);
@@ -185,7 +185,7 @@ void ConfigH264Codec(AVCodecContext& codecContext, const std::map<Tag, ValueType
 }
 using ConfigFunc = std::function<void(AVCodecContext&, const std::map<Tag, ValueType>&)>;
 std::map<AVCodecID, ConfigFunc> g_videoConfigFuncMap = {
-    {AV_CODEC_ID_H264, ConfigH264Codec},
+    { AV_CODEC_ID_H264, ConfigH264Codec },
 };
 
 void GetVideoCommonAttr(const AVCodecContext& codecContext, Tag tag, ValueType& outVal)
@@ -218,9 +218,9 @@ void GetH264Attr(const AVCodecContext& codecContext, Tag tag, ValueType& outVal)
 
 using GetAttrFunc = std::function<void(const AVCodecContext&, Tag, ValueType&)>;
 std::map<AVCodecID, GetAttrFunc> g_getVideoAttrFuncMap = {
-    {AV_CODEC_ID_H264, GetH264Attr},
+    { AV_CODEC_ID_H264, GetH264Attr },
 };
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {

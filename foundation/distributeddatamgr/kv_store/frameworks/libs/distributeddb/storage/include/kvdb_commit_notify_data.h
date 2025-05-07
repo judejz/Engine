@@ -32,16 +32,16 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(KvDBCommitNotifyData);
 
     // get the new inserted entries.
-    virtual const std::list<Entry> GetInsertedEntries(int &errCode) const = 0;
+    virtual const std::list<Entry> GetInsertedEntries(int& errCode) const = 0;
 
     // get the new updated entries.
-    virtual const std::list<Entry> GetUpdatedEntries(int &errCode) const = 0;
+    virtual const std::list<Entry> GetUpdatedEntries(int& errCode) const = 0;
 
     // get the new deleted entries.
-    virtual const std::list<Entry> GetDeletedEntries(int &errCode) const = 0;
+    virtual const std::list<Entry> GetDeletedEntries(int& errCode) const = 0;
 
     // get all conflict entries when commit.
-    virtual const std::list<KvDBConflictEntry> GetCommitConflicts(int &errCode) const = 0;
+    virtual const std::list<KvDBConflictEntry> GetCommitConflicts(int& errCode) const = 0;
 
     // database is cleared by user in the commit.
     virtual bool IsCleared() const = 0;

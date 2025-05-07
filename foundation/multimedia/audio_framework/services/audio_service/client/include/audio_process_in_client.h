@@ -49,18 +49,18 @@ class ClientUnderrunCallBack {
 class AudioProcessInClient {
 public:
     static constexpr int32_t PROCESS_VOLUME_MAX = 1 << 16; // 0 ~ 65536
-    static bool CheckIfSupport(const AudioProcessConfig &config);
-    static std::shared_ptr<AudioProcessInClient> Create(const AudioProcessConfig &config);
+    static bool CheckIfSupport(const AudioProcessConfig& config);
+    static std::shared_ptr<AudioProcessInClient> Create(const AudioProcessConfig& config);
 
     virtual ~AudioProcessInClient() = default;
 
-    virtual int32_t SaveDataCallback(const std::shared_ptr<AudioDataCallback> &dataCallback) = 0;
+    virtual int32_t SaveDataCallback(const std::shared_ptr<AudioDataCallback>& dataCallback) = 0;
 
-    virtual int32_t SaveUnderrunCallback(const std::shared_ptr<ClientUnderrunCallBack> &underrunCallback) = 0;
+    virtual int32_t SaveUnderrunCallback(const std::shared_ptr<ClientUnderrunCallBack>& underrunCallback) = 0;
 
-    virtual int32_t GetBufferDesc(BufferDesc &bufDesc) const = 0;
+    virtual int32_t GetBufferDesc(BufferDesc& bufDesc) const = 0;
 
-    virtual int32_t Enqueue(const BufferDesc &bufDesc) const = 0;
+    virtual int32_t Enqueue(const BufferDesc& bufDesc) const = 0;
 
     virtual int32_t SetVolume(int32_t vol) = 0;
 
@@ -75,15 +75,15 @@ public:
     virtual int32_t Release() = 0;
 
     // methods for support IAudioStream
-    virtual int32_t GetSessionID(uint32_t &sessionID) = 0;
+    virtual int32_t GetSessionID(uint32_t& sessionID) = 0;
 
-    virtual bool GetAudioTime(uint32_t &framePos, int64_t &sec, int64_t &nanoSec) = 0;
+    virtual bool GetAudioTime(uint32_t& framePos, int64_t& sec, int64_t& nanoSec) = 0;
 
-    virtual int32_t GetBufferSize(size_t &bufferSize) = 0;
+    virtual int32_t GetBufferSize(size_t& bufferSize) = 0;
 
-    virtual int32_t GetFrameCount(uint32_t &frameCount) = 0;
+    virtual int32_t GetFrameCount(uint32_t& frameCount) = 0;
 
-    virtual int32_t GetLatency(uint64_t &latency) = 0;
+    virtual int32_t GetLatency(uint64_t& latency) = 0;
 
     virtual int32_t SetVolume(float vol) = 0;
 
@@ -103,11 +103,11 @@ public:
 
     virtual int64_t GetFramesRead() = 0;
 
-    virtual void SetApplicationCachePath(const std::string &cachePath) = 0;
+    virtual void SetApplicationCachePath(const std::string& cachePath) = 0;
 
     virtual void SetPreferredFrameSize(int32_t frameSize) = 0;
 
-    virtual void UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer) = 0;
+    virtual void UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

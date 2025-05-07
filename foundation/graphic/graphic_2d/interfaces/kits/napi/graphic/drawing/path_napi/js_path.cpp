@@ -90,7 +90,7 @@ napi_value JsPath::Init(napi_env env, napi_value exportObj)
 napi_value JsPath::Constructor(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_ONE;
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     napi_value jsThis = nullptr;
     JsPath* jsPath = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
@@ -104,8 +104,7 @@ napi_value JsPath::Constructor(napi_env env, napi_callback_info info)
     } else if (argc == ARGC_ONE) {
         napi_valuetype valueType = napi_undefined;
         if (argv[0] == nullptr || napi_typeof(env, argv[0], &valueType) != napi_ok || valueType != napi_object) {
-            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-                "JsPath::Constructor Argv[0] is invalid");
+            return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "JsPath::Constructor Argv[0] is invalid");
         }
         JsPath* path = nullptr;
         GET_UNWRAP_PARAM(ARGC_ZERO, path);
@@ -118,8 +117,7 @@ napi_value JsPath::Constructor(napi_env env, napi_callback_info info)
         ROSEN_LOGE("Failed to create JsPath");
         return nullptr;
     }
-    status = napi_wrap(env, jsThis, jsPath,
-        JsPath::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsPath, JsPath::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsPath;
         ROSEN_LOGE("JsPath::Constructor Failed to wrap native instance");
@@ -128,11 +126,11 @@ napi_value JsPath::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsPath::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsPath::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsPath *napi = reinterpret_cast<JsPath *>(nativeObject);
+        JsPath* napi = reinterpret_cast<JsPath*>(nativeObject);
         delete napi;
     }
 }
@@ -363,7 +361,7 @@ napi_value JsPath::OnMoveTo(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double x = 0.0;
@@ -382,7 +380,7 @@ napi_value JsPath::OnLineTo(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double x = 0.0;
@@ -401,7 +399,7 @@ napi_value JsPath::OnArcTo(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_SIX] = {nullptr};
+    napi_value argv[ARGC_SIX] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_SIX);
 
     double x1 = 0.0;
@@ -428,7 +426,7 @@ napi_value JsPath::OnQuadTo(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     double ctrlPtX = 0.0;
@@ -476,7 +474,7 @@ napi_value JsPath::OnCubicTo(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_SIX] = {nullptr};
+    napi_value argv[ARGC_SIX] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_SIX);
 
     double px1 = 0.0;
@@ -662,7 +660,7 @@ napi_value JsPath::OnOp(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     JsPath* jsPath = nullptr;
@@ -724,7 +722,7 @@ napi_value JsPath::OnGetLength(napi_env env, napi_callback_info info)
         ROSEN_LOGE("JsPath::OnGetLength path is nullptr");
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool forceClosed = false;
@@ -740,7 +738,7 @@ napi_value JsPath::OnGetPositionAndTangent(napi_env env, napi_callback_info info
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     bool forceClosed = false;
@@ -750,24 +748,24 @@ napi_value JsPath::OnGetPositionAndTangent(napi_env env, napi_callback_info info
     GET_DOUBLE_PARAM(ARGC_ONE, distance);
 
     Drawing::Point position;
-    double startPoint[ARGC_TWO] = {0};
+    double startPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_TWO], startPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter2 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter2 type. The type of x, y be number.");
     }
     position = Drawing::Point(startPoint[ARGC_ZERO], startPoint[ARGC_ONE]);
 
     Drawing::Point tangent;
-    double endPoint[ARGC_TWO] = {0};
+    double endPoint[ARGC_TWO] = { 0 };
     if (!ConvertFromJsPoint(env, argv[ARGC_THREE], endPoint, ARGC_TWO)) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "Incorrect parameter3 type. The type of x, y be number.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "Incorrect parameter3 type. The type of x, y be number.");
     }
     tangent = Drawing::Point(endPoint[ARGC_ZERO], endPoint[ARGC_ONE]);
 
     bool result = m_path->GetPositionAndTangent(distance, position, tangent, forceClosed);
     if (napi_set_named_property(env, argv[ARGC_TWO], "x", CreateJsNumber(env, position.GetX())) != napi_ok ||
-        napi_set_named_property(env, argv[ARGC_TWO], "y",  CreateJsNumber(env, position.GetY())) != napi_ok ||
+        napi_set_named_property(env, argv[ARGC_TWO], "y", CreateJsNumber(env, position.GetY())) != napi_ok ||
         napi_set_named_property(env, argv[ARGC_THREE], "x", CreateJsNumber(env, tangent.GetX())) != napi_ok ||
         napi_set_named_property(env, argv[ARGC_THREE], "y", CreateJsNumber(env, tangent.GetY())) != napi_ok) {
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
@@ -783,7 +781,7 @@ napi_value JsPath::OnGetMatrix(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     bool forceClosed = false;
@@ -801,13 +799,9 @@ napi_value JsPath::OnGetMatrix(napi_env env, napi_callback_info info)
     }
 
     int32_t flag = 0;
-    GET_ENUM_PARAM(ARGC_THREE, flag, 0,
-        static_cast<int32_t>(PathMeasureMatrixFlags::GET_POS_AND_TAN_MATRIX));
+    GET_ENUM_PARAM(ARGC_THREE, flag, 0, static_cast<int32_t>(PathMeasureMatrixFlags::GET_POS_AND_TAN_MATRIX));
     bool result = m_path->GetMatrix(
-        forceClosed,
-        distance,
-        jsMatrix->GetMatrix().get(),
-        static_cast<PathMeasureMatrixFlags>(flag));
+        forceClosed, distance, jsMatrix->GetMatrix().get(), static_cast<PathMeasureMatrixFlags>(flag));
     return CreateJsValue(env, result);
 }
 
@@ -821,7 +815,7 @@ napi_value JsPath::OnBuildFromSvgString(napi_env env, napi_callback_info info)
     napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
-    std::string str = {""};
+    std::string str = { "" };
     if (!(ConvertFromJsValue(env, argv[ARGC_ZERO], str))) {
         ROSEN_LOGE("JsPath::OnBuildFromSVGString Argv is invalid");
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
@@ -839,11 +833,11 @@ napi_value JsPath::OnAddOval(napi_env env, napi_callback_info info)
     }
 
     size_t argc = ARGC_THREE;
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_TWO, ARGC_THREE);
 
     Drawing::Rect drawingRect;
-    double ltrb[ARGC_FOUR] = {0};
+    double ltrb[ARGC_FOUR] = { 0 };
     if (!ConvertFromJsRect(env, argv[ARGC_ZERO], ltrb, ARGC_FOUR)) {
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
             "Incorrect parameter0 type. The type of left, top, right and bottom must be number.");
@@ -853,8 +847,8 @@ napi_value JsPath::OnAddOval(napi_env env, napi_callback_info info)
     int32_t start = 0;
     GET_INT32_CHECK_GE_ZERO_PARAM(ARGC_ONE, start);
     if (argc == ARGC_TWO) {
-        JS_CALL_DRAWING_FUNC(m_path->AddOval(drawingRect, start,
-            static_cast<PathDirection>(PathDirection::CW_DIRECTION)));
+        JS_CALL_DRAWING_FUNC(
+            m_path->AddOval(drawingRect, start, static_cast<PathDirection>(PathDirection::CW_DIRECTION)));
         return nullptr;
     }
     int32_t jsDirection = 0;
@@ -872,7 +866,7 @@ napi_value JsPath::OnAddCircle(napi_env env, napi_callback_info info)
     }
 
     size_t argc = ARGC_FOUR;
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_THREE, ARGC_FOUR);
 
     double px1 = 0.0;
@@ -899,11 +893,11 @@ napi_value JsPath::OnAddArc(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_THREE] = {nullptr};
+    napi_value argv[ARGC_THREE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_THREE);
 
     Drawing::Rect drawingRect;
-    double ltrb[ARGC_FOUR] = {0};
+    double ltrb[ARGC_FOUR] = { 0 };
     if (!ConvertFromJsRect(env, argv[ARGC_ZERO], ltrb, ARGC_FOUR)) {
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
             "Incorrect parameter0 type. The type of left, top, right and bottom must be number.");
@@ -927,11 +921,11 @@ napi_value JsPath::OnAddRect(napi_env env, napi_callback_info info)
     }
 
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_ONE, ARGC_TWO);
 
     Drawing::Rect drawingRect;
-    double ltrb[ARGC_FOUR] = {0};
+    double ltrb[ARGC_FOUR] = { 0 };
     if (!ConvertFromJsRect(env, argv[ARGC_ZERO], ltrb, ARGC_FOUR)) {
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
             "Incorrect parameter0 type. The type of left, top, right and bottom must be number.");
@@ -956,7 +950,7 @@ napi_value JsPath::OnAddRoundRect(napi_env env, napi_callback_info info)
     }
 
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_ONE, ARGC_TWO);
 
     JsRoundRect* jsRoundRect = nullptr;
@@ -980,7 +974,7 @@ napi_value JsPath::OnAddPath(napi_env env, napi_callback_info info)
     }
 
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITH_OPTIONAL_PARAMS(argv, argc, ARGC_ONE, ARGC_TWO);
 
     JsPath* jsPath = nullptr;
@@ -1006,8 +1000,7 @@ napi_value JsPath::OnAddPath(napi_env env, napi_callback_info info)
             drawingMatrixPtr = jsMatrix->GetMatrix().get();
         }
     }
-    JS_CALL_DRAWING_FUNC(m_path->AddPath(*jsPath->GetPath(),
-        drawingMatrixPtr ? *drawingMatrixPtr : Drawing::Matrix()));
+    JS_CALL_DRAWING_FUNC(m_path->AddPath(*jsPath->GetPath(), drawingMatrixPtr ? *drawingMatrixPtr : Drawing::Matrix()));
     return nullptr;
 }
 
@@ -1018,7 +1011,7 @@ napi_value JsPath::OnTransform(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     JsMatrix* jsMatrix = nullptr;
@@ -1039,7 +1032,7 @@ napi_value JsPath::OnContains(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     double x = 0.0;
@@ -1057,7 +1050,7 @@ napi_value JsPath::OnSetFillType(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     int32_t jsFillType = 0;
@@ -1074,8 +1067,8 @@ napi_value JsPath::OnGetBounds(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
     auto bounds = m_path->GetBounds();
-    std::shared_ptr<Rect> rect = std::make_shared<Rect>(bounds.GetLeft(),
-                                                        bounds.GetTop(), bounds.GetRight(), bounds.GetBottom());
+    std::shared_ptr<Rect> rect =
+        std::make_shared<Rect>(bounds.GetLeft(), bounds.GetTop(), bounds.GetRight(), bounds.GetBottom());
 
     return GetRectAndConvertToJsValue(env, rect);
 }

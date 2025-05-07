@@ -31,7 +31,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    void InsertValues(std::shared_ptr<RdbStore> &store);
+    void InsertValues(std::shared_ptr<RdbStore>& store);
 
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store;
@@ -42,8 +42,8 @@ std::shared_ptr<RdbStore> RdbUpgradeTest::store = nullptr;
 
 class UpgradeTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -52,31 +52,31 @@ std::string const UpgradeTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int UpgradeTestOpenCallback::OnCreate(RdbStore &store)
+int UpgradeTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int UpgradeTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int UpgradeTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
 class UpgradeOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string UPGRADE_TABLE_TEST;
 };
 
 std::string const UpgradeOpenCallback::UPGRADE_TABLE_TEST = std::string("ALTER TABLE test ADD COLUMN address TEXT;");
 
-int UpgradeOpenCallback::OnCreate(RdbStore &store)
+int UpgradeOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int UpgradeOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int UpgradeOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return store.ExecuteSql(UPGRADE_TABLE_TEST);
 }
@@ -102,9 +102,7 @@ void RdbUpgradeTest::SetUp(void)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbUpgradeTest::TearDown(void)
-{
-}
+void RdbUpgradeTest::TearDown(void) {}
 
 /**
  * @tc.name: RdbStore_Upgrade_001
@@ -164,7 +162,7 @@ HWTEST_F(RdbUpgradeTest, RdbStore_Upgrade_001, TestSize.Level1)
     EXPECT_EQ(ret, E_OK);
 }
 
-void RdbUpgradeTest::InsertValues(std::shared_ptr<RdbStore> &store)
+void RdbUpgradeTest::InsertValues(std::shared_ptr<RdbStore>& store)
 {
     int64_t id;
     ValuesBucket values;
@@ -173,7 +171,7 @@ void RdbUpgradeTest::InsertValues(std::shared_ptr<RdbStore> &store)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -183,7 +181,7 @@ void RdbUpgradeTest::InsertValues(std::shared_ptr<RdbStore> &store)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 19);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, id);
@@ -193,7 +191,7 @@ void RdbUpgradeTest::InsertValues(std::shared_ptr<RdbStore> &store)
     values.PutString("name", std::string("wangyjing"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, id);

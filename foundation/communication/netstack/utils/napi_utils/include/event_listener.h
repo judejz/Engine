@@ -28,25 +28,25 @@ class EventListener {
 public:
     EventListener() = delete;
 
-    EventListener(const EventListener &listener);
+    EventListener(const EventListener& listener);
 
     EventListener(long tid, napi_env env, std::string type, napi_value callback, bool once, bool asyncCallback);
 
     ~EventListener();
 
-    EventListener &operator=(const EventListener &listener);
+    EventListener& operator=(const EventListener& listener);
 
-    void Emit(const std::string &eventType, size_t argc, napi_value *argv) const;
+    void Emit(const std::string& eventType, size_t argc, napi_value* argv) const;
 
-    [[nodiscard]] bool Match(const std::string &type, napi_value callback) const;
+    [[nodiscard]] bool Match(const std::string& type, napi_value callback) const;
 
-    [[nodiscard]] bool MatchOnce(const std::string &type) const;
+    [[nodiscard]] bool MatchOnce(const std::string& type) const;
 
-    [[nodiscard]] bool MatchType(const std::string &type) const;
+    [[nodiscard]] bool MatchType(const std::string& type) const;
 
     [[nodiscard]] bool IsAsyncCallback() const;
 
-    void EmitByUv(const std::string &type, void *data, void(Handler)(uv_work_t *, int status)) const;
+    void EmitByUv(const std::string& type, void* data, void(Handler)(uv_work_t*, int status)) const;
 
     [[nodiscard]] napi_env GetEnv() const;
 

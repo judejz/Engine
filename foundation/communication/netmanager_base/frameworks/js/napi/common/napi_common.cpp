@@ -19,11 +19,11 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *CODE = "code";
-constexpr const char *MSG = "message";
+constexpr const char* CODE = "code";
+constexpr const char* MSG = "message";
 } // namespace
 
-bool NapiCommon::IsValidEvent(const std::string &eventInfo, int32_t &eventId)
+bool NapiCommon::IsValidEvent(const std::string& eventInfo, int32_t& eventId)
 {
     bool isEvent = true;
     if (!eventInfo.compare(NET_UID_POLICY_CHANGE)) {
@@ -52,7 +52,7 @@ bool NapiCommon::IsValidEvent(const std::string &eventInfo, int32_t &eventId)
     return isEvent;
 }
 
-napi_value NapiCommon::CreateCodeMessage(napi_env env, const std::string &msg, int32_t code)
+napi_value NapiCommon::CreateCodeMessage(napi_env env, const std::string& msg, int32_t code)
 {
     napi_value messageCodeInfo = nullptr;
     napi_value messageInfo = nullptr;
@@ -64,32 +64,28 @@ napi_value NapiCommon::CreateCodeMessage(napi_env env, const std::string &msg, i
     return messageCodeInfo;
 }
 
-void NapiCommon::SetPropertyBool(
-    napi_env env, napi_value object, const std::string &propertyName, bool property)
+void NapiCommon::SetPropertyBool(napi_env env, napi_value object, const std::string& propertyName, bool property)
 {
     napi_value propertyDest = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_get_boolean(env, property, &propertyDest));
     NAPI_CALL_RETURN_VOID(env, napi_set_named_property(env, object, propertyName.c_str(), propertyDest));
 }
 
-void NapiCommon::SetPropertyInt32(
-    napi_env env, napi_value object, const std::string &propertyName, int32_t property)
+void NapiCommon::SetPropertyInt32(napi_env env, napi_value object, const std::string& propertyName, int32_t property)
 {
     napi_value propertyDest = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_create_int32(env, property, &propertyDest));
     NAPI_CALL_RETURN_VOID(env, napi_set_named_property(env, object, propertyName.c_str(), propertyDest));
 }
 
-void NapiCommon::SetPropertyInt64(
-    napi_env env, napi_value object, const std::string &propertyName, int64_t property)
+void NapiCommon::SetPropertyInt64(napi_env env, napi_value object, const std::string& propertyName, int64_t property)
 {
     napi_value propertyDest = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_create_int64(env, property, &propertyDest));
     NAPI_CALL_RETURN_VOID(env, napi_set_named_property(env, object, propertyName.c_str(), propertyDest));
 }
 
-void NapiCommon::SetPropertyUint32(
-    napi_env env, napi_value object, const std::string &propertyName, uint32_t property)
+void NapiCommon::SetPropertyUint32(napi_env env, napi_value object, const std::string& propertyName, uint32_t property)
 {
     napi_value propertyDest = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_create_uint32(env, property, &propertyDest));
@@ -97,7 +93,7 @@ void NapiCommon::SetPropertyUint32(
 }
 
 void NapiCommon::SetPropertyString(
-    napi_env env, napi_value object, const std::string &propertyName, const std::string &property)
+    napi_env env, napi_value object, const std::string& propertyName, const std::string& property)
 {
     napi_value propertyDest = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_create_string_utf8(env, property.c_str(), property.length(), &propertyDest));
@@ -105,27 +101,24 @@ void NapiCommon::SetPropertyString(
 }
 
 void NapiCommon::GetPropertyString(
-    napi_env env, napi_value object, const std::string &propertyName, std::string &property)
+    napi_env env, napi_value object, const std::string& propertyName, std::string& property)
 {
     napi_value value = nullptr;
-    char propertyBuffer[PROPERTY_MAX_BYTE] = {0};
+    char propertyBuffer[PROPERTY_MAX_BYTE] = { 0 };
     size_t realByte = 0;
     NAPI_CALL_RETURN_VOID(env, napi_get_named_property(env, object, propertyName.c_str(), &value));
-    NAPI_CALL_RETURN_VOID(
-        env, napi_get_value_string_utf8(env, value, propertyBuffer, PROPERTY_MAX_BYTE, &realByte));
+    NAPI_CALL_RETURN_VOID(env, napi_get_value_string_utf8(env, value, propertyBuffer, PROPERTY_MAX_BYTE, &realByte));
     property = propertyBuffer;
 }
 
-void NapiCommon::GetPropertyInt32(
-    napi_env env, napi_value object, const std::string &propertyName, int32_t &property)
+void NapiCommon::GetPropertyInt32(napi_env env, napi_value object, const std::string& propertyName, int32_t& property)
 {
     napi_value value = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_get_named_property(env, object, propertyName.c_str(), &value));
     NAPI_CALL_RETURN_VOID(env, napi_get_value_int32(env, value, &property));
 }
 
-void NapiCommon::GetPropertyInt64(
-    napi_env env, napi_value object, const std::string &propertyName, int64_t &property)
+void NapiCommon::GetPropertyInt64(napi_env env, napi_value object, const std::string& propertyName, int64_t& property)
 {
     napi_value value = nullptr;
     NAPI_CALL_RETURN_VOID(env, napi_get_named_property(env, object, propertyName.c_str(), &value));
@@ -140,7 +133,7 @@ napi_value NapiCommon::NapiValueByInt32(napi_env env, int32_t property)
 }
 
 std::string NapiCommon::GetNapiStringValue(
-    napi_env env, napi_value napiValue, const std::string &name, const std::string &defValue)
+    napi_env env, napi_value napiValue, const std::string& name, const std::string& defValue)
 {
     napi_value value = GetNamedProperty(env, napiValue, name);
     if (value != nullptr) {
@@ -152,7 +145,7 @@ std::string NapiCommon::GetNapiStringValue(
 
 std::string NapiCommon::GetStringFromValue(napi_env env, napi_value value)
 {
-    char msgChars[MAX_TEXT_LENGTH] = {0};
+    char msgChars[MAX_TEXT_LENGTH] = { 0 };
     size_t msgLength = 0;
     NAPI_CALL_BASE(env, napi_get_value_string_utf8(env, value, msgChars, MAX_TEXT_LENGTH, &msgLength), "");
     if (msgLength > 0) {
@@ -162,7 +155,7 @@ std::string NapiCommon::GetStringFromValue(napi_env env, napi_value value)
     }
 }
 
-napi_value NapiCommon::GetNamedProperty(napi_env env, napi_value object, const std::string &propertyName)
+napi_value NapiCommon::GetNamedProperty(napi_env env, napi_value object, const std::string& propertyName)
 {
     napi_value value = nullptr;
     bool hasProperty = false;
@@ -174,7 +167,7 @@ napi_value NapiCommon::GetNamedProperty(napi_env env, napi_value object, const s
 }
 
 int32_t NapiCommon::GetNapiInt32Value(
-    napi_env env, napi_value napiValue, const std::string &name, const int32_t &defValue)
+    napi_env env, napi_value napiValue, const std::string& name, const int32_t& defValue)
 {
     napi_value value = GetNamedProperty(env, napiValue, name);
     if (value != nullptr) {
@@ -188,7 +181,7 @@ int32_t NapiCommon::GetNapiInt32Value(
 }
 
 int64_t NapiCommon::GetNapiInt64Value(
-    napi_env env, napi_value napiValue, const std::string &name, const int64_t &defValue)
+    napi_env env, napi_value napiValue, const std::string& name, const int64_t& defValue)
 {
     napi_value value = GetNamedProperty(env, napiValue, name);
     if (value != nullptr) {
@@ -231,7 +224,7 @@ napi_value NapiCommon::CreateUndefined(napi_env env)
     return result;
 }
 
-napi_value NapiCommon::HandleAsyncWork(napi_env env, BaseContext *baseContext, const std::string &workName,
+napi_value NapiCommon::HandleAsyncWork(napi_env env, BaseContext* baseContext, const std::string& workName,
     napi_async_execute_callback execute, napi_async_complete_callback complete)
 {
     NETMGR_LOG_I("NapiCommon HandleAsyncWork workName = %{public}s", workName.c_str());
@@ -253,9 +246,8 @@ napi_value NapiCommon::HandleAsyncWork(napi_env env, BaseContext *baseContext, c
     napi_value resource = CreateUndefined(env);
     napi_value resourceName = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, workName.data(), NAPI_AUTO_LENGTH, &resourceName));
-    NAPI_CALL(env,
-        napi_create_async_work(
-            env, resource, resourceName, execute, complete, static_cast<void *>(context.get()), &context->work));
+    NAPI_CALL(env, napi_create_async_work(env, resource, resourceName, execute, complete,
+                       static_cast<void*>(context.get()), &context->work));
     napi_status queueWorkStatus = napi_queue_async_work_with_qos(env, context->work, napi_qos_default);
     if (queueWorkStatus == napi_ok) {
         context.release();
@@ -269,7 +261,7 @@ napi_value NapiCommon::HandleAsyncWork(napi_env env, BaseContext *baseContext, c
     return result;
 }
 
-void NapiCommon::Handle1ValueCallback(napi_env env, BaseContext *baseContext, napi_value callbackValue)
+void NapiCommon::Handle1ValueCallback(napi_env env, BaseContext* baseContext, napi_value callbackValue)
 {
     NETMGR_LOG_I("Handle1ValueCallback start");
     if (baseContext == nullptr) {
@@ -284,7 +276,7 @@ void NapiCommon::Handle1ValueCallback(napi_env env, BaseContext *baseContext, na
         napi_value recv = CreateUndefined(env);
         napi_value callbackFunc = nullptr;
         NAPI_CALL_RETURN_VOID(env, napi_get_reference_value(env, baseContext->callbackRef, &callbackFunc));
-        napi_value callbackValues[] = {callbackValue};
+        napi_value callbackValues[] = { callbackValue };
         napi_value result = nullptr;
         NAPI_CALL_RETURN_VOID(
             env, napi_call_function(env, recv, callbackFunc, std::size(callbackValues), callbackValues, &result));
@@ -306,7 +298,7 @@ void NapiCommon::Handle1ValueCallback(napi_env env, BaseContext *baseContext, na
     NETMGR_LOG_I("Handle1ValueCallback end");
 }
 
-void NapiCommon::Handle2ValueCallback(napi_env env, BaseContext *baseContext, napi_value callbackValue)
+void NapiCommon::Handle2ValueCallback(napi_env env, BaseContext* baseContext, napi_value callbackValue)
 {
     NETMGR_LOG_I("Handle2ValueCallback start");
     if (baseContext == nullptr) {
@@ -321,7 +313,7 @@ void NapiCommon::Handle2ValueCallback(napi_env env, BaseContext *baseContext, na
         napi_value recv = CreateUndefined(env);
         napi_value callbackFunc = nullptr;
         NAPI_CALL_RETURN_VOID(env, napi_get_reference_value(env, baseContext->callbackRef, &callbackFunc));
-        napi_value callbackValues[] = {nullptr, nullptr};
+        napi_value callbackValues[] = { nullptr, nullptr };
         callbackValues[0] = baseContext->resolved ? CreateUndefined(env) : callbackValue;
         callbackValues[1] = baseContext->resolved ? callbackValue : CreateUndefined(env);
         napi_value result = nullptr;
@@ -344,7 +336,7 @@ void NapiCommon::Handle2ValueCallback(napi_env env, BaseContext *baseContext, na
 }
 
 bool NapiCommon::HasNamedTypeProperty(
-    napi_env env, napi_value object, napi_valuetype type, const std::string &propertyName)
+    napi_env env, napi_value object, napi_valuetype type, const std::string& propertyName)
 {
     bool hasProperty = false;
     NAPI_CALL_BASE(env, napi_has_named_property(env, object, propertyName.data(), &hasProperty), false);
@@ -356,7 +348,7 @@ bool NapiCommon::HasNamedTypeProperty(
     return false;
 }
 
-bool NapiCommon::HasNamedProperty(napi_env env, napi_value object, const std::string &propertyName)
+bool NapiCommon::HasNamedProperty(napi_env env, napi_value object, const std::string& propertyName)
 {
     bool hasProperty = false;
     NAPI_CALL_BASE(env, napi_has_named_property(env, object, propertyName.data(), &hasProperty), false);
@@ -380,7 +372,7 @@ bool NapiCommon::MatchObjectProperty(
 napi_value NapiCommon::CreateEnumConstructor(napi_env env, napi_callback_info info)
 {
     napi_value thisArg = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &thisArg, &data);
     napi_value global = nullptr;
     napi_get_global(env, &global);
@@ -394,7 +386,7 @@ napi_value NapiCommon::CreateObject(napi_env env)
     return object;
 }
 
-napi_value NapiCommon::CreateErrorMessage(napi_env env, int32_t errorCode, const std::string &errorMessage)
+napi_value NapiCommon::CreateErrorMessage(napi_env env, int32_t errorCode, const std::string& errorMessage)
 {
     napi_value result = CreateObject(env);
     SetPropertyInt32(env, result, CODE, errorCode);

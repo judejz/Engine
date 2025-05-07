@@ -28,9 +28,7 @@ namespace AudioStandard {
 template<typename T>
 class AudioRunningLockManager {
 public:
-    explicit AudioRunningLockManager(std::shared_ptr<T> runningLock) : runningLock_(runningLock)
-    {
-    }
+    explicit AudioRunningLockManager(std::shared_ptr<T> runningLock) : runningLock_(runningLock) {}
 
     auto Lock(const int32_t TimeoutMs)
     {
@@ -63,7 +61,7 @@ public:
     }
 
     template<typename U>
-    int32_t UpdateAppsUid(const U &itBegin, const U &itEnd)
+    int32_t UpdateAppsUid(const U& itBegin, const U& itEnd)
     {
         Trace trace("AudioRunningLockManager:UpdateAppsUid");
         std::lock_guard<std::mutex> lock(mutex_);
@@ -94,8 +92,8 @@ public:
 
         Trace traceUpdateWorkSource("AudioRunningLockManager:runningLock_->UpdateWorkSource");
         auto ret = runningLock_->UpdateWorkSource(appsUid);
-        AUDIO_INFO_LOG("UpdateWorkSource size: %{public}zu [%{public}s], ret: %{public}d",
-            appsUid.size(), appsUidInfo.c_str(), ret);
+        AUDIO_INFO_LOG("UpdateWorkSource size: %{public}zu [%{public}s], ret: %{public}d", appsUid.size(),
+            appsUidInfo.c_str(), ret);
         return ret;
     }
 
@@ -107,7 +105,7 @@ private:
     std::atomic<bool> isLocked_ = false;
 };
 
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 
 #endif // AUDIO_RUNNING_LOCK_MANAGER_H

@@ -17,7 +17,7 @@
 #define IMAGE_CODEC_COMMON_H
 
 #include "surface_buffer.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_buffer.h
-#include "surface_type.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
+#include "surface_type.h"   // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
 #include "format.h"
 
 namespace OHOS::ImagePlugin {
@@ -36,7 +36,7 @@ class ImageCodecCallback {
 public:
     virtual ~ImageCodecCallback() = default;
     virtual void OnError(ImageCodecError err) = 0;
-    virtual void OnOutputFormatChanged(const Format &format) = 0;
+    virtual void OnOutputFormatChanged(const Format& format) = 0;
     virtual void OnInputBufferAvailable(uint32_t index, std::shared_ptr<ImageCodecBuffer> buffer) = 0;
     virtual void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<ImageCodecBuffer> buffer) = 0;
 };

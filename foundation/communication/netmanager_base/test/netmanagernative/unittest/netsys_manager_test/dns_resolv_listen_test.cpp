@@ -31,16 +31,16 @@ namespace OHOS {
 namespace NetsysNative {
 using namespace testing::ext;
 using namespace OHOS::nmd;
-constexpr const char *DNS_SO_PATH = "libnetsys_client.z.so";
+constexpr const char* DNS_SO_PATH = "libnetsys_client.z.so";
 static constexpr const int32_t CLIENT_SOCK_FD = 99999;
 static constexpr const uint32_t NET_ID = 99999;
 std::shared_ptr<DnsResolvListen> instance_ = nullptr;
 
-typedef int32_t (*GetConfig)(uint16_t netId, struct ResolvConfig *config);
-typedef int32_t (*GetCache)(uint16_t netId, struct ParamWrapper param, struct AddrInfo addr_info[MAX_RESULTS],
-                            uint32_t *num);
+typedef int32_t (*GetConfig)(uint16_t netId, struct ResolvConfig* config);
+typedef int32_t (*GetCache)(
+    uint16_t netId, struct ParamWrapper param, struct AddrInfo addr_info[MAX_RESULTS], uint32_t* num);
 
-typedef int32_t (*SetCache)(uint16_t netId, struct ParamWrapper param, struct addrinfo *res);
+typedef int32_t (*SetCache)(uint16_t netId, struct ParamWrapper param, struct addrinfo* res);
 
 class DnsResolvListenTest : public testing::Test {
 public:
@@ -78,7 +78,7 @@ HWTEST_F(DnsResolvListenTest, SetResolverConfigTest001, TestSize.Level1)
 HWTEST_F(DnsResolvListenTest, NetSysGetResolvConfTest001, TestSize.Level1)
 {
     NETNATIVE_LOGI("NetSysGetResolvConf001 enter");
-    void *handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
+    void* handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
     if (handle == NULL) {
         NETNATIVE_LOGI("StartListenTest002 dlopen err %{public}s", dlerror());
         return;
@@ -89,7 +89,7 @@ HWTEST_F(DnsResolvListenTest, NetSysGetResolvConfTest001, TestSize.Level1)
         return;
     }
 
-    ResolvConfig config = {0};
+    ResolvConfig config = { 0 };
     int ret = func(0, &config);
     dlclose(handle);
     EXPECT_EQ(ret, -ENOENT);
@@ -102,7 +102,7 @@ HWTEST_F(DnsResolvListenTest, NetSysGetResolvConfTest002, TestSize.Level1)
     dnsResolvListen.StartListen();
 
     NETNATIVE_LOGI("NetSysGetResolvConf002 enter");
-    void *handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
+    void* handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
     if (handle == NULL) {
         NETNATIVE_LOGI("StartListenTest002 dlopen err %{public}s", dlerror());
         return;
@@ -113,7 +113,7 @@ HWTEST_F(DnsResolvListenTest, NetSysGetResolvConfTest002, TestSize.Level1)
         return;
     }
 
-    ResolvConfig config = {0};
+    ResolvConfig config = { 0 };
     int ret = func(3, &config);
     dlclose(handle);
     EXPECT_EQ(ret, -ENOENT);
@@ -122,7 +122,7 @@ HWTEST_F(DnsResolvListenTest, NetSysGetResolvConfTest002, TestSize.Level1)
 HWTEST_F(DnsResolvListenTest, ProcSetCacheCommandTest001, TestSize.Level1)
 {
     NETNATIVE_LOGI("ProcSetCacheCommandTest001 enter");
-    void *handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
+    void* handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
     if (handle == NULL) {
         NETNATIVE_LOGI("ProcSetCacheCommandTest001 dlopen err %{public}s", dlerror());
         return;
@@ -134,10 +134,10 @@ HWTEST_F(DnsResolvListenTest, ProcSetCacheCommandTest001, TestSize.Level1)
     }
     std::string host = "www.1234.com";
     std::string serv;
-    struct addrinfo *hint = nullptr;
-    struct addrinfo *res = nullptr;
-    struct ParamWrapper param = {const_cast<char *>(host.c_str()), const_cast<char *>(serv.c_str()),
-                                 (struct addrinfo *)hint};
+    struct addrinfo* hint = nullptr;
+    struct addrinfo* res = nullptr;
+    struct ParamWrapper param = { const_cast<char*>(host.c_str()), const_cast<char*>(serv.c_str()),
+        (struct addrinfo*)hint };
     int32_t ret = func(0, param, res);
     EXPECT_NE(ret, 0);
     dlclose(handle);
@@ -146,7 +146,7 @@ HWTEST_F(DnsResolvListenTest, ProcSetCacheCommandTest001, TestSize.Level1)
 HWTEST_F(DnsResolvListenTest, ProcGetCacheCommandTest001, TestSize.Level1)
 {
     NETNATIVE_LOGI("ProcGetCacheCommandTest001 enter");
-    void *handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
+    void* handle = dlopen(DNS_SO_PATH, RTLD_LAZY);
     if (handle == NULL) {
         NETNATIVE_LOGI("ProcGetCacheCommandTest001 dlopen err %{public}s", dlerror());
         return;
@@ -158,11 +158,11 @@ HWTEST_F(DnsResolvListenTest, ProcGetCacheCommandTest001, TestSize.Level1)
     }
     std::string host = "www.1234.com";
     std::string serv;
-    struct addrinfo *hint = nullptr;
-    struct ParamWrapper param = {const_cast<char *>(host.c_str()), const_cast<char *>(serv.c_str()),
-                                 (struct addrinfo *)hint};
+    struct addrinfo* hint = nullptr;
+    struct ParamWrapper param = { const_cast<char*>(host.c_str()), const_cast<char*>(serv.c_str()),
+        (struct addrinfo*)hint };
     uint32_t num = 0;
-    struct AddrInfo addr_info[MAX_RESULTS] = {{0}};
+    struct AddrInfo addr_info[MAX_RESULTS] = { { 0 } };
     int32_t ret = func(0, param, addr_info, &num);
     EXPECT_EQ(ret, NetManagerStandard::NETSYS_SUCCESS);
     dlclose(handle);
@@ -176,7 +176,7 @@ HWTEST_F(DnsResolvListenTest, ProcGetConfigCommand001, TestSize.Level1)
 
 HWTEST_F(DnsResolvListenTest, ProcGetKeyForCache001, TestSize.Level1)
 {
-    char name[MAX_HOST_NAME_LEN] = {0};
+    char name[MAX_HOST_NAME_LEN] = { 0 };
     auto ret = instance_->ProcGetKeyForCache(CLIENT_SOCK_FD, name);
     instance_->ProcSetCacheCommand(CLIENT_SOCK_FD, static_cast<uint16_t>(NET_ID));
     instance_->ProcGetCacheCommand(CLIENT_SOCK_FD, static_cast<uint16_t>(NET_ID));
@@ -185,4 +185,3 @@ HWTEST_F(DnsResolvListenTest, ProcGetKeyForCache001, TestSize.Level1)
 }
 } // namespace NetsysNative
 } // namespace OHOS
-

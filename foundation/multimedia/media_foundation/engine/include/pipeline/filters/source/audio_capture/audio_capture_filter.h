@@ -48,6 +48,7 @@ public:
     ErrorCode Pause() override;
     ErrorCode Resume() override;
     ErrorCode SendEos();
+
 private:
     void InitPorts() override;
 
@@ -58,8 +59,8 @@ private:
     ErrorCode InitAndConfigWithMeta(const std::shared_ptr<Plugin::Meta>& audioMeta);
 
     void ReadLoop();
-    ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name,
-                           Plugin::PluginManager& manager);
+    ErrorCode CreatePlugin(
+        const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name, Plugin::PluginManager& manager);
     ErrorCode FindPlugin();
     bool DoNegotiate(const CapabilitySet& outCaps);
     bool CheckSampleRate(const Plugin::Capability& cap);
@@ -71,38 +72,38 @@ private:
     std::shared_ptr<Plugin::Meta> PickPreferParameters();
     void SetAppInfoParams();
 
-    std::shared_ptr<OSAL::Task> taskPtr_ {nullptr};
-    std::shared_ptr<Plugin::Source> plugin_ {nullptr};
-    std::shared_ptr<Allocator> pluginAllocator_ {nullptr};
-    std::shared_ptr<Plugin::PluginInfo> pluginInfo_ {nullptr};
+    std::shared_ptr<OSAL::Task> taskPtr_ { nullptr };
+    std::shared_ptr<Plugin::Source> plugin_ { nullptr };
+    std::shared_ptr<Allocator> pluginAllocator_ { nullptr };
+    std::shared_ptr<Plugin::PluginInfo> pluginInfo_ { nullptr };
     Plugin::SrcInputType inputType_ {};
-    bool inputTypeSpecified_ {false};
-    uint32_t sampleRate_ {0};
-    bool sampleRateSpecified_ {false};
-    uint32_t channelNum_ {0};
-    bool channelNumSpecified_ {false};
-    int64_t bitRate_ {0};
-    bool bitRateSpecified_ {false};
-    uint32_t appTokenId_ {0};
-    bool appTokenIdSpecified_ {false};
-    uint64_t appFullTokenId_ {0};
-    bool appFullTokenIdSpecified_ {false};
-    int32_t appUid_ {0};
-    bool appUidSpecified_ {false};
-    int32_t appPid_ {0};
-    bool appPidSpecified_ {false};
-    Plugin::AudioSampleFormat sampleFormat_ {OHOS::Media::Plugin::AudioSampleFormat::S16};
-    bool sampleFormatSpecified_ {false};
-    Plugin::AudioChannelLayout channelLayout_ {OHOS::Media::Plugin::AudioChannelLayout::STEREO};
-    bool channelLayoutSpecified_ {false};
+    bool inputTypeSpecified_ { false };
+    uint32_t sampleRate_ { 0 };
+    bool sampleRateSpecified_ { false };
+    uint32_t channelNum_ { 0 };
+    bool channelNumSpecified_ { false };
+    int64_t bitRate_ { 0 };
+    bool bitRateSpecified_ { false };
+    uint32_t appTokenId_ { 0 };
+    bool appTokenIdSpecified_ { false };
+    uint64_t appFullTokenId_ { 0 };
+    bool appFullTokenIdSpecified_ { false };
+    int32_t appUid_ { 0 };
+    bool appUidSpecified_ { false };
+    int32_t appPid_ { 0 };
+    bool appPidSpecified_ { false };
+    Plugin::AudioSampleFormat sampleFormat_ { OHOS::Media::Plugin::AudioSampleFormat::S16 };
+    bool sampleFormatSpecified_ { false };
+    Plugin::AudioChannelLayout channelLayout_ { OHOS::Media::Plugin::AudioChannelLayout::STEREO };
+    bool channelLayoutSpecified_ { false };
     Capability capNegWithDownstream_ {};
 
     std::unique_ptr<BufferCalibration> bufferCalibration_ {};
-    bool refreshTotalPauseTime_ {false};
-    int64_t latestBufferTime_ {HST_TIME_NONE};
-    int64_t latestPausedTime_ {HST_TIME_NONE};
-    int64_t totalPausedTime_ {0};
-    std::atomic<bool> eos_ {false};
+    bool refreshTotalPauseTime_ { false };
+    int64_t latestBufferTime_ { HST_TIME_NONE };
+    int64_t latestPausedTime_ { HST_TIME_NONE };
+    int64_t totalPausedTime_ { 0 };
+    std::atomic<bool> eos_ { false };
     OSAL::Mutex pushDataMutex_ {};
 };
 } // namespace Pipeline
@@ -110,4 +111,3 @@ private:
 } // namespace OHOS
 #endif
 #endif // MEDIA_PIPELINE_AUDIO_CAPTURE_FILTER_H
-

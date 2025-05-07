@@ -40,7 +40,7 @@ ErrorCode SyncMode::Configure()
     return CodecMode::Configure();
 }
 
-ErrorCode SyncMode::PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset)
+ErrorCode SyncMode::PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset)
 {
     const static int8_t MAX_RETRY_TIMES = 3; // max retry times of handling one frame
     ErrorCode handleFrameRes;

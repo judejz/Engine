@@ -36,10 +36,8 @@ constexpr int32_t WHAT_ERROR = 3;
 constexpr int32_t TUPLE_POS_0 = 0;
 constexpr int32_t TUPLE_POS_1 = 1;
 constexpr int32_t TUPLE_POS_2 = 2;
-}
-HiPlayerCallbackLooper::HiPlayerCallbackLooper()
-{
-}
+} // namespace
+HiPlayerCallbackLooper::HiPlayerCallbackLooper() {}
 
 HiPlayerCallbackLooper::~HiPlayerCallbackLooper()
 {
@@ -73,8 +71,8 @@ void HiPlayerCallbackLooper::SetPlayEngine(IPlayerEngine* engine, std::string pl
 {
     OHOS::Media::AutoLock lock(loopMutex_);
     playerEngine_ = engine;
-    task_ = std::make_unique<Task>("callbackThread", playerId, TaskType::GLOBAL,
-        OHOS::Media::TaskPriority::NORMAL, false);
+    task_ =
+        std::make_unique<Task>("callbackThread", playerId, TaskType::GLOBAL, OHOS::Media::TaskPriority::NORMAL, false);
 }
 
 void HiPlayerCallbackLooper::StartReportMediaProgress(int64_t updateIntervalMs)
@@ -85,8 +83,8 @@ void HiPlayerCallbackLooper::StartReportMediaProgress(int64_t updateIntervalMs)
         return;
     }
     reportMediaProgress_ = true;
-    Enqueue(std::make_shared<Event>(WHAT_MEDIA_PROGRESS,
-            SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Any()));
+    Enqueue(std::make_shared<Event>(
+        WHAT_MEDIA_PROGRESS, SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Any()));
 }
 
 void HiPlayerCallbackLooper::ManualReportMediaProgressOnce()
@@ -142,18 +140,18 @@ void HiPlayerCallbackLooper::DoReportMediaProgress()
     }
     isDropMediaProgress_ = false;
     if (reportMediaProgress_) {
-        Enqueue(std::make_shared<Event>(WHAT_MEDIA_PROGRESS,
-            SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Any()));
+        Enqueue(std::make_shared<Event>(
+            WHAT_MEDIA_PROGRESS, SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Any()));
     }
 }
 
 void HiPlayerCallbackLooper::OnError(PlayerErrorType errorType, int32_t errorCode)
 {
-    Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(WHAT_ERROR, SteadyClock::GetCurrentTimeMs(),
-    std::make_pair(errorType, errorCode)));
+    Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(
+        WHAT_ERROR, SteadyClock::GetCurrentTimeMs(), std::make_pair(errorType, errorCode)));
 }
 
-void HiPlayerCallbackLooper::DoReportError(const Any &error)
+void HiPlayerCallbackLooper::DoReportError(const Any& error)
 {
     OHOS::Media::AutoLock lock(loopMutex_);
     auto obs = obs_.lock();
@@ -169,10 +167,10 @@ void HiPlayerCallbackLooper::DoReportError(const Any &error)
     }
 }
 
-void HiPlayerCallbackLooper::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void HiPlayerCallbackLooper::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
-    Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(WHAT_INFO, SteadyClock::GetCurrentTimeMs(),
-        std::make_tuple(type, extra, infoBody)));
+    Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(
+        WHAT_INFO, SteadyClock::GetCurrentTimeMs(), std::make_tuple(type, extra, infoBody)));
 }
 
 void HiPlayerCallbackLooper::DoReportInfo(const Any& info)
@@ -216,9 +214,7 @@ void HiPlayerCallbackLooper::Enqueue(const std::shared_ptr<HiPlayerCallbackLoope
         MEDIA_LOG_I_SHORT("invalid event");
     }
     int64_t delayUs = (event->whenMs - SteadyClock::GetCurrentTimeMs()) * 1000;
-    task_->SubmitJob([this, event]() {
-        LoopOnce(event);
-    }, delayUs);
+    task_->SubmitJob([this, event]() { LoopOnce(event); }, delayUs);
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

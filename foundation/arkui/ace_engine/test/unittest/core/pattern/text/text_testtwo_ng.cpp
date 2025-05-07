@@ -387,8 +387,7 @@ HWTEST_F(TextTestTwoNg, TextPatternTest005, TestSize.Level1)
      * @tc.steps: step2. Create imageNodeList and add imageNode into imageNodeList.
      */
     std::vector<WeakPtr<FrameNode>> imageNodeList;
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-		ElementRegister::GetInstance()->MakeUniqueId(),
+    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<ImagePattern>(); });
     imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
 
@@ -422,8 +421,7 @@ HWTEST_F(TextTestTwoNg, TextPatternTest006, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
@@ -458,8 +456,7 @@ HWTEST_F(TextTestTwoNg, TextPatternTest007, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 100; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
-			[]() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }

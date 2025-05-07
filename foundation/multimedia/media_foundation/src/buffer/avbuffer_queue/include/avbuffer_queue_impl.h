@@ -45,11 +45,11 @@ using AVBufferElement = struct AVBufferElement {
 class AVBufferQueueProducerImpl;
 class AVBufferQueueConsumerImpl;
 
-    // 当前调试版本，错误码统一用int32_t表示，0表示返回正确，非0表示返回错误。
+// 当前调试版本，错误码统一用int32_t表示，0表示返回正确，非0表示返回错误。
 class AVBufferQueueImpl : public AVBufferQueue, public std::enable_shared_from_this<AVBufferQueueImpl> {
 public:
-    explicit AVBufferQueueImpl(const std::string &name);
-    AVBufferQueueImpl(uint32_t size, MemoryType type, const std::string &name, bool disableAlloc = false);
+    explicit AVBufferQueueImpl(const std::string& name);
+    AVBufferQueueImpl(uint32_t size, MemoryType type, const std::string& name, bool disableAlloc = false);
     ~AVBufferQueueImpl() override = default;
     AVBufferQueueImpl(const AVBufferQueueImpl&) = delete;
     AVBufferQueueImpl operator=(const AVBufferQueueImpl&) = delete;
@@ -60,16 +60,21 @@ public:
     sptr<AVBufferQueueProducer> GetProducer() override;
     sptr<AVBufferQueueConsumer> GetConsumer() override;
 
-    inline sptr<Surface> GetSurfaceAsProducer() override { return nullptr; }
-    inline sptr<Surface> GetSurfaceAsConsumer() override { return nullptr; }
+    inline sptr<Surface> GetSurfaceAsProducer() override
+    {
+        return nullptr;
+    }
+    inline sptr<Surface> GetSurfaceAsConsumer() override
+    {
+        return nullptr;
+    }
 
     uint32_t GetQueueSize() override;
     Status SetQueueSize(uint32_t size) override;
     bool IsBufferInQueue(const std::shared_ptr<AVBuffer>& buffer) override;
     Status Clear() override;
 
-    virtual Status RequestBuffer(std::shared_ptr<AVBuffer>& buffer,
-                          const AVBufferConfig& config, int32_t timeoutMs);
+    virtual Status RequestBuffer(std::shared_ptr<AVBuffer>& buffer, const AVBufferConfig& config, int32_t timeoutMs);
     virtual Status PushBuffer(uint64_t uniqueId, bool available);
     virtual Status PushBuffer(const std::shared_ptr<AVBuffer>& buffer, bool available);
     virtual Status ReturnBuffer(uint64_t uniqueId, bool available);
@@ -116,7 +121,7 @@ private:
 
     std::map<uint64_t, AVBufferElement> cachedBufferMap_;
 
-    std::list<uint64_t> freeBufferList_;  // 记录已分配的且处于空闲状态的buffer uniqueId，按bufferSize升序排列
+    std::list<uint64_t> freeBufferList_; // 记录已分配的且处于空闲状态的buffer uniqueId，按bufferSize升序排列
     std::list<uint64_t> dirtyBufferList_;
 
     std::condition_variable requestCondition;

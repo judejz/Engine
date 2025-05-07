@@ -12,12 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "hardware/heif_hw_decoder.h"
 #include "hardware/imagecodec/image_codec_list.h"
 #include "hardware/imagecodec/image_codec_log.h"
 #include "hardware/imagecodec/type_converter.h"
-#include "media_errors.h" // foundation/multimedia/image_framework/interfaces/innerkits/include/
+#include "media_errors.h"       // foundation/multimedia/image_framework/interfaces/innerkits/include/
 #include "syspara/parameters.h" // base/startup/init/interfaces/innerkits/include/
 #include <fstream>
 #include <algorithm>
@@ -31,18 +31,18 @@ using namespace HdiCodecNamespace;
 bool GridInfo::IsValid() const
 {
     IF_TRUE_RETURN_VAL_WITH_MSG((displayWidth == 0 || displayHeight == 0), false,
-                                "invalid displaySize: [%{public}ux%{public}u]", displayWidth, displayHeight);
+        "invalid displaySize: [%{public}ux%{public}u]", displayWidth, displayHeight);
     IF_TRUE_RETURN_VAL(!enableGrid, true);
-    IF_TRUE_RETURN_VAL_WITH_MSG((cols == 0 || rows == 0), false,
-                                "invalid gridSize: [%{public}ux%{public}u]", cols, rows);
-    IF_TRUE_RETURN_VAL_WITH_MSG((tileWidth == 0 || tileHeight == 0), false,
-                                "invalid tileSize: [%{public}ux%{public}u]", tileWidth, tileHeight);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        (cols == 0 || rows == 0), false, "invalid gridSize: [%{public}ux%{public}u]", cols, rows);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        (tileWidth == 0 || tileHeight == 0), false, "invalid tileSize: [%{public}ux%{public}u]", tileWidth, tileHeight);
     uint32_t expCols = static_cast<uint32_t>(ceil(static_cast<float>(displayWidth) / static_cast<float>(tileWidth)));
-    IF_TRUE_RETURN_VAL_WITH_MSG(expCols != cols, false,
-                                "invalid cols, expect %{public}u, get %{public}u", expCols, cols);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        expCols != cols, false, "invalid cols, expect %{public}u, get %{public}u", expCols, cols);
     uint32_t expRows = static_cast<uint32_t>(ceil(static_cast<float>(displayHeight) / static_cast<float>(tileHeight)));
-    IF_TRUE_RETURN_VAL_WITH_MSG(expRows != rows, false,
-                                "invalid rows, expect %{public}u, get %{public}u", expRows, rows);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        expRows != rows, false, "invalid rows, expect %{public}u, get %{public}u", expRows, rows);
     return true;
 }
 // LCOV_EXCL_STOP
@@ -56,19 +56,18 @@ void HeifHardwareDecoder::HeifDecoderCallback::OnError(ImageCodecError err)
     heifDecoder_->SignalError();
 }
 
-void HeifHardwareDecoder::HeifDecoderCallback::OnOutputFormatChanged(const Format &format)
-{}
+void HeifHardwareDecoder::HeifDecoderCallback::OnOutputFormatChanged(const Format& format) {}
 
-void HeifHardwareDecoder::HeifDecoderCallback::OnInputBufferAvailable(uint32_t index,
-                                                                      std::shared_ptr<ImageCodecBuffer> buffer)
+void HeifHardwareDecoder::HeifDecoderCallback::OnInputBufferAvailable(
+    uint32_t index, std::shared_ptr<ImageCodecBuffer> buffer)
 {
     lock_guard<mutex> lk(heifDecoder_->inputMtx_);
     heifDecoder_->inputList_.emplace_back(index, buffer);
     heifDecoder_->inputCond_.notify_all();
 }
 
-void HeifHardwareDecoder::HeifDecoderCallback::OnOutputBufferAvailable(uint32_t index,
-                                                                       std::shared_ptr<ImageCodecBuffer> buffer)
+void HeifHardwareDecoder::HeifDecoderCallback::OnOutputBufferAvailable(
+    uint32_t index, std::shared_ptr<ImageCodecBuffer> buffer)
 {
     lock_guard<mutex> lk(heifDecoder_->outputMtx_);
     heifDecoder_->outputList_.emplace_back(index, buffer);
@@ -94,8 +93,8 @@ sptr<SurfaceBuffer> HeifHardwareDecoder::AllocateOutputBuffer(uint32_t width, ui
     HeifPerfTracker tracker(__FUNCTION__);
     LOGI("BufferInfo: width=%{public}u, height=%{public}u, pixelFmt=%{public}d", width, height, pixelFmt);
     IF_TRUE_RETURN_VAL_WITH_MSG(heifDecoderImpl_ == nullptr, nullptr, "failed to create heif decoder");
-    IF_TRUE_RETURN_VAL_WITH_MSG((width == 0 || height == 0), nullptr,
-                                "invalid size=[%{public}ux%{public}u]", width, height);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        (width == 0 || height == 0), nullptr, "invalid size=[%{public}ux%{public}u]", width, height);
     optional<PixelFmt> fmt = TypeConverter::GraphicFmtToFmt(static_cast<GraphicPixelFormat>(pixelFmt));
     IF_TRUE_RETURN_VAL(!fmt.has_value(), nullptr);
 
@@ -104,14 +103,12 @@ sptr<SurfaceBuffer> HeifHardwareDecoder::AllocateOutputBuffer(uint32_t width, ui
     IF_TRUE_RETURN_VAL_WITH_MSG(err != IC_ERR_OK, nullptr, "failed to get output buffer usage, err=%{public}d", err);
     sptr<SurfaceBuffer> output = SurfaceBuffer::Create();
     IF_TRUE_RETURN_VAL_WITH_MSG(output == nullptr, nullptr, "failed to create output");
-    BufferRequestConfig config = {
-        .width = width,
+    BufferRequestConfig config = { .width = width,
         .height = height,
         .strideAlignment = STRIDE_ALIGNMENT,
         .format = pixelFmt,
         .usage = usage,
-        .timeout = 0
-    };
+        .timeout = 0 };
     GSError ret = output->Alloc(config);
     IF_TRUE_RETURN_VAL_WITH_MSG(ret != GSERROR_OK, nullptr, "failed to alloc output, ret=%{public}d", ret);
     return output;
@@ -128,23 +125,18 @@ bool HeifHardwareDecoder::IsHardwareDecodeSupported(const GridInfo& gridInfo)
 {
     string decoderName = heifDecoderImpl_->GetComponentName();
     vector<CodecCompCapability> capList = GetCapList();
-    auto it = find_if(capList.begin(), capList.end(), [decoderName](const CodecCompCapability& cap) {
-        return (cap.compName == decoderName);
-    });
+    auto it = find_if(capList.begin(), capList.end(),
+        [decoderName](const CodecCompCapability& cap) { return (cap.compName == decoderName); });
     if (it == capList.end()) {
         LOGE("can not find heif hw decoder");
         return false;
     }
     uint32_t widthToCheck = gridInfo.enableGrid ? gridInfo.tileWidth : gridInfo.displayWidth;
     uint32_t heightToCheck = gridInfo.enableGrid ? gridInfo.tileHeight : gridInfo.displayHeight;
-    HdiCodecNamespace::RangeValue widthRange = {
-        .min = it->port.video.minSize.width,
-        .max = it->port.video.maxSize.width
-    };
-    HdiCodecNamespace::RangeValue heightRange = {
-        .min = it->port.video.minSize.height,
-        .max = it->port.video.maxSize.height
-    };
+    HdiCodecNamespace::RangeValue widthRange = { .min = it->port.video.minSize.width,
+        .max = it->port.video.maxSize.width };
+    HdiCodecNamespace::RangeValue heightRange = { .min = it->port.video.minSize.height,
+        .max = it->port.video.maxSize.height };
     bool isValidSize = false;
     if (it->canSwapWidthHeight) {
         LOGD("decoder support swap width and height");
@@ -221,10 +213,10 @@ bool HeifHardwareDecoder::GetUvPlaneOffsetFromSurfaceBuffer(sptr<SurfaceBuffer>&
     IF_TRUE_RETURN_VAL_WITH_MSG(surfaceBuffer == nullptr, false, "invalid surface buffer");
     OH_NativeBuffer_Planes* outputPlanes = nullptr;
     GSError ret = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void**>(&outputPlanes));
-    IF_TRUE_RETURN_VAL_WITH_MSG((ret != GSERROR_OK || outputPlanes == nullptr), false,
-                                "GetPlanesInfo failed, GSError=%{public}d", ret);
-    IF_TRUE_RETURN_VAL_WITH_MSG(outputPlanes->planeCount < PLANE_BUTT, false,
-                                "invalid yuv buffer, %{public}u", outputPlanes->planeCount);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        (ret != GSERROR_OK || outputPlanes == nullptr), false, "GetPlanesInfo failed, GSError=%{public}d", ret);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        outputPlanes->planeCount < PLANE_BUTT, false, "invalid yuv buffer, %{public}u", outputPlanes->planeCount);
     int32_t pixelFmt = surfaceBuffer->GetFormat();
     if (pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_420_SP || pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_P010) {
         offset = outputPlanes->planes[PLANE_U].offset;
@@ -235,24 +227,24 @@ bool HeifHardwareDecoder::GetUvPlaneOffsetFromSurfaceBuffer(sptr<SurfaceBuffer>&
 }
 // LCOV_EXCL_STOP
 
-void HeifHardwareDecoder::DumpSingleInput(const std::string& type, const GridInfo& gridInfo,
-                                          const std::vector<std::vector<uint8_t>>& inputs)
+void HeifHardwareDecoder::DumpSingleInput(
+    const std::string& type, const GridInfo& gridInfo, const std::vector<std::vector<uint8_t>>& inputs)
 {
-    char inFilePath[MAX_PATH_LEN] = {0};
+    char inFilePath[MAX_PATH_LEN] = { 0 };
     int ret = -1;
     if (gridInfo.enableGrid) {
-        ret = sprintf_s(inFilePath, sizeof(inFilePath), "%s/in_%s_%ux%u_grid_%ux%u_%ux%u.bin",
-                        DUMP_PATH, type.c_str(), gridInfo.displayWidth, gridInfo.displayHeight,
-                        gridInfo.tileWidth, gridInfo.tileHeight, gridInfo.cols, gridInfo.rows);
+        ret = sprintf_s(inFilePath, sizeof(inFilePath), "%s/in_%s_%ux%u_grid_%ux%u_%ux%u.bin", DUMP_PATH, type.c_str(),
+            gridInfo.displayWidth, gridInfo.displayHeight, gridInfo.tileWidth, gridInfo.tileHeight, gridInfo.cols,
+            gridInfo.rows);
     } else {
-        ret = sprintf_s(inFilePath, sizeof(inFilePath), "%s/in_%s_%ux%u_nogrid.bin",
-                        DUMP_PATH, type.c_str(), gridInfo.displayWidth, gridInfo.displayHeight);
+        ret = sprintf_s(inFilePath, sizeof(inFilePath), "%s/in_%s_%ux%u_nogrid.bin", DUMP_PATH, type.c_str(),
+            gridInfo.displayWidth, gridInfo.displayHeight);
     }
     if (ret == -1) {
         LOGE("failed to dump input %{public}s", type.c_str());
         return;
     }
-    char realpathRes[PATH_MAX] = {0};
+    char realpathRes[PATH_MAX] = { 0 };
     realpath(inFilePath, realpathRes);
     if (realpathRes == nullptr || !verify_file(realpathRes)) {
         LOGE("%{public}s is invalid", realpathRes);
@@ -284,20 +276,20 @@ void HeifHardwareDecoder::DumpInput(const GridInfo& gridInfo, const std::vector<
     DumpSingleInput("data", gridInfo, inputs);
 }
 
-uint32_t HeifHardwareDecoder::DoDecode(const GridInfo& gridInfo, std::vector<std::vector<uint8_t>>& inputs,
-                                       sptr<SurfaceBuffer>& output)
+uint32_t HeifHardwareDecoder::DoDecode(
+    const GridInfo& gridInfo, std::vector<std::vector<uint8_t>>& inputs, sptr<SurfaceBuffer>& output)
 {
-    LOGI("GridInfo: displayWidth=%{public}u, displayHeight=%{public}u, enableGrid=%{public}d, " \
+    LOGI("GridInfo: displayWidth=%{public}u, displayHeight=%{public}u, enableGrid=%{public}d, "
          "cols=%{public}u, rows=%{public}u, tileWidth=%{public}u, tileHeight=%{public}u",
-         gridInfo.displayWidth, gridInfo.displayHeight, gridInfo.enableGrid, gridInfo.cols, gridInfo.rows,
-         gridInfo.tileWidth, gridInfo.tileHeight);
+        gridInfo.displayWidth, gridInfo.displayHeight, gridInfo.enableGrid, gridInfo.cols, gridInfo.rows,
+        gridInfo.tileWidth, gridInfo.tileHeight);
     HeifPerfTracker tracker(__FUNCTION__);
     IF_TRUE_RETURN_VAL(!gridInfo.IsValid(), Media::ERR_IMAGE_INVALID_PARAMETER);
     IF_TRUE_RETURN_VAL_WITH_MSG(output == nullptr, Media::ERR_IMAGE_INVALID_PARAMETER, "null output");
     IF_TRUE_RETURN_VAL_WITH_MSG(inputs.size() < MIN_SIZE_OF_INPUT, Media::ERR_IMAGE_INVALID_PARAMETER,
-                                "input size < %{public}zu", MIN_SIZE_OF_INPUT);
-    IF_TRUE_RETURN_VAL_WITH_MSG(heifDecoderImpl_ == nullptr, Media::ERR_IMAGE_DECODE_FAILED,
-                                "failed to create heif decoder");
+        "input size < %{public}zu", MIN_SIZE_OF_INPUT);
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        heifDecoderImpl_ == nullptr, Media::ERR_IMAGE_DECODE_FAILED, "failed to create heif decoder");
     if (OHOS::system::GetBoolParameter("image.codec.dump", false)) {
         DumpInput(gridInfo, inputs);
     }
@@ -307,8 +299,7 @@ uint32_t HeifHardwareDecoder::DoDecode(const GridInfo& gridInfo, std::vector<std
     IF_TRUE_RETURN_VAL(!SetOutputBuffer(gridInfo, output), Media::ERR_IMAGE_DECODE_FAILED);
     Reset();
     output_ = output;
-    IF_TRUE_RETURN_VAL(!GetUvPlaneOffsetFromSurfaceBuffer(output_, uvOffsetForOutput_),
-                       Media::ERR_IMAGE_DECODE_FAILED);
+    IF_TRUE_RETURN_VAL(!GetUvPlaneOffsetFromSurfaceBuffer(output_, uvOffsetForOutput_), Media::ERR_IMAGE_DECODE_FAILED);
     gridInfo_ = gridInfo;
     thread inputThread(&HeifHardwareDecoder::SendInputBufferLoop, this, inputs);
     thread outputThread(&HeifHardwareDecoder::ReceiveOutputBufferLoop, this);
@@ -323,9 +314,7 @@ uint32_t HeifHardwareDecoder::DoDecode(const GridInfo& gridInfo, std::vector<std
     if (outputThread.joinable()) {
         outputThread.join();
     }
-    releaseThread_ = thread([this] {
-        this->ReleaseDecoder();
-    });
+    releaseThread_ = thread([this] { this->ReleaseDecoder(); });
     IF_TRUE_RETURN_VAL_WITH_MSG(hasErr_, Media::ERR_IMAGE_DECODE_FAILED, "err occured during decode");
     FlushOutput();
     if (OHOS::system::GetBoolParameter("image.codec.dump", false)) {
@@ -383,15 +372,15 @@ string HeifHardwareDecoder::GetOutputPixelFmtDesc()
 void HeifHardwareDecoder::DumpOutput()
 {
     string pixelFmtDesc = GetOutputPixelFmtDesc();
-    char outputFilePath[MAX_PATH_LEN] = {0};
+    char outputFilePath[MAX_PATH_LEN] = { 0 };
     int ret = 0;
     if (gridInfo_.enableGrid) {
-        ret = sprintf_s(outputFilePath, sizeof(outputFilePath), "%s/out_%s_%ux%u_grid_%ux%u_%ux%u.bin",
-                        DUMP_PATH, pixelFmtDesc.c_str(), gridInfo_.displayWidth, gridInfo_.displayHeight,
-                        gridInfo_.tileWidth, gridInfo_.tileHeight, gridInfo_.cols, gridInfo_.rows);
+        ret = sprintf_s(outputFilePath, sizeof(outputFilePath), "%s/out_%s_%ux%u_grid_%ux%u_%ux%u.bin", DUMP_PATH,
+            pixelFmtDesc.c_str(), gridInfo_.displayWidth, gridInfo_.displayHeight, gridInfo_.tileWidth,
+            gridInfo_.tileHeight, gridInfo_.cols, gridInfo_.rows);
     } else {
-        ret = sprintf_s(outputFilePath, sizeof(outputFilePath), "%s/out_%s_%ux%u_nogrid.bin",
-                        DUMP_PATH, pixelFmtDesc.c_str(), gridInfo_.displayWidth, gridInfo_.displayHeight);
+        ret = sprintf_s(outputFilePath, sizeof(outputFilePath), "%s/out_%s_%ux%u_nogrid.bin", DUMP_PATH,
+            pixelFmtDesc.c_str(), gridInfo_.displayWidth, gridInfo_.displayHeight);
     }
     if (ret == -1) {
         LOGE("failed to create dump file");
@@ -421,8 +410,8 @@ int64_t HeifHardwareDecoder::GetTimestampInUs()
     return chrono::duration_cast<chrono::microseconds>(now.time_since_epoch()).count();
 }
 
-int32_t HeifHardwareDecoder::PrepareInputCodecBuffer(const vector<vector<uint8_t>>& inputs, size_t inputIndex,
-                                                     shared_ptr<ImageCodecBuffer>& buffer)
+int32_t HeifHardwareDecoder::PrepareInputCodecBuffer(
+    const vector<vector<uint8_t>>& inputs, size_t inputIndex, shared_ptr<ImageCodecBuffer>& buffer)
 {
     HeifPerfTracker tracker(__FUNCTION__);
     int64_t pts = GetTimestampInUs();
@@ -450,9 +439,8 @@ int32_t HeifHardwareDecoder::PrepareInputCodecBuffer(const vector<vector<uint8_t
 bool HeifHardwareDecoder::WaitForOmxToReturnInputBuffer(uint32_t& bufferId, shared_ptr<ImageCodecBuffer>& buffer)
 {
     unique_lock<mutex> lk(inputMtx_);
-    bool ret = inputCond_.wait_for(lk, chrono::milliseconds(BUFFER_CIRCULATE_TIMEOUT_IN_MS), [this] {
-        return !inputList_.empty();
-    });
+    bool ret = inputCond_.wait_for(
+        lk, chrono::milliseconds(BUFFER_CIRCULATE_TIMEOUT_IN_MS), [this] { return !inputList_.empty(); });
     if (!ret) {
         return false;
     }
@@ -493,9 +481,8 @@ void HeifHardwareDecoder::SendInputBufferLoop(const vector<vector<uint8_t>>& inp
 bool HeifHardwareDecoder::WaitForOmxToReturnOutputBuffer(uint32_t& bufferId, shared_ptr<ImageCodecBuffer>& buffer)
 {
     unique_lock<mutex> lk(outputMtx_);
-    bool ret = outputCond_.wait_for(lk, chrono::milliseconds(BUFFER_CIRCULATE_TIMEOUT_IN_MS), [this] {
-        return !outputList_.empty();
-    });
+    bool ret = outputCond_.wait_for(
+        lk, chrono::milliseconds(BUFFER_CIRCULATE_TIMEOUT_IN_MS), [this] { return !outputList_.empty(); });
     if (!ret) {
         return false;
     }
@@ -505,24 +492,24 @@ bool HeifHardwareDecoder::WaitForOmxToReturnOutputBuffer(uint32_t& bufferId, sha
 }
 // LCOV_EXCL_STOP
 
-bool HeifHardwareDecoder::CopyRawYuvData(const RawYuvCopyInfo& src, const RawYuvCopyInfo& dst,
-                                         uint32_t dirtyWidth, uint32_t dirtyHeight)
+bool HeifHardwareDecoder::CopyRawYuvData(
+    const RawYuvCopyInfo& src, const RawYuvCopyInfo& dst, uint32_t dirtyWidth, uint32_t dirtyHeight)
 {
-    IF_TRUE_RETURN_VAL_WITH_MSG((dst.yStart == nullptr || dst.uvStart == nullptr),
-                                false, "can not get addr from dst buffer");
-    IF_TRUE_RETURN_VAL_WITH_MSG((src.yStart == nullptr || src.uvStart == nullptr),
-                                false, "can not get addr from src buffer");
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        (dst.yStart == nullptr || dst.uvStart == nullptr), false, "can not get addr from dst buffer");
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        (src.yStart == nullptr || src.uvStart == nullptr), false, "can not get addr from src buffer");
     errno_t ret = EOK;
     // copy Y plane
     for (uint32_t row = 0; (row < dirtyHeight) && (ret == EOK); ++row) {
         ret = memcpy_s(dst.yStart + dst.yOffset + row * dst.stride, static_cast<size_t>(dirtyWidth),
-                       src.yStart + src.yOffset + row * src.stride, static_cast<size_t>(dirtyWidth));
+            src.yStart + src.yOffset + row * src.stride, static_cast<size_t>(dirtyWidth));
     }
     // copy UV plane
     uint32_t dirtyHeightForUvPlane = (dirtyHeight + SAMPLE_RATIO_FOR_YUV420_SP - 1) / SAMPLE_RATIO_FOR_YUV420_SP;
     for (uint32_t row = 0; (row < dirtyHeightForUvPlane) && (ret == EOK); ++row) {
         ret = memcpy_s(dst.uvStart + dst.uvOffset + row * dst.stride, static_cast<size_t>(dirtyWidth),
-                       src.uvStart + src.uvOffset + row * src.stride, static_cast<size_t>(dirtyWidth));
+            src.uvStart + src.uvOffset + row * src.stride, static_cast<size_t>(dirtyWidth));
     }
     if (ret != EOK) {
         LOGE("failed to copy grid data, err=%{public}d", ret);
@@ -532,8 +519,8 @@ bool HeifHardwareDecoder::CopyRawYuvData(const RawYuvCopyInfo& src, const RawYuv
 }
 
 // LCOV_EXCL_START
-uint32_t HeifHardwareDecoder::CalculateDirtyLen(uint32_t displayLen, uint32_t gridLen,
-                                                uint32_t totalGrid, uint32_t curGrid)
+uint32_t HeifHardwareDecoder::CalculateDirtyLen(
+    uint32_t displayLen, uint32_t gridLen, uint32_t totalGrid, uint32_t curGrid)
 {
     uint32_t dirtyLen = 0;
     if (gridLen >= displayLen) {
@@ -576,8 +563,8 @@ void HeifHardwareDecoder::AssembleOutput(uint32_t outputIndex, shared_ptr<ImageC
     uint32_t dirtyWidth = CalculateDirtyLen(dst.stride, src.stride, gridInfo_.cols, decodedCols);
     uint32_t dirtyHeight = CalculateDirtyLen(dst.yStride, src.yStride, gridInfo_.rows, decodedRows);
     dst.yOffset = decodedRows * dst.stride * gridInfo_.tileHeight + decodedCols * src.stride;
-    dst.uvOffset = decodedRows * dst.stride * gridInfo_.tileHeight / SAMPLE_RATIO_FOR_YUV420_SP +
-                   decodedCols * src.stride;
+    dst.uvOffset =
+        decodedRows * dst.stride * gridInfo_.tileHeight / SAMPLE_RATIO_FOR_YUV420_SP + decodedCols * src.stride;
 
     if (!CopyRawYuvData(src, dst, dirtyWidth, dirtyHeight)) {
         LOGE("failed to assemble output(grid=%{public}d))", outputIndex);

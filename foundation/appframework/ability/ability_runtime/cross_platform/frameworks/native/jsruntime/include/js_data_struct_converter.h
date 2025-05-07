@@ -25,18 +25,15 @@
 #include "running_process_info.h"
 #include "napi/native_api.h"
 
-
 namespace OHOS {
 namespace AbilityRuntime {
 napi_value CreateJsAbilityInfo(napi_env env, const AppExecFwk::AbilityInfo& abilityInfo);
-napi_value CreateJsApplicationInfo(napi_env env, const AppExecFwk::ApplicationInfo &applicationInfo);
+napi_value CreateJsApplicationInfo(napi_env env, const AppExecFwk::ApplicationInfo& applicationInfo);
 napi_value CreateJsHapModuleInfo(napi_env env, const AppExecFwk::HapModuleInfo& hapModuleInfo);
 napi_value CreateJsConfiguration(napi_env env, const Platform::Configuration& configuration);
-napi_value CreateJsResourceManager(napi_env env,
-    const std::shared_ptr<Global::Resource::ResourceManager>& resMgr,
+napi_value CreateJsResourceManager(napi_env env, const std::shared_ptr<Global::Resource::ResourceManager>& resMgr,
     const std::shared_ptr<Platform::Context>& context);
-napi_value CreateJsProcessRunningInfoArray(
-    napi_env env, const std::vector<Platform::RunningProcessInfo>& infos);
+napi_value CreateJsProcessRunningInfoArray(napi_env env, const std::vector<Platform::RunningProcessInfo>& infos);
 napi_value CreateJsProcessRunningInfo(napi_env env, const Platform::RunningProcessInfo& info);
 napi_value CreateJsLaunchParam(napi_env env, const Platform::LaunchParam& launchParam);
 } // namespace AbilityRuntime

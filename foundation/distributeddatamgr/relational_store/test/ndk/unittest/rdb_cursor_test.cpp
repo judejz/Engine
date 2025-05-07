@@ -44,11 +44,11 @@ public:
         config_.selfSize = sizeof(OH_Rdb_Config);
     }
     static void CreateAssetTable();
-    static void SetAsset(Data_Asset *asset, int index);
+    static void SetAsset(Data_Asset* asset, int index);
     static OH_Rdb_Config config_;
 };
 
-OH_Rdb_Store *cursorTestRdbStore_;
+OH_Rdb_Store* cursorTestRdbStore_;
 OH_Rdb_Config RdbNativeCursorTest::config_ = { 0 };
 void RdbNativeCursorTest::SetUpTestCase(void)
 {
@@ -62,7 +62,7 @@ void RdbNativeCursorTest::SetUpTestCase(void)
                             "data3 FLOAT, data4 BLOB, data5 TEXT);";
     errCode = OH_Rdb_Execute(cursorTestRdbStore_, createTableSql);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 1);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     valueBucket->putInt64(valueBucket, "data2", 12800);
@@ -103,13 +103,9 @@ void RdbNativeCursorTest::TearDownTestCase(void)
     OH_Rdb_DeleteStore(&config_);
 }
 
-void RdbNativeCursorTest::SetUp(void)
-{
-}
+void RdbNativeCursorTest::SetUp(void) {}
 
-void RdbNativeCursorTest::TearDown(void)
-{
-}
+void RdbNativeCursorTest::TearDown(void) {}
 
 void RdbNativeCursorTest::CreateAssetTable()
 {
@@ -120,15 +116,15 @@ void RdbNativeCursorTest::CreateAssetTable()
     char table[] = "asset_table";
     int assetsCount = 2;
     int curRow = 1;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
-    Data_Asset *asset1 = OH_Data_Asset_CreateOne();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
+    Data_Asset* asset1 = OH_Data_Asset_CreateOne();
     SetAsset(asset1, 1);
-    Data_Asset *asset2 = OH_Data_Asset_CreateOne();
+    Data_Asset* asset2 = OH_Data_Asset_CreateOne();
     SetAsset(asset2, 2);
 
     valueBucket->putInt64(valueBucket, "id", curRow);
     OH_VBucket_PutAsset(valueBucket, "data1", asset1);
-    Data_Asset **assets1 = OH_Data_Asset_CreateMultiple(assetsCount);
+    Data_Asset** assets1 = OH_Data_Asset_CreateMultiple(assetsCount);
     SetAsset(assets1[0], 1);
     SetAsset(assets1[1], 2);
     errCode = OH_VBucket_PutAssets(valueBucket, "data2", assets1, assetsCount);
@@ -139,7 +135,7 @@ void RdbNativeCursorTest::CreateAssetTable()
     valueBucket->clear(valueBucket);
     valueBucket->putInt64(valueBucket, "id", curRow);
     OH_VBucket_PutAsset(valueBucket, "data1", asset2);
-    Data_Asset **assets2 = OH_Data_Asset_CreateMultiple(assetsCount);
+    Data_Asset** assets2 = OH_Data_Asset_CreateMultiple(assetsCount);
     SetAsset(assets2[0], 1);
     SetAsset(assets2[1], 3);
     errCode = OH_VBucket_PutAssets(valueBucket, "data2", assets2, assetsCount);
@@ -153,7 +149,7 @@ void RdbNativeCursorTest::CreateAssetTable()
     valueBucket->destroy(valueBucket);
 }
 
-void RdbNativeCursorTest::SetAsset(Data_Asset *asset, int index)
+void RdbNativeCursorTest::SetAsset(Data_Asset* asset, int index)
 {
     std::string indexString = std::to_string(index);
     std::string name;
@@ -186,9 +182,9 @@ void RdbNativeCursorTest::SetAsset(Data_Asset *asset, int index)
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_001, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     cursor->goToNextRow(cursor);
 
@@ -230,9 +226,9 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_001, TestSize.Level1)
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_002, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
 
     int columnIndex;
@@ -270,9 +266,9 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_002, TestSize.Level1)
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_003, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
 
     char name[10];
@@ -309,11 +305,11 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_003, TestSize.Level1)
  */
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_004, TestSize.Level1)
 {
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
 
-    const char *columnNames[] = { "data1", "data2", "data3", "data4" };
+    const char* columnNames[] = { "data1", "data2", "data3", "data4" };
     int len = sizeof(columnNames) / sizeof(columnNames[0]);
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, columnNames, len);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, columnNames, len);
     EXPECT_NE(cursor, NULL);
 
     int rowCount = 0;
@@ -374,11 +370,11 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_004, TestSize.Level1)
  */
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_005, TestSize.Level1)
 {
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
 
-    const char *columnNames[] = { "data1", "data2", "data3", "data4" };
+    const char* columnNames[] = { "data1", "data2", "data3", "data4" };
     int len = sizeof(columnNames) / sizeof(columnNames[0]);
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, columnNames, len);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, columnNames, len);
     EXPECT_NE(cursor, NULL);
 
     int rowCount = 0;
@@ -421,11 +417,11 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_005, TestSize.Level1)
  */
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_006, TestSize.Level1)
 {
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
 
-    const char *columnNames[] = { "data1", "data2", "data3", "data4" };
+    const char* columnNames[] = { "data1", "data2", "data3", "data4" };
     int len = sizeof(columnNames) / sizeof(columnNames[0]);
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, columnNames, len);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, columnNames, len);
     EXPECT_NE(cursor, NULL);
 
     int64_t data2Value;
@@ -470,9 +466,9 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_006, TestSize.Level1)
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_007, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("asset_table");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("asset_table");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     cursor->goToNextRow(cursor);
 
@@ -498,9 +494,9 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_007, TestSize.Level1)
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_008, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("asset_table");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("asset_table");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     cursor->goToNextRow(cursor);
 
@@ -513,7 +509,7 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_008, TestSize.Level1)
 
     errCode = cursor->getColumnType(cursor, 1, &type);
     EXPECT_EQ(type, OH_ColumnType::TYPE_ASSET);
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     errCode = cursor->getAsset(cursor, 1, asset);
     EXPECT_NE(asset, nullptr);
     char name[10] = "";
@@ -560,9 +556,9 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_008, TestSize.Level1)
 HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_009, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("asset_table");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("asset_table");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     cursor->goToNextRow(cursor);
 
@@ -578,10 +574,10 @@ HWTEST_F(RdbNativeCursorTest, RDB_Native_cursor_test_009, TestSize.Level1)
     uint32_t assetCount = 0;
     errCode = cursor->getAssets(cursor, 2, nullptr, &assetCount);
     EXPECT_EQ(assetCount, 2);
-    Data_Asset **assets = OH_Data_Asset_CreateMultiple(assetCount);
+    Data_Asset** assets = OH_Data_Asset_CreateMultiple(assetCount);
     errCode = cursor->getAssets(cursor, 2, assets, &assetCount);
     EXPECT_EQ(assetCount, 2);
-    Data_Asset *asset = assets[1];
+    Data_Asset* asset = assets[1];
     EXPECT_NE(asset, NULL);
 
     char name[10] = "";
@@ -631,9 +627,9 @@ HWTEST_F(RdbNativeCursorTest, Abnormal_cursor_PutAssets_test_010, TestSize.Level
     int assetsCount = 2;
     int curRow = 3;
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
 
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     SetAsset(asset, 1);
 
     valueBucket->putInt64(valueBucket, "id", curRow);
@@ -648,7 +644,7 @@ HWTEST_F(RdbNativeCursorTest, Abnormal_cursor_PutAssets_test_010, TestSize.Level
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
 
     OH_VBucket_PutAsset(valueBucket, "data1", asset);
-    Data_Asset **assets = OH_Data_Asset_CreateMultiple(assetsCount);
+    Data_Asset** assets = OH_Data_Asset_CreateMultiple(assetsCount);
     SetAsset(assets[0], 1);
     SetAsset(assets[1], 2);
 
@@ -682,9 +678,9 @@ HWTEST_F(RdbNativeCursorTest, Abnormal_cursor_PutAssets_test_010, TestSize.Level
 HWTEST_F(RdbNativeCursorTest, Abnormal_cursor_GetAssets_test_011, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("asset_table");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("asset_table");
 
-    OH_Cursor *cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(cursorTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     cursor->goToNextRow(cursor);
 
@@ -709,7 +705,7 @@ HWTEST_F(RdbNativeCursorTest, Abnormal_cursor_GetAssets_test_011, TestSize.Level
     errCode = cursor->getAssets(cursor, -1, nullptr, &assetCount);
     EXPECT_NE(errCode, OH_Rdb_ErrCode::RDB_OK);
 
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     EXPECT_NE(asset, NULL);
     // if cursor is nullptr
     errCode = cursor->getAsset(nullptr, 1, asset);

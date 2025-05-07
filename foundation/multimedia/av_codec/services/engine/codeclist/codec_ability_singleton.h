@@ -28,10 +28,10 @@ namespace MediaAVCodec {
 class __attribute__((visibility("default"))) CodecAbilitySingleton : public NoCopyable {
 public:
     ~CodecAbilitySingleton();
-    static CodecAbilitySingleton &GetInstance();
-    void RegisterCapabilityArray(std::vector<CapabilityData> &capaArray, CodecType codecType);
+    static CodecAbilitySingleton& GetInstance();
+    void RegisterCapabilityArray(std::vector<CapabilityData>& capaArray, CodecType codecType);
     std::vector<CapabilityData> GetCapabilityArray();
-    std::optional<CapabilityData> GetCapabilityByName(const std::string &name);
+    std::optional<CapabilityData> GetCapabilityByName(const std::string& name);
     std::unordered_map<std::string, CodecType> GetNameCodecTypeMap();
     std::unordered_map<std::string, std::vector<size_t>> GetMimeCapIdxMap();
 

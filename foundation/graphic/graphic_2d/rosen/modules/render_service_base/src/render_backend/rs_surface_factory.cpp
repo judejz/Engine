@@ -21,8 +21,8 @@
 
 namespace OHOS {
 namespace Rosen {
-std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(const PlatformName& platformName,
-    const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext)
+std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(
+    const PlatformName& platformName, const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext)
 {
     std::shared_ptr<RSRenderSurface> rsSurface;
     if (platformName == PlatformName::OHOS) {
@@ -30,5 +30,5 @@ std::shared_ptr<RSRenderSurface> RSSurfaceFactory::CreateRSSurface(const Platfor
     }
     return rsSurface;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

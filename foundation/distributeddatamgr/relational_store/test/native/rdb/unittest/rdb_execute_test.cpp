@@ -42,8 +42,8 @@ std::shared_ptr<RdbStore> RdbExecuteTest::store = nullptr;
 
 class ExecuteTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
 const std::string RdbExecuteTest::CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXISTS test "
@@ -51,12 +51,12 @@ const std::string RdbExecuteTest::CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXIST
                                                       "name TEXT NOT NULL, age INTEGER, salary REAL, "
                                                       "blobType BLOB)";
 
-int ExecuteTestOpenCallback::OnCreate(RdbStore &store)
+int ExecuteTestOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int ExecuteTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int ExecuteTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -95,7 +95,7 @@ void RdbExecuteTest::TearDown(void)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -104,7 +104,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_001, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -114,7 +114,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_001, TestSize.Level1)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 19);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, id);
@@ -124,7 +124,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_001, TestSize.Level1)
     values.PutString("name", std::string("wangyjing"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, id);
@@ -135,7 +135,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_001, TestSize.Level1)
     EXPECT_EQ(count, 3);
 
     ret = store->ExecuteSql("DELETE FROM test WHERE age = ? OR age = ?",
-        std::vector<ValueObject>{ ValueObject(std::string("18")), ValueObject(std ::string("20")) });
+        std::vector<ValueObject> { ValueObject(std::string("18")), ValueObject(std ::string("20")) });
     EXPECT_EQ(ret, E_OK);
 
     ret = store->ExecuteAndGetLong(count, "SELECT COUNT(*) FROM test where age = 19");
@@ -157,7 +157,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_001, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -180,11 +180,11 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_002, TestSize.Level1)
     EXPECT_EQ(count, 3);
 
     ret = store->ExecuteSql("DELETE FROM test WHERE age = ? OR age = ?",
-        std::vector<ValueObject>{ ValueObject(std::string("18")), ValueObject(std ::string("20")) });
+        std::vector<ValueObject> { ValueObject(std::string("18")), ValueObject(std ::string("20")) });
     EXPECT_EQ(ret, E_OK);
 
     ret = store->ExecuteAndGetLong(
-        count, "SELECT COUNT(*) FROM test where age = ?", std::vector<ValueObject>{ ValueObject(std::string("19")) });
+        count, "SELECT COUNT(*) FROM test where age = ?", std::vector<ValueObject> { ValueObject(std::string("19")) });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(count, 1);
 
@@ -209,7 +209,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_002, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     int64_t pageSize;
     int ret = store->ExecuteAndGetLong(pageSize, "PRAGMA page_size");
@@ -234,7 +234,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_003, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_004, TestSize.Level4)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     std::string outValue;
     int ret = store->ExecuteAndGetString(outValue, "BEGIN;");
@@ -249,7 +249,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_004, TestSize.Level4)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_005, TestSize.Level4)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
     int64_t outValue;
     int ret = store->ExecuteForLastInsertedRowId(outValue, "", {});
     EXPECT_NE(E_OK, ret);
@@ -262,7 +262,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_005, TestSize.Level4)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_006, TestSize.Level4)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
     int64_t outValue;
     int ret = store->ExecuteForChangedRowCount(outValue, "", {});
     EXPECT_NE(E_OK, ret);
@@ -275,7 +275,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_006, TestSize.Level4)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_007, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     auto [ret, outValue] = store->Execute("PRAGMA integrity_check");
     EXPECT_EQ(E_OK, ret);
@@ -293,7 +293,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_007, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_008, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     auto [ret, outValue] = store->Execute("PRAGMA quick_check");
     EXPECT_EQ(E_OK, ret);
@@ -311,7 +311,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_008, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_009, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     // set user_version as 5
     store->SetVersion(5);
@@ -319,7 +319,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_009, TestSize.Level1)
     EXPECT_EQ(E_OK, ret);
     EXPECT_EQ(ValueObjectType::TYPE_INT, outValue.GetType());
 
-    int64_t outputResult{ 0 };
+    int64_t outputResult { 0 };
     outValue.GetLong(outputResult);
     EXPECT_EQ(5, outputResult);
 
@@ -334,7 +334,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_009, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0010, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     auto [ret, outValue] = store->Execute("SELECT * FROM test");
     EXPECT_EQ(E_NOT_SUPPORT_THE_SQL, ret);
@@ -347,7 +347,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0010, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0011, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     std::vector<ValueObject> args = { ValueObject(std::string("tt")), ValueObject(int(28)),
         ValueObject(double(50000.0)) };
@@ -368,7 +368,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0011, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0012, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     std::vector<ValueObject> args = { ValueObject(std::string("tt")), ValueObject(int(28)),
         ValueObject(double(50000.0)), ValueObject(std::string("ttt")), ValueObject(int(58)),
@@ -391,7 +391,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0012, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0013, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     std::vector<ValueObject> args = { ValueObject(std::string("tt")), ValueObject(int(28)),
         ValueObject(double(50000.0)), ValueObject(std::string("ttt")), ValueObject(int(58)),
@@ -421,7 +421,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0013, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0014, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     std::vector<ValueObject> args = { ValueObject(std::string("tt")), ValueObject(int(28)),
         ValueObject(double(50000.0)), ValueObject(std::string("ttt")), ValueObject(int(82)),
@@ -451,7 +451,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0014, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0015, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     auto [ret1, outValue1] = store->Execute("ATTACH DATABASE 'execute_attach_test.db' AS 'attach.db'");
     EXPECT_EQ(E_NOT_SUPPORT_THE_SQL, ret1);
@@ -476,7 +476,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0015, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0016, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
     int64_t intOutValue;
 
     const std::string CREATE_TABLE_TEST2 = "CREATE TABLE IF NOT EXISTS test2 "
@@ -520,7 +520,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0016, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0017, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
     int64_t intOutValue;
     int intOutResultSet;
 
@@ -558,7 +558,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0017, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0018, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
     ValueObject outValue;
 
     auto [ret1, outValue1] = store->Execute("INSERT INTO test(name, age, salary) VALUES (?, ?, ?), (?, ?, ?)");
@@ -572,7 +572,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0018, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0019, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     // set user_version as 5
     auto [ret, outValue] = store->Execute("PRAGMA user_version=5");
@@ -592,7 +592,7 @@ HWTEST_F(RdbExecuteTest, RdbStore_Execute_0019, TestSize.Level1)
  */
 HWTEST_F(RdbExecuteTest, RdbStore_Execute_0020, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbExecuteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbExecuteTest::store;
 
     auto [ret, outValue] = store->Execute("PRAGMA table_info(test)");
     EXPECT_EQ(E_NOT_SUPPORT_THE_SQL, ret);

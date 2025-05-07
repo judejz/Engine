@@ -62,7 +62,7 @@ private:
 public:
     static constexpr int32_t DEFAULT_ALPHA = 255;
     static constexpr double DEFAULT_OPACITY = 0.2;
-    
+
     static std::optional<JSTheme> GetTheme()
     {
         auto themeId = GetWithThemeId();
@@ -77,5 +77,5 @@ public:
         return (it != JSThemeScope::jsThemes.end()) ? std::make_optional(it->second.Colors()) : std::nullopt;
     }
 };
-}
-#endif //FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_THEME_UTILS_H
+} // namespace OHOS::Ace::Framework
+#endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_THEME_JS_THEME_UTILS_H

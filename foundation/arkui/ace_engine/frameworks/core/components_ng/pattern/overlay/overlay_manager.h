@@ -202,11 +202,11 @@ public:
     void CloseDialog(const RefPtr<FrameNode>& dialogNode);
     void DeleteDialogHotAreas(const RefPtr<FrameNode>& dialogNode);
 
-    void OpenCustomDialog(const DialogProperties& dialogProps, std::function<void(int32_t)> &&callback);
+    void OpenCustomDialog(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback);
     void CloseCustomDialog(const int32_t dialogId);
-    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback);
-    void UpdateCustomDialog(const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps,
-        std::function<void(int32_t)> &&callback);
+    void CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback);
+    void UpdateCustomDialog(
+        const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback);
 
     void SetSubWindowId(int32_t subWindowId)
     {
@@ -338,10 +338,9 @@ public:
     void RemoveFilterAnimation();
     void RemoveEventColumn();
     void UpdatePixelMapPosition(bool isSubwindowOverlay = false);
-    void UpdateContextMenuDisappearPosition(const NG::OffsetF& offset, float menuScale = 1.0f,
-	    bool isRedragStart = false);
-    void ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::FrameNode>& dragPreviewNode,
-        const NG::OffsetF& offset);
+    void UpdateContextMenuDisappearPosition(
+        const NG::OffsetF& offset, float menuScale = 1.0f, bool isRedragStart = false);
+    void ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset);
     bool GetMenuPreviewCenter(NG::OffsetF& offset);
 
     void ResetContextMenuDragHideFinished()
@@ -403,20 +402,16 @@ public:
         NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
         std::function<void()>&& shouldDismiss, std::function<void(const int32_t info)>&& onWillDismiss,
         std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-        std::function<void(const float)>&& onHeightDidChange,
-        std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
+        std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
+        std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
         std::function<void()>&& sheetSpringBack, const RefPtr<FrameNode>& targetNode);
     void OnBindSheet(bool isShow, std::function<void(const std::string&)>&& callback,
         std::function<RefPtr<UINode>()>&& buildNodeFunc, std::function<RefPtr<UINode>()>&& buildtitleNodeFunc,
         NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
         std::function<void()>&& shouldDismiss, std::function<void(const int32_t info)>&& onWillDismiss,
         std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-        std::function<void(const float)>&& onHeightDidChange,
-        std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
+        std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
+        std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
         std::function<void()>&& sheetSpringBack, const RefPtr<FrameNode>& targetNode);
     void CloseSheet(const SheetKey& sheetKey);
     void InitSheetMask(
@@ -430,20 +425,17 @@ public:
     void DismissContentCover();
     void SheetSpringBack();
 
-    void OpenBindSheetByUIContext(
-        const RefPtr<FrameNode>& sheetContentNode, std::function<RefPtr<UINode>()>&& buildtitleNodeFunc,
-        NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
-        std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
-        std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-        std::function<void(const float)>&& onHeightDidChange,
-        std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
-        std::function<void()>&& sheetSpringBack,
+    void OpenBindSheetByUIContext(const RefPtr<FrameNode>& sheetContentNode,
+        std::function<RefPtr<UINode>()>&& buildtitleNodeFunc, NG::SheetStyle& sheetStyle,
+        std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+        std::function<void(const int32_t)>&& onWillDismiss, std::function<void()>&& onWillAppear,
+        std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
+        std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+        std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack,
         std::function<void(const int32_t, const int32_t)> cleanViewContextMapCallback,
         const RefPtr<FrameNode>& targetNode);
-    void UpdateBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode,
-        NG::SheetStyle& sheetStyle, int32_t targetId, bool isPartialUpdate);
+    void UpdateBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode, NG::SheetStyle& sheetStyle,
+        int32_t targetId, bool isPartialUpdate);
     void CloseBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t targetId);
     void SetDismissTarget(const DismissTarget& dismissTarget)
     {
@@ -483,10 +475,10 @@ public:
     bool HandleUIExtNodeAngle(int32_t uiExtNodeAngle, RefPtr<FrameNode> uiExtNode);
     bool HandleUIExtNodeTransform(const AAFwk::Want& want, RefPtr<FrameNode> uiExtNode);
     bool UIExtNodeAngleValid(int32_t uiExtNodeAngle);
-    int32_t CreateModalUIExtension(const RefPtr<WantWrap>& want, const ModalUIExtensionCallbacks& callbacks,
-        const ModalUIExtensionConfig& config);
-    int32_t CreateModalUIExtension(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
-        const ModalUIExtensionConfig& config);
+    int32_t CreateModalUIExtension(
+        const RefPtr<WantWrap>& want, const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config);
+    int32_t CreateModalUIExtension(
+        const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config);
     void CloseModalUIExtension(int32_t sessionId);
 
     RefPtr<FrameNode> BuildAIEntityMenu(const std::vector<std::pair<std::string, std::function<void()>>>& menuOptions);
@@ -551,11 +543,10 @@ public:
         return overlayNode_;
     }
 
-    void MountGatherNodeToRootNode(const RefPtr<FrameNode>& frameNode,
-        const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo);
+    void MountGatherNodeToRootNode(
+        const RefPtr<FrameNode>& frameNode, const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo);
     void MountGatherNodeToWindowScene(const RefPtr<FrameNode>& frameNode,
-        const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo,
-        const RefPtr<UINode>& windowScene);
+        const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo, const RefPtr<UINode>& windowScene);
     void RemoveGatherNode();
     void RemoveGatherNodeWithAnimation();
     void UpdateGatherNodeToTop();
@@ -609,48 +600,41 @@ public:
     OffsetF CalculateMenuPosition(const RefPtr<FrameNode>& menuWrapperNode, const OffsetF& offset);
 
 private:
-    void OnBindSheetInner(std::function<void(const std::string&)>&& callback,
-        const RefPtr<FrameNode>& sheetContentNode, std::function<RefPtr<UINode>()>&& buildtitleNodeFunc,
-        NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
-        std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
-        std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-        std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
-        std::function<void()>&& sheetSpringBack, const RefPtr<FrameNode>& targetNode, bool isStartByUIContext = false);
-    void SetSheetProperty(
-        const RefPtr<FrameNode>& sheetPageNode,
-        NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
-        std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
-        std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-        std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
-        std::function<void()>&& sheetSpringBack);
-    void SaveSheePageNode(
-        const RefPtr<FrameNode>& sheetPageNode, const RefPtr<FrameNode>& sheetContentNode,
+    void OnBindSheetInner(std::function<void(const std::string&)>&& callback, const RefPtr<FrameNode>& sheetContentNode,
+        std::function<RefPtr<UINode>()>&& buildtitleNodeFunc, NG::SheetStyle& sheetStyle,
+        std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+        std::function<void(const int32_t)>&& onWillDismiss, std::function<void()>&& onWillAppear,
+        std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
+        std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+        std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack,
+        const RefPtr<FrameNode>& targetNode, bool isStartByUIContext = false);
+    void SetSheetProperty(const RefPtr<FrameNode>& sheetPageNode, NG::SheetStyle& sheetStyle,
+        std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+        std::function<void(const int32_t)>&& onWillDismiss, std::function<void()>&& onWillAppear,
+        std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
+        std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+        std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack);
+    void SaveSheePageNode(const RefPtr<FrameNode>& sheetPageNode, const RefPtr<FrameNode>& sheetContentNode,
         const RefPtr<FrameNode>& targetNode, bool isStartByUIContext);
     bool CheckTargetIdIsValid(int32_t targetId);
-    RefPtr<FrameNode> CreateSheetMask(const RefPtr<FrameNode>& sheetPageNode,
-        const RefPtr<FrameNode>& targetNode, NG::SheetStyle& sheetStyle);
+    RefPtr<FrameNode> CreateSheetMask(
+        const RefPtr<FrameNode>& sheetPageNode, const RefPtr<FrameNode>& targetNode, NG::SheetStyle& sheetStyle);
     void UpdateSheetRender(const RefPtr<FrameNode>& sheetPageNode, NG::SheetStyle& sheetStyle, bool isPartialUpdate);
-    void UpdateSheetPage(const RefPtr<FrameNode>& sheetNode, NG::SheetStyle& sheetStyle,
-        int32_t targetId, bool isStartByUIContext = false, bool isPartialUpdate = false,
-        std::function<void()>&& onAppear = nullptr, std::function<void()>&& onDisappear = nullptr,
-        std::function<void()>&& shouldDismiss = nullptr, std::function<void(const int32_t)>&& onWillDismiss = nullptr,
-        std::function<void()>&& onWillDisappear = nullptr,
+    void UpdateSheetPage(const RefPtr<FrameNode>& sheetNode, NG::SheetStyle& sheetStyle, int32_t targetId,
+        bool isStartByUIContext = false, bool isPartialUpdate = false, std::function<void()>&& onAppear = nullptr,
+        std::function<void()>&& onDisappear = nullptr, std::function<void()>&& shouldDismiss = nullptr,
+        std::function<void(const int32_t)>&& onWillDismiss = nullptr, std::function<void()>&& onWillDisappear = nullptr,
         std::function<void(const float)>&& onHeightDidChange = nullptr,
         std::function<void(const float)>&& onDetentsDidChange = nullptr,
         std::function<void(const float)>&& onWidthDidChange = nullptr,
         std::function<void(const float)>&& onTypeDidChange = nullptr,
         std::function<void()>&& sheetSpringBack = nullptr);
-    SheetStyle UpdateSheetStyle(
-        const RefPtr<FrameNode>& sheetNode, const SheetStyle& sheetStyle, bool isPartialUpdate);
+    SheetStyle UpdateSheetStyle(const RefPtr<FrameNode>& sheetNode, const SheetStyle& sheetStyle, bool isPartialUpdate);
     void UpdateSheetProperty(const RefPtr<FrameNode>& sheetNode, NG::SheetStyle& currentStyle, bool isPartialUpdate);
     void UpdateSheetMaskBackgroundColor(const RefPtr<FrameNode>& maskNode,
         const RefPtr<RenderContext>& maskRenderContext, const SheetStyle& sheetStyle);
-    void UpdateSheetMask(const RefPtr<FrameNode>& maskNode,
-        const RefPtr<FrameNode>& sheetNode, const SheetStyle& sheetStyle, bool isPartialUpdate = false);
+    void UpdateSheetMask(const RefPtr<FrameNode>& maskNode, const RefPtr<FrameNode>& sheetNode,
+        const SheetStyle& sheetStyle, bool isPartialUpdate = false);
     void CleanViewContextMap(int32_t instanceId, int32_t sheetContentId)
     {
         if (cleanViewContextMapCallback_) {
@@ -687,8 +671,8 @@ private:
     void SetPatternFirstShow(const RefPtr<FrameNode>& menu);
     void PopMenuAnimation(const RefPtr<FrameNode>& menu, bool showPreviewAnimation = true, bool startDrag = false);
     void ClearMenuAnimation(const RefPtr<FrameNode>& menu, bool showPreviewAnimation = true, bool startDrag = false);
-    void ShowMenuClearAnimation(const RefPtr<FrameNode>& menuWrapper, AnimationOption& option,
-        bool showPreviewAnimation, bool startDrag);
+    void ShowMenuClearAnimation(
+        const RefPtr<FrameNode>& menuWrapper, AnimationOption& option, bool showPreviewAnimation, bool startDrag);
     bool IsContextMenuBindedOnOrigNode();
     void OpenDialogAnimation(const RefPtr<FrameNode>& node);
     void CloseDialogAnimation(const RefPtr<FrameNode>& node);
@@ -728,23 +712,22 @@ private:
     int32_t GetPopupIdByNode(const RefPtr<FrameNode>& overlay);
     bool PopupInteractiveDismiss(const RefPtr<FrameNode>& overlay);
     bool PopupCallBackOnWillDismiss(const RefPtr<FrameNode>& overlay);
-    bool RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay,
-        const RefPtr<UINode>& rootNode);
+    bool RemovePopupInSubwindow(
+        const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay, const RefPtr<UINode>& rootNode);
     bool UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo);
     void OpenToastAnimation(const RefPtr<FrameNode>& toastNode, int32_t duration);
     void PlayDefaultModalIn(const RefPtr<FrameNode>& modalNode, const RefPtr<RenderContext>& context,
         AnimationOption option, float showHeight);
     void PlayDefaultModalOut(const RefPtr<FrameNode>& modalNode, const RefPtr<RenderContext>& context,
         AnimationOption option, float showHeight);
-    void OnShowMenuAnimationFinished(const WeakPtr<FrameNode> menuWK, const WeakPtr<OverlayManager> weak,
-        int32_t instanceId);
+    void OnShowMenuAnimationFinished(
+        const WeakPtr<FrameNode> menuWK, const WeakPtr<OverlayManager> weak, int32_t instanceId);
     void OnPopMenuAnimationFinished(const WeakPtr<FrameNode> menuWK, const WeakPtr<UINode> rootWeak,
         const WeakPtr<OverlayManager> weak, int32_t instanceId);
     void UpdateMenuVisibility(const RefPtr<FrameNode>& menu);
     void RemoveMenuNotInSubWindow(
         const WeakPtr<FrameNode>& menuWK, const WeakPtr<UINode>& rootWeak, const WeakPtr<OverlayManager>& overlayWeak);
-    bool CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t targetId,
-        SheetKey& sheetKey);
+    bool CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t targetId, SheetKey& sheetKey);
 
     bool CheckTopModalNode(const RefPtr<FrameNode>& topModalNode, int32_t targetId);
     void HandleModalShow(std::function<void(const std::string&)>&& callback,
@@ -754,8 +737,8 @@ private:
         std::optional<ModalTransition> modalTransition);
     void HandleModalPop(std::function<void()>&& onWillDisappear, const RefPtr<UINode> rootNode, int32_t targetId);
 
-    int32_t ExceptComponent(const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay,
-        bool isBackPressed, bool isPageRouter);
+    int32_t ExceptComponent(
+        const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay, bool isBackPressed, bool isPageRouter);
     int32_t RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay,
         RefPtr<Pattern>& pattern, bool isBackPressed, bool isPageRouter);
     int32_t WebBackward(RefPtr<NG::FrameNode>& overlay);
@@ -770,8 +753,8 @@ private:
         std::unordered_map<int32_t, RefPtr<FrameNode>> map, const std::string mapName, bool hasTarget = true) const;
     void DumpMapInfo(
         std::unordered_map<int32_t, WeakPtr<FrameNode>> map, const std::string mapName, bool hasTarget = true) const;
-    void DumpSheetMapInfo(const std::unordered_map<SheetKey, WeakPtr<FrameNode>, SheetKeyHash>& map,
-        const std::string mapName) const;
+    void DumpSheetMapInfo(
+        const std::unordered_map<SheetKey, WeakPtr<FrameNode>, SheetKeyHash>& map, const std::string mapName) const;
     void DumpMaskNodeIdMapInfo() const;
     void DumpModalListInfo() const;
     void DumpEntry(const RefPtr<FrameNode>& targetNode, int32_t targetId, const RefPtr<FrameNode>& node) const;
@@ -799,7 +782,7 @@ private:
     std::unordered_map<SheetKey, WeakPtr<FrameNode>, SheetKeyHash> sheetMap_;
     std::function<void(const int32_t, const int32_t)> cleanViewContextMapCallback_ = nullptr;
     std::unordered_map<int32_t, RefPtr<NG::ClickEvent>> sheetMaskClickEventMap_; // Key: maskNodeId
-    WeakPtr<FrameNode> lastModalNode_; // Previous Modal Node
+    WeakPtr<FrameNode> lastModalNode_;                                           // Previous Modal Node
     float sheetHeight_ { 0.0 };
     WeakPtr<UINode> rootNodeWeak_;
     int32_t dialogCount_ = 0;
@@ -835,7 +818,7 @@ private:
     bool keyboardAvoidance_ = false;
     ACE_DISALLOW_COPY_AND_MOVE(OverlayManager);
 
-    bool hasFilterActived {false};
+    bool hasFilterActived { false };
 
     int32_t dismissPopupId_ = 0;
 

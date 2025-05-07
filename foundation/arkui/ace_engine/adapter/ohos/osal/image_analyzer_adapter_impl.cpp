@@ -54,7 +54,7 @@ void* ImageAnalyzerAdapterImpl::GetImageAnalyzerConfig()
 
     // If config is not set, all types are enabled by default.
     if (analyzerConfig == nullptr) {
-        std::vector<ImageAnalyzerType> types = {ImageAnalyzerType::SUBJECT, ImageAnalyzerType::TEXT};
+        std::vector<ImageAnalyzerType> types = { ImageAnalyzerType::SUBJECT, ImageAnalyzerType::TEXT };
         napi_value typeNapi = nullptr;
         napi_create_array(env_, &typeNapi);
         for (int i = 0; i < static_cast<int>(types.size()); ++i) {
@@ -97,4 +97,4 @@ ImageAnalyzerAdapter* CreateImageAnalyzerAdapter()
 {
     return new ImageAnalyzerAdapterImpl();
 }
-}
+} // namespace OHOS::Ace

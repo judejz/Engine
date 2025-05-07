@@ -22,9 +22,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-GetUidRxBytesContext::GetUidRxBytesContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+GetUidRxBytesContext::GetUidRxBytesContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void GetUidRxBytesContext::ParseParams(napi_value *params, size_t paramsCount)
+void GetUidRxBytesContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -43,7 +43,7 @@ void GetUidRxBytesContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool GetUidRxBytesContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool GetUidRxBytesContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number;

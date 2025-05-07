@@ -27,7 +27,7 @@ constexpr char LIB_HINT2_TYPE_Z_SO_NAME[] = "/system/lib64/module/hms/core/atomi
 constexpr char LIB_HINT2_TYPE_Z_SO_NAME[] = "/system/lib64/module/hms/core/atomicservicecomponent/libhint2type.z.so";
 #endif
 constexpr char HINT_2_TYPE[] = "Hint2Type";
-using Hint2Type = int (*) (std::vector<std::string>, std::vector<int>&, std::vector<std::string>&);
+using Hint2Type = int (*)(std::vector<std::string>, std::vector<int>&, std::vector<std::string>&);
 
 RefPtr<PageNodeInfoWrap> PageNodeInfoWrap::CreatePageNodeInfoWrap()
 {
@@ -65,13 +65,13 @@ AbilityBase::AutoFillType ViewDataWrap::ViewDataToType(const AbilityBase::ViewDa
     return type;
 }
 
-bool ViewDataWrap::LoadHint2Type(const std::vector<std::string>& placeHolder, std::vector<int>& intType,
-                                 std::vector<std::string>& metadata)
+bool ViewDataWrap::LoadHint2Type(
+    const std::vector<std::string>& placeHolder, std::vector<int>& intType, std::vector<std::string>& metadata)
 {
     void* handle = dlopen(LIB_HINT2_TYPE_Z_SO_NAME, RTLD_LAZY);
     if (handle == nullptr) {
-        LOGE("Failed to open libhint2type library %{public}s, reason: %{public}sn",
-            LIB_HINT2_TYPE_Z_SO_NAME, dlerror());
+        LOGE(
+            "Failed to open libhint2type library %{public}s, reason: %{public}sn", LIB_HINT2_TYPE_Z_SO_NAME, dlerror());
         return false;
     }
     Hint2Type hintFun = reinterpret_cast<Hint2Type>(dlsym(handle, HINT_2_TYPE));
@@ -104,7 +104,7 @@ bool ViewDataWrap::GetPlaceHolderValue(AbilityBase::ViewData& viewData)
         LOGE("Load Hint2Type Failed !");
         return false;
     }
-    size_t  index = 0;
+    size_t index = 0;
     for (auto it = viewData.nodes.begin(); it != viewData.nodes.end(); ++it) {
         if (index >= intType.size()) {
             LOGE("intType size err !");
@@ -120,26 +120,16 @@ bool ViewDataWrap::GetPlaceHolderValue(AbilityBase::ViewData& viewData)
 
 AbilityBase::AutoFillType ViewDataWrap::HintToAutoFillType(const int& intType)
 {
-    std::vector<AbilityBase::AutoFillType> hintVector = {
-        AbilityBase::AutoFillType::UNSPECIFIED,
-        AbilityBase::AutoFillType::NICKNAME,
-        AbilityBase::AutoFillType::PERSON_FULL_NAME,
-        AbilityBase::AutoFillType::PERSON_LAST_NAME,
-        AbilityBase::AutoFillType::PERSON_FIRST_NAME,
-        AbilityBase::AutoFillType::PHONE_NUMBER,
-        AbilityBase::AutoFillType::PHONE_COUNTRY_CODE,
-        AbilityBase::AutoFillType::FULL_PHONE_NUMBER,
-        AbilityBase::AutoFillType::EMAIL_ADDRESS,
-        AbilityBase::AutoFillType::ID_CARD_NUMBER,
-        AbilityBase::AutoFillType::FORMAT_ADDRESS,
-        AbilityBase::AutoFillType::COUNTRY_ADDRESS,
-        AbilityBase::AutoFillType::PROVINCE_ADDRESS,
-        AbilityBase::AutoFillType::CITY_ADDRESS,
-        AbilityBase::AutoFillType::DISTRICT_ADDRESS,
-        AbilityBase::AutoFillType::FULL_STREET_ADDRESS,
-        AbilityBase::AutoFillType::DETAIL_INFO_WITHOUT_STREET,
-        AbilityBase::AutoFillType::HOUSE_NUMBER,
-        AbilityBase::AutoFillType::BANK_CARD_NUMBER };
+    std::vector<AbilityBase::AutoFillType> hintVector = { AbilityBase::AutoFillType::UNSPECIFIED,
+        AbilityBase::AutoFillType::NICKNAME, AbilityBase::AutoFillType::PERSON_FULL_NAME,
+        AbilityBase::AutoFillType::PERSON_LAST_NAME, AbilityBase::AutoFillType::PERSON_FIRST_NAME,
+        AbilityBase::AutoFillType::PHONE_NUMBER, AbilityBase::AutoFillType::PHONE_COUNTRY_CODE,
+        AbilityBase::AutoFillType::FULL_PHONE_NUMBER, AbilityBase::AutoFillType::EMAIL_ADDRESS,
+        AbilityBase::AutoFillType::ID_CARD_NUMBER, AbilityBase::AutoFillType::FORMAT_ADDRESS,
+        AbilityBase::AutoFillType::COUNTRY_ADDRESS, AbilityBase::AutoFillType::PROVINCE_ADDRESS,
+        AbilityBase::AutoFillType::CITY_ADDRESS, AbilityBase::AutoFillType::DISTRICT_ADDRESS,
+        AbilityBase::AutoFillType::FULL_STREET_ADDRESS, AbilityBase::AutoFillType::DETAIL_INFO_WITHOUT_STREET,
+        AbilityBase::AutoFillType::HOUSE_NUMBER, AbilityBase::AutoFillType::BANK_CARD_NUMBER };
 
     if (intType < 0 || (size_t)intType >= hintVector.size()) {
         return hintVector[0];
@@ -152,9 +142,9 @@ RefPtr<ViewDataWrap> ViewDataWrap::CreateViewDataWrap(const AbilityBase::ViewDat
     return AceType::MakeRefPtr<ViewDataWrapOhos>(viewData);
 }
 
-ViewDataWrapOhos::ViewDataWrapOhos(const AbilityBase::ViewData& viewData): viewData_(viewData)
+ViewDataWrapOhos::ViewDataWrapOhos(const AbilityBase::ViewData& viewData) : viewData_(viewData)
 {
-    for (const auto& node: viewData.nodes) {
+    for (const auto& node : viewData.nodes) {
         pageNodeInfoWraps_.emplace_back(AceType::MakeRefPtr<PageNodeInfoWrapOhos>(node));
     }
 }
@@ -162,7 +152,7 @@ ViewDataWrapOhos::ViewDataWrapOhos(const AbilityBase::ViewData& viewData): viewD
 const AbilityBase::ViewData& ViewDataWrapOhos::GetViewData()
 {
     viewData_.nodes.clear();
-    for (const auto& nodeWrap: pageNodeInfoWraps_) {
+    for (const auto& nodeWrap : pageNodeInfoWraps_) {
         auto nodeWrapOhos = AceType::DynamicCast<PageNodeInfoWrapOhos>(nodeWrap);
         if (nodeWrapOhos) {
             viewData_.nodes.emplace_back(nodeWrapOhos->GetPageNodeInfo());

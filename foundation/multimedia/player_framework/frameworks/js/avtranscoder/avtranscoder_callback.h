@@ -32,17 +32,17 @@ public:
     explicit AVTransCoderCallback(napi_env env);
     virtual ~AVTransCoderCallback();
 
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &name);
+    void SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& name);
     void ClearCallbackReference();
-    void SendErrorCallback(MediaServiceExtErrCodeAPI9 errCode, const std::string &msg);
-    void SendStateCallback(const std::string &state, const StateChangeReason &reason);
+    void SendErrorCallback(MediaServiceExtErrCodeAPI9 errCode, const std::string& msg);
+    void SendStateCallback(const std::string& state, const StateChangeReason& reason);
     void SendCompleteCallback();
     void SendProgressUpdateCallback(int32_t progress);
     std::string GetState();
 
 protected:
-    void OnError(int32_t errCode, const std::string &errorMsg) override;
+    void OnError(int32_t errCode, const std::string& errorMsg) override;
     void OnInfo(int32_t type, int32_t extra) override;
 
 private:
@@ -55,12 +55,12 @@ private:
         std::string state = "unknown";
         int32_t progress;
     };
-    void OnJsErrorCallBack(AVTransCoderJsCallback *jsCb) const;
-    void OnJsCompleteCallBack(AVTransCoderJsCallback *jsCb) const;
-    void OnJsProgressUpdateCallback(AVTransCoderJsCallback *jsCb) const;
-    int32_t QueueErrorWork(uv_loop_s *loop, uv_work_t *work) const;
-    int32_t QueueCompleteWork(uv_loop_s *loop, uv_work_t *work) const;
-    int32_t QueueProgressUpdateWork(uv_loop_s *loop, uv_work_t *work) const;
+    void OnJsErrorCallBack(AVTransCoderJsCallback* jsCb) const;
+    void OnJsCompleteCallBack(AVTransCoderJsCallback* jsCb) const;
+    void OnJsProgressUpdateCallback(AVTransCoderJsCallback* jsCb) const;
+    int32_t QueueErrorWork(uv_loop_s* loop, uv_work_t* work) const;
+    int32_t QueueCompleteWork(uv_loop_s* loop, uv_work_t* work) const;
+    int32_t QueueProgressUpdateWork(uv_loop_s* loop, uv_work_t* work) const;
     napi_env env_ = nullptr;
     std::mutex mutex_;
     std::string currentState_ = AVTransCoderState::STATE_IDLE;

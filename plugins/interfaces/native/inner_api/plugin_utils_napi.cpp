@@ -99,8 +99,8 @@ bool PluginUtilsNApi::GetPropertyNames(napi_env env, napi_value object, std::vec
     return true;
 }
 
-napi_value PluginUtilsNApi::NewInstance(napi_env env, napi_callback_info info,
-    const std::string& className, size_t argc, const napi_value* argv)
+napi_value PluginUtilsNApi::NewInstance(
+    napi_env env, napi_callback_info info, const std::string& className, size_t argc, const napi_value* argv)
 {
     napi_value thisVal = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thisVal, nullptr));
@@ -159,7 +159,7 @@ napi_value PluginUtilsNApi::CreateArrayBuffer(napi_env env, const std::vector<ui
     napi_open_handle_scope(env, &scope);
     napi_value arrayBuffer = nullptr;
     size_t bufferSize = value.size();
-    void *data = nullptr;
+    void* data = nullptr;
     napi_create_arraybuffer(env, bufferSize, &data, &arrayBuffer);
     if (memcpy_s(data, bufferSize, reinterpret_cast<const uint8_t*>(value.data()), bufferSize) != EOK) {
         napi_close_handle_scope(env, scope);
@@ -261,7 +261,7 @@ void PluginUtilsNApi::EmitAsyncCallbackWork(AsyncCallbackInfo* asyncCallbackInfo
             AsyncCallbackInfo* asyncCallbackInfo = (AsyncCallbackInfo*)data;
             napi_value callback;
             napi_get_reference_value(env, asyncCallbackInfo->callback[0], &callback);
-            napi_value result[ARGCOUNT] = {nullptr};
+            napi_value result[ARGCOUNT] = { nullptr };
             napi_value callResult = nullptr;
             if (asyncCallbackInfo->status < 0) {
                 napi_value code = nullptr;
@@ -446,20 +446,19 @@ void PluginUtilsNApi::DeleteReference(napi_env env, napi_ref callbackRef)
     (void)napi_delete_reference(env, callbackRef);
 }
 
-napi_value PluginUtilsNApi::CallFunction(napi_env env, napi_value recv, napi_value func,
-    size_t argc, const napi_value* argv)
+napi_value PluginUtilsNApi::CallFunction(
+    napi_env env, napi_value recv, napi_value func, size_t argc, const napi_value* argv)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_call_function(env, recv, func, argc, argv, &result));
     return result;
 }
 
-napi_async_work PluginUtilsNApi::CreateAsyncWork(napi_env env, napi_value asyncWorkName,
-    AsyncWorkExecutor executor, AsyncWorkComplete callback, void* data)
+napi_async_work PluginUtilsNApi::CreateAsyncWork(
+    napi_env env, napi_value asyncWorkName, AsyncWorkExecutor executor, AsyncWorkComplete callback, void* data)
 {
     napi_async_work asyncWork = nullptr;
-    napi_status ret = napi_create_async_work(env, nullptr, asyncWorkName,
-        executor, callback, data, &asyncWork);
+    napi_status ret = napi_create_async_work(env, nullptr, asyncWorkName, executor, callback, data, &asyncWork);
     if (ret != napi_ok) {
         return nullptr;
     }

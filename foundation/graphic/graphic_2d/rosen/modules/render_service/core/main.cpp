@@ -25,13 +25,13 @@
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
-int main(int argc, const char *argv[])
+int main(int argc, const char* argv[])
 {
     signal(SIGPIPE, SIG_IGN);
 
     setpriority(PRIO_PROCESS, 0, -8);
 
-    struct sched_param param = {0};
+    struct sched_param param = { 0 };
     param.sched_priority = 1;
     if (sched_setscheduler(0, SCHED_FIFO, &param) != 0) {
         RS_LOGE("RSRenderService Couldn't set SCHED_FIFO.");

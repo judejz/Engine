@@ -48,8 +48,8 @@ private:
     std::shared_ptr<Buffer> WrapDataBuffer(const std::shared_ptr<DataBuffer>& dataBuffer);
 
 private:
-    Seekable seekable_ {Seekable::UNSEEKABLE};
-    std::shared_ptr<DataConsumer> stream_ {nullptr};
+    Seekable seekable_ { Seekable::UNSEEKABLE };
+    std::shared_ptr<DataConsumer> stream_ { nullptr };
 };
 } // namespace StreamSource
 } // namespace Plugin

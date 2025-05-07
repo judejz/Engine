@@ -77,8 +77,7 @@ private:
     std::shared_ptr<Drawing::Surface> CreateSurface(const std::shared_ptr<Media::PixelMap>& pixelmap);
     void PostTaskToRSRecord(std::shared_ptr<ExtendRecordingCanvas> canvas, std::shared_ptr<RSRenderNode> node,
         std::shared_ptr<RSUniUICaptureVisitor> visitor);
-    bool CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img,
-        std::shared_ptr<Media::PixelMap> pixelmap);
+    bool CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img, std::shared_ptr<Media::PixelMap> pixelmap);
     std::shared_ptr<Media::PixelMap> CreatePixelMapByNode(std::shared_ptr<RSRenderNode> node) const;
 
     NodeId nodeId_;

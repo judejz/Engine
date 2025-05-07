@@ -34,20 +34,20 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    KvDBProperties g_property;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    SQLiteSingleVerNaturalStore *g_store = nullptr;
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-    const string STORE_ID = STORE_ID_SYNC;
-    const int TIME_LAG = 100;
-    const std::string DEVICE_ID_1 = "ABC";
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-}
+string g_testDir;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+KvDBProperties g_property;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+SQLiteSingleVerNaturalStore* g_store = nullptr;
+DistributedDB::SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+const string STORE_ID = STORE_ID_SYNC;
+const int TIME_LAG = 100;
+const std::string DEVICE_ID_1 = "ABC";
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+} // namespace
 
 class DistributedDBDeviceIdentifierTest : public testing::Test {
 public:
@@ -64,7 +64,7 @@ void DistributedDBDeviceIdentifierTest::SetUpTestCase(void)
     g_mgr.SetKvStoreConfig(g_config);
 
     string dir = g_testDir + STORE_ID + "/" + DBConstant::SINGLE_SUB_DIR;
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         OS::MakeDBDirectory(dir);
     } else {
@@ -87,7 +87,7 @@ void DistributedDBDeviceIdentifierTest::TearDownTestCase(void)
 void DistributedDBDeviceIdentifierTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(STORE_ID, option, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -97,7 +97,7 @@ void DistributedDBDeviceIdentifierTest::SetUp(void)
     ASSERT_EQ(g_store->Open(g_property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -120,13 +120,13 @@ void DistributedDBDeviceIdentifierTest::TearDown(void)
 }
 
 /**
-  * @tc.name: DeviceIdentifier001
-  * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY,
-  * set Key to be null and origDevice to be false, expect return INVALID_ARGS.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier001
+ * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY,
+ * set Key to be null and origDevice to be false, expect return INVALID_ARGS.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier001, TestSize.Level1)
 {
     /**
@@ -143,18 +143,18 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier001, TestSize.Level1
     PragmaEntryDeviceIdentifier param;
     param.key = keyNull;
     param.origDevice = false;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input), INVALID_ARGS);
 }
 
 /**
-  * @tc.name: DeviceIdentifier002
-  * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY,
-  * set Key to be null and origDevice to be true, expect return INVALID_ARGS.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier002
+ * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY,
+ * set Key to be null and origDevice to be true, expect return INVALID_ARGS.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier002, TestSize.Level1)
 {
     /**
@@ -171,18 +171,18 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier002, TestSize.Level1
     PragmaEntryDeviceIdentifier param;
     param.key = keyNull;
     param.origDevice = true;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input), INVALID_ARGS);
 }
 
 /**
-  * @tc.name: DeviceIdentifier003
-  * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be false.
-  * Check if a non-existing key will return NOT_FOUND.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier003
+ * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be false.
+ * Check if a non-existing key will return NOT_FOUND.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier003, TestSize.Level1)
 {
     /**
@@ -197,18 +197,18 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier003, TestSize.Level1
     PragmaEntryDeviceIdentifier param;
     param.key = KEY_2;
     param.origDevice = false;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input), NOT_FOUND);
 }
 
 /**
-  * @tc.name: DeviceIdentifier004
-  * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be true.
-  * Check if a non-existing key will return NOT_FOUND.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier004
+ * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be true.
+ * Check if a non-existing key will return NOT_FOUND.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier004, TestSize.Level1)
 {
     /**
@@ -223,17 +223,17 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier004, TestSize.Level1
     PragmaEntryDeviceIdentifier param;
     param.key = KEY_2;
     param.origDevice = true;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input), NOT_FOUND);
 }
 
 /**
-  * @tc.name: DeviceIdentifier005
-  * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be false. check if returns OK.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier005
+ * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be false. check if returns OK.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier005, TestSize.Level1)
 {
     /**
@@ -248,17 +248,17 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier005, TestSize.Level1
     PragmaEntryDeviceIdentifier param;
     param.key = KEY_1;
     param.origDevice = false;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input), OK);
 }
 
 /**
-  * @tc.name: DeviceIdentifier006
-  * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be true. check if returns OK.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier006
+ * @tc.desc: Set pragma to be GET_DEVICE_IDENTIFIER_OF_ENTRY and origDevice to be true. check if returns OK.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier006, TestSize.Level1)
 {
     /**
@@ -273,17 +273,17 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier006, TestSize.Level1
     PragmaEntryDeviceIdentifier param;
     param.key = KEY_1;
     param.origDevice = true;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input), OK);
 }
 
 /**
-  * @tc.name: DeviceIdentifier007
-  * @tc.desc: Set pragma to be GET_IDENTIFIER_OF_DEVICE. check if empty deviceID returns INVALID_ARGS.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier007
+ * @tc.desc: Set pragma to be GET_IDENTIFIER_OF_DEVICE. check if empty deviceID returns INVALID_ARGS.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier007, TestSize.Level1)
 {
     /**
@@ -292,17 +292,17 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier007, TestSize.Level1
      */
     PragmaDeviceIdentifier param;
     param.deviceID = "";
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_IDENTIFIER_OF_DEVICE, input), INVALID_ARGS);
 }
 
 /**
-  * @tc.name: DeviceIdentifier008
-  * @tc.desc: Set pragma to be GET_IDENTIFIER_OF_DEVICE. check if deviceIdentifier matches deviceID.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KV
-  * @tc.author: maokeheng
-  */
+ * @tc.name: DeviceIdentifier008
+ * @tc.desc: Set pragma to be GET_IDENTIFIER_OF_DEVICE. check if deviceIdentifier matches deviceID.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KV
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier008, TestSize.Level1)
 {
     /**
@@ -311,25 +311,25 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, DeviceIdentifier008, TestSize.Level1
      */
     PragmaDeviceIdentifier param;
     param.deviceID = DEVICE_ID_1;
-    PragmaData input = static_cast<void *>(&param);
+    PragmaData input = static_cast<void*>(&param);
     EXPECT_EQ(g_kvNbDelegatePtr->Pragma(GET_IDENTIFIER_OF_DEVICE, input), OK);
     EXPECT_EQ(param.deviceIdentifier, DBCommon::TransferHashString(DEVICE_ID_1));
 }
 
 /**
-  * @tc.name: ErrDbTest001
-  * @tc.desc: Initialize check when the database is not opened
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ErrDbTest001
+ * @tc.desc: Initialize check when the database is not opened
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Initialize an empty db and register nullptr callback
      * @tc.expected: step1. Expect return not nullptr
      */
-    SQLiteSingleVerNaturalStore *errStore = new (std::nothrow) SQLiteSingleVerNaturalStore;
+    SQLiteSingleVerNaturalStore* errStore = new (std::nothrow) SQLiteSingleVerNaturalStore;
     ASSERT_NE(errStore, nullptr);
 
     /**
@@ -356,12 +356,12 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: ErrDbTest002
-  * @tc.desc: Register check when the database is not opened
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ErrDbTest002
+ * @tc.desc: Register check when the database is not opened
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest002, TestSize.Level1)
 {
     /**
@@ -392,12 +392,12 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: ErrDbTest003
-  * @tc.desc: Export and Import check when the database is not opened
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ErrDbTest003
+ * @tc.desc: Export and Import check when the database is not opened
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest003, TestSize.Level1)
 {
     /**
@@ -428,12 +428,12 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: ErrDbTest004
-  * @tc.desc: Check the interface of operation data when the database is not opened
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ErrDbTest004
+ * @tc.desc: Check the interface of operation data when the database is not opened
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest004, TestSize.Level1)
 {
     /**
@@ -481,19 +481,19 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest004, TestSize.Level1)
 }
 
 /**
-  * @tc.name: ErrDbTest005
-  * @tc.desc: Test sync data when the database is not opened
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ErrDbTest005
+ * @tc.desc: Test sync data when the database is not opened
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest005, TestSize.Level1)
 {
     std::unique_ptr<SQLiteSingleVerNaturalStore> errStore = std::make_unique<SQLiteSingleVerNaturalStore>();
     ASSERT_NE(errStore, nullptr);
     ContinueToken token = nullptr;
     std::vector<DataItem> dataItems;
-    DataSizeSpecInfo info = {DBConstant::MAX_SYNC_BLOCK_SIZE + 1, 0};
+    DataSizeSpecInfo info = { DBConstant::MAX_SYNC_BLOCK_SIZE + 1, 0 };
     EXPECT_EQ(errStore->GetSyncDataNext(dataItems, token, info), -E_INVALID_ARGS);
     info.blockSize = 0;
     EXPECT_EQ(errStore->GetSyncDataNext(dataItems, token, info), -E_INVALID_ARGS);
@@ -501,17 +501,17 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, ErrDbTest005, TestSize.Level1)
 }
 
 /**
-  * @tc.name: StorageEngineTest001
-  * @tc.desc: Test cache db remove data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest001
+ * @tc.desc: Test cache db remove data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest001, TestSize.Level1)
 {
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -529,27 +529,27 @@ void StorageEngineTest002()
     close(fd);
     OS::RemoveDBDirectory(exportFileName);
 }
-}
+} // namespace
 
 /**
-  * @tc.name: StorageEngineTest002
-  * @tc.desc: Test the interface of Dump
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest002
+ * @tc.desc: Test the interface of Dump
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest002, TestSize.Level1)
 {
     ASSERT_NO_FATAL_FAILURE(StorageEngineTest002());
 }
 
 /**
-  * @tc.name: StorageEngineTest003
-  * @tc.desc: Test the accuracy of CacheRecordVersion
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest003
+ * @tc.desc: Test the accuracy of CacheRecordVersion
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest003, TestSize.Level1)
 {
     uint64_t curVersion = g_store->GetCacheRecordVersion();
@@ -567,12 +567,12 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest003, TestSize.Level
 }
 
 /**
-  * @tc.name: StorageEngineTest004
-  * @tc.desc: Modify parameter initialization StorageEngine
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest004
+ * @tc.desc: Modify parameter initialization StorageEngine
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest004, TestSize.Level1)
 {
     /**
@@ -580,8 +580,8 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest004, TestSize.Level
      * @tc.expected: step1. Expect return E_OK
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
 
@@ -589,7 +589,7 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest004, TestSize.Level
      * @tc.steps: step2. Set the wrong min write num
      * @tc.expected: step2. Expect -E_INVALID_ARGS
      */
-    StorageEngineAttr poolSize = {17, 1, 1, 1};  // 17 means the maximum value is exceeded, 1 is the normal value
+    StorageEngineAttr poolSize = { 17, 1, 1, 1 }; // 17 means the maximum value is exceeded, 1 is the normal value
     OpenDbProperties option;
     EXPECT_EQ(storageEngine->InitSQLiteStorageEngine(poolSize, option), -E_INVALID_ARGS);
 
@@ -604,7 +604,7 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest004, TestSize.Level
      * @tc.steps: step4. Change the Engine State
      * @tc.expected: step4. Expect E_OK
      */
-    EngineState engineState = {EngineState::CACHEDB};
+    EngineState engineState = { EngineState::CACHEDB };
     storageEngine->SetEngineState(engineState);
     EXPECT_EQ(storageEngine->InitSQLiteStorageEngine(poolSize, option), E_OK);
 
@@ -612,32 +612,32 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest004, TestSize.Level
 }
 
 /**
-  * @tc.name: StorageEngineTest005
-  * @tc.desc: Set adapter to check engine
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest005
+ * @tc.desc: Set adapter to check engine
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest005, TestSize.Level1)
 {
     std::shared_ptr<ProcessSystemApiAdapterImpl> adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     EXPECT_TRUE(adapter != nullptr);
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_NE(storageEngine, nullptr);
     EXPECT_EQ(storageEngine->CheckEngineOption(g_property), E_OK);
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(nullptr);
 }
 
 /**
-  * @tc.name: StorageEngineTest006
-  * @tc.desc: Check the engine Option after setting the schema
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest006
+ * @tc.desc: Check the engine Option after setting the schema
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest006, TestSize.Level1)
 {
     /**
@@ -645,19 +645,18 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest006, TestSize.Level
      * @tc.expected: step1. Expect return -E_SCHEMA_MISMATCH
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_NE(storageEngine, nullptr);
     KvDBProperties prop;
     prop.SetStringProp(KvDBProperties::DATA_DIR, g_property.GetStringProp(KvDBProperties::DATA_DIR, ""));
     prop.SetStringProp(KvDBProperties::STORE_ID, g_property.GetStringProp(KvDBProperties::STORE_ID, ""));
     prop.SetIntProp(KvDBProperties::DATABASE_TYPE, g_property.GetIntProp(KvDBProperties::DATABASE_TYPE, 0));
-    string schemaString =
-        "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-        "\"field_name1\":\"BOOL\"},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+    string schemaString = "{\"SCHEMA_VERSION\":\"1.0\","
+                          "\"SCHEMA_MODE\":\"STRICT\","
+                          "\"SCHEMA_DEFINE\":{"
+                          "\"field_name1\":\"BOOL\"},"
+                          "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
     SchemaObject schema;
     schema.ParseFromSchemaString(schemaString);
     prop.SetSchema(schema);
@@ -669,7 +668,7 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest006, TestSize.Level
      */
     OpenDbProperties option;
     option.schema = "errorSchema";
-    StorageEngineAttr poolSize = {1, 1, 1, 1};  // 1 is the valid size
+    StorageEngineAttr poolSize = { 1, 1, 1, 1 }; // 1 is the valid size
     EXPECT_EQ(storageEngine->InitSQLiteStorageEngine(poolSize, option), E_OK);
     EXPECT_EQ(storageEngine->CheckEngineOption(prop), -E_SCHEMA_MISMATCH);
 
@@ -685,12 +684,12 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest006, TestSize.Level
 }
 
 /**
-  * @tc.name: StorageEngineTest007
-  * @tc.desc: Export and import after changing engine state
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest007
+ * @tc.desc: Export and import after changing engine state
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest007, TestSize.Level1)
 {
     /**
@@ -698,8 +697,8 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest007, TestSize.Level
      * @tc.expected: step1. Expect E_OK
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
 
@@ -726,12 +725,12 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest007, TestSize.Level
 }
 
 /**
-  * @tc.name: StorageEngineTest008
-  * @tc.desc: add and remove sub after changing engine state
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: StorageEngineTest008
+ * @tc.desc: add and remove sub after changing engine state
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest008, TestSize.Level1)
 {
     /**
@@ -739,8 +738,8 @@ HWTEST_F(DistributedDBDeviceIdentifierTest, StorageEngineTest008, TestSize.Level
      * @tc.expected: step1. Expect E_OK
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
 

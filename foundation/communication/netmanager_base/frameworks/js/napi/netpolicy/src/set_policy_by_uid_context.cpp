@@ -23,9 +23,9 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-SetPolicyByUidContext::SetPolicyByUidContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+SetPolicyByUidContext::SetPolicyByUidContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void SetPolicyByUidContext::ParseParams(napi_value *params, size_t paramsCount)
+void SetPolicyByUidContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETMANAGER_BASE_LOGE("Check params failed");
@@ -50,7 +50,7 @@ void SetPolicyByUidContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool SetPolicyByUidContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool SetPolicyByUidContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_number &&

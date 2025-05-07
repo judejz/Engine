@@ -28,47 +28,47 @@ enum NetConnectionType {
 
 class ConnectionModule final {
 public:
-    static constexpr const char *FUNCTION_GET_DEFAULT_NET = "getDefaultNet";
-    static constexpr const char *FUNCTION_GET_DEFAULT_NET_SYNC = "getDefaultNetSync";
-    static constexpr const char *FUNCTION_HAS_DEFAULT_NET = "hasDefaultNet";
-    static constexpr const char *FUNCTION_HAS_DEFAULT_NET_SYNC = "hasDefaultNetSync";
-    static constexpr const char *FUNCTION_IS_DEFAULT_NET_METERED = "isDefaultNetMetered";
-    static constexpr const char *FUNCTION_IS_DEFAULT_NET_METERED_SYNC = "isDefaultNetMeteredSync";
-    static constexpr const char *FUNCTION_GET_NET_CAPABILITIES = "getNetCapabilities";
-    static constexpr const char *FUNCTION_GET_NET_CAPABILITIES_SYNC = "getNetCapabilitiesSync";
-    static constexpr const char *FUNCTION_GET_CONNECTION_PROPERTIES = "getConnectionProperties";
-    static constexpr const char *FUNCTION_GET_CONNECTION_PROPERTIES_SYNC = "getConnectionPropertiesSync";
-    static constexpr const char *FUNCTION_CREATE_NET_CONNECTION = "createNetConnection";
-    static constexpr const char *FUNCTION_GET_ADDRESSES_BY_NAME = "getAddressesByName";
-    static constexpr const char *FUNCTION_GET_ALL_NETS = "getAllNets";
-    static constexpr const char *FUNCTION_GET_ALL_NETS_SYNC = "getAllNetsSync";
-    static constexpr const char *FUNCTION_ENABLE_AIRPLANE_MODE = "enableAirplaneMode";
-    static constexpr const char *FUNCTION_DISABLE_AIRPLANE_MODE = "disableAirplaneMode";
-    static constexpr const char *FUNCTION_REPORT_NET_CONNECTED = "reportNetConnected";
-    static constexpr const char *FUNCTION_REPORT_NET_DISCONNECTED = "reportNetDisconnected";
-    static constexpr const char *FUNCTION_GET_DEFAULT_HTTP_PROXY = "getDefaultHttpProxy";
-    static constexpr const char *FUNCTION_GET_GLOBAL_HTTP_PROXY = "getGlobalHttpProxy";
-    static constexpr const char *FUNCTION_SET_GLOBAL_HTTP_PROXY = "setGlobalHttpProxy";
-    static constexpr const char *FUNCTION_SET_CUSTOM_DNS_RULE = "addCustomDnsRule";
-    static constexpr const char *FUNCTION_DELETE_CUSTOM_DNS_RULE = "removeCustomDnsRule";
-    static constexpr const char *FUNCTION_DELETE_CUSTOM_DNS_RULES = "clearCustomDnsRules";
-    static constexpr const char *FUNCTION_SET_APP_HTTP_PROXY = "setAppHttpProxy";
-    static constexpr const char *FUNCTION_GET_APP_NET = "getAppNet";
-    static constexpr const char *FUNCTION_GET_APP_NET_SYNC = "getAppNetSync";
-    static constexpr const char *FUNCTION_SET_APP_NET = "setAppNet";
-    static constexpr const char *INTERFACE_NET_CONNECTION = "NetConnection";
-    static constexpr const char *INTERFACE_NET_CAP = "NetCap";
-    static constexpr const char *INTERFACE_NET_BEAR_TYPE = "NetBearType";
-    static constexpr const char *FUNCTION_FACTORY_RESET_NETWORK = "factoryReset";
-    static constexpr const char *FUNCTION_FACTORY_RESET_NETWORK_SYNC = "factoryResetNetworkSync";
+    static constexpr const char* FUNCTION_GET_DEFAULT_NET = "getDefaultNet";
+    static constexpr const char* FUNCTION_GET_DEFAULT_NET_SYNC = "getDefaultNetSync";
+    static constexpr const char* FUNCTION_HAS_DEFAULT_NET = "hasDefaultNet";
+    static constexpr const char* FUNCTION_HAS_DEFAULT_NET_SYNC = "hasDefaultNetSync";
+    static constexpr const char* FUNCTION_IS_DEFAULT_NET_METERED = "isDefaultNetMetered";
+    static constexpr const char* FUNCTION_IS_DEFAULT_NET_METERED_SYNC = "isDefaultNetMeteredSync";
+    static constexpr const char* FUNCTION_GET_NET_CAPABILITIES = "getNetCapabilities";
+    static constexpr const char* FUNCTION_GET_NET_CAPABILITIES_SYNC = "getNetCapabilitiesSync";
+    static constexpr const char* FUNCTION_GET_CONNECTION_PROPERTIES = "getConnectionProperties";
+    static constexpr const char* FUNCTION_GET_CONNECTION_PROPERTIES_SYNC = "getConnectionPropertiesSync";
+    static constexpr const char* FUNCTION_CREATE_NET_CONNECTION = "createNetConnection";
+    static constexpr const char* FUNCTION_GET_ADDRESSES_BY_NAME = "getAddressesByName";
+    static constexpr const char* FUNCTION_GET_ALL_NETS = "getAllNets";
+    static constexpr const char* FUNCTION_GET_ALL_NETS_SYNC = "getAllNetsSync";
+    static constexpr const char* FUNCTION_ENABLE_AIRPLANE_MODE = "enableAirplaneMode";
+    static constexpr const char* FUNCTION_DISABLE_AIRPLANE_MODE = "disableAirplaneMode";
+    static constexpr const char* FUNCTION_REPORT_NET_CONNECTED = "reportNetConnected";
+    static constexpr const char* FUNCTION_REPORT_NET_DISCONNECTED = "reportNetDisconnected";
+    static constexpr const char* FUNCTION_GET_DEFAULT_HTTP_PROXY = "getDefaultHttpProxy";
+    static constexpr const char* FUNCTION_GET_GLOBAL_HTTP_PROXY = "getGlobalHttpProxy";
+    static constexpr const char* FUNCTION_SET_GLOBAL_HTTP_PROXY = "setGlobalHttpProxy";
+    static constexpr const char* FUNCTION_SET_CUSTOM_DNS_RULE = "addCustomDnsRule";
+    static constexpr const char* FUNCTION_DELETE_CUSTOM_DNS_RULE = "removeCustomDnsRule";
+    static constexpr const char* FUNCTION_DELETE_CUSTOM_DNS_RULES = "clearCustomDnsRules";
+    static constexpr const char* FUNCTION_SET_APP_HTTP_PROXY = "setAppHttpProxy";
+    static constexpr const char* FUNCTION_GET_APP_NET = "getAppNet";
+    static constexpr const char* FUNCTION_GET_APP_NET_SYNC = "getAppNetSync";
+    static constexpr const char* FUNCTION_SET_APP_NET = "setAppNet";
+    static constexpr const char* INTERFACE_NET_CONNECTION = "NetConnection";
+    static constexpr const char* INTERFACE_NET_CAP = "NetCap";
+    static constexpr const char* INTERFACE_NET_BEAR_TYPE = "NetBearType";
+    static constexpr const char* FUNCTION_FACTORY_RESET_NETWORK = "factoryReset";
+    static constexpr const char* FUNCTION_FACTORY_RESET_NETWORK_SYNC = "factoryResetNetworkSync";
 
     static napi_value InitConnectionModule(napi_env env, napi_value exports);
 
     class NetConnectionInterface final {
     public:
-        static constexpr const char *FUNCTION_ON = "on";
-        static constexpr const char *FUNCTION_REGISTER = "register";
-        static constexpr const char *FUNCTION_UNREGISTER = "unregister";
+        static constexpr const char* FUNCTION_ON = "on";
+        static constexpr const char* FUNCTION_REGISTER = "register";
+        static constexpr const char* FUNCTION_UNREGISTER = "unregister";
 
         static napi_value On(napi_env env, napi_callback_info info);
         static napi_value Register(napi_env env, napi_callback_info info);

@@ -24,19 +24,19 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetConnCallbackProxy : public IRemoteProxy<INetConnCallback> {
 public:
-    explicit NetConnCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NetConnCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetConnCallbackProxy();
 
 public:
-    int32_t NetAvailable(sptr<NetHandle> &netHandle) override;
-    int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) override;
-    int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info) override;
-    int32_t NetLost(sptr<NetHandle> &netHandle) override;
+    int32_t NetAvailable(sptr<NetHandle>& netHandle) override;
+    int32_t NetCapabilitiesChange(sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap) override;
+    int32_t NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info) override;
+    int32_t NetLost(sptr<NetHandle>& netHandle) override;
     int32_t NetUnavailable() override;
-    int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked) override;
+    int32_t NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+    bool WriteInterfaceToken(MessageParcel& data);
 
 private:
     static inline BrokerDelegator<NetConnCallbackProxy> delegator_;
@@ -44,13 +44,13 @@ private:
 
 class PreAirplaneCallbackProxy : public IRemoteProxy<IPreAirplaneCallback> {
 public:
-    explicit PreAirplaneCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit PreAirplaneCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~PreAirplaneCallbackProxy() = default;
 
     int32_t PreAirplaneStart() override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+    bool WriteInterfaceToken(MessageParcel& data);
 
     static inline BrokerDelegator<PreAirplaneCallbackProxy> delegator_;
 };

@@ -22,16 +22,14 @@
 #include "multi_ver_storage_executor.h"
 
 namespace DistributedDB {
-MultiVerNaturalStoreSnapshot::MultiVerNaturalStoreSnapshot(StorageExecutor *handle)
-    : databaseHandle_(handle)
-{}
+MultiVerNaturalStoreSnapshot::MultiVerNaturalStoreSnapshot(StorageExecutor* handle) : databaseHandle_(handle) {}
 
 MultiVerNaturalStoreSnapshot::~MultiVerNaturalStoreSnapshot()
 {
     databaseHandle_ = nullptr;
 }
 
-int MultiVerNaturalStoreSnapshot::Get(const Key &key, Value &value) const
+int MultiVerNaturalStoreSnapshot::Get(const Key& key, Value& value) const
 {
     if (databaseHandle_ == nullptr) {
         return -E_INVALID_DB;
@@ -40,10 +38,10 @@ int MultiVerNaturalStoreSnapshot::Get(const Key &key, Value &value) const
         LOGE("[MultiSnapshot] Invalid key[%zu]", key.size());
         return -E_INVALID_ARGS;
     }
-    return static_cast<MultiVerStorageExecutor *>(databaseHandle_)->Get(key, value);
+    return static_cast<MultiVerStorageExecutor*>(databaseHandle_)->Get(key, value);
 }
 
-int MultiVerNaturalStoreSnapshot::GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
+int MultiVerNaturalStoreSnapshot::GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (databaseHandle_ == nullptr) {
         return -E_INVALID_DB;
@@ -52,13 +50,13 @@ int MultiVerNaturalStoreSnapshot::GetEntries(const Key &keyPrefix, std::vector<E
         LOGE("[MultiSnapshot] Invalid prefix[%zu]", keyPrefix.size());
         return -E_INVALID_ARGS;
     }
-    return static_cast<MultiVerStorageExecutor *>(databaseHandle_)->GetEntries(keyPrefix, entries);
+    return static_cast<MultiVerStorageExecutor*>(databaseHandle_)->GetEntries(keyPrefix, entries);
 }
 
 void MultiVerNaturalStoreSnapshot::Close()
 {
     if (databaseHandle_ != nullptr) {
-        static_cast<MultiVerStorageExecutor *>(databaseHandle_)->Close();
+        static_cast<MultiVerStorageExecutor*>(databaseHandle_)->Close();
         databaseHandle_ = nullptr;
     }
 }

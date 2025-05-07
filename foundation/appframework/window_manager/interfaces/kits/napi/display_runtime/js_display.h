@@ -29,6 +29,7 @@ public:
     explicit JsDisplay(const sptr<Display>& display);
     ~JsDisplay();
     static void Finalizer(napi_env env, void* data, void* hint);
+
 private:
     sptr<Display> display_ = nullptr;
 };
@@ -41,6 +42,6 @@ enum class DisplayStateMode : uint32_t {
     STATE_VR,
     STATE_ON_SUSPEND
 };
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS
 #endif

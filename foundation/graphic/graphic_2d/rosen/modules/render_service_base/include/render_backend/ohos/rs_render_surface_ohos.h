@@ -39,7 +39,7 @@ public:
         int32_t width, int32_t height, uint64_t uiTimestamp = 0, bool useAFBC = true) override;
     bool FlushFrame(uint64_t uiTimestamp = 0) override;
     void SetUiTimeStamp(uint64_t uiTimestamp = 0) override;
-    void SetDamageRegion(const std::vector<RectI> &rects) override;
+    void SetDamageRegion(const std::vector<RectI>& rects) override;
     int32_t GetBufferAge() override;
     void ClearBuffer() override;
     SkCanvas* GetCanvas() override;
@@ -52,11 +52,12 @@ public:
     {
         return nullptr;
     }
+
 private:
     void RenderFrame();
     void SetReleaseFence(const int32_t& fence);
     int32_t GetReleaseFence() const;
 };
-}
 } // namespace Rosen
+} // namespace OHOS
 #endif

@@ -23,8 +23,8 @@ namespace OHOS::Plugin::Request {
 class RequestUtils {
 public:
     static std::string GetVersionText(Version version);
-    static std::string GetEventType(int64_t taskId, const std::string &type);
-    static bool GetTaskId(const std::string &eventType, int64_t &taskId);
+    static std::string GetEventType(int64_t taskId, const std::string& type);
+    static bool GetTaskId(const std::string& eventType, int64_t& taskId);
     static uint64_t GetTimeNow();
 };
 } // namespace OHOS::Plugin::Request

@@ -27,12 +27,12 @@ public:
 
     UnsubscribeContext() = delete;
 
-    explicit UnsubscribeContext(napi_env env, EventManager *manager);
+    explicit UnsubscribeContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetManagerStandard
 

@@ -49,10 +49,10 @@ napi_value UnifiedDataPropertiesNapi::New(napi_env env, napi_callback_info info)
     return ctxt->self;
 }
 
-void UnifiedDataPropertiesNapi::Destructor(napi_env env, void *data, void *hint)
+void UnifiedDataPropertiesNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi finalize.");
-    auto *properties = static_cast<UnifiedDataPropertiesNapi *>(data);
+    auto* properties = static_cast<UnifiedDataPropertiesNapi*>(data);
     ASSERT_VOID(properties != nullptr, "finalize null!");
     delete properties;
 }
@@ -71,8 +71,7 @@ napi_value UnifiedDataPropertiesNapi::GetExtras(napi_env env, napi_callback_info
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto properties = GetPropertiesNapi(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->output = OHOS::AppExecFwk::WrapWantParams(env, properties->value_->extras);
     return ctxt->output;
 }
@@ -90,8 +89,7 @@ napi_value UnifiedDataPropertiesNapi::SetExtras(napi_env env, napi_callback_info
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
     auto properties = static_cast<UnifiedDataPropertiesNapi*>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     properties->value_->extras = value;
     return nullptr;
 }
@@ -101,8 +99,7 @@ napi_value UnifiedDataPropertiesNapi::GetTag(napi_env env, napi_callback_info in
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto properties = GetPropertiesNapi(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, properties->value_->tag, ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set tag failed");
     return ctxt->output;
@@ -121,8 +118,7 @@ napi_value UnifiedDataPropertiesNapi::SetTag(napi_env env, napi_callback_info in
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
     auto properties = static_cast<UnifiedDataPropertiesNapi*>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     properties->value_->tag = tag;
     return nullptr;
 }
@@ -132,8 +128,7 @@ napi_value UnifiedDataPropertiesNapi::GetShareOptions(napi_env env, napi_callbac
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto properties = GetPropertiesNapi(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, properties->value_->shareOptions, ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set ShareOptions failed");
     return ctxt->output;
@@ -144,17 +139,16 @@ napi_value UnifiedDataPropertiesNapi::SetShareOptions(napi_env env, napi_callbac
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi");
     auto ctxt = std::make_shared<ContextBase>();
     int32_t shareOptionsValue = ShareOptions::CROSS_APP;
-    auto input = [env, ctxt, &shareOptionsValue](size_t argc, napi_value *argv) {
+    auto input = [env, ctxt, &shareOptionsValue](size_t argc, napi_value* argv) {
         ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_ERROR, "Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], shareOptionsValue);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_ERROR, "parameter shareOptions type must be ShareOptions");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, Status::E_ERROR, "parameter shareOptions type must be ShareOptions");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto properties = static_cast<UnifiedDataPropertiesNapi *>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    auto properties = static_cast<UnifiedDataPropertiesNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     properties->value_->shareOptions = static_cast<ShareOptions>(shareOptionsValue);
     return nullptr;
 }
@@ -164,8 +158,7 @@ napi_value UnifiedDataPropertiesNapi::GetTimestamp(napi_env env, napi_callback_i
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto properties = GetPropertiesNapi(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = napi_create_date(env, properties->value_->timestamp, &ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set timestamp failed");
     return ctxt->output;
@@ -176,8 +169,7 @@ napi_value UnifiedDataPropertiesNapi::GetDelayData(napi_env env, napi_callback_i
     LOG_DEBUG(UDMF_KITS_NAPI, "UnifiedDataPropertiesNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto properties = GetPropertiesNapi(env, info, ctxt);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     if (properties->delayDataRef_ == nullptr) {
         LOG_INFO(UDMF_KITS_NAPI, "get GetDelayData undefined");
         napi_value undefinedValue;
@@ -199,15 +191,14 @@ napi_value UnifiedDataPropertiesNapi::SetDelayData(napi_env env, napi_callback_i
         ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_ERROR, "Mandatory parameters are left unspecified");
         napi_valuetype valueType = napi_undefined;
         ctxt->status = napi_typeof(env, argv[0], &valueType);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok && valueType == napi_function,
-            Status::E_ERROR, "parameter getDelayData type must be GetDelayData");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok && valueType == napi_function, Status::E_ERROR,
+            "parameter getDelayData type must be GetDelayData");
         handler = argv[0];
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto properties = static_cast<UnifiedDataPropertiesNapi *>(ctxt->native);
-    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr),
-        Status::E_ERROR, "invalid object!");
+    auto properties = static_cast<UnifiedDataPropertiesNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (properties != nullptr && properties->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = napi_create_reference(env, handler, 1, &ref);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "napi_create_reference failed");
     properties->delayDataRef_ = ref;

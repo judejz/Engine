@@ -25,6 +25,6 @@ public:
 
     virtual void OnConcedeStream() = 0;
 };
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 #endif

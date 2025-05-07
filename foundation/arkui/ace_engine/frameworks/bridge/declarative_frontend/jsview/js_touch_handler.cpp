@@ -21,7 +21,7 @@ namespace OHOS::Ace::Framework {
 
 RefPtr<OHOS::Ace::SingleChild> JSTouchHandler::CreateComponent(const JSCallbackInfo& args)
 {
-        auto touchComponent = ViewStackProcessor::GetInstance()->GetTouchListenerComponent();
+    auto touchComponent = ViewStackProcessor::GetInstance()->GetTouchListenerComponent();
 
     if (jsOnDownFunc_) {
         auto touchDownId = EventMarker(

@@ -52,8 +52,7 @@ GrBackendTexture SkiaTextureInfo::ConvertToGrBackendVKTexture(const TextureInfo&
     imageInfo.fCurrentQueueFamily = vkInfo->currentQueueFamily;
     imageInfo.fProtected = vkInfo->vkProtected ? GrProtected::kYes : GrProtected::kNo;
 
-    GrVkYcbcrConversionInfo ycbcrInfo = {
-        .fFormat = vkInfo->ycbcrConversionInfo.format,
+    GrVkYcbcrConversionInfo ycbcrInfo = { .fFormat = vkInfo->ycbcrConversionInfo.format,
         .fExternalFormat = vkInfo->ycbcrConversionInfo.externalFormat,
         .fYcbcrModel = vkInfo->ycbcrConversionInfo.ycbcrModel,
         .fYcbcrRange = vkInfo->ycbcrConversionInfo.ycbcrRange,
@@ -61,8 +60,7 @@ GrBackendTexture SkiaTextureInfo::ConvertToGrBackendVKTexture(const TextureInfo&
         .fYChromaOffset = vkInfo->ycbcrConversionInfo.yChromaOffset,
         .fChromaFilter = vkInfo->ycbcrConversionInfo.chromaFilter,
         .fForceExplicitReconstruction = vkInfo->ycbcrConversionInfo.forceExplicitReconstruction,
-        .fFormatFeatures = vkInfo->ycbcrConversionInfo.formatFeatures
-    };
+        .fFormatFeatures = vkInfo->ycbcrConversionInfo.formatFeatures };
     imageInfo.fYcbcrConversionInfo = ycbcrInfo;
 
     imageInfo.fSharingMode = vkInfo->sharingMode;
@@ -120,19 +118,18 @@ void SkiaTextureInfo::ConvertToVKTexture(const GrBackendTexture& backendTexture,
 GrBackendTexture SkiaTextureInfo::ConvertToGrBackendTexture(const TextureInfo& info)
 {
 #ifdef RS_ENABLE_VK
-    if (GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-        GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+    if (GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN || GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
         return ConvertToGrBackendVKTexture(info);
     } else {
         GrGLTextureInfo grGLTextureInfo = { info.GetTarget(), info.GetID(), info.GetFormat() };
-        GrBackendTexture backendTexture(info.GetWidth(), info.GetHeight(),
-            static_cast<GrMipMapped>(info.GetIsMipMapped()), grGLTextureInfo);
+        GrBackendTexture backendTexture(
+            info.GetWidth(), info.GetHeight(), static_cast<GrMipMapped>(info.GetIsMipMapped()), grGLTextureInfo);
         return backendTexture;
     }
 #else
     GrGLTextureInfo grGLTextureInfo = { info.GetTarget(), info.GetID(), info.GetFormat() };
-    GrBackendTexture backendTexture(info.GetWidth(), info.GetHeight(),
-        static_cast<GrMipMapped>(info.GetIsMipMapped()), grGLTextureInfo);
+    GrBackendTexture backendTexture(
+        info.GetWidth(), info.GetHeight(), static_cast<GrMipMapped>(info.GetIsMipMapped()), grGLTextureInfo);
     return backendTexture;
 #endif
 }

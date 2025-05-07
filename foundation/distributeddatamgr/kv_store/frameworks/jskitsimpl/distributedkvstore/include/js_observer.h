@@ -20,12 +20,14 @@
 namespace OHOS::DistributedKVStore {
 class JSObserver : public std::enable_shared_from_this<JSObserver> {
 public:
-    JSObserver(std::shared_ptr <UvQueue> uvQueue, napi_value callback);
+    JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback);
     virtual ~JSObserver();
     napi_ref GetCallback();
     void Clear();
+
 protected:
     void AsyncCall(UvQueue::NapiArgsGenerator genArgs = UvQueue::NapiArgsGenerator());
+
 private:
     std::shared_ptr<UvQueue> uvQueue_;
     napi_ref callback_;

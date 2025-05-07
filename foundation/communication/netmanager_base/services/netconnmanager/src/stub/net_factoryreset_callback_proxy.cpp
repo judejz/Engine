@@ -19,7 +19,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetFactoryResetCallbackProxy::NetFactoryResetCallbackProxy(const sptr<IRemoteObject> &impl)
+NetFactoryResetCallbackProxy::NetFactoryResetCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<INetFactoryResetCallback>(impl)
 {}
 
@@ -40,8 +40,8 @@ int32_t NetFactoryResetCallbackProxy::OnNetFactoryReset()
     }
     MessageParcel replyParcel;
     MessageOption option;
-    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(FactoryResetCallbackInterfaceCode::NET_FACTORYRESET),
-                                          data, replyParcel, option);
+    int32_t retCode = remote->SendRequest(
+        static_cast<uint32_t>(FactoryResetCallbackInterfaceCode::NET_FACTORYRESET), data, replyParcel, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
         return retCode;
@@ -50,7 +50,7 @@ int32_t NetFactoryResetCallbackProxy::OnNetFactoryReset()
     return replyParcel.ReadInt32();
 }
 
-bool NetFactoryResetCallbackProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetFactoryResetCallbackProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetFactoryResetCallbackProxy::GetDescriptor())) {
         NETMGR_LOG_E("WriteInterfaceToken failed");

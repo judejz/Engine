@@ -34,7 +34,7 @@ typedef struct OH_AVMemory OH_AVMemory;
  * @useinstead OH_AVBuffer_Create
  * @since 10
  */
-OH_AVMemory *OH_AVMemory_Create(int32_t size);
+OH_AVMemory* OH_AVMemory_Create(int32_t size);
 
 /**
  * @brief Get the memory's virtual address
@@ -46,7 +46,7 @@ OH_AVMemory *OH_AVMemory_Create(int32_t size);
  * @since 9
  * @version 1.0
  */
-uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
+uint8_t* OH_AVMemory_GetAddr(struct OH_AVMemory* mem);
 
 /**
  * @brief Get the memory's size
@@ -58,7 +58,7 @@ uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem);
  * @since 9
  * @version 1.0
  */
-int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem);
+int32_t OH_AVMemory_GetSize(struct OH_AVMemory* mem);
 
 /**
  * @brief Clear the internal resources of the memory and destroy the memory
@@ -71,7 +71,7 @@ int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem);
  * @useinstead OH_AVBuffer_Destroy
  * @since 10
  */
-OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory *mem);
+OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory* mem);
 
 #ifdef __cplusplus
 }

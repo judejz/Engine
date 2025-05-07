@@ -27,11 +27,11 @@ public:
     NetFirewallCallbackStub();
     virtual ~NetFirewallCallbackStub() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    using FirewallCallbackFunc = int32_t (NetFirewallCallbackStub::*)(MessageParcel &, MessageParcel &);
-    int32_t CmdOnIntercept(MessageParcel &data, MessageParcel &reply);
+    using FirewallCallbackFunc = int32_t (NetFirewallCallbackStub::*)(MessageParcel&, MessageParcel&);
+    int32_t CmdOnIntercept(MessageParcel& data, MessageParcel& reply);
 
 private:
     std::map<uint32_t, FirewallCallbackFunc> memberFuncMap_;

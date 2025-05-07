@@ -300,7 +300,7 @@ HWTEST_F(InnerParsercNdkTest, DEMUXER_REFERENCE_H264_FUNC_0100, TestSize.Level1)
     shared_ptr<InnerDemuxerParserSample> parserSample = make_shared<InnerDemuxerParserSample>(g_file_ltr_frame_avc);
     parserSample->InitParameter(MP4Scene::LTR_FRAME_AVC);
     ASSERT_TRUE(parserSample->RunSeekScene(WorkPts::END_PTS));
-    for (int32_t i = parserSample->duration / 1000.0; i >= 0 ; i = i - 1000) {
+    for (int32_t i = parserSample->duration / 1000.0; i >= 0; i = i - 1000) {
         parserSample->specified_pts = i;
         ASSERT_TRUE(parserSample->RunSeekScene(WorkPts::RANDOM_PTS));
     }
@@ -370,7 +370,6 @@ HWTEST_F(InnerParsercNdkTest, DEMUXER_REFERENCE_H264_FUNC_0140, TestSize.Level1)
     parserSample->InitParameter(MP4Scene::THREE_LAYER_FRAME_AVC);
     ASSERT_TRUE(parserSample->RunSeekScene(WorkPts::RANDOM_PTS));
 }
-
 
 /**
  * @tc.number    : DEMUXER_REFERENCE_H264_FUNC_0150
@@ -755,7 +754,7 @@ HWTEST_F(InnerParsercNdkTest, DEMUXER_REFERENCE_H265_FUNC_0100, TestSize.Level1)
     shared_ptr<InnerDemuxerParserSample> parserSample = make_shared<InnerDemuxerParserSample>(g_file_ltr_frame_hevc);
     parserSample->InitParameter(MP4Scene::LTR_FRAME_HEVC);
     ASSERT_TRUE(parserSample->RunSeekScene(WorkPts::END_PTS));
-    for (int32_t i = parserSample->duration / 1000.0; i >= 0 ; i = i - 1000) {
+    for (int32_t i = parserSample->duration / 1000.0; i >= 0; i = i - 1000) {
         parserSample->specified_pts = i;
         ASSERT_TRUE(parserSample->RunSeekScene(WorkPts::RANDOM_PTS));
     }
@@ -829,7 +828,6 @@ HWTEST_F(InnerParsercNdkTest, DEMUXER_REFERENCE_H265_FUNC_0140, TestSize.Level1)
     parserSample->InitParameter(MP4Scene::THREE_LAYER_FRAME_HEVC);
     ASSERT_TRUE(parserSample->RunSeekScene(WorkPts::RANDOM_PTS));
 }
-
 
 /**
  * @tc.number    : DEMUXER_REFERENCE_H265_FUNC_0150

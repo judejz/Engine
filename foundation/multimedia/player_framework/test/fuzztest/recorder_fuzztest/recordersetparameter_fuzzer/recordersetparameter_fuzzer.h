@@ -32,9 +32,9 @@ class RecorderSetParameterFuzzer : public TestRecorder {
 public:
     RecorderSetParameterFuzzer();
     ~RecorderSetParameterFuzzer();
-    bool FuzzRecorderSetParameter(uint8_t *data, size_t size);
+    bool FuzzRecorderSetParameter(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetParameter(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetParameter(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

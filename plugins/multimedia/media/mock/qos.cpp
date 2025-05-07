@@ -60,7 +60,7 @@ int QosController::ResetThreadQosForOtherThread(int tid)
     return ret;
 }
 
-int QosController::GetThreadQosForOtherThread(enum QosLevel &level, int tid)
+int QosController::GetThreadQosForOtherThread(enum QosLevel& level, int tid)
 {
     int qos;
     int ret = QosGetForOther(tid, qos);

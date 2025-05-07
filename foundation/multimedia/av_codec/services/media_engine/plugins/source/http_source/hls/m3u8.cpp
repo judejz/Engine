@@ -34,7 +34,7 @@ constexpr uint64_t BAND_WIDTH_LIMIT = 3 * 1024 * 1024;
 
 const char DRM_PSSH_TITLE[] = "data:text/plain;";
 
-bool StrHasPrefix(const std::string &str, const std::string &prefix)
+bool StrHasPrefix(const std::string& str, const std::string& prefix)
 {
     return str.find(prefix) == 0;
 }
@@ -53,13 +53,10 @@ std::string UriJoin(std::string& baseUrl, const std::string& uri)
         return baseUrl.substr(0, pos + 1) + uri;
     }
 }
-}
+} // namespace
 
-M3U8Fragment::M3U8Fragment(const M3U8Fragment& m3u8, const uint8_t *key, const uint8_t *iv)
-    : uri_(std::move(m3u8.uri_)),
-      duration_(m3u8.duration_),
-      sequence_(m3u8.sequence_),
-      discont_(m3u8.discont_)
+M3U8Fragment::M3U8Fragment(const M3U8Fragment& m3u8, const uint8_t* key, const uint8_t* iv)
+    : uri_(std::move(m3u8.uri_)), duration_(m3u8.duration_), sequence_(m3u8.sequence_), discont_(m3u8.discont_)
 {
     if (iv == nullptr || key == nullptr) {
         return;
@@ -73,8 +70,7 @@ M3U8Fragment::M3U8Fragment(const M3U8Fragment& m3u8, const uint8_t *key, const u
 
 M3U8Fragment::M3U8Fragment(std::string uri, double duration, int sequence, bool discont)
     : uri_(std::move(uri)), duration_(duration), sequence_(sequence), discont_(discont)
-{
-}
+{}
 
 M3U8::M3U8(std::string uri, std::string name) : uri_(std::move(uri)), name_(std::move(name))
 {
@@ -115,28 +111,28 @@ bool M3U8::Update(const std::string& playList, bool isNeedCleanFiles)
 
 void M3U8::InitTagUpdaters()
 {
-    tagUpdatersMap_[HlsTag::EXTXPLAYLISTTYPE] = [this](std::shared_ptr<Tag> &tag, const M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXPLAYLISTTYPE] = [this](std::shared_ptr<Tag>& tag, const M3U8Info& info) {
         bLive_ = !info.bVod && (std::static_pointer_cast<SingleValueTag>(tag)->GetValue().QuotedString() != "VOD");
     };
-    tagUpdatersMap_[HlsTag::EXTXTARGETDURATION] = [this](std::shared_ptr<Tag> &tag, const M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXTARGETDURATION] = [this](std::shared_ptr<Tag>& tag, const M3U8Info& info) {
         std::ignore = info;
         targetDuration_ = std::static_pointer_cast<SingleValueTag>(tag)->GetValue().FloatingPoint();
     };
-    tagUpdatersMap_[HlsTag::EXTXMEDIASEQUENCE] = [this](std::shared_ptr<Tag> &tag, const M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXMEDIASEQUENCE] = [this](std::shared_ptr<Tag>& tag, const M3U8Info& info) {
         std::ignore = info;
         sequence_ = std::static_pointer_cast<SingleValueTag>(tag)->GetValue().Decimal();
     };
-    tagUpdatersMap_[HlsTag::EXTXDISCONTINUITYSEQUENCE] = [this](std::shared_ptr<Tag> &tag, M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXDISCONTINUITYSEQUENCE] = [this](std::shared_ptr<Tag>& tag, M3U8Info& info) {
         discontSequence_ = static_cast<int>(std::static_pointer_cast<SingleValueTag>(tag)->GetValue().Decimal());
         info.discontinuity = true;
     };
-    tagUpdatersMap_[HlsTag::EXTINF] = [this](const std::shared_ptr<Tag> &tag, M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTINF] = [this](const std::shared_ptr<Tag>& tag, M3U8Info& info) {
         GetExtInf(tag, info.duration);
     };
-    tagUpdatersMap_[HlsTag::URI] = [this](std::shared_ptr<Tag> &tag, M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::URI] = [this](std::shared_ptr<Tag>& tag, M3U8Info& info) {
         info.uri = UriJoin(uri_, std::static_pointer_cast<SingleValueTag>(tag)->GetValue().QuotedString());
     };
-    tagUpdatersMap_[HlsTag::EXTXBYTERANGE] = [](const std::shared_ptr<Tag> &tag, const M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXBYTERANGE] = [](const std::shared_ptr<Tag>& tag, const M3U8Info& info) {
         std::ignore = tag;
         std::ignore = info;
         MEDIA_LOG_I("need to parse EXTXBYTERANGE");
@@ -146,12 +142,12 @@ void M3U8::InitTagUpdaters()
 void M3U8::InitTagUpdatersMap()
 {
     InitTagUpdaters();
-    tagUpdatersMap_[HlsTag::EXTXDISCONTINUITY] = [this](const std::shared_ptr<Tag> &tag, M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXDISCONTINUITY] = [this](const std::shared_ptr<Tag>& tag, M3U8Info& info) {
         std::ignore = tag;
         discontSequence_++;
         info.discontinuity = true;
     };
-    tagUpdatersMap_[HlsTag::EXTXKEY] = [this](std::shared_ptr<Tag> &tag, const M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXKEY] = [this](std::shared_ptr<Tag>& tag, const M3U8Info& info) {
         if (!isDecryptAble_ && !isDecryptKeyReady_) {
             isDecryptAble_ = true;
             isDecryptKeyReady_ = false;
@@ -164,7 +160,7 @@ void M3U8::InitTagUpdatersMap()
             }
         }
     };
-    tagUpdatersMap_[HlsTag::EXTXMAP] = [](const std::shared_ptr<Tag> &tag, const M3U8Info &info) {
+    tagUpdatersMap_[HlsTag::EXTXMAP] = [](const std::shared_ptr<Tag>& tag, const M3U8Info& info) {
         std::ignore = tag;
         std::ignore = info;
         MEDIA_LOG_I("need to parse EXTXMAP");
@@ -195,8 +191,8 @@ void M3U8::UpdateFromTags(std::list<std::shared_ptr<Tag>>& tags)
                 auto fragment = std::make_shared<M3U8Fragment>(m3u8, key_, iv_);
                 files_.emplace_back(fragment);
             } else {
-                auto fragment = std::make_shared<M3U8Fragment>(info.uri, info.duration, sequence_++,
-                    info.discontinuity);
+                auto fragment =
+                    std::make_shared<M3U8Fragment>(info.uri, info.duration, sequence_++, info.discontinuity);
                 files_.emplace_back(fragment);
             }
             info.uri = "", info.duration = 0, info.discontinuity = false;
@@ -230,7 +226,7 @@ bool M3U8::IsLive() const
     return bLive_;
 }
 
-void M3U8::ParseKey(const std::shared_ptr<AttributesTag> &tag)
+void M3U8::ParseKey(const std::shared_ptr<AttributesTag>& tag)
 {
     auto methodAttribute = tag->GetAttributeByName("METHOD");
     if (methodAttribute) {
@@ -257,16 +253,16 @@ void M3U8::DownloadKey()
     }
 
     downloader_ = std::make_shared<Downloader>("hlsSourceKey");
-    dataSave_ = [this](uint8_t *&&data, uint32_t &&len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
     // this is default callback
-    statusCallback_ = [this](DownloadStatus &&status, std::shared_ptr<Downloader> d,
-        std::shared_ptr<DownloadRequest> &request) {
+    statusCallback_ = [this](DownloadStatus&& status, std::shared_ptr<Downloader> d,
+                          std::shared_ptr<DownloadRequest>& request) {
         OnDownloadStatus(std::forward<decltype(status)>(status), downloader_, std::forward<decltype(request)>(request));
     };
-    auto realStatusCallback = [this](DownloadStatus &&status, std::shared_ptr<Downloader> &downloader,
-        std::shared_ptr<DownloadRequest> &request) {
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                                  std::shared_ptr<DownloadRequest>& request) {
         statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
     };
     std::string realKeyUrl = UriJoin(uri_, *keyUri_);
@@ -275,7 +271,7 @@ void M3U8::DownloadKey()
     downloader_->Start();
 }
 
-bool M3U8::SaveData(uint8_t *data, uint32_t len)
+bool M3U8::SaveData(uint8_t* data, uint32_t len)
 {
     // 16 is a magic number
     if (len <= MAX_LOOP && len != 0) {
@@ -288,8 +284,8 @@ bool M3U8::SaveData(uint8_t *data, uint32_t len)
     return false;
 }
 
-void M3U8::OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader> &,
-    std::shared_ptr<DownloadRequest> &request)
+void M3U8::OnDownloadStatus(
+    DownloadStatus status, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>& request)
 {
     // This should not be called normally
     if (request->GetClientError() != NetworkClientErrorCode::ERROR_OK || request->GetServerError() != 0) {
@@ -306,7 +302,7 @@ bool M3U8::SetDrmInfo(std::multimap<std::string, std::vector<uint8_t>>& drmInfo)
 {
     std::string::size_type n;
     std::string psshString;
-    uint8_t pssh[2048]; // 2048: pssh len
+    uint8_t pssh[2048];       // 2048: pssh len
     uint32_t psshSize = 2048; // 2048: pssh len
     if (keyUri_ == nullptr) {
         return false;
@@ -318,7 +314,7 @@ bool M3U8::SetDrmInfo(std::multimap<std::string, std::vector<uint8_t>>& drmInfo)
     if (psshString.length() == 0) {
         return false;
     }
-    bool ret = Base64Utils::Base64Decode(reinterpret_cast<const uint8_t *>(psshString.c_str()),
+    bool ret = Base64Utils::Base64Decode(reinterpret_cast<const uint8_t*>(psshString.c_str()),
         static_cast<uint32_t>(psshString.length()), pssh, &psshSize);
     if (ret) {
         uint32_t uuidSize = 16; // 16: uuid len
@@ -345,7 +341,7 @@ bool M3U8::SetDrmInfo(std::multimap<std::string, std::vector<uint8_t>>& drmInfo)
 void M3U8::StoreDrmInfos(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo)
 {
     MEDIA_LOG_I("StoreDrmInfos");
-    for (auto &newItem : drmInfo) {
+    for (auto& newItem : drmInfo) {
         auto pos = localDrmInfos_.equal_range(newItem.first);
         if (pos.first == pos.second && pos.first == localDrmInfos_.end()) {
             MEDIA_LOG_D("this uuid not exists and update");
@@ -384,8 +380,7 @@ void M3U8::ProcessDrmInfos(void)
 
 M3U8VariantStream::M3U8VariantStream(std::string name, std::string uri, std::shared_ptr<M3U8> m3u8)
     : name_(std::move(name)), uri_(std::move(uri)), m3u8_(std::move(m3u8))
-{
-}
+{}
 
 M3U8MasterPlaylist::M3U8MasterPlaylist(const std::string& playList, const std::string& uri)
 {
@@ -444,7 +439,7 @@ void M3U8MasterPlaylist::UpdateMasterPlaylist()
 {
     MEDIA_LOG_I("master playlist");
     auto tags = ParseEntries(playList_);
-    std::for_each(tags.begin(), tags.end(), [this] (std::shared_ptr<Tag>& tag) {
+    std::for_each(tags.begin(), tags.end(), [this](std::shared_ptr<Tag>& tag) {
         switch (tag->GetType()) {
             case HlsTag::EXTXSESSIONKEY:
                 DownloadSessionKey(tag);
@@ -486,7 +481,7 @@ void M3U8MasterPlaylist::UpdateMasterPlaylist()
     }
     tags.clear();
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

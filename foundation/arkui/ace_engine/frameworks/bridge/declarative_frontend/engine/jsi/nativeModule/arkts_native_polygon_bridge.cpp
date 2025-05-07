@@ -60,8 +60,8 @@ ArkUINativeModuleValue PolygonBridge::SetPolygonPoints(ArkUIRuntimeCallInfo* run
     }
 
     if (flag) {
-        GetArkUINodeModifiers()->getPolygonModifier()->
-            setPolygonPoints(nativeNode, xPointValues.data(), yPointValues.data(), xlength);
+        GetArkUINodeModifiers()->getPolygonModifier()->setPolygonPoints(
+            nativeNode, xPointValues.data(), yPointValues.data(), xlength);
     } else {
         GetArkUINodeModifiers()->getPolygonModifier()->resetPolygonPoints(nativeNode);
     }
@@ -78,4 +78,4 @@ ArkUINativeModuleValue PolygonBridge::ResetPolygonPoints(ArkUIRuntimeCallInfo* r
     GetArkUINodeModifiers()->getPolygonModifier()->resetPolygonPoints(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

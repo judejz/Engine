@@ -31,8 +31,8 @@ namespace Media {
 namespace Pipeline {
 using namespace Plugins;
 
-static AutoRegisterFilter<SubtitleSinkFilter> g_registerSubtitleSinkFilter("builtin.player.subtitlesink",
-    FilterType::FILTERTYPE_SSINK, [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<SubtitleSinkFilter> g_registerSubtitleSinkFilter(
+    "builtin.player.subtitlesink", FilterType::FILTERTYPE_SSINK, [](const std::string& name, const FilterType type) {
         return std::make_shared<SubtitleSinkFilter>(name, FilterType::FILTERTYPE_SSINK);
     });
 
@@ -64,8 +64,8 @@ SubtitleSinkFilter::~SubtitleSinkFilter()
     MEDIA_LOG_I("dtor called");
 }
 
-void SubtitleSinkFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void SubtitleSinkFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     Filter::Init(receiver, callback);
     eventReceiver_ = receiver;
@@ -188,8 +188,8 @@ void SubtitleSinkFilter::GetParameter(std::shared_ptr<Meta>& meta)
     subtitleSink_->GetParameter(meta);
 }
 
-Status SubtitleSinkFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
-    const std::shared_ptr<FilterLinkCallback>& callback)
+Status SubtitleSinkFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     trackMeta_ = meta;
     onLinkedResultCallback_ = callback;
@@ -202,8 +202,8 @@ void SubtitleSinkFilter::SetSyncCenter(std::shared_ptr<MediaSyncManager> syncCen
     subtitleSink_->SetSyncCenter(syncCenter);
 }
 
-Status SubtitleSinkFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
-    const std::shared_ptr<FilterLinkCallback>& callback)
+Status SubtitleSinkFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     return Filter::OnUpdated(inType, meta, callback);
 }

@@ -73,9 +73,20 @@ static std::unordered_map<std::string, UCalendarDateFields> g_fieldsMap {
     { "is_leap_month", UCAL_IS_LEAP_MONTH },
 };
 static std::unordered_set<std::string> g_fieldsInFunctionAdd {
-    "year", "month", "date", "hour", "minute", "second", "millisecond",
-    "week_of_year", "week_of_month", "day_of_year", "day_of_week",
-    "day_of_week_in_month", "hour_of_day", "milliseconds_in_day",
+    "year",
+    "month",
+    "date",
+    "hour",
+    "minute",
+    "second",
+    "millisecond",
+    "week_of_year",
+    "week_of_month",
+    "day_of_year",
+    "day_of_week",
+    "day_of_week_in_month",
+    "hour_of_day",
+    "milliseconds_in_day",
 };
 static std::unordered_map<std::string, CalendarType> g_typeMap {
     { "buddhist", CalendarType::BUDDHIST },
@@ -92,26 +103,24 @@ static std::unordered_map<std::string, CalendarType> g_typeMap {
     { "persion", CalendarType::PERSIAN },
 };
 
-const char *I18nAddon::NORMALIZER_MODE_NFC_NAME = "NFC";
-const char *I18nAddon::NORMALIZER_MODE_NFD_NAME = "NFD";
-const char *I18nAddon::NORMALIZER_MODE_NFKC_NAME = "NFKC";
-const char *I18nAddon::NORMALIZER_MODE_NFKD_NAME = "NFKD";
+const char* I18nAddon::NORMALIZER_MODE_NFC_NAME = "NFC";
+const char* I18nAddon::NORMALIZER_MODE_NFD_NAME = "NFD";
+const char* I18nAddon::NORMALIZER_MODE_NFKC_NAME = "NFKC";
+const char* I18nAddon::NORMALIZER_MODE_NFKD_NAME = "NFKD";
 
 I18nAddon::I18nAddon() : env_(nullptr) {}
 
-I18nAddon::~I18nAddon()
-{
-}
+I18nAddon::~I18nAddon() {}
 
-void I18nAddon::Destructor(napi_env env, void *nativeObject, void *hint)
+void I18nAddon::Destructor(napi_env env, void* nativeObject, void* hint)
 {
     if (!nativeObject) {
         return;
     }
-    reinterpret_cast<I18nAddon *>(nativeObject)->~I18nAddon();
+    reinterpret_cast<I18nAddon*>(nativeObject)->~I18nAddon();
 }
 
-napi_value I18nAddon::CreateUnicodeObject(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateUnicodeObject(napi_env env, napi_status& initStatus)
 {
     napi_status status = napi_ok;
     napi_value character = nullptr;
@@ -132,9 +141,8 @@ napi_value I18nAddon::CreateUnicodeObject(napi_env env, napi_status &initStatus)
         DECLARE_NAPI_FUNCTION("isUpperCase", IsUpperCaseAddon),
         DECLARE_NAPI_FUNCTION("getType", GetTypeAddon),
     };
-    status = napi_define_properties(env, character,
-                                    sizeof(characterProperties) / sizeof(napi_property_descriptor),
-                                    characterProperties);
+    status = napi_define_properties(
+        env, character, sizeof(characterProperties) / sizeof(napi_property_descriptor), characterProperties);
     if (status != napi_ok) {
         LOGE("Failed to set properties of character at init");
         initStatus = napi_generic_failure;
@@ -143,7 +151,7 @@ napi_value I18nAddon::CreateUnicodeObject(napi_env env, napi_status &initStatus)
     return character;
 }
 
-napi_value I18nAddon::CreateI18nUtilObject(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateI18nUtilObject(napi_env env, napi_status& initStatus)
 {
     napi_value i18nUtil = nullptr;
     napi_status status = napi_create_object(env, &i18nUtil);
@@ -152,12 +160,10 @@ napi_value I18nAddon::CreateI18nUtilObject(napi_env env, napi_status &initStatus
         initStatus = napi_generic_failure;
         return nullptr;
     }
-    napi_property_descriptor i18nUtilProperties[] = {
-        DECLARE_NAPI_FUNCTION("getDateOrder", GetDateOrder),
-        DECLARE_NAPI_FUNCTION("getBestMatchLocale", GetBestMatchLocale)
-    };
-    status = napi_define_properties(env, i18nUtil, sizeof(i18nUtilProperties) / sizeof(napi_property_descriptor),
-        i18nUtilProperties);
+    napi_property_descriptor i18nUtilProperties[] = { DECLARE_NAPI_FUNCTION("getDateOrder", GetDateOrder),
+        DECLARE_NAPI_FUNCTION("getBestMatchLocale", GetBestMatchLocale) };
+    status = napi_define_properties(
+        env, i18nUtil, sizeof(i18nUtilProperties) / sizeof(napi_property_descriptor), i18nUtilProperties);
     if (status != napi_ok) {
         LOGE("Failed to set properties of I18nUtil at init");
         initStatus = napi_generic_failure;
@@ -166,7 +172,7 @@ napi_value I18nAddon::CreateI18nUtilObject(napi_env env, napi_status &initStatus
     return i18nUtil;
 }
 
-napi_value I18nAddon::CreateI18nNormalizerObject(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateI18nNormalizerObject(napi_env env, napi_status& initStatus)
 {
     napi_value i18nNormalizer = nullptr;
     napi_status status = napi_create_object(env, &i18nNormalizer);
@@ -175,9 +181,8 @@ napi_value I18nAddon::CreateI18nNormalizerObject(napi_env env, napi_status &init
         initStatus = napi_generic_failure;
         return nullptr;
     }
-    napi_property_descriptor i18nNormalizerProperties[] = {
-        DECLARE_NAPI_FUNCTION("getInstance", GetI18nNormalizerInstance)
-    };
+    napi_property_descriptor i18nNormalizerProperties[] = { DECLARE_NAPI_FUNCTION(
+        "getInstance", GetI18nNormalizerInstance) };
     status = napi_define_properties(env, i18nNormalizer,
         sizeof(i18nNormalizerProperties) / sizeof(napi_property_descriptor), i18nNormalizerProperties);
     if (status != napi_ok) {
@@ -211,7 +216,7 @@ napi_status I18nAddon::SetEnumValue(napi_env env, napi_value enumObj, const char
     return napi_ok;
 }
 
-napi_value I18nAddon::CreateI18NNormalizerModeEnum(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateI18NNormalizerModeEnum(napi_env env, napi_status& initStatus)
 {
     napi_value i18nNormalizerModel = nullptr;
     napi_status status = napi_create_object(env, &i18nNormalizerModel);
@@ -245,23 +250,18 @@ napi_value I18nAddon::CreateI18NNormalizerModeEnum(napi_env env, napi_status &in
 napi_value I18nAddon::Init(napi_env env, napi_value exports)
 {
     napi_status initStatus = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_PROPERTY("I18NUtil", CreateI18nUtilObject(env, initStatus)),
-        DECLARE_NAPI_FUNCTION("getLineInstance", GetLineInstance),
-        DECLARE_NAPI_FUNCTION("getInstance", GetIndexUtil),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_PROPERTY("I18NUtil", CreateI18nUtilObject(env, initStatus)),
+        DECLARE_NAPI_FUNCTION("getLineInstance", GetLineInstance), DECLARE_NAPI_FUNCTION("getInstance", GetIndexUtil),
         DECLARE_NAPI_PROPERTY("Unicode", CreateUnicodeObject(env, initStatus)),
-        DECLARE_NAPI_FUNCTION("is24HourClock", Is24HourClock),
-        DECLARE_NAPI_FUNCTION("getTimeZone", GetI18nTimeZone),
-        DECLARE_NAPI_FUNCTION("getCalendar", GetCalendar),
-        DECLARE_NAPI_FUNCTION("isRTL", IsRTL),
+        DECLARE_NAPI_FUNCTION("is24HourClock", Is24HourClock), DECLARE_NAPI_FUNCTION("getTimeZone", GetI18nTimeZone),
+        DECLARE_NAPI_FUNCTION("getCalendar", GetCalendar), DECLARE_NAPI_FUNCTION("isRTL", IsRTL),
         DECLARE_NAPI_PROPERTY("Transliterator", CreateTransliteratorObject(env, initStatus)),
         DECLARE_NAPI_PROPERTY("TimeZone", CreateTimeZoneObject(env, initStatus)),
         DECLARE_NAPI_PROPERTY("System", CreateSystemObject(env, initStatus)),
         DECLARE_NAPI_PROPERTY("Normalizer", CreateI18nNormalizerObject(env, initStatus)),
-        DECLARE_NAPI_PROPERTY("NormalizerMode", CreateI18NNormalizerModeEnum(env, initStatus))
-    };
-    initStatus = napi_define_properties(env, exports, sizeof(properties) \
-        / sizeof(napi_property_descriptor), properties);
+        DECLARE_NAPI_PROPERTY("NormalizerMode", CreateI18NNormalizerModeEnum(env, initStatus)) };
+    initStatus =
+        napi_define_properties(env, exports, sizeof(properties) / sizeof(napi_property_descriptor), properties);
     if (initStatus != napi_ok) {
         LOGE("Failed to set properties at init");
         return nullptr;
@@ -269,8 +269,7 @@ napi_value I18nAddon::Init(napi_env env, napi_value exports)
     return exports;
 }
 
-void GetOptionValue(napi_env env, napi_value options, const std::string &optionName,
-    std::string &value)
+void GetOptionValue(napi_env env, napi_value options, const std::string& optionName, std::string& value)
 {
     napi_value optionValue = nullptr;
     napi_valuetype type = napi_undefined;
@@ -297,7 +296,7 @@ void GetOptionValue(napi_env env, napi_value options, const std::string &optionN
     }
 }
 
-void GetOptionMap(napi_env env, napi_value option, std::map<std::string, std::string> &map)
+void GetOptionMap(napi_env env, napi_value option, std::map<std::string, std::string>& map)
 {
     if (option != nullptr) {
         size_t len;
@@ -317,7 +316,7 @@ napi_value I18nAddon::GetDateOrder(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -336,8 +335,8 @@ napi_value I18nAddon::GetDateOrder(napi_env env, napi_callback_info info)
         LOGE("Failed to create locale for GetDateOrder");
         return nullptr;
     }
-    icu::SimpleDateFormat* formatter = static_cast<icu::SimpleDateFormat*>
-        (icu::DateFormat::createDateInstance(icu::DateFormat::EStyle::kDefault, locale));
+    icu::SimpleDateFormat* formatter = static_cast<icu::SimpleDateFormat*>(
+        icu::DateFormat::createDateInstance(icu::DateFormat::EStyle::kDefault, locale));
     if (icuStatus != U_ZERO_ERROR || formatter == nullptr) {
         LOGE("Failed to create SimpleDateFormat");
         return nullptr;
@@ -375,8 +374,8 @@ LocaleInfo* ProcessJsParamLocale(napi_env env, napi_value argv)
     return new LocaleInfo(localeTag);
 }
 
-bool ProcessJsParamLocaleList(napi_env env, napi_value argv, std::vector<LocaleInfo*> &candidateLocales,
-    LocaleInfo *requestLocale)
+bool ProcessJsParamLocaleList(
+    napi_env env, napi_value argv, std::vector<LocaleInfo*>& candidateLocales, LocaleInfo* requestLocale)
 {
     std::vector<std::string> localeTagList;
     if (!NAPIUtils::GetStringArrayFromJsParam(env, argv, "localeList", localeTagList)) {
@@ -394,7 +393,7 @@ bool ProcessJsParamLocaleList(napi_env env, napi_value argv, std::vector<LocaleI
             ErrorUtil::NapiThrow(env, I18N_NOT_VALID, "locale of localeList", "a valid locale", true);
             return false;
         }
-        LocaleInfo *temp = new LocaleInfo(*it);
+        LocaleInfo* temp = new LocaleInfo(*it);
         if (LocaleMatcher::Match(requestLocale, temp)) {
             candidateLocales.push_back(temp);
         } else {
@@ -404,7 +403,7 @@ bool ProcessJsParamLocaleList(napi_env env, napi_value argv, std::vector<LocaleI
     return true;
 }
 
-void ReleaseParam(LocaleInfo *locale, std::vector<LocaleInfo*> &candidateLocales)
+void ReleaseParam(LocaleInfo* locale, std::vector<LocaleInfo*>& candidateLocales)
 {
     delete locale;
     for (auto it = candidateLocales.begin(); it != candidateLocales.end(); ++it) {
@@ -417,13 +416,13 @@ napi_value I18nAddon::GetBestMatchLocale(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok || argc < 2) { // 2 is the request param num.
         ErrorUtil::NapiThrow(env, I18N_NOT_FOUND, "locale or localeList", "", true);
         return nullptr;
     }
-    LocaleInfo *requestLocale = ProcessJsParamLocale(env, argv[0]);
+    LocaleInfo* requestLocale = ProcessJsParamLocale(env, argv[0]);
     if (requestLocale == nullptr) {
         return nullptr;
     }
@@ -435,7 +434,7 @@ napi_value I18nAddon::GetBestMatchLocale(napi_env env, napi_callback_info info)
     }
     std::string bestMatchLocaleTag = "";
     if (candidateLocales.size() > 0) {
-        LocaleInfo *bestMatch = candidateLocales[0];
+        LocaleInfo* bestMatch = candidateLocales[0];
         for (size_t i = 1; i < candidateLocales.size(); ++i) {
             if (LocaleMatcher::IsMoreSuitable(bestMatch, candidateLocales[i], requestLocale) < 0) {
                 bestMatch = candidateLocales[i];
@@ -453,9 +452,9 @@ napi_value I18nAddon::GetBestMatchLocale(napi_env env, napi_callback_info info)
     return result;
 }
 
-std::string I18nAddon::ModifyOrder(std::string &pattern)
+std::string I18nAddon::ModifyOrder(std::string& pattern)
 {
-    int order[3] = { 0 }; // total 3 elements 'y', 'M'/'L', 'd'
+    int order[3] = { 0 };   // total 3 elements 'y', 'M'/'L', 'd'
     int lengths[4] = { 0 }; // first elements is the currently found elememnts, thus 4 elements totally.
     bool flag = true;
     for (size_t i = 0; i < pattern.length(); ++i) {
@@ -488,7 +487,7 @@ std::string I18nAddon::ModifyOrder(std::string &pattern)
     return ret;
 }
 
-void I18nAddon::ProcessNormal(char ch, int *order, size_t orderSize, int *lengths, size_t lengsSize)
+void I18nAddon::ProcessNormal(char ch, int* order, size_t orderSize, int* lengths, size_t lengsSize)
 {
     char adjust;
     int index = -1;
@@ -550,7 +549,7 @@ napi_value I18nAddon::TransliteratorConstructor(napi_env env, napi_callback_info
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -568,8 +567,7 @@ napi_value I18nAddon::TransliteratorConstructor(napi_env env, napi_callback_info
     }
     std::unique_ptr<I18nAddon> obj = nullptr;
     obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("TransliteratorConstructor: Wrap II18nAddon failed");
         return nullptr;
@@ -582,11 +580,11 @@ napi_value I18nAddon::TransliteratorConstructor(napi_env env, napi_callback_info
     return thisVar;
 }
 
-bool I18nAddon::InitTransliteratorContext(napi_env env, napi_callback_info info, const std::string &idTag)
+bool I18nAddon::InitTransliteratorContext(napi_env env, napi_callback_info info, const std::string& idTag)
 {
     UErrorCode status = U_ZERO_ERROR;
     icu::UnicodeString unistr = icu::UnicodeString::fromUTF8(idTag);
-    icu::Transliterator *trans = icu::Transliterator::createInstance(unistr, UTransDirection::UTRANS_FORWARD, status);
+    icu::Transliterator* trans = icu::Transliterator::createInstance(unistr, UTransDirection::UTRANS_FORWARD, status);
     if ((status != U_ZERO_ERROR) || (trans == nullptr)) {
         return false;
     }
@@ -594,7 +592,7 @@ bool I18nAddon::InitTransliteratorContext(napi_env env, napi_callback_info info,
     return transliterator_ != nullptr;
 }
 
-napi_value I18nAddon::CreateTransliteratorObject(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateTransliteratorObject(napi_env env, napi_status& initStatus)
 {
     napi_status status = napi_ok;
     napi_value transliterator = nullptr;
@@ -604,13 +602,10 @@ napi_value I18nAddon::CreateTransliteratorObject(napi_env env, napi_status &init
         initStatus = napi_generic_failure;
         return nullptr;
     }
-    napi_property_descriptor transProperties[] = {
-        DECLARE_NAPI_FUNCTION("getAvailableIDs", GetAvailableIDs),
-        DECLARE_NAPI_FUNCTION("getInstance", GetTransliteratorInstance)
-    };
-    status = napi_define_properties(env, transliterator,
-                                    sizeof(transProperties) / sizeof(napi_property_descriptor),
-                                    transProperties);
+    napi_property_descriptor transProperties[] = { DECLARE_NAPI_FUNCTION("getAvailableIDs", GetAvailableIDs),
+        DECLARE_NAPI_FUNCTION("getInstance", GetTransliteratorInstance) };
+    status = napi_define_properties(
+        env, transliterator, sizeof(transProperties) / sizeof(napi_property_descriptor), transProperties);
     if (status != napi_ok) {
         LOGE("Failed to set properties of transliterator at init");
         initStatus = napi_generic_failure;
@@ -624,10 +619,10 @@ napi_value I18nAddon::Transform(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->transliterator_) {
         LOGE("Get Transliterator object failed");
         return nullptr;
@@ -669,15 +664,15 @@ napi_value I18nAddon::Transform(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetAvailableIDs(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
     }
     UErrorCode icuStatus = U_ZERO_ERROR;
-    icu::StringEnumeration *strenum = icu::Transliterator::getAvailableIDs(icuStatus);
+    icu::StringEnumeration* strenum = icu::Transliterator::getAvailableIDs(icuStatus);
     if (icuStatus != U_ZERO_ERROR) {
         LOGE("Failed to get available ids");
         if (strenum) {
@@ -689,7 +684,7 @@ napi_value I18nAddon::GetAvailableIDs(napi_env env, napi_callback_info info)
     napi_value result = nullptr;
     napi_create_array(env, &result);
     uint32_t i = 0;
-    const char *temp = nullptr;
+    const char* temp = nullptr;
     if (strenum == nullptr) {
         return nullptr;
     }
@@ -711,7 +706,7 @@ napi_value I18nAddon::GetTransliteratorInstance(napi_env env, napi_callback_info
     size_t argc = 1; // retrieve 2 arguments
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_value constructor = nullptr;
     napi_status status = napi_get_reference_value(env, *g_transConstructor, &constructor);
@@ -733,7 +728,7 @@ napi_value I18nAddon::IsDigitAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -764,7 +759,7 @@ napi_value I18nAddon::IsSpaceCharAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -795,7 +790,7 @@ napi_value I18nAddon::IsWhiteSpaceAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -826,7 +821,7 @@ napi_value I18nAddon::IsRTLCharacterAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -857,7 +852,7 @@ napi_value I18nAddon::IsIdeoGraphicAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -888,7 +883,7 @@ napi_value I18nAddon::IsLetterAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -919,7 +914,7 @@ napi_value I18nAddon::IsLowerCaseAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -950,7 +945,7 @@ napi_value I18nAddon::IsUpperCaseAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -981,7 +976,7 @@ napi_value I18nAddon::GetTypeAddon(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1059,7 +1054,7 @@ napi_value I18nAddon::GetDisplayLanguageImpl(napi_env env, napi_callback_info in
     size_t argc = 3;
     napi_value argv[3] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1102,8 +1097,8 @@ napi_value I18nAddon::GetDisplayLanguageImpl(napi_env env, napi_callback_info in
     return result;
 }
 
-bool I18nAddon::GetNapiStringValueWithError(napi_env env, napi_value napiValue, size_t len, char* valueBuf,
-    std::string index)
+bool I18nAddon::GetNapiStringValueWithError(
+    napi_env env, napi_value napiValue, size_t len, char* valueBuf, std::string index)
 {
     napi_status status = napi_get_value_string_utf8(env, napiValue, valueBuf, len + 1, &len);
     if (status != napi_ok) {
@@ -1129,7 +1124,7 @@ napi_value I18nAddon::GetDisplayCountryImpl(napi_env env, napi_callback_info inf
     size_t argc = 3;
     napi_value argv[3] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return NAPIUtils::CreateString(env, "");
@@ -1176,8 +1171,8 @@ napi_value I18nAddon::GetDisplayCountryImpl(napi_env env, napi_callback_info inf
     return result;
 }
 
-bool I18nAddon::GetCountryNapiValueWithError(napi_env env, napi_value napiValue, size_t len, char* valueBuf,
-    std::string index)
+bool I18nAddon::GetCountryNapiValueWithError(
+    napi_env env, napi_value napiValue, size_t len, char* valueBuf, std::string index)
 {
     napi_status status = napi_get_value_string_utf8(env, napiValue, valueBuf, len + 1, &len);
     if (status != napi_ok) {
@@ -1192,7 +1187,7 @@ napi_value I18nAddon::IsRTL(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1225,7 +1220,7 @@ napi_value I18nAddon::InitPhoneNumberFormat(napi_env env, napi_value exports)
 
     napi_value constructor;
     status = napi_define_class(env, "PhoneNumberFormat", NAPI_AUTO_LENGTH, PhoneNumberFormatConstructor, nullptr,
-                               sizeof(properties) / sizeof(napi_property_descriptor), properties, &constructor);
+        sizeof(properties) / sizeof(napi_property_descriptor), properties, &constructor);
     if (status != napi_ok) {
         LOGE("Define class failed when InitPhoneNumberFormat");
         return nullptr;
@@ -1239,8 +1234,8 @@ napi_value I18nAddon::InitPhoneNumberFormat(napi_env env, napi_value exports)
     return exports;
 }
 
-void GetOptionValue(napi_env env, napi_value options, const std::string &optionName,
-                    std::map<std::string, std::string> &map)
+void GetOptionValue(
+    napi_env env, napi_value options, const std::string& optionName, std::map<std::string, std::string>& map)
 {
     napi_value optionValue = nullptr;
     napi_valuetype type = napi_undefined;
@@ -1271,7 +1266,7 @@ napi_value I18nAddon::PhoneNumberFormatConstructor(napi_env env, napi_callback_i
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1288,7 +1283,7 @@ napi_value I18nAddon::PhoneNumberFormatConstructor(napi_env env, napi_callback_i
         LOGE("Get country tag length failed");
         return nullptr;
     }
-    std::vector<char> country (len + 1);
+    std::vector<char> country(len + 1);
     status = napi_get_value_string_utf8(env, argv[0], country.data(), len + 1, &len);
     if (status != napi_ok) {
         LOGE("Get country tag failed");
@@ -1298,8 +1293,7 @@ napi_value I18nAddon::PhoneNumberFormatConstructor(napi_env env, napi_callback_i
     GetOptionValue(env, argv[1], "type", options);
     std::unique_ptr<I18nAddon> obj = nullptr;
     obj = std::make_unique<I18nAddon>();
-    status = napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()),
-                       I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap I18nAddon failed");
         return nullptr;
@@ -1311,8 +1305,8 @@ napi_value I18nAddon::PhoneNumberFormatConstructor(napi_env env, napi_callback_i
     return thisVar;
 }
 
-bool I18nAddon::InitPhoneNumberFormatContext(napi_env env, napi_callback_info info, const std::string &country,
-                                             const std::map<std::string, std::string> &options)
+bool I18nAddon::InitPhoneNumberFormatContext(napi_env env, napi_callback_info info, const std::string& country,
+    const std::map<std::string, std::string>& options)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -1331,7 +1325,7 @@ napi_value I18nAddon::IsValidPhoneNumber(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1353,8 +1347,8 @@ napi_value I18nAddon::IsValidPhoneNumber(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->phonenumberfmt_) {
         LOGE("GetPhoneNumberFormat object failed");
         return nullptr;
@@ -1377,7 +1371,7 @@ napi_value I18nAddon::FormatPhoneNumber(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1399,8 +1393,8 @@ napi_value I18nAddon::FormatPhoneNumber(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->phonenumberfmt_) {
         LOGE("Get PhoneNumberFormat object failed");
         return nullptr;
@@ -1418,7 +1412,7 @@ napi_value I18nAddon::FormatPhoneNumber(napi_env env, napi_callback_info info)
 }
 
 bool I18nAddon::GetStringArrayFromJsParam(
-    napi_env env, napi_value &jsArray, const std::string& valueName, std::vector<std::string> &strArray)
+    napi_env env, napi_value& jsArray, const std::string& valueName, std::vector<std::string>& strArray)
 {
     if (jsArray == nullptr) {
         ErrorUtil::NapiThrow(env, I18N_NOT_FOUND, valueName, "", true);
@@ -1451,22 +1445,17 @@ bool I18nAddon::GetStringArrayFromJsParam(
 napi_value I18nAddon::InitI18nCalendar(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("setTime", SetTime),
-        DECLARE_NAPI_FUNCTION("set", Set),
-        DECLARE_NAPI_FUNCTION("getTimeZone", GetTimeZone),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("setTime", SetTime),
+        DECLARE_NAPI_FUNCTION("set", Set), DECLARE_NAPI_FUNCTION("getTimeZone", GetTimeZone),
         DECLARE_NAPI_FUNCTION("setTimeZone", SetTimeZone),
         DECLARE_NAPI_FUNCTION("getFirstDayOfWeek", GetFirstDayOfWeek),
         DECLARE_NAPI_FUNCTION("setFirstDayOfWeek", SetFirstDayOfWeek),
         DECLARE_NAPI_FUNCTION("getMinimalDaysInFirstWeek", GetMinimalDaysInFirstWeek),
         DECLARE_NAPI_FUNCTION("setMinimalDaysInFirstWeek", SetMinimalDaysInFirstWeek),
-        DECLARE_NAPI_FUNCTION("get", Get),
-        DECLARE_NAPI_FUNCTION("add", Add),
+        DECLARE_NAPI_FUNCTION("get", Get), DECLARE_NAPI_FUNCTION("add", Add),
         DECLARE_NAPI_FUNCTION("getDisplayName", GetDisplayName),
-        DECLARE_NAPI_FUNCTION("getTimeInMillis", GetTimeInMillis),
-        DECLARE_NAPI_FUNCTION("isWeekend", IsWeekend),
-        DECLARE_NAPI_FUNCTION("compareDays", CompareDays)
-    };
+        DECLARE_NAPI_FUNCTION("getTimeInMillis", GetTimeInMillis), DECLARE_NAPI_FUNCTION("isWeekend", IsWeekend),
+        DECLARE_NAPI_FUNCTION("compareDays", CompareDays) };
     napi_value constructor = nullptr;
     status = napi_define_class(env, "I18nCalendar", NAPI_AUTO_LENGTH, CalendarConstructor, nullptr,
         sizeof(properties) / sizeof(napi_property_descriptor), properties, &constructor);
@@ -1494,7 +1483,7 @@ napi_value I18nAddon::CalendarConstructor(napi_env env, napi_callback_info info)
     argv[0] = nullptr;
     argv[1] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -1513,8 +1502,7 @@ napi_value I18nAddon::CalendarConstructor(napi_env env, napi_callback_info info)
     CalendarType type = GetCalendarType(env, argv[1]);
     std::unique_ptr<I18nAddon> obj = nullptr;
     obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("CalendarConstructor: Wrap II18nAddon failed");
         return nullptr;
@@ -1548,8 +1536,8 @@ CalendarType I18nAddon::GetCalendarType(napi_env env, napi_value value)
     return type;
 }
 
-bool I18nAddon::InitCalendarContext(napi_env env, napi_callback_info info, const std::string &localeTag,
-    CalendarType type)
+bool I18nAddon::InitCalendarContext(
+    napi_env env, napi_callback_info info, const std::string& localeTag, CalendarType type)
 {
     calendar_ = std::make_unique<I18nCalendar>(localeTag, type);
     return calendar_ != nullptr;
@@ -1562,7 +1550,7 @@ napi_value I18nAddon::GetCalendar(napi_env env, napi_callback_info info)
     argv[0] = nullptr;
     argv[1] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_value constructor = nullptr;
     napi_status status = napi_get_reference_value(env, *g_constructor, &constructor);
@@ -1635,11 +1623,11 @@ napi_value I18nAddon::Set(napi_env env, napi_callback_info info)
         argv[i] = nullptr;
     }
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_status status = napi_ok;
-    int32_t times[3] = { 0 }; // There are at least 3 arguments.
+    int32_t times[3] = { 0 };     // There are at least 3 arguments.
     for (int i = 0; i < 3; ++i) { // There are at least 3 arguments.
         napi_typeof(env, argv[i], &valueType);
         if (valueType != napi_valuetype::napi_number) {
@@ -1652,16 +1640,16 @@ napi_value I18nAddon::Set(napi_env env, napi_callback_info info)
             return nullptr;
         }
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
     }
-    obj->calendar_->Set(times[0], times[1], times[2]); // 2 is the index of date
+    obj->calendar_->Set(times[0], times[1], times[2]);                  // 2 is the index of date
     obj->SetField(env, argv[3], UCalendarDateFields::UCAL_HOUR_OF_DAY); // 3 is the index of hour
-    obj->SetField(env, argv[4], UCalendarDateFields::UCAL_MINUTE); // 4 is the index of minute
-    obj->SetField(env, argv[5], UCalendarDateFields::UCAL_SECOND); // 5 is the index of second
+    obj->SetField(env, argv[4], UCalendarDateFields::UCAL_MINUTE);      // 4 is the index of minute
+    obj->SetField(env, argv[5], UCalendarDateFields::UCAL_SECOND);      // 5 is the index of second
     return nullptr;
 }
 
@@ -1671,13 +1659,13 @@ napi_value I18nAddon::SetTime(napi_env env, napi_callback_info info)
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc == 0) {
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1731,7 +1719,7 @@ napi_value I18nAddon::SetTimeZone(napi_env env, napi_callback_info info)
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1752,8 +1740,8 @@ napi_value I18nAddon::SetTimeZone(napi_env env, napi_callback_info info)
         return nullptr;
     }
     std::string timezone(buf.data());
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1765,12 +1753,12 @@ napi_value I18nAddon::SetTimeZone(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetTimeZone(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1788,12 +1776,12 @@ napi_value I18nAddon::GetTimeZone(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetFirstDayOfWeek(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1811,12 +1799,12 @@ napi_value I18nAddon::GetFirstDayOfWeek(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetMinimalDaysInFirstWeek(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1837,7 +1825,7 @@ napi_value I18nAddon::SetFirstDayOfWeek(napi_env env, napi_callback_info info)
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1851,8 +1839,8 @@ napi_value I18nAddon::SetFirstDayOfWeek(napi_env env, napi_callback_info info)
         LOGE("Get int32 failed");
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1867,7 +1855,7 @@ napi_value I18nAddon::SetMinimalDaysInFirstWeek(napi_env env, napi_callback_info
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1881,8 +1869,8 @@ napi_value I18nAddon::SetMinimalDaysInFirstWeek(napi_env env, napi_callback_info
         LOGE("Get int32 failed");
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1897,7 +1885,7 @@ napi_value I18nAddon::Get(napi_env env, napi_callback_info info)
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -1922,8 +1910,8 @@ napi_value I18nAddon::Get(napi_env env, napi_callback_info info)
         LOGE("Invalid field");
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1943,7 +1931,7 @@ napi_value I18nAddon::Add(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         LOGE("can not obtain add function param.");
@@ -1975,8 +1963,8 @@ napi_value I18nAddon::Add(napi_env env, napi_callback_info info)
         ErrorUtil::NapiThrow(env, I18N_NOT_VALID, true);
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -1991,7 +1979,7 @@ napi_value I18nAddon::GetDisplayName(napi_env env, napi_callback_info info)
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -2004,8 +1992,8 @@ napi_value I18nAddon::GetDisplayName(napi_env env, napi_callback_info info)
     if (code) {
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         return nullptr;
@@ -2027,12 +2015,12 @@ napi_value I18nAddon::GetTimeInMillis(napi_env env, napi_callback_info info)
 {
     bool flag = true;
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         flag = false;
@@ -2056,11 +2044,11 @@ napi_value I18nAddon::IsWeekend(napi_env env, napi_callback_info info)
     napi_value argv[1] = { 0 };
     argv[0] = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
+    I18nAddon* obj = nullptr;
     bool isWeekEnd = false;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     do {
         if (status != napi_ok || !obj || !obj->calendar_) {
             LOGE("Get calendar object failed");
@@ -2105,7 +2093,7 @@ napi_value I18nAddon::CompareDays(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_value result = nullptr;
     UDate milliseconds = 0;
@@ -2116,8 +2104,8 @@ napi_value I18nAddon::CompareDays(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->calendar_) {
         LOGE("Get calendar object failed");
         status = napi_create_int32(env, 0, &result); // if error return 0
@@ -2129,7 +2117,7 @@ napi_value I18nAddon::CompareDays(napi_env env, napi_callback_info info)
     return result;
 }
 
-std::string I18nAddon::GetAddField(napi_env &env, napi_value &value, int32_t &code)
+std::string I18nAddon::GetAddField(napi_env& env, napi_value& value, int32_t& code)
 {
     std::string field = NAPIUtils::GetString(env, value, code);
     if (code != 0) {
@@ -2146,14 +2134,10 @@ std::string I18nAddon::GetAddField(napi_env &env, napi_value &value, int32_t &co
     return field;
 }
 
-
 napi_value I18nAddon::InitIndexUtil(napi_env env, napi_value exports)
 {
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("getIndexList", GetIndexList),
-        DECLARE_NAPI_FUNCTION("addLocale", AddLocale),
-        DECLARE_NAPI_FUNCTION("getIndex", GetIndex)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("getIndexList", GetIndexList),
+        DECLARE_NAPI_FUNCTION("addLocale", AddLocale), DECLARE_NAPI_FUNCTION("getIndex", GetIndex) };
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, "IndexUtil", NAPI_AUTO_LENGTH, IndexUtilConstructor, nullptr,
@@ -2176,7 +2160,7 @@ napi_value I18nAddon::BreakIteratorConstructor(napi_env env, napi_callback_info 
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -2194,8 +2178,7 @@ napi_value I18nAddon::BreakIteratorConstructor(napi_env env, napi_callback_info 
     }
     std::unique_ptr<I18nAddon> obj = nullptr;
     obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("BreakIteratorConstructor: Wrap II18nAddon failed");
         return nullptr;
@@ -2248,7 +2231,7 @@ napi_value I18nAddon::GetLineInstance(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_value constructor = nullptr;
     napi_status status = napi_get_reference_value(env, *g_brkConstructor, &constructor);
@@ -2271,12 +2254,12 @@ napi_value I18nAddon::GetLineInstance(napi_env env, napi_callback_info info)
 napi_value I18nAddon::Current(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2294,12 +2277,12 @@ napi_value I18nAddon::Current(napi_env env, napi_callback_info info)
 napi_value I18nAddon::First(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2317,12 +2300,12 @@ napi_value I18nAddon::First(napi_env env, napi_callback_info info)
 napi_value I18nAddon::Last(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2340,12 +2323,12 @@ napi_value I18nAddon::Last(napi_env env, napi_callback_info info)
 napi_value I18nAddon::Previous(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2365,10 +2348,10 @@ napi_value I18nAddon::Next(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2402,10 +2385,10 @@ napi_value I18nAddon::SetText(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2438,12 +2421,12 @@ napi_value I18nAddon::SetText(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetText(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2464,10 +2447,10 @@ napi_value I18nAddon::Following(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2502,10 +2485,10 @@ napi_value I18nAddon::IsBoundary(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->brkiter_) {
         LOGE("Get BreakIterator object failed");
         return nullptr;
@@ -2540,7 +2523,7 @@ napi_value I18nAddon::IndexUtilConstructor(napi_env env, napi_callback_info info
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -2569,8 +2552,7 @@ napi_value I18nAddon::IndexUtilConstructor(napi_env env, napi_callback_info info
     }
     std::unique_ptr<I18nAddon> obj = nullptr;
     obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("IndexUtilConstructor: Wrap II18nAddon failed");
         return nullptr;
@@ -2582,7 +2564,7 @@ napi_value I18nAddon::IndexUtilConstructor(napi_env env, napi_callback_info info
     return thisVar;
 }
 
-bool I18nAddon::InitIndexUtilContext(napi_env env, napi_callback_info info, const std::string &localeTag)
+bool I18nAddon::InitIndexUtilContext(napi_env env, napi_callback_info info, const std::string& localeTag)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -2600,7 +2582,7 @@ napi_value I18nAddon::GetIndexUtil(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_value constructor = nullptr;
     napi_status status = napi_get_reference_value(env, g_indexUtilConstructor, &constructor);
@@ -2626,11 +2608,11 @@ napi_value I18nAddon::GetIndexList(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->indexUtil_) {
         LOGE("GetPhoneNumberFormat object failed");
         return nullptr;
@@ -2664,7 +2646,7 @@ napi_value I18nAddon::AddLocale(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -2684,8 +2666,8 @@ napi_value I18nAddon::AddLocale(napi_env env, napi_callback_info info)
         LOGE("Get locale failed");
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->indexUtil_) {
         LOGE("Get IndexUtil object failed");
         return nullptr;
@@ -2699,7 +2681,7 @@ napi_value I18nAddon::GetIndex(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
@@ -2719,8 +2701,8 @@ napi_value I18nAddon::GetIndex(napi_env env, napi_callback_info info)
         LOGE("Get String failed");
         return nullptr;
     }
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->indexUtil_) {
         LOGE("Get IndexUtil object failed");
         return nullptr;
@@ -2747,7 +2729,7 @@ napi_value I18nAddon::Is24HourClock(napi_env env, napi_callback_info info)
     return result;
 }
 
-bool I18nAddon::ParseStringParam(napi_env env, napi_value argv, bool throwError, std::string &strParam)
+bool I18nAddon::ParseStringParam(napi_env env, napi_value argv, bool throwError, std::string& strParam)
 {
     if (argv == nullptr) {
         LOGE("Missing parameter");
@@ -2811,7 +2793,7 @@ napi_value I18nAddon::I18nTimeZoneConstructor(napi_env env, napi_callback_info i
     size_t argc = 2;
     napi_value argv[2] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -2842,8 +2824,7 @@ napi_value I18nAddon::I18nTimeZoneConstructor(napi_env env, napi_callback_info i
         return nullptr;
     }
     std::unique_ptr<I18nAddon> obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         return nullptr;
     }
@@ -2860,7 +2841,7 @@ napi_value I18nAddon::GetI18nTimeZone(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc == 0) {
         napi_create_string_utf8(env, "", NAPI_AUTO_LENGTH, &argv[0]);
@@ -2871,12 +2852,12 @@ napi_value I18nAddon::GetI18nTimeZone(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetID(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->timezone_) {
         LOGE("Get TimeZone object failed");
         return nullptr;
@@ -2891,7 +2872,7 @@ napi_value I18nAddon::GetID(napi_env env, napi_callback_info info)
     return value;
 }
 
-bool I18nAddon::GetStringFromJS(napi_env env, napi_value argv, std::string &jsString)
+bool I18nAddon::GetStringFromJS(napi_env env, napi_value argv, std::string& jsString)
 {
     size_t len = 0;
     napi_status status = napi_get_value_string_utf8(env, argv, nullptr, 0, &len);
@@ -2909,10 +2890,10 @@ bool I18nAddon::GetStringFromJS(napi_env env, napi_value argv, std::string &jsSt
     return true;
 }
 
-int32_t I18nAddon::GetParameter(napi_env env, napi_value *argv, std::string &localeStr, bool &isDST)
+int32_t I18nAddon::GetParameter(napi_env env, napi_value* argv, std::string& localeStr, bool& isDST)
 {
     if (!argv[0]) {
-        return 0;  // 0 represents no parameter.
+        return 0; // 0 represents no parameter.
     }
     napi_status status = napi_ok;
     if (!argv[1]) {
@@ -2921,35 +2902,35 @@ int32_t I18nAddon::GetParameter(napi_env env, napi_value *argv, std::string &loc
         if (valueType == napi_valuetype::napi_string) {
             bool valid = GetStringFromJS(env, argv[0], localeStr);
             if (!valid) {
-                return -1;  // -1 represents Invalid parameter.
+                return -1; // -1 represents Invalid parameter.
             }
-            return 1;  // 1 represents one string parameter.
+            return 1; // 1 represents one string parameter.
         } else if (valueType == napi_valuetype::napi_boolean) {
             status = napi_get_value_bool(env, argv[0], &isDST);
             if (status != napi_ok) {
-                return -1;  // -1 represents Invalid parameter.
+                return -1; // -1 represents Invalid parameter.
             }
-            return 2;  // 2 represents one boolean parameter.
+            return 2; // 2 represents one boolean parameter.
         } else {
-            return -1;  // -1 represents Invalid parameter.
+            return -1; // -1 represents Invalid parameter.
         }
     }
     napi_valuetype valueType0 = napi_valuetype::napi_undefined;
     napi_valuetype valueType1 = napi_valuetype::napi_undefined;
-    napi_typeof(env, argv[0], &valueType0);  // 0 represents first parameter
-    napi_typeof(env, argv[1], &valueType1);  // 0 represents second parameter
+    napi_typeof(env, argv[0], &valueType0); // 0 represents first parameter
+    napi_typeof(env, argv[1], &valueType1); // 0 represents second parameter
     if (valueType0 != napi_valuetype::napi_string || valueType1 != napi_valuetype::napi_boolean) {
-        return -1;  // -1 represents Invalid parameter.
+        return -1; // -1 represents Invalid parameter.
     }
     bool valid = GetStringFromJS(env, argv[0], localeStr);
     if (!valid) {
-        return -1;  // -1 represents Invalid parameter.
+        return -1; // -1 represents Invalid parameter.
     }
     status = napi_get_value_bool(env, argv[1], &isDST);
     if (status != napi_ok) {
-        return -1;  // -1 represents Invalid parameter.
+        return -1; // -1 represents Invalid parameter.
     }
-    return 3;  // 3 represents one string parameter and one bool parameter.
+    return 3; // 3 represents one string parameter and one bool parameter.
 }
 
 napi_value I18nAddon::GetTimeZoneDisplayName(napi_env env, napi_callback_info info)
@@ -2957,32 +2938,32 @@ napi_value I18nAddon::GetTimeZoneDisplayName(napi_env env, napi_callback_info in
     size_t argc = 2;
     napi_value argv[2] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
     }
 
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->timezone_) {
         LOGE("Get TimeZone object failed");
         return nullptr;
     }
-    
+
     std::string locale;
     bool isDST = false;
     int32_t parameterStatus = GetParameter(env, argv, locale, isDST);
 
     std::string result;
-    if (parameterStatus == -1) {  // -1 represents Invalid parameter.
+    if (parameterStatus == -1) { // -1 represents Invalid parameter.
         napi_throw_type_error(env, nullptr, "Parameter type does not match");
         return nullptr;
     } else if (parameterStatus == 0) {
         result = obj->timezone_->GetDisplayName();
-    } else if (parameterStatus == 1) {  // 1 represents one string parameter.
+    } else if (parameterStatus == 1) { // 1 represents one string parameter.
         result = obj->timezone_->GetDisplayName(locale);
-    } else if (parameterStatus == 2) {  // 2 represents one boolean parameter.
+    } else if (parameterStatus == 2) { // 2 represents one boolean parameter.
         result = obj->timezone_->GetDisplayName(isDST);
     } else {
         result = obj->timezone_->GetDisplayName(locale, isDST);
@@ -3002,7 +2983,7 @@ napi_value I18nAddon::GetOffset(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -3028,8 +3009,8 @@ napi_value I18nAddon::GetOffset(napi_env env, napi_callback_info info)
         date = (double)millis.count();
     }
 
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->timezone_) {
         LOGE("Get TimeZone object failed");
         return nullptr;
@@ -3047,12 +3028,12 @@ napi_value I18nAddon::GetOffset(napi_env env, napi_callback_info info)
 napi_value I18nAddon::GetRawOffset(napi_env env, napi_callback_info info)
 {
     size_t argc = 0;
-    napi_value *argv = nullptr;
+    napi_value* argv = nullptr;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
-    I18nAddon *obj = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || !obj || !obj->timezone_) {
         LOGE("Get TimeZone object failed");
         return nullptr;
@@ -3067,7 +3048,7 @@ napi_value I18nAddon::GetRawOffset(napi_env env, napi_callback_info info)
     return value;
 }
 
-napi_value I18nAddon::CreateTimeZoneObject(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateTimeZoneObject(napi_env env, napi_status& initStatus)
 {
     napi_status status = napi_ok;
     napi_value timezone = nullptr;
@@ -3080,9 +3061,8 @@ napi_value I18nAddon::CreateTimeZoneObject(napi_env env, napi_status &initStatus
     napi_property_descriptor timezoneProperties[] = {
         DECLARE_NAPI_FUNCTION("getAvailableIDs", GetAvailableTimezoneIDs),
     };
-    status = napi_define_properties(env, timezone,
-                                    sizeof(timezoneProperties) / sizeof(napi_property_descriptor),
-                                    timezoneProperties);
+    status = napi_define_properties(
+        env, timezone, sizeof(timezoneProperties) / sizeof(napi_property_descriptor), timezoneProperties);
     if (status != napi_ok) {
         LOGE("Failed to set properties of timezone at init");
         initStatus = napi_generic_failure;
@@ -3091,7 +3071,7 @@ napi_value I18nAddon::CreateTimeZoneObject(napi_env env, napi_status &initStatus
     return timezone;
 }
 
-napi_value I18nAddon::CreateSystemObject(napi_env env, napi_status &initStatus)
+napi_value I18nAddon::CreateSystemObject(napi_env env, napi_status& initStatus)
 {
     napi_status status = napi_ok;
     napi_value system = nullptr;
@@ -3109,9 +3089,8 @@ napi_value I18nAddon::CreateSystemObject(napi_env env, napi_status &initStatus)
         DECLARE_NAPI_FUNCTION("getSystemLocale", GetSystemLocale),
         DECLARE_NAPI_FUNCTION("is24HourClock", Is24HourClock),
     };
-    status = napi_define_properties(env, system,
-                                    sizeof(systemProperties) / sizeof(napi_property_descriptor),
-                                    systemProperties);
+    status = napi_define_properties(
+        env, system, sizeof(systemProperties) / sizeof(napi_property_descriptor), systemProperties);
     if (status != napi_ok) {
         LOGE("Failed to set properties of system at init");
         initStatus = napi_generic_failure;
@@ -3151,7 +3130,7 @@ napi_value I18nAddon::GetAvailableTimezoneIDs(napi_env env, napi_callback_info i
     return result;
 }
 
-napi_value I18nAddon::StaticGetTimeZone(napi_env env, napi_value *argv, bool isZoneID)
+napi_value I18nAddon::StaticGetTimeZone(napi_env env, napi_value* argv, bool isZoneID)
 {
     napi_value constructor = nullptr;
     napi_status status = napi_get_reference_value(env, *g_timezoneConstructor, &constructor);
@@ -3177,17 +3156,12 @@ napi_value I18nAddon::StaticGetTimeZone(napi_env env, napi_value *argv, bool isZ
 napi_value I18nAddon::InitCharacter(napi_env env, napi_value exports)
 {
     napi_status status = napi_ok;
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("isDigit", IsDigitAddon),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("isDigit", IsDigitAddon),
         DECLARE_NAPI_FUNCTION("isSpaceChar", IsSpaceCharAddon),
-        DECLARE_NAPI_FUNCTION("isWhitespace", IsWhiteSpaceAddon),
-        DECLARE_NAPI_FUNCTION("isRTL", IsRTLCharacterAddon),
-        DECLARE_NAPI_FUNCTION("isIdeograph", IsIdeoGraphicAddon),
-        DECLARE_NAPI_FUNCTION("isLetter", IsLetterAddon),
-        DECLARE_NAPI_FUNCTION("isLowerCase", IsLowerCaseAddon),
-        DECLARE_NAPI_FUNCTION("isUpperCase", IsUpperCaseAddon),
-        DECLARE_NAPI_FUNCTION("getType", GetTypeAddon)
-    };
+        DECLARE_NAPI_FUNCTION("isWhitespace", IsWhiteSpaceAddon), DECLARE_NAPI_FUNCTION("isRTL", IsRTLCharacterAddon),
+        DECLARE_NAPI_FUNCTION("isIdeograph", IsIdeoGraphicAddon), DECLARE_NAPI_FUNCTION("isLetter", IsLetterAddon),
+        DECLARE_NAPI_FUNCTION("isLowerCase", IsLowerCaseAddon), DECLARE_NAPI_FUNCTION("isUpperCase", IsUpperCaseAddon),
+        DECLARE_NAPI_FUNCTION("getType", GetTypeAddon) };
 
     napi_value constructor = nullptr;
     status = napi_define_class(env, "Character", NAPI_AUTO_LENGTH, ObjectConstructor, nullptr,
@@ -3210,15 +3184,14 @@ napi_value I18nAddon::ObjectConstructor(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value argv[0];
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
     }
     std::unique_ptr<I18nAddon> obj = nullptr;
     obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         LOGE("Wrap I18nAddon failed");
         return nullptr;
@@ -3232,7 +3205,7 @@ napi_value I18nAddon::GetI18nNormalizerInstance(napi_env env, napi_callback_info
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         LOGE("Failed to get parameter of Normalizer.createInstance");
@@ -3257,9 +3230,7 @@ napi_value I18nAddon::GetI18nNormalizerInstance(napi_env env, napi_callback_info
 
 napi_value I18nAddon::InitI18nNormalizer(napi_env env, napi_value exports)
 {
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("normalize", Normalize)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("normalize", Normalize) };
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, "Normalizer", NAPI_AUTO_LENGTH, I18nNormalizerConstructor, nullptr,
         sizeof(properties) / sizeof(napi_property_descriptor), properties, &constructor);
@@ -3285,7 +3256,7 @@ napi_value I18nAddon::I18nNormalizerConstructor(napi_env env, napi_callback_info
     size_t argc = 1;
     napi_value argv[1] = { nullptr };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -3295,7 +3266,7 @@ napi_value I18nAddon::I18nNormalizerConstructor(napi_env env, napi_callback_info
     }
     napi_valuetype valueType = napi_valuetype::napi_undefined;
     napi_typeof(env, argv[0], &valueType);
-    
+
     if (valueType != napi_valuetype::napi_number) {
         ErrorUtil::NapiThrow(env, I18N_NOT_FOUND, true);
     }
@@ -3310,8 +3281,7 @@ napi_value I18nAddon::I18nNormalizerConstructor(napi_env env, napi_callback_info
     }
 
     std::unique_ptr<I18nAddon> obj = std::make_unique<I18nAddon>();
-    status =
-        napi_wrap(env, thisVar, reinterpret_cast<void *>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, thisVar, reinterpret_cast<void*>(obj.get()), I18nAddon::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         return nullptr;
     }
@@ -3330,7 +3300,7 @@ napi_value I18nAddon::Normalize(napi_env env, napi_callback_info info)
     size_t argc = 1;
     napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (status != napi_ok) {
         return nullptr;
@@ -3350,15 +3320,15 @@ napi_value I18nAddon::Normalize(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    I18nAddon *obj = nullptr;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&obj));
+    I18nAddon* obj = nullptr;
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&obj));
     if (status != napi_ok || obj == nullptr || obj->normalizer_ == nullptr) {
         LOGE("Get Normalizer object failed");
         return nullptr;
     }
     I18nErrorCode errorCode = I18nErrorCode::SUCCESS;
-    std::string normalizedText = obj->normalizer_->Normalize(text.c_str(), static_cast<int32_t>(text.length()),
-        errorCode);
+    std::string normalizedText =
+        obj->normalizer_->Normalize(text.c_str(), static_cast<int32_t>(text.length()), errorCode);
     if (errorCode != I18nErrorCode::SUCCESS) {
         return nullptr;
     }
@@ -3385,15 +3355,13 @@ napi_value Init(napi_env env, napi_value exports)
     return val;
 }
 
-static napi_module g_i18nModule = {
-    .nm_version = 1,
+static napi_module g_i18nModule = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "i18n",
     .nm_priv = nullptr,
-    .reserved = { 0 }
-};
+    .reserved = { 0 } };
 
 #ifdef ANDROID_PLATFORM
 static void I18NPluginJniRegister()

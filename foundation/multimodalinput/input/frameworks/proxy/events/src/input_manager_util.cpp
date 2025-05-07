@@ -119,7 +119,7 @@ constexpr int32_t POINTER_ITEM_ID_FOUR = 4;
 } // namespace
 
 std::shared_ptr<KeyOption> InputManagerUtil::InitOption(
-    const std::set<int32_t> &preKeys, int32_t finalKey, bool isFinalKeyDown, int32_t duration)
+    const std::set<int32_t>& preKeys, int32_t finalKey, bool isFinalKeyDown, int32_t duration)
 {
     std::shared_ptr<KeyOption> keyOption = std::make_shared<KeyOption>();
     keyOption->SetFinalKeyDown(isFinalKeyDown);
@@ -589,7 +589,7 @@ std::shared_ptr<PointerEvent> InputManagerUtil::SetupTouchScreenEvent002()
     return pointerEvent;
 }
 
-void InputManagerUtil::SetPointerItem(PointerEvent::PointerItem &item, int32_t pointerId)
+void InputManagerUtil::SetPointerItem(PointerEvent::PointerItem& item, int32_t pointerId)
 {
     item.SetPointerId(pointerId);
     item.SetDisplayX(POINTER_ITEM_DISPLAY_X_TWO);
@@ -876,7 +876,7 @@ std::unique_ptr<OHOS::Media::PixelMap> InputManagerUtil::SetMouseIconTest(const 
     MMI_HILOGD("Get supported format ret:%{public}u", ret);
 
     OHOS::Media::DecodeOptions decodeOpts;
-    decodeOpts.desiredSize = {.width = MOUSE_ICON_SIZE, .height = MOUSE_ICON_SIZE};
+    decodeOpts.desiredSize = { .width = MOUSE_ICON_SIZE, .height = MOUSE_ICON_SIZE };
 
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, ret);
     if (pixelMap == nullptr) {

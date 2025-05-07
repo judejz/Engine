@@ -43,7 +43,7 @@ void ResetXComponentEnableAnalyzer(ArkUINodeHandle node)
 
 void SetXComponentBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
-    auto* frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto type = XComponentModelNG::GetType(frameNode);
     if (!XComponentModel::IsBackGroundColorAvailable(type)) {
@@ -54,7 +54,7 @@ void SetXComponentBackgroundColor(ArkUINodeHandle node, uint32_t color)
 
 void ResetXComponentBackgroundColor(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto type = XComponentModelNG::GetType(frameNode);
     if (!XComponentModel::IsBackGroundColorAvailable(type)) {
@@ -65,7 +65,7 @@ void ResetXComponentBackgroundColor(ArkUINodeHandle node)
 
 void SetXComponentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     if (!XComponentModelNG::IsTexture(frameNode)) {
         return;
@@ -109,7 +109,7 @@ void SetXComponentSurfaceSize(ArkUINodeHandle node, uint32_t width, uint32_t hei
 
 ArkUI_CharPtr GetXComponentId(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
     g_strValue = XComponentModelNG::GetXComponentId(frameNode);
     return g_strValue.c_str();
@@ -117,28 +117,28 @@ ArkUI_CharPtr GetXComponentId(ArkUINodeHandle node)
 
 ArkUI_Int32 GetXComponentType(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return static_cast<ArkUI_Int32>(XComponentModelNG::GetXComponentType(frameNode));
 }
 
 ArkUI_Uint32 GetXComponentSurfaceWidth(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return XComponentModelNG::GetXComponentSurfaceWidth(frameNode);
 }
 
 ArkUI_Uint32 GetXComponentSurfaceHeight(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return XComponentModelNG::GetXComponentSurfaceHeight(frameNode);
 }
 
 void* GetNativeXComponent(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto xcPattern = frameNode->GetPattern<XComponentPattern>();
     CHECK_NULL_RETURN(xcPattern, nullptr);

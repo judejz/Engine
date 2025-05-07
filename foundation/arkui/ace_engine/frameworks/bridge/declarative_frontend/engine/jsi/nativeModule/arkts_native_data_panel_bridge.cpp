@@ -94,8 +94,8 @@ bool ConvertGradientColor(const EcmaVM* vm, const Local<JSValueRef>& itemParam, 
     return true;
 }
 
-void SetTrackShadowObject(ArkUINodeHandle nativeNode, std::vector<OHOS::Ace::NG::Gradient>& shadowColors,
-    double radius, double offsetX, double offsetY)
+void SetTrackShadowObject(ArkUINodeHandle nativeNode, std::vector<OHOS::Ace::NG::Gradient>& shadowColors, double radius,
+    double offsetX, double offsetY)
 {
     ArkUIGradientType gradient;
     gradient.length = shadowColors.size();
@@ -298,8 +298,9 @@ ArkUINativeModuleValue DataPanelBridge::SetDataPanelStrokeWidth(ArkUIRuntimeCall
         strokeWidth = theme->GetThickness();
     }
 
-    if (jsValue->IsString(vm) && (jsValue->ToString(vm)->ToString(vm).empty() ||
-        !StringUtils::StringToDimensionWithUnitNG(jsValue->ToString(vm)->ToString(vm), strokeWidth))) {
+    if (jsValue->IsString(vm) &&
+        (jsValue->ToString(vm)->ToString(vm).empty() ||
+            !StringUtils::StringToDimensionWithUnitNG(jsValue->ToString(vm)->ToString(vm), strokeWidth))) {
         strokeWidth = theme->GetThickness();
     }
 
@@ -357,15 +358,21 @@ ArkUINativeModuleValue DataPanelBridge::SetContentModifierBuilder(ArkUIRuntimeCa
             panda::TryCatch trycatch(vm);
             auto jsObject = globalObj.ToLocal();
             auto makeFunc = jsObject->Get(vm, panda::StringRef::NewFromUtf8(vm, "makeContentModifierNode"));
-            if (!makeFunc->IsFunction(vm)) { return nullptr; }
+            if (!makeFunc->IsFunction(vm)) {
+                return nullptr;
+            }
             panda::Local<panda::FunctionRef> func = makeFunc;
             auto result = func->Call(vm, jsObject, params, 2);
             JSNApi::ExecutePendingJob(vm);
-            if (result.IsEmpty() || trycatch.HasCaught() || !result->IsObject(vm)) { return nullptr; }
+            if (result.IsEmpty() || trycatch.HasCaught() || !result->IsObject(vm)) {
+                return nullptr;
+            }
             auto resultObj = result->ToObject(vm);
-            panda::Local<panda::JSValueRef> nodeptr = resultObj->Get(vm,
-                panda::StringRef::NewFromUtf8(vm, DATA_PANEL_NODEPTR_OF_UINODE));
-            if (nodeptr.IsEmpty() || nodeptr->IsUndefined() || nodeptr->IsNull()) { return nullptr; }
+            panda::Local<panda::JSValueRef> nodeptr =
+                resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm, DATA_PANEL_NODEPTR_OF_UINODE));
+            if (nodeptr.IsEmpty() || nodeptr->IsUndefined() || nodeptr->IsNull()) {
+                return nullptr;
+            }
             auto* node = nodeptr->ToNativePointer(vm)->Value();
             auto* frameNode = reinterpret_cast<FrameNode*>(node);
             CHECK_NULL_RETURN(frameNode, nullptr);

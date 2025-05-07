@@ -125,15 +125,15 @@ ArkUINativeModuleValue FormComponentBridge::SetSize(ArkUIRuntimeCallInfo* runtim
     CommonBridge::SetSize(runtimeCallInfo);
     CalcDimension width = 0.0_vp;
     CalcDimension height = 0.0_vp;
-    bool hasWidth = (!widthValue->IsNull() && !widthValue->IsUndefined() &&
-        ArkTSUtils::ParseJsDimensionVp(vm, widthValue, width));
+    bool hasWidth =
+        (!widthValue->IsNull() && !widthValue->IsUndefined() && ArkTSUtils::ParseJsDimensionVp(vm, widthValue, width));
     bool hasHeight = (!heightValue->IsNull() && !heightValue->IsUndefined() &&
-        ArkTSUtils::ParseJsDimensionVp(vm, heightValue, height));
+                      ArkTSUtils::ParseJsDimensionVp(vm, heightValue, height));
     if (!hasWidth && !hasHeight) {
         GetArkUINodeModifiers()->getFormComponentModifier()->resetFormSize(nativeNode);
     } else {
-        GetArkUINodeModifiers()->getFormComponentModifier()->setFormSize(nativeNode,
-            width.Value(), static_cast<int>(width.Unit()), height.Value(), static_cast<int>(height.Unit()));
+        GetArkUINodeModifiers()->getFormComponentModifier()->setFormSize(
+            nativeNode, width.Value(), static_cast<int>(width.Unit()), height.Value(), static_cast<int>(height.Unit()));
     }
     return panda::JSValueRef::Undefined(vm);
 }
@@ -148,4 +148,4 @@ ArkUINativeModuleValue FormComponentBridge::ResetSize(ArkUIRuntimeCallInfo* runt
     GetArkUINodeModifiers()->getFormComponentModifier()->resetFormSize(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

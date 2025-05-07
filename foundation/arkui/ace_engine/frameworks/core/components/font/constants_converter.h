@@ -112,13 +112,13 @@ OHOS::Rosen::TextDecoration ConvertTxtTextDecoration(TextDecoration textDecorati
 
 OHOS::Rosen::TextDecorationStyle ConvertTxtTextDecorationStyle(TextDecorationStyle textDecorationStyle);
 
-void ConvertTxtStyle(const TextStyle &textStyle,
-    const WeakPtr<PipelineBase> &context, OHOS::Rosen::TextStyle &txtStyle);
+void ConvertTxtStyle(
+    const TextStyle& textStyle, const WeakPtr<PipelineBase>& context, OHOS::Rosen::TextStyle& txtStyle);
 void ConvertTxtStyle(const TextStyle& textStyle, OHOS::Rosen::TextStyle& txtStyle);
 
 void ConvertSymbolTxtStyle(const TextStyle& textStyle, OHOS::Rosen::TextStyle& txtStyle);
 
-Rect ConvertSkRect(const Rosen::Drawing::RectF &skRect);
+Rect ConvertSkRect(const Rosen::Drawing::RectF& skRect);
 
 OHOS::Rosen::PlaceholderVerticalAlignment ConvertPlaceholderAlignment(PlaceholderAlignment textDecoration);
 

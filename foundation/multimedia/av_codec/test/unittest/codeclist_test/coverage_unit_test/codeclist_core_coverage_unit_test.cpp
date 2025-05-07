@@ -49,10 +49,10 @@ public:
 
 class CodecParamCheckerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void){};
-    static void TearDownTestCase(void){};
-    void SetUp(void){};
-    void TearDown(void){};
+    static void SetUpTestCase(void) {};
+    static void TearDownTestCase(void) {};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
 void CodecListUnitTest::SetUpTestCase(void) {}
@@ -148,7 +148,7 @@ HWTEST_F(CodecListUnitTest, CheckVideoResolution_InValid_Test_001, TestSize.Leve
     CodecListCore codecListCore;
     Format format;
     format.PutIntValue(Tag::VIDEO_WIDTH, 17);  // 17: invalid parameter
-    format.PutIntValue(Tag::VIDEO_HEIGHT, 17);  // 17: invalid parameter
+    format.PutIntValue(Tag::VIDEO_HEIGHT, 17); // 17: invalid parameter
     bool ret = codecListCore.CheckVideoResolution(format, *capabilityData_);
     EXPECT_EQ(ret, false);
 }
@@ -184,7 +184,7 @@ HWTEST_F(CodecListUnitTest, CheckVideoPixelFormat_InValid_Test_001, TestSize.Lev
 {
     CodecListCore codecListCore;
     Format format;
-    format.PutIntValue(Tag::VIDEO_PIXEL_FORMAT, -1);  // -1: invalid parameter
+    format.PutIntValue(Tag::VIDEO_PIXEL_FORMAT, -1); // -1: invalid parameter
     bool ret = codecListCore.CheckVideoPixelFormat(format, *capabilityData_);
     EXPECT_EQ(ret, false);
 }

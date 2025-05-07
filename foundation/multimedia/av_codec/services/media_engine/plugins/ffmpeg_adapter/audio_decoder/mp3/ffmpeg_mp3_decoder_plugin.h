@@ -38,23 +38,23 @@ public:
 
     Status Stop() override;
 
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
+    Status SetParameter(const std::shared_ptr<Meta>& parameter) override;
 
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
+    Status GetParameter(std::shared_ptr<Meta>& parameter) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+    Status QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer) override;
 
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
+    Status QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer) override;
 
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
+    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers) override;
 
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers) override;
 
     Status Flush() override;
 
     Status Release() override;
 
-    Status SetDataCallback(DataCallback *dataCallback) override
+    Status SetDataCallback(DataCallback* dataCallback) override
     {
         dataCallback_ = dataCallback;
         basePlugin->SetCallback(dataCallback_);
@@ -62,14 +62,14 @@ public:
     }
 
 private:
-    Status CheckInit(const std::shared_ptr<Meta> &format);
+    Status CheckInit(const std::shared_ptr<Meta>& format);
     int32_t GetInputBufferSize();
     int32_t GetOutputBufferSize();
 
 private:
     int channels;
     int sampleRate;
-    DataCallback *dataCallback_{nullptr};
+    DataCallback* dataCallback_ { nullptr };
     std::unique_ptr<FfmpegBaseDecoder> basePlugin;
 };
 } // namespace Ffmpeg

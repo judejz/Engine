@@ -89,7 +89,7 @@ typedef struct Image_Region Image_Region;
  */
 struct Image_String {
     /** data for string type */
-    char *data = nullptr;
+    char* data = nullptr;
     /** data lenth for string type */
     size_t size = 0;
 };
@@ -205,7 +205,7 @@ static const char* MIME_TYPE_ICON = "image/x-icon";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample";
+static const char* OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample";
 
 /**
  * @brief Defines a pointer to the orientation, one of the image properties.
@@ -213,7 +213,7 @@ static const char *OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE = "BitsPerSample";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation";
+static const char* OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation";
 
 /**
  * @brief Defines a pointer to the image length, one of the image properties.
@@ -221,7 +221,7 @@ static const char *OHOS_IMAGE_PROPERTY_ORIENTATION = "Orientation";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength";
+static const char* OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength";
 
 /**
  * @brief Defines a pointer to the image width, one of the image properties.
@@ -229,7 +229,7 @@ static const char *OHOS_IMAGE_PROPERTY_IMAGE_LENGTH = "ImageLength";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth";
+static const char* OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth";
 
 /**
  * @brief Defines a pointer to the GPS latitude, one of the image properties.
@@ -237,7 +237,7 @@ static const char *OHOS_IMAGE_PROPERTY_IMAGE_WIDTH = "ImageWidth";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude";
+static const char* OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude";
 
 /**
  * @brief Defines a pointer to the GPS longitude, one of the image properties.
@@ -245,7 +245,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE = "GPSLatitude";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude";
+static const char* OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude";
 
 /**
  * @brief Defines a pointer to the GPS latitude reference information, one of the image properties.
@@ -253,7 +253,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE = "GPSLongitude";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef";
 
 /**
  * @brief Defines a pointer to the GPS longitude reference information, one of the image properties.
@@ -261,7 +261,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF = "GPSLatitudeRef";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef";
 
 /**
  * @brief Defines a pointer to the created date and time, one of the image properties.
@@ -269,7 +269,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF = "GPSLongitudeRef";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal";
+static const char* OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal";
 
 /**
  * @brief Defines a pointer to the exposure time, one of the image properties.
@@ -277,7 +277,7 @@ static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL = "DateTimeOriginal";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime";
+static const char* OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime";
 
 /**
  * @brief Defines a pointer to the scene type, one of the image properties.
@@ -285,7 +285,7 @@ static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_TIME = "ExposureTime";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType";
+static const char* OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType";
 
 /**
  * @brief Defines a pointer to the ISO speed ratings, one of the image properties.
@@ -293,7 +293,7 @@ static const char *OHOS_IMAGE_PROPERTY_SCENE_TYPE = "SceneType";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings";
+static const char* OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings";
 
 /**
  * @brief Defines a pointer to the f-number of the image, one of the image properties.
@@ -301,7 +301,7 @@ static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS = "ISOSpeedRatings";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber";
+static const char* OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber";
 
 /**
  * @brief Defines a pointer to the compressed bits per pixel, one of the image properties.
@@ -309,7 +309,7 @@ static const char *OHOS_IMAGE_PROPERTY_F_NUMBER = "FNumber";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel";
+static const char* OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBitsPerPixel";
 
 /**
  * @brief The scheme used for image compression.
@@ -317,7 +317,7 @@ static const char *OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL = "CompressedBi
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_COMPRESSION = "Compression";
+static const char* OHOS_IMAGE_PROPERTY_COMPRESSION = "Compression";
 
 /**
  * @brief Pixel composition, such as RGB or YCbCr.
@@ -325,7 +325,7 @@ static const char *OHOS_IMAGE_PROPERTY_COMPRESSION = "Compression";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_PHOTOMETRIC_INTERPRETATION = "PhotometricInterpretation";
+static const char* OHOS_IMAGE_PROPERTY_PHOTOMETRIC_INTERPRETATION = "PhotometricInterpretation";
 
 /**
  * @brief For each strip, the byte offset of that strip.
@@ -333,7 +333,7 @@ static const char *OHOS_IMAGE_PROPERTY_PHOTOMETRIC_INTERPRETATION = "Photometric
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_STRIP_OFFSETS = "StripOffsets";
+static const char* OHOS_IMAGE_PROPERTY_STRIP_OFFSETS = "StripOffsets";
 
 /**
  * @brief The number of components per pixel.
@@ -341,7 +341,7 @@ static const char *OHOS_IMAGE_PROPERTY_STRIP_OFFSETS = "StripOffsets";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SAMPLES_PER_PIXEL = "SamplesPerPixel";
+static const char* OHOS_IMAGE_PROPERTY_SAMPLES_PER_PIXEL = "SamplesPerPixel";
 
 /**
  * @brief The number of rows per strip of image data.
@@ -349,7 +349,7 @@ static const char *OHOS_IMAGE_PROPERTY_SAMPLES_PER_PIXEL = "SamplesPerPixel";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_ROWS_PER_STRIP = "RowsPerStrip";
+static const char* OHOS_IMAGE_PROPERTY_ROWS_PER_STRIP = "RowsPerStrip";
 
 /**
  * @brief The total number of bytes in each strip of image data.
@@ -357,7 +357,7 @@ static const char *OHOS_IMAGE_PROPERTY_ROWS_PER_STRIP = "RowsPerStrip";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_STRIP_BYTE_COUNTS = "StripByteCounts";
+static const char* OHOS_IMAGE_PROPERTY_STRIP_BYTE_COUNTS = "StripByteCounts";
 
 /**
  * @brief The image resolution in the width direction.
@@ -365,7 +365,7 @@ static const char *OHOS_IMAGE_PROPERTY_STRIP_BYTE_COUNTS = "StripByteCounts";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_X_RESOLUTION = "XResolution";
+static const char* OHOS_IMAGE_PROPERTY_X_RESOLUTION = "XResolution";
 
 /**
  * @brief The image resolution in the height direction.
@@ -373,7 +373,7 @@ static const char *OHOS_IMAGE_PROPERTY_X_RESOLUTION = "XResolution";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_Y_RESOLUTION = "YResolution";
+static const char* OHOS_IMAGE_PROPERTY_Y_RESOLUTION = "YResolution";
 
 /**
  * @brief Indicates whether pixel components are recorded in a chunky or planar format.
@@ -381,7 +381,7 @@ static const char *OHOS_IMAGE_PROPERTY_Y_RESOLUTION = "YResolution";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_PLANAR_CONFIGURATION = "PlanarConfiguration";
+static const char* OHOS_IMAGE_PROPERTY_PLANAR_CONFIGURATION = "PlanarConfiguration";
 
 /**
  * @brief The unit used to measure XResolution and YResolution.
@@ -389,7 +389,7 @@ static const char *OHOS_IMAGE_PROPERTY_PLANAR_CONFIGURATION = "PlanarConfigurati
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_RESOLUTION_UNIT = "ResolutionUnit";
+static const char* OHOS_IMAGE_PROPERTY_RESOLUTION_UNIT = "ResolutionUnit";
 
 /**
  * @brief The transfer function for the image, typically used for color correction.
@@ -397,7 +397,7 @@ static const char *OHOS_IMAGE_PROPERTY_RESOLUTION_UNIT = "ResolutionUnit";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_TRANSFER_FUNCTION = "TransferFunction";
+static const char* OHOS_IMAGE_PROPERTY_TRANSFER_FUNCTION = "TransferFunction";
 
 /**
  * @brief The name and version of the software used to generate the image.
@@ -405,7 +405,7 @@ static const char *OHOS_IMAGE_PROPERTY_TRANSFER_FUNCTION = "TransferFunction";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SOFTWARE = "Software";
+static const char* OHOS_IMAGE_PROPERTY_SOFTWARE = "Software";
 
 /**
  * @brief The name of the person who created the image.
@@ -413,7 +413,7 @@ static const char *OHOS_IMAGE_PROPERTY_SOFTWARE = "Software";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_ARTIST = "Artist";
+static const char* OHOS_IMAGE_PROPERTY_ARTIST = "Artist";
 
 /**
  * @brief The chromaticity of the white point of the image.
@@ -421,7 +421,7 @@ static const char *OHOS_IMAGE_PROPERTY_ARTIST = "Artist";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_WHITE_POINT = "WhitePoint";
+static const char* OHOS_IMAGE_PROPERTY_WHITE_POINT = "WhitePoint";
 
 /**
  * @brief The chromaticity of the primary colors of the image.
@@ -429,7 +429,7 @@ static const char *OHOS_IMAGE_PROPERTY_WHITE_POINT = "WhitePoint";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_PRIMARY_CHROMATICITIES = "PrimaryChromaticities";
+static const char* OHOS_IMAGE_PROPERTY_PRIMARY_CHROMATICITIES = "PrimaryChromaticities";
 
 /**
  * @brief The matrix coefficients for transformation from RGB to YCbCr image data.
@@ -437,7 +437,7 @@ static const char *OHOS_IMAGE_PROPERTY_PRIMARY_CHROMATICITIES = "PrimaryChromati
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_YCBCR_COEFFICIENTS = "YCbCrCoefficients";
+static const char* OHOS_IMAGE_PROPERTY_YCBCR_COEFFICIENTS = "YCbCrCoefficients";
 
 /**
  * @brief The sampling ratio of chrominance components to the luminance component.
@@ -445,7 +445,7 @@ static const char *OHOS_IMAGE_PROPERTY_YCBCR_COEFFICIENTS = "YCbCrCoefficients";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_YCBCR_SUB_SAMPLING = "YCbCrSubSampling";
+static const char* OHOS_IMAGE_PROPERTY_YCBCR_SUB_SAMPLING = "YCbCrSubSampling";
 
 /**
  * @brief The position of chrominance components in relation to the luminance component.
@@ -453,7 +453,7 @@ static const char *OHOS_IMAGE_PROPERTY_YCBCR_SUB_SAMPLING = "YCbCrSubSampling";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_YCBCR_POSITIONING = "YCbCrPositioning";
+static const char* OHOS_IMAGE_PROPERTY_YCBCR_POSITIONING = "YCbCrPositioning";
 
 /**
  * @brief The reference black point value and reference white point value.
@@ -461,7 +461,7 @@ static const char *OHOS_IMAGE_PROPERTY_YCBCR_POSITIONING = "YCbCrPositioning";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_REFERENCE_BLACK_WHITE = "ReferenceBlackWhite";
+static const char* OHOS_IMAGE_PROPERTY_REFERENCE_BLACK_WHITE = "ReferenceBlackWhite";
 
 /**
  * @brief Copyright information for the image.
@@ -469,7 +469,7 @@ static const char *OHOS_IMAGE_PROPERTY_REFERENCE_BLACK_WHITE = "ReferenceBlackWh
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_COPYRIGHT = "Copyright";
+static const char* OHOS_IMAGE_PROPERTY_COPYRIGHT = "Copyright";
 
 /**
  * @brief The offset to the start byte (SOI) of JPEG compressed thumbnail data.
@@ -477,7 +477,7 @@ static const char *OHOS_IMAGE_PROPERTY_COPYRIGHT = "Copyright";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_JPEG_INTERCHANGE_FORMAT = "JPEGInterchangeFormat";
+static const char* OHOS_IMAGE_PROPERTY_JPEG_INTERCHANGE_FORMAT = "JPEGInterchangeFormat";
 
 /**
  * @brief The number of bytes of JPEG compressed thumbnail data.
@@ -485,7 +485,7 @@ static const char *OHOS_IMAGE_PROPERTY_JPEG_INTERCHANGE_FORMAT = "JPEGInterchang
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_JPEG_INTERCHANGE_FORMAT_LENGTH = "JPEGInterchangeFormatLength";
+static const char* OHOS_IMAGE_PROPERTY_JPEG_INTERCHANGE_FORMAT_LENGTH = "JPEGInterchangeFormatLength";
 
 /**
  * @brief The class of the program used by the camera to set exposure when the picture is taken.
@@ -493,7 +493,7 @@ static const char *OHOS_IMAGE_PROPERTY_JPEG_INTERCHANGE_FORMAT_LENGTH = "JPEGInt
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_PROGRAM = "ExposureProgram";
+static const char* OHOS_IMAGE_PROPERTY_EXPOSURE_PROGRAM = "ExposureProgram";
 
 /**
  * @brief Indicates the spectral sensitivity of each channel of the camera used.
@@ -501,7 +501,7 @@ static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_PROGRAM = "ExposureProgram";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SPECTRAL_SENSITIVITY = "SpectralSensitivity";
+static const char* OHOS_IMAGE_PROPERTY_SPECTRAL_SENSITIVITY = "SpectralSensitivity";
 
 /**
  * @brief Indicates the Opto-Electric Conversion Function (OECF) specified in ISO 14524.
@@ -509,7 +509,7 @@ static const char *OHOS_IMAGE_PROPERTY_SPECTRAL_SENSITIVITY = "SpectralSensitivi
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_OECF = "OECF";
+static const char* OHOS_IMAGE_PROPERTY_OECF = "OECF";
 
 /**
  * @brief The version of the Exif standard supported.
@@ -517,7 +517,7 @@ static const char *OHOS_IMAGE_PROPERTY_OECF = "OECF";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_EXIF_VERSION = "ExifVersion";
+static const char* OHOS_IMAGE_PROPERTY_EXIF_VERSION = "ExifVersion";
 
 /**
  * @brief The date and time when the image was stored as digital data.
@@ -525,7 +525,7 @@ static const char *OHOS_IMAGE_PROPERTY_EXIF_VERSION = "ExifVersion";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_DIGITIZED = "DateTimeDigitized";
+static const char* OHOS_IMAGE_PROPERTY_DATE_TIME_DIGITIZED = "DateTimeDigitized";
 
 /**
  * @brief Information specific to compressed data.
@@ -533,7 +533,7 @@ static const char *OHOS_IMAGE_PROPERTY_DATE_TIME_DIGITIZED = "DateTimeDigitized"
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_COMPONENTS_CONFIGURATION = "ComponentsConfiguration";
+static const char* OHOS_IMAGE_PROPERTY_COMPONENTS_CONFIGURATION = "ComponentsConfiguration";
 
 /**
  * @brief The shutter speed, expressed as an APEX (Additive System of Photographic Exposure) value.
@@ -541,7 +541,7 @@ static const char *OHOS_IMAGE_PROPERTY_COMPONENTS_CONFIGURATION = "ComponentsCon
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SHUTTER_SPEED_VALUE = "ShutterSpeedValue";
+static const char* OHOS_IMAGE_PROPERTY_SHUTTER_SPEED_VALUE = "ShutterSpeedValue";
 
 /**
  * @brief The brightness value of the image, in APEX units.
@@ -549,7 +549,7 @@ static const char *OHOS_IMAGE_PROPERTY_SHUTTER_SPEED_VALUE = "ShutterSpeedValue"
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_BRIGHTNESS_VALUE = "BrightnessValue";
+static const char* OHOS_IMAGE_PROPERTY_BRIGHTNESS_VALUE = "BrightnessValue";
 
 /**
  * @brief The smallest F number of lens.
@@ -557,7 +557,7 @@ static const char *OHOS_IMAGE_PROPERTY_BRIGHTNESS_VALUE = "BrightnessValue";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_MAX_APERTURE_VALUE = "MaxApertureValue";
+static const char* OHOS_IMAGE_PROPERTY_MAX_APERTURE_VALUE = "MaxApertureValue";
 
 /**
  * @brief The distance to the subject, measured in meters.
@@ -565,7 +565,7 @@ static const char *OHOS_IMAGE_PROPERTY_MAX_APERTURE_VALUE = "MaxApertureValue";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBJECT_DISTANCE = "SubjectDistance";
+static const char* OHOS_IMAGE_PROPERTY_SUBJECT_DISTANCE = "SubjectDistance";
 
 /**
  * @brief This tag indicate the location and area of the main subject in the overall scene.
@@ -573,7 +573,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBJECT_DISTANCE = "SubjectDistance";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBJECT_AREA = "SubjectArea";
+static const char* OHOS_IMAGE_PROPERTY_SUBJECT_AREA = "SubjectArea";
 
 /**
  * @brief A tag for manufacturers of Exif/DCF writers to record any desired infomation.
@@ -581,7 +581,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBJECT_AREA = "SubjectArea";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_MAKER_NOTE = "MakerNote";
+static const char* OHOS_IMAGE_PROPERTY_MAKER_NOTE = "MakerNote";
 
 /**
  * @brief A tag for record fractions of seconds for the DateTime tag.
@@ -589,7 +589,7 @@ static const char *OHOS_IMAGE_PROPERTY_MAKER_NOTE = "MakerNote";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBSEC_TIME = "SubsecTime";
+static const char* OHOS_IMAGE_PROPERTY_SUBSEC_TIME = "SubsecTime";
 
 /**
  * @brief A tag used to record fractions of seconds for the DateTimeOriginal tag.
@@ -597,7 +597,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBSEC_TIME = "SubsecTime";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBSEC_TIME_ORIGINAL = "SubsecTimeOriginal";
+static const char* OHOS_IMAGE_PROPERTY_SUBSEC_TIME_ORIGINAL = "SubsecTimeOriginal";
 
 /**
  * @brief A tag used to record fractions of seconds for the DateTimeDigitized tag.
@@ -605,7 +605,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBSEC_TIME_ORIGINAL = "SubsecTimeOrigina
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBSEC_TIME_DIGITIZED = "SubsecTimeDigitized";
+static const char* OHOS_IMAGE_PROPERTY_SUBSEC_TIME_DIGITIZED = "SubsecTimeDigitized";
 
 /**
  * @brief This tag denotes the Flashpix format version supported by an FPXR file, enhancing device compatibility.
@@ -613,7 +613,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBSEC_TIME_DIGITIZED = "SubsecTimeDigiti
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FLASHPIX_VERSION = "FlashpixVersion";
+static const char* OHOS_IMAGE_PROPERTY_FLASHPIX_VERSION = "FlashpixVersion";
 
 /**
  * @brief The color space information tag, often recorded as the color space specifier.
@@ -621,7 +621,7 @@ static const char *OHOS_IMAGE_PROPERTY_FLASHPIX_VERSION = "FlashpixVersion";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_COLOR_SPACE = "ColorSpace";
+static const char* OHOS_IMAGE_PROPERTY_COLOR_SPACE = "ColorSpace";
 
 /**
  * @brief The name of an audio file related to the image data.
@@ -629,7 +629,7 @@ static const char *OHOS_IMAGE_PROPERTY_COLOR_SPACE = "ColorSpace";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_RELATED_SOUND_FILE = "RelatedSoundFile";
+static const char* OHOS_IMAGE_PROPERTY_RELATED_SOUND_FILE = "RelatedSoundFile";
 
 /**
  * @brief Strobe energy at image capture, in BCPS.
@@ -637,7 +637,7 @@ static const char *OHOS_IMAGE_PROPERTY_RELATED_SOUND_FILE = "RelatedSoundFile";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FLASH_ENERGY = "FlashEnergy";
+static const char* OHOS_IMAGE_PROPERTY_FLASH_ENERGY = "FlashEnergy";
 
 /**
  * @brief Camera or input device spatial frequency table.
@@ -645,7 +645,7 @@ static const char *OHOS_IMAGE_PROPERTY_FLASH_ENERGY = "FlashEnergy";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SPATIAL_FREQUENCY_RESPONSE = "SpatialFrequencyResponse";
+static const char* OHOS_IMAGE_PROPERTY_SPATIAL_FREQUENCY_RESPONSE = "SpatialFrequencyResponse";
 
 /**
  * @brief Pixels per FocalPlaneResolutionUnit in the image width.
@@ -653,7 +653,7 @@ static const char *OHOS_IMAGE_PROPERTY_SPATIAL_FREQUENCY_RESPONSE = "SpatialFreq
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FOCAL_PLANE_X_RESOLUTION = "FocalPlaneXResolution";
+static const char* OHOS_IMAGE_PROPERTY_FOCAL_PLANE_X_RESOLUTION = "FocalPlaneXResolution";
 
 /**
  * @brief Pixels per FocalPlaneResolutionUnit in the image height.
@@ -661,7 +661,7 @@ static const char *OHOS_IMAGE_PROPERTY_FOCAL_PLANE_X_RESOLUTION = "FocalPlaneXRe
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FOCAL_PLANE_Y_RESOLUTION = "FocalPlaneYResolution";
+static const char* OHOS_IMAGE_PROPERTY_FOCAL_PLANE_Y_RESOLUTION = "FocalPlaneYResolution";
 
 /**
  * @brief Unit for measuring FocalPlaneXResolution and FocalPlaneYResolution.
@@ -669,7 +669,7 @@ static const char *OHOS_IMAGE_PROPERTY_FOCAL_PLANE_Y_RESOLUTION = "FocalPlaneYRe
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FOCAL_PLANE_RESOLUTION_UNIT = "FocalPlaneResolutionUnit";
+static const char* OHOS_IMAGE_PROPERTY_FOCAL_PLANE_RESOLUTION_UNIT = "FocalPlaneResolutionUnit";
 
 /**
  * @brief Location of the main subject, relative to the left edge.
@@ -677,7 +677,7 @@ static const char *OHOS_IMAGE_PROPERTY_FOCAL_PLANE_RESOLUTION_UNIT = "FocalPlane
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBJECT_LOCATION = "SubjectLocation";
+static const char* OHOS_IMAGE_PROPERTY_SUBJECT_LOCATION = "SubjectLocation";
 
 /**
  * @brief Selected exposure index at capture.
@@ -685,7 +685,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBJECT_LOCATION = "SubjectLocation";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_INDEX = "ExposureIndex";
+static const char* OHOS_IMAGE_PROPERTY_EXPOSURE_INDEX = "ExposureIndex";
 
 /**
  * @brief Image sensor type on the camera.
@@ -693,7 +693,7 @@ static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_INDEX = "ExposureIndex";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SENSING_METHOD = "SensingMethod";
+static const char* OHOS_IMAGE_PROPERTY_SENSING_METHOD = "SensingMethod";
 
 /**
  * @brief Indicates the image source.
@@ -701,7 +701,7 @@ static const char *OHOS_IMAGE_PROPERTY_SENSING_METHOD = "SensingMethod";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FILE_SOURCE = "FileSource";
+static const char* OHOS_IMAGE_PROPERTY_FILE_SOURCE = "FileSource";
 
 /**
  * @brief Color filter array (CFA) geometric pattern of the image sensor.
@@ -709,7 +709,7 @@ static const char *OHOS_IMAGE_PROPERTY_FILE_SOURCE = "FileSource";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_CFA_PATTERN = "CFAPattern";
+static const char* OHOS_IMAGE_PROPERTY_CFA_PATTERN = "CFAPattern";
 
 /**
  * @brief Indicates special processing on image data.
@@ -717,7 +717,7 @@ static const char *OHOS_IMAGE_PROPERTY_CFA_PATTERN = "CFAPattern";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_CUSTOM_RENDERED = "CustomRendered";
+static const char* OHOS_IMAGE_PROPERTY_CUSTOM_RENDERED = "CustomRendered";
 
 /**
  * @brief Exposure mode set when the image was shot.
@@ -725,7 +725,7 @@ static const char *OHOS_IMAGE_PROPERTY_CUSTOM_RENDERED = "CustomRendered";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_MODE = "ExposureMode";
+static const char* OHOS_IMAGE_PROPERTY_EXPOSURE_MODE = "ExposureMode";
 
 /**
  * @brief Digital zoom ratio at the time of capture.
@@ -733,7 +733,7 @@ static const char *OHOS_IMAGE_PROPERTY_EXPOSURE_MODE = "ExposureMode";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_DIGITAL_ZOOM_RATIO = "DigitalZoomRatio";
+static const char* OHOS_IMAGE_PROPERTY_DIGITAL_ZOOM_RATIO = "DigitalZoomRatio";
 
 /**
  * @brief Type of scene captured.
@@ -741,7 +741,7 @@ static const char *OHOS_IMAGE_PROPERTY_DIGITAL_ZOOM_RATIO = "DigitalZoomRatio";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SCENE_CAPTURE_TYPE = "SceneCaptureType";
+static const char* OHOS_IMAGE_PROPERTY_SCENE_CAPTURE_TYPE = "SceneCaptureType";
 
 /**
  * @brief Degree of overall image gain adjustment.
@@ -749,7 +749,7 @@ static const char *OHOS_IMAGE_PROPERTY_SCENE_CAPTURE_TYPE = "SceneCaptureType";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GAIN_CONTROL = "GainControl";
+static const char* OHOS_IMAGE_PROPERTY_GAIN_CONTROL = "GainControl";
 
 /**
  * @brief Direction of contrast processing applied by the camera.
@@ -757,7 +757,7 @@ static const char *OHOS_IMAGE_PROPERTY_GAIN_CONTROL = "GainControl";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_CONTRAST = "Contrast";
+static const char* OHOS_IMAGE_PROPERTY_CONTRAST = "Contrast";
 
 /**
  * @brief Direction of saturation processing applied by the camera.
@@ -765,7 +765,7 @@ static const char *OHOS_IMAGE_PROPERTY_CONTRAST = "Contrast";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SATURATION = "Saturation";
+static const char* OHOS_IMAGE_PROPERTY_SATURATION = "Saturation";
 
 /**
  * @brief The direction of sharpness processing applied by the camera.
@@ -773,7 +773,7 @@ static const char *OHOS_IMAGE_PROPERTY_SATURATION = "Saturation";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SHARPNESS = "Sharpness";
+static const char* OHOS_IMAGE_PROPERTY_SHARPNESS = "Sharpness";
 
 /**
  * @brief Information on picture-taking conditions for a specific camera model.
@@ -781,7 +781,7 @@ static const char *OHOS_IMAGE_PROPERTY_SHARPNESS = "Sharpness";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_DEVICE_SETTING_DESCRIPTION = "DeviceSettingDescription";
+static const char* OHOS_IMAGE_PROPERTY_DEVICE_SETTING_DESCRIPTION = "DeviceSettingDescription";
 
 /**
  * @brief Indicates the distance range to the subject.
@@ -789,7 +789,7 @@ static const char *OHOS_IMAGE_PROPERTY_DEVICE_SETTING_DESCRIPTION = "DeviceSetti
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBJECT_DISTANCE_RANGE = "SubjectDistanceRange";
+static const char* OHOS_IMAGE_PROPERTY_SUBJECT_DISTANCE_RANGE = "SubjectDistanceRange";
 
 /**
  * @brief An identifier uniquely assigned to each image.
@@ -797,7 +797,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBJECT_DISTANCE_RANGE = "SubjectDistance
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_IMAGE_UNIQUE_ID = "ImageUniqueID";
+static const char* OHOS_IMAGE_PROPERTY_IMAGE_UNIQUE_ID = "ImageUniqueID";
 
 /**
  * @brief The version of the GPSInfoIFD.
@@ -805,7 +805,7 @@ static const char *OHOS_IMAGE_PROPERTY_IMAGE_UNIQUE_ID = "ImageUniqueID";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_VERSION_ID = "GPSVersionID";
+static const char* OHOS_IMAGE_PROPERTY_GPS_VERSION_ID = "GPSVersionID";
 
 /**
  * @brief Reference altitude used for GPS altitude.
@@ -813,7 +813,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_VERSION_ID = "GPSVersionID";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_ALTITUDE_REF = "GPSAltitudeRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_ALTITUDE_REF = "GPSAltitudeRef";
 
 /**
  * @brief The altitude based on the reference in GPSAltitudeRef.
@@ -821,7 +821,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_ALTITUDE_REF = "GPSAltitudeRef";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_ALTITUDE = "GPSAltitude";
+static const char* OHOS_IMAGE_PROPERTY_GPS_ALTITUDE = "GPSAltitude";
 
 /**
  * @brief The GPS satellites used for measurements.
@@ -829,7 +829,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_ALTITUDE = "GPSAltitude";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_SATELLITES = "GPSSatellites";
+static const char* OHOS_IMAGE_PROPERTY_GPS_SATELLITES = "GPSSatellites";
 
 /**
  * @brief The status of the GPS receiver when the image is recorded.
@@ -837,7 +837,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_SATELLITES = "GPSSatellites";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_STATUS = "GPSStatus";
+static const char* OHOS_IMAGE_PROPERTY_GPS_STATUS = "GPSStatus";
 
 /**
  * @brief The GPS measurement mode.
@@ -845,7 +845,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_STATUS = "GPSStatus";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_MEASURE_MODE = "GPSMeasureMode";
+static const char* OHOS_IMAGE_PROPERTY_GPS_MEASURE_MODE = "GPSMeasureMode";
 
 /**
  * @brief The GPS DOP (data degree of precision).
@@ -853,7 +853,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_MEASURE_MODE = "GPSMeasureMode";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DOP = "GPSDOP";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DOP = "GPSDOP";
 
 /**
  * @brief The unit used to express the GPS receiver speed of movement.
@@ -861,7 +861,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DOP = "GPSDOP";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_SPEED_REF = "GPSSpeedRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_SPEED_REF = "GPSSpeedRef";
 
 /**
  * @brief The speed of GPS receiver movement.
@@ -869,7 +869,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_SPEED_REF = "GPSSpeedRef";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_SPEED = "GPSSpeed";
+static const char* OHOS_IMAGE_PROPERTY_GPS_SPEED = "GPSSpeed";
 
 /**
  * @brief The reference for giving the direction of GPS receiver movement.
@@ -877,7 +877,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_SPEED = "GPSSpeed";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_TRACK_REF = "GPSTrackRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_TRACK_REF = "GPSTrackRef";
 
 /**
  * @brief The direction of GPS receiver movement.
@@ -885,7 +885,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_TRACK_REF = "GPSTrackRef";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_TRACK = "GPSTrack";
+static const char* OHOS_IMAGE_PROPERTY_GPS_TRACK = "GPSTrack";
 
 /**
  * @brief The reference for the image's direction.
@@ -893,7 +893,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_TRACK = "GPSTrack";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_IMG_DIRECTION_REF = "GPSImgDirectionRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_IMG_DIRECTION_REF = "GPSImgDirectionRef";
 
 /**
  * @brief The direction of the image when captured.
@@ -901,7 +901,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_IMG_DIRECTION_REF = "GPSImgDirectionR
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_IMG_DIRECTION = "GPSImgDirection";
+static const char* OHOS_IMAGE_PROPERTY_GPS_IMG_DIRECTION = "GPSImgDirection";
 
 /**
  * @brief Geodetic survey data used by the GPS receiver.
@@ -909,7 +909,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_IMG_DIRECTION = "GPSImgDirection";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_MAP_DATUM = "GPSMapDatum";
+static const char* OHOS_IMAGE_PROPERTY_GPS_MAP_DATUM = "GPSMapDatum";
 
 /**
  * @brief Indicates the latitude reference of the destination point.
@@ -917,7 +917,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_MAP_DATUM = "GPSMapDatum";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LATITUDE_REF = "GPSDestLatitudeRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_LATITUDE_REF = "GPSDestLatitudeRef";
 
 /**
  * @brief The latitude of the destination point.
@@ -925,7 +925,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LATITUDE_REF = "GPSDestLatitudeR
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LATITUDE = "GPSDestLatitude";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_LATITUDE = "GPSDestLatitude";
 
 /**
  * @brief Indicates the longitude reference of the destination point.
@@ -933,7 +933,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LATITUDE = "GPSDestLatitude";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LONGITUDE_REF = "GPSDestLongitudeRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_LONGITUDE_REF = "GPSDestLongitudeRef";
 
 /**
  * @brief A character string recording the name of the method used for location finding.
@@ -941,7 +941,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LONGITUDE_REF = "GPSDestLongitud
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_PROCESSING_METHOD = "GPSProcessingMethod";
+static const char* OHOS_IMAGE_PROPERTY_GPS_PROCESSING_METHOD = "GPSProcessingMethod";
 
 /**
  * @brief A character string recording the name of the GPS area.
@@ -949,7 +949,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_PROCESSING_METHOD = "GPSProcessingMet
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_AREA_INFORMATION = "GPSAreaInformation";
+static const char* OHOS_IMAGE_PROPERTY_GPS_AREA_INFORMATION = "GPSAreaInformation";
 
 /**
  * @brief This field denotes if differential correction was applied to GPS data, crucial for precise location accuracy.
@@ -957,7 +957,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_AREA_INFORMATION = "GPSAreaInformatio
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DIFFERENTIAL = "GPSDifferential";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DIFFERENTIAL = "GPSDifferential";
 
 /**
  * @brief The serial number of the camera body.
@@ -965,7 +965,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DIFFERENTIAL = "GPSDifferential";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_BODY_SERIAL_NUMBER = "BodySerialNumber";
+static const char* OHOS_IMAGE_PROPERTY_BODY_SERIAL_NUMBER = "BodySerialNumber";
 
 /**
  * @brief The name of the camera owner.
@@ -973,7 +973,7 @@ static const char *OHOS_IMAGE_PROPERTY_BODY_SERIAL_NUMBER = "BodySerialNumber";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_CAMERA_OWNER_NAME = "CameraOwnerName";
+static const char* OHOS_IMAGE_PROPERTY_CAMERA_OWNER_NAME = "CameraOwnerName";
 
 /**
  * @brief The name of the camera owner.
@@ -981,7 +981,7 @@ static const char *OHOS_IMAGE_PROPERTY_CAMERA_OWNER_NAME = "CameraOwnerName";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_COMPOSITE_IMAGE = "CompositeImage";
+static const char* OHOS_IMAGE_PROPERTY_COMPOSITE_IMAGE = "CompositeImage";
 
 /**
  * @brief The DNGVersion tag encodes the four-tier version number for DNG specification compliance.
@@ -989,7 +989,7 @@ static const char *OHOS_IMAGE_PROPERTY_COMPOSITE_IMAGE = "CompositeImage";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_DNG_VERSION = "DNGVersion";
+static const char* OHOS_IMAGE_PROPERTY_DNG_VERSION = "DNGVersion";
 
 /**
  * @brief The longitude of the destination point.
@@ -997,7 +997,7 @@ static const char *OHOS_IMAGE_PROPERTY_DNG_VERSION = "DNGVersion";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LONGITUDE = "GPSDestLongitude";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_LONGITUDE = "GPSDestLongitude";
 
 /**
  * @brief The reference for the bearing to the destination point.
@@ -1005,7 +1005,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_LONGITUDE = "GPSDestLongitude";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_BEARING_REF = "GPSDestBearingRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_BEARING_REF = "GPSDestBearingRef";
 
 /**
  * @brief The bearing to the destination point.
@@ -1013,7 +1013,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_BEARING_REF = "GPSDestBearingRef
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_BEARING = "GPSDestBearing";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_BEARING = "GPSDestBearing";
 
 /**
  * @brief The measurement unit for the distance to the target point.
@@ -1021,7 +1021,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_BEARING = "GPSDestBearing";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_DISTANCE_REF = "GPSDestDistanceRef";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_DISTANCE_REF = "GPSDestDistanceRef";
 
 /**
  * @brief The distance to the destination point.
@@ -1029,7 +1029,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_DISTANCE_REF = "GPSDestDistanceR
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_DISTANCE = "GPSDestDistance";
+static const char* OHOS_IMAGE_PROPERTY_GPS_DEST_DISTANCE = "GPSDestDistance";
 
 /**
  * @brief DefaultCropSize specifies the final image size in raw coordinates, accounting for extra edge pixels.
@@ -1037,7 +1037,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_DEST_DISTANCE = "GPSDestDistance";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_DEFAULT_CROP_SIZE = "DefaultCropSize";
+static const char* OHOS_IMAGE_PROPERTY_DEFAULT_CROP_SIZE = "DefaultCropSize";
 
 /**
  * @brief Indicates the value of coefficient gamma.
@@ -1045,7 +1045,7 @@ static const char *OHOS_IMAGE_PROPERTY_DEFAULT_CROP_SIZE = "DefaultCropSize";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GAMMA = "Gamma";
+static const char* OHOS_IMAGE_PROPERTY_GAMMA = "Gamma";
 
 /**
  * @brief The tag indicate the ISO speed latitude yyy value of the camera or input device that is defined in ISO 12232.
@@ -1053,7 +1053,7 @@ static const char *OHOS_IMAGE_PROPERTY_GAMMA = "Gamma";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_LATITUDEYYY = "ISOSpeedLatitudeyyy";
+static const char* OHOS_IMAGE_PROPERTY_ISO_SPEED_LATITUDEYYY = "ISOSpeedLatitudeyyy";
 
 /**
  * @brief The tag indicate the ISO speed latitude zzz value of the camera or input device that is defined in ISO 12232.
@@ -1061,7 +1061,7 @@ static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_LATITUDEYYY = "ISOSpeedLatitude
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_LATITUDEZZZ = "ISOSpeedLatitudezzz";
+static const char* OHOS_IMAGE_PROPERTY_ISO_SPEED_LATITUDEZZZ = "ISOSpeedLatitudezzz";
 
 /**
  * @brief The manufacturer of the lens.
@@ -1069,7 +1069,7 @@ static const char *OHOS_IMAGE_PROPERTY_ISO_SPEED_LATITUDEZZZ = "ISOSpeedLatitude
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_LENS_MAKE = "LensMake";
+static const char* OHOS_IMAGE_PROPERTY_LENS_MAKE = "LensMake";
 
 /**
  * @brief The model name of the lens.
@@ -1077,7 +1077,7 @@ static const char *OHOS_IMAGE_PROPERTY_LENS_MAKE = "LensMake";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_LENS_MODEL = "LensModel";
+static const char* OHOS_IMAGE_PROPERTY_LENS_MODEL = "LensModel";
 
 /**
  * @brief The serial number of the lens.
@@ -1085,7 +1085,7 @@ static const char *OHOS_IMAGE_PROPERTY_LENS_MODEL = "LensModel";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_LENS_SERIAL_NUMBER = "LensSerialNumber";
+static const char* OHOS_IMAGE_PROPERTY_LENS_SERIAL_NUMBER = "LensSerialNumber";
 
 /**
  * @brief Specifications of the lens used.
@@ -1093,7 +1093,7 @@ static const char *OHOS_IMAGE_PROPERTY_LENS_SERIAL_NUMBER = "LensSerialNumber";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_LENS_SPECIFICATION = "LensSpecification";
+static const char* OHOS_IMAGE_PROPERTY_LENS_SPECIFICATION = "LensSpecification";
 
 /**
  * @brief This tag provides a broad description of the data type in this subfile.
@@ -1101,7 +1101,7 @@ static const char *OHOS_IMAGE_PROPERTY_LENS_SPECIFICATION = "LensSpecification";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_NEW_SUBFILE_TYPE = "NewSubfileType";
+static const char* OHOS_IMAGE_PROPERTY_NEW_SUBFILE_TYPE = "NewSubfileType";
 
 /**
  * @brief This tag records the UTC offset for the DateTime tag, ensuring accurate timestamps regardless of location.
@@ -1109,7 +1109,7 @@ static const char *OHOS_IMAGE_PROPERTY_NEW_SUBFILE_TYPE = "NewSubfileType";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_OFFSET_TIME = "OffsetTime";
+static const char* OHOS_IMAGE_PROPERTY_OFFSET_TIME = "OffsetTime";
 
 /**
  * @brief This tag logs the UTC offset when the image was digitized, aiding in accurate timestamp adjustment.
@@ -1117,7 +1117,7 @@ static const char *OHOS_IMAGE_PROPERTY_OFFSET_TIME = "OffsetTime";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_OFFSET_TIME_DIGITIZED = "OffsetTimeDigitized";
+static const char* OHOS_IMAGE_PROPERTY_OFFSET_TIME_DIGITIZED = "OffsetTimeDigitized";
 
 /**
  * @brief This tag records the UTC offset when the original image was created, crucial for time-sensitive applications.
@@ -1125,7 +1125,7 @@ static const char *OHOS_IMAGE_PROPERTY_OFFSET_TIME_DIGITIZED = "OffsetTimeDigiti
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_OFFSET_TIME_ORIGINAL = "OffsetTimeOriginal";
+static const char* OHOS_IMAGE_PROPERTY_OFFSET_TIME_ORIGINAL = "OffsetTimeOriginal";
 
 /**
  * @brief Exposure times of source images for a composite image.
@@ -1133,7 +1133,7 @@ static const char *OHOS_IMAGE_PROPERTY_OFFSET_TIME_ORIGINAL = "OffsetTimeOrigina
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE = "SourceExposureTimesOfCompositeImage";
+static const char* OHOS_IMAGE_PROPERTY_SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE = "SourceExposureTimesOfCompositeImage";
 
 /**
  * @brief The number of source images used for a composite image.
@@ -1141,7 +1141,7 @@ static const char *OHOS_IMAGE_PROPERTY_SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE 
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE = "SourceImageNumberOfCompositeImage";
+static const char* OHOS_IMAGE_PROPERTY_SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE = "SourceImageNumberOfCompositeImage";
 
 /**
  * @brief This deprecated field signifies the type of data in this subfile. Use the NewSubfileType field instead.
@@ -1149,7 +1149,7 @@ static const char *OHOS_IMAGE_PROPERTY_SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE = 
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SUBFILE_TYPE = "SubfileType";
+static const char* OHOS_IMAGE_PROPERTY_SUBFILE_TYPE = "SubfileType";
 
 /**
  * @brief This tag indicates horizontal positioning errors in meters.
@@ -1157,7 +1157,7 @@ static const char *OHOS_IMAGE_PROPERTY_SUBFILE_TYPE = "SubfileType";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GPS_H_POSITIONING_ERROR = "GPSHPositioningError";
+static const char* OHOS_IMAGE_PROPERTY_GPS_H_POSITIONING_ERROR = "GPSHPositioningError";
 
 /**
  * @brief This tag indicates the sensitivity of the camera or input device when the image was shot.
@@ -1165,7 +1165,7 @@ static const char *OHOS_IMAGE_PROPERTY_GPS_H_POSITIONING_ERROR = "GPSHPositionin
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_PHOTOGRAPHIC_SENSITIVITY = "PhotographicSensitivity";
+static const char* OHOS_IMAGE_PROPERTY_PHOTOGRAPHIC_SENSITIVITY = "PhotographicSensitivity";
 
 /**
  * @brief Burst Number
@@ -1173,7 +1173,7 @@ static const char *OHOS_IMAGE_PROPERTY_PHOTOGRAPHIC_SENSITIVITY = "PhotographicS
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_BURST_NUMBER = "HwMnoteBurstNumber";
+static const char* OHOS_IMAGE_PROPERTY_BURST_NUMBER = "HwMnoteBurstNumber";
 
 /**
  * @brief Face Conf
@@ -1181,7 +1181,7 @@ static const char *OHOS_IMAGE_PROPERTY_BURST_NUMBER = "HwMnoteBurstNumber";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_CONF = "HwMnoteFaceConf";
+static const char* OHOS_IMAGE_PROPERTY_FACE_CONF = "HwMnoteFaceConf";
 
 /**
  * @brief Face Leye Center
@@ -1189,7 +1189,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_CONF = "HwMnoteFaceConf";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_LEYE_CENTER = "HwMnoteFaceLeyeCenter";
+static const char* OHOS_IMAGE_PROPERTY_FACE_LEYE_CENTER = "HwMnoteFaceLeyeCenter";
 
 /**
  * @brief Face Mouth Center
@@ -1197,7 +1197,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_LEYE_CENTER = "HwMnoteFaceLeyeCenter
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_MOUTH_CENTER = "HwMnoteFaceMouthCenter";
+static const char* OHOS_IMAGE_PROPERTY_FACE_MOUTH_CENTER = "HwMnoteFaceMouthCenter";
 
 /**
  * @brief Face Pointer
@@ -1205,7 +1205,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_MOUTH_CENTER = "HwMnoteFaceMouthCent
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_POINTER = "HwMnoteFacePointer";
+static const char* OHOS_IMAGE_PROPERTY_FACE_POINTER = "HwMnoteFacePointer";
 
 /**
  * @brief Face Rect
@@ -1213,7 +1213,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_POINTER = "HwMnoteFacePointer";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_RECT = "HwMnoteFaceRect";
+static const char* OHOS_IMAGE_PROPERTY_FACE_RECT = "HwMnoteFaceRect";
 
 /**
  * @brief Face Reye Center
@@ -1221,7 +1221,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_RECT = "HwMnoteFaceRect";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_REYE_CENTER = "HwMnoteFaceReyeCenter";
+static const char* OHOS_IMAGE_PROPERTY_FACE_REYE_CENTER = "HwMnoteFaceReyeCenter";
 
 /**
  * @brief Face Smile Score
@@ -1229,7 +1229,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_REYE_CENTER = "HwMnoteFaceReyeCenter
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_SMILE_SCORE = "HwMnoteFaceSmileScore";
+static const char* OHOS_IMAGE_PROPERTY_FACE_SMILE_SCORE = "HwMnoteFaceSmileScore";
 
 /**
  * @brief Face Version
@@ -1237,7 +1237,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_SMILE_SCORE = "HwMnoteFaceSmileScore
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FACE_VERSION = "HwMnoteFaceVersion";
+static const char* OHOS_IMAGE_PROPERTY_FACE_VERSION = "HwMnoteFaceVersion";
 
 /**
  * @brief Front Camera
@@ -1245,7 +1245,7 @@ static const char *OHOS_IMAGE_PROPERTY_FACE_VERSION = "HwMnoteFaceVersion";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_FRONT_CAMERA = "HwMnoteFrontCamera";
+static const char* OHOS_IMAGE_PROPERTY_FRONT_CAMERA = "HwMnoteFrontCamera";
 
 /**
  * @brief Scene Pointer
@@ -1253,7 +1253,7 @@ static const char *OHOS_IMAGE_PROPERTY_FRONT_CAMERA = "HwMnoteFrontCamera";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SCENE_POINTER = "HwMnoteScenePointer";
+static const char* OHOS_IMAGE_PROPERTY_SCENE_POINTER = "HwMnoteScenePointer";
 
 /**
  * @brief Scene Version
@@ -1261,7 +1261,7 @@ static const char *OHOS_IMAGE_PROPERTY_SCENE_POINTER = "HwMnoteScenePointer";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_SCENE_VERSION = "HwMnoteSceneVersion";
+static const char* OHOS_IMAGE_PROPERTY_SCENE_VERSION = "HwMnoteSceneVersion";
 
 /**
  * @brief Scene Version
@@ -1269,7 +1269,7 @@ static const char *OHOS_IMAGE_PROPERTY_SCENE_VERSION = "HwMnoteSceneVersion";
  *
  * @since 12
  */
-static const char *OHOS_IMAGE_PROPERTY_GIF_LOOP_COUNT = "GIFLoopCount";
+static const char* OHOS_IMAGE_PROPERTY_GIF_LOOP_COUNT = "GIFLoopCount";
 #ifdef __cplusplus
 };
 #endif

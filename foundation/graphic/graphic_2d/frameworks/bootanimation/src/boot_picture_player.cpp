@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace {
-    const std::string BOOT_PIC_ZIP = "/system/etc/graphic/bootpic.zip";
+const std::string BOOT_PIC_ZIP = "/system/etc/graphic/bootpic.zip";
 }
 
 BootPicturePlayer::BootPicturePlayer(const PlayerParams& params)
@@ -48,7 +48,7 @@ void BootPicturePlayer::Play()
 
     ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "BootAnimation::preload");
     if (ReadPicZipFile(imageVector_, freq_)) {
-        imgVecSize_ = static_cast<int32_t> (imageVector_.size());
+        imgVecSize_ = static_cast<int32_t>(imageVector_.size());
     } else {
         LOGE("read pic zip failed");
         AppExecFwk::EventRunner::Current()->Stop();
@@ -60,7 +60,7 @@ void BootPicturePlayer::Play()
         .userData_ = this,
         .callback_ = [this](int64_t, void*) { this->OnVsync(); },
     };
-    int32_t changeFreq = static_cast<int32_t> (1000.0 / freq_ / 16);
+    int32_t changeFreq = static_cast<int32_t>(1000.0 / freq_ / 16);
     ret = receiver_->SetVSyncRate(fcb, changeFreq);
     if (ret) {
         LOGE("SetVSyncRate failed: %{public}d %{public}d", ret, freq_);
@@ -120,7 +120,7 @@ std::string BootPicturePlayer::GetPicZipPath()
 
 bool BootPicturePlayer::CheckFrameRateValid(int32_t frameRate)
 {
-    std::vector<int> freqs = {60, 30};
+    std::vector<int> freqs = { 60, 30 };
     int nCount = std::count(freqs.begin(), freqs.end(), frameRate);
     return nCount > 0;
 }

@@ -36,15 +36,15 @@ public:
     static constexpr uint32_t MSG_POLICY_FILE_DELETE = 3;
     static constexpr uint32_t MSG_POLICY_FILE_COMMIT = 4;
 
-    explicit NetPolicyFileEventHandler(const char *queueName);
+    explicit NetPolicyFileEventHandler(const char* queueName);
     virtual ~NetPolicyFileEventHandler() = default;
-    void SendWriteEvent(AppExecFwk::InnerEvent::Pointer &event);
+    void SendWriteEvent(AppExecFwk::InnerEvent::Pointer& event);
 
 private:
     bool Write();
     bool DeleteBak();
 
-    void SendEvent(const AppExecFwk::InnerEvent::Pointer &event, uint32_t delayTime = 0);
+    void SendEvent(const AppExecFwk::InnerEvent::Pointer& event, uint32_t delayTime = 0);
     void ProcessEvent(uint32_t eventId, std::shared_ptr<PolicyFileEvent> eventData);
     std::atomic<int64_t> timeStamp_ = 0;
     std::atomic<bool> commitWait_ = false;

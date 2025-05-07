@@ -28,16 +28,16 @@ namespace NetManagerStandard {
 class SetPowerSaveTrustlistContext final : public BaseContext {
 public:
     SetPowerSaveTrustlistContext() = delete;
-    SetPowerSaveTrustlistContext(napi_env env, EventManager *manager);
+    SetPowerSaveTrustlistContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 public:
     std::vector<uint32_t> uids_;
     bool isAllow_ = false;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

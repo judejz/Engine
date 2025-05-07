@@ -34,14 +34,10 @@ typedef struct ImageFormatConvertArgs {
     int32_t destFormatType;
     napi_env env;
     napi_value pixelMapValue;
-    napi_value *result;
+    napi_value* result;
 } ImageFormatCovnertArgs;
 
-enum {
-    UNKNOWN,
-    YUV_TYPE,
-    RGB_TYPE
-};
+enum { UNKNOWN, YUV_TYPE, RGB_TYPE };
 
 enum {
     CTX_FUNC_IMAGE_CONVERT_EXEC,
@@ -49,7 +45,7 @@ enum {
     CTX_FUNC_IMAGE_CONVERT_C_TO_JS_PIXEL_MAP
 };
 
-int32_t ImageConvertNativeCall(int32_t mode, ImageFormatConvertArgs *args);
+int32_t ImageConvertNativeCall(int32_t mode, ImageFormatConvertArgs* args);
 
 #ifdef __cplusplus
 };

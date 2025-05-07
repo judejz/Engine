@@ -41,7 +41,7 @@ void ContextBase::GetCbInfo(napi_env envi, napi_callback_info info, NapiCbInfoPa
 {
     env = envi;
     size_t argc = ARGC_MAX;
-    napi_value argv[ARGC_MAX] = {nullptr};
+    napi_value argv[ARGC_MAX] = { nullptr };
     status = napi_get_cb_info(env, info, &argc, argv, &self, nullptr);
     NAPI_CHECK_STATUS_RETURN_VOID(this, "napi_get_cb_info failed!", NAPI_ERROR_INVALID_PARAM);
     NAPI_CHECK_ARGS_RETURN_VOID(this, argc <= ARGC_MAX, "too many arguments!", NAPI_ERR_INPUT_INVALID);
@@ -79,14 +79,14 @@ void ContextBase::SignError(int32_t code)
     errMessage = NapiAudioError::GetMessageByCode(errCode);
 }
 
-void ContextBase::SignError(int32_t code, const std::string &errorMessage)
+void ContextBase::SignError(int32_t code, const std::string& errorMessage)
 {
     status = napi_generic_failure;
     errCode = code;
     errMessage = errorMessage;
 }
 
-napi_value NapiAsyncWork::Enqueue(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string &name,
+napi_value NapiAsyncWork::Enqueue(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string& name,
     NapiAsyncExecute execute, NapiAsyncComplete complete)
 {
     AUDIO_DEBUG_LOG("name=%{public}s", name.c_str());
@@ -116,8 +116,8 @@ napi_value NapiAsyncWork::Enqueue(napi_env env, std::shared_ptr<ContextBase> ctx
         [](napi_env env, napi_status status, void* data) {
             CHECK_AND_RETURN_LOG(data != nullptr, "napi_async_complete_callback nullptr");
             auto ctxt = reinterpret_cast<ContextBase*>(data);
-            AUDIO_DEBUG_LOG("napi_async_complete_callback status=%{public}d, ctxt->status=%{public}d",
-                status, ctxt->status);
+            AUDIO_DEBUG_LOG(
+                "napi_async_complete_callback status=%{public}d, ctxt->status=%{public}d", status, ctxt->status);
             if ((status != napi_ok) && (ctxt->status == napi_ok)) {
                 ctxt->status = status;
             }
@@ -132,9 +132,9 @@ napi_value NapiAsyncWork::Enqueue(napi_env env, std::shared_ptr<ContextBase> ctx
     return promise;
 }
 
-void NapiAsyncWork::CommonCallbackRoutine(ContextBase *ctxt)
+void NapiAsyncWork::CommonCallbackRoutine(ContextBase* ctxt)
 {
-    napi_value result[RESULT_ALL] = {nullptr};
+    napi_value result[RESULT_ALL] = { nullptr };
     if (ctxt->status == napi_ok) {
         napi_get_undefined(ctxt->env, &result[RESULT_ERROR]);
         if (ctxt->output == nullptr) {

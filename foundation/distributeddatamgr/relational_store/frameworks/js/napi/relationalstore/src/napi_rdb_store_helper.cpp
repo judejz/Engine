@@ -41,11 +41,11 @@ using ContextParam = AppDataMgrJsKit::JSUtils::ContextParam;
 
 class DefaultOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &rdbStore) override
+    int OnCreate(RdbStore& rdbStore) override
     {
         return E_OK;
     }
-    int OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion) override
+    int OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion) override
     {
         return E_OK;
     }
@@ -59,7 +59,7 @@ napi_value GetRdbStore(napi_env env, napi_callback_info info)
         std::shared_ptr<RdbStore> proxy;
     };
     auto context = std::make_shared<DeleteContext>();
-    auto input = [context, info](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context, info](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         CHECK_RETURN_SET_E(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         int errCode = Convert2Value(env, argv[0], context->param);
         CHECK_RETURN_SET_E(OK == errCode, std::make_shared<ParamError>("Illegal context."));
@@ -77,7 +77,7 @@ napi_value GetRdbStore(napi_env env, napi_callback_info info)
             RdbHelper::GetRdbStore(GetRdbStoreConfig(context->config, context->param), -1, callback, errCode);
         return errCode;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         result = RdbStoreProxy::NewInstance(env, context->proxy, context->param.isSystemApp);
         CHECK_RETURN_SET_E(result != nullptr, std::make_shared<InnerError>(E_ERROR));
     };
@@ -94,7 +94,7 @@ napi_value DeleteRdbStore(napi_env env, napi_callback_info info)
         RdbConfig config;
     };
     auto context = std::make_shared<DeleteContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         CHECK_RETURN_SET_E(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         int errCode = Convert2Value(env, argv[0], context->param);
         CHECK_RETURN_SET_E(OK == errCode, std::make_shared<ParamError>("Illegal context."));
@@ -110,10 +110,8 @@ napi_value DeleteRdbStore(napi_env env, napi_callback_info info)
         auto [code, err] = GetRealPath(env, argv[0], context->config, context->param);
         CHECK_RETURN_SET_E(OK == code, err);
     };
-    auto exec = [context]() -> int {
-        return RdbHelper::DeleteRdbStore(context->config.path);
-    };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto exec = [context]() -> int { return RdbHelper::DeleteRdbStore(context->config.path); };
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_create_int64(env, OK, &result);
         CHECK_RETURN_SET_E(status == napi_ok, std::make_shared<InnerError>(E_ERROR));
     };

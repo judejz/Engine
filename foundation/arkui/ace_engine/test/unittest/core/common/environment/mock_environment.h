@@ -34,7 +34,7 @@ MockEnvironmentImpl::MockEnvironmentImpl(const RefPtr<TaskExecutor>& taskExecuto
 
 std::string MockEnvironmentImpl::GetAccessibilityEnabled()
 {
-    return  RET_TEST;
+    return RET_TEST;
 }
 
 class MockEnvironmentProxyImpl final : public EnvironmentInterface {

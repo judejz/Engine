@@ -32,22 +32,13 @@ namespace OHOS {
 namespace Media {
 using namespace Plugins;
 
-static std::map<std::string, ProtocolType> g_protocolStringToType = {
-    {"http", ProtocolType::HTTP},
-    {"https", ProtocolType::HTTPS},
-    {"file", ProtocolType::FILE},
-    {"stream", ProtocolType::STREAM},
-    {"fd", ProtocolType::FD}
-};
+static std::map<std::string, ProtocolType> g_protocolStringToType = { { "http", ProtocolType::HTTP },
+    { "https", ProtocolType::HTTPS }, { "file", ProtocolType::FILE }, { "stream", ProtocolType::STREAM },
+    { "fd", ProtocolType::FD } };
 
 Source::Source()
-    : protocol_(),
-      uri_(),
-      seekable_(Seekable::INVALID),
-      plugin_(nullptr),
-      isPluginReady_(false),
-      isAboveWaterline_(false),
-      mediaDemuxerCallback_(std::make_shared<CallbackImpl>())
+    : protocol_(), uri_(), seekable_(Seekable::INVALID), plugin_(nullptr), isPluginReady_(false),
+      isAboveWaterline_(false), mediaDemuxerCallback_(std::make_shared<CallbackImpl>())
 {
     MEDIA_LOG_D("Source called");
 }
@@ -328,7 +319,7 @@ void Source::SetInterruptState(bool isInterruptNeeded)
 Plugins::Seekable Source::GetSeekable()
 {
     FALSE_RETURN_V_MSG_E(plugin_ != nullptr, Plugins::Seekable::INVALID, "GetSeekable, Source plugin is nullptr");
-    int32_t retry {0};
+    int32_t retry { 0 };
     seekable_ = Seekable::INVALID;
     do {
         seekable_ = plugin_->GetSeekable();
@@ -370,8 +361,8 @@ Status Source::SeekTo(uint64_t offset)
 
 Status Source::GetStreamInfo(std::vector<StreamInfo>& streams)
 {
-    FALSE_RETURN_V_MSG_E(plugin_ != nullptr, Status::ERROR_INVALID_OPERATION,
-        "GetStreamInfo, Source plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        plugin_ != nullptr, Status::ERROR_INVALID_OPERATION, "GetStreamInfo, Source plugin is nullptr");
     Status ret = plugin_->GetStreamInfo(streams);
     if (ret == Status::OK && streams.size() == 0) {
         MEDIA_LOG_I("GetStreamInfo empty, MIX Stream");
@@ -382,8 +373,7 @@ Status Source::GetStreamInfo(std::vector<StreamInfo>& streams)
         streams.push_back(info);
     }
     for (auto& iter : streams) {
-        MEDIA_LOG_I("Source GetStreamInfo id = " PUBLIC_LOG_D32 " type = " PUBLIC_LOG_D32,
-            iter.streamId, iter.type);
+        MEDIA_LOG_I("Source GetStreamInfo id = " PUBLIC_LOG_D32 " type = " PUBLIC_LOG_D32, iter.streamId, iter.type);
     }
     return ret;
 }
@@ -460,7 +450,7 @@ int64_t Source::GetDuration()
     return duration;
 }
 
-Status Source::GetSize(uint64_t &fileSize)
+Status Source::GetSize(uint64_t& fileSize)
 {
     FALSE_RETURN_V_MSG_W(plugin_ != nullptr, Status::ERROR_INVALID_OPERATION, "GetSize Source plugin is nullptr!");
     return plugin_->GetSize(fileSize);

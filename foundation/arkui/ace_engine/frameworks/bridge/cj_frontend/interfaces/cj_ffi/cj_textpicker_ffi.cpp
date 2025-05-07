@@ -81,16 +81,14 @@ std::map<std::string, NG::DialogTextEvent> TextPickerDialogEvent(
 std::map<std::string, NG::DialogGestureEvent> TextPickerCancelEvent(std::function<void()> result)
 {
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent;
-    auto cancelId = [result](const GestureEvent&) {
-        result();
-    };
+    auto cancelId = [result](const GestureEvent&) { result(); };
     dialogCancelEvent["cancelId"] = cancelId;
     return dialogCancelEvent;
 }
 
 void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, const Dimension& height,
-                          const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
-                          const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
+    const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
+    const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
 {
     auto currentObj = Container::Current();
     if (!currentObj) {
@@ -126,8 +124,7 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
     auto context = AccessibilityManager::DynamicCast<NG::PipelineContext>(pipelineContext);
     auto overlayManager = context ? context->GetOverlayManager() : nullptr;
     executor->PostTask(
-        [properties, settingData, dialogEvent, cancelEvent,
-            weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
+        [properties, settingData, dialogEvent, cancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
             overlayManager->ShowTextDialog(properties, settingData, dialogEvent, cancelEvent);
         },

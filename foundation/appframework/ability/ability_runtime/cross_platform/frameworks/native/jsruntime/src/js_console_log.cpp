@@ -37,9 +37,9 @@ enum class LogLevel : uint32_t {
 std::string MakeLogContent(napi_env env, napi_callback_info info)
 {
     std::string content;
-    
+
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
 
     for (size_t i = 0; i < argc; i++) {
@@ -74,7 +74,7 @@ std::string MakeLogContent(napi_env env, napi_callback_info info)
             content.append(" ");
         }
         content.append(buff);
-        delete [] buff;
+        delete[] buff;
     }
 
     return content;

@@ -22,13 +22,13 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-TLSNapiContext::TLSNapiContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
+TLSNapiContext::TLSNapiContext(napi_env env, EventManager* manager) : BaseContext(env, manager)
 {
     localCert_.encodingFormat = PEM;
     remoteCert_.encodingFormat = PEM;
 }
 
-void TLSNapiContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSNapiContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -40,7 +40,7 @@ void TLSNapiContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool TLSNapiContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSNapiContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         return true;

@@ -31,10 +31,8 @@ namespace OHOS {
 namespace StorageJsKit {
 struct HelperAysncContext : public BaseContext {
     std::string path;
-    HelperAysncContext()
-    {
-    }
-    virtual ~HelperAysncContext(){};
+    HelperAysncContext() {}
+    virtual ~HelperAysncContext() {};
 };
 
 napi_value GetStorageSync(napi_env env, napi_callback_info info)
@@ -55,7 +53,7 @@ int ParseString(const napi_env env, const napi_value value, std::shared_ptr<Help
         LOG_WARN("error input");
         return ERR;
     }
-    char *path = new (std::nothrow) char[PATH_MAX];
+    char* path = new (std::nothrow) char[PATH_MAX];
     if (path == nullptr) {
         LOG_ERROR("ParseString new failed, path is nullptr");
         return ERR;
@@ -71,7 +69,7 @@ napi_value GetStorage(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("GetStorage start");
     auto context = std::make_shared<HelperAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseString(env, argv[0], context) == OK);
     };
@@ -81,21 +79,21 @@ napi_value GetStorage(napi_env env, napi_callback_info info)
         LOG_DEBUG("GetPreferences return %{public}d", errCode);
         return errCode;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_value path = nullptr;
         napi_create_string_utf8(env, context->path.c_str(), NAPI_AUTO_LENGTH, &path);
         auto ret = StorageProxy::NewInstance(env, path, &result);
-        PRE_CHECK_RETURN_VOID_SET(ret == napi_ok,
-            std::make_shared<InnerError>("Failed to get instance when getting storage."));
+        PRE_CHECK_RETURN_VOID_SET(
+            ret == napi_ok, std::make_shared<InnerError>("Failed to get instance when getting storage."));
         LOG_DEBUG("GetPreferences end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "GetStorage");
 }
 
-napi_status GetInputPath(napi_env env, napi_callback_info info, std::string &pathString)
+napi_status GetInputPath(napi_env env, napi_callback_info info, std::string& pathString)
 {
     size_t argc = 1;
     napi_value args[1] = { 0 };
@@ -110,7 +108,7 @@ napi_status GetInputPath(napi_env env, napi_callback_info info, std::string &pat
         return napi_invalid_arg;
     }
 
-    char *path = new (std::nothrow) char[PATH_MAX];
+    char* path = new (std::nothrow) char[PATH_MAX];
     if (path == nullptr) {
         LOG_ERROR("GetInputPath new failed, path is nullptr");
         return napi_arraybuffer_expected;
@@ -144,25 +142,25 @@ napi_value DeleteStorage(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("DeletePreferences start");
     auto context = std::make_shared<HelperAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseString(env, argv[0], context) == OK);
     };
     auto exec = [context]() -> int {
         int errCode = PreferencesHelper::DeletePreferences(context->path);
         LOG_DEBUG("DeletePreferences execfunction return %{public}d", errCode);
-        PRE_CHECK_RETURN_ERR_SET(errCode == E_OK,
-            std::make_shared<InnerError>("Failed to delete preferences when deleting storage."));
+        PRE_CHECK_RETURN_ERR_SET(
+            errCode == E_OK, std::make_shared<InnerError>("Failed to delete preferences when deleting storage."));
         return OK;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when deleting storage."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when deleting storage."));
         LOG_DEBUG("DeletePreferences end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "DeleteStorage");
 }
@@ -190,7 +188,7 @@ napi_value RemoveStorageFromCache(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("RemovePreferencesFromCache start");
     auto context = std::make_shared<HelperAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseString(env, argv[0], context) == OK);
     };
@@ -199,14 +197,14 @@ napi_value RemoveStorageFromCache(napi_env env, napi_callback_info info)
         LOG_DEBUG("RemovePreferencesFromCache return %{public}d", errCode);
         return (errCode == E_OK) ? OK : ERR;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when removing storage."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when removing storage."));
         LOG_DEBUG("RemovePreferencesFromCache end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "RemoveStorageFromCache");
 }

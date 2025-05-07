@@ -16,7 +16,7 @@
 #include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-HdiCodec"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-HdiCodec" };
 constexpr int TIMEOUT_MS = 1000;
 using namespace OHOS::HDI::Codec::V3_0;
 } // namespace
@@ -26,19 +26,12 @@ namespace Media {
 namespace Plugins {
 namespace Hdi {
 HdiCodec::HdiCodec()
-    : componentId_(0),
-      componentName_(""),
-      compCb_(nullptr),
-      compNode_(nullptr),
-      compMgr_(nullptr),
-      outputOmxBuffer_(nullptr),
-      omxInBufferInfo_(std::make_shared<OmxBufferInfo>()),
-      omxOutBufferInfo_(std::make_shared<OmxBufferInfo>()),
-      event_(CODEC_EVENT_ERROR)
-{
-}
+    : componentId_(0), componentName_(""), compCb_(nullptr), compNode_(nullptr), compMgr_(nullptr),
+      outputOmxBuffer_(nullptr), omxInBufferInfo_(std::make_shared<OmxBufferInfo>()),
+      omxOutBufferInfo_(std::make_shared<OmxBufferInfo>()), event_(CODEC_EVENT_ERROR)
+{}
 
-Status HdiCodec::InitComponent(const std::string &name)
+Status HdiCodec::InitComponent(const std::string& name)
 {
     compMgr_ = GetComponentManager();
     if (compMgr_ == nullptr) {
@@ -84,7 +77,7 @@ std::vector<CodecCompCapability> HdiCodec::GetCapabilityList()
     return capabilityList;
 }
 
-bool HdiCodec::IsSupportCodecType(const std::string &name)
+bool HdiCodec::IsSupportCodecType(const std::string& name)
 {
     if (compMgr_ == nullptr) {
         compMgr_ = GetComponentManager();
@@ -100,23 +93,21 @@ bool HdiCodec::IsSupportCodecType(const std::string &name)
         return false;
     }
 
-    bool checkName = std::any_of(std::begin(capabilityList),
-        std::end(capabilityList), [name](CodecCompCapability capability) {
-        return capability.compName == name;
-    });
+    bool checkName = std::any_of(std::begin(capabilityList), std::end(capabilityList),
+        [name](CodecCompCapability capability) { return capability.compName == name; });
     return checkName;
 }
 
-void HdiCodec::InitParameter(AudioCodecOmxParam &param)
+void HdiCodec::InitParameter(AudioCodecOmxParam& param)
 {
     (void)memset_s(&param, sizeof(param), 0x0, sizeof(param));
     param.size = sizeof(param);
     param.version.s.nVersionMajor = 1;
 }
 
-Status HdiCodec::GetParameter(uint32_t index, AudioCodecOmxParam &param)
+Status HdiCodec::GetParameter(uint32_t index, AudioCodecOmxParam& param)
 {
-    int8_t *p = reinterpret_cast<int8_t *>(&param);
+    int8_t* p = reinterpret_cast<int8_t*>(&param);
     std::vector<int8_t> inParamVec(p, p + sizeof(param));
     std::vector<int8_t> outParamVec;
     int32_t ret = compNode_->GetParameter(index, inParamVec, outParamVec);
@@ -136,7 +127,7 @@ Status HdiCodec::GetParameter(uint32_t index, AudioCodecOmxParam &param)
     return Status::OK;
 }
 
-Status HdiCodec::SetParameter(uint32_t index, const std::vector<int8_t> &paramVec)
+Status HdiCodec::SetParameter(uint32_t index, const std::vector<int8_t>& paramVec)
 {
     int32_t ret = compNode_->SetParameter(index, paramVec);
     if (ret != HDF_SUCCESS) {
@@ -211,9 +202,9 @@ Status HdiCodec::SendCommand(CodecCommandType cmd, uint32_t param)
     if (ret != HDF_SUCCESS) {
         return Status::ERROR_INVALID_DATA;
     }
-    condition_.wait_for(lock, std::chrono::milliseconds(TIMEOUT_MS),
-                        [this] { return event_ == CODEC_EVENT_CMD_COMPLETE; });
-    
+    condition_.wait_for(
+        lock, std::chrono::milliseconds(TIMEOUT_MS), [this] { return event_ == CODEC_EVENT_CMD_COMPLETE; });
+
     if (event_ != CODEC_EVENT_CMD_COMPLETE) {
         AVCODEC_LOGE("SendCommand timeout!");
         return Status::ERROR_INVALID_PARAMETER;
@@ -222,7 +213,7 @@ Status HdiCodec::SendCommand(CodecCommandType cmd, uint32_t param)
     return Status::OK;
 }
 
-Status HdiCodec::EmptyThisBuffer(const std::shared_ptr<AVBuffer> &buffer)
+Status HdiCodec::EmptyThisBuffer(const std::shared_ptr<AVBuffer>& buffer)
 {
     omxInBufferInfo_->omxBuffer->filledLen = static_cast<uint32_t>(buffer->memory_->GetSize());
     omxInBufferInfo_->omxBuffer->offset = static_cast<uint32_t>(buffer->memory_->GetOffset());
@@ -230,7 +221,7 @@ Status HdiCodec::EmptyThisBuffer(const std::shared_ptr<AVBuffer> &buffer)
     omxInBufferInfo_->omxBuffer->flag = buffer->flag_;
 
     errno_t rc = memcpy_s(omxInBufferInfo_->avBuffer->memory_->GetAddr(), omxInBufferInfo_->omxBuffer->filledLen,
-                          buffer->memory_->GetAddr(), omxInBufferInfo_->omxBuffer->filledLen);
+        buffer->memory_->GetAddr(), omxInBufferInfo_->omxBuffer->filledLen);
     if (rc != EOK) {
         AVCODEC_LOGE("memory copy failed!");
         return Status::ERROR_INVALID_DATA;
@@ -245,7 +236,7 @@ Status HdiCodec::EmptyThisBuffer(const std::shared_ptr<AVBuffer> &buffer)
     return Status::OK;
 }
 
-Status HdiCodec::FillThisBuffer(std::shared_ptr<AVBuffer> &buffer)
+Status HdiCodec::FillThisBuffer(std::shared_ptr<AVBuffer>& buffer)
 {
     std::unique_lock lock(mutex_);
     outputOmxBuffer_ = nullptr;
@@ -254,14 +245,14 @@ Status HdiCodec::FillThisBuffer(std::shared_ptr<AVBuffer> &buffer)
         return Status::ERROR_INVALID_DATA;
     }
     condition_.wait_for(lock, std::chrono::milliseconds(TIMEOUT_MS), [this] { return outputOmxBuffer_ != nullptr; });
-    
+
     if (outputOmxBuffer_ == nullptr) {
         AVCODEC_LOGE("FillThisBuffer timeout!");
         return Status::ERROR_INVALID_PARAMETER;
     }
 
     errno_t rc = memcpy_s(buffer->memory_->GetAddr(), outputOmxBuffer_->filledLen,
-                          omxOutBufferInfo_->avBuffer->memory_->GetAddr(), outputOmxBuffer_->filledLen);
+        omxOutBufferInfo_->avBuffer->memory_->GetAddr(), outputOmxBuffer_->filledLen);
     if (rc != EOK) {
         AVCODEC_LOGE("memory copy failed!");
         return Status::ERROR_INVALID_DATA;
@@ -276,7 +267,7 @@ Status HdiCodec::FillThisBuffer(std::shared_ptr<AVBuffer> &buffer)
     return Status::OK;
 }
 
-Status HdiCodec::FreeBuffer(PortIndex portIndex, const std::shared_ptr<OmxCodecBuffer> &omxBuffer)
+Status HdiCodec::FreeBuffer(PortIndex portIndex, const std::shared_ptr<OmxCodecBuffer>& omxBuffer)
 {
     if (omxBuffer != nullptr) {
         int32_t ret = compNode_->FreeBuffer(static_cast<uint32_t>(portIndex), *omxBuffer.get());
@@ -290,7 +281,7 @@ Status HdiCodec::FreeBuffer(PortIndex portIndex, const std::shared_ptr<OmxCodecB
     return Status::OK;
 }
 
-Status HdiCodec::OnEventHandler(CodecEventType event, const EventInfo &info)
+Status HdiCodec::OnEventHandler(CodecEventType event, const EventInfo& info)
 {
     std::unique_lock lock(mutex_);
     event_ = event;
@@ -298,12 +289,12 @@ Status HdiCodec::OnEventHandler(CodecEventType event, const EventInfo &info)
     return Status::OK;
 }
 
-Status HdiCodec::OnEmptyBufferDone(const OmxCodecBuffer &buffer)
+Status HdiCodec::OnEmptyBufferDone(const OmxCodecBuffer& buffer)
 {
     return Status::OK;
 }
 
-Status HdiCodec::OnFillBufferDone(const OmxCodecBuffer &buffer)
+Status HdiCodec::OnFillBufferDone(const OmxCodecBuffer& buffer)
 {
     std::unique_lock lock(mutex_);
     outputOmxBuffer_ = std::make_shared<OmxCodecBuffer>(buffer);
@@ -326,7 +317,7 @@ void HdiCodec::Release()
     FreeBuffer(PortIndex::OUTPUT_PORT, omxOutBufferInfo_->omxBuffer);
     omxInBufferInfo_->Reset();
     omxOutBufferInfo_->Reset();
-    
+
     if (compMgr_ != nullptr && componentId_ > 0) {
         compMgr_->DestroyComponent(componentId_);
     }
@@ -337,11 +328,9 @@ void HdiCodec::Release()
     compMgr_ = nullptr;
 }
 
-HdiCodec::HdiCallback::HdiCallback(std::shared_ptr<HdiCodec> hdiCodec) : hdiCodec_(hdiCodec)
-{
-}
+HdiCodec::HdiCallback::HdiCallback(std::shared_ptr<HdiCodec> hdiCodec) : hdiCodec_(hdiCodec) {}
 
-int32_t HdiCodec::HdiCallback::EventHandler(CodecEventType event, const EventInfo &info)
+int32_t HdiCodec::HdiCallback::EventHandler(CodecEventType event, const EventInfo& info)
 {
     AVCODEC_LOGD("OnEventHandler");
     if (hdiCodec_) {
@@ -350,7 +339,7 @@ int32_t HdiCodec::HdiCallback::EventHandler(CodecEventType event, const EventInf
     return HDF_SUCCESS;
 }
 
-int32_t HdiCodec::HdiCallback::EmptyBufferDone(int64_t appData, const OmxCodecBuffer &buffer)
+int32_t HdiCodec::HdiCallback::EmptyBufferDone(int64_t appData, const OmxCodecBuffer& buffer)
 {
     if (hdiCodec_) {
         hdiCodec_->OnEmptyBufferDone(buffer);
@@ -358,7 +347,7 @@ int32_t HdiCodec::HdiCallback::EmptyBufferDone(int64_t appData, const OmxCodecBu
     return HDF_SUCCESS;
 }
 
-int32_t HdiCodec::HdiCallback::FillBufferDone(int64_t appData, const OmxCodecBuffer &buffer)
+int32_t HdiCodec::HdiCallback::FillBufferDone(int64_t appData, const OmxCodecBuffer& buffer)
 {
     AVCODEC_LOGD("FillBufferDone");
     if (hdiCodec_) {

@@ -89,15 +89,15 @@ void RosenMaskPainter::LoadSVGImage(const WeakPtr<PipelineContext>& context)
         }
     };
 
-    auto onPostBackgroundTaskCallback = [weakPainter = AceType::WeakClaim(this)] (CancelableTask task) {
+    auto onPostBackgroundTaskCallback = [weakPainter = AceType::WeakClaim(this)](CancelableTask task) {
         auto rsPainter = weakPainter.Upgrade();
         if (rsPainter) {
             rsPainter->SetFetchImageObjBackgroundTask(task);
         }
     };
 
-    ImageProvider::GetSVGImageDOMAsyncFromSrc(file_, successCallback, failedCallback, context, 0,
-        onPostBackgroundTaskCallback);
+    ImageProvider::GetSVGImageDOMAsyncFromSrc(
+        file_, successCallback, failedCallback, context, 0, onPostBackgroundTaskCallback);
 }
 
 void RosenMaskPainter::LoadGradient(const WeakPtr<PipelineContext>& context)
@@ -112,8 +112,7 @@ void RosenMaskPainter::LoadGradient(const WeakPtr<PipelineContext>& context)
     Declaration declaration;
     declaration.Init();
     Declaration::SetMaskGradient(maskImage_, declaration);
-    auto& backgroundStyle =
-        declaration.MaybeResetStyle<CommonBackgroundStyle>(StyleTag::COMMON_BACKGROUND_STYLE);
+    auto& backgroundStyle = declaration.MaybeResetStyle<CommonBackgroundStyle>(StyleTag::COMMON_BACKGROUND_STYLE);
     if (!backgroundStyle.IsValid()) {
         return;
     }
@@ -228,10 +227,12 @@ bool RosenMaskPainter::UpadteSVGImageDom(double& x, double& y)
         if (left.Height() < 0) {
             left.SetHeight(0);
         }
-        x = (position_.GetSizeTypeX() == BackgroundImagePositionType::PERCENT) ?
-            (left.Width() * position_.GetSizeValueX() / SIZE_PERCENT) : position_.GetSizeValueX();
-        y = (position_.GetSizeTypeY() == BackgroundImagePositionType::PERCENT) ?
-            (left.Height() * position_.GetSizeValueY() / SIZE_PERCENT) : position_.GetSizeValueY();
+        x = (position_.GetSizeTypeX() == BackgroundImagePositionType::PERCENT)
+                ? (left.Width() * position_.GetSizeValueX() / SIZE_PERCENT)
+                : position_.GetSizeValueX();
+        y = (position_.GetSizeTypeY() == BackgroundImagePositionType::PERCENT)
+                ? (left.Height() * position_.GetSizeValueY() / SIZE_PERCENT)
+                : position_.GetSizeValueY();
     }
 
     if (svgSize.Width() <= 0 || svgSize.Height() <= 0) {
@@ -306,8 +307,8 @@ bool RosenMaskPainter::HasReady() const
     }
 
     if (loadStatus_ == LoadStatus::LOADSUCCESS ||
-        (loadStatus_ == LoadStatus::UPDATING &&
-        lastMaskImageType_ > MaskImageType::NONE && lastMaskImageType_ <= MaskImageType::COLOR)) {
+        (loadStatus_ == LoadStatus::UPDATING && lastMaskImageType_ > MaskImageType::NONE &&
+            lastMaskImageType_ <= MaskImageType::COLOR)) {
         return true;
     }
     return false;

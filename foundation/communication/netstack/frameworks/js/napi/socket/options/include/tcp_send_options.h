@@ -26,15 +26,15 @@ public:
 
     ~TCPSendOptions() = default;
 
-    void SetData(const std::string &data);
+    void SetData(const std::string& data);
 
-    void SetData(void *data, size_t size);
+    void SetData(void* data, size_t size);
 
-    void SetEncoding(const std::string &encoding);
+    void SetEncoding(const std::string& encoding);
 
-    [[nodiscard]] const std::string &GetData() const;
+    [[nodiscard]] const std::string& GetData() const;
 
-    [[nodiscard]] const std::string &GetEncoding() const;
+    [[nodiscard]] const std::string& GetEncoding() const;
 
 private:
     std::string data_;

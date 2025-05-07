@@ -21,7 +21,7 @@
 #include "event_queue.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperCallback"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperCallback" };
 }
 
 namespace OHOS {
@@ -36,14 +36,13 @@ public:
         virtual void UvWork()
         {
             std::shared_ptr<AutoRef> ref = callback.lock();
-            CHECK_AND_RETURN_LOG(ref != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(ref->env_, scope);
             };
 
@@ -55,8 +54,7 @@ public:
             // Call back function
             napi_value result = nullptr;
             status = napi_call_function(ref->env_, nullptr, jsCallback, 0, nullptr, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
         virtual void JsCallback()
         {
@@ -71,14 +69,13 @@ public:
         void UvWork() override
         {
             std::shared_ptr<AutoRef> ref = callback.lock();
-            CHECK_AND_RETURN_LOG(ref != nullptr,
-                "%{public}s AutoRef is nullptr", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(ref != nullptr, "%{public}s AutoRef is nullptr", callbackName.c_str());
 
             napi_handle_scope scope = nullptr;
             napi_open_handle_scope(ref->env_, &scope);
-            CHECK_AND_RETURN_LOG(scope != nullptr,
-                "%{public}s scope is nullptr", callbackName.c_str());
-            ON_SCOPE_EXIT(0) {
+            CHECK_AND_RETURN_LOG(scope != nullptr, "%{public}s scope is nullptr", callbackName.c_str());
+            ON_SCOPE_EXIT(0)
+            {
                 napi_close_handle_scope(ref->env_, scope);
             };
 
@@ -87,43 +84,45 @@ public:
             CHECK_AND_RETURN_LOG(status == napi_ok && jsCallback != nullptr,
                 "%{public}s failed to napi_get_reference_value", callbackName.c_str());
 
-            napi_value args[1] = {nullptr};
+            napi_value args[1] = { nullptr };
             (void)CommonNapi::CreateError(ref->env_, errorCode, errorMsg, args[0]);
 
             // Call back function
             napi_value result = nullptr;
             status = napi_call_function(ref->env_, nullptr, jsCallback, 1, args, &result);
-            CHECK_AND_RETURN_LOG(status == napi_ok,
-                "%{public}s failed to napi_call_function", callbackName.c_str());
+            CHECK_AND_RETURN_LOG(status == napi_ok, "%{public}s failed to napi_call_function", callbackName.c_str());
         }
     };
 
-    static void CompleteCallback(napi_env env, NapiCallback::Base *jsCb)
+    static void CompleteCallback(napi_env env, NapiCallback::Base* jsCb)
     {
-        ON_SCOPE_EXIT(0) {
+        ON_SCOPE_EXIT(0)
+        {
             delete jsCb;
         };
 
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         napi_get_uv_event_loop(env, &loop);
         CHECK_AND_RETURN_LOG(loop != nullptr, "Fail to napi_get_uv_event_loop");
 
-        uv_work_t *work = new(std::nothrow) uv_work_t;
+        uv_work_t* work = new (std::nothrow) uv_work_t;
         CHECK_AND_RETURN_LOG(work != nullptr, "Fail to new uv_work_t");
 
-        work->data = reinterpret_cast<void *>(jsCb);
+        work->data = reinterpret_cast<void*>(jsCb);
         // async callback, jsWork and jsWork->data should be heap object.
-        int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, [] (uv_work_t *work, int status) {
-            CHECK_AND_RETURN_LOG(work != nullptr, "Work thread is nullptr");
-            (void)status;
-            NapiCallback::Base *cb = reinterpret_cast<NapiCallback::Base *>(work->data);
-            if (cb != nullptr) {
-                MEDIA_LOGI("JsCallBack %{public}s, uv_queue_work start", cb->callbackName.c_str());
-                cb->UvWork();
-                delete cb;
-            }
-            delete work;
-        });
+        int ret = uv_queue_work(
+            loop, work, [](uv_work_t* work) {},
+            [](uv_work_t* work, int status) {
+                CHECK_AND_RETURN_LOG(work != nullptr, "Work thread is nullptr");
+                (void)status;
+                NapiCallback::Base* cb = reinterpret_cast<NapiCallback::Base*>(work->data);
+                if (cb != nullptr) {
+                    MEDIA_LOGI("JsCallBack %{public}s, uv_queue_work start", cb->callbackName.c_str());
+                    cb->UvWork();
+                    delete cb;
+                }
+                delete work;
+            });
         if (ret != 0) {
             MEDIA_LOGE("Failed to execute libuv work queue");
             delete jsCb;
@@ -133,11 +132,12 @@ public:
     }
 };
 
-AVMetadataHelperCallback::AVMetadataHelperCallback(napi_env env, AVMetadataHelperNotify *listener)
+AVMetadataHelperCallback::AVMetadataHelperCallback(napi_env env, AVMetadataHelperNotify* listener)
     : env_(env), listener_(listener)
 {
-    onInfoFuncs_[HELPER_INFO_TYPE_STATE_CHANGE] =
-        [this](const int32_t extra, const Format &infoBody) { OnStateChangeCb(extra, infoBody); };
+    onInfoFuncs_[HELPER_INFO_TYPE_STATE_CHANGE] = [this](const int32_t extra, const Format& infoBody) {
+        OnStateChangeCb(extra, infoBody);
+    };
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
@@ -146,7 +146,7 @@ AVMetadataHelperCallback::~AVMetadataHelperCallback()
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void AVMetadataHelperCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void AVMetadataHelperCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     if (errorCode == HelperErrorType::INVALID_RESULT) {
         MEDIA_LOGE("OnError: errorCode %{public}d, errorMsg %{public}s", errorCode, errorMsg.c_str());
@@ -157,7 +157,7 @@ void AVMetadataHelperCallback::OnError(int32_t errorCode, const std::string &err
     AVMetadataHelperCallback::OnErrorCb(errorCodeApi9, errorMsg);
 }
 
-void AVMetadataHelperCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg)
+void AVMetadataHelperCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg)
 {
     std::string message = MSExtAVErrorToString(errorCode) + errorMsg;
     MEDIA_LOGE("OnErrorCb:errorCode %{public}d, errorMsg %{public}s", errorCode, message.c_str());
@@ -167,7 +167,7 @@ void AVMetadataHelperCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, c
         return;
     }
 
-    NapiCallback::Error *cb = new(std::nothrow) NapiCallback::Error();
+    NapiCallback::Error* cb = new (std::nothrow) NapiCallback::Error();
     CHECK_AND_RETURN_LOG(cb != nullptr, "failed to new Error");
 
     cb->callback = refMap_.at(AVMetadataHelperEvent::EVENT_ERROR);
@@ -177,7 +177,7 @@ void AVMetadataHelperCallback::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, c
     NapiCallback::CompleteCallback(env_, cb);
 }
 
-void AVMetadataHelperCallback::OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody)
+void AVMetadataHelperCallback::OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MEDIA_LOGI("OnInfo is called, OnInfoType: %{public}d", type);
@@ -188,7 +188,7 @@ void AVMetadataHelperCallback::OnInfo(HelperOnInfoType type, int32_t extra, cons
     }
 }
 
-void AVMetadataHelperCallback::OnStateChangeCb(const int32_t extra, const Format &infoBody)
+void AVMetadataHelperCallback::OnStateChangeCb(const int32_t extra, const Format& infoBody)
 {
     HelperStates state = static_cast<HelperStates>(extra);
     MEDIA_LOGI("OnStateChanged is called, current state: %{public}d", state);
@@ -198,7 +198,7 @@ void AVMetadataHelperCallback::OnStateChangeCb(const int32_t extra, const Format
     }
 }
 
-void AVMetadataHelperCallback::SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref)
+void AVMetadataHelperCallback::SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[name] = ref;
@@ -210,7 +210,7 @@ void AVMetadataHelperCallback::ClearCallbackReference()
     refMap_.clear();
 }
 
-void AVMetadataHelperCallback::ClearCallbackReference(const std::string &name)
+void AVMetadataHelperCallback::ClearCallbackReference(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_.erase(name);

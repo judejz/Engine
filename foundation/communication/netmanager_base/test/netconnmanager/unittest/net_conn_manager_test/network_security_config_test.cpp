@@ -28,14 +28,14 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-    using namespace testing::ext;
+using namespace testing::ext;
 
-    const std::string TEST_TRUST_ANCHORS(R"([{"certificates": "@resource/raw/ca"}])");
+const std::string TEST_TRUST_ANCHORS(R"([{"certificates": "@resource/raw/ca"}])");
 
-    const std::string TEST_DOMAINS(R"([{"include-subdomains": false, "name": "baidu.com"},
+const std::string TEST_DOMAINS(R"([{"include-subdomains": false, "name": "baidu.com"},
                                        {"include-subdomains": true, "name": "taobao.com"}])");
 
-    const std::string TEST_PINSET(R"({
+const std::string TEST_PINSET(R"({
                     "expiration": "2024-8-6",
                     "pin": [
                     {"digest-algorithm": "sha256", "digest": "Q9TCQAWqP4t+eq41xnKaUgJdrPWqyG5L+Ni2YzMhqdY="},
@@ -61,7 +61,7 @@ void NetworkSecurityConfigTest::SetUp() {}
 
 void NetworkSecurityConfigTest::TearDown() {}
 
-void BuildTestJsonObject(std::string &content, cJSON* &json)
+void BuildTestJsonObject(std::string& content, cJSON*& json)
 {
     json = cJSON_Parse(content.c_str());
 }
@@ -182,7 +182,7 @@ HWTEST_F(NetworkSecurityConfigTest, ReHashCAPathForX509001, TestSize.Level1)
  */
 HWTEST_F(NetworkSecurityConfigTest, ParseJsonTrustAnchorsTest001, TestSize.Level1)
 {
-    cJSON *root = nullptr;
+    cJSON* root = nullptr;
     TrustAnchors trustAnchors;
 
     std::string jsonTxt(TEST_TRUST_ANCHORS);
@@ -201,7 +201,7 @@ HWTEST_F(NetworkSecurityConfigTest, ParseJsonTrustAnchorsTest001, TestSize.Level
  */
 HWTEST_F(NetworkSecurityConfigTest, ParseJsonDomainsTest001, TestSize.Level1)
 {
-    cJSON *root = nullptr;
+    cJSON* root = nullptr;
     std::vector<Domain> domains;
 
     std::string jsonTxt(TEST_DOMAINS);
@@ -223,7 +223,7 @@ HWTEST_F(NetworkSecurityConfigTest, ParseJsonDomainsTest001, TestSize.Level1)
  */
 HWTEST_F(NetworkSecurityConfigTest, ParseJsonPinSet001, TestSize.Level1)
 {
-    cJSON *root = nullptr;
+    cJSON* root = nullptr;
     PinSet pinSet;
 
     std::string jsonTxt(TEST_PINSET);
@@ -256,5 +256,5 @@ HWTEST_F(NetworkSecurityConfigTest, GetPinSetForHostName001, TestSize.Level1)
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
-}
-}
+} // namespace NetManagerStandard
+} // namespace OHOS

@@ -35,10 +35,8 @@ const std::unordered_map<std::string, std::function<std::string(const RowCompose
 void RowComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignItems: ").append(GetAlignItems()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("space: ").append(GetSpace()));
+    DumpLog::GetInstance().AddDesc(std::string("alignItems: ").append(GetAlignItems()));
+    DumpLog::GetInstance().AddDesc(std::string("space: ").append(GetSpace()));
 }
 
 std::unique_ptr<JsonValue> RowComposedElement::ToJsonObject() const

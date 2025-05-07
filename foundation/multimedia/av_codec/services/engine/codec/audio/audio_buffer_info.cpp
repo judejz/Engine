@@ -19,24 +19,16 @@
 #include "securec.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioBufferInfo"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioBufferInfo" };
 constexpr uint8_t LOGD_FREQUENCY = 5;
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace OHOS::Media;
-AudioBufferInfo::AudioBufferInfo(const uint32_t bufferSize, const std::string_view &name, const uint32_t metaSize)
-    : isHasMeta_(false),
-      isEos_(false),
-      isFirstFrame_(false),
-      isUsing(false),
-      status_(BufferStatus::IDLE),
-      bufferSize_(bufferSize),
-      metaSize_(metaSize),
-      name_(name),
-      buffer_(nullptr),
-      metadata_(nullptr),
+AudioBufferInfo::AudioBufferInfo(const uint32_t bufferSize, const std::string_view& name, const uint32_t metaSize)
+    : isHasMeta_(false), isEos_(false), isFirstFrame_(false), isUsing(false), status_(BufferStatus::IDLE),
+      bufferSize_(bufferSize), metaSize_(metaSize), name_(name), buffer_(nullptr), metadata_(nullptr),
       flag_(AVCodecBufferFlag::AVCODEC_BUFFER_FLAG_NONE)
 {
     if (metaSize_ > 0) {
@@ -111,7 +103,7 @@ void AudioBufferInfo::SetEos(bool eos)
     }
 }
 
-void AudioBufferInfo::SetBufferAttr(const AVCodecBufferInfo &attr)
+void AudioBufferInfo::SetBufferAttr(const AVCodecBufferInfo& attr)
 {
     info_ = attr;
 }

@@ -48,5 +48,5 @@ HWTEST_F(ImageImplTest, ImageImplTest001, TestSize.Level3)
     imageImplNull.Release();
     GTEST_LOG_(INFO) << "ImageImplTest: ImageImplTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

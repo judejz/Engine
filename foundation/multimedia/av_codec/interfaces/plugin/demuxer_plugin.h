@@ -38,7 +38,7 @@ namespace Plugins {
  */
 struct DemuxerPlugin : public PluginBase {
     /// constructor
-    explicit DemuxerPlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit DemuxerPlugin(std::string name) : PluginBase(std::move(name)) {}
     /**
      * @brief Set the data source to demuxer component.
      *
@@ -148,11 +148,11 @@ struct DemuxerPlugin : public PluginBase {
 
     virtual Status ParserRefUpdatePos(int64_t timeStampMs, bool isForward = true) = 0;
     virtual Status ParserRefInfo() = 0;
-    virtual Status GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo) = 0;
-    virtual Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo) = 0;
-    virtual Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo) = 0;
-    virtual Status GetIFramePos(std::vector<uint32_t> &IFramePos) = 0;
-    virtual Status Dts2FrameId(int64_t dts, uint32_t &frameId, bool offset = true) = 0;
+    virtual Status GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo) = 0;
+    virtual Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo) = 0;
+    virtual Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo) = 0;
+    virtual Status GetIFramePos(std::vector<uint32_t>& IFramePos) = 0;
+    virtual Status Dts2FrameId(int64_t dts, uint32_t& frameId, bool offset = true) = 0;
 
     virtual Status GetDrmInfo(std::multimap<std::string, std::vector<uint8_t>>& drmInfo)
     {
@@ -160,11 +160,11 @@ struct DemuxerPlugin : public PluginBase {
         return Status::OK;
     }
 
-    virtual Status GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-        const uint64_t relativePresentationTimeUs, uint32_t &index) = 0;
+    virtual Status GetIndexByRelativePresentationTimeUs(
+        const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index) = 0;
 
-    virtual Status GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-        const uint32_t index, uint64_t &relativePresentationTimeUs) = 0;
+    virtual Status GetRelativePresentationTimeUsByIndex(
+        const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs) = 0;
 
     virtual void SetCacheLimit(uint32_t limitSize) = 0;
 };
@@ -185,8 +185,7 @@ struct DemuxerPlugin : public PluginBase {
  * @version 1.0
  */
 struct DemuxerPluginDef : public PluginDefBase {
-    DemuxerPluginDef()
-        : PluginDefBase()
+    DemuxerPluginDef() : PluginDefBase()
     {
         apiVersion = DEMUXER_API_VERSION; ///< Demuxer plugin version.
         pluginType = PluginType::DEMUXER; ///< Plugin type, MUST be DEMUXER.

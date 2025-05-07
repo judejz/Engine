@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #define LOG_TAG "JsConstProperties"
 #include "js_const_properties.h"
 
@@ -24,7 +24,7 @@ using namespace OHOS::Rdb;
 using Action = OHOS::CloudData::CloudService::Action;
 
 namespace OHOS::CloudData {
-static napi_status SetNamedProperty(napi_env env, napi_value &obj, const std::string &name, int32_t value)
+static napi_status SetNamedProperty(napi_env env, napi_value& obj, const std::string& name, int32_t value)
 {
     napi_value property = nullptr;
     napi_status status = napi_create_int32(env, value, &property);
@@ -113,8 +113,8 @@ napi_status InitConstProperties(napi_env env, napi_value exports)
     const napi_property_descriptor properties[] = {
         DECLARE_NAPI_PROPERTY("Action", ExportAction(env)),
         DECLARE_NAPI_PROPERTY("ClearAction", ExportAction(env)),
-        DECLARE_NAPI_PROPERTY("DATA_CHANGE_EVENT_ID", AppDataMgrJsKit::JSUtils::Convert2JSValue(env,
-            std::string(CloudData::DATA_CHANGE_EVENT_ID))),
+        DECLARE_NAPI_PROPERTY("DATA_CHANGE_EVENT_ID",
+            AppDataMgrJsKit::JSUtils::Convert2JSValue(env, std::string(CloudData::DATA_CHANGE_EVENT_ID))),
     };
     size_t count = sizeof(properties) / sizeof(properties[0]);
 

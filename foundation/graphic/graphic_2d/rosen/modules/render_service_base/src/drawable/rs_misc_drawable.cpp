@@ -178,8 +178,8 @@ bool RSCustomModifierDrawable::OnUpdate(const RSRenderNode& node)
         }
     } else {
         for (const auto& modifier : itr->second) {
-            auto property = std::static_pointer_cast<RSRenderProperty<Drawing::DrawCmdListPtr>>(
-                modifier->GetProperty());
+            auto property =
+                std::static_pointer_cast<RSRenderProperty<Drawing::DrawCmdListPtr>>(modifier->GetProperty());
             if (const auto& drawCmdList = property->GetRef()) {
                 if (drawCmdList->GetWidth() > 0 && drawCmdList->GetHeight() > 0) {
                     stagingDrawCmdListVec_.push_back(drawCmdList);
@@ -208,9 +208,8 @@ Drawing::RecordingCanvas::DrawFunc RSCustomModifierDrawable::CreateDrawFunc() co
     return [ptr](Drawing::Canvas* canvas, const Drawing::Rect* rect) {
         for (const auto& drawCmdList : ptr->drawCmdListVec_) {
             Drawing::Matrix mat;
-            if (ptr->isCanvasNode_ &&
-                RSPropertyDrawableUtils::GetGravityMatrix(ptr->gravity_, *rect, drawCmdList->GetWidth(),
-                    drawCmdList->GetHeight(), mat)) {
+            if (ptr->isCanvasNode_ && RSPropertyDrawableUtils::GetGravityMatrix(ptr->gravity_, *rect,
+                                          drawCmdList->GetWidth(), drawCmdList->GetHeight(), mat)) {
                 canvas->ConcatMatrix(mat);
             }
             drawCmdList->Playback(*canvas, rect);
@@ -285,13 +284,13 @@ bool RSBeginBlenderDrawable::OnUpdate(const RSRenderNode& node)
         if (Rosen::RSSystemProperties::GetDebugTraceLevel() >= TRACE_LEVEL_TWO) {
             stagingPropertyDescription_ = properties.GetFgBrightnessDescription();
         }
-        stagingBlender_ = RSPropertyDrawableUtils::MakeDynamicBrightnessBlender(
-            properties.GetFgBrightnessParams().value());
+        stagingBlender_ =
+            RSPropertyDrawableUtils::MakeDynamicBrightnessBlender(properties.GetFgBrightnessParams().value());
         stagingIsDangerous_ = false;
     } else if (blendMode && blendMode != static_cast<int>(RSColorBlendMode::NONE)) {
         if (Rosen::RSSystemProperties::GetDebugTraceLevel() >= TRACE_LEVEL_TWO) {
             stagingPropertyDescription_ = "BlendMode, blendMode: " + std::to_string(blendMode) +
-                " blendApplyType: " + std::to_string(stagingBlendApplyType_);
+                                          " blendApplyType: " + std::to_string(stagingBlendApplyType_);
         }
         // map blendMode to Drawing::BlendMode and convert to Blender
         stagingBlender_ = Drawing::Blender::CreateWithBlendMode(static_cast<Drawing::BlendMode>(blendMode - 1));
@@ -324,8 +323,8 @@ Drawing::RecordingCanvas::DrawFunc RSBeginBlenderDrawable::CreateDrawFunc() cons
         auto paintFilterCanvas = static_cast<RSPaintFilterCanvas*>(canvas);
         RS_OPTIONAL_TRACE_NAME_FMT_LEVEL(TRACE_LEVEL_TWO, "RSBeginBlenderDrawable:: %s, bounds: %s",
             ptr->propertyDescription_.c_str(), rect->ToString().c_str());
-        RSPropertyDrawableUtils::BeginBlender(*paintFilterCanvas, ptr->blender_, ptr->blendApplyType_,
-            ptr->isDangerous_);
+        RSPropertyDrawableUtils::BeginBlender(
+            *paintFilterCanvas, ptr->blender_, ptr->blendApplyType_, ptr->isDangerous_);
     };
 }
 
@@ -458,8 +457,8 @@ Drawing::RecordingCanvas::DrawFunc RSEnvFGColorStrategyDrawable::CreateDrawFunc(
         switch (envFGColorStrategy_) {
             case ForegroundColorStrategyType::INVERT_BACKGROUNDCOLOR: {
                 // calculate the color by screebshot
-                Color color = RSPropertyDrawableUtils::GetInvertBackgroundColor(*paintFilterCanvas, needClipToBounds_,
-                    boundsRect_, backgroundColor_);
+                Color color = RSPropertyDrawableUtils::GetInvertBackgroundColor(
+                    *paintFilterCanvas, needClipToBounds_, boundsRect_, backgroundColor_);
                 paintFilterCanvas->SetEnvForegroundColor(color);
                 break;
             }

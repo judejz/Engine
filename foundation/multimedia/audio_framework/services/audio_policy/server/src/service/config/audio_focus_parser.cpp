@@ -29,88 +29,61 @@ namespace AudioStandard {
 // Initialize stream map with string vs AudioStreamType
 std::map<std::string, AudioFocusType> AudioFocusParser::audioFocusMap = {
     // stream type for audio interrupt
-    {"STREAM_VOICE_CALL",
-        {AudioStreamType::STREAM_VOICE_CALL, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_VOICE_CALL_ASSISTANT",
-        {AudioStreamType::STREAM_VOICE_CALL_ASSISTANT, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_VOICE_MESSAGE",
-        {AudioStreamType::STREAM_VOICE_MESSAGE, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_SYSTEM",
-        {AudioStreamType::STREAM_SYSTEM, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_RING",
-        {AudioStreamType::STREAM_RING, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_MUSIC",
-        {AudioStreamType::STREAM_MUSIC, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_MOVIE",
-        {AudioStreamType::STREAM_MOVIE, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_GAME",
-        {AudioStreamType::STREAM_GAME, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_SPEECH",
-        {AudioStreamType::STREAM_SPEECH, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_NAVIGATION",
-        {AudioStreamType::STREAM_NAVIGATION, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_ALARM",
-        {AudioStreamType::STREAM_ALARM, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_NOTIFICATION",
-        {AudioStreamType::STREAM_NOTIFICATION, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_SYSTEM_ENFORCED",
-        {AudioStreamType::STREAM_SYSTEM_ENFORCED, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_DTMF",
-        {AudioStreamType::STREAM_DTMF, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_VOICE_ASSISTANT",
-        {AudioStreamType::STREAM_VOICE_ASSISTANT, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_ACCESSIBILITY",
-        {AudioStreamType::STREAM_ACCESSIBILITY, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_ULTRASONIC",
-        {AudioStreamType::STREAM_ULTRASONIC, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_INTERNAL_FORCE_STOP",
-        {AudioStreamType::STREAM_INTERNAL_FORCE_STOP, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_VOICE_COMMUNICATION",
-        {AudioStreamType::STREAM_VOICE_COMMUNICATION, SourceType::SOURCE_TYPE_INVALID, true}},
-    {"STREAM_VOICE_RING",
-        {AudioStreamType::STREAM_VOICE_RING, SourceType::SOURCE_TYPE_INVALID, true}},
+    { "STREAM_VOICE_CALL", { AudioStreamType::STREAM_VOICE_CALL, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_VOICE_CALL_ASSISTANT",
+        { AudioStreamType::STREAM_VOICE_CALL_ASSISTANT, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_VOICE_MESSAGE", { AudioStreamType::STREAM_VOICE_MESSAGE, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_SYSTEM", { AudioStreamType::STREAM_SYSTEM, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_RING", { AudioStreamType::STREAM_RING, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_MUSIC", { AudioStreamType::STREAM_MUSIC, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_MOVIE", { AudioStreamType::STREAM_MOVIE, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_GAME", { AudioStreamType::STREAM_GAME, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_SPEECH", { AudioStreamType::STREAM_SPEECH, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_NAVIGATION", { AudioStreamType::STREAM_NAVIGATION, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_ALARM", { AudioStreamType::STREAM_ALARM, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_NOTIFICATION", { AudioStreamType::STREAM_NOTIFICATION, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_SYSTEM_ENFORCED", { AudioStreamType::STREAM_SYSTEM_ENFORCED, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_DTMF", { AudioStreamType::STREAM_DTMF, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_VOICE_ASSISTANT", { AudioStreamType::STREAM_VOICE_ASSISTANT, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_ACCESSIBILITY", { AudioStreamType::STREAM_ACCESSIBILITY, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_ULTRASONIC", { AudioStreamType::STREAM_ULTRASONIC, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_INTERNAL_FORCE_STOP",
+        { AudioStreamType::STREAM_INTERNAL_FORCE_STOP, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_VOICE_COMMUNICATION",
+        { AudioStreamType::STREAM_VOICE_COMMUNICATION, SourceType::SOURCE_TYPE_INVALID, true } },
+    { "STREAM_VOICE_RING", { AudioStreamType::STREAM_VOICE_RING, SourceType::SOURCE_TYPE_INVALID, true } },
     // source type for audio interrupt
-    {"SOURCE_TYPE_MIC",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_MIC, false}},
-    {"SOURCE_TYPE_VOICE_RECOGNITION",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_RECOGNITION, false}},
-    {"SOURCE_TYPE_WAKEUP",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_WAKEUP, false}},
-    {"SOURCE_TYPE_VOICE_COMMUNICATION",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_COMMUNICATION, false}},
-    {"SOURCE_TYPE_ULTRASONIC",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_ULTRASONIC, false}},
-    {"SOURCE_TYPE_PLAYBACK_CAPTURE",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_PLAYBACK_CAPTURE, false}},
-    {"SOURCE_TYPE_VOICE_CALL",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_CALL, false}},
-    {"SOURCE_TYPE_VOICE_MESSAGE",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_MESSAGE, false}},
-    {"SOURCE_TYPE_REMOTE_CAST",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_REMOTE_CAST, false}},
-    {"SOURCE_TYPE_VOICE_TRANSCRIPTION",
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_TRANSCRIPTION, false}}
+    { "SOURCE_TYPE_MIC", { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_MIC, false } },
+    { "SOURCE_TYPE_VOICE_RECOGNITION",
+        { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_RECOGNITION, false } },
+    { "SOURCE_TYPE_WAKEUP", { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_WAKEUP, false } },
+    { "SOURCE_TYPE_VOICE_COMMUNICATION",
+        { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_COMMUNICATION, false } },
+    { "SOURCE_TYPE_ULTRASONIC", { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_ULTRASONIC, false } },
+    { "SOURCE_TYPE_PLAYBACK_CAPTURE",
+        { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_PLAYBACK_CAPTURE, false } },
+    { "SOURCE_TYPE_VOICE_CALL", { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_CALL, false } },
+    { "SOURCE_TYPE_VOICE_MESSAGE", { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_MESSAGE, false } },
+    { "SOURCE_TYPE_REMOTE_CAST", { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_REMOTE_CAST, false } },
+    { "SOURCE_TYPE_VOICE_TRANSCRIPTION",
+        { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_VOICE_TRANSCRIPTION, false } }
 };
 
 // Initialize action map with string vs InterruptActionType
-std::map<std::string, InterruptHint> AudioFocusParser::actionMap = {
-    {"DUCK", INTERRUPT_HINT_DUCK},
-    {"PAUSE", INTERRUPT_HINT_PAUSE},
-    {"REJECT", INTERRUPT_HINT_STOP},
-    {"STOP", INTERRUPT_HINT_STOP},
-    {"PLAY", INTERRUPT_HINT_NONE}
-};
+std::map<std::string, InterruptHint> AudioFocusParser::actionMap = { { "DUCK", INTERRUPT_HINT_DUCK },
+    { "PAUSE", INTERRUPT_HINT_PAUSE }, { "REJECT", INTERRUPT_HINT_STOP }, { "STOP", INTERRUPT_HINT_STOP },
+    { "PLAY", INTERRUPT_HINT_NONE } };
 
 // Initialize target map with string vs InterruptActionTarget
 std::map<std::string, ActionTarget> AudioFocusParser::targetMap = {
-    {"incoming", INCOMING},
-    {"existing", CURRENT},
-    {"both", BOTH},
+    { "incoming", INCOMING },
+    { "existing", CURRENT },
+    { "both", BOTH },
 };
 
 std::map<std::string, InterruptForceType> AudioFocusParser::forceMap = {
-    {"true", INTERRUPT_FORCE},
-    {"false", INTERRUPT_SHARE},
+    { "true", INTERRUPT_FORCE },
+    { "false", INTERRUPT_SHARE },
 };
 
 AudioFocusParser::AudioFocusParser()
@@ -123,21 +96,18 @@ AudioFocusParser::~AudioFocusParser()
     AUDIO_DEBUG_LOG("AudioFocusParser dtor");
 }
 
-void AudioFocusParser::LoadDefaultConfig(std::map<std::pair<AudioFocusType, AudioFocusType>,
-    AudioFocusEntry> &focusMap)
-{
-}
+void AudioFocusParser::LoadDefaultConfig(std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
+{}
 
-int32_t AudioFocusParser::LoadConfig(std::map<std::pair<AudioFocusType, AudioFocusType>,
-    AudioFocusEntry> &focusMap)
+int32_t AudioFocusParser::LoadConfig(std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    xmlDoc *doc = nullptr;
-    xmlNode *rootElement = nullptr;
+    xmlDoc* doc = nullptr;
+    xmlNode* rootElement = nullptr;
 #ifdef USE_CONFIG_POLICY
     char buf[MAX_PATH_LEN];
-    char *path = GetOneCfgFile(AUDIO_FOCUS_CONFIG_FILE, buf, MAX_PATH_LEN);
+    char* path = GetOneCfgFile(AUDIO_FOCUS_CONFIG_FILE, buf, MAX_PATH_LEN);
 #else
-    const char *path = AUDIO_FOCUS_CONFIG_FILE;
+    const char* path = AUDIO_FOCUS_CONFIG_FILE;
 #endif
     if (path != nullptr && *path != '\0') {
         doc = xmlReadFile(path, nullptr, 0);
@@ -149,7 +119,7 @@ int32_t AudioFocusParser::LoadConfig(std::map<std::pair<AudioFocusType, AudioFoc
         return ERROR;
     }
     rootElement = xmlDocGetRootElement(doc);
-    xmlNode *currNode = rootElement;
+    xmlNode* currNode = rootElement;
     CHECK_AND_RETURN_RET_LOG(currNode != nullptr, ERROR, "root element is null");
     if (xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("audio_focus_policy"))) {
         AUDIO_ERR_LOG("Missing tag - focus_policy in : %s", AUDIO_FOCUS_CONFIG_FILE);
@@ -185,10 +155,10 @@ void AudioFocusParser::WriteConfigErrorEvent()
     Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 }
 
-void AudioFocusParser::ParseFocusChildrenMap(xmlNode *node, const std::string &curStream,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::ParseFocusChildrenMap(xmlNode* node, const std::string& curStream,
+    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    xmlNode *sNode = node;
+    xmlNode* sNode = node;
     while (sNode) {
         if (sNode->type == XML_ELEMENT_NODE) {
             if (!xmlStrcmp(sNode->name, reinterpret_cast<const xmlChar*>("deny"))) {
@@ -201,10 +171,10 @@ void AudioFocusParser::ParseFocusChildrenMap(xmlNode *node, const std::string &c
     }
 }
 
-void AudioFocusParser::ParseFocusMap(xmlNode *node, const std::string &curStream,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::ParseFocusMap(xmlNode* node, const std::string& curStream,
+    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     while (currNode != nullptr) {
         if (currNode->type == XML_ELEMENT_NODE) {
             if (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("focus_table"))) {
@@ -216,18 +186,18 @@ void AudioFocusParser::ParseFocusMap(xmlNode *node, const std::string &curStream
     }
 }
 
-void AudioFocusParser::ParseStreams(xmlNode *node,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::ParseStreams(
+    xmlNode* node, std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     while (currNode) {
         if (currNode->type == XML_ELEMENT_NODE) {
-            char *sType = reinterpret_cast<char*>(xmlGetProp(currNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
+            char* sType =
+                reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
             std::string typeStr(sType);
             std::map<std::string, AudioFocusType>::iterator it = audioFocusMap.find(typeStr);
             if (it != audioFocusMap.end()) {
-                AUDIO_DEBUG_LOG("stream type: %{public}s",  sType);
+                AUDIO_DEBUG_LOG("stream type: %{public}s", sType);
                 ParseFocusMap(currNode->children, typeStr, focusMap);
             }
             xmlFree(sType);
@@ -236,11 +206,11 @@ void AudioFocusParser::ParseStreams(xmlNode *node,
     }
 }
 
-void AudioFocusParser::AddRejectedFocusEntry(xmlNode *currNode, const std::string &curStream,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::AddRejectedFocusEntry(xmlNode* currNode, const std::string& curStream,
+    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    char *newStream = reinterpret_cast<char*>(xmlGetProp(currNode,
-        reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
+    char* newStream =
+        reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
 
     std::string newStreamStr(newStream);
     std::map<std::string, AudioFocusType>::iterator it1 = audioFocusMap.find(newStreamStr);
@@ -255,17 +225,16 @@ void AudioFocusParser::AddRejectedFocusEntry(xmlNode *currNode, const std::strin
         focusMap.emplace(rejectedStreamsPair, rejectedFocusEntry);
 
         AUDIO_DEBUG_LOG("current stream: %s, incoming stream: %s", curStream.c_str(), newStreamStr.c_str());
-        AUDIO_DEBUG_LOG("actionOn: %d, hintType: %d, forceType: %d isReject: %d",
-            rejectedFocusEntry.actionOn, rejectedFocusEntry.hintType,
-            rejectedFocusEntry.forceType, rejectedFocusEntry.isReject);
+        AUDIO_DEBUG_LOG("actionOn: %d, hintType: %d, forceType: %d isReject: %d", rejectedFocusEntry.actionOn,
+            rejectedFocusEntry.hintType, rejectedFocusEntry.forceType, rejectedFocusEntry.isReject);
     }
     xmlFree(newStream);
 }
 
-void AudioFocusParser::ParseRejectedStreams(xmlNode *node, const std::string &curStream,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::ParseRejectedStreams(xmlNode* node, const std::string& curStream,
+    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
 
     while (currNode) {
         if (currNode->type == XML_ELEMENT_NODE) {
@@ -277,17 +246,17 @@ void AudioFocusParser::ParseRejectedStreams(xmlNode *node, const std::string &cu
     }
 }
 
-void AudioFocusParser::AddAllowedFocusEntry(xmlNode *currNode, const std::string &curStream,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::AddAllowedFocusEntry(xmlNode* currNode, const std::string& curStream,
+    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    char *newStream = reinterpret_cast<char*>(xmlGetProp(currNode,
-        reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
-    char *aType = reinterpret_cast<char*>(xmlGetProp(currNode,
-        reinterpret_cast<xmlChar*>(const_cast<char*>("action_type"))));
-    char *aTarget = reinterpret_cast<char*>(xmlGetProp(currNode,
-        reinterpret_cast<xmlChar*>(const_cast<char*>("action_on"))));
-    char *isForced = reinterpret_cast<char*>(xmlGetProp(currNode,
-        reinterpret_cast<xmlChar*>(const_cast<char*>("is_forced"))));
+    char* newStream =
+        reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
+    char* aType =
+        reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("action_type"))));
+    char* aTarget =
+        reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("action_on"))));
+    char* isForced =
+        reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("is_forced"))));
 
     std::string newStreamStr(newStream);
     std::map<std::string, AudioFocusType>::iterator it1 = audioFocusMap.find(newStreamStr);
@@ -309,9 +278,8 @@ void AudioFocusParser::AddAllowedFocusEntry(xmlNode *currNode, const std::string
         focusMap.emplace(allowedStreamsPair, allowedFocusEntry);
 
         AUDIO_DEBUG_LOG("current stream: %s, incoming stream: %s", curStream.c_str(), newStreamStr.c_str());
-        AUDIO_DEBUG_LOG("actionOn: %d, hintType: %d, forceType: %d isReject: %d",
-            allowedFocusEntry.actionOn, allowedFocusEntry.hintType,
-            allowedFocusEntry.forceType, allowedFocusEntry.isReject);
+        AUDIO_DEBUG_LOG("actionOn: %d, hintType: %d, forceType: %d isReject: %d", allowedFocusEntry.actionOn,
+            allowedFocusEntry.hintType, allowedFocusEntry.forceType, allowedFocusEntry.isReject);
     }
     xmlFree(newStream);
     xmlFree(aType);
@@ -319,10 +287,10 @@ void AudioFocusParser::AddAllowedFocusEntry(xmlNode *currNode, const std::string
     xmlFree(isForced);
 }
 
-void AudioFocusParser::ParseAllowedStreams(xmlNode *node, const std::string &curStream,
-    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap)
+void AudioFocusParser::ParseAllowedStreams(xmlNode* node, const std::string& curStream,
+    std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
 
     while (currNode) {
         if (currNode->type == XML_ELEMENT_NODE) {

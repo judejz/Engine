@@ -25,51 +25,51 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static const std::vector<std::pair<AudioVolumeType, DeviceGroup>> g_volumeIndexVector = {
-        {STREAM_VOICE_CALL, DEVICE_GROUP_BUILT_IN},
-        {STREAM_VOICE_CALL, DEVICE_GROUP_WIRELESS},
-        {STREAM_VOICE_CALL, DEVICE_GROUP_WIRED},
-        {STREAM_VOICE_CALL, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_RING, DEVICE_GROUP_BUILT_IN},
-        {STREAM_RING, DEVICE_GROUP_WIRELESS},
-        {STREAM_RING, DEVICE_GROUP_WIRED},
-        {STREAM_RING, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_MUSIC, DEVICE_GROUP_BUILT_IN},
-        {STREAM_MUSIC, DEVICE_GROUP_WIRELESS},
-        {STREAM_MUSIC, DEVICE_GROUP_WIRED},
-        {STREAM_MUSIC, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_VOICE_ASSISTANT, DEVICE_GROUP_BUILT_IN},
-        {STREAM_VOICE_ASSISTANT, DEVICE_GROUP_WIRELESS},
-        {STREAM_VOICE_ASSISTANT, DEVICE_GROUP_WIRED},
-        {STREAM_VOICE_ASSISTANT, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_ALARM, DEVICE_GROUP_BUILT_IN},
-        {STREAM_ALARM, DEVICE_GROUP_WIRELESS},
-        {STREAM_ALARM, DEVICE_GROUP_WIRED},
-        {STREAM_ALARM, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_ACCESSIBILITY, DEVICE_GROUP_BUILT_IN},
-        {STREAM_ACCESSIBILITY, DEVICE_GROUP_WIRELESS},
-        {STREAM_ACCESSIBILITY, DEVICE_GROUP_WIRED},
-        {STREAM_ACCESSIBILITY, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_ULTRASONIC, DEVICE_GROUP_BUILT_IN},
-        {STREAM_ULTRASONIC, DEVICE_GROUP_WIRELESS},
-        {STREAM_ULTRASONIC, DEVICE_GROUP_WIRED},
-        {STREAM_ULTRASONIC, DEVICE_GROUP_REMOTE_CAST},
-        {STREAM_ALL, DEVICE_GROUP_BUILT_IN},
-        {STREAM_ALL, DEVICE_GROUP_WIRELESS},
-        {STREAM_ALL, DEVICE_GROUP_WIRED},
-        {STREAM_ALL, DEVICE_GROUP_REMOTE_CAST},
-    };
+static const std::vector<std::pair<AudioVolumeType, DeviceGroup>> g_volumeIndexVector = {
+    { STREAM_VOICE_CALL, DEVICE_GROUP_BUILT_IN },
+    { STREAM_VOICE_CALL, DEVICE_GROUP_WIRELESS },
+    { STREAM_VOICE_CALL, DEVICE_GROUP_WIRED },
+    { STREAM_VOICE_CALL, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_RING, DEVICE_GROUP_BUILT_IN },
+    { STREAM_RING, DEVICE_GROUP_WIRELESS },
+    { STREAM_RING, DEVICE_GROUP_WIRED },
+    { STREAM_RING, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_MUSIC, DEVICE_GROUP_BUILT_IN },
+    { STREAM_MUSIC, DEVICE_GROUP_WIRELESS },
+    { STREAM_MUSIC, DEVICE_GROUP_WIRED },
+    { STREAM_MUSIC, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_VOICE_ASSISTANT, DEVICE_GROUP_BUILT_IN },
+    { STREAM_VOICE_ASSISTANT, DEVICE_GROUP_WIRELESS },
+    { STREAM_VOICE_ASSISTANT, DEVICE_GROUP_WIRED },
+    { STREAM_VOICE_ASSISTANT, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_ALARM, DEVICE_GROUP_BUILT_IN },
+    { STREAM_ALARM, DEVICE_GROUP_WIRELESS },
+    { STREAM_ALARM, DEVICE_GROUP_WIRED },
+    { STREAM_ALARM, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_ACCESSIBILITY, DEVICE_GROUP_BUILT_IN },
+    { STREAM_ACCESSIBILITY, DEVICE_GROUP_WIRELESS },
+    { STREAM_ACCESSIBILITY, DEVICE_GROUP_WIRED },
+    { STREAM_ACCESSIBILITY, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_ULTRASONIC, DEVICE_GROUP_BUILT_IN },
+    { STREAM_ULTRASONIC, DEVICE_GROUP_WIRELESS },
+    { STREAM_ULTRASONIC, DEVICE_GROUP_WIRED },
+    { STREAM_ULTRASONIC, DEVICE_GROUP_REMOTE_CAST },
+    { STREAM_ALL, DEVICE_GROUP_BUILT_IN },
+    { STREAM_ALL, DEVICE_GROUP_WIRELESS },
+    { STREAM_ALL, DEVICE_GROUP_WIRED },
+    { STREAM_ALL, DEVICE_GROUP_REMOTE_CAST },
+};
 }
 class IPolicyProvider {
 public:
-    virtual int32_t GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo) = 0;
+    virtual int32_t GetProcessDeviceInfo(const AudioProcessConfig& config, DeviceInfo& deviceInfo) = 0;
 
-    virtual int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer) = 0;
+    virtual int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory>& buffer) = 0;
 
-    virtual int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config) = 0;
+    virtual int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig& config) = 0;
 
-    virtual int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint32_t sessionId) = 0;
+    virtual int32_t NotifyCapturerAdded(
+        AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId) = 0;
 
     virtual int32_t NotifyWakeUpCapturerRemoved() = 0;
 
@@ -77,7 +77,7 @@ public:
 
     virtual ~IPolicyProvider() = default;
 
-    static bool GetVolumeIndex(AudioVolumeType streamType, DeviceGroup deviceGroup, size_t &index)
+    static bool GetVolumeIndex(AudioVolumeType streamType, DeviceGroup deviceGroup, size_t& index)
     {
         bool isFind = false;
         for (size_t tempIndex = 0; tempIndex < g_volumeIndexVector.size(); tempIndex++) {

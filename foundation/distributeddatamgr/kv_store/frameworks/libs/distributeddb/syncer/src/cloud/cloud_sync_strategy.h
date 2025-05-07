@@ -29,26 +29,27 @@ public:
 
     void SetConflictResolvePolicy(SingleVerConflictResolvePolicy policy);
 
-    virtual OpType TagSyncDataStatus(bool existInLocal, bool isCloudWin, const LogInfo &localInfo,
-        const LogInfo &cloudInfo);
+    virtual OpType TagSyncDataStatus(
+        bool existInLocal, bool isCloudWin, const LogInfo& localInfo, const LogInfo& cloudInfo);
 
     virtual bool JudgeUpdateCursor();
 
     virtual bool JudgeUpload();
 
-    static bool IsDelete(const LogInfo &info);
+    static bool IsDelete(const LogInfo& info);
 
-    static bool IsLogNeedUpdate(const LogInfo &cloudInfo, const LogInfo &localInfo);
+    static bool IsLogNeedUpdate(const LogInfo& cloudInfo, const LogInfo& localInfo);
 
-    OpType TagUpdateLocal(const LogInfo &cloudInfo, const LogInfo &localInfo) const;
+    OpType TagUpdateLocal(const LogInfo& cloudInfo, const LogInfo& localInfo) const;
+
 protected:
-    static bool IsSameVersion(const LogInfo &cloudInfo, const LogInfo &localInfo);
+    static bool IsSameVersion(const LogInfo& cloudInfo, const LogInfo& localInfo);
 
-    bool IsIgnoreUpdate(const LogInfo &localInfo) const;
+    bool IsIgnoreUpdate(const LogInfo& localInfo) const;
 
-    bool IsSameRecord(const LogInfo &cloudInfo, const LogInfo &localInfo);
+    bool IsSameRecord(const LogInfo& cloudInfo, const LogInfo& localInfo);
 
     SingleVerConflictResolvePolicy policy_;
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_SYNC_STRATEGY_H

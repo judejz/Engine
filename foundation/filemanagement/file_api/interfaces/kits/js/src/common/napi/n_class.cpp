@@ -23,26 +23,18 @@
 namespace OHOS {
 namespace DistributedFS {
 using namespace std;
-NClass &NClass::GetInstance()
+NClass& NClass::GetInstance()
 {
     static thread_local NClass nClass;
     return nClass;
 }
 
-tuple<bool, napi_value> NClass::DefineClass(napi_env env,
-                                            string className,
-                                            napi_callback constructor,
-                                            vector<napi_property_descriptor> &&properties)
+tuple<bool, napi_value> NClass::DefineClass(
+    napi_env env, string className, napi_callback constructor, vector<napi_property_descriptor>&& properties)
 {
     napi_value classVal = nullptr;
-    napi_status stat = napi_define_class(env,
-                                         className.c_str(),
-                                         className.length(),
-                                         constructor,
-                                         nullptr,
-                                         properties.size(),
-                                         properties.data(),
-                                         &classVal);
+    napi_status stat = napi_define_class(env, className.c_str(), className.length(), constructor, nullptr,
+        properties.size(), properties.data(), &classVal);
     if (stat != napi_ok) {
         HILOGE("INNER BUG. Cannot define class %{public}s because of %{public}d", className.c_str(), stat);
     }
@@ -51,7 +43,7 @@ tuple<bool, napi_value> NClass::DefineClass(napi_env env,
 
 bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
 {
-    NClass &nClass = NClass::GetInstance();
+    NClass& nClass = NClass::GetInstance();
     lock_guard(nClass.exClassMapLock);
 
     if (nClass.exClassMap.find(className) != nClass.exClassMap.end()) {
@@ -71,7 +63,7 @@ bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
 
 napi_value NClass::InstantiateClass(napi_env env, const string& className, const vector<napi_value>& args)
 {
-    NClass &nClass = NClass::GetInstance();
+    NClass& nClass = NClass::GetInstance();
     lock_guard(nClass.exClassMapLock);
     auto it = nClass.exClassMap.find(className);
     if (it == nClass.exClassMap.end()) {

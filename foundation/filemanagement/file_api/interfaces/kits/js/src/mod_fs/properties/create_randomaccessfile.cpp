@@ -49,32 +49,32 @@ static tuple<bool, FileInfo, int> ParseJsFile(napi_env env, napi_value pathOrFil
         if (fdg == nullptr) {
             HILOGE("Failed to request heap memory.");
             close(sfd);
-            return { false, FileInfo { false, nullptr, nullptr }, ENOMEM};
+            return { false, FileInfo { false, nullptr, nullptr }, ENOMEM };
         }
-        return { true, FileInfo { true, move(path), move(fdg) }, ERRNO_NOERR};
+        return { true, FileInfo { true, move(path), move(fdg) }, ERRNO_NOERR };
     }
     auto fileEntity = GetFileEntity(env, pathOrFileFromJsArg);
     if (fileEntity) {
         auto fd = fileEntity->fd_.get()->GetFD();
         if (fd < 0) {
             HILOGE("Invalid fd");
-            return { false, FileInfo { false, nullptr, nullptr }, EINVAL};
+            return { false, FileInfo { false, nullptr, nullptr }, EINVAL };
         }
         auto dupFd = dup(fd);
         if (dupFd < 0) {
             HILOGE("Failed to get valid fd, fail reason: %{public}s, fd: %{public}d", strerror(errno), fd);
-            return { false, FileInfo { false, nullptr, nullptr }, EINVAL};
+            return { false, FileInfo { false, nullptr, nullptr }, EINVAL };
         }
         auto fdg = CreateUniquePtr<DistributedFS::FDGuard>(dupFd, false);
         if (fdg == nullptr) {
             HILOGE("Failed to request heap memory.");
             close(dupFd);
-            return { false, FileInfo { false, nullptr, nullptr }, ENOMEM};
+            return { false, FileInfo { false, nullptr, nullptr }, ENOMEM };
         }
-        return { true, FileInfo { false, nullptr, move(fdg) }, ERRNO_NOERR};
+        return { true, FileInfo { false, nullptr, move(fdg) }, ERRNO_NOERR };
     }
     HILOGE("The first argument requires filepath/file");
-    return { false, FileInfo { false, nullptr, nullptr }, EINVAL};
+    return { false, FileInfo { false, nullptr, nullptr }, EINVAL };
 }
 
 static tuple<bool, int64_t, int64_t> GetRafOptions(napi_env env, napi_value options)
@@ -86,7 +86,7 @@ static tuple<bool, int64_t, int64_t> GetRafOptions(napi_env env, napi_value opti
         auto [succ, start] = op.GetProp("start").ToInt64();
         if (!succ || start < 0) {
             NError(EINVAL).ThrowErr(env, "Invalid option.start, positive integer is desired");
-            return {false, opStart, opEnd};
+            return { false, opStart, opEnd };
         }
         opStart = start;
     }
@@ -94,14 +94,14 @@ static tuple<bool, int64_t, int64_t> GetRafOptions(napi_env env, napi_value opti
         auto [succ, end] = op.GetProp("end").ToInt64();
         if (!succ || end < 0) {
             NError(EINVAL).ThrowErr(env, "Invalid option.end, positive integer is desired");
-            return {false, opStart, opEnd};
+            return { false, opStart, opEnd };
         }
         opEnd = end;
     }
-    return {true, opStart, opEnd};
+    return { true, opStart, opEnd };
 }
 
-static tuple<bool, unsigned int, int64_t, int64_t> GetJsFlags(napi_env env, const NFuncArg &funcArg, FileInfo &fileInfo)
+static tuple<bool, unsigned int, int64_t, int64_t> GetJsFlags(napi_env env, const NFuncArg& funcArg, FileInfo& fileInfo)
 {
     unsigned int flags = O_RDONLY;
     int64_t start = INVALID_POS;
@@ -111,7 +111,7 @@ static tuple<bool, unsigned int, int64_t, int64_t> GetJsFlags(napi_env env, cons
         if (!succ || mode < 0) {
             HILOGE("Invalid flags");
             NError(EINVAL).ThrowErr(env);
-            return {false, flags, start, end};
+            return { false, flags, start, end };
         }
         flags = static_cast<unsigned int>(mode);
         (void)CommonFunc::ConvertJsFlags(flags);
@@ -123,18 +123,15 @@ static tuple<bool, unsigned int, int64_t, int64_t> GetJsFlags(napi_env env, cons
         if (!succOpt) {
             HILOGE("invalid RandomAccessFile options");
             NError(EINVAL).ThrowErr(env);
-            return {false, flags, start, end};
+            return { false, flags, start, end };
         }
     }
 
-    return {true, flags, start, end};
+    return { true, flags, start, end };
 }
 
-static NVal InstantiateRandomAccessFile(napi_env env,
-                                        std::unique_ptr<DistributedFS::FDGuard> fdg,
-                                        int64_t fp,
-                                        int64_t start = INVALID_POS,
-                                        int64_t end = INVALID_POS)
+static NVal InstantiateRandomAccessFile(napi_env env, std::unique_ptr<DistributedFS::FDGuard> fdg, int64_t fp,
+    int64_t start = INVALID_POS, int64_t end = INVALID_POS)
 {
     napi_value objRAF = NClass::InstantiateClass(env, RandomAccessFileNExporter::className_, {});
     if (!objRAF) {
@@ -152,7 +149,7 @@ static NVal InstantiateRandomAccessFile(napi_env env,
     rafEntity->filePointer = fp;
     rafEntity->start = start;
     rafEntity->end = end;
-    return {env, objRAF};
+    return { env, objRAF };
 }
 
 napi_value CreateRandomAccessFile::Sync(napi_env env, napi_callback_info info)
@@ -173,15 +170,15 @@ napi_value CreateRandomAccessFile::Sync(napi_env env, napi_callback_info info)
         if (!succFlags) {
             return nullptr;
         }
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-            new uv_fs_t, CommonFunc::fs_req_cleanup };
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new uv_fs_t,
+            CommonFunc::fs_req_cleanup };
         if (!open_req) {
             HILOGE("Failed to request heap memory.");
             NError(ENOMEM).ThrowErr(env);
             return nullptr;
         }
-        int ret = uv_fs_open(nullptr, open_req.get(), fileInfo.path.get(), flags, S_IRUSR |
-            S_IWUSR | S_IRGRP | S_IWGRP, NULL);
+        int ret = uv_fs_open(
+            nullptr, open_req.get(), fileInfo.path.get(), flags, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, NULL);
         if (ret < 0) {
             NError(ret).ThrowErr(env);
             return nullptr;
@@ -202,14 +199,13 @@ struct AsyncCreateRandomAccessFileArg {
     int fd = 0;
 };
 
-NError AsyncExec(shared_ptr<AsyncCreateRandomAccessFileArg> arg,
-    shared_ptr<FileInfo> fileInfo, unsigned int flags)
+NError AsyncExec(shared_ptr<AsyncCreateRandomAccessFileArg> arg, shared_ptr<FileInfo> fileInfo, unsigned int flags)
 {
     if (fileInfo->isPath) {
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-            new uv_fs_t, CommonFunc::fs_req_cleanup };
-        int ret = uv_fs_open(nullptr, open_req.get(), fileInfo->path.get(), flags, S_IRUSR |
-            S_IWUSR | S_IRGRP | S_IWGRP, NULL);
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new uv_fs_t,
+            CommonFunc::fs_req_cleanup };
+        int ret = uv_fs_open(
+            nullptr, open_req.get(), fileInfo->path.get(), flags, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, NULL);
         if (ret < 0) {
             return NError(ret);
         }
@@ -248,9 +244,7 @@ napi_value CreateRandomAccessFile::Async(napi_env env, napi_callback_info info)
         NError(ENOMEM).ThrowErr(env);
         return nullptr;
     }
-    auto cbExec = [arg, movedFileInfo, flags = flags]() -> NError {
-        return AsyncExec(arg, movedFileInfo, flags);
-    };
+    auto cbExec = [arg, movedFileInfo, flags = flags]() -> NError { return AsyncExec(arg, movedFileInfo, flags); };
 
     auto cbCompl = [arg, movedFileInfo, start = start, end = end](napi_env env, NError err) -> NVal {
         if (err) {

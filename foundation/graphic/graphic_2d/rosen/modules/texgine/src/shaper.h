@@ -51,68 +51,67 @@ public:
      * @param fontProviders The font providers setting by user
      * @param widthLimit The maximum display width set by the user
      */
-    std::vector<LineMetrics> DoShape(const std::vector<VariantSpan> &spans, const TypographyStyle &tstyle,
-        const std::shared_ptr<FontProviders> &fontProviders, const double widthLimit);
+    std::vector<LineMetrics> DoShape(const std::vector<VariantSpan>& spans, const TypographyStyle& tstyle,
+        const std::shared_ptr<FontProviders>& fontProviders, const double widthLimit);
     bool DidExceedMaxLines() const;
     double GetMinIntrinsicWidth() const;
     double GetMaxIntrinsicWidth() const;
-    void SetIndents(const std::vector<float> &indents);
+    void SetIndents(const std::vector<float>& indents);
 
 private:
-    std::vector<LineMetrics> DoShapeBeforeEllipsis(std::vector<VariantSpan> spans, const TypographyStyle &tstyle,
-        const std::shared_ptr<FontProviders> &fontProviders, const double widthLimit);
-    void ConsiderEllipsis(const TypographyStyle &tstyle,
-        const std::shared_ptr<FontProviders> &fontProviders, const double widthLimit);
-    std::vector<LineMetrics> CreateEllipsisSpan(const TypographyStyle &ys, const TextStyle &textStyle,
-        const std::shared_ptr<FontProviders> &fontProviders);
+    std::vector<LineMetrics> DoShapeBeforeEllipsis(std::vector<VariantSpan> spans, const TypographyStyle& tstyle,
+        const std::shared_ptr<FontProviders>& fontProviders, const double widthLimit);
+    void ConsiderEllipsis(
+        const TypographyStyle& tstyle, const std::shared_ptr<FontProviders>& fontProviders, const double widthLimit);
+    std::vector<LineMetrics> CreateEllipsisSpan(
+        const TypographyStyle& ys, const TextStyle& textStyle, const std::shared_ptr<FontProviders>& fontProviders);
     void ComputeIntrinsicWidth(const size_t maxLines);
-    void ConsiderHeadEllipsis(const TypographyStyle &ys, const std::shared_ptr<FontProviders> &fontProviders,
-        EllipsisParams params);
-    void ConsiderLastLine(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
+    void ConsiderHeadEllipsis(
+        const TypographyStyle& ys, const std::shared_ptr<FontProviders>& fontProviders, EllipsisParams params);
+    void ConsiderLastLine(const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders,
         EllipsisParams params, const bool isErase);
-    void ConsiderTailEllipsis(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
-        EllipsisParams params);
-    std::vector<LineMetrics> CreatePartlySpan(const bool cutRight, const TypographyStyle &ys,
-        const std::shared_ptr<FontProviders> &fontProviders, const VariantSpan &span, const double exceedWidth);
-    bool CalcCharsIndex(const std::shared_ptr<TextSpan> textSpan, size_t &leftIndex,
-        size_t &rightIndex, size_t &maxIndex, const int avalibleWidth) const;
-    void SplitJointLeftSpans(const EllipsisParams &params, const size_t leftIndex,
-        const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders, const VariantSpan &span);
-    void SplitJointRightSpans(const EllipsisParams &params, const size_t rightIndex,
-        const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders, const VariantSpan &span);
-    bool CalcMidSpanIndex(const std::vector<VariantSpan> &spans, size_t &leftIndex, size_t &rightIndex,
-        struct SpansWidth &spansWidth, const int avalibleWidth);
-    void ConsideMidSpanEllipsis(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
-        const EllipsisParams &params, const std::vector<VariantSpan> &spans);
-    void ConsiderMiddleEllipsis(const TypographyStyle &style, const std::shared_ptr<FontProviders> &fontProviders,
-        EllipsisParams params);
-    void GetLoopNum(VariantSpan &span, std::vector<VariantSpan> &spans,
-        int &loopNum, int &breakPos, bool &haveAnySpan);
-    void GetAllTextSpan(std::vector<VariantSpan> &spans, int &loopNum, int &breakPos);
-    bool HaveExceedWidth(const std::vector<VariantSpan> &spans, struct SpanPosition &spanPos,
-        const int &charsWidth, struct SpansWidth &spanWidth);
-    bool CalcAvalibleWidth(const std::vector<VariantSpan> &spans, struct SpanPosition &spanPos,
-        bool &isLeft, int &charsWidth, struct SpansWidth &spanWidth);
-    bool CalcSpanPosition(const std::vector<VariantSpan> &spans, struct SpanPosition &spanPos,
-        const int &breakPos, const int loopNum);
-    void JointCriticalLeftSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &leftLineSpans,
-        struct SpanPosition &spanPos, const TypographyStyle &style,
-        const std::shared_ptr<FontProviders> &fontProviders);
-    void SplitJointLeftLineSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &leftLineSpans,
-        struct SpanPosition &spanPos, const TypographyStyle &style,
-        const std::shared_ptr<FontProviders> &fontProviders);
-    void JointRightLineSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &rightLineSpans,
-        struct SpanPosition &spanPos, const TypographyStyle &style,
-        const std::shared_ptr<FontProviders> &fontProviders);
-    void SplitJointRightLineSpans(const std::vector<VariantSpan> &spans, std::vector<VariantSpan> &rightLineSpans,
-        struct SpanPosition &spanPos, const TypographyStyle &style,
-        const std::shared_ptr<FontProviders> &fontProviders);
-    void SplitJointSpans(const std::vector<VariantSpan> &spans, const EllipsisParams &params,
-        struct SpanPosition &spanPos, const TypographyStyle &style,
-        const std::shared_ptr<FontProviders> &fontProviders);
+    void ConsiderTailEllipsis(
+        const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders, EllipsisParams params);
+    std::vector<LineMetrics> CreatePartlySpan(const bool cutRight, const TypographyStyle& ys,
+        const std::shared_ptr<FontProviders>& fontProviders, const VariantSpan& span, const double exceedWidth);
+    bool CalcCharsIndex(const std::shared_ptr<TextSpan> textSpan, size_t& leftIndex, size_t& rightIndex,
+        size_t& maxIndex, const int avalibleWidth) const;
+    void SplitJointLeftSpans(const EllipsisParams& params, const size_t leftIndex, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders, const VariantSpan& span);
+    void SplitJointRightSpans(const EllipsisParams& params, const size_t rightIndex, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders, const VariantSpan& span);
+    bool CalcMidSpanIndex(const std::vector<VariantSpan>& spans, size_t& leftIndex, size_t& rightIndex,
+        struct SpansWidth& spansWidth, const int avalibleWidth);
+    void ConsideMidSpanEllipsis(const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders,
+        const EllipsisParams& params, const std::vector<VariantSpan>& spans);
+    void ConsiderMiddleEllipsis(
+        const TypographyStyle& style, const std::shared_ptr<FontProviders>& fontProviders, EllipsisParams params);
+    void GetLoopNum(VariantSpan& span, std::vector<VariantSpan>& spans, int& loopNum, int& breakPos, bool& haveAnySpan);
+    void GetAllTextSpan(std::vector<VariantSpan>& spans, int& loopNum, int& breakPos);
+    bool HaveExceedWidth(const std::vector<VariantSpan>& spans, struct SpanPosition& spanPos, const int& charsWidth,
+        struct SpansWidth& spanWidth);
+    bool CalcAvalibleWidth(const std::vector<VariantSpan>& spans, struct SpanPosition& spanPos, bool& isLeft,
+        int& charsWidth, struct SpansWidth& spanWidth);
+    bool CalcSpanPosition(
+        const std::vector<VariantSpan>& spans, struct SpanPosition& spanPos, const int& breakPos, const int loopNum);
+    void JointCriticalLeftSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& leftLineSpans,
+        struct SpanPosition& spanPos, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders);
+    void SplitJointLeftLineSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& leftLineSpans,
+        struct SpanPosition& spanPos, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders);
+    void JointRightLineSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& rightLineSpans,
+        struct SpanPosition& spanPos, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders);
+    void SplitJointRightLineSpans(const std::vector<VariantSpan>& spans, std::vector<VariantSpan>& rightLineSpans,
+        struct SpanPosition& spanPos, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders);
+    void SplitJointSpans(const std::vector<VariantSpan>& spans, const EllipsisParams& params,
+        struct SpanPosition& spanPos, const TypographyStyle& style,
+        const std::shared_ptr<FontProviders>& fontProviders);
 
-    void SetEllipsisProperty(std::vector<VariantSpan> &ellipsisSpans,
-        std::vector<LineMetrics> &ellipsisMertics, double &ellipsisWidth);
+    void SetEllipsisProperty(
+        std::vector<VariantSpan>& ellipsisSpans, std::vector<LineMetrics>& ellipsisMertics, double& ellipsisWidth);
     std::vector<LineMetrics> lineMetrics_;
     bool didExceedMaxLines_ = false;
     double maxIntrinsicWidth_ = 0.0;

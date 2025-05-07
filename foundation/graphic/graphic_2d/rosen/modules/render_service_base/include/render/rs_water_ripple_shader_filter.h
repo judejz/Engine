@@ -14,10 +14,10 @@
  */
 #ifndef RENDER_SERVICE_CLIENT_CORE_RENDER_RS_WATER_RIPPLE_SHADER_FILTER_H
 #define RENDER_SERVICE_CLIENT_CORE_RENDER_RS_WATER_RIPPLE_SHADER_FILTER_H
- 
+
 #include "render/rs_drawing_filter.h"
 #include "property/rs_properties.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSWaterRippleShaderFilter : public RSShaderFilter {
@@ -31,7 +31,7 @@ public:
     float GetRippleCenterY() const;
     uint32_t GetRippleMode() const;
     void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) override;
- 
+
 private:
     static constexpr char RS_FILTER_WATER_RIPPLE_PROGRESS[] = "PROGRESS";
     static constexpr char RS_FILTER_WATER_RIPPLE_WAVE_NUM[] = "WAVE_NUM";
@@ -47,5 +47,5 @@ private:
 };
 } // namespace Rosen
 } // namespace OHOS
- 
+
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_WATER_RIPPLE_SHADER_FILTER_H

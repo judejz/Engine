@@ -22,7 +22,7 @@
 #include "avcodec_audio_common.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioG711muEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioG711muEncoderPlugin" };
 constexpr std::string_view AUDIO_CODEC_NAME = "g711mu-encode";
 constexpr int32_t INITVAL = -1;
 constexpr int32_t SUPPORT_CHANNELS = 1;
@@ -33,9 +33,7 @@ constexpr int OUTPUT_BUFFER_SIZE_DEFAULT = 640; // 20ms:160
 constexpr int AVCODEC_G711MU_LINEAR_BIAS = 0x84;
 constexpr int AVCODEC_G711MU_CLIP = 8159;
 constexpr uint16_t AVCODEC_G711MU_SEG_NUM = 8;
-static const short AVCODEC_G711MU_SEG_END[8] = {
-    0x3F, 0x7F, 0xFF, 0x1FF, 0x3FF, 0x7FF, 0xFFF, 0x1FFF
-};
+static const short AVCODEC_G711MU_SEG_END[8] = { 0x3F, 0x7F, 0xFF, 0x1FF, 0x3FF, 0x7FF, 0xFFF, 0x1FFF };
 } // namespace
 
 namespace OHOS {
@@ -76,7 +74,7 @@ int32_t AudioG711muEncoderPlugin::CheckSampleFormat()
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioG711muEncoderPlugin::CheckFormat(const Format &format)
+int32_t AudioG711muEncoderPlugin::CheckFormat(const Format& format)
 {
     if (!format.ContainKey(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT) ||
         !format.ContainKey(MediaDescriptionKey::MD_KEY_SAMPLE_RATE) ||
@@ -101,7 +99,7 @@ int32_t AudioG711muEncoderPlugin::CheckFormat(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioG711muEncoderPlugin::Init(const Format &format)
+int32_t AudioG711muEncoderPlugin::Init(const Format& format)
 {
     int32_t ret = CheckFormat(format);
     if (ret != AVCodecServiceErrCode::AVCS_ERR_OK) {
@@ -140,10 +138,10 @@ uint8_t AudioG711muEncoderPlugin::G711MuLawEncode(int16_t pcmValue)
         }
     }
     if (pcmShort > AVCODEC_G711MU_SEG_END[7]) { // last index 7
-        seg = 8;                                 // last segment index 8
+        seg = 8;                                // last segment index 8
     }
 
-    if (seg >= 8) {                             // last segment index 8
+    if (seg >= 8) { // last segment index 8
         return (uint8_t)(0x7F ^ mask);
     } else {
         uint8_t muLawValue = (uint8_t)(seg << 4) | ((pcmShort >> (seg + 1)) & 0xF); // left shift 4 bits
@@ -151,7 +149,7 @@ uint8_t AudioG711muEncoderPlugin::G711MuLawEncode(int16_t pcmValue)
     }
 }
 
-int32_t AudioG711muEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioG711muEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     if (!inputBuffer) {
         AVCODEC_LOGE("AudioG711muEncoderPlugin inputBuffer is nullptr");
@@ -166,13 +164,13 @@ int32_t AudioG711muEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuf
         }
         auto memory = inputBuffer->GetBuffer();
         if (attr.size > memory->GetSize()) {
-                AVCODEC_LOGE("AudioG711muEncoderPlugin InputBuffer too big, size:%{public}d, allocat size:%{public}d",
-                    attr.size, memory->GetSize());
+            AVCODEC_LOGE("AudioG711muEncoderPlugin InputBuffer too big, size:%{public}d, allocat size:%{public}d",
+                attr.size, memory->GetSize());
             return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
         }
         int32_t sampleNum = attr.size / sizeof(int16_t);
         int32_t tmp = attr.size % sizeof(int16_t);
-        int16_t *pcmToEncode = reinterpret_cast<int16_t *>(memory->GetBase());
+        int16_t* pcmToEncode = reinterpret_cast<int16_t*>(memory->GetBase());
         encodeResult_.clear();
         int32_t i;
         for (i = 0; i < sampleNum; ++i) {
@@ -186,7 +184,7 @@ int32_t AudioG711muEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuf
     }
 }
 
-int32_t AudioG711muEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioG711muEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     if (!outBuffer) {
         AVCODEC_LOGE("AudioG711muEncoderPlugin outBuffer is nullptr");
@@ -196,12 +194,11 @@ int32_t AudioG711muEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBuffer
         std::lock_guard<std::mutex> lock(avMutext_);
         auto memory = outBuffer->GetBuffer();
         if (memory->GetSize() < OUTPUT_BUFFER_SIZE_DEFAULT) {
-            AVCODEC_LOGE("AudioG711muEncoderPlugin Output buffer size not enough, buffer size: %{public}d",
-                memory->GetSize());
+            AVCODEC_LOGE(
+                "AudioG711muEncoderPlugin Output buffer size not enough, buffer size: %{public}d", memory->GetSize());
             return AVCodecServiceErrCode::AVCS_ERR_NO_MEMORY;
         }
-        memory->Write(reinterpret_cast<const uint8_t *>(encodeResult_.data()),
-                      (sizeof(uint8_t) * encodeResult_.size()));
+        memory->Write(reinterpret_cast<const uint8_t*>(encodeResult_.data()), (sizeof(uint8_t) * encodeResult_.size()));
         auto attr = outBuffer->GetBufferAttr();
         auto outSize = sizeof(uint8_t) * encodeResult_.size();
         attr.size = reinterpret_cast<size_t>(outSize);

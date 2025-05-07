@@ -30,7 +30,7 @@ namespace OHOS {
 namespace AudioStandard {
 namespace {
 constexpr int32_t AUDIO_EXTRA_PARAMETERS_COUNT_UPPER_LIMIT = 40;
-const char *g_audioServerCodeStrs[] = {
+const char* g_audioServerCodeStrs[] = {
     "GET_AUDIO_PARAMETER",
     "SET_AUDIO_PARAMETER",
     "GET_EXTRA_AUDIO_PARAMETERS",
@@ -86,36 +86,36 @@ const char *g_audioServerCodeStrs[] = {
     "SET_SINK_MUTE_FOR_SWITCH_DEVICE",
     "SET_ROTATION_TO_EFFECT",
 };
-constexpr size_t codeNums = sizeof(g_audioServerCodeStrs) / sizeof(const char *);
-static_assert(codeNums == (static_cast<size_t> (AudioServerInterfaceCode::AUDIO_SERVER_CODE_MAX) + 1),
+constexpr size_t codeNums = sizeof(g_audioServerCodeStrs) / sizeof(const char*);
+static_assert(codeNums == (static_cast<size_t>(AudioServerInterfaceCode::AUDIO_SERVER_CODE_MAX) + 1),
     "keep same with AudioServerInterfaceCode");
-}
-static void LoadEffectLibrariesReadData(vector<Library>& libList, vector<Effect>& effectList, MessageParcel &data,
-    int32_t countLib, int32_t countEff)
+} // namespace
+static void LoadEffectLibrariesReadData(
+    vector<Library>& libList, vector<Effect>& effectList, MessageParcel& data, int32_t countLib, int32_t countEff)
 {
     int32_t i;
     for (i = 0; i < countLib; i++) {
         string libName = data.ReadString();
         string libPath = data.ReadString();
-        libList.push_back({libName, libPath});
+        libList.push_back({ libName, libPath });
     }
     for (i = 0; i < countEff; i++) {
         string effectName = data.ReadString();
         string libName = data.ReadString();
-        effectList.push_back({effectName, libName});
+        effectList.push_back({ effectName, libName });
     }
 }
 
-static void LoadEffectLibrariesWriteReply(const vector<Effect>& successEffectList, MessageParcel &reply)
+static void LoadEffectLibrariesWriteReply(const vector<Effect>& successEffectList, MessageParcel& reply)
 {
     reply.WriteInt32(successEffectList.size());
-    for (Effect effect: successEffectList) {
+    for (Effect effect : successEffectList) {
         reply.WriteString(effect.name);
         reply.WriteString(effect.libraryName);
     }
 }
 
-int AudioManagerStub::HandleGetAudioParameter(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetAudioParameter(MessageParcel& data, MessageParcel& reply)
 {
     const std::string key = data.ReadString();
     const std::string value = GetAudioParameter(key);
@@ -123,7 +123,7 @@ int AudioManagerStub::HandleGetAudioParameter(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAudioParameter(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAudioParameter(MessageParcel& data, MessageParcel& reply)
 {
     const std::string key = data.ReadString();
     const std::string value = data.ReadString();
@@ -131,7 +131,7 @@ int AudioManagerStub::HandleSetAudioParameter(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAsrAecMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAsrAecMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrAecMode asrAecMode = (static_cast<AsrAecMode>(data.ReadInt32()));
     int32_t result = SetAsrAecMode(asrAecMode);
@@ -139,7 +139,7 @@ int AudioManagerStub::HandleSetAsrAecMode(MessageParcel &data, MessageParcel &re
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetAsrAecMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetAsrAecMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrAecMode asrAecMode = (static_cast<AsrAecMode>(data.ReadInt32()));
     int32_t ret = GetAsrAecMode(asrAecMode);
@@ -148,7 +148,7 @@ int AudioManagerStub::HandleGetAsrAecMode(MessageParcel &data, MessageParcel &re
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAsrNoiseSuppressionMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAsrNoiseSuppressionMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrNoiseSuppressionMode asrNoiseSuppressionMode = (static_cast<AsrNoiseSuppressionMode>(data.ReadInt32()));
     int32_t result = SetAsrNoiseSuppressionMode(asrNoiseSuppressionMode);
@@ -156,7 +156,7 @@ int AudioManagerStub::HandleSetAsrNoiseSuppressionMode(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetAsrNoiseSuppressionMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetAsrNoiseSuppressionMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrNoiseSuppressionMode asrNoiseSuppressionMode = (static_cast<AsrNoiseSuppressionMode>(data.ReadInt32()));
     int32_t ret = GetAsrNoiseSuppressionMode(asrNoiseSuppressionMode);
@@ -165,7 +165,7 @@ int AudioManagerStub::HandleGetAsrNoiseSuppressionMode(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAsrWhisperDetectionMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAsrWhisperDetectionMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrWhisperDetectionMode asrWhisperDetectionMode = (static_cast<AsrWhisperDetectionMode>(data.ReadInt32()));
     int32_t result = SetAsrWhisperDetectionMode(asrWhisperDetectionMode);
@@ -173,7 +173,7 @@ int AudioManagerStub::HandleSetAsrWhisperDetectionMode(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetAsrWhisperDetectionMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetAsrWhisperDetectionMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrWhisperDetectionMode asrWhisperDetectionMode = (static_cast<AsrWhisperDetectionMode>(data.ReadInt32()));
     int32_t ret = GetAsrWhisperDetectionMode(asrWhisperDetectionMode);
@@ -182,7 +182,7 @@ int AudioManagerStub::HandleGetAsrWhisperDetectionMode(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAsrVoiceControlMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAsrVoiceControlMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrVoiceControlMode asrVoiceControlMode = (static_cast<AsrVoiceControlMode>(data.ReadInt32()));
     bool on = data.ReadBool();
@@ -191,7 +191,7 @@ int AudioManagerStub::HandleSetAsrVoiceControlMode(MessageParcel &data, MessageP
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAsrVoiceMuteMode(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAsrVoiceMuteMode(MessageParcel& data, MessageParcel& reply)
 {
     AsrVoiceMuteMode asrVoiceMuteMode = (static_cast<AsrVoiceMuteMode>(data.ReadInt32()));
     bool on = data.ReadBool();
@@ -200,7 +200,7 @@ int AudioManagerStub::HandleSetAsrVoiceMuteMode(MessageParcel &data, MessageParc
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleIsWhispering(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleIsWhispering(MessageParcel& data, MessageParcel& reply)
 {
     const std::string key = data.ReadString();
     const std::string value = data.ReadString();
@@ -208,18 +208,18 @@ int AudioManagerStub::HandleIsWhispering(MessageParcel &data, MessageParcel &rep
     return result;
 }
 
-int AudioManagerStub::HandleGetEffectOffloadEnabled(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetEffectOffloadEnabled(MessageParcel& data, MessageParcel& reply)
 {
     bool result = GetEffectOffloadEnabled();
     return result;
 }
 
-int AudioManagerStub::HandleGetExtraAudioParameters(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetExtraAudioParameters(MessageParcel& data, MessageParcel& reply)
 {
     const std::string mainKey = data.ReadString();
     int32_t num = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(num >= 0 && num <= AUDIO_EXTRA_PARAMETERS_COUNT_UPPER_LIMIT,
-        AUDIO_ERR, "Get extra audio parameters failed");
+    CHECK_AND_RETURN_RET_LOG(
+        num >= 0 && num <= AUDIO_EXTRA_PARAMETERS_COUNT_UPPER_LIMIT, AUDIO_ERR, "Get extra audio parameters failed");
     std::vector<std::string> subKeys = {};
     for (int32_t i = 0; i < num; i++) {
         std::string subKey = data.ReadString();
@@ -237,13 +237,13 @@ int AudioManagerStub::HandleGetExtraAudioParameters(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetExtraAudioParameters(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetExtraAudioParameters(MessageParcel& data, MessageParcel& reply)
 {
     const std::string mainKey = data.ReadString();
     std::vector<std::pair<std::string, std::string>> audioParametersSubKVPairs;
     int32_t mapSize = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(mapSize >= 0 && mapSize <= AUDIO_EXTRA_PARAMETERS_COUNT_UPPER_LIMIT,
-        AUDIO_ERR, "Set extra audio parameters failed");
+    CHECK_AND_RETURN_RET_LOG(mapSize >= 0 && mapSize <= AUDIO_EXTRA_PARAMETERS_COUNT_UPPER_LIMIT, AUDIO_ERR,
+        "Set extra audio parameters failed");
     for (int32_t i = 0; i < mapSize; i++) {
         std::string subKey = data.ReadString();
         std::string value = data.ReadString();
@@ -254,7 +254,7 @@ int AudioManagerStub::HandleSetExtraAudioParameters(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetMicrophoneMute(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetMicrophoneMute(MessageParcel& data, MessageParcel& reply)
 {
     bool isMute = data.ReadBool();
     int32_t result = SetMicrophoneMute(isMute);
@@ -262,7 +262,7 @@ int AudioManagerStub::HandleSetMicrophoneMute(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAudioScene(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAudioScene(MessageParcel& data, MessageParcel& reply)
 {
     AudioScene audioScene = (static_cast<AudioScene>(data.ReadInt32()));
     std::vector<DeviceType> activeOutputDevices;
@@ -274,23 +274,23 @@ int AudioManagerStub::HandleSetAudioScene(MessageParcel &data, MessageParcel &re
         activeOutputDevices.push_back(deviceType);
     }
     DeviceType activeInputDevice = (static_cast<DeviceType>(data.ReadInt32()));
-    BluetoothOffloadState a2dpOffloadFlag =  static_cast<BluetoothOffloadState>(data.ReadInt32());
+    BluetoothOffloadState a2dpOffloadFlag = static_cast<BluetoothOffloadState>(data.ReadInt32());
     int32_t result = SetAudioScene(audioScene, activeOutputDevices, activeInputDevice, a2dpOffloadFlag);
     reply.WriteInt32(result);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleUpdateActiveDeviceRoute(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleUpdateActiveDeviceRoute(MessageParcel& data, MessageParcel& reply)
 {
     DeviceType type = static_cast<DeviceType>(data.ReadInt32());
     DeviceFlag flag = static_cast<DeviceFlag>(data.ReadInt32());
-    BluetoothOffloadState a2dpOffloadFlag =  static_cast<BluetoothOffloadState>(data.ReadInt32());
+    BluetoothOffloadState a2dpOffloadFlag = static_cast<BluetoothOffloadState>(data.ReadInt32());
     int32_t ret = UpdateActiveDeviceRoute(type, flag, a2dpOffloadFlag);
     reply.WriteInt32(ret);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleUpdateActiveDevicesRoute(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleUpdateActiveDevicesRoute(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<std::pair<DeviceType, DeviceFlag>> activeDevices;
     int32_t vecSize = data.ReadInt32();
@@ -301,13 +301,13 @@ int AudioManagerStub::HandleUpdateActiveDevicesRoute(MessageParcel &data, Messag
         DeviceFlag deviceFlag = (static_cast<DeviceFlag>(data.ReadInt32()));
         activeDevices.push_back(std::make_pair(deviceType, deviceFlag));
     }
-    BluetoothOffloadState a2dpOffloadFlag =  static_cast<BluetoothOffloadState>(data.ReadInt32());
+    BluetoothOffloadState a2dpOffloadFlag = static_cast<BluetoothOffloadState>(data.ReadInt32());
     int32_t ret = UpdateActiveDevicesRoute(activeDevices, a2dpOffloadFlag);
     reply.WriteInt32(ret);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleDualToneState(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleDualToneState(MessageParcel& data, MessageParcel& reply)
 {
     bool enable = data.ReadBool();
     int32_t sessionId = data.ReadInt32();
@@ -317,7 +317,7 @@ int AudioManagerStub::HandleDualToneState(MessageParcel &data, MessageParcel &re
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetTransactionId(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetTransactionId(MessageParcel& data, MessageParcel& reply)
 {
     DeviceType deviceType = (static_cast<DeviceType>(data.ReadInt32()));
     DeviceRole deviceRole = (static_cast<DeviceRole>(data.ReadInt32()));
@@ -326,7 +326,7 @@ int AudioManagerStub::HandleGetTransactionId(MessageParcel &data, MessageParcel 
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetParameterCallback(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetParameterCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, AUDIO_ERR, "SET_PARAMETER_CALLBACK obj is null");
@@ -335,7 +335,7 @@ int AudioManagerStub::HandleSetParameterCallback(MessageParcel &data, MessagePar
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetRemoteAudioParameter(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetRemoteAudioParameter(MessageParcel& data, MessageParcel& reply)
 {
     const std::string networkId = data.ReadString();
     AudioParamKey key = static_cast<AudioParamKey>(data.ReadInt32());
@@ -345,7 +345,7 @@ int AudioManagerStub::HandleGetRemoteAudioParameter(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetRemoteAudioParameter(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetRemoteAudioParameter(MessageParcel& data, MessageParcel& reply)
 {
     const std::string networkId = data.ReadString();
     AudioParamKey key = static_cast<AudioParamKey>(data.ReadInt32());
@@ -355,7 +355,7 @@ int AudioManagerStub::HandleSetRemoteAudioParameter(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleNotifyDeviceInfo(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleNotifyDeviceInfo(MessageParcel& data, MessageParcel& reply)
 {
     const std::string networkId = data.ReadString();
     const bool connected = data.ReadBool();
@@ -363,7 +363,7 @@ int AudioManagerStub::HandleNotifyDeviceInfo(MessageParcel &data, MessageParcel 
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleCheckRemoteDeviceState(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleCheckRemoteDeviceState(MessageParcel& data, MessageParcel& reply)
 {
     std::string networkId = data.ReadString();
     DeviceRole deviceRole = static_cast<DeviceRole>(data.ReadInt32());
@@ -373,7 +373,7 @@ int AudioManagerStub::HandleCheckRemoteDeviceState(MessageParcel &data, MessageP
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetVoiceVolume(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetVoiceVolume(MessageParcel& data, MessageParcel& reply)
 {
     const float volume = data.ReadFloat();
     int32_t result = SetVoiceVolume(volume);
@@ -381,40 +381,40 @@ int AudioManagerStub::HandleSetVoiceVolume(MessageParcel &data, MessageParcel &r
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAudioMonoState(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAudioMonoState(MessageParcel& data, MessageParcel& reply)
 {
     bool audioMonoState = data.ReadBool();
     SetAudioMonoState(audioMonoState);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetAudioBalanceValue(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetAudioBalanceValue(MessageParcel& data, MessageParcel& reply)
 {
     float audioBalanceValue = data.ReadFloat();
     SetAudioBalanceValue(audioBalanceValue);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleCreateAudioProcess(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleCreateAudioProcess(MessageParcel& data, MessageParcel& reply)
 {
     AudioProcessConfig config;
     ProcessConfig::ReadConfigFromParcel(config, data);
     sptr<IRemoteObject> process = CreateAudioProcess(config);
-    CHECK_AND_RETURN_RET_LOG(process != nullptr, AUDIO_ERR,
-        "CREATE_AUDIOPROCESS AudioManagerStub CreateAudioProcess failed");
+    CHECK_AND_RETURN_RET_LOG(
+        process != nullptr, AUDIO_ERR, "CREATE_AUDIOPROCESS AudioManagerStub CreateAudioProcess failed");
     reply.WriteRemoteObject(process);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleLoadAudioEffectLibraries(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleLoadAudioEffectLibraries(MessageParcel& data, MessageParcel& reply)
 {
     vector<Library> libList = {};
     vector<Effect> effectList = {};
     int32_t countLib = data.ReadInt32();
     int32_t countEff = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG((countLib >= 0) && (countLib <= AUDIO_EFFECT_COUNT_UPPER_LIMIT) &&
-        (countEff >= 0) && (countEff <= AUDIO_EFFECT_COUNT_UPPER_LIMIT), AUDIO_ERR,
-        "LOAD_AUDIO_EFFECT_LIBRARIES read data failed");
+    CHECK_AND_RETURN_RET_LOG((countLib >= 0) && (countLib <= AUDIO_EFFECT_COUNT_UPPER_LIMIT) && (countEff >= 0) &&
+                                 (countEff <= AUDIO_EFFECT_COUNT_UPPER_LIMIT),
+        AUDIO_ERR, "LOAD_AUDIO_EFFECT_LIBRARIES read data failed");
     LoadEffectLibrariesReadData(libList, effectList, data, countLib, countEff);
     if (countLib > 0) {
         // load lib and reply success list
@@ -426,7 +426,7 @@ int AudioManagerStub::HandleLoadAudioEffectLibraries(MessageParcel &data, Messag
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleRequestThreadPriority(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleRequestThreadPriority(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t tid = data.ReadUint32();
     string bundleName = data.ReadString();
@@ -434,22 +434,22 @@ int AudioManagerStub::HandleRequestThreadPriority(MessageParcel &data, MessagePa
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleCreateAudioEffectChainManager(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleCreateAudioEffectChainManager(MessageParcel& data, MessageParcel& reply)
 {
     int32_t i;
     vector<EffectChain> effectChains = {};
     vector<int32_t> countEffect = {};
     int32_t countChains = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(countChains >= 0 && countChains <= AUDIO_EFFECT_CHAIN_COUNT_UPPER_LIMIT,
-        AUDIO_ERR, "Create audio effect chain manager failed, please check log");
+    CHECK_AND_RETURN_RET_LOG(countChains >= 0 && countChains <= AUDIO_EFFECT_CHAIN_COUNT_UPPER_LIMIT, AUDIO_ERR,
+        "Create audio effect chain manager failed, please check log");
     for (i = 0; i < countChains; i++) {
         int32_t count = data.ReadInt32();
-        CHECK_AND_RETURN_RET_LOG(count >= 0 && count <= AUDIO_EFFECT_COUNT_PER_CHAIN_UPPER_LIMIT,
-            AUDIO_ERR, "Create audio effect chain manager failed, please check log");
+        CHECK_AND_RETURN_RET_LOG(count >= 0 && count <= AUDIO_EFFECT_COUNT_PER_CHAIN_UPPER_LIMIT, AUDIO_ERR,
+            "Create audio effect chain manager failed, please check log");
         countEffect.emplace_back(count);
     }
 
-    for (int32_t count: countEffect) {
+    for (int32_t count : countEffect) {
         EffectChain effectChain;
         effectChain.name = data.ReadString();
         for (i = 0; i < count; i++) {
@@ -460,8 +460,8 @@ int AudioManagerStub::HandleCreateAudioEffectChainManager(MessageParcel &data, M
 
     unordered_map<string, string> sceneTypeToEffectChainNameMap;
     int32_t mapSize = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(mapSize >= 0 && mapSize <= AUDIO_EFFECT_CHAIN_CONFIG_UPPER_LIMIT,
-        AUDIO_ERR, "Create audio effect chain manager failed, please check log");
+    CHECK_AND_RETURN_RET_LOG(mapSize >= 0 && mapSize <= AUDIO_EFFECT_CHAIN_CONFIG_UPPER_LIMIT, AUDIO_ERR,
+        "Create audio effect chain manager failed, please check log");
     for (i = 0; i < mapSize; i++) {
         string key = data.ReadString();
         string value = data.ReadString();
@@ -470,22 +470,21 @@ int AudioManagerStub::HandleCreateAudioEffectChainManager(MessageParcel &data, M
 
     unordered_map<string, string> sceneTypeToEnhanceChainNameMap;
     mapSize = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(mapSize >= 0 && mapSize <= AUDIO_EFFECT_CHAIN_CONFIG_UPPER_LIMIT,
-        AUDIO_ERR, "Create audio enhance chain manager failed, please check log");
+    CHECK_AND_RETURN_RET_LOG(mapSize >= 0 && mapSize <= AUDIO_EFFECT_CHAIN_CONFIG_UPPER_LIMIT, AUDIO_ERR,
+        "Create audio enhance chain manager failed, please check log");
     for (i = 0; i < mapSize; i++) {
         string key = data.ReadString();
         string value = data.ReadString();
         sceneTypeToEnhanceChainNameMap[key] = value;
     }
 
-    bool createSuccess = CreateEffectChainManager(effectChains, sceneTypeToEffectChainNameMap,
-        sceneTypeToEnhanceChainNameMap);
-    CHECK_AND_RETURN_RET_LOG(createSuccess, AUDIO_ERR,
-        "Create audio effect chain manager failed, please check log");
+    bool createSuccess =
+        CreateEffectChainManager(effectChains, sceneTypeToEffectChainNameMap, sceneTypeToEnhanceChainNameMap);
+    CHECK_AND_RETURN_RET_LOG(createSuccess, AUDIO_ERR, "Create audio effect chain manager failed, please check log");
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetOutputDeviceSink(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetOutputDeviceSink(MessageParcel& data, MessageParcel& reply)
 {
     int32_t deviceType = data.ReadInt32();
     CHECK_AND_RETURN_RET_LOG(deviceType >= DEVICE_TYPE_NONE && deviceType <= DEVICE_TYPE_MAX, AUDIO_ERR,
@@ -495,19 +494,19 @@ int AudioManagerStub::HandleSetOutputDeviceSink(MessageParcel &data, MessageParc
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleCreatePlaybackCapturerManager(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleCreatePlaybackCapturerManager(MessageParcel& data, MessageParcel& reply)
 {
     bool ret = CreatePlaybackCapturerManager();
     reply.WriteBool(ret);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetSupportStreamUsage(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetSupportStreamUsage(MessageParcel& data, MessageParcel& reply)
 {
     vector<int32_t> usage;
     size_t cnt = static_cast<size_t>(data.ReadInt32());
-    CHECK_AND_RETURN_RET_LOG(cnt <= AUDIO_SUPPORTED_STREAM_USAGES.size(), AUDIO_ERR,
-        "Set support stream usage failed, please check");
+    CHECK_AND_RETURN_RET_LOG(
+        cnt <= AUDIO_SUPPORTED_STREAM_USAGES.size(), AUDIO_ERR, "Set support stream usage failed, please check");
     for (size_t i = 0; i < cnt; i++) {
         int32_t tmp_usage = data.ReadInt32();
         if (find(AUDIO_SUPPORTED_STREAM_USAGES.begin(), AUDIO_SUPPORTED_STREAM_USAGES.end(), tmp_usage) ==
@@ -521,7 +520,7 @@ int AudioManagerStub::HandleSetSupportStreamUsage(MessageParcel &data, MessagePa
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleRegiestPolicyProvider(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleRegiestPolicyProvider(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, AUDIO_ERR, "obj is null");
@@ -530,17 +529,16 @@ int AudioManagerStub::HandleRegiestPolicyProvider(MessageParcel &data, MessagePa
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetWakeupSourceCallback(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetWakeupSourceCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, AUDIO_ERR,
-        "SET_WAKEUP_CLOSE_CALLBACK obj is null");
+    CHECK_AND_RETURN_RET_LOG(object != nullptr, AUDIO_ERR, "SET_WAKEUP_CLOSE_CALLBACK obj is null");
     int32_t result = SetWakeupSourceCallback(object);
     reply.WriteInt32(result);
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetCaptureSilentState(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetCaptureSilentState(MessageParcel& data, MessageParcel& reply)
 {
     bool state = false;
     int32_t flag = data.ReadInt32();
@@ -552,7 +550,7 @@ int AudioManagerStub::HandleSetCaptureSilentState(MessageParcel &data, MessagePa
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleUpdateSpatializationState(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleUpdateSpatializationState(MessageParcel& data, MessageParcel& reply)
 {
     AudioSpatializationState spatializationState;
     spatializationState.spatializationEnabled = data.ReadBool();
@@ -570,7 +568,7 @@ int AudioManagerStub::HandleUpdateSpatialDeviceType(MessageParcel& data, Message
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleOffloadSetVolume(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleOffloadSetVolume(MessageParcel& data, MessageParcel& reply)
 {
     const float volume = data.ReadFloat();
     int32_t result = OffloadSetVolume(volume);
@@ -578,7 +576,7 @@ int AudioManagerStub::HandleOffloadSetVolume(MessageParcel &data, MessageParcel 
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleNotifyStreamVolumeChanged(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleNotifyStreamVolumeChanged(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamType type = static_cast<AudioStreamType>(data.ReadInt32());
     float volume = data.ReadFloat();
@@ -588,7 +586,7 @@ int AudioManagerStub::HandleNotifyStreamVolumeChanged(MessageParcel &data, Messa
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetSpatializationSceneType(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetSpatializationSceneType(MessageParcel& data, MessageParcel& reply)
 {
     AudioSpatializationSceneType spatializationSceneType = static_cast<AudioSpatializationSceneType>(data.ReadInt32());
     int32_t ret = SetSpatializationSceneType(spatializationSceneType);
@@ -596,7 +594,7 @@ int AudioManagerStub::HandleSetSpatializationSceneType(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleResetRouteForDisconnect(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleResetRouteForDisconnect(MessageParcel& data, MessageParcel& reply)
 {
     DeviceType deviceType = static_cast<DeviceType>(data.ReadInt32());
     int32_t ret = ResetRouteForDisconnect(deviceType);
@@ -604,7 +602,7 @@ int AudioManagerStub::HandleResetRouteForDisconnect(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetEffectLatency(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetEffectLatency(MessageParcel& data, MessageParcel& reply)
 {
     string sessionId = data.ReadString();
     uint32_t ret = GetEffectLatency(sessionId);
@@ -612,7 +610,7 @@ int AudioManagerStub::HandleGetEffectLatency(MessageParcel &data, MessageParcel 
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleGetMaxAmplitude(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleGetMaxAmplitude(MessageParcel& data, MessageParcel& reply)
 {
     bool isOutputDevice = data.ReadBool();
     int32_t deviceType = data.ReadInt32();
@@ -621,13 +619,13 @@ int AudioManagerStub::HandleGetMaxAmplitude(MessageParcel &data, MessageParcel &
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleResetAudioEndpoint(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleResetAudioEndpoint(MessageParcel& data, MessageParcel& reply)
 {
     ResetAudioEndpoint();
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSuspendRenderSink(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSuspendRenderSink(MessageParcel& data, MessageParcel& reply)
 {
     std::string sinkName = data.ReadString();
     int32_t ret = SuspendRenderSink(sinkName);
@@ -635,7 +633,7 @@ int AudioManagerStub::HandleSuspendRenderSink(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleRestoreRenderSink(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleRestoreRenderSink(MessageParcel& data, MessageParcel& reply)
 {
     std::string sinkName = data.ReadString();
     int32_t ret = RestoreRenderSink(sinkName);
@@ -643,7 +641,7 @@ int AudioManagerStub::HandleRestoreRenderSink(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleUpdateLatencyTimestamp(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleUpdateLatencyTimestamp(MessageParcel& data, MessageParcel& reply)
 {
     std::string timestamp = data.ReadString();
     bool isRenderer = data.ReadBool();
@@ -651,14 +649,14 @@ int AudioManagerStub::HandleUpdateLatencyTimestamp(MessageParcel &data, MessageP
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetRotationToEffect(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetRotationToEffect(MessageParcel& data, MessageParcel& reply)
 {
     SetRotationToEffect(data.ReadUint32());
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleFourthPartCode(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int AudioManagerStub::HandleFourthPartCode(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     switch (code) {
         case static_cast<uint32_t>(AudioServerInterfaceCode::GET_ASR_NOISE_SUPPRESSION_MODE):
@@ -693,8 +691,8 @@ int AudioManagerStub::HandleFourthPartCode(uint32_t code, MessageParcel &data, M
     }
 }
 
-int AudioManagerStub::HandleThirdPartCode(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int AudioManagerStub::HandleThirdPartCode(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     switch (code) {
         case static_cast<uint32_t>(AudioServerInterfaceCode::NOTIFY_STREAM_VOLUME_CHANGED):
@@ -722,8 +720,8 @@ int AudioManagerStub::HandleThirdPartCode(uint32_t code, MessageParcel &data, Me
     }
 }
 
-int AudioManagerStub::HandleSecondPartCode(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int AudioManagerStub::HandleSecondPartCode(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     switch (code) {
         case static_cast<uint32_t>(AudioServerInterfaceCode::CHECK_REMOTE_DEVICE_STATE):
@@ -765,10 +763,9 @@ int AudioManagerStub::HandleSecondPartCode(uint32_t code, MessageParcel &data, M
     }
 }
 
-int AudioManagerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int AudioManagerStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(),
-        -1, "ReadInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), -1, "ReadInterfaceToken failed");
     Trace trace(code >= codeNums ? "invalid audio server code!" : g_audioServerCodeStrs[code]);
     if (code <= static_cast<uint32_t>(AudioServerInterfaceCode::AUDIO_SERVER_CODE_MAX)) {
         switch (code) {
@@ -808,19 +805,19 @@ int AudioManagerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Messag
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int AudioManagerStub::HandleLoadHdiEffectModel(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleLoadHdiEffectModel(MessageParcel& data, MessageParcel& reply)
 {
     LoadHdiEffectModel();
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleUpdateEffectBtOffloadSupported(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleUpdateEffectBtOffloadSupported(MessageParcel& data, MessageParcel& reply)
 {
     UpdateEffectBtOffloadSupported(data.ReadBool());
     return AUDIO_OK;
 }
 
-int AudioManagerStub::HandleSetSinkMuteForSwitchDevice(MessageParcel &data, MessageParcel &reply)
+int AudioManagerStub::HandleSetSinkMuteForSwitchDevice(MessageParcel& data, MessageParcel& reply)
 {
     const std::string deviceClass = data.ReadString();
     int32_t duration = data.ReadInt32();

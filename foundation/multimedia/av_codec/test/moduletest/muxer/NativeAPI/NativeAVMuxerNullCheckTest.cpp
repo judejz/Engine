@@ -22,29 +22,27 @@ using namespace testing::ext;
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
-
 namespace {
-    class NativeAVMuxerNullCheckTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeAVMuxerNullCheckTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeAVMuxerNullCheckTest::SetUpTestCase() {}
-    void NativeAVMuxerNullCheckTest::TearDownTestCase() {}
-    void NativeAVMuxerNullCheckTest::SetUp() {}
-    void NativeAVMuxerNullCheckTest::TearDown() {}
+void NativeAVMuxerNullCheckTest::SetUpTestCase() {}
+void NativeAVMuxerNullCheckTest::TearDownTestCase() {}
+void NativeAVMuxerNullCheckTest::SetUp() {}
+void NativeAVMuxerNullCheckTest::TearDown() {}
 
-    constexpr int64_t BITRATE = 32000;
-    constexpr int32_t CODEC_CONFIG = 100;
-    constexpr int32_t CHANNEL_COUNT = 1;
-    constexpr int32_t SAMPLE_RATE = 48000;
-    constexpr int32_t PROFILE = 0;
-    constexpr int32_t INFO_SIZE = 100;
-}
-
+constexpr int64_t BITRATE = 32000;
+constexpr int32_t CODEC_CONFIG = 100;
+constexpr int32_t CHANNEL_COUNT = 1;
+constexpr int32_t SAMPLE_RATE = 48000;
+constexpr int32_t PROFILE = 0;
+constexpr int32_t INFO_SIZE = 100;
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_001
@@ -66,7 +64,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_001, 
     muxerDemo->NativeDestroy(handle);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_002
@@ -101,7 +98,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_002, 
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_003
  * @tc.name      : OH_AVMuxer_AddTrack - trackId check
@@ -132,7 +128,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_003, 
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_004
  * @tc.name      : OH_AVMuxer_AddTrack - trackFormat check
@@ -155,7 +150,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_004, 
     muxerDemo->NativeDestroy(handle);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_005
@@ -192,7 +186,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_005, 
     OH_AVFormat_Destroy(trackFormat);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_006
@@ -242,7 +235,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_006, 
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_007
  * @tc.name      : OH_AVMuxer_WriteSampleBuffer - sampleBuffer check
@@ -288,7 +280,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_007, 
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_008
  * @tc.name      : OH_AVMuxer_Stop - muxer check
@@ -327,7 +318,6 @@ HWTEST_F(NativeAVMuxerNullCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_008, 
     OH_AVFormat_Destroy(trackFormat);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_NULL_CHECK_009

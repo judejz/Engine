@@ -26,13 +26,13 @@ namespace MMI {
 namespace {
 std::mutex mutex_;
 } // namespace
-void JsInputDeviceManager::RegisterDevListener(napi_env env, const std::string &type, napi_value handle)
+void JsInputDeviceManager::RegisterDevListener(napi_env env, const std::string& type, napi_value handle)
 {
     CALL_DEBUG_ENTER;
     AddListener(env, type, handle);
 }
 
-void JsInputDeviceManager::UnregisterDevListener(napi_env env, const std::string &type, napi_value handle)
+void JsInputDeviceManager::UnregisterDevListener(napi_env env, const std::string& type, napi_value handle)
 {
     CALL_DEBUG_ENTER;
     RemoveListener(env, type, handle);
@@ -60,8 +60,8 @@ napi_value JsInputDeviceManager::GetDevice(napi_env env, int32_t id, napi_value 
     return ret;
 }
 
-napi_value JsInputDeviceManager::SupportKeys(napi_env env, int32_t id, std::vector<int32_t> &keyCodes,
-    napi_value handle)
+napi_value JsInputDeviceManager::SupportKeys(
+    napi_env env, int32_t id, std::vector<int32_t>& keyCodes, napi_value handle)
 {
     CALL_DEBUG_ENTER;
     sptr<JsUtil::CallbackInfo> cb = new (std::nothrow) JsUtil::CallbackInfo();
@@ -75,7 +75,7 @@ napi_value JsInputDeviceManager::SupportKeys(napi_env env, int32_t id, std::vect
     return ret;
 }
 
-void JsInputDeviceManager::SupportKeysSyncCallback(napi_env env, napi_value* result, std::vector<bool> &isSupported)
+void JsInputDeviceManager::SupportKeysSyncCallback(napi_env env, napi_value* result, std::vector<bool>& isSupported)
 {
     CALL_DEBUG_ENTER;
     napi_create_array(env, &(*result));
@@ -86,7 +86,7 @@ void JsInputDeviceManager::SupportKeysSyncCallback(napi_env env, napi_value* res
     }
 }
 
-napi_value JsInputDeviceManager::SupportKeysSync(napi_env env, int32_t id, std::vector<int32_t> &keyCodes)
+napi_value JsInputDeviceManager::SupportKeysSync(napi_env env, int32_t id, std::vector<int32_t>& keyCodes)
 {
     CALL_DEBUG_ENTER;
     napi_value result = nullptr;
@@ -158,8 +158,8 @@ napi_value JsInputDeviceManager::GetDeviceInfo(napi_env env, int32_t id, napi_va
     return ret;
 }
 
-void JsInputDeviceManager::GetDeviceInfoSyncCallback(napi_env env, napi_value* result, sptr<JsUtil::CallbackInfo> cb,
-    std::shared_ptr<InputDevice> inputDevice)
+void JsInputDeviceManager::GetDeviceInfoSyncCallback(
+    napi_env env, napi_value* result, sptr<JsUtil::CallbackInfo> cb, std::shared_ptr<InputDevice> inputDevice)
 {
     CALL_DEBUG_ENTER;
     auto status = napi_create_object(env, &(*result));

@@ -32,7 +32,7 @@ struct DataStreamBuffer {
     // Out: output a pointer containing a data buffer.
     // the buffer is managed by SourceStream, and the user does not need to alloc for a buffer himself.
     // and the buffer is guaranteed to remain valid until the next operation on the SourceStream object.
-    const uint8_t *inputStreamBuffer = nullptr;
+    const uint8_t* inputStreamBuffer = nullptr;
     // Out: output buffer size.
     uint32_t bufferSize = 0;
     // Out: output actual valid data size in the buffer.
@@ -42,16 +42,16 @@ struct DataStreamBuffer {
 class InputDataStream : NoCopyable {
 public:
     // extracts desiredSize bytes from the InputDataStream.
-    virtual bool Read(uint32_t desiredSize, DataStreamBuffer &outData) = 0;
+    virtual bool Read(uint32_t desiredSize, DataStreamBuffer& outData) = 0;
 
     // need to copy desiredSize bytes from the InputDataStream to outBuffer.
-    virtual bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) = 0;
+    virtual bool Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) = 0;
 
     // output the remaining data in the InputDataStream, without extracting it.
-    virtual bool Peek(uint32_t desiredSize, DataStreamBuffer &outData) = 0;
+    virtual bool Peek(uint32_t desiredSize, DataStreamBuffer& outData) = 0;
 
     // need to copy desiredSize bytes from the InputDataStream to outBuffer and without extracting it.
-    virtual bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) = 0;
+    virtual bool Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) = 0;
 
     // get the position of the current byte in the InputDataStream.
     virtual uint32_t Tell() = 0;
@@ -66,13 +66,13 @@ public:
     }
 
     // get raw pointer for BUFFER TYPE
-    virtual uint8_t *GetDataPtr()
+    virtual uint8_t* GetDataPtr()
     {
         return nullptr;
     }
 
     // get raw pointer mmap populate for FILE TYPE
-    virtual uint8_t *GetDataPtr(bool populate)
+    virtual uint8_t* GetDataPtr(bool populate)
     {
         return nullptr;
     }

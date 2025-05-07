@@ -45,9 +45,8 @@ const std::unordered_map<std::string, JsonRectType> CREATE_JSON_JSON_VALUE_RECT_
 };
 
 using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const ShapeComposedElement&)>;
-const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP {
-    { "strokeDashArray", [](const ShapeComposedElement& inspector) { return inspector.GetStrokeDashArray(); } }
-};
+const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP { { "strokeDashArray",
+    [](const ShapeComposedElement& inspector) { return inspector.GetStrokeDashArray(); } } };
 
 using JsonPointType = std::function<std::unique_ptr<JsonValue>(const ShapeComposedElement&)>;
 const std::unordered_map<std::string, JsonPointType> CREATE_JSON_JSON_VALUE_POINT_MAP {
@@ -56,9 +55,8 @@ const std::unordered_map<std::string, JsonPointType> CREATE_JSON_JSON_VALUE_POIN
 };
 
 using JsonPointsType = std::function<std::unique_ptr<JsonValue>(const ShapeComposedElement&)>;
-const std::unordered_map<std::string, JsonPointsType> CREATE_JSON_JSON_VALUE_POINTS_MAP {
-    { "points", [](const ShapeComposedElement& inspector) { return inspector.GetPointsArray(); } }
-};
+const std::unordered_map<std::string, JsonPointsType> CREATE_JSON_JSON_VALUE_POINTS_MAP { { "points",
+    [](const ShapeComposedElement& inspector) { return inspector.GetPointsArray(); } } };
 
 } // namespace
 
@@ -256,10 +254,8 @@ std::unique_ptr<JsonValue> ShapeComposedElement::GetRadiusArray() const
         jsonRadiusArray->Put("0", 0);
         return jsonRadiusArray;
     }
-    std::vector<Radius> rads = {
-        render->GetTopLeftRadius(), render->GetTopRightRadius(), render->GetBottomLeftRadius(),
-        render->GetBottomRightRadius()
-    };
+    std::vector<Radius> rads = { render->GetTopLeftRadius(), render->GetTopRightRadius(), render->GetBottomLeftRadius(),
+        render->GetBottomRightRadius() };
     for (size_t i = 0; i < rads.size(); i++) {
         auto jsonObject = JsonUtil::CreateArray(true);
         jsonObject->Put("0", rads[i].GetX().Value());

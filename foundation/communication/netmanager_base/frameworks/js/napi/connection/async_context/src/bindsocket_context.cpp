@@ -21,12 +21,11 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetManagerStandard {
-BindSocketContext::BindSocketContext(napi_env env, EventManager *manager)
+BindSocketContext::BindSocketContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager), netId_(0), socketFd_(0)
-{
-}
+{}
 
-void BindSocketContext::ParseParams(napi_value *params, size_t paramsCount)
+void BindSocketContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         SetErrorCode(NETMANAGER_ERR_PARAMETER_ERROR);
@@ -47,7 +46,7 @@ void BindSocketContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool BindSocketContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool BindSocketContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object) {
@@ -60,7 +59,7 @@ bool BindSocketContext::CheckParamsType(napi_value *params, size_t paramsCount)
 
     if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
+            NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
             return true;
         }
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {

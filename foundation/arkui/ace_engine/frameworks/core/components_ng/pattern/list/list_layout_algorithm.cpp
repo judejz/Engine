@@ -173,7 +173,7 @@ void ListLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 
     // In the secondary layout scenario, the previous contentMainSize_ is used as the next prevContentMainSize_.
     prevContentMainSize_ = contentMainSize_;
-    
+
     auto crossSize = contentIdealSize.CrossSize(axis_);
     if (crossSize.has_value() && GreaterOrEqualToInfinity(crossSize.value())) {
         contentIdealSize.SetCrossSize(GetChildMaxCrossSize(layoutWrapper, axis_), axis_);
@@ -314,8 +314,8 @@ void ListLayoutAlgorithm::HandleJumpAuto(LayoutWrapper* layoutWrapper, int32_t s
             HandleJumpEnd(layoutWrapper);
         }
     } else if (jumpIndex <= startIndex) {
-        float mainLen = childrenSize_ ?
-            GetChildHeight(layoutWrapper, jumpIndex) : MeasureAndGetChildHeight(layoutWrapper, jumpIndex, false);
+        float mainLen = childrenSize_ ? GetChildHeight(layoutWrapper, jumpIndex)
+                                      : MeasureAndGetChildHeight(layoutWrapper, jumpIndex, false);
         if (GreatNotEqual(contentMainSize_ - contentStartOffset - contentEndOffset, mainLen)) {
             scrollAutoType_ = ScrollAutoType::START;
             if (jumpIndex_.has_value()) {
@@ -328,8 +328,8 @@ void ListLayoutAlgorithm::HandleJumpAuto(LayoutWrapper* layoutWrapper, int32_t s
             }
         }
     } else if (jumpIndex >= endIndex) {
-        float mainLen = childrenSize_ ?
-            GetChildHeight(layoutWrapper, jumpIndex) : MeasureAndGetChildHeight(layoutWrapper, jumpIndex, false);
+        float mainLen = childrenSize_ ? GetChildHeight(layoutWrapper, jumpIndex)
+                                      : MeasureAndGetChildHeight(layoutWrapper, jumpIndex, false);
         if (GreatOrEqual(mainLen, contentMainSize_ - contentStartOffset - contentEndOffset)) {
             scrollAutoType_ = ScrollAutoType::START;
             if (jumpIndex_.has_value()) {
@@ -351,8 +351,7 @@ void ListLayoutAlgorithm::HandleJumpCenter(LayoutWrapper* layoutWrapper)
     bool isGroup = wrapper && wrapper->GetHostTag() == V2::LIST_ITEM_GROUP_ETS_TAG;
     if (isGroup && jumpIndexInGroup_.has_value()) {
         int32_t indexInGroup = jumpIndexInGroup_.value();
-        auto listLayoutProperty =
-            AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
+        auto listLayoutProperty = AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
         SetListItemGroupParam(wrapper, index, 0.0f, true, listLayoutProperty, false);
         wrapper->Measure(GetGroupLayoutConstraint());
         itemPosition_[index] = GetListItemGroupPosition(wrapper, indexInGroup);
@@ -360,8 +359,8 @@ void ListLayoutAlgorithm::HandleJumpCenter(LayoutWrapper* layoutWrapper)
             LayoutForward(layoutWrapper, index + 1, GetEndPosition());
         }
     } else {
-        float mainLen = childrenSize_ ?
-            GetChildHeight(layoutWrapper, index) : MeasureAndGetChildHeight(layoutWrapper, index);
+        float mainLen =
+            childrenSize_ ? GetChildHeight(layoutWrapper, index) : MeasureAndGetChildHeight(layoutWrapper, index);
         float startPos = (contentMainSize_ - mainLen) / 2.0f;
         if (LessNotEqual(startPos, endMainPos_)) {
             LayoutForward(layoutWrapper, index, startPos);
@@ -381,8 +380,7 @@ void ListLayoutAlgorithm::HandleJumpStart(LayoutWrapper* layoutWrapper)
     bool isGroup = wrapper && wrapper->GetHostTag() == V2::LIST_ITEM_GROUP_ETS_TAG;
     if (isGroup && jumpIndexInGroup_.has_value()) {
         int32_t indexInGroup = jumpIndexInGroup_.value();
-        auto listLayoutProperty =
-            AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
+        auto listLayoutProperty = AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
         SetListItemGroupParam(wrapper, jumpIndex_.value(), 0.0f, true, listLayoutProperty, false);
         wrapper->Measure(GetGroupLayoutConstraint());
         itemPosition_[jumpIndex_.value()] = GetListItemGroupPosition(wrapper, indexInGroup);
@@ -403,25 +401,24 @@ void ListLayoutAlgorithm::HandleJumpEnd(LayoutWrapper* layoutWrapper)
     bool isGroup = wrapper && wrapper->GetHostTag() == V2::LIST_ITEM_GROUP_ETS_TAG;
     if (isGroup && jumpIndexInGroup_.has_value()) {
         int32_t indexInGroup = jumpIndexInGroup_.value();
-        auto listLayoutProperty =
-            AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
+        auto listLayoutProperty = AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
         SetListItemGroupParam(wrapper, jumpIndex_.value(), contentMainSize_, true, listLayoutProperty, false);
         wrapper->Measure(GetGroupLayoutConstraint());
         itemPosition_[jumpIndex_.value()] = GetListItemGroupPosition(wrapper, indexInGroup);
         if (GreatNotEqual(GetStartPosition(), startMainPos_)) {
             LayoutBackward(layoutWrapper, jumpIndex_.value() - 1, GetStartPosition());
         }
-        if (GetEndIndex() <= totalItemCount_ -1 && LessNotEqual(GetEndPosition(), endMainPos_)) {
+        if (GetEndIndex() <= totalItemCount_ - 1 && LessNotEqual(GetEndPosition(), endMainPos_)) {
             LayoutForward(layoutWrapper, GetEndIndex() + 1, GetEndPosition());
         }
     } else {
-        BeginLayoutBackward(contentMainSize_ - (IsScrollSnapAlignCenter(layoutWrapper) ? 0.0f : contentEndOffset_),
-            layoutWrapper);
+        BeginLayoutBackward(
+            contentMainSize_ - (IsScrollSnapAlignCenter(layoutWrapper) ? 0.0f : contentEndOffset_), layoutWrapper);
     }
 }
 
-bool ListLayoutAlgorithm::CheckNoNeedJumpListItem(LayoutWrapper* layoutWrapper,
-    float startPos, float endPos, int32_t startIndex, int32_t endIndex, int32_t jumpIndex)
+bool ListLayoutAlgorithm::CheckNoNeedJumpListItem(
+    LayoutWrapper* layoutWrapper, float startPos, float endPos, int32_t startIndex, int32_t endIndex, int32_t jumpIndex)
 {
     int32_t tempJumpIndex = jumpIndex;
     int32_t tempStartIndex = startIndex;
@@ -448,8 +445,8 @@ bool ListLayoutAlgorithm::CheckNoNeedJumpListItem(LayoutWrapper* layoutWrapper,
     return false;
 }
 
-bool ListLayoutAlgorithm::CheckNoNeedJumpListItemGroup(LayoutWrapper* layoutWrapper,
-    int32_t startIndex, int32_t endIndex, int32_t jumpIndex, float jumpIndexStartPos)
+bool ListLayoutAlgorithm::CheckNoNeedJumpListItemGroup(
+    LayoutWrapper* layoutWrapper, int32_t startIndex, int32_t endIndex, int32_t jumpIndex, float jumpIndexStartPos)
 {
     auto wrapper = layoutWrapper->GetOrCreateChildByIndex(jumpIndex);
     CHECK_NULL_RETURN(wrapper, true);
@@ -476,9 +473,9 @@ bool ListLayoutAlgorithm::CheckNoNeedJumpListItemGroup(LayoutWrapper* layoutWrap
         auto it = groupItemPosition.find(jumpIndexInGroup);
         if (it != groupItemPosition.end()) {
             auto topPos = jumpIndexStartPos + it->second.startPos -
-                (IsScrollSnapAlignCenter(layoutWrapper) ? 0.0f : contentStartOffset_);
+                          (IsScrollSnapAlignCenter(layoutWrapper) ? 0.0f : contentStartOffset_);
             auto bottomPos = jumpIndexStartPos + it->second.endPos +
-                (IsScrollSnapAlignCenter(layoutWrapper) ? 0.0f : contentEndOffset_);
+                             (IsScrollSnapAlignCenter(layoutWrapper) ? 0.0f : contentEndOffset_);
             if (JudgeInOfScreenScrollAutoType(wrapper, listLayoutProperty, topPos, bottomPos)) {
                 return true;
             }
@@ -489,9 +486,9 @@ bool ListLayoutAlgorithm::CheckNoNeedJumpListItemGroup(LayoutWrapper* layoutWrap
             scrollAutoType_ = ScrollAutoType::NOT_CHANGE;
             return true;
         }
-    } else  {
-        JudgeOutOfScreenScrollAutoType(wrapper, jumpIndex, listLayoutProperty, jumpIndexInGroup, jumpIndex,
-            startIndex, endIndex);
+    } else {
+        JudgeOutOfScreenScrollAutoType(
+            wrapper, jumpIndex, listLayoutProperty, jumpIndexInGroup, jumpIndex, startIndex, endIndex);
     }
     return false;
 }
@@ -515,12 +512,11 @@ bool ListLayoutAlgorithm::JudgeInOfScreenScrollAutoType(const RefPtr<LayoutWrapp
         footerMainSize = groupPattern->GetFooterMainSize();
     }
 
-    if (GreatOrEqual(topPos, startMainPos_ + headerMainSize) &&
-        LessOrEqual(bottomPos, endMainPos_ - footerMainSize)) {
+    if (GreatOrEqual(topPos, startMainPos_ + headerMainSize) && LessOrEqual(bottomPos, endMainPos_ - footerMainSize)) {
         scrollAutoType_ = ScrollAutoType::NOT_CHANGE;
         return true;
     } else if (NearEqual(topPos, startMainPos_ + headerMainSize) ||
-        NearEqual(bottomPos, endMainPos_ - footerMainSize)) {
+               NearEqual(bottomPos, endMainPos_ - footerMainSize)) {
         scrollAutoType_ = ScrollAutoType::NOT_CHANGE;
         return true;
     } else if (GreatOrEqual(std::abs(topPos - startMainPos_), std::abs(endMainPos_ - bottomPos))) {
@@ -533,8 +529,8 @@ bool ListLayoutAlgorithm::JudgeInOfScreenScrollAutoType(const RefPtr<LayoutWrapp
 }
 
 void ListLayoutAlgorithm::JudgeOutOfScreenScrollAutoType(const RefPtr<LayoutWrapper>& layoutWrapper, int32_t index,
-    const RefPtr<ListLayoutProperty>& layoutProperty, int32_t indexInGroup, int32_t judgeIndex,
-    int32_t startIndex, int32_t endIndex)
+    const RefPtr<ListLayoutProperty>& layoutProperty, int32_t indexInGroup, int32_t judgeIndex, int32_t startIndex,
+    int32_t endIndex)
 {
     SetListItemGroupParam(layoutWrapper, index, 0.0f, true, layoutProperty, false);
     layoutWrapper->Measure(childLayoutConstraint_);
@@ -556,8 +552,8 @@ void ListLayoutAlgorithm::JudgeOutOfScreenScrollAutoType(const RefPtr<LayoutWrap
     }
 }
 
-bool ListLayoutAlgorithm::NoNeedJump(LayoutWrapper* layoutWrapper, float startPos, float endPos,
-    int32_t startIndex, int32_t endIndex, int32_t jumpIndex, float jumpIndexStartPos)
+bool ListLayoutAlgorithm::NoNeedJump(LayoutWrapper* layoutWrapper, float startPos, float endPos, int32_t startIndex,
+    int32_t endIndex, int32_t jumpIndex, float jumpIndexStartPos)
 {
     auto wrapper = layoutWrapper->GetOrCreateChildByIndex(jumpIndex);
     CHECK_NULL_RETURN(wrapper, true);
@@ -573,15 +569,14 @@ bool ListLayoutAlgorithm::NoNeedJump(LayoutWrapper* layoutWrapper, float startPo
     return false;
 }
 
-float ListLayoutAlgorithm::MeasureAndGetChildHeight(LayoutWrapper* layoutWrapper, int32_t childIndex,
-    bool groupLayoutAll)
+float ListLayoutAlgorithm::MeasureAndGetChildHeight(
+    LayoutWrapper* layoutWrapper, int32_t childIndex, bool groupLayoutAll)
 {
     auto wrapper = layoutWrapper->GetOrCreateChildByIndex(childIndex);
     CHECK_NULL_RETURN(wrapper, 0.0f);
     bool isGroup = wrapper->GetHostTag() == V2::LIST_ITEM_GROUP_ETS_TAG;
     if (isGroup) {
-        auto listLayoutProperty =
-            AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
+        auto listLayoutProperty = AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
         // true: layout forward, 0.0f: layout start position.
         SetListItemGroupParam(wrapper, childIndex, 0.0f, true, listLayoutProperty, groupLayoutAll);
     }
@@ -666,11 +661,11 @@ bool ListLayoutAlgorithm::CheckJumpValid(LayoutWrapper* layoutWrapper)
     return true;
 }
 
-void ListLayoutAlgorithm::CheckAndMeasureStartItem(LayoutWrapper* layoutWrapper, int32_t startIndex,
-    float& startPos, bool isGroup, bool forwardLayout)
+void ListLayoutAlgorithm::CheckAndMeasureStartItem(
+    LayoutWrapper* layoutWrapper, int32_t startIndex, float& startPos, bool isGroup, bool forwardLayout)
 {
-    if (!isGroup || IsScrollSnapAlignCenter(layoutWrapper) ||
-        (forwardLayout && NonNegative(startPos)) || (!forwardLayout && LessOrEqual(startPos, prevContentMainSize_))) {
+    if (!isGroup || IsScrollSnapAlignCenter(layoutWrapper) || (forwardLayout && NonNegative(startPos)) ||
+        (!forwardLayout && LessOrEqual(startPos, prevContentMainSize_))) {
         return;
     }
     auto wrapper = layoutWrapper->GetOrCreateChildByIndex(startIndex);
@@ -760,7 +755,7 @@ void ListLayoutAlgorithm::MeasureList(LayoutWrapper* layoutWrapper)
         if (IsScrollSnapAlignCenter(layoutWrapper)) {
             midIndex = GetMidIndex(layoutWrapper, true);
             midItemMidPos = (itemPosition_[midIndex].startPos + itemPosition_[midIndex].endPos) / 2.0f -
-                prevContentMainSize_ / 2.0f + contentMainSize_ / 2.0f;
+                            prevContentMainSize_ / 2.0f + contentMainSize_ / 2.0f;
             midIndex = std::min(midIndex, totalItemCount_ - 1);
         } else if (scrollSnapAlign == V2::ScrollSnapAlign::START && pattern->GetScrollState() == ScrollState::IDLE) {
             auto res = GetSnapStartIndexAndPos();
@@ -815,14 +810,15 @@ void ListLayoutAlgorithm::MeasureList(LayoutWrapper* layoutWrapper)
         bool overScrollTop = startIndex == 0 && GreatNotEqual(startPos, contentStartOffset_);
         float midItemHeight = 0.0f;
         if (IsScrollSnapAlignCenter(layoutWrapper)) {
-            midItemHeight = childrenSize_ ?
-                GetChildHeight(layoutWrapper, midIndex) : MeasureAndGetChildHeight(layoutWrapper, midIndex);
+            midItemHeight = childrenSize_ ? GetChildHeight(layoutWrapper, midIndex)
+                                          : MeasureAndGetChildHeight(layoutWrapper, midIndex);
             startIndex = midIndex;
             endIndex = midIndex;
         }
         if ((NearZero(currentOffset_) || (!overScrollFeature_ && NonNegative(currentOffset_)) ||
-            (overScrollFeature_ && overScrollTop) || (canOverScroll_ &&
-            LessOrEqual(itemTotalSize, contentMainSize_ - contentStartOffset_ - contentEndOffset_))) &&
+                (overScrollFeature_ && overScrollTop) ||
+                (canOverScroll_ &&
+                    LessOrEqual(itemTotalSize, contentMainSize_ - contentStartOffset_ - contentEndOffset_))) &&
             !needLayoutBackward) {
             startIndex = GetLanesFloor(layoutWrapper, startIndex);
             if (overScrollTop && !canOverScroll_ && !overScrollFeature_) {
@@ -914,8 +910,8 @@ void ListLayoutAlgorithm::AdjustStartPosition(const RefPtr<LayoutWrapper>& layou
     startPos += itemGroup->GetAdjustReferenceDelta();
 }
 
-int32_t ListLayoutAlgorithm::LayoutALineForward(LayoutWrapper* layoutWrapper,
-    int32_t& currentIndex, float startPos, float& endPos)
+int32_t ListLayoutAlgorithm::LayoutALineForward(
+    LayoutWrapper* layoutWrapper, int32_t& currentIndex, float startPos, float& endPos)
 {
     if (currentIndex + 1 >= totalItemCount_) {
         return 0;
@@ -938,8 +934,8 @@ int32_t ListLayoutAlgorithm::LayoutALineForward(LayoutWrapper* layoutWrapper,
             ACE_SCOPED_TRACE("ListLayoutAlgorithm::MeasureListItem:%d, %f", currentIndex, startPos);
             wrapper->Measure(childLayoutConstraint_);
         }
-        float mainLen = childrenSize_ ? childrenSize_->GetChildSize(currentIndex) :
-            GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_);
+        float mainLen = childrenSize_ ? childrenSize_->GetChildSize(currentIndex)
+                                      : GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_);
         endPos = startPos + mainLen;
         itemPosition_[currentIndex] = { id, startPos, endPos, isGroup };
     } else {
@@ -954,8 +950,8 @@ int32_t ListLayoutAlgorithm::LayoutALineForward(LayoutWrapper* layoutWrapper,
     return 1;
 }
 
-int32_t ListLayoutAlgorithm::LayoutALineBackward(LayoutWrapper* layoutWrapper,
-    int32_t& currentIndex, float endPos, float& startPos)
+int32_t ListLayoutAlgorithm::LayoutALineBackward(
+    LayoutWrapper* layoutWrapper, int32_t& currentIndex, float endPos, float& startPos)
 {
     if (currentIndex - 1 < 0) {
         return 0;
@@ -975,8 +971,8 @@ int32_t ListLayoutAlgorithm::LayoutALineBackward(LayoutWrapper* layoutWrapper,
             ACE_SCOPED_TRACE("ListLayoutAlgorithm::MeasureListItem:%d, %f", currentIndex, endPos);
             wrapper->Measure(childLayoutConstraint_);
         }
-        float mainLen = childrenSize_ ? childrenSize_->GetChildSize(currentIndex) :
-            GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_);
+        float mainLen = childrenSize_ ? childrenSize_->GetChildSize(currentIndex)
+                                      : GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_);
         startPos = endPos - mainLen;
         itemPosition_[currentIndex] = { id, startPos, endPos, isGroup };
     } else {
@@ -995,8 +991,8 @@ void ListLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, int32_t st
 {
     float currentEndPos = startPos;
     float currentStartPos = 0.0f;
-    float endMainPos = overScrollFeature_ ?
-        std::max(startPos + contentMainSize_ - contentStartOffset_, endMainPos_) : endMainPos_;
+    float endMainPos =
+        overScrollFeature_ ? std::max(startPos + contentMainSize_ - contentStartOffset_, endMainPos_) : endMainPos_;
     layoutEndMainPos_ = endMainPos;
     if (forwardFeature_ && targetIndex_ && NonNegative(targetIndex_.value())) {
         endMainPos = Infinity<float>();
@@ -1027,7 +1023,7 @@ void ListLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, int32_t st
             auto pos = itemPosition_.rbegin();
             float chainDelta = chainOffsetFunc_ ? chainOffsetFunc_(pos->first) : 0.0f;
             if ((GreatNotEqual(pos->second.endPos + chainDelta, endMainPos) &&
-                GreatOrEqual(pos->second.startPos + chainDelta, endMainPos))) {
+                    GreatOrEqual(pos->second.startPos + chainDelta, endMainPos))) {
                 recycledItemPosition_.emplace(pos->first, pos->second);
                 itemPosition_.erase(pos->first);
             } else {
@@ -1084,8 +1080,8 @@ void ListLayoutAlgorithm::LayoutBackward(LayoutWrapper* layoutWrapper, int32_t e
 {
     float currentStartPos = endPos;
     float currentEndPos = 0.0f;
-    float startMainPos = overScrollFeature_ ?
-        std::min(endPos - contentMainSize_ + contentEndOffset_, startMainPos_) : startMainPos_;
+    float startMainPos =
+        overScrollFeature_ ? std::min(endPos - contentMainSize_ + contentEndOffset_, startMainPos_) : startMainPos_;
     layoutStartMainPos_ = startMainPos;
     if (backwardFeature_ && targetIndex_ && NonNegative(targetIndex_.value())) {
         startMainPos = -Infinity<float>();
@@ -1276,7 +1272,7 @@ void ListLayoutAlgorithm::FixPredictSnapOffsetAlignCenter()
         }
         predictEndPos = itemHeight / 2.0f - contentMainSize_ / 2.0f - spaceWidth_ / 2.0f;
     } else if (GreatNotEqual(
-        predictEndPos + contentMainSize_ / 2.0f, itemHeight * totalItemCount_ - itemHeight / 2.0f)) {
+                   predictEndPos + contentMainSize_ / 2.0f, itemHeight * totalItemCount_ - itemHeight / 2.0f)) {
         if (isSpringEffect_) {
             return;
         }
@@ -1293,7 +1289,7 @@ void ListLayoutAlgorithm::FixPredictSnapOffsetAlignCenter()
         if (LessNotEqual(predictEndPos, itemHeight / 2.0f - contentMainSize_ / 2.0f)) {
             predictEndPos = itemHeight / 2.0f - contentMainSize_ / 2.0f - spaceWidth_ / 2.0f;
         } else if (GreatNotEqual(
-            predictEndPos + contentMainSize_ / 2.0f, itemHeight * totalItemCount_ - itemHeight / 2.0f)) {
+                       predictEndPos + contentMainSize_ / 2.0f, itemHeight * totalItemCount_ - itemHeight / 2.0f)) {
             predictEndPos =
                 itemHeight * totalItemCount_ - itemHeight / 2.0f - contentMainSize_ / 2.0f - spaceWidth_ / 2.0f;
         }
@@ -1342,8 +1338,8 @@ void ListLayoutAlgorithm::FixPredictSnapOffsetAlignEnd()
     predictSnapEndPos_ = predictEndPos;
 }
 
-void ListLayoutAlgorithm::LayoutItem(RefPtr<LayoutWrapper>& wrapper, int32_t index, const ListItemInfo& pos,
-    int32_t& startIndex, float crossSize)
+void ListLayoutAlgorithm::LayoutItem(
+    RefPtr<LayoutWrapper>& wrapper, int32_t index, const ListItemInfo& pos, int32_t& startIndex, float crossSize)
 {
     CHECK_NULL_VOID(wrapper);
     auto offset = paddingOffset_;
@@ -1520,16 +1516,17 @@ void ListLayoutAlgorithm::OnSurfaceChanged(LayoutWrapper* layoutWrapper)
     }
 }
 
-void ListLayoutAlgorithm::SetListItemGroupJumpIndex(const RefPtr<ListItemGroupLayoutAlgorithm>& itemGroup,
-    bool forwardLayout, int32_t index)
+void ListLayoutAlgorithm::SetListItemGroupJumpIndex(
+    const RefPtr<ListItemGroupLayoutAlgorithm>& itemGroup, bool forwardLayout, int32_t index)
 {
     if (jumpIndex_.has_value() && jumpIndex_.value() == index) {
         if (!jumpIndexInGroup_.has_value()) {
             if (forwardLayout && (scrollAlign_ == ScrollAlign::START ||
-                (scrollAlign_ == ScrollAlign::AUTO && scrollAutoType_ == ScrollAutoType::START))) {
+                                     (scrollAlign_ == ScrollAlign::AUTO && scrollAutoType_ == ScrollAutoType::START))) {
                 jumpIndexInGroup_ = 0;
-            } else if (!forwardLayout && (scrollAlign_ == ScrollAlign::END ||
-                (scrollAlign_ == ScrollAlign::AUTO && scrollAutoType_ == ScrollAutoType::END))) {
+            } else if (!forwardLayout &&
+                       (scrollAlign_ == ScrollAlign::END ||
+                           (scrollAlign_ == ScrollAlign::AUTO && scrollAutoType_ == ScrollAutoType::END))) {
                 jumpIndexInGroup_ = LAST_ITEM;
             }
         }
@@ -1618,8 +1615,8 @@ void ListLayoutAlgorithm::SetListItemIndex(const RefPtr<LayoutWrapper>& layoutWr
     listItemGroup->SetIndexInList(index);
 }
 
-void ListLayoutAlgorithm::CheckListItemGroupRecycle(LayoutWrapper* layoutWrapper, int32_t index,
-    float referencePos, bool forwardLayout) const
+void ListLayoutAlgorithm::CheckListItemGroupRecycle(
+    LayoutWrapper* layoutWrapper, int32_t index, float referencePos, bool forwardLayout) const
 {
     if (targetIndex_.has_value()) {
         return;
@@ -1633,8 +1630,8 @@ void ListLayoutAlgorithm::CheckListItemGroupRecycle(LayoutWrapper* layoutWrapper
     itemGroup->CheckRecycle(wrapper, startMainPos_, endMainPos_, referencePos, forwardLayout);
 }
 
-void ListLayoutAlgorithm::AdjustPostionForListItemGroup(LayoutWrapper* layoutWrapper, Axis axis, int32_t index,
-    bool forwardLayout)
+void ListLayoutAlgorithm::AdjustPostionForListItemGroup(
+    LayoutWrapper* layoutWrapper, Axis axis, int32_t index, bool forwardLayout)
 {
     auto wrapper = layoutWrapper->GetOrCreateChildByIndex(index);
     CHECK_NULL_VOID(wrapper);
@@ -1643,11 +1640,11 @@ void ListLayoutAlgorithm::AdjustPostionForListItemGroup(LayoutWrapper* layoutWra
     auto itemGroup = AceType::DynamicCast<ListItemGroupLayoutAlgorithm>(algorithmWrapper->GetLayoutAlgorithm());
     CHECK_NULL_VOID(itemGroup);
     if (forwardLayout) {
-        itemGroup->SetListMainSize(startMainPos_, endMainPos_, itemPosition_[index].endPos, prevContentMainSize_,
-            !forwardLayout);
+        itemGroup->SetListMainSize(
+            startMainPos_, endMainPos_, itemPosition_[index].endPos, prevContentMainSize_, !forwardLayout);
     } else {
-        itemGroup->SetListMainSize(startMainPos_, endMainPos_, itemPosition_[index].startPos, prevContentMainSize_,
-            !forwardLayout);
+        itemGroup->SetListMainSize(
+            startMainPos_, endMainPos_, itemPosition_[index].startPos, prevContentMainSize_, !forwardLayout);
     }
     itemGroup->SetScrollAlign(ScrollAlign::NONE);
     wrapper->Measure(GetGroupLayoutConstraint());
@@ -1688,8 +1685,8 @@ int32_t ListLayoutAlgorithm::GetMidIndex(LayoutWrapper* layoutWrapper, bool useP
         GreatNotEqual(GetStartPosition(), contentStartOffset_)) {
         midPos = GetStartPosition() + contentSize / 2.0f - contentStartOffset_;
     } else if (GetEndIndex() == totalItemCount_ - 1 && !IsScrollSnapAlignCenter(layoutWrapper) &&
-        LessNotEqual(GetEndPosition(), contentMainSize_ - contentEndOffset_) &&
-        (GetStartIndex() != 0 || !NearEqual(GetStartPosition(), startMainPos_))) {
+               LessNotEqual(GetEndPosition(), contentMainSize_ - contentEndOffset_) &&
+               (GetStartIndex() != 0 || !NearEqual(GetStartPosition(), startMainPos_))) {
         midPos = GetEndPosition() - contentSize / 2.0f + contentEndOffset_;
     }
     for (auto& pos : itemPosition_) {
@@ -1709,8 +1706,8 @@ void ListLayoutAlgorithm::SyncGeometry(RefPtr<LayoutWrapper>& wrapper)
     host->ResetLayoutAlgorithm();
 }
 
-bool ListLayoutAlgorithm::LayoutCachedALine(LayoutWrapper* layoutWrapper, int32_t index,
-    bool forward, float &currPos, float crossSize)
+bool ListLayoutAlgorithm::LayoutCachedALine(
+    LayoutWrapper* layoutWrapper, int32_t index, bool forward, float& currPos, float crossSize)
 {
     auto wrapper = layoutWrapper->GetChildByIndex(index, true);
     if (!wrapper) {
@@ -1857,8 +1854,8 @@ std::pair<int32_t, int32_t> ListLayoutAlgorithm::GetLayoutGroupCachedCount(
     return res;
 }
 
-int32_t ListLayoutAlgorithm::LayoutCachedForward(LayoutWrapper* layoutWrapper,
-    int32_t cacheCount, int32_t cached, int32_t& currIndex)
+int32_t ListLayoutAlgorithm::LayoutCachedForward(
+    LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex)
 {
     ACE_SCOPED_TRACE("LayoutCachedForward:%d,%d", cacheCount, cached);
     auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();
@@ -1897,8 +1894,8 @@ int32_t ListLayoutAlgorithm::LayoutCachedForward(LayoutWrapper* layoutWrapper,
     return -1;
 }
 
-int32_t ListLayoutAlgorithm::LayoutCachedBackward(LayoutWrapper* layoutWrapper,
-    int32_t cacheCount, int32_t cached, int32_t& currIndex)
+int32_t ListLayoutAlgorithm::LayoutCachedBackward(
+    LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex)
 {
     ACE_SCOPED_TRACE("LayoutCachedBackward:%d,%d", cacheCount, cached);
     auto size = layoutWrapper->GetGeometryNode()->GetFrameSize();

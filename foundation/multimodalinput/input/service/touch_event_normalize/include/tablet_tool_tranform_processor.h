@@ -26,7 +26,7 @@ public:
     explicit TabletToolTransformProcessor(int32_t deviceId);
     DISALLOW_COPY_AND_MOVE(TabletToolTransformProcessor);
     ~TabletToolTransformProcessor() = default;
-    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
+    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event* event) override;
 
 private:
     int32_t GetToolType(struct libinput_event_tablet_tool* tabletEvent);
@@ -37,7 +37,7 @@ private:
 
 private:
     const int32_t deviceId_ { -1 };
-    std::shared_ptr<PointerEvent> pointerEvent_  { nullptr };
+    std::shared_ptr<PointerEvent> pointerEvent_ { nullptr };
 };
 } // namespace MMI
 } // namespace OHOS

@@ -34,7 +34,7 @@ static thread_local std::map<std::string, napi_ref> g_jsWindowMap;
 static bool g_willTerminate;
 #endif
 std::recursive_mutex g_jsWindowMutex;
-static constexpr Rect EMPTY_RECT = {0, 0, 0, 0};
+static constexpr Rect EMPTY_RECT = { 0, 0, 0, 0 };
 
 JsWindow::JsWindow(std::shared_ptr<Rosen::Window>& window)
     : windowToken_(window), registerManager_(std::make_unique<JsWindowRegisterManager>())
@@ -195,8 +195,7 @@ napi_value JsWindow::OnShowWindow(napi_env env, napi_callback_info info)
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken](napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
@@ -238,8 +237,7 @@ napi_value JsWindow::OnDestroyWindow(napi_env env, napi_callback_info info)
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [this, weakToken](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [this, weakToken](napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             WLOGE("window is nullptr or get invalid param");
@@ -294,8 +292,7 @@ napi_value JsWindow::OnMoveWindowTo(napi_env env, napi_callback_info info)
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, x, y](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, x, y](napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             WLOGE("JsWindow::OnMoveWindowTo : window is nullptr");
@@ -354,8 +351,8 @@ napi_value JsWindow::OnResize(napi_env env, napi_callback_info info)
 
     WLOGE("OnResize %p", windowToken_.get());
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, width, height](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, width, height](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
@@ -378,8 +375,8 @@ napi_value JsWindow::OnResize(napi_env env, napi_callback_info info)
     if (argc >= 2 && IsFunction(env, argv[2])) {
         callback = argv[2];
     }
-    NapiAsyncTask::Schedule("JsWindow::OnResize", env,
-        CreateAsyncTaskWithLastParam(env, callback, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule(
+        "JsWindow::OnResize", env, CreateAsyncTaskWithLastParam(env, callback, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -425,8 +422,8 @@ napi_value JsWindow::OnSetWindowSystemBarEnable(napi_env env, napi_callback_info
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, systemBarProperties](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, systemBarProperties](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
@@ -476,8 +473,7 @@ napi_value JsWindow::OnSetPreferredOrientation(napi_env env, napi_callback_info 
     if (!ConvertFromJsValue(env, argv[0], type) ||
         !JS_TO_NATIVE_ORIENTATION_MAP.count(static_cast<ApiOrientation>(type))) {
         errCode = WmErrorCode::WM_ERROR_INVALID_PARAM;
-        WLOGE("JsWindow::OnSetPreferredOrientation : Orientation %{public}u invalid!",
-            static_cast<uint32_t>(type));
+        WLOGE("JsWindow::OnSetPreferredOrientation : Orientation %{public}u invalid!", static_cast<uint32_t>(type));
         napi_throw(env, CreateWindowsJsError(env, errCode, "Invalid params."));
         return CreateJsUndefined(env);
     }
@@ -491,19 +487,19 @@ napi_value JsWindow::OnSetPreferredOrientation(napi_env env, napi_callback_info 
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, requestedOrientation](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, requestedOrientation](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             WLOGE("JsWindow::OnSetPreferredOrientation : Window is nullptr");
-            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY,
-                                    "OnSetPreferredOrientation failed"));
+            task.Reject(env,
+                CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "OnSetPreferredOrientation failed"));
             return;
         }
         weakWindow->SetRequestedOrientation(requestedOrientation);
         task.Resolve(env, CreateUndefined(env));
         WLOGI("JsWindow::OnSetPreferredOrientation : Window [%{public}u, %{public}s] "
-                   "OnSetPreferredOrientation end, orientation = %{public}u",
+              "OnSetPreferredOrientation end, orientation = %{public}u",
             weakWindow->GetWindowId(), weakWindow->GetWindowName().c_str(),
             static_cast<uint32_t>(requestedOrientation));
     };
@@ -542,12 +538,11 @@ napi_value JsWindow::OnLoadContent(napi_env env, napi_callback_info info, bool i
 
     std::weak_ptr<Rosen::Window> weakToken(windowToken_);
     NapiAsyncTask::CompleteCallback complete = [weakToken, contentStorage, contextUrl, isLoadedByName](
-        napi_env env, NapiAsyncTask& task, int32_t status) {
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             WLOGE("JsWindow::OnLoadContent : Window is nullptr or get invalid param");
-            task.Reject(env, CreateWindowsJsError(env,
-                WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
             return;
         }
         LoadContentTask(env, contentStorage, contextUrl, weakWindow, task, isLoadedByName);
@@ -581,8 +576,8 @@ napi_value JsWindow::OnSetUIContent(napi_env env, napi_callback_info info)
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, contentStorage, contextUrl](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, contentStorage, contextUrl](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             WLOGE("JsWindow::OnSetUIContent : Window is nullptr");
@@ -684,12 +679,11 @@ napi_value JsWindow::OnSetWindowBrightness(napi_env env, napi_callback_info info
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, brightness](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, brightness](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
-            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY,
-                                    "Invalidate params."));
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "Invalidate params."));
             return;
         }
         WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetBrightness(brightness));
@@ -734,12 +728,11 @@ napi_value JsWindow::OnSetWindowKeepScreenOn(napi_env env, napi_callback_info in
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, keepScreenOn](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, keepScreenOn](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
-            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY,
-                                    "Invalidate params."));
+            task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "Invalidate params."));
             return;
         }
         WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetKeepScreenOn(keepScreenOn));
@@ -774,7 +767,7 @@ napi_value JsWindow::OnSetWindowColorSpace(napi_env env, napi_callback_info info
     }
     uint32_t resultValue = 0;
     if (!ConvertFromJsValue(env, argv[0], resultValue) ||
-        resultValue >static_cast<uint32_t>(ColorSpace::COLOR_SPACE_WIDE_GAMUT)) {
+        resultValue > static_cast<uint32_t>(ColorSpace::COLOR_SPACE_WIDE_GAMUT)) {
         WLOGE("Failed to convert parameter to callbackType");
         errCode = WmErrorCode::WM_ERROR_INVALID_PARAM;
     }
@@ -785,22 +778,22 @@ napi_value JsWindow::OnSetWindowColorSpace(napi_env env, napi_callback_info info
 
     ColorSpace colorSpace = static_cast<ColorSpace>(resultValue);
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, colorSpace](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, colorSpace](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY, "Invalidate params."));
             return;
         }
-        WLOGI("JsWindow::OnSetWindowColorSpace colorSpace..., %{public}d",  colorSpace);
+        WLOGI("JsWindow::OnSetWindowColorSpace colorSpace..., %{public}d", colorSpace);
         WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetColorSpace(colorSpace));
         if (ret == WmErrorCode::WM_OK) {
             task.Resolve(env, CreateUndefined(env));
         } else {
             task.Reject(env, CreateWindowsJsError(env, ret, "Window SetColorSpace failed"));
         }
-        WLOGI("JsWindow::SetColorSpace : Window [%{public}u, %{public}s] set colorSpace end",
-            weakWindow->GetWindowId(), weakWindow->GetWindowName().c_str());
+        WLOGI("JsWindow::SetColorSpace : Window [%{public}u, %{public}s] set colorSpace end", weakWindow->GetWindowId(),
+            weakWindow->GetWindowName().c_str());
     };
 
     napi_value result = nullptr;
@@ -823,8 +816,8 @@ napi_value JsWindow::OnGetWindowColorSpace(napi_env env, napi_callback_info info
         return CreateUndefined(env);
     }
     ColorSpace colorSpace = weakWindow->GetColorSpace();
-    WLOGI("JsWindow [%{public}u, %{public}s] OnGetColorSpace end, colorSpace = %{public}u",
-        weakWindow->GetWindowId(), weakWindow->GetWindowName().c_str(), static_cast<uint32_t>(colorSpace));
+    WLOGI("JsWindow [%{public}u, %{public}s] OnGetColorSpace end, colorSpace = %{public}u", weakWindow->GetWindowId(),
+        weakWindow->GetWindowName().c_str(), static_cast<uint32_t>(colorSpace));
     return CreateJsValue(env, static_cast<uint32_t>(colorSpace));
 }
 
@@ -872,7 +865,7 @@ napi_value JsWindow::OnUnregisterWindowManagerCallback(napi_env env, napi_callba
         napi_throw(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_INVALID_PARAM));
         return CreateUndefined(env);
     }
-    
+
     if (argc > 1 && IsFunction(env, argv[1])) {
         registerManager_->UnregisterListener(env, windowToken_, cbType, CaseType::CASE_WINDOW, argv[1]);
     } else {
@@ -905,8 +898,8 @@ napi_value JsWindow::OnSetWindowFocusable(napi_env env, napi_callback_info info)
     }
 
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, isFocusable](napi_env env, NapiAsyncTask& task, int32_t status) {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, isFocusable](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto weakWindow = weakToken.lock();
         if (weakWindow == nullptr) {
             task.Reject(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_STATE_ABNORMALLY));
@@ -917,8 +910,8 @@ napi_value JsWindow::OnSetWindowFocusable(napi_env env, napi_callback_info info)
         if (ret == WMError::WM_OK) {
             task.Resolve(env, CreateUndefined(env));
         } else {
-            task.Reject(env,
-                CreateWindowsJsError(env, static_cast<int32_t>(WM_JS_TO_ERROR_CODE_MAP.at(ret)), "SetFocusable"));
+            task.Reject(
+                env, CreateWindowsJsError(env, static_cast<int32_t>(WM_JS_TO_ERROR_CODE_MAP.at(ret)), "SetFocusable"));
         }
         WLOGI("JsWindow::OnSetWindowFocusable : SetWindowFocusable [%{public}u, %{public}s] end, ret = %{public}d",
             weakWindow->GetWindowId(), weakWindow->GetWindowName().c_str(), ret);
@@ -933,7 +926,7 @@ napi_value JsWindow::OnSetWindowFocusable(napi_env env, napi_callback_info info)
     return result;
 }
 
-napi_ref FindJsWindowObject(const std::string &windowName)
+napi_ref FindJsWindowObject(const std::string& windowName)
 {
     WLOGD("Try to find window %{public}s in g_jsWindowMap", windowName.c_str());
     std::lock_guard<std::recursive_mutex> lock(g_jsWindowMutex);
@@ -944,7 +937,7 @@ napi_ref FindJsWindowObject(const std::string &windowName)
     return g_jsWindowMap[windowName];
 }
 
-void RemoveJsWindowObject(napi_env env, const std::string &windowName)
+void RemoveJsWindowObject(napi_env env, const std::string& windowName)
 {
     std::lock_guard<std::recursive_mutex> lock(g_jsWindowMutex);
     auto iter = g_jsWindowMap.find(windowName);
@@ -1033,7 +1026,7 @@ napi_value JsWindow::OnSetSpecificSystemBarEnabled(napi_env env, napi_callback_i
 {
     WmErrorCode err = (windowToken_ == nullptr) ? WmErrorCode::WM_ERROR_STATE_ABNORMALLY : WmErrorCode::WM_OK;
     size_t argc = 4;
-    napi_value argv[4] = {nullptr};
+    napi_value argv[4] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     std::string name;
     if (!ConvertFromJsValue(env, argv[0], name)) {
@@ -1044,13 +1037,13 @@ napi_value JsWindow::OnSetSpecificSystemBarEnabled(napi_env env, napi_callback_i
 
     std::map<WindowType, SystemBarProperty> systemBarProperties;
     if (err == WmErrorCode::WM_OK && (argc < 1 || // 1: params num
-        !GetSpecificBarStatus(systemBarProperties, env, info, windowToken_))) {
+                                         !GetSpecificBarStatus(systemBarProperties, env, info, windowToken_))) {
         napi_throw(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_INVALID_PARAM));
         return CreateUndefined(env);
     }
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete = [weakToken, systemBarProperties, name, err]
-            (napi_env env, NapiAsyncTask& task, int32_t status) mutable {
+    NapiAsyncTask::CompleteCallback complete = [weakToken, systemBarProperties, name, err](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) mutable {
         auto weakWindow = weakToken.lock();
         err = (weakWindow == nullptr) ? WmErrorCode::WM_ERROR_STATE_ABNORMALLY : err;
         if (err != WmErrorCode::WM_OK) {
@@ -1064,20 +1057,20 @@ napi_value JsWindow::OnSetSpecificSystemBarEnabled(napi_env env, napi_callback_i
             err = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetSpecificBarProperty(WindowType::WINDOW_TYPE_NAVIGATION_BAR,
                 systemBarProperties.at(WindowType::WINDOW_TYPE_NAVIGATION_BAR)));
         } else if (name.compare("navigationIndicator") == 0) {
-            err = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetSpecificBarProperty(
-                WindowType::WINDOW_TYPE_NAVIGATION_INDICATOR,
-                systemBarProperties.at(WindowType::WINDOW_TYPE_NAVIGATION_INDICATOR)));
+            err = WM_JS_TO_ERROR_CODE_MAP.at(
+                weakWindow->SetSpecificBarProperty(WindowType::WINDOW_TYPE_NAVIGATION_INDICATOR,
+                    systemBarProperties.at(WindowType::WINDOW_TYPE_NAVIGATION_INDICATOR)));
         }
         if (err == WmErrorCode::WM_OK) {
             task.Resolve(env, CreateUndefined(env));
         } else {
-            task.Reject(env, CreateWindowsJsError(env, static_cast<int32_t>(err),
-                "JsWindow::OnSetSpecificSystemBarEnabled failed"));
+            task.Reject(env,
+                CreateWindowsJsError(env, static_cast<int32_t>(err), "JsWindow::OnSetSpecificSystemBarEnabled failed"));
         }
     };
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JsWindow::OnSetSpecificSystemBarEnabled",
-        env, CreateAsyncTaskWithLastParam(env, nullptr, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JsWindow::OnSetSpecificSystemBarEnabled", env,
+        CreateAsyncTaskWithLastParam(env, nullptr, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -1092,7 +1085,7 @@ napi_value JsWindow::OnSetWindowLayoutFullScreen(napi_env env, napi_callback_inf
 {
     WmErrorCode errCode = WmErrorCode::WM_OK;
     size_t argc = 4;
-    napi_value argv[4] = {nullptr};
+    napi_value argv[4] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (argc < 1) {
         WLOGE("Argc is invalid: %{public}zu", argc);
@@ -1113,31 +1106,30 @@ napi_value JsWindow::OnSetWindowLayoutFullScreen(napi_env env, napi_callback_inf
         return CreateUndefined(env);
     }
     std::weak_ptr<Window> weakToken(windowToken_);
-    NapiAsyncTask::CompleteCallback complete =
-        [weakToken, isLayoutFullScreen](napi_env env, NapiAsyncTask& task, int32_t status) {
-            auto weakWindow = weakToken.lock();
-            if (weakWindow == nullptr) {
-                task.Reject(env,
-                    CreateJsError(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY),
-                    "Invalidate params."));
-                return;
-            }
-            WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetLayoutFullScreen(isLayoutFullScreen));
-            if (ret == WmErrorCode::WM_OK) {
-                task.Resolve(env, CreateUndefined(env));
-            } else {
-                task.Reject(env, CreateWindowsJsError(env,
-                    static_cast<int32_t>(ret), "Window OnSetLayoutFullScreen failed."));
-            }
-            WLOGI("Window [%{public}u, %{public}s] set layout full screen end, ret = %{public}d",
-                weakWindow->GetWindowId(), weakWindow->GetWindowName().c_str(), ret);
-        };
+    NapiAsyncTask::CompleteCallback complete = [weakToken, isLayoutFullScreen](
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
+        auto weakWindow = weakToken.lock();
+        if (weakWindow == nullptr) {
+            task.Reject(env,
+                CreateJsError(env, static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY), "Invalidate params."));
+            return;
+        }
+        WmErrorCode ret = WM_JS_TO_ERROR_CODE_MAP.at(weakWindow->SetLayoutFullScreen(isLayoutFullScreen));
+        if (ret == WmErrorCode::WM_OK) {
+            task.Resolve(env, CreateUndefined(env));
+        } else {
+            task.Reject(
+                env, CreateWindowsJsError(env, static_cast<int32_t>(ret), "Window OnSetLayoutFullScreen failed."));
+        }
+        WLOGI("Window [%{public}u, %{public}s] set layout full screen end, ret = %{public}d", weakWindow->GetWindowId(),
+            weakWindow->GetWindowName().c_str(), ret);
+    };
 
-    napi_value lastParam = (argc <= 1) ? nullptr :
-        ((argv[1] != nullptr && IsFunction(env, argv[1]) == napi_function) ? argv[1] : nullptr);
+    napi_value lastParam =
+        (argc <= 1) ? nullptr : ((argv[1] != nullptr && IsFunction(env, argv[1]) == napi_function) ? argv[1] : nullptr);
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JsWindow::OnSetWindowLayoutFullScreen",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JsWindow::OnSetWindowLayoutFullScreen", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -1151,13 +1143,13 @@ napi_value JsWindow::GetWindowAvoidAreaSync(napi_env env, napi_callback_info inf
 static void ParseAvoidAreaParam(napi_env env, napi_callback_info info, WMError& errCode, AvoidAreaType& avoidAreaType)
 {
     size_t argc = 4;
-    napi_value argv[4] = {nullptr};
+    napi_value argv[4] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (argc < 1 || argc > 2) {
         WLOGE("Argc is invalid: %{public}zu", argc);
         errCode = WMError::WM_ERROR_INVALID_PARAM;
     }
-    
+
     if (errCode == WMError::WM_OK) {
         napi_value nativeMode = argv[0];
         if (nativeMode == nullptr) {
@@ -1179,7 +1171,7 @@ napi_value JsWindow::OnGetWindowAvoidAreaSync(napi_env env, napi_callback_info i
 {
     WmErrorCode errCode = WmErrorCode::WM_OK;
     size_t argc = 4;
-    napi_value argv[4] = {nullptr};
+    napi_value argv[4] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
     if (argc < 1) {
         napi_throw(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_INVALID_PARAM));
@@ -1193,9 +1185,10 @@ napi_value JsWindow::OnGetWindowAvoidAreaSync(napi_env env, napi_callback_info i
         uint32_t resultValue = 0;
         napi_get_value_uint32(env, nativeMode, &resultValue);
         avoidAreaType = static_cast<AvoidAreaType>(resultValue);
-        errCode = ((avoidAreaType > AvoidAreaType::TYPE_NAVIGATION_INDICATOR) ||
-                   (avoidAreaType < AvoidAreaType::TYPE_SYSTEM)) ?
-            WmErrorCode::WM_ERROR_INVALID_PARAM : WmErrorCode::WM_OK;
+        errCode =
+            ((avoidAreaType > AvoidAreaType::TYPE_NAVIGATION_INDICATOR) || (avoidAreaType < AvoidAreaType::TYPE_SYSTEM))
+                ? WmErrorCode::WM_ERROR_INVALID_PARAM
+                : WmErrorCode::WM_OK;
     }
     if (errCode == WmErrorCode::WM_ERROR_INVALID_PARAM) {
         napi_throw(env, CreateWindowsJsError(env, WmErrorCode::WM_ERROR_INVALID_PARAM));
@@ -1219,10 +1212,9 @@ napi_value JsWindow::OnGetWindowAvoidAreaSync(napi_env env, napi_callback_info i
     }
     WLOGI("Window [%{public}u, %{public}s] get avoid area type %{public}d end, ret %{public}d "
           "top{%{public}d,%{public}d,%{public}d,%{public}d}, down{%{public}d,%{public}d,%{public}d,%{public}d}",
-          window->GetWindowId(), window->GetWindowName().c_str(), avoidAreaType, ret,
-          avoidArea.topRect_.posX_, avoidArea.topRect_.posY_, avoidArea.topRect_.width_, avoidArea.topRect_.height_,
-          avoidArea.bottomRect_.posX_, avoidArea.bottomRect_.posY_, avoidArea.bottomRect_.width_,
-          avoidArea.bottomRect_.height_);
+        window->GetWindowId(), window->GetWindowName().c_str(), avoidAreaType, ret, avoidArea.topRect_.posX_,
+        avoidArea.topRect_.posY_, avoidArea.topRect_.width_, avoidArea.topRect_.height_, avoidArea.bottomRect_.posX_,
+        avoidArea.bottomRect_.posY_, avoidArea.bottomRect_.width_, avoidArea.bottomRect_.height_);
     napi_value avoidAreaObj = ConvertAvoidAreaToJsValue(env, avoidArea, avoidAreaType);
     if (avoidAreaObj != nullptr) {
         return avoidAreaObj;
@@ -1288,9 +1280,7 @@ napi_value CreateJsWindowObject(napi_env env, std::shared_ptr<Rosen::Window>& wi
     window->RegisterWindowDestroyedListener(func);
 
 #ifdef IOS_PLATFORM
-    NotifyWillTerminateFunc terminamteFunc = []() {
-        g_willTerminate = true;
-    };
+    NotifyWillTerminateFunc terminamteFunc = []() { g_willTerminate = true; };
     window->RegisterWillTerminateListener(terminamteFunc);
 #endif
     napi_status status = napi_create_reference(env, object, 1, &ref);

@@ -35,35 +35,35 @@
 
 namespace OHOS {
 namespace {
-    constexpr const char* OTA_COMPILE_TIME_LIMIT = "persist.bms.optimizing_apps.timing";
-    constexpr int32_t OTA_COMPILE_TIME_LIMIT_DEFAULT = 4 * 60;
-    constexpr const char* OTA_COMPILE_DISPLAY_INFO = "const.bms.optimizing_apps.display_info";
-    const std::string OTA_COMPILE_DISPLAY_INFO_DEFAULT = "正在优化应用";
-    constexpr const int32_t ONE_HUNDRED_PERCENT = 100;
-    constexpr const int32_t SEC_MS = 1000;
-    constexpr const int32_t CIRCLE_NUM = 3;
-    constexpr const float RADIUS = 10.0f;
-    constexpr const float OFFSET_Y_PERCENT = 0.85f;
-    constexpr const float HEIGHT_PERCENT = 0.05f;
-    constexpr const int TEXT_BLOB_OFFSET = 5;
-    constexpr const int FONT_SIZE_VP = 12;
-    constexpr const int32_t MAX_RETRY_TIMES = 5;
-    constexpr const int32_t WAIT_MS = 500;
-    constexpr const int32_t WAITING_BMS_TIMEOUT = 30;
-    constexpr const int32_t LOADING_FPS = 30;
-    constexpr const int32_t PERIOD_FPS = 10;
-    constexpr const int32_t CHANGE_FREQ = 4;
-    constexpr const float TEN_FRAME_TIMES = 10.0f;
-    constexpr const float SHARP_CURVE_CTLX1 = 0.33f;
-    constexpr const float SHARP_CURVE_CTLY1 = 0.0f;
-    constexpr const float SHARP_CURVE_CTLX2 = 0.67f;
-    constexpr const float SHARP_CURVE_CTLY2 = 1.0f;
-    constexpr const float OPACITY_ARR[3][3][2] = {
-        { { 0.2f, 1.0f }, { 1.0f, 0.5f }, { 0.5f, 0.2f } },
-        { { 0.5f, 0.2f }, { 0.2f, 1.0f }, { 1.0f, 0.5f } },
-        { { 1.0f, 0.5f }, { 0.5f, 0.2f }, { 0.2f, 1.0f } },
-    };
-}
+constexpr const char* OTA_COMPILE_TIME_LIMIT = "persist.bms.optimizing_apps.timing";
+constexpr int32_t OTA_COMPILE_TIME_LIMIT_DEFAULT = 4 * 60;
+constexpr const char* OTA_COMPILE_DISPLAY_INFO = "const.bms.optimizing_apps.display_info";
+const std::string OTA_COMPILE_DISPLAY_INFO_DEFAULT = "正在优化应用";
+constexpr const int32_t ONE_HUNDRED_PERCENT = 100;
+constexpr const int32_t SEC_MS = 1000;
+constexpr const int32_t CIRCLE_NUM = 3;
+constexpr const float RADIUS = 10.0f;
+constexpr const float OFFSET_Y_PERCENT = 0.85f;
+constexpr const float HEIGHT_PERCENT = 0.05f;
+constexpr const int TEXT_BLOB_OFFSET = 5;
+constexpr const int FONT_SIZE_VP = 12;
+constexpr const int32_t MAX_RETRY_TIMES = 5;
+constexpr const int32_t WAIT_MS = 500;
+constexpr const int32_t WAITING_BMS_TIMEOUT = 30;
+constexpr const int32_t LOADING_FPS = 30;
+constexpr const int32_t PERIOD_FPS = 10;
+constexpr const int32_t CHANGE_FREQ = 4;
+constexpr const float TEN_FRAME_TIMES = 10.0f;
+constexpr const float SHARP_CURVE_CTLX1 = 0.33f;
+constexpr const float SHARP_CURVE_CTLY1 = 0.0f;
+constexpr const float SHARP_CURVE_CTLX2 = 0.67f;
+constexpr const float SHARP_CURVE_CTLY2 = 1.0f;
+constexpr const float OPACITY_ARR[3][3][2] = {
+    { { 0.2f, 1.0f }, { 1.0f, 0.5f }, { 0.5f, 0.2f } },
+    { { 0.5f, 0.2f }, { 0.2f, 1.0f }, { 1.0f, 0.5f } },
+    { { 1.0f, 0.5f }, { 0.5f, 0.2f }, { 0.2f, 1.0f } },
+};
+} // namespace
 
 void BootCompileProgress::Init(const BootAnimationConfig& config)
 {
@@ -166,8 +166,9 @@ bool BootCompileProgress::RegisterVsyncCallback()
         LOGE("set vsync rate failed");
     }
 
-    startTimeMs_ = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+    startTimeMs_ =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     endTimePredictMs_ = startTimeMs_ + timeLimitSec_ * SEC_MS;
 
     LOGI("RegisterVsyncCallback success");
@@ -203,7 +204,7 @@ void BootCompileProgress::DrawCompileProgress()
     Rosen::Drawing::Font font;
     font.SetTypeface(tf_);
     font.SetSize(fontSize_);
-    char info[64] = {0};
+    char info[64] = { 0 };
     int ret = sprintf_s(info, sizeof(info), "%s %d%%", displayInfo_.c_str(), progress_);
     if (ret == -1) {
         LOGE("set info failed");
@@ -229,9 +230,9 @@ void BootCompileProgress::DrawCompileProgress()
     int32_t freqNum = times_++;
     for (int i = 0; i < CIRCLE_NUM; i++) {
         canvas->AttachBrush(DrawProgressPoint(i, freqNum));
-        int pointX = windowWidth_/2.0f + 4 * RADIUS * (i - 1); // align point in center and 2RADUIS between two points
+        int pointX = windowWidth_ / 2.0f + 4 * RADIUS * (i - 1); // align point in center and 2RADUIS between two points
         int pointY = rsCanvasNode_->GetPaintHeight() - 2 * RADIUS;
-        canvas->DrawCircle({pointX, pointY}, RADIUS);
+        canvas->DrawCircle({ pointX, pointY }, RADIUS);
         canvas->DetachBrush();
     }
 
@@ -249,13 +250,13 @@ void BootCompileProgress::UpdateCompileProgress()
         isBmsCompileDone_ = system::GetParameter(BMS_COMPILE_STATUS, "-1") == BMS_COMPILE_STATUS_END;
         int64_t now =
             std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
-            .count();
+                .count();
         if (endTimePredictMs_ < now) {
             progress_ = ONE_HUNDRED_PERCENT;
             return;
         }
         progress_ = (int32_t)((now - startTimeMs_) * ONE_HUNDRED_PERCENT / (timeLimitSec_ * SEC_MS));
-        progress_ = progress_ < 0 ? 0 : progress_ > ONE_HUNDRED_PERCENT ? ONE_HUNDRED_PERCENT: progress_;
+        progress_ = progress_ < 0 ? 0 : progress_ > ONE_HUNDRED_PERCENT ? ONE_HUNDRED_PERCENT : progress_;
     } else {
         progress_++;
     }
@@ -267,7 +268,7 @@ Rosen::Drawing::Brush BootCompileProgress::DrawProgressPoint(int32_t idx, int32_
 {
     int32_t fpsNo = frameNum % LOADING_FPS;
     int32_t fpsStage = fpsNo / PERIOD_FPS;
-    float input  = fpsNo % PERIOD_FPS / TEN_FRAME_TIMES;
+    float input = fpsNo % PERIOD_FPS / TEN_FRAME_TIMES;
 
     float startOpaCity = OPACITY_ARR[idx][fpsStage][0];
     float endOpaCity = OPACITY_ARR[idx][fpsStage][1];

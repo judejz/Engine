@@ -57,8 +57,8 @@ public:
 
     bool IsValid() const
     {
-        return !this->IsZero() && this->min_ <= this->preferred_ && this->preferred_ <= this->max_ &&
-            this->min_ >= 0 && this->max_ <= rangeMaxRefreshrate;
+        return !this->IsZero() && this->min_ <= this->preferred_ && this->preferred_ <= this->max_ && this->min_ >= 0 &&
+               this->max_ <= rangeMaxRefreshrate;
     }
 
     bool IsDynamic() const
@@ -89,14 +89,12 @@ public:
 
     bool operator==(const FrameRateRange& other)
     {
-        return this->min_ == other.min_ && this->max_ == other.max_ &&
-            this->preferred_ == other.preferred_;
+        return this->min_ == other.min_ && this->max_ == other.max_ && this->preferred_ == other.preferred_;
     }
 
     bool operator!=(const FrameRateRange& other)
     {
-        return this->min_ != other.min_ || this->max_ != other.max_ ||
-            this->preferred_ != other.preferred_;
+        return this->min_ != other.min_ || this->max_ != other.max_ || this->preferred_ != other.preferred_;
     }
 
     int min_ = 0;

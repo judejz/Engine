@@ -76,8 +76,8 @@ void CardFrontendDelegateDeclarative::FireCardAction(const std::string& action)
 }
 
 double CardFrontendDelegateDeclarative::MeasureText(MeasureContext context)
-    {
-        return 0.0;
-    }
+{
+    return 0.0;
+}
 
 } // namespace OHOS::Ace::Framework

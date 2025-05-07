@@ -29,10 +29,10 @@ class NapiAudioSessionCallback : public AudioSessionCallback {
 public:
     explicit NapiAudioSessionCallback(napi_env env);
     virtual ~NapiAudioSessionCallback();
-    
-    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent);
+
+    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent);
     void SaveCallbackReference(napi_value args);
-    
+
 private:
     struct AudioSessionJsCallback {
         std::shared_ptr<AutoRef> callback = nullptr;
@@ -40,8 +40,8 @@ private:
         AudioSessionDeactiveEvent audioSessionDeactiveEvent;
     };
 
-    void OnJsCallbackAudioSession(std::unique_ptr<AudioSessionJsCallback> &jsCb);
-    static void WorkCallbackAudioSessionChangeDone(uv_work_t *work, int status);
+    void OnJsCallbackAudioSession(std::unique_ptr<AudioSessionJsCallback>& jsCb);
+    static void WorkCallbackAudioSessionChangeDone(uv_work_t* work, int status);
 
     std::shared_ptr<AutoRef> audioSessionJsCallback_ = nullptr;
     std::mutex mutex_;

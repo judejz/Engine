@@ -57,8 +57,8 @@ void PluginManager::Export(napi_env env, napi_value exports)
         return;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginManager", "Export: napi_unwrap fail");
         return;
     }
@@ -66,8 +66,8 @@ void PluginManager::Export(napi_env env, napi_value exports)
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginManager",
-            "Export: OH_NativeXComponent_GetXComponentId fail");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginManager", "Export: OH_NativeXComponent_GetXComponentId fail");
         return;
     }
 
@@ -83,7 +83,7 @@ void PluginManager::Export(napi_env env, napi_value exports)
     }
 }
 
-void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent)
+void PluginManager::SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent)
 {
     if (nativeXComponent == nullptr) {
         return;
@@ -96,10 +96,10 @@ void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *na
     }
 }
 
-PluginRender *PluginManager::GetRender(std::string &id)
+PluginRender* PluginManager::GetRender(std::string& id)
 {
     if (pluginrendermap_.find(id) == pluginrendermap_.end()) {
-        PluginRender *instance = PluginRender::GetInstance(id);
+        PluginRender* instance = PluginRender::GetInstance(id);
         pluginrendermap_[id] = instance;
         return instance;
     }

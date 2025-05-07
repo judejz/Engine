@@ -23,16 +23,16 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AVMemoryCapiMock : public AVMemoryMock {
 public:
-    explicit AVMemoryCapiMock(OH_AVMemory *mem) : memory_(mem) {}
-    uint8_t *GetAddr() const override;
+    explicit AVMemoryCapiMock(OH_AVMemory* mem) : memory_(mem) {}
+    uint8_t* GetAddr() const override;
     int32_t GetSize() const override;
     uint32_t GetFlags() const override;
     int32_t Destory() override;
-    OH_AVMemory *GetAVMemory();
+    OH_AVMemory* GetAVMemory();
 
 private:
-    OH_AVMemory *memory_ = nullptr;
+    OH_AVMemory* memory_ = nullptr;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVMEMORY_CAPI_MOCK_H

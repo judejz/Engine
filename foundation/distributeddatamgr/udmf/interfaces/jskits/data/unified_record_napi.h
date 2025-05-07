@@ -29,9 +29,8 @@ namespace OHOS {
 namespace UDMF {
 class UnifiedRecordNapi {
 public:
-
     static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
+    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out);
     static napi_value GetType(napi_env env, napi_callback_info info);
     static napi_value GetValue(napi_env env, napi_callback_info info);
     static std::shared_ptr<UnifiedRecord> GenerateNativeRecord(napi_env env, std::string type, napi_value valueNapi);
@@ -39,10 +38,10 @@ public:
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
-    static UnifiedRecordNapi *GetUnifiedRecord(
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
+    static UnifiedRecordNapi* GetUnifiedRecord(
         napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
-    static void GetNativeValue(napi_env env, std::string type, napi_value valueNapi, ValueType &value);
+    static void GetNativeValue(napi_env env, std::string type, napi_value valueNapi, ValueType& value);
 };
 } // namespace UDMF
 } // namespace OHOS

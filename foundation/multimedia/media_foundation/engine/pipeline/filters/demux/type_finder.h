@@ -34,7 +34,7 @@ public:
     ~TypeFinder() override;
 
     void Init(std::string uri, uint64_t mediaDataSize, std::function<bool(uint64_t, size_t)> checkRange,
-              std::function<bool(uint64_t, size_t, AVBufferPtr&)> peekRange);
+        std::function<bool(uint64_t, size_t, AVBufferPtr&)> peekRange);
 
     std::string FindMediaType();
 

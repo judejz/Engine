@@ -68,7 +68,7 @@ BaseContext::~BaseContext()
     env_ = nullptr;
 }
 
-void AsyncCall::SetBusinessError(napi_env env, napi_value *businessError, std::shared_ptr<Error> error, int apiversion)
+void AsyncCall::SetBusinessError(napi_env env, napi_value* businessError, std::shared_ptr<Error> error, int apiversion)
 {
     LOG_DEBUG("SetBusinessError enter");
     napi_value code = nullptr;
@@ -101,7 +101,7 @@ napi_value AsyncCall::Call(napi_env env, std::shared_ptr<BaseContext> context)
     napi_create_string_utf8(env, "RdbAsyncCall", NAPI_AUTO_LENGTH, &resource);
     // create async work, execute function is OnExecute, complete function is OnComplete
     napi_create_async_work(env, nullptr, resource, AsyncCall::OnExecute, AsyncCall::OnComplete,
-        reinterpret_cast<void *>(context.get()), &context->work_);
+        reinterpret_cast<void*>(context.get()), &context->work_);
     // add async work to execute queue
     auto status = napi_queue_async_work_with_qos(env, context->work_, napi_qos_user_initiated);
     if (status != napi_ok) {
@@ -110,20 +110,20 @@ napi_value AsyncCall::Call(napi_env env, std::shared_ptr<BaseContext> context)
     return promise;
 }
 
-void AsyncCall::OnExecute(napi_env env, void *data)
+void AsyncCall::OnExecute(napi_env env, void* data)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    BaseContext *context = reinterpret_cast<BaseContext *>(data);
+    BaseContext* context = reinterpret_cast<BaseContext*>(data);
     if (context && context->exec_) {
         context->execStatus = context->exec_();
         context->exec_ = nullptr;
     }
 }
 
-void AsyncCall::OnComplete(napi_env env, napi_status status, void *data)
+void AsyncCall::OnComplete(napi_env env, napi_status status, void* data)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    BaseContext *context = reinterpret_cast<BaseContext *>(data);
+    BaseContext* context = reinterpret_cast<BaseContext*>(data);
     napi_value output = nullptr;
     int outStatus = ERR;
     // if async execute status is not napi_ok then un-execute out function

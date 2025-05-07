@@ -32,8 +32,8 @@ public:
 
     explicit NapiAudioManagerCallback(napi_env env);
     virtual ~NapiAudioManagerCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) override;
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
+    void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) override;
     int32_t GetAudioManagerDeviceChangeCbListSize();
     void SaveAudioManagerDeviceChangeCbRef(DeviceFlag deviceFlag, napi_value callback);
     void RemoveAudioManagerDeviceChangeCbRef(napi_env env, napi_value callback);
@@ -51,8 +51,8 @@ private:
         DeviceChangeAction deviceChangeAction;
     };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackDeviceChange(std::unique_ptr<AudioManagerJsCallback> &jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
+    void OnJsCallbackDeviceChange(std::unique_ptr<AudioManagerJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
@@ -60,6 +60,6 @@ private:
     std::list<std::pair<std::shared_ptr<AutoRef>, DeviceFlag>> audioManagerDeviceChangeCbList_;
     std::list<std::pair<std::shared_ptr<AutoRef>, DeviceFlag>> routingManagerDeviceChangeCbList_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_MANAGER_CALLBACK_H */

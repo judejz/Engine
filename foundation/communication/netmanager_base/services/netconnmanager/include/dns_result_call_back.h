@@ -27,18 +27,18 @@ namespace OHOS {
 namespace NetManagerStandard {
 
 struct NetDnsResult {
-    uint32_t        totalReports_;
-    uint32_t        failReports_;
+    uint32_t totalReports_;
+    uint32_t failReports_;
 };
 
 class NetDnsResultCallback : public NetsysDnsReportCallback {
 public:
     int32_t OnDnsResultReport(uint32_t size, const std::list<NetsysNative::NetDnsResultReport>);
-    void GetDumpMessageForDnsResult(std::string &message);
+    void GetDumpMessageForDnsResult(std::string& message);
 
 private:
     void IterateDnsReportResults(const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport);
-    void RequestNetDetection(uint32_t &failvalue_, uint32_t netid);
+    void RequestNetDetection(uint32_t& failvalue_, uint32_t netid);
 
 private:
     SafeMap<uint32_t, NetDnsResult> netDnsResult_;

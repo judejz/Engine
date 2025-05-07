@@ -37,7 +37,7 @@ const uint8_t PACKET_TYPE_NOT_FRAGMENTED = 0;
 const uint8_t MAX_PADDING_LEN = 7;
 const uint32_t LENGTH_BEFORE_SUM_RANGE = sizeof(uint64_t) + sizeof(uint64_t);
 const uint32_t MAX_FRAME_LEN = 32 * 1024 * 1024; // Max 32 MB, 1024 is scale
-const uint16_t MIN_FRAGMENT_COUNT = 2; // At least a frame will be splited into 2 parts
+const uint16_t MIN_FRAGMENT_COUNT = 2;           // At least a frame will be splited into 2 parts
 // LabelExchange(Ack) Frame Field Length
 const uint32_t LABEL_VER_LEN = sizeof(uint64_t);
 const uint32_t DISTINCT_VALUE_LEN = sizeof(uint64_t);
@@ -45,9 +45,9 @@ const uint32_t SEQUENCE_ID_LEN = sizeof(uint64_t);
 // Note: COMM_LABEL_LENGTH is defined in communicator_type_define.h
 const uint32_t COMM_LABEL_COUNT_LEN = sizeof(uint64_t);
 // Local func to set and get frame Type from packet Type field
-void SetFrameType(FrameType inFrameType, uint8_t &inPacketType)
+void SetFrameType(FrameType inFrameType, uint8_t& inPacketType)
 {
-    inPacketType &= 0x0F; // Use 0x0F to clear high four bits
+    inPacketType &= 0x0F;                                     // Use 0x0F to clear high four bits
     inPacketType |= (static_cast<uint8_t>(inFrameType) << 4); // frame type is on high 4 bits
 }
 FrameType GetFrameType(uint8_t inPacketType)
@@ -62,13 +62,13 @@ bool IsSendLabelExchange(uint8_t inPacketType)
 {
     return ((inPacketType & 0x08) >> 3) == 0; // Use 0x08 and remove low 3 bit, it is Communication negotiation mark
 }
-void SetSendLabelExchange(uint8_t &inPacketType, bool sendLabelExchange)
+void SetSendLabelExchange(uint8_t& inPacketType, bool sendLabelExchange)
 {
     if (!sendLabelExchange) {
         inPacketType |= 0x08; // mark 0x08 when not support communication
     }
 }
-}
+} // namespace
 
 std::map<uint32_t, TransformFunc> ProtocolProto::msgIdMapFunc_;
 std::shared_mutex ProtocolProto::msgIdMutex_;
@@ -91,8 +91,8 @@ uint32_t ProtocolProto::GetCommLayerFrameHeaderLength()
     return length;
 }
 
-SerialBuffer *ProtocolProto::ToSerialBuffer(const Message *inMsg,
-    std::shared_ptr<ExtendHeaderHandle> &extendHandle, bool onlyMsgHeader, int &outErrorNo)
+SerialBuffer* ProtocolProto::ToSerialBuffer(
+    const Message* inMsg, std::shared_ptr<ExtendHeaderHandle>& extendHandle, bool onlyMsgHeader, int& outErrorNo)
 {
     if (inMsg == nullptr) {
         outErrorNo = -E_INVALID_ARGS;
@@ -114,7 +114,7 @@ SerialBuffer *ProtocolProto::ToSerialBuffer(const Message *inMsg,
         return nullptr;
     }
 
-    SerialBuffer *buffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* buffer = new (std::nothrow) SerialBuffer();
     if (buffer == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -149,13 +149,13 @@ ERROR_HANDLE:
     return nullptr;
 }
 
-Message *ProtocolProto::ToMessage(const SerialBuffer *inBuff, int &outErrorNo, bool onlyMsgHeader)
+Message* ProtocolProto::ToMessage(const SerialBuffer* inBuff, int& outErrorNo, bool onlyMsgHeader)
 {
     if (inBuff == nullptr) {
         outErrorNo = -E_INVALID_ARGS;
         return nullptr;
     }
-    Message *outMsg = new (std::nothrow) Message();
+    Message* outMsg = new (std::nothrow) Message();
     if (outMsg == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -173,9 +173,9 @@ Message *ProtocolProto::ToMessage(const SerialBuffer *inBuff, int &outErrorNo, b
     return outMsg;
 }
 
-SerialBuffer *ProtocolProto::BuildEmptyFrameForVersionNegotiate(int &outErrorNo)
+SerialBuffer* ProtocolProto::BuildEmptyFrameForVersionNegotiate(int& outErrorNo)
 {
-    SerialBuffer *buffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* buffer = new (std::nothrow) SerialBuffer();
     if (buffer == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -194,11 +194,10 @@ SerialBuffer *ProtocolProto::BuildEmptyFrameForVersionNegotiate(int &outErrorNo)
     return buffer;
 }
 
-SerialBuffer *ProtocolProto::BuildFeedbackMessageFrame(const Message *inMsg, const LabelType &inLabel,
-    int &outErrorNo)
+SerialBuffer* ProtocolProto::BuildFeedbackMessageFrame(const Message* inMsg, const LabelType& inLabel, int& outErrorNo)
 {
     std::shared_ptr<ExtendHeaderHandle> extendHandle = nullptr;
-    SerialBuffer *buffer = ToSerialBuffer(inMsg, extendHandle, true, outErrorNo);
+    SerialBuffer* buffer = ToSerialBuffer(inMsg, extendHandle, true, outErrorNo);
     if (buffer == nullptr) {
         // outErrorNo had already been set in ToSerialBuffer
         return nullptr;
@@ -215,24 +214,24 @@ SerialBuffer *ProtocolProto::BuildFeedbackMessageFrame(const Message *inMsg, con
     return buffer;
 }
 
-SerialBuffer *ProtocolProto::BuildLabelExchange(uint64_t inDistinctValue, uint64_t inSequenceId,
-    const std::set<LabelType> &inLabels, int &outErrorNo)
+SerialBuffer* ProtocolProto::BuildLabelExchange(
+    uint64_t inDistinctValue, uint64_t inSequenceId, const std::set<LabelType>& inLabels, int& outErrorNo)
 {
     // Size of inLabels won't be too large.
     // The upper layer code(inside this communicator module) guarantee that size of each Label equals COMM_LABEL_LENGTH
     uint64_t payloadLen = LABEL_VER_LEN + DISTINCT_VALUE_LEN + SEQUENCE_ID_LEN + COMM_LABEL_COUNT_LEN +
-        inLabels.size() * COMM_LABEL_LENGTH;
+                          inLabels.size() * COMM_LABEL_LENGTH;
     if (payloadLen > INT32_MAX) {
         outErrorNo = -E_INVALID_ARGS;
         return nullptr;
     }
-    SerialBuffer *buffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* buffer = new (std::nothrow) SerialBuffer();
     if (buffer == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
     }
-    int errCode = buffer->AllocBufferByPayloadLength(static_cast<uint32_t>(payloadLen),
-        GetCommLayerFrameHeaderLength());
+    int errCode =
+        buffer->AllocBufferByPayloadLength(static_cast<uint32_t>(payloadLen), GetCommLayerFrameHeaderLength());
     if (errCode != E_OK) {
         LOGE("[Proto][BuildLabel] Alloc Fail, errCode=%d.", errCode);
         outErrorNo = errCode;
@@ -242,7 +241,7 @@ SerialBuffer *ProtocolProto::BuildLabelExchange(uint64_t inDistinctValue, uint64
     }
 
     auto payloadByteLen = buffer->GetWritableBytesForPayload();
-    auto fieldPtr = reinterpret_cast<uint64_t *>(payloadByteLen.first);
+    auto fieldPtr = reinterpret_cast<uint64_t*>(payloadByteLen.first);
     *fieldPtr = HostToNet(static_cast<uint64_t>(PROTOCOL_VERSION));
     fieldPtr++;
     *fieldPtr = HostToNet(inDistinctValue);
@@ -252,9 +251,9 @@ SerialBuffer *ProtocolProto::BuildLabelExchange(uint64_t inDistinctValue, uint64
     *fieldPtr = HostToNet(static_cast<uint64_t>(inLabels.size()));
     fieldPtr++;
     // Note: don't worry, memory length had been carefully calculated above
-    auto bytePtr = reinterpret_cast<uint8_t *>(fieldPtr);
-    for (const auto &eachLabel : inLabels) {
-        for (const auto &eachByte : eachLabel) {
+    auto bytePtr = reinterpret_cast<uint8_t*>(fieldPtr);
+    for (const auto& eachLabel : inLabels) {
+        for (const auto& eachByte : eachLabel) {
             *bytePtr++ = eachByte;
         }
     }
@@ -262,10 +261,10 @@ SerialBuffer *ProtocolProto::BuildLabelExchange(uint64_t inDistinctValue, uint64
     return buffer;
 }
 
-SerialBuffer *ProtocolProto::BuildLabelExchangeAck(uint64_t inDistinctValue, uint64_t inSequenceId, int &outErrorNo)
+SerialBuffer* ProtocolProto::BuildLabelExchangeAck(uint64_t inDistinctValue, uint64_t inSequenceId, int& outErrorNo)
 {
     uint32_t payloadLen = LABEL_VER_LEN + DISTINCT_VALUE_LEN + SEQUENCE_ID_LEN;
-    SerialBuffer *buffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* buffer = new (std::nothrow) SerialBuffer();
     if (buffer == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -280,7 +279,7 @@ SerialBuffer *ProtocolProto::BuildLabelExchangeAck(uint64_t inDistinctValue, uin
     }
 
     auto payloadByteLen = buffer->GetWritableBytesForPayload();
-    auto fieldPtr = reinterpret_cast<uint64_t *>(payloadByteLen.first);
+    auto fieldPtr = reinterpret_cast<uint64_t*>(payloadByteLen.first);
     *fieldPtr = HostToNet(static_cast<uint64_t>(PROTOCOL_VERSION));
     fieldPtr++;
     *fieldPtr = HostToNet(inDistinctValue);
@@ -291,8 +290,8 @@ SerialBuffer *ProtocolProto::BuildLabelExchangeAck(uint64_t inDistinctValue, uin
     return buffer;
 }
 
-int ProtocolProto::SplitFrameIntoPacketsIfNeed(const SerialBuffer *inBuff, uint32_t inMtuSize,
-    std::vector<std::pair<std::vector<uint8_t>, uint32_t>> &outPieces)
+int ProtocolProto::SplitFrameIntoPacketsIfNeed(
+    const SerialBuffer* inBuff, uint32_t inMtuSize, std::vector<std::pair<std::vector<uint8_t>, uint32_t>>& outPieces)
 {
     auto bufferBytesLen = inBuff->GetReadOnlyBytesForEntireBuffer();
     if ((bufferBytesLen.second + inBuff->GetExtendHeadLength()) <= inMtuSize) {
@@ -300,7 +299,7 @@ int ProtocolProto::SplitFrameIntoPacketsIfNeed(const SerialBuffer *inBuff, uint3
     }
     uint32_t modifyMtuSize = inMtuSize - inBuff->GetExtendHeadLength();
     // Do Fragmentaion! This function aims at calculate how many fragments to be split into.
-    auto frameBytesLen = inBuff->GetReadOnlyBytesForEntireFrame(); // Padding not in the range of fragmentation.
+    auto frameBytesLen = inBuff->GetReadOnlyBytesForEntireFrame();         // Padding not in the range of fragmentation.
     uint32_t lengthToSplit = frameBytesLen.second - sizeof(CommPhyHeader); // The former is always larger than latter.
     // The inMtuSize pass from CommunicatorAggregator is large enough to be subtract by the latter two.
     uint32_t maxFragmentLen = modifyMtuSize - sizeof(CommPhyHeader) - sizeof(CommPhyOptHeader);
@@ -311,12 +310,13 @@ int ProtocolProto::SplitFrameIntoPacketsIfNeed(const SerialBuffer *inBuff, uint3
     // Finally we get the fragCount for this frame
     uint16_t fragCount = ((remainder == 0) ? quotient : (quotient + 1));
     // Get CommPhyHeader of this frame to be modified for each packets (Header in network endian)
-    auto oriPhyHeader = reinterpret_cast<const CommPhyHeader *>(frameBytesLen.first);
-    FrameFragmentInfo fragInfo = {inBuff->GetOringinalAddr(), inBuff->GetExtendHeadLength(), lengthToSplit, fragCount};
+    auto oriPhyHeader = reinterpret_cast<const CommPhyHeader*>(frameBytesLen.first);
+    FrameFragmentInfo fragInfo = { inBuff->GetOringinalAddr(), inBuff->GetExtendHeadLength(), lengthToSplit,
+        fragCount };
     return FrameFragmentation(frameBytesLen.first + sizeof(CommPhyHeader), fragInfo, *oriPhyHeader, outPieces);
 }
 
-int ProtocolProto::AnalyzeSplitStructure(const ParseResult &inResult, uint32_t &outFragLen, uint32_t &outLastFragLen)
+int ProtocolProto::AnalyzeSplitStructure(const ParseResult& inResult, uint32_t& outFragLen, uint32_t& outLastFragLen)
 {
     uint32_t frameLen = inResult.GetFrameLen();
     uint16_t fragCount = inResult.GetFragCount();
@@ -341,19 +341,19 @@ int ProtocolProto::AnalyzeSplitStructure(const ParseResult &inResult, uint32_t &
     outFragLen = quotient;
     outLastFragLen = quotient + remainder;
     uint32_t thisFragLen = ((fragNo != fragCount - 1) ? outFragLen : outLastFragLen); // subtract by 1 for index
-    if ((sizeof(CommPhyHeader) + sizeof(CommPhyOptHeader) + thisFragLen +
-        inResult.GetPaddingLen()) != inResult.GetPacketLen()) {
+    if ((sizeof(CommPhyHeader) + sizeof(CommPhyOptHeader) + thisFragLen + inResult.GetPaddingLen()) !=
+        inResult.GetPacketLen()) {
         LOGE("[Proto][ParsePhyOpt] Length Error: FrameLen=%" PRIu32 ", FragCount=%" PRIu32 ", fragNo=%" PRIu32
-            ", PaddingLen=%" PRIu32 ", PacketLen=%" PRIu32, frameLen, fragCount, fragNo, inResult.GetPaddingLen(),
-            inResult.GetPacketLen());
+             ", PaddingLen=%" PRIu32 ", PacketLen=%" PRIu32,
+            frameLen, fragCount, fragNo, inResult.GetPaddingLen(), inResult.GetPacketLen());
         return -E_PARSE_FAIL;
     }
 
     return E_OK;
 }
 
-int ProtocolProto::CombinePacketIntoFrame(SerialBuffer *inFrame, const uint8_t *pktBytes, uint32_t pktLength,
-    uint32_t fragOffset, uint32_t fragLength)
+int ProtocolProto::CombinePacketIntoFrame(
+    SerialBuffer* inFrame, const uint8_t* pktBytes, uint32_t pktLength, uint32_t fragOffset, uint32_t fragLength)
 {
     // inFrame is the destination, pktBytes and pktLength are the source, fragOffset and fragLength give the boundary
     // Firstly: Check the length relation of source, even this check is not supposed to fail
@@ -366,8 +366,8 @@ int ProtocolProto::CombinePacketIntoFrame(SerialBuffer *inFrame, const uint8_t *
         return -E_LENGTH_ERROR;
     }
     // Finally: Do Combination!
-    const uint8_t *srcByteHead = pktBytes + sizeof(CommPhyHeader) + sizeof(CommPhyOptHeader);
-    uint8_t *dstByteHead = frameByteLen.first + sizeof(CommPhyHeader) + fragOffset;
+    const uint8_t* srcByteHead = pktBytes + sizeof(CommPhyHeader) + sizeof(CommPhyOptHeader);
+    uint8_t* dstByteHead = frameByteLen.first + sizeof(CommPhyHeader) + fragOffset;
     uint32_t dstLeftLen = frameByteLen.second - sizeof(CommPhyHeader) - fragOffset;
     errno_t errCode = memcpy_s(dstByteHead, dstLeftLen, srcByteHead, fragLength);
     if (errCode != EOK) {
@@ -376,7 +376,7 @@ int ProtocolProto::CombinePacketIntoFrame(SerialBuffer *inFrame, const uint8_t *
     return E_OK;
 }
 
-int ProtocolProto::RegTransformFunction(uint32_t msgId, const TransformFunc &inFunc)
+int ProtocolProto::RegTransformFunction(uint32_t msgId, const TransformFunc& inFunc)
 {
     std::unique_lock<std::shared_mutex> autoLock(msgIdMutex_);
     if (msgIdMapFunc_.count(msgId) != 0) {
@@ -397,7 +397,7 @@ void ProtocolProto::UnRegTransformFunction(uint32_t msgId)
     }
 }
 
-int ProtocolProto::SetDivergeHeader(SerialBuffer *inBuff, const LabelType &inCommLabel)
+int ProtocolProto::SetDivergeHeader(SerialBuffer* inBuff, const LabelType& inCommLabel)
 {
     if (inBuff == nullptr) {
         return -E_INVALID_ARGS;
@@ -427,16 +427,16 @@ int ProtocolProto::SetDivergeHeader(SerialBuffer *inBuff, const LabelType &inCom
 }
 
 namespace {
-void FillPhyHeaderLenInfo(uint32_t packetLen, uint64_t sum, uint8_t type, uint8_t paddingLen, CommPhyHeader &header)
+void FillPhyHeaderLenInfo(uint32_t packetLen, uint64_t sum, uint8_t type, uint8_t paddingLen, CommPhyHeader& header)
 {
     header.packetLen = packetLen;
     header.checkSum = sum;
     header.packetType |= type;
     header.paddingLen = paddingLen;
 }
-}
+} // namespace
 
-int ProtocolProto::SetPhyHeader(SerialBuffer *inBuff, const PhyHeaderInfo &inInfo)
+int ProtocolProto::SetPhyHeader(SerialBuffer* inBuff, const PhyHeaderInfo& inInfo)
 {
     if (inBuff == nullptr) {
         return -E_INVALID_ARGS;
@@ -474,20 +474,20 @@ int ProtocolProto::SetPhyHeader(SerialBuffer *inBuff, const PhyHeaderInfo &inInf
     }
 
     uint64_t sumResult = 0;
-    int errCode = CalculateXorSum(bufferByteLen.first + LENGTH_BEFORE_SUM_RANGE,
-        bufferByteLen.second - LENGTH_BEFORE_SUM_RANGE, sumResult);
+    int errCode = CalculateXorSum(
+        bufferByteLen.first + LENGTH_BEFORE_SUM_RANGE, bufferByteLen.second - LENGTH_BEFORE_SUM_RANGE, sumResult);
     if (errCode != E_OK) {
         return -E_SUM_CALCULATE_FAIL;
     }
 
-    auto ptrPhyHeader = reinterpret_cast<CommPhyHeader *>(headerByteLen.first);
+    auto ptrPhyHeader = reinterpret_cast<CommPhyHeader*>(headerByteLen.first);
     ptrPhyHeader->checkSum = HostToNet(sumResult);
 
     return E_OK;
 }
 
-int ProtocolProto::CheckAndParsePacket(const std::string &srcTarget, const uint8_t *bytes, uint32_t length,
-    ParseResult &outResult)
+int ProtocolProto::CheckAndParsePacket(
+    const std::string& srcTarget, const uint8_t* bytes, uint32_t length, ParseResult& outResult)
 {
     if (bytes == nullptr || length > MAX_TOTAL_LEN) {
         return -E_INVALID_ARGS;
@@ -521,7 +521,7 @@ int ProtocolProto::CheckAndParsePacket(const std::string &srcTarget, const uint8
     return errCode;
 }
 
-int ProtocolProto::CheckAndParseFrame(const SerialBuffer *inBuff, ParseResult &outResult)
+int ProtocolProto::CheckAndParseFrame(const SerialBuffer* inBuff, ParseResult& outResult)
 {
     if (inBuff == nullptr || outResult.IsFragment()) {
         return -E_INTERNAL_ERROR;
@@ -543,19 +543,15 @@ int ProtocolProto::CheckAndParseFrame(const SerialBuffer *inBuff, ParseResult &o
     return E_OK;
 }
 
-void ProtocolProto::DisplayPacketInformation(const uint8_t *bytes, uint32_t length)
+void ProtocolProto::DisplayPacketInformation(const uint8_t* bytes, uint32_t length)
 {
-    static const char *frameTypeStr[] = {
-        "EmptyFrame",
-        "AppLayerFrame",
-        "CommLayerFrame_LabelExchange",
-        "CommLayerFrame_LabelExchangeAck"
-    };
+    static const char* frameTypeStr[] = { "EmptyFrame", "AppLayerFrame", "CommLayerFrame_LabelExchange",
+        "CommLayerFrame_LabelExchangeAck" };
 
     if (length < sizeof(CommPhyHeader)) {
         return;
     }
-    auto phyHeader = reinterpret_cast<const CommPhyHeader *>(bytes);
+    auto phyHeader = reinterpret_cast<const CommPhyHeader*>(bytes);
     uint32_t frameId = NetToHost(phyHeader->frameId);
     uint8_t pktType = NetToHost(phyHeader->packetType);
     bool isFragment = ((pktType & PACKET_TYPE_FRAGMENTED) != 0);
@@ -568,25 +564,25 @@ void ProtocolProto::DisplayPacketInformation(const uint8_t *bytes, uint32_t leng
         if (length < sizeof(CommPhyHeader) + sizeof(CommPhyOptHeader)) {
             return;
         }
-        auto phyOpt = reinterpret_cast<const CommPhyOptHeader *>(bytes + sizeof(CommPhyHeader));
+        auto phyOpt = reinterpret_cast<const CommPhyOptHeader*>(bytes + sizeof(CommPhyHeader));
         LOGI("[Proto][Display] This is %s, frameId=%" PRIu32 ", frameLen=%" PRIu32 ", fragCount=%" PRIu32
-            ", fragNo=%" PRIu32 ".", frameTypeStr[static_cast<int32_t>(frameType)],
-            frameId, NetToHost(phyOpt->frameLen),
+             ", fragNo=%" PRIu32 ".",
+            frameTypeStr[static_cast<int32_t>(frameType)], frameId, NetToHost(phyOpt->frameLen),
             NetToHost(phyOpt->fragCount), NetToHost(phyOpt->fragNo));
     } else {
-        LOGI("[Proto][Display] This is %s, frameId=%" PRIu32 ".",
-            frameTypeStr[static_cast<int32_t>(frameType)], frameId);
+        LOGI("[Proto][Display] This is %s, frameId=%" PRIu32 ".", frameTypeStr[static_cast<int32_t>(frameType)],
+            frameId);
     }
 }
 
-int ProtocolProto::CalculateXorSum(const uint8_t *bytes, uint32_t length, uint64_t &outSum)
+int ProtocolProto::CalculateXorSum(const uint8_t* bytes, uint32_t length, uint64_t& outSum)
 {
     if ((length > INT32_MAX) || (length % sizeof(uint64_t) != 0)) {
         LOGE("[Proto][CalcuXorSum] Length=%d not multiple of eight or larget than int32_max.", length);
         return -E_LENGTH_ERROR;
     }
     int count = length / sizeof(uint64_t);
-    auto array = reinterpret_cast<const uint64_t *>(bytes);
+    auto array = reinterpret_cast<const uint64_t*>(bytes);
     outSum = 0;
     for (int i = 0; i < count; i++) {
         outSum ^= array[i];
@@ -594,7 +590,7 @@ int ProtocolProto::CalculateXorSum(const uint8_t *bytes, uint32_t length, uint64
     return E_OK;
 }
 
-int ProtocolProto::CalculateDataSerializeLength(const Message *inMsg, uint32_t &outLength)
+int ProtocolProto::CalculateDataSerializeLength(const Message* inMsg, uint32_t& outLength)
 {
     uint32_t messageId = inMsg->GetMessageId();
     TransformFunc function;
@@ -608,7 +604,8 @@ int ProtocolProto::CalculateDataSerializeLength(const Message *inMsg, uint32_t &
     // Currently not allowed the upper module to send a message without data. Regard serializeLen zero as abnormal.
     if (serializeLen == 0 || alignedLen > MAX_FRAME_LEN - GetLengthBeforeSerializedData()) {
         LOGE("[Proto][CalcuDataSerialLen] Length too large, msgId=%" PRIu32 ", serializeLen=%" PRIu32
-            ", alignedLen=%" PRIu32 ".", messageId, serializeLen, alignedLen);
+             ", alignedLen=%" PRIu32 ".",
+            messageId, serializeLen, alignedLen);
         return -E_LENGTH_ERROR;
     }
     // Attention: return the serializeLen nor the alignedLen. Let SerialBuffer to deal with the padding
@@ -616,7 +613,7 @@ int ProtocolProto::CalculateDataSerializeLength(const Message *inMsg, uint32_t &
     return E_OK;
 }
 
-int ProtocolProto::SerializeMessage(SerialBuffer *inBuff, const Message *inMsg)
+int ProtocolProto::SerializeMessage(SerialBuffer* inBuff, const Message* inMsg)
 {
     auto payloadByteLen = inBuff->GetWritableBytesForPayload();
     if (payloadByteLen.second < sizeof(MessageHeader)) { // For equal, only msgHeader case
@@ -625,7 +622,7 @@ int ProtocolProto::SerializeMessage(SerialBuffer *inBuff, const Message *inMsg)
     }
     uint32_t dataLen = payloadByteLen.second - sizeof(MessageHeader);
 
-    auto messageHdr = reinterpret_cast<MessageHeader *>(payloadByteLen.first);
+    auto messageHdr = reinterpret_cast<MessageHeader*>(payloadByteLen.first);
     messageHdr->version = inMsg->GetVersion();
     messageHdr->messageType = inMsg->GetMessageType();
     messageHdr->messageId = inMsg->GetMessageId();
@@ -653,14 +650,14 @@ int ProtocolProto::SerializeMessage(SerialBuffer *inBuff, const Message *inMsg)
     return E_OK;
 }
 
-int ProtocolProto::DeSerializeMessage(const SerialBuffer *inBuff, Message *inMsg, bool onlyMsgHeader)
+int ProtocolProto::DeSerializeMessage(const SerialBuffer* inBuff, Message* inMsg, bool onlyMsgHeader)
 {
     auto payloadByteLen = inBuff->GetReadOnlyBytesForPayload();
     // Check version before parse field
     if (payloadByteLen.second < sizeof(uint16_t)) {
         return -E_LENGTH_ERROR;
     }
-    uint16_t version = NetToHost(*(reinterpret_cast<const uint16_t *>(payloadByteLen.first)));
+    uint16_t version = NetToHost(*(reinterpret_cast<const uint16_t*>(payloadByteLen.first)));
     if (!IsSupportMessageVersion(version)) {
         LOGE("[Proto][DeSerialize] Version=%" PRIu32 " not support.", version);
         return -E_VERSION_NOT_SUPPORT;
@@ -670,7 +667,7 @@ int ProtocolProto::DeSerializeMessage(const SerialBuffer *inBuff, Message *inMsg
         LOGE("[Proto][DeSerialize] Length error, payload length=%" PRIu32 ".", payloadByteLen.second);
         return -E_LENGTH_ERROR;
     }
-    auto oriMsgHeader = reinterpret_cast<const MessageHeader *>(payloadByteLen.first);
+    auto oriMsgHeader = reinterpret_cast<const MessageHeader*>(payloadByteLen.first);
     MessageHeader messageHdr;
     HeaderConverter::ConvertNetToHost(*oriMsgHeader, messageHdr);
     inMsg->SetVersion(version);
@@ -715,14 +712,14 @@ bool ProtocolProto::IsFeedbackErrorMessage(uint32_t errorNo)
     return (errorNo == E_FEEDBACK_UNKNOWN_MESSAGE || errorNo == E_FEEDBACK_COMMUNICATOR_NOT_FOUND);
 }
 
-int ProtocolProto::ParseCommPhyHeaderCheckMagicAndVersion(const uint8_t *bytes, uint32_t length)
+int ProtocolProto::ParseCommPhyHeaderCheckMagicAndVersion(const uint8_t* bytes, uint32_t length)
 {
     // At least magic and version should exist
     if (length < sizeof(uint16_t) + sizeof(uint16_t)) {
         LOGE("[Proto][ParsePhyCheckVer] Length of Bytes Error.");
         return -E_LENGTH_ERROR;
     }
-    auto fieldPtr = reinterpret_cast<const uint16_t *>(bytes);
+    auto fieldPtr = reinterpret_cast<const uint16_t*>(bytes);
     uint16_t magic = NetToHost(*fieldPtr++);
     uint16_t version = NetToHost(*fieldPtr++);
 
@@ -737,8 +734,8 @@ int ProtocolProto::ParseCommPhyHeaderCheckMagicAndVersion(const uint8_t *bytes, 
     return E_OK;
 }
 
-int ProtocolProto::ParseCommPhyHeaderCheckField(const std::string &srcTarget, const CommPhyHeader &phyHeader,
-    const uint8_t *bytes, uint32_t length)
+int ProtocolProto::ParseCommPhyHeaderCheckField(
+    const std::string& srcTarget, const CommPhyHeader& phyHeader, const uint8_t* bytes, uint32_t length)
 {
     if (phyHeader.packetLen != length) {
         LOGE("[Proto][ParsePhyCheck] PacketLen=%" PRIu32 " Mismatch length=%" PRIu32 ".", phyHeader.packetLen, length);
@@ -766,8 +763,8 @@ int ProtocolProto::ParseCommPhyHeaderCheckField(const std::string &srcTarget, co
     return E_OK;
 }
 
-int ProtocolProto::ParseCommPhyHeader(const std::string &srcTarget, const uint8_t *bytes, uint32_t length,
-    ParseResult &inResult)
+int ProtocolProto::ParseCommPhyHeader(
+    const std::string& srcTarget, const uint8_t* bytes, uint32_t length, ParseResult& inResult)
 {
     int errCode = ParseCommPhyHeaderCheckMagicAndVersion(bytes, length);
     if (errCode != E_OK) {
@@ -779,7 +776,7 @@ int ProtocolProto::ParseCommPhyHeader(const std::string &srcTarget, const uint8_
         LOGE("[Proto][ParsePhy] Length of Bytes Error.");
         return -E_PARSE_FAIL;
     }
-    auto phyHeaderOri = reinterpret_cast<const CommPhyHeader *>(bytes);
+    auto phyHeaderOri = reinterpret_cast<const CommPhyHeader*>(bytes);
     CommPhyHeader phyHeader;
     HeaderConverter::ConvertNetToHost(*phyHeaderOri, phyHeader);
     errCode = ParseCommPhyHeaderCheckField(srcTarget, phyHeader, bytes, length);
@@ -806,13 +803,13 @@ int ProtocolProto::ParseCommPhyHeader(const std::string &srcTarget, const uint8_
     return E_OK;
 }
 
-int ProtocolProto::ParseCommPhyOptHeader(const uint8_t *bytes, uint32_t length, ParseResult &inResult)
+int ProtocolProto::ParseCommPhyOptHeader(const uint8_t* bytes, uint32_t length, ParseResult& inResult)
 {
     if (length < sizeof(CommPhyHeader) + sizeof(CommPhyOptHeader)) {
         LOGE("[Proto][ParsePhyOpt] Length of Bytes Error.");
         return -E_LENGTH_ERROR;
     }
-    auto headerOri = reinterpret_cast<const CommPhyOptHeader *>(bytes + sizeof(CommPhyHeader));
+    auto headerOri = reinterpret_cast<const CommPhyOptHeader*>(bytes + sizeof(CommPhyHeader));
     CommPhyOptHeader phyOptHeader;
     HeaderConverter::ConvertNetToHost(*headerOri, phyOptHeader);
 
@@ -823,13 +820,13 @@ int ProtocolProto::ParseCommPhyOptHeader(const uint8_t *bytes, uint32_t length, 
     return E_OK;
 }
 
-int ProtocolProto::ParseCommDivergeHeader(const uint8_t *bytes, uint32_t length, ParseResult &inResult)
+int ProtocolProto::ParseCommDivergeHeader(const uint8_t* bytes, uint32_t length, ParseResult& inResult)
 {
     // Check version before parse field
     if (length < sizeof(CommPhyHeader) + sizeof(uint16_t)) {
         return -E_LENGTH_ERROR;
     }
-    uint16_t version = NetToHost(*(reinterpret_cast<const uint16_t *>(bytes + sizeof(CommPhyHeader))));
+    uint16_t version = NetToHost(*(reinterpret_cast<const uint16_t*>(bytes + sizeof(CommPhyHeader))));
     if (version != PROTOCOL_VERSION) {
         LOGE("[Proto][ParseDiverge] Version=%" PRIu16 " not support.", version);
         return -E_VERSION_NOT_SUPPORT;
@@ -839,11 +836,11 @@ int ProtocolProto::ParseCommDivergeHeader(const uint8_t *bytes, uint32_t length,
         LOGE("[Proto][ParseDiverge] Length of Bytes Error.");
         return -E_PARSE_FAIL;
     }
-    auto headerOri = reinterpret_cast<const CommDivergeHeader *>(bytes + sizeof(CommPhyHeader));
+    auto headerOri = reinterpret_cast<const CommDivergeHeader*>(bytes + sizeof(CommPhyHeader));
     CommDivergeHeader divergeHeader;
     HeaderConverter::ConvertNetToHost(*headerOri, divergeHeader);
-    if (sizeof(CommPhyHeader) + sizeof(CommDivergeHeader) + divergeHeader.payLoadLen +
-        inResult.GetPaddingLen() != inResult.GetPacketLen()) {
+    if (sizeof(CommPhyHeader) + sizeof(CommDivergeHeader) + divergeHeader.payLoadLen + inResult.GetPaddingLen() !=
+        inResult.GetPacketLen()) {
         LOGE("[Proto][ParseDiverge] Total Length Mismatch.");
         return -E_PARSE_FAIL;
     }
@@ -852,7 +849,7 @@ int ProtocolProto::ParseCommDivergeHeader(const uint8_t *bytes, uint32_t length,
     return E_OK;
 }
 
-int ProtocolProto::ParseCommLayerPayload(const uint8_t *bytes, uint32_t length, ParseResult &inResult)
+int ProtocolProto::ParseCommLayerPayload(const uint8_t* bytes, uint32_t length, ParseResult& inResult)
 {
     if (inResult.GetFrameTypeInfo() == FrameType::COMMUNICATION_LABEL_EXCHANGE_ACK) {
         int errCode = ParseLabelExchangeAck(bytes, length, inResult);
@@ -870,13 +867,13 @@ int ProtocolProto::ParseCommLayerPayload(const uint8_t *bytes, uint32_t length, 
     return E_OK;
 }
 
-int ProtocolProto::ParseLabelExchange(const uint8_t *bytes, uint32_t length, ParseResult &inResult)
+int ProtocolProto::ParseLabelExchange(const uint8_t* bytes, uint32_t length, ParseResult& inResult)
 {
     // Check version at very first
     if (length < sizeof(CommPhyHeader) + LABEL_VER_LEN) {
         return -E_LENGTH_ERROR;
     }
-    auto fieldPtr = reinterpret_cast<const uint64_t *>(bytes + sizeof(CommPhyHeader));
+    auto fieldPtr = reinterpret_cast<const uint64_t*>(bytes + sizeof(CommPhyHeader));
     uint64_t version = NetToHost(*fieldPtr++);
     if (version != PROTOCOL_VERSION) {
         LOGE("[Proto][ParseLabel] Version=%" PRIu64 " not support.", ULL(version));
@@ -899,14 +896,14 @@ int ProtocolProto::ParseLabelExchange(const uint8_t *bytes, uint32_t length, Par
     }
     // commLabelCount is expected to be not very large
     if (length < sizeof(CommPhyHeader) + LABEL_VER_LEN + DISTINCT_VALUE_LEN + SEQUENCE_ID_LEN + COMM_LABEL_COUNT_LEN +
-        commLabelCount * COMM_LABEL_LENGTH) {
+                     commLabelCount * COMM_LABEL_LENGTH) {
         LOGE("[Proto][ParseLabel] Length of Bytes Error, commLabelCount=%" PRIu64, ULL(commLabelCount));
         return -E_LENGTH_ERROR;
     }
 
     // Get each commLabel
     std::set<LabelType> commLabels;
-    auto bytePtr = reinterpret_cast<const uint8_t *>(fieldPtr);
+    auto bytePtr = reinterpret_cast<const uint8_t*>(fieldPtr);
     for (uint64_t i = 0; i < commLabelCount; i++) {
         // the length is checked just above
         LabelType commLabel(bytePtr + i * COMM_LABEL_LENGTH, bytePtr + (i + 1) * COMM_LABEL_LENGTH);
@@ -920,13 +917,13 @@ int ProtocolProto::ParseLabelExchange(const uint8_t *bytes, uint32_t length, Par
     return E_OK;
 }
 
-int ProtocolProto::ParseLabelExchangeAck(const uint8_t *bytes, uint32_t length, ParseResult &inResult)
+int ProtocolProto::ParseLabelExchangeAck(const uint8_t* bytes, uint32_t length, ParseResult& inResult)
 {
     // Check version at very first
     if (length < sizeof(CommPhyHeader) + LABEL_VER_LEN) {
         return -E_LENGTH_ERROR;
     }
-    auto fieldPtr = reinterpret_cast<const uint64_t *>(bytes + sizeof(CommPhyHeader));
+    auto fieldPtr = reinterpret_cast<const uint64_t*>(bytes + sizeof(CommPhyHeader));
     uint64_t version = NetToHost(*fieldPtr++);
     if (version != PROTOCOL_VERSION) {
         LOGE("[Proto][ParseLabelAck] Version=%" PRIu64 " not support.", ULL(version));
@@ -946,8 +943,8 @@ int ProtocolProto::ParseLabelExchangeAck(const uint8_t *bytes, uint32_t length, 
 
 // Note: framePhyHeader is in network endian
 // This function aims at calculating and preparing each part of each packets
-int ProtocolProto::FrameFragmentation(const uint8_t *splitStartBytes, const FrameFragmentInfo &fragmentInfo,
-    const CommPhyHeader &framePhyHeader, std::vector<std::pair<std::vector<uint8_t>, uint32_t>> &outPieces)
+int ProtocolProto::FrameFragmentation(const uint8_t* splitStartBytes, const FrameFragmentInfo& fragmentInfo,
+    const CommPhyHeader& framePhyHeader, std::vector<std::pair<std::vector<uint8_t>, uint32_t>>& outPieces)
 {
     // It can be guaranteed that fragCount >= 2 and also won't be too large
     if (fragmentInfo.fragCount < MIN_FRAGMENT_COUNT) {
@@ -959,7 +956,7 @@ int ProtocolProto::FrameFragmentation(const uint8_t *splitStartBytes, const Fram
     uint16_t fragNo = 0; // Fragment index start from 0
     uint32_t byteOffset = 0;
 
-    for (auto &entry : outPieces) {
+    for (auto& entry : outPieces) {
         // subtract 1 for index
         uint32_t pieceFragLen = (fragNo != fragmentInfo.fragCount - 1) ? quotient : (quotient + remainder);
         uint32_t alignedFragLen = BYTE_8_ALIGN(pieceFragLen); // Add padding length
@@ -980,23 +977,22 @@ int ProtocolProto::FrameFragmentation(const uint8_t *splitStartBytes, const Fram
         FillPhyHeaderLenInfo(pieceTotalLen, 0, PACKET_TYPE_FRAGMENTED, alignedFragLen - pieceFragLen, pktPhyHeader);
         HeaderConverter::ConvertHostToNet(pktPhyHeader, pktPhyHeader);
 
-        CommPhyOptHeader pktPhyOptHeader = {static_cast<uint32_t>(fragmentInfo.splitLength + sizeof(CommPhyHeader)),
-            fragmentInfo.fragCount, fragNo};
+        CommPhyOptHeader pktPhyOptHeader = { static_cast<uint32_t>(fragmentInfo.splitLength + sizeof(CommPhyHeader)),
+            fragmentInfo.fragCount, fragNo };
         HeaderConverter::ConvertHostToNet(pktPhyOptHeader, pktPhyOptHeader);
         int err;
         FragmentPacket packet;
-        uint8_t *ptrPacket = &(entry.first[0]);
+        uint8_t* ptrPacket = &(entry.first[0]);
         if (fragmentInfo.extendHeadSize > 0) {
-            packet = {ptrPacket, fragmentInfo.extendHeadSize};
+            packet = { ptrPacket, fragmentInfo.extendHeadSize };
             err = FillFragmentPacketExtendHead(fragmentInfo.oringinalBytesAddr, fragmentInfo.extendHeadSize, packet);
             if (err != E_OK) {
                 return err;
             }
             ptrPacket += fragmentInfo.extendHeadSize;
         }
-        packet = {ptrPacket, static_cast<uint32_t>(entry.first.size()) - fragmentInfo.extendHeadSize};
-        err = FillFragmentPacket(pktPhyHeader, pktPhyOptHeader, splitStartBytes + byteOffset,
-            pieceFragLen, packet);
+        packet = { ptrPacket, static_cast<uint32_t>(entry.first.size()) - fragmentInfo.extendHeadSize };
+        err = FillFragmentPacket(pktPhyHeader, pktPhyOptHeader, splitStartBytes + byteOffset, pieceFragLen, packet);
         entry.second = fragmentInfo.extendHeadSize;
         if (err != E_OK) {
             LOGE("[Proto][FrameFrag] Fill packet fail, fragCount=%" PRIu16 ", fragNo=%" PRIu16, fragmentInfo.fragCount,
@@ -1011,7 +1007,7 @@ int ProtocolProto::FrameFragmentation(const uint8_t *splitStartBytes, const Fram
     return E_OK;
 }
 
-int ProtocolProto::FillFragmentPacketExtendHead(uint8_t *headBytesAddr, uint32_t headLen, FragmentPacket &outPacket)
+int ProtocolProto::FillFragmentPacketExtendHead(uint8_t* headBytesAddr, uint32_t headLen, FragmentPacket& outPacket)
 {
     if (headLen > outPacket.leftLength) {
         LOGE("[Proto][FrameFrag] headLen less than leftLength");
@@ -1026,13 +1022,13 @@ int ProtocolProto::FillFragmentPacketExtendHead(uint8_t *headBytesAddr, uint32_t
 }
 
 // Note: phyHeader and phyOptHeader is in network endian
-int ProtocolProto::FillFragmentPacket(const CommPhyHeader &phyHeader, const CommPhyOptHeader &phyOptHeader,
-    const uint8_t *fragBytes, uint32_t fragLen, FragmentPacket &outPacket)
+int ProtocolProto::FillFragmentPacket(const CommPhyHeader& phyHeader, const CommPhyOptHeader& phyOptHeader,
+    const uint8_t* fragBytes, uint32_t fragLen, FragmentPacket& outPacket)
 {
     if (outPacket.leftLength == 0) {
         return -E_INVALID_ARGS;
     }
-    uint8_t *ptrPacket = outPacket.ptrPacket;
+    uint8_t* ptrPacket = outPacket.ptrPacket;
     uint32_t leftLength = outPacket.leftLength;
 
     // leftLength is guaranteed to be no smaller than the sum of phyHeaderLen + phyOptHeaderLen + fragLen
@@ -1058,12 +1054,12 @@ int ProtocolProto::FillFragmentPacket(const CommPhyHeader &phyHeader, const Comm
 
     // Calculate sum and set sum field
     uint64_t sumResult = 0;
-    int errCode  = CalculateXorSum(outPacket.ptrPacket + LENGTH_BEFORE_SUM_RANGE,
-        outPacket.leftLength - LENGTH_BEFORE_SUM_RANGE, sumResult);
+    int errCode = CalculateXorSum(
+        outPacket.ptrPacket + LENGTH_BEFORE_SUM_RANGE, outPacket.leftLength - LENGTH_BEFORE_SUM_RANGE, sumResult);
     if (errCode != E_OK) {
         return -E_SUM_CALCULATE_FAIL;
     }
-    auto ptrPhyHeader = reinterpret_cast<CommPhyHeader *>(outPacket.ptrPacket);
+    auto ptrPhyHeader = reinterpret_cast<CommPhyHeader*>(outPacket.ptrPacket);
     if (ptrPhyHeader == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1072,7 +1068,7 @@ int ProtocolProto::FillFragmentPacket(const CommPhyHeader &phyHeader, const Comm
     return E_OK;
 }
 
-int ProtocolProto::GetExtendHeadDataSize(std::shared_ptr<ExtendHeaderHandle> &extendHandle, uint32_t &headSize)
+int ProtocolProto::GetExtendHeadDataSize(std::shared_ptr<ExtendHeaderHandle>& extendHandle, uint32_t& headSize)
 {
     if (extendHandle != nullptr) {
         DBStatus status = extendHandle->GetHeadDataSize(headSize);
@@ -1089,15 +1085,15 @@ int ProtocolProto::GetExtendHeadDataSize(std::shared_ptr<ExtendHeaderHandle> &ex
     return E_OK;
 }
 
-int ProtocolProto::FillExtendHeadDataIfNeed(std::shared_ptr<ExtendHeaderHandle> &extendHandle, SerialBuffer *buffer,
-    uint32_t headSize)
+int ProtocolProto::FillExtendHeadDataIfNeed(
+    std::shared_ptr<ExtendHeaderHandle>& extendHandle, SerialBuffer* buffer, uint32_t headSize)
 {
     if (extendHandle != nullptr && headSize > 0) {
         if (buffer == nullptr) {
             return -E_INVALID_ARGS;
         }
-        DBStatus status = extendHandle->FillHeadData(buffer->GetOringinalAddr(), headSize,
-            buffer->GetSize() + headSize);
+        DBStatus status =
+            extendHandle->FillHeadData(buffer->GetOringinalAddr(), headSize, buffer->GetSize() + headSize);
         if (status != DBStatus::OK) {
             LOGI("[Proto][ToSerial] fill head data failed");
             return -E_FEEDBACK_COMMUNICATOR_NOT_FOUND;
@@ -1106,10 +1102,10 @@ int ProtocolProto::FillExtendHeadDataIfNeed(std::shared_ptr<ExtendHeaderHandle> 
     return E_OK;
 }
 
-int ProtocolProto::GetTransformFunc(uint32_t messageId, DistributedDB::TransformFunc &function)
+int ProtocolProto::GetTransformFunc(uint32_t messageId, DistributedDB::TransformFunc& function)
 {
     std::shared_lock<std::shared_mutex> autoLock(msgIdMutex_);
-    const auto &entry = msgIdMapFunc_.find(messageId);
+    const auto& entry = msgIdMapFunc_.find(messageId);
     if (entry == msgIdMapFunc_.end()) {
         return -E_NOT_REGISTER;
     }

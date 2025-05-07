@@ -22,7 +22,7 @@
 #include "sqlite_utils.h"
 
 namespace DistributedDB {
-void KvDBUtils::GetStoreDirectory(std::string &directory, const std::string &identifierName)
+void KvDBUtils::GetStoreDirectory(std::string& directory, const std::string& identifierName)
 {
     if (!directory.empty() && directory.back() != '/') {
         directory += "/";
@@ -30,7 +30,7 @@ void KvDBUtils::GetStoreDirectory(std::string &directory, const std::string &ide
     directory += identifierName;
 }
 
-int KvDBUtils::RemoveKvDB(const std::string &dirAll, const std::string &dirStoreOnly, const std::string &dbName)
+int KvDBUtils::RemoveKvDB(const std::string& dirAll, const std::string& dirStoreOnly, const std::string& dbName)
 {
     int errCodeAll = KvDBUtils::RemoveKvDB(dirAll, dbName);
     if (errCodeAll != -E_NOT_FOUND && errCodeAll != E_OK) {
@@ -46,7 +46,7 @@ int KvDBUtils::RemoveKvDB(const std::string &dirAll, const std::string &dirStore
     return E_OK;
 }
 
-int KvDBUtils::RemoveKvDB(const std::string &dir, const std::string &dbName)
+int KvDBUtils::RemoveKvDB(const std::string& dir, const std::string& dbName)
 {
     std::string dbFileName = dir;
     GetStoreDirectory(dbFileName, dbName);
@@ -65,8 +65,8 @@ int KvDBUtils::RemoveKvDB(const std::string &dir, const std::string &dbName)
     return errCode;
 }
 
-int KvDBUtils::GetKvDbSize(const std::string &dirAll, const std::string &dirStoreOnly,
-    const std::string &dbName, uint64_t &size)
+int KvDBUtils::GetKvDbSize(
+    const std::string& dirAll, const std::string& dirStoreOnly, const std::string& dbName, uint64_t& size)
 {
     int errCodeAll = SQLiteUtils::GetDbSize(dirAll, dbName, size);
     if (errCodeAll != -E_NOT_FOUND && errCodeAll != E_OK) {

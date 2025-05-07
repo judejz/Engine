@@ -243,8 +243,7 @@ HWTEST_F(RSSpringModelTest, RSSpringModelQuaternionTest001, TestSize.Level1)
 HWTEST_F(RSSpringModelTest, RSSpringModelVector4ColorTest001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "RSSpringModelTest RSSpringModelVector4ColorTest001 start";
-    Vector4<Color> initialOffset =
-        Vector4<Color>(Color(0, 0, 0), Color(0, 0, 0), Color(0, 0, 0), Color(0, 0, 0));
+    Vector4<Color> initialOffset = Vector4<Color>(Color(0, 0, 0), Color(0, 0, 0), Color(0, 0, 0), Color(0, 0, 0));
     Vector4<Color> initialVelocity =
         Vector4<Color>(Color(255, 255, 255), Color(255, 255, 255), Color(255, 255, 255), Color(255, 255, 255));
 
@@ -323,22 +322,22 @@ HWTEST_F(RSSpringModelTest, RSSpringModelRSRSRenderPropertyBaseTest001, TestSize
     auto initialOffset = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto initialVelocity = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto model1 = std::make_shared<RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>>(0.0f, 0.0f,
-        initialOffset, initialVelocity, 0.0f);
+    auto model1 = std::make_shared<RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>>(
+        0.0f, 0.0f, initialOffset, initialVelocity, 0.0f);
     auto result = model1->CalculateDisplacement(1.0f);
     EXPECT_TRUE(result != initialOffset);
     auto duration = model1->EstimateDuration();
     EXPECT_TRUE(duration != 0.0f);
 
-    auto model2 = std::make_shared<RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>>(1.0f, 1.0f,
-        initialOffset, initialVelocity, 1.0f);
+    auto model2 = std::make_shared<RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>>(
+        1.0f, 1.0f, initialOffset, initialVelocity, 1.0f);
     result = model2->CalculateDisplacement(1.0f);
     EXPECT_TRUE(result != initialOffset);
     duration = model2->EstimateDuration();
     EXPECT_TRUE(duration != 0.0f);
 
-    auto model3 = std::make_shared<RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>>(1.0f, 2.0f,
-        initialOffset, initialVelocity, 1.0f);
+    auto model3 = std::make_shared<RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>>(
+        1.0f, 2.0f, initialOffset, initialVelocity, 1.0f);
     result = model3->CalculateDisplacement(1.0f);
     EXPECT_TRUE(result != initialOffset);
     duration = model3->EstimateDuration();

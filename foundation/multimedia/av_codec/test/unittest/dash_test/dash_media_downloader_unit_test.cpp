@@ -33,7 +33,7 @@ constexpr int32_t WAIT_FOR_SIDX_TIME = 100 * 1000; // wait sidx download and par
 constexpr uint32_t DEFAULT_WIDTH = 1280;
 constexpr uint32_t DEFAULT_HEIGHT = 720;
 constexpr uint32_t DEFAULT_DURATION = 20;
-}
+} // namespace
 
 std::unique_ptr<MediaAVCodec::HttpServerDemo> g_server = nullptr;
 std::shared_ptr<DashMediaDownloader> g_mediaDownloader = nullptr;
@@ -45,7 +45,7 @@ void DashMediaDownloaderUnitTest::SetUpTestCase(void)
     std::cout << "start" << std::endl;
 
     g_mediaDownloader = std::make_shared<DashMediaDownloader>();
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     g_mediaDownloader->SetStatusCallback(statusCallback);
     g_mediaDownloader->SetIsTriggerAutoMode(true);
@@ -210,9 +210,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_SUBTITLE, TestSize.Level1)
     std::shared_ptr<DashMediaDownloader> mediaDownloader = std::make_shared<DashMediaDownloader>();
     std::string testUrl = MPD_MULTI_AUDIO_SUB;
     std::map<std::string, std::string> httpHeader;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     mediaDownloader->SetStatusCallback(statusCallback);
     std::shared_ptr<PlayStrategy> playStrategy = std::make_shared<PlayStrategy>();
     playStrategy->width = DEFAULT_WIDTH;
@@ -262,9 +261,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_BITRATE_AFTER_SWITCH, TestSize
     std::shared_ptr<DashMediaDownloader> mediaDownloader = std::make_shared<DashMediaDownloader>();
     std::string testUrl = MPD_MULTI_AUDIO_SUB;
     std::map<std::string, std::string> httpHeader;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     mediaDownloader->SetStatusCallback(statusCallback);
 
     mediaDownloader->Open(testUrl, httpHeader);
@@ -284,7 +282,7 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_BITRATE_AFTER_SWITCH, TestSize
                 usingAudioStreamId = stream.streamId;
                 continue;
             }
-            
+
             if (stream.streamId != usingAudioStreamId) {
                 switchingAudioStreamId = stream.streamId;
                 continue;
@@ -294,7 +292,7 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_BITRATE_AFTER_SWITCH, TestSize
                 usingVideoStreamId = stream.streamId;
                 continue;
             }
-            
+
             if (stream.streamId != usingVideoStreamId) {
                 switchingBitrate = stream.bitRate;
                 continue;
@@ -319,9 +317,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_SUBTITLE_AFTER_SWITCH, TestSiz
     std::shared_ptr<DashMediaDownloader> mediaDownloader = std::make_shared<DashMediaDownloader>();
     std::string testUrl = MPD_MULTI_AUDIO_SUB;
     std::map<std::string, std::string> httpHeader;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     mediaDownloader->SetStatusCallback(statusCallback);
 
     mediaDownloader->Open(testUrl, httpHeader);
@@ -341,7 +338,7 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_SUBTITLE_AFTER_SWITCH, TestSiz
                 usingSubtitleStreamId = stream.streamId;
                 continue;
             }
-            
+
             if (stream.streamId != usingSubtitleStreamId) {
                 switchingSubtitleStreamId = stream.streamId;
                 continue;
@@ -351,7 +348,7 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SELECT_SUBTITLE_AFTER_SWITCH, TestSiz
                 usingVideoStreamId = stream.streamId;
                 continue;
             }
-            
+
             if (stream.streamId != usingVideoStreamId) {
                 switchingBitrate = stream.bitRate;
                 continue;
@@ -376,9 +373,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_SEEK_TO_TIME, TestSize.Level1)
     std::shared_ptr<DashMediaDownloader> mediaDownloader = std::make_shared<DashMediaDownloader>();
     std::string testUrl = MPD_SEGMENT_TEMPLATE;
     std::map<std::string, std::string> httpHeader;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     mediaDownloader->SetStatusCallback(statusCallback);
 
     mediaDownloader->Open(testUrl, httpHeader);
@@ -395,9 +391,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_GET_READ, TestSize.Level1)
     std::shared_ptr<DashMediaDownloader> mediaDownloader = std::make_shared<DashMediaDownloader>();
     std::string testUrl = MPD_SEGMENT_LIST;
     std::map<std::string, std::string> httpHeader;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     mediaDownloader->SetStatusCallback(statusCallback);
 
     mediaDownloader->Open(testUrl, httpHeader);
@@ -407,7 +402,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, TEST_GET_READ, TestSize.Level1)
     mediaDownloader->GetStreamInfo(streams);
     EXPECT_GT(streams.size(), 0);
 
-    unsigned char buff[1024];;
+    unsigned char buff[1024];
+    ;
     ReadDataInfo readDataInfo;
     readDataInfo.streamId_ = streams[0].streamId;
     readDataInfo.nextStreamId_ = streams[0].streamId;
@@ -425,9 +421,8 @@ HWTEST_F(DashMediaDownloaderUnitTest, GET_PLAYBACK_INFO_001, TestSize.Level1)
     std::shared_ptr<DashMediaDownloader> mediaDownloader = std::make_shared<DashMediaDownloader>();
     std::string testUrl = MPD_SEGMENT_LIST;
     std::map<std::string, std::string> httpHeader;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     mediaDownloader->SetStatusCallback(statusCallback);
     mediaDownloader->Open(testUrl, httpHeader);
     mediaDownloader->GetSeekable();
@@ -446,7 +441,7 @@ HWTEST_F(DashMediaDownloaderUnitTest, GET_PLAYBACK_INFO_001, TestSize.Level1)
     mediaDownloader = nullptr;
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

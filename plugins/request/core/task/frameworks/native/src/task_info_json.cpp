@@ -45,34 +45,19 @@ const std::string JSON_EXTRAS = "extras";
 const std::string JSON_TASK_STATES = "taskStates";
 
 /* TaskInfo */
-void to_json(Json &json, const TaskInfo &taskInfo)
+void to_json(Json& json, const TaskInfo& taskInfo)
 {
-    json = Json({{JSON_VERSION, taskInfo.version},
-                {JSON_URL, taskInfo.url},
-                {JSON_DATA, taskInfo.data},
-                {JSON_FILES, taskInfo.files},
-                {JSON_FORMS, taskInfo.forms},
-                {JSON_TID, taskInfo.tid},
-                {JSON_TITLE, taskInfo.title},
-                {JSON_DESCRIPTION, taskInfo.description},
-                {JSON_ACTION, taskInfo.action},
-                {JSON_MODE, taskInfo.mode},
-                {JSON_MIME_TYPE, taskInfo.mimeType},
-                {JSON_PROGRESS, taskInfo.progress},
-                {JSON_GAUGE, taskInfo.gauge},
-                {JSON_CTIME, taskInfo.ctime},
-                {JSON_MTIME, taskInfo.mtime},
-                {JSON_RETRY, taskInfo.retry},
-                {JSON_TRIES, taskInfo.tries},
-                {JSON_FAULTS, taskInfo.faults},
-                {JSON_CODE, taskInfo.code},
-                {JSON_REASON, taskInfo.reason},
-                {JSON_WITH_SYSTEM, taskInfo.withSystem},
-                {JSON_EXTRAS, taskInfo.extras},
-                {JSON_TASK_STATES, taskInfo.taskStates}});
+    json = Json({ { JSON_VERSION, taskInfo.version }, { JSON_URL, taskInfo.url }, { JSON_DATA, taskInfo.data },
+        { JSON_FILES, taskInfo.files }, { JSON_FORMS, taskInfo.forms }, { JSON_TID, taskInfo.tid },
+        { JSON_TITLE, taskInfo.title }, { JSON_DESCRIPTION, taskInfo.description }, { JSON_ACTION, taskInfo.action },
+        { JSON_MODE, taskInfo.mode }, { JSON_MIME_TYPE, taskInfo.mimeType }, { JSON_PROGRESS, taskInfo.progress },
+        { JSON_GAUGE, taskInfo.gauge }, { JSON_CTIME, taskInfo.ctime }, { JSON_MTIME, taskInfo.mtime },
+        { JSON_RETRY, taskInfo.retry }, { JSON_TRIES, taskInfo.tries }, { JSON_FAULTS, taskInfo.faults },
+        { JSON_CODE, taskInfo.code }, { JSON_REASON, taskInfo.reason }, { JSON_WITH_SYSTEM, taskInfo.withSystem },
+        { JSON_EXTRAS, taskInfo.extras }, { JSON_TASK_STATES, taskInfo.taskStates } });
 }
 
-void from_json(const Json &json, TaskInfo &taskInfo)
+void from_json(const Json& json, TaskInfo& taskInfo)
 {
     if (json.find(JSON_VERSION) != json.end() && json[JSON_VERSION].is_string()) {
         json.at(JSON_VERSION).get_to(taskInfo.version);

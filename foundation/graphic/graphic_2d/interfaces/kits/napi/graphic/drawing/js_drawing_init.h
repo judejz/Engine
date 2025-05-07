@@ -30,6 +30,7 @@ napi_value CreateFont(napi_env env);
 class JsDraw final {
 public:
     static napi_value CreateFont(napi_env env, napi_callback_info info);
+
 private:
     napi_value OnCreateFont(napi_env env, napi_callback_info info);
 };

@@ -31,11 +31,7 @@ namespace OHOS {
 using ns_sec_t = int64_t;
 
 // same to linux/sync_file define
-enum FenceStatus {
-    ERROR = -1,
-    ACTIVE = 0,
-    SIGNALED = 1
-};
+enum FenceStatus { ERROR = -1, ACTIVE = 0, SIGNALED = 1 };
 
 struct SyncPointInfo {
     uint64_t timestampNs;
@@ -76,8 +72,8 @@ public:
     static const ns_sec_t INVALID_TIMESTAMP;
     static const ns_sec_t FENCE_PENDING_TIMESTAMP;
     int32_t Wait(uint32_t timeout);
-    static sptr<SyncFence> MergeFence(const std::string &name,
-            const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2);
+    static sptr<SyncFence> MergeFence(
+        const std::string& name, const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2);
     ns_sec_t SyncFileReadTimestamp();
     int32_t Dup() const;
     bool IsValid() const;
@@ -85,17 +81,17 @@ public:
     /* this is dangerous, when you use it, do not operator the fd */
     int32_t Get() const;
 
-    void WriteToMessageParcel(MessageParcel &parcel);
-    static sptr<SyncFence> ReadFromMessageParcel(MessageParcel &parcel);
+    void WriteToMessageParcel(MessageParcel& parcel);
+    static sptr<SyncFence> ReadFromMessageParcel(MessageParcel& parcel);
     FenceStatus GetStatus();
 
 private:
     std::vector<SyncPointInfo> GetFenceInfo();
 
     UniqueFd fenceFd_;
-    static int SyncMerge(const char *name, int fd1, int fd2);
+    static int SyncMerge(const char* name, int fd1, int fd2);
 };
 
-}
+} // namespace OHOS
 
 #endif // UTILS_INCLUDE_SYNC_FENCE_H

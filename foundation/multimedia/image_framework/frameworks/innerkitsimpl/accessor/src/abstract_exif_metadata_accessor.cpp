@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace Media {
-AbstractExifMetadataAccessor::AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
+AbstractExifMetadataAccessor::AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : imageStream_(stream)
 {}
 
@@ -38,7 +38,7 @@ bool AbstractExifMetadataAccessor::Create()
     return exifMetadata_->CreateExifdata();
 }
 
-bool AbstractExifMetadataAccessor::WriteToOutput(SkWStream &output)
+bool AbstractExifMetadataAccessor::WriteToOutput(SkWStream& output)
 {
     if (imageStream_ == nullptr) {
         return false;
@@ -52,7 +52,7 @@ std::shared_ptr<ExifMetadata> AbstractExifMetadataAccessor::Get()
     return exifMetadata_;
 }
 
-void AbstractExifMetadataAccessor::Set(std::shared_ptr<ExifMetadata> &ptr)
+void AbstractExifMetadataAccessor::Set(std::shared_ptr<ExifMetadata>& ptr)
 {
     exifMetadata_ = ptr;
 }
@@ -62,8 +62,8 @@ std::shared_ptr<MetadataStream> AbstractExifMetadataAccessor::GetOutputStream()
     return imageStream_;
 }
 
-uint32_t AbstractExifMetadataAccessor::GetFilterArea(const std::vector<std::string> &exifKeys,
-                                                     std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+uint32_t AbstractExifMetadataAccessor::GetFilterArea(
+    const std::vector<std::string>& exifKeys, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
 {
     uint32_t ret = Read();
     if (ret != SUCCESS) {

@@ -26,15 +26,14 @@ using namespace OHOS::DistributedKv;
 namespace OHOS::DistributedData {
 bool IsStoreTypeSupported(Options options)
 {
-    return (options.kvStoreType == KvStoreType::DEVICE_COLLABORATION)
-        || (options.kvStoreType == KvStoreType::SINGLE_VERSION);
+    return (options.kvStoreType == KvStoreType::DEVICE_COLLABORATION) ||
+           (options.kvStoreType == KvStoreType::SINGLE_VERSION);
 }
 
-JsKVManager::JsKVManager(const std::string &bundleName, napi_env env, ContextParam param)
+JsKVManager::JsKVManager(const std::string& bundleName, napi_env env, ContextParam param)
     : bundleName_(bundleName), uvQueue_(std::make_shared<UvQueue>(env)),
-    param_(std::make_shared<ContextParam>(std::move(param)))
-{
-}
+      param_(std::make_shared<ContextParam>(std::move(param)))
+{}
 
 JsKVManager::~JsKVManager()
 {
@@ -70,8 +69,8 @@ napi_value JsKVManager::CreateKVManager(napi_env env, napi_callback_info info)
         ctxt->status = JSUtil::GetNamedProperty(env, argv[0], "userInfo", userInfo);
         CHECK_ARGS_RETURN_VOID(ctxt, ctxt->status == napi_ok, "invalid userInfo!");
 
-        ctxt->ref = JSUtil::NewWithRef(env, argc, argv, reinterpret_cast<void**>(&ctxt->kvManger),
-                                       JsKVManager::Constructor(env));
+        ctxt->ref = JSUtil::NewWithRef(
+            env, argc, argv, reinterpret_cast<void**>(&ctxt->kvManger), JsKVManager::Constructor(env));
         CHECK_ARGS_RETURN_VOID(ctxt, ctxt->kvManger != nullptr, "KVManager::New failed!");
     };
     ctxt->GetCbInfo(env, info, input);
@@ -103,11 +102,11 @@ struct GetKVStoreContext : public ContextBase {
             CHECK_ARGS_RETURN_VOID(this, IsStoreTypeSupported(options), "invalid options.KvStoreType");
             ZLOGD("GetKVStore kvStoreType=%{public}d", options.kvStoreType);
             if (options.kvStoreType == KvStoreType::DEVICE_COLLABORATION) {
-                ref = JSUtil::NewWithRef(env, argc, argv, reinterpret_cast<void**>(&kvStore),
-                                         JsDeviceKVStore::Constructor(env));
+                ref = JSUtil::NewWithRef(
+                    env, argc, argv, reinterpret_cast<void**>(&kvStore), JsDeviceKVStore::Constructor(env));
             } else if (options.kvStoreType == KvStoreType::SINGLE_VERSION) {
-                ref = JSUtil::NewWithRef(env, argc, argv, reinterpret_cast<void**>(&kvStore),
-                                         JsSingleKVStore::Constructor(env));
+                ref = JSUtil::NewWithRef(
+                    env, argc, argv, reinterpret_cast<void**>(&kvStore), JsSingleKVStore::Constructor(env));
             }
         };
         ContextBase::GetCbInfo(env, info, input);
@@ -193,10 +192,10 @@ napi_value JsKVManager::CloseKVStore(napi_env env, napi_callback_info info)
         StoreId storeId { ctxt->storeId };
         Status status = reinterpret_cast<JsKVManager*>(ctxt->native)->kvDataManager_.CloseKvStore(appId, storeId);
         ZLOGD("CloseKVStore return status:%{public}d", status);
-        ctxt->status
-            = ((status == Status::SUCCESS) || (status == Status::STORE_NOT_FOUND) || (status == Status::STORE_NOT_OPEN))
-            ? napi_ok
-            : napi_generic_failure;
+        ctxt->status =
+            ((status == Status::SUCCESS) || (status == Status::STORE_NOT_FOUND) || (status == Status::STORE_NOT_OPEN))
+                ? napi_ok
+                : napi_generic_failure;
     };
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute);
 }
@@ -322,7 +321,7 @@ napi_value JsKVManager::Off(napi_env env, napi_callback_info info)
         std::string event;
         ctxt->status = JSUtil::GetValue(env, argv[0], event);
         // required 1 arguments :: <event>
-        ZLOGI("unsubscribe to event:%{public}s %{public}s specified", event.c_str(), (argc == 1) ? "without": "with");
+        ZLOGI("unsubscribe to event:%{public}s %{public}s specified", event.c_str(), (argc == 1) ? "without" : "with");
         CHECK_ARGS_RETURN_VOID(ctxt, event == "distributedDataServiceDie", "invalid arg[0], i.e. invalid event!");
         // have 2 arguments :: have the [callback]
         if (argc == 2) {
@@ -354,14 +353,11 @@ napi_value JsKVManager::Off(napi_env env, napi_callback_info info)
 
 napi_value JsKVManager::Constructor(napi_env env)
 {
-    const napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("getKVStore", JsKVManager::GetKVStore),
+    const napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("getKVStore", JsKVManager::GetKVStore),
         DECLARE_NAPI_FUNCTION("closeKVStore", JsKVManager::CloseKVStore),
         DECLARE_NAPI_FUNCTION("deleteKVStore", JsKVManager::DeleteKVStore),
         DECLARE_NAPI_FUNCTION("getAllKVStoreId", JsKVManager::GetAllKVStoreId),
-        DECLARE_NAPI_FUNCTION("on", JsKVManager::On),
-        DECLARE_NAPI_FUNCTION("off", JsKVManager::Off)
-    };
+        DECLARE_NAPI_FUNCTION("on", JsKVManager::On), DECLARE_NAPI_FUNCTION("off", JsKVManager::Off) };
     size_t count = sizeof(properties) / sizeof(properties[0]);
     return JSUtil::DefineClass(env, "KVManager", properties, count, JsKVManager::New);
 }
@@ -387,7 +383,7 @@ napi_value JsKVManager::New(napi_env env, napi_callback_info info)
     NAPI_ASSERT(env, ctxt->status == napi_ok, "invalid arguments!");
 
     JsKVManager* kvManager = new (std::nothrow) JsKVManager(bundleName, env, param);
-    NAPI_ASSERT(env, kvManager !=nullptr, "no memory for kvManager");
+    NAPI_ASSERT(env, kvManager != nullptr, "no memory for kvManager");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGD("kvManager finalize.");
