@@ -14,19 +14,19 @@
  */
 #ifndef MOCK_THREAD_POOL_H
 #define MOCK_THREAD_POOL_H
-#include <gmock/gmock.h>
 #include "thread_pool_test_stub.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockThreadPool : public ThreadPoolTestStub {
 public:
-    MOCK_METHOD1(Execute, TaskId(const Task &));
-    MOCK_METHOD2(Execute, TaskId(const Task &, Duration));
-    MOCK_METHOD2(Schedule, TaskId(const Task &, Duration));
-    MOCK_METHOD3(Schedule, TaskId(const Task &, Duration, Duration));
-    MOCK_METHOD4(Schedule, TaskId(const Task &, Duration, Duration, uint64_t));
-    MOCK_METHOD2(Remove, bool(const TaskId &, bool));
-    MOCK_METHOD2(Reset, TaskId(const TaskId &, Duration));
+  MOCK_METHOD1(Execute, TaskId(const Task &));
+  MOCK_METHOD2(Execute, TaskId(const Task &, Duration));
+  MOCK_METHOD2(Schedule, TaskId(const Task &, Duration));
+  MOCK_METHOD3(Schedule, TaskId(const Task &, Duration, Duration));
+  MOCK_METHOD4(Schedule, TaskId(const Task &, Duration, Duration, uint64_t));
+  MOCK_METHOD2(Remove, bool(const TaskId &, bool));
+  MOCK_METHOD2(Reset, TaskId(const TaskId &, Duration));
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_THREAD_POOL_H

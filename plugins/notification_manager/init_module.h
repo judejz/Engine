@@ -36,16 +36,15 @@ static napi_value Init(napi_env env, napi_value exports);
 /*
  * Module define
  */
-napi_module _module_manager = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Init,
-    .nm_modname = "notificationManager",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
+napi_module _module_manager = {.nm_version = 1,
+                               .nm_flags = 0,
+                               .nm_filename = nullptr,
+                               .nm_register_func = Init,
+                               .nm_modname = "notificationManager",
+                               .nm_priv = ((void *)0),
+                               .reserved = {0}
 
 };
-}  // namespace NotificationNapi
-}  // namespace OHOS
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_MANAGER_INIT_H
+} // namespace NotificationNapi
+} // namespace OHOS
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_MANAGER_INIT_H

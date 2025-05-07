@@ -16,12 +16,12 @@
 #ifndef RECORDERERVICESTUB_FUZZER
 #define RECORDERERVICESTUB_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recorderservicestub_fuzzer"
 
@@ -29,11 +29,11 @@ namespace OHOS {
 namespace Media {
 class RecorderServiceStubFuzzer {
 public:
-    RecorderServiceStubFuzzer();
-    ~RecorderServiceStubFuzzer();
-    bool FuzzRecorderOnRemoteRequest(uint8_t *data, size_t size);
+  RecorderServiceStubFuzzer();
+  ~RecorderServiceStubFuzzer();
+  bool FuzzRecorderOnRemoteRequest(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderOnRemoteRequest(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif // RECORDERERVICESTUB_FUZZER

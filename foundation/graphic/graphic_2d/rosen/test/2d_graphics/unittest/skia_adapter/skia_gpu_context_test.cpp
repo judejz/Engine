@@ -14,8 +14,10 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_gpu_context.h"
+
 #include "text/font.h"
 
 using namespace testing;

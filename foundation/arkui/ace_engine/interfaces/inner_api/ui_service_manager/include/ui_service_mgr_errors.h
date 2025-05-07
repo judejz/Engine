@@ -40,6 +40,6 @@ enum UiServiceErrorCode {
     UI_SERVICE_POST_TASK_FAILED,
     NO_CALLBACK_FOR_KEY,
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_ERRORS_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_ERRORS_H

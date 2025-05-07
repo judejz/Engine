@@ -22,20 +22,21 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT SystemDefinedRecord : public UnifiedRecord {
 public:
-    explicit SystemDefinedRecord();
-    SystemDefinedRecord(UDType type, ValueType value);
+  explicit SystemDefinedRecord();
+  SystemDefinedRecord(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    void AddProperty(const std::string &property, UDVariant &value);
-    UDVariant GetPropertyByName(const std::string &property) const;
-    void SetDetails(UDDetails &details);
-    UDDetails GetDetails() const;
+  void AddProperty(const std::string &property, UDVariant &value);
+  UDVariant GetPropertyByName(const std::string &property) const;
+  void SetDetails(UDDetails &details);
+  UDDetails GetDetails() const;
 
 protected:
-    UDDetails details_;
+  UDDetails details_;
+
 private:
-    void InitObject();
+  void InitObject();
 };
 } // namespace UDMF
 } // namespace OHOS

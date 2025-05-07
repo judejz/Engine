@@ -49,8 +49,7 @@ RefPtr<RenderNode> TabContentElement::CreateRenderNode()
                 if (tabContent) {
                     tabContent->IndicatorByContent(percent, newIndex, needChange);
                 }
-            }
-        );
+            });
     }
     return node;
 }

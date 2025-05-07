@@ -21,30 +21,29 @@
 
 namespace OHOS::Plugin {
 struct AsyncWorkData {
-    explicit AsyncWorkData(napi_env napiEnv);
-    virtual ~AsyncWorkData();
-    napi_env env = nullptr;
-    napi_async_work asyncWork = nullptr;
-    napi_deferred deferred = nullptr;
-    napi_ref callback = nullptr;
+  explicit AsyncWorkData(napi_env napiEnv);
+  virtual ~AsyncWorkData();
+  napi_env env = nullptr;
+  napi_async_work asyncWork = nullptr;
+  napi_deferred deferred = nullptr;
+  napi_ref callback = nullptr;
 };
 
 struct NapiJsCallBackParm : public AsyncWorkData {
-    explicit NapiJsCallBackParm(napi_env env) : AsyncWorkData(env) {}
-    std::string result_ = "";
+  explicit NapiJsCallBackParm(napi_env env) : AsyncWorkData(env) {}
+  std::string result_ = "";
 };
 
 struct AsyncEvaluteJSResultCallbackInfo : public AsyncWorkData {
 public:
-    explicit AsyncEvaluteJSResultCallbackInfo(napi_env env, int32_t id) : AsyncWorkData(env), uniqueId_(id) {}
-    std::string result;
-    int32_t GetUniqueId() const
-    {
-        return uniqueId_;
-    }
+  explicit AsyncEvaluteJSResultCallbackInfo(napi_env env, int32_t id)
+      : AsyncWorkData(env), uniqueId_(id) {}
+  std::string result;
+  int32_t GetUniqueId() const { return uniqueId_; }
+
 private:
-    int32_t uniqueId_;
+  int32_t uniqueId_;
 };
-}
+} // namespace OHOS::Plugin
 
 #endif // PLUGIN_WEB_WEBVIEW_WEBVIEW_ASYNC_WORK_CALLBACK_H

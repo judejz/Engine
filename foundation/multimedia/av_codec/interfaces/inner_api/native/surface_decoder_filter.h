@@ -15,76 +15,85 @@
 #ifndef FILTERS_SURFACE_DECODER_FILTER_H
 #define FILTERS_SURFACE_DECODER_FILTER_H
 
-#include <cstring>
-#include "filter/filter.h"
-#include "surface.h"
-#include "meta/meta.h"
-#include "meta/format.h"
-#include "buffer/avbuffer.h"
 #include "buffer/avallocator.h"
+#include "buffer/avbuffer.h"
 #include "buffer/avbuffer_queue.h"
-#include "buffer/avbuffer_queue_producer.h"
 #include "buffer/avbuffer_queue_consumer.h"
-#include "common/status.h"
+#include "buffer/avbuffer_queue_producer.h"
 #include "common/log.h"
+#include "common/status.h"
+#include "filter/filter.h"
+#include "meta/format.h"
+#include "meta/meta.h"
+#include "surface.h"
+#include <cstring>
 
 namespace OHOS {
 namespace Media {
 class SurfaceDecoderAdapter;
 namespace Pipeline {
-class SurfaceDecoderFilter : public Filter, public std::enable_shared_from_this<SurfaceDecoderFilter> {
+class SurfaceDecoderFilter
+    : public Filter,
+      public std::enable_shared_from_this<SurfaceDecoderFilter> {
 public:
-    explicit SurfaceDecoderFilter(const std::string& name, FilterType type);
-    ~SurfaceDecoderFilter() override;
+  explicit SurfaceDecoderFilter(const std::string &name, FilterType type);
+  ~SurfaceDecoderFilter() override;
 
-    void Init(const std::shared_ptr<EventReceiver> &receiver,
-        const std::shared_ptr<FilterCallback> &callback) override;
-    Status Configure(const std::shared_ptr<Meta> &parameter);
-    Status SetOutputSurface(sptr<Surface> surface);
-    Status NotifyNextFilterEos(int64_t pts);
-    Status DoPrepare() override;
-    Status DoStart() override;
-    Status DoPause() override;
-    Status DoResume() override;
-    Status DoStop() override;
-    Status DoFlush() override;
-    Status DoRelease() override;
-    void SetParameter(const std::shared_ptr<Meta>& parameter) override;
-    void GetParameter(std::shared_ptr<Meta>& parameter) override;
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    FilterType GetFilterType();
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta);
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
-    sptr<AVBufferQueueProducer> GetInputBufferQueue();
+  void Init(const std::shared_ptr<EventReceiver> &receiver,
+            const std::shared_ptr<FilterCallback> &callback) override;
+  Status Configure(const std::shared_ptr<Meta> &parameter);
+  Status SetOutputSurface(sptr<Surface> surface);
+  Status NotifyNextFilterEos(int64_t pts);
+  Status DoPrepare() override;
+  Status DoStart() override;
+  Status DoPause() override;
+  Status DoResume() override;
+  Status DoStop() override;
+  Status DoFlush() override;
+  Status DoRelease() override;
+  void SetParameter(const std::shared_ptr<Meta> &parameter) override;
+  void GetParameter(std::shared_ptr<Meta> &parameter) override;
+  Status LinkNext(const std::shared_ptr<Filter> &nextFilter,
+                  StreamType outType) override;
+  Status UpdateNext(const std::shared_ptr<Filter> &nextFilter,
+                    StreamType outType) override;
+  Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter,
+                    StreamType outType) override;
+  FilterType GetFilterType();
+  void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
+                      std::shared_ptr<Meta> &meta);
+  void OnUpdatedResult(std::shared_ptr<Meta> &meta);
+  void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
+  sptr<AVBufferQueueProducer> GetInputBufferQueue();
 
 protected:
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
+  Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
+                  const std::shared_ptr<FilterLinkCallback> &callback) override;
+  Status
+  OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
+            const std::shared_ptr<FilterLinkCallback> &callback) override;
+  Status
+  OnUnLinked(StreamType inType,
+             const std::shared_ptr<FilterLinkCallback> &callback) override;
 
 private:
-    std::string name_;
-    FilterType filterType_;
+  std::string name_;
+  FilterType filterType_;
 
-    std::shared_ptr<EventReceiver> eventReceiver_;
-    std::shared_ptr<FilterCallback> filterCallback_;
-    std::shared_ptr<FilterLinkCallback> onLinkedResultCallback_;
-    std::shared_ptr<SurfaceDecoderAdapter> mediaCodec_;
+  std::shared_ptr<EventReceiver> eventReceiver_;
+  std::shared_ptr<FilterCallback> filterCallback_;
+  std::shared_ptr<FilterLinkCallback> onLinkedResultCallback_;
+  std::shared_ptr<SurfaceDecoderAdapter> mediaCodec_;
 
-    std::string codecMimeType_;
-    std::shared_ptr<Meta> configureParameter_;
-    Format configFormat_;
+  std::string codecMimeType_;
+  std::shared_ptr<Meta> configureParameter_;
+  Format configFormat_;
 
-    std::shared_ptr<Filter> nextFilter_;
+  std::shared_ptr<Filter> nextFilter_;
 
-    sptr<Surface> outputSurface_;
+  sptr<Surface> outputSurface_;
 
-    std::shared_ptr<Meta> meta_;
+  std::shared_ptr<Meta> meta_;
 };
 } // namespace Pipeline
 } // namespace Media

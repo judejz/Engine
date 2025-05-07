@@ -32,47 +32,50 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocketServer {
 struct MessagerServerQueue {
-    std::queue<int> clientFdQueue;
-    std::queue<std::string> dataQueue;
-    std::queue<Socket::SocketRemoteInfo> remoteInfoQueue;
+  std::queue<int> clientFdQueue;
+  std::queue<std::string> dataQueue;
+  std::queue<Socket::SocketRemoteInfo> remoteInfoQueue;
 };
 
 class MonitorServer final {
-    DECLARE_DELAYED_SINGLETON(MonitorServer);
+  DECLARE_DELAYED_SINGLETON(MonitorServer);
 
 public:
-    napi_value On(napi_env env, napi_callback_info info);
-    napi_value Off(napi_env env, napi_callback_info info);
+  napi_value On(napi_env env, napi_callback_info info);
+  napi_value Off(napi_env env, napi_callback_info info);
 
-    napi_value ConnectionOn(napi_env env, napi_callback_info info);
-    napi_value ConnectionOff(napi_env env, napi_callback_info info);
-    void TLSServerRegEvent(std::string event, TLSSocketServer *tlsSocketServer, EventManager *eventManager);
-    void TLSConnectionRegEvent(std::string event, TLSSocketServer *tlsSocketServer, int clientId,
-                               EventManager *eventManager);
-    void TLSConnectionUnRegEvent(std::string event, TLSSocketServer *tlsSocketServer, int clientId);
-    class MessageParma {
-    public:
-        int clientID;
-        std::shared_ptr<EventManager> eventManager;
-    };
+  napi_value ConnectionOn(napi_env env, napi_callback_info info);
+  napi_value ConnectionOff(napi_env env, napi_callback_info info);
+  void TLSServerRegEvent(std::string event, TLSSocketServer *tlsSocketServer,
+                         EventManager *eventManager);
+  void TLSConnectionRegEvent(std::string event,
+                             TLSSocketServer *tlsSocketServer, int clientId,
+                             EventManager *eventManager);
+  void TLSConnectionUnRegEvent(std::string event,
+                               TLSSocketServer *tlsSocketServer, int clientId);
+  class MessageParma {
+  public:
+    int clientID;
+    std::shared_ptr<EventManager> eventManager;
+  };
 
-    class MessageRecvParma {
-    public:
-        int clientID;
-        std::string data;
-        Socket::SocketRemoteInfo remoteInfo_;
-    };
-
-public:
-    int clientFd_ = -1;
-    std::string data_;
+  class MessageRecvParma {
+  public:
+    int clientID;
+    std::string data;
     Socket::SocketRemoteInfo remoteInfo_;
-    MessagerServerQueue messagerServerQueue_;
-    int32_t errorNumber_ = 0;
-    std::string errorString_;
+  };
+
+public:
+  int clientFd_ = -1;
+  std::string data_;
+  Socket::SocketRemoteInfo remoteInfo_;
+  MessagerServerQueue messagerServerQueue_;
+  int32_t errorNumber_ = 0;
+  std::string errorString_;
 
 private:
-    std::set<std::string_view> monitors_;
+  std::set<std::string_view> monitors_;
 };
 } // namespace TlsSocketServer
 } // namespace NetStack

@@ -15,13 +15,13 @@
 
 #include "property/rs_property_drawable_frame_geometry.h"
 
+#include "src/image/SkImage_Base.h"
+
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
 #include "property/rs_properties.h"
 #include "property/rs_properties_painter.h"
-
-#include "src/image/SkImage_Base.h"
 
 namespace OHOS::Rosen {
 void RSFrameGeometryDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
@@ -51,8 +51,8 @@ void RSColorFilterDrawable::Draw(const RSRenderContent& content, RSPaintFilterCa
     canvas.ResetMatrix();
     static Drawing::SamplingOptions options(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NONE);
     canvas.AttachBrush(brush_);
-    Drawing::Rect clipBoundsRect = {clipBounds.GetLeft(), clipBounds.GetTop(),
-        clipBounds.GetRight(), clipBounds.GetBottom()};
+    Drawing::Rect clipBoundsRect = { clipBounds.GetLeft(), clipBounds.GetTop(), clipBounds.GetRight(),
+        clipBounds.GetBottom() };
     canvas.DrawImageRect(*imageSnapshot, clipBoundsRect, options);
     canvas.DetachBrush();
 }

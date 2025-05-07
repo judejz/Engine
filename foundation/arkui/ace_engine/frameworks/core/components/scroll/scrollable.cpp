@@ -661,8 +661,7 @@ void Scrollable::StartScrollAnimation(float mainPosition, float correctVelocity)
     if (motion_) {
         motion_->Reset(friction, mainPosition, correctVelocity);
     } else {
-        motion_ =
-            AceType::MakeRefPtr<FrictionMotion>(friction, mainPosition, correctVelocity);
+        motion_ = AceType::MakeRefPtr<FrictionMotion>(friction, mainPosition, correctVelocity);
         motion_->AddListener([weakScroll = AceType::WeakClaim(this)](double value) {
             auto scroll = weakScroll.Upgrade();
             if (scroll) {
@@ -671,8 +670,8 @@ void Scrollable::StartScrollAnimation(float mainPosition, float correctVelocity)
         });
     }
     if (calePredictSnapOffsetCallback_) {
-        std::optional<float> predictSnapOffset =
-          calePredictSnapOffsetCallback_(motion_->GetFinalPosition() - mainPosition, GetDragOffset(), correctVelocity);
+        std::optional<float> predictSnapOffset = calePredictSnapOffsetCallback_(
+            motion_->GetFinalPosition() - mainPosition, GetDragOffset(), correctVelocity);
         if (predictSnapOffset.has_value() && !NearZero(predictSnapOffset.value())) {
             currentPos_ = mainPosition;
             ProcessScrollSnapSpringMotion(predictSnapOffset.value(), correctVelocity);
@@ -752,16 +751,18 @@ double Scrollable::GetGain(double delta)
             return gain;
         }
         cap = ComputeCap(dragCount_);
-        gain = (LessNotEqual(cap, std::abs(delta) / screenHeight * (dragCount_ - 1))) ? cap :
-            std::abs(delta) / screenHeight * (dragCount_ - 1);
+        gain = (LessNotEqual(cap, std::abs(delta) / screenHeight * (dragCount_ - 1)))
+                   ? cap
+                   : std::abs(delta) / screenHeight * (dragCount_ - 1);
     } else if (dragCount_ >= SECOND_THRESHOLD) {
         if (Negative(lastPos_ / delta)) {
             ResetContinueDragCount();
             return gain;
         }
         cap = CAP_FIXED_VALUE;
-        gain = (LessNotEqual(cap, std::abs(delta) / screenHeight * (dragCount_ - 1))) ? cap :
-            std::abs(delta) / screenHeight * (dragCount_ - 1);
+        gain = (LessNotEqual(cap, std::abs(delta) / screenHeight * (dragCount_ - 1)))
+                   ? cap
+                   : std::abs(delta) / screenHeight * (dragCount_ - 1);
     }
     return gain;
 }

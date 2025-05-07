@@ -21,7 +21,6 @@
 #include <memory>
 
 #include "gtest/gtest.h"
-
 #include "test/unittest/core/pattern/test_ng.h"
 
 #include "base/geometry/offset.h"

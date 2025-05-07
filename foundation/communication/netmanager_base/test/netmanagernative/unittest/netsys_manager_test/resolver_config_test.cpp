@@ -26,8 +26,7 @@
 #include "system_ability_definition.h"
 
 using SetCache = int32_t (*)(uint16_t netId, struct ParamWrapper param, struct addrinfo *res);
-using GetCache = int32_t (*)(uint16_t netId, struct ParamWrapper param,
-                            struct AddrInfo addr_info[MAX_RESULTS],
+using GetCache = int32_t (*)(uint16_t netId, struct ParamWrapper param, struct AddrInfo addr_info[MAX_RESULTS],
                              uint32_t *num);
 using GetConfig = int32_t (*)(uint16_t netId, struct ResolvConfig *config);
 
@@ -124,8 +123,7 @@ HWTEST_F(ResolverConfigTest, ResolverConfigTest004, TestSize.Level1)
 
     int res = netsysNativeService->CreateNetworkCache(netId);
     res = netsysNativeService->SetResolverConfig(netId, baseTimeoutMsec, retryCount, servers, domains);
-    res = netsysNativeService->GetResolverConfig(netId, getServers, getDomains, getBaseTimeoutMsec,
-                                                 getRetryCount);
+    res = netsysNativeService->GetResolverConfig(netId, getServers, getDomains, getBaseTimeoutMsec, getRetryCount);
     EXPECT_EQ(getBaseTimeoutMsec, baseTimeoutMsec);
     EXPECT_EQ(getRetryCount, retryCount);
     int serversNum = getServers.size() < servers.size() ? getServers.size() : servers.size();

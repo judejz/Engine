@@ -17,6 +17,7 @@
 #define PIXMAPIMPL_H
 
 #include "base_impl.h"
+
 #include "image/image_info.h"
 #include "utils/sampling_options.h"
 

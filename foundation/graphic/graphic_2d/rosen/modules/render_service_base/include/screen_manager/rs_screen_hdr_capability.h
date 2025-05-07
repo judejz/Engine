@@ -31,8 +31,8 @@ public:
     RSScreenHDRCapability(float maxLum, float minLum, float maxAverageLum, const std::vector<ScreenHDRFormat>& formats);
     ~RSScreenHDRCapability() noexcept = default;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static RSScreenHDRCapability *Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static RSScreenHDRCapability* Unmarshalling(Parcel& parcel);
 
     float GetMaxLum() const;
     float GetMinLum() const;
@@ -45,8 +45,8 @@ public:
     void SetHdrFormats(const std::vector<ScreenHDRFormat>& formats);
 
 private:
-    bool WriteVector(const std::vector<ScreenHDRFormat>& formats, Parcel &parcel) const;
-    static bool ReadVector(std::vector<ScreenHDRFormat>& unmarFormats, Parcel &parcel);
+    bool WriteVector(const std::vector<ScreenHDRFormat>& formats, Parcel& parcel) const;
+    static bool ReadVector(std::vector<ScreenHDRFormat>& unmarFormats, Parcel& parcel);
     float maxLum_ = 0.f;
     float minLum_ = 0.f;
     float maxAverageLum_ = 0.f;

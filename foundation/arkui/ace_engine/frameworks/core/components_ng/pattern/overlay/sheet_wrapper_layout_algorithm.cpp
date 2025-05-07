@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "core/components_ng/pattern/overlay/sheet_wrapper_layout_algorithm.h"
+
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
-#include "core/components_ng/pattern/overlay/sheet_wrapper_layout_algorithm.h"
 
 namespace OHOS::Ace::NG {
 void SheetWrapperLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)

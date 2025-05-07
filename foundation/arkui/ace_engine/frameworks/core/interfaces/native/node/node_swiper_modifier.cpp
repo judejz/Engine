@@ -15,6 +15,7 @@
 #include "core/interfaces/native/node/node_swiper_modifier.h"
 
 #include <vector>
+
 #include "node_model.h"
 
 #include "base/error/error_code.h"
@@ -269,7 +270,6 @@ std::optional<Dimension> ParseIndicatorCommonDimension(const ArkUIOptionalFloat 
     return indicatorDimension;
 }
 
-
 void ParseIndicatorAttribute(std::optional<Dimension> dim, bool& hasValue, float& value)
 {
     hasValue = dim.has_value();
@@ -315,10 +315,11 @@ SwiperParameters GetDotIndicatorProps(FrameNode* frameNode, ArkUISwiperIndicator
     swiperParameters.maskValue = indicator->maskValue.value == 1 ? true : false;
     swiperParameters.colorVal =
         indicator->colorValue.isSet == 1 ? Color(indicator->colorValue.value) : swiperIndicatorTheme->GetColor();
-    swiperParameters.selectedColorVal = indicator->selectedColorValue.isSet == 1 ?
-        Color(indicator->selectedColorValue.value) : swiperIndicatorTheme->GetSelectedColor();
-    swiperParameters.maxDisplayCountVal = indicator->maxDisplayCount.isSet == 1 ?
-        indicator->maxDisplayCount.value : NUM_0;
+    swiperParameters.selectedColorVal = indicator->selectedColorValue.isSet == 1
+                                            ? Color(indicator->selectedColorValue.value)
+                                            : swiperIndicatorTheme->GetSelectedColor();
+    swiperParameters.maxDisplayCountVal =
+        indicator->maxDisplayCount.isSet == 1 ? indicator->maxDisplayCount.value : NUM_0;
     return swiperParameters;
 }
 
@@ -1152,11 +1153,10 @@ const ArkUISwiperModifier* GetSwiperModifier()
         GetSwiperShowIndicator, GetSwiperShowDisplayArrow, GetSwiperEffectMode, SetIndicatorInteractive,
         ResetIndicatorInteractive, SetNodeAdapter, ResetNodeAdapter, GetNodeAdapter, GetCachedCount,
         SetSwiperNestedScroll, ResetSwiperNestedScroll, GetSwiperNestedScroll, SetSwiperToIndex, GetSwiperPrevMargin,
-        GetSwiperNextMargin, SetSwiperIndicatorStyle, GetSwiperIndicator, GetSwiperController,
-        SetSwiperOnChange, ResetSwiperOnChange, SetSwiperOnAnimationStart, ResetSwiperOnAnimationStart,
-        SetSwiperOnAnimationEnd, ResetSwiperOnAnimationEnd, SetSwiperOnGestureSwipe, ResetSwiperOnGestureSwipe,
-        SetOnContentDidScroll, ResetOnContentDidScroll,
-        GetIndicatorInteractive };
+        GetSwiperNextMargin, SetSwiperIndicatorStyle, GetSwiperIndicator, GetSwiperController, SetSwiperOnChange,
+        ResetSwiperOnChange, SetSwiperOnAnimationStart, ResetSwiperOnAnimationStart, SetSwiperOnAnimationEnd,
+        ResetSwiperOnAnimationEnd, SetSwiperOnGestureSwipe, ResetSwiperOnGestureSwipe, SetOnContentDidScroll,
+        ResetOnContentDidScroll, GetIndicatorInteractive };
     return &modifier;
 }
 
@@ -1175,9 +1175,9 @@ const CJUISwiperModifier* GetCJUISwiperModifier()
         GetSwiperShowIndicator, GetSwiperShowDisplayArrow, GetSwiperEffectMode, SetIndicatorInteractive,
         ResetIndicatorInteractive, SetNodeAdapter, ResetNodeAdapter, GetNodeAdapter, GetCachedCount,
         SetSwiperNestedScroll, ResetSwiperNestedScroll, GetSwiperNestedScroll, SetSwiperToIndex, GetSwiperPrevMargin,
-        GetSwiperNextMargin, SetSwiperIndicatorStyle, GetSwiperIndicator, GetSwiperController,
-        SetSwiperOnChange, ResetSwiperOnChange, SetSwiperOnAnimationStart, ResetSwiperOnAnimationStart,
-        SetSwiperOnAnimationEnd, ResetSwiperOnAnimationEnd, SetSwiperOnGestureSwipe, ResetSwiperOnGestureSwipe };
+        GetSwiperNextMargin, SetSwiperIndicatorStyle, GetSwiperIndicator, GetSwiperController, SetSwiperOnChange,
+        ResetSwiperOnChange, SetSwiperOnAnimationStart, ResetSwiperOnAnimationStart, SetSwiperOnAnimationEnd,
+        ResetSwiperOnAnimationEnd, SetSwiperOnGestureSwipe, ResetSwiperOnGestureSwipe };
     return &modifier;
 }
 

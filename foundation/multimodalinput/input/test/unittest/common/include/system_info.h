@@ -21,48 +21,51 @@
 namespace OHOS {
 namespace MMI {
 namespace SYSTEM_INFO {
-static constexpr double CPU_USAGE_UNKNOWN { -1.0 };
-static constexpr double CPU_USAGE_LOAD { 20.0 };
-static constexpr double CPU_USAGE_MAX { 100.0 };
+static constexpr double CPU_USAGE_UNKNOWN{-1.0};
+static constexpr double CPU_USAGE_LOAD{20.0};
+static constexpr double CPU_USAGE_MAX{100.0};
 class SystemInfo {
 public:
-    SystemInfo() = default;
-    virtual ~SystemInfo() = default;
-    virtual double GetSystemCpuUsage();
-    virtual double GetProcCpuUsage(const std::string &process_name);
+  SystemInfo() = default;
+  virtual ~SystemInfo() = default;
+  virtual double GetSystemCpuUsage();
+  virtual double GetProcCpuUsage(const std::string &process_name);
 };
 
 class CpuInfo : public SystemInfo {
 public:
-    double GetSystemCpuUsage();
-    double GetProcCpuUsage(const std::string &process_name);
-private:
-    struct Total_Cpu_Occupy {
-        char name[20] { 0 };
-        int32_t guest_nice { 0 };
-        int32_t system { 0 };
-        int32_t idle { 0 };
-        int32_t nice { 0 };
-        int32_t lowait { 0 };
-        int32_t steal { 0 };
-        int32_t softirq { 0 };
-        int32_t user { 0 };
-        int32_t irq { 0 };
-        int32_t guest { 0 };
-    };
-    struct Proc_Cpu_Occupy {
-        int32_t cutime { 0 };
-        int32_t cstime { 0 };
-        int32_t stime { 0 };
-        int32_t utime { 0 };
-    };
-    int32_t GetTaskPidFile(const std::string &process_name);
-    int32_t GetTaskPidCmd(const std::string &process_name, int32_t flag = 0, std::string user = "");
-    int32_t GetProcOccupy(int32_t pid);
+  double GetSystemCpuUsage();
+  double GetProcCpuUsage(const std::string &process_name);
 
-    int32_t GetSystemCpuStatInfo(Total_Cpu_Occupy &info);
-    int64_t GetSystemTotalOccupy();
-    double GetCpuUsage(const Total_Cpu_Occupy &first, const Total_Cpu_Occupy &second);
+private:
+  struct Total_Cpu_Occupy {
+    char name[20]{0};
+    int32_t guest_nice{0};
+    int32_t system{0};
+    int32_t idle{0};
+    int32_t nice{0};
+    int32_t lowait{0};
+    int32_t steal{0};
+    int32_t softirq{0};
+    int32_t user{0};
+    int32_t irq{0};
+    int32_t guest{0};
+  };
+  struct Proc_Cpu_Occupy {
+    int32_t cutime{0};
+    int32_t cstime{0};
+    int32_t stime{0};
+    int32_t utime{0};
+  };
+  int32_t GetTaskPidFile(const std::string &process_name);
+  int32_t GetTaskPidCmd(const std::string &process_name, int32_t flag = 0,
+                        std::string user = "");
+  int32_t GetProcOccupy(int32_t pid);
+
+  int32_t GetSystemCpuStatInfo(Total_Cpu_Occupy &info);
+  int64_t GetSystemTotalOccupy();
+  double GetCpuUsage(const Total_Cpu_Occupy &first,
+                     const Total_Cpu_Occupy &second);
 };
 } // namespace SYSTEM_INFO
 } // namespace MMI

@@ -21,32 +21,33 @@
 #include "napi/native_node_api.h"
 namespace OHOS::Plugin {
 struct DocumentSelectOptions {
-    int32_t maxSelectNumber;
-    std::string defaultFilePathUri;
-    std::vector<std::string> fileSuffixFilters;
-    int32_t key_select_mode;
-    bool authMode;
+  int32_t maxSelectNumber;
+  std::string defaultFilePathUri;
+  std::vector<std::string> fileSuffixFilters;
+  int32_t key_select_mode;
+  bool authMode;
 };
 
 struct DocumentSaveOptions {
-    std::vector<std::string> newFileNames;
-    std::string defaultFilePathUri;
-    std::vector<std::string> fileSuffixFilters;
-    std::string saveFile;
+  std::vector<std::string> newFileNames;
+  std::string defaultFilePathUri;
+  std::vector<std::string> fileSuffixFilters;
+  std::string saveFile;
 };
 
 class DocumentFilePicker {
 public:
-    explicit DocumentFilePicker();
-    virtual ~DocumentFilePicker() {};
+  explicit DocumentFilePicker();
+  virtual ~DocumentFilePicker(){};
 
-    static napi_deferred deferred;
-    static napi_env napienv;
+  static napi_deferred deferred;
+  static napi_env napienv;
 
-    virtual napi_value select(napi_env env, DocumentSelectOptions&) = 0;
-    virtual napi_value save(napi_env env, DocumentSaveOptions&) = 0;
+  virtual napi_value select(napi_env env, DocumentSelectOptions &) = 0;
+  virtual napi_value save(napi_env env, DocumentSaveOptions &) = 0;
 
-    static void onPickerResult(const std::vector<std::string>& result, int errCode);
+  static void onPickerResult(const std::vector<std::string> &result,
+                             int errCode);
 };
 } // namespace OHOS::Plugin
 #endif // NATIVE_DOCUMENT_VIEW_PICKER_H

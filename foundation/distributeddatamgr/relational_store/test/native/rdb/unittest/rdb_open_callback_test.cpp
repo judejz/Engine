@@ -30,116 +30,103 @@ using namespace OHOS::NativeRdb;
 
 class RdbOpenCallbackTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 
-    static const std::string DATABASE_NAME;
+  static const std::string DATABASE_NAME;
 };
 
-const std::string RdbOpenCallbackTest::DATABASE_NAME = RDB_TEST_PATH + "open_helper.db";
+const std::string RdbOpenCallbackTest::DATABASE_NAME =
+    RDB_TEST_PATH + "open_helper.db";
 
-void RdbOpenCallbackTest::SetUpTestCase(void)
-{
+void RdbOpenCallbackTest::SetUpTestCase(void) {}
+
+void RdbOpenCallbackTest::TearDownTestCase(void) {
+  RdbHelper::DeleteRdbStore(RdbOpenCallbackTest::DATABASE_NAME);
 }
 
-void RdbOpenCallbackTest::TearDownTestCase(void)
-{
-    RdbHelper::DeleteRdbStore(RdbOpenCallbackTest::DATABASE_NAME);
-}
+void RdbOpenCallbackTest::SetUp(void) {}
 
-void RdbOpenCallbackTest::SetUp(void)
-{
-}
-
-void RdbOpenCallbackTest::TearDown(void)
-{
-    RdbHelper::ClearCache();
-}
+void RdbOpenCallbackTest::TearDown(void) { RdbHelper::ClearCache(); }
 
 class OpenCallbackA : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
-    int OnDowngrade(RdbStore &store, int oldVersion, int newVersion) override;
-    int OnOpen(RdbStore &store) override;
-    int onCorruption(std::string databaseFile) override;
+  int OnCreate(RdbStore &store) override;
+  int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+  int OnDowngrade(RdbStore &store, int oldVersion, int newVersion) override;
+  int OnOpen(RdbStore &store) override;
+  int onCorruption(std::string databaseFile) override;
 
-    static std::string CreateTableSQL(const std::string &tableName);
-    static std::string DropTableSQL(const std::string &tableName);
+  static std::string CreateTableSQL(const std::string &tableName);
+  static std::string DropTableSQL(const std::string &tableName);
 };
 
-std::string OpenCallbackA::CreateTableSQL(const std::string &tableName)
-{
-    return "CREATE TABLE IF NOT EXISTS " + tableName +
-           " (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)";
+std::string OpenCallbackA::CreateTableSQL(const std::string &tableName) {
+  return "CREATE TABLE IF NOT EXISTS " + tableName +
+         " (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)";
 }
 
-std::string OpenCallbackA::DropTableSQL(const std::string &tableName)
-{
-    return "DROP TABLE IF EXISTS " + tableName + ";";
+std::string OpenCallbackA::DropTableSQL(const std::string &tableName) {
+  return "DROP TABLE IF EXISTS " + tableName + ";";
 }
 
-int OpenCallbackA::OnCreate(RdbStore &store)
-{
-    return store.ExecuteSql(CreateTableSQL("test1"));
+int OpenCallbackA::OnCreate(RdbStore &store) {
+  return store.ExecuteSql(CreateTableSQL("test1"));
 }
 
-int OpenCallbackA::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
-{
-    LOG_INFO("RdbOpenCallbackTest onUpgrade begin.");
-    if (oldVersion < newVersion) {
-        if (oldVersion <= 1) {
-            return store.ExecuteSql(CreateTableSQL("test2"));
-        }
+int OpenCallbackA::OnUpgrade(RdbStore &store, int oldVersion, int newVersion) {
+  LOG_INFO("RdbOpenCallbackTest onUpgrade begin.");
+  if (oldVersion < newVersion) {
+    if (oldVersion <= 1) {
+      return store.ExecuteSql(CreateTableSQL("test2"));
     }
-    return E_OK;
+  }
+  return E_OK;
 }
 
-int OpenCallbackA::OnDowngrade(RdbStore &store, int oldVersion, int newVersion)
-{
-    LOG_INFO("RdbOpenCallbackTest OnDowngrade begin");
-    if (oldVersion > newVersion) {
-        if (oldVersion >= 2) {
-            return store.ExecuteSql(DropTableSQL("test2"));
-        }
+int OpenCallbackA::OnDowngrade(RdbStore &store, int oldVersion,
+                               int newVersion) {
+  LOG_INFO("RdbOpenCallbackTest OnDowngrade begin");
+  if (oldVersion > newVersion) {
+    if (oldVersion >= 2) {
+      return store.ExecuteSql(DropTableSQL("test2"));
     }
-    return E_OK;
+  }
+  return E_OK;
 }
 
-int OpenCallbackA::OnOpen(RdbStore &store)
-{
-    int64_t id;
-    ValuesBucket values;
+int OpenCallbackA::OnOpen(RdbStore &store) {
+  int64_t id;
+  ValuesBucket values;
 
-    values.PutInt("id", 1);
-    values.PutString("name", std::string("zhangsan"));
-    values.PutInt("age", 18);
-    int errCode = store.Replace(id, "test1", values);
-    if (errCode != E_OK) {
-        return errCode;
-    }
+  values.PutInt("id", 1);
+  values.PutString("name", std::string("zhangsan"));
+  values.PutInt("age", 18);
+  int errCode = store.Replace(id, "test1", values);
+  if (errCode != E_OK) {
+    return errCode;
+  }
 
-    values.Clear();
-    values.PutInt("id", 2);
-    values.PutString("name", std::string("lisi"));
-    values.PutInt("age", 18);
-    errCode = store.Replace(id, "test1", values);
-    if (errCode != E_OK) {
-        return errCode;
-    }
+  values.Clear();
+  values.PutInt("id", 2);
+  values.PutString("name", std::string("lisi"));
+  values.PutInt("age", 18);
+  errCode = store.Replace(id, "test1", values);
+  if (errCode != E_OK) {
+    return errCode;
+  }
 
-    return E_OK;
+  return E_OK;
 }
 
-int OpenCallbackA::onCorruption(std::string databaseFile)
-{
-    int errCode = RdbHelper::DeleteRdbStore(RdbOpenCallbackTest::DATABASE_NAME);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-    return E_OK;
+int OpenCallbackA::onCorruption(std::string databaseFile) {
+  int errCode = RdbHelper::DeleteRdbStore(RdbOpenCallbackTest::DATABASE_NAME);
+  if (errCode != E_OK) {
+    return errCode;
+  }
+  return E_OK;
 }
 
 /**
@@ -147,41 +134,43 @@ int OpenCallbackA::onCorruption(std::string databaseFile)
  * @tc.desc: test RdbOpenCallback
  * @tc.type: FUNC
  */
-HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_01, TestSize.Level1)
-{
-    RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
-    OpenCallbackA helper;
+HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_01, TestSize.Level1) {
+  RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
+  OpenCallbackA helper;
 
-    int errCode = E_OK;
-    std::shared_ptr<RdbStore> store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_NE(store, nullptr);
-    EXPECT_EQ(errCode, E_OK);
+  int errCode = E_OK;
+  std::shared_ptr<RdbStore> store =
+      RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_NE(store, nullptr);
+  EXPECT_EQ(errCode, E_OK);
 
-    int currentVersion;
-    int ret = store->GetVersion(currentVersion);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(currentVersion, 1);
+  int currentVersion;
+  int ret = store->GetVersion(currentVersion);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(currentVersion, 1);
 
-    int64_t id;
-    int changedRows;
-    ValuesBucket values;
+  int64_t id;
+  int changedRows;
+  ValuesBucket values;
 
-    values.PutInt("id", 3);
-    values.PutString("name", std::string("lisi"));
-    values.PutInt("age", 20);
-    ret = store->Replace(id, "test1", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(3, id);
+  values.PutInt("id", 3);
+  values.PutString("name", std::string("lisi"));
+  values.PutInt("age", 20);
+  ret = store->Replace(id, "test1", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(3, id);
 
-    values.Clear();
-    values.PutInt("age", 20);
-    ret = store->Update(changedRows, "test1", values, "age = ?", std::vector<std::string>{ "18" });
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(2, changedRows);
+  values.Clear();
+  values.PutInt("age", 20);
+  ret = store->Update(changedRows, "test1", values, "age = ?",
+                      std::vector<std::string>{"18"});
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(2, changedRows);
 
-    ret = store->Delete(changedRows, "test1", "age = ?", std::vector<std::string>{ "20" });
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(3, changedRows);
+  ret = store->Delete(changedRows, "test1", "age = ?",
+                      std::vector<std::string>{"20"});
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(3, changedRows);
 }
 
 /**
@@ -189,55 +178,57 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_01, TestSize.Level1)
  * @tc.desc: test RdbOpenCallback
  * @tc.type: FUNC
  */
-HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_02, TestSize.Level1)
-{
-    int errCode = E_OK;
-    RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
-    OpenCallbackA helper;
-    std::shared_ptr<RdbStore> store = RdbHelper::GetRdbStore(config, 2, helper, errCode);
-    EXPECT_NE(store, nullptr);
+HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_02, TestSize.Level1) {
+  int errCode = E_OK;
+  RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
+  OpenCallbackA helper;
+  std::shared_ptr<RdbStore> store =
+      RdbHelper::GetRdbStore(config, 2, helper, errCode);
+  EXPECT_NE(store, nullptr);
 
-    int currentVersion;
-    int ret = store->GetVersion(currentVersion);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(currentVersion, 2);
+  int currentVersion;
+  int ret = store->GetVersion(currentVersion);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(currentVersion, 2);
 
-    int64_t id;
-    int changedRows;
-    ValuesBucket values;
+  int64_t id;
+  int changedRows;
+  ValuesBucket values;
 
-    values.PutInt("id", 1);
-    values.PutString("name", std::string("zhangsan"));
-    values.PutInt("age", 18);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(1, id);
+  values.PutInt("id", 1);
+  values.PutString("name", std::string("zhangsan"));
+  values.PutInt("age", 18);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(1, id);
 
-    values.Clear();
-    values.PutInt("id", 2);
-    values.PutString("name", std::string("lisi"));
-    values.PutInt("age", 18);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(2, id);
+  values.Clear();
+  values.PutInt("id", 2);
+  values.PutString("name", std::string("lisi"));
+  values.PutInt("age", 18);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(2, id);
 
-    values.Clear();
-    values.PutInt("id", 3L);
-    values.PutString("name", std::string("lisi"));
-    values.PutInt("age", 20);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(3, id);
+  values.Clear();
+  values.PutInt("id", 3L);
+  values.PutString("name", std::string("lisi"));
+  values.PutInt("age", 20);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(3, id);
 
-    values.Clear();
-    values.PutInt("age", 20);
-    ret = store->Update(changedRows, "test2", values, "age = ?", std::vector<std::string>{ "18" });
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(2, changedRows);
+  values.Clear();
+  values.PutInt("age", 20);
+  ret = store->Update(changedRows, "test2", values, "age = ?",
+                      std::vector<std::string>{"18"});
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(2, changedRows);
 
-    ret = store->Delete(changedRows, "test2", "age = ?", std::vector<std::string>{ "20" });
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(3, changedRows);
+  ret = store->Delete(changedRows, "test2", "age = ?",
+                      std::vector<std::string>{"20"});
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(3, changedRows);
 }
 
 /**
@@ -245,62 +236,58 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_02, TestSize.Level1)
  * @tc.desc: test RdbOpenCallback
  * @tc.type: FUNC
  */
-HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_03, TestSize.Level1)
-{
-    int errCode = E_OK;
-    RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
-    OpenCallbackA helper;
-    std::shared_ptr<RdbStore> store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_NE(store, nullptr);
+HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_03, TestSize.Level1) {
+  int errCode = E_OK;
+  RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
+  OpenCallbackA helper;
+  std::shared_ptr<RdbStore> store =
+      RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_NE(store, nullptr);
 
-    int currentVersion;
-    int ret = store->GetVersion(currentVersion);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(currentVersion, 1);
+  int currentVersion;
+  int ret = store->GetVersion(currentVersion);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(currentVersion, 1);
 
-    int64_t id;
-    ValuesBucket values;
+  int64_t id;
+  ValuesBucket values;
 
-    values.PutInt("id", 1);
-    values.PutString("name", std::string("zhangsan"));
-    values.PutInt("age", 18);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_NE(ret, E_OK);
+  values.PutInt("id", 1);
+  values.PutString("name", std::string("zhangsan"));
+  values.PutInt("age", 18);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_NE(ret, E_OK);
 }
 
 class OpenCallbackB : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+  int OnCreate(RdbStore &store) override;
+  int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
 
-    static std::string CreateTableSQL(const std::string &tableName);
-    static std::string DropTableSQL(const std::string &tableName);
+  static std::string CreateTableSQL(const std::string &tableName);
+  static std::string DropTableSQL(const std::string &tableName);
 };
 
-std::string OpenCallbackB::CreateTableSQL(const std::string &tableName)
-{
-    return "CREATE TABLE IF NOT EXISTS " + tableName +
-           " (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)";
+std::string OpenCallbackB::CreateTableSQL(const std::string &tableName) {
+  return "CREATE TABLE IF NOT EXISTS " + tableName +
+         " (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)";
 }
 
-std::string OpenCallbackB::DropTableSQL(const std::string &tableName)
-{
-    return "DROP TABLE IF EXISTS " + tableName + ";";
+std::string OpenCallbackB::DropTableSQL(const std::string &tableName) {
+  return "DROP TABLE IF EXISTS " + tableName + ";";
 }
 
-int OpenCallbackB::OnCreate(RdbStore &store)
-{
-    return store.ExecuteSql(CreateTableSQL("test1"));
+int OpenCallbackB::OnCreate(RdbStore &store) {
+  return store.ExecuteSql(CreateTableSQL("test1"));
 }
 
-int OpenCallbackB::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
-{
-    if (oldVersion < newVersion) {
-        if (oldVersion <= 1) {
-            return store.ExecuteSql(CreateTableSQL("test2"));
-        }
+int OpenCallbackB::OnUpgrade(RdbStore &store, int oldVersion, int newVersion) {
+  if (oldVersion < newVersion) {
+    if (oldVersion <= 1) {
+      return store.ExecuteSql(CreateTableSQL("test2"));
     }
-    return E_OK;
+  }
+  return E_OK;
 }
 
 /**
@@ -308,55 +295,57 @@ int OpenCallbackB::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
  * @tc.desc: test RdbOpenCallback
  * @tc.type: FUNC
  */
-HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_04, TestSize.Level1)
-{
-    int errCode = E_OK;
-    RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
-    OpenCallbackB helper;
-    std::shared_ptr<RdbStore> store = RdbHelper::GetRdbStore(config, 2, helper, errCode);
-    EXPECT_NE(store, nullptr);
+HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_04, TestSize.Level1) {
+  int errCode = E_OK;
+  RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
+  OpenCallbackB helper;
+  std::shared_ptr<RdbStore> store =
+      RdbHelper::GetRdbStore(config, 2, helper, errCode);
+  EXPECT_NE(store, nullptr);
 
-    int currentVersion;
-    int ret = store->GetVersion(currentVersion);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(currentVersion, 2);
+  int currentVersion;
+  int ret = store->GetVersion(currentVersion);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(currentVersion, 2);
 
-    int64_t id;
-    int changedRows;
-    ValuesBucket values;
+  int64_t id;
+  int changedRows;
+  ValuesBucket values;
 
-    values.PutInt("id", 1);
-    values.PutString("name", std::string("zhangsan"));
-    values.PutInt("age", 18);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(1, id);
+  values.PutInt("id", 1);
+  values.PutString("name", std::string("zhangsan"));
+  values.PutInt("age", 18);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(1, id);
 
-    values.Clear();
-    values.PutInt("id", 2);
-    values.PutString("name", std::string("lisi"));
-    values.PutInt("age", 18);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(2, id);
+  values.Clear();
+  values.PutInt("id", 2);
+  values.PutString("name", std::string("lisi"));
+  values.PutInt("age", 18);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(2, id);
 
-    values.Clear();
-    values.PutInt("id", 3L);
-    values.PutString("name", std::string("lisi"));
-    values.PutInt("age", 20);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(3, id);
+  values.Clear();
+  values.PutInt("id", 3L);
+  values.PutString("name", std::string("lisi"));
+  values.PutInt("age", 20);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(3, id);
 
-    values.Clear();
-    values.PutInt("age", 20);
-    ret = store->Update(changedRows, "test2", values, "age = ?", std::vector<std::string>{ "18" });
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(2, changedRows);
+  values.Clear();
+  values.PutInt("age", 20);
+  ret = store->Update(changedRows, "test2", values, "age = ?",
+                      std::vector<std::string>{"18"});
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(2, changedRows);
 
-    ret = store->Delete(changedRows, "test2", "age = ?", std::vector<std::string>{ "20" });
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(3, changedRows);
+  ret = store->Delete(changedRows, "test2", "age = ?",
+                      std::vector<std::string>{"20"});
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(3, changedRows);
 }
 
 /**
@@ -364,30 +353,30 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_04, TestSize.Level1)
  * @tc.desc: test RdbOpenCallback
  * @tc.type: FUNC
  */
-HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_05, TestSize.Level1)
-{
-    int errCode = E_OK;
-    RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
-    OpenCallbackB helper;
-    std::shared_ptr<RdbStore> store = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    EXPECT_NE(store, nullptr);
+HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_05, TestSize.Level1) {
+  int errCode = E_OK;
+  RdbStoreConfig config(RdbOpenCallbackTest::DATABASE_NAME);
+  OpenCallbackB helper;
+  std::shared_ptr<RdbStore> store =
+      RdbHelper::GetRdbStore(config, 1, helper, errCode);
+  EXPECT_NE(store, nullptr);
 
-    int currentVersion;
-    int ret = store->GetVersion(currentVersion);
-    EXPECT_EQ(ret, E_OK);
-    EXPECT_EQ(currentVersion, 1);
+  int currentVersion;
+  int ret = store->GetVersion(currentVersion);
+  EXPECT_EQ(ret, E_OK);
+  EXPECT_EQ(currentVersion, 1);
 
-    int64_t id;
-    ValuesBucket values;
-    values.PutInt("id", 1);
-    values.PutString("name", std::string("zhangsan"));
-    values.PutInt("age", 18);
-    ret = store->Insert(id, "test2", values);
-    EXPECT_EQ(ret, E_OK);
+  int64_t id;
+  ValuesBucket values;
+  values.PutInt("id", 1);
+  values.PutString("name", std::string("zhangsan"));
+  values.PutInt("age", 18);
+  ret = store->Insert(id, "test2", values);
+  EXPECT_EQ(ret, E_OK);
 
-    ret = helper.OnDowngrade(*store, 2, 1);
-    EXPECT_EQ(ret, E_OK);
+  ret = helper.OnDowngrade(*store, 2, 1);
+  EXPECT_EQ(ret, E_OK);
 
-    ret = helper.OnOpen(*store);
-    EXPECT_EQ(ret, E_OK);
+  ret = helper.OnOpen(*store);
+  EXPECT_EQ(ret, E_OK);
 }

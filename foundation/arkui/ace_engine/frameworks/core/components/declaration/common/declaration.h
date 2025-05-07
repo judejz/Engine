@@ -21,6 +21,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "base/geometry/calc_dimension.h"
 #include "base/json/json_util.h"
 #include "base/memory/ace_type.h"
 #include "core/animation/scheduler.h"
@@ -31,7 +32,6 @@
 #include "core/components/scroll/scroll_position_controller.h"
 #include "core/pipeline/pipeline_base.h"
 #include "frameworks/core/components/transform/click_spring_effect.h"
-#include "base/geometry/calc_dimension.h"
 
 namespace OHOS::Ace {
 
@@ -478,8 +478,8 @@ protected:
     static void SetBorderImageGradientType(const std::string& gradientType, Declaration& declaration);
     static void SetBorderImageGradientDirections(
         const std::unique_ptr<JsonValue>& gradientDirections, Declaration& declaration);
-    static void SetBorderImageGradientColor(const std::unique_ptr<JsonValue>& gradientColorValues,
-        Declaration& declaration);
+    static void SetBorderImageGradientColor(
+        const std::unique_ptr<JsonValue>& gradientColorValues, Declaration& declaration);
     static void SetBorderImageFindUrl(const std::string& value, Declaration& declaration);
 
     std::string GetTransformJsonValue(const std::string& value);

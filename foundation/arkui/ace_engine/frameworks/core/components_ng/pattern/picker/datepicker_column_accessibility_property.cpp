@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/picker/datepicker_column_accessibility_property.h"
+
 #include <cstdint>
 
 #include "base/utils/utils.h"

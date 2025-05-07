@@ -17,17 +17,14 @@
 
 #include "include/core/SkImageInfo.h"
 #include "include/core/SkSurface.h"
-
-#include "sync_fence.h"
-#include "utils/log.h"
-
 #include "render_backend_utils.h"
+#include "sync_fence.h"
+
+#include "utils/log.h"
 
 namespace OHOS {
 namespace Rosen {
-void RenderContextOhosRaster::Init()
-{
-}
+void RenderContextOhosRaster::Init() {}
 
 RenderContextOhosRaster::~RenderContextOhosRaster()
 {
@@ -44,7 +41,7 @@ bool RenderContextOhosRaster::CreateSurface(const std::shared_ptr<RSRenderSurfac
     std::shared_ptr<FrameConfig> frameConfig = frame->frameConfig;
     frameConfig->requestConfig.width = frameConfig->width;
     frameConfig->requestConfig.height = frameConfig->height;
-    
+
     frameConfig->requestConfig.usage = frameConfig->bufferUsage;
     frameConfig->requestConfig.format = frameConfig->pixelFormat;
 
@@ -58,8 +55,8 @@ bool RenderContextOhosRaster::CreateSurface(const std::shared_ptr<RSRenderSurfac
         return false;
     }
 
-    SurfaceError err = surfaceConfig->producer->RequestBuffer(frameConfig->buffer, frameConfig->releaseFence,
-        frameConfig->requestConfig);
+    SurfaceError err = surfaceConfig->producer->RequestBuffer(
+        frameConfig->buffer, frameConfig->releaseFence, frameConfig->requestConfig);
     if (err != SURFACE_ERROR_OK) {
         LOGE("Failed to create surface, error is : %{public}s", SurfaceErrorStr(err).c_str());
         return false;
@@ -125,5 +122,5 @@ void RenderContextOhosRaster::SwapBuffers(const std::shared_ptr<RSRenderSurfaceF
     }
     LOGD("SwapBuffers in raster successfully");
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -279,13 +279,13 @@ void JSSceneView::Create(const JSCallbackInfo& info)
 #endif
     }
 
-    surfaceType = (surfaceData == 0) ? OHOS::Render3D::SurfaceType::SURFACE_TEXTURE :
-        OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
+    surfaceType =
+        (surfaceData == 0) ? OHOS::Render3D::SurfaceType::SURFACE_TEXTURE : OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
 
     std::string ohosPath("");
     SetOhosPath(srcPath, ohosPath);
-    LOGD("srcPath after ParseJsMedia(): %s bundleName: %s, moduleName %s", ohosPath.c_str(),
-        bundleName.c_str(), moduleName.c_str());
+    LOGD("srcPath after ParseJsMedia(): %s bundleName: %s, moduleName %s", ohosPath.c_str(), bundleName.c_str(),
+        moduleName.c_str());
 #if defined(KIT_3D_ENABLE)
     ModelView::GetInstance()->Create({ bundleName, moduleName, surfaceType, scene });
 #else

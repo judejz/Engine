@@ -23,67 +23,69 @@
 
 namespace OHOS {
 namespace Media {
-uint8_t *AVBufferCapiMock::GetAddr()
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr, "buffer_ is nullptr!");
-    return OH_AVBuffer_GetAddr(buffer_);
+uint8_t *AVBufferCapiMock::GetAddr() {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr,
+                                    "buffer_ is nullptr!");
+  return OH_AVBuffer_GetAddr(buffer_);
 }
 
-int32_t AVBufferCapiMock::GetCapacity()
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, 0, "buffer_ is nullptr!");
-    return OH_AVBuffer_GetCapacity(buffer_);
+int32_t AVBufferCapiMock::GetCapacity() {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, 0,
+                                    "buffer_ is nullptr!");
+  return OH_AVBuffer_GetCapacity(buffer_);
 }
 
-int32_t AVBufferCapiMock::GetBufferAttr(OH_AVCodecBufferAttr &attr)
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN),
-                                      "buffer_ is nullptr!");
-    return static_cast<int32_t>(OH_AVBuffer_GetBufferAttr(buffer_, &attr));
+int32_t AVBufferCapiMock::GetBufferAttr(OH_AVCodecBufferAttr &attr) {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr,
+                                    static_cast<int32_t>(Status::ERROR_UNKNOWN),
+                                    "buffer_ is nullptr!");
+  return static_cast<int32_t>(OH_AVBuffer_GetBufferAttr(buffer_, &attr));
 }
 
-int32_t AVBufferCapiMock::SetBufferAttr(const OH_AVCodecBufferAttr &attr)
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN),
-                                      "buffer_ is nullptr!");
-    return OH_AVBuffer_SetBufferAttr(buffer_, &attr);
+int32_t AVBufferCapiMock::SetBufferAttr(const OH_AVCodecBufferAttr &attr) {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr,
+                                    static_cast<int32_t>(Status::ERROR_UNKNOWN),
+                                    "buffer_ is nullptr!");
+  return OH_AVBuffer_SetBufferAttr(buffer_, &attr);
 }
 
-std::shared_ptr<FormatMock> AVBufferCapiMock::GetParameter()
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr, "buffer_ is nullptr!");
-    OH_AVFormat *format = OH_AVBuffer_GetParameter(buffer_);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(format != nullptr, nullptr, "format is nullptr!");
-    auto formatMock = std::make_shared<AVFormatCapiMock>(format);
-    return formatMock;
+std::shared_ptr<FormatMock> AVBufferCapiMock::GetParameter() {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr,
+                                    "buffer_ is nullptr!");
+  OH_AVFormat *format = OH_AVBuffer_GetParameter(buffer_);
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(format != nullptr, nullptr,
+                                    "format is nullptr!");
+  auto formatMock = std::make_shared<AVFormatCapiMock>(format);
+  return formatMock;
 }
 
-int32_t AVBufferCapiMock::SetParameter(const std::shared_ptr<FormatMock> &format)
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN),
-                                      "buffer_ is nullptr!");
-    return OH_AVBuffer_SetParameter(buffer_, std::static_pointer_cast<AVFormatCapiMock>(format)->GetFormat());
+int32_t
+AVBufferCapiMock::SetParameter(const std::shared_ptr<FormatMock> &format) {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr,
+                                    static_cast<int32_t>(Status::ERROR_UNKNOWN),
+                                    "buffer_ is nullptr!");
+  return OH_AVBuffer_SetParameter(
+      buffer_, std::static_pointer_cast<AVFormatCapiMock>(format)->GetFormat());
 }
 
-sptr<SurfaceBuffer> AVBufferCapiMock::GetNativeBuffer()
-{
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr, "buffer_ is nullptr!");
-    OH_NativeBuffer *surfaceBuffer = OH_AVBuffer_GetNativeBuffer(buffer_);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(surfaceBuffer != nullptr, nullptr, "surfaceBuffer is nullptr!");
-    return sptr<SurfaceBuffer>(SurfaceBuffer::NativeBufferToSurfaceBuffer(surfaceBuffer));
+sptr<SurfaceBuffer> AVBufferCapiMock::GetNativeBuffer() {
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr,
+                                    "buffer_ is nullptr!");
+  OH_NativeBuffer *surfaceBuffer = OH_AVBuffer_GetNativeBuffer(buffer_);
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(surfaceBuffer != nullptr, nullptr,
+                                    "surfaceBuffer is nullptr!");
+  return sptr<SurfaceBuffer>(
+      SurfaceBuffer::NativeBufferToSurfaceBuffer(surfaceBuffer));
 }
 
-int32_t AVBufferCapiMock::Destroy()
-{
-    int32_t ret = OH_AVBuffer_Destroy(buffer_);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == static_cast<int32_t>(Status::OK), ret, "OH_AVBuffer_Destroy failed!");
-    buffer_ = nullptr;
-    return static_cast<int32_t>(Status::OK);
+int32_t AVBufferCapiMock::Destroy() {
+  int32_t ret = OH_AVBuffer_Destroy(buffer_);
+  UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == static_cast<int32_t>(Status::OK),
+                                    ret, "OH_AVBuffer_Destroy failed!");
+  buffer_ = nullptr;
+  return static_cast<int32_t>(Status::OK);
 }
 
-OH_AVBuffer *AVBufferCapiMock::GetAVBuffer()
-{
-    return buffer_;
-}
+OH_AVBuffer *AVBufferCapiMock::GetAVBuffer() { return buffer_; }
 } // namespace Media
 } // namespace OHOS

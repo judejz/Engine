@@ -143,4 +143,4 @@ std::string AnimatablePath::FormatPathString(const std::string& path)
     return outString.c_str();
 }
 
-}
+} // namespace OHOS::Ace

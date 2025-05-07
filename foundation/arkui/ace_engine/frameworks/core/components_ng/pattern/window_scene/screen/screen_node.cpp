@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/window_scene/screen/screen_node.h"
+
 #include "core/components_ng/pattern/window_scene/screen/screen_pattern.h"
 
 namespace OHOS::Ace::NG {

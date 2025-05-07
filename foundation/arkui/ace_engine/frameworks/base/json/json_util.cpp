@@ -175,8 +175,8 @@ bool JsonValue::Put(const char* key, const char* value)
     return true;
 }
 
-bool JsonValue::PutFixedAttr(const char* key, const char* value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(
+    const char* key, const char* value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);
@@ -211,8 +211,8 @@ bool JsonValue::Put(const char* key, const std::unique_ptr<JsonValue>& value)
     return true;
 }
 
-bool JsonValue::PutFixedAttr(const char* key, const std::unique_ptr<JsonValue>& value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(
+    const char* key, const std::unique_ptr<JsonValue>& value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);
@@ -220,8 +220,7 @@ bool JsonValue::PutFixedAttr(const char* key, const std::unique_ptr<JsonValue>& 
     return false;
 }
 
-bool JsonValue::PutExtAttr(const char* key, const std::unique_ptr<JsonValue>& value,
-    const NG::InspectorFilter& filter)
+bool JsonValue::PutExtAttr(const char* key, const std::unique_ptr<JsonValue>& value, const NG::InspectorFilter& filter)
 {
     if (filter.CheckExtAttr(key)) {
         return Put(key, value);
@@ -258,8 +257,7 @@ bool JsonValue::Put(const char* key, size_t value)
     return true;
 }
 
-bool JsonValue::PutFixedAttr(const char* key, size_t value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(const char* key, size_t value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);
@@ -289,8 +287,7 @@ bool JsonValue::Put(const char* key, int32_t value)
     return true;
 }
 
-bool JsonValue::PutFixedAttr(const char* key, int32_t value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(const char* key, int32_t value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);
@@ -311,8 +308,7 @@ bool JsonValue::Put(const char* key, int64_t value)
     return Put(key, static_cast<double>(value));
 }
 
-bool JsonValue::PutFixedAttr(const char* key, int64_t value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(const char* key, int64_t value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);
@@ -342,8 +338,7 @@ bool JsonValue::Put(const char* key, double value)
     return true;
 }
 
-bool JsonValue::PutFixedAttr(const char* key, double value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(const char* key, double value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);
@@ -375,9 +370,9 @@ bool JsonValue::PutRef(const char* key, std::unique_ptr<JsonValue>&& value)
         return false;
     }
     /*
-    * If value is root, it controls the lifecycle of JsonObject, we can just move it into current object
-    * Else we need to copy the JsonObject and put the new object in current object
-    */
+     * If value is root, it controls the lifecycle of JsonObject, we can just move it into current object
+     * Else we need to copy the JsonObject and put the new object in current object
+     */
     if (value->isRoot_) {
         cJSON_AddItemToObject(object_, key, value->ReleaseJsonObject());
         return true;
@@ -393,9 +388,9 @@ bool JsonValue::PutRef(std::unique_ptr<JsonValue>&& value)
         return false;
     }
     /*
-    * If value is root, it controls the lifecycle of JsonObject, we can just move it into current object
-    * Else we need to copy the JsonObject and put the new object in current object
-    */
+     * If value is root, it controls the lifecycle of JsonObject, we can just move it into current object
+     * Else we need to copy the JsonObject and put the new object in current object
+     */
     if (value->isRoot_) {
         cJSON_AddItemToArray(object_, value->ReleaseJsonObject());
         return true;
@@ -436,8 +431,7 @@ bool JsonValue::Put(const char* key, bool value)
     return true;
 }
 
-bool JsonValue::PutFixedAttr(const char* key, bool value,
-    const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
+bool JsonValue::PutFixedAttr(const char* key, bool value, const NG::InspectorFilter& filter, NG::FixedAttrBit attr)
 {
     if (filter.CheckFixedAttr(attr)) {
         return Put(key, value);

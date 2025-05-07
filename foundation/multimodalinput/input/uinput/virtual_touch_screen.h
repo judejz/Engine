@@ -26,15 +26,15 @@ namespace OHOS {
 namespace MMI {
 class VirtualTouchScreen : public VirtualDevice {
 public:
-    VirtualTouchScreen(const uint32_t maxX, const uint32_t maxY);
-    DISALLOW_COPY_AND_MOVE(VirtualTouchScreen);
-    ~VirtualTouchScreen() override {}
+  VirtualTouchScreen(const uint32_t maxX, const uint32_t maxY);
+  DISALLOW_COPY_AND_MOVE(VirtualTouchScreen);
+  ~VirtualTouchScreen() override {}
 
 protected:
-    const std::vector<uint32_t>& GetEventTypes() const override;
-    const std::vector<uint32_t>& GetKeys() const override;
-    const std::vector<uint32_t>& GetProperties() const override;
-    const std::vector<uint32_t>& GetAbs() const override;
+  const std::vector<uint32_t> &GetEventTypes() const override;
+  const std::vector<uint32_t> &GetKeys() const override;
+  const std::vector<uint32_t> &GetProperties() const override;
+  const std::vector<uint32_t> &GetAbs() const override;
 };
 } // namespace MMI
 } // namespace OHOS

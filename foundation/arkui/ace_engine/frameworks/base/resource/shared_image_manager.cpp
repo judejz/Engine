@@ -72,64 +72,64 @@ void SharedImageManager::PostDelayedTaskToClearImageData(const std::string& name
 
 void SharedImageManager::AddSharedImage(const std::string& name, SharedImage&& sharedImage)
 {
-        std::set<WeakPtr<ImageProviderLoader>> providerWpSet = std::set<WeakPtr<ImageProviderLoader>>();
-        // step1: lock provider map to search for record of current picture name
-        std::scoped_lock lock(providerMapMutex_, sharedImageMapMutex_);
-        auto providersToNotify = providerMapToReload_.find(name);
-        if (providersToNotify != providerMapToReload_.end()) {
-            for (const auto& providerWp : providersToNotify->second) {
-                auto provider = providerWp.Upgrade();
-                if (!provider) {
-                    continue;
-                }
-                providerWpSet.emplace(provider);
+    std::set<WeakPtr<ImageProviderLoader>> providerWpSet = std::set<WeakPtr<ImageProviderLoader>>();
+    // step1: lock provider map to search for record of current picture name
+    std::scoped_lock lock(providerMapMutex_, sharedImageMapMutex_);
+    auto providersToNotify = providerMapToReload_.find(name);
+    if (providersToNotify != providerMapToReload_.end()) {
+        for (const auto& providerWp : providersToNotify->second) {
+            auto provider = providerWp.Upgrade();
+            if (!provider) {
+                continue;
             }
-            providerMapToReload_.erase(providersToNotify);
+            providerWpSet.emplace(provider);
         }
-        // step2: lock image map to add shared image and notify [LazyMemoryImageProvider]s to update data and reload
-        // update image data when the name can be found in map
-        bool isClear = false;
-        auto iter = sharedImageMap_.find(name);
-        if (iter != sharedImageMap_.end()) {
-            iter->second = std::move(sharedImage);
-        } else {
-            sharedImageMap_.emplace(name, std::move(sharedImage));
-            if (sharedImageMap_.size() > MAX_NUM_OF_IMAGE) {
-                isClear = true;
-            }
-        }
-        if (sharedImage.size() > MAX_SIZE_FOR_EACH_IMAGE) {
+        providerMapToReload_.erase(providersToNotify);
+    }
+    // step2: lock image map to add shared image and notify [LazyMemoryImageProvider]s to update data and reload
+    // update image data when the name can be found in map
+    bool isClear = false;
+    auto iter = sharedImageMap_.find(name);
+    if (iter != sharedImageMap_.end()) {
+        iter->second = std::move(sharedImage);
+    } else {
+        sharedImageMap_.emplace(name, std::move(sharedImage));
+        if (sharedImageMap_.size() > MAX_NUM_OF_IMAGE) {
             isClear = true;
         }
-        auto taskExecutor = taskExecutor_.Upgrade();
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask(
-            [isClear, providerWpSet, name, wp = AceType::WeakClaim(this)]() {
-                auto sharedImageManager = wp.Upgrade();
-                CHECK_NULL_VOID(sharedImageManager);
-                size_t dataSize = 0;
-                {
-                    std::lock_guard<std::mutex> lockImageMap(sharedImageManager->sharedImageMapMutex_);
-                    auto sharedImageMap = sharedImageManager->GetSharedImageMap();
-                    auto imageDataIter = sharedImageMap.find(name);
-                    if (imageDataIter == sharedImageMap.end()) {
-                        LOGW("fail to find data of %{public}s in sharedImageMap, stop UpdateData", name.c_str());
-                        return;
-                    }
-                    dataSize = imageDataIter->second.size();
-                    for (const auto& providerWp : providerWpSet) {
-                        auto provider = providerWp.Upgrade();
-                        if (!provider) {
-                            continue;
-                        }
-                        provider->UpdateData(std::string(MEMORY_IMAGE_HEAD).append(name), imageDataIter->second);
-                    }
+    }
+    if (sharedImage.size() > MAX_SIZE_FOR_EACH_IMAGE) {
+        isClear = true;
+    }
+    auto taskExecutor = taskExecutor_.Upgrade();
+    CHECK_NULL_VOID(taskExecutor);
+    taskExecutor->PostTask(
+        [isClear, providerWpSet, name, wp = AceType::WeakClaim(this)]() {
+            auto sharedImageManager = wp.Upgrade();
+            CHECK_NULL_VOID(sharedImageManager);
+            size_t dataSize = 0;
+            {
+                std::lock_guard<std::mutex> lockImageMap(sharedImageManager->sharedImageMapMutex_);
+                auto sharedImageMap = sharedImageManager->GetSharedImageMap();
+                auto imageDataIter = sharedImageMap.find(name);
+                if (imageDataIter == sharedImageMap.end()) {
+                    LOGW("fail to find data of %{public}s in sharedImageMap, stop UpdateData", name.c_str());
+                    return;
                 }
-                if (isClear) {
-                    sharedImageManager->PostDelayedTaskToClearImageData(name, dataSize);
+                dataSize = imageDataIter->second.size();
+                for (const auto& providerWp : providerWpSet) {
+                    auto provider = providerWp.Upgrade();
+                    if (!provider) {
+                        continue;
+                    }
+                    provider->UpdateData(std::string(MEMORY_IMAGE_HEAD).append(name), imageDataIter->second);
                 }
-            },
-            TaskExecutor::TaskType::UI, "ArkUIImageAddSharedImageData");
+            }
+            if (isClear) {
+                sharedImageManager->PostDelayedTaskToClearImageData(name, dataSize);
+            }
+        },
+        TaskExecutor::TaskType::UI, "ArkUIImageAddSharedImageData");
 }
 
 void SharedImageManager::AddPictureNamesToReloadMap(std::string&& name)

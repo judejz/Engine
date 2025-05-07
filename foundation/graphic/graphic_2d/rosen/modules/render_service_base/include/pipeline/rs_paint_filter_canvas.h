@@ -20,13 +20,13 @@
 #include <stack>
 #include <vector>
 
-#include "draw/canvas.h"
-#include "draw/surface.h"
+#include "surface_type.h"
 
 #include "common/rs_color.h"
 #include "common/rs_macros.h"
+#include "draw/canvas.h"
+#include "draw/surface.h"
 #include "screen_manager/screen_types.h"
-#include "surface_type.h"
 #include "utils/region.h"
 
 namespace OHOS {
@@ -64,9 +64,9 @@ public:
     void DrawCircle(const Drawing::Point& centerPt, Drawing::scalar radius) override;
     void DrawPath(const Drawing::Path& path) override;
     void DrawBackground(const Drawing::Brush& brush) override;
-    void DrawShadow(const Drawing::Path& path, const Drawing::Point3& planeParams,
-        const Drawing::Point3& devLightPos, Drawing::scalar lightRadius,
-        Drawing::Color ambientColor, Drawing::Color spotColor, Drawing::ShadowFlags flag) override;
+    void DrawShadow(const Drawing::Path& path, const Drawing::Point3& planeParams, const Drawing::Point3& devLightPos,
+        Drawing::scalar lightRadius, Drawing::Color ambientColor, Drawing::Color spotColor,
+        Drawing::ShadowFlags flag) override;
     void DrawShadowStyle(const Drawing::Path& path, const Drawing::Point3& planeParams,
         const Drawing::Point3& devLightPos, Drawing::scalar lightRadius, Drawing::Color ambientColor,
         Drawing::Color spotColor, Drawing::ShadowFlags flag, bool isLimitElevation) override;
@@ -85,26 +85,26 @@ public:
     std::shared_ptr<Drawing::OpListHandle> OpCalculateAfter(const Drawing::Rect& bound) override;
 
     void DrawAtlas(const Drawing::Image* atlas, const Drawing::RSXform xform[], const Drawing::Rect tex[],
-        const Drawing::ColorQuad colors[], int count, Drawing::BlendMode mode,
-        const Drawing::SamplingOptions& sampling, const Drawing::Rect* cullRect) override;
+        const Drawing::ColorQuad colors[], int count, Drawing::BlendMode mode, const Drawing::SamplingOptions& sampling,
+        const Drawing::Rect* cullRect) override;
     void DrawBitmap(const Drawing::Bitmap& bitmap, const Drawing::scalar px, const Drawing::scalar py) override;
-    void DrawImage(const Drawing::Image& image,
-        const Drawing::scalar px, const Drawing::scalar py, const Drawing::SamplingOptions& sampling) override;
+    void DrawImage(const Drawing::Image& image, const Drawing::scalar px, const Drawing::scalar py,
+        const Drawing::SamplingOptions& sampling) override;
     void DrawImageRect(const Drawing::Image& image, const Drawing::Rect& src, const Drawing::Rect& dst,
         const Drawing::SamplingOptions& sampling, Drawing::SrcRectConstraint constraint) override;
-    void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) override;
+    void DrawImageRect(
+        const Drawing::Image& image, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) override;
     void DrawPicture(const Drawing::Picture& picture) override;
     void DrawTextBlob(const Drawing::TextBlob* blob, const Drawing::scalar x, const Drawing::scalar y) override;
 
-    void ClipRect(const Drawing::Rect& rect, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT,
-        bool doAntiAlias = false) override;
+    void ClipRect(
+        const Drawing::Rect& rect, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT, bool doAntiAlias = false) override;
     void ClipIRect(const Drawing::RectI& rect, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT) override;
     void ClipRoundRect(const Drawing::RoundRect& roundRect, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT,
         bool doAntiAlias = false) override;
     void ClipRoundRect(const Drawing::Rect& rect, std::vector<Drawing::Point>& pts, bool doAntiAlias = false) override;
-    void ClipPath(const Drawing::Path& path, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT,
-        bool doAntiAlias = false) override;
+    void ClipPath(
+        const Drawing::Path& path, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT, bool doAntiAlias = false) override;
     void ClipRegion(const Drawing::Region& region, Drawing::ClipOp op = Drawing::ClipOp::INTERSECT) override;
 
     void SetMatrix(const Drawing::Matrix& matrix) override;
@@ -145,7 +145,8 @@ class RSB_EXPORT RSPaintFilterCanvas : public RSPaintFilterCanvasBase {
 public:
     RSPaintFilterCanvas(Drawing::Canvas* canvas, float alpha = 1.0f);
     RSPaintFilterCanvas(Drawing::Surface* surface, float alpha = 1.0f);
-    ~RSPaintFilterCanvas() override = default;;
+    ~RSPaintFilterCanvas() override = default;
+    ;
 
     void CopyConfigurationToOffscreenCanvas(const RSPaintFilterCanvas& other);
     void PushDirtyRegion(Drawing::Region& resultRegion);
@@ -183,12 +184,12 @@ public:
         int envSaveCount = -1;
     };
     enum SaveType : uint8_t {
-        kNone           = 0x0,
-        kCanvas         = 0x1,
-        kAlpha          = 0x2,
-        kEnv            = 0x4,
+        kNone = 0x0,
+        kCanvas = 0x1,
+        kAlpha = 0x2,
+        kEnv = 0x4,
         kCanvasAndAlpha = kCanvas | kAlpha,
-        kAll            = kCanvas | kAlpha | kEnv,
+        kAll = kCanvas | kAlpha | kEnv,
     };
 
     SaveStatus SaveAllStatus(SaveType type = kAll);
@@ -210,8 +211,8 @@ public:
     void SetVisibleRect(Drawing::Rect visibleRect);
     Drawing::Rect GetVisibleRect() const;
 
-    static std::optional<Drawing::Rect> GetLocalClipBounds(const Drawing::Canvas& canvas,
-        const Drawing::RectI* clipBounds = nullptr);
+    static std::optional<Drawing::Rect> GetLocalClipBounds(
+        const Drawing::Canvas& canvas, const Drawing::RectI* clipBounds = nullptr);
 
     CoreCanvas& AttachPen(const Drawing::Pen& pen) override;
     CoreCanvas& AttachBrush(const Drawing::Brush& brush) override;
@@ -246,8 +247,8 @@ public:
         std::shared_ptr<RSPaintFilterCanvas> offscreenCanvas_ = nullptr;
     };
     // for foregroundFilter to store and restore offscreen canvas & surface
-    void ReplaceMainScreenData(std::shared_ptr<Drawing::Surface>& offscreenSurface,
-        std::shared_ptr<RSPaintFilterCanvas>& offscreenCanvas);
+    void ReplaceMainScreenData(
+        std::shared_ptr<Drawing::Surface>& offscreenSurface, std::shared_ptr<RSPaintFilterCanvas>& offscreenCanvas);
     void SwapBackMainScreenData();
     void SavePCanvasList();
     void RestorePCanvasList();
@@ -293,7 +294,7 @@ public:
     void SetTargetColorGamut(GraphicColorGamut colorGamut);
     float GetBrightnessRatio() const;
     void SetBrightnessRatio(float brightnessRatio);
-    template <typename T>
+    template<typename T>
     void PaintFilter(T& paint);
     void CopyHDRConfiguration(const RSPaintFilterCanvas& other);
 
@@ -343,11 +344,11 @@ private:
     // std::stack<bool> blendOffscreenStack_;
 
     // foregroundFilter related
-    std::vector<std::vector<Canvas*>> storedPCanvasList_; // store pCanvasList_
-    std::stack<OffscreenData> offscreenDataList_; // store offscreen canvas & surface
+    std::vector<std::vector<Canvas*>> storedPCanvasList_;  // store pCanvasList_
+    std::stack<OffscreenData> offscreenDataList_;          // store offscreen canvas & surface
     std::stack<Drawing::Surface*> storeMainScreenSurface_; // store surface_
-    std::stack<Drawing::Canvas*> storeMainScreenCanvas_; // store canvas_
-    Drawing::Canvas* storeMainCanvas_ = nullptr; // store main canvas_
+    std::stack<Drawing::Canvas*> storeMainScreenCanvas_;   // store canvas_
+    Drawing::Canvas* storeMainCanvas_ = nullptr;           // store main canvas_
 
     std::atomic_bool isHighContrastEnabled_ { false };
     CacheType cacheType_ { RSPaintFilterCanvas::CacheType::UNDEFINED };

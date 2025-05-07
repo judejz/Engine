@@ -15,8 +15,8 @@
 
 #include "interfaces/inner_api/ace/hot_reloader.h"
 
-#include "utils.h"
 #include "ace_forward_compatibility.h"
+#include "utils.h"
 
 namespace OHOS::Ace {
 

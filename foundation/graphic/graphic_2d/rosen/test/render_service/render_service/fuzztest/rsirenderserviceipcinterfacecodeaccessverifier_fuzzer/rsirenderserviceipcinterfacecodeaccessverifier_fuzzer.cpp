@@ -19,8 +19,8 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "platform/ohos/rs_irender_service_ipc_interface_code_access_verifier.h"
 #include "platform/ohos/rs_irender_service_ipc_interface_code.h"
+#include "platform/ohos/rs_irender_service_ipc_interface_code_access_verifier.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -55,7 +55,7 @@ bool RSIRenderServiceInterfaceCodeAccessVerifierFuzztest(const uint8_t* data, si
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<CodeUnderlyingType>();
 

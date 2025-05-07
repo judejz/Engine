@@ -650,10 +650,10 @@ HWTEST_F(TextTestThreeNg, HandleClickEventTest001, TestSize.Level1)
     EXPECT_CALL(*paragraph, GetLongestLine).WillRepeatedly(Return(100.f));
     EXPECT_CALL(*paragraph, GetHeight).WillRepeatedly(Return(100.f));
     pattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 100 });
-    //set text component frame size [180, 60].
+    // set text component frame size [180, 60].
     LayoutConstraintF layoutConstraintF { .selfIdealSize = OptionalSizeF(180.f, 60.f) };
     frameNode->Measure(layoutConstraintF);
-    //set boundsRect (0.00, 0.00) - [180.00 x 100.00]
+    // set boundsRect (0.00, 0.00) - [180.00 x 100.00]
     pattern->CreateNodePaintMethod();
     pattern->textSelector_.Update(0, 20);
 

@@ -18,9 +18,9 @@
 #include <cstdint>
 #include <iostream>
 #include <memory>
-#include <unordered_map>
 #include <mutex>
 #include <string>
+#include <unordered_map>
 
 #include "error_code.h"
 #include "js_native_api_types.h"
@@ -230,8 +230,7 @@ int32_t UdmfClientImpl::getGroupId()
 {
     return groupId_++;
 }
-void UdmfClientImpl::AddSpanStringRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
+void UdmfClientImpl::AddSpanStringRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
 {
     return;
 }

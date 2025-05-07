@@ -57,7 +57,7 @@ public:
 #endif
         return true;
     }
-    
+
     bool IsAccessTimesRestricted(CodeUnderlyingType code, uint32_t times) const
     {
 #ifdef ENABLE_IPC_SECURITY
@@ -90,7 +90,7 @@ private:
 #endif
     }
 
-    std::unique_ptr<RSInterfaceCodeAccessVerifierBase> accessVerifier_{nullptr};
+    std::unique_ptr<RSInterfaceCodeAccessVerifierBase> accessVerifier_ { nullptr };
 };
 } // namespace Rosen
 } // namespace OHOS

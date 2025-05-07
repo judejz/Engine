@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "pipeline/rs_context.h"
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"

@@ -12,15 +12,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <string>
-#include <limits>
-#include "gtest/gtest.h"
+#include "avcodec_codec_name.h"
+#include "native_avcapability.h"
+#include "native_avcodec_base.h"
 #include "native_avcodec_videoencoder.h"
 #include "native_averrors.h"
 #include "videoenc_api11_sample.h"
-#include "native_avcodec_base.h"
-#include "avcodec_codec_name.h"
-#include "native_avcapability.h"
+#include "gtest/gtest.h"
+#include <limits>
+#include <string>
 namespace {
 OH_AVCodec *venc_ = NULL;
 OH_AVCapability *cap = nullptr;
@@ -37,14 +37,14 @@ namespace OHOS {
 namespace Media {
 class HwEncGetParamNdkTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
-    void InputFunc();
-    void OutputFunc();
-    void Release();
-    int32_t Stop();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
+  void InputFunc();
+  void OutputFunc();
+  void Release();
+  int32_t Stop();
 };
 } // namespace Media
 } // namespace OHOS
@@ -54,27 +54,29 @@ using namespace OHOS;
 using namespace OHOS::Media;
 using namespace testing::ext;
 
-void HwEncGetParamNdkTest::SetUpTestCase()
-{
-    cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
-    if (memcpy_s(g_codecName, sizeof(g_codecName), tmpCodecName, strlen(tmpCodecName)) != 0)
-        cout << "memcpy failed" << endl;
-    cout << "codecname: " << g_codecName << endl;
-    cap_hevc = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
-    const char *tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
-    if (memcpy_s(g_codecNameHEVC, sizeof(g_codecNameHEVC), tmpCodecNameHevc, strlen(tmpCodecNameHevc)) != 0)
-        cout << "memcpy failed" << endl;
-    cout << "codecname_hevc: " << g_codecNameHEVC << endl;
+void HwEncGetParamNdkTest::SetUpTestCase() {
+  cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true,
+                                           HARDWARE);
+  const char *tmpCodecName = OH_AVCapability_GetName(cap);
+  if (memcpy_s(g_codecName, sizeof(g_codecName), tmpCodecName,
+               strlen(tmpCodecName)) != 0)
+    cout << "memcpy failed" << endl;
+  cout << "codecname: " << g_codecName << endl;
+  cap_hevc = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC,
+                                                true, HARDWARE);
+  const char *tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
+  if (memcpy_s(g_codecNameHEVC, sizeof(g_codecNameHEVC), tmpCodecNameHevc,
+               strlen(tmpCodecNameHevc)) != 0)
+    cout << "memcpy failed" << endl;
+  cout << "codecname_hevc: " << g_codecNameHEVC << endl;
 }
 void HwEncGetParamNdkTest::TearDownTestCase() {}
 void HwEncGetParamNdkTest::SetUp() {}
-void HwEncGetParamNdkTest::TearDown()
-{
-    if (venc_ != NULL) {
-        OH_VideoEncoder_Destroy(venc_);
-        venc_ = nullptr;
-    }
+void HwEncGetParamNdkTest::TearDown() {
+  if (venc_ != NULL) {
+    OH_VideoEncoder_Destroy(venc_);
+    venc_ = nullptr;
+  }
 }
 namespace {
 /**
@@ -82,23 +84,22 @@ namespace {
  * @tc.name      : encode Avbuffer h265 buffer,get QP and MSE
  * @tc.desc      : function test
  */
-HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0100, TestSize.Level0)
-{
-    auto vEncSample = make_unique<VEncAPI11Sample>();
-    vEncSample->INP_DIR = INP_DIR_720;
-    vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
-    vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
-    vEncSample->DEFAULT_FRAME_RATE = 30;
-    vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
-    vEncSample->getQpMse = true;
-    vEncSample->SURF_INPUT = false;
-    vEncSample->OUT_DIR = "/data/test/media/qp_mse_0100.h265";
-    ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC));
-    ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-    vEncSample->WaitForEOS();
-    ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
+HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0100, TestSize.Level0) {
+  auto vEncSample = make_unique<VEncAPI11Sample>();
+  vEncSample->INP_DIR = INP_DIR_720;
+  vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
+  vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
+  vEncSample->DEFAULT_FRAME_RATE = 30;
+  vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
+  vEncSample->getQpMse = true;
+  vEncSample->SURF_INPUT = false;
+  vEncSample->OUT_DIR = "/data/test/media/qp_mse_0100.h265";
+  ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC));
+  ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
+  vEncSample->WaitForEOS();
+  ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
 
 /**
@@ -106,23 +107,22 @@ HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0100, TestSize.Level0)
  * @tc.name      : encode Avbuffer h265 surf,get QP and MSE
  * @tc.desc      : function test
  */
-HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0200, TestSize.Level0)
-{
-    auto vEncSample = make_unique<VEncAPI11Sample>();
-    vEncSample->INP_DIR = INP_DIR_720;
-    vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
-    vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
-    vEncSample->DEFAULT_FRAME_RATE = 30;
-    vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
-    vEncSample->getQpMse = true;
-    vEncSample->SURF_INPUT = true;
-    vEncSample->OUT_DIR = "/data/test/media/qp_mse_0200.h265";
-    ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC));
-    ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-    vEncSample->WaitForEOS();
-    ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
+HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0200, TestSize.Level0) {
+  auto vEncSample = make_unique<VEncAPI11Sample>();
+  vEncSample->INP_DIR = INP_DIR_720;
+  vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
+  vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
+  vEncSample->DEFAULT_FRAME_RATE = 30;
+  vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
+  vEncSample->getQpMse = true;
+  vEncSample->SURF_INPUT = true;
+  vEncSample->OUT_DIR = "/data/test/media/qp_mse_0200.h265";
+  ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC));
+  ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
+  vEncSample->WaitForEOS();
+  ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
 
 /**
@@ -130,23 +130,22 @@ HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0200, TestSize.Level0)
  * @tc.name      : encode Avbuffer h264 buffer,get QP and MSE
  * @tc.desc      : function test
  */
-HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0300, TestSize.Level0)
-{
-    auto vEncSample = make_unique<VEncAPI11Sample>();
-    vEncSample->INP_DIR = INP_DIR_720;
-    vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
-    vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
-    vEncSample->DEFAULT_FRAME_RATE = 30;
-    vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
-    vEncSample->getQpMse = true;
-    vEncSample->SURF_INPUT = false;
-    vEncSample->OUT_DIR = "/data/test/media/qp_mse_0300.h265";
-    ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
-    ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-    vEncSample->WaitForEOS();
-    ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
+HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0300, TestSize.Level0) {
+  auto vEncSample = make_unique<VEncAPI11Sample>();
+  vEncSample->INP_DIR = INP_DIR_720;
+  vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
+  vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
+  vEncSample->DEFAULT_FRAME_RATE = 30;
+  vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
+  vEncSample->getQpMse = true;
+  vEncSample->SURF_INPUT = false;
+  vEncSample->OUT_DIR = "/data/test/media/qp_mse_0300.h265";
+  ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
+  ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
+  vEncSample->WaitForEOS();
+  ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
 
 /**
@@ -154,22 +153,21 @@ HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0300, TestSize.Level0)
  * @tc.name      : encode Avbuffer h264 surf,get QP and MSE
  * @tc.desc      : function test
  */
-HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0400, TestSize.Level0)
-{
-    auto vEncSample = make_unique<VEncAPI11Sample>();
-    vEncSample->INP_DIR = INP_DIR_720;
-    vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
-    vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
-    vEncSample->DEFAULT_FRAME_RATE = 30;
-    vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
-    vEncSample->getQpMse = true;
-    vEncSample->SURF_INPUT = true;
-    vEncSample->OUT_DIR = "/data/test/media/qp_mse_0400.h265";
-    ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
-    ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
-    ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-    vEncSample->WaitForEOS();
-    ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
+HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0400, TestSize.Level0) {
+  auto vEncSample = make_unique<VEncAPI11Sample>();
+  vEncSample->INP_DIR = INP_DIR_720;
+  vEncSample->DEFAULT_WIDTH = DEFAULT_WIDTH;
+  vEncSample->DEFAULT_HEIGHT = DEFAULT_HEIGHT;
+  vEncSample->DEFAULT_FRAME_RATE = 30;
+  vEncSample->DEFAULT_BITRATE = DEFAULT_BITRATE;
+  vEncSample->getQpMse = true;
+  vEncSample->SURF_INPUT = true;
+  vEncSample->OUT_DIR = "/data/test/media/qp_mse_0400.h265";
+  ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
+  ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
+  ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
+  vEncSample->WaitForEOS();
+  ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
-}
+} // namespace

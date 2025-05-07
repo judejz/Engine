@@ -13,10 +13,12 @@
  * limitations under the License.
  */
 
+#include <unistd.h>
+
 #include "gtest/gtest.h"
+
 #include "animation/rs_animation.h"
 #include "ui/rs_node.h"
-#include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 #include "sandbox_utils.h"
@@ -305,4 +307,4 @@ HWTEST_F(RSAnimationTest, PauseTest002, Level1)
     rsAnimation.Pause();
     ASSERT_NE(per, nullptr);
 }
-}
+} // namespace OHOS::Rosen

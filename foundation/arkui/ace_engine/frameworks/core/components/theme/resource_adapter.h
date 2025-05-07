@@ -207,7 +207,7 @@ public:
         return 0;
     }
 
-    virtual uint32_t GetSymbolByName(const char *name) const
+    virtual uint32_t GetSymbolByName(const char* name) const
     {
         return -1;
     }

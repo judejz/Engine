@@ -17,9 +17,10 @@
 #define OUTPUT_H
 
 #include <string>
+
 #include "algo_filter.h"
-#include "image_source.h"
 #include "image_packer.h"
+#include "image_source.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -51,4 +52,3 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 #endif // OUTPUT_H
-

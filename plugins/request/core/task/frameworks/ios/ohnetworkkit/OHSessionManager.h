@@ -16,54 +16,61 @@
 #ifndef PLUGINS_REQUEST_IOS_OHSESSIONMANAGER_H
 #define PLUGINS_REQUEST_IOS_OHSESSIONMANAGER_H
 
-#import <Foundation/Foundation.h>
 #import "OHSslHandler.h"
+#import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-//common completion block
-typedef void (^OHTaskCompletionBlock)(NSURLResponse * _Nullable response,
-    id _Nullable object,  NSError * _Nullable error);
+// common completion block
+typedef void (^OHTaskCompletionBlock)(NSURLResponse *_Nullable response,
+                                      id _Nullable object,
+                                      NSError *_Nullable error);
 typedef void (^OHTaskProgressBlock)(NSProgress *progess);
-typedef NSURL * _Nullable (^OHDownloadDestination)(NSURLResponse *response, NSURL *temporaryURL);
-typedef void (^OHDownloadCompletionBlock)(NSURLResponse * _Nullable response,
-    NSURL * _Nullable filepath, NSError * _Nullable error);
+typedef NSURL *_Nullable (^OHDownloadDestination)(NSURLResponse *response,
+                                                  NSURL *temporaryURL);
+typedef void (^OHDownloadCompletionBlock)(NSURLResponse *_Nullable response,
+                                          NSURL *_Nullable filepath,
+                                          NSError *_Nullable error);
 
 @interface OHSessionManager : NSObject
 
-@property (nonatomic, nullable) dispatch_queue_t completionQueue;
+@property(nonatomic, nullable) dispatch_queue_t completionQueue;
 
-@property (nonatomic, strong) OHSslHandler *sslHandler;
+@property(nonatomic, strong) OHSslHandler *sslHandler;
 
 + (instancetype)sharedInstance;
 
-- (instancetype)initWithConfiguration: (nullable NSURLSessionConfiguration *)configuration;
+- (instancetype)initWithConfiguration:
+    (nullable NSURLSessionConfiguration *)configuration;
 
+- (NSURLSessionDownloadTask *)
+    downloadWithRequest:(NSURLRequest *)request
+          progressBlock:(OHTaskProgressBlock)progressBlock
+            destination:(OHDownloadDestination)destination
+             completion:(OHDownloadCompletionBlock)completionHandler;
 
-- (NSURLSessionDownloadTask *)downloadWithRequest:(NSURLRequest *)request
-                                    progressBlock:(OHTaskProgressBlock)progressBlock
-                                      destination:(OHDownloadDestination)destination
-                                       completion:(OHDownloadCompletionBlock)completionHandler;
-
-- (NSURLSessionDownloadTask *)downloadTaskWithResumeData:(NSData *)resumeData
-                                           progressBlock:(OHTaskProgressBlock)progressBlock
-                                             destination:(OHDownloadDestination)destination
-                                              completion:(OHDownloadCompletionBlock)completionHandler;
-
+- (NSURLSessionDownloadTask *)
+    downloadTaskWithResumeData:(NSData *)resumeData
+                 progressBlock:(OHTaskProgressBlock)progressBlock
+                   destination:(OHDownloadDestination)destination
+                    completion:(OHDownloadCompletionBlock)completionHandler;
 
 - (NSURLSessionUploadTask *)uploadWithRequest:(NSURLRequest *)request
                                      fromFile:(NSURL *)uploadFileURL
                                 progressBlock:(OHTaskProgressBlock)progressBlock
-                                   completion:(OHTaskCompletionBlock)completionHandler;
+                                   completion:
+                                       (OHTaskCompletionBlock)completionHandler;
 
 - (NSURLSessionUploadTask *)uploadWithRequest:(NSURLRequest *)request
                                      fromData:(NSData *)data
                                 progressBlock:(OHTaskProgressBlock)progressBlock
-                                   completion:(OHTaskCompletionBlock)completionHandler;
+                                   completion:
+                                       (OHTaskCompletionBlock)completionHandler;
 
-- (NSURLSessionUploadTask *)uploadWithStreamRequest:(NSURLRequest *)request
-                                      progressBlock:(OHTaskProgressBlock)progressBlock
-                                         completion:(OHTaskCompletionBlock)completionHandler;
+- (NSURLSessionUploadTask *)
+    uploadWithStreamRequest:(NSURLRequest *)request
+              progressBlock:(OHTaskProgressBlock)progressBlock
+                 completion:(OHTaskCompletionBlock)completionHandler;
 
 @end
 

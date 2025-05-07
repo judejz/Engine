@@ -16,58 +16,58 @@
 #ifndef COMMUNICATIONNETSTACK_FETCH_CONTEXT_H
 #define COMMUNICATIONNETSTACK_FETCH_CONTEXT_H
 
+#include "base_context.h"
 #include "fetch_request.h"
 #include "fetch_response.h"
-#include "base_context.h"
 #include "nocopyable.h"
 
 namespace OHOS::NetStack::Fetch {
 class FetchContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(FetchContext);
+  DISALLOW_COPY_AND_MOVE(FetchContext);
 
-    FetchContext() = delete;
+  FetchContext() = delete;
 
-    explicit FetchContext(napi_env env, EventManager *manager);
+  explicit FetchContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] napi_value GetSuccessCallback() const;
+  [[nodiscard]] napi_value GetSuccessCallback() const;
 
-    [[nodiscard]] napi_value GetFailCallback() const;
+  [[nodiscard]] napi_value GetFailCallback() const;
 
-    [[nodiscard]] napi_value GetCompleteCallback() const;
+  [[nodiscard]] napi_value GetCompleteCallback() const;
 
-    [[nodiscard]] std::string GetResponseType() const;
+  [[nodiscard]] std::string GetResponseType() const;
 
-    FetchRequest request;
+  FetchRequest request;
 
-    FetchResponse response;
+  FetchResponse response;
 
 private:
-    napi_status SetSuccessCallback(napi_value callback);
+  napi_status SetSuccessCallback(napi_value callback);
 
-    napi_status SetFailCallback(napi_value callback);
+  napi_status SetFailCallback(napi_value callback);
 
-    napi_status SetCompleteCallback(napi_value callback);
+  napi_status SetCompleteCallback(napi_value callback);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    void ParseHeader(napi_value optionsValue);
+  void ParseHeader(napi_value optionsValue);
 
-    bool ParseData(napi_value optionsValue);
+  bool ParseData(napi_value optionsValue);
 
-    bool GetRequestBody(napi_value data);
+  bool GetRequestBody(napi_value data);
 
-    bool GetUrlParam(napi_value data);
+  bool GetUrlParam(napi_value data);
 
-    std::string responseType_;
+  std::string responseType_;
 
-    napi_ref successCallback_;
+  napi_ref successCallback_;
 
-    napi_ref failCallback_;
+  napi_ref failCallback_;
 
-    napi_ref completeCallback_;
+  napi_ref completeCallback_;
 };
 } // namespace OHOS::NetStack::Fetch
 

@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "font_collection.h"
 #include "texgine/font_providers.h"
+
+#include "font_collection.h"
 #include "texgine/system_font_provider.h"
 
 namespace OHOS {
@@ -32,13 +33,13 @@ std::shared_ptr<FontProviders> FontProviders::SystemFontOnly() noexcept(true)
     return fps;
 }
 
-void FontProviders::AppendFontProvider(const std::shared_ptr<IFontProvider> &provider) noexcept(true)
+void FontProviders::AppendFontProvider(const std::shared_ptr<IFontProvider>& provider) noexcept(true)
 {
     if (provider == nullptr) {
         return;
     }
 
-    for (const auto &p : providers_) {
+    for (const auto& p : providers_) {
         if (p == provider) {
             return;
         }
@@ -52,12 +53,12 @@ void FontProviders::DisableFallback()
     enableFallback_ = false;
 }
 
-std::shared_ptr<FontCollection> FontProviders::GenerateFontCollection(
-    const std::vector<std::string> &families) const noexcept(true)
+std::shared_ptr<FontCollection> FontProviders::GenerateFontCollection(const std::vector<std::string>& families) const
+    noexcept(true)
 {
     std::vector<std::shared_ptr<VariantFontStyleSet>> sets;
-    for (const auto &familyName : families) {
-        for (const auto &provider : providers_) {
+    for (const auto& familyName : families) {
+        for (const auto& provider : providers_) {
             std::lock_guard<std::mutex> lock(mutex_);
             auto it = fontStyleSetCache_.find(familyName);
             if (it == fontStyleSetCache_.end()) {

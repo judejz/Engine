@@ -22,11 +22,12 @@ namespace OHOS {
 namespace DistributedFS {
 class NAsyncWorkFactory {
 public:
-    explicit NAsyncWorkFactory(napi_env env) : env_(env) {}
-    virtual ~NAsyncWorkFactory() = default;
-    virtual NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) = 0;
+  explicit NAsyncWorkFactory(napi_env env) : env_(env) {}
+  virtual ~NAsyncWorkFactory() = default;
+  virtual NVal Schedule(std::string procedureName, NContextCBExec cbExec,
+                        NContextCBComplete cbComplete) = 0;
 
-    napi_env env_ = nullptr;
+  napi_env env_ = nullptr;
 };
 } // namespace DistributedFS
 } // namespace OHOS

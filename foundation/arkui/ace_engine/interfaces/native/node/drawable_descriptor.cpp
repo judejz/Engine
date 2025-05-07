@@ -95,8 +95,7 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationDuration(ArkUI_DrawableDescripto
     return drawableDescriptor->animatedDrawableDescriptor->GetDuration();
 }
 
-void OH_ArkUI_DrawableDescriptor_SetAnimationIteration(
-    ArkUI_DrawableDescriptor* drawableDescriptor, int32_t iteration)
+void OH_ArkUI_DrawableDescriptor_SetAnimationIteration(ArkUI_DrawableDescriptor* drawableDescriptor, int32_t iteration)
 {
     CHECK_NULL_VOID(drawableDescriptor);
     CHECK_NULL_VOID(drawableDescriptor->animatedDrawableDescriptor);

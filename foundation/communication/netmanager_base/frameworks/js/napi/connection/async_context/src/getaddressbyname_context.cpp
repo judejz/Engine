@@ -20,8 +20,7 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetManagerStandard {
-GetAddressByNameContext::GetAddressByNameContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager)
+GetAddressByNameContext::GetAddressByNameContext(napi_env env, EventManager *manager) : BaseContext(env, manager)
 {
     netId_ = 0;
 }
@@ -55,7 +54,7 @@ bool GetAddressByNameContext::CheckParamsType(napi_value *params, size_t paramsC
 
     if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_string &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
+            NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
             return true;
         }
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {

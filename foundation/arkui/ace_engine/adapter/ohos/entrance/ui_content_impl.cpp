@@ -101,11 +101,11 @@
 #include "frameworks/bridge/declarative_frontend/ng/declarative_frontend_ng.h"
 #endif
 #include "pipeline/rs_node_map.h"
+#include "screen_session_manager_client.h"
 #include "transaction/rs_transaction_data.h"
 #include "ui/rs_node.h"
 
 #include "core/components_ng/render/adapter/rosen_render_context.h"
-#include "screen_session_manager_client.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -134,7 +134,7 @@ bool IsNeedAvoidWindowMode(OHOS::Rosen::Window* rsWindow)
 
     auto mode = rsWindow->GetMode();
     return mode == Rosen::WindowMode::WINDOW_MODE_FLOATING || mode == Rosen::WindowMode::WINDOW_MODE_SPLIT_PRIMARY ||
-            mode == Rosen::WindowMode::WINDOW_MODE_SPLIT_SECONDARY;
+           mode == Rosen::WindowMode::WINDOW_MODE_SPLIT_SECONDARY;
 }
 
 void AddSetAppColorModeToResConfig(
@@ -149,8 +149,7 @@ void AddSetAppColorModeToResConfig(
     }
 }
 
-void AddResConfigInfo(
-    const std::shared_ptr<OHOS::AbilityRuntime::Context>& context, ResourceConfiguration& aceResCfg)
+void AddResConfigInfo(const std::shared_ptr<OHOS::AbilityRuntime::Context>& context, ResourceConfiguration& aceResCfg)
 {
     if (!context || !context->GetResourceManager()) {
         return;
@@ -267,8 +266,8 @@ void AddAlarmLogFunc()
     std::function<void(uint64_t, int, int)> logFunc = [](uint64_t nodeId, int count, int num) {
         auto rsNode = Rosen::RSNodeMap::Instance().GetNode<Rosen::RSNode>(nodeId);
         if (rsNode == nullptr) {
-            LOGI("rsNodeId:%{public}" PRId64 "not found, sendCommands:%{public}d, totalNumber:%{public}d",
-                nodeId, count, num);
+            LOGI("rsNodeId:%{public}" PRId64 "not found, sendCommands:%{public}d, totalNumber:%{public}d", nodeId,
+                count, num);
             return;
         }
         auto frameNodeId = rsNode->GetFrameNodeId();
@@ -289,8 +288,7 @@ void AddAlarmLogFunc()
 }
 
 bool ParseAvoidAreasUpdate(const RefPtr<NG::PipelineContext>& context,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas,
-    const ViewportConfig& config)
+    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas, const ViewportConfig& config)
 {
     CHECK_NULL_RETURN(context, false);
     auto safeAreaManager = context->GetSafeAreaManager();
@@ -302,8 +300,8 @@ bool ParseAvoidAreasUpdate(const RefPtr<NG::PipelineContext>& context,
         } else if (avoidArea.first == OHOS::Rosen::AvoidAreaType::TYPE_NAVIGATION_INDICATOR) {
             safeAreaUpdated |= safeAreaManager->UpdateNavArea(ConvertAvoidArea(avoidArea.second));
         } else if (avoidArea.first == OHOS::Rosen::AvoidAreaType::TYPE_CUTOUT && context->GetUseCutout()) {
-            safeAreaUpdated |= safeAreaManager->UpdateCutoutSafeArea(ConvertAvoidArea(avoidArea.second),
-                NG::OptionalSize<uint32_t>(config.Width(), config.Height()));
+            safeAreaUpdated |= safeAreaManager->UpdateCutoutSafeArea(
+                ConvertAvoidArea(avoidArea.second), NG::OptionalSize<uint32_t>(config.Width(), config.Height()));
         }
     }
     if (safeAreaUpdated) {
@@ -327,8 +325,7 @@ void AvoidAreasUpdateOnUIExtension(const RefPtr<NG::PipelineContext>& context,
 }
 
 void UpdateSafeArea(const RefPtr<PipelineBase>& pipelineContext,
-    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas,
-    const ViewportConfig& config,
+    const std::map<OHOS::Rosen::AvoidAreaType, OHOS::Rosen::AvoidArea>& avoidAreas, const ViewportConfig& config,
     const RefPtr<Platform::AceContainer>& container)
 {
     CHECK_NULL_VOID(container);
@@ -392,10 +389,12 @@ public:
         if (LaterAvoid(keyboardRect, positionY, height)) {
             return;
         }
-        taskExecutor->PostSyncTask([context, keyboardRect, rsTransaction, positionY, height] {
+        taskExecutor->PostSyncTask(
+            [context, keyboardRect, rsTransaction, positionY, height] {
                 CHECK_NULL_VOID(context);
                 context->OnVirtualKeyboardAreaChange(keyboardRect, positionY, height, rsTransaction);
-            }, TaskExecutor::TaskType::UI, "ArkUIVirtualKeyboardAreaChange");
+            },
+            TaskExecutor::TaskType::UI, "ArkUIVirtualKeyboardAreaChange");
     }
 
 private:
@@ -411,8 +410,8 @@ private:
         CHECK_NULL_RETURN(pipeline, false);
         bool isRotate = false;
         auto displayInfo = container->GetDisplayInfo();
-        uint32_t lastKeyboardHeight = pipeline->GetSafeAreaManager() ?
-            pipeline->GetSafeAreaManager()->GetKeyboardInset().Length() : 0;
+        uint32_t lastKeyboardHeight =
+            pipeline->GetSafeAreaManager() ? pipeline->GetSafeAreaManager()->GetKeyboardInset().Length() : 0;
         if (displayInfo) {
             auto dmRotation = static_cast<int32_t>(displayInfo->GetRotation());
             isRotate = lastRotation != -1 && lastRotation != dmRotation;
@@ -431,7 +430,8 @@ private:
         }
         // do not avoid immediately when device is in rotation, trigger it after context trigger root rect update
         if (isRotate && !NearZero(lastKeyboardHeight) && !NearZero(keyboardRect.Height())) {
-            TAG_LOGI(AceLogTag::ACE_KEYBOARD, "rotation change to %{public}d,"
+            TAG_LOGI(AceLogTag::ACE_KEYBOARD,
+                "rotation change to %{public}d,"
                 "later avoid %{public}s %{public}f %{public}f",
                 lastRotation, keyboardRect.ToString().c_str(), positionY, height);
             textFieldManager->SetLaterAvoidArgs(keyboardRect, positionY, height);
@@ -450,13 +450,15 @@ private:
                 [pipeline] {
                     CHECK_NULL_VOID(pipeline);
                     pipeline->SetUIExtensionImeShow(true);
-                }, TaskExecutor::TaskType::UI, "ArkUISetUIExtensionImeShow");
+                },
+                TaskExecutor::TaskType::UI, "ArkUISetUIExtensionImeShow");
         } else {
             taskExecutor->PostTask(
                 [pipeline] {
                     CHECK_NULL_VOID(pipeline);
                     pipeline->SetUIExtensionImeShow(false);
-                }, TaskExecutor::TaskType::UI, "ArkUISetUIExtensionImeHide");
+                },
+                TaskExecutor::TaskType::UI, "ArkUISetUIExtensionImeHide");
         }
     }
     int32_t instanceId_ = -1;
@@ -770,8 +772,8 @@ UIContentErrorCode UIContentImpl::InitializeInner(
         errorCode = CommonInitializeForm(window, contentInfo, storage);
         CHECK_ERROR_CODE_RETURN(errorCode);
     }
-    LOGI("[%{public}s][%{public}s][%{public}d]: Initialize: %{public}s", bundleName_.c_str(),
-        moduleName_.c_str(), instanceId_, startUrl_.c_str());
+    LOGI("[%{public}s][%{public}s][%{public}d]: Initialize: %{public}s", bundleName_.c_str(), moduleName_.c_str(),
+        instanceId_, startUrl_.c_str());
     // run page.
     errorCode = Platform::AceContainer::RunPage(instanceId_, startUrl_, "", isNamedRouter);
     CHECK_ERROR_CODE_RETURN(errorCode);
@@ -803,8 +805,8 @@ void UIContentImpl::PreInitializeForm(OHOS::Rosen::Window* window, const std::st
 
 void UIContentImpl::RunFormPage()
 {
-    LOGI("[%{public}s][%{public}s][%{public}d]: Initialize startUrl: %{public}s",
-        bundleName_.c_str(), moduleName_.c_str(), instanceId_, startUrl_.c_str());
+    LOGI("[%{public}s][%{public}s][%{public}d]: Initialize startUrl: %{public}s", bundleName_.c_str(),
+        moduleName_.c_str(), instanceId_, startUrl_.c_str());
     // run page.
     Platform::AceContainer::RunPage(instanceId_, startUrl_, formData_, false);
     auto distributedUI = std::make_shared<NG::DistributedUI>();
@@ -934,8 +936,8 @@ UIContentErrorCode UIContentImpl::Restore(
     if (startUrl_.empty()) {
         LOGW("Restore start url is empty");
     }
-    LOGI("[%{public}s][%{public}s][%{public}d]: Restore startUrl:%{public}s", bundleName_.c_str(),
-        moduleName_.c_str(), instanceId_, startUrl_.c_str());
+    LOGI("[%{public}s][%{public}s][%{public}d]: Restore startUrl:%{public}s", bundleName_.c_str(), moduleName_.c_str(),
+        instanceId_, startUrl_.c_str());
     return Platform::AceContainer::RunPage(instanceId_, startUrl_, "");
 }
 
@@ -1275,8 +1277,8 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
     }
 
     if (isFormRender_) {
-        errorCode = Platform::AceContainer::SetViewNew(aceView, density, round(formWidth_),
-            round(formHeight_), window_);
+        errorCode =
+            Platform::AceContainer::SetViewNew(aceView, density, round(formWidth_), round(formHeight_), window_);
         CHECK_ERROR_CODE_RETURN(errorCode);
         auto frontend = AceType::DynamicCast<FormFrontendDeclarative>(container->GetFrontend());
         CHECK_NULL_RETURN(frontend, UIContentErrorCode::NULL_POINTER);
@@ -1302,8 +1304,8 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
     }
 
     if (isFormRender_) {
-        Platform::AceViewOhos::SurfaceChanged(aceView, round(formWidth_), round(formHeight_),
-            deviceHeight >= deviceWidth ? 0 : 1);
+        Platform::AceViewOhos::SurfaceChanged(
+            aceView, round(formWidth_), round(formHeight_), deviceHeight >= deviceWidth ? 0 : 1);
         container->CheckAndSetFontFamily();
         SetFontScaleAndWeightScale(container, instanceId_);
         // Set sdk version in module json mode for form
@@ -1329,8 +1331,7 @@ UIContentErrorCode UIContentImpl::CommonInitializeForm(
             auto env = reinterpret_cast<napi_env>(nativeEngine);
             napi_ref ref = nullptr;
             napi_create_reference(env, storage, 1, &ref);
-            container->SetLocalStorage(
-                reinterpret_cast<NativeReference*>(ref), context);
+            container->SetLocalStorage(reinterpret_cast<NativeReference*>(ref), context);
         }
     }
     if (context) {
@@ -1404,9 +1405,7 @@ void UIContentImpl::StoreConfiguration(const std::shared_ptr<OHOS::AppExecFwk::C
         }
     }
 
-    auto string2float = [](const std::string& str) {
-        return std::stof(str);
-    };
+    auto string2float = [](const std::string& str) { return std::stof(str); };
     auto fontScale = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
     if (!fontScale.empty()) {
         SystemProperties::SetFontScale(string2float(fontScale));
@@ -1702,29 +1701,28 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     auto formUtils = std::make_shared<FormUtilsImpl>();
     FormManager::GetInstance().SetFormUtils(formUtils);
 #endif
-    auto frontendType =  isCJFrontend? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
-    auto container =
-        AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType, context_, info,
-            std::make_unique<ContentEventCallback>(
-                [window = window_] {
-                    CHECK_NULL_VOID(window);
-                    TAG_LOGI(AceLogTag::ACE_ROUTER, "router back to window");
-                    window->PerformBack();
-                },
-                [context = context_](const std::string& address) {
-                    auto sharedContext = context.lock();
-                    CHECK_NULL_VOID(sharedContext);
-                    auto abilityContext =
-                        OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(sharedContext);
-                    CHECK_NULL_VOID(abilityContext);
-                    LOGI("startAbility: %{private}s", address.c_str());
-                    AAFwk::Want want;
-                    want.AddEntity(Want::ENTITY_BROWSER);
-                    want.SetUri(address);
-                    want.SetAction(ACTION_VIEWDATA);
-                    abilityContext->StartAbility(want, REQUEST_CODE);
-                }),
-            false, false, useNewPipe);
+    auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
+    auto container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType, context_, info,
+        std::make_unique<ContentEventCallback>(
+            [window = window_] {
+                CHECK_NULL_VOID(window);
+                TAG_LOGI(AceLogTag::ACE_ROUTER, "router back to window");
+                window->PerformBack();
+            },
+            [context = context_](const std::string& address) {
+                auto sharedContext = context.lock();
+                CHECK_NULL_VOID(sharedContext);
+                auto abilityContext =
+                    OHOS::AbilityRuntime::Context::ConvertTo<OHOS::AbilityRuntime::AbilityContext>(sharedContext);
+                CHECK_NULL_VOID(abilityContext);
+                LOGI("startAbility: %{private}s", address.c_str());
+                AAFwk::Want want;
+                want.AddEntity(Want::ENTITY_BROWSER);
+                want.SetUri(address);
+                want.SetAction(ACTION_VIEWDATA);
+                abilityContext->StartAbility(want, REQUEST_CODE);
+            }),
+        false, false, useNewPipe);
     CHECK_NULL_RETURN(container, UIContentErrorCode::NULL_POINTER);
     container->SetUIContentType(uIContentType_);
     container->SetWindowName(window_->GetWindowName());
@@ -1827,7 +1825,8 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
                         ContainerScope scope(id);
                         taskExecutor->PostDelayedTask(
                             task, TaskExecutor::TaskType::UI, delay, "ArkUIRenderServiceTask", PriorityType::HIGH);
-                    }, id);
+                    },
+                    id);
                 auto context = AceType::DynamicCast<PipelineContext>(container->GetPipelineContext());
                 if (context != nullptr) {
                     context->SetRSUIDirector(rsUiDirector);
@@ -1863,14 +1862,14 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     pipeline->SetHalfLeading(halfLeading);
     bool hasPreviewTextOption = std::any_of(metaData.begin(), metaData.end(),
         [pipelineWeak = AceType::WeakClaim(AceType::RawPtr(pipeline))](const auto& metaDataItem) {
-                if (metaDataItem.name == "can_preview_text") {
-                    auto pipeline = pipelineWeak.Upgrade();
-                    CHECK_NULL_RETURN(pipeline, false);
-                    pipeline->SetSupportPreviewText(metaDataItem.value == "false");
-                    return true;
-                }
-                return false;
-            });
+            if (metaDataItem.name == "can_preview_text") {
+                auto pipeline = pipelineWeak.Upgrade();
+                CHECK_NULL_RETURN(pipeline, false);
+                pipeline->SetSupportPreviewText(metaDataItem.value == "false");
+                return true;
+            }
+            return false;
+        });
     pipeline->SetHasPreviewTextOption(hasPreviewTextOption);
     // Use metadata to control whether the cutout safeArea takes effect.
     bool useCutout = std::any_of(metaData.begin(), metaData.end(),
@@ -1880,11 +1879,11 @@ UIContentErrorCode UIContentImpl::CommonInitialize(
     SetFontScaleAndWeightScale(container, instanceId_);
     if (pipeline) {
         auto rsConfig = window_->GetKeyboardAnimationConfig();
-        KeyboardAnimationCurve curveIn = {
-            rsConfig.curveIn.curveType_, rsConfig.curveIn.curveParams_, rsConfig.curveIn.duration_};
-        KeyboardAnimationCurve curveOut = {
-            rsConfig.curveOut.curveType_, rsConfig.curveOut.curveParams_, rsConfig.curveOut.duration_};
-        KeyboardAnimationConfig config = {curveIn, curveOut};
+        KeyboardAnimationCurve curveIn = { rsConfig.curveIn.curveType_, rsConfig.curveIn.curveParams_,
+            rsConfig.curveIn.duration_ };
+        KeyboardAnimationCurve curveOut = { rsConfig.curveOut.curveType_, rsConfig.curveOut.curveParams_,
+            rsConfig.curveOut.duration_ };
+        KeyboardAnimationConfig config = { curveIn, curveOut };
         pipeline->SetKeyboardAnimationConfig(config);
     }
     // Use metadata to control whether dirty mark is blocked.
@@ -1996,9 +1995,8 @@ void UIContentImpl::InitializeDisplayAvailableRect(const RefPtr<Platform::AceCon
     auto defaultDisplay = DMManager.GetDefaultDisplay();
     if (pipeline && defaultDisplay) {
         Rosen::DMError ret = defaultDisplay->GetAvailableArea(availableArea);
-        TAG_LOGI(AceLogTag::ACE_WINDOW,
-            "DisplayAvailableRect info: %{public}d, %{public}d, %{public}d, %{public}d", availableArea.posX_,
-            availableArea.posX_, availableArea.width_, availableArea.height_);
+        TAG_LOGI(AceLogTag::ACE_WINDOW, "DisplayAvailableRect info: %{public}d, %{public}d, %{public}d, %{public}d",
+            availableArea.posX_, availableArea.posX_, availableArea.width_, availableArea.height_);
         if (ret == Rosen::DMError::DM_OK) {
             pipeline->UpdateDisplayAvailableRect(ConvertDMRect2Rect(availableArea));
         }
@@ -2135,15 +2133,15 @@ uint32_t UIContentImpl::GetBackgroundColor()
         },
         TaskExecutor::TaskType::UI, "ArkUIGetAppBackgroundColor");
 
-    LOGD("[%{public}s][%{public}s][%{public}d]: GetBackgroundColor:%{public}u",
-        bundleName_.c_str(), moduleName_.c_str(), instanceId_, bgColor);
+    LOGD("[%{public}s][%{public}s][%{public}d]: GetBackgroundColor:%{public}u", bundleName_.c_str(),
+        moduleName_.c_str(), instanceId_, bgColor);
     return bgColor;
 }
 
 void UIContentImpl::SetBackgroundColor(uint32_t color)
 {
-    LOGI("[%{public}s][%{public}s][%{public}d]: SetBackgroundColor:%{public}u",
-        bundleName_.c_str(), moduleName_.c_str(), instanceId_, color);
+    LOGI("[%{public}s][%{public}s][%{public}d]: SetBackgroundColor:%{public}u", bundleName_.c_str(),
+        moduleName_.c_str(), instanceId_, color);
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto aceContainer = AceType::DynamicCast<Platform::AceContainer>(container);
@@ -2338,10 +2336,10 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::
                 parsedConfig.fontScale = config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
             }
             parsedConfig.fontWeightScale =
-                        config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
+                config->GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
             container->UpdateConfiguration(parsedConfig, config->GetName());
-            LOGI("[%{public}d][%{public}s][%{public}s] UpdateConfiguration, name:%{public}s",
-                instanceId, bundleName.c_str(), moduleName.c_str(), config->GetName().c_str());
+            LOGI("[%{public}d][%{public}s][%{public}s] UpdateConfiguration, name:%{public}s", instanceId,
+                bundleName.c_str(), moduleName.c_str(), config->GetName().c_str());
         },
         TaskExecutor::TaskType::UI, "ArkUIUIContentUpdateConfiguration");
 }
@@ -2353,8 +2351,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
     LOGI("[%{public}s][%{public}s][%{public}d]: UpdateViewportConfig %{public}s", bundleName_.c_str(),
         moduleName_.c_str(), instanceId_, config.ToString().c_str());
     SystemProperties::SetDeviceOrientation(config.Orientation());
-    TAG_LOGI(
-        AceLogTag::ACE_WINDOW, "Update orientation to : %{public}d", static_cast<uint32_t>(config.Orientation()));
+    TAG_LOGI(AceLogTag::ACE_WINDOW, "Update orientation to : %{public}d", static_cast<uint32_t>(config.Orientation()));
     ContainerScope scope(instanceId_);
     auto container = Platform::AceContainer::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
@@ -2448,14 +2445,14 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
     taskExecutor->PostTask(std::move(changeBrightnessTask), TaskExecutor::TaskType::UI, "ArkUIUpdateBrightness");
     AceViewportConfig aceViewportConfig(modifyConfig, reason, rsTransaction);
     bool isReasonRotationOrDPI = (reason == OHOS::Rosen::WindowSizeChangeReason::ROTATION ||
-        reason == OHOS::Rosen::WindowSizeChangeReason::UPDATE_DPI_SYNC);
+                                  reason == OHOS::Rosen::WindowSizeChangeReason::UPDATE_DPI_SYNC);
     if (container->IsUseStageModel() && isReasonRotationOrDPI) {
         viewportConfigMgr_->UpdateConfigSync(aceViewportConfig, std::move(task));
     } else if (rsTransaction != nullptr || !avoidAreas.empty()) {
         // When rsTransaction is not nullptr, the task contains animation. It shouldn't be cancled.
         // When avoidAreas need updating, the task shouldn't be cancelled.
-        viewportConfigMgr_->UpdatePromiseConfig(aceViewportConfig, std::move(task), container,
-            "ArkUIPromiseViewportConfig");
+        viewportConfigMgr_->UpdatePromiseConfig(
+            aceViewportConfig, std::move(task), container, "ArkUIPromiseViewportConfig");
     } else {
         viewportConfigMgr_->UpdateConfig(aceViewportConfig, std::move(task), container, "ArkUIUpdateViewportConfig");
     }
@@ -2486,8 +2483,8 @@ void UIContentImpl::SetIgnoreViewSafeArea(bool ignoreViewSafeArea)
 
 void UIContentImpl::UpdateWindowMode(OHOS::Rosen::WindowMode mode, bool hasDeco)
 {
-    LOGI("[%{public}s][%{public}s][%{public}d]: UpdateWindowMode: %{public}d, hasDeco: %{public}d",
-        bundleName_.c_str(), moduleName_.c_str(), instanceId_, mode, hasDeco);
+    LOGI("[%{public}s][%{public}s][%{public}d]: UpdateWindowMode: %{public}d, hasDeco: %{public}d", bundleName_.c_str(),
+        moduleName_.c_str(), instanceId_, mode, hasDeco);
 
     UpdateDecorVisible(mode == OHOS::Rosen::WindowMode::WINDOW_MODE_FLOATING, hasDeco);
 }
@@ -2669,21 +2666,24 @@ void UIContentImpl::InitializeSubWindow(OHOS::Rosen::Window* window, bool isDial
         UpdateDialogResourceConfiguration(container);
     } else {
 #ifdef NG_BUILD
-        container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType,
-            context, abilityInfo, std::make_unique<ContentEventCallback>([] {
+        container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType, context, abilityInfo,
+            std::make_unique<ContentEventCallback>([] {
                 // Sub-window ,just return.
-            }), false, true, true);
+            }),
+            false, true, true);
 #else
         if (Container::IsCurrentUseNewPipeline()) {
-            container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType,
-                context, abilityInfo, std::make_unique<ContentEventCallback>([] {
+            container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType, context, abilityInfo,
+                std::make_unique<ContentEventCallback>([] {
                     // Sub-window ,just return.
-                }), false, true, true);
+                }),
+                false, true, true);
         } else {
-            container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType,
-                context, abilityInfo, std::make_unique<ContentEventCallback>([] {
+            container = AceType::MakeRefPtr<Platform::AceContainer>(instanceId_, frontendType, context, abilityInfo,
+                std::make_unique<ContentEventCallback>([] {
                     // Sub-window ,just return.
-                }), false, true);
+                }),
+                false, true);
         }
 #endif
     }
@@ -2733,8 +2733,8 @@ void UIContentImpl::SetFrameLayoutFinishCallback(std::function<void()>&& callbac
     auto pipelineContext = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
     CHECK_NULL_VOID(pipelineContext);
     pipelineContext->AddPersistAfterLayoutTask(std::move(callback));
-    LOGI("[%{public}s][%{public}s][%{public}d]: SetFrameLayoutFinishCallback", bundleName_.c_str(),
-        moduleName_.c_str(), instanceId_);
+    LOGI("[%{public}s][%{public}s][%{public}d]: SetFrameLayoutFinishCallback", bundleName_.c_str(), moduleName_.c_str(),
+        instanceId_);
 }
 
 void UIContentImpl::SetLatestFrameLayoutFinishCallback(std::function<void()>&& callback)
@@ -2751,8 +2751,8 @@ void UIContentImpl::SetLatestFrameLayoutFinishCallback(std::function<void()>&& c
 
 void UIContentImpl::NotifyMemoryLevel(int32_t level)
 {
-    LOGI("[%{public}s][%{public}s][%{public}d]: NotifyMemoryLevel: %{public}d",
-        bundleName_.c_str(), moduleName_.c_str(), instanceId_, level);
+    LOGI("[%{public}s][%{public}s][%{public}d]: NotifyMemoryLevel: %{public}d", bundleName_.c_str(),
+        moduleName_.c_str(), instanceId_, level);
     auto container = Platform::AceContainer::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto pipelineContext = container->GetPipelineContext();
@@ -2894,8 +2894,8 @@ void UIContentImpl::OnFormSurfaceChange(float width, float height)
 
 void UIContentImpl::SetFormBackgroundColor(const std::string& color)
 {
-    LOGI("[%{public}s][%{public}s][%{public}d]: SetFormBackgroundColor: %{public}s",
-        bundleName_.c_str(), moduleName_.c_str(), instanceId_, color.c_str());
+    LOGI("[%{public}s][%{public}s][%{public}d]: SetFormBackgroundColor: %{public}s", bundleName_.c_str(),
+        moduleName_.c_str(), instanceId_, color.c_str());
     if (!Rosen::RSSystemProperties::GetUniRenderEnabled()) {
         // cannot set transparent background effects in not-uniform-render mode
         return;
@@ -3014,8 +3014,8 @@ void UIContentImpl::UpdateResource()
     CHECK_NULL_VOID(container);
     auto taskExecutor = container->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
-    taskExecutor->PostTask([container]() { container->UpdateResource(); },
-        TaskExecutor::TaskType::UI, "ArkUIUpdateResource");
+    taskExecutor->PostTask(
+        [container]() { container->UpdateResource(); }, TaskExecutor::TaskType::UI, "ArkUIUpdateResource");
 }
 
 int32_t UIContentImpl::CreateModalUIExtension(
@@ -3197,12 +3197,13 @@ bool UIContentImpl::NotifyExecuteAction(
     return container->NotifyExecuteAction(elementId, actionArguments, action, offset);
 }
 
-void UIContentImpl::HandleAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void UIContentImpl::HandleAccessibilityHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     auto container = Platform::AceContainer::GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
-    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "HandleAccessibilityHoverEvent Point:[%{public}f, %{public}f] "
+    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY,
+        "HandleAccessibilityHoverEvent Point:[%{public}f, %{public}f] "
         "source:%{public}d type:%{public}d time:%{public}" PRId64,
         pointX, pointY, sourceType, eventType, timeMs);
     container->HandleAccessibilityHoverEvent(pointX, pointY, sourceType, eventType, timeMs);
@@ -3431,10 +3432,9 @@ void UIContentImpl::UpdateCustomPopupUIExtension(const CustomPopupUIExtensionCon
             if (popupConfig != customPopupConfigMap_.end()) {
                 auto createConfig = popupConfig->second;
                 popupParam->SetShowInSubWindow(createConfig.isShowInSubWindow);
-                popupParam->SetOnStateChange(
-                    [createConfig, targetId, this](const std::string& event) {
-                        this->OnPopupStateChange(event, createConfig, targetId);
-                    });
+                popupParam->SetOnStateChange([createConfig, targetId, this](const std::string& event) {
+                    this->OnPopupStateChange(event, createConfig, targetId);
+                });
             }
             auto targetNode =
                 AceType::DynamicCast<NG::FrameNode>(ElementRegister::GetInstance()->GetUINodeById(targetId));
@@ -3532,8 +3532,7 @@ void UIContentImpl::ChangeSensitiveNodes(bool isSensitive)
     CHECK_NULL_VOID(pipeline);
     auto taskExecutor = container->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
-    taskExecutor->PostTask(
-        [pipeline, isSensitive]() { pipeline->ChangeSensitiveNodes(isSensitive); },
+    taskExecutor->PostTask([pipeline, isSensitive]() { pipeline->ChangeSensitiveNodes(isSensitive); },
         TaskExecutor::TaskType::UI, "ArkUIChangeSensitiveNodes");
 }
 
@@ -3545,8 +3544,7 @@ void UIContentImpl::UpdateTransform(const OHOS::Rosen::Transform& transform)
     auto taskExecutor = Container::CurrentTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
     auto windowScale = transform.scaleX_;
-    taskExecutor->PostTask(
-        [container, windowScale]() { container->SetWindowScale(windowScale); },
+    taskExecutor->PostTask([container, windowScale]() { container->SetWindowScale(windowScale); },
         TaskExecutor::TaskType::UI, "ArkUISetWindowScale");
 }
 
@@ -3595,8 +3593,7 @@ void UIContentImpl::EnableSystemParameterTraceInputEventCallback(const char* key
     }
 }
 
-void UIContentImpl::EnableSystemParameterPerformanceMonitorCallback(
-    const char* key, const char* value, void* context)
+void UIContentImpl::EnableSystemParameterPerformanceMonitorCallback(const char* key, const char* value, void* context)
 {
     if (strcmp(value, "true") == 0 || strcmp(value, "false") == 0) {
         SystemProperties::SetPerformanceMonitorEnabled(strcmp(value, "true") == 0);
@@ -3674,17 +3671,14 @@ void UIContentImpl::PreLayout()
     auto paintRectf = renderContext->GetPaintRectWithoutTransform();
     if (LessOrEqual(static_cast<uint32_t>(paintRectf.Width()), 0) ||
         LessOrEqual(static_cast<uint32_t>(paintRectf.Height()), 0)) {
-        TAG_LOGW(AceLogTag::ACE_WINDOW, "width:%{public}f, height:%{public}f", paintRectf.Width(),
-            paintRectf.Height());
-        return ;
+        TAG_LOGW(AceLogTag::ACE_WINDOW, "width:%{public}f, height:%{public}f", paintRectf.Width(), paintRectf.Height());
+        return;
     }
 
     auto taskExecutor = container->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
     taskExecutor->PostSyncTask(
-        [pipelineContext] {
-            pipelineContext->PreLayout(pipelineContext->GetTimeFromExternalTimer(), 0);
-        },
+        [pipelineContext] { pipelineContext->PreLayout(pipelineContext->GetTimeFromExternalTimer(), 0); },
         TaskExecutor::TaskType::UI, "ArkUIPreLayout");
     TAG_LOGI(AceLogTag::ACE_WINDOW, "ArkUIPreLayoutEnd");
 }

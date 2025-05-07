@@ -27,35 +27,31 @@ namespace Media {
 /*
  * Function registering all props and functions of ohos.medialibrary module
  */
-static napi_value Export(napi_env env, napi_value exports)
-{
-    IMAGE_LOGD("SendablePixelMapNapi call");
-    SendablePixelMapNapi::Init(env, exports);
-    SendableImageNapi::Init(env, exports);
-    SendableImageReceiverNapi::Init(env, exports);
-    SendableImageSourceNapi::Init(env, exports);
-    return exports;
+static napi_value Export(napi_env env, napi_value exports) {
+  IMAGE_LOGD("SendablePixelMapNapi call");
+  SendablePixelMapNapi::Init(env, exports);
+  SendableImageNapi::Init(env, exports);
+  SendableImageReceiverNapi::Init(env, exports);
+  SendableImageSourceNapi::Init(env, exports);
+  return exports;
 }
 
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Export,
-    .nm_modname = "multimedia.sendableImage",
-    .nm_priv = (reinterpret_cast<void *>(0)),
-    .reserved = {0}
-};
+static napi_module g_module = {.nm_version = 1,
+                               .nm_flags = 0,
+                               .nm_filename = nullptr,
+                               .nm_register_func = Export,
+                               .nm_modname = "multimedia.sendableImage",
+                               .nm_priv = (reinterpret_cast<void *>(0)),
+                               .reserved = {0}};
 
 /*
  * module register
  */
-extern "C" __attribute__((constructor)) void ImageRegisterModule(void)
-{
-    napi_module_register(&g_module);
+extern "C" __attribute__((constructor)) void ImageRegisterModule(void) {
+  napi_module_register(&g_module);
 }
 } // namespace Media
 } // namespace OHOS

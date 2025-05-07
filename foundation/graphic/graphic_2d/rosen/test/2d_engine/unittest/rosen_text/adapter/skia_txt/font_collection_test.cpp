@@ -13,16 +13,15 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class OH_Drawing_FontCollectionTest : public testing::Test {
-};
+class OH_Drawing_FontCollectionTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_FontCollectionTest001
@@ -52,13 +51,11 @@ HWTEST_F(OH_Drawing_FontCollectionTest, OH_Drawing_FontCollectionTest002, TestSi
 {
     auto fontCollection = OHOS::Rosen::FontCollection::From(nullptr);
     auto typeface = OHOS::Rosen::Drawing::Typeface::MakeDefault();
-    OHOS::Rosen::Drawing::Typeface::RegisterCallBackFunc([](std::shared_ptr<OHOS::Rosen::Drawing::Typeface> typeface) {
-        return false;
-    });
+    OHOS::Rosen::Drawing::Typeface::RegisterCallBackFunc(
+        [](std::shared_ptr<OHOS::Rosen::Drawing::Typeface> typeface) { return false; });
     EXPECT_EQ(fontCollection->RegisterTypeface(typeface), false);
-    OHOS::Rosen::Drawing::Typeface::RegisterCallBackFunc([](std::shared_ptr<OHOS::Rosen::Drawing::Typeface> typeface) {
-        return typeface != nullptr;
-    });
+    OHOS::Rosen::Drawing::Typeface::RegisterCallBackFunc(
+        [](std::shared_ptr<OHOS::Rosen::Drawing::Typeface> typeface) { return typeface != nullptr; });
     EXPECT_EQ(fontCollection->RegisterTypeface(nullptr), false);
     EXPECT_EQ(fontCollection->RegisterTypeface(typeface), true);
     EXPECT_EQ(fontCollection->RegisterTypeface(typeface), true);

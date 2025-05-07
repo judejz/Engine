@@ -46,20 +46,15 @@ using namespace MultimediaPlugin;
 const std::string FORMAT_TYPE = "image/x-raw";
 constexpr uint32_t HEADER_SIZE = 0;
 
-std::string RawFormatAgent::GetFormatType()
-{
-    return FORMAT_TYPE;
-}
+std::string RawFormatAgent::GetFormatType() { return FORMAT_TYPE; }
 
-uint32_t RawFormatAgent::GetHeaderSize()
-{
-    return HEADER_SIZE;
-}
+uint32_t RawFormatAgent::GetHeaderSize() { return HEADER_SIZE; }
 
-bool RawFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
-{
-    IMAGE_LOGI("RawFormatAgent now pass all image format. dataSize = [%{public}d]", dataSize);
-    return true;
+bool RawFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize) {
+  IMAGE_LOGI(
+      "RawFormatAgent now pass all image format. dataSize = [%{public}d]",
+      dataSize);
+  return true;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

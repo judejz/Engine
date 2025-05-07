@@ -17,12 +17,12 @@
 
 #include <vector>
 
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_data_panel_theme.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
 #include "bridge/declarative_frontend/jsview/js_linear_gradient.h"
 #include "bridge/declarative_frontend/jsview/js_utils.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/models/data_panel_model_impl.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_data_panel_theme.h"
 #include "core/components/data_panel/data_panel_theme.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"
@@ -102,7 +102,7 @@ bool CheckJSCallbackInfo(
     }
     return typeVerified || infoTypes.size() == 0;
 }
-}
+} // namespace
 
 constexpr size_t MAX_COUNT = 9;
 uint32_t JSDataPanel::dataPanelType_ = 0;
@@ -248,7 +248,7 @@ void JSDataPanel::StrokeWidth(const JSCallbackInfo& info)
     // If the parameter value is string(''), parse result 0.
     // The value of 0 is allowed, but the value of string('') is not allowed, so use theme value.
     if (info[0]->IsString() && (info[0]->ToString().empty() || !StringUtils::StringToDimensionWithUnitNG(
-        info[0]->ToString(), strokeWidthDimension))) {
+                                                                   info[0]->ToString(), strokeWidthDimension))) {
         strokeWidthDimension = theme->GetThickness();
     }
 

@@ -199,7 +199,8 @@ bool DeclarativeFrontend::Initialize(FrontendType type, const RefPtr<TaskExecuto
 
 #if defined(PREVIEW)
     auto initJSEngineTask = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_), delegate = delegate_,
-        pkgNameMap = pkgNameMap_, pkgAliasMap = pkgAliasMap_, pkgContextInfoMap = pkgContextInfoMap_] {
+                                pkgNameMap = pkgNameMap_, pkgAliasMap = pkgAliasMap_,
+                                pkgContextInfoMap = pkgContextInfoMap_] {
         auto jsEngine = weakEngine.Upgrade();
         if (!jsEngine) {
             return;
@@ -556,8 +557,7 @@ void DeclarativeFrontend::InitializeFrontendDelegate(const RefPtr<TaskExecutor>&
             return jsEngine->UpdateRootComponent();
         };
         delegate_->InitializeRouterManager(std::move(loadPageCallback), std::move(loadPageByBufferCallback),
-                                           std::move(loadNamedRouterCallback),
-                                           std::move(updateRootComponentCallback));
+            std::move(loadNamedRouterCallback), std::move(updateRootComponentCallback));
 #if defined(PREVIEW)
         auto isComponentPreviewCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)]() {
             auto jsEngine = weakEngine.Upgrade();
@@ -569,8 +569,8 @@ void DeclarativeFrontend::InitializeFrontendDelegate(const RefPtr<TaskExecutor>&
         delegate_->SetIsComponentPreview(isComponentPreviewCallback);
 #endif
 
-        auto moduleNamecallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](const std::string& pageName)->
-        std::string {
+        auto moduleNamecallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
+                                      const std::string& pageName) -> std::string {
             auto jsEngine = weakEngine.Upgrade();
             if (!jsEngine) {
                 return "";
@@ -578,8 +578,8 @@ void DeclarativeFrontend::InitializeFrontendDelegate(const RefPtr<TaskExecutor>&
             return jsEngine->SearchRouterRegisterMap(pageName);
         };
         auto navigationLoadCallback = [weakEngine = WeakPtr<Framework::JsEngine>(jsEngine_)](
-            const std::string bundleName, const std::string& moduleName, const std::string& pageSourceFile,
-            bool isSingleton) -> int32_t {
+                                          const std::string bundleName, const std::string& moduleName,
+                                          const std::string& pageSourceFile, bool isSingleton) -> int32_t {
             auto jsEngine = weakEngine.Upgrade();
             if (!jsEngine) {
                 return -1;
@@ -848,8 +848,8 @@ void DeclarativeFrontend::UpdateState(Frontend::State state)
     auto container = Container::Current();
     CHECK_NULL_VOID(container);
     const auto& setting = container->GetSettings();
-    needPostJsTask = !(setting.usePlatformAsUIThread && setting.useUIAsJSThread)
-        && !taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::JS);
+    needPostJsTask = !(setting.usePlatformAsUIThread && setting.useUIAsJSThread) &&
+                     !taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::JS);
     if (needPostJsTask) {
         delegate_->UpdateApplicationState(delegate_->GetAppID(), state);
         return;

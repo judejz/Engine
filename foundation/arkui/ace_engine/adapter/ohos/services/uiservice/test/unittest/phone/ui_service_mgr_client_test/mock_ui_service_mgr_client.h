@@ -40,7 +40,7 @@ std::shared_ptr<UIServiceMgrClient> MockUIServiceMgrClient::GetInstance()
     if (instance_ == nullptr) {
         std::shared_ptr<UIServiceMgrClient> client = std::make_shared<MockUIServiceMgrClient>();
         if (client != nullptr) {
-            ((MockUIServiceMgrClient *)client.get())->Connect();
+            ((MockUIServiceMgrClient*)client.get())->Connect();
         }
         instance_ = client;
     }
@@ -52,12 +52,12 @@ ErrCode MockUIServiceMgrClient::Connect()
     if (remoteObject_ == nullptr) {
         sptr<IRemoteObject> mockUIServiceManager = (new (std::nothrow) MockUIMgrService());
         if (mockUIServiceManager != nullptr) {
-            ((MockUIMgrService *)mockUIServiceManager.GetRefPtr())->OnStart();
+            ((MockUIMgrService*)mockUIServiceManager.GetRefPtr())->OnStart();
         }
 
         remoteObject_ = mockUIServiceManager;
     }
     return ERR_OK;
 }
-} // namespace OHOS:Ace
-#endif  // MOCK_FOUNDATION_AAFWK_MOCK_DATAOBS_MGR_CLIENT_H
+} // namespace OHOS::Ace
+#endif // MOCK_FOUNDATION_AAFWK_MOCK_DATAOBS_MGR_CLIENT_H

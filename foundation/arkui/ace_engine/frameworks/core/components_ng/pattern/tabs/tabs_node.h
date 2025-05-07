@@ -89,7 +89,7 @@ public:
         }
         return tabBarId_.value();
     }
-	
+
     int32_t GetSelectedMaskId()
     {
         if (!selectedMaskId_.has_value()) {

@@ -17,12 +17,12 @@
 
 namespace OHOS {
 namespace MMI {
-VirtualTrackball::VirtualTrackball() : VirtualDevice("Virtual Trackball", BUS_USB, 0x47d, 0x2041)
-{
-    eventTypes_ = { EV_KEY, EV_REL, EV_MSC };
-    keys_ = { BTN_LEFT, BTN_RIGHT, BTN_MIDDLE, BTN_SIDE };
-    relBits_ = { REL_X, REL_Y, REL_WHEEL, REL_WHEEL_HI_RES };
-    miscellaneous_ = { MSC_SCAN };
+VirtualTrackball::VirtualTrackball()
+    : VirtualDevice("Virtual Trackball", BUS_USB, 0x47d, 0x2041) {
+  eventTypes_ = {EV_KEY, EV_REL, EV_MSC};
+  keys_ = {BTN_LEFT, BTN_RIGHT, BTN_MIDDLE, BTN_SIDE};
+  relBits_ = {REL_X, REL_Y, REL_WHEEL, REL_WHEEL_HI_RES};
+  miscellaneous_ = {MSC_SCAN};
 }
 } // namespace MMI
 } // namespace OHOS

@@ -26,47 +26,43 @@
 namespace OHOS::Plugin::Bridge {
 class BridgeStreamWriter {
 public:
-    explicit BridgeStreamWriter(std::vector<uint8_t>* bytebuffer) : bytes_(bytebuffer) {}
-    virtual ~BridgeStreamWriter() = default;
+  explicit BridgeStreamWriter(std::vector<uint8_t> *bytebuffer)
+      : bytes_(bytebuffer) {}
+  virtual ~BridgeStreamWriter() = default;
 
-    void WriteByte(uint8_t byte) { bytes_->push_back(byte); }
+  void WriteByte(uint8_t byte) { bytes_->push_back(byte); }
 
-    void WriteBytes(const uint8_t* bytes, size_t length)
-    {
-        if (length <= 0) {
-            LOGE("invalid write in writebyte function.");
-            return;
-        }
-        bytes_->insert(bytes_->end(), bytes, bytes + length);
+  void WriteBytes(const uint8_t *bytes, size_t length) {
+    if (length <= 0) {
+      LOGE("invalid write in writebyte function.");
+      return;
     }
+    bytes_->insert(bytes_->end(), bytes, bytes + length);
+  }
 
-    void WriteInt32(int32_t value)
-    {
-        WriteBytes(reinterpret_cast<const uint8_t*>(&value), 4);
-    }
+  void WriteInt32(int32_t value) {
+    WriteBytes(reinterpret_cast<const uint8_t *>(&value), 4);
+  }
 
-    void WriteInt64(int64_t value)
-    {
-        WriteBytes(reinterpret_cast<const uint8_t*>(&value), 8);
-    }
+  void WriteInt64(int64_t value) {
+    WriteBytes(reinterpret_cast<const uint8_t *>(&value), 8);
+  }
 
-    void WriteDouble(double value)
-    {
-        WriteBytes(reinterpret_cast<const uint8_t*>(&value), 8);
-    }
+  void WriteDouble(double value) {
+    WriteBytes(reinterpret_cast<const uint8_t *>(&value), 8);
+  }
 
-    void WriteAlignment(uint8_t alignment)
-    {
-        uint8_t offset = bytes_->size() % alignment;
-        if (offset) {
-            for (int i = 0; i < alignment - offset; ++i) {
-                WriteByte(0);
-            }
-        }
+  void WriteAlignment(uint8_t alignment) {
+    uint8_t offset = bytes_->size() % alignment;
+    if (offset) {
+      for (int i = 0; i < alignment - offset; ++i) {
+        WriteByte(0);
+      }
     }
+  }
 
 private:
-    std::vector<uint8_t>* bytes_;
+  std::vector<uint8_t> *bytes_;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

@@ -20,7 +20,6 @@
 #include <iterator>
 #include <list>
 
-#include "core/components_ng/pattern/time_picker/timepicker_haptic_factory.h"
 #include "base/utils/measure_util.h"
 #include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"
@@ -32,6 +31,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
+#include "core/components_ng/pattern/time_picker/timepicker_haptic_factory.h"
 #include "core/components_ng/pattern/time_picker/timepicker_row_pattern.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 

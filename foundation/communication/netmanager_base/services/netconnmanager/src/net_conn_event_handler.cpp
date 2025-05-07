@@ -27,7 +27,7 @@ bool NetConnEventHandler::PostAsyncTask(const Callback &callback, int64_t delayT
     return AppExecFwk::EventHandler::PostTask(callback, delayTime, Priority::HIGH);
 }
 
-bool NetConnEventHandler::PostAsyncTask(const Callback &callback, const std::string& taskName, int64_t delayTime)
+bool NetConnEventHandler::PostAsyncTask(const Callback &callback, const std::string &taskName, int64_t delayTime)
 {
     return AppExecFwk::EventHandler::PostTask(callback, taskName, delayTime, Priority::HIGH);
 }

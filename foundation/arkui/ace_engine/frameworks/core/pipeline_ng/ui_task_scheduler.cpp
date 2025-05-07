@@ -39,7 +39,7 @@ uint64_t UITaskScheduler::frameId_ = 0;
 UITaskScheduler::UITaskScheduler()
 {
     if (access(LIBFFRT_LIB64_PATH, F_OK) == -1) {
-        return ;
+        return;
     }
     is64BitSystem_ = true;
 }
@@ -87,7 +87,6 @@ void UITaskScheduler::SetLayoutNodeRect()
         }
     }
 }
-
 
 void UITaskScheduler::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
 {
@@ -285,8 +284,8 @@ void UITaskScheduler::AddPersistAfterLayoutTask(std::function<void()>&& task)
 void UITaskScheduler::AddLatestFrameLayoutFinishTask(std::function<void()>&& task)
 {
     latestFrameLayoutFinishTasks_.emplace_back(std::move(task));
-    LOGI("AddLatestFrameLayoutFinishTask size: %{public}u",
-        static_cast<uint32_t>(latestFrameLayoutFinishTasks_.size()));
+    LOGI(
+        "AddLatestFrameLayoutFinishTask size: %{public}u", static_cast<uint32_t>(latestFrameLayoutFinishTasks_.size()));
 }
 
 void UITaskScheduler::FlushAfterLayoutTask()

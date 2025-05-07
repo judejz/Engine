@@ -26,51 +26,52 @@ namespace Media {
 namespace Pipeline {
 class Pipeline : public EventReceiver {
 public:
-    ~Pipeline() override = default;
-    virtual void Init(EventReceiver* receiver, FilterCallback* callback) = 0;
-    virtual ErrorCode Prepare() = 0;
-    virtual ErrorCode Start() = 0;
-    virtual ErrorCode Pause() = 0;
-    virtual ErrorCode Resume() = 0;
-    virtual ErrorCode Stop() = 0;
+  ~Pipeline() override = default;
+  virtual void Init(EventReceiver *receiver, FilterCallback *callback) = 0;
+  virtual ErrorCode Prepare() = 0;
+  virtual ErrorCode Start() = 0;
+  virtual ErrorCode Pause() = 0;
+  virtual ErrorCode Resume() = 0;
+  virtual ErrorCode Stop() = 0;
 
-    // 清除缓存
-    virtual void FlushStart() = 0;
-    virtual void FlushEnd() = 0;
+  // 清除缓存
+  virtual void FlushStart() = 0;
+  virtual void FlushEnd() = 0;
 
-    /**
-     * 添加Filter到Pipeline
-     *
-     * 添加后的Filter，才会被初始化，才能使用。
-     *
-     * @param filters 要添加的filter
-     * @return
-     */
-    virtual ErrorCode AddFilters(std::initializer_list<Filter*> filters) = 0;
+  /**
+   * 添加Filter到Pipeline
+   *
+   * 添加后的Filter，才会被初始化，才能使用。
+   *
+   * @param filters 要添加的filter
+   * @return
+   */
+  virtual ErrorCode AddFilters(std::initializer_list<Filter *> filters) = 0;
 
-    virtual ErrorCode RemoveFilter(Filter* filter) = 0;
+  virtual ErrorCode RemoveFilter(Filter *filter) = 0;
 
-    virtual ErrorCode RemoveFilterChain(Filter* firstFilter) = 0;
+  virtual ErrorCode RemoveFilterChain(Filter *firstFilter) = 0;
 
-    /**
-     * 连接Filter的默认端口
-     *
-     * 前一个Filter的默认输出端口，与后一个Filter的默认输入端口连接
-     *
-     * @param filters 要连接的filter
-     * @return
-     */
-    virtual ErrorCode LinkFilters(std::initializer_list<Filter*> filters) = 0;
+  /**
+   * 连接Filter的默认端口
+   *
+   * 前一个Filter的默认输出端口，与后一个Filter的默认输入端口连接
+   *
+   * @param filters 要连接的filter
+   * @return
+   */
+  virtual ErrorCode LinkFilters(std::initializer_list<Filter *> filters) = 0;
 
-    /**
-     * 连接两个端口
-     *
-     * 端口所属的Filter必须已经添加到Pipeline，否则报错
-     *
-     * @param port1 前一个节点的输出端口
-     * @return
-     */
-    virtual ErrorCode LinkPorts(std::shared_ptr<OutPort> port1, std::shared_ptr<InPort> port2) = 0;
+  /**
+   * 连接两个端口
+   *
+   * 端口所属的Filter必须已经添加到Pipeline，否则报错
+   *
+   * @param port1 前一个节点的输出端口
+   * @return
+   */
+  virtual ErrorCode LinkPorts(std::shared_ptr<OutPort> port1,
+                              std::shared_ptr<InPort> port2) = 0;
 };
 } // namespace Pipeline
 } // namespace Media

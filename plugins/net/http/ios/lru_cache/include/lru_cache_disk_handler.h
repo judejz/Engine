@@ -27,30 +27,31 @@ static constexpr const int MIN_DISK_CACHE_SIZE = 1024 * 1024;
 namespace OHOS::NetStack::Http {
 class LRUCacheDiskHandler {
 public:
-    LRUCacheDiskHandler() = delete;
+  LRUCacheDiskHandler() = delete;
 
-    LRUCacheDiskHandler(std::string fileName, size_t capacity);
+  LRUCacheDiskHandler(std::string fileName, size_t capacity);
 
-    void WriteCacheToJsonFile();
+  void WriteCacheToJsonFile();
 
-    void ReadCacheFromJsonFile();
+  void ReadCacheFromJsonFile();
 
-    void Delete();
+  void Delete();
 
-    void SetCapacity(size_t capacity);
+  void SetCapacity(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+  std::unordered_map<std::string, std::string> Get(const std::string &key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+  void Put(const std::string &key,
+           const std::unordered_map<std::string, std::string> &value);
 
 private:
-    LRUCache cache_;
-    DiskHandler diskHandler_;
-    std::atomic<size_t> capacity_;
+  LRUCache cache_;
+  DiskHandler diskHandler_;
+  std::atomic<size_t> capacity_;
 
-    std::string ReadJsonValueFromFile();
+  std::string ReadJsonValueFromFile();
 
-    void WriteJsonValueToFile(const std::string root);
+  void WriteJsonValueToFile(const std::string root);
 };
 } // namespace OHOS::NetStack::Http
 #endif /* COMMUNICATIONNETSTACK_LRU_CACHE_DISK_IOS_HANDLER_H */

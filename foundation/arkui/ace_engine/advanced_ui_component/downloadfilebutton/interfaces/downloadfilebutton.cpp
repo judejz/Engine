@@ -13,16 +13,15 @@
  * limitations under the License.
  */
 
-#include "native_engine/native_engine.h"
-
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
+#include "native_engine/native_engine.h"
 
 extern const char _binary_downloadfilebutton_abc_start[];
 extern const char _binary_downloadfilebutton_abc_end[];
 
-extern "C" __attribute__((visibility("default"))) 
-void NAPI_arkui_advanced_DownloadFileButton_GetABCCode(const char **buf, int *buflen)
+extern "C" __attribute__((visibility("default"))) void NAPI_arkui_advanced_DownloadFileButton_GetABCCode(
+    const char** buf, int* buflen)
 {
     if (buf != nullptr) {
         *buf = _binary_downloadfilebutton_abc_start;

@@ -16,50 +16,52 @@
 #ifndef AVDEMUXER_DEMO_H
 #define AVDEMUXER_DEMO_H
 
+#include <map>
 #include <memory>
 #include <vector>
-#include <map>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-#include "libavformat/avformat.h"
 #include "libavcodec/avcodec.h"
+#include "libavformat/avformat.h"
 #include "libavutil/dict.h"
 #ifdef __cplusplus
 }
 #endif
 
 #include "native_avcodec_base.h"
-#include "native_avformat.h"
 #include "native_avdemuxer.h"
+#include "native_avformat.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class AVDemuxerDemo {
 public:
-    AVDemuxerDemo();
-    ~AVDemuxerDemo();
-    int32_t CreateWithSource(OH_AVSource *avsource);
-    int32_t Destroy();
-    int32_t ReadAllSamples(OH_AVMemory *sample, int32_t tracks);
-    int32_t SelectTrackByID(uint32_t trackIndex);
-    int32_t UnselectTrackByID(uint32_t trackIndex);
-    int32_t PrintInfo(int32_t tracks);
-    bool isEOS(std::map<uint32_t, bool>& countFlag);
-    int32_t ReadSample(uint32_t trackIndex, OH_AVMemory *sample, OH_AVCodecBufferAttr *bufferAttr);
-    int32_t SeekToTime(int64_t millisecond, OH_AVSeekMode mode);
-    // for drm test
-    int32_t SetDrmAppCallback();
-    void GetMediaKeySystemInfo();
+  AVDemuxerDemo();
+  ~AVDemuxerDemo();
+  int32_t CreateWithSource(OH_AVSource *avsource);
+  int32_t Destroy();
+  int32_t ReadAllSamples(OH_AVMemory *sample, int32_t tracks);
+  int32_t SelectTrackByID(uint32_t trackIndex);
+  int32_t UnselectTrackByID(uint32_t trackIndex);
+  int32_t PrintInfo(int32_t tracks);
+  bool isEOS(std::map<uint32_t, bool> &countFlag);
+  int32_t ReadSample(uint32_t trackIndex, OH_AVMemory *sample,
+                     OH_AVCodecBufferAttr *bufferAttr);
+  int32_t SeekToTime(int64_t millisecond, OH_AVSeekMode mode);
+  // for drm test
+  int32_t SetDrmAppCallback();
+  void GetMediaKeySystemInfo();
 
-    OH_AVCodecBufferAttr bufferInfo;
-    std::map<int32_t, int64_t> frames_;
-    std::map<int32_t, int64_t> key_frames_;
+  OH_AVCodecBufferAttr bufferInfo;
+  std::map<int32_t, int64_t> frames_;
+  std::map<int32_t, int64_t> key_frames_;
+
 private:
-    OH_AVSource* avsource_ = nullptr;
-    OH_AVDemuxer* avdemxuer_ = nullptr;
+  OH_AVSource *avsource_ = nullptr;
+  OH_AVDemuxer *avdemxuer_ = nullptr;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif

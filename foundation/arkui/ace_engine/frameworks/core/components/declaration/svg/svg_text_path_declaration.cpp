@@ -48,17 +48,13 @@ bool SvgTextPathDeclaration::SetSpecializedValue(const std::pair<std::string, st
 {
     static const LinearMapNode<void (*)(const std::string&, SvgTextPathDeclaration&)> attrs[] = {
         { DOM_SVG_ATTR_PATH,
-            [](const std::string& val, SvgTextPathDeclaration& declaration) {
-                declaration.SetPath(val);
-            } },
+            [](const std::string& val, SvgTextPathDeclaration& declaration) { declaration.SetPath(val); } },
         { DOM_SVG_START_OFFSET,
             [](const std::string& val, SvgTextPathDeclaration& declaration) {
                 declaration.SetStartOffset(declaration.ParseDimension(val));
             } },
         { DOM_VALUE,
-            [](const std::string& val, SvgTextPathDeclaration& declaration) {
-                declaration.SetTextData(val);
-            } },
+            [](const std::string& val, SvgTextPathDeclaration& declaration) { declaration.SetTextData(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

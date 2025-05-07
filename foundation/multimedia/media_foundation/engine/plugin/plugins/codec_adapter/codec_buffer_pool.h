@@ -33,39 +33,42 @@ namespace Plugin {
 namespace CodecAdapter {
 class CodecBufferPool {
 public:
-    CodecBufferPool(CodecComponentType* compType, CompVerInfo& verInfo, uint32_t portIndex, uint32_t bufferCnt);
+  CodecBufferPool(CodecComponentType *compType, CompVerInfo &verInfo,
+                  uint32_t portIndex, uint32_t bufferCnt);
 
-    ~CodecBufferPool() = default;
+  ~CodecBufferPool() = default;
 
-    /**
-     * Init codec buffer and create buffer map
-     * Encoder:
-     * inBuf is surfaceBuf and allocated dynamic, outBuf is sharedBuf (READ_WRITE_TYPE)
-     * Decoder:
-     * inBuf is sharedBuf (READ_ONLY_TYPE),  outBuf is surfaceBuf and pre-allocation
-     */
-    Status UseBuffers(OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>>& bufQue, MemoryType bufMemType,
-                      bool isInput, uint32_t bufferSize);
+  /**
+   * Init codec buffer and create buffer map
+   * Encoder:
+   * inBuf is surfaceBuf and allocated dynamic, outBuf is sharedBuf
+   * (READ_WRITE_TYPE) Decoder: inBuf is sharedBuf (READ_ONLY_TYPE),  outBuf is
+   * surfaceBuf and pre-allocation
+   */
+  Status UseBuffers(OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>> &bufQue,
+                    MemoryType bufMemType, bool isInput, uint32_t bufferSize);
 
-    Status FreeBuffers(); // 释放所有buffer
+  Status FreeBuffers(); // 释放所有buffer
 
-    uint32_t EmptyBufferCount();
+  uint32_t EmptyBufferCount();
 
-    Status UseBufferDone(uint32_t bufId); // 根据该bufferId，重置omxBuffer对应的CodecBuffer
+  Status UseBufferDone(
+      uint32_t bufId); // 根据该bufferId，重置omxBuffer对应的CodecBuffer
 
-    std::shared_ptr<CodecBuffer> GetBuffer(int32_t bufferId = -1);
+  std::shared_ptr<CodecBuffer> GetBuffer(int32_t bufferId = -1);
 
 private:
-    Status ConfigBufType(const MemoryType& bufMemType, bool isInput);
+  Status ConfigBufType(const MemoryType &bufMemType, bool isInput);
 
 private:
-    OSAL::Mutex mutex_;
-    CodecComponentType* codecComp_ {nullptr};
-    CompVerInfo verInfo_;
+  OSAL::Mutex mutex_;
+  CodecComponentType *codecComp_{nullptr};
+  CompVerInfo verInfo_;
 
-    uint32_t portIndex_;
-    OHOS::Media::BlockingQueue<uint32_t> freeBufferId_;
-    std::map<uint32_t, std::shared_ptr<CodecBuffer>> codecBufMap_;  // key is buffer id
+  uint32_t portIndex_;
+  OHOS::Media::BlockingQueue<uint32_t> freeBufferId_;
+  std::map<uint32_t, std::shared_ptr<CodecBuffer>>
+      codecBufMap_; // key is buffer id
 };
 } // namespace CodecAdapter
 } // namespace Plugin

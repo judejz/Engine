@@ -302,7 +302,6 @@ void JSCustomDialogController::JsOpenDialog(const JSCallbackInfo& info)
 
 void JSCustomDialogController::JsCloseDialog(const JSCallbackInfo& info)
 {
-
     if (this->ownerView_ == nullptr) {
         return;
     }

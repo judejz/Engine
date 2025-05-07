@@ -22,30 +22,35 @@
 namespace OHOS {
 namespace MMI {
 class PermissionHelper final {
-    DECLARE_DELAYED_SINGLETON(PermissionHelper);
-public:
-    static const uint32_t APL_NORMAL = 1 << OHOS::Security::AccessToken::APL_NORMAL;
-    static const uint32_t APL_SYSTEM_BASIC = 1 << OHOS::Security::AccessToken::APL_SYSTEM_BASIC;
-    static const uint32_t APL_SYSTEM_CORE = 1 << OHOS::Security::AccessToken::APL_SYSTEM_CORE;
-    static const uint32_t APL_SYSTEM_BASIC_CORE = APL_SYSTEM_BASIC + APL_SYSTEM_CORE;
+  DECLARE_DELAYED_SINGLETON(PermissionHelper);
 
 public:
-    DISALLOW_COPY_AND_MOVE(PermissionHelper);
-    bool CheckPermission(uint32_t required);
-    bool CheckMonitor();
-    bool CheckInterceptor();
-    int32_t GetTokenType();
-    bool CheckDispatchControl();
-    bool VerifySystemApp();
-    bool CheckInfraredEmmit();
+  static const uint32_t APL_NORMAL = 1
+                                     << OHOS::Security::AccessToken::APL_NORMAL;
+  static const uint32_t APL_SYSTEM_BASIC =
+      1 << OHOS::Security::AccessToken::APL_SYSTEM_BASIC;
+  static const uint32_t APL_SYSTEM_CORE =
+      1 << OHOS::Security::AccessToken::APL_SYSTEM_CORE;
+  static const uint32_t APL_SYSTEM_BASIC_CORE =
+      APL_SYSTEM_BASIC + APL_SYSTEM_CORE;
+
+public:
+  DISALLOW_COPY_AND_MOVE(PermissionHelper);
+  bool CheckPermission(uint32_t required);
+  bool CheckMonitor();
+  bool CheckInterceptor();
+  int32_t GetTokenType();
+  bool CheckDispatchControl();
+  bool VerifySystemApp();
+  bool CheckInfraredEmmit();
 
 private:
-    bool CheckHapPermission(uint32_t tokenId, uint32_t required);
-    bool CheckHapPermission(uint32_t tokenId, std::string permissionCode);
-    bool CheckHapPermission(std::string permissionCode);
-    bool CheckMonitorPermission(uint32_t tokenId);
-    bool CheckInterceptorPermission(uint32_t tokenId);
-    bool CheckDispatchControlPermission(uint32_t tokenId);
+  bool CheckHapPermission(uint32_t tokenId, uint32_t required);
+  bool CheckHapPermission(uint32_t tokenId, std::string permissionCode);
+  bool CheckHapPermission(std::string permissionCode);
+  bool CheckMonitorPermission(uint32_t tokenId);
+  bool CheckInterceptorPermission(uint32_t tokenId);
+  bool CheckDispatchControlPermission(uint32_t tokenId);
 };
 
 #define PerHelper ::OHOS::DelayedSingleton<PermissionHelper>::GetInstance()

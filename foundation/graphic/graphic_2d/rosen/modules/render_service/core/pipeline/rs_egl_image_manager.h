@@ -19,15 +19,16 @@
 #include <memory>
 #include <mutex>
 #include <queue>
+#include <surface.h>
 #include <unordered_map>
 
-#include <surface.h>
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES/gl.h"
 #include "GLES/glext.h"
 #include "GLES3/gl32.h"
 #include "sync_fence.h"
+
 #include "pipeline/rs_context.h"
 
 namespace OHOS {
@@ -35,14 +36,9 @@ namespace Rosen {
 class ImageCacheSeq {
 public:
     static std::unique_ptr<ImageCacheSeq> Create(
-        EGLDisplay eglDisplay,
-        EGLContext eglContext,
-        const sptr<OHOS::SurfaceBuffer>& buffer);
+        EGLDisplay eglDisplay, EGLContext eglContext, const sptr<OHOS::SurfaceBuffer>& buffer);
 
-    ImageCacheSeq(
-        EGLDisplay eglDisplay,
-        EGLImageKHR eglImage,
-        EGLClientBuffer eglClientBuffer);
+    ImageCacheSeq(EGLDisplay eglDisplay, EGLImageKHR eglImage, EGLClientBuffer eglClientBuffer);
     ~ImageCacheSeq() noexcept;
 
     GLuint TextureId() const
@@ -59,6 +55,7 @@ public:
     {
         threadIndex_ = threadIndex;
     }
+
 private:
     // generate a texture and bind eglImage to it.
     bool BindToTexture();
@@ -75,17 +72,17 @@ public:
     explicit RSEglImageManager(EGLDisplay display);
     ~RSEglImageManager() noexcept = default;
 
-    GLuint MapEglImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence, pid_t threadIndex);
+    GLuint MapEglImageFromSurfaceBuffer(
+        const sptr<OHOS::SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence, pid_t threadIndex);
     void UnMapEglImageFromSurfaceBuffer(int32_t seqNum);
     void UnMapEglImageFromSurfaceBufferForUniRedraw(int32_t seqNum);
     void ShrinkCachesIfNeeded(bool isForUniRedraw = false); // only used for divided_render
-    std::unique_ptr<ImageCacheSeq> CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence);
+    std::unique_ptr<ImageCacheSeq> CreateImageCacheFromBuffer(
+        const sptr<OHOS::SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence);
+
 private:
     void WaitAcquireFence(const sptr<SyncFence>& acquireFence);
-    GLuint CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const pid_t threadIndex);
+    GLuint CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer, const pid_t threadIndex);
 
     mutable std::mutex opMutex_;
     static constexpr size_t MAX_CACHE_SIZE = 16;

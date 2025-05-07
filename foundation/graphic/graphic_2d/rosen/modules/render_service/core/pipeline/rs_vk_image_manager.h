@@ -21,13 +21,14 @@
 #include <queue>
 #include <unordered_map>
 
+#include "native_window.h"
 #include "surface.h"
 #include "sync_fence.h"
 #include "vulkan/vulkan_core.h"
-#include "platform/ohos/backend/rs_vulkan_context.h"
-#include "native_window.h"
+
 #include "common/rs_common_def.h"
 #include "platform/ohos/backend/native_buffer_utils.h"
+#include "platform/ohos/backend/rs_vulkan_context.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -36,11 +37,9 @@ class NativeVkImageRes {
 public:
     NativeVkImageRes(NativeWindowBuffer* nativeWindowBuffer, Drawing::BackendTexture backendTexture,
         NativeBufferUtils::VulkanCleanupHelper* vulkanCleanupHelper)
-        : mNativeWindowBuffer(nativeWindowBuffer),
-        mBackendTexture_(backendTexture),
-        mVulkanCleanupHelper(vulkanCleanupHelper)
-    {
-    }
+        : mNativeWindowBuffer(nativeWindowBuffer), mBackendTexture_(backendTexture),
+          mVulkanCleanupHelper(vulkanCleanupHelper)
+    {}
 
     ~NativeVkImageRes();
 
@@ -78,12 +77,12 @@ public:
     RSVkImageManager() = default;
     ~RSVkImageManager() noexcept = default;
 
-    std::shared_ptr<NativeVkImageRes> MapVkImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& acquireFence, pid_t threadIndex);
+    std::shared_ptr<NativeVkImageRes> MapVkImageFromSurfaceBuffer(
+        const sptr<OHOS::SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence, pid_t threadIndex);
     void UnMapVkImageFromSurfaceBuffer(int32_t seqNum);
     void ShrinkCachesIfNeeded();
-    std::shared_ptr<NativeVkImageRes> CreateImageCacheFromBuffer(sptr<OHOS::SurfaceBuffer> buffer,
-        const sptr<SyncFence>& acquireFence);
+    std::shared_ptr<NativeVkImageRes> CreateImageCacheFromBuffer(
+        sptr<OHOS::SurfaceBuffer> buffer, const sptr<SyncFence>& acquireFence);
 
 private:
     std::shared_ptr<NativeVkImageRes> NewImageCacheFromBuffer(

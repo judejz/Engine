@@ -21,22 +21,22 @@
 namespace OHOS {
 namespace Media {
 enum class AppState : int32_t {
-    APP_STATE_NULL,
-    APP_STATE_FRONT_GROUND = 2,
-    APP_STATE_BACK_GROUND = 4,
+  APP_STATE_NULL,
+  APP_STATE_FRONT_GROUND = 2,
+  APP_STATE_BACK_GROUND = 4,
 };
 class AppStateListener : public Memory::AppStateSubscriber {
 public:
-    AppStateListener();
-    ~AppStateListener();
+  AppStateListener();
+  ~AppStateListener();
 
-    void OnConnected() override;
-    void OnDisconnected() override;
-    void OnAppStateChanged(int32_t pid, int32_t uid, int32_t state) override;
-    void ForceReclaim(int32_t pid, int32_t uid) override;
-    void OnTrim(Memory::SystemMemoryLevel level) override;
-    void OnRemoteDied(const wptr<IRemoteObject> &object) override;
+  void OnConnected() override;
+  void OnDisconnected() override;
+  void OnAppStateChanged(int32_t pid, int32_t uid, int32_t state) override;
+  void ForceReclaim(int32_t pid, int32_t uid) override;
+  void OnTrim(Memory::SystemMemoryLevel level) override;
+  void OnRemoteDied(const wptr<IRemoteObject> &object) override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // APP_STATE_LISTENER_H

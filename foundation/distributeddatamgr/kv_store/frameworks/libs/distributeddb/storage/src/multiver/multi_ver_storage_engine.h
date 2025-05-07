@@ -17,33 +17,35 @@
 #define MULTI_STORAGE_ENGINE_H
 
 #ifndef OMIT_MULTI_VER
-#include "storage_engine.h"
-#include "macro_utils.h"
 #include "ikvdb.h"
-#include "ikvdb_multi_ver_data_storage.h"
 #include "ikvdb_commit_storage.h"
+#include "ikvdb_multi_ver_data_storage.h"
+#include "macro_utils.h"
 #include "multi_ver_kvdata_storage.h"
+#include "storage_engine.h"
 
 namespace DistributedDB {
 class MultiVerStorageEngine : public StorageEngine {
 public:
-    MultiVerStorageEngine();
-    ~MultiVerStorageEngine() override;
+  MultiVerStorageEngine();
+  ~MultiVerStorageEngine() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerStorageEngine);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerStorageEngine);
 
-    int InitDatabases(IKvDB *kvDB, IKvDBMultiVerDataStorage *dataStorage,
-        IKvDBCommitStorage *commitStorage, MultiVerKvDataStorage *kvDataStorage, const StorageEngineAttr &poolSize);
+  int InitDatabases(IKvDB *kvDB, IKvDBMultiVerDataStorage *dataStorage,
+                    IKvDBCommitStorage *commitStorage,
+                    MultiVerKvDataStorage *kvDataStorage,
+                    const StorageEngineAttr &poolSize);
 
 protected:
-    int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
+  int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
 
 private:
-    IKvDB *kvDB_;
-    IKvDBMultiVerDataStorage *dataStorage_;
-    IKvDBCommitStorage *commitStorage_;
-    MultiVerKvDataStorage *kvDataStorage_;
+  IKvDB *kvDB_;
+  IKvDBMultiVerDataStorage *dataStorage_;
+  IKvDBCommitStorage *commitStorage_;
+  MultiVerKvDataStorage *kvDataStorage_;
 };
 } // namespace DistributedDB
 #endif // MULTI_STORAGE_ENGINE_H

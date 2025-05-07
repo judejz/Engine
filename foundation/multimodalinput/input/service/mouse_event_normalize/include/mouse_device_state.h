@@ -28,49 +28,51 @@
 namespace OHOS {
 namespace MMI {
 class MouseDeviceState final {
-    DECLARE_DELAYED_SINGLETON(MouseDeviceState);
+  DECLARE_DELAYED_SINGLETON(MouseDeviceState);
+
 public:
-    const int32_t mouseBtnMax = 8;
-    enum LIBINPUT_BUTTON_CODE {
-        LIBINPUT_LEFT_BUTTON_CODE = 272,
-        LIBINPUT_RIGHT_BUTTON_CODE,
-        LIBINPUT_MIDDLE_BUTTON_CODE,
-        LIBINPUT_SIDE_BUTTON_CODE,
-        LIBINPUT_EXTRA_BUTTON_CODE,
-        LIBINPUT_FORWARD_BUTTON_CODE,
-        LIBINPUT_BACK_BUTTON_CODE,
-        LIBINPUT_TASK_BUTTON_CODE
-    };
-    struct MouseDeviceCoords {
-        int32_t physicalX { 0 };
-        int32_t physicalY { 0 };
-    };
-    const std::map<uint32_t, int32_t> mapLibinputChangeToPointer = {
-        { LIBINPUT_LEFT_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_LEFT },
-        { LIBINPUT_RIGHT_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_RIGHT },
-        { LIBINPUT_MIDDLE_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_MIDDLE },
-        { LIBINPUT_SIDE_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_SIDE },
-        { LIBINPUT_EXTRA_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_EXTRA },
-        { LIBINPUT_FORWARD_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_FORWARD },
-        { LIBINPUT_BACK_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_BACK },
-        { LIBINPUT_TASK_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_TASK },
-    };
+  const int32_t mouseBtnMax = 8;
+  enum LIBINPUT_BUTTON_CODE {
+    LIBINPUT_LEFT_BUTTON_CODE = 272,
+    LIBINPUT_RIGHT_BUTTON_CODE,
+    LIBINPUT_MIDDLE_BUTTON_CODE,
+    LIBINPUT_SIDE_BUTTON_CODE,
+    LIBINPUT_EXTRA_BUTTON_CODE,
+    LIBINPUT_FORWARD_BUTTON_CODE,
+    LIBINPUT_BACK_BUTTON_CODE,
+    LIBINPUT_TASK_BUTTON_CODE
+  };
+  struct MouseDeviceCoords {
+    int32_t physicalX{0};
+    int32_t physicalY{0};
+  };
+  const std::map<uint32_t, int32_t> mapLibinputChangeToPointer = {
+      {LIBINPUT_LEFT_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_LEFT},
+      {LIBINPUT_RIGHT_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_RIGHT},
+      {LIBINPUT_MIDDLE_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_MIDDLE},
+      {LIBINPUT_SIDE_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_SIDE},
+      {LIBINPUT_EXTRA_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_EXTRA},
+      {LIBINPUT_FORWARD_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_FORWARD},
+      {LIBINPUT_BACK_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_BACK},
+      {LIBINPUT_TASK_BUTTON_CODE, PointerEvent::MOUSE_BUTTON_TASK},
+  };
+
 public:
-    DISALLOW_COPY_AND_MOVE(MouseDeviceState);
-    int32_t GetMouseCoordsX() const;
-    int32_t GetMouseCoordsY() const;
-    void SetMouseCoords(int32_t x, int32_t y);
-    bool IsLeftBtnPressed();
-    void GetPressedButtons(std::vector<int32_t>& pressedButtons);
-    void MouseBtnStateCounts(uint32_t btnCode, const BUTTON_STATE btnState);
-    int32_t LibinputChangeToPointer(const uint32_t keyValue);
+  DISALLOW_COPY_AND_MOVE(MouseDeviceState);
+  int32_t GetMouseCoordsX() const;
+  int32_t GetMouseCoordsY() const;
+  void SetMouseCoords(int32_t x, int32_t y);
+  bool IsLeftBtnPressed();
+  void GetPressedButtons(std::vector<int32_t> &pressedButtons);
+  void MouseBtnStateCounts(uint32_t btnCode, const BUTTON_STATE btnState);
+  int32_t LibinputChangeToPointer(const uint32_t keyValue);
 
 private:
-    void ChangeMouseState(const BUTTON_STATE btnState, int32_t& btnStateCount);
+  void ChangeMouseState(const BUTTON_STATE btnState, int32_t &btnStateCount);
 
 private:
-    MouseDeviceCoords mouseCoord_;
-    std::map<uint32_t, int32_t> mouseBtnState_;
+  MouseDeviceCoords mouseCoord_;
+  std::map<uint32_t, int32_t> mouseBtnState_;
 };
 
 #define MouseState ::OHOS::DelayedSingleton<MouseDeviceState>::GetInstance()

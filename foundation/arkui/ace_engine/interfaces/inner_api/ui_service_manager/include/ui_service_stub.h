@@ -15,14 +15,13 @@
 #ifndef OHOS_AAFWK_UI_SERVICE_STUB_H
 #define OHOS_AAFWK_UI_SERVICE_STUB_H
 
-#include <memory>
-#include <map>
-
-#include "ui_service_interface.h"
-#include "nocopyable.h"
-
 #include <iremote_object.h>
 #include <iremote_stub.h>
+#include <map>
+#include <memory>
+
+#include "nocopyable.h"
+#include "ui_service_interface.h"
 
 #include "base/utils/macros.h"
 
@@ -58,6 +57,6 @@ public:
 private:
     RemoteDiedHandler handler_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_STUB_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_STUB_H

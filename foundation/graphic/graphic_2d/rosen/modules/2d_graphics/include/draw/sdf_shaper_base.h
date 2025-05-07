@@ -15,17 +15,18 @@
 #ifndef SDF_SHAPER_BASE_H
 #define SDF_SHAPER_BASE_H
 
-#include "common/rs_macros.h"
-#include "utils/drawing_macros.h"
 #include <memory>
 #include <vector>
+
+#include "common/rs_macros.h"
+
+#include "utils/drawing_macros.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-class DRAWING_API SDFShapeBase
-{
+class DRAWING_API SDFShapeBase {
 public:
     SDFShapeBase() {};
     virtual ~SDFShapeBase() {};
@@ -48,7 +49,6 @@ public:
     virtual void BuildShader() = 0;
 
 private:
-
 };
 } // namespace Drawing
 } // namespace Rosen

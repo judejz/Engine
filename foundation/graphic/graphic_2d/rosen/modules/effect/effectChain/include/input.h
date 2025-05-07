@@ -16,13 +16,14 @@
 #ifndef INPUT_H
 #define INPUT_H
 
-#include <vector>
-#include <string>
 #include <algorithm>
 #include <memory>
+#include <string>
+#include <vector>
+
 #include "filter.h"
-#include "mesh.h"
 #include "image_source.h"
+#include "mesh.h"
 
 namespace OHOS {
 namespace Rosen {

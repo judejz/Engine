@@ -14,36 +14,36 @@
  */
 #ifndef AUDIO_PLAYBACK_ENGINE_H
 #define AUDIO_PLAYBACK_ENGINE_H
-#include <memory>
-#include "i_audio_engine.h"
-#include "i_renderer_stream.h"
 #include "audio_renderer_sink.h"
 #include "audio_thread_task.h"
+#include "i_audio_engine.h"
+#include "i_renderer_stream.h"
+#include <memory>
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioPlaybackEngine : public IAudioEngine {
 public:
-    AudioPlaybackEngine();
-    virtual ~AudioPlaybackEngine() override;
-    virtual int32_t AddRenderer(const std::shared_ptr<IRendererStream> &stream);
-    virtual void RemoveRenderer(const std::shared_ptr<IRendererStream> &stream);
+  AudioPlaybackEngine();
+  virtual ~AudioPlaybackEngine() override;
+  virtual int32_t AddRenderer(const std::shared_ptr<IRendererStream> &stream);
+  virtual void RemoveRenderer(const std::shared_ptr<IRendererStream> &stream);
 
-    virtual int32_t Init(const DeviceInfo &type, bool isVoip) override;
-    virtual int32_t Start() override;
-    virtual int32_t Stop() override;
-    virtual int32_t Pause() override;
-    virtual int32_t Flush() override;
+  virtual int32_t Init(const DeviceInfo &type, bool isVoip) override;
+  virtual int32_t Start() override;
+  virtual int32_t Stop() override;
+  virtual int32_t Pause() override;
+  virtual int32_t Flush() override;
 
-    virtual bool IsPlaybackEngineRunning() const noexcept override;
-
-protected:
-    virtual void MixStreams() {}
+  virtual bool IsPlaybackEngineRunning() const noexcept override;
 
 protected:
-    IAudioRendererSink *renderSink_;
-    std::unique_ptr<AudioThreadTask> playbackThread_;
-    std::vector<std::shared_ptr<IRendererStream>> streams_;
+  virtual void MixStreams() {}
+
+protected:
+  IAudioRendererSink *renderSink_;
+  std::unique_ptr<AudioThreadTask> playbackThread_;
+  std::vector<std::shared_ptr<IRendererStream>> streams_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

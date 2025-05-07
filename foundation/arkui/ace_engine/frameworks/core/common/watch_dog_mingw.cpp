@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-#include "core/common/watch_dog.h"
-
 #include <cerrno>
 #include <csignal>
 #include <pthread.h>
@@ -29,6 +27,7 @@
 #include "core/common/ace_engine.h"
 #include "core/common/task_runner_adapter.h"
 #include "core/common/task_runner_adapter_factory.h"
+#include "core/common/watch_dog.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -65,9 +64,7 @@ bool PostTaskToTaskRunner(Task&& task, uint32_t delayTime, const std::string& na
 #if defined(OHOS_PLATFORM) || defined(ANDROID_PLATFORM)
 constexpr int32_t GC_CHECK_PERIOD = 1;
 
-void InitializeGcTrigger()
-{
-}
+void InitializeGcTrigger() {}
 #endif // #if defined(OHOS_PLATFORM) || defined(ANDROID_PLATFORM)
 
 } // namespace

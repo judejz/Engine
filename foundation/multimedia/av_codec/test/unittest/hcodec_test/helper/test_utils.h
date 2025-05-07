@@ -17,24 +17,25 @@
 #define COST_RECORDER_H
 
 #include <chrono>
-#include <string>
 #include <map>
+#include <string>
 
 namespace OHOS::MediaAVCodec {
-std::string GetCodecName(bool isEncoder, const std::string& mime);
+std::string GetCodecName(bool isEncoder, const std::string &mime);
 
 struct CostRecorder {
-    static CostRecorder& Instance();
-    void Clear();
-    void Update(std::chrono::steady_clock::time_point begin, const std::string& apiName);
-    void Print() const;
+  static CostRecorder &Instance();
+  void Clear();
+  void Update(std::chrono::steady_clock::time_point begin,
+              const std::string &apiName);
+  void Print() const;
 
 private:
-    struct Total {
-        long long totalCost = 0;
-        uint32_t totalCnt = 0;
-    };
-    std::map<std::string, Total> records_;
+  struct Total {
+    long long totalCost = 0;
+    uint32_t totalCnt = 0;
+  };
+  std::map<std::string, Total> records_;
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif

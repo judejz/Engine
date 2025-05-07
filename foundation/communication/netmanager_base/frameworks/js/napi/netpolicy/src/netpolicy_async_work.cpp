@@ -214,14 +214,14 @@ void NetPolicyAsyncWork::GetPowerSaveTrustlistCallback(napi_env env, napi_status
 
 void NetPolicyAsyncWork::SetNetworkAccessPolicyCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<SetNetworkAccessPolicyContext, NetPolicyExec::SetNetworkAccessPolicyCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<SetNetworkAccessPolicyContext, NetPolicyExec::SetNetworkAccessPolicyCallback>(
+        env, status, data);
 }
 
 void NetPolicyAsyncWork::GetNetworkAccessPolicyCallback(napi_env env, napi_status status, void *data)
 {
-    BaseAsyncWork::AsyncWorkCallback<GetNetworkAccessPolicyContext, NetPolicyExec::GetNetworkAccessPolicyCallback>(env,
-        status, data);
+    BaseAsyncWork::AsyncWorkCallback<GetNetworkAccessPolicyContext, NetPolicyExec::GetNetworkAccessPolicyCallback>(
+        env, status, data);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

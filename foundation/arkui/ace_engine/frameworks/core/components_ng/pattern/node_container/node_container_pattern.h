@@ -18,8 +18,8 @@
 
 #include "base/utils/noncopyable.h"
 #include "base/utils/utils.h"
-#include "core/components_ng/pattern/node_container/node_container_layout_algorithm.h"
 #include "core/components_ng/pattern/node_container/node_container_event_hub.h"
+#include "core/components_ng/pattern/node_container/node_container_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_layout_property.h"

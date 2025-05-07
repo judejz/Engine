@@ -24,75 +24,69 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-IndexUtil::IndexUtil(const std::string &localeTag)
-{
-    UErrorCode status = U_ZERO_ERROR;
-    if (localeTag == "") {
-        icu::Locale locale(LocaleConfig::GetSystemLocale().c_str());
-        index = std::make_unique<icu::AlphabeticIndex>(locale, status);
-    } else {
-        icu::Locale locale(localeTag.c_str());
-        index = std::make_unique<icu::AlphabeticIndex>(locale, status);
-    }
-    if (U_SUCCESS(status)) {
-        createSuccess = true;
-    }
-}
-
-IndexUtil::~IndexUtil()
-{
-}
-
-std::vector<std::string> IndexUtil::GetIndexList()
-{
-    UErrorCode status = U_ZERO_ERROR;
-    std::vector<std::string> indexList;
-    if (!createSuccess) {
-        return indexList;
-    }
-    index->resetBucketIterator(status);
-    while (index->nextBucket(status)) {
-        if (U_SUCCESS(status)) {
-            icu::UnicodeString unicodeString = index->getBucketLabel();
-            std::string label;
-            unicodeString.toUTF8String(label);
-            indexList.push_back(label);
-        }
-    }
-    return indexList;
-}
-
-void IndexUtil::AddLocale(const std::string &localeTag)
-{
-    UErrorCode status = U_ZERO_ERROR;
+IndexUtil::IndexUtil(const std::string &localeTag) {
+  UErrorCode status = U_ZERO_ERROR;
+  if (localeTag == "") {
+    icu::Locale locale(LocaleConfig::GetSystemLocale().c_str());
+    index = std::make_unique<icu::AlphabeticIndex>(locale, status);
+  } else {
     icu::Locale locale(localeTag.c_str());
-    if (createSuccess) {
-        index->addLabels(locale, status);
-    }
+    index = std::make_unique<icu::AlphabeticIndex>(locale, status);
+  }
+  if (U_SUCCESS(status)) {
+    createSuccess = true;
+  }
 }
 
-std::string IndexUtil::GetIndex(const std::string &String)
-{
-    if (!createSuccess) {
-        return "";
+IndexUtil::~IndexUtil() {}
+
+std::vector<std::string> IndexUtil::GetIndexList() {
+  UErrorCode status = U_ZERO_ERROR;
+  std::vector<std::string> indexList;
+  if (!createSuccess) {
+    return indexList;
+  }
+  index->resetBucketIterator(status);
+  while (index->nextBucket(status)) {
+    if (U_SUCCESS(status)) {
+      icu::UnicodeString unicodeString = index->getBucketLabel();
+      std::string label;
+      unicodeString.toUTF8String(label);
+      indexList.push_back(label);
     }
-    UErrorCode status = U_ZERO_ERROR;
-    icu::UnicodeString unicodeString(String.c_str());
-    int32_t bucketNumber = index->getBucketIndex(unicodeString, status);
+  }
+  return indexList;
+}
+
+void IndexUtil::AddLocale(const std::string &localeTag) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::Locale locale(localeTag.c_str());
+  if (createSuccess) {
+    index->addLabels(locale, status);
+  }
+}
+
+std::string IndexUtil::GetIndex(const std::string &String) {
+  if (!createSuccess) {
+    return "";
+  }
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString unicodeString(String.c_str());
+  int32_t bucketNumber = index->getBucketIndex(unicodeString, status);
+  if (!U_SUCCESS(status)) {
+    return "";
+  }
+  index->resetBucketIterator(status);
+  for (int32_t i = 0; i <= bucketNumber; i++) {
+    index->nextBucket(status);
     if (!U_SUCCESS(status)) {
-        return "";
+      return "";
     }
-    index->resetBucketIterator(status);
-    for (int32_t i = 0; i <= bucketNumber; i++) {
-        index->nextBucket(status);
-        if (!U_SUCCESS(status)) {
-            return "";
-        }
-    }
-    icu::UnicodeString label = index->getBucketLabel();
-    std::string result;
-    label.toUTF8String(result);
-    return result;
+  }
+  icu::UnicodeString label = index->getBucketLabel();
+  std::string result;
+  label.toUTF8String(result);
+  return result;
 }
 } // namespace I18n
 } // namespace Global

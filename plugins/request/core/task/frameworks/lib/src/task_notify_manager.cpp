@@ -18,82 +18,80 @@
 #include "log.h"
 
 namespace OHOS::Plugin::Request {
-TaskNotifyManager& TaskNotifyManager::Get()
-{
-    static TaskNotifyManager manager;
-    return manager;
+TaskNotifyManager &TaskNotifyManager::Get() {
+  static TaskNotifyManager manager;
+  return manager;
 }
 
-TaskNotifyManager::~TaskNotifyManager()
-{
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    notifyMap_.clear();
-    queuedNotifyMap_.clear();
+TaskNotifyManager::~TaskNotifyManager() {
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  notifyMap_.clear();
+  queuedNotifyMap_.clear();
 }
 
-int32_t TaskNotifyManager::RegisterNotify(const std::string &eventType, std::shared_ptr<TaskNotifyInterface> listener)
-{
-    if (eventType == "") {
-        REQUEST_HILOGE("invalid event type");
-        return E_PARAMETER_CHECK;
-    }
+int32_t TaskNotifyManager::RegisterNotify(
+    const std::string &eventType,
+    std::shared_ptr<TaskNotifyInterface> listener) {
+  if (eventType == "") {
+    REQUEST_HILOGE("invalid event type");
+    return E_PARAMETER_CHECK;
+  }
 
-    if (listener == nullptr) {
-        REQUEST_HILOGE("invalid listener");
-        return E_PARAMETER_CHECK;
-    }
+  if (listener == nullptr) {
+    REQUEST_HILOGE("invalid listener");
+    return E_PARAMETER_CHECK;
+  }
 
-    REQUEST_HILOGI("Register Notify [%{public}s]", eventType.c_str());
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    auto it = notifyMap_.find(eventType);
-    if (it != notifyMap_.end()) {
-        REQUEST_HILOGE("duplicate listener");
-        return E_PARAMETER_CHECK;
-    }
+  REQUEST_HILOGI("Register Notify [%{public}s]", eventType.c_str());
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  auto it = notifyMap_.find(eventType);
+  if (it != notifyMap_.end()) {
+    REQUEST_HILOGE("duplicate listener");
+    return E_PARAMETER_CHECK;
+  }
+  auto queuedIt = queuedNotifyMap_.find(eventType);
+  if (queuedIt != queuedNotifyMap_.end()) {
+    listener->OnCallback(queuedIt->second);
+    queuedNotifyMap_.erase(queuedIt);
+  }
+  notifyMap_.emplace(eventType, listener);
+  return E_OK;
+}
+
+int32_t TaskNotifyManager::RemoveNotify(const std::string &eventType) {
+  if (eventType == "") {
+    REQUEST_HILOGE("invalid event type");
+    return E_PARAMETER_CHECK;
+  }
+
+  REQUEST_HILOGI("Remove Notify [%{public}s]", eventType.c_str());
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  auto it = notifyMap_.find(eventType);
+  if (it == notifyMap_.end()) {
+    REQUEST_HILOGE("invalid event type");
+    return E_PARAMETER_CHECK;
+  }
+  notifyMap_.erase(it);
+  return E_OK;
+}
+
+void TaskNotifyManager::SendNotify(const std::string &eventType,
+                                   const std::string &params) {
+  REQUEST_HILOGI("Get Notify [%{public}s]", eventType.c_str());
+  std::lock_guard<std::recursive_mutex> autoLock(mutex_);
+  auto it = notifyMap_.find(eventType);
+  if (it == notifyMap_.end()) {
+    REQUEST_HILOGE("invalid event type: %{public}s", eventType.c_str());
     auto queuedIt = queuedNotifyMap_.find(eventType);
     if (queuedIt != queuedNotifyMap_.end()) {
-        listener->OnCallback(queuedIt->second);
-        queuedNotifyMap_.erase(queuedIt);
+      queuedIt->second = params;
+    } else {
+      queuedNotifyMap_.emplace(eventType, params);
     }
-    notifyMap_.emplace(eventType, listener);
-    return E_OK;
-}
-
-int32_t TaskNotifyManager::RemoveNotify(const std::string &eventType)
-{
-    if (eventType == "") {
-        REQUEST_HILOGE("invalid event type");
-        return E_PARAMETER_CHECK;
-    }
-
-    REQUEST_HILOGI("Remove Notify [%{public}s]", eventType.c_str());
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    auto it = notifyMap_.find(eventType);
-    if (it == notifyMap_.end()) {
-        REQUEST_HILOGE("invalid event type");
-        return E_PARAMETER_CHECK;
-    }
-    notifyMap_.erase(it);
-    return E_OK;
-}
-
-void TaskNotifyManager::SendNotify(const std::string &eventType, const std::string &params)
-{
-    REQUEST_HILOGI("Get Notify [%{public}s]", eventType.c_str());
-    std::lock_guard<std::recursive_mutex> autoLock(mutex_);
-    auto it = notifyMap_.find(eventType);
-    if (it == notifyMap_.end()) {
-        REQUEST_HILOGE("invalid event type: %{public}s", eventType.c_str());
-        auto queuedIt = queuedNotifyMap_.find(eventType);
-        if (queuedIt != queuedNotifyMap_.end()) {
-            queuedIt->second = params;
-        } else {
-            queuedNotifyMap_.emplace(eventType, params);
-        }
-        return;
-    }
-    if (it->second != nullptr) {
-        it->second->OnCallback(params);
-    }
+    return;
+  }
+  if (it->second != nullptr) {
+    it->second->OnCallback(params);
+  }
 }
 } // namespace OHOS::Plugin::Request

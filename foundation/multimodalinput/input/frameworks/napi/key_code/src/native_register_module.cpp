@@ -24,13 +24,12 @@ static napi_module mmiKeyCodeModule = {
     .nm_filename = nullptr,
     .nm_register_func = JsKeyCode::Export,
     .nm_modname = "multimodalInput.keyCode",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&mmiKeyCodeModule);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&mmiKeyCodeModule);
 }
 } // namespace MMI
 } // namespace OHOS

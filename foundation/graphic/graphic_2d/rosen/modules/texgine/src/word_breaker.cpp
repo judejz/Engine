@@ -15,14 +15,14 @@
 
 #include "word_breaker.h"
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 #define LIMIT_DATA 10000
-void WordBreaker::SetLocale(const icu::Locale &locale)
+void WordBreaker::SetLocale(const icu::Locale& locale)
 {
     locale_ = locale;
 }
@@ -33,10 +33,10 @@ void WordBreaker::SetRange(size_t start, size_t end)
     endIndex_ = end;
 }
 
-std::vector<Boundary> WordBreaker::GetBoundary(const std::vector<uint16_t> &u16str, bool isWordInstance)
+std::vector<Boundary> WordBreaker::GetBoundary(const std::vector<uint16_t>& u16str, bool isWordInstance)
 {
     UErrorCode status = U_ZERO_ERROR;
-    icu::BreakIterator *wbi = nullptr;
+    icu::BreakIterator* wbi = nullptr;
     if (isWordInstance) {
         wbi = icu::BreakIterator::createWordInstance(locale_, status);
     } else {
@@ -65,7 +65,7 @@ std::vector<Boundary> WordBreaker::GetBoundary(const std::vector<uint16_t> &u16s
     }
 
     auto u16Data = u16str.data();
-    const icu::UnicodeString ustr = {u16Data + startIndex_, static_cast<int32_t>(endIndex_ - startIndex_)};
+    const icu::UnicodeString ustr = { u16Data + startIndex_, static_cast<int32_t>(endIndex_ - startIndex_) };
     wbi->setText(ustr);
 
     std::vector<Boundary> boundaries;

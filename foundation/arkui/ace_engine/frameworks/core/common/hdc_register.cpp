@@ -31,7 +31,7 @@ using StartRegister = void (*)(
 using StopRegister = void (*)();
 } // namespace
 
-HdcRegister::HdcRegister(): registerHandler_(nullptr)
+HdcRegister::HdcRegister() : registerHandler_(nullptr)
 {
     isDebugVersion_ = AceApplicationInfo::GetInstance().IsDebugVersion();
     if (!isDebugVersion_) {

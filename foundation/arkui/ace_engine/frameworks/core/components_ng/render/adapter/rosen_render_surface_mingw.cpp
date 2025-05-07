@@ -12,70 +12,49 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "core/components_ng/render/adapter/rosen_render_surface.h"
-
 #include "render_service_client/core/ui/rs_surface_node.h"
 
 #include "base/memory/referenced.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
+#include "core/components_ng/render/adapter/rosen_render_surface.h"
 
 namespace OHOS::Ace::NG {
-RosenRenderSurface::~RosenRenderSurface()
-{
-}
+RosenRenderSurface::~RosenRenderSurface() {}
 
-void RosenRenderSurface::InitSurface()
-{
-}
+void RosenRenderSurface::InitSurface() {}
 
-void RosenRenderSurface::UpdateSurfaceConfig()
-{
-}
+void RosenRenderSurface::UpdateSurfaceConfig() {}
 
 void* RosenRenderSurface::GetNativeWindow()
 {
     return nullptr;
 }
 
-void RosenRenderSurface::SetRenderContext(const RefPtr<RenderContext>& renderContext)
-{
-}
+void RosenRenderSurface::SetRenderContext(const RefPtr<RenderContext>& renderContext) {}
 
-void RosenRenderSurface::ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight)
-{
-}
+void RosenRenderSurface::ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight) {}
 
 bool RosenRenderSurface::IsSurfaceValid() const
 {
     return false;
 }
 
-void RosenRenderSurface::CreateNativeWindow()
-{
-}
+void RosenRenderSurface::CreateNativeWindow() {}
 
-void RosenRenderSurface::AdjustNativeWindowSize(uint32_t width, uint32_t height)
-{
-}
+void RosenRenderSurface::AdjustNativeWindowSize(uint32_t width, uint32_t height) {}
 
 std::string RosenRenderSurface::GetUniqueId() const
 {
     return "";
 }
 
-void RosenRenderSurface::SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
+void RosenRenderSurface::SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width, int32_t height) {}
 
-void RosenRenderSurface::SetExtSurfaceCallback(const RefPtr<ExtSurfaceCallbackInterface>& extSurfaceCallback)
-{
-}
+void RosenRenderSurface::SetExtSurfaceCallback(const RefPtr<ExtSurfaceCallbackInterface>& extSurfaceCallback) {}
 
-void RosenRenderSurface::SetTransformHint(uint32_t rotation)
-{
-}
+void RosenRenderSurface::SetTransformHint(uint32_t rotation) {}
 
 void RosenRenderSurface::SetSurfaceDefaultSize(int32_t width, int32_t height) {}
 

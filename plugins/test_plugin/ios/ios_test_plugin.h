@@ -19,9 +19,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface iOSTestPlugin : NSObject
 
-+(instancetype)shareinstance;
--(void)hello;
--(NSString*)getFilesDir;
++ (instancetype)shareinstance;
+- (void)hello;
+- (NSString *)getFilesDir;
 
 @end
 

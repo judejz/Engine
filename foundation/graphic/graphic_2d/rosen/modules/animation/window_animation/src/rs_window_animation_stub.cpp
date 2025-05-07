@@ -24,9 +24,9 @@ namespace Rosen {
 namespace {
 static constexpr int MAX_FLOATING_WINDOW_NUMBER = 100;
 static constexpr int MAX_WINDOW_NUMBER = 100;
-}
-int RSWindowAnimationStub::OnRemoteRequest(uint32_t code, MessageParcel& data,
-    MessageParcel& reply, MessageOption &option)
+} // namespace
+int RSWindowAnimationStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     WALOGD("Window animation on remote request!");
     if (data.ReadInterfaceToken() != GetDescriptor()) {
@@ -240,7 +240,7 @@ int RSWindowAnimationStub::WindowAnimationTargetsUpdate(MessageParcel& data, Mes
         WALOGE("Failed to read whether there is full screen window target!");
         return ERR_INVALID_DATA;
     }
-    
+
     if (isFullScreenWindowTarget) {
         fullScreenWindowTarget = data.ReadParcelable<RSWindowAnimationTarget>();
         if (fullScreenWindowTarget == nullptr) {

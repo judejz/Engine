@@ -18,8 +18,9 @@
 
 #include <string>
 
-#include "base/utils/macros.h"
 #include "ffi_remote_data.h"
+
+#include "base/utils/macros.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 namespace OHOS {
@@ -31,7 +32,7 @@ class CJDataChangeListener;
 class ACE_EXPORT LazyForEachFuncs : public FFI::RemoteData {
     CJ_REMOTE_CLASS(LazyForEachFuncs)
 
-public :
+public:
     std::string GenerateKey(int64_t index);
     void GenerateItem(int64_t index);
     int64_t GetTotalCount();

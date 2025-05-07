@@ -23,48 +23,48 @@
 
 namespace {
 constexpr int WAIT_TIME = 2000;
-}  // namespace
+} // namespace
 
 namespace OHOS::Plugin {
-std::shared_ptr<RunningLock> RunningLock::Create(const std::string &name, RunningLockType type)
-{
-    return std::make_shared<RunningLockImpl>(name, type);
+std::shared_ptr<RunningLock> RunningLock::Create(const std::string &name,
+                                                 RunningLockType type) {
+  return std::make_shared<RunningLockImpl>(name, type);
 }
 
-void RunningLockImpl::Init(RunningLockAsyncCallbackInfo *ptr)
-{
-    std::string name = name_;
-    RunningLockType type = type_;
-    LOGI("RunningLockImpl::Init name[%s], type[%d] ptr->env[%p] ptr->callbackRef[%p]",
-        name_.c_str(), type_, ptr->env, ptr->callbackRef);
-    PluginUtilsInner::RunTaskOnPlatform([name, type, ptr]() { RunningLockJni::Init(name, type, ptr); });
+void RunningLockImpl::Init(RunningLockAsyncCallbackInfo *ptr) {
+  std::string name = name_;
+  RunningLockType type = type_;
+  LOGI("RunningLockImpl::Init name[%s], type[%d] ptr->env[%p] "
+       "ptr->callbackRef[%p]",
+       name_.c_str(), type_, ptr->env, ptr->callbackRef);
+  PluginUtilsInner::RunTaskOnPlatform(
+      [name, type, ptr]() { RunningLockJni::Init(name, type, ptr); });
 }
 
-RunningLockImpl::RunningLockImpl(const std::string &name, RunningLockType type)
-{
-    name_ = name;
-    type_ = type;
-    LOGI("RunningLockImpl created! name[%s], type[%d]", name_.c_str(), type_);
+RunningLockImpl::RunningLockImpl(const std::string &name,
+                                 RunningLockType type) {
+  name_ = name;
+  type_ = type;
+  LOGI("RunningLockImpl created! name[%s], type[%d]", name_.c_str(), type_);
 }
 
-bool RunningLockImpl::IsUsed()
-{
-    bool isused = false;
-    LOGI("RunningLockImpl IsUsed called");
-    std::chrono::milliseconds span(WAIT_TIME);
-    PluginUtilsInner::RunSyncTaskOnLocal([&isused]() mutable { isused = RunningLockJni::IsUsed(); }, span);
-    return isused;
+bool RunningLockImpl::IsUsed() {
+  bool isused = false;
+  LOGI("RunningLockImpl IsUsed called");
+  std::chrono::milliseconds span(WAIT_TIME);
+  PluginUtilsInner::RunSyncTaskOnLocal(
+      [&isused]() mutable { isused = RunningLockJni::IsUsed(); }, span);
+  return isused;
 }
 
-void RunningLockImpl::Lock(uint32_t timeOutMs)
-{
-    LOGI("RunningLockImpl Lock called");
-    PluginUtilsInner::RunTaskOnPlatform([timeOutMs]() { RunningLockJni::Lock(timeOutMs); });
+void RunningLockImpl::Lock(uint32_t timeOutMs) {
+  LOGI("RunningLockImpl Lock called");
+  PluginUtilsInner::RunTaskOnPlatform(
+      [timeOutMs]() { RunningLockJni::Lock(timeOutMs); });
 }
 
-void RunningLockImpl::UnLock()
-{
-    LOGI("RunningLockImpl UnLock called");
-    PluginUtilsInner::RunTaskOnPlatform([]() { RunningLockJni::UnLock(); });
+void RunningLockImpl::UnLock() {
+  LOGI("RunningLockImpl UnLock called");
+  PluginUtilsInner::RunTaskOnPlatform([]() { RunningLockJni::UnLock(); });
 }
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin

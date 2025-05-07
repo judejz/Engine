@@ -138,9 +138,7 @@ enum class FormExcepType {
 };
 
 #ifdef VSYNC_TIMEOUT_CHECK
-enum class VsyncExcepType {
-    UI_VSYNC_TIMEOUT
-};
+enum class VsyncExcepType { UI_VSYNC_TIMEOUT };
 #endif
 
 enum class RawEventType { WARNING, FREEZE, RECOVER };
@@ -155,9 +153,7 @@ class ACE_FORCE_EXPORT EventReport {
 public:
     static void SendEvent(const EventInfo& eventInfo);
     static void SendJsCardRenderTimeEvent(
-        const std::string& sessionID,
-        const std::string& timeType,
-        uint64_t timeDelay);
+        const std::string& sessionID, const std::string& timeType, uint64_t timeDelay);
 
     static void SendAppStartException(AppStartExcepType type);
     static void SendPageRouterException(PageRouterExcepType type, const std::string& pageUrl = "");
@@ -175,12 +171,11 @@ public:
 #endif
 
     static void JsEventReport(int32_t eventType, const std::string& jsonStr);
-    static void JsErrReport(
-        const std::string& packageName, const std::string& reason, const std::string& summary);
+    static void JsErrReport(const std::string& packageName, const std::string& reason, const std::string& summary);
     static void ANRRawReport(RawEventType type, int32_t uid, const std::string& packageName,
         const std::string& processName, const std::string& msg = " ");
-    static void ANRShowDialog(int32_t uid, const std::string& packageName,
-        const std::string& processName, const std::string& msg = "");
+    static void ANRShowDialog(
+        int32_t uid, const std::string& packageName, const std::string& processName, const std::string& msg = "");
     static void JankFrameReport(int64_t startTime, int64_t duration, const std::vector<uint16_t>& jank,
         const std::string& pageUrl, uint32_t jankStatusVersion = 1);
     static void ReportEventComplete(DataBase& data);
@@ -192,10 +187,10 @@ public:
     static void ReportPageNodeOverflow(const std::string& pageUrl, int32_t nodeCount, int32_t threshold);
     static void ReportPageDepthOverflow(const std::string& pageUrl, int32_t depth, int32_t threshold);
     static void ReportFunctionTimeout(const std::string& functionName, int64_t time, int32_t threshold);
-    static void ReportHoverStatusChange(int32_t foldStatus, int32_t time, bool isHoverMode,
-        int32_t appRotation, int32_t windowMode);
-    static void ReportPageShowMsg(const std::string& pageUrl, const std::string& bundleName,
-                                  const std::string& pageName);
+    static void ReportHoverStatusChange(
+        int32_t foldStatus, int32_t time, bool isHoverMode, int32_t appRotation, int32_t windowMode);
+    static void ReportPageShowMsg(
+        const std::string& pageUrl, const std::string& bundleName, const std::string& pageName);
 
 private:
     static void SendEventInner(const EventInfo& eventInfo);

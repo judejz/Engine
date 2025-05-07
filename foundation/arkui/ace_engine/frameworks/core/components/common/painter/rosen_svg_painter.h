@@ -90,21 +90,18 @@ public:
     static void SetMask(RSCanvas* canvas);
     static void SetFillStyle(
         RSBrush& brush, const FillState& fillState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetFillStyle(RSCanvas* canvas, const RSPath& path,
-        const FillState& fillState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetFillStyle(RSCanvas* canvas, const RSPath& path,
-        const FillState& fillState, RenderInfo& renderInfo);
-    static void SetStrokeStyle(RSPen& pen, const StrokeState& strokeState,
+    static void SetFillStyle(RSCanvas* canvas, const RSPath& path, const FillState& fillState,
         uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetStrokeStyle(RSCanvas* canvas, const RSPath& path,
-        const StrokeState& strokeState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
-    static void SetStrokeStyle(RSCanvas* canvas, const RSPath& path,
-        const StrokeState& strokeState, RenderInfo& renderInfo);
+    static void SetFillStyle(RSCanvas* canvas, const RSPath& path, const FillState& fillState, RenderInfo& renderInfo);
+    static void SetStrokeStyle(
+        RSPen& pen, const StrokeState& strokeState, uint8_t opacity = UINT8_MAX, bool antiAlias = true);
+    static void SetStrokeStyle(RSCanvas* canvas, const RSPath& path, const StrokeState& strokeState,
+        uint8_t opacity = UINT8_MAX, bool antiAlias = true);
+    static void SetStrokeStyle(
+        RSCanvas* canvas, const RSPath& path, const StrokeState& strokeState, RenderInfo& renderInfo);
     static void UpdateLineDash(RSPen& pen, const StrokeState& strokeState);
-    static Offset UpdateText(RSCanvas* canvas, const SvgTextInfo& svgTextInfo,
-        const TextDrawInfo& textDrawInfo);
-    static double UpdateTextPath(RSCanvas* canvas, const SvgTextInfo& svgTextInfo,
-        const PathDrawInfo& pathDrawInfo);
+    static Offset UpdateText(RSCanvas* canvas, const SvgTextInfo& svgTextInfo, const TextDrawInfo& textDrawInfo);
+    static double UpdateTextPath(RSCanvas* canvas, const SvgTextInfo& svgTextInfo, const PathDrawInfo& pathDrawInfo);
 #endif
     static Offset MeasureTextBounds(const SvgTextInfo& svgTextInfo, const TextDrawInfo& textDrawInfo, Rect& bounds);
     static double MeasureTextPathBounds(const SvgTextInfo& svgTextInfo, const PathDrawInfo& pathDrawInfo, Rect& bounds);

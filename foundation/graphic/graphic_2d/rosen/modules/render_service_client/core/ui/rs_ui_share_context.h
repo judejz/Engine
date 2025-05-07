@@ -29,6 +29,7 @@ public:
     static RSUIShareContext& GetInstance();
     ~RSUIShareContext() = default;
     EGLContext GetRsRenderContext() const;
+
 private:
     RSUIShareContext() = default;
     RSUIShareContext(const RSUIShareContext&) = delete;

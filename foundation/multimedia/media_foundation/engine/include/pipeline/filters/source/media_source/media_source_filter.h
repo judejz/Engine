@@ -37,49 +37,51 @@ using MediaSource = OHOS::Media::Plugin::MediaSource;
 
 class MediaSourceFilter : public FilterBase {
 public:
-    explicit MediaSourceFilter(const std::string& name);
-    ~MediaSourceFilter() override;
+  explicit MediaSourceFilter(const std::string &name);
+  ~MediaSourceFilter() override;
 
-    std::vector<WorkMode> GetWorkModes() override;
-    ErrorCode PullData(const std::string& outPort, uint64_t offset, size_t size, AVBufferPtr& data) override;
-    virtual ErrorCode SetSource(const std::shared_ptr<MediaSource>& source);
-    virtual ErrorCode SetBufferSize(size_t size);
-    ErrorCode Prepare() override;
-    ErrorCode Start() override;
-    ErrorCode Stop() override;
-    void FlushStart() override;
-    void FlushEnd() override;
-    Plugin::Seekable GetSeekable() const;
-    ErrorCode SeekToTime(int64_t offset) const;
-    ErrorCode GetBitRates(std::vector<uint32_t>& bitRates) const;
-    ErrorCode SelectBitRate(uint32_t bitRate) const;
+  std::vector<WorkMode> GetWorkModes() override;
+  ErrorCode PullData(const std::string &outPort, uint64_t offset, size_t size,
+                     AVBufferPtr &data) override;
+  virtual ErrorCode SetSource(const std::shared_ptr<MediaSource> &source);
+  virtual ErrorCode SetBufferSize(size_t size);
+  ErrorCode Prepare() override;
+  ErrorCode Start() override;
+  ErrorCode Stop() override;
+  void FlushStart() override;
+  void FlushEnd() override;
+  Plugin::Seekable GetSeekable() const;
+  ErrorCode SeekToTime(int64_t offset) const;
+  ErrorCode GetBitRates(std::vector<uint32_t> &bitRates) const;
+  ErrorCode SelectBitRate(uint32_t bitRate) const;
 
 private:
-    void InitPorts() override;
-    void ActivateMode();
-    ErrorCode InitPlugin(const std::shared_ptr<MediaSource>& source);
-    static std::string GetUriSuffix(const std::string& uri);
-    ErrorCode DoNegotiate(const std::shared_ptr<MediaSource>& source);
-    void ReadLoop();
-    bool GetProtocolByUri();
-    bool ParseProtocol(const std::shared_ptr<MediaSource>& source);
-    ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name,
-                           Plugin::PluginManager& manager);
-    ErrorCode FindPlugin(const std::shared_ptr<MediaSource>& source);
-    void OnEvent(const Plugin::PluginEvent& event) override;
-    void ClearData();
+  void InitPorts() override;
+  void ActivateMode();
+  ErrorCode InitPlugin(const std::shared_ptr<MediaSource> &source);
+  static std::string GetUriSuffix(const std::string &uri);
+  ErrorCode DoNegotiate(const std::shared_ptr<MediaSource> &source);
+  void ReadLoop();
+  bool GetProtocolByUri();
+  bool ParseProtocol(const std::shared_ptr<MediaSource> &source);
+  ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo> &info,
+                         const std::string &name,
+                         Plugin::PluginManager &manager);
+  ErrorCode FindPlugin(const std::shared_ptr<MediaSource> &source);
+  void OnEvent(const Plugin::PluginEvent &event) override;
+  void ClearData();
 
-    std::shared_ptr<OSAL::Task> taskPtr_;
-    std::string protocol_;
-    std::string uri_;
-    Plugin::Seekable seekable_;
-    uint64_t position_;
-    int64_t mediaOffset_ {0}; // offset used in push mode
-    size_t bufferSize_;
-    std::shared_ptr<Plugin::Source> plugin_;
-    std::shared_ptr<Allocator> pluginAllocator_;
-    bool isPluginReady_ {false};
-    bool isAboveWaterline_ {false};
+  std::shared_ptr<OSAL::Task> taskPtr_;
+  std::string protocol_;
+  std::string uri_;
+  Plugin::Seekable seekable_;
+  uint64_t position_;
+  int64_t mediaOffset_{0}; // offset used in push mode
+  size_t bufferSize_;
+  std::shared_ptr<Plugin::Source> plugin_;
+  std::shared_ptr<Allocator> pluginAllocator_;
+  bool isPluginReady_{false};
+  bool isAboveWaterline_{false};
 };
 } // namespace Pipeline
 } // namespace Media

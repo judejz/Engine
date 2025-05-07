@@ -18,9 +18,8 @@
 
 #include <memory>
 
-#include "image/gpu_context.h"
-
 #include "common/rs_common_def.h"
+#include "image/gpu_context.h"
 #include "platform/drawing/rs_surface.h"
 #include "platform/drawing/rs_surface_frame.h"
 
@@ -52,12 +51,10 @@ public:
         return GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
     }
 
-    void SetColorSpace(GraphicColorGamut colorSpace) override
-    {
-    }
+    void SetColorSpace(GraphicColorGamut colorSpace) override {}
 
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
+    void YInvert(void* addr, int32_t width, int32_t height);
     bool SetupGrContext();
 
     RenderContext* renderContext_ = nullptr;

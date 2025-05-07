@@ -20,9 +20,9 @@ namespace OHOS {
 namespace MultimediaPlugin {
 class AbsImplClassKey {
 public:
-    AbsImplClassKey() = default;
-    virtual ~AbsImplClassKey() = default;
-    virtual void OnObjectDestroy() = 0;
+  AbsImplClassKey() = default;
+  virtual ~AbsImplClassKey() = default;
+  virtual void OnObjectDestroy() = 0;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

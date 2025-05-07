@@ -38,140 +38,134 @@ constexpr unsigned int AF_QOS_DELEGATED = 0x0001;
  * auth_ctrl
  */
 struct AuthCtrlData {
-    unsigned int pid;
-    unsigned int type;
-    unsigned int rtgUaFlag;
-    unsigned int qosUaFlag;
-    unsigned int status;
+  unsigned int pid;
+  unsigned int type;
+  unsigned int rtgUaFlag;
+  unsigned int qosUaFlag;
+  unsigned int status;
 #ifdef QOS_EXT_ENABLE
-    bool enhanceStatus;
+  bool enhanceStatus;
 #endif
 };
 
 enum class AuthManipulateType {
-    AUTH_ENABLE = 1,
-    AUTH_DELETE,
-    AUTH_GET,
-    AUTH_SWITCH,
-    AUTH_MAX_NR,
+  AUTH_ENABLE = 1,
+  AUTH_DELETE,
+  AUTH_GET,
+  AUTH_SWITCH,
+  AUTH_MAX_NR,
 };
 
 enum class AuthStatus {
-    AUTH_STATUS_DEFAULT = 1,
-    AUTH_STATUS_SYSTEM_SERVER = 2,
-    AUTH_STATUS_FOREGROUND = 3,
-    AUTH_STATUS_BACKGROUND = 4,
-    AUTH_STATUS_FOCUS = 5,
-    AUTH_STATUS_DEAD,
+  AUTH_STATUS_DEFAULT = 1,
+  AUTH_STATUS_SYSTEM_SERVER = 2,
+  AUTH_STATUS_FOREGROUND = 3,
+  AUTH_STATUS_BACKGROUND = 4,
+  AUTH_STATUS_FOCUS = 5,
+  AUTH_STATUS_DEAD,
 };
 
 enum AuthCtrlCmdid {
-    BASIC_AUTH_CTRL = 1,
+  BASIC_AUTH_CTRL = 1,
 #ifdef QOS_EXT_ENABLE
-    ENHANCE_AUTH_CTRL = 2,
+  ENHANCE_AUTH_CTRL = 2,
 #endif
-    AUTH_CTRL_MAX_NR
+  AUTH_CTRL_MAX_NR
 };
 
-#define BASIC_AUTH_CTRL_OPERATION \
-    _IOWR(AUTH_CTRL_IPC_MAGIC, BASIC_AUTH_CTRL, struct AuthCtrlData)
+#define BASIC_AUTH_CTRL_OPERATION                                              \
+  _IOWR(AUTH_CTRL_IPC_MAGIC, BASIC_AUTH_CTRL, struct AuthCtrlData)
 
 #ifdef QOS_EXT_ENABLE
-#define ENHANCE_AUTH_CTRL_OPERATION \
-    _IOWR(AUTH_CTRL_IPC_MAGIC, ENHANCE_AUTH_CTRL, struct AuthCtrlData)
+#define ENHANCE_AUTH_CTRL_OPERATION                                            \
+  _IOWR(AUTH_CTRL_IPC_MAGIC, ENHANCE_AUTH_CTRL, struct AuthCtrlData)
 #endif
 
 /*
  * qos ctrl
  */
 enum class QosManipulateType {
-    QOS_APPLY = 1,
-    QOS_LEAVE,
-    QOS_GET,
-    QOS_MAX_NR,
+  QOS_APPLY = 1,
+  QOS_LEAVE,
+  QOS_GET,
+  QOS_MAX_NR,
 };
 
 struct QosCtrlData {
-    int pid;
-    unsigned int type;
-    unsigned int level;
-    int qos;
+  int pid;
+  unsigned int type;
+  unsigned int level;
+  int qos;
 #ifdef QOS_EXT_ENABLE
-    int qos;
-    int staticQos;
-    int dynamicQos;
-    bool tagSchedEnable = true;
+  int qos;
+  int staticQos;
+  int dynamicQos;
+  bool tagSchedEnable = true;
 #endif
 };
 
 struct QosPolicyData {
-    int nice;
-    int latencyNice;
-    int uclampMin;
-    int uclampMax;
-    int rtSchedPriority;
-    int policy;
+  int nice;
+  int latencyNice;
+  int uclampMin;
+  int uclampMax;
+  int rtSchedPriority;
+  int policy;
 };
 
 enum SchedPolicy {
-    SCHED_POLICY_OTHER = 0,
-    SCHED_POLICY_FIFO = 1,
-    SCHED_POLICY_RR = 2,
-    SCHED_POLICY_RT_EX = 0xFF,
+  SCHED_POLICY_OTHER = 0,
+  SCHED_POLICY_FIFO = 1,
+  SCHED_POLICY_RR = 2,
+  SCHED_POLICY_RT_EX = 0xFF,
 };
 
 enum QosPolicyType {
-    QOS_POLICY_DEFAULT = 1,
-    QOS_POLICY_SYSTEM_SERVER = 2,
-    QOS_POLICY_FRONT = 3,
-    QOS_POLICY_BACK = 4,
-    QOS_POLICY_FOCUS = 5,
-    QOS_POLICY_MAX_NR,
+  QOS_POLICY_DEFAULT = 1,
+  QOS_POLICY_SYSTEM_SERVER = 2,
+  QOS_POLICY_FRONT = 3,
+  QOS_POLICY_BACK = 4,
+  QOS_POLICY_FOCUS = 5,
+  QOS_POLICY_MAX_NR,
 };
 
-#define QOS_FLAG_NICE               0X01
-#define QOS_FLAG_LATENCY_NICE       0X02
-#define QOS_FLAG_UCLAMP             0x04
-#define QOS_FLAG_RT                 0x08
+#define QOS_FLAG_NICE 0X01
+#define QOS_FLAG_LATENCY_NICE 0X02
+#define QOS_FLAG_UCLAMP 0x04
+#define QOS_FLAG_RT 0x08
 
-#define QOS_FLAG_ALL    (QOS_FLAG_NICE          | \
-            QOS_FLAG_LATENCY_NICE       | \
-            QOS_FLAG_UCLAMP     | \
-            QOS_FLAG_RT)
+#define QOS_FLAG_ALL                                                           \
+  (QOS_FLAG_NICE | QOS_FLAG_LATENCY_NICE | QOS_FLAG_UCLAMP | QOS_FLAG_RT)
 
-#define SCHED_RESET_ON_FORK         0x40000000
+#define SCHED_RESET_ON_FORK 0x40000000
 
 struct QosPolicyDatas {
-    int policyType;
-    unsigned int policyFlag;
-    struct QosPolicyData policys[NR_QOS];
+  int policyType;
+  unsigned int policyFlag;
+  struct QosPolicyData policys[NR_QOS];
 };
 
-enum QosCtrlCmdid {
-    QOS_CTRL = 1,
-    QOS_POLICY = 2,
-    QOS_CTRL_MAX_NR
-};
+enum QosCtrlCmdid { QOS_CTRL = 1, QOS_POLICY = 2, QOS_CTRL_MAX_NR };
 
-#define QOS_CTRL_BASIC_OPERATION \
-    _IOWR(QOS_CTRL_IPC_MAGIC, QOS_CTRL, struct QosCtrlData)
-#define QOS_CTRL_POLICY_OPERATION \
-    _IOWR(QOS_CTRL_IPC_MAGIC, QOS_POLICY, struct QosPolicyDatas)
+#define QOS_CTRL_BASIC_OPERATION                                               \
+  _IOWR(QOS_CTRL_IPC_MAGIC, QOS_CTRL, struct QosCtrlData)
+#define QOS_CTRL_POLICY_OPERATION                                              \
+  _IOWR(QOS_CTRL_IPC_MAGIC, QOS_POLICY, struct QosPolicyDatas)
 
 /*
  * RTG
  */
-#define AF_RTG_ALL          0x1fff
-#define AF_RTG_DELEGATED    0x1fff
+#define AF_RTG_ALL 0x1fff
+#define AF_RTG_DELEGATED 0x1fff
 
 struct RtgEnableData {
-    int enable;
-    int len;
-    char *data;
+  int enable;
+  int len;
+  char *data;
 };
 
-#define CMD_ID_SET_ENABLE \
-    _IOWR(RTG_SCHED_IPC_MAGIC, SET_RTG_ENABLE, struct RtgEnableData)
+#define CMD_ID_SET_ENABLE                                                      \
+  _IOWR(RTG_SCHED_IPC_MAGIC, SET_RTG_ENABLE, struct RtgEnableData)
 
 /*
  * interface
@@ -181,7 +175,8 @@ int AuthEnable(unsigned int pid, unsigned int uaFlag, unsigned int status);
 int AuthPause(unsigned int pid);
 int AuthDelete(unsigned int pid);
 int AuthGet(unsigned int pid);
-int AuthSwitch(unsigned int pid, unsigned int rtgFlag, unsigned int qosFlag, unsigned int status);
+int AuthSwitch(unsigned int pid, unsigned int rtgFlag, unsigned int qosFlag,
+               unsigned int status);
 int AuthEnhance(unsigned int pid, bool enhanceStatus);
 int QosApply(unsigned int level);
 int QosApplyForOther(unsigned int level, int tid);

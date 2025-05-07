@@ -19,11 +19,12 @@
 #include <cstdint>
 #include <securec.h>
 
-#include "draw/paint.h"
+#include "get_object.h"
+
 #include "draw/brush.h"
+#include "draw/paint.h"
 #include "draw/pen.h"
 #include "effect/filter.h"
-#include "get_object.h"
 #include "utils/rect.h"
 
 namespace OHOS {
@@ -150,8 +151,10 @@ bool PaintFuzzTest003(const uint8_t* data, size_t size)
     paint.Reset();
     paint.Disable();
     Paint paintCopy = Paint(paint);
-    if (paint == paintCopy) {}
-    if (paint != paintCopy) {}
+    if (paint == paintCopy) {
+    }
+    if (paint != paintCopy) {
+    }
     return true;
 }
 

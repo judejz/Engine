@@ -27,68 +27,70 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-napi_value Close::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Close::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg || fd < 0) {
-        UniError(EINVAL).ThrowErr(env, "Invalid fd");
-        return nullptr;
-    }
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg || fd < 0) {
+    UniError(EINVAL).ThrowErr(env, "Invalid fd");
+    return nullptr;
+  }
 
-    if (close(fd) == -1) {
-        UniError(errno).ThrowErr(env);
-        return nullptr;
-    }
+  if (close(fd) == -1) {
+    UniError(errno).ThrowErr(env);
+    return nullptr;
+  }
 
-    return NVal::CreateUndefined(env).val_;
+  return NVal::CreateUndefined(env).val_;
 }
 
-napi_value Close::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Close::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
-    if (!resGetFirstArg || fd < 0) {
-        UniError(EINVAL).ThrowErr(env, "Invalid fd");
-        return nullptr;
-    }
+  auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
+  if (!resGetFirstArg || fd < 0) {
+    UniError(EINVAL).ThrowErr(env, "Invalid fd");
+    return nullptr;
+  }
 
-    auto cbExec = [fd = fd](napi_env env) -> UniError {
-        int ret = close(fd);
-        if (ret == -1) {
-            return UniError(errno);
-        } else {
-            return UniError(ERRNO_NOERR);
-        }
-    };
-
-    auto cbComplete = [](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        } else {
-            return NVal::CreateUndefined(env);
-        }
-    };
-
-    const string procedureName = "FileIOClose";
-    size_t argc = funcArg.GetArgc();
-    NVal thisVar(env, funcArg.GetThisVar());
-    if (argc == NARG_CNT::ONE) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbComplete).val_;
+  auto cbExec = [fd = fd](napi_env env) -> UniError {
+    int ret = close(fd);
+    if (ret == -1) {
+      return UniError(errno);
     } else {
-        NVal cb(env, funcArg[NARG_POS::SECOND]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbComplete).val_;
+      return UniError(ERRNO_NOERR);
     }
+  };
+
+  auto cbComplete = [](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    } else {
+      return NVal::CreateUndefined(env);
+    }
+  };
+
+  const string procedureName = "FileIOClose";
+  size_t argc = funcArg.GetArgc();
+  NVal thisVar(env, funcArg.GetThisVar());
+  if (argc == NARG_CNT::ONE) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbComplete)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::SECOND]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbComplete)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

@@ -17,9 +17,8 @@
 #define UTILS_INCLUDE_PROMISE_H
 
 #include <condition_variable>
-#include <thread>
-
 #include <refbase.h>
+#include <thread>
 
 namespace OHOS {
 template<class T>
@@ -30,17 +29,17 @@ public:
     virtual ~Promise() = default;
 
     virtual bool IsResolved() const;
-    virtual const T &Await();
-    virtual void Then(std::function<void(const T &t)> func);
-    virtual bool Resolve(const T &t);
+    virtual const T& Await();
+    virtual void Then(std::function<void(const T& t)> func);
+    virtual bool Resolve(const T& t);
 
 private:
     bool resolved = false;
     std::mutex mutex;
     std::condition_variable cv;
-    T value{};
+    T value {};
 
-    std::function<void(const T &t)> onComplete = nullptr;
+    std::function<void(const T& t)> onComplete = nullptr;
 };
 
 template<class T>
@@ -57,7 +56,7 @@ bool Promise<T>::IsResolved() const
 }
 
 template<class T>
-const T &Promise<T>::Await()
+const T& Promise<T>::Await()
 {
     if (resolved == false) {
         std::unique_lock<std::mutex> lock(mutex);
@@ -67,7 +66,7 @@ const T &Promise<T>::Await()
 }
 
 template<class T>
-void Promise<T>::Then(std::function<void(const T &t)> func)
+void Promise<T>::Then(std::function<void(const T& t)> func)
 {
     std::unique_lock<std::mutex> lock(mutex);
     if (resolved == false) {
@@ -78,7 +77,7 @@ void Promise<T>::Then(std::function<void(const T &t)> func)
 }
 
 template<class T>
-bool Promise<T>::Resolve(const T &t)
+bool Promise<T>::Resolve(const T& t)
 {
     if (resolved == false) {
         std::unique_lock<std::mutex> lock(mutex);

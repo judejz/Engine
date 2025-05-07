@@ -16,42 +16,43 @@
 #ifndef AUDIO_INTERRUPT_TEST_H
 #define AUDIO_INTERRUPT_TEST_H
 
-#include <cstdint>
-#include <cstdio>
-#include <thread>
-#include <memory>
 #include "audio_info.h"
 #include "audio_renderer.h"
+#include <cstdint>
+#include <cstdio>
+#include <memory>
+#include <thread>
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioInterruptTest : public AudioRendererCallback, public std::enable_shared_from_this<AudioInterruptTest> {
+class AudioInterruptTest
+    : public AudioRendererCallback,
+      public std::enable_shared_from_this<AudioInterruptTest> {
 public:
-    std::shared_ptr<AudioInterruptTest> GetPtr()
-    {
-        return shared_from_this();
-    }
+  std::shared_ptr<AudioInterruptTest> GetPtr() { return shared_from_this(); }
 
-    int32_t TestPlayback();
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
-    void OnStateChange(const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType) override;
-    void SaveStreamInfo(ContentType contentType, StreamUsage streamUsage);
-    FILE *wavFile_ = nullptr;
+  int32_t TestPlayback();
+  void OnInterrupt(const InterruptEvent &interruptEvent) override;
+  void OnStateChange(const RendererState state, const StateChangeCmdType
+                     __attribute__((unused)) cmdType) override;
+  void SaveStreamInfo(ContentType contentType, StreamUsage streamUsage);
+  FILE *wavFile_ = nullptr;
+
 private:
-    bool InitRender();
-    bool StartRender();
-    bool GetBufferLen(size_t &bufferLen) const;
-    void WriteBuffer();
-    AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat);
+  bool InitRender();
+  bool StartRender();
+  bool GetBufferLen(size_t &bufferLen) const;
+  void WriteBuffer();
+  AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat);
 
-    std::unique_ptr<AudioRenderer> audioRenderer_ = nullptr;
-    bool isRenderPaused_ = false;
-    bool isStopInProgress_ = false;
-    bool isRenderStopped_ = false;
-    bool isRenderingCompleted_ = false;
-    std::unique_ptr<std::thread> writeThread_ = nullptr;
-    ContentType contentType_ = ContentType::CONTENT_TYPE_MUSIC;
-    StreamUsage streamUsage_ = StreamUsage::STREAM_USAGE_MEDIA;
+  std::unique_ptr<AudioRenderer> audioRenderer_ = nullptr;
+  bool isRenderPaused_ = false;
+  bool isStopInProgress_ = false;
+  bool isRenderStopped_ = false;
+  bool isRenderingCompleted_ = false;
+  std::unique_ptr<std::thread> writeThread_ = nullptr;
+  ContentType contentType_ = ContentType::CONTENT_TYPE_MUSIC;
+  StreamUsage streamUsage_ = StreamUsage::STREAM_USAGE_MEDIA;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -290,15 +290,13 @@ void MountBackButton(const RefPtr<TitleBarNode>& hostNode)
         backButtonNode->SetJSViewActive(hideBackButton ? false : true);
 
         // set navigation titleBar backButton inspectorId
-        NavigationTitleUtil::SetInnerChildId(backButtonNode, NG::NAV_FIELD,
-            backButtonNode->GetTag(), "Back", parentId);
+        NavigationTitleUtil::SetInnerChildId(backButtonNode, NG::NAV_FIELD, backButtonNode->GetTag(), "Back", parentId);
         backButtonNode->MarkModifyDone();
         return;
     }
 
     // set navdestination titleBar backButton inspectorId
-    NavigationTitleUtil::SetInnerChildId(backButtonNode, NG::DES_FIELD,
-        backButtonNode->GetTag(), "Back", parentId);
+    NavigationTitleUtil::SetInnerChildId(backButtonNode, NG::DES_FIELD, backButtonNode->GetTag(), "Back", parentId);
     if (!titleBarLayoutProperty->HasNoPixMap()) {
         if (parentType == TitleBarParentType::NAV_DESTINATION) {
             HandleDefaultIconForNavDestination(hostNode, backButtonIconNode);
@@ -412,8 +410,8 @@ void TitleBarPattern::UpdateNavBarTitleProperty(const RefPtr<TitleBarNode>& host
         maxFontSize = theme->GetMainTitleFontSizeL();
         miniTitleFontSize = theme->GetMainTitleFontSizeM();
         miniTitleFontSizeMin = theme->GetMainTitleFontSizeS();
-        textHeightAdaptivePolicy = hostNode->GetSubtitle() ? TextHeightAdaptivePolicy::MAX_LINES_FIRST :
-            TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST;
+        textHeightAdaptivePolicy = hostNode->GetSubtitle() ? TextHeightAdaptivePolicy::MAX_LINES_FIRST
+                                                           : TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST;
     }
     if (titleMode == NavigationTitleMode::MINI) {
         if (titleBarLayoutProperty->HasHideBackButton() && titleBarLayoutProperty->GetHideBackButtonValue()) {
@@ -469,8 +467,7 @@ void TitleBarPattern::UpdateNavDesTitleProperty(const RefPtr<TitleBarNode>& host
     }
     // if navdestination titleBar main title is not custom, set inspectorId
     std::string parentId = hostNode->GetInnerParentId();
-    NavigationTitleUtil::SetInnerChildId(titleNode, NG::DES_FIELD, titleNode->GetTag(),
-        "MainTitle", parentId);
+    NavigationTitleUtil::SetInnerChildId(titleNode, NG::DES_FIELD, titleNode->GetTag(), "MainTitle", parentId);
 }
 
 void TitleBarPattern::MountTitle(const RefPtr<TitleBarNode>& hostNode)
@@ -658,8 +655,9 @@ float TitleBarPattern::GetSubtitleOpacity()
 {
     auto titleBarHeightDiff = maxTitleBarHeight_ - static_cast<float>(SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx());
     opacityRatio_ = 1.0f / titleBarHeightDiff;
-    auto tempOpacity = static_cast<float>((GetTempTitleBarHeight() -
-        static_cast<float>(SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())) * opacityRatio_ + 0.0f);
+    auto tempOpacity = static_cast<float>(
+        (GetTempTitleBarHeight() - static_cast<float>(SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())) * opacityRatio_ +
+        0.0f);
     return tempOpacity;
 }
 
@@ -679,7 +677,8 @@ Dimension TitleBarPattern::GetFontSize(float offset)
     if (!NearZero(titleBarHeightDiff)) {
         fontSizeRatio_ = titleFontSizeDiff.Value() / titleBarHeightDiff;
     }
-    auto tempFontSize = titleM.Value() +
+    auto tempFontSize =
+        titleM.Value() +
         (titleBarHeight - static_cast<float>(SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())) * fontSizeRatio_;
     if (GreatNotEqual(tempFontSize, titleL.Value())) {
         tempFontSize = titleL.Value();
@@ -737,7 +736,8 @@ void TitleBarPattern::SpringAnimation(float startPos, float endPos)
             if (pipeline) {
                 pipeline->FlushUITasks();
             }
-        }, [weakPattern = AceType::WeakClaim(this)]() {
+        },
+        [weakPattern = AceType::WeakClaim(this)]() {
             auto pattern = weakPattern.Upgrade();
             CHECK_NULL_VOID(pattern);
             pattern->CleanSpringAnimation();
@@ -805,7 +805,8 @@ void TitleBarPattern::AnimateTo(float offset)
             if (pipeline) {
                 pipeline->FlushUITasks();
             }
-        }, [weakPattern = AceType::WeakClaim(this)]() {
+        },
+        [weakPattern = AceType::WeakClaim(this)]() {
             auto pattern = weakPattern.Upgrade();
             CHECK_NULL_VOID(pattern);
             pattern->CleanAnimation();
@@ -849,8 +850,8 @@ void TitleBarPattern::SetTempTitleOffsetY()
 void TitleBarPattern::SetTempSubTitleOffsetY()
 {
     if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        tempSubTitleOffsetY_ = tempTitleOffsetY_ + GetTitleHeight() +
-            static_cast<float>(titleSpaceVertical_.ConvertToPx());
+        tempSubTitleOffsetY_ =
+            tempTitleOffsetY_ + GetTitleHeight() + static_cast<float>(titleSpaceVertical_.ConvertToPx());
     } else {
         tempSubTitleOffsetY_ = tempTitleOffsetY_ + GetTitleHeight();
     }

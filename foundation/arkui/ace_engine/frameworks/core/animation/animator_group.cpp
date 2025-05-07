@@ -32,11 +32,11 @@ void AnimatorGroup::AddAnimator(const RefPtr<Animator>& animator)
     if (animator) {
         if (animators_.find(animator) == animators_.end()) {
             BaseId::IdType id = animator->AddStopListener([weak = WeakClaim(this), animator] {
-                                    auto animatorGroup = weak.Upgrade();
-                                    if (animatorGroup) {
-                                        animatorGroup->OnAnimatorStop(animator);
-                                    }
-                                });
+                auto animatorGroup = weak.Upgrade();
+                if (animatorGroup) {
+                    animatorGroup->OnAnimatorStop(animator);
+                }
+            });
             animators_.emplace(animator, id);
         }
     }

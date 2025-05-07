@@ -16,31 +16,33 @@
 #ifndef CODEABILITY_SINGLETON_H
 #define CODEABILITY_SINGLETON_H
 
-#include <mutex>
-#include <unordered_map>
-#include <optional>
+#include "avcodec_codec_name.h"
 #include "avcodec_info.h"
 #include "codeclist_utils.h"
-#include "avcodec_codec_name.h"
+#include <mutex>
+#include <optional>
+#include <unordered_map>
 
 namespace OHOS {
 namespace MediaAVCodec {
-class __attribute__((visibility("default"))) CodecAbilitySingleton : public NoCopyable {
+class __attribute__((visibility("default"))) CodecAbilitySingleton
+    : public NoCopyable {
 public:
-    ~CodecAbilitySingleton();
-    static CodecAbilitySingleton &GetInstance();
-    void RegisterCapabilityArray(std::vector<CapabilityData> &capaArray, CodecType codecType);
-    std::vector<CapabilityData> GetCapabilityArray();
-    std::optional<CapabilityData> GetCapabilityByName(const std::string &name);
-    std::unordered_map<std::string, CodecType> GetNameCodecTypeMap();
-    std::unordered_map<std::string, std::vector<size_t>> GetMimeCapIdxMap();
+  ~CodecAbilitySingleton();
+  static CodecAbilitySingleton &GetInstance();
+  void RegisterCapabilityArray(std::vector<CapabilityData> &capaArray,
+                               CodecType codecType);
+  std::vector<CapabilityData> GetCapabilityArray();
+  std::optional<CapabilityData> GetCapabilityByName(const std::string &name);
+  std::unordered_map<std::string, CodecType> GetNameCodecTypeMap();
+  std::unordered_map<std::string, std::vector<size_t>> GetMimeCapIdxMap();
 
 private:
-    CodecAbilitySingleton();
-    std::vector<CapabilityData> capabilityDataArray_;
-    std::unordered_map<std::string, std::vector<size_t>> mimeCapIdxMap_;
-    std::unordered_map<std::string, CodecType> nameCodecTypeMap_;
-    std::mutex mutex_;
+  CodecAbilitySingleton();
+  std::vector<CapabilityData> capabilityDataArray_;
+  std::unordered_map<std::string, std::vector<size_t>> mimeCapIdxMap_;
+  std::unordered_map<std::string, CodecType> nameCodecTypeMap_;
+  std::mutex mutex_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -17,118 +17,136 @@
 #define SQLITE_SINGLE_VER_STORAGE_ENGINE_H
 
 #include "macro_utils.h"
-#include "sqlite_storage_engine.h"
 #include "sqlite_single_ver_storage_executor.h"
+#include "sqlite_storage_engine.h"
 
 namespace DistributedDB {
 enum class SQLiteGeneralNSNotificationEventType {
-    SQLITE_GENERAL_NS_PUT_EVENT = 0x01,
-    SQLITE_GENERAL_NS_SYNC_EVENT = 0x02,
-    SQLITE_GENERAL_NS_LOCAL_PUT_EVENT = 0x04,
-    SQLITE_GENERAL_CONFLICT_EVENT = 0x08, // Conflict event
-    SQLITE_GENERAL_FINISH_MIGRATE_EVENT = 0x10, // Only trigger sync event
+  SQLITE_GENERAL_NS_PUT_EVENT = 0x01,
+  SQLITE_GENERAL_NS_SYNC_EVENT = 0x02,
+  SQLITE_GENERAL_NS_LOCAL_PUT_EVENT = 0x04,
+  SQLITE_GENERAL_CONFLICT_EVENT = 0x08,       // Conflict event
+  SQLITE_GENERAL_FINISH_MIGRATE_EVENT = 0x10, // Only trigger sync event
 };
 enum class SQLiteGeneralNSConflictType {
-    SQLITE_GENERAL_NS_FOREIGN_KEY_ONLY = 0x01, // sync conflict for same origin dev
-    SQLITE_GENERAL_NS_FOREIGN_KEY_ORIG = 0x02, // sync conflict for different origin dev
-    SQLITE_GENERAL_NS_NATIVE_ALL = 0x0c, // native conflict.
+  SQLITE_GENERAL_NS_FOREIGN_KEY_ONLY =
+      0x01, // sync conflict for same origin dev
+  SQLITE_GENERAL_NS_FOREIGN_KEY_ORIG =
+      0x02,                            // sync conflict for different origin dev
+  SQLITE_GENERAL_NS_NATIVE_ALL = 0x0c, // native conflict.
 };
 class SQLiteSingleVerStorageEngine : public SQLiteStorageEngine {
 public:
-    SQLiteSingleVerStorageEngine();
-    ~SQLiteSingleVerStorageEngine() override;
+  SQLiteSingleVerStorageEngine();
+  ~SQLiteSingleVerStorageEngine() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerStorageEngine);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerStorageEngine);
 
-    void IncreaseCacheRecordVersion() override;
-    uint64_t GetCacheRecordVersion() const override;
-    uint64_t GetAndIncreaseCacheRecordVersion() override;
+  void IncreaseCacheRecordVersion() override;
+  uint64_t GetCacheRecordVersion() const override;
+  uint64_t GetAndIncreaseCacheRecordVersion() override;
 
-    int ExecuteMigrate() override;
-    bool IsEngineCorrupted() const override;
+  int ExecuteMigrate() override;
+  bool IsEngineCorrupted() const override;
 
-    const SecurityOption &GetSecurityOption() const
-    {
-        return option_.securityOpt;
-    }
+  const SecurityOption &GetSecurityOption() const {
+    return option_.securityOpt;
+  }
 
-    void SetNeedUpdateSecOption(bool flag)
-    {
-        isNeedUpdateSecOpt_ = flag;
-    }
+  void SetNeedUpdateSecOption(bool flag) { isNeedUpdateSecOpt_ = flag; }
 
-    void CacheSubscribe(const std::string &subscribeId, const QueryObject &query);
+  void CacheSubscribe(const std::string &subscribeId, const QueryObject &query);
 
-    int UpgradeLocalMetaData();
+  int UpgradeLocalMetaData();
 
 protected:
-    virtual StorageExecutor *NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite, bool isMemDb) override;
+  virtual StorageExecutor *NewSQLiteStorageExecutor(sqlite3 *dbHandle,
+                                                    bool isWrite,
+                                                    bool isMemDb) override;
 
-    int Upgrade(sqlite3 *db) override;
+  int Upgrade(sqlite3 *db) override;
 
-    int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
+  int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
 
-    ExecutorState executorState_;
+  ExecutorState executorState_;
 
 private:
-    // For executor.
-    int PreCreateExecutor(bool isWrite);
-    int EndCreateExecutor(bool isWrite);
-    int ReInit() override;
-    int ReleaseExecutor(SQLiteSingleVerStorageExecutor *&handle);
-    int ReleaseHandleTransiently(SQLiteSingleVerStorageExecutor *&handle, uint64_t idleTime,
-        NotifyMigrateSyncData &syncData);
+  // For executor.
+  int PreCreateExecutor(bool isWrite);
+  int EndCreateExecutor(bool isWrite);
+  int ReInit() override;
+  int ReleaseExecutor(SQLiteSingleVerStorageExecutor *&handle);
+  int ReleaseHandleTransiently(SQLiteSingleVerStorageExecutor *&handle,
+                               uint64_t idleTime,
+                               NotifyMigrateSyncData &syncData);
 
-    // For migrate.
-    int MigrateLocalData(SQLiteSingleVerStorageExecutor *handle) const;
-    int MigrateSyncDataByVersion(SQLiteSingleVerStorageExecutor *&handle,
-        NotifyMigrateSyncData &syncData, uint64_t &curMigrateVer);
-    int MigrateSyncData(SQLiteSingleVerStorageExecutor *&handle, bool &isNeedTriggerSync);
-    int FinishMigrateData(SQLiteSingleVerStorageExecutor *&handle, EngineState stateBeforeMigrate);
-    int InitExecuteMigrate(SQLiteSingleVerStorageExecutor *handle, EngineState preMigrateState);
-    void EndMigrate(SQLiteSingleVerStorageExecutor *&handle, EngineState stateBeforeMigrate, int errCode,
-        bool isNeedTriggerSync);
-    void ResetCacheRecordVersion();
-    int EraseDeviceWaterMark(SQLiteSingleVerStorageExecutor *&handle, const std::vector<DataItem> &dataItems);
-    int EraseDeviceWaterMark(const std::set<std::string> &removeDevices, bool isNeedHash);
-    int GetRemoveDataDevices(SQLiteSingleVerStorageExecutor *handle, const DataItem &item,
-        std::set<std::string> &removeDevices, bool &isNeedHash) const;
+  // For migrate.
+  int MigrateLocalData(SQLiteSingleVerStorageExecutor *handle) const;
+  int MigrateSyncDataByVersion(SQLiteSingleVerStorageExecutor *&handle,
+                               NotifyMigrateSyncData &syncData,
+                               uint64_t &curMigrateVer);
+  int MigrateSyncData(SQLiteSingleVerStorageExecutor *&handle,
+                      bool &isNeedTriggerSync);
+  int FinishMigrateData(SQLiteSingleVerStorageExecutor *&handle,
+                        EngineState stateBeforeMigrate);
+  int InitExecuteMigrate(SQLiteSingleVerStorageExecutor *handle,
+                         EngineState preMigrateState);
+  void EndMigrate(SQLiteSingleVerStorageExecutor *&handle,
+                  EngineState stateBeforeMigrate, int errCode,
+                  bool isNeedTriggerSync);
+  void ResetCacheRecordVersion();
+  int EraseDeviceWaterMark(SQLiteSingleVerStorageExecutor *&handle,
+                           const std::vector<DataItem> &dataItems);
+  int EraseDeviceWaterMark(const std::set<std::string> &removeDevices,
+                           bool isNeedHash);
+  int GetRemoveDataDevices(SQLiteSingleVerStorageExecutor *handle,
+                           const DataItem &item,
+                           std::set<std::string> &removeDevices,
+                           bool &isNeedHash) const;
 
-    // For db.
-    int TryToOpenMainDatabase(bool isWrite, sqlite3 *&db);
-    int GetCacheDbHandle(sqlite3 *&db);
-    int GetDbHandle(bool isWrite, const SecurityOption &secOpt, sqlite3 *&dbHandle);
-    int AttachMetaDatabase(sqlite3 *dbHandle, const OpenDbProperties &option) const;
-    int AttachMainDbAndCacheDb(SQLiteSingleVerStorageExecutor *handle, EngineState stateBeforeMigrate);
-    int AttachMainDbAndCacheDb(sqlite3 *dbHandle, EngineState stateBeforeMigrate) const;
-    void RegisterFunctionIfNeed(sqlite3 *dbHandle) const;
-    int TryAttachMetaDb(sqlite3 *&dbHandle, bool &isAttachMeta);
+  // For db.
+  int TryToOpenMainDatabase(bool isWrite, sqlite3 *&db);
+  int GetCacheDbHandle(sqlite3 *&db);
+  int GetDbHandle(bool isWrite, const SecurityOption &secOpt,
+                  sqlite3 *&dbHandle);
+  int AttachMetaDatabase(sqlite3 *dbHandle,
+                         const OpenDbProperties &option) const;
+  int AttachMainDbAndCacheDb(SQLiteSingleVerStorageExecutor *handle,
+                             EngineState stateBeforeMigrate);
+  int AttachMainDbAndCacheDb(sqlite3 *dbHandle,
+                             EngineState stateBeforeMigrate) const;
+  void RegisterFunctionIfNeed(sqlite3 *dbHandle) const;
+  int TryAttachMetaDb(sqlite3 *&dbHandle, bool &isAttachMeta);
 
-    // For secOpt.
-    int CreateNewDirsAndSetSecOpt() const;
-    void CheckDatabaseSecOpt(const SecurityOption &secOption) const;
-    int GetExistedSecOption(SecurityOption &secOption) const;
+  // For secOpt.
+  int CreateNewDirsAndSetSecOpt() const;
+  void CheckDatabaseSecOpt(const SecurityOption &secOption) const;
+  int GetExistedSecOption(SecurityOption &secOption) const;
 
-    void ClearCorruptedFlag() override;
+  void ClearCorruptedFlag() override;
 
-    // For commit notify.
-    void CommitAndReleaseNotifyData(SingleVerNaturalStoreCommitNotifyData *&committedData, int eventType) const;
-    void InitConflictNotifiedFlag(SingleVerNaturalStoreCommitNotifyData *&committedData) const;
-    void CommitNotifyForMigrateCache(NotifyMigrateSyncData &syncData) const;
+  // For commit notify.
+  void CommitAndReleaseNotifyData(
+      SingleVerNaturalStoreCommitNotifyData *&committedData,
+      int eventType) const;
+  void InitConflictNotifiedFlag(
+      SingleVerNaturalStoreCommitNotifyData *&committedData) const;
+  void CommitNotifyForMigrateCache(NotifyMigrateSyncData &syncData) const;
 
-    // For subscribe
-    int AddSubscribeToMainDBInMigrate();
+  // For subscribe
+  int AddSubscribeToMainDBInMigrate();
 
-    bool IsUseExistedSecOption(const SecurityOption &existedSecOpt, const SecurityOption &openSecOpt);
+  bool IsUseExistedSecOption(const SecurityOption &existedSecOpt,
+                             const SecurityOption &openSecOpt);
 
-    mutable std::mutex migrateLock_;
-    std::atomic<uint64_t> cacheRecordVersion_;
-    bool isCorrupted_;
-    bool isNeedUpdateSecOpt_; // update the option_
+  mutable std::mutex migrateLock_;
+  std::atomic<uint64_t> cacheRecordVersion_;
+  bool isCorrupted_;
+  bool isNeedUpdateSecOpt_; // update the option_
 
-    std::mutex subscribeMutex_;
-    std::map<std::string, QueryObject> subscribeQuery_;
+  std::mutex subscribeMutex_;
+  std::map<std::string, QueryObject> subscribeQuery_;
 };
 } // namespace DistributedDB
 

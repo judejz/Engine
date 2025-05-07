@@ -16,37 +16,39 @@
 #ifndef PLUGINS_COMPONENT_PLATFORMVIEW_RESOURCE_PLATFORM_VIEW_DELEGATE_H
 #define PLUGINS_COMPONENT_PLATFORMVIEW_RESOURCE_PLATFORM_VIEW_DELEGATE_H
 
-#include "platform_view_resource.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/size_t.h"
 #include "base/geometry/size.h"
 #include "core/common/platform_res_register.h"
 #include "core/pipeline/pipeline_base.h"
+#include "platform_view_resource.h"
 
 namespace OHOS::Ace {
 class ACE_EXPORT PlatformViewDelegate : public PlatformViewResource {
-    DECLARE_ACE_TYPE(PlatformViewDelegate, PlatformViewResource);
+  DECLARE_ACE_TYPE(PlatformViewDelegate, PlatformViewResource);
+
 public:
-    PlatformViewDelegate(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : PlatformViewResource("platformview", context, std::move(onError)) {}
-    ~PlatformViewDelegate() override;
+  PlatformViewDelegate(const WeakPtr<PipelineBase> &context,
+                       ErrorCallback &&onError)
+      : PlatformViewResource("platformview", context, std::move(onError)) {}
+  ~PlatformViewDelegate() override;
 
-    void Create(const std::string& viewTag);
-    void CreatePlatformView(const std::string& viewTag);
-    void RegisterPlatformViewTexture(int64_t textureId, std::string& viewTag);
-    void UpdatePlatformViewLayout(const NG::SizeF& drawSize, const NG::OffsetF& offset);
-    void HandleTouchDown(const NG::OffsetF& offset);
-    void HandleTouchUp(const NG::OffsetF& offset);
-    void HandleTouchMove(const NG::OffsetF& offset);
-    void HandleTouchCancel(const NG::OffsetF& offset);
-    void Dispose();
+  void Create(const std::string &viewTag);
+  void CreatePlatformView(const std::string &viewTag);
+  void RegisterPlatformViewTexture(int64_t textureId, std::string &viewTag);
+  void UpdatePlatformViewLayout(const NG::SizeF &drawSize,
+                                const NG::OffsetF &offset);
+  void HandleTouchDown(const NG::OffsetF &offset);
+  void HandleTouchUp(const NG::OffsetF &offset);
+  void HandleTouchMove(const NG::OffsetF &offset);
+  void HandleTouchCancel(const NG::OffsetF &offset);
+  void Dispose();
 
-    void SetPlatformViewReadyCallback(std::function<void()>&& callback)
-    {
-        onPlatformViewReady_ = std::move(callback);
-    }
+  void SetPlatformViewReadyCallback(std::function<void()> &&callback) {
+    onPlatformViewReady_ = std::move(callback);
+  }
 
-    std::function<void()> onPlatformViewReady_;
+  std::function<void()> onPlatformViewReady_;
 };
 } // namespace OHOS::Ace
 

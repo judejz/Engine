@@ -19,18 +19,19 @@
 #include <optional>
 #include <string>
 
+#include "cj_animate_param_ffi.h"
+#include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/cppview/native_view.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components/dialog/dialog_component.h"
 #include "core/components_ng/pattern/dialog/custom_dialog_controller_model.h"
-#include "ffi_remote_data.h"
-#include "cj_animate_param_ffi.h"
 
 extern "C" {
 struct NativeCustomDialogControllerOptions {
-    void(*cancel)();
+    void (*cancel)();
     bool autoCancel;
     int32_t alignment;
     NativeOffset offset;
@@ -47,7 +48,7 @@ struct NativeCustomDialogControllerOptions {
 
 CJ_EXPORT int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options);
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerBindView(int64_t controllerId, int64_t nativeViewId);
-CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, void(*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerOpen(int64_t id);
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerClose(int64_t id);
 }
@@ -74,7 +75,6 @@ public:
     };
 
 private:
-
     NativeView* ownerView_ = nullptr;
     bool isShown_ = false;
     bool pending_ = false;

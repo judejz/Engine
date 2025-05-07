@@ -21,11 +21,11 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface iOSINTLPlugin : NSObject
-+(instancetype)shareinstance;
--(bool)is24HourClock;
--(NSString*)getSystemLocale;
--(NSString*)getSystemTimezone;
--(NSString*)getDeviceType;
++ (instancetype)shareinstance;
+- (bool)is24HourClock;
+- (NSString *)getSystemLocale;
+- (NSString *)getSystemTimezone;
+- (NSString *)getDeviceType;
 @end
 
 NS_ASSUME_NONNULL_END

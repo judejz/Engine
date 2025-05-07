@@ -15,6 +15,8 @@
 #include "gtest/gtest.h"
 #define private public
 #define protected public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "base/geometry/dimension.h"
 #include "core/components/checkable/checkable_theme.h"
 #include "core/components/toggle/toggle_theme.h"
@@ -31,7 +33,6 @@
 #include "core/components_ng/pattern/toggle/switch_pattern.h"
 #include "core/components_ng/pattern/toggle/toggle_model.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -277,12 +278,11 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg006, Test
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -325,12 +325,11 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg007, Test
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -373,12 +372,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg008, Test
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -421,12 +420,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg009, Test
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -469,12 +468,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg010, Test
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -517,12 +516,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg011, Test
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -565,12 +564,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg012, Test
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -605,12 +604,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg013, Test
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -645,12 +644,12 @@ HWTEST_F(ToggleContentModifierAddTestNg, ToggleContentModifierAddTestNg014, Test
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](ToggleConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(IS_ON, config.isOn_);
-                EXPECT_EQ(IS_ON, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(IS_ON, config.isOn_);
+        EXPECT_EQ(IS_ON, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */

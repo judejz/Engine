@@ -15,8 +15,8 @@
 
 #include "gtest/gtest.h"
 
-#include "ui/rs_effect_node.h"
 #include "transaction/rs_transaction_proxy.h"
+#include "ui/rs_effect_node.h"
 
 using namespace testing;
 using namespace testing::ext;

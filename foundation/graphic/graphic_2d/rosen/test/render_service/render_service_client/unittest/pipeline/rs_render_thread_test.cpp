@@ -14,12 +14,12 @@
  */
 #include "gtest/gtest.h"
 #include "limit_number.h"
+#include "rs_frame_report.h"
 
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_render_thread.h"
-#include "transaction/rs_transaction_data.h"
-#include "rs_frame_report.h"
 #include "pipeline/rs_root_render_node.h"
+#include "transaction/rs_transaction_data.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -150,7 +150,7 @@ HWTEST_F(RSRenderThreadTest, GetTid001, TestSize.Level1)
 HWTEST_F(RSRenderThreadTest, OnVsync001, TestSize.Level1)
 {
     uint64_t timestamp = 123456; // for test
-    uint64_t frameCount = 1; // for test
+    uint64_t frameCount = 1;     // for test
     RSRenderThread::Instance().activeWindowCnt_ = 1;
     RSRenderThread::Instance().OnVsync(timestamp, frameCount);
     EXPECT_TRUE(RSRenderThread::Instance().activeWindowCnt_);
@@ -183,7 +183,7 @@ HWTEST_F(RSRenderThreadTest, ProcessCommands001, TestSize.Level1)
     RSRenderThread::Instance().ProcessCommands();
     EXPECT_NE(RSRenderThread::Instance().cmds_.empty(), false);
 
-    RSRenderThread::Instance().commandTimestamp_ = 1; // for test
+    RSRenderThread::Instance().commandTimestamp_ = 1;     // for test
     RSRenderThread::Instance().timestamp_ = 17666669 * 2; // for test
     RSRenderThread::Instance().ProcessCommands();
     EXPECT_NE(RSRenderThread::Instance().cmds_.empty(), false);
@@ -203,7 +203,7 @@ HWTEST_F(RSRenderThreadTest, Animate001, TestSize.Level1)
     RSRenderThread::Instance().Animate(timestamp);
     EXPECT_TRUE(RSRenderThread::Instance().context_ != nullptr);
 
-    NodeId id = 1; // for test
+    NodeId id = 1;  // for test
     NodeId tid = 1; // for test
     auto render = std::make_shared<RSRenderNode>(id);
     RSRenderThread::Instance().context_->animatingNodeList_[id] = render;
@@ -338,15 +338,11 @@ HWTEST_F(RSRenderThreadTest, PostPreTask, TestSize.Level1)
 HWTEST_F(RSRenderThreadTest, StartTest, TestSize.Level1)
 {
     RSRenderThread::Instance().thread_ = nullptr;
-    std::thread wakeUpThread([&]() {
-        RSRenderThread::Instance().Start();
-    });
+    std::thread wakeUpThread([&]() { RSRenderThread::Instance().Start(); });
     wakeUpThread.join();
     EXPECT_TRUE(RSRenderThread::Instance().thread_);
 
-    std::thread wakeUpThreadStart([&]() {
-        RSRenderThread::Instance().Start();
-    });
+    std::thread wakeUpThreadStart([&]() { RSRenderThread::Instance().Start(); });
     wakeUpThreadStart.join();
     EXPECT_TRUE(RSRenderThread::Instance().thread_);
 }

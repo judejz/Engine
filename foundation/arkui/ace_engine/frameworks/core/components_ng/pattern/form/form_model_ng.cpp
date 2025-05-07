@@ -21,12 +21,12 @@
 #include "base/geometry/dimension.h"
 #include "base/utils/utils.h"
 #include "core/common/form_manager.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/form/form_layout_property.h"
 #include "core/components_ng/pattern/form/form_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "core/components/common/layout/constants.h"
 
 namespace OHOS::Ace::NG {
 void FormModelNG::Create(const RequestFormInfo& formInfo)
@@ -34,8 +34,8 @@ void FormModelNG::Create(const RequestFormInfo& formInfo)
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FORM_ETS_TAG, nodeId);
-    auto frameNode = FormNode::GetOrCreateFormNode(
-        V2::FORM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FormPattern>(); });
+    auto frameNode =
+        FormNode::GetOrCreateFormNode(V2::FORM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FormPattern>(); });
     stack->Push(frameNode);
 
     ACE_UPDATE_LAYOUT_PROPERTY(FormLayoutProperty, RequestFormInfo, formInfo);
@@ -126,8 +126,8 @@ void FormModelNG::SetModuleName(const std::string& moduleName)
     property->UpdateRequestFormInfo(formInfo);
 }
 
-int32_t FormModelNG::RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-    const std::string& formBindingDataStr, std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
+int32_t FormModelNG::RequestPublishFormWithSnapshot(const AAFwk::Want& want, const std::string& formBindingDataStr,
+    std::function<void(int32_t, int64_t&, std::string&)> numCallBack)
 {
     auto formUtils = FormManager::GetInstance().GetFormUtils();
     CHECK_NULL_RETURN(formUtils, -1);

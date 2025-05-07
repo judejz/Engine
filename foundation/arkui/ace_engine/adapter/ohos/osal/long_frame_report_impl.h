@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_LONG_FRAME_REPORT_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_LONG_FRAME_REPORT_IMPL_H
 
-#include "base/longframe/long_frame_report.h"
 #include "ffrt_inner.h"
+
+#include "base/longframe/long_frame_report.h"
 
 namespace OHOS::Ace {
 class LongFrameReportImpl {
@@ -33,4 +34,3 @@ private:
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_LONG_FRAME_REPORT_IMPL_H
-

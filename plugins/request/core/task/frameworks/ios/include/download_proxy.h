@@ -16,57 +16,59 @@
 #ifndef PLUGINS_REQUEST_DOWNLOAD_PROXY_H
 #define PLUGINS_REQUEST_DOWNLOAD_PROXY_H
 
-#include "i_task_adp.h"
-#include "constant.h"
 #import "OHNetworkKit.h"
+#include "constant.h"
+#include "i_task_adp.h"
 #import "ios_net_monitor.h"
 
 namespace OHOS::Plugin::Request {
 class DownloadProxy final : public ITaskAdp, public IosNetMonitorObserver {
 public:
-    DownloadProxy(int64_t taskId, const Config &config, OnRequestCallback callback);
-    virtual ~DownloadProxy();
+  DownloadProxy(int64_t taskId, const Config &config,
+                OnRequestCallback callback);
+  virtual ~DownloadProxy();
 
-    int32_t Start(int64_t taskId) override;
-    int32_t Pause(int64_t taskId) override;
-    int32_t Resume(int64_t taskId) override;
-    int32_t Stop(int64_t taskId) override;
+  int32_t Start(int64_t taskId) override;
+  int32_t Pause(int64_t taskId) override;
+  int32_t Resume(int64_t taskId) override;
+  int32_t Stop(int64_t taskId) override;
 
 public:
-    // IosNetMonitorObserver
-    void NetworkStatusChanged(NetworkType netType) override;
+  // IosNetMonitorObserver
+  void NetworkStatusChanged(NetworkType netType) override;
 
 private:
-    void ReachableViaWiFi();
-    void ReachableViaWWAN();
-    void NotReachable();
+  void ReachableViaWiFi();
+  void ReachableViaWWAN();
+  void NotReachable();
 
 private:
-    void InitTaskInfo(const Config &config, TaskInfo &info);
-    void PushNotification(BOOL isFailed);
-    void CompletionHandler(NSURLResponse *response, NSURL *filePath, NSError *error);
-    void PushNotification(NSString *fileName, NSValue *result);
-    void ReportMimeType(NSURLResponse *response);
-    void OnCompletedCallback();
-    void OnProgressCallback(NSProgress *downloadProgress);
-    void OnFailedCallback();
-    void OnPauseCallback();
-    bool CheckUrl(const std::string &strUrl);
-    void SetSizes(int64_t fileSize);
-    void GetFileSize(const std::string &downloadUrl);
+  void InitTaskInfo(const Config &config, TaskInfo &info);
+  void PushNotification(BOOL isFailed);
+  void CompletionHandler(NSURLResponse *response, NSURL *filePath,
+                         NSError *error);
+  void PushNotification(NSString *fileName, NSValue *result);
+  void ReportMimeType(NSURLResponse *response);
+  void OnCompletedCallback();
+  void OnProgressCallback(NSProgress *downloadProgress);
+  void OnFailedCallback();
+  void OnPauseCallback();
+  bool CheckUrl(const std::string &strUrl);
+  void SetSizes(int64_t fileSize);
+  void GetFileSize(const std::string &downloadUrl);
 
 private:
-    Config config_;
-    TaskInfo info_;
-    OHSessionManager *sessionCtrl_ = nil;
-    NSURLSessionDownloadTask *downloadTask_ = nil;
-    NSData *resumeData_ = nil;
-    bool isMimeReported_ = false;
-    OnRequestCallback callback_ = nullptr;
-    int64_t taskId_ = INVALID_TASK_ID;
-    int64_t downloadTotalBytes_ = 0;
-    int64_t currentTime_ = 0;
-    bool isStopped_ = false;
+  Config config_;
+  TaskInfo info_;
+  OHSessionManager *sessionCtrl_ = nil;
+  NSURLSessionDownloadTask *downloadTask_ = nil;
+  NSData *resumeData_ = nil;
+  bool isMimeReported_ = false;
+  OnRequestCallback callback_ = nullptr;
+  int64_t taskId_ = INVALID_TASK_ID;
+  int64_t downloadTotalBytes_ = 0;
+  int64_t currentTime_ = 0;
+  bool isStopped_ = false;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_DOWNLOAD_PROXY_H

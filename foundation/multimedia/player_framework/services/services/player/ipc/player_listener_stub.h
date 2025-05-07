@@ -17,33 +17,35 @@
 #define PLAYER_LISTENER_STUB_H
 
 #include "i_standard_player_listener.h"
-#include "player.h"
 #include "meta/format.h"
 #include "monitor_client_object.h"
+#include "player.h"
 
 namespace OHOS {
 namespace Media {
 class PlayerListenerStub : public IRemoteStub<IStandardPlayerListener> {
 public:
-    PlayerListenerStub();
-    virtual ~PlayerListenerStub();
-    // IStandardPlayerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    void OnError(PlayerErrorType errorType, int32_t errorCode) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    __attribute__((no_sanitize("cfi"))) void OnInfo(PlayerOnInfoType type, int32_t extra,
-        const Format &infoBody = {}) override;
+  PlayerListenerStub();
+  virtual ~PlayerListenerStub();
+  // IStandardPlayerListener override
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnError(PlayerErrorType errorType, int32_t errorCode) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  __attribute__((no_sanitize("cfi"))) void
+  OnInfo(PlayerOnInfoType type, int32_t extra,
+         const Format &infoBody = {}) override;
 
-    // PlayerListenerStub
-    void SetPlayerCallback(const std::weak_ptr<PlayerCallback> &callback);
+  // PlayerListenerStub
+  void SetPlayerCallback(const std::weak_ptr<PlayerCallback> &callback);
 
-    void SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor);
+  void SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor);
 
 private:
-    void OnMonitor(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
-    std::weak_ptr<PlayerCallback> callback_;
-    std::weak_ptr<MonitorClientObject> monitor_;
-    int32_t lastStateExtra_ = -1;
+  void OnMonitor(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
+  std::weak_ptr<PlayerCallback> callback_;
+  std::weak_ptr<MonitorClientObject> monitor_;
+  int32_t lastStateExtra_ = -1;
 };
 } // namespace Media
 } // namespace OHOS

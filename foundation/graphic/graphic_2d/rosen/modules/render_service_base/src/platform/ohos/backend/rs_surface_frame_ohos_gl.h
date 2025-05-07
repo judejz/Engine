@@ -38,7 +38,7 @@ public:
     Drawing::Canvas* GetCanvas() override;
     std::shared_ptr<Drawing::Surface> GetSurface() override;
     void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override;
-    void SetDamageRegion(const std::vector<RectI> &rects) override;
+    void SetDamageRegion(const std::vector<RectI>& rects) override;
     int32_t GetBufferAge() const override;
     int32_t GetReleaseFence() const;
     void SetReleaseFence(const int32_t& fence);

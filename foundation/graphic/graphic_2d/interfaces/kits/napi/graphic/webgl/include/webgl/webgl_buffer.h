@@ -17,8 +17,8 @@
 #define WEBGL_BUFFER_H
 
 #include "napi/n_exporter.h"
-#include "webgl_object.h"
 #include "webgl_arg.h"
+#include "webgl_object.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -70,6 +70,7 @@ public:
         return bufferSize_;
     }
     const uint8_t* bufferData_ { nullptr };
+
 private:
     uint32_t bufferId_ { 0 };
     GLenum target_ { 0 };

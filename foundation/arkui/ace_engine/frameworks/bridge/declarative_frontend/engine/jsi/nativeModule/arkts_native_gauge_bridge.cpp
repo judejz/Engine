@@ -18,10 +18,10 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 #include "bridge/declarative_frontend/jsview/js_linear_gradient.h"
 #include "core/components/common/properties/color.h"
-#include "core/components_ng/pattern/gauge/gauge_paint_property.h"
-#include "core/components_ng/pattern/gauge/gauge_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
+#include "core/components_ng/pattern/gauge/gauge_paint_property.h"
+#include "core/components_ng/pattern/gauge/gauge_theme.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -39,7 +39,7 @@ void ResetColor(ArkUINodeHandle nativeNode)
         GetArkUINodeModifiers()->getGaugeModifier()->resetColors(nativeNode);
     }
 }
-}
+} // namespace
 
 void SortColorStopOffset(std::vector<NG::ColorStopArray>& colors)
 {
@@ -157,8 +157,8 @@ void SetGradientColors(const EcmaVM* vm, const Local<JSValueRef>& info, ArkUINod
         return;
     }
     auto jsColorsArray = panda::CopyableGlobal<panda::ArrayRef>(vm, info);
-    if (jsColorsArray.IsEmpty() || jsColorsArray->IsUndefined()
-        || jsColorsArray->IsNull() || jsColorsArray->Length(vm) == 0) {
+    if (jsColorsArray.IsEmpty() || jsColorsArray->IsUndefined() || jsColorsArray->IsNull() ||
+        jsColorsArray->Length(vm) == 0) {
         GetArkUINodeModifiers()->getGaugeModifier()->resetGradientColors(nativeNode);
         return;
     }
@@ -369,8 +369,8 @@ ArkUINativeModuleValue GaugeBridge::SetGaugeTrackShadow(ArkUIRuntimeCallInfo* ru
     auto offsetYArg = runtimeCallInfo->GetCallArgRef(4);
 
     if (jsValue->IsNull()) {
-        GetArkUINodeModifiers()->getGaugeModifier()->setShadowOptions(nativeNode, DEFAULT_GAUGE_SHADOW_RADIUS,
-            DEFAULT_GAUGE_SHADOW_OFFSETX, DEFAULT_GAUGE_SHADOW_OFFSETY, false);
+        GetArkUINodeModifiers()->getGaugeModifier()->setShadowOptions(
+            nativeNode, DEFAULT_GAUGE_SHADOW_RADIUS, DEFAULT_GAUGE_SHADOW_OFFSETX, DEFAULT_GAUGE_SHADOW_OFFSETY, false);
         return panda::JSValueRef::Undefined(vm);
     }
 
@@ -427,8 +427,8 @@ ArkUINativeModuleValue GaugeBridge::SetGaugeIndicator(ArkUIRuntimeCallInfo* runt
         std::string bundleName;
         std::string moduleName;
         ArkTSUtils::GetJsMediaBundleInfo(vm, iconArg, bundleName, moduleName);
-        GetArkUINodeModifiers()->getGaugeModifier()->setIndicatorIconPath(nativeNode,
-            iconPath.c_str(), bundleName.c_str(), moduleName.c_str());
+        GetArkUINodeModifiers()->getGaugeModifier()->setIndicatorIconPath(
+            nativeNode, iconPath.c_str(), bundleName.c_str(), moduleName.c_str());
     } else {
         GetArkUINodeModifiers()->getGaugeModifier()->resetIndicatorIconPath(nativeNode);
     }
@@ -439,8 +439,8 @@ ArkUINativeModuleValue GaugeBridge::SetGaugeIndicator(ArkUIRuntimeCallInfo* runt
     if (space.IsNegative()) {
         space = NG::INDICATOR_DISTANCE_TO_TOP;
     }
-    GetArkUINodeModifiers()->getGaugeModifier()->setIndicatorSpace(nativeNode,
-        space.CalcValue().c_str(), space.Value(), static_cast<int32_t>(space.Unit()));
+    GetArkUINodeModifiers()->getGaugeModifier()->setIndicatorSpace(
+        nativeNode, space.CalcValue().c_str(), space.Value(), static_cast<int32_t>(space.Unit()));
     return panda::JSValueRef::Undefined(vm);
 }
 
@@ -474,16 +474,14 @@ ArkUINativeModuleValue GaugeBridge::SetContentModifierBuilder(ArkUIRuntimeCallIn
     }
     panda::CopyableGlobal<panda::ObjectRef> obj(vm, secondArg);
     auto containerId = Container::CurrentId();
-    GaugeModelNG::SetBuilderFunc(frameNode,
-        [vm, frameNode, obj = std::move(obj), containerId](
-            GaugeConfiguration config) -> RefPtr<FrameNode> {
+    GaugeModelNG::SetBuilderFunc(
+        frameNode, [vm, frameNode, obj = std::move(obj), containerId](GaugeConfiguration config) -> RefPtr<FrameNode> {
             ContainerScope scope(containerId);
             auto context = ArkTSUtils::GetContext(vm);
             const char* keyOfGauge[] = { "value", "min", "max" };
             Local<JSValueRef> valuesOfGauge[] = { panda::NumberRef::New(vm, config.value_),
                 panda::NumberRef::New(vm, config.min_), panda::NumberRef::New(vm, config.max_) };
-            auto gauge = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keyOfGauge),
-                keyOfGauge, valuesOfGauge);
+            auto gauge = panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keyOfGauge), keyOfGauge, valuesOfGauge);
             gauge->SetNativePointerFieldCount(vm, 1);
             gauge->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
             panda::Local<panda::JSValueRef> params[NUM_2] = { context, gauge };

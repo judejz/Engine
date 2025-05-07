@@ -14,6 +14,7 @@
  */
 
 #include "drawing_pixel_map.h"
+
 #include "native_pixel_map_manager.h"
 
 OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_* nativePixelMap)

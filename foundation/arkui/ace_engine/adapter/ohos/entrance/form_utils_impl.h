@@ -19,8 +19,9 @@
 #include <string>
 #include <unordered_map>
 
-#include "core/components/form/resource/form_utils.h"
 #include "want.h"
+
+#include "core/components/form/resource/form_utils.h"
 
 namespace OHOS::Ace {
 class FormUtilsImpl final : public FormUtils {
@@ -30,9 +31,8 @@ public:
 
     int32_t RouterEvent(
         int64_t formId, const std::string& action, int32_t containerId, const std::string& defaultBundleName) override;
-    
-    int32_t RequestPublishFormEvent(const AAFwk::Want& want,
-        const std::string& formBindingDataStr,
+
+    int32_t RequestPublishFormEvent(const AAFwk::Want& want, const std::string& formBindingDataStr,
         std::function<void(int32_t, int64_t&, std::string&)> numCallBack) override;
 
     int32_t BackgroundEvent(

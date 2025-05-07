@@ -16,103 +16,98 @@
 #ifndef OHOS_DISTRIBUTED_DATA_FRAMEWORKS_INNERKITSIMPL_NATIVE_PREFERENCES_INCLUDE_COV_UTIL_H
 #define OHOS_DISTRIBUTED_DATA_FRAMEWORKS_INNERKITSIMPL_NATIVE_PREFERENCES_INCLUDE_COV_UTIL_H
 
+#include "data_query.h"
+#include <set>
 #include <string>
 #include <variant>
-#include <set>
-#include "data_query.h"
 
 namespace OHOS {
 namespace DistributedKv {
 class CovUtil final {
 public:
-    template<typename _VTp, typename _TTp, typename _First>
-    static auto FillField(const std::string &field, const _VTp &data, _TTp &target)
-    {
-        return target();
-    }
+  template <typename _VTp, typename _TTp, typename _First>
+  static auto FillField(const std::string &field, const _VTp &data,
+                        _TTp &target) {
+    return target();
+  }
 
-    template<typename _VTp, typename _TTp, typename _First, typename _Second, typename ..._Rest>
-    static auto FillField(const std::string &field, const _VTp &data, _TTp &target)
-    {
-        if ((sizeof ...(_Rest) + 1) == data.index()) {
-            return target(field, std::get<(sizeof ...(_Rest) + 1)>(data));
-        }
-        return FillField<_VTp, _TTp, _Second, _Rest...>(field, data, target);
+  template <typename _VTp, typename _TTp, typename _First, typename _Second,
+            typename... _Rest>
+  static auto FillField(const std::string &field, const _VTp &data,
+                        _TTp &target) {
+    if ((sizeof...(_Rest) + 1) == data.index()) {
+      return target(field, std::get<(sizeof...(_Rest) + 1)>(data));
     }
+    return FillField<_VTp, _TTp, _Second, _Rest...>(field, data, target);
+  }
 
-    template<typename _TTp, typename ..._Types>
-    static auto FillField(const std::string &field, const std::variant<_Types...> &data, _TTp &target)
-    {
-        return FillField<decltype(data), _TTp, _Types...>(field, data, target);
-    }
+  template <typename _TTp, typename... _Types>
+  static auto FillField(const std::string &field,
+                        const std::variant<_Types...> &data, _TTp &target) {
+    return FillField<decltype(data), _TTp, _Types...>(field, data, target);
+  }
 };
 
 enum class QueryType {
-    EQUAL = 0,
-    NOT_EQUAL = 1,
-    GREATER = 2,
-    LESS = 3,
-    GREATER_OR_EQUAL = 4,
-    LESS_OR_EQUAL = 5,
-    IN = 6,
-    NOT_IN = 7
+  EQUAL = 0,
+  NOT_EQUAL = 1,
+  GREATER = 2,
+  LESS = 3,
+  GREATER_OR_EQUAL = 4,
+  LESS_OR_EQUAL = 5,
+  IN = 6,
+  NOT_IN = 7
 };
 
 class Querys {
 public:
-    Querys(OHOS::DistributedKv::DataQuery *dataQuery, QueryType type) : dataQuery_(dataQuery), type_(type) {};
-    template<typename T>
-    int operator()(const std::string &field, const T &value)
-    {
-        if (type_ == QueryType::EQUAL) {
-            dataQuery_->EqualTo(field, value);
-        } else if (type_ == QueryType::NOT_EQUAL) {
-            dataQuery_->NotEqualTo(field, value);
-        } else if (type_ == QueryType::GREATER) {
-            dataQuery_->GreaterThan(field, value);
-        } else if (type_ == QueryType::LESS) {
-            dataQuery_->LessThan(field, value);
-        } else if (type_ == QueryType::GREATER_OR_EQUAL) {
-            dataQuery_->GreaterThanOrEqualTo(field, value);
-        } else if (type_ == QueryType::LESS_OR_EQUAL) {
-            dataQuery_->LessThanOrEqualTo(field, value);
-        }
-        return 0;
+  Querys(OHOS::DistributedKv::DataQuery *dataQuery, QueryType type)
+      : dataQuery_(dataQuery), type_(type){};
+  template <typename T>
+  int operator()(const std::string &field, const T &value) {
+    if (type_ == QueryType::EQUAL) {
+      dataQuery_->EqualTo(field, value);
+    } else if (type_ == QueryType::NOT_EQUAL) {
+      dataQuery_->NotEqualTo(field, value);
+    } else if (type_ == QueryType::GREATER) {
+      dataQuery_->GreaterThan(field, value);
+    } else if (type_ == QueryType::LESS) {
+      dataQuery_->LessThan(field, value);
+    } else if (type_ == QueryType::GREATER_OR_EQUAL) {
+      dataQuery_->GreaterThanOrEqualTo(field, value);
+    } else if (type_ == QueryType::LESS_OR_EQUAL) {
+      dataQuery_->LessThanOrEqualTo(field, value);
     }
+    return 0;
+  }
 
-    int operator()()
-    {
-        return 0;
-    }
+  int operator()() { return 0; }
 
 private:
-    OHOS::DistributedKv::DataQuery *dataQuery_;
-    QueryType type_;
+  OHOS::DistributedKv::DataQuery *dataQuery_;
+  QueryType type_;
 };
 
 class InOrNotIn {
 public:
-    InOrNotIn(OHOS::DistributedKv::DataQuery *dataQuery, QueryType type) : dataQuery_(dataQuery), type_(type)  {};
-    template<typename T>
-    int operator()(const std::string &field, const std::vector<T> &value)
-    {
-        if (type_ == QueryType::IN) {
-            dataQuery_->In(field, value);
-        } else if (type_ == QueryType::NOT_IN) {
-            dataQuery_->NotIn(field, value);
-        }
-        return 0;
+  InOrNotIn(OHOS::DistributedKv::DataQuery *dataQuery, QueryType type)
+      : dataQuery_(dataQuery), type_(type){};
+  template <typename T>
+  int operator()(const std::string &field, const std::vector<T> &value) {
+    if (type_ == QueryType::IN) {
+      dataQuery_->In(field, value);
+    } else if (type_ == QueryType::NOT_IN) {
+      dataQuery_->NotIn(field, value);
     }
+    return 0;
+  }
 
-    int operator()()
-    {
-        return 0;
-    }
+  int operator()() { return 0; }
 
 private:
-    OHOS::DistributedKv::DataQuery *dataQuery_;
-    QueryType type_;
+  OHOS::DistributedKv::DataQuery *dataQuery_;
+  QueryType type_;
 };
-}
-}
+} // namespace DistributedKv
+} // namespace OHOS
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_INNERKITSIMPL_NATIVE_PREFERENCES_INCLUDE_COV_UTIL_H

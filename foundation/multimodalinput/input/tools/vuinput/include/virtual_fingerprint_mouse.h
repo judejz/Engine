@@ -21,9 +21,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualFingerprintMouse : public VirtualDevice {
 public:
-    VirtualFingerprintMouse();
-    DISALLOW_COPY_AND_MOVE(VirtualFingerprintMouse);
-    ~VirtualFingerprintMouse() = default;
+  VirtualFingerprintMouse();
+  DISALLOW_COPY_AND_MOVE(VirtualFingerprintMouse);
+  ~VirtualFingerprintMouse() = default;
 };
 } // namespace MMI
 } // namespace OHOS

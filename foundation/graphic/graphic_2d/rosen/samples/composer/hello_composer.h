@@ -16,8 +16,9 @@
 #ifndef HELLO_COMPOSER_H
 #define HELLO_COMPOSER_H
 
-#include <surface.h>
 #include <event_handler.h>
+#include <surface.h>
+
 #include "hdi_backend.h"
 #include "hdi_layer_info.h"
 #include "hdi_output.h"
@@ -32,7 +33,7 @@ public:
     virtual ~HelloComposer() = default;
 
     void Init();
-    void Run(const std::vector<std::string> &runArgs);
+    void Run(const std::vector<std::string>& runArgs);
 
 private:
     uint32_t freq_ = 30;
@@ -65,18 +66,17 @@ private:
     void CreateLayers();
     void CreateShowLayers();
     void Draw();
-    void Sync(int64_t, void *data);
-    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param);
-    void OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected);
-    void OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected);
-    void ParseArgs(const std::vector<std::string> &runArgs);
-    void SetRunArgs(const std::unique_ptr<LayerContext> &drawLayer) const;
+    void Sync(int64_t, void* data);
+    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param);
+    void OnHotPlug(std::shared_ptr<HdiOutput>& output, bool connected);
+    void OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected);
+    void ParseArgs(const std::vector<std::string>& runArgs);
+    void SetRunArgs(const std::unique_ptr<LayerContext>& drawLayer) const;
     void RemoveOffScreenData(uint32_t offScreenId);
     uint32_t CreatePhysicalScreen();
 
-    static void OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data);
-    static void OnPrepareCompleted(
-        sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data);
+    static void OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data);
+    static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -24,19 +24,17 @@
 namespace OHOS {
 namespace Plugin {
 #ifdef ANDROID_PLATFORM
-static void CommonEventPluginJniRegister()
-{
-    const char className[] = "ohos.ace.plugin.broadcastplugin.BroadcastPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&BroadcastJni::Register, className);
+static void CommonEventPluginJniRegister() {
+  const char className[] = "ohos.ace.plugin.broadcastplugin.BroadcastPlugin";
+  ARKUI_X_Plugin_RegisterJavaPlugin(&BroadcastJni::Register, className);
 }
 #endif
 
-static napi_value Init(napi_env env, napi_value exports)
-{
-    SupportInit(env, exports);
-    CommonEventSubscriberInit(env, exports);
-    CommonEventInit(env, exports);
-    return exports;
+static napi_value Init(napi_env env, napi_value exports) {
+  SupportInit(env, exports);
+  CommonEventSubscriberInit(env, exports);
+  CommonEventInit(env, exports);
+  return exports;
 }
 
 static napi_module commonEventModule = {
@@ -45,15 +43,14 @@ static napi_module commonEventModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "commonEventManager",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
 #ifdef ANDROID_PLATFORM
-    CommonEventPluginJniRegister();
+  CommonEventPluginJniRegister();
 #endif
-    napi_module_register(&commonEventModule);
+  napi_module_register(&commonEventModule);
 }
 } // namespace Plugin
 } // namespace OHOS

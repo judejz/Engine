@@ -17,9 +17,7 @@
 
 namespace OHOS {
 namespace Media {
-namespace PlayerTestParam {
-} // namespace PlayerTestParam
-namespace AVMetadataTestParam {
-} // namespace AVMetadataTestParam
+namespace PlayerTestParam {}     // namespace PlayerTestParam
+namespace AVMetadataTestParam {} // namespace AVMetadataTestParam
 } // namespace Media
 } // namespace OHOS

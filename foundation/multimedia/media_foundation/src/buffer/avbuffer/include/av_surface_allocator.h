@@ -22,21 +22,22 @@
 namespace OHOS {
 namespace Media {
 /**
- * @brief The allocator that allocate surface buffer, refer to {@link SurfaceBuffer}.
+ * @brief The allocator that allocate surface buffer, refer to {@link
+ * SurfaceBuffer}.
  */
 class AVSurfaceAllocator : public AVAllocator {
 public:
-    friend class AVAllocatorFactory;
-    ~AVSurfaceAllocator() override = default;
+  friend class AVAllocatorFactory;
+  ~AVSurfaceAllocator() override = default;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
-    MemoryType GetMemoryType() override;
+  void *Alloc(int32_t capacity) override;
+  bool Free(void *ptr) override;
+  MemoryType GetMemoryType() override;
 
 private:
-    AVSurfaceAllocator();
+  AVSurfaceAllocator();
 
-    BufferRequestConfig config_;
+  BufferRequestConfig config_;
 };
 } // namespace Media
 } // namespace OHOS

@@ -284,8 +284,7 @@ void ButtonCompleteParameters(ButtonParameters& buttonParameters)
     }
 }
 
-bool SetButtonDimension(
-    const ArkUI_Float32* dimensionArray, uint32_t offset, const size_t dataCount,
+bool SetButtonDimension(const ArkUI_Float32* dimensionArray, uint32_t offset, const size_t dataCount,
     std::optional<CalcDimension>& optDimension)
 {
     CHECK_NULL_RETURN(dimensionArray, false);
@@ -403,8 +402,7 @@ void SetButtonLabelStyle(ArkUINodeHandle node, ArkUI_CharPtr* stringParameters, 
     ButtonModelNG::SetLabelStyle(frameNode, buttonParameters);
 }
 
-void ResetButtonLabelStyle(ArkUINodeHandle node)
-{}
+void ResetButtonLabelStyle(ArkUINodeHandle node) {}
 
 void SetButtonBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
@@ -495,7 +493,7 @@ void ResetButtonSize(ArkUINodeHandle node)
 
 ArkUI_CharPtr GetButtonLabel(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
     g_strValue = ButtonModelNG::GetLabel(frameNode);
     return g_strValue.c_str();
@@ -503,21 +501,21 @@ ArkUI_CharPtr GetButtonLabel(ArkUINodeHandle node)
 
 ArkUI_Float32 GetButtonFontSize(ArkUINodeHandle node, ArkUI_Int32 unit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ButtonModelNG::GetFontSize(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
 ArkUI_Int32 GetButtonFontWeight(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Int32>(ButtonModelNG::GetFontWeight(frameNode));
 }
 
 ArkUI_Uint32 GetButtonFontColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return ButtonModelNG::GetFontColor(frameNode).GetValue();
 }
@@ -527,8 +525,8 @@ void SetButtonRole(ArkUINodeHandle node, ArkUI_Uint32 buttonRole)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonRole role = ButtonRole::NORMAL;
-    if (buttonRole >= static_cast<uint32_t>(ButtonRole::NORMAL) && buttonRole <=
-    static_cast<uint32_t>(ButtonRole::ERROR)) {
+    if (buttonRole >= static_cast<uint32_t>(ButtonRole::NORMAL) &&
+        buttonRole <= static_cast<uint32_t>(ButtonRole::ERROR)) {
         role = static_cast<ButtonRole>(buttonRole);
     }
     ButtonModelNG::SetRole(frameNode, role);
@@ -546,8 +544,8 @@ void SetButtonStyle(ArkUINodeHandle node, ArkUI_Uint32 buttonStyle)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonStyleMode style = ButtonStyleMode::EMPHASIZE;
-    if (buttonStyle >= static_cast<uint32_t>(ButtonStyleMode::NORMAL) && buttonStyle <=
-    static_cast<uint32_t>(ButtonStyleMode::TEXT)) {
+    if (buttonStyle >= static_cast<uint32_t>(ButtonStyleMode::NORMAL) &&
+        buttonStyle <= static_cast<uint32_t>(ButtonStyleMode::TEXT)) {
         style = static_cast<ButtonStyleMode>(buttonStyle);
     }
     ButtonModelNG::SetButtonStyle(frameNode, style);
@@ -565,8 +563,8 @@ void SetButtonControlSize(ArkUINodeHandle node, ArkUI_Uint32 controlSize)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ControlSize size = ControlSize::NORMAL;
-    if (controlSize >= static_cast<uint32_t>(ControlSize::SMALL) && controlSize <=
-    static_cast<uint32_t>(ControlSize::NORMAL)) {
+    if (controlSize >= static_cast<uint32_t>(ControlSize::SMALL) &&
+        controlSize <= static_cast<uint32_t>(ControlSize::NORMAL)) {
         size = static_cast<ControlSize>(controlSize);
     }
     ButtonModelNG::SetControlSize(frameNode, size);
@@ -605,13 +603,13 @@ void SetButtonOptions(ArkUINodeHandle node, ArkUI_Uint32 buttonStyle, ArkUI_Uint
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonStyleMode style = ButtonStyleMode::EMPHASIZE;
-    if (buttonStyle >= static_cast<uint32_t>(ButtonStyleMode::NORMAL) && buttonStyle <=
-    static_cast<uint32_t>(ButtonStyleMode::TEXT)) {
+    if (buttonStyle >= static_cast<uint32_t>(ButtonStyleMode::NORMAL) &&
+        buttonStyle <= static_cast<uint32_t>(ButtonStyleMode::TEXT)) {
         style = static_cast<ButtonStyleMode>(buttonStyle);
     }
     ButtonRole role = ButtonRole::NORMAL;
-    if (buttonRole >= static_cast<uint32_t>(ButtonRole::NORMAL) && buttonRole <=
-    static_cast<uint32_t>(ButtonRole::ERROR)) {
+    if (buttonRole >= static_cast<uint32_t>(ButtonRole::NORMAL) &&
+        buttonRole <= static_cast<uint32_t>(ButtonRole::ERROR)) {
         role = static_cast<ButtonRole>(buttonRole);
     }
     ButtonModelNG::ApplyTheme(frameNode, style, role);
@@ -645,8 +643,8 @@ const ArkUIButtonModifier* GetButtonModifier()
         SetButtonBackgroundColor, ResetButtonBackgroundColor, SetButtonBorderRadius, ResetButtonBorderRadius,
         SetButtonFontWeightEnum, SetButtonSize, ResetButtonSize, GetButtonLabel, GetButtonFontSize, GetButtonFontWeight,
         GetButtonFontColor, SetButtonRole, ResetButtonRole, SetButtonStyle, ResetButtonStyle, SetButtonControlSize,
-        ResetButtonControlSize, GetButtonType, SetButtonLabelWithCheck, ResetButtonLabelWithCheck,
-        SetButtonOptions, ResetButtonOptions, SetCreateWithLabel };
+        ResetButtonControlSize, GetButtonType, SetButtonLabelWithCheck, ResetButtonLabelWithCheck, SetButtonOptions,
+        ResetButtonOptions, SetCreateWithLabel };
     return &modifier;
 }
 
@@ -659,8 +657,8 @@ const CJUIButtonModifier* GetCJUIButtonModifier()
         SetButtonBackgroundColor, ResetButtonBackgroundColor, SetButtonBorderRadius, ResetButtonBorderRadius,
         SetButtonFontWeightEnum, SetButtonSize, ResetButtonSize, GetButtonLabel, GetButtonFontSize, GetButtonFontWeight,
         GetButtonFontColor, SetButtonRole, ResetButtonRole, SetButtonStyle, ResetButtonStyle, SetButtonControlSize,
-        ResetButtonControlSize, GetButtonType, SetButtonLabelWithCheck, ResetButtonLabelWithCheck,
-        SetButtonOptions, ResetButtonOptions, SetCreateWithLabel };
+        ResetButtonControlSize, GetButtonType, SetButtonLabelWithCheck, ResetButtonLabelWithCheck, SetButtonOptions,
+        ResetButtonOptions, SetCreateWithLabel };
     return &modifier;
 }
 } // namespace NodeModifier

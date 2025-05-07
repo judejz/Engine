@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "devicekvstore_fuzzer"
 
 #endif // DEVICEKVSTORE_FUZZER_H
-

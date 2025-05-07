@@ -16,10 +16,10 @@
 #include "ohos/rs_render_surface_ohos.h"
 
 #include "include/core/SkSurface.h"
-
-#include "utils/log.h"
 #include "rs_trace.h"
 #include "window.h"
+
+#include "utils/log.h"
 
 #if !defined(NEW_SKIA)
 #include "memory/rs_tag_tracker.h"
@@ -29,8 +29,8 @@
 
 namespace OHOS {
 namespace Rosen {
-RSRenderSurfaceOhos::RSRenderSurfaceOhos(const sptr<Surface>& surface,
-    const std::shared_ptr<DrawingContext>& drawingContext)
+RSRenderSurfaceOhos::RSRenderSurfaceOhos(
+    const sptr<Surface>& surface, const std::shared_ptr<DrawingContext>& drawingContext)
 {
     drawingContext_ = drawingContext;
     frame_ = std::make_shared<RSRenderSurfaceFrame>();
@@ -150,7 +150,7 @@ void RSRenderSurfaceOhos::SetUiTimeStamp(uint64_t uiTimestamp)
         return;
     }
     RenderType renderType = renderContext_->GetRenderType();
-    struct timespec curTime = {0, 0};
+    struct timespec curTime = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &curTime);
     // 1000000000 is used for transfer second to nsec
     uint64_t duration = static_cast<uint64_t>(curTime.tv_sec) * 1000000000 + static_cast<uint64_t>(curTime.tv_nsec);
@@ -328,5 +328,5 @@ void RSRenderSurfaceOhos::RenderFrame()
         LOGE("Failed to render frame, canvas is nullptr");
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

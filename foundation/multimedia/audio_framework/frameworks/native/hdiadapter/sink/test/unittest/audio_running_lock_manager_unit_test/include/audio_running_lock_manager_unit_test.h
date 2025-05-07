@@ -16,23 +16,23 @@
 #ifndef AUDIO_RUNNING_LOCK_MANAGER_UNIT_TEST_H
 #define AUDIO_RUNNING_LOCK_MANAGER_UNIT_TEST_H
 
-#include <functional>
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
+#include "gtest/gtest.h"
+#include <functional>
 
 namespace OHOS {
 namespace AudioStandard {
 
 class AudioRunningLockManagerUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
 } // namespace AudioStandard
 } // namespace OHOS

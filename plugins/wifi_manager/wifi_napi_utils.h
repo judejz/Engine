@@ -31,42 +31,39 @@ static const int32_t WIFI_NAPI_MAX_PARA = 2;
 
 class RegObj {
 public:
-    RegObj() : m_regEnv(0), m_regHanderRef(nullptr) {}
-    explicit RegObj(const napi_env& env, const napi_ref& ref) : m_regEnv(env), m_regHanderRef(ref) {}
+  RegObj() : m_regEnv(0), m_regHanderRef(nullptr) {}
+  explicit RegObj(const napi_env &env, const napi_ref &ref)
+      : m_regEnv(env), m_regHanderRef(ref) {}
 
-    ~RegObj() {}
+  ~RegObj() {}
 
-    bool operator==(const RegObj& other) const
-    {
-        return m_regEnv == other.m_regEnv && m_regHanderRef == other.m_regHanderRef;
-    }
+  bool operator==(const RegObj &other) const {
+    return m_regEnv == other.m_regEnv && m_regHanderRef == other.m_regHanderRef;
+  }
 
-    bool operator!=(const RegObj& other) const
-    {
-        return !(*this == other);
-    }
+  bool operator!=(const RegObj &other) const { return !(*this == other); }
 
-    bool operator<(const RegObj& other) const
-    {
-        return m_regEnv < other.m_regEnv || (m_regEnv == other.m_regEnv && m_regHanderRef < other.m_regHanderRef);
-    }
+  bool operator<(const RegObj &other) const {
+    return m_regEnv < other.m_regEnv || (m_regEnv == other.m_regEnv &&
+                                         m_regHanderRef < other.m_regHanderRef);
+  }
 
-    napi_env m_regEnv;
-    napi_ref m_regHanderRef;
+  napi_env m_regEnv;
+  napi_ref m_regHanderRef;
 };
 
 class TraceFuncCall final {
 public:
-    TraceFuncCall(std::string funcName);
+  TraceFuncCall(std::string funcName);
 
-    TraceFuncCall() = delete;
+  TraceFuncCall() = delete;
 
-    ~TraceFuncCall();
+  ~TraceFuncCall();
 
 private:
-    std::string m_funcName;
-    std::chrono::steady_clock::time_point m_startTime;
-    bool m_isTrace = true;
+  std::string m_funcName;
+  std::chrono::steady_clock::time_point m_startTime;
+  bool m_isTrace = true;
 };
 
 #define TRACE_FUNC_CALL TraceFuncCall func(__func__)
@@ -87,48 +84,50 @@ private:
 constexpr int ERR_CODE_SUCCESS = 0;
 
 struct WifiCallbackWorker {
-    napi_env env = nullptr;
-    napi_ref ref = nullptr;
-    int32_t code = 0;
+  napi_env env = nullptr;
+  napi_ref ref = nullptr;
+  int32_t code = 0;
 };
 
 class AsyncContext {
 public:
-    napi_env env;
-    napi_async_work work;
-    napi_deferred deferred;
-    napi_ref callback[2] = { 0 };
-    std::function<void(void*)> executeFunc;
-    std::function<void(void*)> completeFunc;
-    napi_value resourceName;
-    napi_value result;
-    int32_t sysCap;
-    int errorCode;
+  napi_env env;
+  napi_async_work work;
+  napi_deferred deferred;
+  napi_ref callback[2] = {0};
+  std::function<void(void *)> executeFunc;
+  std::function<void(void *)> completeFunc;
+  napi_value resourceName;
+  napi_value result;
+  int32_t sysCap;
+  int errorCode;
 
-    AsyncContext(napi_env e, napi_async_work w = nullptr, napi_deferred d = nullptr) : env(e),
-        work(w),
-        deferred(d),
-        executeFunc(nullptr),
-        completeFunc(nullptr),
-        result(nullptr),
-        sysCap(0),
+  AsyncContext(napi_env e, napi_async_work w = nullptr,
+               napi_deferred d = nullptr)
+      : env(e), work(w), deferred(d), executeFunc(nullptr),
+        completeFunc(nullptr), result(nullptr), sysCap(0),
         errorCode(ERR_CODE_SUCCESS) {}
 
-    AsyncContext() = delete;
+  AsyncContext() = delete;
 
-    virtual ~AsyncContext() {}
+  virtual ~AsyncContext() {}
 };
 
-napi_value UndefinedNapiValue(const napi_env& env);
-napi_status SetValueUtf8String(
-    const napi_env& env, const char* fieldStr, const char* str, napi_value& result, size_t strLen = NAPI_AUTO_LENGTH);
-napi_status SetValueUtf8String(
-    const napi_env& env, const std::string& fieldStr, const std::string& valueStr, napi_value& result);
-napi_status SetValueInt32(const napi_env& env, const char* fieldStr, const int intValue, napi_value& result);
-napi_status SetValueUnsignedInt32(const napi_env& env, const char* fieldStr, const int intValue, napi_value& result);
-napi_status SetValueBool(const napi_env& env, const char* fieldStr, const bool boolValue, napi_value& result);
-napi_value DoAsyncWork(const napi_env& env, AsyncContext* asyncContext, const size_t argc, const napi_value* argv,
-    const size_t nonCallbackArgNum);
+napi_value UndefinedNapiValue(const napi_env &env);
+napi_status SetValueUtf8String(const napi_env &env, const char *fieldStr,
+                               const char *str, napi_value &result,
+                               size_t strLen = NAPI_AUTO_LENGTH);
+napi_status SetValueUtf8String(const napi_env &env, const std::string &fieldStr,
+                               const std::string &valueStr, napi_value &result);
+napi_status SetValueInt32(const napi_env &env, const char *fieldStr,
+                          const int intValue, napi_value &result);
+napi_status SetValueUnsignedInt32(const napi_env &env, const char *fieldStr,
+                                  const int intValue, napi_value &result);
+napi_status SetValueBool(const napi_env &env, const char *fieldStr,
+                         const bool boolValue, napi_value &result);
+napi_value DoAsyncWork(const napi_env &env, AsyncContext *asyncContext,
+                       const size_t argc, const napi_value *argv,
+                       const size_t nonCallbackArgNum);
 } // namespace OHOS::Plugin
 
 #endif

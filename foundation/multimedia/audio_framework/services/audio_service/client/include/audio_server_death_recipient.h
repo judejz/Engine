@@ -23,25 +23,21 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioServerDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    explicit AudioServerDeathRecipient(pid_t pid) : pid_(pid) {}
-    virtual ~AudioServerDeathRecipient() = default;
-    DISALLOW_COPY_AND_MOVE(AudioServerDeathRecipient);
-    void OnRemoteDied(const wptr<IRemoteObject> &remote)
-    {
-        (void)remote;
-        if (diedCb_ != nullptr) {
-            diedCb_(pid_);
-        }
+  explicit AudioServerDeathRecipient(pid_t pid) : pid_(pid) {}
+  virtual ~AudioServerDeathRecipient() = default;
+  DISALLOW_COPY_AND_MOVE(AudioServerDeathRecipient);
+  void OnRemoteDied(const wptr<IRemoteObject> &remote) {
+    (void)remote;
+    if (diedCb_ != nullptr) {
+      diedCb_(pid_);
     }
-    using NotifyCbFunc = std::function<void(pid_t)>;
-    void SetNotifyCb(NotifyCbFunc func)
-    {
-        diedCb_ = func;
-    }
+  }
+  using NotifyCbFunc = std::function<void(pid_t)>;
+  void SetNotifyCb(NotifyCbFunc func) { diedCb_ = func; }
 
 private:
-    pid_t pid_ = 0;
-    NotifyCbFunc diedCb_ = nullptr;
+  pid_t pid_ = 0;
+  NotifyCbFunc diedCb_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

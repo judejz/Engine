@@ -68,12 +68,13 @@ public:
     static uint32_t getBackgroundColor(FrameNode* frameNode);
     static void SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const RefPtr<PickerTheme>& pickerTheme);
     static const Dimension ConvertFontScaleValue(const Dimension& fontSizeValue);
+
 private:
     static RefPtr<FrameNode> CreateStackNode();
     static RefPtr<FrameNode> CreateColumnNode();
     static RefPtr<FrameNode> CreateButtonNode();
-    void createMonthOrDayColumnNode(const RefPtr<FrameNode>& columnNode,
-        const RefPtr<FrameNode>& dateNode, Color buttonBackgroundColor);
+    void createMonthOrDayColumnNode(
+        const RefPtr<FrameNode>& columnNode, const RefPtr<FrameNode>& dateNode, Color buttonBackgroundColor);
     void createYearColumnNode(const RefPtr<FrameNode>& columnNode, const RefPtr<FrameNode>& dateNode);
     std::string dateOrder = "";
     std::string dateTimeOrder = "";

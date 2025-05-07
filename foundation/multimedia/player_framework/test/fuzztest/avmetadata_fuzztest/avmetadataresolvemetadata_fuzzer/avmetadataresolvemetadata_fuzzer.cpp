@@ -14,12 +14,12 @@
  */
 
 #include "avmetadataresolvemetadata_fuzzer.h"
-#include <iostream>
-#include "string_ex.h"
-#include "media_errors.h"
 #include "directory_ex.h"
-#include "window_option.h"
 #include "image_type.h"
+#include "media_errors.h"
+#include "string_ex.h"
+#include "window_option.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
@@ -27,74 +27,68 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-AVMetadataResolveMetadataFuzzer::AVMetadataResolveMetadataFuzzer()
-{
-}
+AVMetadataResolveMetadataFuzzer::AVMetadataResolveMetadataFuzzer() {}
 
-AVMetadataResolveMetadataFuzzer::~AVMetadataResolveMetadataFuzzer()
-{
-}
+AVMetadataResolveMetadataFuzzer::~AVMetadataResolveMetadataFuzzer() {}
 
-bool AVMetadataResolveMetadataFuzzer::FuzzAVMetadataResolveMetadata(uint8_t *data, size_t size)
-{
-    constexpr int32_t AV_METADATA_CODELIST = 17;
+bool AVMetadataResolveMetadataFuzzer::FuzzAVMetadataResolveMetadata(
+    uint8_t *data, size_t size) {
+  constexpr int32_t AV_METADATA_CODELIST = 17;
 
-    std::shared_ptr<AVMetadataHelper> avmetadata = AVMetadataHelperFactory::CreateAVMetadataHelper();
-    if (avmetadata == nullptr) {
-        return false;
-    }
+  std::shared_ptr<AVMetadataHelper> avmetadata =
+      AVMetadataHelperFactory::CreateAVMetadataHelper();
+  if (avmetadata == nullptr) {
+    return false;
+  }
 
-    const string path = "/data/test/media/H264_AAC.mp4";
-    int32_t retMetadataSetsource = MetaDataSetSource(path, avmetadata);
-    if (retMetadataSetsource != 0) {
-        avmetadata->Release();
-        return false;
-    }
-
-    int32_t avMetadataCodes[AV_METADATA_CODELIST] {
-        AV_KEY_ALBUM,
-        AV_KEY_ALBUM_ARTIST,
-        AV_KEY_ARTIST,
-        AV_KEY_AUTHOR,
-        AV_KEY_DATE_TIME,
-        AV_KEY_COMPOSER,
-        AV_KEY_DURATION,
-        AV_KEY_GENRE,
-        AV_KEY_HAS_AUDIO,
-        AV_KEY_HAS_VIDEO,
-        AV_KEY_MIME_TYPE,
-        AV_KEY_NUM_TRACKS,
-        AV_KEY_SAMPLE_RATE,
-        AV_KEY_TITLE,
-        AV_KEY_VIDEO_HEIGHT,
-        AV_KEY_VIDEO_WIDTH,
-        AV_KEY_VIDEO_ORIENTATION
-    };
-    int32_t keyParameter = avMetadataCodes[*reinterpret_cast<int64_t *>(data) % AV_METADATA_CODELIST];
-    std::string retResolvemetadata = avmetadata->ResolveMetadata(keyParameter);
+  const string path = "/data/test/media/H264_AAC.mp4";
+  int32_t retMetadataSetsource = MetaDataSetSource(path, avmetadata);
+  if (retMetadataSetsource != 0) {
     avmetadata->Release();
-    return true;
-}
-}
+    return false;
+  }
 
-bool FuzzTestAVMetadataResolveMetadata(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return 0;
-    }
+  int32_t avMetadataCodes[AV_METADATA_CODELIST]{AV_KEY_ALBUM,
+                                                AV_KEY_ALBUM_ARTIST,
+                                                AV_KEY_ARTIST,
+                                                AV_KEY_AUTHOR,
+                                                AV_KEY_DATE_TIME,
+                                                AV_KEY_COMPOSER,
+                                                AV_KEY_DURATION,
+                                                AV_KEY_GENRE,
+                                                AV_KEY_HAS_AUDIO,
+                                                AV_KEY_HAS_VIDEO,
+                                                AV_KEY_MIME_TYPE,
+                                                AV_KEY_NUM_TRACKS,
+                                                AV_KEY_SAMPLE_RATE,
+                                                AV_KEY_TITLE,
+                                                AV_KEY_VIDEO_HEIGHT,
+                                                AV_KEY_VIDEO_WIDTH,
+                                                AV_KEY_VIDEO_ORIENTATION};
+  int32_t keyParameter = avMetadataCodes[*reinterpret_cast<int64_t *>(data) %
+                                         AV_METADATA_CODELIST];
+  std::string retResolvemetadata = avmetadata->ResolveMetadata(keyParameter);
+  avmetadata->Release();
+  return true;
+}
+} // namespace Media
 
-    if (size < sizeof(int64_t)) {
-        return 0;
-    }
-    AVMetadataResolveMetadataFuzzer metadata;
-    return metadata.FuzzAVMetadataResolveMetadata(data, size);
+bool FuzzTestAVMetadataResolveMetadata(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return 0;
+  }
+
+  if (size < sizeof(int64_t)) {
+    return 0;
+  }
+  AVMetadataResolveMetadataFuzzer metadata;
+  return metadata.FuzzAVMetadataResolveMetadata(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestAVMetadataResolveMetadata(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestAVMetadataResolveMetadata(data, size);
+  return 0;
 }

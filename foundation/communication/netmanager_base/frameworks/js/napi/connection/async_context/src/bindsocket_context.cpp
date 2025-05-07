@@ -16,9 +16,9 @@
 #include "bindsocket_context.h"
 
 #include "constant.h"
-#include "netmanager_base_log.h"
 #include "napi_constant.h"
 #include "napi_utils.h"
+#include "netmanager_base_log.h"
 
 namespace OHOS::NetManagerStandard {
 BindSocketContext::BindSocketContext(napi_env env, EventManager *manager)
@@ -60,7 +60,7 @@ bool BindSocketContext::CheckParamsType(napi_value *params, size_t paramsCount)
 
     if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object &&
-               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
+            NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {
             return true;
         }
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_function) {

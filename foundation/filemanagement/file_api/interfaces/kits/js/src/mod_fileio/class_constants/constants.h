@@ -23,14 +23,14 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class Constants final : public NExporter {
 public:
-    inline static const std::string className_ = "Constants";
-    bool Export() override;
-    std::string GetClassName() override;
+  inline static const std::string className_ = "Constants";
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env, napi_callback_info info);
 
-    Constants(napi_env env, napi_value exports);
-    ~Constants() override;
+  Constants(napi_env env, napi_value exports);
+  ~Constants() override;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

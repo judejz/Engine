@@ -34,8 +34,8 @@ void RichTextElement::Prepare(const WeakPtr<Element>& parent)
     if (!pipelineContext) {
         return;
     }
-    pipelineContext->AddPageTransitionListener([weak = AceType::WeakClaim(this)]
-        (const TransitionEvent& event, const WeakPtr<PageElement>& in, const WeakPtr<PageElement>& out) {
+    pipelineContext->AddPageTransitionListener([weak = AceType::WeakClaim(this)](const TransitionEvent& event,
+                                                   const WeakPtr<PageElement>& in, const WeakPtr<PageElement>& out) {
         if (event == TransitionEvent::POP_START) {
             LOGE("Handle pop transition event failed. page out is null.");
             auto element = weak.Upgrade();

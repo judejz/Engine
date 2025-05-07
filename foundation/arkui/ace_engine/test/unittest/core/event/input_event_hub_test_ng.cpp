@@ -18,12 +18,13 @@
 #include "gtest/gtest.h"
 
 #define private public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/event/mouse_event.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -595,8 +596,11 @@ HWTEST_F(InputEventHubTestNg, InputEventHubGetHoverEffectStr001, TestSize.Level1
      */
     for (int i = 0; i <= 1; i++) {
         for (int j = 0; j <= 1; j++) {
-            EXPECT_EQ(inputEventHub->GetHoverEffectStr(), i==0&&j==0?"HoverEffect.Auto":(i==0&&j==1?"HoverEffect.Scale":
-                (i==1&&j==0?"HoverEffect.Highlight":"HoverEffect.None")));
+            EXPECT_EQ(inputEventHub->GetHoverEffectStr(),
+                i == 0 && j == 0
+                    ? "HoverEffect.Auto"
+                    : (i == 0 && j == 1 ? "HoverEffect.Scale"
+                                        : (i == 1 && j == 0 ? "HoverEffect.Highlight" : "HoverEffect.None")));
             if (i == 1) {
                 inputEventHub->hoverEffectType_ = HoverEffectType::NONE;
                 continue;

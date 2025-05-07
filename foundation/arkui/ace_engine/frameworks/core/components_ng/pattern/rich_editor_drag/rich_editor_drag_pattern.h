@@ -33,8 +33,9 @@ class RichEditorDragPattern : public TextDragPattern {
     DECLARE_ACE_TYPE(RichEditorDragPattern, TextDragPattern);
 
 public:
-    explicit RichEditorDragPattern(const RefPtr<TextPattern>& hostPattern,
-        const std::shared_ptr<RichEditorDragInfo> info) : info_(info), hostPattern_(hostPattern) {};
+    explicit RichEditorDragPattern(
+        const RefPtr<TextPattern>& hostPattern, const std::shared_ptr<RichEditorDragInfo> info)
+        : info_(info), hostPattern_(hostPattern) {};
     ~RichEditorDragPattern() override = default;
 
     static RefPtr<FrameNode> CreateDragNode(

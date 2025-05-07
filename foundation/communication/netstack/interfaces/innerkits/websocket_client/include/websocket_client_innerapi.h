@@ -17,6 +17,7 @@
 #define COMMUNICATIONNETSTACK_WEBSOCKET_CLIENT_H
 
 #include <atomic>
+#include <libwebsockets.h>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -25,7 +26,6 @@
 #include <string.h>
 #include <string>
 #include <thread>
-#include <libwebsockets.h>
 
 #include "client_context.h"
 #include "websocket_client_error.h"
@@ -35,53 +35,56 @@ namespace NetStack {
 namespace WebSocketClient {
 
 struct CloseResult {
-    unsigned int code;
-    const char *reason;
+  unsigned int code;
+  const char *reason;
 };
 
 struct CloseOption {
-    unsigned int code;
-    const char *reason;
+  unsigned int code;
+  const char *reason;
 };
 
 struct ErrorResult {
-    unsigned int errorCode;
-    const char *errorMessage;
+  unsigned int errorCode;
+  const char *errorMessage;
 };
 
 struct OpenResult {
-    unsigned int status;
-    const char *message;
+  unsigned int status;
+  const char *message;
 };
 
 struct OpenOptions {
-    std::map<std::string, std::string> headers;
+  std::map<std::string, std::string> headers;
 };
 
 class WebSocketClient {
 public:
-    WebSocketClient();
-    ~WebSocketClient();
-    typedef void (*OnMessageCallback)(WebSocketClient *client, const std::string &data, size_t length);
-    typedef void (*OnCloseCallback)(WebSocketClient *client, CloseResult closeResult);
-    typedef void (*OnErrorCallback)(WebSocketClient *client, ErrorResult error);
-    typedef void (*OnOpenCallback)(WebSocketClient *client, OpenResult openResult);
+  WebSocketClient();
+  ~WebSocketClient();
+  typedef void (*OnMessageCallback)(WebSocketClient *client,
+                                    const std::string &data, size_t length);
+  typedef void (*OnCloseCallback)(WebSocketClient *client,
+                                  CloseResult closeResult);
+  typedef void (*OnErrorCallback)(WebSocketClient *client, ErrorResult error);
+  typedef void (*OnOpenCallback)(WebSocketClient *client,
+                                 OpenResult openResult);
 
-    int Connect(std::string URL, OpenOptions Options);
-    int Send(char *data, size_t length);
-    int Close(CloseOption options);
-    int Registcallback(OnOpenCallback OnOpen, OnMessageCallback onMessage, OnErrorCallback OnError,
-                       OnCloseCallback onclose);
-    int Destroy();
+  int Connect(std::string URL, OpenOptions Options);
+  int Send(char *data, size_t length);
+  int Close(CloseOption options);
+  int Registcallback(OnOpenCallback OnOpen, OnMessageCallback onMessage,
+                     OnErrorCallback OnError, OnCloseCallback onclose);
+  int Destroy();
 
-    OnMessageCallback onMessageCallback_ = nullptr;
-    OnCloseCallback onCloseCallback_ = nullptr;
-    OnErrorCallback onErrorCallback_ = nullptr;
-    OnOpenCallback onOpenCallback_ = nullptr;
-    ClientContext *GetClientContext() const;
+  OnMessageCallback onMessageCallback_ = nullptr;
+  OnCloseCallback onCloseCallback_ = nullptr;
+  OnErrorCallback onErrorCallback_ = nullptr;
+  OnOpenCallback onOpenCallback_ = nullptr;
+  ClientContext *GetClientContext() const;
 
 private:
-    ClientContext *clientContext;
+  ClientContext *clientContext;
 };
 } // namespace WebSocketClient
 } // namespace NetStack

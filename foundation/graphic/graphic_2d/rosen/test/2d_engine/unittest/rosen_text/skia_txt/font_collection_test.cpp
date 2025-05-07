@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "font_collection.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -35,9 +35,7 @@ void FontCollectionTest::SetUpTestCase()
     }
 }
 
-void FontCollectionTest::TearDownTestCase()
-{
-}
+void FontCollectionTest::TearDownTestCase() {}
 
 /*
  * @tc.name: FontCollectionTest001
@@ -109,7 +107,6 @@ HWTEST_F(FontCollectionTest, FontCollectionTest006, TestSize.Level1)
     fontCollection_->SetTestFontManager(nullptr);
     EXPECT_EQ(fontCollection_->testFontManager_, nullptr);
 }
-
 
 /*
  * @tc.name: FontCollectionTest007

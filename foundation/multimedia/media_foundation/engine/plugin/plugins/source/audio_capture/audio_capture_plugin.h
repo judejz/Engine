@@ -26,44 +26,43 @@ namespace Plugin {
 namespace AuCapturePlugin {
 class AudioCapturePlugin : public SourcePlugin {
 public:
-    explicit AudioCapturePlugin(std::string name);
-    ~AudioCapturePlugin() override;
+  explicit AudioCapturePlugin(std::string name);
+  ~AudioCapturePlugin() override;
 
-    Status Init() override;
-    Status Deinit() override;
-    Status Prepare() override;
-    Status Reset() override;
-    Status Start() override;
-    Status Stop() override;
-    Status GetParameter(Tag tag, ValueType& value) override;
-    Status SetParameter(Tag tag, const ValueType& value) override;
-    std::shared_ptr<Allocator> GetAllocator() override;
-    Status SetCallback(Callback* cb) override;
-    Status SetSource(std::shared_ptr<MediaSource> source) override;
-    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
-    Status GetSize(uint64_t& size) override;
-    Seekable GetSeekable() override;
-    Status SeekToPos(int64_t offset) override;
+  Status Init() override;
+  Status Deinit() override;
+  Status Prepare() override;
+  Status Reset() override;
+  Status Start() override;
+  Status Stop() override;
+  Status GetParameter(Tag tag, ValueType &value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
+  std::shared_ptr<Allocator> GetAllocator() override;
+  Status SetCallback(Callback *cb) override;
+  Status SetSource(std::shared_ptr<MediaSource> source) override;
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+  Status GetSize(uint64_t &size) override;
+  Seekable GetSeekable() override;
+  Status SeekToPos(int64_t offset) override;
 
 private:
-    Status DoDeinit();
-    bool AssignSampleRateIfSupported(const ValueType& value);
-    bool AssignChannelNumIfSupported(const ValueType& value);
-    bool AssignSampleFmtIfSupported(const ValueType& value);
-    Status GetAudioTimeLocked(int64_t& audioTimeNs);
+  Status DoDeinit();
+  bool AssignSampleRateIfSupported(const ValueType &value);
+  bool AssignChannelNumIfSupported(const ValueType &value);
+  bool AssignSampleFmtIfSupported(const ValueType &value);
+  Status GetAudioTimeLocked(int64_t &audioTimeNs);
 
-    OSAL::Mutex captureMutex_ {};
-    std::unique_ptr<OHOS::AudioStandard::AudioCapturer> audioCapturer_ {nullptr};
-    AudioStandard::AudioCapturerParams capturerParams_ {};
-    int64_t bitRate_ {0};
-    uint32_t appTokenId_ {0};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
-    size_t bufferSize_ {0};
+  OSAL::Mutex captureMutex_{};
+  std::unique_ptr<OHOS::AudioStandard::AudioCapturer> audioCapturer_{nullptr};
+  AudioStandard::AudioCapturerParams capturerParams_{};
+  int64_t bitRate_{0};
+  uint32_t appTokenId_{0};
+  int32_t appUid_{0};
+  int32_t appPid_{0};
+  size_t bufferSize_{0};
 };
 } // namespace AuCapturePlugin
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_AUDIO_CAPTURE_PLUGIN_H
-

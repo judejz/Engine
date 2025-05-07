@@ -68,7 +68,7 @@ bool IndexerElement::IndexMoveDown()
         renderIndexer->ClearFocusAnimation();
         return false;
     }
-    
+
     indexerItem->SetFocused(true);
     renderIndexer->HandleFocusAnimation(indexerItem->GetLayoutSize(), indexerItem->GetGlobalOffset());
     renderIndexer->MoveSectionWithIndexer(index);

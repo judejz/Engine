@@ -18,34 +18,38 @@
 
 #include "i_standard_transcoder_listener.h"
 #include "media_death_recipient.h"
-#include "transcoder.h"
 #include "nocopyable.h"
+#include "transcoder.h"
 
 namespace OHOS {
 namespace Media {
-class TransCoderListenerCallback : public TransCoderCallback, public NoCopyable {
+class TransCoderListenerCallback : public TransCoderCallback,
+                                   public NoCopyable {
 public:
-    explicit TransCoderListenerCallback(const sptr<IStandardTransCoderListener> &listener);
-    virtual ~TransCoderListenerCallback();
+  explicit TransCoderListenerCallback(
+      const sptr<IStandardTransCoderListener> &listener);
+  virtual ~TransCoderListenerCallback();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(int32_t type, int32_t extra) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(int32_t type, int32_t extra) override;
 
 private:
-    sptr<IStandardTransCoderListener> listener_ = nullptr;
+  sptr<IStandardTransCoderListener> listener_ = nullptr;
 };
 
-class TransCoderListenerProxy : public IRemoteProxy<IStandardTransCoderListener>, public NoCopyable {
+class TransCoderListenerProxy
+    : public IRemoteProxy<IStandardTransCoderListener>,
+      public NoCopyable {
 public:
-    explicit TransCoderListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~TransCoderListenerProxy();
+  explicit TransCoderListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~TransCoderListenerProxy();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(int32_t type, int32_t extra) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(int32_t type, int32_t extra) override;
 
 private:
-    static inline BrokerDelegator<TransCoderListenerProxy> delegator_;
+  static inline BrokerDelegator<TransCoderListenerProxy> delegator_;
 };
-}
+} // namespace Media
 } // namespace OHOS
 #endif // TransCoder_LISTENER_PROXY_H

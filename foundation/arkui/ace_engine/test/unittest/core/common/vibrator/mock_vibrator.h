@@ -15,12 +15,14 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_VIBRATOR_MOCK_VIBRATOR_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_TEST_UNITTEST_VIBRATOR_MOCK_VIBRATOR_H
 #include "gmock/gmock.h"
+
 #include "core/common/vibrator/vibrator.h"
 #include "core/common/vibrator/vibrator_interface.h"
 
 namespace OHOS::Ace {
 class MockVibrator : public Vibrator {
     DECLARE_ACE_TYPE(MockVibrator, Vibrator);
+
 public:
     ~MockVibrator() override = default;
 

@@ -15,11 +15,11 @@
 
 #include <parameter.h>
 #include <parameters.h>
-#include "gtest/gtest.h"
 
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES3/gl32.h"
+#include "gtest/gtest.h"
 
 #include "draw/color.h"
 #include "image/gpu_context.h"
@@ -38,7 +38,10 @@ public:
     ShaderPersistentCache() = default;
     ~ShaderPersistentCache() override = default;
 
-    std::shared_ptr<Data> Load(const Data& key) override { return nullptr; };
+    std::shared_ptr<Data> Load(const Data& key) override
+    {
+        return nullptr;
+    };
     void Store(const Data& key, const Data& data) override {};
 };
 

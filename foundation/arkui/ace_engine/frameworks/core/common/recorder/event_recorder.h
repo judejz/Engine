@@ -56,7 +56,7 @@ enum EventType : int32_t {
     DIALOG_ACCEPT,
 };
 
-enum PageEventType: int32_t {
+enum PageEventType : int32_t {
     ROUTER_PAGE = 0,
     NAV_PAGE,
 };

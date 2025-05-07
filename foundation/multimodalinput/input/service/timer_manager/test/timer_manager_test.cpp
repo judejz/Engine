@@ -11,35 +11,32 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
-*/
+ */
 
 #include <fstream>
 
 #include <gtest/gtest.h>
 
 #include "mmi_log.h"
-#include "uds_server.h"
 #include "timer_manager.h"
+#include "uds_server.h"
 
 namespace OHOS {
 namespace MMI {
 namespace {
 using namespace testing::ext;
-constexpr int32_t errCode { -1 };
-constexpr int32_t rationId { 0 };
-constexpr int32_t rightId { 1 };
+constexpr int32_t errCode{-1};
+constexpr int32_t rationId{0};
+constexpr int32_t rightId{1};
 } // namespace
 
 class TimerManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
-void AddTimerCallback()
-{
-    return;
-}
+void AddTimerCallback() { return; }
 
 /**
  * @tc.name: TimerManagerTest_ManagerTimer_001
@@ -47,12 +44,12 @@ void AddTimerCallback()
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_001, TestSize.Level1)
-{
-    int32_t repeatCount = 3;
-    int32_t intervalMs  = 1000;
-    int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
-    EXPECT_EQ(timerld, rightId);
+HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_001, TestSize.Level1) {
+  int32_t repeatCount = 3;
+  int32_t intervalMs = 1000;
+  int32_t timerld =
+      TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
+  EXPECT_EQ(timerld, rightId);
 }
 
 /**
@@ -61,12 +58,12 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_002, TestSize.Level1)
-{
-    int32_t repeatCount = 3;
-    int32_t intervalMs  = 1000;
-    int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
-    ASSERT_EQ(TimerMgr->RemoveTimer(timerld), rationId);
+HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_002, TestSize.Level1) {
+  int32_t repeatCount = 3;
+  int32_t intervalMs = 1000;
+  int32_t timerld =
+      TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
+  ASSERT_EQ(TimerMgr->RemoveTimer(timerld), rationId);
 }
 
 /**
@@ -75,13 +72,13 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_003, TestSize.Level1)
-{
-    int32_t repeatCount = 3;
-    int32_t intervalMs = 1000;
-    int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
-    int32_t result = TimerMgr->ResetTimer(timerld);
-    EXPECT_EQ(result, rationId);
+HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_003, TestSize.Level1) {
+  int32_t repeatCount = 3;
+  int32_t intervalMs = 1000;
+  int32_t timerld =
+      TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
+  int32_t result = TimerMgr->ResetTimer(timerld);
+  EXPECT_EQ(result, rationId);
 }
 
 /**
@@ -90,12 +87,12 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_004, TestSize.Level1)
-{
-    int32_t repeatCount = 3;
-    int32_t intervalMs = 1000;
-    int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
-    ASSERT_TRUE(TimerMgr->IsExist(timerld));
+HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_004, TestSize.Level1) {
+  int32_t repeatCount = 3;
+  int32_t intervalMs = 1000;
+  int32_t timerld =
+      TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
+  ASSERT_TRUE(TimerMgr->IsExist(timerld));
 }
 
 /**
@@ -104,12 +101,11 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_005, TestSize.Level1)
-{
-    int32_t repeatCount = 3;
-    int32_t intervalMs  = 1000;
-    int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, nullptr);
-    EXPECT_EQ(timerld, errCode);
+HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_005, TestSize.Level1) {
+  int32_t repeatCount = 3;
+  int32_t intervalMs = 1000;
+  int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, nullptr);
+  EXPECT_EQ(timerld, errCode);
 }
 
 /**
@@ -118,18 +114,17 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_005, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_AddTimer_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t intervalMs = 0;
-    int32_t repeatCount = 1;
-    auto callback = []() {};
-    auto ret = timermanager.AddTimer(intervalMs, repeatCount, callback);
-    EXPECT_EQ(ret, 0);
-    intervalMs = -1;
-    repeatCount = 1;
-    ret = timermanager.AddTimer(intervalMs, repeatCount, callback);
-    EXPECT_EQ(ret, 1);
+HWTEST_F(TimerManagerTest, TimerManagerTest_AddTimer_001, TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t intervalMs = 0;
+  int32_t repeatCount = 1;
+  auto callback = []() {};
+  auto ret = timermanager.AddTimer(intervalMs, repeatCount, callback);
+  EXPECT_EQ(ret, 0);
+  intervalMs = -1;
+  repeatCount = 1;
+  ret = timermanager.AddTimer(intervalMs, repeatCount, callback);
+  EXPECT_EQ(ret, 1);
 }
 
 /**
@@ -138,15 +133,14 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_AddTimer_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_RemoveTimer_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    auto ret = timermanager.RemoveTimer(timerId);
-    EXPECT_EQ(ret, -1);
-    timerId = -1;
-    ret = timermanager.RemoveTimer(timerId);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(TimerManagerTest, TimerManagerTest_RemoveTimer_001, TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  auto ret = timermanager.RemoveTimer(timerId);
+  EXPECT_EQ(ret, -1);
+  timerId = -1;
+  ret = timermanager.RemoveTimer(timerId);
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -155,16 +149,15 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_RemoveTimer_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ResetTimer_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    auto ret = timermanager.ResetTimer(timerId);
-    EXPECT_EQ(ret, -1);
-    timerId = -1;
-    ret = timermanager.ResetTimer(timerId);
-    EXPECT_EQ(ret, -1);
-    ASSERT_NO_FATAL_FAILURE(timermanager.ProcessTimers());
+HWTEST_F(TimerManagerTest, TimerManagerTest_ResetTimer_001, TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  auto ret = timermanager.ResetTimer(timerId);
+  EXPECT_EQ(ret, -1);
+  timerId = -1;
+  ret = timermanager.ResetTimer(timerId);
+  EXPECT_EQ(ret, -1);
+  ASSERT_NO_FATAL_FAILURE(timermanager.ProcessTimers());
 }
 
 /**
@@ -173,15 +166,14 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ResetTimer_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_IsExist_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    auto ret = timermanager.IsExist(timerId);
-    EXPECT_FALSE(ret);
-    timerId = -1;
-    ret = timermanager.IsExist(timerId);
-    EXPECT_FALSE(ret);
+HWTEST_F(TimerManagerTest, TimerManagerTest_IsExist_001, TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  auto ret = timermanager.IsExist(timerId);
+  EXPECT_FALSE(ret);
+  timerId = -1;
+  ret = timermanager.IsExist(timerId);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -190,11 +182,12 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_IsExist_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelay_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    auto ret = timermanager.CalcNextDelay();
-    EXPECT_EQ(ret, -1);;
+HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelay_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  auto ret = timermanager.CalcNextDelay();
+  EXPECT_EQ(ret, -1);
+  ;
 }
 
 /**
@@ -203,11 +196,11 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelay_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_TakeNextTimerId_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    auto ret = timermanager.TakeNextTimerId();
-    EXPECT_EQ(ret, 0);
+HWTEST_F(TimerManagerTest, TimerManagerTest_TakeNextTimerId_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  auto ret = timermanager.TakeNextTimerId();
+  EXPECT_EQ(ret, 0);
 }
 
 /**
@@ -216,22 +209,22 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_TakeNextTimerId_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_AddTimerInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t intervalMs = 50;
-    int32_t repeatCount = 1;
-    auto callback = []() {};
-    auto ret = timermanager.AddTimerInternal(intervalMs, repeatCount, callback);
-    EXPECT_EQ(ret, 0);
-    intervalMs = 11000;
-    repeatCount = 1;
-    ret = timermanager.AddTimerInternal(intervalMs, repeatCount, callback);
-    EXPECT_EQ(ret, 1);
-    intervalMs = 500;
-    repeatCount = 1;
-    ret = timermanager.AddTimerInternal(intervalMs, repeatCount, callback);
-    EXPECT_EQ(ret, 2);
+HWTEST_F(TimerManagerTest, TimerManagerTest_AddTimerInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t intervalMs = 50;
+  int32_t repeatCount = 1;
+  auto callback = []() {};
+  auto ret = timermanager.AddTimerInternal(intervalMs, repeatCount, callback);
+  EXPECT_EQ(ret, 0);
+  intervalMs = 11000;
+  repeatCount = 1;
+  ret = timermanager.AddTimerInternal(intervalMs, repeatCount, callback);
+  EXPECT_EQ(ret, 1);
+  intervalMs = 500;
+  repeatCount = 1;
+  ret = timermanager.AddTimerInternal(intervalMs, repeatCount, callback);
+  EXPECT_EQ(ret, 2);
 }
 
 /**
@@ -240,15 +233,15 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_AddTimerInternal_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_RemoveTimerInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    auto ret = timermanager.RemoveTimerInternal(timerId);
-    EXPECT_EQ(ret, -1);
-    timerId = -1;
-    ret = timermanager.RemoveTimerInternal(timerId);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(TimerManagerTest, TimerManagerTest_RemoveTimerInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  auto ret = timermanager.RemoveTimerInternal(timerId);
+  EXPECT_EQ(ret, -1);
+  timerId = -1;
+  ret = timermanager.RemoveTimerInternal(timerId);
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -257,13 +250,13 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_RemoveTimerInternal_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ResetTimerInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    timermanager.AddTimer(timerId, 1000, []() {});
-    auto ret = timermanager.ResetTimerInternal(timerId);
-    EXPECT_EQ(ret, -1);
+HWTEST_F(TimerManagerTest, TimerManagerTest_ResetTimerInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  timermanager.AddTimer(timerId, 1000, []() {});
+  auto ret = timermanager.ResetTimerInternal(timerId);
+  EXPECT_EQ(ret, -1);
 }
 
 /**
@@ -272,18 +265,18 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ResetTimerInternal_001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_IsExistInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    auto ret = timermanager.IsExistInternal(timerId);
-    EXPECT_FALSE(ret);
-    timerId = 2;
-    ret = timermanager.IsExistInternal(timerId);
-    EXPECT_FALSE(ret);
-    timerId = -1;
-    ret = timermanager.IsExistInternal(timerId);
-    EXPECT_FALSE(ret);
+HWTEST_F(TimerManagerTest, TimerManagerTest_IsExistInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  auto ret = timermanager.IsExistInternal(timerId);
+  EXPECT_FALSE(ret);
+  timerId = 2;
+  ret = timermanager.IsExistInternal(timerId);
+  EXPECT_FALSE(ret);
+  timerId = -1;
+  ret = timermanager.IsExistInternal(timerId);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -292,13 +285,13 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_IsExistInternal_001, TestSize.Level1
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    auto timer = std::make_unique<TimerManager::TimerItem>();
-    timer->nextCallTime = 100;
-    timermanager.InsertTimerInternal(timer);
-    EXPECT_EQ(timermanager.timers_.front()->nextCallTime, 100);
+HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  auto timer = std::make_unique<TimerManager::TimerItem>();
+  timer->nextCallTime = 100;
+  timermanager.InsertTimerInternal(timer);
+  EXPECT_EQ(timermanager.timers_.front()->nextCallTime, 100);
 }
 
 /**
@@ -307,16 +300,16 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_001, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_002, TestSize.Level1)
-{
-    TimerManager timermanager;
-    auto timer1 = std::make_unique<TimerManager::TimerItem>();
-    timer1->nextCallTime = 100;
-    timermanager.InsertTimerInternal(timer1);
-    auto timer2 = std::make_unique<TimerManager::TimerItem>();
-    timer2->nextCallTime = 50;
-    timermanager.InsertTimerInternal(timer2);
-    EXPECT_EQ(timermanager.timers_.front()->nextCallTime, 50);
+HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_002,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  auto timer1 = std::make_unique<TimerManager::TimerItem>();
+  timer1->nextCallTime = 100;
+  timermanager.InsertTimerInternal(timer1);
+  auto timer2 = std::make_unique<TimerManager::TimerItem>();
+  timer2->nextCallTime = 50;
+  timermanager.InsertTimerInternal(timer2);
+  EXPECT_EQ(timermanager.timers_.front()->nextCallTime, 50);
 }
 
 /**
@@ -325,19 +318,19 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_002, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_003, TestSize.Level1)
-{
-    TimerManager timermanager;
-    auto timer1 = std::make_unique<TimerManager::TimerItem>();
-    timer1->nextCallTime = 100;
-    timermanager.InsertTimerInternal(timer1);
-    auto timer2 = std::make_unique<TimerManager::TimerItem>();
-    timer2->nextCallTime = 200;
-    timermanager.InsertTimerInternal(timer2);
-    auto timer3 = std::make_unique<TimerManager::TimerItem>();
-    timer3->nextCallTime = 200;
-    timermanager.InsertTimerInternal(timer3);
-    EXPECT_EQ(timermanager.timers_.front()->nextCallTime, 100);
+HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_003,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  auto timer1 = std::make_unique<TimerManager::TimerItem>();
+  timer1->nextCallTime = 100;
+  timermanager.InsertTimerInternal(timer1);
+  auto timer2 = std::make_unique<TimerManager::TimerItem>();
+  timer2->nextCallTime = 200;
+  timermanager.InsertTimerInternal(timer2);
+  auto timer3 = std::make_unique<TimerManager::TimerItem>();
+  timer3->nextCallTime = 200;
+  timermanager.InsertTimerInternal(timer3);
+  EXPECT_EQ(timermanager.timers_.front()->nextCallTime, 100);
 }
 
 /**
@@ -346,13 +339,13 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_InsertTimerInternal_003, TestSize.Le
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelayInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    int32_t timerId = 1;
-    timermanager.AddTimer(timerId, 1000, []() {});
-    int64_t millisTime = 36;
-    EXPECT_EQ(timermanager.CalcNextDelayInternal(), millisTime);
+HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelayInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  int32_t timerId = 1;
+  timermanager.AddTimer(timerId, 1000, []() {});
+  int64_t millisTime = 36;
+  EXPECT_EQ(timermanager.CalcNextDelayInternal(), millisTime);
 }
 
 /**
@@ -361,10 +354,10 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelayInternal_001, TestSize.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(TimerManagerTest, TimerManagerTest_ProcessTimersInternal_001, TestSize.Level1)
-{
-    TimerManager timermanager;
-    ASSERT_NO_FATAL_FAILURE(timermanager.ProcessTimersInternal());
+HWTEST_F(TimerManagerTest, TimerManagerTest_ProcessTimersInternal_001,
+         TestSize.Level1) {
+  TimerManager timermanager;
+  ASSERT_NO_FATAL_FAILURE(timermanager.ProcessTimersInternal());
 }
 } // namespace MMI
 } // namespace OHOS

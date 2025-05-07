@@ -23,34 +23,38 @@ namespace MediaAVCodec {
 namespace Sample {
 class VideoCodecBase {
 public:
-    virtual ~VideoCodecBase() {};
-    virtual int32_t Create(const std::string &codecMime, bool isSoftware = false) = 0;
-    virtual int32_t Config(SampleInfo &sampleInfo, uintptr_t * const sampleContext) = 0;
-    virtual int32_t Start() = 0;
-    virtual int32_t Flush() = 0;
-    virtual int32_t Stop() = 0;
-    virtual int32_t Reset() = 0;
-    virtual OH_AVFormat *GetFormat() = 0;
-    virtual int32_t PushInput(CodecBufferInfo &info) = 0;
-    virtual int32_t FreeOutput(uint32_t bufferIndex) = 0;
+  virtual ~VideoCodecBase(){};
+  virtual int32_t Create(const std::string &codecMime,
+                         bool isSoftware = false) = 0;
+  virtual int32_t Config(SampleInfo &sampleInfo,
+                         uintptr_t *const sampleContext) = 0;
+  virtual int32_t Start() = 0;
+  virtual int32_t Flush() = 0;
+  virtual int32_t Stop() = 0;
+  virtual int32_t Reset() = 0;
+  virtual OH_AVFormat *GetFormat() = 0;
+  virtual int32_t PushInput(CodecBufferInfo &info) = 0;
+  virtual int32_t FreeOutput(uint32_t bufferIndex) = 0;
 
 protected:
-    virtual int32_t SetCallback(uintptr_t * const sampleContext) = 0;
-    virtual int32_t Configure(const SampleInfo &sampleInfo) = 0;
-    static std::string GetCodecName(const std::string &codecMime, bool isEncoder, bool isSoftware);
+  virtual int32_t SetCallback(uintptr_t *const sampleContext) = 0;
+  virtual int32_t Configure(const SampleInfo &sampleInfo) = 0;
+  static std::string GetCodecName(const std::string &codecMime, bool isEncoder,
+                                  bool isSoftware);
 
-    std::shared_ptr<OH_AVCodec> codec_ = nullptr;
+  std::shared_ptr<OH_AVCodec> codec_ = nullptr;
 };
 
 class VideoCodecFactory {
 public:
-    static std::shared_ptr<VideoCodecBase> CreateVideoCodec(CodecType type, CodecRunMode mode);
+  static std::shared_ptr<VideoCodecBase> CreateVideoCodec(CodecType type,
+                                                          CodecRunMode mode);
 
 private:
-    static std::shared_ptr<VideoCodecBase> CreateVideoDecoder(CodecRunMode mode);
-    static std::shared_ptr<VideoCodecBase> CreateVideoEncoder(CodecRunMode mode);
+  static std::shared_ptr<VideoCodecBase> CreateVideoDecoder(CodecRunMode mode);
+  static std::shared_ptr<VideoCodecBase> CreateVideoEncoder(CodecRunMode mode);
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_CODEC_BASE_H

@@ -23,23 +23,24 @@
 #endif
 
 namespace DistributedDB {
-std::shared_ptr<ISyncer> SyncerFactory::GetSyncer(int type)
-{
-    if (type == ISyncInterface::SYNC_SVD) {
-        std::shared_ptr<ISyncer> singleVerSyncer(std::make_shared<SingleVerKVSyncer>());
-        return singleVerSyncer;
+std::shared_ptr<ISyncer> SyncerFactory::GetSyncer(int type) {
+  if (type == ISyncInterface::SYNC_SVD) {
+    std::shared_ptr<ISyncer> singleVerSyncer(
+        std::make_shared<SingleVerKVSyncer>());
+    return singleVerSyncer;
 #ifndef OMIT_MULTI_VER
-    } else if (type == ISyncInterface::SYNC_MVD) {
-        std::shared_ptr<ISyncer> multiVerSyncer(std::make_shared<MultiVerSyncer>());
-        return multiVerSyncer;
+  } else if (type == ISyncInterface::SYNC_MVD) {
+    std::shared_ptr<ISyncer> multiVerSyncer(std::make_shared<MultiVerSyncer>());
+    return multiVerSyncer;
 #endif
 #ifdef RELATIONAL_STORE
-    } else if (type == ISyncInterface::SYNC_RELATION) {
-        std::shared_ptr<ISyncer> relationalSyncer(std::make_shared<SingleVerRelationalSyncer>());
-        return relationalSyncer;
+  } else if (type == ISyncInterface::SYNC_RELATION) {
+    std::shared_ptr<ISyncer> relationalSyncer(
+        std::make_shared<SingleVerRelationalSyncer>());
+    return relationalSyncer;
 #endif
-    } else {
-        return nullptr;
-    }
+  } else {
+    return nullptr;
+  }
 }
 } // namespace DistributedDB

@@ -70,19 +70,19 @@ public:
 
     Matrix() = default;
 
-    Matrix(const Matrix<T> &m)
+    Matrix(const Matrix<T>& m)
     {
         for (int32_t i = 0; i < units; i++) {
             ptr[i] = m.ptr[i];
         }
     }
 
-    Matrix(Matrix<T> &&m)
+    Matrix(Matrix<T>&& m)
     {
         ptr = std::move(m.ptr);
     }
 
-    Matrix<T> &operator =(const Matrix<T> &m)
+    Matrix<T>& operator=(const Matrix<T>& m)
     {
         for (int32_t i = 0; i < units; i++) {
             ptr[i] = m.ptr[i];
@@ -90,7 +90,7 @@ public:
         return *this;
     }
 
-    Matrix<T> operator *(const Matrix<T> other)
+    Matrix<T> operator*(const Matrix<T> other)
     {
         Matrix<T> retval;
         for (int i = 0; i < rowcol; i++) {
@@ -109,36 +109,24 @@ public:
         return ptr.get();
     }
 
-    friend std::ostream &operator <<(std::ostream &os, const Matrix<T> &m)
+    friend std::ostream& operator<<(std::ostream& os, const Matrix<T>& m)
     {
         os << std::endl;
         os << "Matrix {" << std::endl;
-        os << "  [" << m.ele(0x0, 0x0) << "] ["
-                    << m.ele(0x0, 0x1) << "] ["
-                    << m.ele(0x0, 0x2) << "] ["
-                    << m.ele(0x0, 0x3) << "]"
-                    << std::endl;
-        os << "  [" << m.ele(0x1, 0x0) << "] ["
-                    << m.ele(0x1, 0x1) << "] ["
-                    << m.ele(0x1, 0x2) << "] ["
-                    << m.ele(0x1, 0x3) << "]"
-                    << std::endl;
-        os << "  [" << m.ele(0x2, 0x0) << "] ["
-                    << m.ele(0x2, 0x1) << "] ["
-                    << m.ele(0x2, 0x2) << "] ["
-                    << m.ele(0x2, 0x3) << "]"
-                    << std::endl;
-        os << "  [" << m.ele(0x3, 0x0) << "] ["
-                    << m.ele(0x3, 0x1) << "] ["
-                    << m.ele(0x3, 0x2) << "] ["
-                    << m.ele(0x3, 0x3) << "]"
-                    << std::endl;
+        os << "  [" << m.ele(0x0, 0x0) << "] [" << m.ele(0x0, 0x1) << "] [" << m.ele(0x0, 0x2) << "] ["
+           << m.ele(0x0, 0x3) << "]" << std::endl;
+        os << "  [" << m.ele(0x1, 0x0) << "] [" << m.ele(0x1, 0x1) << "] [" << m.ele(0x1, 0x2) << "] ["
+           << m.ele(0x1, 0x3) << "]" << std::endl;
+        os << "  [" << m.ele(0x2, 0x0) << "] [" << m.ele(0x2, 0x1) << "] [" << m.ele(0x2, 0x2) << "] ["
+           << m.ele(0x2, 0x3) << "]" << std::endl;
+        os << "  [" << m.ele(0x3, 0x0) << "] [" << m.ele(0x3, 0x1) << "] [" << m.ele(0x3, 0x2) << "] ["
+           << m.ele(0x3, 0x3) << "]" << std::endl;
         os << "}" << std::endl;
         return os;
     }
 
 private:
-    inline T &ele(int i, int j) const
+    inline T& ele(int i, int j) const
     {
         return ptr[i + j * rowcol];
     }

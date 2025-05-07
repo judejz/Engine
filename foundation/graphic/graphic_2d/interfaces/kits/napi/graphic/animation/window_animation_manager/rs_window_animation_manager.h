@@ -16,17 +16,13 @@
 #ifndef INTERFACES_KITS_NAPI_GRAPHIC_ANIMATION_RS_WINDOW_ANIMATION_MANAGER_H
 #define INTERFACES_KITS_NAPI_GRAPHIC_ANIMATION_RS_WINDOW_ANIMATION_MANAGER_H
 
+#include <native_engine/native_engine.h>
 #include <string>
 
-#include <native_engine/native_engine.h>
-
-#include "rs_window_animation_controller.h"
-
 #include "napi/native_api.h"
-
-#include "rs_window_animation_target.h"
-
+#include "rs_window_animation_controller.h"
 #include "rs_window_animation_finished_callback.h"
+#include "rs_window_animation_target.h"
 namespace OHOS {
 namespace Rosen {
 class RSWindowAnimationManager final {

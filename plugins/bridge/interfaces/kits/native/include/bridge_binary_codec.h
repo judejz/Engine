@@ -22,22 +22,26 @@
 #include "codecable_value.h"
 
 namespace OHOS::Plugin::Bridge {
-class BridgeBinaryCodec final: public BridgeBaseCodec<CodecableValue, std::vector<uint8_t>> {
+class BridgeBinaryCodec final
+    : public BridgeBaseCodec<CodecableValue, std::vector<uint8_t>> {
 public:
-    BridgeBinaryCodec() = default;
-    ~BridgeBinaryCodec() override = default;
+  BridgeBinaryCodec() = default;
+  ~BridgeBinaryCodec() override = default;
 
-    static const BridgeBinaryCodec& GetInstance();
+  static const BridgeBinaryCodec &GetInstance();
 
-    BridgeBinaryCodec(BridgeBinaryCodec const&) = delete;
-    BridgeBinaryCodec& operator=(BridgeBinaryCodec const&) = delete;
+  BridgeBinaryCodec(BridgeBinaryCodec const &) = delete;
+  BridgeBinaryCodec &operator=(BridgeBinaryCodec const &) = delete;
 
-    std::unique_ptr<CodecableValue> DecodeBuffer(const uint8_t* dataPtr, size_t size) const;
-    std::vector<uint8_t>* EncodeBuffer(const CodecableValue& data) const;
+  std::unique_ptr<CodecableValue> DecodeBuffer(const uint8_t *dataPtr,
+                                               size_t size) const;
+  std::vector<uint8_t> *EncodeBuffer(const CodecableValue &data) const;
 
 private:
-    virtual std::unique_ptr<std::vector<uint8_t>> EncodeInner(const CodecableValue& data) const override;
-    virtual std::unique_ptr<CodecableValue> DecodeInner(const std::vector<uint8_t>& data) const override;
+  virtual std::unique_ptr<std::vector<uint8_t>>
+  EncodeInner(const CodecableValue &data) const override;
+  virtual std::unique_ptr<CodecableValue>
+  DecodeInner(const std::vector<uint8_t> &data) const override;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

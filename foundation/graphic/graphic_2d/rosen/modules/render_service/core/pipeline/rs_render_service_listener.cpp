@@ -15,12 +15,13 @@
 
 #include "pipeline/rs_render_service_listener.h"
 
-#include "platform/common/rs_log.h"
-#include "pipeline/rs_main_thread.h"
 #include "frame_report.h"
-#include "sync_fence.h"
-#include "pipeline/rs_uni_render_thread.h"
 #include "rs_trace.h"
+#include "sync_fence.h"
+
+#include "pipeline/rs_main_thread.h"
+#include "pipeline/rs_uni_render_thread.h"
+#include "platform/common/rs_log.h"
 namespace OHOS {
 namespace Rosen {
 
@@ -52,12 +53,14 @@ void RSRenderServiceListener::OnBufferAvailable()
     if (!node->IsNotifyUIBufferAvailable()) {
         // Only ipc for one time.
         RS_LOGD("RsDebug RSRenderServiceListener::OnBufferAvailable id = %{public}" PRIu64 " Notify"
-            " UI buffer available", node->GetId());
+                " UI buffer available",
+            node->GetId());
         node->NotifyUIBufferAvailable();
     }
     if (node->GetIsTextureExportNode()) {
         RS_LOGD("RsDebug RSRenderServiceListener::OnBufferAvailable id = %{public}" PRIu64 " Notify"
-            " RT buffer available", node->GetId());
+                " RT buffer available",
+            node->GetId());
         node->NotifyRTBufferAvailable(node->GetIsTextureExportNode());
     }
     RSMainThread::Instance()->RequestNextVSync();
@@ -74,7 +77,8 @@ void RSRenderServiceListener::OnTunnelHandleChange()
     if (!node->IsNotifyUIBufferAvailable()) {
         // Only ipc for one time.
         RS_LOGD("RsDebug RSRenderServiceListener::OnTunnelHandleChange id = %{public}" PRIu64 " Notify"
-            " UI buffer available", node->GetId());
+                " UI buffer available",
+            node->GetId());
         node->NotifyUIBufferAvailable();
     }
     RSMainThread::Instance()->RequestNextVSync();

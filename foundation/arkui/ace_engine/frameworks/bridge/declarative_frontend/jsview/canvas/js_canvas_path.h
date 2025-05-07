@@ -62,6 +62,7 @@ public:
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(JSCanvasPath);
+
 protected:
     void SetPathSize(const JSCallbackInfo& info);
     size_t lastPathSize_ = 0;

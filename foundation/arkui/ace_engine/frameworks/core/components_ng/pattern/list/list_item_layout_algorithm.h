@@ -24,9 +24,11 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT ListItemLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(ListItemLayoutAlgorithm, BoxLayoutAlgorithm);
+
 public:
     ListItemLayoutAlgorithm(int32_t startNodeIndex, int32_t endNodeIndex, int32_t childNodeIndex)
-        :startNodeIndex_(startNodeIndex), endNodeIndex_(endNodeIndex), childNodeIndex_(childNodeIndex) {}
+        : startNodeIndex_(startNodeIndex), endNodeIndex_(endNodeIndex), childNodeIndex_(childNodeIndex)
+    {}
 
     void Measure(LayoutWrapper* layoutWrapper) override;
 

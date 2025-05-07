@@ -16,23 +16,29 @@
 #ifndef HISTREAMER_AUDIO_CAPTURE_TYPE_TRANSLATE_H
 #define HISTREAMER_AUDIO_CAPTURE_TYPE_TRANSLATE_H
 
-#include <cstdint>
 #include "audio_info.h"
 #include "plugin/common/plugin_audio_tags.h"
 #include "plugin/common/plugin_types.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace AuCapturePlugin {
-bool SampleRateEnum2Num (OHOS::AudioStandard::AudioSamplingRate enumVal, uint32_t& numVal);
-bool SampleRateNum2Enum (uint32_t numVal, OHOS::AudioStandard::AudioSamplingRate& enumVal);
+bool SampleRateEnum2Num(OHOS::AudioStandard::AudioSamplingRate enumVal,
+                        uint32_t &numVal);
+bool SampleRateNum2Enum(uint32_t numVal,
+                        OHOS::AudioStandard::AudioSamplingRate &enumVal);
 
-bool SampleFmt2PluginFmt(OHOS::AudioStandard::AudioSampleFormat aFmt, AudioSampleFormat& pFmt);
-bool PluginFmt2SampleFmt(AudioSampleFormat pFmt, OHOS::AudioStandard::AudioSampleFormat& aFmt);
+bool SampleFmt2PluginFmt(OHOS::AudioStandard::AudioSampleFormat aFmt,
+                         AudioSampleFormat &pFmt);
+bool PluginFmt2SampleFmt(AudioSampleFormat pFmt,
+                         OHOS::AudioStandard::AudioSampleFormat &aFmt);
 
-bool ChannelNumEnum2Num(OHOS::AudioStandard::AudioChannel enumVal, uint32_t& numVal);
-bool ChannelNumNum2Enum(uint32_t numVal, OHOS::AudioStandard::AudioChannel& enumVal);
+bool ChannelNumEnum2Num(OHOS::AudioStandard::AudioChannel enumVal,
+                        uint32_t &numVal);
+bool ChannelNumNum2Enum(uint32_t numVal,
+                        OHOS::AudioStandard::AudioChannel &enumVal);
 Status Error2Status(int32_t err);
 } // namespace AuCapturePlugin
 } // namespace Plugin

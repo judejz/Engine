@@ -35,81 +35,80 @@
 
 namespace OHOS::Ace::NG {
 class PlatformViewPattern : public Pattern {
-    DECLARE_ACE_TYPE(PlatformViewPattern, Pattern);
+  DECLARE_ACE_TYPE(PlatformViewPattern, Pattern);
 
 public:
-    PlatformViewPattern() = default;
-    explicit PlatformViewPattern(const std::string& id);
-    ~PlatformViewPattern() override = default;
+  PlatformViewPattern() = default;
+  explicit PlatformViewPattern(const std::string &id);
+  ~PlatformViewPattern() override = default;
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<PlatformViewLayoutProperty>();
-    }
+  RefPtr<LayoutProperty> CreateLayoutProperty() override {
+    return MakeRefPtr<PlatformViewLayoutProperty>();
+  }
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<PlatformViewEventHub>();
-    }
+  RefPtr<EventHub> CreateEventHub() override {
+    return MakeRefPtr<PlatformViewEventHub>();
+  }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<PlatformViewLayoutAlgorithm>();
-    }
+  RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override {
+    return MakeRefPtr<PlatformViewLayoutAlgorithm>();
+  }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::NODE, false };
-    }
+  FocusPattern GetFocusPattern() const override {
+    return {FocusType::NODE, false};
+  }
 
-    void PlatformViewSizeInit();
-    void PlatformViewSizeChange(const RectF& surfaceRect, bool needFireNativeEvent);
-    void FireExternalEvent(RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId,
-        const bool isDestroy);
-    void UpdateSurfaceBounds(bool needForceRender, bool frameOffsetChange = false);
+  void PlatformViewSizeInit();
+  void PlatformViewSizeChange(const RectF &surfaceRect,
+                              bool needFireNativeEvent);
+  void FireExternalEvent(RefPtr<NG::PipelineContext> context,
+                         const std::string &componentId, const uint32_t nodeId,
+                         const bool isDestroy);
+  void UpdateSurfaceBounds(bool needForceRender,
+                           bool frameOffsetChange = false);
 
 private:
-    void OnAttachToFrameNode() override;
-    void OnDetachFromFrameNode(FrameNode* frameNode) override;
-    void BeforeSyncGeometryProperties(const DirtySwapConfig& config) override;
-    void OnRebuildFrame() override;
-    void OnAreaChangedInner() override {}
-    void OnWindowHide() override {}
-    void OnWindowShow() override {}
-    void OnModifyDone() override;
-    void DumpInfo() override;
-    void DumpAdvanceInfo() override;
-    void OnAttachContext(PipelineContext* context) override;
-    void OnDetachContext(PipelineContext* context) override;
+  void OnAttachToFrameNode() override;
+  void OnDetachFromFrameNode(FrameNode *frameNode) override;
+  void BeforeSyncGeometryProperties(const DirtySwapConfig &config) override;
+  void OnRebuildFrame() override;
+  void OnAreaChangedInner() override {}
+  void OnWindowHide() override {}
+  void OnWindowShow() override {}
+  void OnModifyDone() override;
+  void DumpInfo() override;
+  void DumpAdvanceInfo() override;
+  void OnAttachContext(PipelineContext *context) override;
+  void OnDetachContext(PipelineContext *context) override;
 
-    void InitEvent();
-    void InitTouchEvent(const RefPtr<GestureEventHub>& gestureHub);
-    void HandleTouchEvent(const TouchEventInfo& info);
-    void InitFocusEvent(const RefPtr<FocusHub>& focusHub);
-    ExternalEvent CreateExternalEvent();
+  void InitEvent();
+  void InitTouchEvent(const RefPtr<GestureEventHub> &gestureHub);
+  void HandleTouchEvent(const TouchEventInfo &info);
+  void InitFocusEvent(const RefPtr<FocusHub> &focusHub);
+  ExternalEvent CreateExternalEvent();
 
-    void RequestFocus();
-    void PlatformViewInitialize();
-    void* GetNativeWindow(int32_t instanceId, int64_t textureId);
-    void OnTextureRefresh(void* surface);
-    void PrepareSurface();
-    void RegisterPlatformViewEvent();
-    void PlatformViewDispatchTouchEvent(const TouchLocationInfo& changedPoint);
-    void UpdatePlatformViewLayoutIfNeeded();
+  void RequestFocus();
+  void PlatformViewInitialize();
+  void *GetNativeWindow(int32_t instanceId, int64_t textureId);
+  void OnTextureRefresh(void *surface);
+  void PrepareSurface();
+  void RegisterPlatformViewEvent();
+  void PlatformViewDispatchTouchEvent(const TouchLocationInfo &changedPoint);
+  void UpdatePlatformViewLayoutIfNeeded();
 
-    std::string id_;
-    RefPtr<RenderSurface> renderSurface_;
-    WeakPtr<RenderSurface> renderSurfaceWeakPtr_;
-    RefPtr<RenderContext> renderContextForPlatformView_;
-    WeakPtr<RenderContext> renderContextForPlatformViewWeakPtr_;
-    RefPtr<PlatformViewInterface> platformView_;
-    SizeF lastDrawSize_;
-    OffsetF lastOffset_;
-    bool hasPlatformViewInit_ = false;
-    RefPtr<TouchEventImpl> touchEvent_;
-    OffsetF localPosition_;
-    SizeF drawSize_;
-    SizeF surfaceSize_;
+  std::string id_;
+  RefPtr<RenderSurface> renderSurface_;
+  WeakPtr<RenderSurface> renderSurfaceWeakPtr_;
+  RefPtr<RenderContext> renderContextForPlatformView_;
+  WeakPtr<RenderContext> renderContextForPlatformViewWeakPtr_;
+  RefPtr<PlatformViewInterface> platformView_;
+  SizeF lastDrawSize_;
+  OffsetF lastOffset_;
+  bool hasPlatformViewInit_ = false;
+  RefPtr<TouchEventImpl> touchEvent_;
+  OffsetF localPosition_;
+  SizeF drawSize_;
+  SizeF surfaceSize_;
 };
 } // namespace OHOS::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_PATTERN_H

@@ -16,9 +16,9 @@
 #include "command/rs_surface_node_command.h"
 
 #include "common/rs_vector4.h"
-#include "pipeline/rs_surface_render_node.h"
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_render_node_gc.h"
+#include "pipeline/rs_surface_render_node.h"
 #include "platform/common/rs_log.h"
 #ifndef ROSEN_CROSS_PLATFORM
 #include "surface_type.h"
@@ -29,37 +29,37 @@ namespace Rosen {
 namespace {
 constexpr const char* ARKTS_CARD_NODE = "ArkTSCardNode";
 constexpr const char* SYSTEM_APP = "";
-};
+}; // namespace
 
 void SurfaceNodeCommandHelper::Create(RSContext& context, NodeId id, RSSurfaceNodeType type, bool isTextureExportNode)
 {
     if (!context.GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id)) {
-        auto node = std::shared_ptr<RSSurfaceRenderNode>(new RSSurfaceRenderNode(id,
-            context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
+        auto node = std::shared_ptr<RSSurfaceRenderNode>(
+            new RSSurfaceRenderNode(id, context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
         node->SetSurfaceNodeType(type);
         auto& nodeMap = context.GetMutableNodeMap();
         nodeMap.RegisterRenderNode(node);
     }
 }
 
-void SurfaceNodeCommandHelper::CreateWithConfig(
-    RSContext& context, NodeId nodeId, std::string name, uint8_t type,
+void SurfaceNodeCommandHelper::CreateWithConfig(RSContext& context, NodeId nodeId, std::string name, uint8_t type,
     std::string bundleName, enum SurfaceWindowType windowType)
 {
-    RSSurfaceRenderNodeConfig config = {
-        .id = nodeId, .name = name, .bundleName = bundleName,
-        .nodeType = static_cast<RSSurfaceNodeType>(type), .surfaceWindowType = windowType
-    };
-    auto node = std::shared_ptr<RSSurfaceRenderNode>(new RSSurfaceRenderNode(config,
-        context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
+    RSSurfaceRenderNodeConfig config = { .id = nodeId,
+        .name = name,
+        .bundleName = bundleName,
+        .nodeType = static_cast<RSSurfaceNodeType>(type),
+        .surfaceWindowType = windowType };
+    auto node = std::shared_ptr<RSSurfaceRenderNode>(
+        new RSSurfaceRenderNode(config, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
     context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
 std::shared_ptr<RSSurfaceRenderNode> SurfaceNodeCommandHelper::CreateWithConfigInRS(
     const RSSurfaceRenderNodeConfig& config, RSContext& context)
 {
-    auto node = std::shared_ptr<RSSurfaceRenderNode>(new RSSurfaceRenderNode(config,
-        context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
+    auto node = std::shared_ptr<RSSurfaceRenderNode>(
+        new RSSurfaceRenderNode(config, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
     return node;
 }
 
@@ -135,8 +135,7 @@ void SurfaceNodeCommandHelper::ConnectToNodeInRenderService(RSContext& context, 
     }
 }
 
-void SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh(
-    RSContext& context, NodeId id, bool isRefresh)
+void SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh(RSContext& context, NodeId id, bool isRefresh)
 {
     if (auto node = context.GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id)) {
         if (node->NeedSetCallbackForRenderThreadRefresh()) {
@@ -243,8 +242,8 @@ void SurfaceNodeCommandHelper::SetBootAnimation(RSContext& context, NodeId nodeI
 }
 
 #ifdef USE_SURFACE_TEXTURE
-void SurfaceNodeCommandHelper::CreateSurfaceExt(RSContext& context, NodeId id,
-    const std::shared_ptr<RSSurfaceTexture>& surfaceExt)
+void SurfaceNodeCommandHelper::CreateSurfaceExt(
+    RSContext& context, NodeId id, const std::shared_ptr<RSSurfaceTexture>& surfaceExt)
 {
     auto node = context.GetNodeMap().GetRenderNode<RSSurfaceRenderNode>(id);
     if (node != nullptr) {

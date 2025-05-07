@@ -16,7 +16,6 @@
 
 #include "pipeline/rs_paint_filter_canvas.h"
 
-
 namespace OHOS {
 namespace Rosen {
 RSGreyShaderFilter::RSGreyShaderFilter(float greyCoefLow, float greyCoefHigh)

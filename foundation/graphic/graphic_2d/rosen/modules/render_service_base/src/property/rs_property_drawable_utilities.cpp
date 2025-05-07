@@ -14,6 +14,7 @@
  */
 
 #include "property/rs_property_drawable_utilities.h"
+
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_single_frame_composer.h"
 #include "property/rs_properties.h"
@@ -112,7 +113,7 @@ RSPropertyDrawable::DrawablePtr RSAlphaDrawable::Generate(const RSRenderContent&
         return nullptr;
     }
     return content.GetRenderProperties().GetAlphaOffscreen() ? std::make_unique<RSAlphaOffscreenDrawable>(alpha)
-                                                   : std::make_unique<RSAlphaDrawable>(alpha);
+                                                             : std::make_unique<RSAlphaDrawable>(alpha);
 }
 
 RSAlphaOffscreenDrawable::RSAlphaOffscreenDrawable(float alpha) : RSAlphaDrawable(alpha) {}

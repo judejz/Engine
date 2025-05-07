@@ -234,7 +234,8 @@ std::shared_ptr<RSRenderPropertyBase> RSRenderInterpolatingSpringAnimation::Calc
     float currentDisplacement = 1.0f + CalculateDisplacement(time);
     float nextDisplacement = 1.0f + CalculateDisplacement(time + TIME_INTERVAL);
     auto velocity = (valueEstimator_->Estimate(nextDisplacement, startValue_, endValue_) -
-        valueEstimator_->Estimate(currentDisplacement, startValue_, endValue_)) * (1 / TIME_INTERVAL);
+                        valueEstimator_->Estimate(currentDisplacement, startValue_, endValue_)) *
+                    (1 / TIME_INTERVAL);
 
     return velocity;
 }

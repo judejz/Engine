@@ -14,19 +14,21 @@
  */
 
 #include "vsync_receiver.h"
-#include <memory>
-#include <mutex>
-#include <unistd.h>
-#include <scoped_bytrace.h>
+
 #include <fcntl.h>
 #include <hitrace_meter.h>
+#include <memory>
+#include <mutex>
+#include <rs_trace.h>
+#include <scoped_bytrace.h>
+#include <unistd.h>
+
 #include "event_handler.h"
 #include "graphic_common.h"
-#include "rs_frame_report_ext.h"
-#include "vsync_log.h"
-#include "sandbox_utils.h"
-#include <rs_trace.h>
 #include "qos.h"
+#include "rs_frame_report_ext.h"
+#include "sandbox_utils.h"
+#include "vsync_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -48,7 +50,7 @@ void VSyncCallBackListener::OnReadable(int32_t fileDescriptor)
     HandleVsyncCallbacks(data, dataCount);
 }
 
-VsyncError VSyncCallBackListener::ReadFdInternal(int32_t fd, int64_t (&data)[3], ssize_t &dataCount)
+VsyncError VSyncCallBackListener::ReadFdInternal(int32_t fd, int64_t (&data)[3], ssize_t& dataCount)
 {
     std::lock_guard<std::mutex> locker(fdMutex_);
     if (fdClosed_) {
@@ -78,7 +80,7 @@ void VSyncCallBackListener::HandleVsyncCallbacks(int64_t data[], ssize_t dataCou
 {
     VSyncCallback cb = nullptr;
     VSyncCallbackWithId cbWithId = nullptr;
-    void *userData = nullptr;
+    void* userData = nullptr;
     int64_t now = 0;
     int64_t expectedEnd = 0;
     std::vector<FrameCallback> callbacks;
@@ -100,8 +102,8 @@ void VSyncCallBackListener::HandleVsyncCallbacks(int64_t data[], ssize_t dataCou
 
     VLOGD("dataCount:%{public}d, cb == nullptr:%{public}d", dataCount, (cb == nullptr));
     // 1, 2: index of array data.
-    RS_TRACE_NAME_FMT("ReceiveVsync dataCount: %ldbytes now: %ld expectedEnd: %ld vsyncId: %ld",
-        dataCount, now, expectedEnd, data[2]); // data[2] is vsyncId
+    RS_TRACE_NAME_FMT("ReceiveVsync dataCount: %ldbytes now: %ld expectedEnd: %ld vsyncId: %ld", dataCount, now,
+        expectedEnd, data[2]); // data[2] is vsyncId
     if (callbacks.empty() && dataCount > 0 && (cbWithId != nullptr || cb != nullptr)) {
         // data[2] is frameCount
         cbWithId != nullptr ? cbWithId(now, data[2], userData) : cb(now, userData);
@@ -141,17 +143,10 @@ void VSyncCallBackListener::CloseFd(int32_t fd)
     fdClosed_ = true;
 }
 
-VSyncReceiver::VSyncReceiver(const sptr<IVSyncConnection>& conn,
-    const sptr<IRemoteObject>& token,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper,
-    const std::string& name)
-    : connection_(conn), token_(token), looper_(looper),
-    listener_(std::make_shared<VSyncCallBackListener>()),
-    init_(false),
-    fd_(INVALID_FD),
-    name_(name)
-{
-};
+VSyncReceiver::VSyncReceiver(const sptr<IVSyncConnection>& conn, const sptr<IRemoteObject>& token,
+    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, const std::string& name)
+    : connection_(conn), token_(token), looper_(looper), listener_(std::make_shared<VSyncCallBackListener>()),
+      init_(false), fd_(INVALID_FD), name_(name) {};
 
 VsyncError VSyncReceiver::Init()
 {
@@ -170,8 +165,8 @@ VsyncError VSyncReceiver::Init()
 
     int32_t retVal = fcntl(fd_, F_SETFL, O_NONBLOCK); // set fd to NonBlock mode
     if (retVal != 0) {
-        VLOGW("%{public}s fcntl set fd_:%{public}d NonBlock failed, retVal:%{public}d, errno:%{public}d",
-            __func__, fd_, retVal, errno);
+        VLOGW("%{public}s fcntl set fd_:%{public}d NonBlock failed, retVal:%{public}d, errno:%{public}d", __func__, fd_,
+            retVal, errno);
     }
 
     listener_->SetName(name_);
@@ -180,9 +175,7 @@ VsyncError VSyncReceiver::Init()
         std::shared_ptr<AppExecFwk::EventRunner> runner = AppExecFwk::EventRunner::Create("OS_VSyncThread");
         looper_ = std::make_shared<AppExecFwk::EventHandler>(runner);
         runner->Run();
-        looper_->PostTask([] {
-            SetThreadQos(QOS::QosLevel::QOS_USER_INTERACTIVE);
-        });
+        looper_->PostTask([] { SetThreadQos(QOS::QosLevel::QOS_USER_INTERACTIVE); });
     }
 
     looper_->AddFileDescriptorListener(fd_, AppExecFwk::FILE_DESCRIPTOR_INPUT_EVENT, listener_, "vSyncTask");
@@ -205,7 +198,7 @@ VsyncError VSyncReceiver::RequestNextVSync(FrameCallback callback)
     return RequestNextVSync(callback, "unknown", 0);
 }
 
-VsyncError VSyncReceiver::RequestNextVSync(FrameCallback callback, const std::string &fromWhom, int64_t lastVSyncTS)
+VsyncError VSyncReceiver::RequestNextVSync(FrameCallback callback, const std::string& fromWhom, int64_t lastVSyncTS)
 {
     std::lock_guard<std::mutex> locker(initMutex_);
     if (!init_) {
@@ -257,13 +250,13 @@ VsyncError VSyncReceiver::SetVsyncCallBackForEveryFrame(FrameCallback callback, 
     }
 }
 
-VsyncError VSyncReceiver::GetVSyncPeriod(int64_t &period)
+VsyncError VSyncReceiver::GetVSyncPeriod(int64_t& period)
 {
     int64_t timeStamp;
     return GetVSyncPeriodAndLastTimeStamp(period, timeStamp);
 }
 
-VsyncError VSyncReceiver::GetVSyncPeriodAndLastTimeStamp(int64_t &period, int64_t &timeStamp, bool isThreadShared)
+VsyncError VSyncReceiver::GetVSyncPeriodAndLastTimeStamp(int64_t& period, int64_t& timeStamp, bool isThreadShared)
 {
     std::lock_guard<std::mutex> locker(initMutex_);
     if (!init_) {

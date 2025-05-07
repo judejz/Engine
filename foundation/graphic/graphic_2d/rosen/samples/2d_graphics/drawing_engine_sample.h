@@ -16,19 +16,19 @@
 #ifndef DRAWING_ENGINE_SAMPLE_H
 #define DRAWING_ENGINE_SAMPLE_H
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-
-#include <surface.h>
 #include <event_handler.h>
+#include <surface.h>
+
+#include "benchmark.h"
+#include "drawing_proxy.h"
+#include "drawing_utils.h"
 #include "hdi_backend.h"
 #include "hdi_layer_info.h"
 #include "hdi_output.h"
 #include "hdi_screen.h"
-#include "drawing_utils.h"
-#include "drawing_proxy.h"
+#include "include/core/SkCanvas.h"
+#include "include/core/SkPaint.h"
 #include "surface_ohos.h"
-#include "benchmark.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -38,6 +38,7 @@ public:
     ~DrawingEngineSample();
     void Run();
     void SetBenchMark(OHOS::Rosen::BenchMark* benchMark);
+
 private:
     OHOS::Rosen::BenchMark* benchMark_ = nullptr;
     uint32_t freq_ = 30;
@@ -69,18 +70,17 @@ private:
     void Init();
     void InitContext();
     void OutPutDisplay();
-    void Sync(int64_t, void *data);
+    void Sync(int64_t, void* data);
     void CreatePhysicalScreen();
-    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param);
+    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param);
     void OnBufferAvailable() override;
     SurfaceError DoDraw();
     void ExcuteBenchMark(Drawing::Canvas* canvas);
-    bool DrawDrawingLayer(std::shared_ptr<HdiLayerInfo> &layer);
+    bool DrawDrawingLayer(std::shared_ptr<HdiLayerInfo>& layer);
     void CreateDrawingSurface();
-    void OnHotPlugEvent(const std::shared_ptr<HdiOutput> &output, bool connected);
-    static void OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data);
-    static void OnPrepareCompleted(
-        sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data);
+    void OnHotPlugEvent(const std::shared_ptr<HdiOutput>& output, bool connected);
+    static void OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data);
+    static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Rosen
 } // namespace OHOS

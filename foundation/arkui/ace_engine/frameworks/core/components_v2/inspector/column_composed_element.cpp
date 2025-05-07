@@ -35,8 +35,7 @@ const std::unordered_map<std::string, std::function<std::string(const ColumnComp
 void ColumnComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignContent: ").append(GetAlignContent()));
+    DumpLog::GetInstance().AddDesc(std::string("alignContent: ").append(GetAlignContent()));
 }
 
 std::unique_ptr<JsonValue> ColumnComposedElement::ToJsonObject() const

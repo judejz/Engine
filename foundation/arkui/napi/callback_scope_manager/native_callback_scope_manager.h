@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_NAPI_CALLBACK_SCOPE_MANAGER_NATIVE_CALLBACK_SCOPE_MANAGER_H
 
 #include <cstddef>
+
 #include "ecmascript/napi/include/jsnapi.h"
 
 class NativeEngine;
@@ -27,7 +28,8 @@ public:
                               panda::Local<panda::ObjectRef> object,
                               panda::Local<panda::StringRef> type,
                               double asyncId,
-                              double triggerAsyncId) {}
+                              double triggerAsyncId)
+    {}
 
     static void EmitDestroy(NativeEngine* env, double asyncId) {}
 
@@ -43,11 +45,7 @@ struct AsyncIdInfo {
 
 class NativeCallbackScope {
 public:
-    enum Flags {
-        NO_FLAGS = 0,
-        SKIP_ASYNC_HOOKS = 1,
-        SKIP_TASK_QUEUES = 2
-    };
+    enum Flags { NO_FLAGS = 0, SKIP_ASYNC_HOOKS = 1, SKIP_TASK_QUEUES = 2 };
     NativeCallbackScope(NativeEngine* env,
                         panda::Local<panda::ObjectRef> object,
                         const AsyncIdInfo& asyncIdInfo,
@@ -68,7 +66,7 @@ private:
     bool closed_ = false;
     bool failed_ = false;
     NativeEngine* env_ = nullptr;
-    AsyncIdInfo asyncIdInfo_ = {0, 0};
+    AsyncIdInfo asyncIdInfo_ = { 0, 0 };
     [[maybe_unused]] panda::Local<panda::ObjectRef> object_;
     bool skipHooks_ = false;
     bool skipTaskQueues_ = false;

@@ -19,7 +19,6 @@
 
 namespace OHOS::Ace {
 
-
 RefPtr<Element> MenuComponent::CreateElement()
 {
     return AceType::MakeRefPtr<MenuElement>(GetId());

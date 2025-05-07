@@ -30,10 +30,10 @@ using namespace testing::ext;
 
 class InputNativeTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
-    void SetUp() {}
-    void TearDown() {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
+  void SetUp() {}
+  void TearDown() {}
 };
 
 /**
@@ -42,15 +42,14 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeyState_001, TestSize.Level1)
-{
-    struct Input_KeyState* keyState = OH_Input_CreateKeyState();
-    if (keyState == nullptr) {
-        ASSERT_EQ(keyState, nullptr);
-    } else {
-        ASSERT_NE(keyState, nullptr);
-        OH_Input_DestroyKeyState(&keyState);
-    }
+HWTEST_F(InputNativeTest, InputNativeTest_KeyState_001, TestSize.Level1) {
+  struct Input_KeyState *keyState = OH_Input_CreateKeyState();
+  if (keyState == nullptr) {
+    ASSERT_EQ(keyState, nullptr);
+  } else {
+    ASSERT_NE(keyState, nullptr);
+    OH_Input_DestroyKeyState(&keyState);
+  }
 }
 
 /**
@@ -59,14 +58,13 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeyState_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeyCode_001, TestSize.Level1)
-{
-    struct Input_KeyState* keyState = OH_Input_CreateKeyState();
-    ASSERT_NE(keyState, nullptr);
-    OH_Input_SetKeyCode(keyState, 2000);
-    int32_t keyCode = OH_Input_GetKeyCode(keyState);
-    ASSERT_EQ(keyCode, 2000);
-    OH_Input_DestroyKeyState(&keyState);
+HWTEST_F(InputNativeTest, InputNativeTest_KeyCode_001, TestSize.Level1) {
+  struct Input_KeyState *keyState = OH_Input_CreateKeyState();
+  ASSERT_NE(keyState, nullptr);
+  OH_Input_SetKeyCode(keyState, 2000);
+  int32_t keyCode = OH_Input_GetKeyCode(keyState);
+  ASSERT_EQ(keyCode, 2000);
+  OH_Input_DestroyKeyState(&keyState);
 }
 
 /**
@@ -75,14 +73,13 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeyCode_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeyPressed_001, TestSize.Level1)
-{
-    struct Input_KeyState* keyState = OH_Input_CreateKeyState();
-    ASSERT_NE(keyState, nullptr);
-    OH_Input_SetKeyPressed(keyState, 0);
-    int32_t keyAction = OH_Input_GetKeyPressed(keyState);
-    ASSERT_EQ(keyAction, 0);
-    OH_Input_DestroyKeyState(&keyState);
+HWTEST_F(InputNativeTest, InputNativeTest_KeyPressed_001, TestSize.Level1) {
+  struct Input_KeyState *keyState = OH_Input_CreateKeyState();
+  ASSERT_NE(keyState, nullptr);
+  OH_Input_SetKeyPressed(keyState, 0);
+  int32_t keyAction = OH_Input_GetKeyPressed(keyState);
+  ASSERT_EQ(keyAction, 0);
+  OH_Input_DestroyKeyState(&keyState);
 }
 
 /**
@@ -91,14 +88,13 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeyPressed_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeySwitch_001, TestSize.Level1)
-{
-    struct Input_KeyState* keyState = OH_Input_CreateKeyState();
-    ASSERT_NE(keyState, nullptr);
-    OH_Input_SetKeySwitch(keyState, 2);
-    int32_t keySwitch = OH_Input_GetKeySwitch(keyState);
-    ASSERT_EQ(keySwitch, 2);
-    OH_Input_DestroyKeyState(&keyState);
+HWTEST_F(InputNativeTest, InputNativeTest_KeySwitch_001, TestSize.Level1) {
+  struct Input_KeyState *keyState = OH_Input_CreateKeyState();
+  ASSERT_NE(keyState, nullptr);
+  OH_Input_SetKeySwitch(keyState, 2);
+  int32_t keySwitch = OH_Input_GetKeySwitch(keyState);
+  ASSERT_EQ(keySwitch, 2);
+  OH_Input_DestroyKeyState(&keyState);
 }
 
 /**
@@ -107,16 +103,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeySwitch_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_GetKeyState_001, TestSize.Level1)
-{
-    struct Input_KeyState* keyState = OH_Input_CreateKeyState();
-    ASSERT_NE(keyState, nullptr);
-    OH_Input_SetKeyCode(keyState, 22);
-    OH_Input_GetKeyState(keyState);
-    ASSERT_EQ(OH_Input_GetKeyPressed(keyState), KEY_RELEASED);
-    ASSERT_EQ(OH_Input_GetKeySwitch(keyState), KEY_DEFAULT);
-    ASSERT_EQ(OH_Input_GetKeyState(keyState), INPUT_SUCCESS);
-    OH_Input_DestroyKeyState(&keyState);
+HWTEST_F(InputNativeTest, InputNativeTest_GetKeyState_001, TestSize.Level1) {
+  struct Input_KeyState *keyState = OH_Input_CreateKeyState();
+  ASSERT_NE(keyState, nullptr);
+  OH_Input_SetKeyCode(keyState, 22);
+  OH_Input_GetKeyState(keyState);
+  ASSERT_EQ(OH_Input_GetKeyPressed(keyState), KEY_RELEASED);
+  ASSERT_EQ(OH_Input_GetKeySwitch(keyState), KEY_DEFAULT);
+  ASSERT_EQ(OH_Input_GetKeyState(keyState), INPUT_SUCCESS);
+  OH_Input_DestroyKeyState(&keyState);
 }
 
 /**
@@ -125,24 +120,23 @@ HWTEST_F(InputNativeTest, InputNativeTest_GetKeyState_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_InjectKeyEvent_001, TestSize.Level1)
-{
-    Input_KeyEvent* keyEvent = OH_Input_CreateKeyEvent();
-    ASSERT_NE(keyEvent, nullptr);
-    OH_Input_SetKeyEventAction(keyEvent, KEY_ACTION_DOWN);
-    OH_Input_SetKeyEventKeyCode(keyEvent, KEYCODE_UNKNOWN);
-    OH_Input_SetKeyEventActionTime(keyEvent, -1);
-    int32_t retResult = OH_Input_InjectKeyEvent(keyEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    OH_Input_SetKeyEventAction(keyEvent, KEY_ACTION_UP);
-    OH_Input_SetKeyEventKeyCode(keyEvent, KEYCODE_UNKNOWN);
-    OH_Input_SetKeyEventActionTime(keyEvent, -1);
-    retResult = OH_Input_InjectKeyEvent(keyEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    InputManager::GetInstance()->Authorize(true);
-    OH_Input_CancelInjection();
-    OH_Input_DestroyKeyEvent(&keyEvent);
-    EXPECT_EQ(keyEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_InjectKeyEvent_001, TestSize.Level1) {
+  Input_KeyEvent *keyEvent = OH_Input_CreateKeyEvent();
+  ASSERT_NE(keyEvent, nullptr);
+  OH_Input_SetKeyEventAction(keyEvent, KEY_ACTION_DOWN);
+  OH_Input_SetKeyEventKeyCode(keyEvent, KEYCODE_UNKNOWN);
+  OH_Input_SetKeyEventActionTime(keyEvent, -1);
+  int32_t retResult = OH_Input_InjectKeyEvent(keyEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  OH_Input_SetKeyEventAction(keyEvent, KEY_ACTION_UP);
+  OH_Input_SetKeyEventKeyCode(keyEvent, KEYCODE_UNKNOWN);
+  OH_Input_SetKeyEventActionTime(keyEvent, -1);
+  retResult = OH_Input_InjectKeyEvent(keyEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  InputManager::GetInstance()->Authorize(true);
+  OH_Input_CancelInjection();
+  OH_Input_DestroyKeyEvent(&keyEvent);
+  EXPECT_EQ(keyEvent, nullptr);
 }
 
 /**
@@ -151,15 +145,14 @@ HWTEST_F(InputNativeTest, InputNativeTest_InjectKeyEvent_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeyEventAction_001, TestSize.Level1)
-{
-    Input_KeyEvent* keyEvent = OH_Input_CreateKeyEvent();
-    ASSERT_NE(keyEvent, nullptr);
-    OH_Input_SetKeyEventAction(keyEvent, KEY_ACTION_DOWN);
-    int32_t action = OH_Input_GetKeyEventAction(keyEvent);
-    EXPECT_EQ(action, KEY_ACTION_DOWN);
-    OH_Input_DestroyKeyEvent(&keyEvent);
-    EXPECT_EQ(keyEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_KeyEventAction_001, TestSize.Level1) {
+  Input_KeyEvent *keyEvent = OH_Input_CreateKeyEvent();
+  ASSERT_NE(keyEvent, nullptr);
+  OH_Input_SetKeyEventAction(keyEvent, KEY_ACTION_DOWN);
+  int32_t action = OH_Input_GetKeyEventAction(keyEvent);
+  EXPECT_EQ(action, KEY_ACTION_DOWN);
+  OH_Input_DestroyKeyEvent(&keyEvent);
+  EXPECT_EQ(keyEvent, nullptr);
 }
 
 /**
@@ -168,15 +161,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeyEventAction_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeyEventKeyCode_001, TestSize.Level1)
-{
-    Input_KeyEvent* keyEvent = OH_Input_CreateKeyEvent();
-    ASSERT_NE(keyEvent, nullptr);
-    OH_Input_SetKeyEventKeyCode(keyEvent, KEYCODE_A);
-    int32_t keyCode = OH_Input_GetKeyEventKeyCode(keyEvent);
-    EXPECT_EQ(keyCode, KEYCODE_A);
-    OH_Input_DestroyKeyEvent(&keyEvent);
-    EXPECT_EQ(keyEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_KeyEventKeyCode_001,
+         TestSize.Level1) {
+  Input_KeyEvent *keyEvent = OH_Input_CreateKeyEvent();
+  ASSERT_NE(keyEvent, nullptr);
+  OH_Input_SetKeyEventKeyCode(keyEvent, KEYCODE_A);
+  int32_t keyCode = OH_Input_GetKeyEventKeyCode(keyEvent);
+  EXPECT_EQ(keyCode, KEYCODE_A);
+  OH_Input_DestroyKeyEvent(&keyEvent);
+  EXPECT_EQ(keyEvent, nullptr);
 }
 
 /**
@@ -185,15 +178,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeyEventKeyCode_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_KeyEventActionTime_001, TestSize.Level1)
-{
-    Input_KeyEvent* keyEvent = OH_Input_CreateKeyEvent();
-    ASSERT_NE(keyEvent, nullptr);
-    OH_Input_SetKeyEventActionTime(keyEvent, 200);
-    int64_t actionTime = OH_Input_GetKeyEventActionTime(keyEvent);
-    EXPECT_EQ(actionTime, 200);
-    OH_Input_DestroyKeyEvent(&keyEvent);
-    EXPECT_EQ(keyEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_KeyEventActionTime_001,
+         TestSize.Level1) {
+  Input_KeyEvent *keyEvent = OH_Input_CreateKeyEvent();
+  ASSERT_NE(keyEvent, nullptr);
+  OH_Input_SetKeyEventActionTime(keyEvent, 200);
+  int64_t actionTime = OH_Input_GetKeyEventActionTime(keyEvent);
+  EXPECT_EQ(actionTime, 200);
+  OH_Input_DestroyKeyEvent(&keyEvent);
+  EXPECT_EQ(keyEvent, nullptr);
 }
 
 /**
@@ -202,19 +195,19 @@ HWTEST_F(InputNativeTest, InputNativeTest_KeyEventActionTime_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_InjectMouseEvent_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_MOVE);
-    OH_Input_SetMouseEventDisplayX(mouseEvent, 350);
-    OH_Input_SetMouseEventDisplayY(mouseEvent, 350);
-    OH_Input_SetMouseEventButton(mouseEvent, -2);
-    OH_Input_SetMouseEventActionTime(mouseEvent, -1);
-    int32_t retResult = OH_Input_InjectMouseEvent(mouseEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_InjectMouseEvent_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_MOVE);
+  OH_Input_SetMouseEventDisplayX(mouseEvent, 350);
+  OH_Input_SetMouseEventDisplayY(mouseEvent, 350);
+  OH_Input_SetMouseEventButton(mouseEvent, -2);
+  OH_Input_SetMouseEventActionTime(mouseEvent, -1);
+  int32_t retResult = OH_Input_InjectMouseEvent(mouseEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -223,30 +216,30 @@ HWTEST_F(InputNativeTest, InputNativeTest_InjectMouseEvent_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_InjectMouseEvent_002, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_AXIS_BEGIN);
-    OH_Input_SetMouseEventDisplayX(mouseEvent, 350);
-    OH_Input_SetMouseEventDisplayY(mouseEvent, 350);
-    OH_Input_SetMouseEventAxisType(mouseEvent, MOUSE_AXIS_SCROLL_VERTICAL);
-    OH_Input_SetMouseEventAxisValue(mouseEvent, 1.1);
-    OH_Input_SetMouseEventButton(mouseEvent, -2);
-    OH_Input_SetMouseEventActionTime(mouseEvent, -1);
-    int32_t retResult = OH_Input_InjectMouseEvent(mouseEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_AXIS_END);
-    OH_Input_SetMouseEventDisplayX(mouseEvent, 350);
-    OH_Input_SetMouseEventDisplayY(mouseEvent, 350);
-    OH_Input_SetMouseEventAxisType(mouseEvent, MOUSE_AXIS_SCROLL_VERTICAL);
-    OH_Input_SetMouseEventAxisValue(mouseEvent, 1.1);
-    OH_Input_SetMouseEventButton(mouseEvent, -2);
-    OH_Input_SetMouseEventActionTime(mouseEvent, -1);
-    retResult = OH_Input_InjectMouseEvent(mouseEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_InjectMouseEvent_002,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_AXIS_BEGIN);
+  OH_Input_SetMouseEventDisplayX(mouseEvent, 350);
+  OH_Input_SetMouseEventDisplayY(mouseEvent, 350);
+  OH_Input_SetMouseEventAxisType(mouseEvent, MOUSE_AXIS_SCROLL_VERTICAL);
+  OH_Input_SetMouseEventAxisValue(mouseEvent, 1.1);
+  OH_Input_SetMouseEventButton(mouseEvent, -2);
+  OH_Input_SetMouseEventActionTime(mouseEvent, -1);
+  int32_t retResult = OH_Input_InjectMouseEvent(mouseEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_AXIS_END);
+  OH_Input_SetMouseEventDisplayX(mouseEvent, 350);
+  OH_Input_SetMouseEventDisplayY(mouseEvent, 350);
+  OH_Input_SetMouseEventAxisType(mouseEvent, MOUSE_AXIS_SCROLL_VERTICAL);
+  OH_Input_SetMouseEventAxisValue(mouseEvent, 1.1);
+  OH_Input_SetMouseEventButton(mouseEvent, -2);
+  OH_Input_SetMouseEventActionTime(mouseEvent, -1);
+  retResult = OH_Input_InjectMouseEvent(mouseEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -255,15 +248,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_InjectMouseEvent_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAction_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_BUTTON_DOWN);
-    int32_t action = OH_Input_GetMouseEventAction(mouseEvent);
-    EXPECT_EQ(action, MOUSE_ACTION_BUTTON_DOWN);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAction_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventAction(mouseEvent, MOUSE_ACTION_BUTTON_DOWN);
+  int32_t action = OH_Input_GetMouseEventAction(mouseEvent);
+  EXPECT_EQ(action, MOUSE_ACTION_BUTTON_DOWN);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -272,15 +265,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAction_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventDisplayX_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventDisplayX(mouseEvent, 100);
-    int32_t displayX = OH_Input_GetMouseEventDisplayX(mouseEvent);
-    EXPECT_EQ(displayX, 100);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventDisplayX_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventDisplayX(mouseEvent, 100);
+  int32_t displayX = OH_Input_GetMouseEventDisplayX(mouseEvent);
+  EXPECT_EQ(displayX, 100);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -289,15 +282,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventDisplayX_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventDisplayY_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventDisplayY(mouseEvent, 100);
-    int32_t displayY = OH_Input_GetMouseEventDisplayY(mouseEvent);
-    EXPECT_EQ(displayY, 100);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventDisplayY_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventDisplayY(mouseEvent, 100);
+  int32_t displayY = OH_Input_GetMouseEventDisplayY(mouseEvent);
+  EXPECT_EQ(displayY, 100);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -306,15 +299,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventDisplayY_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventButton_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventButton(mouseEvent, MOUSE_BUTTON_LEFT);
-    int32_t button = OH_Input_GetMouseEventButton(mouseEvent);
-    EXPECT_EQ(button, MOUSE_BUTTON_LEFT);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventButton_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventButton(mouseEvent, MOUSE_BUTTON_LEFT);
+  int32_t button = OH_Input_GetMouseEventButton(mouseEvent);
+  EXPECT_EQ(button, MOUSE_BUTTON_LEFT);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -323,15 +316,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventButton_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAxisType_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventAxisType(mouseEvent, MOUSE_AXIS_SCROLL_VERTICAL);
-    int32_t axisType = OH_Input_GetMouseEventAxisType(mouseEvent);
-    EXPECT_EQ(axisType, MOUSE_BUTTON_LEFT);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAxisType_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventAxisType(mouseEvent, MOUSE_AXIS_SCROLL_VERTICAL);
+  int32_t axisType = OH_Input_GetMouseEventAxisType(mouseEvent);
+  EXPECT_EQ(axisType, MOUSE_BUTTON_LEFT);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -340,15 +333,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAxisType_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAxisValue_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventAxisValue(mouseEvent, 15.0);
-    float axisValue = OH_Input_GetMouseEventAxisValue(mouseEvent);
-    EXPECT_EQ(axisValue, 15.0);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAxisValue_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventAxisValue(mouseEvent, 15.0);
+  float axisValue = OH_Input_GetMouseEventAxisValue(mouseEvent);
+  EXPECT_EQ(axisValue, 15.0);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -357,15 +350,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventAxisValue_001, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_MouseEventActionTime_001, TestSize.Level1)
-{
-    Input_MouseEvent* mouseEvent = OH_Input_CreateMouseEvent();
-    ASSERT_NE(mouseEvent, nullptr);
-    OH_Input_SetMouseEventActionTime(mouseEvent, 200);
-    int64_t actionTime = OH_Input_GetMouseEventActionTime(mouseEvent);
-    EXPECT_EQ(actionTime, 200);
-    OH_Input_DestroyMouseEvent(&mouseEvent);
-    EXPECT_EQ(mouseEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_MouseEventActionTime_001,
+         TestSize.Level1) {
+  Input_MouseEvent *mouseEvent = OH_Input_CreateMouseEvent();
+  ASSERT_NE(mouseEvent, nullptr);
+  OH_Input_SetMouseEventActionTime(mouseEvent, 200);
+  int64_t actionTime = OH_Input_GetMouseEventActionTime(mouseEvent);
+  EXPECT_EQ(actionTime, 200);
+  OH_Input_DestroyMouseEvent(&mouseEvent);
+  EXPECT_EQ(mouseEvent, nullptr);
 }
 
 /**
@@ -374,26 +367,26 @@ HWTEST_F(InputNativeTest, InputNativeTest_MouseEventActionTime_001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_InjectTouchEvent_001, TestSize.Level1)
-{
-    Input_TouchEvent* touchEvent = OH_Input_CreateTouchEvent();
-    ASSERT_NE(touchEvent, nullptr);
-    OH_Input_SetTouchEventAction(touchEvent, TOUCH_ACTION_DOWN);
-    OH_Input_SetTouchEventFingerId(touchEvent, 0);
-    OH_Input_SetTouchEventDisplayX(touchEvent, 671);
-    OH_Input_SetTouchEventDisplayY(touchEvent, -10);
-    OH_Input_SetTouchEventActionTime(touchEvent, -1);
-    int32_t retResult = OH_Input_InjectTouchEvent(touchEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    OH_Input_SetTouchEventAction(touchEvent, TOUCH_ACTION_UP);
-    OH_Input_SetTouchEventFingerId(touchEvent, 0);
-    OH_Input_SetTouchEventDisplayX(touchEvent, 671);
-    OH_Input_SetTouchEventDisplayY(touchEvent, -10);
-    OH_Input_SetTouchEventActionTime(touchEvent, -1);
-    retResult = OH_Input_InjectTouchEvent(touchEvent);
-    EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
-    OH_Input_DestroyTouchEvent(&touchEvent);
-    EXPECT_EQ(touchEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_InjectTouchEvent_001,
+         TestSize.Level1) {
+  Input_TouchEvent *touchEvent = OH_Input_CreateTouchEvent();
+  ASSERT_NE(touchEvent, nullptr);
+  OH_Input_SetTouchEventAction(touchEvent, TOUCH_ACTION_DOWN);
+  OH_Input_SetTouchEventFingerId(touchEvent, 0);
+  OH_Input_SetTouchEventDisplayX(touchEvent, 671);
+  OH_Input_SetTouchEventDisplayY(touchEvent, -10);
+  OH_Input_SetTouchEventActionTime(touchEvent, -1);
+  int32_t retResult = OH_Input_InjectTouchEvent(touchEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  OH_Input_SetTouchEventAction(touchEvent, TOUCH_ACTION_UP);
+  OH_Input_SetTouchEventFingerId(touchEvent, 0);
+  OH_Input_SetTouchEventDisplayX(touchEvent, 671);
+  OH_Input_SetTouchEventDisplayY(touchEvent, -10);
+  OH_Input_SetTouchEventActionTime(touchEvent, -1);
+  retResult = OH_Input_InjectTouchEvent(touchEvent);
+  EXPECT_EQ(retResult, INPUT_PARAMETER_ERROR);
+  OH_Input_DestroyTouchEvent(&touchEvent);
+  EXPECT_EQ(touchEvent, nullptr);
 }
 
 /**
@@ -402,15 +395,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_InjectTouchEvent_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_TouchEventAction_001, TestSize.Level1)
-{
-    Input_TouchEvent* touchEvent = OH_Input_CreateTouchEvent();
-    ASSERT_NE(touchEvent, nullptr);
-    OH_Input_SetTouchEventAction(touchEvent, TOUCH_ACTION_DOWN);
-    int32_t action = OH_Input_GetTouchEventAction(touchEvent);
-    EXPECT_EQ(action, TOUCH_ACTION_DOWN);
-    OH_Input_DestroyTouchEvent(&touchEvent);
-    EXPECT_EQ(touchEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_TouchEventAction_001,
+         TestSize.Level1) {
+  Input_TouchEvent *touchEvent = OH_Input_CreateTouchEvent();
+  ASSERT_NE(touchEvent, nullptr);
+  OH_Input_SetTouchEventAction(touchEvent, TOUCH_ACTION_DOWN);
+  int32_t action = OH_Input_GetTouchEventAction(touchEvent);
+  EXPECT_EQ(action, TOUCH_ACTION_DOWN);
+  OH_Input_DestroyTouchEvent(&touchEvent);
+  EXPECT_EQ(touchEvent, nullptr);
 }
 
 /**
@@ -419,15 +412,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_TouchEventAction_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_TouchEventFingerId_001, TestSize.Level1)
-{
-    Input_TouchEvent* touchEvent = OH_Input_CreateTouchEvent();
-    ASSERT_NE(touchEvent, nullptr);
-    OH_Input_SetTouchEventFingerId(touchEvent, 0);
-    int32_t id = OH_Input_GetTouchEventFingerId(touchEvent);
-    EXPECT_EQ(id, 0);
-    OH_Input_DestroyTouchEvent(&touchEvent);
-    EXPECT_EQ(touchEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_TouchEventFingerId_001,
+         TestSize.Level1) {
+  Input_TouchEvent *touchEvent = OH_Input_CreateTouchEvent();
+  ASSERT_NE(touchEvent, nullptr);
+  OH_Input_SetTouchEventFingerId(touchEvent, 0);
+  int32_t id = OH_Input_GetTouchEventFingerId(touchEvent);
+  EXPECT_EQ(id, 0);
+  OH_Input_DestroyTouchEvent(&touchEvent);
+  EXPECT_EQ(touchEvent, nullptr);
 }
 
 /**
@@ -436,15 +429,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_TouchEventFingerId_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_TouchEventDisplayX_001, TestSize.Level1)
-{
-    Input_TouchEvent* touchEvent = OH_Input_CreateTouchEvent();
-    ASSERT_NE(touchEvent, nullptr);
-    OH_Input_SetTouchEventDisplayX(touchEvent, 100);
-    int32_t displayX = OH_Input_GetTouchEventDisplayX(touchEvent);
-    EXPECT_EQ(displayX, 100);
-    OH_Input_DestroyTouchEvent(&touchEvent);
-    EXPECT_EQ(touchEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_TouchEventDisplayX_001,
+         TestSize.Level1) {
+  Input_TouchEvent *touchEvent = OH_Input_CreateTouchEvent();
+  ASSERT_NE(touchEvent, nullptr);
+  OH_Input_SetTouchEventDisplayX(touchEvent, 100);
+  int32_t displayX = OH_Input_GetTouchEventDisplayX(touchEvent);
+  EXPECT_EQ(displayX, 100);
+  OH_Input_DestroyTouchEvent(&touchEvent);
+  EXPECT_EQ(touchEvent, nullptr);
 }
 
 /**
@@ -453,15 +446,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_TouchEventDisplayX_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_TouchEventDisplayY_001, TestSize.Level1)
-{
-    Input_TouchEvent* touchEvent = OH_Input_CreateTouchEvent();
-    ASSERT_NE(touchEvent, nullptr);
-    OH_Input_SetTouchEventDisplayY(touchEvent, 100);
-    int32_t displayY = OH_Input_GetTouchEventDisplayY(touchEvent);
-    EXPECT_EQ(displayY, 100);
-    OH_Input_DestroyTouchEvent(&touchEvent);
-    EXPECT_EQ(touchEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_TouchEventDisplayY_001,
+         TestSize.Level1) {
+  Input_TouchEvent *touchEvent = OH_Input_CreateTouchEvent();
+  ASSERT_NE(touchEvent, nullptr);
+  OH_Input_SetTouchEventDisplayY(touchEvent, 100);
+  int32_t displayY = OH_Input_GetTouchEventDisplayY(touchEvent);
+  EXPECT_EQ(displayY, 100);
+  OH_Input_DestroyTouchEvent(&touchEvent);
+  EXPECT_EQ(touchEvent, nullptr);
 }
 
 /**
@@ -470,15 +463,15 @@ HWTEST_F(InputNativeTest, InputNativeTest_TouchEventDisplayY_001, TestSize.Level
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_TouchEventActionTime_001, TestSize.Level1)
-{
-    Input_TouchEvent* touchEvent = OH_Input_CreateTouchEvent();
-    ASSERT_NE(touchEvent, nullptr);
-    OH_Input_SetTouchEventActionTime(touchEvent, 200);
-    int64_t actionTime = OH_Input_GetTouchEventActionTime(touchEvent);
-    EXPECT_EQ(actionTime, 200);
-    OH_Input_DestroyTouchEvent(&touchEvent);
-    EXPECT_EQ(touchEvent, nullptr);
+HWTEST_F(InputNativeTest, InputNativeTest_TouchEventActionTime_001,
+         TestSize.Level1) {
+  Input_TouchEvent *touchEvent = OH_Input_CreateTouchEvent();
+  ASSERT_NE(touchEvent, nullptr);
+  OH_Input_SetTouchEventActionTime(touchEvent, 200);
+  int64_t actionTime = OH_Input_GetTouchEventActionTime(touchEvent);
+  EXPECT_EQ(actionTime, 200);
+  OH_Input_DestroyTouchEvent(&touchEvent);
+  EXPECT_EQ(touchEvent, nullptr);
 }
 
 /**
@@ -487,18 +480,17 @@ HWTEST_F(InputNativeTest, InputNativeTest_TouchEventActionTime_001, TestSize.Lev
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_IR_001, TestSize.Level1)
-{
+HWTEST_F(InputNativeTest, InputNativeTest_IR_001, TestSize.Level1) {
 #ifdef OHOS_BUILD_ENABLE_INFRARED_EMITTER
-    InfraredEmitter::GetInstance()->InitInfraredEmitter();
-    std::vector<InfraredFrequencyInfo> frequencyInfo;
-    bool bRet = InfraredEmitter::GetInstance()->GetFrequencies(frequencyInfo);
-    ASSERT_EQ(bRet, true);
-    bool bSizeBiggerZero = frequencyInfo.size();
-    ASSERT_EQ(bSizeBiggerZero, true);
+  InfraredEmitter::GetInstance()->InitInfraredEmitter();
+  std::vector<InfraredFrequencyInfo> frequencyInfo;
+  bool bRet = InfraredEmitter::GetInstance()->GetFrequencies(frequencyInfo);
+  ASSERT_EQ(bRet, true);
+  bool bSizeBiggerZero = frequencyInfo.size();
+  ASSERT_EQ(bSizeBiggerZero, true);
 #else
-    ASSERT_EQ("no support", "no support");
-#endif //OHOS_BUILD_ENABLE_INFRARED_EMITTER
+  ASSERT_EQ("no support", "no support");
+#endif // OHOS_BUILD_ENABLE_INFRARED_EMITTER
 }
 
 /**
@@ -507,17 +499,16 @@ HWTEST_F(InputNativeTest, InputNativeTest_IR_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(InputNativeTest, InputNativeTest_IR_002, TestSize.Level1)
-{
+HWTEST_F(InputNativeTest, InputNativeTest_IR_002, TestSize.Level1) {
 #ifdef OHOS_BUILD_ENABLE_INFRARED_EMITTER
-    InfraredEmitter::GetInstance()->InitInfraredEmitter();
-    int64_t carrierFreq = 3800;
-    std::vector<int64_t> pattern = {0x01, 0x02, 0x03};
-    bool bRet = InfraredEmitter::GetInstance()->Transmit(carrierFreq, pattern);
-    ASSERT_EQ(bRet, true);
+  InfraredEmitter::GetInstance()->InitInfraredEmitter();
+  int64_t carrierFreq = 3800;
+  std::vector<int64_t> pattern = {0x01, 0x02, 0x03};
+  bool bRet = InfraredEmitter::GetInstance()->Transmit(carrierFreq, pattern);
+  ASSERT_EQ(bRet, true);
 #else
-    ASSERT_EQ("no support", "no support");
-#endif //OHOS_BUILD_ENABLE_INFRARED_EMITTER
+  ASSERT_EQ("no support", "no support");
+#endif // OHOS_BUILD_ENABLE_INFRARED_EMITTER
 }
 } // namespace MMI
 } // namespace OHOS

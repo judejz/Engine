@@ -22,8 +22,8 @@
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkRichTextCreate(const char* content);
-CJ_EXPORT void FfiOHOSAceFrameworkRichTextOnStart(void(*callback)());
-CJ_EXPORT void FfiOHOSAceFrameworkRichTextOnComplete(void(*callback)());
+CJ_EXPORT void FfiOHOSAceFrameworkRichTextOnStart(void (*callback)());
+CJ_EXPORT void FfiOHOSAceFrameworkRichTextOnComplete(void (*callback)());
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_RICHTEXT_FFI_H

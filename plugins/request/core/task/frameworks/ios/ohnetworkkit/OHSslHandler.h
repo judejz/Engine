@@ -20,23 +20,21 @@
 #import <Security/Security.h>
 
 typedef NS_ENUM(NSUInteger, OHSslType) {
-    OHSslTypePubKey,
-    OHSslTypeCert,
-    OHSslTypeNone
+  OHSslTypePubKey,
+  OHSslTypeCert,
+  OHSslTypeNone
 };
-
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface OHSslHandler : NSObject
 
-@property (nonatomic, strong, nullable) NSSet <NSData *> *certList;
-@property (nonatomic, assign) BOOL allowIvdHostDomain;
-@property (nonatomic, assign) BOOL allowIvdCerts;
-@property (readonly, nonatomic, assign) OHSslType sslType;
+@property(nonatomic, strong, nullable) NSSet<NSData *> *certList;
+@property(nonatomic, assign) BOOL allowIvdHostDomain;
+@property(nonatomic, assign) BOOL allowIvdCerts;
+@property(readonly, nonatomic, assign) OHSslType sslType;
 
-
-+ (NSSet <NSData *> *)certsInBundle:(NSBundle *)bundle;
++ (NSSet<NSData *> *)certsInBundle:(NSBundle *)bundle;
 + (instancetype)defaultHandler;
 + (instancetype)handlerWithSslType:(OHSslType)sslType;
 - (BOOL)evaluateServerTrust:(SecTrustRef)serverTrust

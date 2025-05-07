@@ -19,6 +19,10 @@
 
 #define private public
 #define protected public
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
+
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_layout_algorithm.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_layout_property.h"
@@ -26,9 +30,6 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_paint_property.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 #include "core/components_ng/pattern/refresh/refresh_animation_state.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -674,7 +675,7 @@ HWTEST_F(LoadingProgressTestNg, LoadingProgressModifierTest008, TestSize.Level1)
     loadingProgressModifier->cometTailLen_->Set(60.0f);
     /**
      * test context->IsFormRender() branch
-    */
+     */
     loadingProgressModifier->StartTransToRecycleAnimation();
     /**
      * @tc.step: step2. reset date_, cometOpacity_, cometSizeScale_.

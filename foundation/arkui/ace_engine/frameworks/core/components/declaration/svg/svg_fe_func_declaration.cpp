@@ -56,13 +56,9 @@ bool SvgFeFuncDeclaration::SetSpecializedValue(const std::pair<std::string, std:
                 declaration.SetSlope(declaration.ParseDouble(val));
             } },
         { DOM_SVG_FE_TABLE_VALUES,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetTableValues(val);
-            } },
+            [](const std::string& val, SvgFeFuncDeclaration& declaration) { declaration.SetTableValues(val); } },
         { DOM_SVG_FE_TYPE,
-            [](const std::string& val, SvgFeFuncDeclaration& declaration) {
-                declaration.SetType(val);
-            } },
+            [](const std::string& val, SvgFeFuncDeclaration& declaration) { declaration.SetType(val); } },
     };
     std::string key = attr.first;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

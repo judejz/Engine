@@ -21,45 +21,45 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-    struct CLength {
-        double value;
-        int32_t unit;
-    };
+struct CLength {
+    double value;
+    int32_t unit;
+};
 
-    struct CGuideLinePosition {
-        CLength start;
-        CLength end;
-    };
+struct CGuideLinePosition {
+    CLength start;
+    CLength end;
+};
 
-    struct CGuideLineStyle {
-        char* id;
-        int32_t direction;
-        CGuideLinePosition position;
-    };
+struct CGuideLineStyle {
+    char* id;
+    int32_t direction;
+    CGuideLinePosition position;
+};
 
-    struct CGuideLineInfos {
-        int64_t size;
-        CGuideLineStyle* guideline;
-    };
+struct CGuideLineInfos {
+    int64_t size;
+    CGuideLineStyle* guideline;
+};
 
-    struct CArrString {
-        char** head;
-        int64_t size;
-    };
+struct CArrString {
+    char** head;
+    int64_t size;
+};
 
-    struct CBarrierStyle {
-        char* id;
-        int32_t direction;
-        CArrString referencedId;
-    };
+struct CBarrierStyle {
+    char* id;
+    int32_t direction;
+    CArrString referencedId;
+};
 
-    struct CBarrierInfos {
-        int64_t size;
-        CBarrierStyle* barrier;
-    };
+struct CBarrierInfos {
+    int64_t size;
+    CBarrierStyle* barrier;
+};
 
-    CJ_EXPORT void FfiOHOSAceFrameworkRelativeContainerCreate();
-    CJ_EXPORT void FfiOHOSAceFrameworkReletiveContainerGuideLine(CGuideLineInfos guidelines);
-    CJ_EXPORT void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers);
+CJ_EXPORT void FfiOHOSAceFrameworkRelativeContainerCreate();
+CJ_EXPORT void FfiOHOSAceFrameworkReletiveContainerGuideLine(CGuideLineInfos guidelines);
+CJ_EXPORT void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers);
 }
 #endif // OHOS_ACE_FRAMEWORK_CJ_RELATIVE_CONTAINER_FFI_H

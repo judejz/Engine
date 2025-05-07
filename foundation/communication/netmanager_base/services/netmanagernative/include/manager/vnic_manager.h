@@ -49,7 +49,7 @@ public:
     int32_t SetVnicAddress(const std::string &ifName, const std::string &tunAddr, int32_t prefix);
 
 private:
-    std::atomic_int& GetNetSock(bool ipv4);
+    std::atomic_int &GetNetSock(bool ipv4);
     int32_t SetVnicUp();
     int32_t SetVnicDown();
     int32_t AddDefaultRoute();

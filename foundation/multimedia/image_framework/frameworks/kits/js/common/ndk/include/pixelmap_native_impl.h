@@ -14,8 +14,8 @@
  */
 #ifndef FRAMEWORKS_KITS_JS_COMMON_INCLUDE_PIXELMAP_NATIVE_IMPL_H
 #define FRAMEWORKS_KITS_JS_COMMON_INCLUDE_PIXELMAP_NATIVE_IMPL_H
-#include <stdint.h>
 #include "pixel_map.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,16 +23,18 @@ extern "C" {
 
 struct OH_PixelmapNative {
 public:
-    OH_PixelmapNative(std::shared_ptr<OHOS::Media::PixelMap> pixelMap);
-    OH_PixelmapNative(const uint32_t *colors, uint32_t colorLength, const OHOS::Media::InitializationOptions &opts);
-    OH_PixelmapNative(const OHOS::Media::InitializationOptions &opts);
-    OH_PixelmapNative(OH_PixelmapNative *OH_PixelmapNative, const OHOS::Media::InitializationOptions &opts);
-    ~OH_PixelmapNative();
+  OH_PixelmapNative(std::shared_ptr<OHOS::Media::PixelMap> pixelMap);
+  OH_PixelmapNative(const uint32_t *colors, uint32_t colorLength,
+                    const OHOS::Media::InitializationOptions &opts);
+  OH_PixelmapNative(const OHOS::Media::InitializationOptions &opts);
+  OH_PixelmapNative(OH_PixelmapNative *OH_PixelmapNative,
+                    const OHOS::Media::InitializationOptions &opts);
+  ~OH_PixelmapNative();
 
-    std::shared_ptr<OHOS::Media::PixelMap> GetInnerPixelmap();
+  std::shared_ptr<OHOS::Media::PixelMap> GetInnerPixelmap();
 
 private:
-    std::shared_ptr<OHOS::Media::PixelMap> pixelmap_;
+  std::shared_ptr<OHOS::Media::PixelMap> pixelmap_;
 };
 
 #ifdef __cplusplus

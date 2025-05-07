@@ -16,63 +16,72 @@
 #ifndef FRAME_COMBINER_H
 #define FRAME_COMBINER_H
 
-#include <cstdint>
-#include <map>
-#include <mutex>
 #include "combine_status.h"
 #include "macro_utils.h"
 #include "parse_result.h"
 #include "runtime_context.h"
 #include "semaphore_utils.h"
+#include <cstdint>
+#include <map>
+#include <mutex>
 
 namespace DistributedDB {
 class SerialBuffer; // Forward Declarations
 
 struct CombineWork {
-    SerialBuffer *buffer = nullptr;
-    CombineStatus status;
-    ParseResult frameInfo;
+  SerialBuffer *buffer = nullptr;
+  CombineStatus status;
+  ParseResult frameInfo;
 };
 
 class FrameCombiner {
 public:
-    FrameCombiner() = default; // Default constructor must be explicitly provided due to DISABLE_COPY_ASSIGN_MOVE
-    ~FrameCombiner() = default; // Since constructor must be provided, codedex demand deconstructor be provided as well
-    DISABLE_COPY_ASSIGN_MOVE(FrameCombiner);
+  FrameCombiner() = default;  // Default constructor must be explicitly provided
+                              // due to DISABLE_COPY_ASSIGN_MOVE
+  ~FrameCombiner() = default; // Since constructor must be provided, codedex
+                              // demand deconstructor be provided as well
+  DISABLE_COPY_ASSIGN_MOVE(FrameCombiner);
 
-    // Start the timer to supervise the progress
-    void Initialize();
+  // Start the timer to supervise the progress
+  void Initialize();
 
-    // Clear the CombineWorkPool and stop the timer
-    void Finalize();
+  // Clear the CombineWorkPool and stop the timer
+  void Finalize();
 
-    // outErrorNo is set E_OK if nothing error happened.
-    // Return nullptr if error happened or no combination is done.
-    // Return a valid buffer as well as a valid outFrameResult if combination done.
-    // The caller is responsible for release the buffer.
-    SerialBuffer *AssembleFrameFragment(const uint8_t *bytes, uint32_t length, const ParseResult &inPacketInfo,
-        ParseResult &outFrameInfo, int &outErrorNo);
+  // outErrorNo is set E_OK if nothing error happened.
+  // Return nullptr if error happened or no combination is done.
+  // Return a valid buffer as well as a valid outFrameResult if combination
+  // done. The caller is responsible for release the buffer.
+  SerialBuffer *AssembleFrameFragment(const uint8_t *bytes, uint32_t length,
+                                      const ParseResult &inPacketInfo,
+                                      ParseResult &outFrameInfo,
+                                      int &outErrorNo);
 
 private:
-    // This methed called from timer, it has overallMutex_ protect itself inside the method
-    void PeriodicalSurveillance();
+  // This methed called from timer, it has overallMutex_ protect itself inside
+  // the method
+  void PeriodicalSurveillance();
 
-    // Following method should be called under protection of overallMutex_ outside the method
-    int ContinueExistCombineWork(const uint8_t *bytes, uint32_t length, const ParseResult &inPacketInfo);
-    int CreateNewCombineWork(const uint8_t *bytes, uint32_t length, const ParseResult &inPacketInfo);
-    void AbortCombineWorkBySource(uint64_t inSourceId);
+  // Following method should be called under protection of overallMutex_ outside
+  // the method
+  int ContinueExistCombineWork(const uint8_t *bytes, uint32_t length,
+                               const ParseResult &inPacketInfo);
+  int CreateNewCombineWork(const uint8_t *bytes, uint32_t length,
+                           const ParseResult &inPacketInfo);
+  void AbortCombineWorkBySource(uint64_t inSourceId);
 
-    bool CheckPacketWithOriWork(const ParseResult &inPacketInfo, const CombineWork &inWork);
-    SerialBuffer *CreateNewFrameBuffer(const ParseResult &inInfo);
+  bool CheckPacketWithOriWork(const ParseResult &inPacketInfo,
+                              const CombineWork &inWork);
+  SerialBuffer *CreateNewFrameBuffer(const ParseResult &inInfo);
 
-    mutable std::mutex overallMutex_;
+  mutable std::mutex overallMutex_;
 
-    TimerId timerId_ = 0; // 0 is invalid timerId
-    bool isTimerWork_ = false;
-    SemaphoreUtils timerRemovedIndicator_ {0};
-    uint64_t incProgressId_ = 0;
-    uint64_t totalSizeByByte_ = 0;
-    std::map<uint64_t, std::map<uint32_t, CombineWork>> combineWorkPool_;
+  TimerId timerId_ = 0; // 0 is invalid timerId
+  bool isTimerWork_ = false;
+  SemaphoreUtils timerRemovedIndicator_{0};
+  uint64_t incProgressId_ = 0;
+  uint64_t totalSizeByByte_ = 0;
+  std::map<uint64_t, std::map<uint32_t, CombineWork>> combineWorkPool_;
 };
 } // namespace DistributedDB
 

@@ -17,95 +17,87 @@
 #include <gtest/gtest.h>
 
 #include "dev_manager.h"
-#include "types.h"
 #include "log_print.h"
+#include "types.h"
 namespace OHOS::Test {
 using namespace testing::ext;
 using namespace OHOS::DistributedKv;
 
 class DevManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
-    void TearDown();
+  void SetUp();
+  void TearDown();
 };
 
-void DevManagerTest::SetUpTestCase(void)
-{}
+void DevManagerTest::SetUpTestCase(void) {}
 
-void DevManagerTest::TearDownTestCase(void)
-{}
+void DevManagerTest::TearDownTestCase(void) {}
 
-void DevManagerTest::SetUp(void)
-{}
+void DevManagerTest::SetUp(void) {}
 
-void DevManagerTest::TearDown(void)
-{}
+void DevManagerTest::TearDown(void) {}
 
 /**
-* @tc.name: GetLocalDevice
-* @tc.desc: Get local device's infomation
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: taoyuxin
-*/
-HWTEST_F(DevManagerTest, GetLocalDevice, TestSize.Level1)
-{
-    ZLOGI("GetLocalDevice begin.");
-    auto devInfo = DevManager::GetInstance().GetLocalDevice();
-    EXPECT_NE(devInfo.networkId, "");
-    EXPECT_NE(devInfo.uuid, "");
+ * @tc.name: GetLocalDevice
+ * @tc.desc: Get local device's infomation
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: taoyuxin
+ */
+HWTEST_F(DevManagerTest, GetLocalDevice, TestSize.Level1) {
+  ZLOGI("GetLocalDevice begin.");
+  auto devInfo = DevManager::GetInstance().GetLocalDevice();
+  EXPECT_NE(devInfo.networkId, "");
+  EXPECT_NE(devInfo.uuid, "");
 }
 
 /**
-* @tc.name: ToUUID
-* @tc.desc: Get uuid from networkId
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: taoyuxin
-*/
-HWTEST_F(DevManagerTest, ToUUID, TestSize.Level1)
-{
-    ZLOGI("ToUUID begin.");
-    auto &devMgr = DevManager::GetInstance();
-    auto devInfo = devMgr.GetLocalDevice();
-    EXPECT_NE(devInfo.networkId, "");
-    auto uuid = devMgr.ToUUID(devInfo.networkId);
-    EXPECT_NE(uuid, "");
-    EXPECT_EQ(uuid, devInfo.uuid);
+ * @tc.name: ToUUID
+ * @tc.desc: Get uuid from networkId
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: taoyuxin
+ */
+HWTEST_F(DevManagerTest, ToUUID, TestSize.Level1) {
+  ZLOGI("ToUUID begin.");
+  auto &devMgr = DevManager::GetInstance();
+  auto devInfo = devMgr.GetLocalDevice();
+  EXPECT_NE(devInfo.networkId, "");
+  auto uuid = devMgr.ToUUID(devInfo.networkId);
+  EXPECT_NE(uuid, "");
+  EXPECT_EQ(uuid, devInfo.uuid);
 }
 
 /**
-* @tc.name: ToNetworkId
-* @tc.desc: Get networkId from uuid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
-HWTEST_F(DevManagerTest, ToNetworkId, TestSize.Level1)
-{
-    auto &devMgr = DevManager::GetInstance();
-    auto devInfo = devMgr.GetLocalDevice();
-    EXPECT_NE(devInfo.uuid, "");
-    auto networkId = devMgr.ToNetworkId(devInfo.uuid);
-    EXPECT_NE(networkId, "");
-    EXPECT_EQ(networkId, devInfo.networkId);
+ * @tc.name: ToNetworkId
+ * @tc.desc: Get networkId from uuid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
+HWTEST_F(DevManagerTest, ToNetworkId, TestSize.Level1) {
+  auto &devMgr = DevManager::GetInstance();
+  auto devInfo = devMgr.GetLocalDevice();
+  EXPECT_NE(devInfo.uuid, "");
+  auto networkId = devMgr.ToNetworkId(devInfo.uuid);
+  EXPECT_NE(networkId, "");
+  EXPECT_EQ(networkId, devInfo.networkId);
 }
 
 /**
-* @tc.name: GetRemoteDevices
-* @tc.desc: Get remote devices
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: taoyuxin
-*/
-HWTEST_F(DevManagerTest, GetRemoteDevices, TestSize.Level1)
-{
-    ZLOGI("GetRemoteDevices begin.");
-    DevManager &devManager = OHOS::DistributedKv::DevManager::GetInstance();
-    auto devInfos = devManager.GetRemoteDevices();
-    EXPECT_EQ(devInfos.size(), 0);
+ * @tc.name: GetRemoteDevices
+ * @tc.desc: Get remote devices
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: taoyuxin
+ */
+HWTEST_F(DevManagerTest, GetRemoteDevices, TestSize.Level1) {
+  ZLOGI("GetRemoteDevices begin.");
+  DevManager &devManager = OHOS::DistributedKv::DevManager::GetInstance();
+  auto devInfos = devManager.GetRemoteDevices();
+  EXPECT_EQ(devInfos.size(), 0);
 }
 } // namespace OHOS::Test

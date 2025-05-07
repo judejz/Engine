@@ -97,8 +97,7 @@ std::string ImageComposedElement::GetObjectFit() const
     if (!renderImage) {
         return "ImageFit.Cover";
     }
-    auto imageFit =
-        renderImage ? renderImage->GetImageFit() : ImageFit::COVER;
+    auto imageFit = renderImage ? renderImage->GetImageFit() : ImageFit::COVER;
     std::string result = "";
     switch (imageFit) {
         case ImageFit::COVER:
@@ -155,8 +154,7 @@ std::string ImageComposedElement::GetInterpolation() const
     if (!renderImage) {
         return "ImageInterpolation.None";
     }
-    auto imageInterpolation =
-        renderImage ? renderImage->GetImageInterpolation() : ImageInterpolation::NONE;
+    auto imageInterpolation = renderImage ? renderImage->GetImageInterpolation() : ImageInterpolation::NONE;
     return ConvertWrapImageInterpolationToString(imageInterpolation);
 }
 
@@ -166,8 +164,7 @@ std::string ImageComposedElement::GetRenderMode() const
     if (!renderImage) {
         return "ImageRenderMode.Original";
     }
-    auto imageRenderMode =
-        renderImage ? renderImage->GetImageRenderMode() : ImageRenderMode::ORIGINAL;
+    auto imageRenderMode = renderImage ? renderImage->GetImageRenderMode() : ImageRenderMode::ORIGINAL;
     return ConvertWrapImageRenderModeToString(imageRenderMode);
 }
 

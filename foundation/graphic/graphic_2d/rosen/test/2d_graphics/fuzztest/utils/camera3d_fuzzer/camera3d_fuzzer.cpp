@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "utils/camera3d.h"
 #include "utils/matrix.h"
 #include "utils/scalar.h"

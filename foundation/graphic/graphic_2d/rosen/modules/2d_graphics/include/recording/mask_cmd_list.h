@@ -16,16 +16,16 @@
 #ifndef MASK_CMD_LIST_H
 #define MASK_CMD_LIST_H
 
-#include "recording/cmd_list.h"
 #include "draw_cmd.h"
+#include "recording/cmd_list.h"
 #include "recording/recording_handle.h"
-#include "draw/path.h"
+
 #include "draw/brush.h"
+#include "draw/path.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-
 
 /* OpItem */
 /**
@@ -49,7 +49,8 @@ public:
     Pen& pen_;
     const CmdList& cmdList_;
 
-    using MaskPlaybackFunc = void(*)(MaskPlayer& palyer, const void* opItem, size_t leftOpAllocatorSize);
+    using MaskPlaybackFunc = void (*)(MaskPlayer& palyer, const void* opItem, size_t leftOpAllocatorSize);
+
 private:
     static std::unordered_map<uint32_t, MaskPlaybackFunc> opPlaybackFuncLUT_;
 };
@@ -79,7 +80,7 @@ public:
     bool Playback(std::shared_ptr<Path>& path, Pen& pen, Brush& brush) const;
 
 private:
-    bool Playback(MaskPlayer &player) const;
+    bool Playback(MaskPlayer& player) const;
 };
 
 class MaskOpItem : public OpItem {
@@ -87,12 +88,7 @@ public:
     MaskOpItem(uint32_t type) : OpItem(type) {}
     ~MaskOpItem() = default;
 
-    enum Type : uint32_t {
-        OPITEM_HEAD,
-        MASK_BRUSH_OPITEM,
-        MASK_PATH_OPITEM,
-        MASK_PEN_OPITEM
-    };
+    enum Type : uint32_t { OPITEM_HEAD, MASK_BRUSH_OPITEM, MASK_PATH_OPITEM, MASK_PEN_OPITEM };
 };
 
 class MaskBrushOpItem : public MaskOpItem {
@@ -103,6 +99,7 @@ public:
     static void Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize);
 
     void Playback(Brush& brush, const CmdList& cmdList) const;
+
 private:
     BrushHandle brushHandle_;
 };
@@ -115,6 +112,7 @@ public:
     static void Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize);
 
     void Playback(Pen& pen, const CmdList& cmdList) const;
+
 private:
     PenHandle penHandle_;
 };
@@ -127,6 +125,7 @@ public:
     static void Playback(MaskPlayer& player, const void* opItem, size_t leftOpAllocatorSize);
 
     void Playback(std::shared_ptr<Path>& path, const CmdList& cmdList) const;
+
 private:
     OpDataHandle pathHandle_;
 };

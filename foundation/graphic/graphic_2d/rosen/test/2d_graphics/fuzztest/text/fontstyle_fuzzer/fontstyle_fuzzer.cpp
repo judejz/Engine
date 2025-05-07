@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "text/font_style.h"
 
 namespace OHOS {
@@ -46,7 +47,8 @@ bool FontStyleFuzzTest(const uint8_t* data, size_t size)
     uint32_t slant = GetObject<uint32_t>();
     FontStyle fontStyleTwo = FontStyle(weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
     FontStyle fontStyleThree = FontStyle(weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
-    if (fontStyleTwo == fontStyleThree) {};
+    if (fontStyleTwo == fontStyleThree) {
+    };
     fontStyleOne.GetWeight();
     fontStyleTwo.GetWeight();
     fontStyleTwo.GetWidth();

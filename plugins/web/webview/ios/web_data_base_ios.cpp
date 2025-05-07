@@ -18,37 +18,39 @@
 using namespace OHOS::NWebError;
 
 namespace OHOS::Plugin {
-bool WebDataBaseIOS::ExistHttpAuthCredentials()
-{
-    return existHttpAuthCredentialsOC();
+bool WebDataBaseIOS::ExistHttpAuthCredentials() {
+  return existHttpAuthCredentialsOC();
 }
 
-ErrCode WebDataBaseIOS::DeleteHttpAuthCredentials()
-{
-    bool result = deleteHttpAuthCredentialsOC();
-    if (!result) {
-        return INIT_ERROR;
-    }
-    return NO_ERROR;
+ErrCode WebDataBaseIOS::DeleteHttpAuthCredentials() {
+  bool result = deleteHttpAuthCredentialsOC();
+  if (!result) {
+    return INIT_ERROR;
+  }
+  return NO_ERROR;
 }
 
-ErrCode WebDataBaseIOS::SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-    const std::string& username, const char* password)
-{
-    bool result = saveHttpAuthCredentialsOC(host, realm, username, password);
-    if (!result) {
-        return INIT_ERROR;
-    }
-    return NO_ERROR;
+ErrCode WebDataBaseIOS::SaveHttpAuthCredentials(const std::string &host,
+                                                const std::string &realm,
+                                                const std::string &username,
+                                                const char *password) {
+  bool result = saveHttpAuthCredentialsOC(host, realm, username, password);
+  if (!result) {
+    return INIT_ERROR;
+  }
+  return NO_ERROR;
 }
 
-ErrCode WebDataBaseIOS::GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-    std::string& username, char* password, uint32_t passwordSize)
-{
-    bool result = getHttpAuthCredentialsOC(host, realm, username, password, passwordSize);
-    if (!result) {
-        return INIT_ERROR;
-    }
-    return NO_ERROR;
+ErrCode WebDataBaseIOS::GetHttpAuthCredentials(const std::string &host,
+                                               const std::string &realm,
+                                               std::string &username,
+                                               char *password,
+                                               uint32_t passwordSize) {
+  bool result =
+      getHttpAuthCredentialsOC(host, realm, username, password, passwordSize);
+  if (!result) {
+    return INIT_ERROR;
+  }
+  return NO_ERROR;
 }
 } // namespace OHOS::Plugin

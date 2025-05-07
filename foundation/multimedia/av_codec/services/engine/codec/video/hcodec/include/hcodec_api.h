@@ -18,14 +18,15 @@
 #ifndef HCODEC_API_H
 #define HCODEC_API_H
 
-#include "codeclistbase.h"
 #include "codecbase.h"
+#include "codeclistbase.h"
 
 namespace OHOS::MediaAVCodec {
-extern "C" {  // these functions will be dlsym by avcodec
+extern "C" { // these functions will be dlsym by avcodec
 int32_t GetHCodecCapabilityList(std::vector<CapabilityData> &caps);
-void CreateHCodecByName(const std::string& name, std::shared_ptr<CodecBase>& codec);
+void CreateHCodecByName(const std::string &name,
+                        std::shared_ptr<CodecBase> &codec);
 }
-}
+} // namespace OHOS::MediaAVCodec
 
 #endif

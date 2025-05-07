@@ -20,8 +20,8 @@
 
 #include "dns_param_cache.h"
 #include "dns_proxy_listen.h"
-#include "i_net_dns_result_callback.h"
 #include "i_net_dns_health_callback.h"
+#include "i_net_dns_result_callback.h"
 #include "uid_range.h"
 
 namespace OHOS {

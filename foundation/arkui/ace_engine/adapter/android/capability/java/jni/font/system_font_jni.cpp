@@ -142,8 +142,8 @@ void SystemFontJni::ConvertFontInfo(jobjectArray jObjArray, std::vector<FontInfo
         LOGW("SystemFont Jni: env not ready.");
         return;
     }
-    if (!jObjArray ||
-        !g_pluginClass.getName || !g_pluginClass.getPath || !g_pluginClass.getWeight || !g_pluginClass.isItalic) {
+    if (!jObjArray || !g_pluginClass.getName || !g_pluginClass.getPath || !g_pluginClass.getWeight ||
+        !g_pluginClass.isItalic) {
         return;
     }
     jsize length = env->GetArrayLength(jObjArray);

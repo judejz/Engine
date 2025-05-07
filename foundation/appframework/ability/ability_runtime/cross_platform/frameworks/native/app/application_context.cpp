@@ -14,10 +14,10 @@
  */
 
 #include "application_context.h"
-#include "ability_stage_context.h"
 
 #include <algorithm>
 
+#include "ability_stage_context.h"
 #include "application_context_adapter.h"
 #include "hilog.h"
 
@@ -70,7 +70,7 @@ std::shared_ptr<Global::Resource::ResourceManager> ApplicationContext::GetResour
     return resourceMgr_;
 }
 
-void ApplicationContext::SetResourceManager(const std::shared_ptr<Global::Resource::ResourceManager> &resMgr)
+void ApplicationContext::SetResourceManager(const std::shared_ptr<Global::Resource::ResourceManager>& resMgr)
 {
     resourceMgr_ = resMgr;
 }
@@ -110,7 +110,7 @@ std::string ApplicationContext::GetPreferencesDir()
     return StageAssetManager::GetInstance()->GetPreferencesDir();
 }
 
-int ApplicationContext::GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir)
+int ApplicationContext::GetSystemDatabaseDir(const std::string& groupId, bool checkExist, std::string& databaseDir)
 {
     std::string dir;
     if (groupId.empty()) {
@@ -124,7 +124,7 @@ int ApplicationContext::GetSystemDatabaseDir(const std::string &groupId, bool ch
 }
 
 int ApplicationContext::GetSystemPreferencesDir(
-    const std::string &groupId, bool checkExist, std::string &preferencesDir)
+    const std::string& groupId, bool checkExist, std::string& preferencesDir)
 {
     std::string dir;
     if (groupId.empty()) {
@@ -161,7 +161,7 @@ void ApplicationContext::SetBundleContainer(const std::shared_ptr<AppExecFwk::Bu
     bundleContainer_ = bundleContainer;
 }
 
-std::shared_ptr<Context> ApplicationContext::CreateModuleContext(const std::string &moduleName)
+std::shared_ptr<Context> ApplicationContext::CreateModuleContext(const std::string& moduleName)
 {
     auto abilityStageContext = std::make_shared<AbilityStageContext>();
     if (abilityStageContext == nullptr) {

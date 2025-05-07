@@ -18,11 +18,11 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <iosfwd>
-#include <vector>
 #include <functional>
-#include <queue>
+#include <iosfwd>
 #include <mutex>
+#include <queue>
+#include <vector>
 
 #include "initializer_list"
 #include "napi/native_api.h"
@@ -32,10 +32,11 @@ namespace OHOS::NetStack::NapiUtils {
 static constexpr int NETSTACK_NAPI_INTERNAL_ERROR = 2300002;
 using UvHandler = std::function<void()>;
 struct UvHandlerQueue : public std::queue<UvHandler> {
-    UvHandler Pop();
-    void Push(const UvHandler &handler);
+  UvHandler Pop();
+  void Push(const UvHandler &handler);
+
 private:
-    std::mutex mutex;
+  std::mutex mutex;
 };
 
 napi_valuetype GetValueType(napi_env env, napi_value value);
@@ -43,11 +44,14 @@ napi_valuetype GetValueType(napi_env env, napi_value value);
 bool IsInstanceOf(napi_env env, napi_value object, const std::string &name);
 
 /* named property */
-bool HasNamedProperty(napi_env env, napi_value object, const std::string &propertyName);
+bool HasNamedProperty(napi_env env, napi_value object,
+                      const std::string &propertyName);
 
-napi_value GetNamedProperty(napi_env env, napi_value object, const std::string &propertyName);
+napi_value GetNamedProperty(napi_env env, napi_value object,
+                            const std::string &propertyName);
 
-void SetNamedProperty(napi_env env, napi_value object, const std::string &name, napi_value value);
+void SetNamedProperty(napi_env env, napi_value object, const std::string &name,
+                      napi_value value);
 
 std::vector<std::string> GetPropertyNames(napi_env env, napi_value object);
 
@@ -58,44 +62,55 @@ napi_value CreateUint64(napi_env env, uint64_t code);
 
 int64_t GetInt64FromValue(napi_env env, napi_value value);
 
-int64_t GetInt64Property(napi_env env, napi_value object, const std::string &propertyName);
+int64_t GetInt64Property(napi_env env, napi_value object,
+                         const std::string &propertyName);
 
 uint32_t GetUint32FromValue(napi_env env, napi_value value);
 
-uint32_t GetUint32Property(napi_env env, napi_value object, const std::string &propertyName);
+uint32_t GetUint32Property(napi_env env, napi_value object,
+                           const std::string &propertyName);
 
-void SetUint32Property(napi_env env, napi_value object, const std::string &name, uint32_t value);
+void SetUint32Property(napi_env env, napi_value object, const std::string &name,
+                       uint32_t value);
 
-void SetUint64Property(napi_env env, napi_value object, const std::string &name, uint64_t value);
+void SetUint64Property(napi_env env, napi_value object, const std::string &name,
+                       uint64_t value);
 
 /* INT32 */
 napi_value CreateInt32(napi_env env, int32_t code);
 
 int32_t GetInt32FromValue(napi_env env, napi_value value);
 
-int32_t GetInt32Property(napi_env env, napi_value object, const std::string &propertyName);
+int32_t GetInt32Property(napi_env env, napi_value object,
+                         const std::string &propertyName);
 
-void SetInt32Property(napi_env env, napi_value object, const std::string &name, int32_t value);
+void SetInt32Property(napi_env env, napi_value object, const std::string &name,
+                      int32_t value);
 
-void SetDoubleProperty(napi_env env, napi_value object, const std::string &name, double value);
+void SetDoubleProperty(napi_env env, napi_value object, const std::string &name,
+                       double value);
 
 /* String UTF8 */
 napi_value CreateStringUtf8(napi_env env, const std::string &str);
 
 std::string GetStringFromValueUtf8(napi_env env, napi_value value);
 
-std::string GetStringPropertyUtf8(napi_env env, napi_value object, const std::string &propertyName);
+std::string GetStringPropertyUtf8(napi_env env, napi_value object,
+                                  const std::string &propertyName);
 
 std::string NapiValueToString(napi_env env, napi_value value);
 
-void SetStringPropertyUtf8(napi_env env, napi_value object, const std::string &name, const std::string &value);
+void SetStringPropertyUtf8(napi_env env, napi_value object,
+                           const std::string &name, const std::string &value);
 
-std::vector<std::string> GetDnsServers(napi_env env, napi_value object, const std::string &propertyName);
+std::vector<std::string> GetDnsServers(napi_env env, napi_value object,
+                                       const std::string &propertyName);
 
 /* array buffer */
 bool ValueIsArrayBuffer(napi_env env, napi_value value);
 
-void *GetInfoFromArrayBufferValue(napi_env env, napi_value value, size_t *length);
+void *GetInfoFromArrayBufferValue(napi_env env, napi_value value,
+                                  size_t *length);
 
 napi_value CreateArrayBuffer(napi_env env, size_t length, void **data);
 
@@ -106,9 +121,11 @@ napi_value CreateObject(napi_env env);
 napi_value GetUndefined(napi_env env);
 
 /* function */
-napi_value CallFunction(napi_env env, napi_value recv, napi_value func, size_t argc, const napi_value *argv);
+napi_value CallFunction(napi_env env, napi_value recv, napi_value func,
+                        size_t argc, const napi_value *argv);
 
-napi_value CreateFunction(napi_env env, const std::string &name, napi_callback func, void *arg);
+napi_value CreateFunction(napi_env env, const std::string &name,
+                          napi_callback func, void *arg);
 
 /* reference */
 napi_ref CreateReference(napi_env env, napi_value callback);
@@ -118,23 +135,28 @@ napi_value GetReference(napi_env env, napi_ref callbackRef);
 void DeleteReference(napi_env env, napi_ref callbackRef);
 
 /* boolean */
-bool GetBooleanProperty(napi_env env, napi_value object, const std::string &propertyName);
+bool GetBooleanProperty(napi_env env, napi_value object,
+                        const std::string &propertyName);
 
-void SetBooleanProperty(napi_env env, napi_value object, const std::string &name, bool value);
+void SetBooleanProperty(napi_env env, napi_value object,
+                        const std::string &name, bool value);
 
 napi_value GetBoolean(napi_env env, bool value);
 
 bool GetBooleanFromValue(napi_env env, napi_value value);
 
 /* define properties */
-void DefineProperties(napi_env env, napi_value object,
-                      const std::initializer_list<napi_property_descriptor> &properties);
+void DefineProperties(
+    napi_env env, napi_value object,
+    const std::initializer_list<napi_property_descriptor> &properties);
 
 /* array */
 napi_value CreateArray(napi_env env, size_t length);
-void SetArrayElement(napi_env env, napi_value array, uint32_t index, napi_value value);
+void SetArrayElement(napi_env env, napi_value array, uint32_t index,
+                     napi_value value);
 bool IsArray(napi_env env, napi_value value);
-void SetArrayProperty(napi_env env, napi_value object, const std::string &name, napi_value value);
+void SetArrayProperty(napi_env env, napi_value object, const std::string &name,
+                      napi_value value);
 uint32_t GetArrayLength(napi_env env, napi_value arr);
 napi_value GetArrayElement(napi_env env, napi_value arr, uint32_t index);
 
@@ -144,9 +166,12 @@ napi_value JsonStringify(napi_env env, napi_value object);
 napi_value JsonParse(napi_env env, const std::string &inStr);
 
 /* libuv */
-void CreateUvQueueWork(napi_env env, void *data, void(handler)(uv_work_t *, int status));
+void CreateUvQueueWork(napi_env env, void *data,
+                       void(handler)(uv_work_t *, int status));
 
-void CreateUvQueueWorkEnhanced(napi_env env, void *data, void (*handler)(napi_env env, napi_status status, void *data));
+void CreateUvQueueWorkEnhanced(napi_env env, void *data,
+                               void (*handler)(napi_env env, napi_status status,
+                                               void *data));
 
 /* scope */
 napi_handle_scope OpenScope(napi_env env);
@@ -154,13 +179,15 @@ napi_handle_scope OpenScope(napi_env env);
 void CloseScope(napi_env env, napi_handle_scope scope);
 
 /* error */
-napi_value CreateErrorMessage(napi_env env, int32_t errorCodeconst, const std::string &errorMessage);
+napi_value CreateErrorMessage(napi_env env, int32_t errorCodeconst,
+                              const std::string &errorMessage);
 
 napi_value GetGlobal(napi_env env);
 
 napi_value GetValueFromGlobal(napi_env env, const std::string &className);
 
-void CreateUvQueueWorkByModuleId(napi_env env, const UvHandler &handler, uint64_t id);
+void CreateUvQueueWorkByModuleId(napi_env env, const UvHandler &handler,
+                                 uint64_t id);
 
 uint64_t CreateUvHandlerQueue(napi_env env);
 

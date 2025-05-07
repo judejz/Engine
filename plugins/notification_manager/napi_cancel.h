@@ -23,24 +23,24 @@ namespace NotificationNapi {
 using namespace OHOS::Notification;
 
 struct ParametersInfoCancel {
-    int32_t id = 0;
-    std::string label = "";
-    napi_ref callback = nullptr;
-    bool hasOption = false;
+  int32_t id = 0;
+  std::string label = "";
+  napi_ref callback = nullptr;
+  bool hasOption = false;
 };
 
 struct AsyncCallbackInfoCancel {
-    napi_env env = nullptr;
-    napi_async_work asyncWork = nullptr;
-    int32_t id = 0;
-    std::string label;
-    CallbackPromiseInfo info;
-    bool hasOption = false;
+  napi_env env = nullptr;
+  napi_async_work asyncWork = nullptr;
+  int32_t id = 0;
+  std::string label;
+  CallbackPromiseInfo info;
+  bool hasOption = false;
 };
 
 napi_value NapiCancel(napi_env env, napi_callback_info info);
 napi_value NapiCancelAll(napi_env env, napi_callback_info info);
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_INCLUDE_CANCEL_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_FRAMEWORKS_JS_NAPI_INCLUDE_CANCEL_H

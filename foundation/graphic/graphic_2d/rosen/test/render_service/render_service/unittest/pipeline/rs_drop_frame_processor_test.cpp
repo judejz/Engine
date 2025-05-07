@@ -16,6 +16,7 @@
 #include "gtest/gtest.h"
 #include "limit_number.h"
 #include "surface.h"
+
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_render_service_listener.h"
 
@@ -109,7 +110,7 @@ HWTEST_F(RSDropFrameProcessorTest, DropFrameProcessorTest002, TestSize.Level1)
     psurf->SetQueueSize(4); // only test 4 frames
 
     // request&&flush 3 buffer, make dirtyList size equal queuesize -1
-    for (int i = 0; i < 3; i ++) {
+    for (int i = 0; i < 3; i++) {
         sptr<SurfaceBuffer> buffer;
         sptr<SyncFence> requestFence = SyncFence::INVALID_FENCE;
         [[maybe_unused]] GSError ret = psurf->RequestBuffer(buffer, requestFence, requestConfig);
@@ -163,7 +164,7 @@ HWTEST_F(RSDropFrameProcessorTest, DropFrameProcessorTest003, TestSize.Level1)
     psurf->SetQueueSize(4); // only test 4 frames
 
     // request&&flush 3 buffer, make dirtyList size equal queuesize -1
-    for (int i = 0; i < 3; i ++) {
+    for (int i = 0; i < 3; i++) {
         sptr<SurfaceBuffer> buffer;
         sptr<SyncFence> requestFence = SyncFence::INVALID_FENCE;
         [[maybe_unused]] GSError ret = psurf->RequestBuffer(buffer, requestFence, requestConfig);

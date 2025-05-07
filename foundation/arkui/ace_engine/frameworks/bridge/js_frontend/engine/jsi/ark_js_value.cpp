@@ -14,9 +14,10 @@
  */
 
 #include "frameworks/bridge/js_frontend/engine/jsi/ark_js_value.h"
-#include "frameworks/base/log/log_wrapper.h"
 
 #include <iostream>
+
+#include "frameworks/base/log/log_wrapper.h"
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 namespace OHOS::Ace::Framework {
@@ -139,8 +140,8 @@ bool ArkJSValue::IsException([[maybe_unused]] shared_ptr<JsRuntime> runtime)
     return value_.IsEmpty() || pandaRuntime->HasPendingException();
 }
 
-shared_ptr<JsValue> ArkJSValue::Call(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj,
-                                     std::vector<shared_ptr<JsValue>> argv, int32_t argc)
+shared_ptr<JsValue> ArkJSValue::Call(
+    shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> thisObj, std::vector<shared_ptr<JsValue>> argv, int32_t argc)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -152,7 +153,7 @@ shared_ptr<JsValue> ArkJSValue::Call(shared_ptr<JsRuntime> runtime, shared_ptr<J
     }
     std::vector<Local<JSValueRef>> arguments;
     arguments.reserve(argc);
-    for (const shared_ptr<JsValue> &arg : argv) {
+    for (const shared_ptr<JsValue>& arg : argv) {
         arguments.emplace_back(std::static_pointer_cast<ArkJSValue>(arg)->GetValue(pandaRuntime));
     }
     Local<JSValueRef> thisValue = std::static_pointer_cast<ArkJSValue>(thisObj)->GetValue(pandaRuntime);
@@ -166,7 +167,7 @@ shared_ptr<JsValue> ArkJSValue::Call(shared_ptr<JsRuntime> runtime, shared_ptr<J
     return std::make_shared<ArkJSValue>(pandaRuntime, result);
 }
 
-bool ArkJSValue::GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> &propName, int32_t &len)
+bool ArkJSValue::GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue>& propName, int32_t& len)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -190,7 +191,7 @@ bool ArkJSValue::GetPropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsVa
     return true;
 }
 
-bool ArkJSValue::GetEnumerablePropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue> &propName, int32_t &len)
+bool ArkJSValue::GetEnumerablePropertyNames(shared_ptr<JsRuntime> runtime, shared_ptr<JsValue>& propName, int32_t& len)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -236,7 +237,7 @@ shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, int32
     return std::make_shared<ArkJSValue>(pandaRuntime, property);
 }
 
-shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, const std::string &name)
+shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, const std::string& name)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     LocalScope scope(pandaRuntime->GetEcmaVm());
@@ -244,7 +245,7 @@ shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, const
     return GetProperty(runtime, key);
 }
 
-shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name)
+shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -267,7 +268,7 @@ shared_ptr<JsValue> ArkJSValue::GetProperty(shared_ptr<JsRuntime> runtime, const
     return std::make_shared<ArkJSValue>(pandaRuntime, property);
 }
 
-bool ArkJSValue::SetProperty(shared_ptr<JsRuntime> runtime, const std::string &name, const shared_ptr<JsValue> &value)
+bool ArkJSValue::SetProperty(shared_ptr<JsRuntime> runtime, const std::string& name, const shared_ptr<JsValue>& value)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     LocalScope scope(pandaRuntime->GetEcmaVm());
@@ -275,8 +276,8 @@ bool ArkJSValue::SetProperty(shared_ptr<JsRuntime> runtime, const std::string &n
     return SetProperty(runtime, key, value);
 }
 
-bool ArkJSValue::SetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name,
-                             const shared_ptr<JsValue> &value)
+bool ArkJSValue::SetProperty(
+    shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name, const shared_ptr<JsValue>& value)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -295,8 +296,8 @@ bool ArkJSValue::SetProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsV
     return obj->Set(vm, key, value_ref);
 }
 
-bool ArkJSValue::SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::string &name,
-                                     const shared_ptr<JsValue> &getter, const shared_ptr<JsValue> &setter)
+bool ArkJSValue::SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::string& name,
+    const shared_ptr<JsValue>& getter, const shared_ptr<JsValue>& setter)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     LocalScope scope(pandaRuntime->GetEcmaVm());
@@ -304,8 +305,8 @@ bool ArkJSValue::SetAccessorProperty(shared_ptr<JsRuntime> runtime, const std::s
     return SetAccessorProperty(runtime, key, getter, setter);
 }
 
-bool ArkJSValue::SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name,
-                                     const shared_ptr<JsValue> &getter, const shared_ptr<JsValue> &setter)
+bool ArkJSValue::SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name,
+    const shared_ptr<JsValue>& getter, const shared_ptr<JsValue>& setter)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -325,7 +326,7 @@ bool ArkJSValue::SetAccessorProperty(shared_ptr<JsRuntime> runtime, const shared
     return obj->SetAccessorProperty(vm, key, getterValue, setterValue);
 }
 
-bool ArkJSValue::HasProperty(shared_ptr<JsRuntime> runtime, const std::string &name)
+bool ArkJSValue::HasProperty(shared_ptr<JsRuntime> runtime, const std::string& name)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     LocalScope scope(pandaRuntime->GetEcmaVm());
@@ -333,7 +334,7 @@ bool ArkJSValue::HasProperty(shared_ptr<JsRuntime> runtime, const std::string &n
     return HasProperty(runtime, key);
 }
 
-bool ArkJSValue::HasProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue> &name)
+bool ArkJSValue::HasProperty(shared_ptr<JsRuntime> runtime, const shared_ptr<JsValue>& name)
 {
     shared_ptr<ArkJSRuntime> pandaRuntime = std::static_pointer_cast<ArkJSRuntime>(runtime);
     const EcmaVM* vm = pandaRuntime->GetEcmaVm();
@@ -409,13 +410,13 @@ std::string ArkJSValue::GetJsonString(const shared_ptr<JsRuntime>& runtime)
     return valueStr->ToString(pandaRuntime->GetEcmaVm());
 }
 
-bool ArkJSValue::CheckException(const shared_ptr<ArkJSRuntime> &runtime) const
+bool ArkJSValue::CheckException(const shared_ptr<ArkJSRuntime>& runtime) const
 {
     return value_.IsEmpty() || runtime->HasPendingException();
 }
 
-bool ArkJSValue::CheckException(const shared_ptr<ArkJSRuntime> &runtime, const Local<JSValueRef> &value) const
+bool ArkJSValue::CheckException(const shared_ptr<ArkJSRuntime>& runtime, const Local<JSValueRef>& value) const
 {
     return value.IsEmpty() || runtime->HasPendingException();
 }
-}  // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework

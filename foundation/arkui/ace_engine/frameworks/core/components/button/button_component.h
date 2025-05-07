@@ -265,7 +265,7 @@ private:
     bool isPopupButton_ = false;
     uint32_t layoutFlag_ = 0;
     Dimension height_;
-    bool hasCustomChild_  = false;
+    bool hasCustomChild_ = false;
     double aspectRatio_ = 0.0;
     // for custom button type
     std::array<Radius, 4> radii_ = { Radius(0.0_vp), Radius(0.0_vp), Radius(0.0_vp), Radius(0.0_vp) };

@@ -15,9 +15,9 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_svg.h"
 
-#include "base/geometry/size.h"
 #include "include/pathops/SkPathOps.h"
 
+#include "base/geometry/size.h"
 #include "base/utils/utils.h"
 #include "frameworks/core/components/declaration/svg/svg_declaration.h"
 
@@ -25,7 +25,7 @@ namespace OHOS::Ace::NG {
 namespace {
 const char DOM_SVG_SRC_VIEW_BOX[] = "viewBox";
 constexpr float HALF = 0.5f;
-}
+} // namespace
 
 SvgSvg::SvgSvg() : SvgGroup() {}
 
@@ -116,14 +116,9 @@ Rect SvgSvg::GetViewBox() const
 bool SvgSvg::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgAttributes&)> SVG_ATTR_ARRAY[] = {
-        { DOM_SVG_MIRROR,
-            [](const std::string& val, SvgAttributes& attr) {
-                attr.autoMirror = val == "true";
-            } },
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgAttributes& attr) {
-                attr.height = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_MIRROR, [](const std::string& val, SvgAttributes& attr) { attr.autoMirror = val == "true"; } },
+        { DOM_SVG_HEIGHT, [](const std::string& val,
+                              SvgAttributes& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_SRC_VIEW_BOX,
             [](const std::string& val, SvgAttributes& attr) {
                 if (val.empty()) {
@@ -146,18 +141,12 @@ bool SvgSvg::ParseAndSetSpecializedAttr(const std::string& name, const std::stri
                     attr.viewBox = Rect(viewBox[0], viewBox[1], viewBox[2], viewBox[3]);
                 }
             } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgAttributes& attr) {
-                attr.width = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgAttributes& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_X,
-            [](const std::string& val, SvgAttributes& attr) {
-                attr.x = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgAttributes& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_Y,
-            [](const std::string& val, SvgAttributes& attr) {
-                attr.y = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgAttributes& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
     };
     auto attrIter = BinarySearchFindIndex(SVG_ATTR_ARRAY, ArraySize(SVG_ATTR_ARRAY), name.c_str());
     if (attrIter != -1) {

@@ -33,68 +33,72 @@ namespace ModuleFileIO {
 using namespace std;
 
 struct StreamEntity {
-    std::unique_ptr<FILE, decltype(&fclose)> fp = { nullptr, fclose };
+  std::unique_ptr<FILE, decltype(&fclose)> fp = {nullptr, fclose};
 };
 
-napi_value Flush::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Flush::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
-    if (!streamEntity || !streamEntity->fp) {
-        UniError(EBADF).ThrowErr(env, "Stream may has been closed");
-        return nullptr;
-    }
+  auto streamEntity =
+      NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
+  if (!streamEntity || !streamEntity->fp) {
+    UniError(EBADF).ThrowErr(env, "Stream may has been closed");
+    return nullptr;
+  }
 
-    int ret = fflush(streamEntity->fp.get());
-    if (ret == -1) {
-        UniError(errno).ThrowErr(env);
-        return nullptr;
-    }
-    return NVal::CreateUndefined(env).val_;
+  int ret = fflush(streamEntity->fp.get());
+  if (ret == -1) {
+    UniError(errno).ThrowErr(env);
+    return nullptr;
+  }
+  return NVal::CreateUndefined(env).val_;
 }
 
-napi_value Flush::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ZERO, NARG_CNT::ONE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Flush::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ZERO, NARG_CNT::ONE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto streamEntity = NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
-    if (!streamEntity || !streamEntity->fp) {
-        UniError(EBADF).ThrowErr(env, "Stream may has been closed");
-        return nullptr;
-    }
+  auto streamEntity =
+      NClass::GetEntityOf<StreamEntity>(env, funcArg.GetThisVar());
+  if (!streamEntity || !streamEntity->fp) {
+    UniError(EBADF).ThrowErr(env, "Stream may has been closed");
+    return nullptr;
+  }
 
-    auto cbExec = [streamEntity](napi_env env) -> UniError {
-        int ret = fflush(streamEntity->fp.get());
-        if (ret == -1) {
-            return UniError(errno);
-        } else {
-            return UniError(ERRNO_NOERR);
-        }
-    };
-    auto cbCompl = [](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        return { NVal::CreateUndefined(env) };
-    };
-
-    NVal thisVar(env, funcArg.GetThisVar());
-    string procedureName = "fileIOFlush";
-    if (funcArg.GetArgc() == NARG_CNT::ZERO) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbCompl).val_;
+  auto cbExec = [streamEntity](napi_env env) -> UniError {
+    int ret = fflush(streamEntity->fp.get());
+    if (ret == -1) {
+      return UniError(errno);
     } else {
-        NVal cb(env, funcArg[NARG_POS::FIRST]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbCompl).val_;
+      return UniError(ERRNO_NOERR);
     }
+  };
+  auto cbCompl = [](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    }
+    return {NVal::CreateUndefined(env)};
+  };
+
+  NVal thisVar(env, funcArg.GetThisVar());
+  string procedureName = "fileIOFlush";
+  if (funcArg.GetArgc() == NARG_CNT::ZERO) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbCompl)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::FIRST]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbCompl)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

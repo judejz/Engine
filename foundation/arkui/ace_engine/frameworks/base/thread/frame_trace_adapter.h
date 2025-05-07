@@ -25,9 +25,9 @@ public:
     FrameTraceAdapter() = default;
     virtual ~FrameTraceAdapter() = default;
     static FrameTraceAdapter* GetInstance();
-    virtual void QuickExecute(std::function<void()> && func) {}
-    virtual void SlowExecute(std::function<void()> && func) {}
-    virtual bool EnableFrameTrace(const std::string &traceTag)
+    virtual void QuickExecute(std::function<void()>&& func) {}
+    virtual void SlowExecute(std::function<void()>&& func) {}
+    virtual bool EnableFrameTrace(const std::string& traceTag)
     {
         return false;
     }
@@ -37,5 +37,5 @@ public:
     }
     virtual void SetFrameTraceLimit() {}
 };
-}
+} // namespace OHOS::Ace
 #endif

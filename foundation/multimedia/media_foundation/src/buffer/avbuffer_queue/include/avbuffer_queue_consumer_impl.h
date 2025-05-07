@@ -23,28 +23,31 @@ namespace Media {
 
 class AVBufferQueueConsumerImpl : public AVBufferQueueConsumer {
 public:
-    explicit AVBufferQueueConsumerImpl(std::shared_ptr<AVBufferQueueImpl>& bufferQueue);
-    ~AVBufferQueueConsumerImpl() override = default;
-    AVBufferQueueConsumerImpl(const AVBufferQueueConsumerImpl&) = delete;
-    AVBufferQueueConsumerImpl operator=(const AVBufferQueueConsumerImpl&) = delete;
+  explicit AVBufferQueueConsumerImpl(
+      std::shared_ptr<AVBufferQueueImpl> &bufferQueue);
+  ~AVBufferQueueConsumerImpl() override = default;
+  AVBufferQueueConsumerImpl(const AVBufferQueueConsumerImpl &) = delete;
+  AVBufferQueueConsumerImpl
+  operator=(const AVBufferQueueConsumerImpl &) = delete;
 
-    uint32_t GetQueueSize() override;
-    Status SetQueueSize(uint32_t size) override;
-    bool IsBufferInQueue(const std::shared_ptr<AVBuffer>& buffer) override;
+  uint32_t GetQueueSize() override;
+  Status SetQueueSize(uint32_t size) override;
+  bool IsBufferInQueue(const std::shared_ptr<AVBuffer> &buffer) override;
 
-    Status AcquireBuffer(std::shared_ptr<AVBuffer>& buffer) override;
-    Status ReleaseBuffer(const std::shared_ptr<AVBuffer>& buffer) override;
+  Status AcquireBuffer(std::shared_ptr<AVBuffer> &buffer) override;
+  Status ReleaseBuffer(const std::shared_ptr<AVBuffer> &buffer) override;
 
-    Status AttachBuffer(std::shared_ptr<AVBuffer>& buffer, bool isFilled) override;
-    Status DetachBuffer(const std::shared_ptr<AVBuffer>& buffer) override;
+  Status AttachBuffer(std::shared_ptr<AVBuffer> &buffer,
+                      bool isFilled) override;
+  Status DetachBuffer(const std::shared_ptr<AVBuffer> &buffer) override;
 
-    Status SetBufferAvailableListener(sptr<IConsumerListener>& listener) override;
+  Status SetBufferAvailableListener(sptr<IConsumerListener> &listener) override;
 
 private:
-    std::shared_ptr<AVBufferQueueImpl> bufferQueue_;
+  std::shared_ptr<AVBufferQueueImpl> bufferQueue_;
 };
 
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_CONSUMER_IMPL_H

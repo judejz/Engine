@@ -25,7 +25,8 @@ bool DataDetectorAdapter::ParseOriText(const std::unique_ptr<JsonValue>& entityJ
 
 void DataDetectorAdapter::ParseAIResult(const TextDataDetectResult& result, int32_t startPos) {}
 void DataDetectorAdapter::ParseAIJson(
-    const std::unique_ptr<JsonValue>& jsonValue, TextDataDetectType type, int32_t startPos) {}
+    const std::unique_ptr<JsonValue>& jsonValue, TextDataDetectType type, int32_t startPos)
+{}
 void DataDetectorAdapter::StartAITask() {}
 
 bool DataDetectorAdapter::ShowAIEntityMenu(const AISpan& aiSpan, const NG::RectF& aiRect,

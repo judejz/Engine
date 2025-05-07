@@ -15,39 +15,40 @@
 #ifndef NAPI_AUDIO_INTERRUPT_MANAGER_H
 #define NAPI_AUDIO_INTERRUPT_MANAGER_H
 
-#include <iostream>
-#include <map>
-#include <vector>
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
+#include <iostream>
+#include <map>
+#include <vector>
 
 namespace OHOS {
 namespace AudioStandard {
-const std::string AUDIO_INTERRUPT_MANAGER_NAPI_CLASS_NAME = "AudioInterruptManager";
+const std::string AUDIO_INTERRUPT_MANAGER_NAPI_CLASS_NAME =
+    "AudioInterruptManager";
 
 class NapiAudioInterruptManager {
 public:
-    NapiAudioInterruptManager();
-    ~NapiAudioInterruptManager();
+  NapiAudioInterruptManager();
+  ~NapiAudioInterruptManager();
 
-    static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreateInterruptManagerWrapper(napi_env env);
+  static napi_value Init(napi_env env, napi_value exports);
+  static napi_value CreateInterruptManagerWrapper(napi_env env);
 
 private:
-    struct AudioInterruptManagerAsyncContext : public ContextBase {
-        int32_t deviceFlag;
-        bool bArgTransFlag = true;
-        int32_t groupId;
-        std::string networkId;
-    };
+  struct AudioInterruptManagerAsyncContext : public ContextBase {
+    int32_t deviceFlag;
+    bool bArgTransFlag = true;
+    int32_t groupId;
+    std::string networkId;
+  };
 
-    static napi_value Construct(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
-    AudioSystemManager *audioSystemMngr_;
+  static napi_value Construct(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+  AudioSystemManager *audioSystemMngr_;
 
-    napi_env env_;
+  napi_env env_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

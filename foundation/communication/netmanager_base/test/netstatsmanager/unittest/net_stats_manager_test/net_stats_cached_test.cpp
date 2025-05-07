@@ -19,12 +19,12 @@
 #define private public
 #define protected public
 #endif
-#include "net_stats_database_defines.h"
 #include "net_manager_constants.h"
 #include "net_stats_cached.h"
-#include "net_stats_history.h"
 #include "net_stats_constants.h"
+#include "net_stats_database_defines.h"
 #include "net_stats_database_helper.h"
+#include "net_stats_history.h"
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {

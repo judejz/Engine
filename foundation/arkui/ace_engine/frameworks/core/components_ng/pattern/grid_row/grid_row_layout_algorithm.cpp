@@ -303,7 +303,7 @@ void GridRowLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 
             float offsetWidth = 0.0;
             if (((directionVal == V2::GridRowDirection::RowReverse) && (textDirection == TextDirection::LTR)) ||
-				((directionVal == V2::GridRowDirection::Row) && (textDirection == TextDirection::RTL))) {
+                ((directionVal == V2::GridRowDirection::Row) && (textDirection == TextDirection::RTL))) {
                 offsetWidth = ((newLineOffset.span + newLineOffset.offset) * columnUnitWidth_ +
                                ((newLineOffset.span + newLineOffset.offset) - 1) * gutterInDouble_.first);
                 offsetWidth = width - offsetWidth;

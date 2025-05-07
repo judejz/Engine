@@ -15,30 +15,30 @@
 #ifndef AUDIO_CONVERTER_PARSER_H
 #define AUDIO_CONVERTER_PARSER_H
 
+#include "audio_effect.h"
+#include "audio_policy_log.h"
+#include <cstdio>
+#include <iostream>
 #include <map>
-#include <mutex>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
-#include <iostream>
-#include <cstdio>
-#include "audio_policy_log.h"
-#include "audio_effect.h"
 
 namespace OHOS {
 namespace AudioStandard {
 
 class AudioConverterParser {
 public:
-    static AudioConverterParser &GetInstance();
-    AudioConverterParser(const AudioConverterParser &) = delete;
-    AudioConverterParser &operator=(const AudioConverterParser &) = delete;
-    ConverterConfig LoadConfig();
+  static AudioConverterParser &GetInstance();
+  AudioConverterParser(const AudioConverterParser &) = delete;
+  AudioConverterParser &operator=(const AudioConverterParser &) = delete;
+  ConverterConfig LoadConfig();
 
 private:
-    AudioConverterParser();
-    std::unique_ptr<ConverterConfig> cfg_;
-    std::mutex loadConfigMutex_;
+  AudioConverterParser();
+  std::unique_ptr<ConverterConfig> cfg_;
+  std::mutex loadConfigMutex_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

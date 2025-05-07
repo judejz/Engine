@@ -31,7 +31,7 @@ namespace OHOS::Media {
 SurfaceBuffer* IncrementSurfaceBufferReference(sptr<SurfaceBuffer>& buffer)
 {
     if (auto object = buffer.GetRefPtr()) {
-        OHOS::RefBase *ref = reinterpret_cast<OHOS::RefBase *>(object);
+        OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(object);
         ref->IncStrongRef(ref);
         return object;
     }
@@ -434,8 +434,8 @@ void ImageSource::OnClientMarshalling(Media::PixelMap& map, uint64_t id)
             CacheImage(id, imageData, bufferHandleSize, bufferHandle);
         }
     } else {
-        const size_t size = map.isAstc_ ? map.pixelsSize_ :
-            static_cast<size_t>(map.rowDataSize_ * map.imageInfo_.size.height);
+        const size_t size =
+            map.isAstc_ ? map.pixelsSize_ : static_cast<size_t>(map.rowDataSize_ * map.imageInfo_.size.height);
         if (auto image = MapImage(*reinterpret_cast<const int32_t*>(map.GetFd()), size, PROT_READ)) {
             const auto imageData = GenerateImageData(image, size, map);
             CacheImage(id, imageData, UnmarshallingContext::headerLength);

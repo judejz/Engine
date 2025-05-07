@@ -15,10 +15,10 @@
 #ifndef MEDIA_AVCODEC_AV_COMMOM_H
 #define MEDIA_AVCODEC_AV_COMMOM_H
 
-#include <vector>
-#include <string>
-#include "meta/format.h"
 #include "buffer/avsharedmemory.h"
+#include "meta/format.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -31,22 +31,22 @@ using AVSharedMemory = Media::AVSharedMemory;
  * @version 3.1
  */
 enum MediaType : int32_t {
-    /**
-     * track is audio.
-     */
-    MEDIA_TYPE_AUD = 0,
-    /**
-     * track is video.
-     */
-    MEDIA_TYPE_VID = 1,
-    /**
-     * track is subtitle.
-     */
-    MEDIA_TYPE_SUBTITLE = 2,
-    /**
-     * track is timed metadata.
-     */
-    MEDIA_TYPE_TIMED_METADATA = 5,
+  /**
+   * track is audio.
+   */
+  MEDIA_TYPE_AUD = 0,
+  /**
+   * track is video.
+   */
+  MEDIA_TYPE_VID = 1,
+  /**
+   * track is subtitle.
+   */
+  MEDIA_TYPE_SUBTITLE = 2,
+  /**
+   * track is timed metadata.
+   */
+  MEDIA_TYPE_TIMED_METADATA = 5,
 };
 
 /**
@@ -56,53 +56,55 @@ enum MediaType : int32_t {
  * @version 3.1
  */
 enum class VideoPixelFormat : int32_t {
-    UNKNOWN = -1,
-    YUV420P = 0,
-    /**
-     * yuv 420 planar.
-     */
-    YUVI420 = 1,
-    /**
-     *  NV12. yuv 420 semiplanar.
-     */
-    NV12 = 2,
-    /**
-     *  NV21. yvu 420 semiplanar.
-     */
-    NV21 = 3,
-    /**
-     * format from surface.
-     */
-    SURFACE_FORMAT = 4,
-    /**
-     * RGBA.
-     */
-    RGBA = 5,
+  UNKNOWN = -1,
+  YUV420P = 0,
+  /**
+   * yuv 420 planar.
+   */
+  YUVI420 = 1,
+  /**
+   *  NV12. yuv 420 semiplanar.
+   */
+  NV12 = 2,
+  /**
+   *  NV21. yvu 420 semiplanar.
+   */
+  NV21 = 3,
+  /**
+   * format from surface.
+   */
+  SURFACE_FORMAT = 4,
+  /**
+   * RGBA.
+   */
+  RGBA = 5,
 };
 
 /**
  * @brief the struct of geolocation
  *
- * @param latitude float: latitude in degrees. Its value must be in the range [-90, 90].
- * @param longitude float: longitude in degrees. Its value must be in the range [-180, 180].
+ * @param latitude float: latitude in degrees. Its value must be in the range
+ * [-90, 90].
+ * @param longitude float: longitude in degrees. Its value must be in the range
+ * [-180, 180].
  * @since  3.1
  * @version 3.1
  */
 struct Location {
-    float latitude = 0;
-    float longitude = 0;
+  float latitude = 0;
+  float longitude = 0;
 };
 
 /**
  * @brief Enumerates the seek mode.
  */
 enum AVSeekMode : uint8_t {
-    /* seek to sync sample after the time */
-    SEEK_MODE_NEXT_SYNC = 0,
-    /* seek to sync sample before the time */
-    SEEK_MODE_PREVIOUS_SYNC,
-    /* seek to sync sample closest to time */
-    SEEK_MODE_CLOSEST_SYNC,
+  /* seek to sync sample after the time */
+  SEEK_MODE_NEXT_SYNC = 0,
+  /* seek to sync sample before the time */
+  SEEK_MODE_PREVIOUS_SYNC,
+  /* seek to sync sample closest to time */
+  SEEK_MODE_CLOSEST_SYNC,
 };
 
 /**
@@ -112,22 +114,22 @@ enum AVSeekMode : uint8_t {
  * @version 3.2
  */
 enum VideoRotation : uint32_t {
-    /**
-     * Video without rotation
-     */
-    VIDEO_ROTATION_0 = 0,
-    /**
-     * Video rotated 90 degrees
-     */
-    VIDEO_ROTATION_90 = 90,
-    /**
-     * Video rotated 180 degrees
-     */
-    VIDEO_ROTATION_180 = 180,
-    /**
-     * Video rotated 270 degrees
-     */
-    VIDEO_ROTATION_270 = 270,
+  /**
+   * Video without rotation
+   */
+  VIDEO_ROTATION_0 = 0,
+  /**
+   * Video rotated 90 degrees
+   */
+  VIDEO_ROTATION_90 = 90,
+  /**
+   * Video rotated 180 degrees
+   */
+  VIDEO_ROTATION_180 = 180,
+  /**
+   * Video rotated 270 degrees
+   */
+  VIDEO_ROTATION_270 = 270,
 };
 
 /**
@@ -137,14 +139,14 @@ enum VideoRotation : uint32_t {
  * @version 3.2
  */
 enum StateChangeReason {
-    /**
-     * audio/video state change by user
-     */
-    USER = 1,
-    /**
-     * audio/video state change by system
-     */
-    BACKGROUND = 2,
+  /**
+   * audio/video state change by user
+   */
+  USER = 1,
+  /**
+   * audio/video state change by system
+   */
+  BACKGROUND = 2,
 };
 
 /**
@@ -154,69 +156,69 @@ enum StateChangeReason {
  * @version 4.0
  */
 enum OutputFormat : uint32_t {
-    /**
-     * output format default mp4
-    */
-    OUTPUT_FORMAT_DEFAULT = 0,
-    /**
-     * output format mp4
-    */
-    OUTPUT_FORMAT_MPEG_4 = 2,
-    /**
-     * output format m4a
-    */
-    OUTPUT_FORMAT_M4A = 6,
+  /**
+   * output format default mp4
+   */
+  OUTPUT_FORMAT_DEFAULT = 0,
+  /**
+   * output format mp4
+   */
+  OUTPUT_FORMAT_MPEG_4 = 2,
+  /**
+   * output format m4a
+   */
+  OUTPUT_FORMAT_M4A = 6,
 };
 
 enum VideoOrientationType : int32_t {
-    /**
-     * No rotation or default
-     */
-    ROTATE_NONE = 0,
-    /**
-     * Rotation by 90 degrees
-     */
-    ROTATE_90,
-    /**
-     * Rotation by 180 degrees
-     */
-    ROTATE_180,
-    /**
-     * Rotation by 270 degrees
-     */
-    ROTATE_270,
-    /**
-     * Flip horizontally
-     */
-    FLIP_H,
-    /**
-     * Flip vertically
-     */
-    FLIP_V,
-    /**
-     * Flip horizontally and rotate 90 degrees
-     */
-    FLIP_H_ROT90,
-    /**
-     * Flip vertically and rotate 90 degrees
-     */
-    FLIP_V_ROT90,
-    /**
-     * Flip horizontally and rotate 180 degrees
-     */
-    FLIP_H_ROT180,
-    /**
-     * Flip vertically and rotate 180 degrees
-     */
-    FLIP_V_ROT180,
-    /**
-     * Flip horizontally and rotate 270 degrees
-     */
-    FLIP_H_ROT270,
-    /**
-     * Flip vertically and rotate 270 degrees
-     */
-    FLIP_V_ROT270
+  /**
+   * No rotation or default
+   */
+  ROTATE_NONE = 0,
+  /**
+   * Rotation by 90 degrees
+   */
+  ROTATE_90,
+  /**
+   * Rotation by 180 degrees
+   */
+  ROTATE_180,
+  /**
+   * Rotation by 270 degrees
+   */
+  ROTATE_270,
+  /**
+   * Flip horizontally
+   */
+  FLIP_H,
+  /**
+   * Flip vertically
+   */
+  FLIP_V,
+  /**
+   * Flip horizontally and rotate 90 degrees
+   */
+  FLIP_H_ROT90,
+  /**
+   * Flip vertically and rotate 90 degrees
+   */
+  FLIP_V_ROT90,
+  /**
+   * Flip horizontally and rotate 180 degrees
+   */
+  FLIP_H_ROT180,
+  /**
+   * Flip vertically and rotate 180 degrees
+   */
+  FLIP_V_ROT180,
+  /**
+   * Flip horizontally and rotate 270 degrees
+   */
+  FLIP_H_ROT270,
+  /**
+   * Flip vertically and rotate 270 degrees
+   */
+  FLIP_V_ROT270
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

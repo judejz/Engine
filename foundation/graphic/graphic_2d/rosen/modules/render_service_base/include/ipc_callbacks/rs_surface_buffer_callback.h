@@ -16,8 +16,8 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_ISURFACE_BUFFER_CALLBACK_H
 #define ROSEN_RENDER_SERVICE_BASE_ISURFACE_BUFFER_CALLBACK_H
 
-#include <vector>
 #include <iremote_broker.h>
+#include <vector>
 
 #include "common/rs_common_def.h"
 

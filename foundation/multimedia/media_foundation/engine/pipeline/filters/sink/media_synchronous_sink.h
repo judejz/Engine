@@ -15,43 +15,41 @@
 
 #ifndef HISTREAMER_PIPELINE_MEDIA_SYNC_SINK_H
 #define HISTREAMER_PIPELINE_MEDIA_SYNC_SINK_H
-#include <functional>
 #include "pipeline/core/filter_base.h"
 #include "pipeline/core/media_sync_manager.h"
+#include <functional>
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
 class MediaSynchronousSink : public FilterBase, public IMediaSynchronizer {
 public:
-    explicit MediaSynchronousSink(const std::string& name) : FilterBase(name) {}
-    ~MediaSynchronousSink() override;
-    void WaitAllPrerolled(bool shouldWait) final;
-    int8_t GetPriority() final;
+  explicit MediaSynchronousSink(const std::string &name) : FilterBase(name) {}
+  ~MediaSynchronousSink() override;
+  void WaitAllPrerolled(bool shouldWait) final;
+  int8_t GetPriority() final;
 
-    void NotifyAllPrerolled() final;
+  void NotifyAllPrerolled() final;
 
-    void Init(EventReceiver *receiver, FilterCallback *callback) override;
+  void Init(EventReceiver *receiver, FilterCallback *callback) override;
 
-    std::string GetSynchronizerName() override
-    {
-        return name_;
-    }
+  std::string GetSynchronizerName() override { return name_; }
+
 protected:
-    virtual ErrorCode DoSyncWrite(const AVBufferPtr& buffer) = 0;
-    virtual ErrorCode WriteToPluginRefTimeSync(const AVBufferPtr& buffer);
-    virtual void ResetSyncInfo() = 0;
+  virtual ErrorCode DoSyncWrite(const AVBufferPtr &buffer) = 0;
+  virtual ErrorCode WriteToPluginRefTimeSync(const AVBufferPtr &buffer);
+  virtual void ResetSyncInfo() = 0;
 
-    void ResetPrerollReported();
-    void UpdateMediaTimeRange(const Plugin::Meta& meta);
+  void ResetPrerollReported();
+  void UpdateMediaTimeRange(const Plugin::Meta &meta);
 
-    int8_t syncerPriority_ {IMediaSynchronizer::NONE};
-    bool hasReportedPreroll_ {false};
-    std::atomic<bool> waitForPrerolled_ {false};
-    OSAL::Mutex prerollMutex_ {};
-    OSAL::ConditionVariable prerollCond_ {};
+  int8_t syncerPriority_{IMediaSynchronizer::NONE};
+  bool hasReportedPreroll_{false};
+  std::atomic<bool> waitForPrerolled_{false};
+  OSAL::Mutex prerollMutex_{};
+  OSAL::ConditionVariable prerollCond_{};
 
-    int64_t waitPrerolledTimeout_ {0};
+  int64_t waitPrerolledTimeout_{0};
 };
 } // namespace Pipeline
 } // namespace Media

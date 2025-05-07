@@ -28,8 +28,10 @@ public:
     void OnCapture(Drawing::Canvas& canvas) override;
     // To be deleted after captureWindow being deleted
     bool EnableRecordingOptimization(RSRenderParams& params);
+
 protected:
     explicit RSCanvasRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
+
 private:
     using Registrar = RenderNodeDrawableRegistrar<RSRenderNodeType::CANVAS_NODE, OnGenerate>;
     static Registrar instance_;

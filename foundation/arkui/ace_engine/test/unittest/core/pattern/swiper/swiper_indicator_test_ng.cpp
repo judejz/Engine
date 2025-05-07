@@ -83,9 +83,7 @@ void SwiperIndicatorTestNg::LongPressIndicator(Offset startPoint, Offset endPoin
  */
 HWTEST_F(SwiperIndicatorTestNg, OnIndicatorChangeEvent001, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetIndicatorType(SwiperIndicatorType::DIGIT);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetIndicatorType(SwiperIndicatorType::DIGIT); });
     auto firstTextNode = AceType::DynamicCast<FrameNode>(indicatorNode_->GetFirstChild());
     auto lastTextNode = AceType::DynamicCast<FrameNode>(indicatorNode_->GetLastChild());
     auto firstTextLayoutProperty = firstTextNode->GetLayoutProperty<TextLayoutProperty>();
@@ -311,9 +309,7 @@ HWTEST_F(SwiperIndicatorTestNg, SwiperInitIndicator006, TestSize.Level1)
  */
 HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorPatternTestNg005, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     auto indicatorNode = GetChildFrameNode(frameNode_, 4);
     auto indicatorPattern = indicatorNode->GetPattern<SwiperIndicatorPattern>();
     auto eventHub = indicatorNode->GetEventHub<EventHub>();
@@ -435,9 +431,7 @@ HWTEST_F(SwiperIndicatorTestNg, SwiperPatternPlayIndicatorTranslateAnimation003,
  */
 HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorPatternTouchBottom001, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     auto indicatorNode_ = AceType::DynamicCast<FrameNode>(frameNode_->GetChildAtIndex(4));
     auto indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
 
@@ -464,9 +458,7 @@ HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorPatternTouchBottom001, TestSize.L
  */
 HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorGetMouseClickIndex001, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     RefPtr<SwiperIndicatorPattern> indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
     auto paintProperty = indicatorNode_->GetPaintProperty<DotIndicatorPaintProperty>();
     indicatorPattern->GetMouseClickIndex();
@@ -482,9 +474,7 @@ HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorGetMouseClickIndex001, TestSize.L
  */
 HWTEST_F(SwiperIndicatorTestNg, SwiperIndicatorGetMouseClickIndex002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::HORIZONTAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::HORIZONTAL); });
     RefPtr<SwiperIndicatorPattern> indicatorPattern = indicatorNode_->GetPattern<SwiperIndicatorPattern>();
     auto paintProperty = indicatorNode_->GetPaintProperty<DotIndicatorPaintProperty>();
     /**

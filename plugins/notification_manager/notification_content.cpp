@@ -18,70 +18,69 @@
 
 namespace OHOS {
 namespace Notification {
-NotificationContent::NotificationContent(const std::shared_ptr<NotificationNormalContent> &normalContent)
-{
-    if (!normalContent) {
-        LOGE("NotificationNormalContent can not be null");
-        return;
-    }
+NotificationContent::NotificationContent(
+    const std::shared_ptr<NotificationNormalContent> &normalContent) {
+  if (!normalContent) {
+    LOGE("NotificationNormalContent can not be null");
+    return;
+  }
 
-    contentType_ = NotificationContent::Type::BASIC_TEXT;
-    content_ = normalContent;
+  contentType_ = NotificationContent::Type::BASIC_TEXT;
+  content_ = normalContent;
 }
 
-NotificationContent::NotificationContent(const std::shared_ptr<NotificationLongTextContent> &longTextContent)
-{
-    if (!longTextContent) {
-        LOGE("NotificationLongTextContent can not be null");
-        return;
-    }
+NotificationContent::NotificationContent(
+    const std::shared_ptr<NotificationLongTextContent> &longTextContent) {
+  if (!longTextContent) {
+    LOGE("NotificationLongTextContent can not be null");
+    return;
+  }
 
-    contentType_ = NotificationContent::Type::LONG_TEXT;
-    content_ = longTextContent;
+  contentType_ = NotificationContent::Type::LONG_TEXT;
+  content_ = longTextContent;
 }
 
-NotificationContent::NotificationContent(const std::shared_ptr<NotificationMultiLineContent> &multiLineContent)
-{
-    if (!multiLineContent) {
-        LOGE("NotificationMultiLineContent can not be null");
-        return;
-    }
+NotificationContent::NotificationContent(
+    const std::shared_ptr<NotificationMultiLineContent> &multiLineContent) {
+  if (!multiLineContent) {
+    LOGE("NotificationMultiLineContent can not be null");
+    return;
+  }
 
-    contentType_ = NotificationContent::Type::MULTILINE;
-    content_ = multiLineContent;
+  contentType_ = NotificationContent::Type::MULTILINE;
+  content_ = multiLineContent;
 }
 
-NotificationContent::~NotificationContent()
-{}
+NotificationContent::~NotificationContent() {}
 
-NotificationContent::Type NotificationContent::GetContentType() const
-{
-    return contentType_;
+NotificationContent::Type NotificationContent::GetContentType() const {
+  return contentType_;
 }
 
-std::shared_ptr<NotificationBasicContent> NotificationContent::GetNotificationContent() const
-{
-    return content_;
+std::shared_ptr<NotificationBasicContent>
+NotificationContent::GetNotificationContent() const {
+  return content_;
 }
 
-bool NotificationContent::ToJson(nlohmann::json &jsonObject) const
-{
-    jsonObject["contentType"] = static_cast<int32_t>(GetContentType());
-    jsonObject["notificationContentType"] = static_cast<int32_t>(GetContentType());
+bool NotificationContent::ToJson(nlohmann::json &jsonObject) const {
+  jsonObject["contentType"] = static_cast<int32_t>(GetContentType());
+  jsonObject["notificationContentType"] =
+      static_cast<int32_t>(GetContentType());
 
-    if (!content_) {
-        LOGE("Invalid content. Cannot convert to JSON.");
-        return false;
-    }
+  if (!content_) {
+    LOGE("Invalid content. Cannot convert to JSON.");
+    return false;
+  }
 
-    nlohmann::json contentObj;
-    if (!NotificationJsonConverter::ConvertToJson(GetNotificationContent().get(), contentObj)) {
-        LOGE("Cannot convert content to JSON");
-        return false;
-    }
-    jsonObject["content"] = contentObj;
+  nlohmann::json contentObj;
+  if (!NotificationJsonConverter::ConvertToJson(GetNotificationContent().get(),
+                                                contentObj)) {
+    LOGE("Cannot convert content to JSON");
+    return false;
+  }
+  jsonObject["content"] = contentObj;
 
-    return true;
+  return true;
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

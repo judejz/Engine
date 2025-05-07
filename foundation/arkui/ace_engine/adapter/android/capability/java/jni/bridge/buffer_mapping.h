@@ -20,9 +20,10 @@
 #include <string>
 #include <vector>
 
+#include "securec.h"
+
 #include "base/log/log.h"
 #include "base/utils/macros.h"
-#include "securec.h"
 
 namespace OHOS::Ace::Platform {
 class ACE_EXPORT BufferMapping {

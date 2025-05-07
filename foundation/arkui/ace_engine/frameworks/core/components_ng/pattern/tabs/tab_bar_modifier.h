@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_BAR_MODIFIER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_BAR_MODIFIER_H
 
-#include "base/memory/ace_type.h"
 #include "base/geometry/axis.h"
+#include "base/memory/ace_type.h"
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/pattern/tabs/tab_content_model.h"
@@ -33,7 +33,7 @@ public:
     TabBarModifier();
 
     ~TabBarModifier() override = default;
-    
+
     void SetIndicatorOffset(const OffsetF& indicatorOffset);
 
     void SetIndicatorColor(const LinearColor& indicatorColor);
@@ -51,7 +51,6 @@ public:
     void onDraw(DrawingContext& context) override;
 
 private:
-
     void PaintIndicator(DrawingContext& context);
 
     RefPtr<AnimatablePropertyColor> indicatorColor_;

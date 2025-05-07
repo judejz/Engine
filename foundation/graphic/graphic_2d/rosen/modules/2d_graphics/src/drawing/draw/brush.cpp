@@ -54,8 +54,14 @@ Brush::Brush(int rgba) noexcept
 {}
 
 Brush::Brush(std::shared_ptr<ShaderEffect> e) noexcept
-    : color_(), blendMode_(BlendMode::SRC_OVER), filter_(), colorSpace_(nullptr), shaderEffect_(e), blender_(nullptr),
-    blurDrawLooper_(nullptr), antiAlias_(false)
+    : color_(),
+      blendMode_(BlendMode::SRC_OVER),
+      filter_(),
+      colorSpace_(nullptr),
+      shaderEffect_(e),
+      blender_(nullptr),
+      blurDrawLooper_(nullptr),
+      antiAlias_(false)
 {}
 
 const Color& Brush::GetColor() const
@@ -169,7 +175,7 @@ bool Brush::AsBlendMode()
  * In these cases, disable HDR paintfilter by setting forceBrightnessDisable_ as true:
  * 1. Filter(effect): HDR paintfilter is already applied when take snapshot.
  * 2. UIFirst: Disable main thread since sub thread is already applied.
-*/
+ */
 void Brush::SetForceBrightnessDisable(bool forceBrightnessDisable)
 {
     forceBrightnessDisable_ = forceBrightnessDisable;

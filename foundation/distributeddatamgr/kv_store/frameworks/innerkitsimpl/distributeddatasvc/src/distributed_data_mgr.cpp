@@ -13,15 +13,16 @@
  * limitations under the License.
  */
 #define LOG_TAG "DistributedDataMgr"
-#include "kvstore_data_service_mgr.h"
 #include "distributed_data_mgr.h"
+#include "kvstore_data_service_mgr.h"
 
 namespace OHOS::DistributedKv {
 DistributedDataMgr::DistributedDataMgr() = default;
 DistributedDataMgr::~DistributedDataMgr() = default;
-int32_t DistributedKv::DistributedDataMgr::ClearAppStorage(const std::string &bundleName, int32_t userId,
-    int32_t appIndex, int32_t tokenId)
-{
-    return KvStoreDataServiceMgr::ClearAppStorage(bundleName, userId, appIndex, tokenId);
+int32_t DistributedKv::DistributedDataMgr::ClearAppStorage(
+    const std::string &bundleName, int32_t userId, int32_t appIndex,
+    int32_t tokenId) {
+  return KvStoreDataServiceMgr::ClearAppStorage(bundleName, userId, appIndex,
+                                                tokenId);
 }
 } // namespace OHOS::DistributedKv

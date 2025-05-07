@@ -15,8 +15,9 @@
 #include "pipeline/sk_resource_manager.h"
 
 #include "rs_trace.h"
-#include "platform/common/rs_log.h"
+
 #include "pipeline/rs_task_dispatcher.h"
+#include "platform/common/rs_log.h"
 
 namespace OHOS::Rosen {
 SKResourceManager& SKResourceManager::Instance()
@@ -25,7 +26,7 @@ SKResourceManager& SKResourceManager::Instance()
     return instance;
 }
 
-void SKResourceManager::HoldResource(const std::shared_ptr<Drawing::Image> &img)
+void SKResourceManager::HoldResource(const std::shared_ptr<Drawing::Image>& img)
 {
 #ifdef ROSEN_OHOS
     auto tid = gettid();
@@ -52,7 +53,8 @@ void SKResourceManager::HoldResource(std::shared_ptr<Drawing::Surface> surface)
     }
     std::scoped_lock<std::recursive_mutex> lock(mutex_);
     if (std::any_of(skSurfaces_[tid].cbegin(), skSurfaces_[tid].cend(),
-        [&surface](const std::shared_ptr<Drawing::Surface>& skSurface) {return skSurface.get() == surface.get(); })) {
+            [&surface](
+                const std::shared_ptr<Drawing::Surface>& skSurface) { return skSurface.get() == surface.get(); })) {
         return;
     }
     skSurfaces_[tid].push_back(surface);
@@ -107,4 +109,4 @@ void SKResourceManager::ReleaseResource()
     }
 #endif
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

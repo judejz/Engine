@@ -16,28 +16,17 @@
 #include "tcp_send_options.h"
 
 namespace OHOS::NetStack::Socket {
-void TCPSendOptions::SetData(const std::string &data)
-{
-    data_ = data;
+void TCPSendOptions::SetData(const std::string &data) { data_ = data; }
+
+void TCPSendOptions::SetData(void *data, size_t size) {
+  data_.append(static_cast<char *>(data), size);
 }
 
-void TCPSendOptions::SetData(void *data, size_t size)
-{
-    data_.append(static_cast<char *>(data), size);
+void TCPSendOptions::SetEncoding(const std::string &encoding) {
+  encoding_ = encoding;
 }
 
-void TCPSendOptions::SetEncoding(const std::string &encoding)
-{
-    encoding_ = encoding;
-}
+const std::string &TCPSendOptions::GetData() const { return data_; }
 
-const std::string &TCPSendOptions::GetData() const
-{
-    return data_;
-}
-
-const std::string &TCPSendOptions::GetEncoding() const
-{
-    return encoding_;
-}
+const std::string &TCPSendOptions::GetEncoding() const { return encoding_; }
 } // namespace OHOS::NetStack::Socket

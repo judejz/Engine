@@ -26,8 +26,8 @@
 #include "sqlite3sym.h"
 #endif
 
-#include "net_stats_sqlite_statement.h"
 #include "net_stats_info.h"
+#include "net_stats_sqlite_statement.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -39,8 +39,7 @@ public:
     ~NetStatsDatabaseHelper();
 
     int32_t CreateTable(const std::string &tableName, const std::string &tableInfo);
-    int32_t InsertData(const std::string &tableName, const std::string &paramList,
-                       const NetStatsInfo &info);
+    int32_t InsertData(const std::string &tableName, const std::string &paramList, const NetStatsInfo &info);
     int32_t SelectData(std::vector<NetStatsInfo> &infos, const std::string &tableName, uint64_t start, uint64_t end);
     int32_t SelectData(const uint32_t uid, uint64_t start, uint64_t end, std::vector<NetStatsInfo> &infos);
     int32_t SelectData(const std::string &iface, uint64_t start, uint64_t end, std::vector<NetStatsInfo> &infos);

@@ -66,8 +66,8 @@ protected:
     JSWeak<JSVal> jsThis_;
 
 private:
-    void ExecuteInternal(const std::unique_ptr<JsonValue>& value, const std::string& key,
-    const JSRef<JSObject>& eventInfo);
+    void ExecuteInternal(
+        const std::unique_ptr<JsonValue>& value, const std::string& key, const JSRef<JSObject>& eventInfo);
 };
 
 class ACE_EXPORT JsFunction : public virtual JsFunctionBase {
@@ -169,9 +169,7 @@ class ACE_EXPORT JsCommonEventFunction : public JsFunction {
 
 public:
     JsCommonEventFunction() = delete;
-    JsCommonEventFunction(const JSRef<JSFunc>& jsFunction)
-        : JsFunction(JSRef<JSObject>(), jsFunction)
-    {}
+    JsCommonEventFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
     ~JsCommonEventFunction() override = default;
 
     void Execute() override

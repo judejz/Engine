@@ -23,11 +23,11 @@
 namespace OHOS::Plugin {
 class DeviceInfoImpl final : public DeviceInfo {
 public:
-    DeviceInfoImpl() = default;
-    ~DeviceInfoImpl() override = default;
+  DeviceInfoImpl() = default;
+  ~DeviceInfoImpl() override = default;
 
-    const std::string GetDeviceInfo(int id, const std::string &defValue) override;
-    int GetDeviceInfo(int id, int defValue) override;
+  const std::string GetDeviceInfo(int id, const std::string &defValue) override;
+  int GetDeviceInfo(int id, int defValue) override;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_DEVICEINFO_ANDROID_JAVA_JNI_DEVICEINFO_IMPL_H

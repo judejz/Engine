@@ -44,14 +44,12 @@ public:
         return RenderTouchListener::Create();
     }
 
-    void SetEvent(const EventMarker& eventMarker, uint32_t action, uint32_t stage,
-        uint32_t eventType)
+    void SetEvent(const EventMarker& eventMarker, uint32_t action, uint32_t stage, uint32_t eventType)
     {
         eventIds_[action][stage][eventType] = eventMarker;
     }
 
-    const EventMarker& GetEvent(
-        uint32_t action, uint32_t stage, uint32_t eventType) const
+    const EventMarker& GetEvent(uint32_t action, uint32_t stage, uint32_t eventType) const
     {
         return eventIds_[action][stage][eventType];
     }

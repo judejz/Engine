@@ -263,7 +263,7 @@ ArkUINativeModuleValue ImageAnimatorBridge::SetIteration(ArkUIRuntimeCallInfo* r
     Local<JSValueRef> firstArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> secondArg = runtimeCallInfo->GetCallArgRef(1);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    int32_t value ;
+    int32_t value;
     if (secondArg->IsNumber()) {
         value = secondArg->Int32Value(vm);
     } else {

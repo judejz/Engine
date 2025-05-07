@@ -21,8 +21,8 @@ namespace Rosen {
 class BenchMarkResult {
 public:
     BenchMarkResult()
-        : testCaseName(nullptr), size(0), minRunTime(0.0), maxRunTime(0.0),
-          avgRunTime(0.0), avgFramePerSecond(0.0) {}
+        : testCaseName(nullptr), size(0), minRunTime(0.0), maxRunTime(0.0), avgRunTime(0.0), avgFramePerSecond(0.0)
+    {}
     virtual ~BenchMarkResult()
     {
         testCaseName = nullptr;
@@ -32,6 +32,7 @@ public:
         avgRunTime = 0.0;
         avgFramePerSecond = 0.0;
     }
+
 private:
     std::string testCaseName;
     int size;
@@ -40,6 +41,6 @@ private:
     double avgRunTime;
     double avgFramePerSecond;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

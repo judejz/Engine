@@ -23,24 +23,25 @@ namespace OHOS {
 namespace Notification {
 class NotificationJni final {
 public:
-    NotificationJni() = default;
-    ~NotificationJni() = default;
+  NotificationJni() = default;
+  ~NotificationJni() = default;
 
-    static NotificationJni& GetInstance();
-    static bool Register(void* env);
-    void RegisterWiFiManager();
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    static void NativeReceiveCallback(JNIEnv* env, jobject jobj, jstring key, jint code);
+  static NotificationJni &GetInstance();
+  static bool Register(void *env);
+  void RegisterWiFiManager();
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  static void NativeReceiveCallback(JNIEnv *env, jobject jobj, jstring key,
+                                    jint code);
 
-    // Called by C++
-    ErrorCode publish(const NotificationRequest& info);
-    ErrorCode cancel(int32_t id, std::string label);
-    ErrorCode cancelAll();
-    ErrorCode setBadgeNumber(int32_t number);
-    ErrorCode RequestEnableNotification();
-    bool isHighVersion();
-    bool isGranted();
+  // Called by C++
+  ErrorCode publish(const NotificationRequest &info);
+  ErrorCode cancel(int32_t id, std::string label);
+  ErrorCode cancelAll();
+  ErrorCode setBadgeNumber(int32_t number);
+  ErrorCode RequestEnableNotification();
+  bool isHighVersion();
+  bool isGranted();
 };
 } // namespace Notification
 } // namespace OHOS

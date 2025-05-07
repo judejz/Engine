@@ -23,24 +23,19 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const GridRowComposedElement&)>> CREATE_JSON_MAP {
-    { "constructor", [](const GridRowComposedElement& inspector) { return inspector.GetConstructor(); } }
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const GridRowComposedElement&)>>
+    CREATE_JSON_MAP { { "constructor",
+        [](const GridRowComposedElement& inspector) { return inspector.GetConstructor(); } } };
 
 } // namespace
 
 void GridRowComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("gutter: ").append(GetGridRowGutter()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("columns: ").append(GetGridRowColumns()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("breakpoints: ").append(GetGridRowBreakpoints()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("direction: ").append(GetGridRowDirection()));
+    DumpLog::GetInstance().AddDesc(std::string("gutter: ").append(GetGridRowGutter()));
+    DumpLog::GetInstance().AddDesc(std::string("columns: ").append(GetGridRowColumns()));
+    DumpLog::GetInstance().AddDesc(std::string("breakpoints: ").append(GetGridRowBreakpoints()));
+    DumpLog::GetInstance().AddDesc(std::string("direction: ").append(GetGridRowDirection()));
 }
 
 std::unique_ptr<JsonValue> GridRowComposedElement::ToJsonObject() const
@@ -61,7 +56,6 @@ std::unique_ptr<JsonValue> GridRowComposedElement::GetConstructor() const
     jsonValue->Put("direction", GetGridRowDirection().c_str());
     return jsonValue;
 }
-
 
 std::string GridRowComposedElement::GetGridRowSizeType() const
 {
@@ -88,7 +82,7 @@ std::string GridRowComposedElement::GetGridRowSizeType() const
         default:
             break;
     }
-    
+
     return std::string("SizeType.Auto");
 }
 

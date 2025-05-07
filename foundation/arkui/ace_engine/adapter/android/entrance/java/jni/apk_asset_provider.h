@@ -36,7 +36,7 @@ public:
     }
     ~ApkAssetProvider() override = default;
 
-    void SetAssetManager(AAssetManager *assetManager)
+    void SetAssetManager(AAssetManager* assetManager)
     {
         LOGD("SetAssetManager %{public}p", assetManager);
         assetManager_ = assetManager;
@@ -71,7 +71,7 @@ public:
         return assetProvider_->IsValid();
     }
 
-    void SetAppPath(const std::string &appPath)
+    void SetAppPath(const std::string& appPath)
     {
         appPath_ = appPath;
     }
@@ -95,12 +95,12 @@ public:
             fileName = assetName.substr(pos + 1);
         }
 
-        AAssetDir *dir = AAssetManager_openDir(assetManager_, dirPath.c_str());
+        AAssetDir* dir = AAssetManager_openDir(assetManager_, dirPath.c_str());
         if (dir == nullptr) {
             LOGE("Fail to open asset dir: %{public}s", dirPath.c_str());
             return "";
         }
-        const char *entry = nullptr;
+        const char* entry = nullptr;
         while ((entry = AAssetDir_getNextFileName(dir)) != nullptr) {
             if (fileName == entry) {
                 AAssetDir_close(dir);
@@ -130,12 +130,12 @@ public:
             }
         }
 
-        AAssetDir *dir = AAssetManager_openDir(assetManager_, dirPath.c_str());
+        AAssetDir* dir = AAssetManager_openDir(assetManager_, dirPath.c_str());
         if (dir == nullptr) {
             LOGE("Fail to open asset dir: %{public}s", dirPath.c_str());
             return;
         }
-        const char *entry = nullptr;
+        const char* entry = nullptr;
         while ((entry = AAssetDir_getNextFileName(dir)) != nullptr) {
             std::string file = "./";
             file += entry;
@@ -148,7 +148,7 @@ private:
     std::string basePath_;
     std::unique_ptr<PackAssetProvider> assetProvider_;
     std::string appPath_;
-    AAssetManager *assetManager_ = nullptr;
+    AAssetManager* assetManager_ = nullptr;
 };
 
 } // namespace OHOS::Ace

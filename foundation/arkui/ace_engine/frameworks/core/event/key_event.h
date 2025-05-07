@@ -512,7 +512,7 @@ struct KeyEvent final {
         }
         return false;
     }
- 
+
     bool IsExactlyKey(const std::vector<KeyCode>& expectCodes) const
     {
         auto pressedKeysCnt = pressedCodes.size();
@@ -658,6 +658,7 @@ public:
     {
         metaKey_ = metaKey;
     }
+
 private:
     KeyCode keyCode_ = KeyCode::KEY_UNKNOWN;
     const char* keyText_ = "";

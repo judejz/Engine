@@ -23,37 +23,37 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 class StatNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "Stat";
+  inline static const std::string className_ = "Stat";
 
-    bool Export() override;
-    std::string GetClassName() override;
+  bool Export() override;
+  std::string GetClassName() override;
 
-    static napi_value Constructor(napi_env env, napi_callback_info cbinfo);
+  static napi_value Constructor(napi_env env, napi_callback_info cbinfo);
 
-    static napi_value IsBlockDevice(napi_env env, napi_callback_info cbinfo);
-    static napi_value IsCharacterDevice(napi_env env, napi_callback_info cbinfo);
-    static napi_value IsDirectory(napi_env env, napi_callback_info cbinfo);
-    static napi_value IsFIFO(napi_env env, napi_callback_info cbinfo);
-    static napi_value IsFile(napi_env env, napi_callback_info cbinfo);
-    static napi_value IsSocket(napi_env env, napi_callback_info cbinfo);
-    static napi_value IsSymbolicLink(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsBlockDevice(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsCharacterDevice(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsDirectory(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsFIFO(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsFile(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsSocket(napi_env env, napi_callback_info cbinfo);
+  static napi_value IsSymbolicLink(napi_env env, napi_callback_info cbinfo);
 
-    static napi_value GetDev(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetIno(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetMode(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetNlink(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetUid(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetGid(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetRdev(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetSize(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetBlksize(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetBlocks(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetAtime(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetMtime(napi_env env, napi_callback_info cbinfo);
-    static napi_value GetCtime(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetDev(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetIno(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetMode(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetNlink(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetUid(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetGid(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetRdev(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetSize(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetBlksize(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetBlocks(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetAtime(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetMtime(napi_env env, napi_callback_info cbinfo);
+  static napi_value GetCtime(napi_env env, napi_callback_info cbinfo);
 
-    StatNExporter(napi_env env, napi_value exports);
-    ~StatNExporter() override;
+  StatNExporter(napi_env env, napi_value exports);
+  ~StatNExporter() override;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

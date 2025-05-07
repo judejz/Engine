@@ -76,8 +76,7 @@ public:
     {
         bool isCurveEqual = (curve_ && curve_->IsEqual(other.GetCurve())) || (!curve_ && !other.GetCurve());
         return NearEqual(from_, other.GetFrom()) && NearEqual(to_, other.GetTo()) &&
-               (startMills_ == other.GetStartMills()) && (endMills_ == other.GetEndMills()) &&
-               isCurveEqual;
+               (startMills_ == other.GetStartMills()) && (endMills_ == other.GetEndMills()) && isCurveEqual;
     }
 
     std::string ToString() const

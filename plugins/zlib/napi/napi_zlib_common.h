@@ -26,30 +26,33 @@
 namespace OHOS {
 namespace AppExecFwk {
 namespace LIBZIP {
-#define NAPI_CALL_BASE_BOOL(theCall, retVal) \
-    do {                                     \
-        if ((theCall) == false) {            \
-            return retVal;                   \
-        }                                    \
-    } while (0)
+#define NAPI_CALL_BASE_BOOL(theCall, retVal)                                   \
+  do {                                                                         \
+    if ((theCall) == false) {                                                  \
+      return retVal;                                                           \
+    }                                                                          \
+  } while (0)
 
 struct CallZipUnzipParam {
-    std::string src;
-    std::string dest;
-    OPTIONS options;
+  std::string src;
+  std::string dest;
+  OPTIONS options;
 };
 
 struct AsyncZipCallbackInfo {
-    napi_async_work asyncWork;
-    CallZipUnzipParam param;
-    std::shared_ptr<ZlibCallbackInfo> zlibCallbackInfo;
-    int executeResult = 0;
+  napi_async_work asyncWork;
+  CallZipUnzipParam param;
+  std::shared_ptr<ZlibCallbackInfo> zlibCallbackInfo;
+  int executeResult = 0;
 };
-bool UnwrapIntValue(napi_env env, napi_value jsValue, int& result);
-bool IsTypeForNapiValue(napi_env env, napi_value param, napi_valuetype expectType);
-std::string UnwrapStringFromJS(napi_env env, napi_value param, const std::string& defaultValue);
+bool UnwrapIntValue(napi_env env, napi_value jsValue, int &result);
+bool IsTypeForNapiValue(napi_env env, napi_value param,
+                        napi_valuetype expectType);
+std::string UnwrapStringFromJS(napi_env env, napi_value param,
+                               const std::string &defaultValue);
 napi_value GetCallbackErrorValue(napi_env env, int errCode);
-void SetNamedProperty(napi_env env, napi_value obj, const char* propName, const int propValue);
+void SetNamedProperty(napi_env env, napi_value obj, const char *propName,
+                      const int propValue);
 
 } // namespace LIBZIP
 } // namespace AppExecFwk

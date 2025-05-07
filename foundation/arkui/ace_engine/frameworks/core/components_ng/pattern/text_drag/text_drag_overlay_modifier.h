@@ -46,9 +46,9 @@ public:
         option.SetCurve(Curves::EASE_OUT);
         option.SetDelay(0);
         auto finishFuc = [weakModifier = WeakClaim(this)]() {
-        auto modifier = weakModifier.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        modifier->SetAnimateFlag(false);
+            auto modifier = weakModifier.Upgrade();
+            CHECK_NULL_VOID(modifier);
+            modifier->SetAnimateFlag(false);
         };
         SetShadowOpacity(0.0);
         option.SetOnFinishEvent(finishFuc);
@@ -94,6 +94,7 @@ protected:
     bool isHandlesShow_ = false;
     RefPtr<AnimatablePropertyFloat> backgroundOffset_;
     RefPtr<AnimatablePropertyFloat> selectedBackgroundOpacity_;
+
 private:
     DragAnimType type_ = DragAnimType::DEFAULT;
     RefPtr<AnimatablePropertyFloat> shadowOpacity_;

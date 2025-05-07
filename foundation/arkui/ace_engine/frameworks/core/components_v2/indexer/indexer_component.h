@@ -77,8 +77,7 @@ class ACE_EXPORT IndexerComponent : public ComponentGroup {
 public:
     using OnRequestPopupDataFunc = std::function<std::vector<std::string>(std::shared_ptr<IndexerEventInfo>)>;
 
-    IndexerComponent(const std::vector<std::string>& label, int32_t selectedIndex)
-        : selectedIndex_(selectedIndex)
+    IndexerComponent(const std::vector<std::string>& label, int32_t selectedIndex) : selectedIndex_(selectedIndex)
     {
         indexerLabel_ = GetU16StrVector(label);
         itemSize_ = Dimension(INDEXER_ITEM_SIZE, DimensionUnit::VP);
@@ -241,7 +240,7 @@ public:
         return alignStyle_;
     }
 
-    void SetRequestPopupDataFunc (const OnRequestPopupDataFunc& func)
+    void SetRequestPopupDataFunc(const OnRequestPopupDataFunc& func)
     {
         requestPopupDataEvent_ = func;
 

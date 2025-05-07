@@ -22,8 +22,8 @@
 namespace OHOS::NativeRdb {
 class IResultSet : public AbsResultSet, public IRemoteBroker {
 public:
-    virtual ~IResultSet() = default;
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS::NativeRdb.IResultSet");
+  virtual ~IResultSet() = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS::NativeRdb.IResultSet");
 };
 } // namespace OHOS::NativeRdb
 #endif // NATIVE_RDB_IRESULT_SET_H

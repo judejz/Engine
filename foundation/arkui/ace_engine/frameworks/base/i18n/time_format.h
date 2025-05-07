@@ -31,25 +31,20 @@
 
 namespace OHOS::Ace {
 
-    enum class ZeroPrefixType : int32_t {
-        AUTO = 0,
-        HIDE = 1,
-        SHOW = 2,
-        OFF = 3
-    };
+enum class ZeroPrefixType : int32_t { AUTO = 0, HIDE = 1, SHOW = 2, OFF = 3 };
 
-    struct DateTimeType {
-        ZeroPrefixType hourType;
-        ZeroPrefixType minuteType;
-        ZeroPrefixType secondType;
-    };
+struct DateTimeType {
+    ZeroPrefixType hourType;
+    ZeroPrefixType minuteType;
+    ZeroPrefixType secondType;
+};
 
 class ACE_FORCE_EXPORT TimeFormat : public NonCopyable {
 public:
-
     virtual ~TimeFormat() = default;
 
-    static std::string GetHourFormat(const int32_t hourType, bool is24Hour) {
+    static std::string GetHourFormat(const int32_t hourType, bool is24Hour)
+    {
         if (hourType == static_cast<int32_t>(ZeroPrefixType::AUTO)) {
             return is24Hour ? "2-digit" : "numeric";
         } else if (hourType == static_cast<int32_t>(ZeroPrefixType::HIDE)) {
@@ -60,7 +55,8 @@ public:
         return ""; // Handle invalid enum values gracefully
     }
 
-    static std::string GetMinuteFormat(const int32_t minuteType) {
+    static std::string GetMinuteFormat(const int32_t minuteType)
+    {
         if (minuteType == static_cast<int32_t>(ZeroPrefixType::AUTO)) {
             return "2-digit";
         } else if (minuteType == static_cast<int32_t>(ZeroPrefixType::HIDE)) {
@@ -71,7 +67,8 @@ public:
         return "";
     }
 
-    static std::string GetSecondFormat(const int32_t secondType) {
+    static std::string GetSecondFormat(const int32_t secondType)
+    {
         if (secondType == static_cast<int32_t>(ZeroPrefixType::AUTO)) {
             return "2-digit";
         } else if (secondType == static_cast<int32_t>(ZeroPrefixType::HIDE)) {

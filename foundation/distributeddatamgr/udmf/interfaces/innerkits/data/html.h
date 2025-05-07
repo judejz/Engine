@@ -23,25 +23,27 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT Html : public Text {
 public:
-    Html();
-    explicit Html(const std::string &htmlContent, const std::string &plainContent);
-    Html(UDType type, ValueType value);
+  Html();
+  explicit Html(const std::string &htmlContent,
+                const std::string &plainContent);
+  Html(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    std::string GetHtmlContent() const;
-    void SetHtmlContent(const std::string &htmlContent);
-    std::string GetPlainContent() const;
-    void SetPlainContent(const std::string &htmlContent);
-    ValueType GetValue() override;
+  std::string GetHtmlContent() const;
+  void SetHtmlContent(const std::string &htmlContent);
+  std::string GetPlainContent() const;
+  void SetPlainContent(const std::string &htmlContent);
+  ValueType GetValue() override;
 
-    static bool CheckValue(const ValueType &value);
+  static bool CheckValue(const ValueType &value);
+
 private:
-    void InitObject();
-    constexpr static const char *HTML_CONTENT = "htmlContent";
-    constexpr static const char *PLAINT_CONTENT = "plainContent";
-    std::string htmlContent_;
-    std::string plainContent_;
+  void InitObject();
+  constexpr static const char *HTML_CONTENT = "htmlContent";
+  constexpr static const char *PLAINT_CONTENT = "plainContent";
+  std::string htmlContent_;
+  std::string plainContent_;
 };
 } // namespace UDMF
 } // namespace OHOS

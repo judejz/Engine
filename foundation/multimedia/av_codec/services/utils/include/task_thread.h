@@ -28,42 +28,42 @@ namespace OHOS {
 namespace MediaAVCodec {
 class __attribute__((visibility("default"))) TaskThread {
 public:
-    explicit TaskThread(std::string_view name);
+  explicit TaskThread(std::string_view name);
 
-    TaskThread(std::string_view name, std::function<void()> handler);
+  TaskThread(std::string_view name, std::function<void()> handler);
 
-    ~TaskThread();
+  ~TaskThread();
 
-    void Start();
+  void Start();
 
-    void Stop();
+  void Stop();
 
-    void StopAsync();
+  void StopAsync();
 
-    void Pause();
+  void Pause();
 
-    void PauseAsync();
+  void PauseAsync();
 
-    void RegisterHandler(std::function<void()> handler);
-
-private:
-    void doTask();
-    void Run();
+  void RegisterHandler(std::function<void()> handler);
 
 private:
-    enum class RunningState {
-        STARTED,
-        PAUSING,
-        PAUSED,
-        STOPPING,
-        STOPPED,
-    };
-    const std::string_view name_;
-    std::atomic<RunningState> runningState_;
-    std::unique_ptr<std::thread> loop_;
-    std::function<void()> handler_ = [this] { doTask(); };
-    std::mutex stateMutex_;
-    std::condition_variable syncCond_;
+  void doTask();
+  void Run();
+
+private:
+  enum class RunningState {
+    STARTED,
+    PAUSING,
+    PAUSED,
+    STOPPING,
+    STOPPED,
+  };
+  const std::string_view name_;
+  std::atomic<RunningState> runningState_;
+  std::unique_ptr<std::thread> loop_;
+  std::function<void()> handler_ = [this] { doTask(); };
+  std::mutex stateMutex_;
+  std::condition_variable syncCond_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

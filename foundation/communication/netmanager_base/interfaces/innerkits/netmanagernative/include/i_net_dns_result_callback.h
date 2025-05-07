@@ -16,9 +16,9 @@
 #ifndef I_NET_DNS_RESULT_CALLBACK_H
 #define I_NET_DNS_RESULT_CALLBACK_H
 
-#include <string>
 #include "iremote_stub.h"
 #include "netsys_net_dns_result_data.h"
+#include <string>
 
 namespace OHOS {
 namespace NetsysNative {

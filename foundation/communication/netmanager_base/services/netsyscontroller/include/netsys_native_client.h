@@ -22,15 +22,15 @@
 #include <string>
 #include <vector>
 
-#include "i_netsys_service.h"
 #include "i_net_diag_callback.h"
 #include "i_net_dns_health_callback.h"
+#include "i_netsys_service.h"
 #include "net_dns_result_callback_stub.h"
 #include "netsys_controller_callback.h"
 #include "netsys_controller_define.h"
+#include "netsys_dns_report_callback.h"
 #include "network_sharing.h"
 #include "notify_callback_stub.h"
-#include "netsys_dns_report_callback.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -839,12 +839,10 @@ public:
      * @return Value the return value of the netsys interface call
      */
     int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up);
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName);
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName);
+    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
+    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
 
-        /**
+    /**
      * Register Dns Result Callback Listener.
      *
      * @param callback Callback function
@@ -852,7 +850,7 @@ public:
      * @return Value the return value of the netsys interface call
      */
     int32_t RegisterDnsResultCallback(const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback> &callback,
-        uint32_t timeStep);
+                                      uint32_t timeStep);
 
     /**
      * Unregister Dns Result Callback Listener.
@@ -888,7 +886,7 @@ public:
      */
     int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie);
 
-    int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn);
+    int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn);
 
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen);
 
@@ -976,6 +974,7 @@ public:
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
     int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status);
+
 private:
     void ProcessDhcpResult(sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult);
     void ProcessBandwidthReachedLimit(const std::string &limitName, const std::string &iface);

@@ -84,7 +84,7 @@ public:
     }
 
     template<typename... Args>
-    static JsiRef<T> FastMake(const EcmaVM *vm, Args&&... args)
+    static JsiRef<T> FastMake(const EcmaVM* vm, Args&&... args)
     {
         auto obj = T { vm, args... };
         return JsiRef<T>(obj);
@@ -226,7 +226,7 @@ public:
         return JsiRef<T>(value_);
     }
 
-    static void Reset(void *ref)
+    static void Reset(void* ref)
     {
         auto that = reinterpret_cast<JsiWeak<T>*>(ref);
         that->Reset();

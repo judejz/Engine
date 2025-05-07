@@ -173,6 +173,7 @@ public:
     bool IsContainerModal();
 
     void SetDate(const std::string& info);
+
 private:
     void OnModifyDone() override;
     void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) override;
@@ -209,7 +210,7 @@ private:
     uint32_t yearPrefixZeroCount_ = 0;
     uint32_t monthPrefixZeroCount_ = 0;
     uint32_t dayPrefixZeroCount_ = 0;
-	
+
     int32_t yearIndex_ = 0;
     int32_t monthIndex_ = 2;
     int32_t dayIndex_ = 4;

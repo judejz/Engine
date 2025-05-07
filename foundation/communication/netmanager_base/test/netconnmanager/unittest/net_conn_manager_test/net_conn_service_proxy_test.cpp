@@ -685,6 +685,6 @@ HWTEST_F(NetConnServiceProxyTest, DisableVnicNetwork001, TestSize.Level1)
     int32_t ret = instance_->DisableVnicNetwork();
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
-}
+} // namespace
 } // namespace NetManagerStandard
 } // namespace OHOS

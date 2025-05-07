@@ -86,8 +86,9 @@ RefPtr<FrameNode> TextDragPattern::CreateDragNode(const RefPtr<FrameNode>& hostN
     auto dragPattern = dragNode->GetPattern<TextDragPattern>();
     auto data = CalculateTextDragData(hostPattern, dragNode);
     TAG_LOGI(AceLogTag::ACE_TEXT, "CreateDragNode SelectPositionInfo startX = %{public}f, startY = %{public}f,\
-             endX = %{public}f, endY = %{public}f", data.selectPosition_.startX_, data.selectPosition_.startY_,
-             data.selectPosition_.endX_, data.selectPosition_.endY_);
+             endX = %{public}f, endY = %{public}f",
+        data.selectPosition_.startX_, data.selectPosition_.startY_, data.selectPosition_.endX_,
+        data.selectPosition_.endY_);
     dragPattern->Initialize(hostPattern->GetDragParagraph(), data);
     dragPattern->SetLastLineHeight(data.lineHeight_);
 
@@ -100,8 +101,8 @@ TextDragData TextDragPattern::CalculateTextDragData(RefPtr<TextDragBase>& patter
 {
     auto dragContext = dragNode->GetRenderContext();
     auto dragPattern = dragNode->GetPattern<TextDragPattern>();
-    OffsetF textStartOffset = {pattern->GetTextRect().GetX(),
-        pattern->IsTextArea() ? pattern->GetTextRect().GetY() : pattern->GetTextContentRect().GetY()};
+    OffsetF textStartOffset = { pattern->GetTextRect().GetX(),
+        pattern->IsTextArea() ? pattern->GetTextRect().GetY() : pattern->GetTextContentRect().GetY() };
     auto contentRect = pattern->GetTextContentRect(true);
     float bothOffset = TEXT_DRAG_OFFSET.ConvertToPx() * CONSTANT_HALF;
     auto boxes = pattern->GetTextBoxes();
@@ -129,7 +130,7 @@ TextDragData TextDragPattern::CalculateTextDragData(RefPtr<TextDragBase>& patter
         width = contentRect.Width();
     }
     float contentX = (leftHandler.GetY() == rightHandler.GetY() ? box.Left() : 0) - dragOffset - delta / CONSTANT_HALF;
-    dragPattern->SetContentOffset({contentX, box.Top() - dragOffset});
+    dragPattern->SetContentOffset({ contentX, box.Top() - dragOffset });
     dragContext->UpdatePosition(OffsetT<Dimension>(Dimension(globalX), Dimension(globalY)));
     auto offsetXValue = globalOffset.GetX() - globalX;
     auto offsetYValue = globalOffset.GetY() - globalY;
@@ -146,10 +147,10 @@ RectF TextDragPattern::GetHandler(const bool isLeftHandler, const std::vector<Re
     const OffsetF globalOffset, const OffsetF textStartOffset)
 {
     auto adjustedTextStartY = textStartOffset.GetY() + std::min(globalOffset.GetY(), 0.0f);
-    auto box = isLeftHandler ? GetFirstBoxRect(boxes, contentRect, adjustedTextStartY) :
-        GetLastBoxRect(boxes, contentRect, adjustedTextStartY);
+    auto box = isLeftHandler ? GetFirstBoxRect(boxes, contentRect, adjustedTextStartY)
+                             : GetLastBoxRect(boxes, contentRect, adjustedTextStartY);
     auto handlerX = (isLeftHandler ? box.Left() : box.Right()) + textStartOffset.GetX();
-    return {handlerX, box.Top() + textStartOffset.GetY(), 0, box.Height()};
+    return { handlerX, box.Top() + textStartOffset.GetY(), 0, box.Height() };
 }
 
 void TextDragPattern::AdjustHandlers(const RectF contentRect, RectF& leftHandler, RectF& rightHandler)
@@ -259,8 +260,8 @@ void TextDragPattern::GenerateBackgroundPoints(std::vector<TextPoint>& points, f
     }
 }
 
-void TextDragPattern::CalculateLineAndArc(std::vector<TextPoint>& points, std::shared_ptr<RSPath>& path,
-    float radiusRatio)
+void TextDragPattern::CalculateLineAndArc(
+    std::vector<TextPoint>& points, std::shared_ptr<RSPath>& path, float radiusRatio)
 {
     auto originRadius = GetDragCornerRadius().ConvertToPx();
     auto radius = originRadius * radiusRatio;
@@ -277,10 +278,10 @@ void TextDragPattern::CalculateLineAndArc(std::vector<TextPoint>& points, std::s
             int directionY = (secondPoint.y - crossPoint.y) > 0 ? 1 : -1;
             auto direction =
                 (directionX * directionY > 0) ? RSPathDirection::CW_DIRECTION : RSPathDirection::CCW_DIRECTION;
-            bool isInwardFoldingCorner = frontPoint.x == firstPoint.x && firstPoint.y == crossPoint.y &&
-                secondPoint.x == crossPoint.x;
-            isInwardFoldingCorner = isInwardFoldingCorner && (frontPoint.y - firstPoint.y) *
-                (crossPoint.y - secondPoint.y) > 0;
+            bool isInwardFoldingCorner =
+                frontPoint.x == firstPoint.x && firstPoint.y == crossPoint.y && secondPoint.x == crossPoint.x;
+            isInwardFoldingCorner =
+                isInwardFoldingCorner && (frontPoint.y - firstPoint.y) * (crossPoint.y - secondPoint.y) > 0;
             if (isInwardFoldingCorner) {
                 radius = std::min(std::abs(secondPoint.y - crossPoint.y) / CONSTANT_HALF, tempRadius);
             }
@@ -291,10 +292,10 @@ void TextDragPattern::CalculateLineAndArc(std::vector<TextPoint>& points, std::s
             int directionY = (crossPoint.y - firstPoint.y) > 0 ? 1 : -1;
             auto direction =
                 (directionX * directionY < 0) ? RSPathDirection::CW_DIRECTION : RSPathDirection::CCW_DIRECTION;
-            bool isInwardFoldingCorner = frontPoint.y == firstPoint.y && firstPoint.x == crossPoint.x &&
-                secondPoint.y == crossPoint.y;
-            isInwardFoldingCorner = isInwardFoldingCorner && (frontPoint.x - firstPoint.x) *
-                (crossPoint.x - secondPoint.x) > 0;
+            bool isInwardFoldingCorner =
+                frontPoint.y == firstPoint.y && firstPoint.x == crossPoint.x && secondPoint.y == crossPoint.y;
+            isInwardFoldingCorner =
+                isInwardFoldingCorner && (frontPoint.x - firstPoint.x) * (crossPoint.x - secondPoint.x) > 0;
             if (isInwardFoldingCorner) {
                 radius = std::min(std::abs(firstPoint.y - crossPoint.y) / CONSTANT_HALF, tempRadius);
             }

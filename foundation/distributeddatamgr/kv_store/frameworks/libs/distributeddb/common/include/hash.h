@@ -21,11 +21,11 @@
 
 namespace DistributedDB {
 class Hash {
-    const static uint64_t PRIME_SEED = 33; // 33 is a prime seed
+  const static uint64_t PRIME_SEED = 33; // 33 is a prime seed
 public:
-    static uint64_t HashFunc(const std::string &input);
-    static uint32_t Hash32Func(const std::string &input);
+  static uint64_t HashFunc(const std::string &input);
+  static uint32_t Hash32Func(const std::string &input);
 };
-}
+} // namespace DistributedDB
 
 #endif

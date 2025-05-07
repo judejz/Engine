@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
+#include "common_utils.h"
 #include "image_pixel_map_mdk.h"
 #include "image_pixel_map_napi.h"
-#include "common_utils.h"
 #include "image_pixel_map_napi_kits.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -25,8 +25,8 @@ namespace OHOS {
 namespace Media {
 class NdkTest : public testing::Test {
 public:
-    NdkTest() {}
-    ~NdkTest() {}
+  NdkTest() {}
+  ~NdkTest() {}
 };
 
 /**
@@ -34,15 +34,14 @@ public:
  * @tc.desc: OH_PixelMap_GetBytesNumberPerRow
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest001 start";
-    const NativePixelMap *p = nullptr;
-    int* num = nullptr;
-    int32_t res = OH_PixelMap_GetBytesNumberPerRow(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest001 start";
+  const NativePixelMap *p = nullptr;
+  int *num = nullptr;
+  int32_t res = OH_PixelMap_GetBytesNumberPerRow(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest001 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest001 end";
 }
 
 /**
@@ -50,15 +49,14 @@ HWTEST_F(NdkTest, NdkTest001, TestSize.Level3)
  * @tc.desc: OH_PixelMap_GetIsEditable
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest002 start";
-    const NativePixelMap *p = nullptr;
-    int* num = nullptr;
-    int32_t res = OH_PixelMap_GetIsEditable(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest002 start";
+  const NativePixelMap *p = nullptr;
+  int *num = nullptr;
+  int32_t res = OH_PixelMap_GetIsEditable(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest002 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest002 end";
 }
 
 /**
@@ -66,15 +64,14 @@ HWTEST_F(NdkTest, NdkTest002, TestSize.Level3)
  * @tc.desc: OH_PixelMap_IsSupportAlpha
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest003 start";
-    const NativePixelMap *p = nullptr;
-    int* num = nullptr;
-    int32_t res = OH_PixelMap_IsSupportAlpha(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest003 start";
+  const NativePixelMap *p = nullptr;
+  int *num = nullptr;
+  int32_t res = OH_PixelMap_IsSupportAlpha(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest003 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest003 end";
 }
 
 /**
@@ -82,15 +79,14 @@ HWTEST_F(NdkTest, NdkTest003, TestSize.Level3)
  * @tc.desc: OH_PixelMap_SetAlphaAble
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest004 start";
-    const NativePixelMap *p = nullptr;
-    int num = 0;
-    int32_t res = OH_PixelMap_SetAlphaAble(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest004 start";
+  const NativePixelMap *p = nullptr;
+  int num = 0;
+  int32_t res = OH_PixelMap_SetAlphaAble(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest004 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest004 end";
 }
 
 /**
@@ -98,15 +94,14 @@ HWTEST_F(NdkTest, NdkTest004, TestSize.Level3)
  * @tc.desc: GetFilterRowType
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest005, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest005 start";
-    const NativePixelMap *p = nullptr;
-    int* num = nullptr;
-    int32_t res = OH_PixelMap_GetDensity(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest005, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest005 start";
+  const NativePixelMap *p = nullptr;
+  int *num = nullptr;
+  int32_t res = OH_PixelMap_GetDensity(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest005 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest005 end";
 }
 
 /**
@@ -114,15 +109,14 @@ HWTEST_F(NdkTest, NdkTest005, TestSize.Level3)
  * @tc.desc: OH_PixelMap_SetDensity
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest006, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest006 start";
-    const NativePixelMap *p = nullptr;
-    int num = 0;
-    int32_t res = OH_PixelMap_SetDensity(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest006, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest006 start";
+  const NativePixelMap *p = nullptr;
+  int num = 0;
+  int32_t res = OH_PixelMap_SetDensity(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest006 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest006 end";
 }
 
 /**
@@ -130,15 +124,14 @@ HWTEST_F(NdkTest, NdkTest006, TestSize.Level3)
  * @tc.desc: OH_PixelMap_SetOpacity
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest007, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest007 start";
-    const NativePixelMap *p = nullptr;
-    float num = 0.5;
-    int32_t res = OH_PixelMap_SetOpacity(p, num);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest007, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest007 start";
+  const NativePixelMap *p = nullptr;
+  float num = 0.5;
+  int32_t res = OH_PixelMap_SetOpacity(p, num);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest007 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest007 end";
 }
 
 /**
@@ -146,16 +139,15 @@ HWTEST_F(NdkTest, NdkTest007, TestSize.Level3)
  * @tc.desc: OH_PixelMap_Scale
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest008, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest008 start";
-    const NativePixelMap *p = nullptr;
-    float x = 0.5;
-    float y = 0.5;
-    int32_t res = OH_PixelMap_Scale(p, x, y);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest008, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest008 start";
+  const NativePixelMap *p = nullptr;
+  float x = 0.5;
+  float y = 0.5;
+  int32_t res = OH_PixelMap_Scale(p, x, y);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest008 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest008 end";
 }
 
 /**
@@ -163,17 +155,16 @@ HWTEST_F(NdkTest, NdkTest008, TestSize.Level3)
  * @tc.desc: OH_PixelMap_ScaleWithAntiAliasing
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_PixelMap_ScaleWithAntiAliasingTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_ScaleWithAntiAliasingTest start";
-    const NativePixelMap *p = nullptr;
-    float x = 0.5;
-    float y = 0.5;
-    int32_t res =
-        OH_PixelMap_ScaleWithAntiAliasing(p, x, y, OH_PixelMap_AntiAliasingLevel::OH_PixelMap_AntiAliasing_NONE);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, OH_PixelMap_ScaleWithAntiAliasingTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_ScaleWithAntiAliasingTest start";
+  const NativePixelMap *p = nullptr;
+  float x = 0.5;
+  float y = 0.5;
+  int32_t res = OH_PixelMap_ScaleWithAntiAliasing(
+      p, x, y, OH_PixelMap_AntiAliasingLevel::OH_PixelMap_AntiAliasing_NONE);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_ScaleWithAntiAliasingTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_ScaleWithAntiAliasingTest end";
 }
 
 /**
@@ -181,16 +172,15 @@ HWTEST_F(NdkTest, OH_PixelMap_ScaleWithAntiAliasingTest, TestSize.Level3)
  * @tc.desc: OH_PixelMap_Translate
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest009, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest009 start";
-    const NativePixelMap *p = nullptr;
-    float x = 0.5;
-    float y = 0.5;
-    int32_t res = OH_PixelMap_Translate(p, x, y);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest009, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest009 start";
+  const NativePixelMap *p = nullptr;
+  float x = 0.5;
+  float y = 0.5;
+  int32_t res = OH_PixelMap_Translate(p, x, y);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest009 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest009 end";
 }
 
 /**
@@ -198,15 +188,14 @@ HWTEST_F(NdkTest, NdkTest009, TestSize.Level3)
  * @tc.desc: OH_PixelMap_Rotate
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest0010, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0010 start";
-    const NativePixelMap *p = nullptr;
-    float x = 0.5;
-    int32_t res = OH_PixelMap_Rotate(p, x);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest0010, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0010 start";
+  const NativePixelMap *p = nullptr;
+  float x = 0.5;
+  int32_t res = OH_PixelMap_Rotate(p, x);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0010 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0010 end";
 }
 
 /**
@@ -214,16 +203,15 @@ HWTEST_F(NdkTest, NdkTest0010, TestSize.Level3)
  * @tc.desc: OH_PixelMap_Flip
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest0011, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0011 start";
-    const NativePixelMap *p = nullptr;
-    int32_t x = 0;
-    int32_t y = 0;
-    int32_t res = OH_PixelMap_Flip(p, x, y);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest0011, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0011 start";
+  const NativePixelMap *p = nullptr;
+  int32_t x = 0;
+  int32_t y = 0;
+  int32_t res = OH_PixelMap_Flip(p, x, y);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0011 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0011 end";
 }
 
 /**
@@ -231,18 +219,17 @@ HWTEST_F(NdkTest, NdkTest0011, TestSize.Level3)
  * @tc.desc: OH_PixelMap_Crop
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest0012, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0012 start";
-    const NativePixelMap *p = nullptr;
-    int32_t x = 0;
-    int32_t y = 0;
-    int32_t width = 0;
-    int32_t height = 0;
-    int32_t res = OH_PixelMap_Crop(p, x, y, width, height);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest0012, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0012 start";
+  const NativePixelMap *p = nullptr;
+  int32_t x = 0;
+  int32_t y = 0;
+  int32_t width = 0;
+  int32_t height = 0;
+  int32_t res = OH_PixelMap_Crop(p, x, y, width, height);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0012 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0012 end";
 }
 
 /**
@@ -250,15 +237,14 @@ HWTEST_F(NdkTest, NdkTest0012, TestSize.Level3)
  * @tc.desc: OH_PixelMap_Crop
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest0013, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0013 start";
-    const NativePixelMap *p = nullptr;
-    OhosPixelMapInfos *info = nullptr;
-    int32_t res = OH_PixelMap_GetImageInfo(p, info);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest0013, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0013 start";
+  const NativePixelMap *p = nullptr;
+  OhosPixelMapInfos *info = nullptr;
+  int32_t res = OH_PixelMap_GetImageInfo(p, info);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0013 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0013 end";
 }
 
 /**
@@ -266,15 +252,14 @@ HWTEST_F(NdkTest, NdkTest0013, TestSize.Level3)
  * @tc.desc: OH_PixelMap_AccessPixels
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest0014, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0014 start";
-    const NativePixelMap *p = nullptr;
-    void **info = nullptr;
-    int32_t res = OH_PixelMap_AccessPixels(p, info);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest0014, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0014 start";
+  const NativePixelMap *p = nullptr;
+  void **info = nullptr;
+  int32_t res = OH_PixelMap_AccessPixels(p, info);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0014 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0014 end";
 }
 
 /**
@@ -282,14 +267,13 @@ HWTEST_F(NdkTest, NdkTest0014, TestSize.Level3)
  * @tc.desc: OH_PixelMap_UnAccessPixels
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, NdkTest0015, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0015 start";
-    const NativePixelMap *p = nullptr;
-    int32_t res = OH_PixelMap_UnAccessPixels(p);
-    ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, NdkTest0015, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0015 start";
+  const NativePixelMap *p = nullptr;
+  int32_t res = OH_PixelMap_UnAccessPixels(p);
+  ASSERT_EQ(res, IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: NdkTest0015 end";
+  GTEST_LOG_(INFO) << "NdkTest: NdkTest0015 end";
 }
 
 /**
@@ -297,15 +281,14 @@ HWTEST_F(NdkTest, NdkTest0015, TestSize.Level3)
  * @tc.desc: OH_PixelMap_InitNativePixelMap
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_PixelMap_InitNativePixelMapTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_InitNativePixelMapTest start";
-    napi_env env = nullptr;
-    napi_value source = nullptr;
-    NativePixelMap* res = OH_PixelMap_InitNativePixelMap(env, source);
-    ASSERT_EQ(res, nullptr);
+HWTEST_F(NdkTest, OH_PixelMap_InitNativePixelMapTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_InitNativePixelMapTest start";
+  napi_env env = nullptr;
+  napi_value source = nullptr;
+  NativePixelMap *res = OH_PixelMap_InitNativePixelMap(env, source);
+  ASSERT_EQ(res, nullptr);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_InitNativePixelMapTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_InitNativePixelMapTest end";
 }
 
 /**
@@ -313,18 +296,17 @@ HWTEST_F(NdkTest, OH_PixelMap_InitNativePixelMapTest, TestSize.Level3)
  * @tc.desc: OH_PixelMap_CreatePixelMap
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_PixelMap_CreatePixelMapTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapTest start";
-    napi_env env = nullptr;
-    OhosPixelMapCreateOps info;
-    void* buf = nullptr;
-    size_t len = 0;
-    napi_value* res = nullptr;
-    int32_t ret = OH_PixelMap_CreatePixelMap(env, info, buf, len, res);
-    ASSERT_EQ(ret, IMAGE_RESULT_INVALID_PARAMETER);
+HWTEST_F(NdkTest, OH_PixelMap_CreatePixelMapTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapTest start";
+  napi_env env = nullptr;
+  OhosPixelMapCreateOps info;
+  void *buf = nullptr;
+  size_t len = 0;
+  napi_value *res = nullptr;
+  int32_t ret = OH_PixelMap_CreatePixelMap(env, info, buf, len, res);
+  ASSERT_EQ(ret, IMAGE_RESULT_INVALID_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapTest end";
 }
 
 /**
@@ -332,19 +314,19 @@ HWTEST_F(NdkTest, OH_PixelMap_CreatePixelMapTest, TestSize.Level3)
  * @tc.desc: OH_PixelMap_CreatePixelMapWithStride
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_PixelMap_CreatePixelMapWithStrideTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapWithStrideTest start";
-    napi_env env = nullptr;
-    OhosPixelMapCreateOps info;
-    void* buf = nullptr;
-    size_t len = 0;
-    int32_t rowStride = 0;
-    napi_value* res = nullptr;
-    int32_t ret = OH_PixelMap_CreatePixelMapWithStride(env, info, buf, len, rowStride, res);
-    ASSERT_EQ(ret, IMAGE_RESULT_INVALID_PARAMETER);
+HWTEST_F(NdkTest, OH_PixelMap_CreatePixelMapWithStrideTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapWithStrideTest start";
+  napi_env env = nullptr;
+  OhosPixelMapCreateOps info;
+  void *buf = nullptr;
+  size_t len = 0;
+  int32_t rowStride = 0;
+  napi_value *res = nullptr;
+  int32_t ret =
+      OH_PixelMap_CreatePixelMapWithStride(env, info, buf, len, rowStride, res);
+  ASSERT_EQ(ret, IMAGE_RESULT_INVALID_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapWithStrideTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreatePixelMapWithStrideTest end";
 }
 
 /**
@@ -352,16 +334,15 @@ HWTEST_F(NdkTest, OH_PixelMap_CreatePixelMapWithStrideTest, TestSize.Level3)
  * @tc.desc: OH_PixelMap_CreateAlphaPixelMap
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_PixelMap_CreateAlphaPixelMapTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreateAlphaPixelMapTest start";
-    napi_env env = nullptr;
-    napi_value source = nullptr;
-    napi_value* alpha = nullptr;
-    int32_t res = OH_PixelMap_CreateAlphaPixelMap(env, source, alpha);
-    ASSERT_EQ(res, IMAGE_RESULT_INVALID_PARAMETER);
+HWTEST_F(NdkTest, OH_PixelMap_CreateAlphaPixelMapTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreateAlphaPixelMapTest start";
+  napi_env env = nullptr;
+  napi_value source = nullptr;
+  napi_value *alpha = nullptr;
+  int32_t res = OH_PixelMap_CreateAlphaPixelMap(env, source, alpha);
+  ASSERT_EQ(res, IMAGE_RESULT_INVALID_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreateAlphaPixelMapTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_PixelMap_CreateAlphaPixelMapTest end";
 }
 
 /**
@@ -369,16 +350,15 @@ HWTEST_F(NdkTest, OH_PixelMap_CreateAlphaPixelMapTest, TestSize.Level3)
  * @tc.desc: OH_AccessPixels
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_AccessPixelsTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_AccessPixelsTest start";
-    napi_env env = nullptr;
-    napi_value value = nullptr;
-    void** addr = nullptr;
-    int32_t res = OH_AccessPixels(env, value, addr);
-    ASSERT_EQ(res, OHOS_IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, OH_AccessPixelsTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_AccessPixelsTest start";
+  napi_env env = nullptr;
+  napi_value value = nullptr;
+  void **addr = nullptr;
+  int32_t res = OH_AccessPixels(env, value, addr);
+  ASSERT_EQ(res, OHOS_IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_AccessPixelsTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_AccessPixelsTest end";
 }
 
 /**
@@ -386,15 +366,14 @@ HWTEST_F(NdkTest, OH_AccessPixelsTest, TestSize.Level3)
  * @tc.desc: OH_UnAccessPixels
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_UnAccessPixelsTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_UnAccessPixelsTest start";
-    napi_env env = nullptr;
-    napi_value value = nullptr;
-    int32_t res = OH_UnAccessPixels(env, value);
-    ASSERT_EQ(res, OHOS_IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, OH_UnAccessPixelsTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_UnAccessPixelsTest start";
+  napi_env env = nullptr;
+  napi_value value = nullptr;
+  int32_t res = OH_UnAccessPixels(env, value);
+  ASSERT_EQ(res, OHOS_IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_UnAccessPixelsTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_UnAccessPixelsTest end";
 }
 
 /**
@@ -402,16 +381,16 @@ HWTEST_F(NdkTest, OH_UnAccessPixelsTest, TestSize.Level3)
  * @tc.desc: OH_GetImageInfo
  * @tc.type: FUNC
  */
-HWTEST_F(NdkTest, OH_GetImageInfoTest, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "NdkTest: OH_GetImageInfoTest start";
-    napi_env env = nullptr;
-    napi_value value = nullptr;;
-    OhosPixelMapInfo *info = nullptr;
-    int32_t res = OH_GetImageInfo(env, value, info);
-    ASSERT_EQ(res, OHOS_IMAGE_RESULT_BAD_PARAMETER);
+HWTEST_F(NdkTest, OH_GetImageInfoTest, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "NdkTest: OH_GetImageInfoTest start";
+  napi_env env = nullptr;
+  napi_value value = nullptr;
+  ;
+  OhosPixelMapInfo *info = nullptr;
+  int32_t res = OH_GetImageInfo(env, value, info);
+  ASSERT_EQ(res, OHOS_IMAGE_RESULT_BAD_PARAMETER);
 
-    GTEST_LOG_(INFO) << "NdkTest: OH_GetImageInfoTest end";
+  GTEST_LOG_(INFO) << "NdkTest: OH_GetImageInfoTest end";
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

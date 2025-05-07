@@ -16,7 +16,6 @@
 #include "gtest/gtest.h"
 #include "limit_number.h"
 #include "parameters.h"
-
 #include "touch_screen/touch_screen.h"
 
 using namespace testing;
@@ -107,4 +106,4 @@ HWTEST_F(TouchScreenTest, SetFeatureConfig_003, TestSize.Level1)
     ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
 }
 
-}
+} // namespace OHOS::Rosen

@@ -54,8 +54,8 @@
 #include "core/components_ng/pattern/text/text_event_hub.h"
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 #include "core/components_ng/pattern/text/text_styles.h"
+#include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 #include "core/components_ng/property/property.h"
 #include "core/event/ace_events.h"
 #include "core/text/text_emoji_processor.h"
@@ -301,7 +301,7 @@ SelectionInfo TextPattern::GetSpansInfo(int32_t start, int32_t end, GetSpansMeth
                 resultObjects.emplace_back(resultObject);
             }
         } else if (uinode->GetTag() == V2::PLACEHOLDER_SPAN_ETS_TAG ||
-            uinode->GetTag() == V2::CUSTOM_SPAN_NODE_ETS_TAG) {
+                   uinode->GetTag() == V2::CUSTOM_SPAN_NODE_ETS_TAG) {
             ResultObject resultObject = GetBuilderResultObject(uinode, index, realStart, realEnd);
             if (!resultObject.valueString.empty()) {
                 resultObjects.emplace_back(resultObject);
@@ -394,7 +394,7 @@ void TextPattern::HandleSpanLongPressEvent(GestureEvent& info)
     };
 
     if (textContentRect.IsInRegion(
-        PointF(static_cast<float>(localLocation.GetX()), static_cast<float>(localLocation.GetY()))) &&
+            PointF(static_cast<float>(localLocation.GetX()), static_cast<float>(localLocation.GetY()))) &&
         !spans_.empty() && pManager_) {
         int32_t start = 0;
         for (const auto& item : spans_) {
@@ -402,7 +402,7 @@ void TextPattern::HandleSpanLongPressEvent(GestureEvent& info)
                 continue;
             }
             auto selectedRects = pManager_->GetRects(start, item->position);
-            for (auto && rect : selectedRects) {
+            for (auto&& rect : selectedRects) {
                 CHECK_NULL_VOID(!longPressFunc(item, info, rect, textOffset));
             }
             start = item->position;
@@ -446,8 +446,8 @@ void TextPattern::OnHandleMove(const RectF& handleRect, bool isFirstHandle)
     CHECK_NULL_VOID(pManager_);
     // the handle position is calculated based on the middle of the handle height.
     if (isFirstHandle) {
-        auto start = GetHandleIndex(Offset(localOffset.GetX(), localOffset.GetY() +
-            (selectOverlayProxy_->IsHandleReverse() ? handleRect.Height() : 0)));
+        auto start = GetHandleIndex(Offset(localOffset.GetX(),
+            localOffset.GetY() + (selectOverlayProxy_->IsHandleReverse() ? handleRect.Height() : 0)));
         HandleSelectionChange(start, textSelector_.destinationOffset);
     } else {
         auto end = GetHandleIndex(Offset(localOffset.GetX(),
@@ -535,8 +535,8 @@ void TextPattern::HandleOnCopy()
 
 void TextPattern::HandleOnCopySpanString()
 {
-    auto subSpanString = styledString_->GetSubSpanString(textSelector_.GetTextStart(),
-        textSelector_.GetTextEnd() - textSelector_.GetTextStart());
+    auto subSpanString = styledString_->GetSubSpanString(
+        textSelector_.GetTextStart(), textSelector_.GetTextEnd() - textSelector_.GetTextStart());
 #if defined(PREVIEW)
     clipboard_->SetData(subSpanString->GetString(), copyOption_);
     return;
@@ -583,7 +583,7 @@ void TextPattern::SetTextSelection(int32_t selectionStart, int32_t selectionEnd)
                 auto selfIdealSizeHeight = textLayoutProperty->GetCalcLayoutConstraint()->selfIdealSize->Height();
                 auto constraint = textLayoutProperty->GetLayoutConstraint();
                 if ((selfIdealSizeWidth.has_value() && NearZero(selfIdealSizeWidth->GetDimension().ConvertToPxWithSize(
-                            constraint->percentReference.Width()))) ||
+                                                           constraint->percentReference.Width()))) ||
                     (selfIdealSizeHeight.has_value() &&
                         NearZero(selfIdealSizeHeight->GetDimension().ConvertToPxWithSize(
                             constraint->percentReference.Height())))) {
@@ -784,7 +784,7 @@ bool TextPattern::CheckClickedOnSpanOrText(RectF textContentRect, const Offset& 
         textContentRect.SetTop(contentRect_.GetY() - std::min(baselineOffset_, 0.0f));
     }
     if (textContentRect.IsInRegion(
-        PointF(static_cast<float>(localLocation.GetX()), static_cast<float>(localLocation.GetY()))) &&
+            PointF(static_cast<float>(localLocation.GetX()), static_cast<float>(localLocation.GetY()))) &&
         !spans_.empty() && pManager_) {
         if (CalculateClickedSpanPosition(textOffset)) {
             return true;
@@ -806,7 +806,7 @@ bool TextPattern::CalculateClickedSpanPosition(const PointF& textOffset)
         }
         auto selectedRects = pManager_->GetRects(start, item->position);
         start = item->position;
-        for (auto && rect : selectedRects) {
+        for (auto&& rect : selectedRects) {
             if (rect.IsInRegion(textOffset)) {
                 CHECK_NULL_RETURN(!item->onClick, true);
                 clickedSpanPosition_ = -1;
@@ -1319,8 +1319,8 @@ void TextPattern::HandleSelection(bool isEmojiStart, int32_t end)
     }
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
-    bool isIndexInEmoji = TextEmojiProcessor::IsIndexInEmoji(end, GetSelectedText(0, lastIndex),
-        emojiStartIndex, emojiEndIndex);
+    bool isIndexInEmoji =
+        TextEmojiProcessor::IsIndexInEmoji(end, GetSelectedText(0, lastIndex), emojiStartIndex, emojiEndIndex);
     if (isIndexInEmoji) {
         end = isEmojiStart ? emojiStartIndex : emojiEndIndex;
     }
@@ -1393,8 +1393,7 @@ bool TextPattern::IsDraggable(const Offset& offset)
     CHECK_NULL_RETURN(host, false);
     auto eventHub = host->GetEventHub<EventHub>();
     bool draggable = eventHub->HasOnDragStart();
-    if (IsSelectableAndCopy() && draggable &&
-        GreatNotEqual(textSelector_.GetTextEnd(), textSelector_.GetTextStart())) {
+    if (IsSelectableAndCopy() && draggable && GreatNotEqual(textSelector_.GetTextEnd(), textSelector_.GetTextStart())) {
         // Determine if the pan location is in the selected area
         auto selectedRects = pManager_->GetRects(textSelector_.GetTextStart(), textSelector_.GetTextEnd());
         TextBase::CalculateSelectedRect(selectedRects, contentRect_.Width());
@@ -1508,8 +1507,8 @@ void TextPattern::AddPixelMapToUdmfData(const RefPtr<PixelMap>& pixelMap, const 
     CHECK_NULL_VOID(pixels);
     int32_t length = pixelMap->GetByteCount();
     std::vector<uint8_t> data(pixels, pixels + length);
-    PixelMapRecordDetails details = { pixelMap->GetWidth(), pixelMap->GetHeight(),
-        pixelMap->GetPixelFormat(), pixelMap->GetAlphaType() };
+    PixelMapRecordDetails details = { pixelMap->GetWidth(), pixelMap->GetHeight(), pixelMap->GetPixelFormat(),
+        pixelMap->GetAlphaType() };
     UdmfClient::GetInstance()->AddPixelMapRecord(unifiedData, data, details);
 }
 
@@ -1553,7 +1552,7 @@ DragDropInfo TextPattern::OnDragStartNoChild(const RefPtr<Ace::DragEvent>& event
     UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
     event->SetData(unifiedData);
     host->MarkDirtyNode(layoutProperty->GetMaxLinesValue(Infinity<float>()) <= 1 ? PROPERTY_UPDATE_MEASURE_SELF
-                                                                                        : PROPERTY_UPDATE_MEASURE);
+                                                                                 : PROPERTY_UPDATE_MEASURE);
 
     CloseSelectOverlay();
     ResetSelection();
@@ -1594,7 +1593,7 @@ void TextPattern::UpdateSpanItemDragStatus(const std::list<ResultObject>& result
             }
             return;
         }
- 
+
         if (resultObj.type == SelectSpanType::TYPEIMAGE) {
             if (isDragging) {
                 pattern->dragSpanItems_.emplace_back(spanItem);
@@ -1750,8 +1749,8 @@ std::function<void(Offset)> TextPattern::GetThumbnailCallback()
             if (textDragPattern) {
                 auto option = pattern->GetHost()->GetDragPreviewOption();
                 option.options.shadowPath = textDragPattern->GetBackgroundPath()->ConvertToSVGString();
-                option.options.shadow = Shadow(RICH_DEFAULT_ELEVATION, {0.0, 0.0}, Color(RICH_DEFAULT_SHADOW_COLOR),
-                ShadowStyle::OuterFloatingSM);
+                option.options.shadow = Shadow(RICH_DEFAULT_ELEVATION, { 0.0, 0.0 }, Color(RICH_DEFAULT_SHADOW_COLOR),
+                    ShadowStyle::OuterFloatingSM);
                 pattern->GetHost()->SetDragPreviewOptions(option);
             }
             FrameNode::ProcessOffscreenNode(pattern->dragNode_);
@@ -1776,7 +1775,7 @@ std::string TextPattern::GetSelectedSpanText(std::wstring value, int32_t start, 
     }
     auto min = std::min(start, end);
     auto max = std::max(start, end);
- 
+
     return StringUtils::ToString(value.substr(min, max - min));
 }
 
@@ -1933,7 +1932,6 @@ void TextPattern::OnModifyDone()
     } else {
         copyOption_ = textLayoutProperty->GetCopyOption().value_or(CopyOptions::None);
     }
-    
 
     const auto& children = host->GetChildren();
     if (children.empty()) {
@@ -2540,7 +2538,6 @@ void TextPattern::AddImageToSpanItem(const RefPtr<UINode>& child)
     }
 }
 
-
 void TextPattern::DumpAdvanceInfo()
 {
     DumpLog::GetInstance().AddDesc(std::string("-----DumpAdvanceInfo-----"));
@@ -2909,8 +2906,7 @@ void TextPattern::ProcessBoundRectByTextMarquee(RectF& rect)
 RefPtr<NodePaintMethod> TextPattern::CreateNodePaintMethod()
 {
     CreateModifier();
-    auto paintMethod =
-        MakeRefPtr<TextPaintMethod>(WeakClaim(this), baselineOffset_, contentMod_, overlayMod_);
+    auto paintMethod = MakeRefPtr<TextPaintMethod>(WeakClaim(this), baselineOffset_, contentMod_, overlayMod_);
     auto host = GetHost();
     CHECK_NULL_RETURN(host, paintMethod);
     auto context = host->GetRenderContext();
@@ -2931,7 +2927,7 @@ RefPtr<NodePaintMethod> TextPattern::CreateNodePaintMethod()
             contentRect_.GetY() + static_cast<float>(pManager_->GetHeight() + std::fabs(baselineOffset_));
         boundsRect.SetWidth(boundsWidth);
         boundsRect.SetHeight(boundsHeight);
-        
+
         SetResponseRegion(frameSize, boundsRect.GetSize());
         ProcessBoundRectByTextShadow(boundsRect);
         ProcessBoundRectByTextMarquee(boundsRect);
@@ -3349,7 +3345,7 @@ void TextPattern::SetResultObjectText(ResultObject& resultObject, const RefPtr<S
     CHECK_NULL_VOID(spanItem);
     resultObject.valueString = spanItem->content;
 }
- 
+
 ResultObject TextPattern::GetImageResultObject(RefPtr<UINode> uinode, int32_t index, int32_t start, int32_t end)
 {
     int32_t itemLength = 1;
@@ -3550,8 +3546,7 @@ RectF TextPattern::GetTextContentRect(bool isActualText) const
     auto renderContext = host->GetRenderContext();
     CHECK_NULL_RETURN(renderContext, textRect);
     CHECK_NULL_RETURN(pManager_, textRect);
-    if (!renderContext->GetClipEdge().value_or(false) &&
-        LessNotEqual(textRect.Width(), pManager_->GetLongestLine())) {
+    if (!renderContext->GetClipEdge().value_or(false) && LessNotEqual(textRect.Width(), pManager_->GetLongestLine())) {
         textRect.SetWidth(pManager_->GetLongestLine());
     }
     if (isActualText && !renderContext->GetClipEdge().value_or(false) &&
@@ -3681,7 +3676,7 @@ void TextPattern::UpdateFontColor(const Color& value)
     const auto& children = host->GetChildren();
     if (children.empty()) {
         auto paragraphs = pManager_->GetParagraphs();
-        for (auto &&info : paragraphs) {
+        for (auto&& info : paragraphs) {
             auto paragraph = info.paragraph;
             CHECK_NULL_VOID(paragraph);
             auto length = paragraph->GetParagraphText().length();
@@ -3756,9 +3751,8 @@ void TextPattern::ChangeSecondHandleHeight(const Offset& touchOffset, RectF& han
     auto height = handleRect.Height();
     CalculateDefaultHandleHeight(height);
     bool isTouchHandleCircle = GreatNotEqual(touchOffset.GetY(), handleRect.Bottom());
-    auto handleOffsetY = isTouchHandleCircle
-                            ? handleRect.Bottom() - height
-                            : static_cast<float>(touchOffset.GetY()) - height / 2.0f;
+    auto handleOffsetY =
+        isTouchHandleCircle ? handleRect.Bottom() - height : static_cast<float>(touchOffset.GetY()) - height / 2.0f;
     handleRect.SetTop(handleOffsetY);
     handleRect.SetHeight(height);
 }

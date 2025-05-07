@@ -24,14 +24,14 @@
 namespace OHOS::Plugin {
 class DeviceInfoJni final {
 public:
-    DeviceInfoJni() = default;
-    ~DeviceInfoJni() = default;
-    static bool Register(void* env);
-    // Called by Java
-    static void NativeInit(JNIEnv* env, jobject jobj);
-    // Called by C++
-    static int CallIntMethod(int id, int defValue);
-    static std::string CallMethod(int id, const std::string &defValue);
+  DeviceInfoJni() = default;
+  ~DeviceInfoJni() = default;
+  static bool Register(void *env);
+  // Called by Java
+  static void NativeInit(JNIEnv *env, jobject jobj);
+  // Called by C++
+  static int CallIntMethod(int id, int defValue);
+  static std::string CallMethod(int id, const std::string &defValue);
 };
 } // namespace OHOS::Plugin
 #endif // init_common_service.c

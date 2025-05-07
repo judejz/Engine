@@ -26,117 +26,116 @@
 
 namespace OHOS {
 namespace MMI {
-template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
-{
-    size_t objectNum = sizeof(object);
-    if (objectNum > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectNum, data, objectNum);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectNum;
+template <class T>
+size_t GetObject(T &object, const uint8_t *data, size_t size) {
+  size_t objectNum = sizeof(object);
+  if (objectNum > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectNum, data, objectNum);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectNum;
 }
 
-bool SimulateInjectEvent(const uint8_t* data, const size_t size, size_t &startPos)
-{
-    auto injectDownEvent = KeyEvent::Create();
-    CHKPF(injectDownEvent);
-    int32_t keyCode;
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int32_t>(keyCode, data + startPos, size - startPos);
-    injectDownEvent->SetKeyCode(keyCode);
-    injectDownEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
-    int64_t downTime;
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int64_t>(downTime, data + startPos, size - startPos);
-    KeyEvent::KeyItem kitDown;
-    kitDown.SetDownTime(downTime);
-    int32_t keyCodePressed;
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int32_t>(keyCodePressed, data + startPos, size - startPos);
-    kitDown.SetKeyCode(keyCodePressed);
-    kitDown.SetPressed(true);
-    injectDownEvent->AddPressedKeyItems(kitDown);
-    InputManager::GetInstance()->SimulateInputEvent(injectDownEvent);
+bool SimulateInjectEvent(const uint8_t *data, const size_t size,
+                         size_t &startPos) {
+  auto injectDownEvent = KeyEvent::Create();
+  CHKPF(injectDownEvent);
+  int32_t keyCode;
+  CHECKSIZE(startPos, size);
+  startPos += GetObject<int32_t>(keyCode, data + startPos, size - startPos);
+  injectDownEvent->SetKeyCode(keyCode);
+  injectDownEvent->SetKeyAction(KeyEvent::KEY_ACTION_DOWN);
+  int64_t downTime;
+  CHECKSIZE(startPos, size);
+  startPos += GetObject<int64_t>(downTime, data + startPos, size - startPos);
+  KeyEvent::KeyItem kitDown;
+  kitDown.SetDownTime(downTime);
+  int32_t keyCodePressed;
+  CHECKSIZE(startPos, size);
+  startPos +=
+      GetObject<int32_t>(keyCodePressed, data + startPos, size - startPos);
+  kitDown.SetKeyCode(keyCodePressed);
+  kitDown.SetPressed(true);
+  injectDownEvent->AddPressedKeyItems(kitDown);
+  InputManager::GetInstance()->SimulateInputEvent(injectDownEvent);
 
-    auto injectUpEvent = KeyEvent::Create();
-    CHKPF(injectUpEvent);
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int64_t>(downTime, data + startPos, size - startPos);
-    KeyEvent::KeyItem kitUp;
-    kitUp.SetDownTime(downTime);
-    kitUp.SetKeyCode(keyCodePressed);
-    kitUp.SetPressed(false);
-    injectUpEvent->SetKeyCode(keyCode);
-    injectUpEvent->SetKeyAction(KeyEvent::KEY_ACTION_UP);
-    injectUpEvent->RemoveReleasedKeyItems(kitUp);
-    InputManager::GetInstance()->SimulateInputEvent(injectUpEvent);
+  auto injectUpEvent = KeyEvent::Create();
+  CHKPF(injectUpEvent);
+  CHECKSIZE(startPos, size);
+  startPos += GetObject<int64_t>(downTime, data + startPos, size - startPos);
+  KeyEvent::KeyItem kitUp;
+  kitUp.SetDownTime(downTime);
+  kitUp.SetKeyCode(keyCodePressed);
+  kitUp.SetPressed(false);
+  injectUpEvent->SetKeyCode(keyCode);
+  injectUpEvent->SetKeyAction(KeyEvent::KEY_ACTION_UP);
+  injectUpEvent->RemoveReleasedKeyItems(kitUp);
+  InputManager::GetInstance()->SimulateInputEvent(injectUpEvent);
+  return true;
+}
+
+bool SimulatePointerEvent(const uint8_t *data, const size_t size,
+                          size_t &startPos) {
+  auto pointerDownEvent = PointerEvent::Create();
+  CHKPF(pointerDownEvent);
+  PointerEvent::PointerItem downitem;
+  downitem.SetPointerId(0);
+  int32_t physicalX;
+  CHECKSIZE(startPos, size);
+  startPos += GetObject<int32_t>(physicalX, data + startPos, size - startPos);
+  downitem.SetDisplayX(physicalX);
+  int32_t physicalY;
+  CHECKSIZE(startPos, size);
+  startPos += GetObject<int32_t>(physicalY, data + startPos, size - startPos);
+  downitem.SetDisplayY(physicalY);
+  int32_t pressure;
+  CHECKSIZE(startPos, size);
+  startPos += GetObject<int32_t>(pressure, data + startPos, size - startPos);
+  downitem.SetPressure(pressure);
+  downitem.SetDeviceId(1);
+  pointerDownEvent->AddPointerItem(downitem);
+  pointerDownEvent->SetId(std::numeric_limits<int32_t>::max());
+  pointerDownEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
+  pointerDownEvent->SetPointerId(0);
+  pointerDownEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
+  MMI_HILOGD("Call InputManager::SimulatePointerEvent");
+  InputManager::GetInstance()->SimulateInputEvent(pointerDownEvent);
+
+  auto pointerUpEvent = PointerEvent::Create();
+  CHKPF(pointerUpEvent);
+  PointerEvent::PointerItem upitem;
+  upitem.SetPointerId(0);
+  upitem.SetDisplayX(physicalX);
+  upitem.SetDisplayY(physicalY);
+  upitem.SetPressure(pressure);
+  upitem.SetDeviceId(1);
+  pointerUpEvent->AddPointerItem(upitem);
+  pointerUpEvent->SetId(std::numeric_limits<int32_t>::max());
+  pointerUpEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
+  pointerUpEvent->SetPointerId(0);
+  pointerUpEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
+  MMI_HILOGD("Call InputManager::SimulatePointerEvent");
+  InputManager::GetInstance()->SimulateInputEvent(pointerUpEvent);
+  return true;
+}
+
+bool SimulateInputEventFuzzTest(const uint8_t *data, const size_t size) {
+  size_t startPos = 0;
+  if (SimulateInjectEvent(data, size, startPos) &&
+      SimulatePointerEvent(data, size, startPos)) {
     return true;
+  }
+  return false;
 }
-
-bool SimulatePointerEvent(const uint8_t* data, const size_t size, size_t &startPos)
-{
-    auto pointerDownEvent = PointerEvent::Create();
-    CHKPF(pointerDownEvent);
-    PointerEvent::PointerItem downitem;
-    downitem.SetPointerId(0);
-    int32_t physicalX;
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int32_t>(physicalX, data + startPos, size - startPos);
-    downitem.SetDisplayX(physicalX);
-    int32_t physicalY;
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int32_t>(physicalY, data + startPos, size - startPos);
-    downitem.SetDisplayY(physicalY);
-    int32_t pressure;
-    CHECKSIZE(startPos, size);
-    startPos += GetObject<int32_t>(pressure, data + startPos, size - startPos);
-    downitem.SetPressure(pressure);
-    downitem.SetDeviceId(1);
-    pointerDownEvent->AddPointerItem(downitem);
-    pointerDownEvent->SetId(std::numeric_limits<int32_t>::max());
-    pointerDownEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
-    pointerDownEvent->SetPointerId(0);
-    pointerDownEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
-    MMI_HILOGD("Call InputManager::SimulatePointerEvent");
-    InputManager::GetInstance()->SimulateInputEvent(pointerDownEvent);
-
-    auto pointerUpEvent = PointerEvent::Create();
-    CHKPF(pointerUpEvent);
-    PointerEvent::PointerItem upitem;
-    upitem.SetPointerId(0);
-    upitem.SetDisplayX(physicalX);
-    upitem.SetDisplayY(physicalY);
-    upitem.SetPressure(pressure);
-    upitem.SetDeviceId(1);
-    pointerUpEvent->AddPointerItem(upitem);
-    pointerUpEvent->SetId(std::numeric_limits<int32_t>::max());
-    pointerUpEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
-    pointerUpEvent->SetPointerId(0);
-    pointerUpEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
-    MMI_HILOGD("Call InputManager::SimulatePointerEvent");
-    InputManager::GetInstance()->SimulateInputEvent(pointerUpEvent);
-    return true;
-}
-
-bool SimulateInputEventFuzzTest(const uint8_t* data, const size_t size)
-{
-    size_t startPos = 0;
-    if (SimulateInjectEvent(data, size, startPos) && SimulatePointerEvent(data, size, startPos)) {
-        return true;
-    }
-    return false;
-}
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::SimulateInputEventFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::SimulateInputEventFuzzTest(data, size);
+  return 0;
 }

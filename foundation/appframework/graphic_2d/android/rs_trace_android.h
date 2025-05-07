@@ -19,7 +19,7 @@
 namespace OHOS {
 namespace Rosen {
 
-void RosenTraceBegin(const char* name);
+void RosenTraceBegin(const char *name);
 void RosenTraceBegin(std::string name);
 void RosenTraceEnd();
 

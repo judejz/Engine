@@ -21,151 +21,128 @@ using namespace OHOS::NWebError;
 namespace OHOS::Plugin {
 WebviewControllerIOS::~WebviewControllerIOS() {}
 
-ErrCode WebviewControllerIOS::LoadUrl(const std::string& url)
-{
-    loadUrlOC(webId_, url, std::map<std::string, std::string>());
-    return NO_ERROR;
+ErrCode WebviewControllerIOS::LoadUrl(const std::string &url) {
+  loadUrlOC(webId_, url, std::map<std::string, std::string>());
+  return NO_ERROR;
 }
 
-ErrCode WebviewControllerIOS::LoadUrl(const std::string& url, const std::map<std::string, std::string>& httpHeaders)
-{
-    loadUrlOC(webId_, url, httpHeaders);
-    return NO_ERROR;
+ErrCode WebviewControllerIOS::LoadUrl(
+    const std::string &url,
+    const std::map<std::string, std::string> &httpHeaders) {
+  loadUrlOC(webId_, url, httpHeaders);
+  return NO_ERROR;
 }
 
-ErrCode WebviewControllerIOS::LoadData(const std::string& data, const std::string& mimeType,
-    const std::string& encoding, const std::string& baseUrl, const std::string& historyUrl)
-{
-    loadDataOC(webId_, data, mimeType, encoding, baseUrl, historyUrl);
-    return NO_ERROR;
+ErrCode WebviewControllerIOS::LoadData(const std::string &data,
+                                       const std::string &mimeType,
+                                       const std::string &encoding,
+                                       const std::string &baseUrl,
+                                       const std::string &historyUrl) {
+  loadDataOC(webId_, data, mimeType, encoding, baseUrl, historyUrl);
+  return NO_ERROR;
 }
 
-std::string WebviewControllerIOS::GetUrl()
-{
-    return getUrlOC(webId_);
+std::string WebviewControllerIOS::GetUrl() { return getUrlOC(webId_); }
+
+bool WebviewControllerIOS::AccessBackward() { return accessBackwardOC(webId_); }
+
+bool WebviewControllerIOS::AccessForward() { return accessForwardOC(webId_); }
+
+ErrCode WebviewControllerIOS::Backward() {
+  backwardOC(webId_);
+  return NO_ERROR;
 }
 
-bool WebviewControllerIOS::AccessBackward()
-{
-    return accessBackwardOC(webId_);
+ErrCode WebviewControllerIOS::Forward() {
+  forwardOC(webId_);
+  return NO_ERROR;
 }
 
-bool WebviewControllerIOS::AccessForward()
-{
-    return accessForwardOC(webId_);
+ErrCode WebviewControllerIOS::Refresh() {
+  refreshOC(webId_);
+  return NO_ERROR;
 }
 
-ErrCode WebviewControllerIOS::Backward()
-{
-    backwardOC(webId_);
-    return NO_ERROR;
+void WebviewControllerIOS::EvaluateJavaScript(const std::string &script,
+                                              int32_t asyncCallbackInfoId) {
+  EvaluateJavaScriptOC(webId_, script, asyncCallbackInfoId,
+                       WebviewController::OnReceiveValue);
 }
 
-ErrCode WebviewControllerIOS::Forward()
-{
-    forwardOC(webId_);
-    return NO_ERROR;
+void WebviewControllerIOS::RemoveCache(bool value) {
+  removeCacheOC(webId_, value);
 }
 
-ErrCode WebviewControllerIOS::Refresh()
-{
-    refreshOC(webId_);
-    return NO_ERROR;
+void WebviewControllerIOS::BackOrForward(int32_t step) {
+  backOrForwardOC(webId_, step);
 }
 
-void WebviewControllerIOS::EvaluateJavaScript(const std::string& script, int32_t asyncCallbackInfoId)
-{
-    EvaluateJavaScriptOC(webId_, script, asyncCallbackInfoId, WebviewController::OnReceiveValue);
+std::string WebviewControllerIOS::GetTitle() { return getTitleOC(webId_); }
+
+int32_t WebviewControllerIOS::GetPageHeight() {
+  return getPageHeightOC(webId_);
 }
 
-void WebviewControllerIOS::RemoveCache(bool value)
-{
-    removeCacheOC(webId_, value);
+std::shared_ptr<WebHistoryList> WebviewControllerIOS::GetBackForwardEntries() {
+  std::shared_ptr<WebHistoryList> historyList =
+      std::make_shared<WebHistoryList>();
+  BackForwardResult backForwardResult = getBackForwardEntriesOC(webId_);
+  historyList->SetCurrentIndex(backForwardResult.currentIndex);
+  historyList->SetListSize(backForwardResult.backForwardItemList.size());
+  for (const auto &item : backForwardResult.backForwardItemList) {
+    std::shared_ptr<WebHistoryItem> webHistoryItem =
+        std::make_shared<WebHistoryItem>();
+    webHistoryItem->historyUrl = item.URL;
+    webHistoryItem->title = item.title;
+    webHistoryItem->historyRawUrl = item.initialURL;
+    historyList->InsertHistoryItem(webHistoryItem);
+  }
+  return historyList;
 }
 
-void WebviewControllerIOS::BackOrForward(int32_t step)
-{
-    backOrForwardOC(webId_, step);
+void WebviewControllerIOS::CreateWebMessagePorts(
+    std::vector<std::string> &ports) {
+  createWebMessagePortsOC(webId_, ports);
 }
 
-std::string WebviewControllerIOS::GetTitle()
-{
-    return getTitleOC(webId_);
+void WebviewControllerIOS::PostWebMessage(std::string &message,
+                                          std::vector<std::string> &ports,
+                                          std::string &targetUrl) {
+  postWebMessageOC(webId_, message, ports, targetUrl);
 }
 
-int32_t WebviewControllerIOS::GetPageHeight()
-{
-    return getPageHeightOC(webId_);
+ErrCode WebviewControllerIOS::ScrollTo(float x, float y) {
+  scrollToOC(webId_, x, y);
+  return NO_ERROR;
 }
 
-std::shared_ptr<WebHistoryList> WebviewControllerIOS::GetBackForwardEntries()
-{
-    std::shared_ptr<WebHistoryList> historyList = std::make_shared<WebHistoryList>();
-    BackForwardResult backForwardResult = getBackForwardEntriesOC(webId_);
-    historyList->SetCurrentIndex(backForwardResult.currentIndex);
-    historyList->SetListSize(backForwardResult.backForwardItemList.size());
-    for (const auto& item : backForwardResult.backForwardItemList) {
-        std::shared_ptr<WebHistoryItem> webHistoryItem = std::make_shared<WebHistoryItem>();
-        webHistoryItem->historyUrl = item.URL;
-        webHistoryItem->title = item.title;
-        webHistoryItem->historyRawUrl = item.initialURL;
-        historyList->InsertHistoryItem(webHistoryItem);
-    }
-    return historyList;
+ErrCode WebviewControllerIOS::ScrollBy(float deltaX, float deltaY) {
+  scrollByOC(webId_, deltaX, deltaY);
+  return NO_ERROR;
 }
 
-void WebviewControllerIOS::CreateWebMessagePorts(std::vector<std::string>& ports)
-{
-    createWebMessagePortsOC(webId_, ports);
+ErrCode WebviewControllerIOS::Zoom(float factor) {
+  zoomOC(webId_, factor);
+  return NO_ERROR;
 }
 
-void WebviewControllerIOS::PostWebMessage(std::string& message, std::vector<std::string>& ports, std::string& targetUrl)
-{
-    postWebMessageOC(webId_, message, ports, targetUrl);
+ErrCode WebviewControllerIOS::Stop() {
+  stopOC(webId_);
+  return NO_ERROR;
 }
 
-ErrCode WebviewControllerIOS::ScrollTo(float x, float y)
-{
-    scrollToOC(webId_, x, y);
-    return NO_ERROR;
+ErrCode WebviewControllerIOS::SetCustomUserAgent(const std::string &userAgent) {
+  setCustomUserAgentOC(webId_, userAgent);
+  return NO_ERROR;
 }
 
-ErrCode WebviewControllerIOS::ScrollBy(float deltaX, float deltaY)
-{
-    scrollByOC(webId_, deltaX, deltaY);
-    return NO_ERROR;
+std::string WebviewControllerIOS::GetCustomUserAgent() {
+  return getCustomUserAgentOC(webId_);
 }
 
-ErrCode WebviewControllerIOS::Zoom(float factor)
-{
-    zoomOC(webId_, factor);
-    return NO_ERROR;
+bool WebviewControllerIOS::AccessStep(int32_t step) {
+  return accessStepOC(webId_, step);
 }
 
-ErrCode WebviewControllerIOS::Stop()
-{
-    stopOC(webId_);
-    return NO_ERROR;
-}
-
-ErrCode WebviewControllerIOS::SetCustomUserAgent(const std::string& userAgent)
-{
-    setCustomUserAgentOC(webId_, userAgent);
-    return NO_ERROR;
-}
-
-std::string WebviewControllerIOS::GetCustomUserAgent()
-{
-    return getCustomUserAgentOC(webId_);
-}
-
-bool WebviewControllerIOS::AccessStep(int32_t step)
-{
-    return accessStepOC(webId_, step);
-}
-
-bool WebviewControllerIOS::IsInit()
-{
-    return webId_ != -1;
-}
+bool WebviewControllerIOS::IsInit() { return webId_ != -1; }
 } // namespace OHOS::Plugin

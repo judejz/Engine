@@ -16,54 +16,58 @@
 #ifndef PLUGINS_REQUEST_UPLOAD_PROXY_H
 #define PLUGINS_REQUEST_UPLOAD_PROXY_H
 
+#import "OHNetworkKit.h"
 #include "constant.h"
 #include "i_task_adp.h"
-#import "OHNetworkKit.h"
 
 namespace OHOS::Plugin::Request {
 class UploadProxy final : public ITaskAdp {
 public:
-    UploadProxy(int64_t taskId, const Config &config, OnRequestCallback callback);
-    virtual ~UploadProxy();
+  UploadProxy(int64_t taskId, const Config &config, OnRequestCallback callback);
+  virtual ~UploadProxy();
 
-    int32_t Start(int64_t taskId) override;
-    int32_t Pause(int64_t taskId) override;
-    int32_t Resume(int64_t taskId) override;
-    int32_t Stop(int64_t taskId) override;
-
-private:
-    void InitTaskInfo(const Config &config, TaskInfo &info);
-    void PutUpload();
-    void PostUpload();
-    void CompletionHandler(NSURLResponse *response, NSError *error);
-    void OnProgressCallback(NSProgress *progress, int32_t index);
-    void OnCompletedCallback();
-    void OnFailedCallback();
-    void ChangeState(State state);
-    int64_t GetTotalFileSize() const;
-    NSString *GetUploadPartFile(const FileSpec &file);
-    void GetExtras(NSURLResponse *response);
-    void PartPostUpload(NSURL *baseUrl, NSMutableDictionary *headers);
-    void PostUploadFile(const FileSpec &file, int32_t index, NSURL *baseUrl, NSMutableDictionary *headers);
-    void PartPostUploadFile(const FileSpec &file,
-        int32_t index, NSString *partFilePath, NSURL *baseUrl, NSMutableDictionary *headers);
-    void RemoveFile(NSString *filePath);
-    void PartPutUpload(NSURL *baseUrl, NSMutableDictionary *headers);
-    void PutUploadFile(const FileSpec &file, int32_t index, NSURL *baseUrl, NSMutableDictionary *headers);
-    void PartPutUploadFile(const FileSpec &file,
-        int32_t index, NSString *partFilePath, NSURL *baseUrl, NSMutableDictionary *headers);
+  int32_t Start(int64_t taskId) override;
+  int32_t Pause(int64_t taskId) override;
+  int32_t Resume(int64_t taskId) override;
+  int32_t Stop(int64_t taskId) override;
 
 private:
-    Config config_;
-    TaskInfo info_;
-    OHSessionManager *sessionCtrl_ = nil;
-    std::vector<NSURLSessionUploadTask *> uploadTaskList_ {};
-    int respCount_ = 0;
-    int fileCount_ = 0;
-    OnRequestCallback callback_ = nullptr;
-    int64_t taskId_ = INVALID_TASK_ID;
-    int64_t currentTime_ = 0;
-    bool isStopped_ = false;
+  void InitTaskInfo(const Config &config, TaskInfo &info);
+  void PutUpload();
+  void PostUpload();
+  void CompletionHandler(NSURLResponse *response, NSError *error);
+  void OnProgressCallback(NSProgress *progress, int32_t index);
+  void OnCompletedCallback();
+  void OnFailedCallback();
+  void ChangeState(State state);
+  int64_t GetTotalFileSize() const;
+  NSString *GetUploadPartFile(const FileSpec &file);
+  void GetExtras(NSURLResponse *response);
+  void PartPostUpload(NSURL *baseUrl, NSMutableDictionary *headers);
+  void PostUploadFile(const FileSpec &file, int32_t index, NSURL *baseUrl,
+                      NSMutableDictionary *headers);
+  void PartPostUploadFile(const FileSpec &file, int32_t index,
+                          NSString *partFilePath, NSURL *baseUrl,
+                          NSMutableDictionary *headers);
+  void RemoveFile(NSString *filePath);
+  void PartPutUpload(NSURL *baseUrl, NSMutableDictionary *headers);
+  void PutUploadFile(const FileSpec &file, int32_t index, NSURL *baseUrl,
+                     NSMutableDictionary *headers);
+  void PartPutUploadFile(const FileSpec &file, int32_t index,
+                         NSString *partFilePath, NSURL *baseUrl,
+                         NSMutableDictionary *headers);
+
+private:
+  Config config_;
+  TaskInfo info_;
+  OHSessionManager *sessionCtrl_ = nil;
+  std::vector<NSURLSessionUploadTask *> uploadTaskList_{};
+  int respCount_ = 0;
+  int fileCount_ = 0;
+  OnRequestCallback callback_ = nullptr;
+  int64_t taskId_ = INVALID_TASK_ID;
+  int64_t currentTime_ = 0;
+  bool isStopped_ = false;
 };
 } // namespace OHOS::Plugin::Request
 

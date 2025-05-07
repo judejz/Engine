@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef GET_DEVICE_OBJECT_H
 #define GET_DEVICE_OBJECT_H
 
@@ -30,8 +30,8 @@ namespace OHOS {
 namespace MMI {
 class GetDeviceObject {
 public:
-    DISALLOW_COPY_AND_MOVE(GetDeviceObject);
-    static DeviceBase* CreateDeviceObject(const std::string deviceName);
+  DISALLOW_COPY_AND_MOVE(GetDeviceObject);
+  static DeviceBase *CreateDeviceObject(const std::string deviceName);
 };
 } // namespace MMI
 } // namespace OHOS

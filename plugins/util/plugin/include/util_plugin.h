@@ -22,12 +22,13 @@
 namespace OHOS::Util {
 class UtilPlugin {
 public:
-    UtilPlugin() = default;
-    virtual ~UtilPlugin() = default;
-    static std::string EncodeIntoChinese(std::string input, std::string encoding);
-    static std::string Decode(std::string input, std::string encoding);
+  UtilPlugin() = default;
+  virtual ~UtilPlugin() = default;
+  static std::string EncodeIntoChinese(std::string input, std::string encoding);
+  static std::string Decode(std::string input, std::string encoding);
+
 private:
-    static std::unique_ptr<Plugin::Util> plugin;
+  static std::unique_ptr<Plugin::Util> plugin;
 };
 } // namespace OHOS::Util
 #endif

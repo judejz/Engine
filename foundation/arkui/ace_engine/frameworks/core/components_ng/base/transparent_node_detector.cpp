@@ -28,7 +28,6 @@ TransparentNodeDetector& TransparentNodeDetector::GetInstance()
     return instance;
 }
 
-
 void TransparentNodeDetector::PostCheckNodeTransparentTask(const RefPtr<FrameNode>& node, uint8_t detectCount)
 {
     if (detectCount > TransparentNodeDetector::MAX_DETECT_COUNT || detectCount == 0) {
@@ -56,8 +55,7 @@ void TransparentNodeDetector::PostCheckNodeTransparentTask(const RefPtr<FrameNod
             LOGW("TransparentNodeDetector transparent node detected");
         }
     };
-    executor->PostDelayedTask(std::move(task), TaskExecutor::TaskType::UI, DELAY_TIME,
-        "ArkUINodeCheckContextTransparent");
+    executor->PostDelayedTask(
+        std::move(task), TaskExecutor::TaskType::UI, DELAY_TIME, "ArkUINodeCheckContextTransparent");
 }
 } // namespace OHOS::Ace::NG
-

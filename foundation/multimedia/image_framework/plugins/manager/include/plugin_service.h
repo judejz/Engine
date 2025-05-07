@@ -24,29 +24,27 @@ constexpr uint16_t INVALID_IID = 0xFFFF;
 constexpr uint16_t IID_TYPE_GENERAL = 0;
 constexpr uint16_t IID_TYPE_PIPELINE = 1;
 
-constexpr uint16_t MakeInterfaceID(uint16_t interfaceIDType, uint16_t subID)
-{
-    return ((interfaceIDType << SUBID_BIT_NUM) | subID);
+constexpr uint16_t MakeInterfaceID(uint16_t interfaceIDType, uint16_t subID) {
+  return ((interfaceIDType << SUBID_BIT_NUM) | subID);
 }
 
-constexpr uint16_t GetInterfaceIDType(uint16_t interfaceID)
-{
-    return (interfaceID >> SUBID_BIT_NUM);
+constexpr uint16_t GetInterfaceIDType(uint16_t interfaceID) {
+  return (interfaceID >> SUBID_BIT_NUM);
 }
 
 constexpr uint16_t PLUGIN_EXAMPLE_IID = MakeInterfaceID(IID_TYPE_GENERAL, 0);
-constexpr uint16_t IMAGE_FORMAT_AGENT_IID = MakeInterfaceID(IID_TYPE_GENERAL, 1);
+constexpr uint16_t IMAGE_FORMAT_AGENT_IID =
+    MakeInterfaceID(IID_TYPE_GENERAL, 1);
 constexpr uint16_t IMAGE_DECODER_IID = MakeInterfaceID(IID_TYPE_GENERAL, 2);
 constexpr uint16_t IMAGE_ENCODER_IID = MakeInterfaceID(IID_TYPE_GENERAL, 3);
-constexpr uint16_t IMAGE_DECOMPRESS_COMP_IID = MakeInterfaceID(IID_TYPE_GENERAL, 4);
+constexpr uint16_t IMAGE_DECOMPRESS_COMP_IID =
+    MakeInterfaceID(IID_TYPE_GENERAL, 4);
 constexpr uint16_t IMAGE_EXIF_IID = MakeInterfaceID(IID_TYPE_GENERAL, 5);
 
-template<class T> inline uint16_t GetInterfaceId()
-{
-    return INVALID_IID;
-}
+template <class T> inline uint16_t GetInterfaceId() { return INVALID_IID; }
 #define GET_INTERFACE_ID OHOS::MultimediaPlugin::GetInterfaceId
-#define DECLARE_INTERFACE(Type, ID) template<> inline uint16_t GET_INTERFACE_ID<Type>() { return ID; }
+#define DECLARE_INTERFACE(Type, ID)                                            \
+  template <> inline uint16_t GET_INTERFACE_ID<Type>() { return ID; }
 } // namespace MultimediaPlugin
 } // namespace OHOS
 

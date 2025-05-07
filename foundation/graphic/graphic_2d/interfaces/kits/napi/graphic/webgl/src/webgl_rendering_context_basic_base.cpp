@@ -179,8 +179,8 @@ bool WebGLRenderingContextBasicBase::SetWebGLContextAttributes(const std::vector
     return true;
 }
 
-napi_value WebGLRenderingContextBasicBase::GetContextInstance(napi_env env,
-    std::string className, napi_callback constructor, napi_finalize finalize_cb)
+napi_value WebGLRenderingContextBasicBase::GetContextInstance(
+    napi_env env, std::string className, napi_callback constructor, napi_finalize finalize_cb)
 {
     napi_value instanceValue = nullptr;
     napi_status status;

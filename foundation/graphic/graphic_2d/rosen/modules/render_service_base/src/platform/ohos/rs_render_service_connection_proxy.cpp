@@ -20,11 +20,13 @@
 #include <message_option.h>
 #include <message_parcel.h>
 #include <vector>
+
+#include "rs_trace.h"
+
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #include "transaction/rs_ashmem_helper.h"
 #include "transaction/rs_marshalling_helper.h"
-#include "rs_trace.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -32,12 +34,11 @@ namespace {
 static constexpr size_t ASHMEM_SIZE_THRESHOLD = 400 * 1024; // cannot > 500K in TF_ASYNC mode
 static constexpr int MAX_RETRY_COUNT = 10;
 static constexpr int RETRY_WAIT_TIME_US = 500; // wait 0.5ms before retry SendRequest
-}
+} // namespace
 
 RSRenderServiceConnectionProxy::RSRenderServiceConnectionProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIRenderServiceConnection>(impl)
-{
-}
+{}
 
 void RSRenderServiceConnectionProxy::CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData)
 {
@@ -88,7 +89,8 @@ void RSRenderServiceConnectionProxy::CommitTransaction(std::unique_ptr<RSTransac
                 usleep(RETRY_WAIT_TIME_US);
             } else if (err != NO_ERROR) {
                 ROSEN_LOGE("RSRenderServiceConnectionProxy::CommitTransaction SendRequest failed, "
-                    "err = %{public}d, retryCount = %{public}d", err, retryCount);
+                           "err = %{public}d, retryCount = %{public}d",
+                    err, retryCount);
                 return;
             }
         } while (err != NO_ERROR && retryCount < MAX_RETRY_COUNT);
@@ -132,7 +134,8 @@ bool RSRenderServiceConnectionProxy::FillParcelWithTransactionData(
 
     // 1. marshalling RSTransactionData
     RS_TRACE_BEGIN("MarshRSTransactionData cmdCount:" + std::to_string(transactionData->GetCommandCount()) +
-        " transactionFlag:[" + std::to_string(pid_) + "," + std::to_string(transactionData->GetIndex()) + "]");
+                   " transactionFlag:[" + std::to_string(pid_) + "," + std::to_string(transactionData->GetIndex()) +
+                   "]");
     bool success = data->WriteParcelable(transactionData.get());
     RS_TRACE_END();
     if (!success) {
@@ -233,10 +236,8 @@ sptr<Surface> RSRenderServiceConnectionProxy::CreateNodeAndSurface(const RSSurfa
     return surface;
 }
 
-sptr<IVSyncConnection> RSRenderServiceConnectionProxy::CreateVSyncConnection(const std::string& name,
-                                                                             const sptr<VSyncIConnectionToken>& token,
-                                                                             uint64_t id,
-                                                                             NodeId windowNodeId)
+sptr<IVSyncConnection> RSRenderServiceConnectionProxy::CreateVSyncConnection(
+    const std::string& name, const sptr<VSyncIConnectionToken>& token, uint64_t id, NodeId windowNodeId)
 {
     if (token == nullptr) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::CreateVSyncConnection: token is nullptr.");
@@ -265,8 +266,8 @@ sptr<IVSyncConnection> RSRenderServiceConnectionProxy::CreateVSyncConnection(con
     return conn;
 }
 
-std::shared_ptr<Media::PixelMap> RSRenderServiceConnectionProxy::CreatePixelMapFromSurface(sptr<Surface> surface,
-    const Rect &srcRect)
+std::shared_ptr<Media::PixelMap> RSRenderServiceConnectionProxy::CreatePixelMapFromSurface(
+    sptr<Surface> surface, const Rect& srcRect)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -304,7 +305,7 @@ std::shared_ptr<Media::PixelMap> RSRenderServiceConnectionProxy::CreatePixelMapF
 }
 
 int32_t RSRenderServiceConnectionProxy::SetFocusAppInfo(
-    int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName, uint64_t focusNodeId)
+    int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName, uint64_t focusNodeId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -395,7 +396,8 @@ std::vector<ScreenId> RSRenderServiceConnectionProxy::GetAllScreenIds()
     size_t len = static_cast<size_t>(size);
     if (len > readableSize || len > screenIds.max_size()) {
         RS_LOGE("RSRenderServiceConnectionProxy GetAllScreenIds Failed read vector, size:%{public}zu,"
-            " readableSize:%{public}zu", len, readableSize);
+                " readableSize:%{public}zu",
+            len, readableSize);
         return screenIds;
     }
     for (uint32_t i = 0; i < size; i++) {
@@ -405,14 +407,8 @@ std::vector<ScreenId> RSRenderServiceConnectionProxy::GetAllScreenIds()
     return screenIds;
 }
 
-ScreenId RSRenderServiceConnectionProxy::CreateVirtualScreen(
-    const std::string &name,
-    uint32_t width,
-    uint32_t height,
-    sptr<Surface> surface,
-    ScreenId mirrorId,
-    int32_t flags,
-    std::vector<NodeId> whiteList)
+ScreenId RSRenderServiceConnectionProxy::CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+    sptr<Surface> surface, ScreenId mirrorId, int32_t flags, std::vector<NodeId> whiteList)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -427,7 +423,7 @@ ScreenId RSRenderServiceConnectionProxy::CreateVirtualScreen(
     data.WriteUint32(width);
     data.WriteUint32(height);
 
-    if (surface==nullptr) {
+    if (surface == nullptr) {
         data.WriteRemoteObject(nullptr);
     } else {
         auto producer = surface->GetProducer();
@@ -472,8 +468,7 @@ int32_t RSRenderServiceConnectionProxy::SetVirtualScreenBlackList(ScreenId id, s
 }
 
 int32_t RSRenderServiceConnectionProxy::SetVirtualScreenSecurityExemptionList(
-    ScreenId id,
-    const std::vector<NodeId>& securityExemptionList)
+    ScreenId id, const std::vector<NodeId>& securityExemptionList)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -490,8 +485,8 @@ int32_t RSRenderServiceConnectionProxy::SetVirtualScreenSecurityExemptionList(
     if (!data.WriteUInt64Vector(securityExemptionList)) {
         return WRITE_PARCEL_ERR;
     }
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_SCREEN_SECURITY_EXEMPTION_LIST);
+    uint32_t code =
+        static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_SCREEN_SECURITY_EXEMPTION_LIST);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::SetVirtualScreenSecurityExemptionList: Send Request err.");
@@ -662,8 +657,8 @@ void RSRenderServiceConnectionProxy::SetRefreshRateMode(int32_t refreshRateMode)
     }
 }
 
-void RSRenderServiceConnectionProxy::SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range,
-    int32_t animatorExpectedFrameRate)
+void RSRenderServiceConnectionProxy::SyncFrameRateRange(
+    FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -755,7 +750,8 @@ std::vector<int32_t> RSRenderServiceConnectionProxy::GetScreenSupportedRefreshRa
     size_t len = static_cast<size_t>(rateCount);
     if (len > readableSize || len > screenSupportedRates.max_size()) {
         RS_LOGE("RSRenderServiceConnectionProxy GetScreenSupportedRefreshRates "
-            "fail read vector, size : %{public}zu, readableSize : %{public}zu", len, readableSize);
+                "fail read vector, size : %{public}zu, readableSize : %{public}zu",
+            len, readableSize);
         return screenSupportedRates;
     }
     screenSupportedRates.resize(rateCount);
@@ -1034,7 +1030,8 @@ std::vector<RSScreenModeInfo> RSRenderServiceConnectionProxy::GetScreenSupported
     size_t len = static_cast<size_t>(modeCount);
     if (len > readableSize || len > screenSupportedModes.max_size()) {
         RS_LOGE("RSRenderServiceConnectionProxy GetScreenSupportedModes Fail read vector, size:%{public}zu,"
-            "readableSize:%{public}zu", len, readableSize);
+                "readableSize:%{public}zu",
+            len, readableSize);
         return screenSupportedModes;
     }
     screenSupportedModes.resize(modeCount);
@@ -1072,7 +1069,8 @@ std::vector<MemoryGraphic> RSRenderServiceConnectionProxy::GetMemoryGraphics()
     size_t len = static_cast<size_t>(count);
     if (len > readableSize || len > memoryGraphics.max_size()) {
         RS_LOGE("RSRenderServiceConnectionProxy GetMemoryGraphics Failed to read vector, size:%{public}zu,"
-            " readableSize:%{public}zu", len, readableSize);
+                " readableSize:%{public}zu",
+            len, readableSize);
         return memoryGraphics;
     }
     memoryGraphics.resize(count);
@@ -1238,8 +1236,7 @@ void RSRenderServiceConnectionProxy::SetScreenBacklight(ScreenId id, uint32_t le
     }
 }
 
-void RSRenderServiceConnectionProxy::RegisterBufferClearListener(
-    NodeId id, sptr<RSIBufferClearCallback> callback)
+void RSRenderServiceConnectionProxy::RegisterBufferClearListener(NodeId id, sptr<RSIBufferClearCallback> callback)
 {
     if (callback == nullptr) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::RegisterBufferClearListener: callback is nullptr.");
@@ -1544,7 +1541,7 @@ int32_t RSRenderServiceConnectionProxy::GetScreenSupportedHDRFormats(
         std::vector<uint32_t> hdrFormatsRecv;
         reply.ReadUInt32Vector(&hdrFormatsRecv);
         std::transform(hdrFormatsRecv.begin(), hdrFormatsRecv.end(), back_inserter(hdrFormats),
-                       [](uint32_t i) -> ScreenHDRFormat {return static_cast<ScreenHDRFormat>(i);});
+            [](uint32_t i) -> ScreenHDRFormat { return static_cast<ScreenHDRFormat>(i); });
     }
     return result;
 }
@@ -1613,7 +1610,7 @@ int32_t RSRenderServiceConnectionProxy::GetScreenSupportedColorSpaces(
         std::vector<uint32_t> colorSpacesRecv;
         reply.ReadUInt32Vector(&colorSpacesRecv);
         std::transform(colorSpacesRecv.begin(), colorSpacesRecv.end(), back_inserter(colorSpaces),
-                       [](uint32_t i) -> GraphicCM_ColorSpaceType {return static_cast<GraphicCM_ColorSpaceType>(i);});
+            [](uint32_t i) -> GraphicCM_ColorSpaceType { return static_cast<GraphicCM_ColorSpaceType>(i); });
     }
     return result;
 }
@@ -1716,8 +1713,8 @@ bool RSRenderServiceConnectionProxy::SetVirtualMirrorScreenCanvasRotation(Screen
     option.SetFlags(MessageOption::TF_SYNC);
     data.WriteUint64(id);
     data.WriteBool(canvasRotation);
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_MIRROR_SCREEN_CANVAS_ROTATION);
+    uint32_t code =
+        static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_MIRROR_SCREEN_CANVAS_ROTATION);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         return false;
@@ -1737,8 +1734,8 @@ bool RSRenderServiceConnectionProxy::SetVirtualMirrorScreenScaleMode(ScreenId id
     option.SetFlags(MessageOption::TF_SYNC);
     data.WriteUint64(id);
     data.WriteUint32(static_cast<uint32_t>(scaleMode));
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_MIRROR_SCREEN_SCALE_MODE);
+    uint32_t code =
+        static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_MIRROR_SCREEN_SCALE_MODE);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         return false;
@@ -1759,8 +1756,7 @@ bool RSRenderServiceConnectionProxy::SetGlobalDarkColorMode(bool isDark)
     if (!data.WriteBool(isDark)) {
         return false;
     }
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::SET_GLOBAL_DARK_COLOR_MODE);
+    uint32_t code = static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_GLOBAL_DARK_COLOR_MODE);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         return false;
@@ -1795,8 +1791,8 @@ bool RSRenderServiceConnectionProxy::GetPixelmap(NodeId id, std::shared_ptr<Medi
     return true;
 }
 
-bool RSRenderServiceConnectionProxy::RegisterTypeface(uint64_t globalUniqueId,
-    std::shared_ptr<Drawing::Typeface>& typeface)
+bool RSRenderServiceConnectionProxy::RegisterTypeface(
+    uint64_t globalUniqueId, std::shared_ptr<Drawing::Typeface>& typeface)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1916,8 +1912,8 @@ int32_t RSRenderServiceConnectionProxy::RegisterSurfaceOcclusionChangeCallback(
     data.WriteRemoteObject(callback->AsObject());
     data.WriteFloatVector(partitionPoints);
 
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::REGISTER_SURFACE_OCCLUSION_CHANGE_CALLBACK);
+    uint32_t code =
+        static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REGISTER_SURFACE_OCCLUSION_CHANGE_CALLBACK);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         return RS_CONNECTION_ERROR;
@@ -1937,8 +1933,8 @@ int32_t RSRenderServiceConnectionProxy::UnRegisterSurfaceOcclusionChangeCallback
     option.SetFlags(MessageOption::TF_SYNC);
     data.WriteUint64(id);
 
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::UNREGISTER_SURFACE_OCCLUSION_CHANGE_CALLBACK);
+    uint32_t code =
+        static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::UNREGISTER_SURFACE_OCCLUSION_CHANGE_CALLBACK);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         return RS_CONNECTION_ERROR;
@@ -1988,8 +1984,7 @@ int32_t RSRenderServiceConnectionProxy::RegisterHgmRefreshRateModeChangeCallback
     return result;
 }
 
-int32_t RSRenderServiceConnectionProxy::RegisterHgmRefreshRateUpdateCallback(
-    sptr<RSIHgmConfigChangeCallback> callback)
+int32_t RSRenderServiceConnectionProxy::RegisterHgmRefreshRateUpdateCallback(sptr<RSIHgmConfigChangeCallback> callback)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2041,8 +2036,7 @@ bool RSRenderServiceConnectionProxy::SetSystemAnimatedScenes(SystemAnimatedScene
     }
     option.SetFlags(MessageOption::TF_SYNC);
     data.WriteUint32(static_cast<uint32_t>(systemAnimatedScenes));
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::SET_SYSTEM_ANIMATED_SCENES);
+    uint32_t code = static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_SYSTEM_ANIMATED_SCENES);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         return false;
@@ -2051,7 +2045,7 @@ bool RSRenderServiceConnectionProxy::SetSystemAnimatedScenes(SystemAnimatedScene
     return result;
 }
 
-void RSRenderServiceConnectionProxy::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
+void RSRenderServiceConnectionProxy::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow)
 {
     if (watermarkImg == nullptr) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::ShowWatermark: watermarkImg is nullptr.");
@@ -2436,8 +2430,8 @@ std::vector<ActiveDirtyRegionInfo> RSRenderServiceConnectionProxy::GetActiveDirt
     }
     int32_t activeDirtyRegionInfosSize = reply.ReadInt32();
     while (activeDirtyRegionInfosSize--) {
-        activeDirtyRegionInfos.emplace_back(ActiveDirtyRegionInfo(reply.ReadInt64(), reply.ReadInt32(),
-            reply.ReadInt32(), reply.ReadString()));
+        activeDirtyRegionInfos.emplace_back(
+            ActiveDirtyRegionInfo(reply.ReadInt64(), reply.ReadInt32(), reply.ReadInt32(), reply.ReadString()));
     }
     return activeDirtyRegionInfos;
 }
@@ -2490,8 +2484,8 @@ HwcDisabledReasonInfos RSRenderServiceConnectionProxy::GetHwcDisabledReasonInfo(
         return hwcDisabledReasonInfos;
     }
     option.SetFlags(MessageOption::TF_SYNC);
-    uint32_t code = static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::
-        GET_HARDWARE_COMPOSE_DISABLED_REASON_INFO);
+    uint32_t code =
+        static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_HARDWARE_COMPOSE_DISABLED_REASON_INFO);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::GetHwcDisabledReasonInfo: Send Request err.");
@@ -2502,7 +2496,8 @@ HwcDisabledReasonInfos RSRenderServiceConnectionProxy::GetHwcDisabledReasonInfo(
     size_t len = static_cast<size_t>(size);
     if (len > readableSize || len > hwcDisabledReasonInfos.max_size()) {
         RS_LOGE("RSRenderServiceConnectionProxy GetHwcDisabledReasonInfo Failed read vector, size:%{public}zu,"
-            " readableSize:%{public}zu", len, readableSize);
+                " readableSize:%{public}zu",
+            len, readableSize);
         return hwcDisabledReasonInfos;
     }
 
@@ -2660,8 +2655,7 @@ void RSRenderServiceConnectionProxy::RegisterSurfaceBufferCallback(
         ROSEN_LOGE("RSRenderServiceConnectionProxy::RegisterSurfaceBufferCallback: write RemoteObject val err.");
         return;
     }
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::REGISTER_SURFACE_BUFFER_CALLBACK);
+    uint32_t code = static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REGISTER_SURFACE_BUFFER_CALLBACK);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::RegisterSurfaceBufferCallback: Send Request err.");
@@ -2688,8 +2682,7 @@ void RSRenderServiceConnectionProxy::UnregisterSurfaceBufferCallback(pid_t pid, 
         ROSEN_LOGE("RSRenderServiceConnectionProxy::UnregisterSurfaceBufferCallback: write Uint64 val err.");
         return;
     }
-    uint32_t code = static_cast<uint32_t>(
-        RSIRenderServiceConnectionInterfaceCode::UNREGISTER_SURFACE_BUFFER_CALLBACK);
+    uint32_t code = static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::UNREGISTER_SURFACE_BUFFER_CALLBACK);
     int32_t err = Remote()->SendRequest(code, data, reply, option);
     if (err != NO_ERROR) {
         ROSEN_LOGE("RSRenderServiceConnectionProxy::UnregisterSurfaceBufferCallback: Send Request err.");

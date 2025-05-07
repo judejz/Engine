@@ -30,39 +30,40 @@ using namespace OHOS::NativeRdb;
 namespace Test {
 class RdUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
-void RdUtilsTest::SetUpTestCase(void)
-{
-}
+void RdUtilsTest::SetUpTestCase(void) {}
 
-void RdUtilsTest::TearDownTestCase(void)
-{
-}
+void RdUtilsTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: RdUtils_Test_001
- * @tc.desc: Normal testCase of sqlite_utils for IsSpecial, if sqlType is special
+ * @tc.desc: Normal testCase of sqlite_utils for IsSpecial, if sqlType is
+ * special
  * @tc.type: FUNC
  */
-HWTEST_F(RdUtilsTest, RdUtils_Test_001, TestSize.Level1)
-{
-    EXPECT_EQ(RdUtils::TransferGrdErrno(1), 1);
-    EXPECT_EQ(RdUtils::TransferGrdErrno(0), E_OK);
-    EXPECT_EQ(RdUtils::TransferGrdErrno(-9999), E_ERROR);
+HWTEST_F(RdUtilsTest, RdUtils_Test_001, TestSize.Level1) {
+  EXPECT_EQ(RdUtils::TransferGrdErrno(1), 1);
+  EXPECT_EQ(RdUtils::TransferGrdErrno(0), E_OK);
+  EXPECT_EQ(RdUtils::TransferGrdErrno(-9999), E_ERROR);
 }
 
-HWTEST_F(RdUtilsTest, RdUtils_Test_002, TestSize.Level1)
-{
-    EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_INTEGER), ColumnType::TYPE_INTEGER);
-    EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_FLOAT), ColumnType::TYPE_FLOAT);
-    EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_TEXT), ColumnType::TYPE_STRING);
-    EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_BLOB), ColumnType::TYPE_BLOB);
-    EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_FLOATVECTOR), ColumnType::TYPE_FLOAT32_ARRAY);
-    EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_NULL), ColumnType::TYPE_NULL);
+HWTEST_F(RdUtilsTest, RdUtils_Test_002, TestSize.Level1) {
+  EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_INTEGER),
+            ColumnType::TYPE_INTEGER);
+  EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_FLOAT),
+            ColumnType::TYPE_FLOAT);
+  EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_TEXT),
+            ColumnType::TYPE_STRING);
+  EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_BLOB),
+            ColumnType::TYPE_BLOB);
+  EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_FLOATVECTOR),
+            ColumnType::TYPE_FLOAT32_ARRAY);
+  EXPECT_EQ(RdUtils::TransferGrdTypeToColType(GRD_SQL_DATATYPE_NULL),
+            ColumnType::TYPE_NULL);
 }
 } // namespace Test

@@ -460,7 +460,7 @@ void CalendarPickerModelNG::SetSelectDateWithNode(FrameNode* frameNode, uint32_t
         if (monthNode) {
             auto textLayoutProperty = monthNode->GetLayoutProperty<TextLayoutProperty>();
             if (textLayoutProperty) {
-                auto selectedMonthStr = (month < ONE_DIGIT_BOUNDARY  ? "0" : "") + std::to_string(month);
+                auto selectedMonthStr = (month < ONE_DIGIT_BOUNDARY ? "0" : "") + std::to_string(month);
                 textLayoutProperty->UpdateContent(selectedMonthStr);
                 monthNode->MarkModifyDone();
                 monthNode->MarkDirtyNode();
@@ -473,7 +473,7 @@ void CalendarPickerModelNG::SetSelectDateWithNode(FrameNode* frameNode, uint32_t
         if (dayNode) {
             auto textLayoutProperty = dayNode->GetLayoutProperty<TextLayoutProperty>();
             if (textLayoutProperty) {
-                auto selectedDayStr = (day < ONE_DIGIT_BOUNDARY  ? "0" : "") + std::to_string(day);
+                auto selectedDayStr = (day < ONE_DIGIT_BOUNDARY ? "0" : "") + std::to_string(day);
                 textLayoutProperty->UpdateContent(selectedDayStr);
                 dayNode->MarkModifyDone();
                 dayNode->MarkDirtyNode();

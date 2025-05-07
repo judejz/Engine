@@ -13,20 +13,17 @@
  * limitations under the License.
  */
 
+#include "font_collection.h"
 #include "gtest/gtest.h"
-
 #include "typography.h"
 #include "typography_create.h"
-#include "font_collection.h"
-
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class OH_Drawing_TypographyTest : public testing::Test {
-};
+class OH_Drawing_TypographyTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TypographyTest001
@@ -37,8 +34,8 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest001, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetMaxWidth() == 0, true);
 }
@@ -52,8 +49,8 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest002, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetHeight() == 0, true);
     EXPECT_EQ(typography->GetActualWidth() == 0, true);
@@ -68,8 +65,8 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest003, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetActualWidth() == 0, true);
     EXPECT_EQ(typography->GetMaxIntrinsicWidth() == 0, true);
@@ -84,8 +81,8 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest004, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetMinIntrinsicWidth() == 0, true);
 }
@@ -99,8 +96,8 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest005, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     EXPECT_EQ(typography->GetAlphabeticBaseline() == 0, true);
     EXPECT_EQ(typography->GetIdeographicBaseline() == 0, true);
@@ -123,15 +120,15 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     // 1, 10, 20.0 for unit test
     typography->UpdateFontSize(1, 10, 20.0);
     // {1.2, 3.4} for unit test
-    std::vector<float> indents = {1.2, 3.4};
+    std::vector<float> indents = { 1.2, 3.4 };
     typography->SetIndents(indents);
-    //3 > indents.size(), return indents.back()
+    // 3 > indents.size(), return indents.back()
     EXPECT_EQ(typography->DetectIndents(3), indents[1]);
     // 100 for unit test
     typography->Layout(100);
@@ -143,8 +140,8 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest006, TestSize.Level
     typography->Paint(drawingCanvas, 20.0, 20.0);
     TextRectHeightStyle textRectHeightStyle = TextRectHeightStyle::TIGHT;
     TextRectWidthStyle textRectWidthtStyle = TextRectWidthStyle::MAX;
-    std::vector<TextRect> vectorTextRect = typography->GetTextRectsByBoundary(
-        1, 2, textRectHeightStyle, textRectWidthtStyle);
+    std::vector<TextRect> vectorTextRect =
+        typography->GetTextRectsByBoundary(1, 2, textRectHeightStyle, textRectWidthtStyle);
     vectorTextRect = typography->GetTextRectsOfPlaceholders();
     // 1.0, 2.0 for unit test
     typography->GetGlyphIndexByCoordinate(1.0, 2.0);
@@ -159,14 +156,14 @@ HWTEST_F(OH_Drawing_TypographyTest, OH_Drawing_TypographyTest007, TestSize.Level
 {
     OHOS::Rosen::TypographyStyle typographyStyle;
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate = OHOS::Rosen::TypographyCreate::Create(
-        typographyStyle, fontCollection);
+    std::unique_ptr<OHOS::Rosen::TypographyCreate> typographyCreate =
+        OHOS::Rosen::TypographyCreate::Create(typographyStyle, fontCollection);
     std::unique_ptr<OHOS::Rosen::Typography> typography = typographyCreate->CreateTypography();
     // 0 for unit test
     typography->GetWordBoundaryByIndex(0);
     typography->GetActualTextRange(0, false);
     EXPECT_EQ(typography->GetLineHeight(0) == 0.0, true);
-    EXPECT_EQ(typography->GetLineWidth(0)  == 0.0, true);
+    EXPECT_EQ(typography->GetLineWidth(0) == 0.0, true);
     std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc;
     typography->SetAnimation(animationFunc);
     typography->SetParagraghId(0);

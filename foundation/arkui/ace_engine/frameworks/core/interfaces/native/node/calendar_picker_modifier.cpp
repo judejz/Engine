@@ -108,11 +108,11 @@ ArkUICalendarTextStyleType GetTextStyle(ArkUINodeHandle node)
     CHECK_NULL_RETURN(frameNode, textStyle);
     auto currentTextStyle = CalendarPickerModelNG::GetTextStyle(frameNode);
     textStyle.fontColor = currentTextStyle.textColor.has_value() ? currentTextStyle.textColor.value().GetValue()
-                                                                        : Color::BLACK.GetValue();
+                                                                 : Color::BLACK.GetValue();
     textStyle.fontSize = currentTextStyle.fontSize.has_value() ? currentTextStyle.fontSize.value().Value() : 0.0f;
     textStyle.fontWeight = currentTextStyle.fontWeight.has_value()
-                                      ? static_cast<int32_t>(currentTextStyle.fontWeight.value())
-                                      : static_cast<int32_t>(FontWeight::NORMAL);
+                               ? static_cast<int32_t>(currentTextStyle.fontWeight.value())
+                               : static_cast<int32_t>(FontWeight::NORMAL);
     return textStyle;
 }
 

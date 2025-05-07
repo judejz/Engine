@@ -16,8 +16,8 @@
 #ifndef PLUGINS_REQUEST_IOS_CERTIFICATE_UTILS_H
 #define PLUGINS_REQUEST_IOS_CERTIFICATE_UTILS_H
 
-#import <Foundation/Foundation.h>
 #import "OHNetworkKit.h"
+#import <Foundation/Foundation.h>
 
 namespace OHOS::Plugin::Request::CertificateUtils {
 void InstallCertificateChain(OHSessionManager *sessionCtrl_);

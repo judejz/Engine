@@ -19,13 +19,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ios_document_select_options : NSObject
 
-@property (nonatomic, strong) NSMutableArray *fileSuffixFilters;
+@property(nonatomic, strong) NSMutableArray *fileSuffixFilters;
 
-@property (nonatomic, assign) int32_t maxSelectNumber;
+@property(nonatomic, assign) int32_t maxSelectNumber;
 
-@property (nonatomic, strong) NSArray<NSString *> *allowedUTIs;
+@property(nonatomic, strong) NSArray<NSString *> *allowedUTIs;
 
-@property (nonatomic, assign) BOOL allowsMultipleSelection;
+@property(nonatomic, assign) BOOL allowsMultipleSelection;
 
 @end
 

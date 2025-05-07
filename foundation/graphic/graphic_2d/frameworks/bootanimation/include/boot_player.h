@@ -19,8 +19,9 @@
 #ifdef PLAYER_FRAMEWORK_ENABLE
 #include "player.h"
 #endif
-#include "transaction/rs_interfaces.h"
 #include "util.h"
+
+#include "transaction/rs_interfaces.h"
 
 namespace OHOS {
 class BootPlayer {

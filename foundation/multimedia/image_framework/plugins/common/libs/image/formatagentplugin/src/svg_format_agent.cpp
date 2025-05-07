@@ -34,36 +34,31 @@ namespace {
 static const std::string FORMAT_TYPE = "image/svg+xml";
 static const char SVG_STAMP[] = "<?xml";
 static constexpr uint8_t SVG_STAMP_LEN = 5;
-}
+} // namespace
 
-std::string SvgFormatAgent::GetFormatType()
-{
-    return FORMAT_TYPE;
-}
+std::string SvgFormatAgent::GetFormatType() { return FORMAT_TYPE; }
 
-uint32_t SvgFormatAgent::GetHeaderSize()
-{
-    return SVG_STAMP_LEN;
-}
+uint32_t SvgFormatAgent::GetHeaderSize() { return SVG_STAMP_LEN; }
 
-bool SvgFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
-{
-    if (headerData == nullptr) {
-        IMAGE_LOGE("check format failed: header data is null.");
-        return false;
-    }
+bool SvgFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize) {
+  if (headerData == nullptr) {
+    IMAGE_LOGE("check format failed: header data is null.");
+    return false;
+  }
 
-    if (dataSize < SVG_STAMP_LEN) {
-        IMAGE_LOGE("read head size:[%{public}u] less than header size:[%{public}u].", dataSize, SVG_STAMP_LEN);
-        return false;
-    }
+  if (dataSize < SVG_STAMP_LEN) {
+    IMAGE_LOGE(
+        "read head size:[%{public}u] less than header size:[%{public}u].",
+        dataSize, SVG_STAMP_LEN);
+    return false;
+  }
 
-    if (memcmp(SVG_STAMP, headerData, SVG_STAMP_LEN) != 0) {
-        IMAGE_LOGD("header stamp mismatch.");
-        return false;
-    }
+  if (memcmp(SVG_STAMP, headerData, SVG_STAMP_LEN) != 0) {
+    IMAGE_LOGD("header stamp mismatch.");
+    return false;
+  }
 
-    return true;
+  return true;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

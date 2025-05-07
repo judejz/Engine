@@ -30,40 +30,39 @@ namespace OHOS {
 namespace NativeRdb {
 class StepResultSet : public AbsResultSet {
 public:
-    StepResultSet(std::shared_ptr<ConnectionPool> pool, const std::string& sql,
-        const std::vector<ValueObject>& selectionArgs);
-    ~StepResultSet() override;
-    int GetColumnType(int columnIndex, ColumnType &columnType) override;
-    int GoToRow(int position) override;
-    int GoToNextRow() override;
-    int GetSize(int columnIndex, size_t &size) override;
-    int Get(int32_t col, ValueObject &value) override;
-    int Close() override;
+  StepResultSet(std::shared_ptr<ConnectionPool> pool, const std::string &sql,
+                const std::vector<ValueObject> &selectionArgs);
+  ~StepResultSet() override;
+  int GetColumnType(int columnIndex, ColumnType &columnType) override;
+  int GoToRow(int position) override;
+  int GoToNextRow() override;
+  int GetSize(int columnIndex, size_t &size) override;
+  int Get(int32_t col, ValueObject &value) override;
+  int Close() override;
 
 protected:
-    std::pair<int, std::vector<std::string>> GetColumnNames() override;
+  std::pair<int, std::vector<std::string>> GetColumnNames() override;
 
 private:
-    template<typename T>
-    int GetValue(int32_t col, T &value);
-    std::pair<int, ValueObject> GetValueObject(int32_t col, size_t index);
-    std::shared_ptr<Statement> GetStatement();
-    int Reset();
-    int InitRowCount();
-    int PrepareStep();
+  template <typename T> int GetValue(int32_t col, T &value);
+  std::pair<int, ValueObject> GetValueObject(int32_t col, size_t index);
+  std::shared_ptr<Statement> GetStatement();
+  int Reset();
+  int InitRowCount();
+  int PrepareStep();
 
-    // Max times of retrying step query
-    static const int STEP_QUERY_RETRY_MAX_TIMES = 50;
-    // Interval of retrying step query in millisecond
-    static const int STEP_QUERY_RETRY_INTERVAL = 1000;
-    static const int EMPTY_ROW_COUNT = 0;
+  // Max times of retrying step query
+  static const int STEP_QUERY_RETRY_MAX_TIMES = 50;
+  // Interval of retrying step query in millisecond
+  static const int STEP_QUERY_RETRY_INTERVAL = 1000;
+  static const int EMPTY_ROW_COUNT = 0;
 
-    std::shared_ptr<Statement> sqliteStatement_;
-    std::shared_ptr<Connection> conn_;
+  std::shared_ptr<Statement> sqliteStatement_;
+  std::shared_ptr<Connection> conn_;
 
-    std::string sql_;
-    std::vector<ValueObject> args_;
-    mutable std::shared_mutex mutex_;
+  std::string sql_;
+  std::vector<ValueObject> args_;
+  mutable std::shared_mutex mutex_;
 };
 } // namespace NativeRdb
 } // namespace OHOS

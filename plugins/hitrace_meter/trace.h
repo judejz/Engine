@@ -22,11 +22,11 @@
 namespace OHOS::Plugin {
 class Trace {
 public:
-    Trace() = default;
-    virtual ~Trace() = default;
-    static std::unique_ptr<Trace> Create();
-    virtual void AsyncTraceBegin(int32_t taskId, const char* name) = 0;
-    virtual void AsyncTraceEnd(int32_t taskId, const char* name) = 0;
+  Trace() = default;
+  virtual ~Trace() = default;
+  static std::unique_ptr<Trace> Create();
+  virtual void AsyncTraceBegin(int32_t taskId, const char *name) = 0;
+  virtual void AsyncTraceEnd(int32_t taskId, const char *name) = 0;
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_HITRACEMETER_TRACE_H

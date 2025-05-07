@@ -14,90 +14,75 @@
  */
 #define LOG_TAG "DevManager"
 #include "dev_manager.h"
-#include <thread>
-#include "log_print.h"
 #include "device_manager_callback.h"
 #include "dm_device_info.h"
+#include "log_print.h"
+#include <thread>
 namespace OHOS::DistributedKv {
 using namespace OHOS::DistributedHardware;
 constexpr int32_t DM_OK = 0;
 constexpr size_t DevManager::MAX_ID_LEN;
 
-DevManager::DevManager()
-{
-    RegisterDevCallback();
+DevManager::DevManager() { RegisterDevCallback(); }
+
+int32_t DevManager::Init() { return 0; }
+
+void DevManager::RegisterDevCallback() {
+  int32_t errNo = Init();
+  if (errNo != DM_OK) {
+    ZLOGE("register device failed, try again");
+  }
 }
 
-int32_t DevManager::Init()
-{
-    return 0;
+DevManager &DevManager::GetInstance() {
+  static DevManager instance;
+  return instance;
 }
 
-void DevManager::RegisterDevCallback()
-{
-    int32_t errNo = Init();
-    if (errNo != DM_OK) {
-        ZLOGE("register device failed, try again");
+std::string DevManager::ToUUID(const std::string &networkId) const {
+  return "123456";
+}
+
+std::string DevManager::ToNetworkId(const std::string &uuid) const {
+  DetailInfo deviceInfo;
+  if (deviceInfos_.Get(uuid, deviceInfo)) {
+    return deviceInfo.networkId;
+  }
+  auto infos = GetRemoteDevices();
+  for (auto &info : infos) {
+    if (info.uuid == uuid) {
+      deviceInfos_.Set(info.uuid, info);
+      deviceInfos_.Set(info.networkId, info);
+      return info.networkId;
     }
+  }
+
+  std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
+  return (localInfo_.uuid == uuid) ? localInfo_.networkId : "";
 }
 
-DevManager &DevManager::GetInstance()
-{
-    static DevManager instance;
-    return instance;
+const DevManager::DetailInfo &DevManager::GetLocalDevice() {
+  return localInfo_;
 }
 
-std::string DevManager::ToUUID(const std::string &networkId) const
-{
-    return "123456";
+std::vector<DevManager::DetailInfo> DevManager::GetRemoteDevices() const {
+  std::vector<DetailInfo> devices;
+  return devices;
 }
 
-std::string DevManager::ToNetworkId(const std::string &uuid) const
-{
-    DetailInfo deviceInfo;
-    if (deviceInfos_.Get(uuid, deviceInfo)) {
-        return deviceInfo.networkId;
-    }
-    auto infos = GetRemoteDevices();
-    for (auto &info : infos) {
-        if (info.uuid == uuid) {
-            deviceInfos_.Set(info.uuid, info);
-            deviceInfos_.Set(info.networkId, info);
-            return info.networkId;
-        }
-    }
-
-    std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
-    return (localInfo_.uuid == uuid) ? localInfo_.networkId : "";
+void DevManager::Online(const std::string &networkId) {
+  // do nothing
 }
 
-const DevManager::DetailInfo &DevManager::GetLocalDevice()
-{
-    return localInfo_;
+void DevManager::Offline(const std::string &networkId) {
+  DetailInfo deviceInfo;
+  if (deviceInfos_.Get(networkId, deviceInfo)) {
+    deviceInfos_.Delete(networkId);
+    deviceInfos_.Delete(deviceInfo.uuid);
+  }
 }
 
-std::vector<DevManager::DetailInfo> DevManager::GetRemoteDevices() const
-{
-    std::vector<DetailInfo> devices;
-    return devices;
-}
-
-void DevManager::Online(const std::string &networkId)
-{
-    // do nothing
-}
-
-void DevManager::Offline(const std::string &networkId)
-{
-    DetailInfo deviceInfo;
-    if (deviceInfos_.Get(networkId, deviceInfo)) {
-        deviceInfos_.Delete(networkId);
-        deviceInfos_.Delete(deviceInfo.uuid);
-    }
-}
-
-void DevManager::OnChanged(const std::string &networkId)
-{
-    // do nothing
+void DevManager::OnChanged(const std::string &networkId) {
+  // do nothing
 }
 } // namespace OHOS::DistributedKv

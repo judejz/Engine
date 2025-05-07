@@ -24,28 +24,28 @@ namespace ModuleFileIO {
 using namespace OHOS::FileManagement::LibN;
 class FileNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "File";
+  inline static const std::string className_ = "File";
 
-    bool Export() override;
+  bool Export() override;
 #ifdef WIN_PLATFORM
-    std::string GetNExporterName() override;
+  std::string GetNExporterName() override;
 #else
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 #endif
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-    static napi_value GetPath(napi_env env, napi_callback_info info);
-    static napi_value GetName(napi_env env, napi_callback_info info);
-    static napi_value GetParent(napi_env env, napi_callback_info info);
-    static napi_value Lock(napi_env env, napi_callback_info info);
-    static napi_value TryLock(napi_env env, napi_callback_info info);
-    static napi_value UnLock(napi_env env, napi_callback_info info);
+  static napi_value GetPath(napi_env env, napi_callback_info info);
+  static napi_value GetName(napi_env env, napi_callback_info info);
+  static napi_value GetParent(napi_env env, napi_callback_info info);
+  static napi_value Lock(napi_env env, napi_callback_info info);
+  static napi_value TryLock(napi_env env, napi_callback_info info);
+  static napi_value UnLock(napi_env env, napi_callback_info info);
 #endif
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static napi_value GetFD(napi_env env, napi_callback_info info);
-    
-    FileNExporter(napi_env env, napi_value exports);
-    ~FileNExporter() override;
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static napi_value GetFD(napi_env env, napi_callback_info info);
+
+  FileNExporter(napi_env env, napi_value exports);
+  ~FileNExporter() override;
 };
 
 const std::string PROCEDURE_LOCK_NAME = "FileIOFileLock";

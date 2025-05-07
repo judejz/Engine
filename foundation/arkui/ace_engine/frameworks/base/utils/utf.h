@@ -18,8 +18,8 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <utility>
 #include <string>
+#include <utility>
 
 namespace OHOS::Ace {
 
@@ -117,17 +117,9 @@ enum UTF8BytePatterns {
     UTF8_HIGH_BIT = 0x80
 };
 
-enum UTF16LEPatterns {
-    UTF16LE_BOM_FF = 0xFF,
-    UTF16LE_BOM_FE = 0xFE,
-    UTF16LE_ZERO_BYTE = 0x00
-};
+enum UTF16LEPatterns { UTF16LE_BOM_FF = 0xFF, UTF16LE_BOM_FE = 0xFE, UTF16LE_ZERO_BYTE = 0x00 };
 
-enum INDEX {
-    INDEX_ONE = 1,
-    INDEX_TWO = 2,
-    INDEX_THREE = 3
-};
+enum INDEX { INDEX_ONE = 1, INDEX_TWO = 2, INDEX_THREE = 3 };
 
 enum UtfLength : uint8_t { ONE = 1, TWO = 2, THREE = 3, FOUR = 4 };
 
@@ -140,8 +132,8 @@ size_t MUtf8ToUtf16Size(const uint8_t* mutf8, size_t mutf8Len);
 size_t ConvertRegionUtf8ToUtf16(
     const uint8_t* utf8In, uint16_t* utf16Out, size_t utf8Len, size_t utf16Len, size_t start);
 
-size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len,
-    size_t start);
+size_t DebuggerConvertRegionUtf16ToUtf8(
+    const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len, size_t start);
 
 void ConvertIllegalStr(std::string& str);
 

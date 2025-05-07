@@ -590,13 +590,13 @@ const char SYMBOL_ETS_TAG[] = "SymbolGlyph";
 const char ISOLATED_COMPONENT_TAG[] = "IsolatedComponent";
 const char ISOLATED_COMPONENT_ETS_TAG[] = "IsolatedComponent";
 
-//RenderNode
+// RenderNode
 const char RENDER_NODE_ETS_TAG[] = "RenderNode";
 
-//CustomFrameNode
+// CustomFrameNode
 const char CUSTOM_FRAME_NODE_ETS_TAG[] = "CustomFrameNode";
 
-//NodeContainer
+// NodeContainer
 const char NODE_CONTAINER_ETS_TAG[] = "NodeContainer";
 
 // MovingPhoto

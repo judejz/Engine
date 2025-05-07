@@ -22,83 +22,83 @@
 using namespace OHOS::Rosen;
 
 namespace OHOS {
-    namespace {
-        constexpr size_t STR_LEN = 10;
-        const uint8_t* data_ = nullptr;
-        size_t size_ = 0;
-        size_t pos;
-    }
+namespace {
+constexpr size_t STR_LEN = 10;
+const uint8_t* data_ = nullptr;
+size_t size_ = 0;
+size_t pos;
+} // namespace
 
-    /*
-    * describe: get data from outside untrusted data(data_) which size is according to sizeof(T)
-    * tips: only support basic type
-    */
-    template<class T>
-    T GetData()
-    {
-        T object {};
-        size_t objectSize = sizeof(object);
-        if (data_ == nullptr || objectSize > size_ - pos) {
-            return object;
-        }
-        errno_t ret = memcpy_s(&object, objectSize, data_ + pos, objectSize);
-        if (ret != EOK) {
-            return {};
-        }
-        pos += objectSize;
+/*
+ * describe: get data from outside untrusted data(data_) which size is according to sizeof(T)
+ * tips: only support basic type
+ */
+template<class T>
+T GetData()
+{
+    T object {};
+    size_t objectSize = sizeof(object);
+    if (data_ == nullptr || objectSize > size_ - pos) {
         return object;
     }
-
-    /*
-    * get a string from data_
-    */
-    std::string GetStringFromData(int strlen)
-    {
-        char cstr[strlen];
-        cstr[strlen - 1] = '\0';
-        for (int i = 0; i < strlen - 1; i++) {
-            cstr[i] = GetData<char>();
-        }
-        std::string str(cstr);
-        return str;
+    errno_t ret = memcpy_s(&object, objectSize, data_ + pos, objectSize);
+    if (ret != EOK) {
+        return {};
     }
-
-    bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-    {
-        if (data == nullptr) {
-            return false;
-        }
-
-        // initialize
-        data_ = data;
-        size_ = size;
-        pos = 0;
-
-        // get data
-        uint32_t screenId = GetData<uint32_t>();
-        void* data1 = static_cast<void*>(GetStringFromData(STR_LEN).data());
-        void* data2 = static_cast<void*>(GetStringFromData(STR_LEN).data());
-
-        // test
-        OutputPtr outputptr = HdiOutput::CreateHdiOutput(screenId);
-        outputptr->Init();
-        std::vector<LayerInfoPtr> layerInfos;
-        LayerInfoPtr layerInfoptr = HdiLayerInfo::CreateHdiLayerInfo();
-        sptr<IConsumerSurface> cSurface = IConsumerSurface::Create();
-        layerInfoptr->SetSurface(cSurface);
-        layerInfos.push_back(layerInfoptr);
-        outputptr->SetLayerInfo(layerInfos);
-
-        HdiBackend* hdiBackend_ = HdiBackend::GetInstance();
-        auto onScreenHotplugFunc = [](OutputPtr &, bool, void*) -> void {};
-        auto onPrepareCompleteFunc = [](sptr<Surface> &, const struct PrepareCompleteParam &, void*) -> void {};
-        hdiBackend_->RegScreenHotplug(onScreenHotplugFunc, data1);
-        hdiBackend_->RegPrepareComplete(onPrepareCompleteFunc, data2);
-        hdiBackend_->Repaint(outputptr);
-
-        return true;
-    }
+    pos += objectSize;
+    return object;
 }
+
+/*
+ * get a string from data_
+ */
+std::string GetStringFromData(int strlen)
+{
+    char cstr[strlen];
+    cstr[strlen - 1] = '\0';
+    for (int i = 0; i < strlen - 1; i++) {
+        cstr[i] = GetData<char>();
+    }
+    std::string str(cstr);
+    return str;
+}
+
+bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
+{
+    if (data == nullptr) {
+        return false;
+    }
+
+    // initialize
+    data_ = data;
+    size_ = size;
+    pos = 0;
+
+    // get data
+    uint32_t screenId = GetData<uint32_t>();
+    void* data1 = static_cast<void*>(GetStringFromData(STR_LEN).data());
+    void* data2 = static_cast<void*>(GetStringFromData(STR_LEN).data());
+
+    // test
+    OutputPtr outputptr = HdiOutput::CreateHdiOutput(screenId);
+    outputptr->Init();
+    std::vector<LayerInfoPtr> layerInfos;
+    LayerInfoPtr layerInfoptr = HdiLayerInfo::CreateHdiLayerInfo();
+    sptr<IConsumerSurface> cSurface = IConsumerSurface::Create();
+    layerInfoptr->SetSurface(cSurface);
+    layerInfos.push_back(layerInfoptr);
+    outputptr->SetLayerInfo(layerInfos);
+
+    HdiBackend* hdiBackend_ = HdiBackend::GetInstance();
+    auto onScreenHotplugFunc = [](OutputPtr&, bool, void*) -> void {};
+    auto onPrepareCompleteFunc = [](sptr<Surface>&, const struct PrepareCompleteParam&, void*) -> void {};
+    hdiBackend_->RegScreenHotplug(onScreenHotplugFunc, data1);
+    hdiBackend_->RegPrepareComplete(onPrepareCompleteFunc, data2);
+    hdiBackend_->Repaint(outputptr);
+
+    return true;
+}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -107,4 +107,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }
-

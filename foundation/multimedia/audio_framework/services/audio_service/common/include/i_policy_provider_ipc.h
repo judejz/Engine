@@ -29,20 +29,20 @@ namespace OHOS {
 namespace AudioStandard {
 class IPolicyProviderIpc : public IPolicyProvider, public IRemoteBroker {
 public:
-    virtual ~IPolicyProviderIpc() = default;
+  virtual ~IPolicyProviderIpc() = default;
 
-    // IPC code.
-    enum IPolicyProviderMsg : uint32_t {
-        GET_DEVICE_INFO = 0,
-        INIT_VOLUME_MAP,
-        SET_WAKEUP_ADUIO_CAPTURER,
-        SET_AUDIO_CAPTURER,
-        REMOVE_WAKEUP_CAPUTER,
-        IS_ABS_VOLUME_SUPPORTED,
-        POLICY_PROVIDER_MAX_MSG,
-    };
+  // IPC code.
+  enum IPolicyProviderMsg : uint32_t {
+    GET_DEVICE_INFO = 0,
+    INIT_VOLUME_MAP,
+    SET_WAKEUP_ADUIO_CAPTURER,
+    SET_AUDIO_CAPTURER,
+    REMOVE_WAKEUP_CAPUTER,
+    IS_ABS_VOLUME_SUPPORTED,
+    POLICY_PROVIDER_MAX_MSG,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IPolicyProviderIpc");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IPolicyProviderIpc");
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -24,30 +24,30 @@
 namespace OHOS::NetStack::Fetch {
 class FetchResponse final {
 public:
-    FetchResponse();
+  FetchResponse();
 
-    void AppendData(const void *data, size_t length);
+  void AppendData(const void *data, size_t length);
 
-    void AppendRawHeader(const void *data, size_t length);
+  void AppendRawHeader(const void *data, size_t length);
 
-    void SetResponseCode(uint32_t responseCode);
+  void SetResponseCode(uint32_t responseCode);
 
-    void ParseHeaders();
+  void ParseHeaders();
 
-    [[nodiscard]] const std::string &GetData() const;
+  [[nodiscard]] const std::string &GetData() const;
 
-    [[nodiscard]] uint32_t GetResponseCode() const;
+  [[nodiscard]] uint32_t GetResponseCode() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+  [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
 
 private:
-    std::string data_;
+  std::string data_;
 
-    std::string rawHeader_;
+  std::string rawHeader_;
 
-    uint32_t responseCode_;
+  uint32_t responseCode_;
 
-    std::map<std::string, std::string> header_;
+  std::map<std::string, std::string> header_;
 };
 } // namespace OHOS::NetStack::Fetch
 

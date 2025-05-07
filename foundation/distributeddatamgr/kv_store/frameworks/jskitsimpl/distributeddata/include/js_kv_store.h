@@ -14,100 +14,114 @@
  */
 #ifndef OHOS_KV_STORE_H
 #define OHOS_KV_STORE_H
-#include <mutex>
-#include <memory>
+#include "js_kv_manager.h"
+#include "js_observer.h"
 #include "napi_queue.h"
 #include "single_kvstore.h"
 #include "uv_queue.h"
-#include "js_observer.h"
-#include "js_kv_manager.h"
+#include <memory>
+#include <mutex>
 
 namespace OHOS::DistributedData {
 enum {
-    /* exported js SubscribeType  is (DistributedKv::SubscribeType-1) */
-    SUBSCRIBE_LOCAL = 0,        /* i.e. SubscribeType::SUBSCRIBE_TYPE_LOCAL-1  */
-    SUBSCRIBE_REMOTE = 1,       /* i.e. SubscribeType::SUBSCRIBE_TYPE_REMOTE-1 */
-    SUBSCRIBE_LOCAL_REMOTE = 2, /* i.e. SubscribeType::SUBSCRIBE_TYPE_ALL-1   */
-    SUBSCRIBE_COUNT = 3
+  /* exported js SubscribeType  is (DistributedKv::SubscribeType-1) */
+  SUBSCRIBE_LOCAL = 0,        /* i.e. SubscribeType::SUBSCRIBE_TYPE_LOCAL-1  */
+  SUBSCRIBE_REMOTE = 1,       /* i.e. SubscribeType::SUBSCRIBE_TYPE_REMOTE-1 */
+  SUBSCRIBE_LOCAL_REMOTE = 2, /* i.e. SubscribeType::SUBSCRIBE_TYPE_ALL-1   */
+  SUBSCRIBE_COUNT = 3
 };
 /* [NOTES]
- *    OHOS::DistributedData::JsKVStore is NOT related to DistributedKv::KvStore!!!
- *    OHOS::DistributedData::JsKVStore is wrapped for DistributedKv::SingleKvStore...
+ *    OHOS::DistributedData::JsKVStore is NOT related to
+ * DistributedKv::KvStore!!! OHOS::DistributedData::JsKVStore is wrapped for
+ * DistributedKv::SingleKvStore...
  */
 class JsKVStore {
 public:
-    explicit JsKVStore(const std::string& storeId);
-    virtual ~JsKVStore();
+  explicit JsKVStore(const std::string &storeId);
+  virtual ~JsKVStore();
 
-    void SetNative(std::shared_ptr<DistributedKv::SingleKvStore>& kvStore);
-    void SetSchemaInfo(bool isSchemaStore);
-    void SetUvQueue(std::shared_ptr<UvQueue> uvQueue);
-    std::shared_ptr<DistributedKv::SingleKvStore>& GetNative();
-    void SetContextParam(std::shared_ptr<ContextParam> param);
-    static bool IsInstanceOf(napi_env env, napi_value obj, const std::string& storeId, napi_value constructor);
+  void SetNative(std::shared_ptr<DistributedKv::SingleKvStore> &kvStore);
+  void SetSchemaInfo(bool isSchemaStore);
+  void SetUvQueue(std::shared_ptr<UvQueue> uvQueue);
+  std::shared_ptr<DistributedKv::SingleKvStore> &GetNative();
+  void SetContextParam(std::shared_ptr<ContextParam> param);
+  static bool IsInstanceOf(napi_env env, napi_value obj,
+                           const std::string &storeId, napi_value constructor);
 
-    /* public static members */
-    static napi_value Put(napi_env env, napi_callback_info info);
-    static napi_value Delete(napi_env env, napi_callback_info info);
-    static napi_value OnEvent(napi_env env, napi_callback_info info);
-    static napi_value OffEvent(napi_env env, napi_callback_info info);
-    static napi_value PutBatch(napi_env env, napi_callback_info info);
-    static napi_value DeleteBatch(napi_env env, napi_callback_info info);
-    static napi_value StartTransaction(napi_env env, napi_callback_info info);
-    static napi_value Commit(napi_env env, napi_callback_info info);
-    static napi_value Rollback(napi_env env, napi_callback_info info);
-    static napi_value EnableSync(napi_env env, napi_callback_info info);
-    static napi_value SetSyncRange(napi_env env, napi_callback_info info);
+  /* public static members */
+  static napi_value Put(napi_env env, napi_callback_info info);
+  static napi_value Delete(napi_env env, napi_callback_info info);
+  static napi_value OnEvent(napi_env env, napi_callback_info info);
+  static napi_value OffEvent(napi_env env, napi_callback_info info);
+  static napi_value PutBatch(napi_env env, napi_callback_info info);
+  static napi_value DeleteBatch(napi_env env, napi_callback_info info);
+  static napi_value StartTransaction(napi_env env, napi_callback_info info);
+  static napi_value Commit(napi_env env, napi_callback_info info);
+  static napi_value Rollback(napi_env env, napi_callback_info info);
+  static napi_value EnableSync(napi_env env, napi_callback_info info);
+  static napi_value SetSyncRange(napi_env env, napi_callback_info info);
 
 protected:
-    bool IsSchemaStore() const;
+  bool IsSchemaStore() const;
+
 private:
-    class DataObserver : public DistributedKv::KvStoreObserver, public JSObserver {
-    public:
-        DataObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback, bool schema)
-            : JSObserver(uvQueue, callback), isSchema_(schema){};
-        virtual ~DataObserver() = default;
-        void OnChange(const DistributedKv::ChangeNotification& notification) override;
+  class DataObserver : public DistributedKv::KvStoreObserver,
+                       public JSObserver {
+  public:
+    DataObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback,
+                 bool schema)
+        : JSObserver(uvQueue, callback), isSchema_(schema){};
+    virtual ~DataObserver() = default;
+    void
+    OnChange(const DistributedKv::ChangeNotification &notification) override;
 
-    private:
-        bool isSchema_ = false;
-    };
+  private:
+    bool isSchema_ = false;
+  };
 
-    class SyncObserver : public DistributedKv::KvStoreSyncCallback, public JSObserver {
-    public:
-        SyncObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback) : JSObserver(uvQueue, callback) {};
-        virtual ~SyncObserver() = default;
-        void SyncCompleted(const std::map<std::string, DistributedKv::Status>& results) override;
-    };
+  class SyncObserver : public DistributedKv::KvStoreSyncCallback,
+                       public JSObserver {
+  public:
+    SyncObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback)
+        : JSObserver(uvQueue, callback){};
+    virtual ~SyncObserver() = default;
+    void SyncCompleted(
+        const std::map<std::string, DistributedKv::Status> &results) override;
+  };
 
-    /* private static members */
-    static void OnDataChange(napi_env env, size_t argc, napi_value* argv, std::shared_ptr<ContextBase> ctxt);
-    static void OffDataChange(napi_env env, size_t argc, napi_value* argv, std::shared_ptr<ContextBase> ctxt);
+  /* private static members */
+  static void OnDataChange(napi_env env, size_t argc, napi_value *argv,
+                           std::shared_ptr<ContextBase> ctxt);
+  static void OffDataChange(napi_env env, size_t argc, napi_value *argv,
+                            std::shared_ptr<ContextBase> ctxt);
 
-    static void OnSyncComplete(napi_env env, size_t argc, napi_value* argv, std::shared_ptr<ContextBase> ctxt);
-    static void OffSyncComplete(napi_env env, size_t argc, napi_value* argv, std::shared_ptr<ContextBase> ctxt);
+  static void OnSyncComplete(napi_env env, size_t argc, napi_value *argv,
+                             std::shared_ptr<ContextBase> ctxt);
+  static void OffSyncComplete(napi_env env, size_t argc, napi_value *argv,
+                              std::shared_ptr<ContextBase> ctxt);
 
-    /* private non-static members */
-    napi_status Subscribe(uint8_t type, std::shared_ptr<DataObserver> observer);
-    napi_status UnSubscribe(uint8_t type, std::shared_ptr<DataObserver> observer);
+  /* private non-static members */
+  napi_status Subscribe(uint8_t type, std::shared_ptr<DataObserver> observer);
+  napi_status UnSubscribe(uint8_t type, std::shared_ptr<DataObserver> observer);
 
-    napi_status RegisterSyncCallback(std::shared_ptr<SyncObserver> sync);
-    napi_status UnRegisterSyncCallback();
+  napi_status RegisterSyncCallback(std::shared_ptr<SyncObserver> sync);
+  napi_status UnRegisterSyncCallback();
 
-    /* private non-static members */
-    std::shared_ptr<DistributedKv::SingleKvStore> kvStore_ = nullptr;
-    std::string storeId_;
-    std::shared_ptr<ContextParam> param_ = nullptr;
-    bool isSchemaStore_ = false;
+  /* private non-static members */
+  std::shared_ptr<DistributedKv::SingleKvStore> kvStore_ = nullptr;
+  std::string storeId_;
+  std::shared_ptr<ContextParam> param_ = nullptr;
+  bool isSchemaStore_ = false;
 
-    using Exec = std::function<void(napi_env, size_t, napi_value*, std::shared_ptr<ContextBase>)>;
-    static std::map<std::string, Exec> onEventHandlers_;
-    static std::map<std::string, Exec> offEventHandlers_;
+  using Exec = std::function<void(napi_env, size_t, napi_value *,
+                                  std::shared_ptr<ContextBase>)>;
+  static std::map<std::string, Exec> onEventHandlers_;
+  static std::map<std::string, Exec> offEventHandlers_;
 
-    std::list<std::shared_ptr<SyncObserver>> syncObservers_;
-    std::mutex listMutex_ {};
-    std::list<std::shared_ptr<DataObserver>> dataObserver_[SUBSCRIBE_COUNT];
-    std::shared_ptr<UvQueue> uvQueue_;
+  std::list<std::shared_ptr<SyncObserver>> syncObservers_;
+  std::mutex listMutex_{};
+  std::list<std::shared_ptr<DataObserver>> dataObserver_[SUBSCRIBE_COUNT];
+  std::shared_ptr<UvQueue> uvQueue_;
 };
 } // namespace OHOS::DistributedData
 #endif // OHOS_KV_STORE_H

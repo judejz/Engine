@@ -15,18 +15,17 @@
 
 #include "adapter/preview/entrance/editing/text_input_client_mgr.h"
 
-#include "base/utils/string_utils.h"
+#include "adapter/preview/entrance/editing/text_input_impl.h"
 #include "base/memory/ace_type.h"
+#include "base/utils/string_utils.h"
 #include "core/common/ime/constant.h"
-#include "core/common/ime/text_selection.h"
 #include "core/common/ime/text_editing_value.h"
 #include "core/common/ime/text_input_proxy.h"
-#include "adapter/preview/entrance/editing/text_input_impl.h"
+#include "core/common/ime/text_selection.h"
 
 namespace OHOS::Ace::Platform {
 
-TextInputClientMgr::TextInputClientMgr() : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr)
-{}
+TextInputClientMgr::TextInputClientMgr() : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr) {}
 
 TextInputClientMgr::~TextInputClientMgr() = default;
 
@@ -60,7 +59,7 @@ bool TextInputClientMgr::AddCharacter(const wchar_t wideChar)
     std::wstring appendElement(1, wideChar);
     auto textEditingValue = std::make_shared<TextEditingValue>();
     textEditingValue->text = textEditingValue_.GetBeforeSelection() + StringUtils::ToString(appendElement) +
-        textEditingValue_.GetAfterSelection();
+                             textEditingValue_.GetAfterSelection();
     textEditingValue->UpdateSelection(std::max(textEditingValue_.selection.GetStart(), 0) + appendElement.length());
     SetTextEditingValue(*textEditingValue);
     return UpdateEditingValue(textEditingValue);

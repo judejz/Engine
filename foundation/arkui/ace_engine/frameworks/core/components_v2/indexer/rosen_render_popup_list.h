@@ -32,7 +32,6 @@ public:
     void Paint(RenderContext& context, const Offset& offset) override;
 
 private:
-
     ACE_DISALLOW_COPY_AND_MOVE(RosenRenderPopupList);
 };
 

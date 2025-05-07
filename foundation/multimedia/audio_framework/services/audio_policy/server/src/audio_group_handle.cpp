@@ -16,34 +16,31 @@
 #define LOG_TAG "AudioGroupHandle"
 #endif
 
-#include "audio_policy_log.h"
 #include "audio_group_handle.h"
-
+#include "audio_policy_log.h"
 
 namespace OHOS {
 namespace AudioStandard {
-AudioGroupHandle::~AudioGroupHandle()
-{
-    AUDIO_DEBUG_LOG("~AudioGroupHandle()");
+AudioGroupHandle::~AudioGroupHandle() {
+  AUDIO_DEBUG_LOG("~AudioGroupHandle()");
 }
 
-int32_t AudioGroupHandle::GetNextId(GroupType type)
-{
-    CheckId(type);
-    if (type == GroupType::VOLUME_TYPE) {
-        return ++currentVolumeId_;
-    } else {
-        return ++currentInterruptId_;
-    }
+int32_t AudioGroupHandle::GetNextId(GroupType type) {
+  CheckId(type);
+  if (type == GroupType::VOLUME_TYPE) {
+    return ++currentVolumeId_;
+  } else {
+    return ++currentInterruptId_;
+  }
 }
 
-void AudioGroupHandle::CheckId(GroupType type)
-{
-    if (type == GroupType::VOLUME_TYPE && currentVolumeId_ == MAX_ID) {
-        currentVolumeId_ = 0;
-    } else if (type == GroupType::INTERRUPT_TYPE && currentInterruptId_ == MAX_ID) {
-        currentInterruptId_ = 0;
-    }
+void AudioGroupHandle::CheckId(GroupType type) {
+  if (type == GroupType::VOLUME_TYPE && currentVolumeId_ == MAX_ID) {
+    currentVolumeId_ = 0;
+  } else if (type == GroupType::INTERRUPT_TYPE &&
+             currentInterruptId_ == MAX_ID) {
+    currentInterruptId_ = 0;
+  }
 }
 } // namespace AudioStandard
 } // namespace OHOS

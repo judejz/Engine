@@ -20,12 +20,13 @@
 
 namespace OHOS {
 namespace DistributedKv {
-class API_EXPORT KvStoreClientDeathObserver : public KvStoreClientDeathObserverStub {
+class API_EXPORT KvStoreClientDeathObserver
+    : public KvStoreClientDeathObserverStub {
 public:
-    KvStoreClientDeathObserver();
+  KvStoreClientDeathObserver();
 
-    virtual ~KvStoreClientDeathObserver();
+  virtual ~KvStoreClientDeathObserver();
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_CLIENT_DEATH_OBSERVER_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_CLIENT_DEATH_OBSERVER_H

@@ -20,13 +20,14 @@
 #include <string>
 
 namespace OHOS::Plugin::Request {
-using UploadCallback = std::function<void(int64_t taskId, const std::string &type, const std::string &params)>;
+using UploadCallback = std::function<void(
+    int64_t taskId, const std::string &type, const std::string &params)>;
 class IUploadProxy {
 public:
-    virtual ~IUploadProxy() = default;
-    virtual bool Start(UploadCallback callback) = 0;
-    virtual bool Remove() = 0;
-    virtual bool Stop() = 0;
+  virtual ~IUploadProxy() = default;
+  virtual bool Start(UploadCallback callback) = 0;
+  virtual bool Remove() = 0;
+  virtual bool Stop() = 0;
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_UPLOAD_PROXY_H

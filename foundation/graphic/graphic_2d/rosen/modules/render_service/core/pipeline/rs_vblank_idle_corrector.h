@@ -17,7 +17,6 @@
 #define RS_VBLANK_IDLE_CORRECTOR_H
 
 #include <memory>
-
 #include <screen_manager/screen_types.h>
 
 namespace OHOS {
@@ -29,6 +28,7 @@ public:
 
     void SetScreenVBlankIdle(ScreenId id);
     void ProcessScreenConstraint(uint64_t timestamp, uint64_t constraintRelativeTime);
+
 private:
     int32_t idleFrameCount_ = 0;
     ScreenId currIdleScreenId_ = 0;

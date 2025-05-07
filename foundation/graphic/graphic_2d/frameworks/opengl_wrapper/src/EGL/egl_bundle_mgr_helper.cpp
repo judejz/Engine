@@ -35,19 +35,18 @@ sptr<IBundleMgr> EGLBundleMgrHelper::Connect()
     std::lock_guard<std::mutex> lock(mutex_);
     if (bundleMgr_ == nullptr) {
         sptr<ISystemAbilityManager> systemAbilityManager =
-                SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+            SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
         if (systemAbilityManager == nullptr) {
             WLOGE("Failed to get system ability manager.");
             return nullptr;
         }
-        sptr<IRemoteObject> remoteObject_ = systemAbilityManager->GetSystemAbility(
-            BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+        sptr<IRemoteObject> remoteObject_ = systemAbilityManager->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
         if (remoteObject_ == nullptr || (bundleMgr_ = iface_cast<IBundleMgr>(remoteObject_)) == nullptr) {
             WLOGE("Failed to get bundle mgr service remote object");
             return nullptr;
         }
         std::weak_ptr<EGLBundleMgrHelper> weakPtr = shared_from_this();
-        auto deathCallback = [weakPtr](const wptr<IRemoteObject> &object) {
+        auto deathCallback = [weakPtr](const wptr<IRemoteObject>& object) {
             auto sharedPtr = weakPtr.lock();
             if (sharedPtr == nullptr) {
                 WLOGE("Bundle helper instance is nullptr");
@@ -55,7 +54,7 @@ sptr<IBundleMgr> EGLBundleMgrHelper::Connect()
             }
             sharedPtr->OnDeath();
         };
-        deathRecipient_ = new(std::nothrow) EGLBundleMgrServiceDeathRecipient(deathCallback);
+        deathRecipient_ = new (std::nothrow) EGLBundleMgrServiceDeathRecipient(deathCallback);
         if (deathRecipient_ == nullptr) {
             WLOGE("Failed to create death recipient ptr deathRecipient_!");
             return nullptr;
@@ -79,7 +78,7 @@ void EGLBundleMgrHelper::OnDeath()
     bundleMgr_ = nullptr;
 }
 
-ErrCode EGLBundleMgrHelper::GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag flags, BundleInfo &bundleInfo)
+ErrCode EGLBundleMgrHelper::GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag flags, BundleInfo& bundleInfo)
 {
     WLOGD("Call EGLBundleMgrHealper::GetBundleInfoForSelf.");
     auto bundleMgr = Connect();
@@ -92,7 +91,8 @@ ErrCode EGLBundleMgrHelper::GetBundleInfoForSelf(AppExecFwk::GetBundleInfoFlag f
 
 EGLBundleMgrServiceDeathRecipient::EGLBundleMgrServiceDeathRecipient(
     const std::function<void(const wptr<IRemoteObject>& object)>& deathCallback)
-    : deathCallback_(deathCallback) {}
+    : deathCallback_(deathCallback)
+{}
 
 void EGLBundleMgrServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& object)
 {
@@ -101,5 +101,5 @@ void EGLBundleMgrServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& 
     }
 }
 
-}
-}
+} // namespace AppExecFwk
+} // namespace OHOS

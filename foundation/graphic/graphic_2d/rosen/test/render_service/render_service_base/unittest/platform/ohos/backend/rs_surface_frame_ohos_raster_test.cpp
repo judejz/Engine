@@ -16,9 +16,10 @@
 #include <gtest/gtest.h>
 
 #include "buffer_handle.h"
-#include "render_context/render_context.h"
-#include "platform/ohos/backend/rs_surface_frame_ohos_raster.h"
 #include "surface_buffer_impl.h"
+
+#include "platform/ohos/backend/rs_surface_frame_ohos_raster.h"
+#include "render_context/render_context.h"
 
 using namespace testing;
 using namespace testing::ext;

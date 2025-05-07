@@ -14,7 +14,6 @@
  */
 
 #include <gtest/gtest.h>
-
 #include <if_system_ability_manager.h>
 #include <iremote_stub.h>
 #include <iservice_registry.h>
@@ -22,10 +21,11 @@
 #include <system_ability_definition.h>
 #include <unistd.h>
 
-#include "platform/ohos/rs_render_service_connection_proxy.h"
+#include "iconsumer_surface.h"
+
 #include "command/rs_animation_command.h"
 #include "command/rs_node_showing_command.h"
-#include "iconsumer_surface.h"
+#include "platform/ohos/rs_render_service_connection_proxy.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -205,8 +205,7 @@ HWTEST_F(RSRenderServiceConnectionProxyTest, CreateVirtualScreen, TestSize.Level
     ScreenId mirrorId = 1;
     int32_t flags = 1;
     std::vector<NodeId> whiteList;
-    EXPECT_EQ(proxy->CreateVirtualScreen(name, width, height, surface, mirrorId, flags, whiteList),
-        INVALID_SCREEN_ID);
+    EXPECT_EQ(proxy->CreateVirtualScreen(name, width, height, surface, mirrorId, flags, whiteList), INVALID_SCREEN_ID);
 }
 
 /**
@@ -882,7 +881,7 @@ HWTEST_F(RSRenderServiceConnectionProxyTest, GetActiveDirtyRegionInfo, TestSize.
     NodeId id = 0;
     std::string windowName = "Test";
     RectI rectI(0, 0, 0, 0);
-    std::vector<RectI> rectIs = {rectI};
+    std::vector<RectI> rectIs = { rectI };
     GpuDirtyRegionCollection::GetInstance().UpdateActiveDirtyInfoForDFX(id, windowName, rectIs);
     ASSERT_EQ(proxy->GetActiveDirtyRegionInfo().size(), 0);
 }
@@ -922,8 +921,8 @@ HWTEST_F(RSRenderServiceConnectionProxyTest, GetHwcDisabledReasonInfo, TestSize.
 {
     NodeId id = 0;
     std::string nodeName = "Test";
-    HwcDisabledReasonCollection::GetInstance().UpdateHwcDisabledReasonForDFX(id,
-        HwcDisabledReasons::DISABLED_BY_SRC_PIXEL, nodeName);
+    HwcDisabledReasonCollection::GetInstance().UpdateHwcDisabledReasonForDFX(
+        id, HwcDisabledReasons::DISABLED_BY_SRC_PIXEL, nodeName);
     ASSERT_EQ(proxy->GetHwcDisabledReasonInfo().size(), 0);
 }
 

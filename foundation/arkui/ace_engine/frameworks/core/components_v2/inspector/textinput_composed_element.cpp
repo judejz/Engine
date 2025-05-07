@@ -103,7 +103,7 @@ std::string TextInputComposedElement::GetPlaceholderFont() const
     auto render = GetRenderTextField();
     auto jsonValue = JsonUtil::Create(true);
     if (render) {
-        auto  placeHoldStyle = render->GetPlaceHoldStyle();
+        auto placeHoldStyle = render->GetPlaceHoldStyle();
         jsonValue->Put("size", placeHoldStyle.GetFontSize().ToString().c_str());
         auto weight = placeHoldStyle.GetFontWeight();
         if (weight == FontWeight::W100) {
@@ -167,37 +167,35 @@ std::string TextInputComposedElement::GetTextInputFontSize() const
 std::string TextInputComposedElement::GetTextInputFontStyle() const
 {
     auto render = GetRenderTextField();
-    auto fontStyle =
-        render ? render->GetEditingStyle().GetFontStyle() : FontStyle::NORMAL;
+    auto fontStyle = render ? render->GetEditingStyle().GetFontStyle() : FontStyle::NORMAL;
     return ConvertWrapFontStyleToStirng(fontStyle);
 }
 
 std::string TextInputComposedElement::GetTextInputFontWeight() const
 {
     auto render = GetRenderTextField();
-    auto weight =
-        render ? render->GetEditingStyle().GetFontWeight() : FontWeight::NORMAL;
+    auto weight = render ? render->GetEditingStyle().GetFontWeight() : FontWeight::NORMAL;
     if (weight == FontWeight::W100) {
-            return "100";
-        } else if (weight == FontWeight::W200) {
-            return "200";
-        } else if (weight == FontWeight::W300) {
-            return "300";
-        } else if (weight == FontWeight::W400) {
-            return "400";
-        } else if (weight == FontWeight::W500) {
-            return "500";
-        } else if (weight == FontWeight::W600) {
-            return "600";
-        } else if (weight == FontWeight::W700) {
-            return "700";
-        } else if (weight == FontWeight::W800) {
-            return "800";
-        } else if (weight == FontWeight::W900) {
-            return "900";
-        } else {
-            return ConvertWrapFontWeightToStirng(weight);
-        }
+        return "100";
+    } else if (weight == FontWeight::W200) {
+        return "200";
+    } else if (weight == FontWeight::W300) {
+        return "300";
+    } else if (weight == FontWeight::W400) {
+        return "400";
+    } else if (weight == FontWeight::W500) {
+        return "500";
+    } else if (weight == FontWeight::W600) {
+        return "600";
+    } else if (weight == FontWeight::W700) {
+        return "700";
+    } else if (weight == FontWeight::W800) {
+        return "800";
+    } else if (weight == FontWeight::W900) {
+        return "900";
+    } else {
+        return ConvertWrapFontWeightToStirng(weight);
+    }
 }
 
 std::string TextInputComposedElement::GetTextInputFontFamily() const

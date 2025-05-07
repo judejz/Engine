@@ -33,8 +33,8 @@ public:
 
     FrameRateRange(int min, int max, int preferred) : min_(min), max_(max), preferred_(preferred) {}
 
-    FrameRateRange(int min, int max, int preferred, int type) : min_(min), max_(max),
-        preferred_(preferred), type_(type) {}
+    FrameRateRange(int min, int max, int preferred, int type) : min_(min), max_(max), preferred_(preferred), type_(type)
+    {}
 
     bool IsZero() const
     {
@@ -43,8 +43,8 @@ public:
 
     bool IsValid() const
     {
-        return !this->IsZero() && this->min_ <= this->preferred_ && this->preferred_ <= this->max_ &&
-            this->min_ >= 0 && this->max_ <= RANGE_MAX_REFRESHRATE;
+        return !this->IsZero() && this->min_ <= this->preferred_ && this->preferred_ <= this->max_ && this->min_ >= 0 &&
+               this->max_ <= RANGE_MAX_REFRESHRATE;
     }
 
     bool IsDynamic() const
@@ -104,14 +104,14 @@ public:
 
     bool operator==(const FrameRateRange& other) const
     {
-        return this->min_ == other.min_ && this->max_ == other.max_ &&
-            this->preferred_ == other.preferred_ && this->type_ == other.type_;
+        return this->min_ == other.min_ && this->max_ == other.max_ && this->preferred_ == other.preferred_ &&
+               this->type_ == other.type_;
     }
 
     bool operator!=(const FrameRateRange& other) const
     {
-        return this->min_ != other.min_ || this->max_ != other.max_ ||
-            this->preferred_ != other.preferred_ || this->type_ != other.type_;
+        return this->min_ != other.min_ || this->max_ != other.max_ || this->preferred_ != other.preferred_ ||
+               this->type_ != other.type_;
     }
 
     int min_ = 0;

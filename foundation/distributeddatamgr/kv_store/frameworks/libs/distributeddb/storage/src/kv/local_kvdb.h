@@ -21,10 +21,10 @@
 namespace DistributedDB {
 class LocalKvDB : public GenericKvDB {
 public:
-    LocalKvDB() = default;
-    ~LocalKvDB() override {}
+  LocalKvDB() = default;
+  ~LocalKvDB() override {}
 
-    DISABLE_COPY_ASSIGN_MOVE(LocalKvDB);
+  DISABLE_COPY_ASSIGN_MOVE(LocalKvDB);
 };
 } // namespace DistributedDB
 

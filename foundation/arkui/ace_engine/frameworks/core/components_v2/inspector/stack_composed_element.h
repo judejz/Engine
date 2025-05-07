@@ -46,6 +46,7 @@ public:
     {
         return GetContentElement<StackElement>(StackElement::TypeId());
     }
+
 private:
     RefPtr<RenderStack> GetRenderStack() const;
 };

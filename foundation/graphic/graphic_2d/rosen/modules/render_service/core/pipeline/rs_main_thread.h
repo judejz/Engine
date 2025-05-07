@@ -219,7 +219,7 @@ public:
     void SetAppWindowNum(uint32_t num);
     bool SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes);
     SystemAnimatedScenes GetSystemAnimatedScenes();
-    void ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool flag);
+    void ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool flag);
     void SetIsCachedSurfaceUpdated(bool isCachedSurfaceUpdated);
     pid_t GetDesktopPidForRotationScene() const;
     void SetForceUpdateUniRenderFlag(bool flag)
@@ -300,7 +300,10 @@ public:
     void SetSurfaceCapProcFinished(bool flag);
 
     bool GetParallelCompositionEnabled();
-    std::shared_ptr<HgmFrameRateManager> GetFrameRateMgr() { return frameRateMgr_; };
+    std::shared_ptr<HgmFrameRateManager> GetFrameRateMgr()
+    {
+        return frameRateMgr_;
+    };
     void SetFrameIsRender(bool isRender);
     const std::vector<std::shared_ptr<RSSurfaceRenderNode>>& GetSelfDrawingNodes() const;
 
@@ -357,8 +360,8 @@ public:
     }
 
 private:
-    using TransactionDataIndexMap = std::unordered_map<pid_t,
-        std::pair<uint64_t, std::vector<std::unique_ptr<RSTransactionData>>>>;
+    using TransactionDataIndexMap =
+        std::unordered_map<pid_t, std::pair<uint64_t, std::vector<std::unique_ptr<RSTransactionData>>>>;
 
     RSMainThread();
     ~RSMainThread() noexcept;
@@ -385,8 +388,8 @@ private:
         std::vector<RSBaseRenderNode::SharedPtr>& curAllSurfaces, VisibleData& dstCurVisVec,
         std::map<NodeId, RSVisibleLevel>& dstPidVisMap);
     void CalcOcclusion();
-    void SetVSyncRateByVisibleLevel(std::map<NodeId, RSVisibleLevel>& pidVisMap,
-        std::vector<RSBaseRenderNode::SharedPtr>& curAllSurfaces);
+    void SetVSyncRateByVisibleLevel(
+        std::map<NodeId, RSVisibleLevel>& pidVisMap, std::vector<RSBaseRenderNode::SharedPtr>& curAllSurfaces);
     void SetUniVSyncRateByVisibleLevel(const std::shared_ptr<RSUniRenderVisitor>& visitor);
     void NotifyVSyncRates(const std::map<NodeId, RSVisibleLevel>& vSyncRates);
     void CallbackToWMS(VisibleData& curVisVec);
@@ -403,7 +406,7 @@ private:
     uint32_t GetRefreshRate() const;
     uint32_t GetDynamicRefreshRate() const;
     void SkipCommandByNodeId(std::vector<std::unique_ptr<RSTransactionData>>& transactionVec, pid_t pid);
-    static void OnHideNotchStatusCallback(const char *key, const char *value, void *context);
+    static void OnHideNotchStatusCallback(const char* key, const char* value, void* context);
 
     bool DoParallelComposition(std::shared_ptr<RSBaseRenderNode> rootNode);
 
@@ -443,8 +446,7 @@ private:
     void SetFocusLeashWindowId();
     void ProcessHgmFrameRate(uint64_t timestamp);
     bool IsLastFrameUIFirstEnabled(NodeId appNodeId) const;
-    RSVisibleLevel GetRegionVisibleLevel(const Occlusion::Region& curRegion,
-        const Occlusion::Region& visibleRegion);
+    RSVisibleLevel GetRegionVisibleLevel(const Occlusion::Region& curRegion, const Occlusion::Region& visibleRegion);
     void PrintCurrentStatus();
     void UpdateGpuContextCacheSize();
     void ProcessScreenHotPlugEvents();
@@ -459,10 +461,10 @@ private:
 
     bool DoDirectComposition(std::shared_ptr<RSBaseRenderNode> rootNode, bool waitForRT);
 
-    void RSJankStatsOnVsyncStart(int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady,
-                                 float onVsyncStartTimeSteadyFloat);
-    void RSJankStatsOnVsyncEnd(int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady,
-                               float onVsyncStartTimeSteadyFloat);
+    void RSJankStatsOnVsyncStart(
+        int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady, float onVsyncStartTimeSteadyFloat);
+    void RSJankStatsOnVsyncEnd(
+        int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady, float onVsyncStartTimeSteadyFloat);
     int64_t GetCurrentSystimeMs() const;
     int64_t GetCurrentSteadyTimeMs() const;
     float GetCurrentSteadyTimeMsFloat() const;
@@ -635,10 +637,11 @@ private:
     std::list<std::pair<SystemAnimatedScenes, time_t>> threeFingerScenesList_;
     bool isReduceVSyncBySystemAnimatedScenes_ = false;
     std::unordered_map<NodeId, // map<node ID, <pid, callback, partition points vector, level>>
-        std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t>> surfaceOcclusionListeners_;
+        std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>, uint8_t>>
+        surfaceOcclusionListeners_;
     std::unordered_map<NodeId, // map<node ID, <surface node, app window node>>
-        std::pair<std::shared_ptr<RSSurfaceRenderNode>, std::shared_ptr<RSSurfaceRenderNode>>> savedAppWindowNode_;
+        std::pair<std::shared_ptr<RSSurfaceRenderNode>, std::shared_ptr<RSSurfaceRenderNode>>>
+        savedAppWindowNode_;
 
     std::shared_ptr<RSAppStateListener> rsAppStateListener_;
     int32_t subscribeFailCount_ = 0;

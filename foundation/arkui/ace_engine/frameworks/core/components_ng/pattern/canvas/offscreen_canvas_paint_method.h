@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/canvas/custom_paint_paint_method.h"
 
 namespace OHOS::Ace::NG {
-using setColorFunc = std::function<void (const std::string&)>;
+using setColorFunc = std::function<void(const std::string&)>;
 
 class OffscreenCanvasPaintMethod : public CustomPaintPaintMethod {
     DECLARE_ACE_TYPE(OffscreenCanvasPaintMethod, CustomPaintPaintMethod)
@@ -54,6 +54,7 @@ public:
     {
         return bitmapSize_;
     }
+
 private:
     void InitBitmap();
     void ImageObjReady(const RefPtr<Ace::ImageObject>& imageObj) override;

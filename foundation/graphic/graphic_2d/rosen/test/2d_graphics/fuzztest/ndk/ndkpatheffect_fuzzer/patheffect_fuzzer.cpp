@@ -18,10 +18,9 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-
 #include "drawing_path_effect.h"
 #include "drawing_types.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {

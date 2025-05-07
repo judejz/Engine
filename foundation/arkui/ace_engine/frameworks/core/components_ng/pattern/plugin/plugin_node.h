@@ -33,7 +33,7 @@ public:
 
     static RefPtr<PluginNode> GetOrCreatePluginNode(
         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
-        
+
     ACE_DISALLOW_COPY_AND_MOVE(PluginNode);
 };
 } // namespace OHOS::Ace::NG

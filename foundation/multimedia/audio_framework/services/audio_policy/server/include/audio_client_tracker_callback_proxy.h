@@ -16,46 +16,52 @@
 #ifndef ST_AUDIO_CLIENT_TRACKER_CALLBACK_PROXY_H
 #define ST_AUDIO_CLIENT_TRACKER_CALLBACK_PROXY_H
 
-#include "iremote_proxy.h"
 #include "audio_stream_manager.h"
 #include "i_standard_client_tracker.h"
+#include "iremote_proxy.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class ClientTrackerCallbackListener : public AudioClientTracker {
 public:
-    explicit ClientTrackerCallbackListener(const sptr<IStandardClientTracker> &listener);
-    virtual ~ClientTrackerCallbackListener();
-    DISALLOW_COPY_AND_MOVE(ClientTrackerCallbackListener);
+  explicit ClientTrackerCallbackListener(
+      const sptr<IStandardClientTracker> &listener);
+  virtual ~ClientTrackerCallbackListener();
+  DISALLOW_COPY_AND_MOVE(ClientTrackerCallbackListener);
 
-    virtual void PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) override;
-    virtual void ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) override;
+  virtual void PausedStreamImpl(
+      const StreamSetStateEventInternal &streamSetStateEventInternal) override;
+  virtual void ResumeStreamImpl(
+      const StreamSetStateEventInternal &streamSetStateEventInternal) override;
 
-    virtual void SetLowPowerVolumeImpl(float volume) override;
-    virtual void GetLowPowerVolumeImpl(float &volume) override;
-    virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) override;
-    virtual void UnsetOffloadModeImpl() override;
-    virtual void GetSingleStreamVolumeImpl(float &volume) override;
+  virtual void SetLowPowerVolumeImpl(float volume) override;
+  virtual void GetLowPowerVolumeImpl(float &volume) override;
+  virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) override;
+  virtual void UnsetOffloadModeImpl() override;
+  virtual void GetSingleStreamVolumeImpl(float &volume) override;
 
 private:
-    sptr<IStandardClientTracker> listener_ = nullptr;
+  sptr<IStandardClientTracker> listener_ = nullptr;
 };
 
-class AudioClientTrackerCallbackProxy : public IRemoteProxy<IStandardClientTracker> {
+class AudioClientTrackerCallbackProxy
+    : public IRemoteProxy<IStandardClientTracker> {
 public:
-    explicit AudioClientTrackerCallbackProxy(const sptr<IRemoteObject> &impl);
-    virtual ~AudioClientTrackerCallbackProxy() = default;
-    virtual void PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) override;
-    virtual void ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) override;
+  explicit AudioClientTrackerCallbackProxy(const sptr<IRemoteObject> &impl);
+  virtual ~AudioClientTrackerCallbackProxy() = default;
+  virtual void PausedStreamImpl(
+      const StreamSetStateEventInternal &streamSetStateEventInternal) override;
+  virtual void ResumeStreamImpl(
+      const StreamSetStateEventInternal &streamSetStateEventInternal) override;
 
-    virtual void SetLowPowerVolumeImpl(float volume) override;
-    virtual void GetLowPowerVolumeImpl(float &volume) override;
-    virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) override;
-    virtual void UnsetOffloadModeImpl() override;
-    virtual void GetSingleStreamVolumeImpl(float &volume) override;
+  virtual void SetLowPowerVolumeImpl(float volume) override;
+  virtual void GetLowPowerVolumeImpl(float &volume) override;
+  virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) override;
+  virtual void UnsetOffloadModeImpl() override;
+  virtual void GetSingleStreamVolumeImpl(float &volume) override;
 
 private:
-    static inline BrokerDelegator<AudioClientTrackerCallbackProxy> delegator_;
+  static inline BrokerDelegator<AudioClientTrackerCallbackProxy> delegator_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

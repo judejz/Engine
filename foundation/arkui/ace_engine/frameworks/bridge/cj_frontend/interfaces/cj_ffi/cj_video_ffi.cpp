@@ -17,8 +17,9 @@
 
 #include <cinttypes>
 
-#include "base/json/json_util.h"
 #include "cj_lambda.h"
+
+#include "base/json/json_util.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
 using namespace OHOS::Ace;

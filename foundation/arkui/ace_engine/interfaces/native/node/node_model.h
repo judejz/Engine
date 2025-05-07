@@ -18,8 +18,8 @@
 
 #include <cstdint>
 #include <set>
-#include <vector>
 #include <string>
+#include <vector>
 
 #include "native_compatible.h"
 #include "native_node.h"
@@ -40,7 +40,7 @@ struct ArkUI_Node {
     void* eventListeners = nullptr;
     void* barrierOption = nullptr;
     void* guidelineOption = nullptr;
-    void* alignRuleOption = nullptr;  
+    void* alignRuleOption = nullptr;
     void* userData = nullptr;
     void* swiperIndicator = nullptr;
     int32_t linearGradientDirection = -1;
@@ -154,5 +154,5 @@ int32_t SetLengthMetricUnit(ArkUI_NodeHandle nodePtr, ArkUI_LengthMetricUnit uni
 int32_t AddNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
 int32_t RemoveNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
 void* GetParseJsMedia();
-}; // namespace OHOS::Ace::NodeModel
+};     // namespace OHOS::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_MODEL_H

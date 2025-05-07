@@ -27,7 +27,7 @@ const char ATTR_NAME_Y2[] = "y2";
 
 } // namespace
 
-void RenderSvgLine::Update(const RefPtr<Component> &component)
+void RenderSvgLine::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgLineComponent> lineComponent = AceType::DynamicCast<SvgLineComponent>(component);
     if (!lineComponent) {
@@ -49,7 +49,7 @@ void RenderSvgLine::PerformLayout()
     SetLayoutSize(layoutParam.GetMaxSize());
 }
 
-void RenderSvgLine::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgLine::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgLineComponent> lineComponent = AceType::DynamicCast<SvgLineComponent>(component);
     if (!lineComponent) {
@@ -67,8 +67,7 @@ bool RenderSvgLine::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
         return false;
     }
     std::function<void(Dimension)> callback;
-    callback = [weakLine = AceType::WeakClaim(this), attrName = svgAnimate->GetAttributeName()](
-        Dimension value) {
+    callback = [weakLine = AceType::WeakClaim(this), attrName = svgAnimate->GetAttributeName()](Dimension value) {
         auto line = weakLine.Upgrade();
         if (!line) {
             LOGE("line is null");

@@ -156,8 +156,8 @@ private:
     float innerBorderWidth_ = Dimension(0.6_vp).ConvertToPx();
     bool needPaintOuterBorder_ = false;
     bool isPaintBubble_ = false;
-    std::vector<std::vector<float>> arrowOffsetsFromClip_
-        = { {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f} };
+    std::vector<std::vector<float>> arrowOffsetsFromClip_ = { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+        { 0.0f, 0.0f } };
     float arrowWidth_ = Dimension(16.0_vp).ConvertToPx();
     float arrowHeight_ = Dimension(8.0_vp).ConvertToPx();
 

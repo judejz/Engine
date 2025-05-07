@@ -23,6 +23,7 @@ namespace OHOS::Ace::NG {
 // TextLayoutAlgorithm acts as the underlying text layout.
 class ACE_EXPORT ListLanesLayoutAlgorithm : public ListLayoutAlgorithm {
     DECLARE_ACE_TYPE(ListLanesLayoutAlgorithm, ListLayoutAlgorithm);
+
 public:
     void SwapLanesItemRange(std::map<int32_t, int32_t>& itemRange)
     {
@@ -37,8 +38,8 @@ public:
         return lanes_;
     }
 
-    float MeasureAndGetChildHeight(LayoutWrapper* layoutWrapper, int32_t childIndex,
-        bool groupLayoutAll = true) override;
+    float MeasureAndGetChildHeight(
+        LayoutWrapper* layoutWrapper, int32_t childIndex, bool groupLayoutAll = true) override;
 
     float GetChildHeight(LayoutWrapper* layoutWrapper, int32_t childIndex) override;
 
@@ -51,15 +52,15 @@ public:
     }
 
 protected:
-    void UpdateListItemConstraint(Axis axis, const OptionalSizeF& selfIdealSize,
-        LayoutConstraintF& contentConstraint) override;
+    void UpdateListItemConstraint(
+        Axis axis, const OptionalSizeF& selfIdealSize, LayoutConstraintF& contentConstraint) override;
     int32_t LayoutALineForward(
         LayoutWrapper* layoutWrapper, int32_t& currentIndex, float startPos, float& endPos) override;
     int32_t LayoutALineBackward(
         LayoutWrapper* layoutWrapper, int32_t& currentIndex, float endPos, float& startPos) override;
     float CalculateLaneCrossOffset(float crossSize, float childCrossSize) override;
-    void CalculateLanes(const RefPtr<ListLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& layoutConstraint, std::optional<float> crossSizeOptional, Axis axis) override;
+    void CalculateLanes(const RefPtr<ListLayoutProperty>& layoutProperty, const LayoutConstraintF& layoutConstraint,
+        std::optional<float> crossSizeOptional, Axis axis) override;
     int32_t GetLanesFloor(LayoutWrapper* layoutWrapper, int32_t index) override;
     int32_t GetLanesCeil(LayoutWrapper* layoutWrapper, int32_t index) override;
     void SetCacheCount(LayoutWrapper* layoutWrapper, int32_t cacheCount) override;
@@ -74,17 +75,17 @@ private:
         LayoutWrapper* layoutWrapper, int32_t& index, float& startPos, float crossSize);
     std::list<int32_t> LayoutCachedALineBackward(
         LayoutWrapper* layoutWrapper, int32_t& index, float& endPos, float crossSize);
-    void LayoutCachedALine(LayoutWrapper* layoutWrapper, std::pair<const int, ListItemInfo>& pos,
-        int32_t startIndex, float crossSize);
+    void LayoutCachedALine(
+        LayoutWrapper* layoutWrapper, std::pair<const int, ListItemInfo>& pos, int32_t startIndex, float crossSize);
     float GetLayoutCrossAxisSize(LayoutWrapper* layoutWrapper);
-    int32_t LayoutCachedForward(LayoutWrapper* layoutWrapper,
-        int32_t cacheCount, int32_t cached, int32_t& currIndex) override;
-    int32_t LayoutCachedBackward(LayoutWrapper* layoutWrapper,
-        int32_t cacheCount, int32_t cached, int32_t& currIndex) override;
+    int32_t LayoutCachedForward(
+        LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex) override;
+    int32_t LayoutCachedBackward(
+        LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex) override;
     static int32_t FindLanesStartIndex(LayoutWrapper* layoutWrapper, int32_t startIndex, int32_t index);
     static int32_t GetLazyForEachIndex(const RefPtr<FrameNode>& host);
-    void MeasureGroup(LayoutWrapper* listWrapper, const RefPtr<LayoutWrapper>& groupWrapper,
-        int32_t index, float& pos, bool forward);
+    void MeasureGroup(
+        LayoutWrapper* listWrapper, const RefPtr<LayoutWrapper>& groupWrapper, int32_t index, float& pos, bool forward);
     void MeasureItem(const RefPtr<LayoutWrapper>& itemWrapper, int32_t index, bool forward);
 
     int32_t lanes_ = 1;

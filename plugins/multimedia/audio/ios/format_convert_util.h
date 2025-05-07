@@ -23,19 +23,24 @@
 #define SEC_TO_MILLISECOND 1000
 
 struct AudioInterruption {
-    NSInteger interruptionType;
-    NSInteger interruptionReason;
-    NSInteger interruptionOption;
+  NSInteger interruptionType;
+  NSInteger interruptionReason;
+  NSInteger interruptionOption;
 };
 
-bool ConvertChannelLayoutFromOh(const OHOS::AudioStandard::AudioChannelLayout channelLayoutIn,
+bool ConvertChannelLayoutFromOh(
+    const OHOS::AudioStandard::AudioChannelLayout channelLayoutIn,
     AudioChannelLayout &channelLayoutOut);
-void ConvertStreamInfoFromOh(const OHOS::AudioStandard::AudioStreamInfo streamInfo,
+void ConvertStreamInfoFromOh(
+    const OHOS::AudioStandard::AudioStreamInfo streamInfo,
     AudioStreamBasicDescription &audioDescription);
-void ConvertDeviceTypeToOh(const AVAudioSessionPort portType, OHOS::AudioStandard::DeviceType &deviceType);
-void ConvertDeviceChangeReasonToOh(const NSInteger reason,
+void ConvertDeviceTypeToOh(const AVAudioSessionPort portType,
+                           OHOS::AudioStandard::DeviceType &deviceType);
+void ConvertDeviceChangeReasonToOh(
+    const NSInteger reason,
     OHOS::AudioStandard::AudioStreamDeviceChangeReason &changeReason);
-void ConvertInterruptEventToOh(const AudioInterruption audioInterruption,
+void ConvertInterruptEventToOh(
+    const AudioInterruption audioInterruption,
     OHOS::AudioStandard::InterruptEvent &interruptEvent);
 int32_t ConvertErrorToOh(const OSStatus status);
 

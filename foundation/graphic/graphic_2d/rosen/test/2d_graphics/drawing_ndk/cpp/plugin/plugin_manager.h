@@ -21,18 +21,20 @@
 #include <js_native_api_types.h>
 #include <string>
 #include <unordered_map>
+
 #include "my_xcomponent.h"
 
 class PluginManager {
 public:
     ~PluginManager();
-    static PluginManager *GetInstance();
-    void SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent);
-    MyXComponent *GetRender(std::string &id);
-    void ReleaseRender(std::string &id);
+    static PluginManager* GetInstance();
+    void SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent);
+    MyXComponent* GetRender(std::string& id);
+    void ReleaseRender(std::string& id);
     void Export(napi_env env, napi_value exports);
+
 private:
-    std::unordered_map<std::string, OH_NativeXComponent *> nativeXComponentMap_;
-    std::unordered_map<std::string, MyXComponent *> pluginRenderMap_;
+    std::unordered_map<std::string, OH_NativeXComponent*> nativeXComponentMap_;
+    std::unordered_map<std::string, MyXComponent*> pluginRenderMap_;
 };
 #endif // PLUGIN_MANAGER_H

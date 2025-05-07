@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "auto_launch.h"
 #include "db_common.h"
 #include "db_errno.h"
@@ -25,6 +24,7 @@
 #include "platform_specific.h"
 #include "runtime_config.h"
 #include "virtual_communicator_aggregator.h"
+#include <gtest/gtest.h>
 
 using namespace std;
 using namespace testing::ext;
@@ -32,169 +32,179 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const std::string APP_ID = "appId";
-    const std::string USER_ID = "userId";
-    const std::string STORE_ID_0 = "storeId0";
-    const std::string STORE_ID_1 = "storeId1";
-    const std::string STORE_ID_2 = "storeId2";
-    const std::string STORE_ID_3 = "storeId3";
-    const std::string STORE_ID_4 = "storeId4";
-    const std::string STORE_ID_5 = "storeId5";
-    const std::string STORE_ID_6 = "storeId6";
-    const std::string STORE_ID_7 = "storeId7";
-    const std::string STORE_ID_8 = "storeId8";
-    string g_testDir;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    VirtualCommunicatorAggregator *g_communicatorAggregator = nullptr;
+const std::string APP_ID = "appId";
+const std::string USER_ID = "userId";
+const std::string STORE_ID_0 = "storeId0";
+const std::string STORE_ID_1 = "storeId1";
+const std::string STORE_ID_2 = "storeId2";
+const std::string STORE_ID_3 = "storeId3";
+const std::string STORE_ID_4 = "storeId4";
+const std::string STORE_ID_5 = "storeId5";
+const std::string STORE_ID_6 = "storeId6";
+const std::string STORE_ID_7 = "storeId7";
+const std::string STORE_ID_8 = "storeId8";
+string g_testDir;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+VirtualCommunicatorAggregator *g_communicatorAggregator = nullptr;
 
-    const int TEST_ENABLE_CNT = 10; // 10 time
-    const int TEST_ONLINE_CNT = 200; // 10 time
-    const int WAIT_TIME = 1000; // 1000ms
-    const int LIFE_CYCLE_TIME = 5000; // 5000ms
-    const int WAIT_SHORT_TIME = 200; // 20ms
-    const Timestamp TIME_ADD = 1000; // not zero is ok
-    const std::string REMOTE_DEVICE_ID = "remote_device";
-    const std::string THIS_DEVICE = "real_device";
+const int TEST_ENABLE_CNT = 10;   // 10 time
+const int TEST_ONLINE_CNT = 200;  // 10 time
+const int WAIT_TIME = 1000;       // 1000ms
+const int LIFE_CYCLE_TIME = 5000; // 5000ms
+const int WAIT_SHORT_TIME = 200;  // 20ms
+const Timestamp TIME_ADD = 1000;  // not zero is ok
+const std::string REMOTE_DEVICE_ID = "remote_device";
+const std::string THIS_DEVICE = "real_device";
 
-    const Key KEY1{'k', 'e', 'y', '1'};
-    const Key KEY2{'k', 'e', 'y', '2'};
-    const Value VALUE1{'v', 'a', 'l', 'u', 'e', '1'};
-    const Value VALUE2{'v', 'a', 'l', 'u', 'e', '2'};
-    KvDBProperties g_propA;
-    KvDBProperties g_propB;
-    KvDBProperties g_propC;
-    KvDBProperties g_propD;
-    KvDBProperties g_propE;
-    KvDBProperties g_propF;
-    KvDBProperties g_propG;
-    KvDBProperties g_propH;
-    KvDBProperties g_propI;
-    std::string g_identifierA;
-    std::string g_identifierB;
-    std::string g_identifierC;
-    std::string g_identifierD;
-    std::string g_identifierE;
-    std::string g_identifierF;
-    std::string g_identifierG;
-    std::string g_identifierH;
-    std::string g_identifierI;
-    std::string g_dualIdentifierA;
-    std::string g_dualIdentifierB;
-    std::string g_dualIdentifierC;
-    std::string g_dualIdentifierD;
-    std::string g_dualIdentifierE;
-    std::string g_dualIdentifierF;
-    std::string g_dualIdentifierG;
-    std::string g_dualIdentifierH;
-    std::string g_dualIdentifierI;
-}
+const Key KEY1{'k', 'e', 'y', '1'};
+const Key KEY2{'k', 'e', 'y', '2'};
+const Value VALUE1{'v', 'a', 'l', 'u', 'e', '1'};
+const Value VALUE2{'v', 'a', 'l', 'u', 'e', '2'};
+KvDBProperties g_propA;
+KvDBProperties g_propB;
+KvDBProperties g_propC;
+KvDBProperties g_propD;
+KvDBProperties g_propE;
+KvDBProperties g_propF;
+KvDBProperties g_propG;
+KvDBProperties g_propH;
+KvDBProperties g_propI;
+std::string g_identifierA;
+std::string g_identifierB;
+std::string g_identifierC;
+std::string g_identifierD;
+std::string g_identifierE;
+std::string g_identifierF;
+std::string g_identifierG;
+std::string g_identifierH;
+std::string g_identifierI;
+std::string g_dualIdentifierA;
+std::string g_dualIdentifierB;
+std::string g_dualIdentifierC;
+std::string g_dualIdentifierD;
+std::string g_dualIdentifierE;
+std::string g_dualIdentifierF;
+std::string g_dualIdentifierG;
+std::string g_dualIdentifierH;
+std::string g_dualIdentifierI;
+} // namespace
 
 class DistributedDBAutoLaunchUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown() {};
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown(){};
 };
 
-void DistributedDBAutoLaunchUnitTest::SetUpTestCase(void)
-{
-    DistributedDBToolsUnitTest::TestDirInit(g_testDir);
-    g_config.dataDir = g_testDir;
-    g_mgr.SetKvStoreConfig(g_config);
+void DistributedDBAutoLaunchUnitTest::SetUpTestCase(void) {
+  DistributedDBToolsUnitTest::TestDirInit(g_testDir);
+  g_config.dataDir = g_testDir;
+  g_mgr.SetKvStoreConfig(g_config);
 
-    string dir = g_testDir;
-    DIR *dirTmp = opendir(dir.c_str());
-    if (dirTmp == nullptr) {
-        OS::MakeDBDirectory(dir);
-    } else {
-        closedir(dirTmp);
-    }
-    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
-        g_testDir + "/" + DBCommon::TransferStringToHex(g_identifierA) + "/single_ver") != 0) {
-        LOGE("rm test db files error!");
-    }
-    g_communicatorAggregator = new (std::nothrow) VirtualCommunicatorAggregator();
-    ASSERT_TRUE(g_communicatorAggregator != nullptr);
-    RuntimeContext::GetInstance()->SetCommunicatorAggregator(g_communicatorAggregator);
+  string dir = g_testDir;
+  DIR *dirTmp = opendir(dir.c_str());
+  if (dirTmp == nullptr) {
+    OS::MakeDBDirectory(dir);
+  } else {
+    closedir(dirTmp);
+  }
+  if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
+          g_testDir + "/" + DBCommon::TransferStringToHex(g_identifierA) +
+          "/single_ver") != 0) {
+    LOGE("rm test db files error!");
+  }
+  g_communicatorAggregator = new (std::nothrow) VirtualCommunicatorAggregator();
+  ASSERT_TRUE(g_communicatorAggregator != nullptr);
+  RuntimeContext::GetInstance()->SetCommunicatorAggregator(
+      g_communicatorAggregator);
 }
 
-void DistributedDBAutoLaunchUnitTest::TearDownTestCase(void)
-{
-    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
-        g_testDir + "/" + DBCommon::TransferStringToHex(g_identifierA) + "/single_ver") != 0) {
-        LOGE("rm test db files error!");
-    }
-    RuntimeContext::GetInstance()->SetCommunicatorAggregator(nullptr);
+void DistributedDBAutoLaunchUnitTest::TearDownTestCase(void) {
+  if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
+          g_testDir + "/" + DBCommon::TransferStringToHex(g_identifierA) +
+          "/single_ver") != 0) {
+    LOGE("rm test db files error!");
+  }
+  RuntimeContext::GetInstance()->SetCommunicatorAggregator(nullptr);
 }
 
-static void GetProperty(KvDBProperties &prop, std::string &identifier, std::string storeId, std::string &dualIdentifier)
-{
-    prop.SetStringProp(KvDBProperties::USER_ID, USER_ID);
-    prop.SetStringProp(KvDBProperties::APP_ID, APP_ID);
-    prop.SetStringProp(KvDBProperties::STORE_ID, storeId);
-    identifier = DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + storeId);
-    prop.SetStringProp(KvDBProperties::IDENTIFIER_DATA, identifier);
-    dualIdentifier = DBCommon::TransferHashString(APP_ID + "-" + storeId);
-    prop.SetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, dualIdentifier);
-    std::string identifierDirA = DBCommon::TransferStringToHex(identifier);
-    prop.SetStringProp(KvDBProperties::IDENTIFIER_DIR, identifierDirA);
-    prop.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
-    prop.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_SQLITE);
-    prop.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
-    prop.SetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE, false);
+static void GetProperty(KvDBProperties &prop, std::string &identifier,
+                        std::string storeId, std::string &dualIdentifier) {
+  prop.SetStringProp(KvDBProperties::USER_ID, USER_ID);
+  prop.SetStringProp(KvDBProperties::APP_ID, APP_ID);
+  prop.SetStringProp(KvDBProperties::STORE_ID, storeId);
+  identifier =
+      DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + storeId);
+  prop.SetStringProp(KvDBProperties::IDENTIFIER_DATA, identifier);
+  dualIdentifier = DBCommon::TransferHashString(APP_ID + "-" + storeId);
+  prop.SetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA,
+                     dualIdentifier);
+  std::string identifierDirA = DBCommon::TransferStringToHex(identifier);
+  prop.SetStringProp(KvDBProperties::IDENTIFIER_DIR, identifierDirA);
+  prop.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
+  prop.SetIntProp(KvDBProperties::DATABASE_TYPE,
+                  KvDBProperties::SINGLE_VER_TYPE_SQLITE);
+  prop.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
+  prop.SetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE, false);
 }
 
-void DistributedDBAutoLaunchUnitTest::SetUp(void)
-{
-    DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
-        g_testDir + "/" + DBCommon::TransferStringToHex(g_identifierA) + "/single_ver") != 0) {
-        LOGE("rm test db files error!");
-    }
-    GetProperty(g_propA, g_identifierA, STORE_ID_0, g_dualIdentifierA);
-    GetProperty(g_propB, g_identifierB, STORE_ID_1, g_dualIdentifierB);
-    GetProperty(g_propC, g_identifierC, STORE_ID_2, g_dualIdentifierC);
-    GetProperty(g_propD, g_identifierD, STORE_ID_3, g_dualIdentifierD);
-    GetProperty(g_propE, g_identifierE, STORE_ID_4, g_dualIdentifierE);
-    GetProperty(g_propF, g_identifierF, STORE_ID_5, g_dualIdentifierF);
-    GetProperty(g_propG, g_identifierG, STORE_ID_6, g_dualIdentifierG);
-    GetProperty(g_propH, g_identifierH, STORE_ID_7, g_dualIdentifierH);
-    GetProperty(g_propI, g_identifierI, STORE_ID_8, g_dualIdentifierI);
+void DistributedDBAutoLaunchUnitTest::SetUp(void) {
+  DistributedDBToolsUnitTest::PrintTestCaseInfo();
+  if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
+          g_testDir + "/" + DBCommon::TransferStringToHex(g_identifierA) +
+          "/single_ver") != 0) {
+    LOGE("rm test db files error!");
+  }
+  GetProperty(g_propA, g_identifierA, STORE_ID_0, g_dualIdentifierA);
+  GetProperty(g_propB, g_identifierB, STORE_ID_1, g_dualIdentifierB);
+  GetProperty(g_propC, g_identifierC, STORE_ID_2, g_dualIdentifierC);
+  GetProperty(g_propD, g_identifierD, STORE_ID_3, g_dualIdentifierD);
+  GetProperty(g_propE, g_identifierE, STORE_ID_4, g_dualIdentifierE);
+  GetProperty(g_propF, g_identifierF, STORE_ID_5, g_dualIdentifierF);
+  GetProperty(g_propG, g_identifierG, STORE_ID_6, g_dualIdentifierG);
+  GetProperty(g_propH, g_identifierH, STORE_ID_7, g_dualIdentifierH);
+  GetProperty(g_propI, g_identifierI, STORE_ID_8, g_dualIdentifierI);
 }
 
-static void PutSyncData(const KvDBProperties &prop, const Key &key, const Value &value)
-{
-    int errCode = E_OK;
-    auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(KvDBManager::OpenDatabase(prop, errCode));
-    ASSERT_NE(kvStore, nullptr);
-    auto *connection = kvStore->GetDBConnection(errCode);
-    ASSERT_NE(connection, nullptr);
-    std::vector<DataItem> vect;
-    Timestamp time;
-    kvStore->GetMaxTimestamp(time);
-    time += TIME_ADD;
-    LOGD("time:%" PRIu64, time);
-    vect.push_back({key, value, time, 0, DBCommon::TransferHashString(REMOTE_DEVICE_ID)});
-    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(kvStore, vect, REMOTE_DEVICE_ID), E_OK);
-    RefObject::DecObjRef(kvStore);
-    connection->Close();
-    connection = nullptr;
+static void PutSyncData(const KvDBProperties &prop, const Key &key,
+                        const Value &value) {
+  int errCode = E_OK;
+  auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(
+      KvDBManager::OpenDatabase(prop, errCode));
+  ASSERT_NE(kvStore, nullptr);
+  auto *connection = kvStore->GetDBConnection(errCode);
+  ASSERT_NE(connection, nullptr);
+  std::vector<DataItem> vect;
+  Timestamp time;
+  kvStore->GetMaxTimestamp(time);
+  time += TIME_ADD;
+  LOGD("time:%" PRIu64, time);
+  vect.push_back(
+      {key, value, time, 0, DBCommon::TransferHashString(REMOTE_DEVICE_ID)});
+  EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(kvStore, vect,
+                                                        REMOTE_DEVICE_ID),
+            E_OK);
+  RefObject::DecObjRef(kvStore);
+  connection->Close();
+  connection = nullptr;
 }
 
-static void SetLifeCycleTime(const KvDBProperties &prop)
-{
-    int errCode = E_OK;
-    auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(KvDBManager::OpenDatabase(prop, errCode));
-    ASSERT_NE(kvStore, nullptr);
-    auto *connection = kvStore->GetDBConnection(errCode);
-    ASSERT_NE(connection, nullptr);
-    uint32_t time = LIFE_CYCLE_TIME;
-    EXPECT_EQ(connection->Pragma(PRAGMA_SET_AUTO_LIFE_CYCLE, static_cast<PragmaData>(&time)), E_OK);
-    RefObject::DecObjRef(kvStore);
-    connection->Close();
-    connection = nullptr;
+static void SetLifeCycleTime(const KvDBProperties &prop) {
+  int errCode = E_OK;
+  auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(
+      KvDBManager::OpenDatabase(prop, errCode));
+  ASSERT_NE(kvStore, nullptr);
+  auto *connection = kvStore->GetDBConnection(errCode);
+  ASSERT_NE(connection, nullptr);
+  uint32_t time = LIFE_CYCLE_TIME;
+  EXPECT_EQ(connection->Pragma(PRAGMA_SET_AUTO_LIFE_CYCLE,
+                               static_cast<PragmaData>(&time)),
+            E_OK);
+  RefObject::DecObjRef(kvStore);
+  connection->Close();
+  connection = nullptr;
 }
 
 /**
@@ -204,52 +214,57 @@ static void SetLifeCycleTime(const KvDBProperties &prop)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch001, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. right param A enable
-     * @tc.expected: step1. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, nullptr, option);
-    EXPECT_TRUE(errCode == E_OK);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch001, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. right param A enable
+   * @tc.expected: step1. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propA, nullptr, option);
+  EXPECT_TRUE(errCode == E_OK);
 
-    /**
-     * @tc.steps: step2. wrong param B enable
-     * @tc.expected: step2. failed.
-     */
-    g_propB.SetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
-    errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, nullptr, option);
-    EXPECT_TRUE(errCode != E_OK);
+  /**
+   * @tc.steps: step2. wrong param B enable
+   * @tc.expected: step2. failed.
+   */
+  g_propB.SetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
+  errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propB, nullptr, option);
+  EXPECT_TRUE(errCode != E_OK);
 
-    /**
-     * @tc.steps: step3. right param C enable
-     * @tc.expected: step3. success.
-     */
-    errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propC, nullptr, option);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step3. right param C enable
+   * @tc.expected: step3. success.
+   */
+  errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propC, nullptr, option);
+  EXPECT_TRUE(errCode == E_OK);
 
-    /**
-     * @tc.steps: step4. param A disable
-     * @tc.expected: step4. E_OK.
-     */
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierA, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step4. param A disable
+   * @tc.expected: step4. E_OK.
+   */
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierA, g_dualIdentifierA, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
 
-    /**
-     * @tc.steps: step5. param B disable
-     * @tc.expected: step5. -E_NOT_FOUND.
-     */
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID);
-    EXPECT_TRUE(errCode == -E_NOT_FOUND);
+  /**
+   * @tc.steps: step5. param B disable
+   * @tc.expected: step5. -E_NOT_FOUND.
+   */
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierB, g_dualIdentifierB, USER_ID);
+  EXPECT_TRUE(errCode == -E_NOT_FOUND);
 
-    /**
-     * @tc.steps: step6. param C disable
-     * @tc.expected: step6. E_OK.
-     */
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierC, g_dualIdentifierC, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step6. param C disable
+   * @tc.expected: step6. E_OK.
+   */
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierC, g_dualIdentifierC, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
 }
 
 /**
@@ -259,74 +274,78 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch001, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch002, TestSize.Level3)
-{
-    std::mutex cvMutex;
-    std::condition_variable cv;
-    bool finished = false;
-    std::map<const std::string, AutoLaunchStatus> statusMap;
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch002, TestSize.Level3) {
+  std::mutex cvMutex;
+  std::condition_variable cv;
+  bool finished = false;
+  std::map<const std::string, AutoLaunchStatus> statusMap;
 
-    auto notifier = [&cvMutex, &cv, &finished, &statusMap] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, AutoLaunchStatus status) {
-            LOGD("int AutoLaunch002 notifier status:%d", status);
-            std::string identifier = DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
-            std::unique_lock<std::mutex> lock(cvMutex);
-            statusMap[identifier] = status;
-            LOGD("int AutoLaunch002 notifier statusMap.size():%zu", statusMap.size());
-            if (statusMap.size() == 2) { // A and B
-                finished = true;
-                cv.notify_one();
-            }
-        };
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    /**
-     * @tc.steps: step1. right param A B enable
-     * @tc.expected: step1. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    option.observer = observer;
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, notifier, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, notifier, option) == E_OK);
-
-    /**
-     * @tc.steps: step2. RunOnConnectCallback
-     * @tc.expected: step2. success.
-     */
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-
-    /**
-     * @tc.steps: step3. PutSyncData
-     * @tc.expected: step3. notifier WRITE_OPENED
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    PutSyncData(g_propB, KEY1, VALUE1);
-    {
-        std::unique_lock<std::mutex> lock(cvMutex);
-        cv.wait(lock, [&finished] {return finished;});
-        EXPECT_TRUE(statusMap[g_identifierA] == WRITE_OPENED);
-        EXPECT_TRUE(statusMap[g_identifierB] == WRITE_OPENED);
-        statusMap.clear();
-        finished = false;
-    }
-    EXPECT_TRUE(observer->GetCallCount() == 2); // A and B
-    delete observer;
-    /**
-     * @tc.steps: step4. param A B disable
-     * @tc.expected: step4. notifier WRITE_CLOSED
-     */
-    EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierA, USER_ID)
-        == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID)
-        == E_OK);
-
+  auto notifier = [&cvMutex, &cv, &finished, &statusMap](
+                      const std::string &userId, const std::string &appId,
+                      const std::string &storeId, AutoLaunchStatus status) {
+    LOGD("int AutoLaunch002 notifier status:%d", status);
+    std::string identifier =
+        DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
     std::unique_lock<std::mutex> lock(cvMutex);
-    cv.wait(lock, [&finished] {return finished;});
-    EXPECT_TRUE(statusMap[g_identifierA] == WRITE_CLOSED);
-    EXPECT_TRUE(statusMap[g_identifierB] == WRITE_CLOSED);
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
+    statusMap[identifier] = status;
+    LOGD("int AutoLaunch002 notifier statusMap.size():%zu", statusMap.size());
+    if (statusMap.size() == 2) { // A and B
+      finished = true;
+      cv.notify_one();
+    }
+  };
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  /**
+   * @tc.steps: step1. right param A B enable
+   * @tc.expected: step1. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  option.observer = observer;
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propA, notifier, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propB, notifier, option) == E_OK);
+
+  /**
+   * @tc.steps: step2. RunOnConnectCallback
+   * @tc.expected: step2. success.
+   */
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+
+  /**
+   * @tc.steps: step3. PutSyncData
+   * @tc.expected: step3. notifier WRITE_OPENED
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  PutSyncData(g_propB, KEY1, VALUE1);
+  {
+    std::unique_lock<std::mutex> lock(cvMutex);
+    cv.wait(lock, [&finished] { return finished; });
+    EXPECT_TRUE(statusMap[g_identifierA] == WRITE_OPENED);
+    EXPECT_TRUE(statusMap[g_identifierB] == WRITE_OPENED);
+    statusMap.clear();
+    finished = false;
+  }
+  EXPECT_TRUE(observer->GetCallCount() == 2); // A and B
+  delete observer;
+  /**
+   * @tc.steps: step4. param A B disable
+   * @tc.expected: step4. notifier WRITE_CLOSED
+   */
+  EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+                  g_identifierA, g_dualIdentifierA, USER_ID) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+                  g_identifierB, g_dualIdentifierB, USER_ID) == E_OK);
+
+  std::unique_lock<std::mutex> lock(cvMutex);
+  cv.wait(lock, [&finished] { return finished; });
+  EXPECT_TRUE(statusMap[g_identifierA] == WRITE_CLOSED);
+  EXPECT_TRUE(statusMap[g_identifierB] == WRITE_CLOSED);
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
 }
 
 /**
@@ -336,74 +355,80 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch002, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch003, TestSize.Level3)
-{
-    std::mutex cvMutex;
-    std::condition_variable cv;
-    bool finished = false;
-    std::map<const std::string, AutoLaunchStatus> statusMap;
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch003, TestSize.Level3) {
+  std::mutex cvMutex;
+  std::condition_variable cv;
+  bool finished = false;
+  std::map<const std::string, AutoLaunchStatus> statusMap;
 
-    auto notifier = [&cvMutex, &cv, &finished, &statusMap] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, AutoLaunchStatus status) {
-            LOGD("int AutoLaunch002 notifier status:%d", status);
-            std::string identifier = DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
-            std::unique_lock<std::mutex> lock(cvMutex);
-            statusMap[identifier] = status;
-            LOGD("int AutoLaunch002 notifier statusMap.size():%zu", statusMap.size());
-            finished = true;
-            cv.notify_one();
-        };
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-
-    /**
-     * @tc.steps: step1. right param A B enable
-     * @tc.expected: step1. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    option.observer = observer;
-    int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, notifier, option);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, notifier, option);
-    EXPECT_TRUE(errCode == E_OK);
-
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-
-    /**
-     * @tc.steps: step3. PutSyncData
-     * @tc.expected: step3. notifier WRITE_OPENED
-     */
-    PutSyncData(g_propA, KEY2, VALUE2);
-    {
-        std::unique_lock<std::mutex> lock(cvMutex);
-        cv.wait(lock, [&finished] {return finished;});
-        EXPECT_TRUE(statusMap[g_identifierA] == WRITE_OPENED);
-        statusMap.clear();
-        finished = false;
-    }
-    EXPECT_TRUE(observer->GetCallCount() == 1); // only A
-    delete observer;
-    /**
-     * @tc.steps: step4. param A B disable
-     * @tc.expected: step4. notifier WRITE_CLOSED
-     */
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierA, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-
+  auto notifier = [&cvMutex, &cv, &finished, &statusMap](
+                      const std::string &userId, const std::string &appId,
+                      const std::string &storeId, AutoLaunchStatus status) {
+    LOGD("int AutoLaunch002 notifier status:%d", status);
+    std::string identifier =
+        DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
     std::unique_lock<std::mutex> lock(cvMutex);
-    cv.wait(lock, [&finished] {return finished;});
-    EXPECT_TRUE(statusMap[g_identifierA] == WRITE_CLOSED);
-    EXPECT_TRUE(statusMap.size() == 1);
+    statusMap[identifier] = status;
+    LOGD("int AutoLaunch002 notifier statusMap.size():%zu", statusMap.size());
+    finished = true;
+    cv.notify_one();
+  };
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+
+  /**
+   * @tc.steps: step1. right param A B enable
+   * @tc.expected: step1. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  option.observer = observer;
+  int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propA, notifier, option);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propB, notifier, option);
+  EXPECT_TRUE(errCode == E_OK);
+
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+
+  /**
+   * @tc.steps: step3. PutSyncData
+   * @tc.expected: step3. notifier WRITE_OPENED
+   */
+  PutSyncData(g_propA, KEY2, VALUE2);
+  {
+    std::unique_lock<std::mutex> lock(cvMutex);
+    cv.wait(lock, [&finished] { return finished; });
+    EXPECT_TRUE(statusMap[g_identifierA] == WRITE_OPENED);
+    statusMap.clear();
+    finished = false;
+  }
+  EXPECT_TRUE(observer->GetCallCount() == 1); // only A
+  delete observer;
+  /**
+   * @tc.steps: step4. param A B disable
+   * @tc.expected: step4. notifier WRITE_CLOSED
+   */
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierB, g_dualIdentifierB, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierA, g_dualIdentifierA, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+
+  std::unique_lock<std::mutex> lock(cvMutex);
+  cv.wait(lock, [&finished] { return finished; });
+  EXPECT_TRUE(statusMap[g_identifierA] == WRITE_CLOSED);
+  EXPECT_TRUE(statusMap.size() == 1);
 }
 
 /**
@@ -413,64 +438,82 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch003, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch004, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. right param A~H enable
-     * @tc.expected: step1. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propC, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propD, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propE, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propF, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propG, nullptr, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propH, nullptr, option) == E_OK);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch004, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. right param A~H enable
+   * @tc.expected: step1. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propA, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propB, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propC, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propD, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propE, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propF, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propG, nullptr, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propH, nullptr, option) == E_OK);
 
-    /**
-     * @tc.steps: step2. right param I enable
-     * @tc.expected: step2. -E_MAX_LIMITS.
-     */
-    int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propI, nullptr, option);
-    EXPECT_TRUE(errCode == -E_MAX_LIMITS);
+  /**
+   * @tc.steps: step2. right param I enable
+   * @tc.expected: step2. -E_MAX_LIMITS.
+   */
+  int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propI, nullptr, option);
+  EXPECT_TRUE(errCode == -E_MAX_LIMITS);
 
-    /**
-     * @tc.steps: step3. param A disable
-     * @tc.expected: step3. E_OK.
-     */
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierA, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step3. param A disable
+   * @tc.expected: step3. E_OK.
+   */
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierA, g_dualIdentifierA, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
 
-    /**
-     * @tc.steps: step4. right param I enable
-     * @tc.expected: step4. E_OK.
-     */
-    errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propI, nullptr, option);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step4. right param I enable
+   * @tc.expected: step4. E_OK.
+   */
+  errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propI, nullptr, option);
+  EXPECT_TRUE(errCode == E_OK);
 
-    /**
-     * @tc.steps: step6. param B~I disable
-     * @tc.expected: step6. E_OK.
-     */
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierC, g_dualIdentifierC, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierD, g_dualIdentifierD, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierE, g_dualIdentifierE, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierF, g_dualIdentifierF, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierG, g_dualIdentifierG, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierH, g_dualIdentifierH, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierI, g_dualIdentifierI, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step6. param B~I disable
+   * @tc.expected: step6. E_OK.
+   */
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierB, g_dualIdentifierB, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierC, g_dualIdentifierC, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierD, g_dualIdentifierD, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierE, g_dualIdentifierE, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierF, g_dualIdentifierF, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierG, g_dualIdentifierG, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierH, g_dualIdentifierH, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierI, g_dualIdentifierI, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
 }
 
 /**
@@ -480,69 +523,74 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch004, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch005, TestSize.Level3)
-{
-    std::mutex cvMutex;
-    std::condition_variable cv;
-    bool finished = false;
-    std::map<const std::string, AutoLaunchStatus> statusMap;
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch005, TestSize.Level3) {
+  std::mutex cvMutex;
+  std::condition_variable cv;
+  bool finished = false;
+  std::map<const std::string, AutoLaunchStatus> statusMap;
 
-    auto notifier = [&cvMutex, &cv, &finished, &statusMap] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, AutoLaunchStatus status) {
-            LOGD("int AutoLaunch002 notifier status:%d", status);
-            std::string identifier = DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
-            std::unique_lock<std::mutex> lock(cvMutex);
-            statusMap[identifier] = status;
-            LOGD("int AutoLaunch002 notifier statusMap.size():%zu", statusMap.size());
-            finished = true;
-            cv.notify_one();
-        };
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    /**
-     * @tc.steps: step1. RunOnConnectCallback
-     * @tc.expected: step1. success.
-     */
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-
-    /**
-     * @tc.steps: step2. right param A enable
-     * @tc.expected: step2. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    option.observer = observer;
-    int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, notifier, option);
-    EXPECT_TRUE(errCode == E_OK);
-
-    /**
-     * @tc.steps: step3. PutSyncData
-     * @tc.expected: step3. notifier WRITE_OPENED
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    {
-        std::unique_lock<std::mutex> lock(cvMutex);
-        cv.wait(lock, [&finished] {return finished;});
-        EXPECT_TRUE(statusMap[g_identifierA] == WRITE_OPENED);
-        statusMap.clear();
-        finished = false;
-    }
-    EXPECT_TRUE(observer->GetCallCount() == 1); // only A
-    /**
-     * @tc.steps: step4. param A  disable
-     * @tc.expected: step4. notifier WRITE_CLOSED
-     */
-    std::string identifierA = g_propA.GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
-    std::string userIdA = g_propA.GetStringProp(KvDBProperties::USER_ID, "");
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierB, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-
+  auto notifier = [&cvMutex, &cv, &finished, &statusMap](
+                      const std::string &userId, const std::string &appId,
+                      const std::string &storeId, AutoLaunchStatus status) {
+    LOGD("int AutoLaunch002 notifier status:%d", status);
+    std::string identifier =
+        DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
     std::unique_lock<std::mutex> lock(cvMutex);
-    cv.wait(lock, [&finished] {return finished;});
-    EXPECT_TRUE(statusMap[g_identifierA] == WRITE_CLOSED);
-    delete observer;
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
+    statusMap[identifier] = status;
+    LOGD("int AutoLaunch002 notifier statusMap.size():%zu", statusMap.size());
+    finished = true;
+    cv.notify_one();
+  };
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  /**
+   * @tc.steps: step1. RunOnConnectCallback
+   * @tc.expected: step1. success.
+   */
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+
+  /**
+   * @tc.steps: step2. right param A enable
+   * @tc.expected: step2. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  option.observer = observer;
+  int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propA, notifier, option);
+  EXPECT_TRUE(errCode == E_OK);
+
+  /**
+   * @tc.steps: step3. PutSyncData
+   * @tc.expected: step3. notifier WRITE_OPENED
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  {
+    std::unique_lock<std::mutex> lock(cvMutex);
+    cv.wait(lock, [&finished] { return finished; });
+    EXPECT_TRUE(statusMap[g_identifierA] == WRITE_OPENED);
+    statusMap.clear();
+    finished = false;
+  }
+  EXPECT_TRUE(observer->GetCallCount() == 1); // only A
+  /**
+   * @tc.steps: step4. param A  disable
+   * @tc.expected: step4. notifier WRITE_CLOSED
+   */
+  std::string identifierA =
+      g_propA.GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
+  std::string userIdA = g_propA.GetStringProp(KvDBProperties::USER_ID, "");
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierA, g_dualIdentifierB, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+
+  std::unique_lock<std::mutex> lock(cvMutex);
+  cv.wait(lock, [&finished] { return finished; });
+  EXPECT_TRUE(statusMap[g_identifierA] == WRITE_CLOSED);
+  delete observer;
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
 }
 
 /**
@@ -552,54 +600,58 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch005, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch006, TestSize.Level3)
-{
-    auto notifier = [] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, AutoLaunchStatus status) {
-            LOGD("int AutoLaunch006 notifier status:%d", status);
-        };
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    std::mutex cvLock;
-    std::condition_variable cv;
-    bool threadIsWorking = true;
-    thread aggregatorThread([&cvLock, &cv, &threadIsWorking]() {
-            LabelType label(g_identifierA.begin(), g_identifierA.end());
-            for (int i = 0; i < TEST_ONLINE_CNT; i++) {
-                g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
-                std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_SHORT_TIME));
-                g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
-                std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_SHORT_TIME));
-                g_communicatorAggregator->RunCommunicatorLackCallback(label);
-                std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_SHORT_TIME));
-                LOGD("AutoLaunch006 thread i:%d", i);
-            }
-            std::unique_lock<std::mutex> lock(cvLock);
-            threadIsWorking = false;
-            cv.notify_one();
-        });
-    aggregatorThread.detach();
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    option.observer = observer;
-    for (int i = 0; i < TEST_ENABLE_CNT; i++) {
-        int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, notifier, option);
-        EXPECT_TRUE(errCode == E_OK);
-        errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, notifier, option);
-        EXPECT_TRUE(errCode == E_OK);
-
-        errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierA, USER_ID);
-        EXPECT_TRUE(errCode == E_OK);
-        errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID);
-        EXPECT_TRUE(errCode == E_OK);
-        LOGD("AutoLaunch006 disable i:%d", i);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch006, TestSize.Level3) {
+  auto notifier = [](const std::string &userId, const std::string &appId,
+                     const std::string &storeId, AutoLaunchStatus status) {
+    LOGD("int AutoLaunch006 notifier status:%d", status);
+  };
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  std::mutex cvLock;
+  std::condition_variable cv;
+  bool threadIsWorking = true;
+  thread aggregatorThread([&cvLock, &cv, &threadIsWorking]() {
+    LabelType label(g_identifierA.begin(), g_identifierA.end());
+    for (int i = 0; i < TEST_ONLINE_CNT; i++) {
+      g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
+      std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_SHORT_TIME));
+      g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
+      std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_SHORT_TIME));
+      g_communicatorAggregator->RunCommunicatorLackCallback(label);
+      std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_SHORT_TIME));
+      LOGD("AutoLaunch006 thread i:%d", i);
     }
     std::unique_lock<std::mutex> lock(cvLock);
-    cv.wait(lock, [&threadIsWorking] { return !threadIsWorking; });
+    threadIsWorking = false;
+    cv.notify_one();
+  });
+  aggregatorThread.detach();
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  option.observer = observer;
+  for (int i = 0; i < TEST_ENABLE_CNT; i++) {
+    int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+        g_propA, notifier, option);
+    EXPECT_TRUE(errCode == E_OK);
+    errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+        g_propB, notifier, option);
+    EXPECT_TRUE(errCode == E_OK);
 
-    delete observer;
-    observer = nullptr;
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
+    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+        g_identifierA, g_dualIdentifierA, USER_ID);
+    EXPECT_TRUE(errCode == E_OK);
+    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+        g_identifierB, g_dualIdentifierB, USER_ID);
+    EXPECT_TRUE(errCode == E_OK);
+    LOGD("AutoLaunch006 disable i:%d", i);
+  }
+  std::unique_lock<std::mutex> lock(cvLock);
+  cv.wait(lock, [&threadIsWorking] { return !threadIsWorking; });
+
+  delete observer;
+  observer = nullptr;
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
 }
 
 namespace {
@@ -607,56 +659,63 @@ std::mutex g_cvMutex;
 std::condition_variable g_cv;
 bool g_finished = false;
 std::map<const std::string, AutoLaunchStatus> g_statusMap;
-void ConflictNotifierCallback(const KvStoreNbConflictData &data)
-{
-    LOGD("in ConflictNotifierCallback");
-    Key key;
-    Value oldValue;
-    Value newValue;
-    data.GetKey(key);
-    data.GetValue(KvStoreNbConflictData::ValueType::OLD_VALUE, oldValue);
-    data.GetValue(KvStoreNbConflictData::ValueType::NEW_VALUE, newValue);
-    EXPECT_EQ(key, KEY1);
-    EXPECT_EQ(oldValue, VALUE1);
-    EXPECT_EQ(newValue, VALUE2);
-    g_finished = true;
-    g_cv.notify_one();
+void ConflictNotifierCallback(const KvStoreNbConflictData &data) {
+  LOGD("in ConflictNotifierCallback");
+  Key key;
+  Value oldValue;
+  Value newValue;
+  data.GetKey(key);
+  data.GetValue(KvStoreNbConflictData::ValueType::OLD_VALUE, oldValue);
+  data.GetValue(KvStoreNbConflictData::ValueType::NEW_VALUE, newValue);
+  EXPECT_EQ(key, KEY1);
+  EXPECT_EQ(oldValue, VALUE1);
+  EXPECT_EQ(newValue, VALUE2);
+  g_finished = true;
+  g_cv.notify_one();
 }
 
-void TestAutoLaunchNotifier(const std::string &userId, const std::string &appId, const std::string &storeId,
-    AutoLaunchStatus status)
-{
-    LOGD("int AutoLaunchNotifier, status:%d", status);
-    std::string identifier = DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
-    std::unique_lock<std::mutex> lock(g_cvMutex);
-    g_statusMap[identifier] = status;
-    g_finished = true;
-    g_cv.notify_one();
+void TestAutoLaunchNotifier(const std::string &userId, const std::string &appId,
+                            const std::string &storeId,
+                            AutoLaunchStatus status) {
+  LOGD("int AutoLaunchNotifier, status:%d", status);
+  std::string identifier =
+      DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
+  std::unique_lock<std::mutex> lock(g_cvMutex);
+  g_statusMap[identifier] = status;
+  g_finished = true;
+  g_cv.notify_one();
 };
 
-bool AutoLaunchCallBack(const std::string &identifier, AutoLaunchParam &param, KvStoreObserverUnitTest *observer,
-    bool ret)
-{
-    LOGD("int AutoLaunchCallBack");
-    EXPECT_TRUE(identifier == g_identifierA);
-    param.userId = USER_ID;
-    param.appId = APP_ID;
-    param.storeId = STORE_ID_0;
-    CipherPassword passwd;
-    param.option = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer,
-        CONFLICT_FOREIGN_KEY_ONLY, ConflictNotifierCallback};
-    param.notifier = TestAutoLaunchNotifier;
-    return ret;
+bool AutoLaunchCallBack(const std::string &identifier, AutoLaunchParam &param,
+                        KvStoreObserverUnitTest *observer, bool ret) {
+  LOGD("int AutoLaunchCallBack");
+  EXPECT_TRUE(identifier == g_identifierA);
+  param.userId = USER_ID;
+  param.appId = APP_ID;
+  param.storeId = STORE_ID_0;
+  CipherPassword passwd;
+  param.option = {true,
+                  false,
+                  CipherType::DEFAULT,
+                  passwd,
+                  "",
+                  false,
+                  g_testDir,
+                  observer,
+                  CONFLICT_FOREIGN_KEY_ONLY,
+                  ConflictNotifierCallback};
+  param.notifier = TestAutoLaunchNotifier;
+  return ret;
 }
 
-bool AutoLaunchCallBackBadParam(const std::string &identifier, AutoLaunchParam &param)
-{
-    LOGD("int AutoLaunchCallBack");
-    EXPECT_TRUE(identifier == g_identifierA);
-    param.notifier = TestAutoLaunchNotifier;
-    return true;
+bool AutoLaunchCallBackBadParam(const std::string &identifier,
+                                AutoLaunchParam &param) {
+  LOGD("int AutoLaunchCallBack");
+  EXPECT_TRUE(identifier == g_identifierA);
+  param.notifier = TestAutoLaunchNotifier;
+  return true;
 }
-}
+} // namespace
 
 /**
  * @tc.name: AutoLaunch007
@@ -665,61 +724,63 @@ bool AutoLaunchCallBackBadParam(const std::string &identifier, AutoLaunchParam &
  * @tc.require: AR000EPARJ
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch007, TestSize.Level3)
-{
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    /**
-     * @tc.steps: step1. SetAutoLaunchRequestCallback
-     * @tc.expected: step1. success.
-     */
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
-        std::bind(AutoLaunchCallBack, std::placeholders::_1, std::placeholders::_2, observer, true),
-        DBTypeInner::DB_KV);
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    /**
-     * @tc.steps: step3. PutSyncData key1 value1
-     * @tc.expected: step3. notifier WRITE_OPENED
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    EXPECT_TRUE(observer->GetCallCount() == 1); // only A
-    /**
-     * @tc.steps: step4. PutSyncData key1 value2
-     * @tc.expected: step4. ConflictNotifierCallback
-     */
-    PutSyncData(g_propA, KEY1, VALUE2);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        g_finished = false;
-    }
-    /**
-     * @tc.steps: step5. wait life cycle ,db close
-     * @tc.expected: step5. notifier WRITE_CLOSED
-     */
-    SetLifeCycleTime(g_propA);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_CLOSED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(nullptr, DBTypeInner::DB_KV);
-    delete observer;
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch007, TestSize.Level3) {
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  /**
+   * @tc.steps: step1. SetAutoLaunchRequestCallback
+   * @tc.expected: step1. success.
+   */
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      std::bind(AutoLaunchCallBack, std::placeholders::_1,
+                std::placeholders::_2, observer, true),
+      DBTypeInner::DB_KV);
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  /**
+   * @tc.steps: step3. PutSyncData key1 value1
+   * @tc.expected: step3. notifier WRITE_OPENED
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  EXPECT_TRUE(observer->GetCallCount() == 1); // only A
+  /**
+   * @tc.steps: step4. PutSyncData key1 value2
+   * @tc.expected: step4. ConflictNotifierCallback
+   */
+  PutSyncData(g_propA, KEY1, VALUE2);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    g_finished = false;
+  }
+  /**
+   * @tc.steps: step5. wait life cycle ,db close
+   * @tc.expected: step5. notifier WRITE_CLOSED
+   */
+  SetLifeCycleTime(g_propA);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_CLOSED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      nullptr, DBTypeInner::DB_KV);
+  delete observer;
 }
 
 /**
@@ -729,36 +790,38 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch007, TestSize.Level3)
  * @tc.require: AR000EPARJ
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch008, TestSize.Level3)
-{
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    /**
-     * @tc.steps: step1. SetAutoLaunchRequestCallback
-     * @tc.expected: step1. success.
-     */
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
-        std::bind(AutoLaunchCallBack, std::placeholders::_1, std::placeholders::_2, observer, false),
-        DBTypeInner::DB_KV);
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    /**
-     * @tc.steps: step3. PutSyncData key1 value1
-     * @tc.expected: step3. db not open
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    PutSyncData(g_propA, KEY1, VALUE2);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch008, TestSize.Level3) {
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  /**
+   * @tc.steps: step1. SetAutoLaunchRequestCallback
+   * @tc.expected: step1. success.
+   */
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      std::bind(AutoLaunchCallBack, std::placeholders::_1,
+                std::placeholders::_2, observer, false),
+      DBTypeInner::DB_KV);
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  /**
+   * @tc.steps: step3. PutSyncData key1 value1
+   * @tc.expected: step3. db not open
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  PutSyncData(g_propA, KEY1, VALUE2);
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    EXPECT_TRUE(observer->GetCallCount() == 0);
-    EXPECT_TRUE(g_finished == false);
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(nullptr, DBTypeInner::DB_KV);
-    delete observer;
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  EXPECT_TRUE(observer->GetCallCount() == 0);
+  EXPECT_TRUE(g_finished == false);
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      nullptr, DBTypeInner::DB_KV);
+  delete observer;
 }
 
 /**
@@ -767,39 +830,42 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch008, TestSize.Level3)
  * @tc.type: FUNC
  * @tc.require: AR000EPARJ
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch009, TestSize.Level3)
-{
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    /**
-     * @tc.steps: step1. SetAutoLaunchRequestCallback
-     * @tc.expected: step1. success.
-     */
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(AutoLaunchCallBackBadParam, DBTypeInner::DB_KV);
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    /**
-     * @tc.steps: step3. PutSyncData key1 value1
-     * @tc.expected: step3. db not open, notify INVALID_PARAM
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    PutSyncData(g_propA, KEY1, VALUE2);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    EXPECT_TRUE(observer->GetCallCount() == 0);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[DBCommon::TransferHashString("--")] == INVALID_PARAM);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(nullptr, DBTypeInner::DB_KV);
-    delete observer;
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch009, TestSize.Level3) {
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  /**
+   * @tc.steps: step1. SetAutoLaunchRequestCallback
+   * @tc.expected: step1. success.
+   */
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      AutoLaunchCallBackBadParam, DBTypeInner::DB_KV);
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  /**
+   * @tc.steps: step3. PutSyncData key1 value1
+   * @tc.expected: step3. db not open, notify INVALID_PARAM
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  PutSyncData(g_propA, KEY1, VALUE2);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  EXPECT_TRUE(observer->GetCallCount() == 0);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[DBCommon::TransferHashString("--")] ==
+                INVALID_PARAM);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      nullptr, DBTypeInner::DB_KV);
+  delete observer;
 }
 
 /**
@@ -809,37 +875,40 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch009, TestSize.Level3)
  * @tc.require: AR000EPARJ
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch010, TestSize.Level3)
-{
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    /**
-     * @tc.steps: step1. SetAutoLaunchRequestCallback, then set nullptr
-     * @tc.expected: step1. success.
-     */
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
-        std::bind(AutoLaunchCallBack, std::placeholders::_1, std::placeholders::_2, observer, false),
-        DBTypeInner::DB_KV);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch010, TestSize.Level3) {
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  /**
+   * @tc.steps: step1. SetAutoLaunchRequestCallback, then set nullptr
+   * @tc.expected: step1. success.
+   */
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      std::bind(AutoLaunchCallBack, std::placeholders::_1,
+                std::placeholders::_2, observer, false),
+      DBTypeInner::DB_KV);
 
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(nullptr, DBTypeInner::DB_KV);
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    /**
-     * @tc.steps: step3. PutSyncData key1 value1
-     * @tc.expected: step3. db not open
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    PutSyncData(g_propA, KEY1, VALUE2);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    EXPECT_TRUE(observer->GetCallCount() == 0);
-    EXPECT_TRUE(g_finished == false);
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(nullptr, DBTypeInner::DB_KV);
-    delete observer;
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      nullptr, DBTypeInner::DB_KV);
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  /**
+   * @tc.steps: step3. PutSyncData key1 value1
+   * @tc.expected: step3. db not open
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  PutSyncData(g_propA, KEY1, VALUE2);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  EXPECT_TRUE(observer->GetCallCount() == 0);
+  EXPECT_TRUE(g_finished == false);
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      nullptr, DBTypeInner::DB_KV);
+  delete observer;
 }
 
 /**
@@ -849,14 +918,16 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch010, TestSize.Level3)
  * @tc.require: AR000EPARJ
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch011, TestSize.Level3)
-{
-    EXPECT_EQ(KvStoreDelegateManager::GetKvStoreIdentifier("", APP_ID, STORE_ID_0), "");
-    EXPECT_EQ(RuntimeConfig::GetStoreIdentifier("", APP_ID, STORE_ID_0), "");
-    EXPECT_EQ(KvStoreDelegateManager::GetKvStoreIdentifier(
-        USER_ID, APP_ID, STORE_ID_0), DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + STORE_ID_0));
-    EXPECT_EQ(RuntimeConfig::GetStoreIdentifier(USER_ID, APP_ID, STORE_ID_0),
-        DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + STORE_ID_0));
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch011, TestSize.Level3) {
+  EXPECT_EQ(
+      KvStoreDelegateManager::GetKvStoreIdentifier("", APP_ID, STORE_ID_0), "");
+  EXPECT_EQ(RuntimeConfig::GetStoreIdentifier("", APP_ID, STORE_ID_0), "");
+  EXPECT_EQ(
+      KvStoreDelegateManager::GetKvStoreIdentifier(USER_ID, APP_ID, STORE_ID_0),
+      DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + STORE_ID_0));
+  EXPECT_EQ(
+      RuntimeConfig::GetStoreIdentifier(USER_ID, APP_ID, STORE_ID_0),
+      DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + STORE_ID_0));
 }
 
 /**
@@ -866,71 +937,76 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch011, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch012, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. right param A B enable
-     * @tc.expected: step1. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = ConflictNotifierCallback;
-    option.conflictType = CONFLICT_FOREIGN_KEY_ONLY;
-    int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propA, TestAutoLaunchNotifier, option);
-    EXPECT_TRUE(errCode == E_OK);
-    AutoLaunchOption option1;
-    option1.notifier = nullptr;
-    errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, nullptr, option1);
-    EXPECT_TRUE(errCode == E_OK);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch012, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. right param A B enable
+   * @tc.expected: step1. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = ConflictNotifierCallback;
+  option.conflictType = CONFLICT_FOREIGN_KEY_ONLY;
+  int errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propA, TestAutoLaunchNotifier, option);
+  EXPECT_TRUE(errCode == E_OK);
+  AutoLaunchOption option1;
+  option1.notifier = nullptr;
+  errCode = RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+      g_propB, nullptr, option1);
+  EXPECT_TRUE(errCode == E_OK);
 
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    PutSyncData(g_propA, KEY1, VALUE1);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    /**
-     * @tc.steps: step3. PutSyncData key1 value2
-     * @tc.expected: step3. ConflictNotifierCallback
-     */
-    PutSyncData(g_propA, KEY1, VALUE2);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        g_finished = false;
-    }
-    /**
-     * @tc.steps: step4. wait life cycle ,db close
-     * @tc.expected: step4. notifier WRITE_CLOSED
-     */
-    SetLifeCycleTime(g_propA);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_CLOSED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    /**
-     * @tc.steps: step5. param A B disable
-     * @tc.expected: step5. OK
-     */
-    std::string identifierA = g_propA.GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
-    std::string userIdA = g_propA.GetStringProp(KvDBProperties::USER_ID, "");
-    std::string identifierB = g_propB.GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
-    std::string userIdB = g_propB.GetStringProp(KvDBProperties::USER_ID, "");
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
-    errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierA, g_dualIdentifierA, USER_ID);
-    EXPECT_TRUE(errCode == E_OK);
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  PutSyncData(g_propA, KEY1, VALUE1);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  /**
+   * @tc.steps: step3. PutSyncData key1 value2
+   * @tc.expected: step3. ConflictNotifierCallback
+   */
+  PutSyncData(g_propA, KEY1, VALUE2);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    g_finished = false;
+  }
+  /**
+   * @tc.steps: step4. wait life cycle ,db close
+   * @tc.expected: step4. notifier WRITE_CLOSED
+   */
+  SetLifeCycleTime(g_propA);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_CLOSED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  /**
+   * @tc.steps: step5. param A B disable
+   * @tc.expected: step5. OK
+   */
+  std::string identifierA =
+      g_propA.GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
+  std::string userIdA = g_propA.GetStringProp(KvDBProperties::USER_ID, "");
+  std::string identifierB =
+      g_propB.GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
+  std::string userIdB = g_propB.GetStringProp(KvDBProperties::USER_ID, "");
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierB, g_dualIdentifierB, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
+  errCode = RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+      g_identifierA, g_dualIdentifierA, USER_ID);
+  EXPECT_TRUE(errCode == E_OK);
 }
 
 /**
@@ -940,83 +1016,87 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch012, TestSize.Level3)
  * @tc.require: AR000E8S2T
  * @tc.author: wangchuanqing
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch013, TestSize.Level3)
-{
-    auto notifier = [] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, AutoLaunchStatus status) {
-            LOGD("int AutoLaunch013 notifier status:%d", status);
-        };
-    /**
-     * @tc.steps: step1. right param b c enable, a SetAutoLaunchRequestCallback
-     * @tc.expected: step1. success.
-     */
-    AutoLaunchOption option;
-    option.notifier = nullptr;
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propB, notifier, option) == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(g_propC, notifier, option) == E_OK);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch013, TestSize.Level3) {
+  auto notifier = [](const std::string &userId, const std::string &appId,
+                     const std::string &storeId, AutoLaunchStatus status) {
+    LOGD("int AutoLaunch013 notifier status:%d", status);
+  };
+  /**
+   * @tc.steps: step1. right param b c enable, a SetAutoLaunchRequestCallback
+   * @tc.expected: step1. success.
+   */
+  AutoLaunchOption option;
+  option.notifier = nullptr;
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propB, notifier, option) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->EnableKvStoreAutoLaunch(
+                  g_propC, notifier, option) == E_OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
-        std::bind(AutoLaunchCallBack, std::placeholders::_1, std::placeholders::_2, observer, true),
-        DBTypeInner::DB_KV);
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      std::bind(AutoLaunchCallBack, std::placeholders::_1,
+                std::placeholders::_2, observer, true),
+      DBTypeInner::DB_KV);
 
-    /**
-     * @tc.steps: step2. RunOnConnectCallback RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  /**
+   * @tc.steps: step2. RunOnConnectCallback RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, true);
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
 
-    /**
-     * @tc.steps: step3. PutSyncData
-     * @tc.expected: step3. notifier WRITE_OPENED
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    PutSyncData(g_propB, KEY1, VALUE1);
-    PutSyncData(g_propC, KEY1, VALUE1);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    /**
-     * @tc.steps: step4. PutSyncData key1 value2
-     * @tc.expected: step4. ConflictNotifierCallback
-     */
-    PutSyncData(g_propA, KEY1, VALUE2);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        g_finished = false;
-    }
-    /**
-     * @tc.steps: step5. wait life cycle ,db close
-     * @tc.expected: step5. notifier WRITE_CLOSED
-     */
-    SetLifeCycleTime(g_propA);
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_CLOSED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
-    RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(nullptr, DBTypeInner::DB_KV);
-    delete observer;
-    /**
-     * @tc.steps: step4. param A B disable
-     * @tc.expected: step4. notifier WRITE_CLOSED
-     */
-    EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierB, g_dualIdentifierB, USER_ID)
-        == E_OK);
-    EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(g_identifierC, g_dualIdentifierC, USER_ID)
-        == E_OK);
-    g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
+  /**
+   * @tc.steps: step3. PutSyncData
+   * @tc.expected: step3. notifier WRITE_OPENED
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  PutSyncData(g_propB, KEY1, VALUE1);
+  PutSyncData(g_propC, KEY1, VALUE1);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  /**
+   * @tc.steps: step4. PutSyncData key1 value2
+   * @tc.expected: step4. ConflictNotifierCallback
+   */
+  PutSyncData(g_propA, KEY1, VALUE2);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    g_finished = false;
+  }
+  /**
+   * @tc.steps: step5. wait life cycle ,db close
+   * @tc.expected: step5. notifier WRITE_CLOSED
+   */
+  SetLifeCycleTime(g_propA);
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_CLOSED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
+  RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(
+      nullptr, DBTypeInner::DB_KV);
+  delete observer;
+  /**
+   * @tc.steps: step4. param A B disable
+   * @tc.expected: step4. notifier WRITE_CLOSED
+   */
+  EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+                  g_identifierB, g_dualIdentifierB, USER_ID) == E_OK);
+  EXPECT_TRUE(RuntimeContext::GetInstance()->DisableKvStoreAutoLaunch(
+                  g_identifierC, g_dualIdentifierC, USER_ID) == E_OK);
+  g_communicatorAggregator->RunOnConnectCallback(REMOTE_DEVICE_ID, false);
 }
 
 /**
@@ -1025,50 +1105,53 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch013, TestSize.Level3)
  * @tc.type: FUNC
  * @tc.require: AR000I0EKP
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch014, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. SetAutoLaunchRequestCallback
-     * @tc.expected: step1. success.
-     */
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    RuntimeConfig::SetAutoLaunchRequestCallback(
-        std::bind(AutoLaunchCallBack, std::placeholders::_1, std::placeholders::_2, observer, true), DBType::DB_KV);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch014, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. SetAutoLaunchRequestCallback
+   * @tc.expected: step1. success.
+   */
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  RuntimeConfig::SetAutoLaunchRequestCallback(
+      std::bind(AutoLaunchCallBack, std::placeholders::_1,
+                std::placeholders::_2, observer, true),
+      DBType::DB_KV);
 
-    /**
-     * @tc.steps: step2. RunCommunicatorLackCallback
-     * @tc.expected: step2. success.
-     */
-    LabelType label(g_identifierA.begin(), g_identifierA.end());
-    g_communicatorAggregator->RunCommunicatorLackCallback(label);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  /**
+   * @tc.steps: step2. RunCommunicatorLackCallback
+   * @tc.expected: step2. success.
+   */
+  LabelType label(g_identifierA.begin(), g_identifierA.end());
+  g_communicatorAggregator->RunCommunicatorLackCallback(label);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
 
-    /**
-     * @tc.steps: step3. PutSyncData key1 value1
-     * @tc.expected: step3. db open, notify WRITE_OPENED
-     */
-    PutSyncData(g_propA, KEY1, VALUE1);
-    PutSyncData(g_propA, KEY1, VALUE2);
-    std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    EXPECT_EQ(observer->GetCallCount(), 2u); // 2: observer count
-    {
-        std::unique_lock<std::mutex> lock(g_cvMutex);
-        g_cv.wait(lock, [] {return g_finished;});
-        EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
-        g_statusMap.clear();
-        g_finished = false;
-    }
+  /**
+   * @tc.steps: step3. PutSyncData key1 value1
+   * @tc.expected: step3. db open, notify WRITE_OPENED
+   */
+  PutSyncData(g_propA, KEY1, VALUE1);
+  PutSyncData(g_propA, KEY1, VALUE2);
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  EXPECT_EQ(observer->GetCallCount(), 2u); // 2: observer count
+  {
+    std::unique_lock<std::mutex> lock(g_cvMutex);
+    g_cv.wait(lock, [] { return g_finished; });
+    EXPECT_TRUE(g_statusMap[g_identifierA] == WRITE_OPENED);
+    g_statusMap.clear();
+    g_finished = false;
+  }
 
-    /**
-     * @tc.steps: step4. Release autolaunch db connection
-     * @tc.expected: step3. success
-     */
-    RuntimeConfig::SetAutoLaunchRequestCallback(nullptr, DBType::DB_KV);
-    RuntimeConfig::ReleaseAutoLaunch(USER_ID, APP_ID, STORE_ID_0, DBType::DB_KV);
-    EXPECT_EQ(g_statusMap[DBCommon::TransferHashString(USER_ID + "-" + APP_ID + "-" + STORE_ID_0)],
-        AutoLaunchStatus::WRITE_CLOSED);
-    delete observer;
+  /**
+   * @tc.steps: step4. Release autolaunch db connection
+   * @tc.expected: step3. success
+   */
+  RuntimeConfig::SetAutoLaunchRequestCallback(nullptr, DBType::DB_KV);
+  RuntimeConfig::ReleaseAutoLaunch(USER_ID, APP_ID, STORE_ID_0, DBType::DB_KV);
+  EXPECT_EQ(g_statusMap[DBCommon::TransferHashString(USER_ID + "-" + APP_ID +
+                                                     "-" + STORE_ID_0)],
+            AutoLaunchStatus::WRITE_CLOSED);
+  delete observer;
 }
 
 /**
@@ -1077,35 +1160,37 @@ HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch014, TestSize.Level3)
  * @tc.type: FUNC
  * @tc.require: AR000I0EKP
  */
-HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch015, TestSize.Level3)
-{
-    /**
-     * @tc.steps: step1. SetAutoLaunchRequestCallback
-     * @tc.expected: step1. success.
-     */
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
-    ASSERT_TRUE(observer != nullptr);
-    RuntimeConfig::SetAutoLaunchRequestCallback(
-        std::bind(AutoLaunchCallBack, std::placeholders::_1, std::placeholders::_2, observer, true), DBType::DB_KV);
+HWTEST_F(DistributedDBAutoLaunchUnitTest, AutoLaunch015, TestSize.Level3) {
+  /**
+   * @tc.steps: step1. SetAutoLaunchRequestCallback
+   * @tc.expected: step1. success.
+   */
+  KvStoreObserverUnitTest *observer =
+      new (std::nothrow) KvStoreObserverUnitTest;
+  ASSERT_TRUE(observer != nullptr);
+  RuntimeConfig::SetAutoLaunchRequestCallback(
+      std::bind(AutoLaunchCallBack, std::placeholders::_1,
+                std::placeholders::_2, observer, true),
+      DBType::DB_KV);
 
-    std::thread th ([&]() {
-        /**
-         * @tc.steps: step2. RunCommunicatorLackCallback
-         * @tc.expected: step2. success.
-         */
-        LabelType label(g_identifierA.begin(), g_identifierA.end());
-        g_communicatorAggregator->RunCommunicatorLackCallback(label);
-        std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    });
-
+  std::thread th([&]() {
     /**
-     * @tc.steps: step4. Release autolaunch db connection
-     * @tc.expected: step3. success
+     * @tc.steps: step2. RunCommunicatorLackCallback
+     * @tc.expected: step2. success.
      */
+    LabelType label(g_identifierA.begin(), g_identifierA.end());
+    g_communicatorAggregator->RunCommunicatorLackCallback(label);
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
-    RuntimeConfig::SetAutoLaunchRequestCallback(nullptr, DBType::DB_KV);
-    RuntimeConfig::ReleaseAutoLaunch(USER_ID, APP_ID, STORE_ID_0, DBType::DB_KV);
+  });
 
-    th.join();
-    delete observer;
+  /**
+   * @tc.steps: step4. Release autolaunch db connection
+   * @tc.expected: step3. success
+   */
+  std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
+  RuntimeConfig::SetAutoLaunchRequestCallback(nullptr, DBType::DB_KV);
+  RuntimeConfig::ReleaseAutoLaunch(USER_ID, APP_ID, STORE_ID_0, DBType::DB_KV);
+
+  th.join();
+  delete observer;
 }

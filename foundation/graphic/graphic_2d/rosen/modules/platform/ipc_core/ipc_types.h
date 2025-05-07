@@ -16,8 +16,9 @@
 #ifndef OHOS_IPC_IPC_TYPES_H
 #define OHOS_IPC_IPC_TYPES_H
 
-#include <sys/types.h>
 #include <errno.h>
+#include <sys/types.h>
+
 #include "errors.h"
 
 namespace OHOS {

@@ -75,8 +75,7 @@ constexpr uint32_t TEST_NOTEXISTSUPPLIER = 1000;
 
 class TestDnsService : public DnsBaseService {
 public:
-    int32_t GetAddressesByName(const std::string &hostName, int32_t netId,
-                               std::vector<INetAddr> &addrInfo) override
+    int32_t GetAddressesByName(const std::string &hostName, int32_t netId, std::vector<INetAddr> &addrInfo) override
     {
         if (netId == TEST_NOTEXISTSUPPLIER) {
             return NETMANAGER_ERROR;
@@ -183,16 +182,16 @@ HWTEST_F(NetConnServiceTest, RegisterNetSupplierTest001, TestSize.Level1)
     std::set<NetCap> netCaps;
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_DEFAULT, TEST_IDENT,
-        netCaps, g_supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_DEFAULT, TEST_IDENT, netCaps,
+                                                                     g_supplierId);
     EXPECT_EQ(ret, NET_CONN_ERR_NET_TYPE_NOT_FOUND);
 
-    ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_ETHERNET, TEST_IDENT,
-        netCaps, g_supplierId);
+    ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_ETHERNET, TEST_IDENT, netCaps,
+                                                             g_supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_VPN, TEST_IDENT,
-        netCaps, g_vpnSupplierId);
+    ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_VPN, TEST_IDENT, netCaps,
+                                                             g_vpnSupplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -201,8 +200,8 @@ HWTEST_F(NetConnServiceTest, RegisterNetSupplierTest002, TestSize.Level1)
     std::set<NetCap> netCaps;
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNAL_DEFAULT);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
-    auto ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_CELLULAR, TEST_IDENT,
-        netCaps, g_supplierId);
+    auto ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_CELLULAR, TEST_IDENT, netCaps,
+                                                                  g_supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -283,15 +282,14 @@ HWTEST_F(NetConnServiceTest, RequestNetConnectionTest002, TestSize.Level1)
     vector<sptr<INetConnCallback>> uidCallbacks;
     for (int32_t i = 1; i <= 2000; ++i) {
         sptr<INetConnCallback> uidCallback = new (std::nothrow) NetConnCallbackStubCb();
-        ret = NetConnService::GetInstance()->RequestNetConnectionAsync(netSpecifier, uidCallback, 0,
-                                                                                        TEST_CALLBACK_UID);
+        ret = NetConnService::GetInstance()->RequestNetConnectionAsync(netSpecifier, uidCallback, 0, TEST_CALLBACK_UID);
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
         uidCallbacks.push_back(uidCallback);
     }
     sptr<INetConnCallback> uidCallback = new (std::nothrow) NetConnCallbackStubCb();
     ret = NetConnService::GetInstance()->RequestNetConnectionAsync(netSpecifier, uidCallback, 0, TEST_CALLBACK_UID);
     EXPECT_EQ(ret, NET_CONN_ERR_NET_OVER_MAX_REQUEST_NUM);
-    for (auto& callback : uidCallbacks) {
+    for (auto &callback : uidCallbacks) {
         ret = NetConnService::GetInstance()->UnregisterNetConnCallbackAsync(callback, TEST_CALLBACK_UID);
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
     }
@@ -317,8 +315,7 @@ HWTEST_F(NetConnServiceTest, RegisterNetConnCallbackTest002, TestSize.Level1)
 {
     sptr<NetSpecifier> netSpecifier = new (std::nothrow) NetSpecifier();
     ASSERT_NE(netSpecifier, nullptr);
-    auto ret = NetConnService::GetInstance()->RegisterNetConnCallback(netSpecifier, g_callback,
-                                                                                        TEST_TIMEOUTMS);
+    auto ret = NetConnService::GetInstance()->RegisterNetConnCallback(netSpecifier, g_callback, TEST_TIMEOUTMS);
     EXPECT_EQ(ret, NETSYS_SUCCESS);
 }
 
@@ -331,14 +328,14 @@ HWTEST_F(NetConnServiceTest, RegisterNetConnCallbackTest003, TestSize.Level1)
     for (int32_t i = 1; i <= 2000; ++i) {
         sptr<INetConnCallback> uidCallback = new (std::nothrow) NetConnCallbackStubCb();
         ret = NetConnService::GetInstance()->RegisterNetConnCallbackAsync(netSpecifier, uidCallback, 0,
-                                                                                        TEST_CALLBACK_UID);
+                                                                          TEST_CALLBACK_UID);
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
         uidCallbacks.push_back(uidCallback);
     }
     sptr<INetConnCallback> uidCallback = new (std::nothrow) NetConnCallbackStubCb();
     ret = NetConnService::GetInstance()->RegisterNetConnCallbackAsync(netSpecifier, uidCallback, 0, TEST_CALLBACK_UID);
     EXPECT_EQ(ret, NET_CONN_ERR_NET_OVER_MAX_REQUEST_NUM);
-    for (auto& callback : uidCallbacks) {
+    for (auto &callback : uidCallbacks) {
         ret = NetConnService::GetInstance()->UnregisterNetConnCallbackAsync(callback, TEST_CALLBACK_UID);
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
     }
@@ -876,8 +873,7 @@ HWTEST_F(NetConnServiceTest, NetConnServiceBranchTest002, TestSize.Level1)
 
 HWTEST_F(NetConnServiceTest, FactoryResetNetworkTest001, TestSize.Level1)
 {
-    NetConnService::GetInstance()->netFactoryResetCallback_ =
-        new (std::nothrow) NetFactoryResetCallback();
+    NetConnService::GetInstance()->netFactoryResetCallback_ = new (std::nothrow) NetFactoryResetCallback();
     ASSERT_NE(NetConnService::GetInstance()->netFactoryResetCallback_, nullptr);
     auto ret = NetConnService::GetInstance()->FactoryResetNetwork();
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
@@ -889,8 +885,7 @@ HWTEST_F(NetConnServiceTest, RegisterNetFactoryResetCallbackTest001, TestSize.Le
     auto ret = NetConnService::GetInstance()->RegisterNetFactoryResetCallback(callback);
     EXPECT_EQ(ret, NETMANAGER_ERR_LOCAL_PTR_NULL);
 
-    NetConnService::GetInstance()->netFactoryResetCallback_ =
-        new (std::nothrow) NetFactoryResetCallback();
+    NetConnService::GetInstance()->netFactoryResetCallback_ = new (std::nothrow) NetFactoryResetCallback();
     ASSERT_NE(NetConnService::GetInstance()->netFactoryResetCallback_, nullptr);
 
     callback = new (std::nothrow) NetFactoryResetCallbackStub();
@@ -974,8 +969,8 @@ HWTEST_F(NetConnServiceTest, FindSupplierWithInternetByBearerType001, TestSize.L
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
     uint32_t supplierId = 0;
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT,
-        netCaps, supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT, netCaps,
+                                                                          supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
     std::vector<sptr<NetSupplier>> suppliers =
@@ -989,11 +984,11 @@ HWTEST_F(NetConnServiceTest, UpdateSupplierScore001, TestSize.Level1)
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
     uint32_t supplierId = 0;
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT,
-        netCaps, supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT, netCaps,
+                                                                          supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
     NetConnService::GetInstance()->MakeDefaultNetWork(NetConnService::GetInstance()->defaultNetSupplier_,
-        NetConnService::GetInstance()->netSuppliers_[supplierId]);
+                                                      NetConnService::GetInstance()->netSuppliers_[supplierId]);
     bool isBetter = false;
     ret = NetConnService::GetInstance()->UpdateSupplierScoreAsync(NetBearType::BEARER_WIFI, isBetter, supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
@@ -1008,8 +1003,8 @@ HWTEST_F(NetConnServiceTest, UpdateSupplierScore002, TestSize.Level1)
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
     uint32_t supplierId = 0;
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT,
-        netCaps, supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT, netCaps,
+                                                                          supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
     bool isBetter = true;
     ret = NetConnService::GetInstance()->UpdateSupplierScoreAsync(NetBearType::BEARER_WIFI, isBetter, supplierId);

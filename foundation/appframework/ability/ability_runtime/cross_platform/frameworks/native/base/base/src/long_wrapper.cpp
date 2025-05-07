@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Long, Object, ILong);
 
-ErrCode Long::GetValue(long &value) /* [out] */
+ErrCode Long::GetValue(long& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -27,9 +27,9 @@ ErrCode Long::GetValue(long &value) /* [out] */
     return ERR_OK;
 }
 
-bool Long::Equals(IObject &other) /* [in] */
+bool Long::Equals(IObject& other) /* [in] */
 {
-    Long *otherObj = static_cast<Long *>(ILong::Query(&other));
+    Long* otherObj = static_cast<Long*>(ILong::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -44,14 +44,14 @@ sptr<ILong> Long::Box(long value) /* [in] */
     return object;
 }
 
-long Long::Unbox(ILong *object) /* [in] */
+long Long::Unbox(ILong* object) /* [in] */
 {
     long value;
     object->GetValue(value);
     return value;
 }
 
-sptr<ILong> Long::Parse(const std::string &str) /* [in] */
+sptr<ILong> Long::Parse(const std::string& str) /* [in] */
 {
     sptr<ILong> object;
     std::size_t idx;
@@ -61,5 +61,5 @@ sptr<ILong> Long::Parse(const std::string &str) /* [in] */
     }
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

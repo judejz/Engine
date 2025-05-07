@@ -28,8 +28,8 @@ void StackComponent::SetNavigationBar(const RefPtr<Component>& navigationBar)
 #ifndef WEARABLE_PRODUCT
     auto container = AceType::MakeRefPtr<NavigationContainerComponent>(navigationBar, rootChild);
 #else
-    auto container = AceType::MakeRefPtr<ColumnComponent>(
-        FlexAlign::FLEX_START, FlexAlign::STRETCH, std::list<RefPtr<Component>>());
+    auto container =
+        AceType::MakeRefPtr<ColumnComponent>(FlexAlign::FLEX_START, FlexAlign::STRETCH, std::list<RefPtr<Component>>());
     container->SetContainsNavigation(true);
     container->SetMainAxisSize(MainAxisSize::MIN);
     container->AppendChild(navigationBar_);

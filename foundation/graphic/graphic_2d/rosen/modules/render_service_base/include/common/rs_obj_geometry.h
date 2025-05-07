@@ -31,10 +31,10 @@ public:
     float pivotZ_ { 0.0f };
     float scaleX_ { 1.0f };
     float scaleY_ { 1.0f };
-    float skewX_ {0.0f};
-    float skewY_ {0.0f};
-    float perspX_ {0.0f};
-    float perspY_ {0.0f};
+    float skewX_ { 0.0f };
+    float skewY_ { 0.0f };
+    float perspX_ { 0.0f };
+    float perspY_ { 0.0f };
     float rotation_ { 0.0f };
     float rotationX_ { 0.0f };
     float rotationY_ { 0.0f };

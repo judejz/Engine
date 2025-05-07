@@ -32,8 +32,7 @@
 #include "core/components_ng/property/property.h"
 
 namespace OHOS::Ace::NG {
-using TextTimerMakeCallback =
-    std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
+using TextTimerMakeCallback = std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
 class TextTimerPattern : public Pattern {
     DECLARE_ACE_TYPE(TextTimerPattern, Pattern);
 

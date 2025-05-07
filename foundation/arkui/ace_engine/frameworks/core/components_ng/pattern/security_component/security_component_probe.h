@@ -19,8 +19,10 @@
 #include <memory>
 #include <mutex>
 #include <string>
-#include "base/thread/task_executor.h"
+
 #include "i_sec_comp_probe.h"
+
+#include "base/thread/task_executor.h"
 
 namespace OHOS::Ace::NG {
 class SecurityComponentProbe : public OHOS::Security::SecurityComponent::ISecCompProbe {

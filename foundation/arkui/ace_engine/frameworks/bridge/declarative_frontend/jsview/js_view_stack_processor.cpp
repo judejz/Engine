@@ -15,6 +15,8 @@
 
 #include "bridge/declarative_frontend/jsview/js_view_stack_processor.h"
 
+#include "foundation/arkui/ace_engine/frameworks/core/common/ace_application_info.h"
+
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "bridge/declarative_frontend/engine/js_types.h"
 #include "bridge/declarative_frontend/jsview/models/view_stack_model_impl.h"
@@ -24,7 +26,6 @@
 #include "core/components_ng/base/view_stack_model_ng.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "frameworks/core/pipeline/base/element_register.h"
-#include "foundation/arkui/ace_engine/frameworks/core/common/ace_application_info.h"
 
 namespace OHOS::Ace {
 

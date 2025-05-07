@@ -16,8 +16,9 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_TIMING_PROTOCOL_H
 #define RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_TIMING_PROTOCOL_H
 
-#include "common/rs_common_def.h"
 #include "rs_frame_rate_range.h"
+
+#include "common/rs_common_def.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -141,7 +142,7 @@ protected:
     bool autoReverse_ { false };
     FillMode fillMode_ { FillMode::FORWARDS };
     bool isForward_ { true };
-    FrameRateRange range_ = {0, 0, 0};
+    FrameRateRange range_ = { 0, 0, 0 };
     FinishCallbackType finishCallbackType_ { FinishCallbackType::TIME_SENSITIVE };
 };
 } // namespace Rosen

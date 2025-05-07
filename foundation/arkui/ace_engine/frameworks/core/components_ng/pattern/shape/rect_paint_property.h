@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_RECT_PAINT_PROPERTY_H
 
 #include <vector>
+
 #include "base/geometry/dimension.h"
 #include "base/geometry/ng/radius.h"
 #include "base/log/log_wrapper.h"
@@ -92,15 +93,13 @@ public:
         radiusArray[3] = { propBottomLeftRadius_.value().GetX().ConvertToPx(),
             propBottomLeftRadius_.value().GetY().ConvertToPx() };
         json->PutExtAttr("radius", radiusArray.data(), filter);
-        if (radiusArray[0][0] == radiusArray[1][0] &&
-            radiusArray[0][0] == radiusArray[2][0] &&
+        if (radiusArray[0][0] == radiusArray[1][0] && radiusArray[0][0] == radiusArray[2][0] &&
             radiusArray[0][0] == radiusArray[3][0]) {
             json->PutExtAttr("radiusWidth", radiusArray[0][0], filter);
         } else {
             json->PutExtAttr("radiusWidth", 0, filter);
         }
-        if (radiusArray[0][1] == radiusArray[1][1] &&
-            radiusArray[0][1] == radiusArray[2][1] &&
+        if (radiusArray[0][1] == radiusArray[1][1] && radiusArray[0][1] == radiusArray[2][1] &&
             radiusArray[0][1] == radiusArray[3][1]) {
             json->PutExtAttr("radiusHeight", radiusArray[0][1], filter);
         } else {

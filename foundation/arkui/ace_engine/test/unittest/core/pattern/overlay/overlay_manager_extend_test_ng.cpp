@@ -26,15 +26,16 @@
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
-#include "base/memory/ace_type.h"
-#include "base/memory/referenced.h"
-#include "core/common/ace_engine.h"
 #include "base/geometry/dimension.h"
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/rect_t.h"
 #include "base/geometry/ng/size_t.h"
+#include "base/memory/ace_type.h"
+#include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "base/window/foldable_window.h"
+#include "core/common/ace_engine.h"
+#include "core/common/app_bar_helper.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/dialog/dialog_properties.h"
 #include "core/components/dialog/dialog_theme.h"
@@ -45,6 +46,8 @@
 #include "core/components/toast/toast_theme.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/pattern/app_bar/app_bar_theme.h"
+#include "core/components_ng/pattern/app_bar/atomic_service_pattern.h"
 #include "core/components_ng/pattern/bubble/bubble_event_hub.h"
 #include "core/components_ng/pattern/bubble/bubble_pattern.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
@@ -68,17 +71,13 @@
 #include "core/components_ng/pattern/toast/toast_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "core/components_ng/pattern/app_bar/app_bar_theme.h"
-#include "core/components_ng/pattern/app_bar/atomic_service_pattern.h"
-#include "core/common/app_bar_helper.h"
 
 using namespace testing;
 using namespace testing::ext;
 namespace OHOS::Ace::NG {
 
 namespace {
-const NG::BorderColorProperty BORDER_COLOR_TEST = { Color::BLUE,
-    Color::BLUE, Color::BLUE, Color::BLUE };
+const NG::BorderColorProperty BORDER_COLOR_TEST = { Color::BLUE, Color::BLUE, Color::BLUE, Color::BLUE };
 const std::string TEXT_TAG = "text";
 const std::string MESSAGE = "hello world";
 const std::string BOTTOMSTRING = "test";
@@ -822,4 +821,4 @@ HWTEST_F(OverlayManagerExtendTestNg, OverlayManagerExtendTest019, TestSize.Level
     testResult = overlayManager->RemoveBubble(popupNodeEx);
     EXPECT_TRUE(testResult);
 }
-}
+} // namespace OHOS::Ace::NG

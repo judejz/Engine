@@ -23,7 +23,8 @@ namespace Rosen {
 RSRcdRenderListener::~RSRcdRenderListener() {}
 
 RSRcdRenderListener::RSRcdRenderListener(std::weak_ptr<RSRcdSurfaceRenderNode> surfaceRenderNode)
-    : surfaceRenderNode_(surfaceRenderNode) {}
+    : surfaceRenderNode_(surfaceRenderNode)
+{}
 
 void RSRcdRenderListener::OnBufferAvailable()
 {

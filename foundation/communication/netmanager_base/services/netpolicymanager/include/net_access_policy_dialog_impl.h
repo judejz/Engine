@@ -18,9 +18,8 @@
 
 #include "net_access_policy_dialog.h"
 
-#include <mutex>
 #include <iostream>
-
+#include <mutex>
 
 #include "ability_connect_callback_interface.h"
 #include "ability_connect_callback_stub.h"
@@ -46,6 +45,7 @@ public:
     {
         return uiExtensionType_;
     }
+
 private:
     class DialogAbilityConnection : public OHOS::AAFwk::AbilityConnectionStub {
     public:

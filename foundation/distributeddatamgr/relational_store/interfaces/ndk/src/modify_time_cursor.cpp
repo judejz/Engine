@@ -20,71 +20,65 @@
 #include "traits.h"
 namespace OHOS::RdbNdk {
 ModifyTimeCursor::ModifyTimeCursor(ModifyTimeCursor::ModifyTime &&modifyTime)
-    : RelationalCursor(modifyTime), modifyTime_(std::move(modifyTime))
-{
+    : RelationalCursor(modifyTime), modifyTime_(std::move(modifyTime)) {}
+
+int ModifyTimeCursor::GetSize(int32_t columnIndex, size_t *size) {
+  if (size == nullptr) {
+    return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
+  }
+  if (columnIndex == 0 && modifyTime_.NeedConvert()) {
+    *size = modifyTime_.GetMaxOriginKeySize();
+    return OH_Rdb_ErrCode::RDB_OK;
+  }
+  return RelationalCursor::GetSize(columnIndex, size);
 }
 
-int ModifyTimeCursor::GetSize(int32_t columnIndex, size_t *size)
-{
-    if (size == nullptr) {
-        return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
+int ModifyTimeCursor::GetText(int32_t columnIndex, char *value, int length) {
+  if (value == nullptr || length <= 0) {
+    return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
+  }
+  if (columnIndex == 0 && modifyTime_.NeedConvert()) {
+    auto priKey = ConvertPRIKey();
+    auto *val = Traits::get_if<std::string>(&priKey);
+    if (val == nullptr) {
+      return OH_Rdb_ErrCode::RDB_ERR;
     }
-    if (columnIndex == 0 && modifyTime_.NeedConvert()) {
-        *size = modifyTime_.GetMaxOriginKeySize();
-        return OH_Rdb_ErrCode::RDB_OK;
+    errno_t result = strcpy_s(value, length, val->data());
+    if (result != EOK) {
+      LOG_ERROR("strcpy_s failed, result is %{public}d", result);
+      return OH_Rdb_ErrCode::RDB_ERR;
     }
-    return RelationalCursor::GetSize(columnIndex, size);
+    return OH_Rdb_ErrCode::RDB_OK;
+  }
+  return RelationalCursor::GetText(columnIndex, value, length);
 }
 
-int ModifyTimeCursor::GetText(int32_t columnIndex, char *value, int length)
-{
-    if (value == nullptr || length <= 0) {
-        return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
+int ModifyTimeCursor::GetInt64(int32_t columnIndex, int64_t *value) {
+  if (value == nullptr) {
+    return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
+  }
+  if (columnIndex == 0 && modifyTime_.NeedConvert()) {
+    auto priKey = ConvertPRIKey();
+    auto *val = Traits::get_if<int64_t>(&priKey);
+    if (val == nullptr) {
+      return OH_Rdb_ErrCode::RDB_ERR;
     }
-    if (columnIndex == 0 && modifyTime_.NeedConvert()) {
-        auto priKey = ConvertPRIKey();
-        auto *val = Traits::get_if<std::string>(&priKey);
-        if (val == nullptr) {
-            return OH_Rdb_ErrCode::RDB_ERR;
-        }
-        errno_t result = strcpy_s(value, length, val->data());
-        if (result != EOK) {
-            LOG_ERROR("strcpy_s failed, result is %{public}d", result);
-            return OH_Rdb_ErrCode::RDB_ERR;
-        }
-        return OH_Rdb_ErrCode::RDB_OK;
-    }
-    return RelationalCursor::GetText(columnIndex, value, length);
+    *value = *val;
+    return OH_Rdb_ErrCode::RDB_OK;
+  }
+  return RelationalCursor::GetInt64(columnIndex, value);
 }
 
-int ModifyTimeCursor::GetInt64(int32_t columnIndex, int64_t *value)
-{
-    if (value == nullptr) {
-        return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
+int ModifyTimeCursor::GetReal(int32_t columnIndex, double *value) {
+  if (columnIndex == 0 && modifyTime_.NeedConvert()) {
+    auto priKey = ConvertPRIKey();
+    auto *val = Traits::get_if<double>(&priKey);
+    if (val == nullptr) {
+      return OH_Rdb_ErrCode::RDB_ERR;
     }
-    if (columnIndex == 0 && modifyTime_.NeedConvert()) {
-        auto priKey = ConvertPRIKey();
-        auto *val = Traits::get_if<int64_t>(&priKey);
-        if (val == nullptr) {
-            return OH_Rdb_ErrCode::RDB_ERR;
-        }
-        *value = *val;
-        return OH_Rdb_ErrCode::RDB_OK;
-    }
-    return RelationalCursor::GetInt64(columnIndex, value);
-}
-
-int ModifyTimeCursor::GetReal(int32_t columnIndex, double *value)
-{
-    if (columnIndex == 0 && modifyTime_.NeedConvert()) {
-        auto priKey = ConvertPRIKey();
-        auto *val = Traits::get_if<double>(&priKey);
-        if (val == nullptr) {
-            return OH_Rdb_ErrCode::RDB_ERR;
-        }
-        *value = *val;
-        return OH_Rdb_ErrCode::RDB_OK;
-    }
-    return RelationalCursor::GetReal(columnIndex, value);
+    *value = *val;
+    return OH_Rdb_ErrCode::RDB_OK;
+  }
+  return RelationalCursor::GetReal(columnIndex, value);
 }
 } // namespace OHOS::RdbNdk

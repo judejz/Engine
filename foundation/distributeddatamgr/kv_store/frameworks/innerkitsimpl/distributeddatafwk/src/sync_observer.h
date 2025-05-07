@@ -16,29 +16,31 @@
 #ifndef DISTRIBUTEDDATAMGR_DATAMGR_SYNC_OBSERVER_H
 #define DISTRIBUTEDDATAMGR_DATAMGR_SYNC_OBSERVER_H
 
-#include <vector>
+#include "kvstore_sync_callback.h"
 #include <memory>
 #include <mutex>
-#include "kvstore_sync_callback.h"
+#include <vector>
 
 namespace OHOS::DistributedKv {
 class SyncObserver : public KvStoreSyncCallback {
 public:
-    explicit SyncObserver(const std::vector<std::shared_ptr<KvStoreSyncCallback>> &callbacks);
+  explicit SyncObserver(
+      const std::vector<std::shared_ptr<KvStoreSyncCallback>> &callbacks);
 
-    SyncObserver();
+  SyncObserver();
 
-    virtual ~SyncObserver() = default;
+  virtual ~SyncObserver() = default;
 
-    bool Add(const std::shared_ptr<KvStoreSyncCallback> callback);
+  bool Add(const std::shared_ptr<KvStoreSyncCallback> callback);
 
-    bool Clean();
+  bool Clean();
 
-    void SyncCompleted(const std::map<std::string, DistributedKv::Status> &results) override;
+  void SyncCompleted(
+      const std::map<std::string, DistributedKv::Status> &results) override;
 
 private:
-    std::recursive_mutex mutex_;
-    std::vector<std::shared_ptr<KvStoreSyncCallback>> callbacks_;
+  std::recursive_mutex mutex_;
+  std::vector<std::shared_ptr<KvStoreSyncCallback>> callbacks_;
 };
 } // namespace OHOS::DistributedKv
 #endif // DISTRIBUTEDDATAMGR_DATAMGR_SYNC_OBSERVER_H

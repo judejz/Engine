@@ -14,21 +14,22 @@
  */
 
 #include "ui_observer_listener.h"
+
 #include <cstdint>
 
-#include "core/pipeline/pipeline_base.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_types.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
-#include "core/interfaces/native/node/node_api.h"
 #include "core/components_ng/common_napi_utils/common_napi_utils.h"
+#include "core/interfaces/native/node/node_api.h"
+#include "core/pipeline/pipeline_base.h"
 #include "frameworks/base/geometry/dimension.h"
+#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
+#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_types.h"
 
 namespace OHOS::Ace::Napi {
 namespace {
 constexpr char NAV_BAR[] = "navBar";
 constexpr int32_t PARAM_SIZE_TWO = 2;
 constexpr int32_t PARAM_SIZE_SIX = 6;
-}
+} // namespace
 
 void UIObserverListener::OnNavigationStateChange(const NG::NavDestinationInfo& info)
 {
@@ -53,8 +54,8 @@ void UIObserverListener::OnScrollEventStateChange(
     const std::string& id, int32_t uniqueId, NG::ScrollEventType eventType, float offset)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle scrollEvent state change failed, runtime or callback function invalid!");
+        TAG_LOGW(
+            AceLogTag::ACE_OBSERVER, "Handle scrollEvent state change failed, runtime or callback function invalid!");
         return;
     }
     napi_value callback = nullptr;
@@ -80,8 +81,8 @@ void UIObserverListener::OnScrollEventStateChange(
 void UIObserverListener::OnRouterPageStateChange(const NG::RouterPageInfoNG& pageInfo)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle router page state change failed, runtime or callback function invalid!");
+        TAG_LOGW(
+            AceLogTag::ACE_OBSERVER, "Handle router page state change failed, runtime or callback function invalid!");
         return;
     }
     napi_handle_scope scope = nullptr;
@@ -118,8 +119,7 @@ void UIObserverListener::OnRouterPageStateChange(const NG::RouterPageInfoNG& pag
 void UIObserverListener::OnDensityChange(double density)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle density change failed, runtime or callback function invalid!");
+        TAG_LOGW(AceLogTag::ACE_OBSERVER, "Handle density change failed, runtime or callback function invalid!");
         return;
     }
     napi_value callback = nullptr;
@@ -149,8 +149,7 @@ void UIObserverListener::OnDrawOrLayout()
 void UIObserverListener::OnNavDestinationSwitch(const NG::NavDestinationSwitchInfo& switchInfo)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle navDestination switch failed, runtime or callback function invalid!");
+        TAG_LOGW(AceLogTag::ACE_OBSERVER, "Handle navDestination switch failed, runtime or callback function invalid!");
         return;
     }
     napi_handle_scope scope = nullptr;
@@ -194,8 +193,7 @@ void UIObserverListener::OnWillClick(
     const GestureEvent& gestureEventInfo, const ClickInfo& clickInfo, const RefPtr<NG::FrameNode> frameNode)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle density change failed, runtime or callback function invalid!");
+        TAG_LOGW(AceLogTag::ACE_OBSERVER, "Handle density change failed, runtime or callback function invalid!");
         return;
     }
     napi_handle_scope scope = nullptr;
@@ -206,7 +204,7 @@ void UIObserverListener::OnWillClick(
 
     napi_value callback = nullptr;
     napi_get_reference_value(env_, callback_, &callback);
-    
+
     napi_value objValueClickEvent = nullptr;
     napi_create_object(env_, &objValueClickEvent);
 
@@ -236,8 +234,7 @@ void UIObserverListener::OnDidClick(
     const GestureEvent& gestureEventInfo, const ClickInfo& clickInfo, const RefPtr<NG::FrameNode> frameNode)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle density change failed, runtime or callback function invalid!");
+        TAG_LOGW(AceLogTag::ACE_OBSERVER, "Handle density change failed, runtime or callback function invalid!");
         return;
     }
     napi_handle_scope scope = nullptr;
@@ -248,7 +245,7 @@ void UIObserverListener::OnDidClick(
 
     napi_value callback = nullptr;
     napi_get_reference_value(env_, callback_, &callback);
-    
+
     napi_value objValueClickEvent = nullptr;
     napi_create_object(env_, &objValueClickEvent);
 
@@ -277,8 +274,8 @@ void UIObserverListener::OnDidClick(
 void UIObserverListener::OnTabContentStateChange(const NG::TabContentInfo& tabContentInfo)
 {
     if (!env_ || !callback_) {
-        TAG_LOGW(AceLogTag::ACE_OBSERVER,
-            "Handle tabContent state change failed, runtime or callback function invalid!");
+        TAG_LOGW(
+            AceLogTag::ACE_OBSERVER, "Handle tabContent state change failed, runtime or callback function invalid!");
         return;
     }
     napi_value callback = nullptr;
@@ -296,7 +293,7 @@ void UIObserverListener::OnTabContentStateChange(const NG::TabContentInfo& tabCo
     napi_create_int32(env_, tabContentInfo.index, &param4);
     napi_create_string_utf8(env_, tabContentInfo.id.c_str(), tabContentInfo.id.length(), &param5);
     napi_create_int32(env_, tabContentInfo.uniqueId, &param6);
-    const char *keys[] = {
+    const char* keys[] = {
         "tabContentId",
         "tabContentUniqueId",
         "state",
@@ -356,8 +353,7 @@ void UIObserverListener::AddBaseEventInfo(napi_value objValueClickEvent, const C
     napi_value napiTiltY = nullptr;
     napi_value napiSourceTool = nullptr;
 
-    napi_create_double(env_,
-        static_cast<double>(clickInfo.GetTimeStamp().time_since_epoch().count()), &napiTimeStamp);
+    napi_create_double(env_, static_cast<double>(clickInfo.GetTimeStamp().time_since_epoch().count()), &napiTimeStamp);
     napi_create_double(env_, static_cast<int32_t>(clickInfo.GetSourceDevice()), &napiSource);
     napi_create_double(env_, clickInfo.GetForce(), &napiPressure);
     if (clickInfo.GetTiltX().has_value()) {
@@ -538,7 +534,7 @@ void UIObserverListener::AddFingerListInfo(napi_value objValueClickEvent, const 
             napi_value napiLocalY = nullptr;
             napi_create_double(env_, localLocation.GetY() / scale, &napiLocalY);
             napi_set_named_property(env_, napiFinger, "localY", napiLocalY);
-        
+
             napi_set_element(env_, napiFingerList, index++, napiFinger);
         }
     }
@@ -647,12 +643,10 @@ void UIObserverListener::AddTargetObject(napi_value objValueClickEvent, const Cl
     napi_value napiGlobalOffset = nullptr;
     napi_create_object(env_, &napiGlobalOffset);
     napi_value napiGlobalX = nullptr;
-    napi_create_double(env_, localOffset.GetX().ConvertToVp() + origin.GetX().ConvertToVp(),
-        &napiGlobalX);
+    napi_create_double(env_, localOffset.GetX().ConvertToVp() + origin.GetX().ConvertToVp(), &napiGlobalX);
     napi_set_named_property(env_, napiGlobalOffset, "x", napiGlobalX);
     napi_value napiGlobalY = nullptr;
-    napi_create_double(env_, localOffset.GetY().ConvertToVp() + origin.GetY().ConvertToVp(),
-        &napiGlobalY);
+    napi_create_double(env_, localOffset.GetY().ConvertToVp() + origin.GetY().ConvertToVp(), &napiGlobalY);
     napi_set_named_property(env_, napiGlobalOffset, "y", napiGlobalY);
     napi_set_named_property(env_, napiTargetObject, "globalPosition", napiGlobalOffset);
 

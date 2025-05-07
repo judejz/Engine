@@ -24,55 +24,57 @@ namespace Plugins {
 namespace Lbvc {
 class AudioLbvcDecoderPlugin : public CodecPlugin {
 public:
-    explicit AudioLbvcDecoderPlugin(const std::string &name);
+  explicit AudioLbvcDecoderPlugin(const std::string &name);
 
-    ~AudioLbvcDecoderPlugin();
+  ~AudioLbvcDecoderPlugin();
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
+  Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
 
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
+  Status GetParameter(std::shared_ptr<Meta> &parameter) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+  Status
+  QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
 
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
+  Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
 
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
+  Status GetInputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
 
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+  Status GetOutputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status Release() override;
+  Status Release() override;
 
-    Status SetDataCallback(DataCallback *dataCallback) override
-    {
-        dataCallback_ = dataCallback;
-        return Status::OK;
-    }
-
-private:
-    Status GetMetaData(const std::shared_ptr<Meta> &meta);
-    bool CheckFormat();
+  Status SetDataCallback(DataCallback *dataCallback) override {
+    dataCallback_ = dataCallback;
+    return Status::OK;
+  }
 
 private:
-    AudioSampleFormat audioSampleFormat_;
-    int32_t channels_;
-    int32_t sampleRate_;
-    uint32_t maxInputSize_;
-    uint32_t maxOutputSize_;
-    bool eosFlag_;
-    DataCallback *dataCallback_;
-    std::shared_ptr<Hdi::HdiCodec> hdiCodec_;
+  Status GetMetaData(const std::shared_ptr<Meta> &meta);
+  bool CheckFormat();
+
+private:
+  AudioSampleFormat audioSampleFormat_;
+  int32_t channels_;
+  int32_t sampleRate_;
+  uint32_t maxInputSize_;
+  uint32_t maxOutputSize_;
+  bool eosFlag_;
+  DataCallback *dataCallback_;
+  std::shared_ptr<Hdi::HdiCodec> hdiCodec_;
 };
 } // namespace Lbvc
 } // namespace Plugins

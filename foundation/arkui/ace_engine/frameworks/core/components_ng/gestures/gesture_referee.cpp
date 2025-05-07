@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "core/components_ng/gestures/gesture_referee.h"
+
 #include "recognizers/gesture_recognizer.h"
 
 #include "base/memory/ace_type.h"
@@ -124,9 +125,8 @@ bool DectectAllDone(const RefPtr<NGGestureRecognizer> recognizer)
 {
     RefereeState state = recognizer->GetRefereeState();
     if (!AceType::InstanceOf<RecognizerGroup>(recognizer)) {
-        if (state != RefereeState::SUCCEED && state != RefereeState::SUCCEED_BLOCKED &&
-            state != RefereeState::FAIL && state != RefereeState::READY &&
-            state != RefereeState::DETECTING) {
+        if (state != RefereeState::SUCCEED && state != RefereeState::SUCCEED_BLOCKED && state != RefereeState::FAIL &&
+            state != RefereeState::READY && state != RefereeState::DETECTING) {
             return false;
         }
     } else {

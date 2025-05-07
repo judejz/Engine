@@ -15,25 +15,23 @@
 
 #ifndef HISTREAMER_SCENE_RECORDER_STD_HST_REC_PARAM_H
 #define HISTREAMER_SCENE_RECORDER_STD_HST_REC_PARAM_H
-#include "recorder_param.h"
 #include "plugin/common/plugin_tags.h"
+#include "recorder_param.h"
 namespace OHOS {
 namespace Media {
 namespace Record {
 struct HstRecParam {
-    int32_t srcId {-1};
-    RecorderPublicParamType stdParamType {};
-    Plugin::ValueType val;
-    template<typename T>
-    inline const T* GetValPtr() const
-    {
-        if (!Plugin::Any::IsSameTypeWith<T>(val)) {
-            return nullptr;
-        }
-        return Plugin::AnyCast<T>(&val);
+  int32_t srcId{-1};
+  RecorderPublicParamType stdParamType{};
+  Plugin::ValueType val;
+  template <typename T> inline const T *GetValPtr() const {
+    if (!Plugin::Any::IsSameTypeWith<T>(val)) {
+      return nullptr;
     }
+    return Plugin::AnyCast<T>(&val);
+  }
 };
-} // Record
-} // Media
-} // OHOS
+} // namespace Record
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_SCENE_RECORDER_STD_HST_REC_PARAM_H

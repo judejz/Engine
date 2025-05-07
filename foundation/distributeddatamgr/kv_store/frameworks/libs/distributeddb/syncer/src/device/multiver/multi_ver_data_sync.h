@@ -27,109 +27,126 @@
 namespace DistributedDB {
 class MultiVerRequestPacket {
 public:
-    MultiVerRequestPacket() : errCode_(E_OK) {};
-    ~MultiVerRequestPacket() {};
+  MultiVerRequestPacket() : errCode_(E_OK){};
+  ~MultiVerRequestPacket(){};
 
-    uint32_t CalculateLen() const;
+  uint32_t CalculateLen() const;
 
-    void SetCommit(MultiVerCommitNode &commit);
+  void SetCommit(MultiVerCommitNode &commit);
 
-    void GetCommit(MultiVerCommitNode &commit) const;
+  void GetCommit(MultiVerCommitNode &commit) const;
 
-    void SetErrCode(int32_t errCode);
+  void SetErrCode(int32_t errCode);
 
-    int32_t GetErrCode() const;
+  int32_t GetErrCode() const;
+
 private:
-    MultiVerCommitNode commit_;
-    int32_t errCode_ = E_OK;
+  MultiVerCommitNode commit_;
+  int32_t errCode_ = E_OK;
 };
 
 class MultiVerAckPacket {
 public:
-    MultiVerAckPacket() : errorCode_(0) {};
-    ~MultiVerAckPacket() {};
+  MultiVerAckPacket() : errorCode_(0){};
+  ~MultiVerAckPacket(){};
 
-    uint32_t CalculateLen() const;
+  uint32_t CalculateLen() const;
 
-    void SetData(std::vector<std::vector<uint8_t>> &data);
+  void SetData(std::vector<std::vector<uint8_t>> &data);
 
-    void GetData(std::vector<std::vector<uint8_t>> &data) const;
+  void GetData(std::vector<std::vector<uint8_t>> &data) const;
 
-    void SetErrorCode(int32_t errCode);
+  void SetErrorCode(int32_t errCode);
 
-    void GetErrorCode(int32_t &errCode) const;
+  void GetErrorCode(int32_t &errCode) const;
+
 private:
-    std::vector<std::vector<uint8_t>> entries_;
-    int32_t errorCode_;
+  std::vector<std::vector<uint8_t>> entries_;
+  int32_t errorCode_;
 };
 
 class MultiVerDataSync {
 public:
-    MultiVerDataSync() : storagePtr_(nullptr), communicateHandle_(nullptr) {};
-    ~MultiVerDataSync();
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerDataSync);
+  MultiVerDataSync() : storagePtr_(nullptr), communicateHandle_(nullptr){};
+  ~MultiVerDataSync();
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerDataSync);
 
-    static int RegisterTransformFunc();
+  static int RegisterTransformFunc();
 
-    int Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommunicator *communicateHandle);
+  int Initialize(MultiVerKvDBSyncInterface *storagePtr,
+                 ICommunicator *communicateHandle);
 
-    static int Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+  static int Serialization(uint8_t *buffer, uint32_t length,
+                           const Message *inMsg);
 
-    static int DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+  static int DeSerialization(const uint8_t *buffer, uint32_t length,
+                             Message *inMsg);
 
-    static uint32_t CalculateLen(const Message *inMsg);
+  static uint32_t CalculateLen(const Message *inMsg);
 
-    void TimeOutCallback(MultiVerSyncTaskContext *context, const Message *message) const;
+  void TimeOutCallback(MultiVerSyncTaskContext *context,
+                       const Message *message) const;
 
-    int SyncStart(MultiVerSyncTaskContext *context);
+  int SyncStart(MultiVerSyncTaskContext *context);
 
-    int RequestRecvCallback(const MultiVerSyncTaskContext *context, const Message *message);
+  int RequestRecvCallback(const MultiVerSyncTaskContext *context,
+                          const Message *message);
 
-    int AckRecvCallback(MultiVerSyncTaskContext *context, const Message *message);
+  int AckRecvCallback(MultiVerSyncTaskContext *context, const Message *message);
 
-    int PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries,
-        const std::string &deviceName);
+  int PutCommitData(const MultiVerCommitNode &commit,
+                    const std::vector<MultiVerKvEntry *> &entries,
+                    const std::string &deviceName);
 
-    int MergeSyncCommit(const MultiVerCommitNode &commit, const std::vector<MultiVerCommitNode> &commits);
+  int MergeSyncCommit(const MultiVerCommitNode &commit,
+                      const std::vector<MultiVerCommitNode> &commits);
 
-    void ReleaseKvEntry(const MultiVerKvEntry *entry);
+  void ReleaseKvEntry(const MultiVerKvEntry *entry);
 
-    void SendFinishedRequest(const MultiVerSyncTaskContext *context);
+  void SendFinishedRequest(const MultiVerSyncTaskContext *context);
 
 private:
-    static int RequestPacketCalculateLen(const Message *inMsg, uint32_t &len);
+  static int RequestPacketCalculateLen(const Message *inMsg, uint32_t &len);
 
-    static int RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+  static int RequestPacketSerialization(uint8_t *buffer, uint32_t length,
+                                        const Message *inMsg);
 
-    static int RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+  static int RequestPacketDeSerialization(const uint8_t *buffer,
+                                          uint32_t length, Message *inMsg);
 
-    static int AckPacketCalculateLen(const Message *inMsg, uint32_t &len);
+  static int AckPacketCalculateLen(const Message *inMsg, uint32_t &len);
 
-    static int AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+  static int AckPacketSerialization(uint8_t *buffer, uint32_t length,
+                                    const Message *inMsg);
 
-    static int AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+  static int AckPacketDeSerialization(const uint8_t *buffer, uint32_t length,
+                                      Message *inMsg);
 
-    static bool IsPacketValid(const Message *inMsg, uint16_t messageType);
+  static bool IsPacketValid(const Message *inMsg, uint16_t messageType);
 
-    int GetValidCommit(MultiVerSyncTaskContext *context, MultiVerCommitNode &commit);
+  int GetValidCommit(MultiVerSyncTaskContext *context,
+                     MultiVerCommitNode &commit);
 
-    bool IsCommitExisted(const MultiVerCommitNode &);
+  bool IsCommitExisted(const MultiVerCommitNode &);
 
-    int Send(const DeviceID &deviceId, const Message *inMsg);
+  int Send(const DeviceID &deviceId, const Message *inMsg);
 
-    int SendRequestPacket(const MultiVerSyncTaskContext *context, MultiVerCommitNode &commit);
+  int SendRequestPacket(const MultiVerSyncTaskContext *context,
+                        MultiVerCommitNode &commit);
 
-    int SendAckPacket(const MultiVerSyncTaskContext *context, const std::vector<MultiVerKvEntry *> &dataItems,
-        int retCode, const Message *message);
+  int SendAckPacket(const MultiVerSyncTaskContext *context,
+                    const std::vector<MultiVerKvEntry *> &dataItems,
+                    int retCode, const Message *message);
 
-    int GetCommitData(const MultiVerCommitNode &commit, std::vector<MultiVerKvEntry *> &entries);
+  int GetCommitData(const MultiVerCommitNode &commit,
+                    std::vector<MultiVerKvEntry *> &entries);
 
-    MultiVerKvEntry *CreateKvEntry(const std::vector<uint8_t> &entry);
+  MultiVerKvEntry *CreateKvEntry(const std::vector<uint8_t> &entry);
 
-    MultiVerKvDBSyncInterface *storagePtr_;
-    ICommunicator *communicateHandle_;
+  MultiVerKvDBSyncInterface *storagePtr_;
+  ICommunicator *communicateHandle_;
 };
-}
+} // namespace DistributedDB
 
 #endif
 #endif

@@ -101,12 +101,12 @@ HWTEST_F(StaticFactoryTest, MakeFromBackendRenderTarget001, TestSize.Level1)
     ASSERT_TRUE(colorSpace != nullptr);
     auto type = system::GetParameter("persist.sys.graphic.GpuApitype", "-1");
     system::SetParameter("persist.sys.graphic.GpuApitype", "0");
-    auto surface = StaticFactory::MakeFromBackendRenderTarget(gpuContext, info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
+    auto surface = StaticFactory::MakeFromBackendRenderTarget(
+        gpuContext, info, TextureOrigin::TOP_LEFT, ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
     ASSERT_TRUE(surface == nullptr);
     system::SetParameter("persist.sys.graphic.GpuApitype", "1");
-    surface = StaticFactory::MakeFromBackendRenderTarget(gpuContext, info, TextureOrigin::TOP_LEFT,
-        ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
+    surface = StaticFactory::MakeFromBackendRenderTarget(
+        gpuContext, info, TextureOrigin::TOP_LEFT, ColorType::COLORTYPE_RGBA_8888, colorSpace, nullptr, nullptr);
     ASSERT_TRUE(surface == nullptr);
     system::SetParameter("persist.sys.graphic.GpuApitype", type);
     delete gpuContext;

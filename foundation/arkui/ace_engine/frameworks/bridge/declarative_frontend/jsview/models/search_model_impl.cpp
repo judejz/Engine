@@ -236,7 +236,7 @@ void SearchModelImpl::SetOnChange(std::function<void(const std::string&, Preview
     auto* stack = ViewStackProcessor::GetInstance();
     auto component = AceType::DynamicCast<SearchComponent>(stack->GetMainComponent());
     CHECK_NULL_VOID(component);
-    auto onChangeImpl = [onChange] (const std::string& value) {
+    auto onChangeImpl = [onChange](const std::string& value) {
         if (!onChange) {
             PreviewText previewText {};
             onChange(value, previewText);

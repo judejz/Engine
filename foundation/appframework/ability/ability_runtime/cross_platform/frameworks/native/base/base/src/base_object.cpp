@@ -13,78 +13,71 @@
  * limitations under the License.
  */
 
-#include "base_obj.h"
-
 #include <cstdio>
 
-#include "securec.h"
-
+#include "base_obj.h"
 #include "light_refbase.h"
+#include "securec.h"
 
 namespace OHOS {
 namespace AAFwk {
-const InterfaceID g_IID_IObject = {
-    0x8321f710, 0xa0c0, 0x4cbe, 0xbfbc, {0x5, 0xa, 0x7, 0x8, 0xf, 0x1, 0x3, 0x1, 0x2, 0xb, 0x1, 0xb}
-};
+const InterfaceID g_IID_IObject = { 0x8321f710, 0xa0c0, 0x4cbe, 0xbfbc,
+    { 0x5, 0xa, 0x7, 0x8, 0xf, 0x1, 0x3, 0x1, 0x2, 0xb, 0x1, 0xb } };
 
-const InterfaceID g_IID_IWeakReference = {
-    0x26ab1978, 0x1d11, 0x4a4f, 0x826d, {0x6, 0x1, 0x7, 0x8, 0x5, 0xc, 0x0, 0x4, 0x8, 0xc, 0xc, 0xa}
-};
+const InterfaceID g_IID_IWeakReference = { 0x26ab1978, 0x1d11, 0x4a4f, 0x826d,
+    { 0x6, 0x1, 0x7, 0x8, 0x5, 0xc, 0x0, 0x4, 0x8, 0xc, 0xc, 0xa } };
 
-const InterfaceID g_IID_IWeakReferenceSource = {
-    0xbc3f5250, 0x34d7, 0x42d2, 0x9b40, {0xf, 0xf, 0xc, 0xe, 0x8, 0x3, 0xf, 0xd, 0x4, 0x0, 0x6, 0x1}
-};
+const InterfaceID g_IID_IWeakReferenceSource = { 0xbc3f5250, 0x34d7, 0x42d2, 0x9b40,
+    { 0xf, 0xf, 0xc, 0xe, 0x8, 0x3, 0xf, 0xd, 0x4, 0x0, 0x6, 0x1 } };
 
 class WeakReferenceImpl final : public LightRefCountBase, public IWeakReference {
 public:
-    WeakReferenceImpl(IInterface *object, WeakRefCounter *wkRef) : object_(object), wkRef_(wkRef)
-    {}
+    WeakReferenceImpl(IInterface* object, WeakRefCounter* wkRef) : object_(object), wkRef_(wkRef) {}
 
-    virtual ~WeakReferenceImpl()
-    {}
+    virtual ~WeakReferenceImpl() {}
 
-    void IncStrongRef(const void *id = nullptr) override;
+    void IncStrongRef(const void* id = nullptr) override;
 
-    void DecStrongRef(const void *id = nullptr) override;
+    void DecStrongRef(const void* id = nullptr) override;
 
-    IInterface *Query(const InterfaceID &iid) override;
+    IInterface* Query(const InterfaceID& iid) override;
 
-    InterfaceID GetInterfaceID(IInterface *object) override;
+    InterfaceID GetInterfaceID(IInterface* object) override;
 
-    ErrCode Resolve(const InterfaceID &iid, IInterface **object) override;
+    ErrCode Resolve(const InterfaceID& iid, IInterface** object) override;
 
 private:
-    IInterface *object_ = nullptr;
-    WeakRefCounter *wkRef_ = nullptr;
+    IInterface* object_ = nullptr;
+    WeakRefCounter* wkRef_ = nullptr;
 };
 
-void WeakReferenceImpl::IncStrongRef(const void *id)
+void WeakReferenceImpl::IncStrongRef(const void* id)
 {
     LightRefCountBase::IncStrongRef(id);
 }
 
-void WeakReferenceImpl::DecStrongRef(const void *id)
+void WeakReferenceImpl::DecStrongRef(const void* id)
 {
     LightRefCountBase::DecStrongRef(id);
 }
 
-IInterface *WeakReferenceImpl::Query(const InterfaceID &iid)
+IInterface* WeakReferenceImpl::Query(const InterfaceID& iid)
 {
     if ((iid == g_IID_IWeakReference) || (iid == g_IID_IInterface)) {
-        return static_cast<IWeakReference *>(this);
+        return static_cast<IWeakReference*>(this);
     }
     return nullptr;
 }
 
-InterfaceID WeakReferenceImpl::GetInterfaceID(IInterface *object)
+InterfaceID WeakReferenceImpl::GetInterfaceID(IInterface* object)
 {
-    if (object == static_cast<IWeakReference *>(this)) {
+    if (object == static_cast<IWeakReference*>(this)) {
         return g_IID_IWeakReference;
     }
     return InterfaceID::Empty;
 }
 
-ErrCode WeakReferenceImpl::Resolve(const InterfaceID &iid, IInterface **object)
+ErrCode WeakReferenceImpl::Resolve(const InterfaceID& iid, IInterface** object)
 {
     VALIDATE_NOT_NULL(object);
 
@@ -99,36 +92,36 @@ ErrCode WeakReferenceImpl::Resolve(const InterfaceID &iid, IInterface **object)
     return ERR_OK;
 }
 
-void Object::IncStrongRef(const void *id)
+void Object::IncStrongRef(const void* id)
 {
     RefBase::IncStrongRef(id);
 }
 
-void Object::DecStrongRef(const void *id)
+void Object::DecStrongRef(const void* id)
 {
     RefBase::DecStrongRef(id);
 }
 
-IInterface *Object::Query(const InterfaceID &iid)
+IInterface* Object::Query(const InterfaceID& iid)
 {
     if (iid == g_IID_IObject) {
-        return static_cast<IObject *>(this);
+        return static_cast<IObject*>(this);
     }
     if (iid == g_IID_IWeakReferenceSource) {
-        return static_cast<IWeakReferenceSource *>(this);
+        return static_cast<IWeakReferenceSource*>(this);
     }
     if (iid == g_IID_IInterface) {
-        return static_cast<IWeakReferenceSource *>(this);
+        return static_cast<IWeakReferenceSource*>(this);
     }
     return nullptr;
 }
 
-InterfaceID Object::GetInterfaceID(IInterface *object)
+InterfaceID Object::GetInterfaceID(IInterface* object)
 {
-    if (object == static_cast<IObject *>(this)) {
+    if (object == static_cast<IObject*>(this)) {
         return g_IID_IObject;
     }
-    if (object == static_cast<IWeakReferenceSource *>(this)) {
+    if (object == static_cast<IWeakReferenceSource*>(this)) {
         return g_IID_IWeakReferenceSource;
     }
     return InterfaceID::Empty;
@@ -144,19 +137,19 @@ int Object::GetHashCode()
     return reinterpret_cast<HANDLE>(this);
 }
 
-bool Object::Equals(IObject &other)
+bool Object::Equals(IObject& other)
 {
-    Object *otherObj = static_cast<Object *>(&other);
+    Object* otherObj = static_cast<Object*>(&other);
     return this == otherObj;
 }
 
-ErrCode Object::GetWeakReference(sptr<IWeakReference> &weakRef)
+ErrCode Object::GetWeakReference(sptr<IWeakReference>& weakRef)
 {
-    void *addr = calloc(sizeof(WeakReferenceImpl), 1);
+    void* addr = calloc(sizeof(WeakReferenceImpl), 1);
     if (addr == nullptr) {
         return ERR_NO_MEMORY;
     }
-    weakRef = new (addr) WeakReferenceImpl(static_cast<IObject *>(this), CreateWeakRef(addr));
+    weakRef = new (addr) WeakReferenceImpl(static_cast<IObject*>(this), CreateWeakRef(addr));
     return ERR_OK;
 }
 
@@ -164,7 +157,7 @@ std::string Object::ToString()
 {
     static constexpr int BUFFER_MAX = 1024;
     std::string str("");
-    char *buf = new (std::nothrow) char[BUFFER_MAX];
+    char* buf = new (std::nothrow) char[BUFFER_MAX];
     if (buf != nullptr) {
         int ret = snprintf_s(buf, BUFFER_MAX, BUFFER_MAX - 1, "[Object %p]", this);
         if (ret >= 0) {
@@ -176,23 +169,23 @@ std::string Object::ToString()
     return str;
 }
 
-bool Object::Equals(IInterface &obj1, IInterface &obj2)
+bool Object::Equals(IInterface& obj1, IInterface& obj2)
 {
     if (IInterface::Query(&obj1) == IInterface::Query(&obj2)) {
         return true;
     }
 
-    IObject *o1 = IObject::Query(obj1);
+    IObject* o1 = IObject::Query(obj1);
     if (o1 == nullptr) {
         return false;
     }
     return o1->Equals(*(IObject::Query(obj2)));
 }
 
-std::string Object::ToString(IInterface &object)
+std::string Object::ToString(IInterface& object)
 {
-    IObject *obj = IObject::Query(object);
+    IObject* obj = IObject::Query(object);
     return ((obj != nullptr) ? obj->ToString() : "");
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

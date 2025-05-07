@@ -16,16 +16,15 @@
 #ifndef INTERFACES_KITS_NAPI_GRAPHIC_ANIMATION_RS_WINDOW_ANIMATION_CONTROLLER_H
 #define INTERFACES_KITS_NAPI_GRAPHIC_ANIMATION_RS_WINDOW_ANIMATION_CONTROLLER_H
 
-#include <string>
-
-#include <native_engine/native_engine.h>
 #include <event_handler.h>
-
+#include <native_engine/native_engine.h>
 #include <rs_window_animation_finished_callback.h>
 #include <rs_window_animation_stub.h>
 #include <rs_window_animation_target.h>
-#include "rs_window_animation_callback.h"
+#include <string>
+
 #include "napi/native_api.h"
+#include "rs_window_animation_callback.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -88,7 +87,7 @@ private:
 
     void HandleOnWallpaperUpdate(const sptr<RSWindowAnimationTarget>& wallpaperTarget);
 
-    void CallJsFunction(const std::string& methodName, napi_value const *argv, size_t argc);
+    void CallJsFunction(const std::string& methodName, napi_value const* argv, size_t argc);
 
     napi_env env_;
     std::shared_ptr<AppExecFwk::EventHandler> handler_;

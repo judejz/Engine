@@ -20,10 +20,10 @@ void DrawPathTest::OnTestFunctionCpu(Drawing::Canvas* canvas)
 {
     Drawing::Pen pen;
     pen.SetColor(0xFFFF0000); // color:red
-    pen.SetWidth(10.0f); // width:10
+    pen.SetWidth(10.0f);      // width:10
     canvas->AttachPen(pen);
     Drawing::Path path;
-    path.MoveTo(0, 0); // from (0, 0)
+    path.MoveTo(0, 0);     // from (0, 0)
     path.LineTo(300, 300); // to (300, 300)
     canvas->DrawPath(path);
     canvas->DetachPen();
@@ -39,10 +39,10 @@ void DrawPathTest::OnTestPerformance(Drawing::Canvas* canvas)
 {
     Drawing::Pen pen;
     pen.SetColor(0xFFFF0000); // color:red
-    pen.SetWidth(10.0f); // width:10
+    pen.SetWidth(10.0f);      // width:10
     canvas->AttachPen(pen);
     Drawing::Path path;
-    path.MoveTo(0, 0); // from (0, 0)
+    path.MoveTo(0, 0);     // from (0, 0)
     path.LineTo(300, 300); // to (300, 300)
     for (int i = 0; i < testCount_; i++) {
         canvas->DrawPath(path);

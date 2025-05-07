@@ -22,16 +22,18 @@
 
 namespace OHOS {
 namespace AudioStandard {
-// IpcStreamListenerImpl --> sptr | Renderer/CapturerInClientInner --> shared_ptr
+// IpcStreamListenerImpl --> sptr | Renderer/CapturerInClientInner -->
+// shared_ptr
 class IpcStreamListenerImpl : public IpcStreamListenerStub {
 public:
-    IpcStreamListenerImpl(std::shared_ptr<IStreamListener> innerListener);
-    virtual ~IpcStreamListenerImpl() = default;
+  IpcStreamListenerImpl(std::shared_ptr<IStreamListener> innerListener);
+  virtual ~IpcStreamListenerImpl() = default;
 
-    // IpcStreamListenerStub
-    int32_t OnOperationHandled(Operation operation, int64_t result) override;
+  // IpcStreamListenerStub
+  int32_t OnOperationHandled(Operation operation, int64_t result) override;
+
 private:
-    std::weak_ptr<IStreamListener> innerListener_;
+  std::weak_ptr<IStreamListener> innerListener_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

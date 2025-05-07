@@ -13,12 +13,13 @@
  * limitations under the License.
  */
 #include "buffer_calibration.h"
-#include <new>
 #include "strict_monotonic_pts_cal.h"
+#include <new>
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-BufferCalibration::BufferCalibration() : ptsCalibrationStrategy_(new StrictMonotonicPtsCal) {}
+BufferCalibration::BufferCalibration()
+    : ptsCalibrationStrategy_(new StrictMonotonicPtsCal) {}
 } // namespace Pipeline
 } // namespace Media
 } // namespace OHOS

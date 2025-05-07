@@ -131,8 +131,8 @@ public:
     }
 
     void AttachHost(const WeakPtr<FrameNode>& host);
-    void OnAttachContext(PipelineContext *context);
-    void OnDetachContext(PipelineContext *context);
+    void OnAttachContext(PipelineContext* context);
+    void OnDetachContext(PipelineContext* context);
 
     RefPtr<FrameNode> GetFrameNode() const;
 

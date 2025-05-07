@@ -53,13 +53,12 @@ const Dimension ENDING_MARGIN_BOTTOM_2_N = LINE_OFFSET;
 const Dimension LINE_MARGIN_LEFT_COMMON = LINE_OFFSET;
 const Dimension LINE_MARGIN_LEFT_1_N = 12.0_vp;
 const Dimension RECT_RADIUS = 16.0_vp;
-}
+} // namespace
 
 class FormSkeletonParams {
 public:
-    FormSkeletonParams(double cardWidth, double cardHeight, int32_t dimension, int32_t dimensionHeight,
-        bool isDarkMode) : cardWidth_(cardWidth), cardHeight_(cardHeight), dimension_(dimension),
-        dimensionHeight_(dimensionHeight)
+    FormSkeletonParams(double cardWidth, double cardHeight, int32_t dimension, int32_t dimensionHeight, bool isDarkMode)
+        : cardWidth_(cardWidth), cardHeight_(cardHeight), dimension_(dimension), dimensionHeight_(dimensionHeight)
     {
         titleMarginTop_ = static_cast<float>(TITLE_MARGIN_TOP.ConvertToPx());
         contentMargins_ = static_cast<float>(CONTENT_MARGINS_COMMON.ConvertToPx());
@@ -112,9 +111,9 @@ public:
         if (lineHeight_ + contentMargins_ > 0) {
             contentLineNum_ = static_cast<int32_t>(contentAreaHeight / (lineHeight_ + contentMargins_));
         }
-        endingLineMarginTop_ = static_cast<float>(cardHeight_ - (titleAreaHeight +
-            (lineHeight_ + contentMargins_) * contentLineNum_ - contentMargins_ +
-            lineHeight_ + endingMarginBottom));
+        endingLineMarginTop_ =
+            static_cast<float>(cardHeight_ - (titleAreaHeight + (lineHeight_ + contentMargins_) * contentLineNum_ -
+                                                 contentMargins_ + lineHeight_ + endingMarginBottom));
     }
 
     float GetLineWidth() const

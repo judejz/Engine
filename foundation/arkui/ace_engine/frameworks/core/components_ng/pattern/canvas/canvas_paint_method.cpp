@@ -19,6 +19,7 @@
 
 #ifndef ACE_UNITTEST
 #include "include/utils/SkBase64.h"
+
 #include "core/components/common/painter/rosen_decoration_painter.h"
 #include "core/components/font/constants_converter.h"
 #include "core/components/font/rosen_font_collection.h"
@@ -133,9 +134,7 @@ void CanvasPaintMethod::ImageObjReady(const RefPtr<Ace::ImageObject>& imageObj)
     currentSource_ = loadingSource_;
     Ace::CanvasImage canvasImage = canvasImage_;
 #ifndef USE_FAST_TASKPOOL
-    TaskFunc func = [canvasImage](CanvasPaintMethod& paintMethod) {
-        paintMethod.DrawImage(canvasImage, 0, 0);
-    };
+    TaskFunc func = [canvasImage](CanvasPaintMethod& paintMethod) { paintMethod.DrawImage(canvasImage, 0, 0); };
     PushTask(func);
 #else
     PushTask<DrawImageOp>(canvasImage, 0, 0);
@@ -166,8 +165,8 @@ void CanvasPaintMethod::DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::Canva
     }
 
     if (HasShadow()) {
-        RSRect rec = RSRect(canvasImage.dx, canvasImage.dy,
-            canvasImage.dx + canvasImage.dWidth, canvasImage.dy + canvasImage.dHeight);
+        RSRect rec = RSRect(
+            canvasImage.dx, canvasImage.dy, canvasImage.dx + canvasImage.dWidth, canvasImage.dy + canvasImage.dHeight);
         RSPath path;
         path.AddRect(rec);
         PaintImageShadow(path, state_.shadow, &imageBrush_, nullptr,
@@ -180,8 +179,8 @@ void CanvasPaintMethod::DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::Canva
     switch (canvasImage.flag) {
         case 0: {
             RSRect srcRect = RSRect(0, 0, tempPixelMap->GetWidth(), tempPixelMap->GetHeight());
-            RSRect dstRect = RSRect(canvasImage.dx, canvasImage.dy,
-                canvasImage.dx + tempPixelMap->GetWidth(), canvasImage.dy + tempPixelMap->GetHeight());
+            RSRect dstRect = RSRect(canvasImage.dx, canvasImage.dy, canvasImage.dx + tempPixelMap->GetWidth(),
+                canvasImage.dy + tempPixelMap->GetHeight());
             recordingCanvas->AttachBrush(imageBrush_);
             recordingCanvas->DrawPixelMapRect(tempPixelMap, srcRect, dstRect, sampleOptions_);
             recordingCanvas->DetachBrush();
@@ -189,21 +188,21 @@ void CanvasPaintMethod::DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::Canva
         }
         case 1: {
             RSRect srcRect = RSRect(0, 0, tempPixelMap->GetWidth(), tempPixelMap->GetHeight());
-            RSRect dstRect = RSRect(canvasImage.dx, canvasImage.dy,
-                canvasImage.dx + canvasImage.dWidth, canvasImage.dy + canvasImage.dHeight);
+            RSRect dstRect = RSRect(canvasImage.dx, canvasImage.dy, canvasImage.dx + canvasImage.dWidth,
+                canvasImage.dy + canvasImage.dHeight);
             recordingCanvas->AttachBrush(imageBrush_);
             recordingCanvas->DrawPixelMapRect(tempPixelMap, srcRect, dstRect, sampleOptions_);
             recordingCanvas->DetachBrush();
             break;
         }
         case 2: {
-            RSRect srcRect = RSRect(canvasImage.sx, canvasImage.sy,
-                canvasImage.sx + canvasImage.sWidth, canvasImage.sy + canvasImage.sHeight);
-            RSRect dstRect = RSRect(canvasImage.dx, canvasImage.dy,
-                canvasImage.dx + canvasImage.dWidth, canvasImage.dy + canvasImage.dHeight);
+            RSRect srcRect = RSRect(canvasImage.sx, canvasImage.sy, canvasImage.sx + canvasImage.sWidth,
+                canvasImage.sy + canvasImage.sHeight);
+            RSRect dstRect = RSRect(canvasImage.dx, canvasImage.dy, canvasImage.dx + canvasImage.dWidth,
+                canvasImage.dy + canvasImage.dHeight);
             recordingCanvas->AttachBrush(imageBrush_);
-            recordingCanvas->DrawPixelMapRect(tempPixelMap, srcRect, dstRect,
-                sampleOptions_, RSSrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
+            recordingCanvas->DrawPixelMapRect(
+                tempPixelMap, srcRect, dstRect, sampleOptions_, RSSrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
             recordingCanvas->DetachBrush();
             break;
         }
@@ -227,8 +226,7 @@ void CanvasPaintMethod::CloseImageBitmap(const std::string& src)
 #endif
 }
 
-std::unique_ptr<Ace::ImageData> CanvasPaintMethod::GetImageData(
-    double left, double top, double width, double height)
+std::unique_ptr<Ace::ImageData> CanvasPaintMethod::GetImageData(double left, double top, double width, double height)
 {
     auto host = frameNode_.Upgrade();
     CHECK_NULL_RETURN(host, nullptr);
@@ -273,8 +271,7 @@ std::unique_ptr<Ace::ImageData> CanvasPaintMethod::GetImageData(
     return imageData;
 }
 
-void CanvasPaintMethod::GetImageData(
-    const std::shared_ptr<Ace::ImageData>& imageData)
+void CanvasPaintMethod::GetImageData(const std::shared_ptr<Ace::ImageData>& imageData)
 {
 #ifndef ACE_UNITTEST
     auto host = frameNode_.Upgrade();
@@ -301,8 +298,8 @@ void CanvasPaintMethod::GetImageData(
             return;
         }
         RSBitmap bitmap;
-        RSImageInfo info = RSImageInfo(rect.GetWidth(), rect.GetHeight(),
-            RSColorType::COLORTYPE_RGBA_8888, RSAlphaType::ALPHATYPE_PREMUL);
+        RSImageInfo info = RSImageInfo(
+            rect.GetWidth(), rect.GetHeight(), RSColorType::COLORTYPE_RGBA_8888, RSAlphaType::ALPHATYPE_PREMUL);
         bitmap.InstallPixels(info, pixelMap->GetWritablePixels(), pixelMap->GetRowBytes());
         RSCanvas canvas;
         canvas.Bind(bitmap);

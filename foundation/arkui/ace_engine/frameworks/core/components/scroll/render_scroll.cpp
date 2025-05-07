@@ -88,8 +88,8 @@ bool RenderScroll::ValidateOffset(int32_t source)
 #ifdef WEARABLE_PRODUCT
             if (refreshParent_.Upgrade() &&
                 GetMainOffset(currentOffset_) >= (mainScrollExtent_ - GetMainSize(viewPort_)) && ReachMaxCount()) {
-                scrollBarOutBoundaryExtent_ = GetMainOffset(currentOffset_) -
-                    (mainScrollExtent_ - GetMainSize(viewPort_));
+                scrollBarOutBoundaryExtent_ =
+                    GetMainOffset(currentOffset_) - (mainScrollExtent_ - GetMainSize(viewPort_));
             } else {
                 currentOffset_.SetY(std::clamp(currentOffset_.GetY(), 0.0, mainScrollExtent_ - viewPort_.Height()));
             }
@@ -101,10 +101,8 @@ bool RenderScroll::ValidateOffset(int32_t source)
         if (GetMainOffset(currentOffset_) < 0) {
             outBoundaryExtent_ = -GetMainOffset(currentOffset_);
             scrollBarOutBoundaryExtent_ = -GetMainOffset(currentOffset_);
-        } else if (GetMainOffset(currentOffset_) >= (mainScrollExtent_ - GetMainSize(viewPort_)) &&
-            ReachMaxCount()) {
-            scrollBarOutBoundaryExtent_ =
-            GetMainOffset(currentOffset_) - (mainScrollExtent_ - GetMainSize(viewPort_));
+        } else if (GetMainOffset(currentOffset_) >= (mainScrollExtent_ - GetMainSize(viewPort_)) && ReachMaxCount()) {
+            scrollBarOutBoundaryExtent_ = GetMainOffset(currentOffset_) - (mainScrollExtent_ - GetMainSize(viewPort_));
         }
         HandleScrollBarOutBoundary();
     }
@@ -365,8 +363,7 @@ bool RenderScroll::ScrollPageByChild(Offset& delta, int32_t source)
 
 bool RenderScroll::IsOutOfBottomBoundary()
 {
-    return GreatOrEqual(GetMainOffset(currentOffset_), (mainScrollExtent_ - GetMainSize(viewPort_))) &&
-                       ReachMaxCount();
+    return GreatOrEqual(GetMainOffset(currentOffset_), (mainScrollExtent_ - GetMainSize(viewPort_))) && ReachMaxCount();
 }
 
 bool RenderScroll::IsOutOfTopBoundary()
@@ -1048,9 +1045,7 @@ bool RenderScroll::IsAxisScrollable(AxisDirection direction)
             ((AxisEvent::IsDirectionDown(direction) || AxisEvent::IsDirectionRight(direction)) && !IsAtBottom()));
 }
 
-void RenderScroll::HandleAxisEvent(const AxisEvent& event)
-{
-}
+void RenderScroll::HandleAxisEvent(const AxisEvent& event) {}
 
 std::string RenderScroll::ProvideRestoreInfo()
 {

@@ -19,11 +19,12 @@
 #include <list>
 #include <unordered_set>
 
+#include "ffi_remote_data.h"
+
 #include "base/utils/macros.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/components_ng/base/view_partial_update_model.h"
-#include "ffi_remote_data.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -94,7 +95,10 @@ public:
     {
         return needsUpdate_;
     }
-    bool IsFullUpdate() const { return !useNewPipeline_; }
+    bool IsFullUpdate() const
+    {
+        return !useNewPipeline_;
+    }
 
     void SetRenderDoneCallback(std::function<void()> callback)
     {
@@ -119,7 +123,10 @@ public:
         return isFirstRender_;
     }
 
-    bool IsUseNewPipeline() const { return useNewPipeline_; }
+    bool IsUseNewPipeline() const
+    {
+        return useNewPipeline_;
+    }
 
     /**
      * During render function execution, the child customview with same id will

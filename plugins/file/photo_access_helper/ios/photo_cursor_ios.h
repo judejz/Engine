@@ -23,15 +23,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface photoCursorIos : NSObject
 
-@property (nonatomic, strong) PHFetchResult* fetchResult;
+@property(nonatomic, strong) PHFetchResult *fetchResult;
 
-@property (nonatomic, strong) PHAsset* cursorAsset;
+@property(nonatomic, strong) PHAsset *cursorAsset;
 
 - (id)initWithFetchResult:(PHFetchResult *)fetchResult;
 
 - (int)getRowCount;
 
-- (int)goToRow:(int) position;
+- (int)goToRow:(int)position;
 
 - (NSString *)getString:(NSString *)field;
 

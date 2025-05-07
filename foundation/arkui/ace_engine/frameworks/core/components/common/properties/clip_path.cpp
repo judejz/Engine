@@ -74,8 +74,8 @@ void Inset::SetRadius(const std::vector<Dimension>& rounds, bool isX)
     }
 }
 
-void Inset::SetRadius(const Dimension& top, const Dimension& right, const Dimension& bottom, const Dimension& left,
-    bool isX)
+void Inset::SetRadius(
+    const Dimension& top, const Dimension& right, const Dimension& bottom, const Dimension& left, bool isX)
 {
     SetTopLeftRadius(top, isX);
     SetTopRightRadius(right, isX);

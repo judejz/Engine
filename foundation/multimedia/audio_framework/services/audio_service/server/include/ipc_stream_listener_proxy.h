@@ -24,13 +24,13 @@ namespace OHOS {
 namespace AudioStandard {
 class IpcStreamListenerProxy : public IRemoteProxy<IpcStreamListener> {
 public:
-    explicit IpcStreamListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~IpcStreamListenerProxy();
+  explicit IpcStreamListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~IpcStreamListenerProxy();
 
-    int32_t OnOperationHandled(Operation operation, int64_t result) override;
+  int32_t OnOperationHandled(Operation operation, int64_t result) override;
 
 private:
-    static inline BrokerDelegator<IpcStreamListenerProxy> delegator_;
+  static inline BrokerDelegator<IpcStreamListenerProxy> delegator_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

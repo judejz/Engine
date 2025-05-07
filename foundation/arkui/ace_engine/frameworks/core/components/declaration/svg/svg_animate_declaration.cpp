@@ -50,10 +50,8 @@ bool SvgAnimateDeclaration::SetAnimateAttr(const std::pair<std::string, std::str
                     declaration.SetDur(ConvertTimeStr(val));
                 }
             } },
-        { DOM_SVG_ANIMATION_END,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetEnd(ConvertTimeStr(val));
-            } },
+        { DOM_SVG_ANIMATION_END, [](const std::string& val,
+                                     SvgAnimateDeclaration& declaration) { declaration.SetEnd(ConvertTimeStr(val)); } },
         { DOM_SVG_ANIMATION_REPEAT_COUNT,
             [](const std::string& val, SvgAnimateDeclaration& declaration) {
                 if (val == "indefinite") {
@@ -63,13 +61,9 @@ bool SvgAnimateDeclaration::SetAnimateAttr(const std::pair<std::string, std::str
                 }
             } },
         { DOM_SVG_ANIMATION_FILL,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetFillMode(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetFillMode(val); } },
         { DOM_SVG_ANIMATION_CALC_MODE,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetCalcMode(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetCalcMode(val); } },
         { DOM_SVG_ANIMATION_VALUES,
             [](const std::string& val, SvgAnimateDeclaration& declaration) {
                 auto& attrs = declaration.MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
@@ -92,38 +86,25 @@ bool SvgAnimateDeclaration::SetAnimateAttr(const std::pair<std::string, std::str
                 StringUtils::SplitStr(val, ";", attrs.keySplines);
             } },
         { DOM_SVG_ANIMATION_FROM,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetFrom(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetFrom(val); } },
         { DOM_SVG_ANIMATION_TO,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetTo(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetTo(val); } },
         { DOM_SVG_ANIMATION_ATTRIBUTE_NAME,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetAttributeName(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetAttributeName(val); } },
         { DOM_SVG_ANIMATION_KEY_POINTS,
             [](const std::string& val, SvgAnimateDeclaration& declaration) {
                 if (val.empty()) {
                     return;
                 }
-                auto& attrs = declaration.MaybeResetAttribute<SvgAnimateAttribute>(
-                    AttributeTag::SPECIALIZED_ATTR);
+                auto& attrs = declaration.MaybeResetAttribute<SvgAnimateAttribute>(AttributeTag::SPECIALIZED_ATTR);
                 StringUtils::StringSplitter(val, ';', attrs.keyPoints);
             } },
         { DOM_SVG_ANIMATION_PATH,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetPath(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetPath(val); } },
         { DOM_SVG_ANIMATION_ROTATE,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetRotate(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetRotate(val); } },
         { DOM_SVG_ANIMATION_TYPE,
-            [](const std::string& val, SvgAnimateDeclaration& declaration) {
-                declaration.SetTransformType(val);
-            } },
+            [](const std::string& val, SvgAnimateDeclaration& declaration) { declaration.SetTransformType(val); } },
     };
     std::string key = attr.first;
     // convert key to lower case to match dom_type strings

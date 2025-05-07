@@ -12,10 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "rs_round_corner_config.h"
+
 #include <algorithm>
 #include <chrono>
 #include <regex>
-#include "rs_round_corner_config.h"
 
 using std::chrono::high_resolution_clock;
 using std::chrono::microseconds;
@@ -152,8 +153,8 @@ bool RogPortrait::ReadXmlNode(const xmlNodePtr& portraitNodePtr)
         RS_LOGE("[%{public}s] input node is null! \n", __func__);
         return false;
     }
-    std::vector<std::string> attrList = { ATTR_FILENAME, ATTR_OFFSET_X, ATTR_OFFSET_Y,
-        ATTR_BINFILENAME, ATTR_BUFFERSIZE, ATTR_CLDWIDTH, ATTR_CLDHEIGHT };
+    std::vector<std::string> attrList = { ATTR_FILENAME, ATTR_OFFSET_X, ATTR_OFFSET_Y, ATTR_BINFILENAME,
+        ATTR_BUFFERSIZE, ATTR_CLDWIDTH, ATTR_CLDHEIGHT };
 
     auto layerUpPtr = XMLReader::FindNode(portraitNodePtr, std::string(NODE_LAYERUP));
     if (layerUpPtr == nullptr) {
@@ -184,8 +185,8 @@ bool RogLandscape::ReadXmlNode(const xmlNodePtr& landNodePtr)
         RS_LOGE("[%{public}s] landNodePtr node is null! \n", __func__);
         return false;
     }
-    std::vector<std::string> attrList = { ATTR_FILENAME, ATTR_OFFSET_X, ATTR_OFFSET_Y,
-        ATTR_BINFILENAME, ATTR_BUFFERSIZE, ATTR_CLDWIDTH, ATTR_CLDHEIGHT };
+    std::vector<std::string> attrList = { ATTR_FILENAME, ATTR_OFFSET_X, ATTR_OFFSET_Y, ATTR_BINFILENAME,
+        ATTR_BUFFERSIZE, ATTR_CLDWIDTH, ATTR_CLDHEIGHT };
     auto layerUpPtr = XMLReader::FindNode(landNodePtr, std::string(NODE_LAYERUP));
     if (layerUpPtr == nullptr) {
         RS_LOGE("[%{public}s] layerUpPtr node is null! \n", __func__);
@@ -338,7 +339,7 @@ bool LCDModel::ReadXmlNode(const xmlNodePtr& lcdNodePtr)
     while (startPtr != nullptr) {
         auto name = startPtr->name;
         if (xmlStrEqual(name, BAD_CAST(NODE_ROG)) == 1) {
-            ROGSetting *rog = new ROGSetting();
+            ROGSetting* rog = new ROGSetting();
             if (rog->ReadXmlNode(startPtr)) {
                 rogs.push_back(rog);
             } else {
@@ -381,8 +382,8 @@ ROGSetting* LCDModel::GetRog(const int w, const int h) const
 
 void RCDConfig::PrintLayer(const std::string& name, const rs_rcd::RoundCornerLayer& layer)
 {
-    RS_LOGD("%{public}s->Filename: %{public}s, Offset: %{public}d, %{public}d \n",
-        name.c_str(), layer.fileName.c_str(), layer.offsetX, layer.offsetY);
+    RS_LOGD("%{public}s->Filename: %{public}s, Offset: %{public}d, %{public}d \n", name.c_str(), layer.fileName.c_str(),
+        layer.offsetX, layer.offsetY);
     RS_LOGD("BinFilename: %{public}s, BufferSize: %{public}d, cldSize:%{public}d, %{public}d \n",
         layer.binFileName.c_str(), layer.bufferSize, layer.cldWidth, layer.cldHeight);
 }
@@ -475,4 +476,4 @@ RCDConfig::~RCDConfig()
 }
 } // namespace rs_rcd
 } // namespace Rosen
-} // OHOS
+} // namespace OHOS

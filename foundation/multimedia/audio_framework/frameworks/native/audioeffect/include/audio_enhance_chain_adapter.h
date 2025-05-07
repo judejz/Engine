@@ -16,20 +16,26 @@
 #ifndef AUDIO_ENHANCE_CHAIN_ADAPTER_H
 #define AUDIO_ENHANCE_CHAIN_ADAPTER_H
 
-#include <stdio.h>
-#include <stdint.h>
 #include <pulse/pulseaudio.h>
 #include <pulse/sample.h>
+#include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-int32_t EnhanceChainManagerCreateCb(const char *sceneType, const char *enhanceMode, const char *upDevice,
-    const char *downDevice);
-int32_t EnhanceChainManagerReleaseCb(const char *sceneType, const char *upDevice, const char *downDevice);
+int32_t EnhanceChainManagerCreateCb(const char *sceneType,
+                                    const char *enhanceMode,
+                                    const char *upDevice,
+                                    const char *downDevice);
+int32_t EnhanceChainManagerReleaseCb(const char *sceneType,
+                                     const char *upDevice,
+                                     const char *downDevice);
 bool EnhanceChainManagerExist(const char *sceneKey);
-pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char *sceneType, const char *upDevice, const char *downDevice);
+pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char *sceneType,
+                                                const char *upDevice,
+                                                const char *downDevice);
 int32_t EnhanceChainManagerInitEnhanceBuffer();
 
 #ifdef __cplusplus

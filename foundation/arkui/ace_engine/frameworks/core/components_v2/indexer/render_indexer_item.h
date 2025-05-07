@@ -119,11 +119,10 @@ protected:
     void OnMouseHoverExitTest() override;
 
 private:
-    void StartHoverAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<Color>>& colorAnimation);
+    void StartHoverAnimation(RefPtr<Animator> controller, RefPtr<KeyframeAnimation<Color>>& colorAnimation);
     void ResetController(RefPtr<Animator>& controller);
-    void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>>& colorAnimation, const Color& beginValue,
-        const Color& endValue);
+    void CreateColorAnimation(
+        RefPtr<KeyframeAnimation<Color>>& colorAnimation, const Color& beginValue, const Color& endValue);
 
     bool clicked_ = false;
     bool focused_ = false;
@@ -144,5 +143,5 @@ private:
     double rotateAngle_ = 0.0;
     std::u16string strText_;
 }; // class RenderIndexerItem
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INDEXER_RENDER_INDEXER_ITEM_H

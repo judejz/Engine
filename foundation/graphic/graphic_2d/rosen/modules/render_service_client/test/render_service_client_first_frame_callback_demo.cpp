@@ -18,12 +18,11 @@
 
 #include "wm/window.h"
 
-
 #include "transaction/rs_transaction.h"
-#include "ui/rs_root_node.h"
 #include "ui/rs_display_node.h"
-#include "ui/rs_surface_node.h"
+#include "ui/rs_root_node.h"
 #include "ui/rs_surface_extractor.h"
+#include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
 using namespace OHOS;
@@ -51,9 +50,9 @@ int main()
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowType(WindowType::WINDOW_TYPE_STATUS_BAR);
     option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
-    option->SetWindowRect({0, 0, 2560, 112});
+    option->SetWindowRect({ 0, 0, 2560, 112 });
     auto window = Window::Create("app_demo", option);
-    
+
     window->Show();
     auto rect = window->GetRect();
     while (rect.width_ == 0 && rect.height_ == 0) {
@@ -93,18 +92,14 @@ int main()
 
     std::cout << "rs app demo stage 4 bufferAvailble" << std::endl;
     surfaceNode->SetIsNotifyUIBufferAvailable(false);
-    surfaceNode->SetBufferAvailableCallback([]() {
-        std::cout << "SetBufferAvailableCallback 1" << std::endl;
-    });
+    surfaceNode->SetBufferAvailableCallback([]() { std::cout << "SetBufferAvailableCallback 1" << std::endl; });
     rootNode->SetBackgroundColor(Drawing::Color::COLOR_YELLOW);
     rsUiDirector->SendMessages();
     sleep(1);
 
     std::cout << "rs app demo stage 5 bufferAvailble " << std::endl;
     surfaceNode->SetIsNotifyUIBufferAvailable(false);
-    surfaceNode->SetBufferAvailableCallback([]() {
-        std::cout << "SetBufferAvailableCallback 2" << std::endl;
-    });
+    surfaceNode->SetBufferAvailableCallback([]() { std::cout << "SetBufferAvailableCallback 2" << std::endl; });
     rootNode->SetBackgroundColor(Drawing::Color::COLOR_BLUE);
     rsUiDirector->SendMessages();
     sleep(1);

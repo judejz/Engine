@@ -33,6 +33,7 @@ public:
     {
         return visualEffectParas_;
     }
+
 private:
     std::vector<std::shared_ptr<VisualEffectPara>> visualEffectParas_;
 };

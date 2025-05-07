@@ -23,17 +23,17 @@ namespace AudioStandard {
 using namespace std;
 
 DataShareObserverCallBack::DataShareObserverCallBack()
-    : audioPolicyService_(AudioPolicyService::GetAudioPolicyService())
-{
-    AUDIO_INFO_LOG("Entered %{public}s", __func__);
+    : audioPolicyService_(AudioPolicyService::GetAudioPolicyService()) {
+  AUDIO_INFO_LOG("Entered %{public}s", __func__);
 }
 
-void DataShareObserverCallBack::OnChange()
-{
-    std::string devicesName = "";
-    int32_t ret = audioPolicyService_.GetDeviceNameFromDataShareHelper(devicesName);
-    CHECK_AND_RETURN_LOG(ret == SUCCESS, "Local UpdateDisplayName init device failed");
-    audioPolicyService_.SetDisplayName(devicesName, true);
+void DataShareObserverCallBack::OnChange() {
+  std::string devicesName = "";
+  int32_t ret =
+      audioPolicyService_.GetDeviceNameFromDataShareHelper(devicesName);
+  CHECK_AND_RETURN_LOG(ret == SUCCESS,
+                       "Local UpdateDisplayName init device failed");
+  audioPolicyService_.SetDisplayName(devicesName, true);
 }
 } // namespace AudioStandard
 } // namespace OHOS

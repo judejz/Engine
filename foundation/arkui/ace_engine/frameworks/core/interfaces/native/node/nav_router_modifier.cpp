@@ -14,10 +14,10 @@
  */
 #include "core/interfaces/native/node/nav_router_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/navrouter/navrouter_model_ng.h"
-#include "core/components/common/layout/constants.h"
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 void SetNavRouteMode(ArkUINodeHandle node, int32_t mode)
@@ -37,16 +37,16 @@ void ResetNavRouteMode(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUINavRouterModifier* GetNavRouterModifier()
 {
-    static const ArkUINavRouterModifier modifier = {SetNavRouteMode, ResetNavRouteMode};
+    static const ArkUINavRouterModifier modifier = { SetNavRouteMode, ResetNavRouteMode };
 
     return &modifier;
 }
 
 const CJUINavRouterModifier* GetCJUINavRouterModifier()
 {
-    static const CJUINavRouterModifier modifier = {SetNavRouteMode, ResetNavRouteMode};
+    static const CJUINavRouterModifier modifier = { SetNavRouteMode, ResetNavRouteMode };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

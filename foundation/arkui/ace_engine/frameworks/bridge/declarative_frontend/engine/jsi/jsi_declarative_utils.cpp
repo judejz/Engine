@@ -13,22 +13,21 @@
  * limitations under the License.
  */
 
+#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 #include "frameworks/bridge/js_frontend/engine/jsi/jsi_base_utils.h"
 
-#include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
-
 namespace OHOS::Ace::Framework {
-int32_t GetLineOffset(const AceType *data)
+int32_t GetLineOffset(const AceType* data)
 {
     return 0;
 }
 
-RefPtr<JsAcePage> GetRunningPage(const AceType *data)
+RefPtr<JsAcePage> GetRunningPage(const AceType* data)
 {
     if (data == nullptr || !AceType::InstanceOf<JsiDeclarativeEngineInstance>(data)) {
         return nullptr;
     }
-    auto instance = static_cast<const JsiDeclarativeEngineInstance *>(data);
+    auto instance = static_cast<const JsiDeclarativeEngineInstance*>(data);
 
     return instance->GetRunningPage();
 }

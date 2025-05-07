@@ -28,36 +28,35 @@ namespace OHOS {
 namespace AbilityRuntime {
 constexpr size_t ARGC_MAX_COUNT = 10;
 
-#define GET_CB_INFO_AND_CALL(env, info, T, func)                                       \
-    do {                                                                               \
-        size_t argc = ARGC_MAX_COUNT;                                                  \
-        napi_value argv[ARGC_MAX_COUNT] = {nullptr};                                   \
-        T* me = static_cast<T*>(GetCbInfoFromCallbackInfo(env, info, &argc, argv));    \
-        return (me != nullptr) ? me->func(env, argc, argv) : nullptr;                  \
+#define GET_CB_INFO_AND_CALL(env, info, T, func)                                    \
+    do {                                                                            \
+        size_t argc = ARGC_MAX_COUNT;                                               \
+        napi_value argv[ARGC_MAX_COUNT] = { nullptr };                              \
+        T* me = static_cast<T*>(GetCbInfoFromCallbackInfo(env, info, &argc, argv)); \
+        return (me != nullptr) ? me->func(env, argc, argv) : nullptr;               \
     } while (0)
 
-#define NAPI_CALL_NO_THROW(theCall, retVal)      \
-    do {                                         \
-        if ((theCall) != napi_ok) {              \
-            return retVal;                       \
-        }                                        \
+#define NAPI_CALL_NO_THROW(theCall, retVal) \
+    do {                                    \
+        if ((theCall) != napi_ok) {         \
+            return retVal;                  \
+        }                                   \
     } while (0)
 
 struct NapiCallbackInfo {
     size_t argc = ARGC_MAX_COUNT;
-    napi_value argv[ARGC_MAX_COUNT] = {nullptr};
+    napi_value argv[ARGC_MAX_COUNT] = { nullptr };
     napi_value thisVar = nullptr;
 };
 
-#define GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, T, func, name)                         \
-    do {                                                                                   \
-        NapiCallbackInfo napiInfo;                                                         \
-        T* me = static_cast<T*>(GetNapiCallbackInfoAndThis(env, info, napiInfo, name));    \
-        return (me != nullptr) ? me->func(env, napiInfo) : nullptr;                        \
+#define GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, T, func, name)                      \
+    do {                                                                                \
+        NapiCallbackInfo napiInfo;                                                      \
+        T* me = static_cast<T*>(GetNapiCallbackInfoAndThis(env, info, napiInfo, name)); \
+        return (me != nullptr) ? me->func(env, napiInfo) : nullptr;                     \
     } while (0)
 
-#define GET_NAPI_INFO_AND_CALL(env, info, T, func)                                         \
-    GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, T, func, nullptr)
+#define GET_NAPI_INFO_AND_CALL(env, info, T, func) GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, T, func, nullptr)
 
 void* GetNapiCallbackInfoAndThis(
     napi_env env, napi_callback_info info, NapiCallbackInfo& napiInfo, const char* name = nullptr);
@@ -145,7 +144,6 @@ inline constexpr size_t ArraySize(T (&)[N]) noexcept
     return N;
 }
 
-
 template<class T>
 inline napi_value CreateJsValue(napi_env env, const T& value)
 {
@@ -162,8 +160,8 @@ inline napi_value CreateJsValue(napi_env env, const T& value)
     } else if constexpr (std::is_enum_v<ValueType>) {
         return CreateJsNumber(env, static_cast<std::make_signed_t<ValueType>>(value));
     } else if constexpr (std::is_same_v<ValueType, const char*>) {
-        (value != nullptr) ? napi_create_string_utf8(env, value, strlen(value), &result) :
-            napi_get_undefined(env, &result);
+        (value != nullptr) ? napi_create_string_utf8(env, value, strlen(value), &result)
+                           : napi_get_undefined(env, &result);
         return result;
     }
 }
@@ -212,13 +210,11 @@ napi_value CreateNativeArray(napi_env env, const std::vector<T>& data)
 }
 
 napi_value CreateJsError(napi_env env, int32_t errCode, const std::string& message = std::string());
-void BindNativeFunction(napi_env env, napi_value object, const char* name,
-    const char* moduleName, napi_callback func);
+void BindNativeFunction(napi_env env, napi_value object, const char* name, const char* moduleName, napi_callback func);
 void BindNativeProperty(napi_env env, napi_value object, const char* name, napi_callback getter);
 void* GetNativePointerFromCallbackInfo(napi_env env, napi_callback_info info, const char* name);
 
-void SetNamedNativePointer(
-    napi_env env, napi_value object, const char* name, void* ptr, napi_finalize func);
+void SetNamedNativePointer(napi_env env, napi_value object, const char* name, void* ptr, napi_finalize func);
 void* GetNamedNativePointer(napi_env env, napi_value object, const char* name);
 bool CheckTypeForNapiValue(napi_env env, napi_value param, napi_valuetype expectType);
 
@@ -281,8 +277,8 @@ public:
 
     NapiAsyncTask(napi_deferred deferred, std::unique_ptr<ExecuteCallback>&& execute,
         std::unique_ptr<CompleteCallback>&& complete);
-    NapiAsyncTask(napi_ref callbackRef, std::unique_ptr<ExecuteCallback>&& execute,
-        std::unique_ptr<CompleteCallback>&& complete);
+    NapiAsyncTask(
+        napi_ref callbackRef, std::unique_ptr<ExecuteCallback>&& execute, std::unique_ptr<CompleteCallback>&& complete);
     ~NapiAsyncTask();
 
     void Resolve(napi_env env, napi_value value);
@@ -295,8 +291,8 @@ private:
     static void Execute(napi_env env, void* data);
     static void Complete(napi_env env, napi_status status, void* data);
 
-    bool Start(const std::string &name, napi_env env);
-    bool StartHighQos(const std::string &name, napi_env env);
+    bool Start(const std::string& name, napi_env env);
+    bool StartHighQos(const std::string& name, napi_env env);
     napi_deferred deferred_ = nullptr;
     napi_ref callbackRef_ = nullptr;
     napi_async_work work_ = nullptr;
@@ -308,14 +304,14 @@ private:
 std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
     NapiAsyncTask::ExecuteCallback&& execute, NapiAsyncTask::CompleteCallback&& complete, napi_value* result);
 
-std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
-    NapiAsyncTask::ExecuteCallback&& execute, nullptr_t, napi_value* result);
+std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(
+    napi_env env, napi_value lastParam, NapiAsyncTask::ExecuteCallback&& execute, nullptr_t, napi_value* result);
 
-std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
-    nullptr_t, NapiAsyncTask::CompleteCallback&& complete, napi_value* result);
+std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(
+    napi_env env, napi_value lastParam, nullptr_t, NapiAsyncTask::CompleteCallback&& complete, napi_value* result);
 
-std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(napi_env env, napi_value lastParam,
-    nullptr_t, nullptr_t, napi_value* result);
+std::unique_ptr<NapiAsyncTask> CreateAsyncTaskWithLastParam(
+    napi_env env, napi_value lastParam, nullptr_t, nullptr_t, napi_value* result);
 } // namespace AbilityRuntime
 } // namespace OHOS
 #endif // OHOS_ABILITY_RUNTIME_JS_RUNTIME_UTILS_H

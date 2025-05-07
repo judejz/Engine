@@ -17,14 +17,14 @@
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_progress_bridge.h"
 
 #include "base/utils/utils.h"
+#include "bridge/declarative_frontend/jsview/js_linear_gradient.h"
 #include "bridge/declarative_frontend/jsview/js_progress.h"
-#include "core/components_ng/base/frame_node.h"
 #include "core/components/progress/progress_theme.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/progress/progress_date.h"
 #include "core/components_ng/pattern/progress/progress_layout_property.h"
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
-#include "bridge/declarative_frontend/jsview/js_linear_gradient.h"
 
 namespace OHOS::Ace::NG {
 constexpr int32_t ARG_NUM_NATIVE_NODE = 0;
@@ -175,8 +175,7 @@ ArkUINativeModuleValue ProgressBridge::SetProgressColor(ArkUIRuntimeCallInfo* ru
 
         gradientObj.color = &(*colorValues.begin());
         gradientObj.offset = &(*offsetValues.begin());
-        GetArkUINodeModifiers()->getProgressModifier()->setProgressGradientColor(
-            nativeNode, &gradientObj, colorlength);
+        GetArkUINodeModifiers()->getProgressModifier()->setProgressGradientColor(nativeNode, &gradientObj, colorlength);
     } else {
         GetArkUINodeModifiers()->getProgressModifier()->resetProgressColor(nativeNode);
     }
@@ -445,7 +444,7 @@ void ParseCapsuleFontFamily(
         fontFamilies = theme->GetTextStyle().GetFontFamilies();
     }
 
-    auto families = std::make_unique<const char* []>(fontFamilies.size());
+    auto families = std::make_unique<const char*[]>(fontFamilies.size());
     for (uint32_t i = 0; i < fontFamilies.size(); i++) {
         families[i] = fontFamilies[i].c_str();
     }
@@ -511,7 +510,7 @@ ArkUINativeModuleValue ProgressBridge::SetProgressStyle(ArkUIRuntimeCallInfo* ru
     auto theme = pipelineContext->GetTheme<TextTheme>();
 
     auto fontFamilies = theme->GetTextStyle().GetFontFamilies();
-    auto families = std::make_unique<const char* []>(fontFamilies.size());
+    auto families = std::make_unique<const char*[]>(fontFamilies.size());
     for (uint32_t i = 0; i < fontFamilies.size(); i++) {
         families[i] = fontFamilies[i].c_str();
     }
@@ -546,7 +545,7 @@ ArkUINativeModuleValue ProgressBridge::SetProgressStyle(ArkUIRuntimeCallInfo* ru
 
 ArkUINativeModuleValue ProgressBridge::SetProgressBackgroundColor(ArkUIRuntimeCallInfo* runtimeCallInfo)
 {
-    EcmaVM *vm = runtimeCallInfo->GetVM();
+    EcmaVM* vm = runtimeCallInfo->GetVM();
     CHECK_NULL_RETURN(vm, panda::NativePointerRef::New(vm, nullptr));
     Local<JSValueRef> nativeNodeArg = runtimeCallInfo->GetCallArgRef(0);
     Local<JSValueRef> colorArg = runtimeCallInfo->GetCallArgRef(1);
@@ -583,40 +582,41 @@ ArkUINativeModuleValue ProgressBridge::SetContentModifierBuilder(ArkUIRuntimeCal
         return panda::JSValueRef::Undefined(vm);
     }
     panda::CopyableGlobal<panda::ObjectRef> obj(vm, secondArg);
-    ProgressModelNG::SetBuilderFunc(frameNode, [vm, frameNode, obj = std::move(obj),
-        containerId = Container::CurrentId()](ProgressConfiguration config) -> RefPtr<FrameNode> {
-        ContainerScope scope(containerId);
-        auto context = ArkTSUtils::GetContext(vm);
-        CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
-        const char* keysOfProgress[] = { "value", "total", "enabled"};
-        Local<JSValueRef> valuesOfProgress[] = { panda::NumberRef::New(vm, config.value_),
-            panda::NumberRef::New(vm, config.total_), panda::BooleanRef::New(vm, config.enabled_)};
-        auto progress = panda::ObjectRef::NewWithNamedProperties(vm,
-            ArraySize(keysOfProgress), keysOfProgress, valuesOfProgress);
-        progress->SetNativePointerFieldCount(vm, 1);
-        progress->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
-        panda::Local<panda::JSValueRef> params[ARG_SECOND] = { context, progress };
-        LocalScope pandaScope(vm);
-        panda::TryCatch trycatch(vm);
-        auto jsObject = obj.ToLocal();
-        auto makeFunc = jsObject->Get(vm, panda::StringRef::NewFromUtf8(vm, "makeContentModifierNode"));
-        CHECK_NULL_RETURN(makeFunc->IsFunction(vm), nullptr);
-        panda::Local<panda::FunctionRef> func = makeFunc;
-        auto result = func->Call(vm, jsObject, params, 2);
-        JSNApi::ExecutePendingJob(vm);
-        if (result.IsEmpty() || trycatch.HasCaught() || !result->IsObject(vm)) {
-            return nullptr;
-        }
-        auto resultObj = result->ToObject(vm);
-        panda::Local<panda::JSValueRef> nodeptr = resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm,
-            PROGRESS_NODEPTR_OF_UINODE));
-        if (nodeptr.IsEmpty() || nodeptr->IsUndefined() || nodeptr->IsNull()) {
-            return nullptr;
-        }
-        auto* frameNode = reinterpret_cast<FrameNode*>(nodeptr->ToNativePointer(vm)->Value());
-        CHECK_NULL_RETURN(frameNode, nullptr);
-        return AceType::Claim(frameNode);
-    });
+    ProgressModelNG::SetBuilderFunc(frameNode,
+        [vm, frameNode, obj = std::move(obj), containerId = Container::CurrentId()](
+            ProgressConfiguration config) -> RefPtr<FrameNode> {
+            ContainerScope scope(containerId);
+            auto context = ArkTSUtils::GetContext(vm);
+            CHECK_EQUAL_RETURN(context->IsUndefined(), true, nullptr);
+            const char* keysOfProgress[] = { "value", "total", "enabled" };
+            Local<JSValueRef> valuesOfProgress[] = { panda::NumberRef::New(vm, config.value_),
+                panda::NumberRef::New(vm, config.total_), panda::BooleanRef::New(vm, config.enabled_) };
+            auto progress = panda::ObjectRef::NewWithNamedProperties(
+                vm, ArraySize(keysOfProgress), keysOfProgress, valuesOfProgress);
+            progress->SetNativePointerFieldCount(vm, 1);
+            progress->SetNativePointerField(vm, 0, static_cast<void*>(frameNode));
+            panda::Local<panda::JSValueRef> params[ARG_SECOND] = { context, progress };
+            LocalScope pandaScope(vm);
+            panda::TryCatch trycatch(vm);
+            auto jsObject = obj.ToLocal();
+            auto makeFunc = jsObject->Get(vm, panda::StringRef::NewFromUtf8(vm, "makeContentModifierNode"));
+            CHECK_NULL_RETURN(makeFunc->IsFunction(vm), nullptr);
+            panda::Local<panda::FunctionRef> func = makeFunc;
+            auto result = func->Call(vm, jsObject, params, 2);
+            JSNApi::ExecutePendingJob(vm);
+            if (result.IsEmpty() || trycatch.HasCaught() || !result->IsObject(vm)) {
+                return nullptr;
+            }
+            auto resultObj = result->ToObject(vm);
+            panda::Local<panda::JSValueRef> nodeptr =
+                resultObj->Get(vm, panda::StringRef::NewFromUtf8(vm, PROGRESS_NODEPTR_OF_UINODE));
+            if (nodeptr.IsEmpty() || nodeptr->IsUndefined() || nodeptr->IsNull()) {
+                return nullptr;
+            }
+            auto* frameNode = reinterpret_cast<FrameNode*>(nodeptr->ToNativePointer(vm)->Value());
+            CHECK_NULL_RETURN(frameNode, nullptr);
+            return AceType::Claim(frameNode);
+        });
     return panda::JSValueRef::Undefined(vm);
 }
 

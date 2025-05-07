@@ -25,50 +25,52 @@ namespace OHOS {
 namespace DrmStandard {
 class IMediaDecryptModuleService : public IRemoteBroker {
 public:
-    struct SubSample {
-        uint32_t clearHeaderLen;
-        uint32_t payLoadLen;
-    };
+  struct SubSample {
+    uint32_t clearHeaderLen;
+    uint32_t payLoadLen;
+  };
 
-    struct Pattern {
-        uint32_t encryptBlocks;
-        uint32_t skipBlocks;
-    };
+  struct Pattern {
+    uint32_t encryptBlocks;
+    uint32_t skipBlocks;
+  };
 
-    enum CryptAlgorithmType {
-        ALGTYPE_UNENCRYPTED = 0,
-        ALGTYPE_AES_CTR,
-        ALGTYPE_AES_WV,
-        ALGTYPE_AES_CBC,
-        ALGTYPE_SM4_CBC,
-        ALGTYPE_SM4_CTR,
-    };
+  enum CryptAlgorithmType {
+    ALGTYPE_UNENCRYPTED = 0,
+    ALGTYPE_AES_CTR,
+    ALGTYPE_AES_WV,
+    ALGTYPE_AES_CBC,
+    ALGTYPE_SM4_CBC,
+    ALGTYPE_SM4_CTR,
+  };
 
-    struct CryptInfo {
-        CryptAlgorithmType type;
-        std::vector<uint8_t> keyId;
-        std::vector<uint8_t> iv;
-        Pattern pattern;
-        std::vector<SubSample> subSample;
-    };
+  struct CryptInfo {
+    CryptAlgorithmType type;
+    std::vector<uint8_t> keyId;
+    std::vector<uint8_t> iv;
+    Pattern pattern;
+    std::vector<SubSample> subSample;
+  };
 
-    struct DrmBuffer {
-        uint32_t bufferType;
-        int fd;
-        uint32_t bufferLen;
-        uint32_t allocLen;
-        uint32_t filledLen;
-        uint32_t offset;
-        uint32_t sharedMemType;
-    };
+  struct DrmBuffer {
+    uint32_t bufferType;
+    int fd;
+    uint32_t bufferLen;
+    uint32_t allocLen;
+    uint32_t filledLen;
+    uint32_t offset;
+    uint32_t sharedMemType;
+  };
 
-    virtual ~IMediaDecryptModuleService() = default;
-    virtual int32_t Release() = 0;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo &cryptInfo,
-        DrmBuffer &srcBuffer, DrmBuffer &dstBuffer) = 0;
-    DECLARE_INTERFACE_DESCRIPTOR(u"IMediaDecryptModuleService");
+  virtual ~IMediaDecryptModuleService() = default;
+  virtual int32_t Release() = 0;
+  virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
+  virtual int32_t
+  DecryptMediaData(bool secureDecodrtState,
+                   IMediaDecryptModuleService::CryptInfo &cryptInfo,
+                   DrmBuffer &srcBuffer, DrmBuffer &dstBuffer) = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"IMediaDecryptModuleService");
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_I_MEDIA_DECRYPT_MODULE_SERVICE_H

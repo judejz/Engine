@@ -19,9 +19,9 @@
 namespace OHOS {
 namespace DistributedKv {
 enum class InnerStatus {
-    SUCCESS = 0,
-    DECREASE_REFCOUNT,
-    ERROR,
+  SUCCESS = 0,
+  DECREASE_REFCOUNT,
+  ERROR,
 };
 } // namespace DistributedKv
 } // namespace OHOS

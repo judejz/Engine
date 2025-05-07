@@ -16,8 +16,8 @@
 #ifndef PATH_EFFECT_IMPL_H
 #define PATH_EFFECT_IMPL_H
 
-#include <memory>
 #include <cstdint>
+#include <memory>
 
 #include "base_impl.h"
 

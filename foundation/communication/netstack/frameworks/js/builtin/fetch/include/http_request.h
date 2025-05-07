@@ -29,29 +29,32 @@ namespace ACELite {
 
 class HttpRequest final {
 public:
-    ACE_DISALLOW_COPY_AND_MOVE(HttpRequest);
+  ACE_DISALLOW_COPY_AND_MOVE(HttpRequest);
 
-    HttpRequest() = default;
+  HttpRequest() = default;
 
-    ~HttpRequest() = default;
+  ~HttpRequest() = default;
 
-    static bool Request(RequestData *requestData, ResponseData *responseData);
-
-private:
-    static bool Initialize();
-
-    static bool SetOption(RequestData *requestData, CURL *curl, ResponseData *responseData);
-
-    static size_t OnWritingMemoryBody(const void *data, size_t size, size_t memBytes, void *userData);
-
-    static size_t OnWritingMemoryHeader(const void *data, size_t size, size_t memBytes, void *userData);
-
-    static struct curl_slist *MakeHeaders(const std::vector<std::string> &vec);
+  static bool Request(RequestData *requestData, ResponseData *responseData);
 
 private:
-    static std::mutex mutex;
+  static bool Initialize();
 
-    static bool initialized;
+  static bool SetOption(RequestData *requestData, CURL *curl,
+                        ResponseData *responseData);
+
+  static size_t OnWritingMemoryBody(const void *data, size_t size,
+                                    size_t memBytes, void *userData);
+
+  static size_t OnWritingMemoryHeader(const void *data, size_t size,
+                                      size_t memBytes, void *userData);
+
+  static struct curl_slist *MakeHeaders(const std::vector<std::string> &vec);
+
+private:
+  static std::mutex mutex;
+
+  static bool initialized;
 };
 
 } // namespace ACELite

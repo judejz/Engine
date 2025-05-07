@@ -15,8 +15,9 @@
 
 #include "pipeline/rs_render_frame_rate_linker.h"
 
-#include "platform/common/rs_log.h"
 #include "sandbox_utils.h"
+
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {

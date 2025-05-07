@@ -25,7 +25,8 @@ namespace OHOS::Ace {
 class OnTextChangedListenerImpl : public MiscServices::OnTextChangedListener {
 public:
     OnTextChangedListenerImpl(const WeakPtr<RenderTextField>& field, const WeakPtr<PipelineContext>& context)
-        : field_(field), context_(context) {}
+        : field_(field), context_(context)
+    {}
     ~OnTextChangedListenerImpl() override = default;
 
     void InsertText(const std::u16string& text) override;

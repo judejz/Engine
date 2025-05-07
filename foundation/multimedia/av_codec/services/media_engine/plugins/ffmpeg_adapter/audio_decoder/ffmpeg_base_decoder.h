@@ -15,13 +15,13 @@
 #ifndef FFMPEG_BASE_DECODER_H
 #define FFMPEG_BASE_DECODER_H
 
-#include <mutex>
-#include <fstream>
-#include "nocopyable.h"
+#include "buffer/avbuffer.h"
 #include "common/ffmpeg_convert.h"
 #include "meta/meta.h"
-#include "buffer/avbuffer.h"
+#include "nocopyable.h"
 #include "plugin/codec_plugin.h"
+#include <fstream>
+#include <mutex>
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,76 +37,76 @@ namespace Plugins {
 namespace Ffmpeg {
 class FfmpegBaseDecoder : public NoCopyable {
 public:
-    FfmpegBaseDecoder();
+  FfmpegBaseDecoder();
 
-    ~FfmpegBaseDecoder();
+  ~FfmpegBaseDecoder();
 
-    Status ProcessSendData(const std::shared_ptr<AVBuffer> &inputBuffer);
+  Status ProcessSendData(const std::shared_ptr<AVBuffer> &inputBuffer);
 
-    Status ProcessReceiveData(std::shared_ptr<AVBuffer> &outBuffer);
+  Status ProcessReceiveData(std::shared_ptr<AVBuffer> &outBuffer);
 
-    Status Reset();
+  Status Reset();
 
-    Status Release();
+  Status Release();
 
-    Status Flush();
+  Status Flush();
 
-    Status AllocateContext(const std::string &name);
+  Status AllocateContext(const std::string &name);
 
-    Status InitContext(const std::shared_ptr<Meta> &format);
+  Status InitContext(const std::shared_ptr<Meta> &format);
 
-    Status OpenContext();
+  Status OpenContext();
 
-    std::shared_ptr<Meta> GetFormat() const noexcept;
+  std::shared_ptr<Meta> GetFormat() const noexcept;
 
-    std::shared_ptr<AVCodecContext> GetCodecContext() const noexcept;
+  std::shared_ptr<AVCodecContext> GetCodecContext() const noexcept;
 
-    std::shared_ptr<AVPacket> GetCodecAVPacket() const noexcept;
+  std::shared_ptr<AVPacket> GetCodecAVPacket() const noexcept;
 
-    std::shared_ptr<AVFrame> GetCodecCacheFrame() const noexcept;
+  std::shared_ptr<AVFrame> GetCodecCacheFrame() const noexcept;
 
-    Status CloseCtxLocked();
+  Status CloseCtxLocked();
 
-    int32_t GetMaxInputSize() const noexcept;
+  int32_t GetMaxInputSize() const noexcept;
 
-    bool HasExtraData() const noexcept;
+  bool HasExtraData() const noexcept;
 
-    void SetCallback(DataCallback *callback);
+  void SetCallback(DataCallback *callback);
 
-    bool CheckSampleFormat(const std::shared_ptr<Meta> &format, int32_t channels);
-
-private:
-    bool isFirst;
-    bool hasExtra_;
-    int32_t maxInputSize_;
-    int64_t nextPts_;
-    float durationTime_;
-    std::string name_;
-
-    std::shared_ptr<AVCodec> avCodec_;
-    std::shared_ptr<AVCodecContext> avCodecContext_;
-    std::shared_ptr<AVFrame> cachedFrame_;
-    std::shared_ptr<AVPacket> avPacket_;
-    std::mutex avMutext_;
-    std::mutex parameterMutex_;
-    std::shared_ptr<Meta> format_;
-    std::vector<uint8_t> frameBuffer_;
-
-    Ffmpeg::Resample resample_;
-    bool needResample_;
-    AVSampleFormat destFmt_;
-    std::shared_ptr<AVFrame> convertedFrame_;
-    DataCallback *dataCallback_{nullptr};
-    std::vector<uint8_t> config_data;
+  bool CheckSampleFormat(const std::shared_ptr<Meta> &format, int32_t channels);
 
 private:
-    Status SendBuffer(const std::shared_ptr<AVBuffer> &inputBuffer);
-    Status ReceiveBuffer(std::shared_ptr<AVBuffer> &outBuffer);
-    Status ReceiveFrameSucc(std::shared_ptr<AVBuffer> &outBuffer);
-    Status InitResample();
-    Status ConvertPlanarFrame(std::shared_ptr<AVBuffer> &outBuffer);
-    void EnableResample(AVSampleFormat destFmt);
-    Status SetCodecExtradata(const std::shared_ptr<Meta> &format);
+  bool isFirst;
+  bool hasExtra_;
+  int32_t maxInputSize_;
+  int64_t nextPts_;
+  float durationTime_;
+  std::string name_;
+
+  std::shared_ptr<AVCodec> avCodec_;
+  std::shared_ptr<AVCodecContext> avCodecContext_;
+  std::shared_ptr<AVFrame> cachedFrame_;
+  std::shared_ptr<AVPacket> avPacket_;
+  std::mutex avMutext_;
+  std::mutex parameterMutex_;
+  std::shared_ptr<Meta> format_;
+  std::vector<uint8_t> frameBuffer_;
+
+  Ffmpeg::Resample resample_;
+  bool needResample_;
+  AVSampleFormat destFmt_;
+  std::shared_ptr<AVFrame> convertedFrame_;
+  DataCallback *dataCallback_{nullptr};
+  std::vector<uint8_t> config_data;
+
+private:
+  Status SendBuffer(const std::shared_ptr<AVBuffer> &inputBuffer);
+  Status ReceiveBuffer(std::shared_ptr<AVBuffer> &outBuffer);
+  Status ReceiveFrameSucc(std::shared_ptr<AVBuffer> &outBuffer);
+  Status InitResample();
+  Status ConvertPlanarFrame(std::shared_ptr<AVBuffer> &outBuffer);
+  void EnableResample(AVSampleFormat destFmt);
+  Status SetCodecExtradata(const std::shared_ptr<Meta> &format);
 };
 } // namespace Ffmpeg
 } // namespace Plugins

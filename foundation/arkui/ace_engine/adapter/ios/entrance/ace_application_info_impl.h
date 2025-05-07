@@ -21,9 +21,10 @@
 #include <string>
 #include <vector>
 
+#include "resource_manager.h"
+
 #include "base/utils/noncopyable.h"
 #include "core/common/ace_application_info.h"
-#include "resource_manager.h"
 
 namespace OHOS::Ace::Platform {
 
@@ -35,7 +36,7 @@ public:
     static AceApplicationInfoImpl& GetInstance();
 
     void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-                   const std::string& keywordsAndValues) override;
+        const std::string& keywordsAndValues) override;
     void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override;
 
     bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override;

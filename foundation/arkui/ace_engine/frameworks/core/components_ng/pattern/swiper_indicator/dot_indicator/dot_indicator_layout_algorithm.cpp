@@ -59,7 +59,7 @@ void DotIndicatorLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     auto userItemHeight = paintProperty->GetItemHeightValue(theme->GetSize()).ConvertToPx();
     auto userSelectedItemWidth = paintProperty->GetSelectedItemWidthValue(theme->GetSize()).ConvertToPx();
     auto userSelectedItemHeight = paintProperty->GetSelectedItemHeightValue(theme->GetSize()).ConvertToPx();
-    if (LessNotEqual(userItemWidth, 0.0) ||LessNotEqual(userItemHeight, 0.0) ||
+    if (LessNotEqual(userItemWidth, 0.0) || LessNotEqual(userItemHeight, 0.0) ||
         LessNotEqual(userSelectedItemWidth, 0.0) || LessNotEqual(userSelectedItemHeight, 0.0)) {
         userItemWidth = theme->GetSize().ConvertToPx();
         userItemHeight = theme->GetSize().ConvertToPx();
@@ -75,8 +75,9 @@ void DotIndicatorLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     userSelectedItemHeight *= INDICATOR_ZOOM_IN_SCALE;
 
     // The width and height of the entire indicator.
-    auto indicatorHeight = static_cast<float>(((userItemHeight > userSelectedItemHeight) ?
-        userItemHeight : userSelectedItemHeight) + indicatorPadding.ConvertToPx() * 2);
+    auto indicatorHeight =
+        static_cast<float>(((userItemHeight > userSelectedItemHeight) ? userItemHeight : userSelectedItemHeight) +
+                           indicatorPadding.ConvertToPx() * 2);
     auto allPointDiameterSum = userItemWidth * (indicatorDisplayCount_ + 1);
     if (paintProperty->GetIsCustomSizeValue(false)) {
         allPointDiameterSum = userItemWidth * (indicatorDisplayCount_ - 1) + userSelectedItemWidth;
@@ -118,14 +119,12 @@ void DotIndicatorLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto indicatorlayoutProperty = frameNode->GetLayoutProperty<SwiperIndicatorLayoutProperty>();
     CHECK_NULL_VOID(indicatorlayoutProperty);
 
-    auto currentOffset = SwiperIndicatorUtils::CalcIndicatrFrameOffSet(swiperLayoutProperty,
-                                                                       indicatorlayoutProperty,
-                                                                       indicatorWidth_, indicatorHeight_);
+    auto currentOffset = SwiperIndicatorUtils::CalcIndicatrFrameOffSet(
+        swiperLayoutProperty, indicatorlayoutProperty, indicatorWidth_, indicatorHeight_);
     layoutWrapper->GetGeometryNode()->SetMarginFrameOffset(currentOffset);
 }
 
-double DotIndicatorLayoutAlgorithm::GetValidEdgeLength(
-    float swiperLength, float indicatorLength, const Dimension& edge)
+double DotIndicatorLayoutAlgorithm::GetValidEdgeLength(float swiperLength, float indicatorLength, const Dimension& edge)
 {
     return SwiperIndicatorUtils::GetValidEdgeLength(swiperLength, indicatorLength, edge);
 }

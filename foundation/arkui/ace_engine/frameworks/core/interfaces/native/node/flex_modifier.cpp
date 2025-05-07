@@ -37,28 +37,28 @@ int ParseFlexToWrap(int align)
 {
     FlexAlign alignment = FlexAlign::AUTO;
     switch (align) {
-        case NUM_0: //WrapAlignment::START
+        case NUM_0: // WrapAlignment::START
             alignment = FlexAlign::FLEX_START;
             break;
-        case NUM_1: //WrapAlignment::CENTER
+        case NUM_1: // WrapAlignment::CENTER
             alignment = FlexAlign::CENTER;
             break;
-        case NUM_2: //WrapAlignment::END
+        case NUM_2: // WrapAlignment::END
             alignment = FlexAlign::FLEX_END;
             break;
-        case NUM_3: //WrapAlignment::SPACE_AROUND
+        case NUM_3: // WrapAlignment::SPACE_AROUND
             alignment = FlexAlign::SPACE_AROUND;
             break;
-        case NUM_4: //WrapAlignment::SPACE_BETWEEN
+        case NUM_4: // WrapAlignment::SPACE_BETWEEN
             alignment = FlexAlign::SPACE_BETWEEN;
             break;
-        case NUM_5: //WrapAlignment::STRETCH
+        case NUM_5: // WrapAlignment::STRETCH
             alignment = FlexAlign::STRETCH;
             break;
-        case NUM_6: //WrapAlignment::SPACE_EVENLY
+        case NUM_6: // WrapAlignment::SPACE_EVENLY
             alignment = FlexAlign::SPACE_EVENLY;
             break;
-        case NUM_7: //WrapAlignment::BASELINE
+        case NUM_7: // WrapAlignment::BASELINE
             alignment = FlexAlign::BASELINE;
             break;
         default:
@@ -169,10 +169,9 @@ const ArkUIFlexModifier* GetFlexModifier()
 
 const CJUIFlexModifier* GetCJUIFlexModifier()
 {
-    static const CJUIFlexModifier modifier = {
-        SetFlexOptions, ResetFlexOptions, GetFlexOptions, setFlexCrossSpace, SetMainSpace
-    };
+    static const CJUIFlexModifier modifier = { SetFlexOptions, ResetFlexOptions, GetFlexOptions, setFlexCrossSpace,
+        SetMainSpace };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

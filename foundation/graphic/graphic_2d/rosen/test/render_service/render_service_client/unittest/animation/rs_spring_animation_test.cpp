@@ -13,11 +13,13 @@
  * limitations under the License.
  */
 
+#include <unistd.h>
+
 #include "gtest/gtest.h"
+
 #include "animation/rs_spring_animation.h"
 #include "modifier/rs_property.h"
 #include "transaction/rs_transaction_proxy.h"
-#include <unistd.h>
 #ifdef ROSEN_OHOS
 #include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
 #include "sandbox_utils.h"
@@ -62,7 +64,8 @@ HWTEST_F(RSSpringAnimationTest, GetTimingCurveTest001, Level1)
 {
     auto property = std::make_shared<RSPropertyBase>();
     auto byValue = std::make_shared<RSPropertyBase>();
-    RSSpringAnimation rsSpringAnimation(property, byValue);;
+    RSSpringAnimation rsSpringAnimation(property, byValue);
+    ;
     rsSpringAnimation.GetTimingCurve();
     ASSERT_NE(property, nullptr);
     ASSERT_NE(byValue, nullptr);
@@ -86,4 +89,4 @@ HWTEST_F(RSSpringAnimationTest, StartRenderAnimationTest, Level1)
     ASSERT_NE(byValue, nullptr);
     ASSERT_NE(animation, nullptr);
 }
-}
+} // namespace OHOS::Rosen

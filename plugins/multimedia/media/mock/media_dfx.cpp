@@ -13,104 +13,80 @@
  * limitations under the License.
  */
 
-#include <media_dfx.h>
-#include <unistd.h>
-#include "securec.h"
-#include "media_log.h"
-#include "media_errors.h"
 #include "hitrace_meter.h"
 #include "ipc_skeleton.h"
+#include "media_errors.h"
+#include "media_log.h"
 #include "media_utils.h"
+#include "securec.h"
+#include <media_dfx.h>
+#include <unistd.h>
 
 namespace {
-    constexpr uint32_t MAX_STRING_SIZE = 256;
+constexpr uint32_t MAX_STRING_SIZE = 256;
 }
 
 namespace OHOS {
 namespace Media {
-bool MediaEvent::CreateMsg(const char *format, ...)
-{
+bool MediaEvent::CreateMsg(const char *format, ...) {
 #ifndef PLATFORM_IOS
-    va_list args;
-    va_start(args, format);
-    char msg[MAX_STRING_SIZE] = {0};
-    auto ret = vsnprintf_s(msg, sizeof(msg), sizeof(msg) - 1, format, args);
-    va_end(args);
-    msg_ = msg;
-    return ret < 0 ? false : true;
+  va_list args;
+  va_start(args, format);
+  char msg[MAX_STRING_SIZE] = {0};
+  auto ret = vsnprintf_s(msg, sizeof(msg), sizeof(msg) - 1, format, args);
+  va_end(args);
+  msg_ = msg;
+  return ret < 0 ? false : true;
 #else
-    return false;
+  return false;
 #endif
 }
 
-void MediaEvent::EventWrite(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-    std::string module)
-{
+void MediaEvent::EventWrite(std::string eventName,
+                            OHOS::HiviewDFX::HiSysEvent::EventType type,
+                            std::string module) {
 #ifndef PLATFORM_IOS
-    int32_t pid = getpid();
-    uint32_t uid = getuid();
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-        "PID", pid,
-        "UID", uid,
-        "MODULE", module,
-        "MSG", msg_);
+  int32_t pid = getpid();
+  uint32_t uid = getuid();
+  HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName,
+                  type, "PID", pid, "UID", uid, "MODULE", module, "MSG", msg_);
 #endif
 }
 
-void MediaEvent::EventWriteWithAppInfo(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-    std::string module, std::string status, int32_t appUid, int32_t appPid)
-{
+void MediaEvent::EventWriteWithAppInfo(
+    std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
+    std::string module, std::string status, int32_t appUid, int32_t appPid) {
 #ifndef PLATFORM_IOS
-    int32_t pid = getpid();
-    uint32_t uid = getuid();
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-        "PID", pid,
-        "UID", uid,
-        "MODULE", module,
-        "MSG", msg_,
-        "APP_PID", appPid,
-        "APP_UID", appUid,
-        "STATUS", status);
+  int32_t pid = getpid();
+  uint32_t uid = getuid();
+  HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName,
+                  type, "PID", pid, "UID", uid, "MODULE", module, "MSG", msg_,
+                  "APP_PID", appPid, "APP_UID", appUid, "STATUS", status);
 #endif
 }
 
-void MediaEvent::EventWriteBundleName(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-    std::string module, std::string status, int32_t appUid, int32_t appPid, std::string bundleName)
-{
+void MediaEvent::EventWriteBundleName(
+    std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
+    std::string module, std::string status, int32_t appUid, int32_t appPid,
+    std::string bundleName) {
 #ifndef PLATFORM_IOS
-    int32_t pid = getpid();
-    uint32_t uid = getuid();
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-                    "PID", pid,
-                    "UID", uid,
-                    "MODULE", module,
-                    "MSG", msg_,
-                    "APP_PID", appPid,
-                    "APP_UID", appUid,
-                    "STATUS", status,
-                    "BUNDLE", bundleName);
+  int32_t pid = getpid();
+  uint32_t uid = getuid();
+  HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName,
+                  type, "PID", pid, "UID", uid, "MODULE", module, "MSG", msg_,
+                  "APP_PID", appPid, "APP_UID", appUid, "STATUS", status,
+                  "BUNDLE", bundleName);
 #endif
 }
 
-MediaTrace::MediaTrace(const std::string &funcName)
-{
-    isSync_ = true;
-}
+MediaTrace::MediaTrace(const std::string &funcName) { isSync_ = true; }
 
-void MediaTrace::TraceBegin(const std::string &funcName, int32_t taskId)
-{
-}
+void MediaTrace::TraceBegin(const std::string &funcName, int32_t taskId) {}
 
-void MediaTrace::TraceEnd(const std::string &funcName, int32_t taskId)
-{
-}
+void MediaTrace::TraceEnd(const std::string &funcName, int32_t taskId) {}
 
-void MediaTrace::CounterTrace(const std::string &varName, int32_t val)
-{
-}
+void MediaTrace::CounterTrace(const std::string &varName, int32_t val) {}
 
-MediaTrace::~MediaTrace()
-{
-}
+MediaTrace::~MediaTrace() {}
 } // namespace Media
 } // namespace OHOS

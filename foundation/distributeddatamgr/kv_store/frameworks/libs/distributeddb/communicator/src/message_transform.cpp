@@ -17,8 +17,8 @@
 #include "protocol_proto.h"
 
 namespace DistributedDB {
-int MessageTransform::RegTransformFunction(uint32_t msgId, const TransformFunc &inFunc)
-{
-    return ProtocolProto::RegTransformFunction(msgId, inFunc);
+int MessageTransform::RegTransformFunction(uint32_t msgId,
+                                           const TransformFunc &inFunc) {
+  return ProtocolProto::RegTransformFunction(msgId, inFunc);
 }
 } // namespace DistributedDB

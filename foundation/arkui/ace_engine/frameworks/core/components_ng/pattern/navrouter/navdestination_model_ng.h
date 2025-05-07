@@ -43,8 +43,8 @@ public:
     RefPtr<AceType> CreateEmpty() override;
     static void SetHideTitleBar(FrameNode* frameNode, bool hideTitleBar);
     static void SetBackgroundColor(FrameNode* frameNode, const Color& color, bool isVaild = true);
-    static void SetBackButtonIcon(FrameNode* frameNode, const std::string& src,
-        bool noPixMap, RefPtr<PixelMap>& pixMap);
+    static void SetBackButtonIcon(
+        FrameNode* frameNode, const std::string& src, bool noPixMap, RefPtr<PixelMap>& pixMap);
     static void SetNavDestinationMode(FrameNode* frameNode, NavDestinationMode mode);
     void SetNavDestinationMode(NavDestinationMode mode) override;
     bool ParseCommonTitle(

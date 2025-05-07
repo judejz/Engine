@@ -61,8 +61,8 @@ void SetDeviceIdleTrustlistContext::ParseParams(napi_value *params, size_t param
 bool SetDeviceIdleTrustlistContext::CheckParamsType(napi_value *params, size_t paramsCount)
 {
     if (paramsCount == PARAM_DOUBLE_OPTIONS) {
-        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object
-               && NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
+        return NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) == napi_object &&
+               NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_1]) == napi_boolean;
     }
 
     if (paramsCount == PARAM_DOUBLE_OPTIONS_AND_CALLBACK) {

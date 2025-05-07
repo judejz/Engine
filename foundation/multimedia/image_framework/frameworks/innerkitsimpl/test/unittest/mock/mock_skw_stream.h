@@ -22,21 +22,16 @@ namespace OHOS {
 namespace Media {
 class MockSkWStream : public SkWStream {
 public:
-    MockSkWStream() = default;
-    ~MockSkWStream() {}
+  MockSkWStream() = default;
+  ~MockSkWStream() {}
 
-    bool write(const void* buffer, size_t size)
-    {
-        return returnValue_;
-    }
+  bool write(const void *buffer, size_t size) { return returnValue_; }
 
-    size_t bytesWritten() const
-    {
-        return bytesWritten_;
-    }
-    private:
-    bool returnValue_ = false;
-    size_t bytesWritten_ = 0;
+  size_t bytesWritten() const { return bytesWritten_; }
+
+private:
+  bool returnValue_ = false;
+  size_t bytesWritten_ = 0;
 };
 } // namespace Media
 } // namespace OHOS

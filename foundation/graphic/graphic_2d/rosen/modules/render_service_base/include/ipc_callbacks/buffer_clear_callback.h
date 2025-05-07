@@ -18,8 +18,9 @@
 
 #include <iremote_broker.h>
 
-#include "common/rs_common_def.h"
 #include "pixel_map.h"
+
+#include "common/rs_common_def.h"
 
 namespace OHOS {
 namespace Rosen {

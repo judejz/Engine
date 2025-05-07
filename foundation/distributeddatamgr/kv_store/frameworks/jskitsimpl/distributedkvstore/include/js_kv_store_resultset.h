@@ -14,40 +14,42 @@
  */
 #ifndef OHOS_KV_STORE_RESELTSET_H
 #define OHOS_KV_STORE_RESELTSET_H
-#include "napi_queue.h"
 #include "js_proxy.h"
-#include "result_set_bridge.h"
 #include "kvstore_result_set.h"
+#include "napi_queue.h"
+#include "result_set_bridge.h"
 
 namespace OHOS::DistributedKVStore {
-class JsKVStoreResultSet : public JSProxy::JSEntity<DistributedKv::KvStoreResultSet, DataShare::ResultSetBridge> {
+class JsKVStoreResultSet
+    : public JSProxy::JSEntity<DistributedKv::KvStoreResultSet,
+                               DataShare::ResultSetBridge> {
 public:
-    JsKVStoreResultSet() = default;
-    virtual ~JsKVStoreResultSet() = default;
+  JsKVStoreResultSet() = default;
+  virtual ~JsKVStoreResultSet() = default;
 
-    void SetSchema(bool isSchema);
+  void SetSchema(bool isSchema);
 
-    static napi_value Constructor(napi_env env);
-    static napi_value New(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env);
+  static napi_value New(napi_env env, napi_callback_info info);
 
-    virtual std::shared_ptr<DataShare::ResultSetBridge> Create() override;
+  virtual std::shared_ptr<DataShare::ResultSetBridge> Create() override;
 
 private:
-    static napi_value GetCount(napi_env env, napi_callback_info info);
-    static napi_value GetPosition(napi_env env, napi_callback_info info);
-    static napi_value MoveToFirst(napi_env env, napi_callback_info info);
-    static napi_value MoveToLast(napi_env env, napi_callback_info info);
-    static napi_value MoveToNext(napi_env env, napi_callback_info info);
-    static napi_value MoveToPrevious(napi_env env, napi_callback_info info);
-    static napi_value Move(napi_env env, napi_callback_info info);
-    static napi_value MoveToPosition(napi_env env, napi_callback_info info);
-    static napi_value IsFirst(napi_env env, napi_callback_info info);
-    static napi_value IsLast(napi_env env, napi_callback_info info);
-    static napi_value IsBeforeFirst(napi_env env, napi_callback_info info);
-    static napi_value IsAfterLast(napi_env env, napi_callback_info info);
-    static napi_value GetEntry(napi_env env, napi_callback_info info);
+  static napi_value GetCount(napi_env env, napi_callback_info info);
+  static napi_value GetPosition(napi_env env, napi_callback_info info);
+  static napi_value MoveToFirst(napi_env env, napi_callback_info info);
+  static napi_value MoveToLast(napi_env env, napi_callback_info info);
+  static napi_value MoveToNext(napi_env env, napi_callback_info info);
+  static napi_value MoveToPrevious(napi_env env, napi_callback_info info);
+  static napi_value Move(napi_env env, napi_callback_info info);
+  static napi_value MoveToPosition(napi_env env, napi_callback_info info);
+  static napi_value IsFirst(napi_env env, napi_callback_info info);
+  static napi_value IsLast(napi_env env, napi_callback_info info);
+  static napi_value IsBeforeFirst(napi_env env, napi_callback_info info);
+  static napi_value IsAfterLast(napi_env env, napi_callback_info info);
+  static napi_value GetEntry(napi_env env, napi_callback_info info);
 
-    bool isSchema_ = false;
+  bool isSchema_ = false;
 };
 } // namespace OHOS::DistributedKVStore
 #endif // OHOS_KV_STORE_RESELTSET_H

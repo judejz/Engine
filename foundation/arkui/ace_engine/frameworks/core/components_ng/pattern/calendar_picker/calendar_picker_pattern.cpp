@@ -141,7 +141,7 @@ void CalendarPickerPattern::UpdateEntryButtonBorderWidth()
     CHECK_NULL_VOID(addButtonNode);
     auto subButtonNode = AceType::DynamicCast<FrameNode>(buttonFlexNode->GetChildAtIndex(SUB_BUTTON_INDEX));
     CHECK_NULL_VOID(subButtonNode);
-    
+
     auto textDirection = host->GetLayoutProperty()->GetNonAutoLayoutDirection();
     BorderWidthProperty addBorderWidth;
     BorderWidthProperty subBorderWidth;
@@ -1237,6 +1237,6 @@ bool CalendarPickerPattern::IsContainerModal()
     CHECK_NULL_RETURN(pipelineContext, false);
     auto windowManager = pipelineContext->GetWindowManager();
     return pipelineContext->GetWindowModal() == WindowModal::CONTAINER_MODAL && windowManager &&
-                            windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
+           windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
 }
 } // namespace OHOS::Ace::NG

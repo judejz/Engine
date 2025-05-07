@@ -24,33 +24,30 @@ namespace OHOS {
 namespace FileManagement {
 namespace ModuleFileIO {
 using namespace std;
-static napi_value Export(napi_env env, napi_value exports)
-{
-    vector<unique_ptr<NExporter>> products;
-    products.push_back(make_unique<HashNExporter>(env, exports));
-    products.push_back(make_unique<HashStreamNExporter>(env, exports));
-    for (auto &&product : products) {
-        if (!product->Export()) {
-            HILOGE("INNER BUG. Failed to export class %{public}s for module fileio", product->GetClassName().c_str());
-            return nullptr;
-        }
+static napi_value Export(napi_env env, napi_value exports) {
+  vector<unique_ptr<NExporter>> products;
+  products.push_back(make_unique<HashNExporter>(env, exports));
+  products.push_back(make_unique<HashStreamNExporter>(env, exports));
+  for (auto &&product : products) {
+    if (!product->Export()) {
+      HILOGE("INNER BUG. Failed to export class %{public}s for module fileio",
+             product->GetClassName().c_str());
+      return nullptr;
     }
-    return exports;
+  }
+  return exports;
 }
 
-static napi_module _module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = Export,
-    .nm_modname = "file.hash",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+static napi_module _module = {.nm_version = 1,
+                              .nm_flags = 0,
+                              .nm_filename = nullptr,
+                              .nm_register_func = Export,
+                              .nm_modname = "file.hash",
+                              .nm_priv = ((void *)0),
+                              .reserved = {0}};
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&_module);
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

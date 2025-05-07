@@ -41,16 +41,15 @@ bool BackgroundTaskHelperOhos::HasBackgroundTask()
         return false;
     }
 
-    for (const auto &task : continuousTaskList) {
+    for (const auto& task : continuousTaskList) {
         TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d taskCreatorUid=%{public}d", creatorUid, task->GetCreatorUid());
         if (task->GetCreatorUid() != creatorUid) {
             continue;
         }
 
         std::vector<uint32_t> bgModeIds = task->GetTypeIds();
-        auto it = std::find_if(bgModeIds.begin(), bgModeIds.end(), [ backgroundMode ](auto mode) {
-            return (mode == backgroundMode);
-        });
+        auto it = std::find_if(
+            bgModeIds.begin(), bgModeIds.end(), [backgroundMode](auto mode) { return (mode == backgroundMode); });
         if (it != bgModeIds.end()) {
             TAG_LOGW(AceLogTag::ACE_VIDEO, "uid=%{public}d is audio playback", creatorUid);
             return true;

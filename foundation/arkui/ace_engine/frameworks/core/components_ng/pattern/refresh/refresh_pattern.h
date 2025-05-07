@@ -98,7 +98,7 @@ public:
     void OnScrollEndRecursive(const std::optional<float>& velocity) override;
 
     void OnScrollStartRecursive(float position, float velocity = 0.f) override;
-    
+
     bool NestedScrollOutOfBoundary() override
     {
         return !NearZero(scrollOffset_);

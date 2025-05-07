@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "plugin/core/plugin_wrapper.h"
 #include <set>
 
@@ -64,52 +63,49 @@ std::set<OHOS::Media::Plugin::Tag> g_metaIdSet = {
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-DataSourceWrapper::DataSourceWrapper(uint32_t pkgVersion, std::shared_ptr<DataSourceHelper> dataSource)
-    : version(pkgVersion), helper(std::move(dataSource))
-{
+DataSourceWrapper::DataSourceWrapper(
+    uint32_t pkgVersion, std::shared_ptr<DataSourceHelper> dataSource)
+    : version(pkgVersion), helper(std::move(dataSource)) {}
+
+Status DataSourceWrapper::ReadAt(int64_t offset,
+                                 std::shared_ptr<Buffer> &buffer,
+                                 size_t expectedLen) {
+  return helper->ReadAt(offset, buffer, expectedLen);
 }
 
-Status DataSourceWrapper::ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
-{
-    return helper->ReadAt(offset, buffer, expectedLen);
+Status DataSourceWrapper::GetSize(uint64_t &size) {
+  return helper->GetSize(size);
 }
 
-Status DataSourceWrapper::GetSize(uint64_t& size)
-{
-    return helper->GetSize(size);
-}
+Seekable DataSourceWrapper::GetSeekable() { return helper->GetSeekable(); }
 
-Seekable DataSourceWrapper::GetSeekable()
-{
-    return helper->GetSeekable();
-}
-
-DataSinkWrapper::DataSinkWrapper(uint32_t pkgVersion, std::shared_ptr<DataSinkHelper> dataSink)
+DataSinkWrapper::DataSinkWrapper(uint32_t pkgVersion,
+                                 std::shared_ptr<DataSinkHelper> dataSink)
     : version(pkgVersion), helper(std::move(dataSink)) {}
 
-Status DataSinkWrapper::WriteAt(int64_t offset, const std::shared_ptr<Buffer>& buffer)
-{
-    return helper->WriteAt(offset, buffer);
+Status DataSinkWrapper::WriteAt(int64_t offset,
+                                const std::shared_ptr<Buffer> &buffer) {
+  return helper->WriteAt(offset, buffer);
 }
 
-void ConvertToMediaInfoHelper(uint32_t pkgVersion, const MediaInfo& src, MediaInfoHelper& dest)
-{
-    (void)(pkgVersion);
-    for (auto const& global : src.general) {
-        dest.globalMeta.SetData(global.first, global.second);
+void ConvertToMediaInfoHelper(uint32_t pkgVersion, const MediaInfo &src,
+                              MediaInfoHelper &dest) {
+  (void)(pkgVersion);
+  for (auto const &global : src.general) {
+    dest.globalMeta.SetData(global.first, global.second);
+  }
+  size_t streamSize = src.tracks.size();
+  if (streamSize == 0) {
+    return;
+  }
+  dest.trackMeta.resize(streamSize);
+  for (size_t i = 0; i < streamSize; ++i) {
+    for (auto const &meta : src.tracks[i]) {
+      if (g_metaIdSet.count(meta.first)) {
+        dest.trackMeta[i].SetData(meta.first, meta.second);
+      }
     }
-    size_t streamSize = src.tracks.size();
-    if (streamSize == 0) {
-        return;
-    }
-    dest.trackMeta.resize(streamSize);
-    for (size_t i = 0; i < streamSize; ++i) {
-        for (auto const& meta : src.tracks[i]) {
-            if (g_metaIdSet.count(meta.first)) {
-                dest.trackMeta[i].SetData(meta.first, meta.second);
-            }
-        }
-    }
+  }
 }
 } // namespace Plugin
 } // namespace Media

@@ -34,8 +34,7 @@ public:
 
     void OnAttachContext() override
     {
-        animatableOpacity_.SetContextAndCallback(
-            context_, std::bind(&RenderDisplay::OnOpacityAnimationCallback, this));
+        animatableOpacity_.SetContextAndCallback(context_, std::bind(&RenderDisplay::OnOpacityAnimationCallback, this));
     }
 
     void UpdateVisibleType(VisibleType type);

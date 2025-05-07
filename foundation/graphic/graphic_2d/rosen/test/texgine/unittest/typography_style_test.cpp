@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "typography_style.h"
-
 #include <gtest/gtest.h>
 #include <unicode/ubidi.h>
+
+#include "typography_style.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TypographyStyleTest : public testing::Test {
-};
+class TypographyStyleTest : public testing::Test {};
 
 /**
  * @tc.name: GetEquivalentAlign1

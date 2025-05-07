@@ -23,40 +23,35 @@ using namespace OHOS::DistributedHardware;
 constexpr int32_t DM_OK = 0;
 constexpr int32_t DM_ERROR = -1;
 RdbDeviceManagerAdaptor::RdbDeviceManagerAdaptor(const std::string &packageName)
-    :packageName_(packageName)
-{
-    Init();
+    : packageName_(packageName) {
+  Init();
 }
 
-RdbDeviceManagerAdaptor::~RdbDeviceManagerAdaptor()
-{
-    UnInit();
+RdbDeviceManagerAdaptor::~RdbDeviceManagerAdaptor() { UnInit(); }
+
+RdbDeviceManagerAdaptor &
+RdbDeviceManagerAdaptor::GetInstance(const std::string &packageName) {
+  static RdbDeviceManagerAdaptor instance(packageName);
+  return instance;
 }
 
-RdbDeviceManagerAdaptor& RdbDeviceManagerAdaptor::GetInstance(const std::string &packageName)
-{
-    static RdbDeviceManagerAdaptor instance(packageName);
-    return instance;
+void RdbDeviceManagerAdaptor::Init() {
+  auto callback = std::make_shared<InitDeviceManagerCallback>();
+  DeviceManager::GetInstance().InitDeviceManager(packageName_, callback);
 }
 
-void RdbDeviceManagerAdaptor::Init()
-{
-    auto callback = std::make_shared<InitDeviceManagerCallback>();
-    DeviceManager::GetInstance().InitDeviceManager(packageName_, callback);
+void RdbDeviceManagerAdaptor::UnInit() {
+  DeviceManager::GetInstance().UnInitDeviceManager(packageName_);
 }
 
-void RdbDeviceManagerAdaptor::UnInit()
-{
-    DeviceManager::GetInstance().UnInitDeviceManager(packageName_);
-}
-
-int RdbDeviceManagerAdaptor::GetEncryptedUuidByNetworkId(const std::string &networkId, std::string &uuid)
-{
-    int ret = DeviceManager::GetInstance().GetEncryptedUuidByNetworkId(packageName_, networkId, uuid);
-    if (ret != DM_OK) {
-        return DM_ERROR;
-    }
-    return DM_OK;
+int RdbDeviceManagerAdaptor::GetEncryptedUuidByNetworkId(
+    const std::string &networkId, std::string &uuid) {
+  int ret = DeviceManager::GetInstance().GetEncryptedUuidByNetworkId(
+      packageName_, networkId, uuid);
+  if (ret != DM_OK) {
+    return DM_ERROR;
+  }
+  return DM_OK;
 }
 } // namespace DeviceManagerAdaptor
 } // namespace OHOS

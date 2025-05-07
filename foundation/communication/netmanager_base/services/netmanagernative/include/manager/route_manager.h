@@ -16,10 +16,10 @@
 #ifndef INCLUDE_ROUTE_MANAGER_H
 #define INCLUDE_ROUTE_MANAGER_H
 
+#include <cstdint>
 #include <linux/netlink.h>
 #include <map>
 #include <netinet/in.h>
-#include <cstdint>
 
 #include "netlink_msg.h"
 #include "network_permission.h"
@@ -270,7 +270,7 @@ public:
      * @return Returns 0, Update route successfully, otherwise it will fail
      */
     static int32_t UpdateVnicRoute(const std::string &interfaceName, const std::string &destinationName,
-                                      const std::string &nextHop, bool add);
+                                   const std::string &nextHop, bool add);
 
     /**
      * Update uid ranges for vnic interface
@@ -322,10 +322,8 @@ private:
     static uint32_t FindTableByInterfacename(const std::string &interfaceName, int32_t netId = 0);
     static uint32_t GetRouteTableFromType(TableType tableType, const std::string &interfaceName);
     static int32_t SetRouteInfo(TableType tableType, const std::string &interfaceName,
-                                const std::string &destinationName, const std::string &nextHop,
-                                RouteInfo &routeInfo);
-    static int32_t UpdateClatTunInterface(const std::string &interfaceName,
-                                            NetworkPermission permission, bool add);
+                                const std::string &destinationName, const std::string &nextHop, RouteInfo &routeInfo);
+    static int32_t UpdateClatTunInterface(const std::string &interfaceName, NetworkPermission permission, bool add);
 };
 } // namespace nmd
 } // namespace OHOS

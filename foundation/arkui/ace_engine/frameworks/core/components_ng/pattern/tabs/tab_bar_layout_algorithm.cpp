@@ -85,7 +85,7 @@ void TabBarLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     if (constraint->selfIdealSize.Width().has_value() &&
         constraint->selfIdealSize.Width().value() > constraint->parentIdealSize.Width().value_or(0.0f)) {
         idealSize.SetWidth(static_cast<float>(
-            axis_ == Axis::HORIZONTAL                         ? constraint->parentIdealSize.Width().value_or(0.0f)
+            axis_ == Axis::HORIZONTAL                        ? constraint->parentIdealSize.Width().value_or(0.0f)
             : tabBarStyle_ == TabBarStyle::BOTTOMTABBATSTYLE ? tabTheme->GetTabBarDefaultWidth().ConvertToPx()
                                                              : tabTheme->GetTabBarDefaultHeight().ConvertToPx()));
     }
@@ -119,9 +119,9 @@ void TabBarLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 
     if (!constraint->selfIdealSize.Height().has_value() && axis_ == Axis::HORIZONTAL) {
         defaultHeight_ = (tabBarStyle_ == TabBarStyle::BOTTOMTABBATSTYLE &&
-            Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE))
-            ? static_cast<float>(tabTheme->GetBottomTabBarDefaultWidth().ConvertToPx())
-            : static_cast<float>(tabTheme->GetTabBarDefaultHeight().ConvertToPx());
+                             Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE))
+                             ? static_cast<float>(tabTheme->GetBottomTabBarDefaultWidth().ConvertToPx())
+                             : static_cast<float>(tabTheme->GetTabBarDefaultHeight().ConvertToPx());
     }
 
     contentMainSize_ = GetContentMainSize(layoutWrapper, frameSize);
@@ -282,9 +282,8 @@ LayoutConstraintF TabBarLayoutAlgorithm::GetChildConstraint(LayoutWrapper* layou
     } else {
         childLayoutConstraint.parentIdealSize = OptionalSizeF(frameSize);
         if (layoutProperty->GetTabBarMode().value_or(TabBarMode::FIXED) == TabBarMode::FIXED) {
-            frameSize.SetHeight(tabBarStyle_ == TabBarStyle::BOTTOMTABBATSTYLE
-                                    ? frameSize.Height() / TWO / childCount_
-                                    : frameSize.Height() / childCount_);
+            frameSize.SetHeight(tabBarStyle_ == TabBarStyle::BOTTOMTABBATSTYLE ? frameSize.Height() / TWO / childCount_
+                                                                               : frameSize.Height() / childCount_);
             childLayoutConstraint.selfIdealSize = OptionalSizeF(frameSize);
         } else {
             childLayoutConstraint.maxSize.SetHeight(Infinity<float>());
@@ -421,14 +420,14 @@ void TabBarLayoutAlgorithm::AdjustPosition(LayoutWrapper* layoutWrapper, LayoutC
     }
 }
 
-void TabBarLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-    int32_t& endIndex, float& endPos)
+void TabBarLayoutAlgorithm::LayoutForward(
+    LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t& endIndex, float& endPos)
 {
     // 1.When first item is invisible and located to the right or below the tab bar, measure at least one item.
     // 2.When set the height of tab bar to auto, measure all items to find max height of items.
     // 3.If target index exists, measure items from the end index to target index.
     while (endIndex < childCount_ && (endIndex == 0 || LessNotEqual(endPos, endMainPos_) || isBarAdaptiveHeight_ ||
-        (targetIndex_ && endIndex <= targetIndex_.value()))) {
+                                         (targetIndex_ && endIndex <= targetIndex_.value()))) {
         MeasureItem(layoutWrapper, childLayoutConstraint, endIndex);
         visibleItemPosition_[endIndex] = { endPos, endPos + visibleItemLength_[endIndex] };
         endPos += visibleItemLength_[endIndex];
@@ -442,14 +441,14 @@ void TabBarLayoutAlgorithm::LayoutForward(LayoutWrapper* layoutWrapper, LayoutCo
     }
 }
 
-void TabBarLayoutAlgorithm::LayoutBackward(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-    int32_t& startIndex, float& startPos)
+void TabBarLayoutAlgorithm::LayoutBackward(
+    LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t& startIndex, float& startPos)
 {
     // 1.When last item is invisible and located to the left or above the tab bar, measure at least one item.
     // 2.When set the height of tab bar to auto, measure all items to find max height of items.
     // 3.If target index exists, measure items from the start index to target index.
     while (startIndex >= 0 && (startIndex == childCount_ - 1 || GreatNotEqual(startPos, startMainPos_) ||
-        isBarAdaptiveHeight_ || (targetIndex_ && startIndex >= targetIndex_.value()))) {
+                                  isBarAdaptiveHeight_ || (targetIndex_ && startIndex >= targetIndex_.value()))) {
         MeasureItem(layoutWrapper, childLayoutConstraint, startIndex);
         visibleItemPosition_[startIndex] = { startPos - visibleItemLength_[startIndex], startPos };
         startPos -= visibleItemLength_[startIndex];
@@ -463,15 +462,15 @@ void TabBarLayoutAlgorithm::LayoutBackward(LayoutWrapper* layoutWrapper, LayoutC
     }
 }
 
-void TabBarLayoutAlgorithm::MeasureItem(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-    int32_t index)
+void TabBarLayoutAlgorithm::MeasureItem(
+    LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t index)
 {
     auto host = layoutWrapper->GetHostNode();
     CHECK_NULL_VOID(host);
     auto tabBarPattern = host->GetPattern<TabBarPattern>();
     CHECK_NULL_VOID(tabBarPattern);
     auto childWrapper = layoutWrapper->GetOrCreateChildByIndex(index);
-    CHECK_NULL_VOID (childWrapper);
+    CHECK_NULL_VOID(childWrapper);
     auto layoutProperty = AceType::DynamicCast<TabBarLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(layoutProperty);
     if (tabBarPattern->GetTabBarStyle(index) == TabBarStyle::BOTTOMTABBATSTYLE && axis_ == Axis::HORIZONTAL) {
@@ -514,8 +513,8 @@ void TabBarLayoutAlgorithm::MeasureItem(LayoutWrapper* layoutWrapper, LayoutCons
     }
 }
 
-void TabBarLayoutAlgorithm::MeasureItemSecond(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-    SizeF& frameSize)
+void TabBarLayoutAlgorithm::MeasureItemSecond(
+    LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, SizeF& frameSize)
 {
     auto host = layoutWrapper->GetHostNode();
     CHECK_NULL_VOID(host);
@@ -788,8 +787,7 @@ void TabBarLayoutAlgorithm::UpdateChildMarginProperty(
     CHECK_NULL_VOID(textWrapper);
     auto textLayoutProperty = AceType::DynamicCast<TextLayoutProperty>(textWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(textLayoutProperty);
-    textLayoutProperty->UpdateMargin(
-        { CalcLength(Dimension(leftMargin)), CalcLength(Dimension(rightMargin)), {}, {} });
+    textLayoutProperty->UpdateMargin({ CalcLength(Dimension(leftMargin)), CalcLength(Dimension(rightMargin)), {}, {} });
     auto iconWrapper = childWrapper->GetOrCreateChildByIndex(0);
     CHECK_NULL_VOID(iconWrapper);
     if (iconWrapper->GetHostNode()->GetTag() == V2::SYMBOL_ETS_TAG) {
@@ -884,8 +882,7 @@ void TabBarLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
     if (layoutProperty->GetPaddingProperty()) {
         childOffset += OffsetF(
-            layoutProperty->GetPaddingProperty()->left.value_or(CalcLength(0.0_vp)).GetDimension().ConvertToPx(),
-            0.0f);
+            layoutProperty->GetPaddingProperty()->left.value_or(CalcLength(0.0_vp)).GetDimension().ConvertToPx(), 0.0f);
     }
     LayoutChildren(layoutWrapper, frameSize, childOffset);
 }
@@ -916,8 +913,7 @@ void TabBarLayoutAlgorithm::LayoutChildren(LayoutWrapper* layoutWrapper, const S
     LayoutMask(layoutWrapper, childOffsetDelta);
 }
 
-void TabBarLayoutAlgorithm::LayoutMask(LayoutWrapper* layoutWrapper,
-    const std::map<int32_t, OffsetF>& childOffsetDelta)
+void TabBarLayoutAlgorithm::LayoutMask(LayoutWrapper* layoutWrapper, const std::map<int32_t, OffsetF>& childOffsetDelta)
 {
     auto layoutProperty = AceType::DynamicCast<TabBarLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(layoutProperty);

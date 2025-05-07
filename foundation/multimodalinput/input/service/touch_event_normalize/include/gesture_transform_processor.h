@@ -23,19 +23,20 @@ namespace OHOS {
 namespace MMI {
 class GestureTransformProcessor final : public TransformProcessor {
 public:
-    explicit GestureTransformProcessor(int32_t deviceId);
-    DISALLOW_COPY_AND_MOVE(GestureTransformProcessor);
-    ~GestureTransformProcessor() = default;
-    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
+  explicit GestureTransformProcessor(int32_t deviceId);
+  DISALLOW_COPY_AND_MOVE(GestureTransformProcessor);
+  ~GestureTransformProcessor() = default;
+  std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
 
 private:
-    const int32_t defaultPointerId { 0 };
-    void OnEventTouchPadPinchBegin(libinput_event_gesture *data);
-    void OnEventTouchPadPinchUpdate(libinput_event_gesture *data);
-    void OnEventTouchPadPinchEnd(libinput_event_gesture *data);
+  const int32_t defaultPointerId{0};
+  void OnEventTouchPadPinchBegin(libinput_event_gesture *data);
+  void OnEventTouchPadPinchUpdate(libinput_event_gesture *data);
+  void OnEventTouchPadPinchEnd(libinput_event_gesture *data);
+
 private:
-    const int32_t deviceId_ { -1 };
-    std::shared_ptr<PointerEvent> pointerEvent_ { nullptr };
+  const int32_t deviceId_{-1};
+  std::shared_ptr<PointerEvent> pointerEvent_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

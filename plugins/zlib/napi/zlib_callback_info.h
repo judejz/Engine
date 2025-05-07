@@ -29,48 +29,49 @@ namespace OHOS {
 namespace AppExecFwk {
 namespace LIBZIP {
 class ZlibCallbackInfo {
-#define CHKRV_SCOPE(env, state, scope)           \
-    do {                                         \
-        if ((state) != napi_ok) {                \
-            napi_close_handle_scope(env, scope); \
-            return;                              \
-        }                                        \
-    } while (0)
+#define CHKRV_SCOPE(env, state, scope)                                         \
+  do {                                                                         \
+    if ((state) != napi_ok) {                                                  \
+      napi_close_handle_scope(env, scope);                                     \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
 public:
-    ZlibCallbackInfo() = default;
-    ZlibCallbackInfo(napi_env env, napi_ref callback, napi_deferred deferred, bool isCallback);
-    virtual ~ZlibCallbackInfo();
-    void OnZipUnZipFinish(ErrCode result);
-    bool GetIsCallback() const;
-    void SetIsCallback(bool isCallback);
-    void SetCallback(napi_ref callback);
-    void SetDeferred(napi_deferred deferred);
-    void SetDeliverErrCode(bool isDeliverErrCode);
-    void SetValid(bool valid);
-    static ErrCode ConvertErrCode(ErrCode nativeErrCode);
+  ZlibCallbackInfo() = default;
+  ZlibCallbackInfo(napi_env env, napi_ref callback, napi_deferred deferred,
+                   bool isCallback);
+  virtual ~ZlibCallbackInfo();
+  void OnZipUnZipFinish(ErrCode result);
+  bool GetIsCallback() const;
+  void SetIsCallback(bool isCallback);
+  void SetCallback(napi_ref callback);
+  void SetDeferred(napi_deferred deferred);
+  void SetDeliverErrCode(bool isDeliverErrCode);
+  void SetValid(bool valid);
+  static ErrCode ConvertErrCode(ErrCode nativeErrCode);
 
 private:
-    int32_t ExcuteWork(uv_loop_s* loop, uv_work_t* work);
+  int32_t ExcuteWork(uv_loop_s *loop, uv_work_t *work);
 
 private:
-    napi_env env_ = nullptr;
-    napi_ref callback_ = nullptr;
-    napi_deferred deferred_ = nullptr;
-    bool isCallBack_ = false;
-    bool deliverErrcode_ = false;
-    bool valid_ = true;
-    std::mutex validMutex_;
-    DISALLOW_COPY_AND_MOVE(ZlibCallbackInfo);
+  napi_env env_ = nullptr;
+  napi_ref callback_ = nullptr;
+  napi_deferred deferred_ = nullptr;
+  bool isCallBack_ = false;
+  bool deliverErrcode_ = false;
+  bool valid_ = true;
+  std::mutex validMutex_;
+  DISALLOW_COPY_AND_MOVE(ZlibCallbackInfo);
 };
 
 struct AsyncCallbackInfo {
-    napi_env env;
-    napi_ref callback;
-    napi_deferred deferred;
-    bool isCallBack;
-    ErrCode callbackResult;
-    bool deliverErrcode;
+  napi_env env;
+  napi_ref callback;
+  napi_deferred deferred;
+  bool isCallBack;
+  ErrCode callbackResult;
+  bool deliverErrcode;
 };
 } // namespace LIBZIP
 } // namespace AppExecFwk

@@ -16,17 +16,17 @@
 #ifndef MEDIA_PARCEL_H
 #define MEDIA_PARCEL_H
 
-#include "meta/format.h"
 #include "message_parcel.h"
+#include "meta/format.h"
 
 namespace OHOS {
 namespace Media {
 class MediaParcel {
 public:
-    MediaParcel() = delete;
-    ~MediaParcel() = delete;
-    static bool Marshalling(MessageParcel &parcel, const Format &format);
-    static bool Unmarshalling(MessageParcel &parcel, Format &format);
+  MediaParcel() = delete;
+  ~MediaParcel() = delete;
+  static bool Marshalling(MessageParcel &parcel, const Format &format);
+  static bool Unmarshalling(MessageParcel &parcel, Format &format);
 };
 } // namespace Media
 } // namespace OHOS

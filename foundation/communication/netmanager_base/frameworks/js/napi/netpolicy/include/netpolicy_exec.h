@@ -18,20 +18,20 @@
 
 #include <napi/native_api.h>
 
-#include "get_policy_by_uid_context.h"
-#include "get_uids_by_policy_context.h"
 #include "get_net_quota_policies_context.h"
 #include "get_network_access_policy_context.h"
+#include "get_policy_by_uid_context.h"
+#include "get_uids_by_policy_context.h"
 #include "is_uid_net_allowed_context.h"
 #include "net_quota_policy.h"
 #include "restore_all_policies_context.h"
 #include "set_bg_policy_context.h"
+#include "set_device_idle_allow_list_context.h"
 #include "set_net_quota_policies_context.h"
+#include "set_network_access_policy_context.h"
 #include "set_policy_by_uid_context.h"
 #include "set_power_save_allow_list_context.h"
-#include "set_device_idle_allow_list_context.h"
 #include "update_remind_policy_context.h"
-#include "set_network_access_policy_context.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

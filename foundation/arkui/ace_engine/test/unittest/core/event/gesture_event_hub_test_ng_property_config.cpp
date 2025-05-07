@@ -30,7 +30,7 @@ constexpr double DEFAULT_OFFSET_Y = 5.0;
 RefPtr<FrameNode> CreateGridNodeWithChild(size_t childCount, const GridItemStyle& gridItemStyle)
 {
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::GRID_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() {return AceType::MakeRefPtr<GridPattern>(); });
+        []() { return AceType::MakeRefPtr<GridPattern>(); });
     ViewAbstract::SetWidth(frameNode.GetRawPtr(), CalcLength(GRID_WIDTH));
     ViewAbstract::SetHeight(frameNode.GetRawPtr(), CalcLength(GRID_HEIGHT));
     std::list<RefPtr<FrameNode>> childNodes;
@@ -504,7 +504,8 @@ HWTEST_F(GestureEventHubTestNg, GetDragDropInfo002, TestSize.Level1)
         dragDropInfo.extraInfo = "user set extraInfo";
         return dragDropInfo;
     };
-    eventHub->SetOnDragStart(std::move(onDragStart));;
+    eventHub->SetOnDragStart(std::move(onDragStart));
+    ;
 
     /**
      * @tc.steps: step3. set dragPreview for frameNode
@@ -738,13 +739,13 @@ HWTEST_F(GestureEventHubTestNg, TestSetDragGatherPixelMap001, TestSize.Level1)
     /**
      * @tc.steps: step2. Create Grid Item Node.
      */
-    auto gridItemNode1 = FrameNode::CreateFrameNode(
-        V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
+    auto gridItemNode1 =
+        FrameNode::CreateFrameNode(V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
     ASSERT_NE(gridItemNode1, nullptr);
-    auto gridItemNode2 = FrameNode::CreateFrameNode(
-        V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
+    auto gridItemNode2 =
+        FrameNode::CreateFrameNode(V2::GRID_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            AceType::MakeRefPtr<GridItemPattern>(nullptr, GridItemStyle::NONE));
     ASSERT_NE(gridItemNode2, nullptr);
     auto itemPattern1 = gridItemNode1->GetPattern<GridItemPattern>();
     ASSERT_NE(itemPattern1, nullptr);
@@ -893,7 +894,6 @@ HWTEST_F(GestureEventHubTestNg, GestureEventHubModifierTest002, TestSize.Level1)
     EXPECT_EQ(group->gestures_.size(), 1);
 }
 
-
 /**
  * @tc.name: GestureEventHubTest033
  * @tc.desc: Test ClickEventActuator AddClickAfterEvent.
@@ -927,18 +927,18 @@ HWTEST_F(GestureEventHubTestNg, UpdateExtraInfoTest001, TestSize.Level1)
      */
     auto frameNode = FrameNode::CreateFrameNode("myButton", 100, AceType::MakeRefPtr<Pattern>());
     Dimension dimen(2.0);
-    BlurBackGroundInfo bgBackEffect = {{dimen, 1.0f, 1.0f, Color::TRANSPARENT,
-        AdaptiveColor::DEFAULT, {{2.0f, 2.0f}}}};
+    BlurBackGroundInfo bgBackEffect = { { dimen, 1.0f, 1.0f, Color::TRANSPARENT, AdaptiveColor::DEFAULT,
+        { { 2.0f, 2.0f } } } };
     std::optional<Shadow> shadowVal;
     std::optional<BorderRadiusProperty> borderRadiusVal;
-    OptionsAfterApplied optionTmp = {0, shadowVal, "test", borderRadiusVal, {bgBackEffect}};
+    OptionsAfterApplied optionTmp = { 0, shadowVal, "test", borderRadiusVal, { bgBackEffect } };
     DragPreviewOption dragPreviewInfos;
     dragPreviewInfos.options = optionTmp;
     frameNode->SetDragPreviewOptions(dragPreviewInfos);
     auto guestureEventHub = frameNode->GetOrCreateGestureEventHub();
     /**
      * @tc.steps: step2. Test UpdateExtraInfo
-    */
+     */
     auto arkExtraInfoJson = JsonUtil::Create(true);
     guestureEventHub->UpdateExtraInfo(frameNode, arkExtraInfoJson, 1.0f);
     auto radiusJs = arkExtraInfoJson->GetDouble("blur_radius", -1);
@@ -1032,7 +1032,7 @@ HWTEST_F(GestureEventHubTestNg, GestureEventHubGenerateMousePixelMapTest001, Tes
     guestureEventHub->SetTextDraggable(true);
     guestureEventHub->GenerateMousePixelMap(info);
     EXPECT_EQ(guestureEventHub->pixelMap_, 0);
-    
+
     /**
      * @tc.steps: step3. Invoke GenerateMousePixelMap.
      * @tc.expected: TextDraggable is false.
@@ -1523,7 +1523,7 @@ HWTEST_F(GestureEventHubTestNg, ProcessTouchTestHit001, TestSize.Level1)
     TouchTestResult finalResult;
     ResponseLinkResult responseLinkResult;
     innerTargets.emplace_back(recognizerGroup);
-    gestureEventHub->redirectClick_=true;
+    gestureEventHub->redirectClick_ = true;
     auto flag = gestureEventHub->ProcessTouchTestHit(
         COORDINATE_OFFSET, touchRestrict, innerTargets, finalResult, TOUCH_ID, PointF(), nullptr, responseLinkResult);
     EXPECT_FALSE(flag);
@@ -1581,7 +1581,7 @@ HWTEST_F(GestureEventHubTestNg, WebDragAction001, TestSize.Level1)
      * @tc.expected: gestureEventHub is not null.
      */
     auto frameNode = FrameNode::GetOrCreateFrameNode(V2::WEB_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() {return AceType::MakeRefPtr<Pattern>(); });
+        []() { return AceType::MakeRefPtr<Pattern>(); });
     ASSERT_NE(frameNode, nullptr);
     auto gestureEventHub = frameNode->GetOrCreateGestureEventHub();
     ASSERT_NE(gestureEventHub, nullptr);
@@ -1625,11 +1625,11 @@ HWTEST_F(GestureEventHubTestNg, GenerateMousePixelMap001, TestSize.Level1)
      * @tc.expected: gestureEventHub is not null.
      */
     auto textPattern = AceType::MakeRefPtr<TextPattern>();
-    auto frameNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), textPattern);
+    auto frameNode =
+        FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), textPattern);
     ASSERT_NE(frameNode, nullptr);
-    auto dragNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() {return AceType::MakeRefPtr<Pattern>(); });
+    auto dragNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        []() { return AceType::MakeRefPtr<Pattern>(); });
     textPattern->dragNode_ = dragNode;
     auto gestureEventHub = frameNode->GetOrCreateGestureEventHub();
     ASSERT_NE(gestureEventHub, nullptr);
@@ -1775,9 +1775,7 @@ HWTEST_F(GestureEventHubTestNg, GetDragCallback001, TestSize.Level1)
      * @tc.expected: fire function success.
      */
     int32_t callbackInfo = 0;
-    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<OHOS::Ace::DragEvent>& /*dragEvent*/) {
-        callbackInfo = 1;
-    });
+    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<OHOS::Ace::DragEvent>& /*dragEvent*/) { callbackInfo = 1; });
     auto dragCallback = gestureEventHub->GetDragCallback(context, eventHub);
     ASSERT_NE(dragCallback, nullptr);
     EXPECT_CALL(*mock, UnRegisterCoordinationListener()).Times(1).WillOnce(Return(50));
@@ -1834,9 +1832,8 @@ HWTEST_F(GestureEventHubTestNg, SetResponseRegionWithRemove001, TestSize.Level1)
     std::vector<DimensionRect> responseRegion;
     responseRegion.push_back(DimensionRect());
     int32_t callbackInfo = 0;
-    gestureEventHub->SetResponseRegionFunc([&callbackInfo](const std::vector<DimensionRect>& /*reponseRegion*/) {
-        callbackInfo = 1;
-    });
+    gestureEventHub->SetResponseRegionFunc(
+        [&callbackInfo](const std::vector<DimensionRect>& /*reponseRegion*/) { callbackInfo = 1; });
     gestureEventHub->SetResponseRegion(responseRegion);
     EXPECT_EQ(gestureEventHub->responseRegion_.size(), responseRegion.size());
 
@@ -1904,8 +1901,8 @@ HWTEST_F(GestureEventHubTestNg, SetDragGatherPixelMaps002, TestSize.Level1)
     ASSERT_NE(dragDropManager, nullptr);
     auto overlayManager = context->GetOverlayManager();
     ASSERT_NE(overlayManager, nullptr);
-    auto imageNode = FrameNode::CreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<ImagePattern>());
+    auto imageNode = FrameNode::CreateFrameNode(
+        V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
     ASSERT_NE(imageNode, nullptr);
     GatherNodeChildInfo gatherNodeChildInfo;
     gatherNodeChildInfo.imageNode = imageNode;
@@ -2000,9 +1997,7 @@ HWTEST_F(GestureEventHubTestNg, FireCustomerOnDragEnd001, TestSize.Level1)
      * @tc.expected: eventHub fire dragEnd callback.
      */
     int callbackInfo = 0;
-    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) {
-        callbackInfo = 1;
-    });
+    eventHub->SetOnDragEnd([&callbackInfo](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) { callbackInfo = 1; });
     auto context = PipelineContext::GetCurrentContext();
     gestureEventHub->FireCustomerOnDragEnd(context, eventHub);
     EXPECT_EQ(callbackInfo, 1);

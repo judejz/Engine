@@ -85,8 +85,7 @@ void DragBarPaintMethod::Paint(RSCanvas& canvas, PaintWrapper* paintWrapper) con
 
     OffsetF totalOffset = paintOffset + iconOffset_ + dragOffset;
     RSPath path;
-    path.MoveTo(
-        (barLeftPoint.GetX() - Dimension(4 * scaleRatio, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetX(),
+    path.MoveTo((barLeftPoint.GetX() - Dimension(4 * scaleRatio, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetX(),
         (barLeftPoint.GetY() + Dimension(verticalOffset, DimensionUnit::VP)).ConvertToPx() + totalOffset.GetY());
     path.LineTo(barCenterPoint.GetX().ConvertToPx() + totalOffset.GetX(),
         barCenterPoint.GetY().ConvertToPx() + totalOffset.GetY());

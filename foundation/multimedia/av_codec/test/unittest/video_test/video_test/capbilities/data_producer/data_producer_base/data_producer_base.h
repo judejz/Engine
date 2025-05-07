@@ -16,39 +16,40 @@
 #ifndef AVCODEC_SAMPLE_DATA_PRODUCER_BASE_H
 #define AVCODEC_SAMPLE_DATA_PRODUCER_BASE_H
 
+#include "sample_info.h"
 #include <fstream>
 #include <memory>
 #include <mutex>
-#include "sample_info.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
 class DataProducerBase {
 public:
-    virtual ~DataProducerBase() {};
-    virtual int32_t Init(const std::shared_ptr<SampleInfo> &info);
-    int32_t ReadSample(CodecBufferInfo &bufferInfo);
-    virtual int32_t Seek(int64_t position);
-    virtual bool Repeat();
+  virtual ~DataProducerBase(){};
+  virtual int32_t Init(const std::shared_ptr<SampleInfo> &info);
+  int32_t ReadSample(CodecBufferInfo &bufferInfo);
+  virtual int32_t Seek(int64_t position);
+  virtual bool Repeat();
 
 protected:
-    virtual int32_t FillBuffer(CodecBufferInfo &bufferInfo) = 0;
-    virtual bool IsEOS() = 0;
-    void DumpInput(const CodecBufferInfo &bufferInfo);
+  virtual int32_t FillBuffer(CodecBufferInfo &bufferInfo) = 0;
+  virtual bool IsEOS() = 0;
+  void DumpInput(const CodecBufferInfo &bufferInfo);
 
-    std::unique_ptr<std::ifstream> inputFile_ = nullptr;
-    std::unique_ptr<std::ofstream> inputDumpFile_ = nullptr;
-    std::mutex mutex_;
-    std::shared_ptr<SampleInfo> sampleInfo_;
-    uint32_t frameCount_ = 0;
+  std::unique_ptr<std::ifstream> inputFile_ = nullptr;
+  std::unique_ptr<std::ofstream> inputDumpFile_ = nullptr;
+  std::mutex mutex_;
+  std::shared_ptr<SampleInfo> sampleInfo_;
+  uint32_t frameCount_ = 0;
 };
 
 class DataProducerFactory {
 public:
-    static std::shared_ptr<DataProducerBase> CreateDataProducer(const DataProducerType &type);
+  static std::shared_ptr<DataProducerBase>
+  CreateDataProducer(const DataProducerType &type);
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_DATA_PRODUCER_BASE_H

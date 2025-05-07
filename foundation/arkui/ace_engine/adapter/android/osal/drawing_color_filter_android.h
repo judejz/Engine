@@ -22,7 +22,8 @@ namespace OHOS::Ace {
 class DrawingColorFilterAndroid : public DrawingColorFilter {
 public:
     explicit DrawingColorFilterAndroid(std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter)
-        : colorFilter_(std::move(colorFilter)) {}
+        : colorFilter_(std::move(colorFilter))
+    {}
     ~DrawingColorFilterAndroid() override = default;
     void* GetDrawingColorFilterSptrAddr() override;
 

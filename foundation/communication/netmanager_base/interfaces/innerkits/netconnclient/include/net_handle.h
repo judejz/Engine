@@ -16,8 +16,8 @@
 #ifndef NET_HANDLE_H
 #define NET_HANDLE_H
 
-#include <string>
 #include <list>
+#include <string>
 
 #include "parcel.h"
 #include "singleton.h"

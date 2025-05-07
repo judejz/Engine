@@ -21,22 +21,21 @@ namespace OHOS {
 namespace MMI {
 NetPacket::NetPacket(MmiMessageId msgId) : msgId_(msgId) {}
 
-NetPacket::NetPacket(const NetPacket &pkt) : NetPacket(pkt.GetMsgId())
-{
-    Clone(pkt);
+NetPacket::NetPacket(const NetPacket &pkt) : NetPacket(pkt.GetMsgId()) {
+  Clone(pkt);
 }
 NetPacket::~NetPacket() {}
 
-void NetPacket::MakeData(StreamBuffer &buf) const
-{
-    PACKHEAD head = { msgId_, wPos_ };
-    buf << head;
-    if (wPos_ > 0) {
-        if (!buf.Write(&szBuff_[0], wPos_)) {
-            MMI_HILOGE("Write data to stream failed, errCode:%{public}d", STREAM_BUF_WRITE_FAIL);
-            return;
-        }
+void NetPacket::MakeData(StreamBuffer &buf) const {
+  PACKHEAD head = {msgId_, wPos_};
+  buf << head;
+  if (wPos_ > 0) {
+    if (!buf.Write(&szBuff_[0], wPos_)) {
+      MMI_HILOGE("Write data to stream failed, errCode:%{public}d",
+                 STREAM_BUF_WRITE_FAIL);
+      return;
     }
+  }
 }
 } // namespace MMI
 } // namespace OHOS

@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 namespace OHOS::Ace::NG {
-class  ControlPartsStackPattern : public StackPattern {
+class ControlPartsStackPattern : public StackPattern {
     DECLARE_ACE_TYPE(ControlPartsStackPattern, StackPattern)
 public:
     ControlPartsStackPattern() = default;
@@ -54,5 +54,5 @@ public:
         return { FocusType::SCOPE, true };
     }
 };
-}
+} // namespace OHOS::Ace::NG
 #endif

@@ -24,13 +24,12 @@ static napi_module mmiJoystickEventModule = {
     .nm_filename = nullptr,
     .nm_register_func = JsJoystickEvent::Export,
     .nm_modname = "multimodalInput.joystickEvent",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&mmiJoystickEventModule);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&mmiJoystickEventModule);
 }
 } // namespace MMI
 } // namespace OHOS

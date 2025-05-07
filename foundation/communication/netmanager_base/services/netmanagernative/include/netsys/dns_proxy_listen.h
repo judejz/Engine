@@ -17,11 +17,11 @@
 #define INCLUDE_DNS_PROXY_LISTEN_H
 
 #include <iostream>
+#include <map>
 #include <mutex>
 #include <netinet/in.h>
-#include <vector>
-#include <map>
 #include <sys/eventfd.h>
+#include <vector>
 
 #include "dns_proxy_request_socket.h"
 
@@ -59,23 +59,48 @@ public:
     using DnsSocketHolderBase = std::map<int32_t, DnsProxyRequestSocket>;
 
 private:
-class DnsSocketHolder : private DnsSocketHolderBase {
-public:
-    auto find(const int32_t& x) { return DnsSocketHolderBase::find(x); }
-    auto begin() { return DnsSocketHolderBase::begin(); }
-    auto end() { return DnsSocketHolderBase::end(); }
-    auto cbegin() { return DnsSocketHolderBase::cbegin(); }
-    auto cend() { return DnsSocketHolderBase::cend(); }
-    auto clear() { return DnsSocketHolderBase::clear(); }
-    auto size() { return DnsSocketHolderBase::size(); }
-    auto empty() { return DnsSocketHolderBase::empty(); }
-    template<typename... Args>
-    auto emplace(Args&&... args) -> decltype(DnsSocketHolderBase::emplace(std::forward<Args>(args)...));
-    auto erase(iterator position) -> decltype(DnsSocketHolderBase::erase(position));
-private:
-    constexpr static uint32_t MAX_SOCKET_CAPACITY = 300;
-    std::list<iterator> lruCache;
-};
+    class DnsSocketHolder : private DnsSocketHolderBase {
+    public:
+        auto find(const int32_t &x)
+        {
+            return DnsSocketHolderBase::find(x);
+        }
+        auto begin()
+        {
+            return DnsSocketHolderBase::begin();
+        }
+        auto end()
+        {
+            return DnsSocketHolderBase::end();
+        }
+        auto cbegin()
+        {
+            return DnsSocketHolderBase::cbegin();
+        }
+        auto cend()
+        {
+            return DnsSocketHolderBase::cend();
+        }
+        auto clear()
+        {
+            return DnsSocketHolderBase::clear();
+        }
+        auto size()
+        {
+            return DnsSocketHolderBase::size();
+        }
+        auto empty()
+        {
+            return DnsSocketHolderBase::empty();
+        }
+        template <typename... Args>
+        auto emplace(Args &&...args) -> decltype(DnsSocketHolderBase::emplace(std::forward<Args>(args)...));
+        auto erase(iterator position) -> decltype(DnsSocketHolderBase::erase(position));
+
+    private:
+        constexpr static uint32_t MAX_SOCKET_CAPACITY = 300;
+        std::list<iterator> lruCache;
+    };
 
 private:
     void DnsParseBySocket(std::unique_ptr<RecvBuff> &recvBuff, std::unique_ptr<AlignedSockAddr> &clientSock);

@@ -15,23 +15,23 @@
 #ifndef AUDIO_EFFECT_CONFIG_PARSER_H
 #define AUDIO_EFFECT_CONFIG_PARSER_H
 
+#include "audio_effect.h"
+#include "audio_policy_log.h"
+#include <cstdio>
+#include <iostream>
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
-#include <iostream>
-#include <cstdio>
-#include "audio_policy_log.h"
-#include "audio_effect.h"
 
 namespace OHOS {
 namespace AudioStandard {
 
 class AudioEffectConfigParser {
 public:
-    explicit AudioEffectConfigParser();
-    ~AudioEffectConfigParser();
-    int32_t LoadEffectConfig(OriginalEffectConfig &result);
+  explicit AudioEffectConfigParser();
+  ~AudioEffectConfigParser();
+  int32_t LoadEffectConfig(OriginalEffectConfig &result);
 };
 } // namespace AudioStandard
 } // namespace OHOS

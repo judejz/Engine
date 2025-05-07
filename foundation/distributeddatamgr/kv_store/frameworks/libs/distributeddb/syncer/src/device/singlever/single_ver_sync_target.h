@@ -23,32 +23,33 @@
 namespace DistributedDB {
 class SingleVerSyncTarget final : public SyncTarget {
 public:
-    SingleVerSyncTarget();
-    ~SingleVerSyncTarget() override;
+  SingleVerSyncTarget();
+  ~SingleVerSyncTarget() override;
 
-    // Set a syncOperation
-    void SetSyncOperation(SyncOperation *operation) override;
+  // Set a syncOperation
+  void SetSyncOperation(SyncOperation *operation) override;
 
-    // Set the end water mark of this task
-    void SetEndWaterMark(WaterMark waterMark);
+  // Set the end water mark of this task
+  void SetEndWaterMark(WaterMark waterMark);
 
-    // Get the end water mark of this task
-    WaterMark GetEndWaterMark() const;
+  // Get the end water mark of this task
+  WaterMark GetEndWaterMark() const;
 
-    // For pull response sync
-    void SetResponseSessionId(uint32_t responseSessionId);
-    uint32_t GetResponseSessionId() const override;
+  // For pull response sync
+  void SetResponseSessionId(uint32_t responseSessionId);
+  uint32_t GetResponseSessionId() const override;
 
-    // For query sync
-    void SetQuery(const QuerySyncObject &query);
-    QuerySyncObject GetQuery() const;
-    void SetQuerySync(bool isQuerySync);
-    bool IsQuerySync() const;
+  // For query sync
+  void SetQuery(const QuerySyncObject &query);
+  QuerySyncObject GetQuery() const;
+  void SetQuerySync(bool isQuerySync);
+  bool IsQuerySync() const;
+
 private:
-    WaterMark endWaterMark_;
-    uint32_t responseSessionId_ = 0;
-    QuerySyncObject query_;
-    bool isQuerySync_ = false;
+  WaterMark endWaterMark_;
+  uint32_t responseSessionId_ = 0;
+  QuerySyncObject query_;
+  bool isQuerySync_ = false;
 };
 } // namespace DistributedDB
 

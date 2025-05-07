@@ -225,7 +225,7 @@ typedef struct {
     bool stopPropagation;
 
     /** Whether to prevent the default event processing behavior of
-    * the current node and allow propagation of the event. */
+     * the current node and allow propagation of the event. */
     bool preventDefault;
 } ArkUI_NodeTouchEvent;
 
@@ -416,8 +416,7 @@ typedef struct {
      * Returns 401 if a parameter exception occurs.
      * Returns 106102 if the dynamic implementation library of the native API was not found.
      */
-    int32_t (*registerNodeEvent)(
-        ArkUI_NodeHandle node, ArkUI_NodeEventType eventType, int32_t eventId);
+    int32_t (*registerNodeEvent)(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType, int32_t eventId);
 
     /**
      * @brief Unregisters an event for the specified node.
@@ -458,7 +457,6 @@ typedef struct {
      */
     void (*markDirty)(ArkUI_NodeHandle node, ArkUI_NodeDirtyFlag dirtyFlag);
 } ArkUI_NativeNodeAPI_Compatible;
-
 
 #ifdef __cplusplus
 };

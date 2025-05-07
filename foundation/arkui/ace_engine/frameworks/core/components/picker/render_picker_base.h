@@ -108,7 +108,7 @@ public:
     {
         return endDateSolar_;
     }
-    
+
     const PickerDate& GetSelectedDate() const
     {
         return selectedDate_;
@@ -197,7 +197,7 @@ private:
     bool hasLayout_ = false;
     Dimension columnHeight_;
     uint32_t selectedIndex_ = 0;
-    std::vector<std::string> range_ {""};
+    std::vector<std::string> range_ { "" };
     std::string type_ = "DatePickerType.Date";
     PickerDate startDateSolar_ = PickerDate(1970, 1, 1);
     PickerDate endDateSolar_ = PickerDate(2100, 12, 31);

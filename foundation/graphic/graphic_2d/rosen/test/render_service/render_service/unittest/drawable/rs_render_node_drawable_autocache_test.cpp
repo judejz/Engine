@@ -13,10 +13,12 @@
  * limitations under the License.
  */
 
+#include <parameters.h>
+
 #include "gtest/gtest.h"
+
 #include "drawable/rs_render_node_drawable.h"
 #include "params/rs_render_params.h"
-#include <parameters.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -413,4 +415,4 @@ HWTEST(RSRenderNodeDrawableAutoCacheTest, GetNodeDebugInfoTest, TestSize.Level1)
     std::string result = drawable->GetNodeDebugInfo();
     ASSERT_TRUE(result.empty());
 }
-}
+} // namespace OHOS::Rosen

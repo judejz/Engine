@@ -152,7 +152,7 @@ public:
     void PlayBgColorAnimation(bool isHoverChange = true);
 
     void UpdateText(const std::string& content);
-    
+
     void UpdateIcon(const std::string& src, const std::function<void(WeakPtr<NG::FrameNode>)> symbolIcon);
 
     void SetMenu(const WeakPtr<FrameNode>& menuWeak)
@@ -164,22 +164,22 @@ public:
     {
         return menuWeak_;
     }
-    
+
     void SetIsWidthModifiedBySelect(bool isModified)
     {
         isWidthModifiedBySelect_ = isModified;
     }
-    
+
     bool IsWidthModifiedBySelect() const
     {
         return isWidthModifiedBySelect_;
     }
- 
+
     void SetIsSelectOption(bool isSelect)
     {
         isSelectOption_ = isSelect;
     }
-    
+
     bool IsSelectOption() const
     {
         return isSelectOption_;
@@ -199,6 +199,7 @@ public:
     {
         return selectTheme_;
     }
+
 private:
     void OnAttachToFrameNode() override;
     void OnModifyDone() override;

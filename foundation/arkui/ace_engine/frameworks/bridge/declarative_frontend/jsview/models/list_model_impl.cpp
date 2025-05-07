@@ -154,9 +154,7 @@ void ListModelImpl::SetOnScrollBegin(OnScrollBeginEvent&& onScrollBegin)
     JSViewSetProperty(&V2::ListComponent::SetOnScrollBegin, std::move(onScrollBegin));
 }
 
-void ListModelImpl::SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& onScrollFrameBegin)
-{
-}
+void ListModelImpl::SetOnScrollFrameBegin(OnScrollFrameBeginEvent&& onScrollFrameBegin) {}
 
 void ListModelImpl::SetOnScrollStop(OnScrollStopEvent&& onScrollStop)
 {

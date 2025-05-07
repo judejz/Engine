@@ -124,7 +124,7 @@ enum class RSIRenderServiceConnectionInterfaceCode : CodeUnderlyingType {
     NEED_REGISTER_TYPEFACE,
     REGISTER_SURFACE_BUFFER_CALLBACK,
     UNREGISTER_SURFACE_BUFFER_CALLBACK,
-// Special invocation. Do not change it.
+    // Special invocation. Do not change it.
     NOTIFY_LIGHT_FACTOR_STATUS = 1000,
     NOTIFY_PACKAGE_EVENT = 1001,
     NOTIFY_REFRESH_RATE_EVENT = 1002,

@@ -15,11 +15,11 @@
 
 #include "core/interfaces/native/node/form_component_modifier.h"
 
+#include "base/geometry/dimension.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/form/form_model_ng.h"
 #include "core/pipeline/base/element_register.h"
-#include "base/geometry/dimension.h"
 
 namespace OHOS::Ace::NG {
 const int32_t DEFAULT_VISIBILITY = 0;
@@ -55,13 +55,12 @@ void SetModuleName(ArkUINodeHandle node, const char* value)
     FormModelNG::SetModuleName(frameNode, moduleName);
 }
 
-void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit,
-    ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit)
+void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
+    ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    FormModelNG::SetSize(frameNode,
-        Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
+    FormModelNG::SetSize(frameNode, Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
         Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
 }
 
@@ -101,20 +100,18 @@ void ResetFormSize(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIFormComponentModifier* GetFormComponentModifier()
 {
-    static const ArkUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension,
-        SetModuleName, SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName,
-        ResetFormSize };
+    static const ArkUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension, SetModuleName,
+        SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName, ResetFormSize };
 
     return &modifier;
 }
 
 const CJUIFormComponentModifier* GetCJUIFormComponentModifier()
 {
-    static const CJUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension,
-        SetModuleName, SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName,
-        ResetFormSize };
+    static const CJUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension, SetModuleName,
+        SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName, ResetFormSize };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

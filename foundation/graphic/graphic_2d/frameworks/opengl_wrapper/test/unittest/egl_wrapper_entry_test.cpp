@@ -16,9 +16,8 @@
 #include <gtest/gtest.h>
 #include <string>
 
-#include "EGL/egl_wrapper_entry.h"
-
 #include "EGL/egl_wrapper_display.h"
+#include "EGL/egl_wrapper_entry.h"
 #include "egl_defs.h"
 #include "hook.h"
 
@@ -769,7 +768,6 @@ HWTEST_F(EglWrapperEntryTest, EglWaitGLImpl001, Level1)
     gWrapperHook.isLoad = temp;
 }
 
-
 /**
  * @tc.name: EglWaitGLImpl002
  * @tc.desc:
@@ -783,7 +781,6 @@ HWTEST_F(EglWrapperEntryTest, EglWaitGLImpl002, Level2)
     ASSERT_NE(EGL_FALSE, result);
     gWrapperHook.isLoad = temp;
 }
-
 
 /**
  * @tc.name: EglWaitNativeImpl001
@@ -1665,7 +1662,6 @@ HWTEST_F(EglWrapperEntryTest, EglCreateStreamKHRImpl002, Level2)
     ASSERT_EQ(EGL_NO_STREAM_KHR, result);
 }
 
-
 /**
  * @tc.name: EglDestroyStreamKHRImpl001
  * @tc.desc:
@@ -2015,7 +2011,6 @@ HWTEST_F(EglWrapperEntryTest, EglGetStreamFileDescriptorKHRImpl002, Level2)
     ASSERT_EQ(EGL_NO_FILE_DESCRIPTOR_KHR, result);
 }
 
-
 /**
  * @tc.name: EglCreateStreamFromFileDescriptorKHRImpl001
  * @tc.desc:
@@ -2339,4 +2334,4 @@ HWTEST_F(EglWrapperEntryTest, EglGetNativeClientBufferANDROIDImpl001, Level1)
     auto result = gWrapperHook.wrapper.eglGetNativeClientBufferANDROID(nullptr);
     ASSERT_EQ(EGL_FALSE, result);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

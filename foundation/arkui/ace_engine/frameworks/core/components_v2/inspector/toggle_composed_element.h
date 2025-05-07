@@ -46,6 +46,7 @@ public:
     {
         return GetContentElement<ToggleElement>(ToggleElement::TypeId());
     }
+
 private:
     RefPtr<RenderToggle> GetRenderToggle() const;
 };

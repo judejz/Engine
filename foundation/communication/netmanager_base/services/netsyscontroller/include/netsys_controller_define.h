@@ -16,8 +16,8 @@
 #ifndef NETSYS_CONTROLLER_DEFINE_H
 #define NETSYS_CONTROLLER_DEFINE_H
 
-#include <string>
 #include <functional>
+#include <string>
 
 namespace OHOS {
 namespace NetManagerStandard {

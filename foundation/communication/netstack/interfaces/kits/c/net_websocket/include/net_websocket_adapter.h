@@ -31,8 +31,10 @@ int32_t Conv2CloseOptions(struct CloseOption *closeOption,
                           struct WebSocket_CloseOption requestOptions);
 int32_t Conv2CloseResult(struct CloseResult closeResult,
                          struct WebSocket_CloseResult *webSocketCloseResult);
-int32_t Conv2ErrorResult(struct ErrorResult error, struct WebSocket_ErrorResult *webSocketErrorResult);
-int32_t Conv2OpenResult(struct OpenResult openResult, struct WebSocket_OpenResult *webSocketOpenResult);
+int32_t Conv2ErrorResult(struct ErrorResult error,
+                         struct WebSocket_ErrorResult *webSocketErrorResult);
+int32_t Conv2OpenResult(struct OpenResult openResult,
+                        struct WebSocket_OpenResult *webSocketOpenResult);
 
 } // namespace OHOS::NetStack::WebSocketClient
 #endif /* NATIVE_WEBSOCKET_ADAPTER_H */

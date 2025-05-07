@@ -18,9 +18,9 @@
 
 #include <linux/input.h>
 
+#include "audio_pnp_param.h"
 #include "hdf_types.h"
 #include "v4_0/audio_types.h"
-#include "audio_pnp_param.h"
 
 namespace OHOS {
 namespace AudioStandard {
@@ -28,12 +28,12 @@ using namespace std;
 
 class AudioInputThread {
 public:
-    static int32_t AudioPnpInputOpen();
-    static int32_t AudioPnpInputPollAndRead();
-    static AudioEvent audioInputEvent_;
+  static int32_t AudioPnpInputOpen();
+  static int32_t AudioPnpInputPollAndRead();
+  static AudioEvent audioInputEvent_;
 
 private:
-    static int32_t AudioAnalogHeadsetDeviceCheck(input_event evt);
+  static int32_t AudioAnalogHeadsetDeviceCheck(input_event evt);
 };
 } // namespace AudioStandard
 } // namespace OHOS

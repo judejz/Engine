@@ -24,27 +24,28 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 /**
-* @brief Enumerate the shared memory types.
-*/
+ * @brief Enumerate the shared memory types.
+ */
 enum struct ShareMemType : uint8_t {
-    /** Readable and writable shared memory */
-    READ_WRITE_TYPE = 0x1,
-    /** Readable shared memory */
-    READ_ONLY_TYPE = 0x2,
+  /** Readable and writable shared memory */
+  READ_WRITE_TYPE = 0x1,
+  /** Readable shared memory */
+  READ_ONLY_TYPE = 0x2,
 };
 
 class ShareAllocator : public Allocator {
 public:
-    explicit ShareAllocator(ShareMemType shareMemType = ShareMemType::READ_WRITE_TYPE);
-    ~ShareAllocator() override = default;
+  explicit ShareAllocator(
+      ShareMemType shareMemType = ShareMemType::READ_WRITE_TYPE);
+  ~ShareAllocator() override = default;
 
-    void* Alloc(size_t size) override;
-    void Free(void* ptr) override; // NOLINT: void*
+  void *Alloc(size_t size) override;
+  void Free(void *ptr) override; // NOLINT: void*
 
-    ShareMemType GetShareMemType();
+  ShareMemType GetShareMemType();
 
 private:
-    ShareMemType shareMemType_;
+  ShareMemType shareMemType_;
 };
 } // namespace Plugin
 } // namespace Media

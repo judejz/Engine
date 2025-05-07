@@ -72,11 +72,12 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("vertical", propAxis_.value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL ?
-            "false" : "true", filter);
-        json->PutExtAttr("barPosition", propTabBarPosition_.value_or(BarPosition::START) == BarPosition::START
-                                     ? "BarPosition.Start"
-                                     : "BarPosition.End", filter);
+        json->PutExtAttr(
+            "vertical", propAxis_.value_or(Axis::HORIZONTAL) == Axis::HORIZONTAL ? "false" : "true", filter);
+        json->PutExtAttr("barPosition",
+            propTabBarPosition_.value_or(BarPosition::START) == BarPosition::START ? "BarPosition.Start"
+                                                                                   : "BarPosition.End",
+            filter);
         if (propDivider_.has_value()) {
             auto divider = JsonUtil::Create(true);
             if (!propDivider_.value().isNull) {

@@ -21,88 +21,75 @@ namespace OHOS {
 namespace DistributedFS {
 using namespace std;
 
-NFuncArg::NFuncArg(napi_env env, napi_callback_info info) : env_(env), info_(info) {}
+NFuncArg::NFuncArg(napi_env env, napi_callback_info info)
+    : env_(env), info_(info) {}
 
 NFuncArg::~NFuncArg() {}
 
-void NFuncArg::SetArgc(size_t argc)
-{
-    argc_ = argc;
+void NFuncArg::SetArgc(size_t argc) { argc_ = argc; }
+
+void NFuncArg::SetThisVar(napi_value thisVar) { thisVar_ = thisVar; }
+
+size_t NFuncArg::GetArgc(void) const { return argc_; }
+
+napi_value NFuncArg::GetThisVar(void) const { return thisVar_; }
+
+napi_value NFuncArg::GetArg(size_t argPos) const {
+  return (argPos < GetArgc()) ? argv_[argPos] : nullptr;
 }
 
-void NFuncArg::SetThisVar(napi_value thisVar)
-{
-    thisVar_ = thisVar;
-}
+napi_value NFuncArg::operator[](size_t argPos) const { return GetArg(argPos); }
 
-size_t NFuncArg::GetArgc(void) const
-{
-    return argc_;
-}
+bool NFuncArg::InitArgs(std::function<bool()> argcChecker) {
+  SetArgc(0);
+  argv_.reset();
+  size_t argc;
+  napi_value thisVar;
+  napi_status status =
+      napi_get_cb_info(env_, info_, &argc, nullptr, &thisVar, nullptr);
+  if (status != napi_ok) {
+    HILOGE("Cannot get num of func args for %{public}d", status);
+    return false;
+  }
 
-napi_value NFuncArg::GetThisVar(void) const
-{
-    return thisVar_;
-}
-
-napi_value NFuncArg::GetArg(size_t argPos) const
-{
-    return (argPos < GetArgc()) ? argv_[argPos] : nullptr;
-}
-
-napi_value NFuncArg::operator[](size_t argPos) const
-{
-    return GetArg(argPos);
-}
-
-bool NFuncArg::InitArgs(std::function<bool()> argcChecker)
-{
-    SetArgc(0);
-    argv_.reset();
-    size_t argc;
-    napi_value thisVar;
-    napi_status status = napi_get_cb_info(env_, info_, &argc, nullptr, &thisVar, nullptr);
+  if (argc) {
+    argv_ = make_unique<napi_value[]>(argc);
+    status =
+        napi_get_cb_info(env_, info_, &argc, argv_.get(), &thisVar, nullptr);
     if (status != napi_ok) {
-        HILOGE("Cannot get num of func args for %{public}d", status);
-        return false;
+      HILOGE("Cannot get func args for %{public}d", status);
+      return false;
     }
+  }
 
-    if (argc) {
-        argv_ = make_unique<napi_value[]>(argc);
-        status = napi_get_cb_info(env_, info_, &argc, argv_.get(), &thisVar, nullptr);
-        if (status != napi_ok) {
-            HILOGE("Cannot get func args for %{public}d", status);
-            return false;
-        }
-    }
-
-    SetArgc(argc);
-    SetThisVar(thisVar);
-    return argcChecker();
+  SetArgc(argc);
+  SetThisVar(thisVar);
+  return argcChecker();
 }
 
-bool NFuncArg::InitArgs(size_t argc)
-{
-    return InitArgs([argc, this]() {
-        size_t realArgc = GetArgc();
-        if (argc != realArgc) {
-            HILOGE("Num of args recved eq %zu while expecting %{public}zu", realArgc, argc);
-            return false;
-        }
-        return true;
-    });
+bool NFuncArg::InitArgs(size_t argc) {
+  return InitArgs([argc, this]() {
+    size_t realArgc = GetArgc();
+    if (argc != realArgc) {
+      HILOGE("Num of args recved eq %zu while expecting %{public}zu", realArgc,
+             argc);
+      return false;
+    }
+    return true;
+  });
 }
 
-bool NFuncArg::InitArgs(size_t minArgc, size_t maxArgc)
-{
-    return InitArgs([minArgc, maxArgc, this]() {
-        size_t realArgc = GetArgc();
-        if (minArgc > realArgc || maxArgc < realArgc) {
-            HILOGE("Num of args recved eq %zu while expecting %{public}zu ~ %{public}zu", realArgc, minArgc, maxArgc);
-            return false;
-        }
-        return true;
-    });
+bool NFuncArg::InitArgs(size_t minArgc, size_t maxArgc) {
+  return InitArgs([minArgc, maxArgc, this]() {
+    size_t realArgc = GetArgc();
+    if (minArgc > realArgc || maxArgc < realArgc) {
+      HILOGE(
+          "Num of args recved eq %zu while expecting %{public}zu ~ %{public}zu",
+          realArgc, minArgc, maxArgc);
+      return false;
+    }
+    return true;
+  });
 }
 } // namespace DistributedFS
 } // namespace OHOS

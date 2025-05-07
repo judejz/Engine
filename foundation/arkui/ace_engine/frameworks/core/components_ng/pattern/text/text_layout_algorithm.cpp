@@ -317,7 +317,7 @@ bool TextLayoutAlgorithm::CreateParagraph(
 bool TextLayoutAlgorithm::UpdateSymbolTextStyle(const TextStyle& textStyle, const ParagraphStyle& paraStyle,
     LayoutWrapper* layoutWrapper, RefPtr<FrameNode>& frameNode)
 {
-    auto &&paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
+    auto&& paragraph = Paragraph::Create(paraStyle, FontCollection::Current());
     CHECK_NULL_RETURN(paragraph, false);
     auto layoutProperty = DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_RETURN(layoutProperty, false);
@@ -558,13 +558,13 @@ bool TextLayoutAlgorithm::BuildParagraphAdaptUseLayoutConstraint(TextStyle& text
             textStyle.GetBaselineOffset().Unit() == DimensionUnit::PERCENT
                 ? textStyle.GetBaselineOffset().ConvertToPxWithSize(contentConstraint.maxSize.Height())
                 : textStyle.GetBaselineOffset().ConvertToPxDistribute(
-                    textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+                      textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
         double lineHeight = minTextSizeHeight;
         if (textStyle.HasHeightOverride()) {
             lineHeight = textStyle.GetLineHeight().Unit() == DimensionUnit::PERCENT
                              ? textStyle.GetLineHeight().ConvertToPxWithSize(contentConstraint.maxSize.Height())
                              : textStyle.GetLineHeight().ConvertToPxDistribute(
-                                 textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+                                   textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
         }
         uint32_t maxLines = (contentConstraint.maxSize.Height() - baselineOffset - minTextSizeHeight) / (lineHeight);
         textStyle.SetMaxLines(maxLines);
@@ -653,10 +653,7 @@ void TextLayoutAlgorithm::UpdateSensitiveContent(std::string& content)
 {
     auto wContent = StringUtils::ToWstring(content);
     std::replace_if(
-        wContent.begin(), wContent.end(),
-        [](wchar_t ch) {
-            return ch != L'\n';
-        }, L'-');
+        wContent.begin(), wContent.end(), [](wchar_t ch) { return ch != L'\n'; }, L'-');
     content = StringUtils::ToString(wContent);
 }
 

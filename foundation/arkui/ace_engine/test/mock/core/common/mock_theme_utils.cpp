@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "core/components/theme/theme_utils.h"
 #include "core/components/theme/theme_style.h"
+#include "core/components/theme/theme_utils.h"
 
 namespace OHOS::Ace {
 IdParseResult ThemeUtils::ParseThemeIdReference(const std::string& str, const RefPtr<ThemeConstants>& themeConstants)
@@ -23,8 +23,7 @@ IdParseResult ThemeUtils::ParseThemeIdReference(const std::string& str, const Re
     return result;
 }
 
-ResValueWrapper ThemeUtils::ParseStyleValue(
-    uint32_t styleId, const ResValueWrapper& model, const std::string& value)
+ResValueWrapper ThemeUtils::ParseStyleValue(uint32_t styleId, const ResValueWrapper& model, const std::string& value)
 {
     return model;
 }

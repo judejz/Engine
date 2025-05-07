@@ -14,9 +14,9 @@
  */
 #ifndef HGM_ONE_SHOT_TIME_H
 #define HGM_ONE_SHOT_TIME_H
-#include <semaphore.h>
 #include <chrono>
 #include <condition_variable>
+#include <semaphore.h>
 #include <thread>
 
 #include "event_handler.h"
@@ -54,12 +54,7 @@ public:
     std::string Dump() const;
 
 private:
-    enum class HgmTimerState {
-        STOP = 0,
-        RESET = 1,
-        WAITING = 2,
-        IDLE = 3
-    };
+    enum class HgmTimerState { STOP = 0, RESET = 1, WAITING = 2, IDLE = 3 };
 
     void Loop();
     HgmTimerState CheckForResetAndStop(HgmTimerState state);

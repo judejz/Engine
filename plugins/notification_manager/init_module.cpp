@@ -24,8 +24,8 @@
 #include "napi_enable_notification.h"
 #include "napi_publish.h"
 #ifdef ANDROID_PLATFORM
-#include "plugin_utils.h"
 #include "android/java/jni/notification_jni.h"
+#include "plugin_utils.h"
 #endif
 
 namespace OHOS {
@@ -34,56 +34,56 @@ using namespace OHOS::Notification;
 
 EXTERN_C_START
 
-napi_value NotificationManagerInit(napi_env env, napi_value exports)
-{
-    LOGD("NotificationManagerInit start");
+napi_value NotificationManagerInit(napi_env env, napi_value exports) {
+  LOGD("NotificationManagerInit start");
 
-    napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("publish", NapiPublish),
-        DECLARE_NAPI_FUNCTION("cancel", NapiCancel),
-        DECLARE_NAPI_FUNCTION("cancelAll", NapiCancelAll),
-        DECLARE_NAPI_FUNCTION("isNotificationEnabled", NapiIsNotificationEnabled),
-        DECLARE_NAPI_FUNCTION("setBadgeNumber", NapiSetBadgeNumber),
-        DECLARE_NAPI_FUNCTION("requestEnableNotification", NapiRequestEnableNotification),
-    };
+  napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("publish", NapiPublish),
+      DECLARE_NAPI_FUNCTION("cancel", NapiCancel),
+      DECLARE_NAPI_FUNCTION("cancelAll", NapiCancelAll),
+      DECLARE_NAPI_FUNCTION("isNotificationEnabled", NapiIsNotificationEnabled),
+      DECLARE_NAPI_FUNCTION("setBadgeNumber", NapiSetBadgeNumber),
+      DECLARE_NAPI_FUNCTION("requestEnableNotification",
+                            NapiRequestEnableNotification),
+  };
 
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(desc) / sizeof(desc[0]), desc));
 
-    return exports;
+  return exports;
 }
 
 /*
  * Module export function
  */
-static napi_value Init(napi_env env, napi_value exports)
-{
-    /*
-     * Propertise define
-     */
-    NotificationManagerInit(env, exports);
+static napi_value Init(napi_env env, napi_value exports) {
+  /*
+   * Propertise define
+   */
+  NotificationManagerInit(env, exports);
 
-    ConstantInit(env, exports);
+  ConstantInit(env, exports);
 
-    return exports;
+  return exports;
 }
 #ifdef ANDROID_PLATFORM
-static void NotificationManagerPluginJniRegister()
-{
-    const char className[] = "ohos.ace.plugin.notificationmanager.NotificationPlugin";
-    ARKUI_X_Plugin_RegisterJavaPlugin(&OHOS::Notification::NotificationJni::Register, className);
+static void NotificationManagerPluginJniRegister() {
+  const char className[] =
+      "ohos.ace.plugin.notificationmanager.NotificationPlugin";
+  ARKUI_X_Plugin_RegisterJavaPlugin(
+      &OHOS::Notification::NotificationJni::Register, className);
 }
 #endif
 
 /*
  * Module register function
  */
-__attribute__((constructor)) void RegisterModule(void)
-{
-    LOGD("RegisterModule notification");
+__attribute__((constructor)) void RegisterModule(void) {
+  LOGD("RegisterModule notification");
 #ifdef ANDROID_PLATFORM
-    NotificationManagerPluginJniRegister();
+  NotificationManagerPluginJniRegister();
 #endif
-    napi_module_register(&_module_manager);
+  napi_module_register(&_module_manager);
 }
 EXTERN_C_END
 } // namespace NotificationNapi

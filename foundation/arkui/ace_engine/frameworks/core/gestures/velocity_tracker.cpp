@@ -185,7 +185,7 @@ void VelocityTracker::UpdateVelocity()
 
 void VelocityTracker::DumpVelocityPoints() const
 {
-    auto func = [](const LeastSquareImpl &axis, const char* str) {
+    auto func = [](const LeastSquareImpl& axis, const char* str) {
         const auto& xVal = axis.GetXVals();
         const auto& yVal = axis.GetYVals();
         int32_t i = static_cast<int32_t>(xVal.size());

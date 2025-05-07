@@ -19,8 +19,9 @@
  *
  * @brief Provides functions for the Wi-Fi station and hotspot modes.
  *
- * You can use this module to enable and disable the Wi-Fi station or hotspot mode, connect to and disconnect from a
- * station or hotspot, query the station or hotspot status, and listen for events. \n
+ * You can use this module to enable and disable the Wi-Fi station or hotspot
+ * mode, connect to and disconnect from a station or hotspot, query the station
+ * or hotspot status, and listen for events. \n
  *
  * @since 7
  */
@@ -42,28 +43,28 @@
  * @since 7
  */
 typedef enum {
-    /** No errors. */
-    WIFI_SUCCESS = 0,
-    /** Invalid parameters */
-    ERROR_WIFI_INVALID_ARGS = -1,
-    /** Invalid chip */
-    ERROR_WIFI_CHIP_INVALID = -2,
-    /** Invalid Wi-Fi interface */
-    ERROR_WIFI_IFACE_INVALID = -3,
-    /** Invalid RTT controller */
-    ERROR_WIFI_RTT_CONTROLLER_INVALID = -4,
-    /** Wi-Fi not supported by the current version or device */
-    ERROR_WIFI_NOT_SUPPORTED = -5,
-    /** Wi-Fi unavailable */
-    ERROR_WIFI_NOT_AVAILABLE = -6,
-    /** Wi-Fi not initialized or started */
-    ERROR_WIFI_NOT_STARTED = -7,
-    /** System busy */
-    ERROR_WIFI_BUSY = -8,
-    /** Wi-Fi invalid password */
-    ERROR_WIFI_INVALID_PASSWORD = -9,
-    /** Unknown error */
-    ERROR_WIFI_UNKNOWN = -128
+  /** No errors. */
+  WIFI_SUCCESS = 0,
+  /** Invalid parameters */
+  ERROR_WIFI_INVALID_ARGS = -1,
+  /** Invalid chip */
+  ERROR_WIFI_CHIP_INVALID = -2,
+  /** Invalid Wi-Fi interface */
+  ERROR_WIFI_IFACE_INVALID = -3,
+  /** Invalid RTT controller */
+  ERROR_WIFI_RTT_CONTROLLER_INVALID = -4,
+  /** Wi-Fi not supported by the current version or device */
+  ERROR_WIFI_NOT_SUPPORTED = -5,
+  /** Wi-Fi unavailable */
+  ERROR_WIFI_NOT_AVAILABLE = -6,
+  /** Wi-Fi not initialized or started */
+  ERROR_WIFI_NOT_STARTED = -7,
+  /** System busy */
+  ERROR_WIFI_BUSY = -8,
+  /** Wi-Fi invalid password */
+  ERROR_WIFI_INVALID_PASSWORD = -9,
+  /** Unknown error */
+  ERROR_WIFI_UNKNOWN = -128
 } WifiErrorCode;
 
 #endif // WIFI_ERROR_CODE_C_H

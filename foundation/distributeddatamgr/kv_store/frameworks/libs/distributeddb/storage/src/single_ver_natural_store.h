@@ -20,25 +20,29 @@
 #include "sync_able_kvdb.h"
 
 namespace DistributedDB {
-class SingleVerNaturalStore : public SyncAbleKvDB, public SingleVerKvDBSyncInterface {
+class SingleVerNaturalStore : public SyncAbleKvDB,
+                              public SingleVerKvDBSyncInterface {
 public:
-    SingleVerNaturalStore();
-    ~SingleVerNaturalStore() override;
+  SingleVerNaturalStore();
+  ~SingleVerNaturalStore() override;
 
-    virtual void EnableHandle();
+  virtual void EnableHandle();
 
-    virtual void AbortHandle();
+  virtual void AbortHandle();
 
-    int RemoveKvDB(const KvDBProperties &properties) override;
+  int RemoveKvDB(const KvDBProperties &properties) override;
+
 protected:
-    struct TransPair {
-        int index;
-        RegisterFuncType funcType;
-    };
-    static RegisterFuncType GetFuncType(int index, const TransPair *transMap, int32_t len);
+  struct TransPair {
+    int index;
+    RegisterFuncType funcType;
+  };
+  static RegisterFuncType GetFuncType(int index, const TransPair *transMap,
+                                      int32_t len);
 
-    void CommitAndReleaseNotifyData(SingleVerNaturalStoreCommitNotifyData *&committedData,
-        bool isNeedCommit, int eventType);
+  void CommitAndReleaseNotifyData(
+      SingleVerNaturalStoreCommitNotifyData *&committedData, bool isNeedCommit,
+      int eventType);
 };
 } // namespace DistributedDB
 

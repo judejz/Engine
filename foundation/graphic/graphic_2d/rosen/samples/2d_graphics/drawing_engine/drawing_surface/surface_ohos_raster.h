@@ -17,9 +17,10 @@
 #define SURFACE_OHOS_RASTER_H
 
 #include <surface.h>
+
 #include "surface.h"
-#include "surface_ohos.h"
 #include "surface_frame_ohos_raster.h"
+#include "surface_ohos.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -37,6 +38,7 @@ public:
     {
         return nullptr;
     }
+
 private:
     std::unique_ptr<SurfaceFrameOhosRaster> frame_;
 };

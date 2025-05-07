@@ -27,34 +27,33 @@
 #include "fingersense_wrapper.h"
 #include "key_event_normalize.h"
 #include "mmi_log.h"
-#include "want.h"
 #include "util.h"
+#include "want.h"
 
 namespace OHOS {
 namespace MMI {
 class DisplayEventMonitor final {
-    DECLARE_DELAYED_SINGLETON(DisplayEventMonitor);
-    public:
-        DISALLOW_COPY_AND_MOVE(DisplayEventMonitor);
+  DECLARE_DELAYED_SINGLETON(DisplayEventMonitor);
 
-        void UpdateShieldStatusOnScreenOn();
-        void UpdateShieldStatusOnScreenOff();
-        void InitCommonEventSubscriber();
-        bool IsCommonEventSubscriberInit();
-        void SetScreenStatus(const std::string &screenStatus)
-        {
-            screenStatus_ = screenStatus;
-        }
-        const std::string GetScreenStatus()
-        {
-            return screenStatus_;
-        }
-    private:
-        int32_t shieldModeBeforeSreenOff_ { -1 };
-        bool hasInit_ { false };
-        std::string screenStatus_;
+public:
+  DISALLOW_COPY_AND_MOVE(DisplayEventMonitor);
+
+  void UpdateShieldStatusOnScreenOn();
+  void UpdateShieldStatusOnScreenOff();
+  void InitCommonEventSubscriber();
+  bool IsCommonEventSubscriberInit();
+  void SetScreenStatus(const std::string &screenStatus) {
+    screenStatus_ = screenStatus;
+  }
+  const std::string GetScreenStatus() { return screenStatus_; }
+
+private:
+  int32_t shieldModeBeforeSreenOff_{-1};
+  bool hasInit_{false};
+  std::string screenStatus_;
 };
-#define DISPLAY_MONITOR ::OHOS::DelayedSingleton<DisplayEventMonitor>::GetInstance()
+#define DISPLAY_MONITOR                                                        \
+  ::OHOS::DelayedSingleton<DisplayEventMonitor>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // DISPLAY_EVENT_MONITOR_H

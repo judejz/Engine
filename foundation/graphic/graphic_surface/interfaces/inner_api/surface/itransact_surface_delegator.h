@@ -21,21 +21,21 @@
 namespace OHOS {
 class ITransactSurfaceDelegator : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"surf.TransactSurfaceDelegator");
-    ITransactSurfaceDelegator() = default;
-    virtual ~ITransactSurfaceDelegator() noexcept = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"surf.TransactSurfaceDelegator");
+  ITransactSurfaceDelegator() = default;
+  virtual ~ITransactSurfaceDelegator() noexcept = default;
 
 protected:
-    enum {
-        DEQUEUEBUFFER = 0,
-        QUEUEBUFFER = 1,
-        ACQUIREBUFFER = 2,
-        RELEASEBUFFER = 3,
-        CLEARBUFFERSLOT = 4,
-        CLIENT = 5,
-        CANCELBUFFER = 6,
-        DETACHBUFFER = 7,
-    };
+  enum {
+    DEQUEUEBUFFER = 0,
+    QUEUEBUFFER = 1,
+    ACQUIREBUFFER = 2,
+    RELEASEBUFFER = 3,
+    CLEARBUFFERSLOT = 4,
+    CLIENT = 5,
+    CANCELBUFFER = 6,
+    DETACHBUFFER = 7,
+  };
 };
 } // namespace OHOS
 

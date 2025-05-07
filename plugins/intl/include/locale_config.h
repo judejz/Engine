@@ -24,13 +24,14 @@ namespace Global {
 namespace I18n {
 class LocaleConfig {
 public:
-    LocaleConfig() = default;
-    virtual ~LocaleConfig() = default;
-    static std::string GetSystemLocale();
-    static std::string GetSystemTimezone();
-    static bool Is24HourClock();
+  LocaleConfig() = default;
+  virtual ~LocaleConfig() = default;
+  static std::string GetSystemLocale();
+  static std::string GetSystemTimezone();
+  static bool Is24HourClock();
+
 private:
-    static std::unique_ptr<Plugin::INTL> plugin;
+  static std::unique_ptr<Plugin::INTL> plugin;
 };
 } // namespace I18n
 } // namespace Global

@@ -13,10 +13,13 @@
  * limitations under the License.
  */
 
-#include <vsync_receiver.h>
-#include "transaction/rs_interfaces.h"
-#include "vsync_log.h"
 #include "native_vsync.h"
+
+#include <vsync_receiver.h>
+
+#include "vsync_log.h"
+
+#include "transaction/rs_interfaces.h"
 
 using namespace OHOS;
 
@@ -24,7 +27,7 @@ namespace {
 struct NativeVSync {
     std::shared_ptr<OHOS::Rosen::VSyncReceiver> receiver_;
 };
-}
+} // namespace
 static NativeVSync* OH_NativeVSync_OHNativeVSyncToNativeVSync(OH_NativeVSync* ohNativeVSync)
 {
     return reinterpret_cast<NativeVSync*>(ohNativeVSync);
@@ -58,7 +61,7 @@ OH_NativeVSync* OH_NativeVSync_Create(const char* name, unsigned int length)
     return OH_NativeVSync_NativeVSyncToOHNativeVSync(nativeVSync);
 }
 
-void OH_NativeVSync_Destroy(OH_NativeVSync *nativeVSync)
+void OH_NativeVSync_Destroy(OH_NativeVSync* nativeVSync)
 {
     if (nativeVSync == nullptr) {
         VLOGE("parameter is nullptr, please check");
@@ -68,7 +71,7 @@ void OH_NativeVSync_Destroy(OH_NativeVSync *nativeVSync)
     delete OH_NativeVSync_OHNativeVSyncToNativeVSync(nativeVSync);
 }
 
-int OH_NativeVSync_RequestFrame(OH_NativeVSync *ohNativeVSync, OH_NativeVSync_FrameCallback callback, void* data)
+int OH_NativeVSync_RequestFrame(OH_NativeVSync* ohNativeVSync, OH_NativeVSync_FrameCallback callback, void* data)
 {
     NativeVSync* nativeVSync = OH_NativeVSync_OHNativeVSyncToNativeVSync(ohNativeVSync);
     if (nativeVSync == nullptr || nativeVSync->receiver_ == nullptr || callback == nullptr) {
@@ -83,7 +86,7 @@ int OH_NativeVSync_RequestFrame(OH_NativeVSync *ohNativeVSync, OH_NativeVSync_Fr
 }
 
 int OH_NativeVSync_RequestFrameWithMultiCallback(
-    OH_NativeVSync *ohNativeVSync, OH_NativeVSync_FrameCallback callback, void* data)
+    OH_NativeVSync* ohNativeVSync, OH_NativeVSync_FrameCallback callback, void* data)
 {
     NativeVSync* nativeVSync = OH_NativeVSync_OHNativeVSyncToNativeVSync(ohNativeVSync);
     if (nativeVSync == nullptr || nativeVSync->receiver_ == nullptr || callback == nullptr) {

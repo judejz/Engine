@@ -21,8 +21,8 @@
 
 #include "include/core/SkFontMetrics.h"
 #include "include/core/SkFontStyle.h"
-#include "include/core/SkRect.h"
 #include "include/core/SkRSXform.h"
+#include "include/core/SkRect.h"
 #include "include/core/SkSamplingOptions.h"
 #include "include/core/SkString.h"
 #include "include/core/SkTextBlob.h"
@@ -95,8 +95,8 @@ public:
         rect.SetBottom(skRect.fBottom);
     }
 
-    static inline void SkRunBufferCastToDrawingRunBuffer(const SkTextBlobBuilder::RunBuffer& skRunBuffer,
-        TextBlobBuilder::RunBuffer& runBuffer)
+    static inline void SkRunBufferCastToDrawingRunBuffer(
+        const SkTextBlobBuilder::RunBuffer& skRunBuffer, TextBlobBuilder::RunBuffer& runBuffer)
     {
         runBuffer.glyphs = skRunBuffer.glyphs;
         runBuffer.pos = skRunBuffer.pos;
@@ -106,14 +106,14 @@ public:
 
     static inline void DrawingFontStyleCastToSkFontStyle(const FontStyle& fontStyle, SkFontStyle& skFontStyle)
     {
-        skFontStyle = SkFontStyle{fontStyle.GetWeight(), fontStyle.GetWidth(),
-            static_cast<SkFontStyle::Slant>(fontStyle.GetSlant())};
+        skFontStyle = SkFontStyle { fontStyle.GetWeight(), fontStyle.GetWidth(),
+            static_cast<SkFontStyle::Slant>(fontStyle.GetSlant()) };
     }
 
     static inline void SkFontStyleCastToDrawingFontStyle(const SkFontStyle& skFontStyle, FontStyle& fontStyle)
     {
-        fontStyle = FontStyle{skFontStyle.weight(), skFontStyle.width(),
-            static_cast<FontStyle::Slant>(skFontStyle.slant())};
+        fontStyle =
+            FontStyle { skFontStyle.weight(), skFontStyle.width(), static_cast<FontStyle::Slant>(skFontStyle.slant()) };
     }
 
     static inline void StdStringCastToSkString(const std::string& str, SkString& skStr)

@@ -21,25 +21,27 @@
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "MmiEventSimulateDemoMain"
 
-int32_t main(int32_t argc, char* argv[])
-{
-    using namespace OHOS::MMI;
-    do {
-        SetThreadName("main");
-        InjectionToolsHelpFunc helpFunc;
-        if (!helpFunc.CheckInjectionCommand(argc, argv)) {
-            MMI_HILOGE("Invalid Input Para, Please Check the validity of the para! errCode:%d", PARAM_INPUT_FAIL);
-            std::cout << "Try './mmi-event-injection --help' for more information" << std::endl;
-            return RET_ERR;
-        }
-        InjectionEventDispatch injection;
-        injection.SetArgvs(helpFunc.GetArgvs());
-        injection.Init();
-        if (!injection.VerifyArgvs()) {
-            MMI_HILOGE("Parameter and function validation failed");
-            return RET_ERR;
-        }
-        injection.Run();
-    } while (0);
-    return RET_OK;
+int32_t main(int32_t argc, char *argv[]) {
+  using namespace OHOS::MMI;
+  do {
+    SetThreadName("main");
+    InjectionToolsHelpFunc helpFunc;
+    if (!helpFunc.CheckInjectionCommand(argc, argv)) {
+      MMI_HILOGE("Invalid Input Para, Please Check the validity of the para! "
+                 "errCode:%d",
+                 PARAM_INPUT_FAIL);
+      std::cout << "Try './mmi-event-injection --help' for more information"
+                << std::endl;
+      return RET_ERR;
+    }
+    InjectionEventDispatch injection;
+    injection.SetArgvs(helpFunc.GetArgvs());
+    injection.Init();
+    if (!injection.VerifyArgvs()) {
+      MMI_HILOGE("Parameter and function validation failed");
+      return RET_ERR;
+    }
+    injection.Run();
+  } while (0);
+  return RET_OK;
 }

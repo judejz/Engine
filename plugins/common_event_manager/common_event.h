@@ -28,27 +28,31 @@ namespace OHOS {
 namespace Plugin {
 class CommonEvent {
 public:
-    CommonEvent(const CommonEvent& commonEvent) = delete;
-    CommonEvent& operator=(const CommonEvent& commonEvent) = delete;
-    ~CommonEvent() = default;
-    static CommonEvent& GetInstance()
-    {
-        static CommonEvent instance;
-        return instance;
-    }
-    void ReceiveCommonEvent(const std::string& key, const std::string& event, const std::string& data);
-    void PublishCommonEvent(
-        const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr);
-    void SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber);
-    void UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber, AsyncCallbackInfo* ptr);
+  CommonEvent(const CommonEvent &commonEvent) = delete;
+  CommonEvent &operator=(const CommonEvent &commonEvent) = delete;
+  ~CommonEvent() = default;
+  static CommonEvent &GetInstance() {
+    static CommonEvent instance;
+    return instance;
+  }
+  void ReceiveCommonEvent(const std::string &key, const std::string &event,
+                          const std::string &data);
+  void PublishCommonEvent(const std::string &event,
+                          const std::string &commonEventPublishData,
+                          AsyncCallbackInfo *ptr);
+  void SubscribeCommonEvent(
+      const std::shared_ptr<CommonEventSubscriber> &subscriber);
+  void UnSubscribeCommonEvent(
+      const std::shared_ptr<CommonEventSubscriber> &subscriber,
+      AsyncCallbackInfo *ptr);
 
 private:
-    CommonEvent();
+  CommonEvent();
 
 private:
-    std::map<std::shared_ptr<CommonEventSubscriber>, std::string> subscribers_;
-    std::unique_ptr<CommonEventInterface> commonEventInterface_;
-    std::mutex mutex_;
+  std::map<std::shared_ptr<CommonEventSubscriber>, std::string> subscribers_;
+  std::unique_ptr<CommonEventInterface> commonEventInterface_;
+  std::mutex mutex_;
 };
 } // namespace Plugin
 } // namespace OHOS

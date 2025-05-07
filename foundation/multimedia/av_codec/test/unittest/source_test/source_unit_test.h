@@ -16,24 +16,24 @@
 #ifndef SOURCE_UNIT_TEST_H
 #define SOURCE_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "source.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
 class SourceUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
 protected:
-    std::shared_ptr<Source> source_{nullptr};
+  std::shared_ptr<Source> source_{nullptr};
 };
 } // namespace Media
 } // namespace OHOS

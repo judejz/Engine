@@ -16,6 +16,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_qrcode_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/qrcode/qrcode_model_ng.h"
 #include "core/event/key_event.h"
@@ -28,7 +29,7 @@ using namespace OHOS::Ace;
 namespace {
 constexpr double OPACITY_MAX = 1.0;
 constexpr double OPACITY_MIN = 0.0;
-}   // namespace
+} // namespace
 
 extern "C" {
 void FfiOHOSAceFrameworkQRCodeCreate(const char* value)

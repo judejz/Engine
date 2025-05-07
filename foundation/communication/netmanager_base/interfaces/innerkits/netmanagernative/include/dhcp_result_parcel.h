@@ -12,11 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef  DHCP_RESULT_PARCEL_H
-#define  DHCP_RESULT_PARCEL_H
+#ifndef DHCP_RESULT_PARCEL_H
+#define DHCP_RESULT_PARCEL_H
 
-#include <string>
 #include "parcel.h"
+#include <string>
 
 namespace OHOS {
 namespace NetsysNative {

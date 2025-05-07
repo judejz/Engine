@@ -19,12 +19,11 @@
 
 namespace OHOS {
 namespace MMI {
-std::shared_ptr<IPointerDrawingManager> IPointerDrawingManager::GetInstance()
-{
-    if (iPointDrawMgr_ == nullptr) {
-        iPointDrawMgr_ = std::make_shared<IPointerDrawingManager>();
-    }
-    return iPointDrawMgr_;
+std::shared_ptr<IPointerDrawingManager> IPointerDrawingManager::GetInstance() {
+  if (iPointDrawMgr_ == nullptr) {
+    iPointDrawMgr_ = std::make_shared<IPointerDrawingManager>();
+  }
+  return iPointDrawMgr_;
 }
 } // namespace MMI
 } // namespace OHOS

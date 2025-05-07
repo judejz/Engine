@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "plugin/plugins/ffmpeg_adapter/utils/avc_config_data_parser.h"
+#include "gtest/gtest.h"
 
 using namespace testing::ext;
 
@@ -23,53 +23,51 @@ namespace Media {
 namespace Test {
 using namespace Plugin::Ffmpeg;
 
-HWTEST(FFmpegAvcConfigDataParserTest, testParseConfigData, TestSize.Level1)
-{
-    const uint8_t* ptr1 = nullptr;
-    auto parser1 = std::make_shared<AVCConfigDataParser>(ptr1, 0);
-    bool res1 = parser1->ParseConfigData();
-    ASSERT_FALSE(res1);
+HWTEST(FFmpegAvcConfigDataParserTest, testParseConfigData, TestSize.Level1) {
+  const uint8_t *ptr1 = nullptr;
+  auto parser1 = std::make_shared<AVCConfigDataParser>(ptr1, 0);
+  bool res1 = parser1->ParseConfigData();
+  ASSERT_FALSE(res1);
 
-    uint8_t nums[9] = {1, 2, 4, 16, 91, 128, 160, 232, 255};
-    for (size_t i = 0; i < 9; i++) {
-        uint8_t num = nums[i];
-        const uint8_t* ptr = &num;
-        size_t size = sizeof(num);
-        auto parser = std::make_shared<AVCConfigDataParser>(ptr, size);
-        bool res = parser->ParseConfigData();
-        if (num == 232 || num == 160 || num == 128) {
-            ASSERT_FALSE(res);
-        } else {
-            ASSERT_TRUE(res);
-        }
+  uint8_t nums[9] = {1, 2, 4, 16, 91, 128, 160, 232, 255};
+  for (size_t i = 0; i < 9; i++) {
+    uint8_t num = nums[i];
+    const uint8_t *ptr = &num;
+    size_t size = sizeof(num);
+    auto parser = std::make_shared<AVCConfigDataParser>(ptr, size);
+    bool res = parser->ParseConfigData();
+    if (num == 232 || num == 160 || num == 128) {
+      ASSERT_FALSE(res);
+    } else {
+      ASSERT_TRUE(res);
     }
+  }
 }
 
-HWTEST(FFmpegAvcConfigDataParserTest, testIsNeedAddFrameHeader, TestSize.Level1)
-{
-    uint8_t num = 10;
-    const uint8_t* ptr1 = &num;
-    auto parser = std::make_shared<AVCConfigDataParser>(ptr1, 1);
-    bool res = parser->IsNeedAddFrameHeader();
-    ASSERT_FALSE(res);
+HWTEST(FFmpegAvcConfigDataParserTest, testIsNeedAddFrameHeader,
+       TestSize.Level1) {
+  uint8_t num = 10;
+  const uint8_t *ptr1 = &num;
+  auto parser = std::make_shared<AVCConfigDataParser>(ptr1, 1);
+  bool res = parser->IsNeedAddFrameHeader();
+  ASSERT_FALSE(res);
 }
 
-HWTEST(FFmpegAvcConfigDataParserTest, testGetNewConfigData, TestSize.Level1)
-{
-    const uint8_t* ptr1 = nullptr;
-    auto parser1 = std::make_shared<AVCConfigDataParser>(ptr1, 0);
-    std::shared_ptr<uint8_t> newCfgData;
-    size_t newCfgDataSize;
-    bool res1 = parser1->GetNewConfigData(newCfgData, newCfgDataSize);
-    ASSERT_FALSE(res1);
+HWTEST(FFmpegAvcConfigDataParserTest, testGetNewConfigData, TestSize.Level1) {
+  const uint8_t *ptr1 = nullptr;
+  auto parser1 = std::make_shared<AVCConfigDataParser>(ptr1, 0);
+  std::shared_ptr<uint8_t> newCfgData;
+  size_t newCfgDataSize;
+  bool res1 = parser1->GetNewConfigData(newCfgData, newCfgDataSize);
+  ASSERT_FALSE(res1);
 
-    uint8_t num = 160;
-    const uint8_t* ptr2 = &num;
-    auto parser2 = std::make_shared<AVCConfigDataParser>(ptr2, 3);
-    std::shared_ptr<uint8_t> data;
-    size_t size;
-    bool res2 = parser2->GetNewConfigData(data, size);
-    ASSERT_FALSE(res2);
+  uint8_t num = 160;
+  const uint8_t *ptr2 = &num;
+  auto parser2 = std::make_shared<AVCConfigDataParser>(ptr2, 3);
+  std::shared_ptr<uint8_t> data;
+  size_t size;
+  bool res2 = parser2->GetNewConfigData(data, size);
+  ASSERT_FALSE(res2);
 }
 
 } // namespace Test

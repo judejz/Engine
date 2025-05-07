@@ -15,20 +15,23 @@
 
 #ifndef OHOS_JS_OBSERVER_H
 #define OHOS_JS_OBSERVER_H
-#include <memory>
 #include "uv_queue.h"
+#include <memory>
 namespace OHOS::DistributedKVStore {
 class JSObserver : public std::enable_shared_from_this<JSObserver> {
 public:
-    JSObserver(std::shared_ptr <UvQueue> uvQueue, napi_value callback);
-    virtual ~JSObserver();
-    napi_ref GetCallback();
-    void Clear();
+  JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback);
+  virtual ~JSObserver();
+  napi_ref GetCallback();
+  void Clear();
+
 protected:
-    void AsyncCall(UvQueue::NapiArgsGenerator genArgs = UvQueue::NapiArgsGenerator());
+  void
+  AsyncCall(UvQueue::NapiArgsGenerator genArgs = UvQueue::NapiArgsGenerator());
+
 private:
-    std::shared_ptr<UvQueue> uvQueue_;
-    napi_ref callback_;
+  std::shared_ptr<UvQueue> uvQueue_;
+  napi_ref callback_;
 };
 } // namespace OHOS::DistributedKVStore
 #endif // OHOS_JS_OBSERVER_H

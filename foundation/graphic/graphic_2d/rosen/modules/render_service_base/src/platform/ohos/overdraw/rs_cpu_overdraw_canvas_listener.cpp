@@ -15,16 +15,12 @@
 
 #include "platform/ohos/overdraw/rs_cpu_overdraw_canvas_listener.h"
 
-#include "utils/region.h"
-
 #include "platform/ohos/overdraw/rs_overdraw_controller.h"
+#include "utils/region.h"
 
 namespace OHOS {
 namespace Rosen {
-RSCPUOverdrawCanvasListener::RSCPUOverdrawCanvasListener(Drawing::Canvas &canvas)
-    : RSCanvasListener(canvas)
-{
-}
+RSCPUOverdrawCanvasListener::RSCPUOverdrawCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas) {}
 
 void RSCPUOverdrawCanvasListener::Draw()
 {

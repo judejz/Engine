@@ -73,8 +73,8 @@
     }
 
 #define DECLARE_NAPI_INSTANCE_GENERIC_PROPERTY(name)                                                \
-    {                                                                                              \
-        (name), nullptr, nullptr, nullptr, nullptr, nullptr,                                       \
+    {                                                                                               \
+        (name), nullptr, nullptr, nullptr, nullptr, nullptr,                                        \
             static_cast<napi_property_attributes>(NATIVE_INSTANCE_GENERIC | napi_writable), nullptr \
     }
 

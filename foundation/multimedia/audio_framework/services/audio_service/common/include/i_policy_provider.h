@@ -25,7 +25,8 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static const std::vector<std::pair<AudioVolumeType, DeviceGroup>> g_volumeIndexVector = {
+static const std::vector<std::pair<AudioVolumeType, DeviceGroup>>
+    g_volumeIndexVector = {
         {STREAM_VOICE_CALL, DEVICE_GROUP_BUILT_IN},
         {STREAM_VOICE_CALL, DEVICE_GROUP_WIRELESS},
         {STREAM_VOICE_CALL, DEVICE_GROUP_WIRED},
@@ -58,42 +59,44 @@ namespace {
         {STREAM_ALL, DEVICE_GROUP_WIRELESS},
         {STREAM_ALL, DEVICE_GROUP_WIRED},
         {STREAM_ALL, DEVICE_GROUP_REMOTE_CAST},
-    };
+};
 }
 class IPolicyProvider {
 public:
-    virtual int32_t GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo) = 0;
+  virtual int32_t GetProcessDeviceInfo(const AudioProcessConfig &config,
+                                       DeviceInfo &deviceInfo) = 0;
 
-    virtual int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer) = 0;
+  virtual int32_t
+  InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer) = 0;
 
-    virtual int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config) = 0;
+  virtual int32_t
+  SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config) = 0;
 
-    virtual int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint32_t sessionId) = 0;
+  virtual int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo,
+                                      AudioStreamInfo streamInfo,
+                                      uint32_t sessionId) = 0;
 
-    virtual int32_t NotifyWakeUpCapturerRemoved() = 0;
+  virtual int32_t NotifyWakeUpCapturerRemoved() = 0;
 
-    virtual bool IsAbsVolumeSupported() = 0;
+  virtual bool IsAbsVolumeSupported() = 0;
 
-    virtual ~IPolicyProvider() = default;
+  virtual ~IPolicyProvider() = default;
 
-    static bool GetVolumeIndex(AudioVolumeType streamType, DeviceGroup deviceGroup, size_t &index)
-    {
-        bool isFind = false;
-        for (size_t tempIndex = 0; tempIndex < g_volumeIndexVector.size(); tempIndex++) {
-            if (g_volumeIndexVector[tempIndex].first == streamType &&
-                g_volumeIndexVector[tempIndex].second == deviceGroup) {
-                isFind = true;
-                index = tempIndex;
-                break;
-            }
-        }
-        return isFind;
-    };
-    static size_t GetVolumeVectorSize()
-    {
-        return g_volumeIndexVector.size();
-    };
+  static bool GetVolumeIndex(AudioVolumeType streamType,
+                             DeviceGroup deviceGroup, size_t &index) {
+    bool isFind = false;
+    for (size_t tempIndex = 0; tempIndex < g_volumeIndexVector.size();
+         tempIndex++) {
+      if (g_volumeIndexVector[tempIndex].first == streamType &&
+          g_volumeIndexVector[tempIndex].second == deviceGroup) {
+        isFind = true;
+        index = tempIndex;
+        break;
+      }
+    }
+    return isFind;
+  };
+  static size_t GetVolumeVectorSize() { return g_volumeIndexVector.size(); };
 };
 } // namespace AudioStandard
 } // namespace OHOS

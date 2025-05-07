@@ -194,7 +194,7 @@ public:
         }
         return WindowType::WINDOW_TYPE_UNDEFINED;
     }
-     
+
     void SetWindowMaximizeMode(MaximizeMode mode)
     {
         if (windowSetMaximizeModeCallback_) {
@@ -214,7 +214,7 @@ public:
     {
         return maximizeMode_;
     }
-    
+
     void SetCurrentWindowMaximizeMode(MaximizeMode mode)
     {
         maximizeMode_ = mode;

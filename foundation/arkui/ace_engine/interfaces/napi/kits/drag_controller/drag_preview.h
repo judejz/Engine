@@ -80,8 +80,8 @@ public:
             auto taskExecutor = container->GetTaskExecutor();
             taskExecutor->PostTask(
                 [previewStyle = dragPreview->previewStyle_]() {
-                    int32_t ret = Msdp::DeviceStatus::InteractionManager::
-                        GetInstance()->UpdatePreviewStyle(previewStyle);
+                    int32_t ret =
+                        Msdp::DeviceStatus::InteractionManager::GetInstance()->UpdatePreviewStyle(previewStyle);
                     if (ret != 0) {
                         LOGE("Update preview style failed");
                         return;
@@ -123,8 +123,8 @@ public:
         auto taskExecutor = container->GetTaskExecutor();
         taskExecutor->PostTask(
             [previewStyle = dragPreview->previewStyle_, previewAnimation]() {
-                int32_t ret = Msdp::DeviceStatus::InteractionManager::
-                    GetInstance()->UpdatePreviewStyleWithAnimation(previewStyle, previewAnimation);
+                int32_t ret = Msdp::DeviceStatus::InteractionManager::GetInstance()->UpdatePreviewStyleWithAnimation(
+                    previewStyle, previewAnimation);
                 if (ret != 0) {
                     LOGE("Update preview style with animation failed");
                     return;
@@ -162,11 +162,11 @@ public:
         napi_create_function(env, funName, NAPI_AUTO_LENGTH, Animate, nullptr, &funcValue);
         napi_set_named_property(env, result, funName, funcValue);
     }
+
 private:
     void SetColor(const Color& color)
     {
-        auto iter = std::find(previewStyle_.types.begin(), previewStyle_.types.end(),
-            PreviewType::FOREGROUND_COLOR);
+        auto iter = std::find(previewStyle_.types.begin(), previewStyle_.types.end(), PreviewType::FOREGROUND_COLOR);
         if (iter == previewStyle_.types.end()) {
             previewStyle_.types.emplace_back(PreviewType::FOREGROUND_COLOR);
         }

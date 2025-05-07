@@ -16,8 +16,9 @@
 #ifndef PATH_EFFECT_H
 #define PATH_EFFECT_H
 
-#include "draw/path.h"
 #include "drawing/engine_adapter/impl_interface/path_effect_impl.h"
+
+#include "draw/path.h"
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 
@@ -135,6 +136,7 @@ public:
 
     std::shared_ptr<Data> Serialize() const;
     bool Deserialize(std::shared_ptr<Data> data);
+
 protected:
     PathEffect() noexcept;
 

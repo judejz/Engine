@@ -17,8 +17,8 @@
 
 #include <unicode/ubidi.h>
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 #ifdef LOGGER_ENABLE_SCOPE
 #include "texgine/utils/trace.h"
 #endif
@@ -27,7 +27,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::ostream &operator <<(std::ostream &os, const MergeResult &result)
+std::ostream& operator<<(std::ostream& os, const MergeResult& result)
 {
     switch (result) {
         case MergeResult::ACCEPTED:
@@ -48,7 +48,7 @@ std::ostream &operator <<(std::ostream &os, const MergeResult &result)
     return os;
 }
 
-std::vector<VariantSpan> TextMerger::MergeSpans(const std::vector<VariantSpan> &spans)
+std::vector<VariantSpan> TextMerger::MergeSpans(const std::vector<VariantSpan>& spans)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("TextMerger::MergeSpans");
@@ -77,7 +77,7 @@ std::vector<VariantSpan> TextMerger::MergeSpans(const std::vector<VariantSpan> &
             return {};
         }
 
-        auto &lastSpan = *(it - 1);
+        auto& lastSpan = *(it - 1);
         if (auto ts = lastSpan.TryToTextSpan(); ts != nullptr) {
             lastSpan.Dump(DumpType::DONT_RETURN);
             LOGCEX_DEBUG() << "generated";
@@ -91,7 +91,7 @@ std::vector<VariantSpan> TextMerger::MergeSpans(const std::vector<VariantSpan> &
     return vss;
 }
 
-MergeResult TextMerger::MergeSpan(const VariantSpan &span, std::optional<bool> &currentRTL, CharGroups &cgs)
+MergeResult TextMerger::MergeSpan(const VariantSpan& span, std::optional<bool>& currentRTL, CharGroups& cgs)
 {
     if (span == nullptr) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);

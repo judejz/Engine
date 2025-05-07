@@ -13,26 +13,27 @@
  * limitations under the License.
  */
 
-#include "core/common/ace_application_info.h"
-#include "base/log/log.h"
 #include "base/ressched/ressched_report.h"
+
+#include "base/log/log.h"
+#include "core/common/ace_application_info.h"
 
 #define LIKELY(x) __builtin_expect(!!(x), 1)
 
 namespace OHOS::Ace {
 namespace {
 constexpr uint32_t RES_TYPE_CLICK_RECOGNIZE = 9;
-constexpr uint32_t RES_TYPE_PUSH_PAGE       = 10;
-constexpr uint32_t RES_TYPE_SLIDE           = 11;
-constexpr uint32_t RES_TYPE_POP_PAGE        = 28;
-constexpr uint32_t RES_TYPE_WEB_GESTURE     = 29;
-constexpr uint32_t RES_TYPE_LOAD_PAGE       = 34;
+constexpr uint32_t RES_TYPE_PUSH_PAGE = 10;
+constexpr uint32_t RES_TYPE_SLIDE = 11;
+constexpr uint32_t RES_TYPE_POP_PAGE = 28;
+constexpr uint32_t RES_TYPE_WEB_GESTURE = 29;
+constexpr uint32_t RES_TYPE_LOAD_PAGE = 34;
 #ifdef FFRT_EXISTS
-constexpr uint32_t RES_TYPE_LONG_FRAME     = 71;
+constexpr uint32_t RES_TYPE_LONG_FRAME = 71;
 #endif
-constexpr int32_t TOUCH_DOWN_EVENT          = 1;
-constexpr int32_t CLICK_EVENT               = 2;
-constexpr int32_t TOUCH_UP_EVENT            = 3;
+constexpr int32_t TOUCH_DOWN_EVENT = 1;
+constexpr int32_t CLICK_EVENT = 2;
+constexpr int32_t TOUCH_UP_EVENT = 3;
 constexpr int32_t SLIDE_OFF_EVENT = 0;
 constexpr int32_t SLIDE_ON_EVENT = 1;
 constexpr int32_t AUTO_PLAY_ON_EVENT = 5;
@@ -72,7 +73,7 @@ void LoadAceApplicationContext(std::unordered_map<std::string, std::string>& pay
     payload[BUNDLE_NAME] = aceApplicationInfo.GetPackageName();
     payload[ABILITY_NAME] = aceApplicationInfo.GetAbilityName();
 }
-}
+} // namespace
 
 ResSchedReport& ResSchedReport::GetInstance()
 {
@@ -95,52 +96,43 @@ void ResSchedReport::ResSchedDataReport(const char* name, const std::unordered_m
             { CLICK,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     reportDataFunc_(RES_TYPE_CLICK_RECOGNIZE, CLICK_EVENT, payload);
-                }
-            },
+                } },
             { SLIDE_ON,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     reportDataFunc_(RES_TYPE_SLIDE, SLIDE_ON_EVENT, payload);
-                }
-            },
+                } },
             { SLIDE_OFF,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     reportDataFunc_(RES_TYPE_SLIDE, SLIDE_OFF_EVENT, payload);
-                }
-            },
+                } },
             { AUTO_PLAY_ON,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     reportDataFunc_(RES_TYPE_SLIDE, AUTO_PLAY_ON_EVENT, payload);
-                }
-            },
+                } },
             { AUTO_PLAY_OFF,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     reportDataFunc_(RES_TYPE_SLIDE, AUTO_PLAY_OFF_EVENT, payload);
-                }
-            },
+                } },
             { POP_PAGE,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     LoadAceApplicationContext(payload);
                     reportDataFunc_(RES_TYPE_POP_PAGE, POP_PAGE_EVENT, payload);
-                }
-            },
+                } },
             { WEB_GESTURE,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     reportDataFunc_(RES_TYPE_WEB_GESTURE, 0, payload);
-                }
-            },
+                } },
 #ifdef FFRT_EXISTS
             { LONG_FRAME_START,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     LoadAceApplicationContext(payload);
                     reportDataFunc_(RES_TYPE_LONG_FRAME, LONG_FRAME_START_EVENT, payload);
-                }
-            },
+                } },
             { LONG_FRAME_END,
                 [this](std::unordered_map<std::string, std::string>& payload) {
                     LoadAceApplicationContext(payload);
                     reportDataFunc_(RES_TYPE_LONG_FRAME, LONG_FRAME_END_EVENT, payload);
-                }
-            },
+                } },
 #endif
         };
     auto it = functionMap.find(name);
@@ -150,8 +142,8 @@ void ResSchedReport::ResSchedDataReport(const char* name, const std::unordered_m
     it->second(payload);
 }
 
-void ResSchedReport::ResSchedDataReport(uint32_t resType, int32_t value,
-    const std::unordered_map<std::string, std::string>& payload)
+void ResSchedReport::ResSchedDataReport(
+    uint32_t resType, int32_t value, const std::unordered_map<std::string, std::string>& payload)
 {
     if (reportDataFunc_ == nullptr) {
         reportDataFunc_ = LoadReportDataFunc();
@@ -191,8 +183,9 @@ void ResSchedReport::LoadPageEvent(int32_t value)
     ResSchedDataReport(RES_TYPE_LOAD_PAGE, value, payload);
 }
 
-ResSchedReportScope::ResSchedReportScope(const std::string& name,
-    const std::unordered_map<std::string, std::string>& param) : name_(name), payload_(param)
+ResSchedReportScope::ResSchedReportScope(
+    const std::string& name, const std::unordered_map<std::string, std::string>& param)
+    : name_(name), payload_(param)
 {
     name_ = name;
     payload_[NAME] = name;

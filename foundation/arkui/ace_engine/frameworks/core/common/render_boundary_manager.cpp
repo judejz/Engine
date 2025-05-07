@@ -85,4 +85,3 @@ void RenderBoundaryManager::RemoveCurrentRenderBoundaryTask()
     }
 }
 } // namespace OHOS::Ace
-

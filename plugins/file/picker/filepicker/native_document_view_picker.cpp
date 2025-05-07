@@ -25,32 +25,37 @@ napi_deferred DocumentFilePicker::deferred = nullptr;
 
 DocumentFilePicker::DocumentFilePicker() = default;
 
-void DocumentFilePicker::onPickerResult(const std::vector<std::string>& result, int errCode)
-{
-    HILOG_INFO("DocumentFilePicker::onPickerResult enter");
-    napi_value resultValue;
-    napi_create_object(DocumentFilePicker::napienv, &resultValue);
-    if (DocumentFilePicker::deferred == nullptr) {
-        HILOG_ERROR("DocumentFilePicker::onPickerResult deferred is null");
-        return;
-    }
-    if (errCode != 0) {
-        HILOG_ERROR("DocumentFilePicker::onPickerResult errCode:%d", errCode);
-        napi_value errorCode;
-        napi_create_int32(DocumentFilePicker::napienv, errCode, &errorCode);
-        napi_set_named_property(DocumentFilePicker::napienv, resultValue, "error", errorCode);
-        napi_resolve_deferred(DocumentFilePicker::napienv, DocumentFilePicker::deferred, resultValue);
-        return;
-    }
+void DocumentFilePicker::onPickerResult(const std::vector<std::string> &result,
+                                        int errCode) {
+  HILOG_INFO("DocumentFilePicker::onPickerResult enter");
+  napi_value resultValue;
+  napi_create_object(DocumentFilePicker::napienv, &resultValue);
+  if (DocumentFilePicker::deferred == nullptr) {
+    HILOG_ERROR("DocumentFilePicker::onPickerResult deferred is null");
+    return;
+  }
+  if (errCode != 0) {
+    HILOG_ERROR("DocumentFilePicker::onPickerResult errCode:%d", errCode);
+    napi_value errorCode;
+    napi_create_int32(DocumentFilePicker::napienv, errCode, &errorCode);
+    napi_set_named_property(DocumentFilePicker::napienv, resultValue, "error",
+                            errorCode);
+    napi_resolve_deferred(DocumentFilePicker::napienv,
+                          DocumentFilePicker::deferred, resultValue);
+    return;
+  }
 
-    napi_value dataArray;
-    napi_create_array(DocumentFilePicker::napienv, &dataArray);
-    for (size_t i = 0; i < result.size(); ++i) {
-        napi_value str;
-        napi_create_string_utf8(DocumentFilePicker::napienv, result[i].c_str(), result[i].length(), &str);
-        napi_set_element(DocumentFilePicker::napienv, dataArray, i, str);
-    }
-    napi_set_named_property(DocumentFilePicker::napienv, resultValue, "data", dataArray);
-    napi_resolve_deferred(DocumentFilePicker::napienv, DocumentFilePicker::deferred, resultValue);
+  napi_value dataArray;
+  napi_create_array(DocumentFilePicker::napienv, &dataArray);
+  for (size_t i = 0; i < result.size(); ++i) {
+    napi_value str;
+    napi_create_string_utf8(DocumentFilePicker::napienv, result[i].c_str(),
+                            result[i].length(), &str);
+    napi_set_element(DocumentFilePicker::napienv, dataArray, i, str);
+  }
+  napi_set_named_property(DocumentFilePicker::napienv, resultValue, "data",
+                          dataArray);
+  napi_resolve_deferred(DocumentFilePicker::napienv,
+                        DocumentFilePicker::deferred, resultValue);
 }
 } // namespace OHOS::Plugin

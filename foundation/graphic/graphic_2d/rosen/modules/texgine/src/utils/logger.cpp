@@ -37,8 +37,8 @@
 #define GET_TID() gettid()
 #else
 #ifdef __gnu_linux__
-#include <sys/types.h>
 #include <sys/syscall.h>
+#include <sys/types.h>
 #define GET_TID() syscall(SYS_gettid)
 #endif
 #endif
@@ -62,7 +62,7 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 namespace {
-const char *GetLevelStr(enum Logger::LOG_LEVEL level)
+const char* GetLevelStr(enum Logger::LOG_LEVEL level)
 {
     switch (level) {
         case Logger::LOG_LEVEL::DEBUG:
@@ -80,17 +80,17 @@ const char *GetLevelStr(enum Logger::LOG_LEVEL level)
 }
 } // namespace
 
-void Logger::SetToNoReturn(Logger &logger, enum LOG_PHASE phase)
+void Logger::SetToNoReturn(Logger& logger, enum LOG_PHASE phase)
 {
     logger.return_ = false;
 }
 
-void Logger::SetToContinue(Logger &logger, enum LOG_PHASE phase)
+void Logger::SetToContinue(Logger& logger, enum LOG_PHASE phase)
 {
     logger.continue_ = true;
 }
 
-void Logger::OutputByStdout(Logger &logger, enum LOG_PHASE phase)
+void Logger::OutputByStdout(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         return;
@@ -107,7 +107,7 @@ void Logger::OutputByStdout(Logger &logger, enum LOG_PHASE phase)
     }
 }
 
-void Logger::OutputByStderr(Logger &logger, enum LOG_PHASE phase)
+void Logger::OutputByStderr(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         return;
@@ -124,14 +124,14 @@ void Logger::OutputByStderr(Logger &logger, enum LOG_PHASE phase)
     }
 }
 
-void Logger::OutputByFileLog(Logger &logger, enum LOG_PHASE phase)
+void Logger::OutputByFileLog(Logger& logger, enum LOG_PHASE phase)
 {
     struct FileLogData {
-        const char *filename;
+        const char* filename;
     };
     auto data = logger.GetData<struct FileLogData>();
     if (phase == LOG_PHASE::BEGIN) {
-        auto filename = va_arg(logger.GetVariousArgument(), const char *);
+        auto filename = va_arg(logger.GetVariousArgument(), const char*);
         data->filename = filename;
         return;
     }
@@ -154,7 +154,7 @@ void Logger::OutputByFileLog(Logger &logger, enum LOG_PHASE phase)
     ofs.close();
 }
 
-void Logger::AppendFunc(Logger &logger, enum LOG_PHASE phase)
+void Logger::AppendFunc(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         logger << IF_COLOR("\033[34m");
@@ -163,7 +163,7 @@ void Logger::AppendFunc(Logger &logger, enum LOG_PHASE phase)
     }
 }
 
-void Logger::AppendFuncLine(Logger &logger, enum LOG_PHASE phase)
+void Logger::AppendFuncLine(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         logger << IF_COLOR("\033[34m");
@@ -174,7 +174,7 @@ void Logger::AppendFuncLine(Logger &logger, enum LOG_PHASE phase)
     }
 }
 
-void Logger::AppendFileLine(Logger &logger, enum LOG_PHASE phase)
+void Logger::AppendFileLine(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         logger << IF_COLOR("\033[34m") << logger.GetFile() << " ";
@@ -183,7 +183,7 @@ void Logger::AppendFileLine(Logger &logger, enum LOG_PHASE phase)
     }
 }
 
-void Logger::AppendFileFuncLine(Logger &logger, enum LOG_PHASE phase)
+void Logger::AppendFileFuncLine(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         logger << IF_COLOR("\033[34m") << logger.GetFile() << " ";
@@ -194,7 +194,7 @@ void Logger::AppendFileFuncLine(Logger &logger, enum LOG_PHASE phase)
     }
 }
 
-void Logger::AppendPidTid(Logger &logger, enum LOG_PHASE phase)
+void Logger::AppendPidTid(Logger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         logger << getpid() << ":" << GET_TID() << " ";
@@ -219,7 +219,7 @@ void Logger::ExitScope()
     scope_--;
 }
 
-Logger::Logger(const std::string &file, const std::string &func, int line, enum LOG_LEVEL level, ...)
+Logger::Logger(const std::string& file, const std::string& func, int line, enum LOG_LEVEL level, ...)
 {
     *this << std::boolalpha;
     file_ = file;
@@ -242,12 +242,12 @@ Logger::Logger(const std::string &file, const std::string &func, int line, enum 
     {
         std::lock_guard<std::mutex> lock(scopeMutex_);
         // The number of space if enable scope
-        Align(scope_ * 2);  // 2 means multiple
+        Align(scope_ * 2); // 2 means multiple
     }
 #endif
 }
 
-Logger::Logger(const Logger &logger)
+Logger::Logger(const Logger& logger)
 {
     file_ = logger.file_;
     func_ = logger.func_;
@@ -258,7 +258,7 @@ Logger::Logger(const Logger &logger)
     *this << logger.str();
 }
 
-Logger::Logger(Logger &&logger)
+Logger::Logger(Logger&& logger)
 {
     file_ = logger.file_;
     func_ = logger.func_;
@@ -273,17 +273,17 @@ Logger::Logger(Logger &&logger)
 
 Logger::~Logger()
 {
-    for (const auto &wrapper : wrappers_) {
+    for (const auto& wrapper : wrappers_) {
         wrapper(*this, LOG_PHASE::END);
     }
 }
 
-const std::string &Logger::GetFile() const
+const std::string& Logger::GetFile() const
 {
     return file_;
 }
 
-const std::string &Logger::GetFunc() const
+const std::string& Logger::GetFunc() const
 {
     return func_;
 }
@@ -298,7 +298,7 @@ enum Logger::LOG_LEVEL Logger::GetLevel() const
     return level_;
 }
 
-va_list &Logger::GetVariousArgument()
+va_list& Logger::GetVariousArgument()
 {
     return vl_;
 }
@@ -335,20 +335,13 @@ void Logger::AlignFunc()
     }
 }
 
-ScopedLogger::ScopedLogger(NoLogger &&logger)
-{
-}
+ScopedLogger::ScopedLogger(NoLogger&& logger) {}
 
-ScopedLogger::ScopedLogger(NoLogger &&logger, const std::string &name)
-{
-}
+ScopedLogger::ScopedLogger(NoLogger&& logger, const std::string& name) {}
 
-ScopedLogger::ScopedLogger(Logger &&logger)
-    : ScopedLogger(std::move(logger), "")
-{
-}
+ScopedLogger::ScopedLogger(Logger&& logger) : ScopedLogger(std::move(logger), "") {}
 
-ScopedLogger::ScopedLogger(Logger &&logger, const std::string &name)
+ScopedLogger::ScopedLogger(Logger&& logger, const std::string& name)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     logger_ = new Logger(logger);

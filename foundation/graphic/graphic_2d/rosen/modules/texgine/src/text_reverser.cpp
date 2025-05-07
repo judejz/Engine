@@ -23,13 +23,13 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-void TextReverser::ReverseRTLText(std::vector<VariantSpan> &lineSpans)
+void TextReverser::ReverseRTLText(std::vector<VariantSpan>& lineSpans)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("Shaper::ReverseRTLText");
 #endif
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "ReverseRTLText");
-    const auto &endit = lineSpans.end();
+    const auto& endit = lineSpans.end();
     auto rtlSpansBeginIt = endit;
     auto rtlSpansEndIt = endit;
     bool rtl = false;
@@ -72,7 +72,7 @@ void TextReverser::ReverseRTLText(std::vector<VariantSpan> &lineSpans)
     }
 }
 
-void TextReverser::ReverseConDirectionText(std::vector<VariantSpan> &lineSpans, int begin, int end)
+void TextReverser::ReverseConDirectionText(std::vector<VariantSpan>& lineSpans, int begin, int end)
 {
     while (begin < end) {
         if (lineSpans[begin].GetVisibleWidth() == 0) {
@@ -95,7 +95,7 @@ void TextReverser::ReverseConDirectionText(std::vector<VariantSpan> &lineSpans, 
     }
 }
 
-void TextReverser::ProcessTypoDirection(std::vector<VariantSpan> &lineSpans, const TextDirection dir)
+void TextReverser::ProcessTypoDirection(std::vector<VariantSpan>& lineSpans, const TextDirection dir)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("ProcessTypoDirection");

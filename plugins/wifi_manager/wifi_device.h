@@ -27,12 +27,13 @@
 namespace OHOS::Plugin {
 class WifiDevice {
 public:
-    static std::shared_ptr<WifiDevice> GetInstance(int systemAbilityId, int instId = 0);
-    virtual ErrCode GetLinkedInfo(WifiLinkedInfo& info) = 0;
-    virtual ErrCode IsWifiActive(bool& bActive) = 0;
-    virtual ErrCode IsConnected(bool& isConnected) = 0;
-    virtual ErrCode On(const std::string& key) = 0;
-    virtual ErrCode Off(const std::string& key) = 0;
+  static std::shared_ptr<WifiDevice> GetInstance(int systemAbilityId,
+                                                 int instId = 0);
+  virtual ErrCode GetLinkedInfo(WifiLinkedInfo &info) = 0;
+  virtual ErrCode IsWifiActive(bool &bActive) = 0;
+  virtual ErrCode IsConnected(bool &isConnected) = 0;
+  virtual ErrCode On(const std::string &key) = 0;
+  virtual ErrCode Off(const std::string &key) = 0;
 };
 } // namespace OHOS::Plugin
 

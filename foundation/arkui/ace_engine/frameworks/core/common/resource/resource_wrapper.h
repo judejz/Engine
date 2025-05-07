@@ -286,7 +286,7 @@ public:
         return themeConstants_->GetResourceIdByName(resName, resType, resId);
     }
 
-    uint32_t GetSymbolByName(const char *name) const
+    uint32_t GetSymbolByName(const char* name) const
     {
         return resourceAdapter_->GetSymbolByName(name);
     }

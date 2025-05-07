@@ -16,6 +16,7 @@
 #include "js_shadow_layer.h"
 
 #include <cstdint>
+
 #include "js_drawing_utils.h"
 
 namespace OHOS::Rosen {
@@ -29,7 +30,7 @@ napi_value JsShadowLayer::Init(napi_env env, napi_value exportObj)
     };
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsShadowLayer::Init failed to define shadowLayer class");
         return nullptr;
@@ -60,7 +61,7 @@ napi_value JsShadowLayer::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsShadowLayer *jsShadowLayer = new JsShadowLayer();
+    JsShadowLayer* jsShadowLayer = new JsShadowLayer();
     status = napi_wrap(env, jsThis, jsShadowLayer, JsShadowLayer::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsShadowLayer;
@@ -86,7 +87,7 @@ JsShadowLayer::~JsShadowLayer()
 
 napi_value JsShadowLayer::Create(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     double blurRadius = 0.0;
@@ -103,7 +104,7 @@ napi_value JsShadowLayer::Create(napi_env env, napi_callback_info info)
 
     double dy = 0.0;
     GET_DOUBLE_PARAM(ARGC_TWO, dy);
-    int32_t argb[ARGC_FOUR] = {0};
+    int32_t argb[ARGC_FOUR] = { 0 };
 
     if (!ConvertFromJsColor(env, argv[ARGC_THREE], argb, ARGC_FOUR)) {
         ROSEN_LOGE("JsPen::SetColor Argv[0] is invalid");

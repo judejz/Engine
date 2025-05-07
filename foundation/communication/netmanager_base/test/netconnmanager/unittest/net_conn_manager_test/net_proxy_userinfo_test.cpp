@@ -28,7 +28,7 @@ namespace {
 constexpr const char *TEST_IPV4_ADDR = "127.0.0.1";
 constexpr const char *PROXY_NAME = "123456789";
 constexpr const int32_t PROXY_NAME_SIZE = 9;
-}
+} // namespace
 using namespace testing::ext;
 
 class NetProxyUserinfoTest : public testing::Test {

@@ -52,12 +52,11 @@ void ImagePaintMethod::UpdateBorderRadius(PaintWrapper* paintWrapper)
     CHECK_NULL_VOID(renderCtx);
     auto borderRadius = renderCtx->GetBorderRadius();
 
-    BorderRadiusArray radiusXY = {
-        PointF(borderRadius->radiusTopLeft->ConvertToPx(), borderRadius->radiusTopLeft->ConvertToPx()),
+    BorderRadiusArray radiusXY = { PointF(borderRadius->radiusTopLeft->ConvertToPx(),
+                                       borderRadius->radiusTopLeft->ConvertToPx()),
         PointF(borderRadius->radiusTopRight->ConvertToPx(), borderRadius->radiusTopRight->ConvertToPx()),
         PointF(borderRadius->radiusBottomLeft->ConvertToPx(), borderRadius->radiusBottomLeft->ConvertToPx()),
-        PointF(borderRadius->radiusBottomRight->ConvertToPx(), borderRadius->radiusBottomRight->ConvertToPx())
-    };
+        PointF(borderRadius->radiusBottomRight->ConvertToPx(), borderRadius->radiusBottomRight->ConvertToPx()) };
 
     // adjust image radius to match border (concentric round rects)
     auto width = renderCtx->GetBorderWidth();

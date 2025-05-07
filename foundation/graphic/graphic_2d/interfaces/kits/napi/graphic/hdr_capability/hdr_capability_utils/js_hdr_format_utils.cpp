@@ -39,5 +39,5 @@ napi_value HDRFormatInit(napi_env env)
     }
     return object;
 }
-}  // namespace HdrCapability
-}  // namespace OHOS
+} // namespace HdrCapability
+} // namespace OHOS

@@ -13,8 +13,10 @@
  * limitations under the License.
  */
 
-#include <fstream>
 #include "js_fontcollection.h"
+
+#include <fstream>
+
 #include "log_wrapper.h"
 #include "napi_async_work.h"
 
@@ -50,7 +52,7 @@ bool ParseContextFilePath(napi_env env, napi_value* argv, std::shared_ptr<FontAr
     }
     return true;
 }
-}
+} // namespace
 
 thread_local napi_ref JsFontCollection::constructor_ = nullptr;
 napi_value JsFontCollection::Constructor(napi_env env, napi_callback_info info)
@@ -63,9 +65,8 @@ napi_value JsFontCollection::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsFontCollection* jsFontCollection = new(std::nothrow) JsFontCollection();
-    status = napi_wrap(env, jsThis, jsFontCollection,
-        JsFontCollection::Destructor, nullptr, nullptr);
+    JsFontCollection* jsFontCollection = new (std::nothrow) JsFontCollection();
+    status = napi_wrap(env, jsThis, jsFontCollection, JsFontCollection::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsFontCollection;
         TEXT_LOGE("failed from napi_wrap");
@@ -182,8 +183,8 @@ std::unique_ptr<Global::Resource::ResourceManager> JsFontCollection::GetResourMa
     return std::unique_ptr<Global::Resource::ResourceManager>(resManager);
 }
 
-bool JsFontCollection::GetResourcePartData(napi_env env, ResourceInfo& info, napi_value paramsNApi,
-    napi_value bundleNameNApi, napi_value moduleNameNApi)
+bool JsFontCollection::GetResourcePartData(
+    napi_env env, ResourceInfo& info, napi_value paramsNApi, napi_value bundleNameNApi, napi_value moduleNameNApi)
 {
     napi_valuetype valueType = napi_undefined;
     bool isArray = false;
@@ -314,7 +315,7 @@ bool JsFontCollection::GetFontFileProperties(const std::string path, const std::
 {
     size_t datalen;
 
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     if (realpath(path.c_str(), tmpPath) == nullptr) {
         return false;
     }
@@ -364,9 +365,8 @@ bool JsFontCollection::GetFontFileProperties(const std::string path, const std::
 napi_value JsFontCollection::OnLoadFont(napi_env env, napi_callback_info info)
 {
     size_t argc = ARGC_TWO;
-    napi_value argv[ARGC_TWO] = {nullptr};
-    if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok ||
-        argc < ARGC_TWO) {
+    napi_value argv[ARGC_TWO] = { nullptr };
+    if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok || argc < ARGC_TWO) {
         return nullptr;
     }
     std::string familyName;
@@ -400,8 +400,8 @@ napi_value JsFontCollection::OnClearCaches(napi_env env, napi_callback_info info
 {
     if (fontcollection_ == nullptr) {
         TEXT_LOGE("JsFontCollection is nullptr");
-        return NapiThrowError(env, TextErrorCode::ERROR_INVALID_PARAM,
-            "JsFontCollection::OnClearCaches fontCollection is nullptr.");
+        return NapiThrowError(
+            env, TextErrorCode::ERROR_INVALID_PARAM, "JsFontCollection::OnClearCaches fontCollection is nullptr.");
     }
     fontcollection_->ClearCaches();
     return NapiGetUndefined(env);
@@ -453,9 +453,9 @@ napi_value JsFontCollection::OnLoadFontAsync(napi_env env, napi_callback_info in
                 napi_invalid_arg, "OnLoadFontAsync executor SpiltAbsoluteFontPath failed",
                 TextErrorCode::ERROR_INVALID_PARAM);
 
-            NAPI_CHECK_ARGS_RETURN_VOID(context, fontCollection->GetFontFileProperties(context->filePath,
-                context->familyName), napi_invalid_arg, "OnLoadFontAsync executor GetFontFileProperties failed",
-                TextErrorCode::ERROR_INVALID_PARAM);
+            NAPI_CHECK_ARGS_RETURN_VOID(context,
+                fontCollection->GetFontFileProperties(context->filePath, context->familyName), napi_invalid_arg,
+                "OnLoadFontAsync executor GetFontFileProperties failed", TextErrorCode::ERROR_INVALID_PARAM);
         } else {
             NAPI_CHECK_ARGS_RETURN_VOID(context, fontCollection->ParseResourcePath(context->familyName, context->info),
                 napi_invalid_arg, "OnLoadFontAsync executor load font failed, path is invalid",
@@ -463,9 +463,7 @@ napi_value JsFontCollection::OnLoadFontAsync(napi_env env, napi_callback_info in
         }
     };
 
-    auto complete = [env](napi_value& output) {
-        output = NapiGetUndefined(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiGetUndefined(env); };
     return NapiAsyncWork::Enqueue(env, context, "OnLoadFontAsync", executor, complete);
 }
 } // namespace OHOS::Rosen

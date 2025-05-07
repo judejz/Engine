@@ -62,8 +62,8 @@ public:
             }
         } else {
             if (onNavBarStateChangeEvent_) {
-                TAG_LOGI(AceLogTag::ACE_NAVIGATION, "Set NavBar Visible State as %{public}s",
-                    isVisible ? "true" : "false");
+                TAG_LOGI(
+                    AceLogTag::ACE_NAVIGATION, "Set NavBar Visible State as %{public}s", isVisible ? "true" : "false");
                 onNavBarStateChangeEvent_(isVisible);
             }
         }

@@ -36,8 +36,6 @@
 #include "core/components_ng/pattern/navigation/navigation_title_util.h"
 #include "core/components_ng/pattern/navigation/title_bar_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -140,8 +138,7 @@ void NavBarTestNg::InitializationParameters(TestParameters& testParameters)
     testParameters.navBarLayoutProperty = navBarNode_->GetLayoutProperty<NavBarLayoutProperty>();
     ASSERT_NE(testParameters.navBarLayoutProperty, nullptr);
     navBarNode_->SetTitleBarNode(titleBarNode_);
-    auto title = FrameNode::GetOrCreateFrameNode(
-        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+    auto title = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<TextPattern>(); });
     ASSERT_NE(title, nullptr);
     titleBarNode_->SetTitle(title);
@@ -517,8 +514,8 @@ HWTEST_F(NavBarTestNg, NarBarPattern002, TestSize.Level1)
     auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto frameNode = AceType::MakeRefPtr<FrameNode>(frameTag, nodeId, AceType::MakeRefPtr<Pattern>());
 
-    auto navigationGroupNode = FrameNode::CreateFrameNode("NavigationGroupNode", 33,
-        AceType::MakeRefPtr<NavigationPattern>());
+    auto navigationGroupNode =
+        FrameNode::CreateFrameNode("NavigationGroupNode", 33, AceType::MakeRefPtr<NavigationPattern>());
     EXPECT_NE(navigationGroupNode, nullptr);
     auto navigationPattern = navigationGroupNode->GetPattern<NavigationPattern>();
     EXPECT_NE(navigationPattern, nullptr);
@@ -950,8 +947,7 @@ HWTEST_F(NavBarTestNg, NavBarNode006, TestSize.Level1)
  */
 HWTEST_F(NavBarTestNg, NavBarPattern012, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
@@ -967,8 +963,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern012, TestSize.Level1)
  */
 HWTEST_F(NavBarTestNg, NavBarPattern013, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
@@ -985,8 +980,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern013, TestSize.Level1)
 HWTEST_F(NavBarTestNg, NavBarPattern014, TestSize.Level1)
 {
     float offset = 0.001;
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
@@ -1003,8 +997,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern014, TestSize.Level1)
 HWTEST_F(NavBarTestNg, NavBarPattern015, TestSize.Level1)
 {
     float offset = 0.001;
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
@@ -1020,8 +1013,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern015, TestSize.Level1)
  */
 HWTEST_F(NavBarTestNg, NavBarPattern016, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
@@ -1037,8 +1029,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern016, TestSize.Level1)
  */
 HWTEST_F(NavBarTestNg, NavBarPattern017, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
@@ -1062,8 +1053,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern018, TestSize.Level1)
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
 
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     navBarNode->SetNavBarContentNode(frameNode);
 
@@ -1089,8 +1079,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern019, TestSize.Level1)
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
 
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
 
     auto navBarLayoutProperty = navBarNode->GetLayoutProperty<NavBarLayoutProperty>();
@@ -1115,8 +1104,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern020, TestSize.Level1)
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
 
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
 
     auto navBarLayoutProperty = navBarNode->GetLayoutProperty<NavBarLayoutProperty>();
@@ -1132,16 +1120,15 @@ HWTEST_F(NavBarTestNg, NavBarPattern020, TestSize.Level1)
  */
 HWTEST_F(NavBarTestNg, NavBarPattern021, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<NavBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto navBarPattern = frameNode->GetPattern<NavBarPattern>();
     EXPECT_NE(navBarPattern, nullptr);
     navBarPattern->isHideTitlebar_ = true;
     navBarPattern->titleMode_ = NavigationTitleMode::MINI;
 
-    auto navigationGroupNode = FrameNode::CreateFrameNode("NavigationGroupNode", 33,
-        AceType::MakeRefPtr<NavigationPattern>());
+    auto navigationGroupNode =
+        FrameNode::CreateFrameNode("NavigationGroupNode", 33, AceType::MakeRefPtr<NavigationPattern>());
     EXPECT_NE(navigationGroupNode, nullptr);
     auto navigationPattern = navigationGroupNode->GetPattern<NavigationPattern>();
     EXPECT_NE(navigationPattern, nullptr);
@@ -1165,17 +1152,17 @@ HWTEST_F(NavBarTestNg, NavBarPattern022, TestSize.Level1)
     ASSERT_NE(navBarNode, nullptr);
     auto navBarpattern = navBarNode->GetPattern<NavBarPattern>();
     ASSERT_NE(navBarpattern, nullptr);
- 
+
     auto navBarLayoutProperty = navBarNode->GetLayoutProperty<NavBarLayoutProperty>();
     EXPECT_NE(navBarLayoutProperty, nullptr);
-    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-    .edges = SAFE_AREA_TYPE_NONE});
+    auto opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     EXPECT_EQ(opts.type, SAFE_AREA_TYPE_NONE);
     EXPECT_EQ(opts.edges, SAFE_AREA_TYPE_NONE);
- 
+
     navBarLayoutProperty->UpdateIgnoreLayoutSafeArea({ .type = SAFE_AREA_TYPE_SYSTEM, .edges = SAFE_AREA_EDGE_ALL });
-    opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue({.type = SAFE_AREA_TYPE_NONE,
-        .edges = SAFE_AREA_TYPE_NONE});
+    opts = navBarLayoutProperty->GetIgnoreLayoutSafeAreaValue(
+        { .type = SAFE_AREA_TYPE_NONE, .edges = SAFE_AREA_TYPE_NONE });
     EXPECT_EQ(opts.type, SAFE_AREA_TYPE_SYSTEM);
     EXPECT_EQ(opts.edges, SAFE_AREA_EDGE_ALL);
 }
@@ -1202,8 +1189,7 @@ HWTEST_F(NavBarTestNg, NavBarPattern023, TestSize.Level1)
     ASSERT_NE(navGeometryNode, nullptr);
     navGeometryNode->SetFrameSize(size);
     auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto toolBarNode = AceType::MakeRefPtr<FrameNode>(
-        FRAME_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<Pattern>());
+    auto toolBarNode = AceType::MakeRefPtr<FrameNode>(FRAME_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<Pattern>());
     ASSERT_NE(toolBarNode, nullptr);
     navBarNode_->SetToolBarNode(toolBarNode);
     auto menuNode = FrameNode::GetOrCreateFrameNode(V2::MENU_ETS_TAG, nodeId,
@@ -1211,17 +1197,15 @@ HWTEST_F(NavBarTestNg, NavBarPattern023, TestSize.Level1)
     ASSERT_NE(menuNode, nullptr);
     titleBarNode_->SetMenu(menuNode);
     navBarNode_->SetMenu(menuNode);
-    auto buttonNode = AceType::MakeRefPtr<FrameNode>(
-        FRAME_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<Pattern>());
+    auto buttonNode = AceType::MakeRefPtr<FrameNode>(FRAME_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<Pattern>());
     ASSERT_NE(buttonNode, nullptr);
     buttonNode->MountToParent(menuNode);
-    auto barItemNode = AceType::MakeRefPtr<BarItemNode>(
-        FRAME_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<BarItemPattern>());
+    auto barItemNode =
+        AceType::MakeRefPtr<BarItemNode>(FRAME_ITEM_ETS_TAG, nodeId, AceType::MakeRefPtr<BarItemPattern>());
     ASSERT_NE(barItemNode, nullptr);
     barItemNode->MountToParent(buttonNode);
     barItemNode->SetIsMoreItemNode(true);
-    auto imageNode = FrameNode::CreateFrameNode(
-        V2::IMAGE_ETS_TAG, nodeId, AceType::MakeRefPtr<ImagePattern>());
+    auto imageNode = FrameNode::CreateFrameNode(V2::IMAGE_ETS_TAG, nodeId, AceType::MakeRefPtr<ImagePattern>());
     imageNode->MarkModifyDone();
     barItemNode->SetIconNode(imageNode);
     barItemNode->AddChild(imageNode);

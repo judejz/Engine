@@ -31,268 +31,277 @@
 
 namespace DistributedDB {
 enum SyncDirectionFlag {
-    SEND = 0,
-    RECEIVE = 1,
+  SEND = 0,
+  RECEIVE = 1,
 };
 struct TaskParam {
-    uint32_t timeout = 0;
+  uint32_t timeout = 0;
 };
 class ISyncStateMachine;
 
 class SyncTaskContext : public ISyncTaskContext {
 public:
-    SyncTaskContext();
+  SyncTaskContext();
 
-    // Add a sync task target to the queue
-    int AddSyncTarget(ISyncTarget *target) override;
+  // Add a sync task target to the queue
+  int AddSyncTarget(ISyncTarget *target) override;
 
-    // Set the status of this task
-    void SetOperationStatus(int status) override;
+  // Set the status of this task
+  void SetOperationStatus(int status) override;
 
-    // Clear context data
-    void Clear() override;
+  // Clear context data
+  void Clear() override;
 
-    // remove a sync target by syncId
-    int RemoveSyncOperation(int syncId) override;
+  // remove a sync target by syncId
+  int RemoveSyncOperation(int syncId) override;
 
-    // If the requestTargetQueue is empty
-    bool IsTargetQueueEmpty() const override;
+  // If the requestTargetQueue is empty
+  bool IsTargetQueueEmpty() const override;
 
-    // Get the status of this task
-    int GetOperationStatus() const override;
+  // Get the status of this task
+  int GetOperationStatus() const override;
 
-    // Set the mode of this task
-    void SetMode(int mode) override;
+  // Set the mode of this task
+  void SetMode(int mode) override;
 
-    // Get the mode of this task
-    int GetMode() const override;
+  // Get the mode of this task
+  int GetMode() const override;
 
-    // Move to next target to sync
-    void MoveToNextTarget() override;
+  // Move to next target to sync
+  void MoveToNextTarget() override;
 
-    int GetNextTarget() override;
+  int GetNextTarget() override;
 
-    // Get the current task syncId
-    uint32_t GetSyncId() const override;
+  // Get the current task syncId
+  uint32_t GetSyncId() const override;
 
-    // Get the current task deviceId.
-    std::string GetDeviceId() const override;
+  // Get the current task deviceId.
+  std::string GetDeviceId() const override;
 
-    // Set the sync task queue exec status
-    void SetTaskExecStatus(int status) override;
+  // Set the sync task queue exec status
+  void SetTaskExecStatus(int status) override;
 
-    // Get the sync task queue exec status
-    int GetTaskExecStatus() const override;
+  // Get the sync task queue exec status
+  int GetTaskExecStatus() const override;
 
-    // Return if now is doing auto sync
-    bool IsAutoSync() const override;
+  // Return if now is doing auto sync
+  bool IsAutoSync() const override;
 
-    // Set a Timer used for timeout
-    int StartTimer() override;
+  // Set a Timer used for timeout
+  int StartTimer() override;
 
-    // delete timer
-    void StopTimer() override;
+  // delete timer
+  void StopTimer() override;
 
-    // modify timer
-    int ModifyTimer(int milliSeconds) override;
+  // modify timer
+  int ModifyTimer(int milliSeconds) override;
 
-    // Set a RetryTime for the sync task
-    void SetRetryTime(int retryTime) override;
+  // Set a RetryTime for the sync task
+  void SetRetryTime(int retryTime) override;
 
-    // Get a RetryTime for the sync task
-    int GetRetryTime() const override;
+  // Get a RetryTime for the sync task
+  int GetRetryTime() const override;
 
-    // Set Retry status for the sync task
-    void SetRetryStatus(int isNeedRetry) override;
+  // Set Retry status for the sync task
+  void SetRetryStatus(int isNeedRetry) override;
 
-    // Get Retry status for the sync task
-    int GetRetryStatus() const override;
+  // Get Retry status for the sync task
+  int GetRetryStatus() const override;
 
-    TimerId GetTimerId() const override;
+  TimerId GetTimerId() const override;
 
-    // Inc the current message sequenceId
-    void IncSequenceId() override;
+  // Inc the current message sequenceId
+  void IncSequenceId() override;
 
-    // Get the current initiactive sync session id
-    uint32_t GetRequestSessionId() const override;
+  // Get the current initiactive sync session id
+  uint32_t GetRequestSessionId() const override;
 
-    // Get the current message sequence id
-    uint32_t GetSequenceId() const override;
+  // Get the current message sequence id
+  uint32_t GetSequenceId() const override;
 
-    void ReSetSequenceId() override;
+  void ReSetSequenceId() override;
 
-    void IncPacketId();
+  void IncPacketId();
 
-    uint64_t GetPacketId() const;
+  uint64_t GetPacketId() const;
 
-    // Get the current watch timeout time
-    int GetTimeoutTime() const override;
+  // Get the current watch timeout time
+  int GetTimeoutTime() const override;
 
-    void SetTimeoutCallback(const TimerAction &timeOutCallback) override;
+  void SetTimeoutCallback(const TimerAction &timeOutCallback) override;
 
-    // Start the sync state machine
-    int StartStateMachine() override;
+  // Start the sync state machine
+  int StartStateMachine() override;
 
-    // Set the timeoffset with the remote device
-    void SetTimeOffset(TimeOffset offset) override;
+  // Set the timeoffset with the remote device
+  void SetTimeOffset(TimeOffset offset) override;
 
-    // Get the timeoffset with the remote device
-    TimeOffset GetTimeOffset() const override;
+  // Get the timeoffset with the remote device
+  TimeOffset GetTimeOffset() const override;
 
-    // Used for sync message callback
-    int ReceiveMessageCallback(Message *inMsg) override;
+  // Used for sync message callback
+  int ReceiveMessageCallback(Message *inMsg) override;
 
-    // used to register a callback, called when new SyncTarget added
-    void RegOnSyncTask(const std::function<int(void)> &callback) override;
+  // used to register a callback, called when new SyncTarget added
+  void RegOnSyncTask(const std::function<int(void)> &callback) override;
 
-    // When schedule a new task, should call this function to inc usedcount
-    int IncUsedCount() override;
+  // When schedule a new task, should call this function to inc usedcount
+  int IncUsedCount() override;
 
-    // When schedule task exit, should call this function to dec usedcount
-    void SafeExit() override;
+  // When schedule task exit, should call this function to dec usedcount
+  void SafeExit() override;
 
-    // Get current local time from TimeHelper
-    Timestamp GetCurrentLocalTime() const override;
+  // Get current local time from TimeHelper
+  Timestamp GetCurrentLocalTime() const override;
 
-    // Set the remount software version num
-    void SetRemoteSoftwareVersion(uint32_t version) override;
+  // Set the remount software version num
+  void SetRemoteSoftwareVersion(uint32_t version) override;
 
-    // Get the remount software version num
-    uint32_t GetRemoteSoftwareVersion() const override;
+  // Get the remount software version num
+  uint32_t GetRemoteSoftwareVersion() const override;
 
-    // Get the remount software version id, when called GetRemoteSoftwareVersion this id will be increase.
-    // Used to check if the version num is is overdue
-    uint64_t GetRemoteSoftwareVersionId() const override;
+  // Get the remount software version id, when called GetRemoteSoftwareVersion
+  // this id will be increase. Used to check if the version num is is overdue
+  uint64_t GetRemoteSoftwareVersionId() const override;
 
-    // Judge if the communicator is normal
-    bool IsCommNormal() const override;
+  // Judge if the communicator is normal
+  bool IsCommNormal() const override;
 
-    void ClearSyncOperation() override;
+  void ClearSyncOperation() override;
 
-    // If ability sync request set version, need call this function.
-    // Should be called with ObjLock
-    virtual void Abort(int status);
+  // If ability sync request set version, need call this function.
+  // Should be called with ObjLock
+  virtual void Abort(int status);
 
-    // Used in send msg, as execution is asynchronous, should use this function to handle result.
-    static void CommErrHandlerFunc(int errCode, ISyncTaskContext *context, int32_t sessionId);
+  // Used in send msg, as execution is asynchronous, should use this function to
+  // handle result.
+  static void CommErrHandlerFunc(int errCode, ISyncTaskContext *context,
+                                 int32_t sessionId);
 
-    int GetTaskErrCode() const override;
+  int GetTaskErrCode() const override;
 
-    void SetTaskErrCode(int errCode) override;
+  void SetTaskErrCode(int errCode) override;
 
-    bool IsSyncTaskNeedRetry() const override;
+  bool IsSyncTaskNeedRetry() const override;
 
-    void SetSyncRetry(bool isRetry) override;
+  void SetSyncRetry(bool isRetry) override;
 
-    int GetSyncRetryTimes() const override;
+  int GetSyncRetryTimes() const override;
 
-    int GetSyncRetryTimeout(int retryTime) const override;
+  int GetSyncRetryTimeout(int retryTime) const override;
 
-    void ClearAllSyncTask() override;
+  void ClearAllSyncTask() override;
 
-    bool IsAutoLiftWaterMark() const override;
+  bool IsAutoLiftWaterMark() const override;
 
-    void IncNegotiationCount() override;
+  void IncNegotiationCount() override;
 
-    // check if need trigger query auto sync and get query from inMsg
-    bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) override;
+  // check if need trigger query auto sync and get query from inMsg
+  bool IsNeedTriggerQueryAutoSync(Message *inMsg,
+                                  QuerySyncObject &query) override;
 
-    bool IsAutoSubscribe() const override;
+  bool IsAutoSubscribe() const override;
 
-    bool IsCurrentSyncTaskCanBeSkipped() const override;
+  bool IsCurrentSyncTaskCanBeSkipped() const override;
 
-    virtual void ResetLastPushTaskStatus();
+  virtual void ResetLastPushTaskStatus();
 
-    void SchemaChange() override;
+  void SchemaChange() override;
 
-    void Dump(int fd) override;
+  void Dump(int fd) override;
 
-    void AbortMachineIfNeed(uint32_t syncId) override;
+  void AbortMachineIfNeed(uint32_t syncId) override;
 
-    bool IsSchemaCompatible() const override;
+  bool IsSchemaCompatible() const override;
 
-    void SetDbAbility(DbAbility &remoteDbAbility) override;
+  void SetDbAbility(DbAbility &remoteDbAbility) override;
 
-    void TimeChange() override;
+  void TimeChange() override;
 
-    int32_t GetResponseTaskCount() override;
+  int32_t GetResponseTaskCount() override;
+
 protected:
-    const static int KILL_WAIT_SECONDS = INT32_MAX;
+  const static int KILL_WAIT_SECONDS = INT32_MAX;
 
-    ~SyncTaskContext() override;
+  ~SyncTaskContext() override;
 
-    virtual int TimeOut(TimerId id);
+  virtual int TimeOut(TimerId id);
 
-    virtual void CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam);
+  virtual void CopyTargetData(const ISyncTarget *target,
+                              const TaskParam &taskParam);
 
-    void CommErrHandlerFuncInner(int errCode, uint32_t sessionId);
+  void CommErrHandlerFuncInner(int errCode, uint32_t sessionId);
 
-    void KillWait();
+  void KillWait();
 
-    void ClearSyncTarget();
+  void ClearSyncTarget();
 
-    void CancelCurrentSyncRetryIfNeed(int newTargetMode, uint32_t syncId);
+  void CancelCurrentSyncRetryIfNeed(int newTargetMode, uint32_t syncId);
 
-    virtual void SaveLastPushTaskExecStatus(int finalStatus);
+  virtual void SaveLastPushTaskExecStatus(int finalStatus);
 
-    int RunPermissionCheck(uint8_t flag) const;
+  int RunPermissionCheck(uint8_t flag) const;
 
-    SyncOperation *GetAndIncSyncOperation() const;
+  SyncOperation *GetAndIncSyncOperation() const;
 
-    uint32_t GenerateRequestSessionId();
+  uint32_t GenerateRequestSessionId();
 
-    static uint8_t GetPermissionCheckFlag(bool isAutoSync, int syncMode);
+  static uint8_t GetPermissionCheckFlag(bool isAutoSync, int syncMode);
 
-    mutable std::mutex targetQueueLock_;
-    std::list<ISyncTarget *> requestTargetQueue_;
-    std::list<ISyncTarget *> responseTargetQueue_;
-    SyncOperation *syncOperation_;
-    mutable std::mutex operationLock_;
-    volatile uint32_t syncId_;
-    volatile int mode_;
-    volatile bool isAutoSync_;
-    volatile int status_;
-    volatile int taskExecStatus_;
-    std::string deviceId_;
-    std::string syncActionName_;
-    ISyncInterface *syncInterface_;
-    ICommunicator *communicator_;
-    ISyncStateMachine *stateMachine_;
-    TimeOffset timeOffset_ = 0;
-    volatile int retryTime_ = 0;
-    volatile int isNeedRetry_ = SyncTaskContext::NO_NEED_RETRY;
-    volatile uint32_t requestSessionId_ = 0;
-    volatile uint32_t lastRequestSessionId_ = 0;
-    volatile uint32_t sequenceId_ = 1;
-    std::function<int(void)> onSyncTaskAdd_;
+  mutable std::mutex targetQueueLock_;
+  std::list<ISyncTarget *> requestTargetQueue_;
+  std::list<ISyncTarget *> responseTargetQueue_;
+  SyncOperation *syncOperation_;
+  mutable std::mutex operationLock_;
+  volatile uint32_t syncId_;
+  volatile int mode_;
+  volatile bool isAutoSync_;
+  volatile int status_;
+  volatile int taskExecStatus_;
+  std::string deviceId_;
+  std::string syncActionName_;
+  ISyncInterface *syncInterface_;
+  ICommunicator *communicator_;
+  ISyncStateMachine *stateMachine_;
+  TimeOffset timeOffset_ = 0;
+  volatile int retryTime_ = 0;
+  volatile int isNeedRetry_ = SyncTaskContext::NO_NEED_RETRY;
+  volatile uint32_t requestSessionId_ = 0;
+  volatile uint32_t lastRequestSessionId_ = 0;
+  volatile uint32_t sequenceId_ = 1;
+  std::function<int(void)> onSyncTaskAdd_;
 
-    // for safe exit
-    std::condition_variable safeKill_;
-    volatile int usedCount_ = 0;
+  // for safe exit
+  std::condition_variable safeKill_;
+  volatile int usedCount_ = 0;
 
-    // for timeout callback
-    std::mutex timerLock_;
-    TimerId timerId_ = 0;
-    int timeout_ = 1000; // 1000ms
-    TimerAction timeOutCallback_;
-    std::unique_ptr<TimeHelper> timeHelper_;
+  // for timeout callback
+  std::mutex timerLock_;
+  TimerId timerId_ = 0;
+  int timeout_ = 1000; // 1000ms
+  TimerAction timeOutCallback_;
+  std::unique_ptr<TimeHelper> timeHelper_;
 
-    // for version sync
-    mutable std::mutex remoteSoftwareVersionLock_;
-    volatile uint32_t remoteSoftwareVersion_;
-    volatile uint64_t remoteSoftwareVersionId_; // Check if the remoteSoftwareVersion_ is is overdue
+  // for version sync
+  mutable std::mutex remoteSoftwareVersionLock_;
+  volatile uint32_t remoteSoftwareVersion_;
+  volatile uint64_t
+      remoteSoftwareVersionId_; // Check if the remoteSoftwareVersion_ is is
+                                // overdue
 
-    volatile bool isCommNormal_;
-    volatile int taskErrCode_;
-    volatile uint64_t packetId_ = 0; // used for assignment to reSendMap_.ReSendInfo.packetId in 103 version or above
-    volatile bool syncTaskRetryStatus_;
-    volatile bool isSyncRetry_;
-    volatile uint32_t negotiationCount_;
-    volatile bool isAutoSubscribe_;
+  volatile bool isCommNormal_;
+  volatile int taskErrCode_;
+  volatile uint64_t packetId_ =
+      0; // used for assignment to reSendMap_.ReSendInfo.packetId in 103 version
+         // or above
+  volatile bool syncTaskRetryStatus_;
+  volatile bool isSyncRetry_;
+  volatile uint32_t negotiationCount_;
+  volatile bool isAutoSubscribe_;
 
-    // For global ISyncTaskContext Set, used by CommErrCallback.
-    static std::mutex synTaskContextSetLock_;
-    static std::set<ISyncTaskContext *> synTaskContextSet_;
+  // For global ISyncTaskContext Set, used by CommErrCallback.
+  static std::mutex synTaskContextSetLock_;
+  static std::set<ISyncTaskContext *> synTaskContextSet_;
 };
 } // namespace DistributedDB
 

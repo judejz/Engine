@@ -30,13 +30,13 @@
 #include "core/accessibility/js_inspector/inspect_grid_column.h"
 #include "core/accessibility/js_inspector/inspect_grid_container.h"
 #include "core/accessibility/js_inspector/inspect_grid_row.h"
-#include "core/accessibility/js_inspector/inspect_image_animator.h"
 #include "core/accessibility/js_inspector/inspect_image.h"
+#include "core/accessibility/js_inspector/inspect_image_animator.h"
 #include "core/accessibility/js_inspector/inspect_input.h"
 #include "core/accessibility/js_inspector/inspect_label.h"
-#include "core/accessibility/js_inspector/inspect_list_item_group.h"
-#include "core/accessibility/js_inspector/inspect_list_item.h"
 #include "core/accessibility/js_inspector/inspect_list.h"
+#include "core/accessibility/js_inspector/inspect_list_item.h"
+#include "core/accessibility/js_inspector/inspect_list_item_group.h"
 #include "core/accessibility/js_inspector/inspect_marquee.h"
 #include "core/accessibility/js_inspector/inspect_menu.h"
 #include "core/accessibility/js_inspector/inspect_navigation_bar.h"
@@ -56,8 +56,8 @@
 #include "core/accessibility/js_inspector/inspect_slider.h"
 #include "core/accessibility/js_inspector/inspect_span.h"
 #include "core/accessibility/js_inspector/inspect_stack.h"
-#include "core/accessibility/js_inspector/inspect_stepper_item.h"
 #include "core/accessibility/js_inspector/inspect_stepper.h"
+#include "core/accessibility/js_inspector/inspect_stepper_item.h"
 #include "core/accessibility/js_inspector/inspect_swiper.h"
 #include "core/accessibility/js_inspector/inspect_switch.h"
 #include "core/accessibility/js_inspector/inspect_tab_bar.h"
@@ -66,8 +66,8 @@
 #include "core/accessibility/js_inspector/inspect_text.h"
 #include "core/accessibility/js_inspector/inspect_textarea.h"
 #include "core/accessibility/js_inspector/inspect_toggle.h"
-#include "core/accessibility/js_inspector/inspect_toolbar_item.h"
 #include "core/accessibility/js_inspector/inspect_toolbar.h"
+#include "core/accessibility/js_inspector/inspect_toolbar_item.h"
 #include "core/accessibility/js_inspector/inspect_video.h"
 
 using namespace testing;
@@ -76,7 +76,7 @@ namespace OHOS::Ace::Framework {
 namespace {
 constexpr char INSPECTOR_ATTRS[] = "$attrs";
 constexpr char INSPECTOR_STYLES[] = "$styles";
-}
+} // namespace
 class JSInspectorTest : public testing::Test {
 public:
     static void SetUpTestSuite() {};

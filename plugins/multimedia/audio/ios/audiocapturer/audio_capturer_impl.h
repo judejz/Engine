@@ -16,15 +16,17 @@
 #ifndef AUDIO_CAPTURER_IMPL_H
 #define AUDIO_CAPTURER_IMPL_H
 
-#include "napi_audio_capturer_read_data_callback.h"
 #include "audio_capturer.h"
 #include "audio_info.h"
+#include "napi_audio_capturer_read_data_callback.h"
 #import <AVFoundation/AVFoundation.h>
 #import <AudioToolbox/AudioToolbox.h>
 
 @interface AudioCapturerImpl : NSObject
-- (bool)initWithSampleRate:(const OHOS::AudioStandard::AudioCapturerOptions)capturerOptions;
-- (int32_t)getCapturerInfo:(OHOS::AudioStandard::AudioCapturerInfo &)capturerInfo;
+- (bool)initWithSampleRate:
+    (const OHOS::AudioStandard::AudioCapturerOptions)capturerOptions;
+- (int32_t)getCapturerInfo:
+    (OHOS::AudioStandard::AudioCapturerInfo &)capturerInfo;
 - (int32_t)getStreamInfo:(OHOS::AudioStandard::AudioStreamInfo &)streamInfo;
 - (const OHOS::AudioStandard::CapturerState)getStatus;
 - (bool)start;
@@ -36,16 +38,25 @@
 - (bool)getAudioTime:(OHOS::AudioStandard::Timestamp &)timestamp;
 - (int32_t)getAudioStreamId:(uint32_t &)sessionID;
 - (int32_t)getCurrentInputDevices:(OHOS::AudioStandard::DeviceInfo &)deviceInfo;
-- (int32_t)getCurrentCapturerChangeInfo:(OHOS::AudioStandard::AudioCapturerChangeInfo &)changeInfo;
-- (int32_t)setCapturerReadCallback:(const std::shared_ptr<OHOS::AudioStandard::AudioCapturerReadCallback> &)callback;
-- (int32_t)setCapturerCallback:(const std::shared_ptr<OHOS::AudioStandard::AudioCapturerCallback> &)callback;
+- (int32_t)getCurrentCapturerChangeInfo:
+    (OHOS::AudioStandard::AudioCapturerChangeInfo &)changeInfo;
+- (int32_t)setCapturerReadCallback:
+    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerReadCallback> &)
+        callback;
+- (int32_t)setCapturerCallback:
+    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerCallback> &)
+        callback;
 - (int32_t)setAudioCapturerDeviceChangeCallback:
-    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerDeviceChangeCallback> &)callback;
+    (const std::shared_ptr<
+        OHOS::AudioStandard::AudioCapturerDeviceChangeCallback> &)callback;
 - (int32_t)removeAudioCapturerDeviceChangeCallback:
-    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerDeviceChangeCallback> &)callback;
+    (const std::shared_ptr<
+        OHOS::AudioStandard::AudioCapturerDeviceChangeCallback> &)callback;
 - (int32_t)setAudioCapturerInfoChangeCallback:
-    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerInfoChangeCallback> &)callback;
+    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerInfoChangeCallback>
+         &)callback;
 - (int32_t)removeAudioCapturerInfoChangeCallback:
-    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerInfoChangeCallback> &)callback;
+    (const std::shared_ptr<OHOS::AudioStandard::AudioCapturerInfoChangeCallback>
+         &)callback;
 @end
 #endif // AUDIO_CAOTURER_IMPL_H

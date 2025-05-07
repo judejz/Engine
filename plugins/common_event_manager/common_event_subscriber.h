@@ -23,14 +23,14 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventSubscriber {
 public:
-    CommonEventSubscriber();
-    explicit CommonEventSubscriber(const CommonEventSubscribeInfo& subscribeInfo);
-    virtual ~CommonEventSubscriber();
-    virtual void OnReceiveEvent(const CommonEventData& data) = 0;
-    const CommonEventSubscribeInfo& GetSubscribeInfo() const;
+  CommonEventSubscriber();
+  explicit CommonEventSubscriber(const CommonEventSubscribeInfo &subscribeInfo);
+  virtual ~CommonEventSubscriber();
+  virtual void OnReceiveEvent(const CommonEventData &data) = 0;
+  const CommonEventSubscribeInfo &GetSubscribeInfo() const;
 
 private:
-    CommonEventSubscribeInfo subscribeInfo_;
+  CommonEventSubscribeInfo subscribeInfo_;
 };
 } // namespace Plugin
 } // namespace OHOS

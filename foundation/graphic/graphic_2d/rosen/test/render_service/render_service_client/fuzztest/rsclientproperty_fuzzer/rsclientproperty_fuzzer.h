@@ -16,12 +16,12 @@
 #ifndef RSCLIENTPROPERTY_FUZZER_H
 #define RSCLIENTPROPERTY_FUZZER_H
 
-#include <cstdint>
-#include <unistd.h>
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "rsclientproperty_fuzzer"
 

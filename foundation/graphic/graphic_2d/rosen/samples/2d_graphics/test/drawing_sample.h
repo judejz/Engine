@@ -16,10 +16,9 @@
 #ifndef DRAWING_SAMPLE_H
 #define DRAWING_SAMPLE_H
 
+#include <event_handler.h>
 #include <iostream>
 #include <string>
-
-#include <event_handler.h>
 #include <surface.h>
 
 #include "hdi_backend.h"
@@ -45,6 +44,7 @@ public:
         drawFuncMap_.swap(testFuncMap);
         return *this;
     }
+
 private:
     uint32_t freq_ = 30;
     uint32_t currScreenId_ = 0;
@@ -78,8 +78,7 @@ private:
     uint32_t CreatePhysicalScreen();
 
     static void OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data);
-    static void OnPrepareCompleted(
-        sptr<Surface> &surface, const struct PrepareCompleteParam& param, void* data);
+    static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -17,57 +17,68 @@
 #define DB_STATUS_ADAPTER_H
 
 #include "db_info_handle.h"
-#include <mutex>
 #include "macro_utils.h"
+#include <mutex>
 
 namespace DistributedDB {
-using RemoteDBChangeCallback = std::function<void(const std::string &devInfo, const std::vector<DBInfo> &dbInfos)>;
+using RemoteDBChangeCallback = std::function<void(
+    const std::string &devInfo, const std::vector<DBInfo> &dbInfos)>;
 using LocalDBChangeCallback = std::function<void(void)>;
-using RemoteSupportChangeCallback = std::function<void(const std::string &devInfo)>;
+using RemoteSupportChangeCallback =
+    std::function<void(const std::string &devInfo)>;
 class DBStatusAdapter {
 public:
-    DBStatusAdapter();
-    ~DBStatusAdapter() = default;
-    DISABLE_COPY_ASSIGN_MOVE(DBStatusAdapter);
+  DBStatusAdapter();
+  ~DBStatusAdapter() = default;
+  DISABLE_COPY_ASSIGN_MOVE(DBStatusAdapter);
 
-    void SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &dbInfoHandle);
-    bool IsSupport(const std::string &devInfo);
-    int GetLocalDBInfos(std::vector<DBInfo> &dbInfos);
-    void SetDBStatusChangeCallback(const RemoteDBChangeCallback &remote, const LocalDBChangeCallback &local,
-        const RemoteSupportChangeCallback &supportCallback);
-    void NotifyDBInfos(const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos);
-    void TargetOffline(const std::string &device);
-    bool IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &devInfo);
-    void SetRemoteOptimizeCommunication(const std::string &dev, bool optimize);
-    bool IsSendLabelExchange();
+  void SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &dbInfoHandle);
+  bool IsSupport(const std::string &devInfo);
+  int GetLocalDBInfos(std::vector<DBInfo> &dbInfos);
+  void
+  SetDBStatusChangeCallback(const RemoteDBChangeCallback &remote,
+                            const LocalDBChangeCallback &local,
+                            const RemoteSupportChangeCallback &supportCallback);
+  void NotifyDBInfos(const DeviceInfos &devInfos,
+                     const std::vector<DBInfo> &dbInfos);
+  void TargetOffline(const std::string &device);
+  bool IsNeedAutoSync(const std::string &userId, const std::string &appId,
+                      const std::string &storeId, const std::string &devInfo);
+  void SetRemoteOptimizeCommunication(const std::string &dev, bool optimize);
+  bool IsSendLabelExchange();
+
 private:
-    std::shared_ptr<DBInfoHandle> GetDBInfoHandle() const;
-    bool LoadIntoCache(bool isLocal, const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos);
-    void ClearAllCache();
-    void NotifyRemoteOffline();
+  std::shared_ptr<DBInfoHandle> GetDBInfoHandle() const;
+  bool LoadIntoCache(bool isLocal, const DeviceInfos &devInfos,
+                     const std::vector<DBInfo> &dbInfos);
+  void ClearAllCache();
+  void NotifyRemoteOffline();
 
-    static int GetLocalDeviceId(std::string &deviceId);
-    static bool IsLocalDeviceId(const std::string &deviceId);
-    static bool MergeDBInfos(const std::vector<DBInfo> &srcDbInfos, std::vector<DBInfo> &dstDbInfos);
-    mutable std::mutex handleMutex_;
-    std::shared_ptr<DBInfoHandle> dbInfoHandle_ = nullptr;
+  static int GetLocalDeviceId(std::string &deviceId);
+  static bool IsLocalDeviceId(const std::string &deviceId);
+  static bool MergeDBInfos(const std::vector<DBInfo> &srcDbInfos,
+                           std::vector<DBInfo> &dstDbInfos);
+  mutable std::mutex handleMutex_;
+  std::shared_ptr<DBInfoHandle> dbInfoHandle_ = nullptr;
 
-    mutable std::mutex callbackMutex_;
-    RemoteDBChangeCallback remoteCallback_;
-    LocalDBChangeCallback localCallback_;
-    RemoteSupportChangeCallback supportCallback_;
+  mutable std::mutex callbackMutex_;
+  RemoteDBChangeCallback remoteCallback_;
+  LocalDBChangeCallback localCallback_;
+  RemoteSupportChangeCallback supportCallback_;
 
-    mutable std::mutex localInfoMutex_;
-    std::vector<DBInfo> localDBInfos_;
+  mutable std::mutex localInfoMutex_;
+  std::vector<DBInfo> localDBInfos_;
 
-    mutable std::mutex remoteInfoMutex_;
-    std::map<std::string, std::vector<DBInfo>> remoteDBInfos_; // key: device uuid, value: all db which has notified
+  mutable std::mutex remoteInfoMutex_;
+  std::map<std::string, std::vector<DBInfo>>
+      remoteDBInfos_; // key: device uuid, value: all db which has notified
 
-    mutable std::mutex supportMutex_;
-    bool localSendLabelExchange_;
-    bool cacheLocalSendLabelExchange_;
-    std::map<std::string, bool> remoteOptimizeInfo_; // key: device uuid, value: is support notified by user
+  mutable std::mutex supportMutex_;
+  bool localSendLabelExchange_;
+  bool cacheLocalSendLabelExchange_;
+  std::map<std::string, bool>
+      remoteOptimizeInfo_; // key: device uuid, value: is support notified by
+                           // user
 };
-}
+} // namespace DistributedDB
 #endif // DB_STATUS_ADAPTER_H

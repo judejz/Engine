@@ -22,8 +22,7 @@ void RosenRenderParticle::UpdateDisturbance(
     return;
 }
 
-void RosenRenderParticle::updateEmitterPosition(
-    const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props)
+void RosenRenderParticle::updateEmitterPosition(const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props)
 {
     return;
 }

@@ -16,12 +16,12 @@
 #include "bridge/declarative_frontend/jsview/js_menu_item.h"
 
 #include "base/log/ace_scoring_log.h"
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_menu_item_theme.h"
 #include "bridge/declarative_frontend/jsview/models/menu_item_model_impl.h"
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model_ng.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_menu_item_theme.h"
 #include "core/components_ng/pattern/symbol/symbol_source_info.h"
 
 namespace OHOS::Ace {

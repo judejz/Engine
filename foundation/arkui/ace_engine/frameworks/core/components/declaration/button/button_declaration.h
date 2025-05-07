@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_BUTTON_BUTTON_DECLARATION_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_BUTTON_BUTTON_DECLARATION_H
 
+#include "frameworks/bridge/common/dom/dom_type.h"
 #include "frameworks/core/components/declaration/button/button_progress_controller.h"
 #include "frameworks/core/components/declaration/common/declaration.h"
-#include "frameworks/bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace {
 

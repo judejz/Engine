@@ -51,8 +51,7 @@ public:
     virtual void SetControlButtonLeft(const Dimension& left);
     virtual void ResetControlButtonLeft() {}
     virtual void SetControlButtonTop(const Dimension& top);
-    virtual void SetControlButtonShowIconInfo(
-        const std::string& showIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap);
+    virtual void SetControlButtonShowIconInfo(const std::string& showIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap);
     virtual void SetControlButtonHiddenIconInfo(
         const std::string& hiddenIconStr, bool isPixelMap, RefPtr<PixelMap> pixMap);
     virtual void SetControlButtonSwitchingIconInfo(
@@ -72,6 +71,6 @@ private:
 
     virtual void MarkNeedInitRealSideBarWidth();
 };
-} // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SIDE_BAR_CONTAINER_MODEL_H

@@ -55,12 +55,12 @@ struct EffectOption {
     Color color { Color::TRANSPARENT };
     AdaptiveColor adaptiveColor = AdaptiveColor::DEFAULT;
     BlurOption blurOption;
-    bool operator == (const EffectOption &other) const
+    bool operator==(const EffectOption& other) const
     {
         return radius == other.radius && NearEqual(saturation, other.saturation) &&
-            NearEqual(brightness, other.brightness) && color == other.color && adaptiveColor == other.adaptiveColor;
+               NearEqual(brightness, other.brightness) && color == other.color && adaptiveColor == other.adaptiveColor;
     }
-    void ToJsonValue(std::unique_ptr<JsonValue> &json, const NG::InspectorFilter &filter) const
+    void ToJsonValue(std::unique_ptr<JsonValue>& json, const NG::InspectorFilter& filter) const
     {
         static const char* ADAPTIVE_COLOR[] = { "AdaptiveColor.Default", "AdaptiveColor.Average" };
         auto jsonEffect = JsonUtil::Create(true);

@@ -22,9 +22,9 @@
 #endif
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
-#include "net_stats_database_helper.h"
-#include "net_stats_database_defines.h"
 #include "net_stats_constants.h"
+#include "net_stats_database_defines.h"
+#include "net_stats_database_helper.h"
 namespace OHOS {
 namespace NetManagerStandard {
 using namespace NetStatsDatabaseDefines;

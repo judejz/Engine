@@ -16,20 +16,22 @@
 #define NETSTACK_HTTP_CURL_H
 
 namespace OHOS::NetStack::Http {
-using RequestCallback = std::function<void(int32_t errorNumber, const Response &response)>;
+using RequestCallback =
+    std::function<void(int32_t errorNumber, const Response &response)>;
 
 class HttpCurl final {
 public:
-    HttpCurl() = default;
+  HttpCurl() = default;
 
-    ~HttpCurl() = default;
+  ~HttpCurl() = default;
 
-    int32_t SyncRunRequest(const RequestOptions &options, Response &response);
+  int32_t SyncRunRequest(const RequestOptions &options, Response &response);
 
-    void AsyncRunRequest(const RequestOptions &options, const RequestCallback &callback);
+  void AsyncRunRequest(const RequestOptions &options,
+                       const RequestCallback &callback);
 
 private:
-    static std::atomic_bool initialized_;
+  static std::atomic_bool initialized_;
 };
 } // namespace OHOS::NetStack::Http
 #endif /* NETSTACK_HTTP_CURL_H */

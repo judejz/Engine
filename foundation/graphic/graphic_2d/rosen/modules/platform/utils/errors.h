@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
- /**
-  * @file errors.h
-  *
-  * @brief Provide format of error code in OpenHarmony.
-  */
+/**
+ * @file errors.h
+ *
+ * @brief Provide format of error code in OpenHarmony.
+ */
 
 #ifndef UTILS_BASE_ERRORS_H
 #define UTILS_BASE_ERRORS_H
@@ -42,56 +42,56 @@ using ErrCode = int;
  * @brief Value of 'Subsystem' segment of ErrCode for every subsystem.
  */
 enum {
-    SUBSYS_COMMON                = 0,
-    SUBSYS_AAFWK                 = 1,
-    SUBSYS_ACCOUNT               = 2,
-    SUBSYS_AI                    = 3,
-    SUBSYS_APPEXECFWK            = 4,
-    SUBSYS_APPLICATIONS          = 5,
-    SUBSYS_ARVR                  = 6,
-    SUBSYS_ARVRHARDWARE          = 7,
-    SUBSYS_BARRIERFREE           = 8,
-    SUBSYS_BIOMETRICS            = 9,
-    SUBSYS_CCRUNTIME             = 10,
-    SUBSYS_COMMUNICATION         = 11,
-    SUBSYS_DFX                   = 12,
-    SUBSYS_DISTRIBUTEDDATAMNG    = 13,
-    SUBSYS_DISTRIBUTEDSCHEDULE   = 14,
-    SUBSYS_DRIVERS               = 15,
-    SUBSYS_GLOBAL                = 16,
-    SUBSYS_GRAPHIC               = 17,
-    SUBSYS_HBS                   = 18,
-    SUBSYS_IAWARE                = 19,
-    SUBSYS_IDE                   = 20,
-    SUBSYS_INTELLIACCESSORIES    = 21,
-    SUBSYS_INTELLISPEAKER        = 22,
-    SUBSYS_INTELLITV             = 23,
-    SUBSYS_IOT                   = 24,
-    SUBSYS_IOTHARDWARE           = 25,
-    SUBSYS_IVIHARDWARE           = 26,
-    SUBSYS_KERNEL                = 27,
-    SUBSYS_LOCATION              = 28,
-    SUBSYS_MSDP                  = 29,
-    SUBSYS_MULTIMEDIA            = 30,
-    SUBSYS_MULTIMODAINPUT        = 31,
-    SUBSYS_NOTIFICATION          = 32,
-    SUBSYS_POWERMNG              = 33,
-    SUBSYS_ROUTER                = 34,
-    SUBSYS_SECURITY              = 35,
-    SUBSYS_SENSORS               = 36,
-    SUBSYS_SMALLSERVICES         = 37,
+    SUBSYS_COMMON = 0,
+    SUBSYS_AAFWK = 1,
+    SUBSYS_ACCOUNT = 2,
+    SUBSYS_AI = 3,
+    SUBSYS_APPEXECFWK = 4,
+    SUBSYS_APPLICATIONS = 5,
+    SUBSYS_ARVR = 6,
+    SUBSYS_ARVRHARDWARE = 7,
+    SUBSYS_BARRIERFREE = 8,
+    SUBSYS_BIOMETRICS = 9,
+    SUBSYS_CCRUNTIME = 10,
+    SUBSYS_COMMUNICATION = 11,
+    SUBSYS_DFX = 12,
+    SUBSYS_DISTRIBUTEDDATAMNG = 13,
+    SUBSYS_DISTRIBUTEDSCHEDULE = 14,
+    SUBSYS_DRIVERS = 15,
+    SUBSYS_GLOBAL = 16,
+    SUBSYS_GRAPHIC = 17,
+    SUBSYS_HBS = 18,
+    SUBSYS_IAWARE = 19,
+    SUBSYS_IDE = 20,
+    SUBSYS_INTELLIACCESSORIES = 21,
+    SUBSYS_INTELLISPEAKER = 22,
+    SUBSYS_INTELLITV = 23,
+    SUBSYS_IOT = 24,
+    SUBSYS_IOTHARDWARE = 25,
+    SUBSYS_IVIHARDWARE = 26,
+    SUBSYS_KERNEL = 27,
+    SUBSYS_LOCATION = 28,
+    SUBSYS_MSDP = 29,
+    SUBSYS_MULTIMEDIA = 30,
+    SUBSYS_MULTIMODAINPUT = 31,
+    SUBSYS_NOTIFICATION = 32,
+    SUBSYS_POWERMNG = 33,
+    SUBSYS_ROUTER = 34,
+    SUBSYS_SECURITY = 35,
+    SUBSYS_SENSORS = 36,
+    SUBSYS_SMALLSERVICES = 37,
     SUBSYS_SOURCECODETRANSFORMER = 38,
-    SUBSYS_STARTUP               = 39,
-    SUBSYS_TELEPONY              = 40,
-    SUBSYS_UPDATE                = 41,
-    SUBSYS_USB                   = 42,
-    SUBSYS_WEARABLE              = 43,
-    SUBSYS_WEARABLEHARDWARE      = 44,
-    SUBSYS_IVI                   = 45,
-    SUBSYS_DISTRIBUTEDHARDWARE   = 46,
-    SUBSYS_DEVICEPROFILE         = 47,
-    SUBSYS_CUSTOMIZATION         = 48,
-    SUBSYS_FILEMANAGEMENT        = 49,
+    SUBSYS_STARTUP = 39,
+    SUBSYS_TELEPONY = 40,
+    SUBSYS_UPDATE = 41,
+    SUBSYS_USB = 42,
+    SUBSYS_WEARABLE = 43,
+    SUBSYS_WEARABLEHARDWARE = 44,
+    SUBSYS_IVI = 45,
+    SUBSYS_DISTRIBUTEDHARDWARE = 46,
+    SUBSYS_DEVICEPROFILE = 47,
+    SUBSYS_CUSTOMIZATION = 48,
+    SUBSYS_FILEMANAGEMENT = 49,
     // new type
 };
 
@@ -126,21 +126,21 @@ constexpr ErrCode BASE_ERR_OFFSET = ErrCodeOffset(SUBSYS_COMMON);
  * @see Related error codes defined in errno.h
  */
 enum {
-    ERR_OK                = 0,
-    ERR_NO_MEMORY         = BASE_ERR_OFFSET + ENOMEM,
+    ERR_OK = 0,
+    ERR_NO_MEMORY = BASE_ERR_OFFSET + ENOMEM,
     ERR_INVALID_OPERATION = BASE_ERR_OFFSET + ENOSYS,
-    ERR_INVALID_VALUE     = BASE_ERR_OFFSET + EINVAL,
-    ERR_NAME_NOT_FOUND    = BASE_ERR_OFFSET + ENOENT,
+    ERR_INVALID_VALUE = BASE_ERR_OFFSET + EINVAL,
+    ERR_NAME_NOT_FOUND = BASE_ERR_OFFSET + ENOENT,
     ERR_PERMISSION_DENIED = BASE_ERR_OFFSET + EPERM,
-    ERR_NO_INIT           = BASE_ERR_OFFSET + ENODEV,
-    ERR_ALREADY_EXISTS    = BASE_ERR_OFFSET + EEXIST,
-    ERR_DEAD_OBJECT       = BASE_ERR_OFFSET + EPIPE,
-    ERR_OVERFLOW          = BASE_ERR_OFFSET + EOVERFLOW,
-    ERR_ENOUGH_DATA       = BASE_ERR_OFFSET + ENODATA,
-    ERR_WOULD_BLOCK       = BASE_ERR_OFFSET + EWOULDBLOCK,
-    ERR_TIMED_OUT         = BASE_ERR_OFFSET + ETIMEDOUT
+    ERR_NO_INIT = BASE_ERR_OFFSET + ENODEV,
+    ERR_ALREADY_EXISTS = BASE_ERR_OFFSET + EEXIST,
+    ERR_DEAD_OBJECT = BASE_ERR_OFFSET + EPIPE,
+    ERR_OVERFLOW = BASE_ERR_OFFSET + EOVERFLOW,
+    ERR_ENOUGH_DATA = BASE_ERR_OFFSET + ENODATA,
+    ERR_WOULD_BLOCK = BASE_ERR_OFFSET + EWOULDBLOCK,
+    ERR_TIMED_OUT = BASE_ERR_OFFSET + ETIMEDOUT
 };
 
-}
+} // namespace OHOS
 
 #endif

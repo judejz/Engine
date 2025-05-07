@@ -15,11 +15,11 @@
 
 #include "context/webgl_rendering_context.h"
 
-#include "util/object_manager.h"
-#include "util/log.h"
-#include "util/egl_manager.h"
 #include "napi/n_class.h"
 #include "napi/n_func_arg.h"
+#include "util/egl_manager.h"
+#include "util/log.h"
+#include "util/object_manager.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,21 +31,22 @@ using namespace std;
 bool WebGLRenderingContext::Export(napi_env env, napi_value exports)
 {
     LOGD("WebGL WebGLRenderingContext::Export env %{public}p mContextRef %{public}p", env, contextRef_);
-    napi_value instanceValue = GetContextInstance(env,
-        GetClassName(), [](napi_env env, napi_callback_info info) -> napi_value {
+    napi_value instanceValue = GetContextInstance(
+        env, GetClassName(),
+        [](napi_env env, napi_callback_info info) -> napi_value {
             napi_value thisVar = nullptr;
             napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
             LOGD("WebGL WebGLRenderingContext::create");
             return thisVar;
-        }, [](napi_env env, void* data, void* hint) {
-            auto entity = static_cast<WebGLRenderingContext *>(data);
+        },
+        [](napi_env env, void* data, void* hint) {
+            auto entity = static_cast<WebGLRenderingContext*>(data);
             LOGD("WebGL WebGLRenderingContext::delete");
             if (entity->contextRef_) {
                 napi_delete_reference(env, entity->contextRef_);
             }
             delete entity;
-        }
-    );
+        });
     if (instanceValue == nullptr) {
         LOGE("Failed to create instance");
         return false;
@@ -76,8 +77,8 @@ bool WebGLRenderingContext::Export(napi_env env, napi_value exports)
         NVal::DeclareNapiFunction("renderbufferStorage", WebGLRenderingContextBase::RenderbufferStorage),
         NVal::DeclareNapiFunction("getParameter", WebGLRenderingContextBase::GetParameter),
         NVal::DeclareNapiFunction("getTexParameter", WebGLRenderingContextBase::GetTexParameter),
-        NVal::DeclareNapiFunction("getFramebufferAttachmentParameter",
-                                  WebGLRenderingContextBase::GetFramebufferAttachmentParameter),
+        NVal::DeclareNapiFunction(
+            "getFramebufferAttachmentParameter", WebGLRenderingContextBase::GetFramebufferAttachmentParameter),
         NVal::DeclareNapiProperty("WebGLRenderingContext", instanceValue),
     };
     std::vector<napi_property_descriptor> properties = {};

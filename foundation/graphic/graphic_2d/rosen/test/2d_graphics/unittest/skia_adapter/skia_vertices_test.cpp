@@ -14,8 +14,10 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_vertices.h"
+
 #include "utils/vertices.h"
 
 using namespace testing;
@@ -51,14 +53,12 @@ HWTEST_F(SkiaVerticesTest, MakeCopy001, TestSize.Level1)
     skiaBuilder.Init(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, indexCount, 1);
     ASSERT_TRUE(skiaBuilder.IsValid());
     SkiaVertices skiaVertices;
-    bool ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), skiaBuilder.Colors(),
-        indexCount, skiaBuilder.Indices());
+    bool ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, skiaBuilder.Positions(),
+        skiaBuilder.TexCoords(), skiaBuilder.Colors(), indexCount, skiaBuilder.Indices());
     ASSERT_TRUE(ret);
-    ColorQuad colors[] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
-    ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), colors,
-        indexCount, skiaBuilder.Indices());
+    ColorQuad colors[] = { 0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000 };
+    ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, skiaBuilder.Positions(),
+        skiaBuilder.TexCoords(), colors, indexCount, skiaBuilder.Indices());
     ASSERT_TRUE(ret);
 }
 
@@ -76,12 +76,12 @@ HWTEST_F(SkiaVerticesTest, MakeCopy002, TestSize.Level1)
     skiaBuilder.Init(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, indexCount, 1);
     ASSERT_TRUE(skiaBuilder.IsValid());
     SkiaVertices skiaVertices;
-    bool ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), skiaBuilder.Colors());
+    bool ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts, skiaBuilder.Positions(),
+        skiaBuilder.TexCoords(), skiaBuilder.Colors());
     ASSERT_TRUE(ret);
-    ColorQuad colors[] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
-    ret = skiaVertices.MakeCopy(VertexMode::TRIANGLES_VERTEXMODE, vertCounts,
-        skiaBuilder.Positions(), skiaBuilder.TexCoords(), colors);
+    ColorQuad colors[] = { 0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000 };
+    ret = skiaVertices.MakeCopy(
+        VertexMode::TRIANGLES_VERTEXMODE, vertCounts, skiaBuilder.Positions(), skiaBuilder.TexCoords(), colors);
     ASSERT_TRUE(ret);
 }
 

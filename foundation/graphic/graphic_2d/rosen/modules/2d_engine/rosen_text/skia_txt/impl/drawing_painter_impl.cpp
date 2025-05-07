@@ -34,7 +34,6 @@ const bool G_IS_HM_SYMBOL_TXT_ENABLE =
 const bool G_IS_HM_SYMBOL_TXT_ENABLE = true;
 #endif
 
-
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
@@ -48,8 +47,8 @@ static Drawing::Paint ConvertDecorStyle(const ParagraphPainter::DecorationStyle&
     paint.SetWidth(decorStyle.getStrokeWidth());
     if (decorStyle.getDashPathEffect().has_value()) {
         auto dashPathEffect = decorStyle.getDashPathEffect().value();
-        Drawing::scalar intervals[] = {dashPathEffect.fOnLength, dashPathEffect.fOffLength,
-            dashPathEffect.fOnLength, dashPathEffect.fOffLength};
+        Drawing::scalar intervals[] = { dashPathEffect.fOnLength, dashPathEffect.fOffLength, dashPathEffect.fOnLength,
+            dashPathEffect.fOffLength };
         size_t count = sizeof(intervals) / sizeof(intervals[0]);
         auto pathEffect1 = Drawing::PathEffect::CreateDashPathEffect(intervals, count, 0.0f);
         auto pathEffect2 = Drawing::PathEffect::CreateDiscretePathEffect(0, 0);
@@ -80,11 +79,11 @@ static Drawing::RoundRect ToDrawingRoundRect(const SkRRect& skRRect)
     Drawing::scalar rtRadius = skRRect.radii(SkRRect::Corner::kUpperRight_Corner).x();
     Drawing::scalar rbRadius = skRRect.radii(SkRRect::Corner::kLowerRight_Corner).x();
     Drawing::scalar lbRadius = skRRect.radii(SkRRect::Corner::kLowerLeft_Corner).x();
-    Drawing::Point leftTop = {ltRadius, ltRadius};
-    Drawing::Point rightTop = {rtRadius, rtRadius};
-    Drawing::Point rightBottom = {rbRadius, rbRadius};
-    Drawing::Point leftBottom = {lbRadius, lbRadius};
-    Drawing::RoundRect roundRect(rect, {leftTop, rightTop, rightBottom, leftBottom});
+    Drawing::Point leftTop = { ltRadius, ltRadius };
+    Drawing::Point rightTop = { rtRadius, rtRadius };
+    Drawing::Point rightBottom = { rbRadius, rbRadius };
+    Drawing::Point leftBottom = { lbRadius, lbRadius };
+    Drawing::RoundRect roundRect(rect, { leftTop, rightTop, rightBottom, leftBottom });
     return roundRect;
 }
 
@@ -92,8 +91,7 @@ RSCanvasParagraphPainter::RSCanvasParagraphPainter(Drawing::Canvas* canvas, cons
     : canvas_(canvas), paints_(paints)
 {}
 
-void RSCanvasParagraphPainter::DrawSymbolSkiaTxt(RSTextBlob* blob, const RSPoint& offset,
-    const PaintRecord &pr)
+void RSCanvasParagraphPainter::DrawSymbolSkiaTxt(RSTextBlob* blob, const RSPoint& offset, const PaintRecord& pr)
 {
     HMSymbolRun hmSymbolRun = HMSymbolRun();
     symbolCount_++;
@@ -124,8 +122,8 @@ void RSCanvasParagraphPainter::DrawSymbolSkiaTxt(RSTextBlob* blob, const RSPoint
     }
 }
 
-void RSCanvasParagraphPainter::drawTextBlob(const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y,
-    const SkPaintOrID& paint)
+void RSCanvasParagraphPainter::drawTextBlob(
+    const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y, const SkPaintOrID& paint)
 {
     SkASSERT(!std::holds_alternative<SkPaint>(paint));
     const PaintRecord& pr = paints_[std::get<PaintID>(paint)];
@@ -135,9 +133,9 @@ void RSCanvasParagraphPainter::drawTextBlob(const std::shared_ptr<RSTextBlob>& b
         RSTextBlob::GetDrawingPointsForTextBlob(blob.get(), points);
         RSPoint offset;
         if (points.size() > 0) {
-            offset = RSPoint{ x + points[0].GetX(), y + points[0].GetY() };
+            offset = RSPoint { x + points[0].GetX(), y + points[0].GetY() };
         } else {
-            offset = RSPoint{ x, y };
+            offset = RSPoint { x, y };
         }
         DrawSymbolSkiaTxt(blob.get(), offset, pr);
     } else if (pr.pen.has_value() && pr.brush.has_value()) {
@@ -167,7 +165,7 @@ void RSCanvasParagraphPainter::drawTextBlob(const std::shared_ptr<RSTextBlob>& b
     }
 }
 
-void RSCanvasParagraphPainter::SymbolAnimation(const PaintRecord &pr)
+void RSCanvasParagraphPainter::SymbolAnimation(const PaintRecord& pr)
 {
     auto painterSymbolAnimationConfig = std::make_shared<TextEngine::SymbolAnimationConfig>();
     if (painterSymbolAnimationConfig == nullptr) {
@@ -179,8 +177,8 @@ void RSCanvasParagraphPainter::SymbolAnimation(const PaintRecord &pr)
     }
 }
 
-void RSCanvasParagraphPainter::drawTextShadow(const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y,
-    SkColor color, SkScalar blurSigma)
+void RSCanvasParagraphPainter::drawTextShadow(
+    const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y, SkColor color, SkScalar blurSigma)
 {
     Drawing::Filter filter;
     filter.SetMaskFilter(Drawing::MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL, blurSigma, false));

@@ -241,8 +241,8 @@ public:
 // JS command, which used to create a new element
 class ACE_EXPORT JsCommandCreateDomElement final : public JsCommandDomElementCreator {
 public:
-    JsCommandCreateDomElement(const std::string& tagName, NodeId nodeId)
-        : JsCommandDomElementCreator(tagName, nodeId) {}
+    JsCommandCreateDomElement(const std::string& tagName, NodeId nodeId) : JsCommandDomElementCreator(tagName, nodeId)
+    {}
     ~JsCommandCreateDomElement() override = default;
     void Execute(const RefPtr<JsAcePage>& page) const final;
 };
@@ -261,10 +261,10 @@ private:
     NodeId parentNodeId_ = -1;
 };
 
-class ACE_EXPORT  JsCommandAppendElement final : public JsCommandDomElementCreator {
+class ACE_EXPORT JsCommandAppendElement final : public JsCommandDomElementCreator {
 public:
-JsCommandAppendElement(const std::string& tagName, NodeId nodeId, NodeId parentNodeId)
-    : JsCommandDomElementCreator(tagName, nodeId), parentNodeId_(parentNodeId)
+    JsCommandAppendElement(const std::string& tagName, NodeId nodeId, NodeId parentNodeId)
+        : JsCommandDomElementCreator(tagName, nodeId), parentNodeId_(parentNodeId)
     {}
     ~JsCommandAppendElement() override = default;
 
@@ -378,8 +378,8 @@ public:
 
 class ACE_EXPORT JsCommandAnimator final : public JsCommand {
 public:
-    JsCommandAnimator(int32_t bridgeId, RefPtr<AnimatorBridgeTask> task) : bridgeId_(bridgeId),
-    task_(std::move(task)) {}
+    JsCommandAnimator(int32_t bridgeId, RefPtr<AnimatorBridgeTask> task) : bridgeId_(bridgeId), task_(std::move(task))
+    {}
     ~JsCommandAnimator() final = default;
 
     void Execute(const RefPtr<JsAcePage>& page) const final;

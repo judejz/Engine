@@ -21,8 +21,8 @@ namespace OHOS {
 namespace UDMF {
 class Base32 {
 public:
-    static std::string Encode(const std::string& input);
-    static std::string Decode(const std::string& input);
+  static std::string Encode(const std::string &input);
+  static std::string Decode(const std::string &input);
 };
 
 } // namespace UDMF

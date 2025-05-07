@@ -15,8 +15,9 @@
 
 #include "refresh_test_ng.h"
 
-#include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 #include "test/mock/core/pattern/mock_nestable_scroll_container.h"
+
+#include "core/components_ng/pattern/linear_layout/column_model_ng.h"
 
 namespace OHOS::Ace::NG {
 
@@ -624,9 +625,7 @@ HWTEST_F(RefreshTestNg, CustomDrag002, TestSize.Level1)
      * @tc.cases: HandleDrag delta less than TRIGGER_REFRESH_DISTANCE
      * @tc.expected: Would not trigger refresh
      */
-    Create([](RefreshModelNG model) {
-        model.SetCustomBuilder(CreateCustomNode());
-    });
+    Create([](RefreshModelNG model) { model.SetCustomBuilder(CreateCustomNode()); });
     pattern_->HandleDragStart();
     EXPECT_EQ(pattern_->refreshStatus_, RefreshStatus::INACTIVE);
     pattern_->HandleDragUpdate(TRIGGER_REFRESH_DISTANCE.ConvertToPx() - 1.f);

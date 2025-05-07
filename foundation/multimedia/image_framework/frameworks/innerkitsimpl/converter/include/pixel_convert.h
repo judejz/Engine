@@ -16,34 +16,35 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_PIXEL_CONVERT_H
 #define FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_PIXEL_CONVERT_H
 
-#include <cstdint>
-#include <cmath>
-#include <memory>
 #include "image_type.h"
+#include <cmath>
+#include <cstdint>
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 enum class AlphaConvertType : uint32_t {
-    NO_CONVERT = 0,
-    PREMUL_CONVERT_UNPREMUL = 1,
-    PREMUL_CONVERT_OPAQUE = 2,
-    UNPREMUL_CONVERT_PREMUL = 3,
-    UNPREMUL_CONVERT_OPAQUE = 4,
+  NO_CONVERT = 0,
+  PREMUL_CONVERT_UNPREMUL = 1,
+  PREMUL_CONVERT_OPAQUE = 2,
+  UNPREMUL_CONVERT_PREMUL = 3,
+  UNPREMUL_CONVERT_OPAQUE = 4,
 };
 
 // now support AlphaConvertType
 struct ProcFuncExtension {
-    AlphaConvertType alphaConvertType;
+  AlphaConvertType alphaConvertType;
 };
 
 struct BufferInfo {
-    void *pixels;
-    int32_t rowStride;
-    ImageInfo *imageInfo;
+  void *pixels;
+  int32_t rowStride;
+  ImageInfo *imageInfo;
 };
 
 // These values SHOULD be sync with image_type.h PixelFormat
-constexpr uint32_t GRAY_BIT = 0x80000001; /* Tow value image, just white or black. */
+constexpr uint32_t GRAY_BIT =
+    0x80000001; /* Tow value image, just white or black. */
 constexpr uint32_t GRAY_ALPHA = 0x80000002;
 constexpr uint32_t ARGB_8888 = 0x00000001;
 constexpr uint32_t RGB_565 = 0x00000002;
@@ -105,99 +106,100 @@ constexpr float HALF_ONE = 0.5F;
 constexpr float MAX_HALF = 65504;
 constexpr float MIN_EPSILON = 1e-6;
 
-static inline bool FloatCompareTo(float val, float compare)
-{
-    return fabs(val - compare) < MIN_EPSILON;
+static inline bool FloatCompareTo(float val, float compare) {
+  return fabs(val - compare) < MIN_EPSILON;
 }
 
-static inline uint32_t Premul255(uint32_t colorComponent, uint32_t alpha)
-{
-    if (colorComponent == 0 || colorComponent > MAX_15_BIT_VALUE || alpha > MAX_15_BIT_VALUE) {
-        return 0;
-    }
-    uint32_t product = colorComponent * alpha + GET_8_BIT;
-    if (colorComponent * alpha / colorComponent != alpha) {
-        return 0;
-    }
-    return ((product + (product >> SHIFT_8_BIT)) >> SHIFT_8_BIT);
+static inline uint32_t Premul255(uint32_t colorComponent, uint32_t alpha) {
+  if (colorComponent == 0 || colorComponent > MAX_15_BIT_VALUE ||
+      alpha > MAX_15_BIT_VALUE) {
+    return 0;
+  }
+  uint32_t product = colorComponent * alpha + GET_8_BIT;
+  if (colorComponent * alpha / colorComponent != alpha) {
+    return 0;
+  }
+  return ((product + (product >> SHIFT_8_BIT)) >> SHIFT_8_BIT);
 }
 
-static inline uint32_t Unpremul255(uint32_t colorComponent, uint32_t alpha)
-{
-    if (colorComponent > ALPHA_OPAQUE || alpha > ALPHA_OPAQUE) {
-        return 0;
-    }
-    if (alpha == ALPHA_TRANSPARENT) {
-        return ALPHA_TRANSPARENT;
-    }
-    if (alpha == ALPHA_OPAQUE) {
-        return colorComponent;
-    }
-    uint32_t result = static_cast<float>(colorComponent) * ALPHA_OPAQUE / alpha + HALF_ONE;
-    return (result > ALPHA_OPAQUE) ? ALPHA_OPAQUE : result;
+static inline uint32_t Unpremul255(uint32_t colorComponent, uint32_t alpha) {
+  if (colorComponent > ALPHA_OPAQUE || alpha > ALPHA_OPAQUE) {
+    return 0;
+  }
+  if (alpha == ALPHA_TRANSPARENT) {
+    return ALPHA_TRANSPARENT;
+  }
+  if (alpha == ALPHA_OPAQUE) {
+    return colorComponent;
+  }
+  uint32_t result =
+      static_cast<float>(colorComponent) * ALPHA_OPAQUE / alpha + HALF_ONE;
+  return (result > ALPHA_OPAQUE) ? ALPHA_OPAQUE : result;
 }
 
-static inline uint32_t FloatToUint(float f)
-{
-    uint32_t *p = reinterpret_cast<uint32_t*>(&f);
-    return *p;
+static inline uint32_t FloatToUint(float f) {
+  uint32_t *p = reinterpret_cast<uint32_t *>(&f);
+  return *p;
 }
 
-static inline float UintToFloat(uint32_t ui)
-{
-    float *pf = reinterpret_cast<float*>(&ui);
-    return *pf;
+static inline float UintToFloat(uint32_t ui) {
+  float *pf = reinterpret_cast<float *>(&ui);
+  return *pf;
 }
 
-static inline uint16_t FloatToHalf(float f)
-{
-    uint32_t u32 = FloatToUint(f);
-    uint16_t u16 = static_cast<uint16_t>(
-        (((u32 & MAX_31_BIT_VALUE) >> SHIFT_HALF_BIT) - SHIFT_7_MASK) & MAX_16_BIT_VALUE);
-    u16 |= static_cast<uint16_t>(
-        ((u32 & SHIFT_32_MASK) >> SHIFT_16_BIT) & MAX_16_BIT_VALUE);
-    return u16;
+static inline uint16_t FloatToHalf(float f) {
+  uint32_t u32 = FloatToUint(f);
+  uint16_t u16 = static_cast<uint16_t>(
+      (((u32 & MAX_31_BIT_VALUE) >> SHIFT_HALF_BIT) - SHIFT_7_MASK) &
+      MAX_16_BIT_VALUE);
+  u16 |= static_cast<uint16_t>(((u32 & SHIFT_32_MASK) >> SHIFT_16_BIT) &
+                               MAX_16_BIT_VALUE);
+  return u16;
 }
 
-static inline float HalfToFloat(uint16_t ui)
-{
-    uint32_t u32 = ((ui & MAX_15_BIT_VALUE) << SHIFT_HALF_BIT) + SHIFT_HALF_MASK;
-    u32 |= ((ui & SHIFT_16_MASK) << SHIFT_16_BIT);
-    return UintToFloat(u32);
+static inline float HalfToFloat(uint16_t ui) {
+  uint32_t u32 = ((ui & MAX_15_BIT_VALUE) << SHIFT_HALF_BIT) + SHIFT_HALF_MASK;
+  u32 |= ((ui & SHIFT_16_MASK) << SHIFT_16_BIT);
+  return UintToFloat(u32);
 }
 
-static inline uint16_t U8ToU16(uint8_t val1, uint8_t val2)
-{
-    uint16_t ret = val1;
-    return ((ret << SHIFT_8_BIT) | val2);
+static inline uint16_t U8ToU16(uint8_t val1, uint8_t val2) {
+  uint16_t ret = val1;
+  return ((ret << SHIFT_8_BIT) | val2);
 }
 
-static inline uint32_t HalfToUint32(const uint8_t* ui, bool isLittleEndian)
-{
-    uint16_t val = isLittleEndian ? U8ToU16(*ui, *(ui + 1)) : U8ToU16(*(ui + 1), *ui);
-    float fRet = HalfToFloat(val);
-    return static_cast<uint32_t>(fRet);
+static inline uint32_t HalfToUint32(const uint8_t *ui, bool isLittleEndian) {
+  uint16_t val =
+      isLittleEndian ? U8ToU16(*ui, *(ui + 1)) : U8ToU16(*(ui + 1), *ui);
+  float fRet = HalfToFloat(val);
+  return static_cast<uint32_t>(fRet);
 }
 
-using ProcFuncType = void (*)(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
+using ProcFuncType = void (*)(void *destinationRow, const uint8_t *sourceRow,
+                              uint32_t sourceWidth,
                               const ProcFuncExtension &extension);
 class PixelConvert {
 public:
-    PixelConvert(ProcFuncType funcPtr, ProcFuncExtension extension, bool isNeedConvert);
-    ~PixelConvert() = default;
-    static std::unique_ptr<PixelConvert> Create(const ImageInfo &srcInfo, const ImageInfo &dstInfo);
-    void Convert(void *destinationPixels, const uint8_t *sourcePixels, uint32_t sourcePixelsNum);
+  PixelConvert(ProcFuncType funcPtr, ProcFuncExtension extension,
+               bool isNeedConvert);
+  ~PixelConvert() = default;
+  static std::unique_ptr<PixelConvert> Create(const ImageInfo &srcInfo,
+                                              const ImageInfo &dstInfo);
+  void Convert(void *destinationPixels, const uint8_t *sourcePixels,
+               uint32_t sourcePixelsNum);
 
-    static int32_t PixelsConvert(const BufferInfo &srcInfo, BufferInfo &dstInfo, int32_t srcLength, bool useDMA);
+  static int32_t PixelsConvert(const BufferInfo &srcInfo, BufferInfo &dstInfo,
+                               int32_t srcLength, bool useDMA);
 
 private:
-    static AlphaConvertType GetAlphaConvertType(const AlphaType &srcType, const AlphaType &dstType);
-    static bool IsValidRowStride(int32_t rowStride, const ImageInfo &imageInfo);
-    static bool IsValidBufferInfo(const BufferInfo &bufferInfo);
+  static AlphaConvertType GetAlphaConvertType(const AlphaType &srcType,
+                                              const AlphaType &dstType);
+  static bool IsValidRowStride(int32_t rowStride, const ImageInfo &imageInfo);
+  static bool IsValidBufferInfo(const BufferInfo &bufferInfo);
 
-    ProcFuncType procFunc_;
-    ProcFuncExtension procFuncExtension_;
-    bool isNeedConvert_ = true;
+  ProcFuncType procFunc_;
+  ProcFuncExtension procFuncExtension_;
+  bool isNeedConvert_ = true;
 };
 } // namespace Media
 } // namespace OHOS

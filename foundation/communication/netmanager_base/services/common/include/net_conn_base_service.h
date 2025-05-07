@@ -17,12 +17,12 @@
 
 #include <set>
 
+#include "i_net_conn_callback.h"
+#include "i_net_factoryreset_callback.h"
 #include "net_all_capabilities.h"
 #include "net_link_info.h"
 #include "net_supplier_info.h"
-#include "i_net_conn_callback.h"
 #include "refbase.h"
-#include "i_net_factoryreset_callback.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

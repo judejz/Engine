@@ -25,7 +25,8 @@
 /**
  * @file image_native.h
  *
- * @brief Declares functions that access the image rectangle, size, format, and component data.
+ * @brief Declares functions that access the image rectangle, size, format, and
+ * component data.
  *
  * @library libimage.so
  * @syscap SystemCapability.Multimedia.Image.Core
@@ -61,85 +62,104 @@ typedef struct OH_ImageNative OH_ImageNative;
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
  * @param size Indicates the pointer to the {@link Image_Size} object obtained.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if invalid parameter.
- * returns {@link Image_ErrorCode} IMAGE_UNKNOWN_ERROR - inner unknown error.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if invalid
+ * parameter. returns {@link Image_ErrorCode} IMAGE_UNKNOWN_ERROR - inner
+ * unknown error.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative *image, Image_Size *size);
+Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative *image,
+                                            Image_Size *size);
 
 /**
  * @brief Get type arry from an {@link OH_ImageNative} object.
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
- * @param types Indicates the pointer to an {@link OH_ImageNative} component arry obtained.
- * @param typeSize Indicates the pointer to the {@link OH_ImageNative} component arry size obtained.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
+ * @param types Indicates the pointer to an {@link OH_ImageNative} component
+ * arry obtained.
+ * @param typeSize Indicates the pointer to the {@link OH_ImageNative} component
+ * arry size obtained.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad
+ * parameter.
  * @since 12
  */
 Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative *image,
-    uint32_t **types, size_t *typeSize);
+                                                 uint32_t **types,
+                                                 size_t *typeSize);
 
 /**
- * @brief Get byte buffer from an {@link OH_ImageNative} object by the component type.
+ * @brief Get byte buffer from an {@link OH_ImageNative} object by the component
+ * type.
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
  * @param componentType Indicates the type of component.
  * @param nativeBuffer Indicates the pointer to the component buffer obtained.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad
+ * parameter.
  * @since 12
  */
 Image_ErrorCode OH_ImageNative_GetByteBuffer(OH_ImageNative *image,
-    uint32_t componentType, OH_NativeBuffer **nativeBuffer);
+                                             uint32_t componentType,
+                                             OH_NativeBuffer **nativeBuffer);
 
 /**
- * @brief Get size of buffer from an {@link OH_ImageNative} object by the component type.
+ * @brief Get size of buffer from an {@link OH_ImageNative} object by the
+ * component type.
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
  * @param componentType Indicates the type of component.
  * @param size Indicates the pointer to the size of buffer obtained.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad
+ * parameter.
  * @since 12
  */
 Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative *image,
-    uint32_t componentType, size_t *size);
+                                             uint32_t componentType,
+                                             size_t *size);
 
 /**
- * @brief Get row stride from an {@link OH_ImageNative} object by the component type.
+ * @brief Get row stride from an {@link OH_ImageNative} object by the component
+ * type.
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
  * @param componentType Indicates the type of component.
  * @param rowStride Indicates the pointer to the row stride obtained.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad
+ * parameter.
  * @since 12
  */
 Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative *image,
-    uint32_t componentType, int32_t *rowStride);
+                                            uint32_t componentType,
+                                            int32_t *rowStride);
 
 /**
- * @brief Get pixel stride from an {@link OH_ImageNative} object by the component type.
+ * @brief Get pixel stride from an {@link OH_ImageNative} object by the
+ * component type.
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
  * @param componentType Indicates the type of component.
  * @param pixelStride Indicates the pointer to the pixel stride obtained.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad
+ * parameter.
  * @since 12
  */
 Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative *image,
-    uint32_t componentType, int32_t *pixelStride);
+                                              uint32_t componentType,
+                                              int32_t *pixelStride);
 
 /**
  * @brief Releases an {@link OH_ImageNative} object.
  * It is used to release the object {@link OH_ImageNative}.
  *
  * @param image Indicates the pointer to an {@link OH_ImageNative} object.
- * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is successful.
- * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
+ * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - if the operation is
+ * successful. returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad
+ * parameter.
  * @since 12
  */
 Image_ErrorCode OH_ImageNative_Release(OH_ImageNative *image);

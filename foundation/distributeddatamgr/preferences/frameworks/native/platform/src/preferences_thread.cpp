@@ -15,13 +15,12 @@
 #include "preferences_thread.h"
 namespace OHOS {
 namespace NativePreferences {
-int PthreadSetNameNp(const std::string &name)
-{
-    return pthread_setname_np(
+int PthreadSetNameNp(const std::string &name) {
+  return pthread_setname_np(
 #if !(defined(MAC_PLATFORM) || defined(IOS_PLATFORM))
-        pthread_self(),
+      pthread_self(),
 #endif
-        name.c_str());
+      name.c_str());
 }
 } // End of namespace NativePreferences
 } // End of namespace OHOS

@@ -18,9 +18,11 @@
 #include <memory>
 #include <mutex>
 #include <optional>
+
+#include "ace_download_bridge.h"
+
 #include "base/log/log.h"
 #include "base/utils/utils.h"
-#include "ace_download_bridge.h"
 
 namespace OHOS::Ace {
 std::unique_ptr<DownloadManager> DownloadManager::instance_ = nullptr;

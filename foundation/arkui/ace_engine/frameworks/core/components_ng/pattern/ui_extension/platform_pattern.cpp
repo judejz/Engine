@@ -17,9 +17,6 @@
 
 #include <optional>
 
-#include "core/event/key_event.h"
-#include "core/event/pointer_event.h"
-
 #include "adapter/ohos/entrance/ace_container.h"
 #include "adapter/ohos/entrance/ace_extra_input_data.h"
 #include "adapter/ohos/entrance/mmi_event_convertor.h"
@@ -32,14 +29,15 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/components_ng/render/adapter/rosen_window.h"
 #include "core/event/ace_events.h"
+#include "core/event/key_event.h"
 #include "core/event/mouse_event.h"
+#include "core/event/pointer_event.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-PlatformPattern::PlatformPattern(AceLogTag tag, int32_t platformId)
-    : tag_(tag), platformId_(platformId)
+PlatformPattern::PlatformPattern(AceLogTag tag, int32_t platformId) : tag_(tag), platformId_(platformId)
 {
     PLATFORM_LOGI("The PlatformPattern is created");
 }
@@ -178,11 +176,9 @@ bool PlatformPattern::HandleKeyEvent(const KeyEvent& event)
     return false;
 }
 
-void PlatformPattern::HandleFocusEvent()
-{}
+void PlatformPattern::HandleFocusEvent() {}
 
-void PlatformPattern::HandleBlurEvent()
-{}
+void PlatformPattern::HandleBlurEvent() {}
 
 void PlatformPattern::HandleTouchEvent(const TouchEventInfo& info)
 {
@@ -277,11 +273,10 @@ void PlatformPattern::SetOnErrorCallback(
     }
 }
 
-void PlatformPattern::FireOnErrorCallback(
-    int32_t code, const std::string& name, const std::string& message)
+void PlatformPattern::FireOnErrorCallback(int32_t code, const std::string& name, const std::string& message)
 {
-    PLATFORM_LOGI("FireOnError code: %{public}d, name: %{public}s, message: %{public}s",
-        code, name.c_str(), message.c_str());
+    PLATFORM_LOGI(
+        "FireOnError code: %{public}d, name: %{public}s, message: %{public}s", code, name.c_str(), message.c_str());
     if (onErrorCallback_) {
         ContainerScope scope(instanceId_);
         onErrorCallback_(code, name, message);

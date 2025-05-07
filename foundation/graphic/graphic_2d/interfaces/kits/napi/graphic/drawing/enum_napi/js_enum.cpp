@@ -18,7 +18,9 @@
 #include <map>
 #include <vector>
 
+#include "js_drawing_utils.h"
 #include "native_value.h"
+
 #include "draw/blend_mode.h"
 #include "draw/clip.h"
 #include "draw/core_canvas.h"
@@ -29,8 +31,6 @@
 #include "text/font_types.h"
 #include "utils/region.h"
 #include "utils/sampling_options.h"
-
-#include "js_drawing_utils.h"
 
 #ifdef WINDOWS_PLATFORM
 #ifdef DIFFERENCE
@@ -110,9 +110,9 @@ static const std::vector<struct JsEnumInt> g_joinStyle = {
 };
 
 static const std::vector<struct JsEnumInt> g_capStyle = {
-    { "FLAT_CAP", 0 }, // 0: CapStyle::FLAT_CAP
+    { "FLAT_CAP", 0 },   // 0: CapStyle::FLAT_CAP
     { "SQUARE_CAP", 1 }, // 1: CapStyle::SQUARE_CAP
-    { "ROUND_CAP", 2 }, // 2: CapStyle::ROUND_CAP
+    { "ROUND_CAP", 2 },  // 2: CapStyle::ROUND_CAP
 };
 
 static const std::vector<struct JsEnumInt> g_blurType = {
@@ -130,14 +130,14 @@ static const std::vector<struct JsEnumInt> g_rectType = {
 };
 
 static const std::vector<struct JsEnumInt> g_fontMetricsFlags = {
-    { "UNDERLINE_THICKNESS_VALID", static_cast<int32_t>(
-        Drawing::FontMetrics::FontMetricsFlags::UNDERLINE_THICKNESS_IS_VALID_FLAG) },
-    { "UNDERLINE_POSITION_VALID", static_cast<int32_t>(
-        Drawing::FontMetrics::FontMetricsFlags::UNDERLINE_POSITION_IS_VALID_FLAG) },
-    { "STRIKETHROUGH_THICKNESS_VALID", static_cast<int32_t>(
-        Drawing::FontMetrics::FontMetricsFlags::STRIKEOUT_THICKNESS_IS_VALID_FLAG) },
-    { "STRIKETHROUGH_POSITION_VALID", static_cast<int32_t>(
-        Drawing::FontMetrics::FontMetricsFlags::STRIKEOUT_POSITION_IS_VALID_FLAG) },
+    { "UNDERLINE_THICKNESS_VALID",
+        static_cast<int32_t>(Drawing::FontMetrics::FontMetricsFlags::UNDERLINE_THICKNESS_IS_VALID_FLAG) },
+    { "UNDERLINE_POSITION_VALID",
+        static_cast<int32_t>(Drawing::FontMetrics::FontMetricsFlags::UNDERLINE_POSITION_IS_VALID_FLAG) },
+    { "STRIKETHROUGH_THICKNESS_VALID",
+        static_cast<int32_t>(Drawing::FontMetrics::FontMetricsFlags::STRIKEOUT_THICKNESS_IS_VALID_FLAG) },
+    { "STRIKETHROUGH_POSITION_VALID",
+        static_cast<int32_t>(Drawing::FontMetrics::FontMetricsFlags::STRIKEOUT_POSITION_IS_VALID_FLAG) },
     { "BOUNDS_INVALID", static_cast<int32_t>(Drawing::FontMetrics::FontMetricsFlags::BOUNDS_INVALID_FLAG) },
 };
 
@@ -191,14 +191,10 @@ static const std::vector<struct JsEnumInt> g_scaleToFit = {
 };
 
 static const std::vector<struct JsEnumInt> g_cornerPos = {
-    { "TOP_LEFT_POS", static_cast<int32_t>(
-        Drawing::RoundRect::CornerPos::TOP_LEFT_POS) },
-    { "TOP_RIGHT_POS", static_cast<int32_t>(
-        Drawing::RoundRect::CornerPos::TOP_RIGHT_POS) },
-    { "BOTTOM_RIGHT_POS", static_cast<int32_t>(
-        Drawing::RoundRect::CornerPos::BOTTOM_RIGHT_POS) },
-    { "BOTTOM_LEFT_POS", static_cast<int32_t>(
-        Drawing::RoundRect::CornerPos::BOTTOM_LEFT_POS) },
+    { "TOP_LEFT_POS", static_cast<int32_t>(Drawing::RoundRect::CornerPos::TOP_LEFT_POS) },
+    { "TOP_RIGHT_POS", static_cast<int32_t>(Drawing::RoundRect::CornerPos::TOP_RIGHT_POS) },
+    { "BOTTOM_RIGHT_POS", static_cast<int32_t>(Drawing::RoundRect::CornerPos::BOTTOM_RIGHT_POS) },
+    { "BOTTOM_LEFT_POS", static_cast<int32_t>(Drawing::RoundRect::CornerPos::BOTTOM_LEFT_POS) },
 };
 
 static const std::vector<struct JsEnumInt> g_tileMode = {
@@ -251,8 +247,8 @@ static const std::map<std::string_view, const std::vector<struct JsEnumInt>&> g_
 napi_value JsEnum::JsEnumIntInit(napi_env env, napi_value exports)
 {
     for (auto it = g_intEnumClassMap.begin(); it != g_intEnumClassMap.end(); it++) {
-        auto &enumClassName = it->first;
-        auto &enumItemVec = it->second;
+        auto& enumClassName = it->first;
+        auto& enumItemVec = it->second;
         auto vecSize = enumItemVec.size();
         std::vector<napi_value> value;
         value.resize(vecSize);
@@ -263,8 +259,8 @@ napi_value JsEnum::JsEnumIntInit(napi_env env, napi_value exports)
         std::vector<napi_property_descriptor> property;
         property.resize(vecSize);
         for (size_t index = 0; index < vecSize; ++index) {
-            property[index] = napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(
-                enumItemVec[index].enumName.data(), value[index]);
+            property[index] =
+                napi_property_descriptor DECLARE_NAPI_STATIC_PROPERTY(enumItemVec[index].enumName.data(), value[index]);
         }
 
         auto napiConstructor = [](napi_env env, napi_callback_info info) {

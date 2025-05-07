@@ -46,6 +46,7 @@ public:
     int32_t GetWidth() const override;
     int32_t GetHeight() const override;
     bool ScalePixels(const Pixmap& dst, const SamplingOptions& options) const override;
+
 private:
     SkPixmap skiaPixmap_;
 };

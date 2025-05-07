@@ -16,13 +16,12 @@
 #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_IOS_MESSAGE_LOOP_H
 #define BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_IOS_MESSAGE_LOOP_H
 
-#import <fcntl.h>
-#import <sys/event.h>
-
 #include <CoreFoundation/CoreFoundation.h>
+#import <fcntl.h>
 #include <functional>
 #include <memory>
 #include <string>
+#import <sys/event.h>
 
 class IEventObserver {
 public:

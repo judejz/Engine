@@ -15,14 +15,16 @@
 
 #include "text/font_style_set.h"
 
-#include "impl_interface/font_style_set_impl.h"
 #include "static_factory.h"
+
+#include "impl_interface/font_style_set_impl.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 FontStyleSet::FontStyleSet(std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl) noexcept
-    : fontStyleSetImpl_(fontStyleSetImpl) {}
+    : fontStyleSetImpl_(fontStyleSetImpl)
+{}
 
 Typeface* FontStyleSet::CreateTypeface(int index)
 {

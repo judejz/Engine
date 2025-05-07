@@ -26,8 +26,8 @@
 #include "base/resource/internal_resource.h"
 #include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
-#include "core/common/agingadapation/aging_adapation_dialog_util.h"
 #include "core/common/agingadapation/aging_adapation_dialog_theme.h"
+#include "core/common/agingadapation/aging_adapation_dialog_util.h"
 #include "core/common/container.h"
 #include "core/common/recorder/event_recorder.h"
 #include "core/components/common/layout/constants.h"
@@ -128,7 +128,7 @@ void SideBarContainerPattern::OnUpdateShowSideBar(const RefPtr<SideBarContainerL
     }
 
     if (hasInit_ && ((sideBarStatus_ == SideBarStatus::HIDDEN && newShowSideBar) ||
-        (sideBarStatus_ == SideBarStatus::SHOW && !newShowSideBar))) {
+                        (sideBarStatus_ == SideBarStatus::SHOW && !newShowSideBar))) {
         FireChangeEvent(newShowSideBar);
     }
 
@@ -165,7 +165,7 @@ void SideBarContainerPattern::OnUpdateShowControlButton(
     controlImageHeight_ = layoutProperty->GetControlButtonHeight().value_or(DEFAULT_CONTROL_BUTTON_HEIGHT);
     auto imageNode = controlButtonNode->GetFirstChild();
     auto imageFrameNode = AceType::DynamicCast<FrameNode>(imageNode);
-    if (!imageFrameNode || imageFrameNode ->GetTag() != V2::IMAGE_ETS_TAG) {
+    if (!imageFrameNode || imageFrameNode->GetTag() != V2::IMAGE_ETS_TAG) {
         return;
     }
     auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
@@ -980,10 +980,9 @@ void SideBarContainerPattern::AddDividerHotZoneRect(const RefPtr<SideBarContaine
     hotZoneOffset.SetX(-DEFAULT_DIVIDER_HOT_ZONE_HORIZONTAL_PADDING_VP.ConvertToPx());
     hotZoneOffset.SetY(-dividerStartMagin.ConvertToPx());
     SizeF hotZoneSize;
-    auto baseWidth = NearZero(realDividerWidth_, 0.0f) ?
-        DEFAULT_DIVIDER_STROKE_WIDTH.ConvertToPx() : realDividerWidth_;
+    auto baseWidth = NearZero(realDividerWidth_, 0.0f) ? DEFAULT_DIVIDER_STROKE_WIDTH.ConvertToPx() : realDividerWidth_;
     hotZoneSize.SetWidth(baseWidth + DIVIDER_HOT_ZONE_HORIZONTAL_PADDING_VALUE *
-                                                 DEFAULT_DIVIDER_HOT_ZONE_HORIZONTAL_PADDING_VP.ConvertToPx());
+                                         DEFAULT_DIVIDER_HOT_ZONE_HORIZONTAL_PADDING_VP.ConvertToPx());
     hotZoneSize.SetHeight(dividerHeight);
 
     DimensionRect hotZoneRegion;
@@ -1003,8 +1002,8 @@ void SideBarContainerPattern::AddDividerHotZoneRect(const RefPtr<SideBarContaine
     dragRect_.SetOffset(dragRectOffset);
 
     // divider drag rect height = dividerHeight - divider start margin - divider end margin
-    dragRect_.SetSize(SizeF(DEFAULT_DRAG_REGION.ConvertToPx() * DEFAULT_DOUBLE_DRAG_REGION + realDividerWidth_,
-        dividerHeight));
+    dragRect_.SetSize(
+        SizeF(DEFAULT_DRAG_REGION.ConvertToPx() * DEFAULT_DOUBLE_DRAG_REGION + realDividerWidth_, dividerHeight));
 
     std::vector<DimensionRect> responseRegion;
     DimensionOffset responseOffset(dragRectOffset);
@@ -1149,10 +1148,10 @@ void SideBarContainerPattern::OnDividerMouseEvent(MouseInfo& info)
     auto dividerFrameNode = GetDividerNode();
     CHECK_NULL_VOID(dividerFrameNode);
     auto defaultRect = RectF();
-    auto responseMouseRegionList = dividerFrameNode->GetResponseRegionList(defaultRect,
-        static_cast<int32_t>(SourceType::MOUSE));
-    auto localParentPoint = PointF(static_cast<float>(info.GetLocalLocation().GetX()),
-        static_cast<float>(info.GetLocalLocation().GetY()));
+    auto responseMouseRegionList =
+        dividerFrameNode->GetResponseRegionList(defaultRect, static_cast<int32_t>(SourceType::MOUSE));
+    auto localParentPoint =
+        PointF(static_cast<float>(info.GetLocalLocation().GetX()), static_cast<float>(info.GetLocalLocation().GetY()));
 
     if (dividerFrameNode->InResponseRegionList(localParentPoint, responseMouseRegionList)) {
         return;
@@ -1328,7 +1327,7 @@ void SideBarContainerPattern::InitLongPressEvent(const RefPtr<FrameNode>& button
     auto longPressRecognizer = gestureHub->GetLongPressRecognizer();
     CHECK_NULL_VOID(longPressRecognizer);
     if (!longPressActionEnd_) {
-        auto longPressActionEnd = [weak = WeakClaim(this)] (GestureEvent& info) {
+        auto longPressActionEnd = [weak = WeakClaim(this)](GestureEvent& info) {
             auto pattern = weak.Upgrade();
             CHECK_NULL_VOID(pattern);
             pattern->HandleLongPressActionEnd();
@@ -1393,12 +1392,11 @@ void SideBarContainerPattern::RegisterElementInfoCallBack(const RefPtr<FrameNode
     CHECK_NULL_VOID(buttonNode);
     auto accessibilityProperty = buttonNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
     CHECK_NULL_VOID(accessibilityProperty);
-    auto callBack = [weak = WeakClaim(this)] (Accessibility::ExtraElementInfo& extraElementInfo) {
+    auto callBack = [weak = WeakClaim(this)](Accessibility::ExtraElementInfo& extraElementInfo) {
         auto pattern = weak.Upgrade();
         CHECK_NULL_VOID(pattern);
         auto showSideBar = pattern->GetShowSideBar();
-        extraElementInfo.SetExtraElementInfo(
-            "SideBarContainerStates", static_cast<int32_t>(showSideBar));
+        extraElementInfo.SetExtraElementInfo("SideBarContainerStates", static_cast<int32_t>(showSideBar));
     };
     accessibilityProperty->SetRelatedElementInfoCallback(callBack);
 #endif

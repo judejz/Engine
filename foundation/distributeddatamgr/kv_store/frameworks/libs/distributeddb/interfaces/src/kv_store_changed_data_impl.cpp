@@ -16,51 +16,43 @@
 #include "kv_store_changed_data_impl.h"
 
 namespace DistributedDB {
-KvStoreChangedDataImpl::~KvStoreChangedDataImpl()
-{
-    observerData_ = nullptr;
+KvStoreChangedDataImpl::~KvStoreChangedDataImpl() { observerData_ = nullptr; }
+
+const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesInserted() const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (insertedEntries_.empty() && observerData_ != nullptr) {
+    int errCode;
+    insertedEntries_ = observerData_->GetInsertedEntries(errCode);
+  }
+
+  return insertedEntries_;
 }
 
-const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesInserted() const
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (insertedEntries_.empty() && observerData_ != nullptr) {
-        int errCode;
-        insertedEntries_ = observerData_->GetInsertedEntries(errCode);
-    }
+const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesUpdated() const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (updatedEntries_.empty() && observerData_ != nullptr) {
+    int errCode;
+    updatedEntries_ = observerData_->GetUpdatedEntries(errCode);
+  }
 
-    return insertedEntries_;
+  return updatedEntries_;
 }
 
-const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesUpdated() const
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (updatedEntries_.empty() && observerData_ != nullptr) {
-        int errCode;
-        updatedEntries_ = observerData_->GetUpdatedEntries(errCode);
-    }
+const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesDeleted() const {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (deletedEntries_.empty() && observerData_ != nullptr) {
+    int errCode;
+    deletedEntries_ = observerData_->GetDeletedEntries(errCode);
+  }
 
-    return updatedEntries_;
+  return deletedEntries_;
 }
 
-const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesDeleted() const
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (deletedEntries_.empty() && observerData_ != nullptr) {
-        int errCode;
-        deletedEntries_ = observerData_->GetDeletedEntries(errCode);
-    }
+bool KvStoreChangedDataImpl::IsCleared() const {
+  if (observerData_ != nullptr) {
+    return observerData_->IsCleared();
+  }
 
-    return deletedEntries_;
-}
-
-bool KvStoreChangedDataImpl::IsCleared() const
-{
-    if (observerData_ != nullptr) {
-        return observerData_->IsCleared();
-    }
-
-    return false;
+  return false;
 }
 } // namespace DistributedDB
-

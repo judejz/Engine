@@ -36,6 +36,7 @@ public:
     {
         return currRealtimeRefreshRate_;
     }
+
 private:
     friend class RSHardwareThread;
     RSRealtimeRefreshRateManager() = default;

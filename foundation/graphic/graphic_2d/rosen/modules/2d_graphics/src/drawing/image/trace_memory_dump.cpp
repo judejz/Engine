@@ -21,7 +21,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 TraceMemoryDump::TraceMemoryDump(const char* categoryKey, bool itemizeType)
-    : impl_(ImplFactory::CreateTraceMemoryDumpImpl(categoryKey, itemizeType)) {}
+    : impl_(ImplFactory::CreateTraceMemoryDumpImpl(categoryKey, itemizeType))
+{}
 
 void TraceMemoryDump::DumpNumericValue(const char* dumpName, const char* valueName, const char* units, uint64_t value)
 {
@@ -52,6 +53,6 @@ float TraceMemoryDump::GetGLMemorySize() const
 {
     return impl_->GetGLMemorySize();
 }
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

@@ -27,62 +27,64 @@ static const std::string BUSINESS_ERROR_PROPERTY_MESSAGE = "message";
 static const std::string BUSINESS_ERROR_PROPERTY_DATA = "data";
 
 enum WifiNapiErrCode {
-    WIFI_ERRCODE_SUCCESS = 0,                    /* successfully */
-    WIFI_ERRCODE_PERMISSION_DENIED = 201,        /* permission denied */
-    WIFI_ERRCODE_NON_SYSTEMAPP = 202,            /* not system app */
-    WIFI_ERRCODE_INVALID_PARAM = 401,            /* invalid params */
-    WIFI_ERRCODE_NOT_SUPPORTED = 801,            /* not supported */
-    WIFI_ERRCODE_OPERATION_FAILED = 1000,        /* failed */
-    WIFI_ERRCODE_WIFI_NOT_OPENED = 1001,         /* sta service not opened */
-    WIFI_ERRCODE_OPEN_FAIL_WHEN_CLOSING = 1003,  /* forbid when current airplane opened */
-    WIFI_ERRCODE_CLOSE_FAIL_WHEN_OPENING = 1004, /* forbid when current powersaving opened */
+  WIFI_ERRCODE_SUCCESS = 0,             /* successfully */
+  WIFI_ERRCODE_PERMISSION_DENIED = 201, /* permission denied */
+  WIFI_ERRCODE_NON_SYSTEMAPP = 202,     /* not system app */
+  WIFI_ERRCODE_INVALID_PARAM = 401,     /* invalid params */
+  WIFI_ERRCODE_NOT_SUPPORTED = 801,     /* not supported */
+  WIFI_ERRCODE_OPERATION_FAILED = 1000, /* failed */
+  WIFI_ERRCODE_WIFI_NOT_OPENED = 1001,  /* sta service not opened */
+  WIFI_ERRCODE_OPEN_FAIL_WHEN_CLOSING =
+      1003, /* forbid when current airplane opened */
+  WIFI_ERRCODE_CLOSE_FAIL_WHEN_OPENING =
+      1004, /* forbid when current powersaving opened */
 };
 
 #ifdef ENABLE_NAPI_WIFI_MANAGER
 #ifndef WIFI_NAPI_ASSERT
-#define WIFI_NAPI_ASSERT(env, cond, errCode, sysCap) \
-    do {                                             \
-        if (!(cond)) {                               \
-            napi_value res = nullptr;                \
-            HandleSyncErrCode(env, errCode, sysCap); \
-            napi_get_undefined(env, &res);           \
-            return res;                              \
-        }                                            \
-    } while (0)
+#define WIFI_NAPI_ASSERT(env, cond, errCode, sysCap)                           \
+  do {                                                                         \
+    if (!(cond)) {                                                             \
+      napi_value res = nullptr;                                                \
+      HandleSyncErrCode(env, errCode, sysCap);                                 \
+      napi_get_undefined(env, &res);                                           \
+      return res;                                                              \
+    }                                                                          \
+  } while (0)
 #endif
 
 #ifndef WIFI_NAPI_RETURN
-#define WIFI_NAPI_RETURN(env, cond, errCode, sysCap) \
-    do {                                             \
-        napi_value res = nullptr;                    \
-        if (!(cond)) {                               \
-            HandleSyncErrCode(env, errCode, sysCap); \
-        }                                            \
-        napi_get_undefined(env, &res);               \
-        return res;                                  \
-    } while (0)
+#define WIFI_NAPI_RETURN(env, cond, errCode, sysCap)                           \
+  do {                                                                         \
+    napi_value res = nullptr;                                                  \
+    if (!(cond)) {                                                             \
+      HandleSyncErrCode(env, errCode, sysCap);                                 \
+    }                                                                          \
+    napi_get_undefined(env, &res);                                             \
+    return res;                                                                \
+  } while (0)
 #endif
 
 #else /* #else ENABLE_NAPI_WIFI_MANAGER */
 
 #ifndef WIFI_NAPI_ASSERT
-#define WIFI_NAPI_ASSERT(env, cond, errCode, sysCap) \
-    do {                                             \
-        if (!(cond)) {                               \
-            napi_value res = nullptr;                \
-            napi_get_boolean(env, cond, &res);       \
-            return res;                              \
-        }                                            \
-    } while (0)
+#define WIFI_NAPI_ASSERT(env, cond, errCode, sysCap)                           \
+  do {                                                                         \
+    if (!(cond)) {                                                             \
+      napi_value res = nullptr;                                                \
+      napi_get_boolean(env, cond, &res);                                       \
+      return res;                                                              \
+    }                                                                          \
+  } while (0)
 #endif
 
 #ifndef WIFI_NAPI_RETURN
-#define WIFI_NAPI_RETURN(env, cond, errCode, sysCap) \
-    do {                                             \
-        napi_value res = nullptr;                    \
-        napi_get_boolean(env, cond, &res);           \
-        return res;                                  \
-    } while (0)
+#define WIFI_NAPI_RETURN(env, cond, errCode, sysCap)                           \
+  do {                                                                         \
+    napi_value res = nullptr;                                                  \
+    napi_get_boolean(env, cond, &res);                                         \
+    return res;                                                                \
+  } while (0)
 #endif
 #endif /* #endif ENABLE_NAPI_WIFI_MANAGER */
 
@@ -92,7 +94,7 @@ enum WifiNapiErrCode {
  * @param env The env.
  * @param info The input data.
  */
-void HandleCallbackErrCode(const napi_env& env, const AsyncContext& info);
+void HandleCallbackErrCode(const napi_env &env, const AsyncContext &info);
 
 /**
  * @brief Thow error code for async-promise function.
@@ -100,7 +102,7 @@ void HandleCallbackErrCode(const napi_env& env, const AsyncContext& info);
  * @param env The env.
  * @param info The input data.
  */
-void HandlePromiseErrCode(const napi_env& env, const AsyncContext& info);
+void HandlePromiseErrCode(const napi_env &env, const AsyncContext &info);
 
 #ifdef ENABLE_NAPI_WIFI_MANAGER
 /**
@@ -110,7 +112,7 @@ void HandlePromiseErrCode(const napi_env& env, const AsyncContext& info);
  * @param errCode The error code.
  * @param sysCap System capability code.
  */
-void HandleSyncErrCode(const napi_env& env, int32_t errCode, int32_t sysCap);
+void HandleSyncErrCode(const napi_env &env, int32_t errCode, int32_t sysCap);
 #endif
 } // namespace OHOS::Plugin
 

@@ -23,61 +23,57 @@
 
 namespace OHOS {
 namespace Media {
-AbstractExifMetadataAccessor::AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
-    : imageStream_(stream)
-{}
+AbstractExifMetadataAccessor::AbstractExifMetadataAccessor(
+    std::shared_ptr<MetadataStream> &stream)
+    : imageStream_(stream) {}
 
 AbstractExifMetadataAccessor::~AbstractExifMetadataAccessor() {}
 
-bool AbstractExifMetadataAccessor::Create()
-{
-    if (exifMetadata_ == nullptr) {
-        exifMetadata_ = std::make_shared<ExifMetadata>();
-    }
+bool AbstractExifMetadataAccessor::Create() {
+  if (exifMetadata_ == nullptr) {
+    exifMetadata_ = std::make_shared<ExifMetadata>();
+  }
 
-    return exifMetadata_->CreateExifdata();
+  return exifMetadata_->CreateExifdata();
 }
 
-bool AbstractExifMetadataAccessor::WriteToOutput(SkWStream &output)
-{
-    if (imageStream_ == nullptr) {
-        return false;
-    }
+bool AbstractExifMetadataAccessor::WriteToOutput(SkWStream &output) {
+  if (imageStream_ == nullptr) {
+    return false;
+  }
 
-    return output.write(imageStream_->GetAddr(), imageStream_->GetSize());
+  return output.write(imageStream_->GetAddr(), imageStream_->GetSize());
 }
 
-std::shared_ptr<ExifMetadata> AbstractExifMetadataAccessor::Get()
-{
-    return exifMetadata_;
+std::shared_ptr<ExifMetadata> AbstractExifMetadataAccessor::Get() {
+  return exifMetadata_;
 }
 
-void AbstractExifMetadataAccessor::Set(std::shared_ptr<ExifMetadata> &ptr)
-{
-    exifMetadata_ = ptr;
+void AbstractExifMetadataAccessor::Set(std::shared_ptr<ExifMetadata> &ptr) {
+  exifMetadata_ = ptr;
 }
 
-std::shared_ptr<MetadataStream> AbstractExifMetadataAccessor::GetOutputStream()
-{
-    return imageStream_;
+std::shared_ptr<MetadataStream>
+AbstractExifMetadataAccessor::GetOutputStream() {
+  return imageStream_;
 }
 
-uint32_t AbstractExifMetadataAccessor::GetFilterArea(const std::vector<std::string> &exifKeys,
-                                                     std::vector<std::pair<uint32_t, uint32_t>> &ranges)
-{
-    uint32_t ret = Read();
-    if (ret != SUCCESS) {
-        IMAGE_LOGD("Failed to read the exif info.");
-        return E_NO_EXIF_TAG;
-    }
-    exifMetadata_->GetFilterArea(exifKeys, ranges);
-    if (ranges.empty()) {
-        return E_NO_EXIF_TAG;
-    }
-    for (auto& range : ranges) {
-        range.first += GetTiffOffset();
-    }
-    return SUCCESS;
+uint32_t AbstractExifMetadataAccessor::GetFilterArea(
+    const std::vector<std::string> &exifKeys,
+    std::vector<std::pair<uint32_t, uint32_t>> &ranges) {
+  uint32_t ret = Read();
+  if (ret != SUCCESS) {
+    IMAGE_LOGD("Failed to read the exif info.");
+    return E_NO_EXIF_TAG;
+  }
+  exifMetadata_->GetFilterArea(exifKeys, ranges);
+  if (ranges.empty()) {
+    return E_NO_EXIF_TAG;
+  }
+  for (auto &range : ranges) {
+    range.first += GetTiffOffset();
+  }
+  return SUCCESS;
 }
 
 } // namespace Media

@@ -25,21 +25,21 @@ namespace OHOS {
 namespace Media {
 class IStandardMonitorService : public IRemoteBroker {
 public:
-    virtual ~IStandardMonitorService() = default;
-    virtual int32_t Click() = 0;
-    virtual int32_t EnableMonitor() = 0;
-    virtual int32_t DisableMonitor() = 0;
+  virtual ~IStandardMonitorService() = default;
+  virtual int32_t Click() = 0;
+  virtual int32_t EnableMonitor() = 0;
+  virtual int32_t DisableMonitor() = 0;
 
-    /**
-     * IPC code ID
-     */
-    enum MonitorServiceMsg {
-        MONITOR_CLICK = 0,
-        MONITOR_ENABLE,
-        MONITOR_DISABLE,
-    };
+  /**
+   * IPC code ID
+   */
+  enum MonitorServiceMsg {
+    MONITOR_CLICK = 0,
+    MONITOR_ENABLE,
+    MONITOR_DISABLE,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardMoniterService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardMoniterService");
 };
 } // namespace Media
 } // namespace OHOS

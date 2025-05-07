@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace AudioStandard {
-enum AudioServiceErrorCodes {
-};
+enum AudioServiceErrorCodes {};
 
-enum AudioServiceEventTypes {
-};
+enum AudioServiceEventTypes {};
 } // namespace AudioStandard
 } // namespace OHOS
 #endif // AUDIO_ERROR_H

@@ -26,34 +26,29 @@ static const int32_t NO_REMOTE_ID = -2;
 static const std::string GROUP_NAME_NONE = "NO_GROUP";
 static const std::string GROUP_NAME_DEFAULT = "DEFULT_GROUP";
 
-enum GroupType {
-    VOLUME_TYPE = 1,
-    INTERRUPT_TYPE = 2
-};
+enum GroupType { VOLUME_TYPE = 1, INTERRUPT_TYPE = 2 };
 
 class AudioGroupHandle {
 public:
-    static AudioGroupHandle& GetInstance()
-    {
-        static AudioGroupHandle audioGroupHandle;
-        return audioGroupHandle;
-    }
+  static AudioGroupHandle &GetInstance() {
+    static AudioGroupHandle audioGroupHandle;
+    return audioGroupHandle;
+  }
 
-    int32_t GetNextId(GroupType type);
+  int32_t GetNextId(GroupType type);
 
 private:
-    AudioGroupHandle()
-    {
-        currentVolumeId_ = 0;
-        currentInterruptId_ = 0;
-    }
+  AudioGroupHandle() {
+    currentVolumeId_ = 0;
+    currentInterruptId_ = 0;
+  }
 
-    ~AudioGroupHandle();
+  ~AudioGroupHandle();
 
-    void CheckId(GroupType type);
+  void CheckId(GroupType type);
 
-    int32_t currentVolumeId_;
-    int32_t currentInterruptId_;
+  int32_t currentVolumeId_;
+  int32_t currentInterruptId_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

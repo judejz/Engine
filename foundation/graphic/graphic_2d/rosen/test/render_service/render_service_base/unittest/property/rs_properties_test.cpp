@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 
-#include "property/rs_properties.h"
 #include "common/rs_obj_abs_geometry.h"
 #include "property/rs_point_light_manager.h"
+#include "property/rs_properties.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -76,7 +76,7 @@ HWTEST_F(RSPropertiesTest, SetBackgroundShader001, TestSize.Level1)
  */
 HWTEST_F(RSPropertiesTest, SetBgImageInnerRect001, TestSize.Level1)
 {
-    Vector4f rect{1.f, 1.f, 1.f, 1.f};
+    Vector4f rect { 1.f, 1.f, 1.f, 1.f };
     RSProperties properties;
     properties.SetBgImageInnerRect(rect);
     EXPECT_EQ(properties.GetBgImageInnerRect(), rect);
@@ -717,7 +717,7 @@ HWTEST_F(RSPropertiesTest, GetBounds001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetBoundsSize001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector2f size{1.0f, 1.0f};
+    Vector2f size { 1.0f, 1.0f };
     properties.SetBoundsSize(size);
 }
 
@@ -730,7 +730,7 @@ HWTEST_F(RSPropertiesTest, SetBoundsSize001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetFrameSize001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector2f size{1.0f, 1.0f};
+    Vector2f size { 1.0f, 1.0f };
     properties.SetFrameSize(size);
 }
 
@@ -802,7 +802,7 @@ HWTEST_F(RSPropertiesTest, GetFrame001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, GetFrame002, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f frame{1.0f, 1.0f, 1.0f, 1.0f};
+    Vector4f frame { 1.0f, 1.0f, 1.0f, 1.0f };
 
     properties.SetFrame(frame);
     EXPECT_EQ(properties.GetFrameOffsetX(), 0);
@@ -844,7 +844,7 @@ HWTEST_F(RSPropertiesTest, UpdateGeometryByParent001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SandBox001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector2f sandbox{1.0f, 1.0f};
+    Vector2f sandbox { 1.0f, 1.0f };
 
     properties.SetSandBox(sandbox);
 
@@ -1105,13 +1105,13 @@ HWTEST_F(RSPropertiesTest, SetGet002, TestSize.Level1)
     properties.SetBackgroundColor(color);
     EXPECT_NE(0, properties.GetBackgroundColor().GetBlue());
 
-    Vector4<Color> borderColor = {color, color, color, color};
+    Vector4<Color> borderColor = { color, color, color, color };
     properties.SetBorderColor(borderColor);
     properties.GetBorderColor();
 
-    float zeroData1f{0.f};
-    Vector2f zeroData2f{zeroData1f, zeroData1f};
-    float posData1f{1.f};
+    float zeroData1f { 0.f };
+    Vector2f zeroData2f { zeroData1f, zeroData1f };
+    float posData1f { 1.f };
     properties.SetBorderWidth(Vector4(zeroData1f, zeroData1f, zeroData1f, zeroData1f));
 
     properties.SetBorderWidth(Vector4(posData1f, posData1f, posData1f, posData1f));
@@ -1261,7 +1261,7 @@ HWTEST_F(RSPropertiesTest, UpdateGeometry001, TestSize.Level1)
     auto newVect = std::make_shared<Vector2f>(1.f, 1.f);
     std::optional<Vector2f> parentPosition = *newVect;
     properties.SetSandBox(parentPosition);
-    Vector4f lightPosition = {1.f, 1.f, 1.f, 1.f};
+    Vector4f lightPosition = { 1.f, 1.f, 1.f, 1.f };
     properties.SetLightPosition(lightPosition);
     properties.SetIlluminatedBorderWidth(1.f);
     properties.UpdateGeometry(parent, true, offset);
@@ -1336,7 +1336,7 @@ HWTEST_F(RSPropertiesTest, SetLinearGradientBlurPara001, TestSize.Level1)
 {
     RSProperties properties;
     float blurRadius = 1.f;
-    std::vector<std::pair<float, float>>fractionStops;
+    std::vector<std::pair<float, float>> fractionStops;
     GradientDirection direction = GradientDirection::LEFT;
     auto para = std::make_shared<RSLinearGradientBlurPara>(blurRadius, fractionStops, direction);
     properties.SetLinearGradientBlurPara(para);
@@ -1406,7 +1406,7 @@ HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessParams001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessRates001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetFgBrightnessRates(value);
     EXPECT_EQ(properties.filterNeedUpdate_, true);
 
@@ -1439,7 +1439,7 @@ HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessSaturation001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessPosCoeff001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetFgBrightnessPosCoeff(value);
     EXPECT_EQ(properties.filterNeedUpdate_, true);
 
@@ -1456,7 +1456,7 @@ HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessPosCoeff001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessNegCoeff001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetFgBrightnessNegCoeff(value);
     EXPECT_EQ(properties.filterNeedUpdate_, true);
 
@@ -1489,7 +1489,7 @@ HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessFract001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetFgBrightnessParams002, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetFgBrightnessRates(value);
     properties.SetFgBrightnessSaturation(0.5f);
     properties.SetFgBrightnessPosCoeff(value);
@@ -1530,7 +1530,7 @@ HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessParams001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessRates001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetBgBrightnessRates(value);
     EXPECT_EQ(properties.filterNeedUpdate_, true);
 
@@ -1563,7 +1563,7 @@ HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessSaturation001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessPosCoeff001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetBgBrightnessPosCoeff(value);
     EXPECT_EQ(properties.filterNeedUpdate_, true);
 
@@ -1580,7 +1580,7 @@ HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessPosCoeff001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessNegCoeff001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetBgBrightnessNegCoeff(value);
     EXPECT_EQ(properties.filterNeedUpdate_, true);
 
@@ -1613,7 +1613,7 @@ HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessFract001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessParams002, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     properties.SetBgBrightnessRates(value);
     properties.SetBgBrightnessSaturation(0.5f);
     properties.SetBgBrightnessPosCoeff(value);
@@ -1635,7 +1635,7 @@ HWTEST_F(RSPropertiesTest, SetNGetBgBrightnessParams002, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetGreyCoef001, TestSize.Level1)
 {
     RSProperties properties;
-    std::optional<Vector2f> greyCoef({1.f, 1.f});
+    std::optional<Vector2f> greyCoef({ 1.f, 1.f });
     properties.SetGreyCoef(greyCoef);
     ASSERT_TRUE(properties.GetGreyCoef().has_value());
     EXPECT_EQ(properties.GetGreyCoef().value(), greyCoef.value());
@@ -1802,9 +1802,10 @@ HWTEST_F(RSPropertiesTest, IfLinearGradientBlurInvalid001, TestSize.Level1)
 {
     RSProperties properties;
     float blurRadius = -0.001f;
-    std::vector<std::pair<float, float>>fractionStops;
+    std::vector<std::pair<float, float>> fractionStops;
     GradientDirection direction = GradientDirection::LEFT;
-    std::shared_ptr<RSLinearGradientBlurPara> para = std::make_shared<RSLinearGradientBlurPara>(blurRadius, fractionStops, direction);
+    std::shared_ptr<RSLinearGradientBlurPara> para =
+        std::make_shared<RSLinearGradientBlurPara>(blurRadius, fractionStops, direction);
     properties.SetLinearGradientBlurPara(para);
     properties.IfLinearGradientBlurInvalid();
     EXPECT_EQ(properties.linearGradientBlurPara_, nullptr);
@@ -2475,13 +2476,8 @@ HWTEST_F(RSPropertiesTest, GenerateBackgroundFilter001, TestSize.Level1)
     float rippleCenterX = 0.3f;
     float rippleCenterY = 0.5f;
     uint32_t rippleMode = 1;
-    RSWaterRipplePara rs_water_ripple_param = {
-        waveCount,
-        rippleCenterX,
-        rippleCenterY,
-        rippleMode
-    };
-    properties.waterRippleParams_ =  std::optional<RSWaterRipplePara>(rs_water_ripple_param);
+    RSWaterRipplePara rs_water_ripple_param = { waveCount, rippleCenterX, rippleCenterY, rippleMode };
+    properties.waterRippleParams_ = std::optional<RSWaterRipplePara>(rs_water_ripple_param);
     properties.GenerateBackgroundFilter();
     EXPECT_TRUE(properties.IsWaterRippleValid());
 }
@@ -2612,7 +2608,7 @@ HWTEST_F(RSPropertiesTest, SetMask001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetNGetSpherize001, TestSize.Level1)
 {
     RSProperties properties;
-    float spherizeDegree{1.f};
+    float spherizeDegree { 1.f };
     properties.SetSpherize(spherizeDegree);
     EXPECT_EQ(properties.GetSpherize(), spherizeDegree);
 }
@@ -2757,7 +2753,7 @@ HWTEST_F(RSPropertiesTest, SetLightColor001, TestSize.Level1)
 HWTEST_F(RSPropertiesTest, SetLightPosition001, TestSize.Level1)
 {
     RSProperties properties;
-    Vector4f lightPosition = {1.f, 1.f, 1.f, 1.f};
+    Vector4f lightPosition = { 1.f, 1.f, 1.f, 1.f };
     properties.SetLightPosition(lightPosition);
     EXPECT_NE(properties.lightSourcePtr_, nullptr);
 }
@@ -3154,12 +3150,7 @@ HWTEST_F(RSPropertiesTest, SetNGetWaterRippleParams002, TestSize.Level1)
     float rippleCenterX = 0.3f;
     float rippleCenterY = 0.5f;
     uint32_t rippleMode = 1;
-    RSWaterRipplePara rs_water_ripple_param = {
-        waveCount,
-        rippleCenterX,
-        rippleCenterY,
-        rippleMode
-    };
+    RSWaterRipplePara rs_water_ripple_param = { waveCount, rippleCenterX, rippleCenterY, rippleMode };
     properties.SetWaterRippleParams(rs_water_ripple_param);
     properties.SetWaterRippleProgress(progress);
     EXPECT_EQ(properties.filterNeedUpdate_, true);

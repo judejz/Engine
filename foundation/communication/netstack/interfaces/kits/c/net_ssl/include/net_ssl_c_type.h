@@ -28,7 +28,8 @@
 
 /**
  * @file net_ssl_c_type.h
- * @brief Defines the data structures for the C APIs of the SSL/TLS certificate chain verification module.
+ * @brief Defines the data structures for the C APIs of the SSL/TLS certificate
+ * chain verification module.
  *
  * @library libnet_ssl.so
  * @syscap SystemCapability.Communication.NetStack
@@ -36,8 +37,8 @@
  * @version 1.0
  */
 
-#include <stdint.h>
 #include <cstddef>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -50,12 +51,12 @@ extern "C" {
  * @version 1.0
  */
 enum NetStack_CertType {
-    /** PEM certificate */
-    NETSTACK_CERT_TYPE_PEM = 0,
-    /** DER certificate */
-    NETSTACK_CERT_TYPE_DER = 1,
-    /** Invalid certificate */
-    NETSTACK_CERT_TYPE_INVALID
+  /** PEM certificate */
+  NETSTACK_CERT_TYPE_PEM = 0,
+  /** DER certificate */
+  NETSTACK_CERT_TYPE_DER = 1,
+  /** Invalid certificate */
+  NETSTACK_CERT_TYPE_INVALID
 };
 
 /**
@@ -65,33 +66,33 @@ enum NetStack_CertType {
  * @version 1.0
  */
 struct NetStack_CertBlob {
-    /** Certificate type */
-    enum NetStack_CertType type;
-    /** Certificate content length */
-    uint32_t size;
-    /** Certificate content */
-    uint8_t *data;
+  /** Certificate type */
+  enum NetStack_CertType type;
+  /** Certificate content length */
+  uint32_t size;
+  /** Certificate content */
+  uint8_t *data;
 };
 
 typedef enum NetStack_CertificatePinningKind {
-    PUBLIC_KEY,
+  PUBLIC_KEY,
 } NetStack_CertificatePinningKind;
 
 typedef enum NetStack_HashAlgorithm {
-    SHA_256,
+  SHA_256,
 } NetStack_HashAlgorithm;
 
 typedef struct NetStack_CertificatePinning {
-    NetStack_CertificatePinningKind kind;
-    NetStack_HashAlgorithm hashAlgorithm;
-    union {
-        char *publicKeyHash;
-    };
+  NetStack_CertificatePinningKind kind;
+  NetStack_HashAlgorithm hashAlgorithm;
+  union {
+    char *publicKeyHash;
+  };
 } NetStack_CertificatePinning;
 
 typedef struct NetStack_Certificates {
-    char **content;
-    size_t length;
+  char **content;
+  size_t length;
 } NetStack_Certificates;
 
 #ifdef __cplusplus

@@ -18,9 +18,9 @@
 
 #include <map>
 
+#include "net_access_policy.h"
 #include "net_policy_base.h"
 #include "netmanager_base_common_utils.h"
-#include "net_access_policy.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

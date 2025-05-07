@@ -30,8 +30,8 @@ namespace OHOS {
 namespace Rosen {
 static constexpr int NUMBER_FOR_HALF = 2;
 
-RSPathAnimation::RSPathAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPath>& animationPath) : RSPropertyAnimation(property), animationPath_(animationPath)
+RSPathAnimation::RSPathAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPath>& animationPath)
+    : RSPropertyAnimation(property), animationPath_(animationPath)
 {}
 
 RSPathAnimation::RSPathAnimation(std::shared_ptr<RSPropertyBase> property, const std::string& path,
@@ -157,8 +157,7 @@ void RSPathAnimation::OnStart()
     std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCreatePath>(target->GetId(), animation);
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
-        transactionProxy->AddCommand(command, target->IsRenderServiceNode(),
-            target->GetFollowType(), target->GetId());
+        transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
         if (target->NeedForcedSendToRemote()) {
             std::unique_ptr<RSCommand> commandForRemote =
                 std::make_unique<RSAnimationCreatePath>(target->GetId(), animation);
@@ -230,11 +229,9 @@ void RSPathAnimation::OnUpdateStagingValue(bool isFirstStart)
         float byRotation = endTangent - startTangent;
         float currentRotation = target->GetStagingProperties().GetRotation();
         if (GetAutoReverse() && GetRepeatCount() % NUMBER_FOR_HALF == 0) {
-            targetRotation = IsReversed() ? currentRotation + byRotation
-                : currentRotation - byRotation;
+            targetRotation = IsReversed() ? currentRotation + byRotation : currentRotation - byRotation;
         } else {
-            targetRotation = IsReversed() ? currentRotation - byRotation
-                : currentRotation + byRotation;
+            targetRotation = IsReversed() ? currentRotation - byRotation : currentRotation + byRotation;
         }
     }
 
@@ -292,8 +289,8 @@ void RSPathAnimation::OnCallFinishCallback()
     }
 }
 
-void RSPathAnimation::ReplaceSubString(std::string& sourceStr, const std::string& subStr,
-    const std::string& newStr) const
+void RSPathAnimation::ReplaceSubString(
+    std::string& sourceStr, const std::string& subStr, const std::string& newStr) const
 {
     std::string::size_type position = 0;
     while ((position = sourceStr.find(subStr)) != std::string::npos) {
@@ -303,8 +300,8 @@ void RSPathAnimation::ReplaceSubString(std::string& sourceStr, const std::string
     ROSEN_LOGD("SVG path:%{public}s", sourceStr.c_str());
 }
 
-const std::shared_ptr<RSPath> RSPathAnimation::ProcessPath(const std::string& path, const float startX,
-    const float startY, const float endX, const float endY) const
+const std::shared_ptr<RSPath> RSPathAnimation::ProcessPath(
+    const std::string& path, const float startX, const float startY, const float endX, const float endY) const
 {
     std::string animationPath = path;
     ReplaceSubString(animationPath, "start.x", std::to_string(startX));
@@ -315,30 +312,29 @@ const std::shared_ptr<RSPath> RSPathAnimation::ProcessPath(const std::string& pa
 }
 
 const std::shared_ptr<RSPath> RSPathAnimation::PreProcessPath(const std::string& path,
-    const std::shared_ptr<RSPropertyBase>& startValue,
-    const std::shared_ptr<RSPropertyBase>& endValue) const
+    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const
 {
     auto startVector2f = std::static_pointer_cast<RSProperty<Vector2f>>(startValue);
     auto endVector2f = std::static_pointer_cast<RSProperty<Vector2f>>(endValue);
     if (startValue->GetPropertyType() == RSRenderPropertyType::PROPERTY_VECTOR2F && startVector2f != nullptr &&
         endVector2f != nullptr) {
-        return ProcessPath(path, startVector2f->Get()[0], startVector2f->Get()[1], endVector2f->Get()[0],
-            endVector2f->Get()[1]);
+        return ProcessPath(
+            path, startVector2f->Get()[0], startVector2f->Get()[1], endVector2f->Get()[0], endVector2f->Get()[1]);
     }
 
     auto startVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(startValue);
     auto endVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(endValue);
     if (startValue->GetPropertyType() == RSRenderPropertyType::PROPERTY_VECTOR4F && startVector4f != nullptr &&
         endVector4f != nullptr) {
-        return ProcessPath(path, startVector4f->Get()[0], startVector4f->Get()[1], endVector4f->Get()[0],
-            endVector4f->Get()[1]);
+        return ProcessPath(
+            path, startVector4f->Get()[0], startVector4f->Get()[1], endVector4f->Get()[0], endVector4f->Get()[1]);
     }
 
     return {};
 }
 
-void RSPathAnimation::InitNeedPath(const std::shared_ptr<RSPropertyBase>& startValue,
-    const std::shared_ptr<RSPropertyBase>& endValue)
+void RSPathAnimation::InitNeedPath(
+    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
 {
     if (startValue == nullptr || endValue == nullptr) {
         ROSEN_LOGD("Input is invaild, failed to InitNeedPath.");
@@ -346,8 +342,8 @@ void RSPathAnimation::InitNeedPath(const std::shared_ptr<RSPropertyBase>& startV
     }
     auto startVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(startValue);
     auto endVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(endValue);
-    if (startValue->GetPropertyType() == RSRenderPropertyType::PROPERTY_VECTOR4F &&
-        startVector4f != nullptr && endVector4f != nullptr) {
+    if (startValue->GetPropertyType() == RSRenderPropertyType::PROPERTY_VECTOR4F && startVector4f != nullptr &&
+        endVector4f != nullptr) {
         Vector2f start(startVector4f->Get()[0], startVector4f->Get()[1]);
         Vector2f end(endVector4f->Get()[0], endVector4f->Get()[1]);
         isNeedPath_ = (start != end);
@@ -360,19 +356,19 @@ void RSPathAnimation::InitNeedPath(const std::shared_ptr<RSPropertyBase>& startV
     SetAdditive(false);
 }
 
-bool RSPathAnimation::InitInterpolationVector2f(const std::shared_ptr<RSPropertyBase>& startValue,
-    const std::shared_ptr<RSPropertyBase>& endValue)
+bool RSPathAnimation::InitInterpolationVector2f(
+    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
 {
     auto startVector2f = std::static_pointer_cast<RSProperty<Vector2f>>(startValue);
     auto endVector2f = std::static_pointer_cast<RSProperty<Vector2f>>(endValue);
     if (startVector2f != nullptr && endVector2f != nullptr) {
         animationPath_->GetPosTan(0.0f * beginFraction_, startVector2f->stagingValue_, startTangent_);
-        animationPath_->GetPosTan(animationPath_->GetDistance() * endFraction_,
-            endVector2f->stagingValue_, endTangent_);
+        animationPath_->GetPosTan(
+            animationPath_->GetDistance() * endFraction_, endVector2f->stagingValue_, endTangent_);
         auto originVector2f = std::static_pointer_cast<RSProperty<Vector2f>>(GetOriginValue());
         if (originVector2f != nullptr && needAddOrigin_) {
-            UpdateVector2fValueAddOrigin(startVector2f->stagingValue_, endVector2f->stagingValue_,
-                originVector2f->stagingValue_);
+            UpdateVector2fValueAddOrigin(
+                startVector2f->stagingValue_, endVector2f->stagingValue_, originVector2f->stagingValue_);
         }
         byValue_ = endValue - startValue;
         return true;
@@ -381,19 +377,19 @@ bool RSPathAnimation::InitInterpolationVector2f(const std::shared_ptr<RSProperty
     return false;
 }
 
-bool RSPathAnimation::InitInterpolationVector4f(const std::shared_ptr<RSPropertyBase>& startValue,
-    const std::shared_ptr<RSPropertyBase>& endValue)
+bool RSPathAnimation::InitInterpolationVector4f(
+    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
 {
     auto startVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(startValue);
     auto endVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(endValue);
     if (startVector4f != nullptr && endVector4f != nullptr) {
         animationPath_->GetPosTan(0.0f * beginFraction_, startVector4f->stagingValue_, startTangent_);
-        animationPath_->GetPosTan(animationPath_->GetDistance() * endFraction_,
-            endVector4f->stagingValue_, endTangent_);
+        animationPath_->GetPosTan(
+            animationPath_->GetDistance() * endFraction_, endVector4f->stagingValue_, endTangent_);
         auto originVector4f = std::static_pointer_cast<RSProperty<Vector4f>>(GetOriginValue());
         if (originVector4f != nullptr && needAddOrigin_) {
-            UpdateVector4fValueAddOrigin(startVector4f->stagingValue_, endVector4f->stagingValue_,
-                originVector4f->stagingValue_);
+            UpdateVector4fValueAddOrigin(
+                startVector4f->stagingValue_, endVector4f->stagingValue_, originVector4f->stagingValue_);
         }
         byValue_ = endValue - startValue;
         return true;

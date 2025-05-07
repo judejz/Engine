@@ -193,7 +193,7 @@ void SheetView::CreateCloseIconButtonNode(RefPtr<FrameNode> sheetNode, NG::Sheet
     // set accessibilityProperty to sheet close button
     auto accessibilityProperty = buttonNode->GetAccessibilityProperty<NG::AccessibilityProperty>();
     CHECK_NULL_VOID(accessibilityProperty);
-    std::string message  = Localization::GetInstance()->GetEntryLetters("sheet.close");
+    std::string message = Localization::GetInstance()->GetEntryLetters("sheet.close");
     accessibilityProperty->SetAccessibilityText(message);
 }
 
@@ -214,9 +214,9 @@ void SheetView::CreateCloseIconNode(RefPtr<FrameNode> buttonNode)
         auto symbolLayoutProperty = iconNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(symbolLayoutProperty);
         uint32_t symbolId = sheetTheme->GetCloseIconSource();
-        symbolLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo{symbolId});
+        symbolLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo { symbolId });
         symbolLayoutProperty->UpdateFontSize(SHEET_CLOSE_ICON_IMAGE_HEIGHT);
-        symbolLayoutProperty->UpdateSymbolColorList({sheetTheme->GetCloseIconSymbolColor()});
+        symbolLayoutProperty->UpdateSymbolColorList({ sheetTheme->GetCloseIconSymbolColor() });
     } else {
         iconNode = FrameNode::CreateFrameNode(
             V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
@@ -398,14 +398,13 @@ RefPtr<FrameNode> SheetView::BuildTitleColumn(RefPtr<FrameNode> sheetNode, NG::S
             CHECK_NULL_RETURN(subtitleRow, nullptr);
             subtitleRow->MountToParent(titleColumn);
             if (pipeline->GetFontScale() == sheetTheme->GetSheetNormalScale()) {
-                layoutProperty->UpdateUserDefinedIdealSize(
-                    CalcSize(std::nullopt,
-                        CalcLength(SHEET_OPERATION_AREA_HEIGHT_DOUBLE - SHEET_DOUBLE_TITLE_BOTTON_MARGIN)));
+                layoutProperty->UpdateUserDefinedIdealSize(CalcSize(
+                    std::nullopt, CalcLength(SHEET_OPERATION_AREA_HEIGHT_DOUBLE - SHEET_DOUBLE_TITLE_BOTTON_MARGIN)));
             }
         }
     } else if (sheetStyle.isTitleBuilder.has_value()) {
         auto isCustomBuilder = sheetStyle.isTitleBuilder.value();
-		
+
         // When title is custombuilder, set FlexAlign to CENTER.
         if (isCustomBuilder) {
             columnProps->UpdateMainAxisAlign(FlexAlign::CENTER);

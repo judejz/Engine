@@ -24,13 +24,13 @@ class FrameNode;
 
 class ACE_EXPORT PlatformViewModelNG {
 public:
-    static PlatformViewModelNG* GetInstance();
-    virtual ~PlatformViewModelNG() = default;
-    void Create(const std::string& id);
+  static PlatformViewModelNG *GetInstance();
+  virtual ~PlatformViewModelNG() = default;
+  void Create(const std::string &id);
 
 private:
-    static std::unique_ptr<PlatformViewModelNG> instance_;
-    static std::mutex mutex_;
+  static std::unique_ptr<PlatformViewModelNG> instance_;
+  static std::mutex mutex_;
 };
 } // namespace OHOS::Ace::NG
 #endif // PLUGINS_COMPONENT_PLATFORMVIEW_PLATFORMVIEW_MODEL_NG_H

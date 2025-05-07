@@ -21,8 +21,8 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/ui_extension/isolated_pattern.h"
-#include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/security_ui_extension_pattern.h"
+#include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_hub.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
@@ -51,8 +51,8 @@ RefPtr<FrameNode> UIExtensionModelNG::Create(
     const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks, bool isAsyncModalBinding, bool isModal)
 {
     auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::UI_EXTENSION_COMPONENT_ETS_TAG, nodeId,
-        [isAsyncModalBinding, isModal]() {
+    auto frameNode =
+        FrameNode::GetOrCreateFrameNode(V2::UI_EXTENSION_COMPONENT_ETS_TAG, nodeId, [isAsyncModalBinding, isModal]() {
             return AceType::MakeRefPtr<UIExtensionPattern>(false, isModal, isAsyncModalBinding);
         });
     auto pattern = frameNode->GetPattern<UIExtensionPattern>();
@@ -147,8 +147,8 @@ void UIExtensionModelNG::CreateSecurityUIExtension(const UIExtensionConfig& conf
     TAG_LOGI(AceLogTag::ACE_SECURITYUIEXTENSION, "CreateSecurityUIExtension");
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::UI_EXTENSION_COMPONENT_ETS_TAG, nodeId,
-        []() { return AceType::MakeRefPtr<SecurityUIExtensionPattern>(); });
+    auto frameNode = FrameNode::GetOrCreateFrameNode(
+        V2::UI_EXTENSION_COMPONENT_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<SecurityUIExtensionPattern>(); });
     auto pattern = frameNode->GetPattern<SecurityUIExtensionPattern>();
     CHECK_NULL_VOID(pattern);
     pattern->Initialize(config);

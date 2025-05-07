@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "animation/rs_animation_fraction.h"
 
 using namespace testing;
@@ -374,4 +375,4 @@ HWTEST_F(RSAnimationFractionTest, GetRepeatCallbackEnableTest001, TestSize.Level
     bool res = rsAnimationFraction.GetRepeatCallbackEnable();
     EXPECT_EQ(res, false);
 }
-}
+} // namespace OHOS::Rosen

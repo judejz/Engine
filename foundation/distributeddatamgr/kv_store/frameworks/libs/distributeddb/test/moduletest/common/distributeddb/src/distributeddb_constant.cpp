@@ -17,19 +17,21 @@
 
 namespace DistributedDBDataGenerator {
 #ifndef HW_USING_LABEL_FUNC_IN_RELEASE_VERSION
-    const std::string DistributedDBConstant::NB_DIRECTOR = "/data/test/nbstub/"; // default work dir.
+const std::string DistributedDBConstant::NB_DIRECTOR =
+    "/data/test/nbstub/"; // default work dir.
 #else
-    // default work dir by label in phone requested by fbe.
-    const std::string DistributedDBConstant::NB_DIRECTOR = "/data/misc_ce/0/test/";
+// default work dir by label in phone requested by fbe.
+const std::string DistributedDBConstant::NB_DIRECTOR = "/data/misc_ce/0/test/";
 #endif
-    const std::string DistributedDBConstant::NB_DATABASE_NAME = "single_ver/main/gen_natural_store.db";
-    const std::string DistributedDBConstant::NORMAL_COMMON_SCHEMA = "normal_common_schema.bfbs";
-    const std::string DistributedDBConstant::COMPATIBLE_FOR_NORMAL_COMMON_SCHEMA =
-        "compatible_for_normal_common_schema.bfbs";
-    const std::string DistributedDBConstant::UNCOMPATIBLE_FOR_NORMAL_COMMON_SCHEMA =
-        "uncompatible_for_normal_common_schema.bfbs";
-    const DistributedDB::KvStoreConfig DistributedDBConstant::CONFIG = {
-        .dataDir = NB_DIRECTOR
-    };
-    const std::string DistributedDBConstant::DB_FILE_DOCUMENT = "single_ver/";
+const std::string DistributedDBConstant::NB_DATABASE_NAME =
+    "single_ver/main/gen_natural_store.db";
+const std::string DistributedDBConstant::NORMAL_COMMON_SCHEMA =
+    "normal_common_schema.bfbs";
+const std::string DistributedDBConstant::COMPATIBLE_FOR_NORMAL_COMMON_SCHEMA =
+    "compatible_for_normal_common_schema.bfbs";
+const std::string DistributedDBConstant::UNCOMPATIBLE_FOR_NORMAL_COMMON_SCHEMA =
+    "uncompatible_for_normal_common_schema.bfbs";
+const DistributedDB::KvStoreConfig DistributedDBConstant::CONFIG = {
+    .dataDir = NB_DIRECTOR};
+const std::string DistributedDBConstant::DB_FILE_DOCUMENT = "single_ver/";
 } // namespace DistributedDBDataGenerator

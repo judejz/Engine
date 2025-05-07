@@ -16,9 +16,11 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RECORDING_CANVAS_H
 #define RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RECORDING_CANVAS_H
 
-#include "recording/recording_canvas.h"
 #include <mutex>
 #include <queue>
+
+#include "recording/recording_canvas.h"
+
 #include "pipeline/rs_draw_cmd.h"
 
 namespace OHOS {
@@ -30,8 +32,7 @@ class RSB_EXPORT ExtendRecordingCanvas : public Drawing::RecordingCanvas {
 public:
     ExtendRecordingCanvas(int32_t width, int32_t weight, bool addDrawOpImmediate = true);
     ~ExtendRecordingCanvas() override = default;
-    static std::unique_ptr<ExtendRecordingCanvas> Obtain(int32_t width, int32_t height,
-        bool addDrawOpImmediate = true);
+    static std::unique_ptr<ExtendRecordingCanvas> Obtain(int32_t width, int32_t height, bool addDrawOpImmediate = true);
     static void Recycle(std::unique_ptr<ExtendRecordingCanvas>& canvas);
     void DrawImageWithParm(const std::shared_ptr<Drawing::Image>& image, const std::shared_ptr<Drawing::Data>& data,
         const Drawing::AdaptiveImageInfo& rsImageInfo, const Drawing::SamplingOptions& sampling);

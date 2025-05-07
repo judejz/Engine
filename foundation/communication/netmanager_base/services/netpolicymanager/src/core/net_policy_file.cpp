@@ -102,7 +102,7 @@ const std::vector<UidPolicy> &NetPolicyFile::ReadUidPolicies()
     return netPolicy_.uidPolicies;
 }
 
-void NetPolicyFile::ParseUidPolicy(const cJSON* const root, NetPolicy &netPolicy)
+void NetPolicyFile::ParseUidPolicy(const cJSON *const root, NetPolicy &netPolicy)
 {
     cJSON *netUidPolicy = cJSON_GetObjectItem(root, CONFIG_UID_POLICY);
     if (netUidPolicy == nullptr) {
@@ -126,7 +126,7 @@ void NetPolicyFile::ParseUidPolicy(const cJSON* const root, NetPolicy &netPolicy
     }
 }
 
-void NetPolicyFile::ParseBackgroundPolicy(const cJSON* const root, NetPolicy &netPolicy)
+void NetPolicyFile::ParseBackgroundPolicy(const cJSON *const root, NetPolicy &netPolicy)
 {
     cJSON *netBackgroundPolicy = cJSON_GetObjectItem(root, CONFIG_BACKGROUND_POLICY);
     if (netBackgroundPolicy != nullptr) {
@@ -136,7 +136,7 @@ void NetPolicyFile::ParseBackgroundPolicy(const cJSON* const root, NetPolicy &ne
     }
 }
 
-void NetPolicyFile::ParseQuotaPolicy(const cJSON* const root, NetPolicy &netPolicy)
+void NetPolicyFile::ParseQuotaPolicy(const cJSON *const root, NetPolicy &netPolicy)
 {
     cJSON *netQuotaPolicy = cJSON_GetObjectItem(root, CONFIG_QUOTA_POLICY);
     if (netQuotaPolicy == nullptr) {
@@ -169,16 +169,17 @@ void NetPolicyFile::ParseQuotaPolicy(const cJSON* const root, NetPolicy &netPoli
         quotaPolicy.metered = cJSON_GetStringValue(metered);
         cJSON *ident = cJSON_GetObjectItem(quotaPolicyItem, CONFIG_QUOTA_POLICY_IDENT);
         quotaPolicy.ident = cJSON_GetStringValue(ident);
-        NETMGR_LOG_D("netType:%{public}s, simId:%{public}s, perioST:%{public}s, perioDt:%{public}s, ident:%{public}s,\
+        NETMGR_LOG_D(
+            "netType:%{public}s, simId:%{public}s, perioST:%{public}s, perioDt:%{public}s, ident:%{public}s,\
                      warningBytes:%{public}s, limitBytes:%{public}s, lastLimitSnooze:%{public}s, metered:%{public}s",
-                     quotaPolicy.netType.c_str(), quotaPolicy.simId.c_str(), quotaPolicy.periodStartTime.c_str(),
-                     quotaPolicy.periodDuration.c_str(), quotaPolicy.ident.c_str(), quotaPolicy.warningBytes.c_str(),
-                     quotaPolicy.limitBytes.c_str(), quotaPolicy.lastLimitSnooze.c_str(), quotaPolicy.metered.c_str());
+            quotaPolicy.netType.c_str(), quotaPolicy.simId.c_str(), quotaPolicy.periodStartTime.c_str(),
+            quotaPolicy.periodDuration.c_str(), quotaPolicy.ident.c_str(), quotaPolicy.warningBytes.c_str(),
+            quotaPolicy.limitBytes.c_str(), quotaPolicy.lastLimitSnooze.c_str(), quotaPolicy.metered.c_str());
         netPolicy.netQuotaPolicies.push_back(quotaPolicy);
     }
 }
 
-void NetPolicyFile::ParseFirewallRule(const cJSON* const root, NetPolicy &netPolicy)
+void NetPolicyFile::ParseFirewallRule(const cJSON *const root, NetPolicy &netPolicy)
 {
     cJSON *netFirewallRules = cJSON_GetObjectItem(root, CONFIG_FIREWALL_RULE);
     if (netFirewallRules == nullptr) {

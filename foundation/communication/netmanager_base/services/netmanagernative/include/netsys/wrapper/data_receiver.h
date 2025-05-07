@@ -22,7 +22,7 @@
 #include "netsys_event_message.h"
 #include "wrapper_listener.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace nmd {
 class WrapperListener;

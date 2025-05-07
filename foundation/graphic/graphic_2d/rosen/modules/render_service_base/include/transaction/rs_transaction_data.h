@@ -18,14 +18,13 @@
 
 #include <memory>
 #include <mutex>
+#include <parcel.h>
 #include <vector>
 
 #include "command/rs_command.h"
 #include "command/rs_node_showing_command.h"
 #include "common/rs_macros.h"
 #include "pipeline/rs_context.h"
-
-#include <parcel.h>
 
 namespace OHOS {
 namespace Rosen {
@@ -170,8 +169,8 @@ public:
         return parentPid_;
     }
 
-    bool IsCallingPidValid(pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid,
-        std::string& commandMapDesc) const;
+    bool IsCallingPidValid(
+        pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid, std::string& commandMapDesc) const;
 
 private:
     void AddCommand(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);

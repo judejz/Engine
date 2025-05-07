@@ -88,13 +88,13 @@ public:
 
     void OnColumnsBuilding() override;
 
-    std::string GetSelectedObject(bool isColumnChange,
-        const std::string& changeColumnTag, int32_t status = -1) const override;
+    std::string GetSelectedObject(
+        bool isColumnChange, const std::string& changeColumnTag, int32_t status = -1) const override;
 
     void OnSelectedSaving() override;
 
-    void OnDataLinking(const std::string& tag, bool isAdd, uint32_t index,
-        std::vector<std::string>& resultTags) override
+    void OnDataLinking(
+        const std::string& tag, bool isAdd, uint32_t index, std::vector<std::string>& resultTags) override
     {
         resultTags.emplace_back(PICKER_TEXT_COLUMN);
     }
@@ -105,7 +105,7 @@ private:
 
     uint32_t selectedIndex_ = 0;
     std::string selectedValue_;
-    std::vector<std::string> range_ {""};
+    std::vector<std::string> range_ { "" };
 };
 
 } // namespace OHOS::Ace

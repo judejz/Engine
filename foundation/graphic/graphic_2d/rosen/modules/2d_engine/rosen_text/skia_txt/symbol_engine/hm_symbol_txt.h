@@ -48,7 +48,7 @@ public:
     // set common subtype of symbol animation attribute
     void SetCommonSubType(Drawing::DrawingCommonSubType commonSubType);
 
-    bool operator ==(HMSymbolTxt const &symbol) const;
+    bool operator==(HMSymbolTxt const& symbol) const;
 
     std::vector<RSSColor> GetRenderColor() const;
 
@@ -73,7 +73,7 @@ private:
     bool animationStart_ = false;
     Drawing::DrawingCommonSubType commonSubType_ = Drawing::DrawingCommonSubType::DOWN;
 };
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS
 #endif

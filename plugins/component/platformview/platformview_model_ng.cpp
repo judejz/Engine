@@ -24,13 +24,15 @@
 
 namespace OHOS::Ace::NG {
 const std::string PLATFORMVIEW_ETS_TAG = "PlatformView";
-void PlatformViewModelNG::Create(const std::string& id)
-{
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", PLATFORMVIEW_ETS_TAG.c_str(), nodeId);
-    auto frameNode = FrameNode::GetOrCreateFrameNode(
-        PLATFORMVIEW_ETS_TAG, nodeId, [id]() { return AceType::MakeRefPtr<PlatformViewPattern>(id); });
-    stack->Push(frameNode);
+void PlatformViewModelNG::Create(const std::string &id) {
+  auto *stack = ViewStackProcessor::GetInstance();
+  auto nodeId = stack->ClaimNodeId();
+  ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", PLATFORMVIEW_ETS_TAG.c_str(),
+                          nodeId);
+  auto frameNode =
+      FrameNode::GetOrCreateFrameNode(PLATFORMVIEW_ETS_TAG, nodeId, [id]() {
+        return AceType::MakeRefPtr<PlatformViewPattern>(id);
+      });
+  stack->Push(frameNode);
 }
 } // namespace OHOS::Ace::NG

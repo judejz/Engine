@@ -24,13 +24,13 @@ namespace Global {
 namespace I18n {
 class LocaleData {
 public:
-    static const std::vector<uint16_t> NEW_LANGUAGES_CODES;
-    static const std::vector<uint16_t> OLD_LANGUAGES_CODES;
-    static const std::vector<uint64_t> LOCALE_PARENTS_KEY;
-    static const std::vector<uint64_t> LOCALE_PARENTS_VALUE;
-    static const std::vector<uint64_t> TYPICAL_CODES_VALUE;
-    static const std::vector<uint64_t> LIKELY_TAGS_CODES_KEY;
-    static const std::vector<uint64_t> LIKELY_TAGS_CODES_VALUE;
+  static const std::vector<uint16_t> NEW_LANGUAGES_CODES;
+  static const std::vector<uint16_t> OLD_LANGUAGES_CODES;
+  static const std::vector<uint64_t> LOCALE_PARENTS_KEY;
+  static const std::vector<uint64_t> LOCALE_PARENTS_VALUE;
+  static const std::vector<uint64_t> TYPICAL_CODES_VALUE;
+  static const std::vector<uint64_t> LIKELY_TAGS_CODES_KEY;
+  static const std::vector<uint64_t> LIKELY_TAGS_CODES_VALUE;
 };
 } // namespace I18n
 } // namespace Global

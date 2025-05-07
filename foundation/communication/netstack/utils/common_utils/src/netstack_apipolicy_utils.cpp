@@ -26,30 +26,35 @@ constexpr const uint32_t RESULT_ACCEPT = 0;
 }
 
 #ifdef __LP64__
-    const std::string APIPOLICY_SO_PATH = "/system/lib64/platformsdk/libapipolicy_client.z.so";
+const std::string APIPOLICY_SO_PATH =
+    "/system/lib64/platformsdk/libapipolicy_client.z.so";
 #else
-    const std::string APIPOLICY_SO_PATH = "/system/lib/platformsdk/libapipolicy_client.z.so";
+const std::string APIPOLICY_SO_PATH =
+    "/system/lib/platformsdk/libapipolicy_client.z.so";
 #endif
 
-bool IsAllowedHostname(const std::string &bundleName, const std::string &domainType, const std::string &hostname)
-{
-    void *libHandle = dlopen(APIPOLICY_SO_PATH.c_str(), RTLD_NOW);
-    if (!libHandle) {
-        const char *err = dlerror();
-        NETSTACK_LOGE("apipolicy so dlopen failed: %{public}s", err ? err : "unknown");
-        return true;
-    }
-    using CheckUrlFunc = int32_t (*)(std::string, std::string, std::string);
-    auto func = reinterpret_cast<CheckUrlFunc>(dlsym(libHandle, "CheckUrl"));
-    if (func == nullptr) {
-        const char *err = dlerror();
-        NETSTACK_LOGE("apipolicy dlsym CheckUrl failed: %{public}s", err ? err : "unknown");
-        dlclose(libHandle);
-        return true;
-    }
-    int32_t res = func(bundleName, domainType, hostname);
-    NETSTACK_LOGD("ApiPolicy CheckHttpUrl result=%{public}d", res);
+bool IsAllowedHostname(const std::string &bundleName,
+                       const std::string &domainType,
+                       const std::string &hostname) {
+  void *libHandle = dlopen(APIPOLICY_SO_PATH.c_str(), RTLD_NOW);
+  if (!libHandle) {
+    const char *err = dlerror();
+    NETSTACK_LOGE("apipolicy so dlopen failed: %{public}s",
+                  err ? err : "unknown");
+    return true;
+  }
+  using CheckUrlFunc = int32_t (*)(std::string, std::string, std::string);
+  auto func = reinterpret_cast<CheckUrlFunc>(dlsym(libHandle, "CheckUrl"));
+  if (func == nullptr) {
+    const char *err = dlerror();
+    NETSTACK_LOGE("apipolicy dlsym CheckUrl failed: %{public}s",
+                  err ? err : "unknown");
     dlclose(libHandle);
-    return res == RESULT_ACCEPT;
+    return true;
+  }
+  int32_t res = func(bundleName, domainType, hostname);
+  NETSTACK_LOGD("ApiPolicy CheckHttpUrl result=%{public}d", res);
+  dlclose(libHandle);
+  return res == RESULT_ACCEPT;
 }
-};
+}; // namespace OHOS::NetStack::ApiPolicyUtils

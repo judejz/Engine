@@ -22,35 +22,37 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AudioFFMpegFlacEncoderPlugin : public AudioBaseCodec::CodecRegister<AudioFFMpegFlacEncoderPlugin> {
+class AudioFFMpegFlacEncoderPlugin
+    : public AudioBaseCodec::CodecRegister<AudioFFMpegFlacEncoderPlugin> {
 public:
-    AudioFFMpegFlacEncoderPlugin();
-    ~AudioFFMpegFlacEncoderPlugin() override;
+  AudioFFMpegFlacEncoderPlugin();
+  ~AudioFFMpegFlacEncoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
-    int32_t Reset() override;
-    int32_t Release() override;
-    int32_t Flush() override;
-    int32_t GetInputBufferSize() const override;
-    int32_t GetOutputBufferSize() const override;
-    Format GetFormat() const noexcept override;
-    std::string_view GetCodecType() const noexcept override;
+  int32_t Init(const Format &format) override;
+  int32_t
+  ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
+  int32_t
+  ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+  int32_t Reset() override;
+  int32_t Release() override;
+  int32_t Flush() override;
+  int32_t GetInputBufferSize() const override;
+  int32_t GetOutputBufferSize() const override;
+  Format GetFormat() const noexcept override;
+  std::string_view GetCodecType() const noexcept override;
 
-    const static std::string Identify()
-    {
-        return std::string(AVCodecCodecName::AUDIO_ENCODER_FLAC_NAME);
-    }
+  const static std::string Identify() {
+    return std::string(AVCodecCodecName::AUDIO_ENCODER_FLAC_NAME);
+  }
 
 private:
-    int32_t CheckFormat(const Format &format);
-    bool CheckBitRate(const Format &format) const;
-    int32_t SetContext(const Format &format);
-    void SetFormat(const Format &format) noexcept;
-    int32_t channels;
-    std::unique_ptr<AudioFfmpegEncoderPlugin> basePlugin;
-    Format format_;
+  int32_t CheckFormat(const Format &format);
+  bool CheckBitRate(const Format &format) const;
+  int32_t SetContext(const Format &format);
+  void SetFormat(const Format &format) noexcept;
+  int32_t channels;
+  std::unique_ptr<AudioFfmpegEncoderPlugin> basePlugin;
+  Format format_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

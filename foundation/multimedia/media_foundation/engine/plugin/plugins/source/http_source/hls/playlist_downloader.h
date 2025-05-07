@@ -16,61 +16,62 @@
 #ifndef HISTREAMER_PLAYLIST_DOWNLOADER_H
 #define HISTREAMER_PLAYLIST_DOWNLOADER_H
 
-#include <vector>
 #include "plugin/plugins/source/http_source/download/downloader.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace HttpPlugin {
 struct PlayInfo {
-    std::string url_;
-    double duration_;
+  std::string url_;
+  double duration_;
 };
 struct PlayListChangeCallback {
-    virtual ~PlayListChangeCallback() = default;
-    virtual void OnPlayListChanged(const std::vector<PlayInfo>& playList) = 0;
+  virtual ~PlayListChangeCallback() = default;
+  virtual void OnPlayListChanged(const std::vector<PlayInfo> &playList) = 0;
 };
 class PlayListDownloader {
 public:
-    PlayListDownloader();
-    virtual ~PlayListDownloader();
+  PlayListDownloader();
+  virtual ~PlayListDownloader();
 
-    virtual void Open(const std::string& url) = 0;
-    virtual void UpdateManifest() = 0;
-    virtual void ParseManifest() = 0;
-    virtual void PlayListUpdateLoop() = 0;
-    virtual void SetPlayListCallback(PlayListChangeCallback* callback) = 0;
-    virtual int64_t GetDuration() const = 0;
-    virtual Seekable GetSeekable() const = 0;
-    virtual void SelectBitRate(uint32_t bitRate) = 0;
-    virtual std::vector<uint32_t> GetBitRates() = 0;
-    virtual bool IsBitrateSame(uint32_t bitRate) = 0;
-    void Resume();
-    void Pause();
-    void Close();
-    void Stop();
-    void Start();
-    void SetStatusCallback(StatusCallbackFunc cb);
-    bool GetPlayListDownloadStatus() const;
-
-protected:
-    bool SaveData(uint8_t* data, uint32_t len);
-    static void OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader>&,
-                          std::shared_ptr<DownloadRequest>& request);
-    void DoOpen(const std::string& url);
+  virtual void Open(const std::string &url) = 0;
+  virtual void UpdateManifest() = 0;
+  virtual void ParseManifest() = 0;
+  virtual void PlayListUpdateLoop() = 0;
+  virtual void SetPlayListCallback(PlayListChangeCallback *callback) = 0;
+  virtual int64_t GetDuration() const = 0;
+  virtual Seekable GetSeekable() const = 0;
+  virtual void SelectBitRate(uint32_t bitRate) = 0;
+  virtual std::vector<uint32_t> GetBitRates() = 0;
+  virtual bool IsBitrateSame(uint32_t bitRate) = 0;
+  void Resume();
+  void Pause();
+  void Close();
+  void Stop();
+  void Start();
+  void SetStatusCallback(StatusCallbackFunc cb);
+  bool GetPlayListDownloadStatus() const;
 
 protected:
-    std::shared_ptr<Downloader> downloader_;
-    std::shared_ptr<DownloadRequest> downloadRequest_;
-    std::shared_ptr<OSAL::Task> updateTask_;
-    DataSaveFunc dataSave_;
-    StatusCallbackFunc statusCallback_;
-    std::string playList_;
-    bool startedDownloadStatus_ {false};
+  bool SaveData(uint8_t *data, uint32_t len);
+  static void OnDownloadStatus(DownloadStatus status,
+                               std::shared_ptr<Downloader> &,
+                               std::shared_ptr<DownloadRequest> &request);
+  void DoOpen(const std::string &url);
+
+protected:
+  std::shared_ptr<Downloader> downloader_;
+  std::shared_ptr<DownloadRequest> downloadRequest_;
+  std::shared_ptr<OSAL::Task> updateTask_;
+  DataSaveFunc dataSave_;
+  StatusCallbackFunc statusCallback_;
+  std::string playList_;
+  bool startedDownloadStatus_{false};
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

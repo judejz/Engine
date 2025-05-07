@@ -29,19 +29,15 @@ using namespace OHOS::NativeRdb;
 namespace Test {
 class ValueObjectTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
-void ValueObjectTest::SetUpTestCase(void)
-{
-}
+void ValueObjectTest::SetUpTestCase(void) {}
 
-void ValueObjectTest::TearDownTestCase(void)
-{
-}
+void ValueObjectTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: ValueObject_Test_001
@@ -56,15 +52,14 @@ ValueObject &ValueObject::operator=(ValueObject &&val) noexcept
 }
  * @tc.type: FUNC
  */
-HWTEST_F(ValueObjectTest, ValueObject_Test_001, TestSize.Level1)
-{
-    int32_t intValue = 1234;
-    ValueObject obj(intValue);
-    ValueObject &ref = obj;
-    ref = std::move(obj);
-    int outValue;
-    ref.GetInt(outValue);
-    EXPECT_EQ(outValue, intValue);
+HWTEST_F(ValueObjectTest, ValueObject_Test_001, TestSize.Level1) {
+  int32_t intValue = 1234;
+  ValueObject obj(intValue);
+  ValueObject &ref = obj;
+  ref = std::move(obj);
+  int outValue;
+  ref.GetInt(outValue);
+  EXPECT_EQ(outValue, intValue);
 }
 
 /**
@@ -80,12 +75,11 @@ ValueObject &ValueObject::operator=(const ValueObject &val)
 }
  * @tc.type: FUNC
  */
-HWTEST_F(ValueObjectTest, ValueObject_Test_002, TestSize.Level1)
-{
-    int32_t intValue = 1234;
-    ValueObject obj(intValue);
-    ValueObject &ref = obj;
-    EXPECT_EQ(&ref, &(ref = obj));
+HWTEST_F(ValueObjectTest, ValueObject_Test_002, TestSize.Level1) {
+  int32_t intValue = 1234;
+  ValueObject obj(intValue);
+  ValueObject &ref = obj;
+  EXPECT_EQ(&ref, &(ref = obj));
 }
 
 /**
@@ -101,11 +95,10 @@ ValueObject::operator BigInt() const
 }
  * @tc.type: FUNC
  */
-HWTEST_F(ValueObjectTest, ValueObject_Test_003, TestSize.Level1)
-{
-    BigInteger bigInt1(1234);
-    ValueObject obj(bigInt1);
-    BigInteger bigInt = obj;
-    EXPECT_TRUE(bigInt == bigInt1);
+HWTEST_F(ValueObjectTest, ValueObject_Test_003, TestSize.Level1) {
+  BigInteger bigInt1(1234);
+  ValueObject obj(bigInt1);
+  BigInteger bigInt = obj;
+  EXPECT_TRUE(bigInt == bigInt1);
 }
 } // namespace Test

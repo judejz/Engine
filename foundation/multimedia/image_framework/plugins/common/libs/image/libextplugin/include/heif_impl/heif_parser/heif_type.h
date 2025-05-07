@@ -16,8 +16,8 @@
 #ifndef PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_TYPE_H
 #define PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_TYPE_H
 
-#include <vector>
 #include "heif_utils.h"
+#include <vector>
 
 namespace OHOS {
 namespace ImagePlugin {
@@ -66,41 +66,41 @@ typedef uint32_t heif_item_id;
 typedef uint32_t heif_brand;
 
 enum HeifBoxVersion {
-    HEIF_BOX_VERSION_ZERO = 0,
-    HEIF_BOX_VERSION_ONE = 1,
-    HEIF_BOX_VERSION_TWO = 2,
-    HEIF_BOX_VERSION_THREE = 3,
+  HEIF_BOX_VERSION_ZERO = 0,
+  HEIF_BOX_VERSION_ONE = 1,
+  HEIF_BOX_VERSION_TWO = 2,
+  HEIF_BOX_VERSION_THREE = 3,
 };
 
 enum class HeifColorFormat {
-    UNDEDEFINED = 255,
-    YCBCR = 0,
-    RGB = 1,
-    MONOCHROME = 2
+  UNDEDEFINED = 255,
+  YCBCR = 0,
+  RGB = 1,
+  MONOCHROME = 2
 };
 
 enum class HeifPixelFormat {
-    UNDEFINED = 255,
-    MONOCHROME = 0,
-    YUV420 = 1,
-    YUV422 = 2,
-    YUV444 = 3,
+  UNDEFINED = 255,
+  MONOCHROME = 0,
+  YUV420 = 1,
+  YUV422 = 2,
+  YUV444 = 3,
 };
 
 enum class HeifTransformMirrorDirection : uint8_t {
-    VERTICAL = 0,
-    HORIZONTAL = 1,
-    INVALID = 2,
+  VERTICAL = 0,
+  HORIZONTAL = 1,
+  INVALID = 2,
 };
 
 typedef uint32_t heif_property_id;
 
 struct HeifMetadata {
-    heif_item_id itemId;
-    std::string itemType;
-    std::string contentType;
-    std::string itemUriType;
-    std::vector<uint8_t> mData;
+  heif_item_id itemId;
+  std::string itemType;
+  std::string contentType;
+  std::string itemUriType;
+  std::vector<uint8_t> mData;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

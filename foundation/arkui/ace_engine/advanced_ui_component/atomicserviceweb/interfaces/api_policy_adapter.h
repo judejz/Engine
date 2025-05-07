@@ -32,7 +32,7 @@ public:
     void SetCheckUrlFunc(CheckUrlFunc& func);
 
 private:
-    void *handle = nullptr;
+    void* handle = nullptr;
     CheckUrlFunc func = nullptr;
 };
 

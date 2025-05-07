@@ -110,9 +110,7 @@ float AccessibilityProperty::GetScrollOffSet() const
 }
 
 AccessibilityHoverTestPath AccessibilityProperty::HoverTest(
-    const PointF& point,
-    const RefPtr<FrameNode>& root,
-    std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo)
+    const PointF& point, const RefPtr<FrameNode>& root, std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo)
 {
     AccessibilityHoverTestPath path;
     CHECK_NULL_RETURN(root, path);
@@ -146,8 +144,8 @@ void GetHitTestModeStr(HitTestMode hitTestMode, std::string& testModeStr)
     }
 }
 
-std::unique_ptr<JsonValue> AccessibilityProperty::CreateNodeSearchInfo(const RefPtr<FrameNode>& node,
-    const PointF& parentPoint, bool& ancestorGroupFlag)
+std::unique_ptr<JsonValue> AccessibilityProperty::CreateNodeSearchInfo(
+    const RefPtr<FrameNode>& node, const PointF& parentPoint, bool& ancestorGroupFlag)
 {
     auto nodeInfo = JsonUtil::Create();
     nodeInfo->Put("id", node->GetAccessibilityId());
@@ -160,8 +158,8 @@ std::unique_ptr<JsonValue> AccessibilityProperty::CreateNodeSearchInfo(const Ref
         }
     }
     nodeInfo->Put("visible", node->IsVisible());
-    auto [shouldSearchSelf, shouldSearchChildren, groupFlag]
-        = AccessibilityProperty::GetSearchStrategy(node, ancestorGroupFlag);
+    auto [shouldSearchSelf, shouldSearchChildren, groupFlag] =
+        AccessibilityProperty::GetSearchStrategy(node, ancestorGroupFlag);
     nodeInfo->Put("shouldSearchSelf", shouldSearchSelf);
     nodeInfo->Put("shouldSearchChildren", shouldSearchChildren);
     nodeInfo->Put("currentGroup", groupFlag);
@@ -204,8 +202,8 @@ bool AccessibilityProperty::ProcessHoverTestRecursive(const PointF& noOffsetPoin
         auto frameNode = AceType::DynamicCast<FrameNode>(virtualNode);
         CHECK_NULL_RETURN(frameNode, false);
 
-        if (AccessibilityProperty::HoverTestRecursive(noOffsetPoint,
-            frameNode, path, debugInfo, recursiveParam.ancestorGroupFlag)) {
+        if (AccessibilityProperty::HoverTestRecursive(
+                noOffsetPoint, frameNode, path, debugInfo, recursiveParam.ancestorGroupFlag)) {
             return true;
         }
     } else {
@@ -215,8 +213,8 @@ bool AccessibilityProperty::ProcessHoverTestRecursive(const PointF& noOffsetPoin
             if (child == nullptr) {
                 continue;
             }
-            if (AccessibilityProperty::HoverTestRecursive(noOffsetPoint, child, path, debugInfo,
-                recursiveParam.ancestorGroupFlag)) {
+            if (AccessibilityProperty::HoverTestRecursive(
+                    noOffsetPoint, child, path, debugInfo, recursiveParam.ancestorGroupFlag)) {
                 return true;
             }
         }
@@ -224,12 +222,8 @@ bool AccessibilityProperty::ProcessHoverTestRecursive(const PointF& noOffsetPoin
     return recursiveParam.hitTarget;
 }
 
-bool AccessibilityProperty::HoverTestRecursive(
-    const PointF& parentPoint,
-    const RefPtr<FrameNode>& node,
-    AccessibilityHoverTestPath& path,
-    std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo,
-    bool& ancestorGroupFlag)
+bool AccessibilityProperty::HoverTestRecursive(const PointF& parentPoint, const RefPtr<FrameNode>& node,
+    AccessibilityHoverTestPath& path, std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo, bool& ancestorGroupFlag)
 {
     if (!node->IsAccessibilityVirtualNode()) {
         if (!node->IsActive() || node->IsInternal()) {
@@ -245,8 +239,8 @@ bool AccessibilityProperty::HoverTestRecursive(
         return false;
     }
 
-    auto [shouldSearchSelf, shouldSearchChildren, currentGroupFlag]
-        = AccessibilityProperty::GetSearchStrategy(node, ancestorGroupFlag);
+    auto [shouldSearchSelf, shouldSearchChildren, currentGroupFlag] =
+        AccessibilityProperty::GetSearchStrategy(node, ancestorGroupFlag);
 
     auto renderContext = node->GetRenderContext();
     auto rect = renderContext->GetPaintRectWithoutTransform();
@@ -288,8 +282,8 @@ void UpdateSearchStrategyByHitTestMode(HitTestMode hitTestMode, bool& shouldSear
     }
 }
 
-std::tuple<bool, bool, bool> AccessibilityProperty::GetSearchStrategy(const RefPtr<FrameNode>& node,
-    bool& ancestorGroupFlag)
+std::tuple<bool, bool, bool> AccessibilityProperty::GetSearchStrategy(
+    const RefPtr<FrameNode>& node, bool& ancestorGroupFlag)
 {
     bool shouldSearchSelf = true;
     bool shouldSearchChildren = true;
@@ -342,38 +336,16 @@ std::tuple<bool, bool, bool> AccessibilityProperty::GetSearchStrategy(const RefP
     return std::make_tuple(shouldSearchSelf, shouldSearchChildren, currentGroupFlag);
 }
 
-static const std::set<std::string> TAGS_FOCUSABLE = {
-    V2::CHECKBOX_ETS_TAG,
-    V2::CHECKBOXGROUP_ETS_TAG,
-    V2::GAUGE_ETS_TAG,
-    V2::MARQUEE_ETS_TAG,
-    V2::MENU_ETS_TAG,
-    V2::MENU_ITEM_ETS_TAG,
-    V2::MENU_ITEM_GROUP_ETS_TAG,
-    V2::NAVIGATION_VIEW_ETS_TAG,
-    V2::DATE_PICKER_ETS_TAG,
-    V2::PROGRESS_ETS_TAG,
-    V2::RADIO_ETS_TAG,
-    V2::RATING_ETS_TAG,
-    V2::SCROLL_BAR_ETS_TAG,
-    V2::SELECT_ETS_TAG,
-    V2::SLIDER_ETS_TAG,
-    V2::STEPPER_ETS_TAG,
-    V2::TEXT_ETS_TAG,
-    V2::TEXTCLOCK_ETS_TAG,
-    V2::TEXT_PICKER_ETS_TAG,
-    V2::TEXTTIMER_ETS_TAG,
-    V2::TIME_PICKER_ETS_TAG,
-    V2::TOGGLE_ETS_TAG,
-    V2::WEB_ETS_TAG,
-    V2::XCOMPONENT_ETS_TAG,
-    V2::UI_EXTENSION_COMPONENT_ETS_TAG,
-    V2::EMBEDDED_COMPONENT_ETS_TAG,
-    V2::FORM_ETS_TAG
-};
+static const std::set<std::string> TAGS_FOCUSABLE = { V2::CHECKBOX_ETS_TAG, V2::CHECKBOXGROUP_ETS_TAG,
+    V2::GAUGE_ETS_TAG, V2::MARQUEE_ETS_TAG, V2::MENU_ETS_TAG, V2::MENU_ITEM_ETS_TAG, V2::MENU_ITEM_GROUP_ETS_TAG,
+    V2::NAVIGATION_VIEW_ETS_TAG, V2::DATE_PICKER_ETS_TAG, V2::PROGRESS_ETS_TAG, V2::RADIO_ETS_TAG, V2::RATING_ETS_TAG,
+    V2::SCROLL_BAR_ETS_TAG, V2::SELECT_ETS_TAG, V2::SLIDER_ETS_TAG, V2::STEPPER_ETS_TAG, V2::TEXT_ETS_TAG,
+    V2::TEXTCLOCK_ETS_TAG, V2::TEXT_PICKER_ETS_TAG, V2::TEXTTIMER_ETS_TAG, V2::TIME_PICKER_ETS_TAG, V2::TOGGLE_ETS_TAG,
+    V2::WEB_ETS_TAG, V2::XCOMPONENT_ETS_TAG, V2::UI_EXTENSION_COMPONENT_ETS_TAG, V2::EMBEDDED_COMPONENT_ETS_TAG,
+    V2::FORM_ETS_TAG };
 
-bool AccessibilityProperty::IsAccessibilityFocusableDebug(const RefPtr<FrameNode>& node,
-    std::unique_ptr<JsonValue>& info)
+bool AccessibilityProperty::IsAccessibilityFocusableDebug(
+    const RefPtr<FrameNode>& node, std::unique_ptr<JsonValue>& info)
 {
     bool focusable = IsAccessibilityFocusable(node);
     info->Put("id", node->GetAccessibilityId());
@@ -404,7 +376,6 @@ bool AccessibilityProperty::IsAccessibilityFocusableDebug(const RefPtr<FrameNode
     return focusable;
 }
 
-
 bool AccessibilityProperty::IsAccessibilityFocusable(const RefPtr<FrameNode>& node)
 {
     if (node->IsRootNode()) {
@@ -422,10 +393,8 @@ bool AccessibilityProperty::IsAccessibilityFocusable(const RefPtr<FrameNode>& no
             if (level == AccessibilityProperty::Level::NO_STR) {
                 break;
             }
-            if (accessibilityProperty->IsAccessibilityGroup() ||
-                accessibilityProperty->HasAccessibilityVirtualNode() ||
-                accessibilityProperty->HasAction() ||
-                accessibilityProperty->HasAccessibilityTextOrDescription() ||
+            if (accessibilityProperty->IsAccessibilityGroup() || accessibilityProperty->HasAccessibilityVirtualNode() ||
+                accessibilityProperty->HasAction() || accessibilityProperty->HasAccessibilityTextOrDescription() ||
                 !accessibilityProperty->GetText().empty()) {
                 focusable = true;
                 break;
@@ -439,8 +408,7 @@ bool AccessibilityProperty::IsAccessibilityFocusable(const RefPtr<FrameNode>& no
         }
         auto gestureEventHub = eventHub->GetGestureEventHub();
         if (gestureEventHub != nullptr) {
-            if (gestureEventHub->IsAccessibilityClickable() ||
-                gestureEventHub->IsAccessibilityLongClickable()) {
+            if (gestureEventHub->IsAccessibilityClickable() || gestureEventHub->IsAccessibilityLongClickable()) {
                 focusable = true;
                 break;
             }
@@ -456,17 +424,12 @@ bool AccessibilityProperty::IsAccessibilityFocusable(const RefPtr<FrameNode>& no
 
 bool AccessibilityProperty::HasAccessibilityTextOrDescription() const
 {
-    return !accessibilityText_.value_or("").empty() ||
-        !accessibilityDescription_.value_or("").empty();
+    return !accessibilityText_.value_or("").empty() || !accessibilityDescription_.value_or("").empty();
 }
 
 bool AccessibilityProperty::HasAction() const
 {
-    return (supportActions_ & ACTIONS) != 0 ||
-        IsCheckable() ||
-        IsScrollable() ||
-        IsEditable() ||
-        IsDeletable();
+    return (supportActions_ & ACTIONS) != 0 || IsCheckable() || IsScrollable() || IsEditable() || IsDeletable();
 }
 
 void AccessibilityProperty::SetAccessibilityActions(uint32_t actions)

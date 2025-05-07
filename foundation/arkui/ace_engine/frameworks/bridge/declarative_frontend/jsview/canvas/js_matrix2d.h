@@ -117,6 +117,5 @@ private:
     CanvasUnit unit_ = CanvasUnit::DEFAULT;
 };
 
-} // OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_MATRIX2D_H
-

@@ -25,81 +25,76 @@ namespace Plugin {
 namespace Ffmpeg {
 class BitReader {
 public:
-    BitReader();
+  BitReader();
 
-    BitReader(const uint8_t* buffer, size_t bufferSize);
+  BitReader(const uint8_t *buffer, size_t bufferSize);
 
-    BitReader(const uint8_t* begin, const uint8_t* end);
+  BitReader(const uint8_t *begin, const uint8_t *end);
 
-    template <typename T>
-    BitReader(const T* buffer, size_t bufferSize) : BitReader(buffer, buffer + bufferSize)
-    {
+  template <typename T>
+  BitReader(const T *buffer, size_t bufferSize)
+      : BitReader(buffer, buffer + bufferSize) {}
+
+  template <typename T>
+  BitReader(const T *begin, const T *end)
+      : BitReader(reinterpret_cast<const uint8_t *>(begin),
+                  reinterpret_cast<const uint8_t *>(end)) // NOLINT: cast
+  {}
+
+  ~BitReader();
+
+  template <typename T, typename std::enable_if<std::is_unsigned<T>::value,
+                                                bool>::type = true>
+  bool ReadBits(uint8_t bits, T &val) {
+    if (GetAvailableBits() < bits) {
+      return false;
     }
-
-    template <typename T>
-    BitReader(const T* begin, const T* end)
-        : BitReader(reinterpret_cast<const uint8_t*>(begin), reinterpret_cast<const uint8_t*>(end)) // NOLINT: cast
-    {
+    val = 0;
+    uint8_t remainBits = bits;
+    for (uint8_t toRead = 0; remainBits; remainBits -= toRead) {
+      if (availBits_ == 0) {
+        ++cur_;
+        availBits_ = 8; // 8
+      }
+      toRead = std::min(remainBits, availBits_);
+      uint8_t shift = availBits_ - toRead;
+      uint64_t mask = 0xFF >> (0x08 - toRead);
+      val = static_cast<T>((val << toRead) |
+                           static_cast<T>(((*cur_) >> shift) & mask));
+      availBits_ -= toRead;
     }
+    return true;
+  }
 
-    ~BitReader();
+  size_t GetAvailableBits() const;
 
-    template <typename T, typename std::enable_if<std::is_unsigned<T>::value, bool>::type = true>
-    bool ReadBits(uint8_t bits, T& val)
-    {
-        if (GetAvailableBits() < bits) {
-            return false;
-        }
-        val = 0;
-        uint8_t remainBits = bits;
-        for (uint8_t toRead = 0; remainBits; remainBits -= toRead) {
-            if (availBits_ == 0) {
-                ++cur_;
-                availBits_ = 8; // 8
-            }
-            toRead = std::min(remainBits, availBits_);
-            uint8_t shift = availBits_ - toRead;
-            uint64_t mask = 0xFF >> (0x08 - toRead);
-            val = static_cast<T>((val << toRead) | static_cast<T>(((*cur_) >> shift) & mask));
-            availBits_ -= toRead;
-        }
-        return true;
-    }
+  const uint8_t *GetCurrentPtr() const;
 
-    size_t GetAvailableBits() const;
+  void SkipBits(size_t bits);
 
-    const uint8_t* GetCurrentPtr() const;
+  bool SeekTo(size_t bitPos);
 
-    void SkipBits(size_t bits);
+  template <typename T> bool PeekBits(uint8_t bits, T &val) {
+    auto tmp = *this;
+    return tmp.ReadBits<T>(bits, val);
+  }
 
-    bool SeekTo(size_t bitPos);
+  template <typename T> void Reset(const T *buffer, size_t bufferSize) {
+    Reset(buffer, buffer + bufferSize);
+  }
 
-    template <typename T>
-    bool PeekBits(uint8_t bits, T& val)
-    {
-        auto tmp = *this;
-        return tmp.ReadBits<T>(bits, val);
-    }
-
-    template <typename T>
-    void Reset(const T* buffer, size_t bufferSize)
-    {
-        Reset(buffer, buffer + bufferSize);
-    }
-
-    template <typename T>
-    void Reset(const T* begin, const T* end)
-    {
-        Reset(reinterpret_cast<const uint8_t*>(begin), reinterpret_cast<const uint8_t*>(end)); // NOLINT: cast
-    }
+  template <typename T> void Reset(const T *begin, const T *end) {
+    Reset(reinterpret_cast<const uint8_t *>(begin),
+          reinterpret_cast<const uint8_t *>(end)); // NOLINT: cast
+  }
 
 private:
-    void Reset(const uint8_t* begin, const uint8_t* end);
+  void Reset(const uint8_t *begin, const uint8_t *end);
 
-    const uint8_t* begin_;
-    const uint8_t* cur_;
-    const uint8_t* end_;
-    uint8_t availBits_{8};
+  const uint8_t *begin_;
+  const uint8_t *cur_;
+  const uint8_t *end_;
+  uint8_t availBits_{8};
 };
 } // namespace Ffmpeg
 } // namespace Plugin

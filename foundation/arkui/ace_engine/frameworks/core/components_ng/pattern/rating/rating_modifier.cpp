@@ -24,8 +24,7 @@ namespace OHOS::Ace::NG {
 RatingModifier::RatingModifier()
     : needDraw_(AceType::MakeRefPtr<PropertyBool>(false)), starNum_(AceType::MakeRefPtr<PropertyInt>(0)),
       touchStar_(AceType::MakeRefPtr<PropertyInt>(0)), drawScore_(AceType::MakeRefPtr<PropertyFloat>(.0f)),
-      stepSize_(AceType::MakeRefPtr<PropertyFloat>(.0f)),
-      useContentModifier_(AceType::MakeRefPtr<PropertyBool>(false)),
+      stepSize_(AceType::MakeRefPtr<PropertyFloat>(.0f)), useContentModifier_(AceType::MakeRefPtr<PropertyBool>(false)),
       contentOffset_(AceType::MakeRefPtr<PropertyOffsetF>(OffsetF())),
       contentSize_(AceType::MakeRefPtr<PropertySizeF>(SizeF())),
       boardColor_(AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor(Color::TRANSPARENT))),

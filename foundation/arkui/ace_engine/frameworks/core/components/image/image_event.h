@@ -26,10 +26,11 @@ class ACE_EXPORT LoadImageSuccessEvent : public BaseEventInfo {
 public:
     LoadImageSuccessEvent(double width, double height, double componentWidth, double componentHeight,
         int32_t loadingStatus = 1, double contentWidth = 0.0, double contentHeight = 0.0, double contentOffsetX = 0.0,
-        double contentOffsetY = 0.0) : BaseEventInfo("LoadImageSuccessEvent"), width_(width), height_(height),
-        componentWidth_(componentWidth), componentHeight_(componentHeight), loadingStatus_(loadingStatus),
-        contentWidth_(contentWidth), contentHeight_(contentHeight), contentOffsetX_(contentOffsetX),
-        contentOffsetY_(contentOffsetY) {}
+        double contentOffsetY = 0.0)
+        : BaseEventInfo("LoadImageSuccessEvent"), width_(width), height_(height), componentWidth_(componentWidth),
+          componentHeight_(componentHeight), loadingStatus_(loadingStatus), contentWidth_(contentWidth),
+          contentHeight_(contentHeight), contentOffsetX_(contentOffsetX), contentOffsetY_(contentOffsetY)
+    {}
 
     ~LoadImageSuccessEvent() = default;
 
@@ -97,7 +98,8 @@ class ACE_EXPORT LoadImageFailEvent : public BaseEventInfo {
 public:
     LoadImageFailEvent(double componentWidth, double componentHeight, std::string errorMessage)
         : BaseEventInfo("LoadImageFailEvent"), componentWidth_(componentWidth), componentHeight_(componentHeight),
-        errorMessage_(std::move(errorMessage)) {}
+          errorMessage_(std::move(errorMessage))
+    {}
     ~LoadImageFailEvent() override = default;
 
     double GetComponentWidth() const

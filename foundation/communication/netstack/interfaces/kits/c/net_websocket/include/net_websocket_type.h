@@ -28,7 +28,8 @@
 
 /**
  * @file net_websocket_type.h
- * @brief Defines the data structure for the C APIs of the WebSocket client module.
+ * @brief Defines the data structure for the C APIs of the WebSocket client
+ * module.
  *
  * @library libnet_websocket.so
  * @syscap SystemCapability.Communication.NetStack
@@ -47,10 +48,10 @@ extern "C" {
  * @version 1.0
  */
 struct WebSocket_CloseResult {
-    /** Error code */
-    uint32_t code;
-    /** Error cause */
-    const char *reason;
+  /** Error code */
+  uint32_t code;
+  /** Error cause */
+  const char *reason;
 };
 
 /**
@@ -60,47 +61,52 @@ struct WebSocket_CloseResult {
  * @version 1.0
  */
 struct WebSocket_CloseOption {
-    /** Error code */
-    uint32_t code;
-    /** Error cause */
-    const char *reason;
+  /** Error code */
+  uint32_t code;
+  /** Error cause */
+  const char *reason;
 };
 
 /**
- * @brief Defines the parameters for the connection error reported by the server.
+ * @brief Defines the parameters for the connection error reported by the
+ * server.
  *
  * @since 11
  * @version 1.0
  */
 struct WebSocket_ErrorResult {
-    /** Error code */
-    uint32_t errorCode;
-    /** Error message */
-    const char *errorMessage;
+  /** Error code */
+  uint32_t errorCode;
+  /** Error message */
+  const char *errorMessage;
 };
 
 /**
- * @brief Defines the parameters for the connection success reported by the server.
+ * @brief Defines the parameters for the connection success reported by the
+ * server.
  *
  * @since 11
  * @version 1.0
  */
 struct WebSocket_OpenResult {
-    /** Connection success code */
-    uint32_t code;
-    /** Connection success reason */
-    const char *reason;
+  /** Connection success code */
+  uint32_t code;
+  /** Connection success reason */
+  const char *reason;
 };
 
 /**
- * @brief Defines the callback function invoked when an <b>open</b> message is received.
+ * @brief Defines the callback function invoked when an <b>open</b> message is
+ * received.
  *
  * @param client WebSocket client.
- * @param openResult Content of the <b>open</b> message received by the WebSocket client.
+ * @param openResult Content of the <b>open</b> message received by the
+ * WebSocket client.
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnOpenCallback)(struct WebSocket *client, WebSocket_OpenResult openResult);
+typedef void (*WebSocket_OnOpenCallback)(struct WebSocket *client,
+                                         WebSocket_OpenResult openResult);
 
 /**
  * @brief Defines the callback function invoked when data is received.
@@ -111,27 +117,34 @@ typedef void (*WebSocket_OnOpenCallback)(struct WebSocket *client, WebSocket_Ope
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnMessageCallback)(struct WebSocket *client, char *data, uint32_t length);
+typedef void (*WebSocket_OnMessageCallback)(struct WebSocket *client,
+                                            char *data, uint32_t length);
 
 /**
- * @brief Defines the callback function invoked when an error message is received.
+ * @brief Defines the callback function invoked when an error message is
+ * received.
  *
  * @param client WebSocket client.
- * @param errorResult Content of the connection error message received by the WebSocket client.
+ * @param errorResult Content of the connection error message received by the
+ * WebSocket client.
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnErrorCallback)(struct WebSocket *client, WebSocket_ErrorResult errorResult);
+typedef void (*WebSocket_OnErrorCallback)(struct WebSocket *client,
+                                          WebSocket_ErrorResult errorResult);
 
 /**
- * @brief Defines the callback function invoked when a <b>close</b> message is received.
+ * @brief Defines the callback function invoked when a <b>close</b> message is
+ * received.
  *
  * @param client WebSocket client.
- * @param closeResult Content of the <b>close</b> message received by the WebSocket client.
+ * @param closeResult Content of the <b>close</b> message received by the
+ * WebSocket client.
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnCloseCallback)(struct WebSocket *client, WebSocket_CloseResult closeResult);
+typedef void (*WebSocket_OnCloseCallback)(struct WebSocket *client,
+                                          WebSocket_CloseResult closeResult);
 
 /**
  * @brief Adds the header linked list to the WebSocket client.
@@ -140,23 +153,24 @@ typedef void (*WebSocket_OnCloseCallback)(struct WebSocket *client, WebSocket_Cl
  * @version 1.0
  */
 struct WebSocket_Header {
-    /** Header field name */
-    const char *fieldName;
-    /** Header field content */
-    const char *fieldValue;
-    /** Next pointer of the header linked list */
-    struct WebSocket_Header *next;
+  /** Header field name */
+  const char *fieldName;
+  /** Header field content */
+  const char *fieldValue;
+  /** Next pointer of the header linked list */
+  struct WebSocket_Header *next;
 };
 
 /**
- * @brief Defines the parameters for the connection between the WebSocket client and server.
+ * @brief Defines the parameters for the connection between the WebSocket client
+ * and server.
  *
  * @param headers Header information.
  * @since 11
  * @version 1.0
  */
 struct WebSocket_RequestOptions {
-    struct WebSocket_Header *headers;
+  struct WebSocket_Header *headers;
 };
 
 /**
@@ -166,113 +180,116 @@ struct WebSocket_RequestOptions {
  * @version 1.0
  */
 struct WebSocket {
-    /** Pointer to the callback invoked when a connection message is received */
-    WebSocket_OnOpenCallback onOpen;
-    /** Pointer to the callback invoked when a message is received */
-    WebSocket_OnMessageCallback onMessage;
-    /** Pointer to the callback invoked when an error message is received */
-    WebSocket_OnErrorCallback onError;
-    /** Pointer to the callback invoked when a close message is received */
-    WebSocket_OnCloseCallback onClose;
-    /** Content of the request for establishing a connection on the client */
-    WebSocket_RequestOptions requestOptions;
+  /** Pointer to the callback invoked when a connection message is received */
+  WebSocket_OnOpenCallback onOpen;
+  /** Pointer to the callback invoked when a message is received */
+  WebSocket_OnMessageCallback onMessage;
+  /** Pointer to the callback invoked when an error message is received */
+  WebSocket_OnErrorCallback onError;
+  /** Pointer to the callback invoked when a close message is received */
+  WebSocket_OnCloseCallback onClose;
+  /** Content of the request for establishing a connection on the client */
+  WebSocket_RequestOptions requestOptions;
 };
 
 typedef enum WebSocket_ErrCode {
-    /**
-     * Operation success.
-     */
-    WEBSOCKET_OK = 0,
+  /**
+   * Operation success.
+   */
+  WEBSOCKET_OK = 0,
 
-    /**
-     * @brief Error code base.
-     */
-    E_BASE = 1000,
+  /**
+   * @brief Error code base.
+   */
+  E_BASE = 1000,
 
-    /**
-     * @brief The WebSocket client is null.
-     */
-    WEBSOCKET_CLIENT_NULL = (E_BASE + 1),
+  /**
+   * @brief The WebSocket client is null.
+   */
+  WEBSOCKET_CLIENT_NULL = (E_BASE + 1),
 
-    /**
-     * @brief A WebSocket client is not created.
-     */
-    WEBSOCKET_CLIENT_NOT_CREATED = (E_BASE + 2),
+  /**
+   * @brief A WebSocket client is not created.
+   */
+  WEBSOCKET_CLIENT_NOT_CREATED = (E_BASE + 2),
 
-    /**
-     * @brief An error occurs while setting up a WebSocket connection.
-     */
-    WEBSOCKET_CONNECTION_ERROR = (E_BASE + 3),
+  /**
+   * @brief An error occurs while setting up a WebSocket connection.
+   */
+  WEBSOCKET_CONNECTION_ERROR = (E_BASE + 3),
 
-    /**
-     * @brief An error occurs while parsing WebSocket connection parameters.
-     */
-    WEBSOCKET_CONNECTION_PARSE_URL_ERROR = (E_BASE + 5),
+  /**
+   * @brief An error occurs while parsing WebSocket connection parameters.
+   */
+  WEBSOCKET_CONNECTION_PARSE_URL_ERROR = (E_BASE + 5),
 
-    /**
-     * @brief The memory is insufficient for creating a context during WebSocket connection setup.
-     */
-    WEBSOCKET_CONNECTION_NO_MEMORY = (E_BASE + 6),
+  /**
+   * @brief The memory is insufficient for creating a context during WebSocket
+   * connection setup.
+   */
+  WEBSOCKET_CONNECTION_NO_MEMORY = (E_BASE + 6),
 
-    /**
-     * @brief The WebSocket connection is closed by the peer.
-     */
-    WEBSOCKET_CONNECTION_CLOSED_BY_PEER = (E_BASE + 7),
+  /**
+   * @brief The WebSocket connection is closed by the peer.
+   */
+  WEBSOCKET_CONNECTION_CLOSED_BY_PEER = (E_BASE + 7),
 
-    /**
-     * @brief The WebSocket connection is destroyed.
-     */
-    WEBSOCKET_DESTROYED = (E_BASE + 8),
+  /**
+   * @brief The WebSocket connection is destroyed.
+   */
+  WEBSOCKET_DESTROYED = (E_BASE + 8),
 
-    /**
-     * @brief An incorrect protocol is used for WebSocket connection.
-     */
-    WEBSOCKET_PROTOCOL_ERROR = (E_BASE + 9),
+  /**
+   * @brief An incorrect protocol is used for WebSocket connection.
+   */
+  WEBSOCKET_PROTOCOL_ERROR = (E_BASE + 9),
 
-    /**
-     * @brief The memory for the WebSocket client to send data is insufficient.
-     */
-    WEBSOCKET_SEND_NO_MEMORY = (E_BASE + 10),
+  /**
+   * @brief The memory for the WebSocket client to send data is insufficient.
+   */
+  WEBSOCKET_SEND_NO_MEMORY = (E_BASE + 10),
 
-    /**
-     * @brief The data sent by the WebSocket client is null.
-     */
-    WEBSOCKET_SEND_DATA_NULL = (E_BASE + 11),
+  /**
+   * @brief The data sent by the WebSocket client is null.
+   */
+  WEBSOCKET_SEND_DATA_NULL = (E_BASE + 11),
 
-    /**
-     * @brief The length of the data sent by the WebSocket client exceeds the limit.
-     */
-    WEBSOCKET_DATA_LENGTH_EXCEEDED = (E_BASE + 12),
+  /**
+   * @brief The length of the data sent by the WebSocket client exceeds the
+   * limit.
+   */
+  WEBSOCKET_DATA_LENGTH_EXCEEDED = (E_BASE + 12),
 
-    /**
-     * @brief The queue length of the data sent by the WebSocket client exceeds the limit.
-     */
-    WEBSOCKET_QUEUE_LENGTH_EXCEEDED = (E_BASE + 13),
+  /**
+   * @brief The queue length of the data sent by the WebSocket client exceeds
+   * the limit.
+   */
+  WEBSOCKET_QUEUE_LENGTH_EXCEEDED = (E_BASE + 13),
 
-    /**
-     * @brief The context of the WebSocket client is null.
-     */
-    WEBSOCKET_NO_CLIENT_CONTEXT = (E_BASE + 14),
+  /**
+   * @brief The context of the WebSocket client is null.
+   */
+  WEBSOCKET_NO_CLIENT_CONTEXT = (E_BASE + 14),
 
-    /**
-     * @brief The header of the WebSocket client is null.
-     */
-    WEBSOCKET_NO_HEADER_CONTEXT = (E_BASE + 15),
+  /**
+   * @brief The header of the WebSocket client is null.
+   */
+  WEBSOCKET_NO_HEADER_CONTEXT = (E_BASE + 15),
 
-    /**
-     * @brief The header of the WebSocket client exceeds the limit.
-     */
-    WEBSOCKET_HEADER_EXCEEDED = (E_BASE + 16),
+  /**
+   * @brief The header of the WebSocket client exceeds the limit.
+   */
+  WEBSOCKET_HEADER_EXCEEDED = (E_BASE + 16),
 
-    /**
-     * @brief The WebSocket client is not connected.
-     */
-    WEBSOCKET_NO_CONNECTION = (E_BASE + 17),
+  /**
+   * @brief The WebSocket client is not connected.
+   */
+  WEBSOCKET_NO_CONNECTION = (E_BASE + 17),
 
-    /**
-     * @brief The WebSocket client does not have the connection context.
-     */
-    WEBSOCKET_NO_CONNECTION_CONTEXT = (E_BASE + 18),
+  /**
+   * @brief The WebSocket client does not have the connection context.
+   */
+  WEBSOCKET_NO_CONNECTION_CONTEXT = (E_BASE + 18),
 } WebSocket_ErrCode;
 
 #ifdef __cplusplus

@@ -14,19 +14,20 @@
  */
 
 #include <gtest/gtest.h>
-
-#include "transaction/rs_render_service_client.h"
-#include "platform/ohos/rs_render_service_connect_hub.h"
-#include "ui/rs_surface_node.h"
-#include "surface_utils.h"
 #include <iostream>
+
+#include "surface_utils.h"
+
+#include "platform/ohos/rs_render_service_connect_hub.h"
+#include "transaction/rs_render_service_client.h"
+#include "ui/rs_surface_node.h"
 
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000;  // wait for refreshrate change
+static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000; // wait for refreshrate change
 static constexpr uint64_t TEST_ID = 123;
 class RSClientTest : public testing::Test {
 public:
@@ -67,9 +68,7 @@ class TestSurfaceCaptureCallback : public SurfaceCaptureCallback {
 public:
     explicit TestSurfaceCaptureCallback() {}
     ~TestSurfaceCaptureCallback() override {}
-    void OnSurfaceCapture(std::shared_ptr<Media::PixelMap> pixelmap) override
-    {
-    }
+    void OnSurfaceCapture(std::shared_ptr<Media::PixelMap> pixelmap) override {}
 };
 
 /**
@@ -128,7 +127,7 @@ HWTEST_F(RSClientTest, TakeSurfaceCapture01, TestSize.Level1)
 HWTEST_F(RSClientTest, RegisterBufferAvailableListener_True, TestSize.Level1)
 {
     ASSERT_NE(rsClient, nullptr);
-    BufferAvailableCallback cb = [](){};
+    BufferAvailableCallback cb = []() {};
     rsClient->RegisterBufferAvailableListener(TEST_ID, cb, true); // test a notfound number: 123
 }
 
@@ -141,7 +140,7 @@ HWTEST_F(RSClientTest, RegisterBufferAvailableListener_True, TestSize.Level1)
 HWTEST_F(RSClientTest, RegisterBufferAvailableListener_False, TestSize.Level1)
 {
     ASSERT_NE(rsClient, nullptr);
-    BufferAvailableCallback cb = [](){};
+    BufferAvailableCallback cb = []() {};
     rsClient->RegisterBufferAvailableListener(TEST_ID, cb, false); // test a notfound number: 123
 }
 
@@ -166,7 +165,7 @@ HWTEST_F(RSClientTest, RegisterBufferAvailableListener_Nullptr, TestSize.Level1)
 HWTEST_F(RSClientTest, UnregisterBufferAvailableListener_False, TestSize.Level1)
 {
     ASSERT_NE(rsClient, nullptr);
-    BufferAvailableCallback cb = [](){};
+    BufferAvailableCallback cb = []() {};
     bool ret = rsClient->UnregisterBufferAvailableListener(TEST_ID); // test a notfound number: 123
     ASSERT_EQ(ret, true);
 }
@@ -193,9 +192,9 @@ HWTEST_F(RSClientTest, RegisterApplicationAgent_Nullptr, TestSize.Level1)
 HWTEST_F(RSClientTest, CreateVirtualScreen, TestSize.Level2)
 {
     ASSERT_NE(rsClient, nullptr);
-    std::vector<NodeId> whiteList = {1};
-    ScreenId virtualScreenId = rsClient->CreateVirtualScreen(
-        "virtual0", 320, 180, nullptr, INVALID_SCREEN_ID, -1, whiteList);
+    std::vector<NodeId> whiteList = { 1 };
+    ScreenId virtualScreenId =
+        rsClient->CreateVirtualScreen("virtual0", 320, 180, nullptr, INVALID_SCREEN_ID, -1, whiteList);
     EXPECT_EQ(virtualScreenId, INVALID_SCREEN_ID);
 }
 
@@ -314,7 +313,7 @@ HWTEST_F(RSClientTest, GetTotalAppMemSize001, TestSize.Level1)
 HWTEST_F(RSClientTest, CreateNodeAndSurface001, TestSize.Level1)
 {
     ASSERT_NE(rsClient, nullptr);
-    RSSurfaceRenderNodeConfig config = {.id=0, .name="testSurface"};
+    RSSurfaceRenderNodeConfig config = { .id = 0, .name = "testSurface" };
     ASSERT_NE(rsClient->CreateNodeAndSurface(config), nullptr);
 }
 
@@ -333,7 +332,7 @@ HWTEST_F(RSClientTest, CreatePixelMapFromSurfaceId001, TestSize.Level1)
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
     SurfaceUtils::GetInstance()->Add(psurface->GetUniqueId(), psurface);
-    Rect srcRect = {0, 0, 100, 100};
+    Rect srcRect = { 0, 0, 100, 100 };
     rsClient->CreatePixelMapFromSurfaceId(psurface->GetUniqueId(), srcRect);
 }
 
@@ -584,7 +583,7 @@ HWTEST_F(RSClientTest, GetScreenBacklight001, TestSize.Level1)
 HWTEST_F(RSClientTest, RegisterBufferClearListener001, TestSize.Level1)
 {
     ASSERT_NE(rsClient, nullptr);
-    BufferClearCallback cb = [](){};
+    BufferClearCallback cb = []() {};
     bool ret = rsClient->RegisterBufferClearListener(TEST_ID, cb);
     ASSERT_TRUE(ret);
 }
@@ -594,7 +593,7 @@ HWTEST_F(RSClientTest, RegisterBufferClearListener001, TestSize.Level1)
  * @tc.desc: GetScreenSupportedColorGamuts Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, GetScreenSupportedColorGamuts001, TestSize.Level1)
 {
     std::vector<ScreenColorGamut> modes;
@@ -607,7 +606,7 @@ HWTEST_F(RSClientTest, GetScreenSupportedColorGamuts001, TestSize.Level1)
  * @tc.desc: GetScreenSupportedMetaDataKeys Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, GetScreenSupportedMetaDataKeys001, TestSize.Level1)
 {
     auto screenId = rsClient->GetDefaultScreenId();
@@ -623,7 +622,7 @@ HWTEST_F(RSClientTest, GetScreenSupportedMetaDataKeys001, TestSize.Level1)
  * @tc.desc: GetScreenColorGamut Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, GetScreenColorGamut001, TestSize.Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -650,7 +649,7 @@ HWTEST_F(RSClientTest, GetScreenColorGamut001, TestSize.Level1)
  * @tc.desc: SetScreenGamutMap Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, SetScreenGamutMap001, TestSize.Level1)
 {
     ScreenId screenId = rsClient->GetDefaultScreenId();
@@ -666,7 +665,7 @@ HWTEST_F(RSClientTest, SetScreenGamutMap001, TestSize.Level1)
  * @tc.desc: SetScreenCorrection Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, SetScreenCorrection001, TestSize.Level1)
 {
     ScreenId screenId = rsClient->GetDefaultScreenId();
@@ -679,7 +678,7 @@ HWTEST_F(RSClientTest, SetScreenCorrection001, TestSize.Level1)
  * @tc.desc: SetVirtualMirrorScreenCanvasRotation Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, SetVirtualMirrorScreenCanvasRotation001, TestSize.Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -701,7 +700,7 @@ HWTEST_F(RSClientTest, SetVirtualMirrorScreenCanvasRotation001, TestSize.Level1)
  * @tc.desc: SetVirtualMirrorScreenScaleMode Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, SetVirtualMirrorScreenScaleMode001, TestSize.Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -722,7 +721,7 @@ HWTEST_F(RSClientTest, SetVirtualMirrorScreenScaleMode001, TestSize.Level1)
  * @tc.desc: SetGlobalDarkColorMode Test
  * @tc.type:FUNC
  * @tc.require: issuesI9K7SJ
-*/
+ */
 HWTEST_F(RSClientTest, SetGlobalDarkColorMode001, TestSize.Level1)
 {
     EXPECT_EQ(rsClient->SetGlobalDarkColorMode(true), true);
@@ -738,8 +737,7 @@ HWTEST_F(RSClientTest, RegisterUIExtensionCallback_001, TestSize.Level1)
 {
     UIExtensionCallback callback = [](std::shared_ptr<RSUIExtensionData>, uint64_t) {};
     uint64_t userId = 0;
-    EXPECT_EQ(rsClient->RegisterUIExtensionCallback(userId, callback),
-        StatusCode::SUCCESS);
+    EXPECT_EQ(rsClient->RegisterUIExtensionCallback(userId, callback), StatusCode::SUCCESS);
 }
 } // namespace Rosen
 } // namespace OHOS

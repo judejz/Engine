@@ -57,6 +57,7 @@ public:
     static void SetOnRepeat(FrameNode* frameNode, std::function<void()>&& onRepeat);
     static void SetOnCancel(FrameNode* frameNode, std::function<void()>&& onCancel);
     static void SetOnFinish(FrameNode* frameNode, std::function<void()>&& onFinish);
+
 private:
     static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern();
     static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern(FrameNode* frameNode);

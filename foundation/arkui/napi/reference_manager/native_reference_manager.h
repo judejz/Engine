@@ -28,6 +28,6 @@ public:
     void ReleaseHandler(NativeReference* reference);
 
 private:
-    NativeReference *references_ {nullptr};
+    NativeReference* references_ { nullptr };
 };
 #endif /* FOUNDATION_ACE_NAPI_REFERENCE_MANAGER_NATIVE_REFERENCE_MANAGER_H */

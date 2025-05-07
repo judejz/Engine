@@ -26,26 +26,26 @@ namespace HiviewDFX {
 namespace Encoded {
 class RawData {
 public:
-    RawData();
-    RawData(uint8_t* data, size_t dataLen);
-    RawData(const RawData& data);
-    ~RawData();
+  RawData();
+  RawData(uint8_t *data, size_t dataLen);
+  RawData(const RawData &data);
+  ~RawData();
 
 public:
-    RawData& operator=(const RawData& data);
+  RawData &operator=(const RawData &data);
 
 public:
-    void Reset();
-    bool Append(uint8_t* data, size_t len);
-    bool Update(uint8_t* data, size_t len, size_t pos);
-    bool IsEmpty();
-    uint8_t* GetData() const;
-    size_t GetDataLength() const;
+  void Reset();
+  bool Append(uint8_t *data, size_t len);
+  bool Update(uint8_t *data, size_t len, size_t pos);
+  bool IsEmpty();
+  uint8_t *GetData() const;
+  size_t GetDataLength() const;
 
 private:
-    uint8_t* data_ = nullptr;
-    size_t len_ = 0;
-    size_t capacity_ = 0;
+  uint8_t *data_ = nullptr;
+  size_t len_ = 0;
+  size_t capacity_ = 0;
 };
 } // namespace Encoded
 } // namespace HiviewDFX

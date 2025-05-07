@@ -52,8 +52,7 @@ void JSShareData::JSBind(BindingTarget globalObj)
     JSClass<JSShareData>::CustomMethod("readObject", &JSShareData::ReadObject);
     JSClass<JSShareData>::CustomMethod("release", &JSShareData::ReleaseShareBufferById);
 
-    JSClass<JSShareData>::Bind(
-        globalObj, &JSShareData::Constructor, &JSShareData::Destructor);
+    JSClass<JSShareData>::Bind(globalObj, &JSShareData::Constructor, &JSShareData::Destructor);
 }
 
 void JSShareData::Constructor(const JSCallbackInfo& info)

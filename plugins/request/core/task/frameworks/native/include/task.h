@@ -16,31 +16,34 @@
 #ifndef PLUGINS_REQUEST_TASK_H
 #define PLUGINS_REQUEST_TASK_H
 
-#include <map>
-#include <memory>
-#include <mutex>
 #include "constant.h"
 #include "i_task.h"
 #include "i_task_adp.h"
 #include "task_notify_proxy.h"
+#include <map>
+#include <memory>
+#include <mutex>
 
 namespace OHOS::Plugin::Request {
 class Task : public ITask, public std::enable_shared_from_this<Task> {
 public:
-    explicit Task(const Config &config, std::shared_ptr<ITaskAdp> taskAdp);
-    ~Task() override;
-    int32_t Start() override;
-    bool IsStarted() override;
-    int32_t Pause() override;
-    int32_t Resume() override;
-    int32_t Stop() override;
-    int32_t AddListener(const std::string &type, std::shared_ptr<TaskNotifyInterface> listener) override;
-    int32_t RemoveListener(const std::string &type, std::shared_ptr<TaskNotifyInterface> listener) override;
+  explicit Task(const Config &config, std::shared_ptr<ITaskAdp> taskAdp);
+  ~Task() override;
+  int32_t Start() override;
+  bool IsStarted() override;
+  int32_t Pause() override;
+  int32_t Resume() override;
+  int32_t Stop() override;
+  int32_t AddListener(const std::string &type,
+                      std::shared_ptr<TaskNotifyInterface> listener) override;
+  int32_t
+  RemoveListener(const std::string &type,
+                 std::shared_ptr<TaskNotifyInterface> listener) override;
 
 protected:
-    std::shared_ptr<ITaskAdp> adapter_ = nullptr;
-    std::map<std::string, std::shared_ptr<TaskNotifyProxy>> notifyMap_ {};
-    bool isStarted_ = false;
+  std::shared_ptr<ITaskAdp> adapter_ = nullptr;
+  std::map<std::string, std::shared_ptr<TaskNotifyProxy>> notifyMap_{};
+  bool isStarted_ = false;
 };
 } // namespace OHOS::Plugin::Request
 

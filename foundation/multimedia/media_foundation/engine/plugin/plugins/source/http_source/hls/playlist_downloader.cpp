@@ -20,102 +20,92 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace HttpPlugin {
-PlayListDownloader::PlayListDownloader()
-{
-    downloader_ = std::make_shared<Downloader>("hlsPlayList");
-    updateTask_ = std::make_shared<OSAL::Task>(std::string("FragmentListUpdate"));
-    updateTask_->RegisterHandler([this] { PlayListUpdateLoop(); });
-    dataSave_ = [this] (uint8_t*&& data, uint32_t&& len) {
-        return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
-    };
-    // this is default callback
-    statusCallback_ = [this] (DownloadStatus&& status, std::shared_ptr<Downloader> d,
-            std::shared_ptr<DownloadRequest>& request) {
-        OnDownloadStatus(std::forward<decltype(status)>(status), downloader_,
-                         std::forward<decltype(request)>(request));
-    };
+PlayListDownloader::PlayListDownloader() {
+  downloader_ = std::make_shared<Downloader>("hlsPlayList");
+  updateTask_ = std::make_shared<OSAL::Task>(std::string("FragmentListUpdate"));
+  updateTask_->RegisterHandler([this] { PlayListUpdateLoop(); });
+  dataSave_ = [this](uint8_t *&&data, uint32_t &&len) {
+    return SaveData(std::forward<decltype(data)>(data),
+                    std::forward<decltype(len)>(len));
+  };
+  // this is default callback
+  statusCallback_ = [this](DownloadStatus &&status,
+                           std::shared_ptr<Downloader> d,
+                           std::shared_ptr<DownloadRequest> &request) {
+    OnDownloadStatus(std::forward<decltype(status)>(status), downloader_,
+                     std::forward<decltype(request)>(request));
+  };
 }
 
-PlayListDownloader::~PlayListDownloader()
-{
-    updateTask_->Stop();
-    downloader_->Stop();
+PlayListDownloader::~PlayListDownloader() {
+  updateTask_->Stop();
+  downloader_->Stop();
 }
 
-void PlayListDownloader::DoOpen(const std::string& url)
-{
-    playList_.clear();
-    auto realStatusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                      std::shared_ptr<DownloadRequest>& request) {
-        statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
-    };
-    downloadRequest_ = std::make_shared<DownloadRequest>(url, dataSave_, realStatusCallback, true);
-    downloader_->Download(downloadRequest_, -1); // -1
-    downloader_->Start();
+void PlayListDownloader::DoOpen(const std::string &url) {
+  playList_.clear();
+  auto realStatusCallback = [this](DownloadStatus &&status,
+                                   std::shared_ptr<Downloader> &downloader,
+                                   std::shared_ptr<DownloadRequest> &request) {
+    statusCallback_(status, downloader_,
+                    std::forward<decltype(request)>(request));
+  };
+  downloadRequest_ = std::make_shared<DownloadRequest>(
+      url, dataSave_, realStatusCallback, true);
+  downloader_->Download(downloadRequest_, -1); // -1
+  downloader_->Start();
 }
 
-bool PlayListDownloader::GetPlayListDownloadStatus() const
-{
-    return startedDownloadStatus_;
+bool PlayListDownloader::GetPlayListDownloadStatus() const {
+  return startedDownloadStatus_;
 }
 
-bool PlayListDownloader::SaveData(uint8_t* data, uint32_t len)
-{
-    playList_.append(reinterpret_cast<const char*>(data), len);
-    startedDownloadStatus_ = true;
-    ParseManifest();
-    return true;
+bool PlayListDownloader::SaveData(uint8_t *data, uint32_t len) {
+  playList_.append(reinterpret_cast<const char *>(data), len);
+  startedDownloadStatus_ = true;
+  ParseManifest();
+  return true;
 }
 
-void PlayListDownloader::OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader>&,
-    std::shared_ptr<DownloadRequest>& request)
-{
-    // This should not be called normally
-    MEDIA_LOG_D("Should not call this OnDownloadStatus, should call monitor.");
-    if (request->GetClientError() != NetworkClientErrorCode::ERROR_OK || request->GetServerError() != 0) {
-        MEDIA_LOG_E("OnDownloadStatus " PUBLIC_LOG_D32 ", url : " PUBLIC_LOG_S,
-                    status, request->GetUrl().c_str());
-    }
+void PlayListDownloader::OnDownloadStatus(
+    DownloadStatus status, std::shared_ptr<Downloader> &,
+    std::shared_ptr<DownloadRequest> &request) {
+  // This should not be called normally
+  MEDIA_LOG_D("Should not call this OnDownloadStatus, should call monitor.");
+  if (request->GetClientError() != NetworkClientErrorCode::ERROR_OK ||
+      request->GetServerError() != 0) {
+    MEDIA_LOG_E("OnDownloadStatus " PUBLIC_LOG_D32 ", url : " PUBLIC_LOG_S,
+                status, request->GetUrl().c_str());
+  }
 }
 
-void PlayListDownloader::SetStatusCallback(StatusCallbackFunc cb)
-{
-    statusCallback_ = cb;
+void PlayListDownloader::SetStatusCallback(StatusCallbackFunc cb) {
+  statusCallback_ = cb;
 }
 
-void PlayListDownloader::ParseManifest()
-{
-    MEDIA_LOG_E("Should not call this ParseManifest");
+void PlayListDownloader::ParseManifest() {
+  MEDIA_LOG_E("Should not call this ParseManifest");
 }
 
-void PlayListDownloader::Resume()
-{
-    downloader_->Resume();
-    updateTask_->Start();
+void PlayListDownloader::Resume() {
+  downloader_->Resume();
+  updateTask_->Start();
 }
 
-void PlayListDownloader::Pause()
-{
-    updateTask_->Pause();
-    downloader_->Pause();
+void PlayListDownloader::Pause() {
+  updateTask_->Pause();
+  downloader_->Pause();
 }
 
-void PlayListDownloader::Close()
-{
-    updateTask_->Stop();
-    downloader_->Stop();
+void PlayListDownloader::Close() {
+  updateTask_->Stop();
+  downloader_->Stop();
 }
 
-void PlayListDownloader::Stop()
-{
-    downloader_->Stop();
-}
+void PlayListDownloader::Stop() { downloader_->Stop(); }
 
-void PlayListDownloader::Start()
-{
-    downloader_->Start();
-}
-}
-}
-}
-}
+void PlayListDownloader::Start() { downloader_->Start(); }
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

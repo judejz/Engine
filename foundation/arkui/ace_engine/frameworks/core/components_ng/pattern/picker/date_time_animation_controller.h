@@ -108,6 +108,6 @@ private:
     bool isOutAnimationPlaying_ = false;
     bool isDatePickerButtonHade_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATE_PICKER_DATE_TIME_ANIMATION_CONTROLLER_H

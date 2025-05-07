@@ -23,6 +23,9 @@
 #define protected public
 
 #include "test/mock/base/mock_pixel_map.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/navigation/bar_item_layout_algorithm.h"
 #include "core/components_ng/pattern/navigation/bar_item_pattern.h"
@@ -35,8 +38,6 @@
 #include "core/components_ng/pattern/navrouter/navrouter_model.h"
 #include "core/components_ng/pattern/navrouter/navrouter_model_ng.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -157,7 +158,7 @@ HWTEST_F(NavrouterModelTestNg, NavrouterTestNg0021, TestSize.Level1)
     stack->navPathList_.push_back(p2);
 
     parent->isOnAnimation_ = true;
-    auto onBackButtonEvent = [](GestureEvent&) -> bool {return true;};
+    auto onBackButtonEvent = [](GestureEvent&) -> bool { return true; };
     navDestination->backButtonEvent_ = onBackButtonEvent;
     parent->CheckCanHandleBack();
     bool isPop = true;
@@ -327,8 +328,8 @@ HWTEST_F(NavrouterModelTestNg, NavrouterTestNg0025, TestSize.Level1)
      */
     auto navigation = NavigationGroupNode::GetOrCreateGroupNode(
         "parentNode", 11, []() { return AceType::MakeRefPtr<NavigationPattern>(); });
-    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(V2::NAVIGATION_CONTENT_ETS_TAG, 12,
-        []() { return AceType::MakeRefPtr<NavigationContentPattern>(); });
+    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(
+        V2::NAVIGATION_CONTENT_ETS_TAG, 12, []() { return AceType::MakeRefPtr<NavigationContentPattern>(); });
     navigation->SetContentNode(navigationContentNode);
     auto navDestination = NavDestinationGroupNode::GetOrCreateGroupNode(
         "NavDestination", 22, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
@@ -1214,7 +1215,7 @@ HWTEST_F(NavrouterModelTestNg, NavrouterTestNg0038, TestSize.Level1)
      * @tc.steps: step2. change status_ and iconStatus_.
      * @tc.expected: check whether the properties is correct.
      */
-    std::cout<<"trigger change status"<< std::endl;
+    std::cout << "trigger change status" << std::endl;
     barItemPattern->status_ = NavToolbarItemStatus::ACTIVE;
     barItemPattern->iconStatus_ = ToolbarIconStatus::INITIAL;
     barItemPattern->UpdateBarItemActiveStatusResource();
@@ -1734,8 +1735,7 @@ HWTEST_F(NavrouterModelTestNg, AccessibilityTest001, TestSize.Level1)
     auto navdestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         "navDestinationNode", 3, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>("TitleBarNode", 66, AceType::MakeRefPtr<TitleBarPattern>());
-    auto backButtonNode = FrameNode::CreateFrameNode(
-        V2::BACK_BUTTON_ETS_TAG, 7, AceType::MakeRefPtr<ButtonPattern>());
+    auto backButtonNode = FrameNode::CreateFrameNode(V2::BACK_BUTTON_ETS_TAG, 7, AceType::MakeRefPtr<ButtonPattern>());
     titleBarNode->backButton_ = backButtonNode;
     navdestinationNode->titleBarNode_ = titleBarNode;
     auto titleNode = AceType::DynamicCast<TitleBarNode>(navdestinationNode->GetTitleBarNode());

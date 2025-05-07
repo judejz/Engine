@@ -26,15 +26,18 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventInterface {
 public:
-    CommonEventInterface() = default;
-    virtual ~CommonEventInterface() = default;
+  CommonEventInterface() = default;
+  virtual ~CommonEventInterface() = default;
 
-    static std::unique_ptr<CommonEventInterface> Create();
+  static std::unique_ptr<CommonEventInterface> Create();
 
-    virtual void PublishCommonEvent(
-        const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr) = 0;
-    virtual void SubscribeCommonEvent(const std::string& key, const std::vector<std::string>& events) = 0;
-    virtual void UnSubscribeCommonEvent(const std::string& key, AsyncCallbackInfo* ptr) = 0;
+  virtual void PublishCommonEvent(const std::string &event,
+                                  const std::string &commonEventPublishData,
+                                  AsyncCallbackInfo *ptr) = 0;
+  virtual void SubscribeCommonEvent(const std::string &key,
+                                    const std::vector<std::string> &events) = 0;
+  virtual void UnSubscribeCommonEvent(const std::string &key,
+                                      AsyncCallbackInfo *ptr) = 0;
 };
 } // namespace Plugin
 } // namespace OHOS

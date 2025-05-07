@@ -15,10 +15,9 @@
 
 #include "core/components_v2/inspector/select_composed_element.h"
 
+#include "base/log/dump_log.h"
 #include "core/components/select/select_element.h"
 #include "core/components_v2/inspector/utils.h"
-
-#include "base/log/dump_log.h"
 
 namespace OHOS::Ace::V2 {
 
@@ -30,8 +29,8 @@ const std::unordered_map<std::string, std::function<std::string(const SelectComp
     { "fontColor", [](const SelectComposedElement& inspector) { return inspector.GetFontColor(); } },
     { "selectedOptionBgColor", [](const SelectComposedElement& inspector) { return inspector.GetSelectBgColor(); } },
     { "selectedOptionFont", [](const SelectComposedElement& inspector) { return inspector.GetSelectFont(); } },
-    { "selectedOptionFontColor", [](const SelectComposedElement& inspector)
-        { return inspector.GetSelectFontColor(); } },
+    { "selectedOptionFontColor",
+        [](const SelectComposedElement& inspector) { return inspector.GetSelectFontColor(); } },
     { "optionBgColor", [](const SelectComposedElement& inspector) { return inspector.GetOptionBgColor(); } },
     { "optionFont", [](const SelectComposedElement& inspector) { return inspector.GetOptionFont(); } },
     { "optionFontColor", [](const SelectComposedElement& inspector) { return inspector.GetOptionFontColor(); } }

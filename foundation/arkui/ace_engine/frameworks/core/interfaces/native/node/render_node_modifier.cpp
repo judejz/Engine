@@ -246,8 +246,7 @@ void SetSize(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height, Ar
     auto layoutProperty = frameNode->GetLayoutProperty();
     CHECK_NULL_VOID(layoutProperty);
     DimensionUnit unit = ConvertLengthMetricsUnitToDimensionUnit(unitValue, DimensionUnit::VP);
-    layoutProperty->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(width, unit), CalcLength(height, unit)));
+    layoutProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(width, unit), CalcLength(height, unit)));
     frameNode->MarkDirtyNode(NG::PROPERTY_UPDATE_MEASURE);
 }
 
@@ -292,13 +291,11 @@ void SetBorderStyle(ArkUINodeHandle node, ArkUI_Int32 left, ArkUI_Int32 top, Ark
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
     CHECK_NULL_VOID(renderContext);
-    BorderStyleProperty borderStyleProperty {
-        .styleLeft = static_cast<BorderStyle>(left),
+    BorderStyleProperty borderStyleProperty { .styleLeft = static_cast<BorderStyle>(left),
         .styleRight = static_cast<BorderStyle>(right),
         .styleTop = static_cast<BorderStyle>(top),
         .styleBottom = static_cast<BorderStyle>(bottom),
-        .multiValued = true
-    };
+        .multiValued = true };
     renderContext->UpdateBorderStyle(borderStyleProperty);
 }
 
@@ -312,13 +309,11 @@ void SetBorderWidth(ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top,
     auto* frameNode = reinterpret_cast<FrameNode*>(currentNode);
     auto layoutProperty = frameNode->GetLayoutProperty<LayoutProperty>();
     DimensionUnit unit = ConvertLengthMetricsUnitToDimensionUnit(unitValue, DimensionUnit::VP);
-    BorderWidthProperty borderWidthProperty {
-        .leftDimen = Dimension(left, unit),
+    BorderWidthProperty borderWidthProperty { .leftDimen = Dimension(left, unit),
         .topDimen = Dimension(top, unit),
         .rightDimen = Dimension(right, unit),
         .bottomDimen = Dimension(bottom, unit),
-        .multiValued = true
-    };
+        .multiValued = true };
     renderContext->UpdateBorderWidth(borderWidthProperty);
     layoutProperty->UpdateBorderWidth(borderWidthProperty);
 }
@@ -330,13 +325,11 @@ void SetBorderColor(ArkUINodeHandle node, uint32_t left, uint32_t top, uint32_t 
     auto renderContext = GetRenderContext(currentNode);
     CHECK_NULL_VOID(renderContext);
 
-    BorderColorProperty borderColorProperty {
-        .leftColor = Color(left),
+    BorderColorProperty borderColorProperty { .leftColor = Color(left),
         .rightColor = Color(right),
         .topColor = Color(top),
         .bottomColor = Color(bottom),
-        .multiValued = true
-    };
+        .multiValued = true };
     renderContext->UpdateBorderColor(borderColorProperty);
 }
 
@@ -348,15 +341,13 @@ void SetBorderRadius(ArkUINodeHandle node, ArkUI_Float32 topLeft, ArkUI_Float32 
     auto renderContext = GetRenderContext(currentNode);
     CHECK_NULL_VOID(renderContext);
     DimensionUnit unit = ConvertLengthMetricsUnitToDimensionUnit(unitValue, DimensionUnit::VP);
-    BorderRadiusProperty borderRadiusProperty(Dimension(topLeft, unit),
-        Dimension(topRight, unit), Dimension(bottomRight, unit),
-        Dimension(bottomLeft, unit));
+    BorderRadiusProperty borderRadiusProperty(
+        Dimension(topLeft, unit), Dimension(topRight, unit), Dimension(bottomRight, unit), Dimension(bottomLeft, unit));
     renderContext->UpdateBorderRadius(borderRadiusProperty);
 }
 
-void SetRectMask(ArkUINodeHandle node,
-    ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW, ArkUI_Float32 rectH,
-    ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
+void SetRectMask(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
+    ArkUI_Float32 rectH, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -369,9 +360,8 @@ void SetRectMask(ArkUINodeHandle node,
     renderContext->RequestNextFrame();
 }
 
-void SetCircleMask(ArkUINodeHandle node,
-    ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue, ArkUI_Float32 radiusValue,
-    ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
+void SetCircleMask(ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue,
+    ArkUI_Float32 radiusValue, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -401,14 +391,14 @@ void SetRoundRectMask(ArkUINodeHandle node, const ArkUI_Float32* roundRect, cons
     CHECK_NULL_VOID(renderContext);
 
     RoundRect roundRectInstance;
-    roundRectInstance.SetCornerRadius(RoundRect::CornerPos::TOP_LEFT_POS,
-        roundRect[TOP_LEFT_X_VALUE], roundRect[TOP_LEFT_Y_VALUE]);
-    roundRectInstance.SetCornerRadius(RoundRect::CornerPos::TOP_RIGHT_POS,
-        roundRect[TOP_RIGHT_X_VALUE], roundRect[TOP_RIGHT_Y_VALUE]);
-    roundRectInstance.SetCornerRadius(RoundRect::CornerPos::BOTTOM_LEFT_POS,
-        roundRect[BOTTOM_LEFT_X_VALUE], roundRect[BOTTOM_LEFT_Y_VALUE]);
-    roundRectInstance.SetCornerRadius(RoundRect::CornerPos::BOTTOM_RIGHT_POS,
-        roundRect[BOTTOM_RIGHT_X_VALUE], roundRect[BOTTOM_RIGHT_Y_VALUE]);
+    roundRectInstance.SetCornerRadius(
+        RoundRect::CornerPos::TOP_LEFT_POS, roundRect[TOP_LEFT_X_VALUE], roundRect[TOP_LEFT_Y_VALUE]);
+    roundRectInstance.SetCornerRadius(
+        RoundRect::CornerPos::TOP_RIGHT_POS, roundRect[TOP_RIGHT_X_VALUE], roundRect[TOP_RIGHT_Y_VALUE]);
+    roundRectInstance.SetCornerRadius(
+        RoundRect::CornerPos::BOTTOM_LEFT_POS, roundRect[BOTTOM_LEFT_X_VALUE], roundRect[BOTTOM_LEFT_Y_VALUE]);
+    roundRectInstance.SetCornerRadius(
+        RoundRect::CornerPos::BOTTOM_RIGHT_POS, roundRect[BOTTOM_RIGHT_X_VALUE], roundRect[BOTTOM_RIGHT_Y_VALUE]);
 
     RectF rect(roundRect[LEFT_VALUE], roundRect[TOP_VALUE], roundRect[WIDTH_VALUE], roundRect[HEIGHT_VALUE]);
     roundRectInstance.SetRect(rect);
@@ -419,9 +409,8 @@ void SetRoundRectMask(ArkUINodeHandle node, const ArkUI_Float32* roundRect, cons
     renderContext->RequestNextFrame();
 }
 
-void SetOvalMask(ArkUINodeHandle node,
-    ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW, ArkUI_Float32 rectH,
-    ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
+void SetOvalMask(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
+    ArkUI_Float32 rectH, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -562,5 +551,5 @@ const CJUIRenderNodeModifier* GetCJUIRenderNodeModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

@@ -15,16 +15,16 @@
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_ENTRY_H
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_ENTRY_H
 
-#include <string>
 #include <EGL/egl.h>
+#include <string>
 
 #include "thread_private_data_ctl.h"
 
 using EglWrapperFuncPointer = __eglMustCastToProperFunctionPointerType;
 
 namespace OHOS {
-    EGLint EglGetErrorImpl();
-    EglWrapperFuncPointer FindEglWrapperApi(const std::string &name);
-    bool CheckEglWrapperApi(const std::string &name);
+EGLint EglGetErrorImpl();
+EglWrapperFuncPointer FindEglWrapperApi(const std::string& name);
+bool CheckEglWrapperApi(const std::string& name);
 } // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_ENTRY_H

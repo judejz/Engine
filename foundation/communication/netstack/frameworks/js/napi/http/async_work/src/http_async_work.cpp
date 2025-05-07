@@ -15,38 +15,43 @@
 
 #include "http_async_work.h"
 
-#include "http_exec.h"
 #include "base_async_work.h"
+#include "http_exec.h"
 #include "napi_utils.h"
 
 namespace OHOS::NetStack::Http {
-void HttpAsyncWork::ExecRequest(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<RequestContext, HttpExec::ExecRequest>(env, data);
+void HttpAsyncWork::ExecRequest(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<RequestContext, HttpExec::ExecRequest>(env,
+                                                                      data);
 }
 
-void HttpAsyncWork::RequestCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<RequestContext, HttpExec::RequestCallback>(env, status, data);
+void HttpAsyncWork::RequestCallback(napi_env env, napi_status status,
+                                    void *data) {
+  BaseAsyncWork::AsyncWorkCallback<RequestContext, HttpExec::RequestCallback>(
+      env, status, data);
 }
 
-void HttpAsyncWork::ExecFlush(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<BaseContext, HttpResponseCacheExec::ExecFlush>(env, data);
+void HttpAsyncWork::ExecFlush(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<BaseContext, HttpResponseCacheExec::ExecFlush>(
+      env, data);
 }
 
-void HttpAsyncWork::FlushCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<BaseContext, HttpResponseCacheExec::FlushCallback>(env, status, data);
+void HttpAsyncWork::FlushCallback(napi_env env, napi_status status,
+                                  void *data) {
+  BaseAsyncWork::AsyncWorkCallback<BaseContext,
+                                   HttpResponseCacheExec::FlushCallback>(
+      env, status, data);
 }
 
-void HttpAsyncWork::ExecDelete(napi_env env, void *data)
-{
-    BaseAsyncWork::ExecAsyncWork<BaseContext, HttpResponseCacheExec::ExecDelete>(env, data);
+void HttpAsyncWork::ExecDelete(napi_env env, void *data) {
+  BaseAsyncWork::ExecAsyncWork<BaseContext, HttpResponseCacheExec::ExecDelete>(
+      env, data);
 }
 
-void HttpAsyncWork::DeleteCallback(napi_env env, napi_status status, void *data)
-{
-    BaseAsyncWork::AsyncWorkCallback<BaseContext, HttpResponseCacheExec::DeleteCallback>(env, status, data);
+void HttpAsyncWork::DeleteCallback(napi_env env, napi_status status,
+                                   void *data) {
+  BaseAsyncWork::AsyncWorkCallback<BaseContext,
+                                   HttpResponseCacheExec::DeleteCallback>(
+      env, status, data);
 }
 } // namespace OHOS::NetStack::Http

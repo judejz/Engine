@@ -19,15 +19,14 @@ extern const char _binary_shape_abc_start[];
 extern const char _binary_shape_abc_end[];
 
 // Napi get abc code function
-extern "C" __attribute__((visibility("default"))) void NAPI_arkui_shape_GetABCCode(
-    const char** buf, int* buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_shape_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_shape_abc_end - _binary_shape_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_arkui_shape_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_shape_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_shape_abc_end - _binary_shape_abc_start;
+  }
 }
 
 // Module define
@@ -36,12 +35,11 @@ static napi_module_with_js shapeModule = {
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_modname = "arkui.shape",
-    .nm_priv = ((void*)0),
+    .nm_priv = ((void *)0),
     .nm_get_abc_code = NAPI_arkui_shape_GetABCCode,
 };
 
 // Module register function
-extern "C" __attribute__((constructor)) void NodeRegisterModule(void)
-{
-    napi_module_with_js_register(&shapeModule);
+extern "C" __attribute__((constructor)) void NodeRegisterModule(void) {
+  napi_module_with_js_register(&shapeModule);
 }

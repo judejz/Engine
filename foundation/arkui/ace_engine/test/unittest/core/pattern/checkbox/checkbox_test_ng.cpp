@@ -18,6 +18,10 @@
 // Add the following two macro definitions to test the private and protected method.
 #define private public
 #define protected public
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#include "test/mock/core/rosen/mock_canvas.h"
+
 #include "core/components/checkable/checkable_theme.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
@@ -32,10 +36,7 @@
 #include "core/components_ng/pattern/stage/page_event_hub.h"
 #include "core/components_ng/pattern/stage/stage_manager.h"
 #include "core/components_ng/pattern/stage/stage_pattern.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -713,7 +714,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest018, TestSize.Level1)
 {
     CheckBoxModelNG checkBoxModelNG1;
     checkBoxModelNG1.Create(NAME, GROUP_NAME, TAG);
-    auto frameNode1 =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto frameNode1 = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     EXPECT_NE(frameNode1, nullptr);
     auto pattern1 = frameNode1->GetPattern<CheckBoxPattern>();
     EXPECT_NE(pattern1, nullptr);
@@ -1139,7 +1140,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest002, TestSize.Level1)
         false, BOARD_COLOR, CHECK_COLOR, BORDER_COLOR, SHADOW_COLOR, SizeF(), OffsetF(), 0.0, 0.0);
     ASSERT_NE(checkBoxModifier, nullptr);
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
     EXPECT_EQ(checkBoxPaintMethod.checkboxModifier_->isSelect_->Get(), SELECT_STATE);
     EXPECT_EQ(checkBoxPaintMethod.checkboxModifier_->userActiveColor_, SELECTED_COLOR);
@@ -1177,7 +1179,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest003, TestSize.Level1)
         false, BOARD_COLOR, CHECK_COLOR, BORDER_COLOR, SHADOW_COLOR, SizeF(), OffsetF(), 0.0, 0.0);
     ASSERT_NE(checkBoxModifier, nullptr);
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
     EXPECT_EQ(checkBoxPaintMethod.checkboxModifier_->strokeSize_->Get(), static_cast<float>(CONTENT_SIZE.Width()));
 }
@@ -1203,7 +1206,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest004, TestSize.Level1)
         false, BOARD_COLOR, CHECK_COLOR, BORDER_COLOR, SHADOW_COLOR, SizeF(), OffsetF(), 0.0, 0.0);
     checkBoxModifier->SetStrokeSize(10);
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     checkBoxPaintMethod.checkboxModifier_->SetCheckboxStyle(CheckBoxStyle::SQUARE_STYLE);
     Testing::MockCanvas canvas;
     EXPECT_CALL(canvas, AttachBrush(_)).WillRepeatedly(ReturnRef(canvas));
@@ -1441,7 +1445,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest006, TestSize.Level1)
     auto checkBoxModifier = AceType::MakeRefPtr<CheckBoxModifier>(
         false, BOARD_COLOR, CHECK_COLOR, BORDER_COLOR, SHADOW_COLOR, SizeF(), OffsetF(), 0.0, 0.0);
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     Testing::MockCanvas canvas;
     EXPECT_CALL(canvas, AttachPen(_)).WillRepeatedly(ReturnRef(canvas));
     EXPECT_CALL(canvas, DetachPen()).WillRepeatedly(ReturnRef(canvas));
@@ -1646,7 +1651,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest007, TestSize.Level1)
     auto checkBoxModifier = AceType::MakeRefPtr<CheckBoxModifier>(
         false, BOARD_COLOR, CHECK_COLOR, BORDER_COLOR, SHADOW_COLOR, SizeF(), OffsetF(), 0.0, 0.0);
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     /**
      * @tc.steps: Set parameters to CheckBox property
      */
@@ -1677,7 +1683,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest008, TestSize.Level1)
     ASSERT_NE(geometryNode, nullptr);
     geometryNode->SetContentSize(CONTENT_SIZE);
     geometryNode->SetContentOffset(CONTENT_OFFSET);
-    
+
     /**
      * @tc.steps: Init CheckBox node
      */
@@ -1700,7 +1706,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest008, TestSize.Level1)
     CHECK_NULL_VOID(eventHub);
     auto inputEventHub = eventHub->GetInputEventHub();
     inputEventHub->SetHoverEffect(HoverEffectType::UNKNOWN);
-    
+
     /**
      * @tc.steps: create PaintWrapper of CheckBoxPaintProperty
      */
@@ -1712,7 +1718,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest008, TestSize.Level1)
      * @tc.case: case. CheckBoxPaintMethod's UpdateContentModifier will be called.
      */
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     checkBoxPaintMethod.UpdateContentModifier(&paintWrapper);
     EXPECT_EQ(checkBoxPaintMethod.checkboxModifier_->strokeSize_->Get(), static_cast<float>(CONTENT_SIZE.Width()));
     EXPECT_EQ(checkBoxPaintMethod.checkboxModifier_->hoverEffectType_, HoverEffectType::AUTO);
@@ -1739,7 +1746,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest009, TestSize.Level1)
     auto checkBoxPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
     ASSERT_NE(checkBoxPaintProperty, nullptr);
     checkBoxPaintProperty->SetHost(frameNode);
-     /**
+    /**
      * @tc.case: case. CheckBoxPaintProperty's Clone will be called.
      */
     auto cloneCheckBoxPaintProperty = checkBoxPaintProperty->Clone();
@@ -1778,7 +1785,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest010, TestSize.Level1)
      * @tc.steps: create CheckBoxPaintMethod
      */
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     /**
      * @tc.steps: Set parameters to CheckBox property
      */
@@ -1827,7 +1835,8 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPaintMethodTest011, TestSize.Level1)
      * @tc.steps: create CheckBoxPaintMethod
      */
     CheckBoxPaintMethod checkBoxPaintMethod;
-    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;;
+    checkBoxPaintMethod.checkboxModifier_ = checkBoxModifier;
+    ;
     /**
      * @tc.steps: Set parameters to CheckBox property
      */
@@ -2351,7 +2360,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0121, TestSize.Level1)
      * @tc.steps: step3. Get paint property
      * @tc.expected: Check the CheckBox property value
      */
-   
+
     auto checkBoxPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
     ASSERT_NE(checkBoxPaintProperty, nullptr);
     bool isSelected = false;
@@ -2387,7 +2396,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0122, TestSize.Level1)
      * @tc.steps: step3. Get paint property
      * @tc.expected: Check the CheckBox property value
      */
-   
+
     auto checkBoxPaintProperty = frameNode->GetPaintProperty<CheckBoxPaintProperty>();
     ASSERT_NE(checkBoxPaintProperty, nullptr);
     bool isSelected = false;
@@ -2420,11 +2429,11 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0123, TestSize.Level1)
     CHECK_NULL_VOID(eventHub);
     eventHub->SetName(NAME);
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -2454,11 +2463,11 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0124, TestSize.Level1)
     eventHub->SetName(NAME);
 
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(false, config.selected_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(false, config.selected_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -2485,11 +2494,11 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0125, TestSize.Level1)
     pattern->SetCheckBoxSelect(false);
 
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ("", config.name_);
-                EXPECT_EQ(false, config.selected_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ("", config.name_);
+        EXPECT_EQ(false, config.selected_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -2518,11 +2527,11 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0126, TestSize.Level1)
     CHECK_NULL_VOID(eventHub);
     eventHub->SetName(NAME);
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(false, config.selected_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(false, config.selected_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -2568,7 +2577,7 @@ HWTEST_F(CheckBoxTestNG, CheckBoxPatternTest0128, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<CheckBoxPattern>();
     ASSERT_NE(pattern, nullptr);
-   
+
     /**
      * @tc.steps: step3. call UpdateIndicator
      * @tc.expected: test GetFirstChild is not null

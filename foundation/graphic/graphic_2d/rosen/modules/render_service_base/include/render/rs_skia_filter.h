@@ -39,7 +39,10 @@ public:
     virtual void PreProcess(std::shared_ptr<Drawing::Image> image) {};
     virtual void PostProcess(Drawing::Canvas& canvas) {};
     virtual void SetGreyCoef(const std::optional<Vector2f>& greyCoef) {};
-    virtual bool CanSkipFrame() const { return false; };
+    virtual bool CanSkipFrame() const
+    {
+        return false;
+    };
     virtual void SetGeometry(Drawing::Canvas& canvas, float geoWidth, float geoHeight) {};
     virtual void IsOffscreenCanvas(bool isOffscreenCanvas) {};
 

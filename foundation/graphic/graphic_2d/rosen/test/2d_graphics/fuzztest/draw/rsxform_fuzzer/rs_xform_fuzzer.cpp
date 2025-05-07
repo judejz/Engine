@@ -14,9 +14,12 @@
  */
 
 #include "rs_xform_fuzzer.h"
+
 #include <cstddef>
 #include <cstdint>
+
 #include "get_object.h"
+
 #include "text/rs_xform.h"
 
 namespace OHOS {

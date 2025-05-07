@@ -16,52 +16,65 @@
 #ifndef AUDIO_EFFECT_CHAIN_ADAPTER_H
 #define AUDIO_EFFECT_CHAIN_ADAPTER_H
 
-#include <stdio.h>
-#include <stdint.h>
 #include <pulse/pulseaudio.h>
+#include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct BufferAttr {
-    float *bufIn;
-    float *bufOut;
-    int samplingRate;
-    int numChanIn;
-    int numChanOut;
-    int frameLen;
-    float *tempBufIn;
-    float *tempBufOut;
-    bool bufOutUsed;
+  float *bufIn;
+  float *bufOut;
+  int samplingRate;
+  int numChanIn;
+  int numChanOut;
+  int frameLen;
+  float *tempBufIn;
+  float *tempBufOut;
+  bool bufOutUsed;
 } BufferAttr;
 
 typedef struct SessionInfoPack {
-    const uint32_t channels;
-    const char *channelLayout;
-    const char *sceneMode;
-    const char *spatializationEnabled;
-    uint32_t volume;
+  const uint32_t channels;
+  const char *channelLayout;
+  const char *sceneMode;
+  const char *spatializationEnabled;
+  uint32_t volume;
 } SessionInfoPack;
 
 int32_t EffectChainManagerProcess(char *sceneType, BufferAttr *bufferAttr);
-bool EffectChainManagerExist(const char *sceneType, const char *effectMode, const char *spatializationEnabled);
-int32_t EffectChainManagerCreateCb(const char *sceneType, const char *sessionID);
-int32_t EffectChainManagerReleaseCb(const char *sceneType, const char *sessionID);
+bool EffectChainManagerExist(const char *sceneType, const char *effectMode,
+                             const char *spatializationEnabled);
+int32_t EffectChainManagerCreateCb(const char *sceneType,
+                                   const char *sessionID);
+int32_t EffectChainManagerReleaseCb(const char *sceneType,
+                                    const char *sessionID);
 int32_t EffectChainManagerMultichannelUpdate(const char *sceneType);
-uint32_t ConvertChLayoutToPaChMap(const uint64_t channelLayout, pa_channel_map *paMap);
-int32_t EffectChainManagerAddSessionInfo(const char *sceneType, const char *sessionID, SessionInfoPack pack);
+uint32_t ConvertChLayoutToPaChMap(const uint64_t channelLayout,
+                                  pa_channel_map *paMap);
+int32_t EffectChainManagerAddSessionInfo(const char *sceneType,
+                                         const char *sessionID,
+                                         SessionInfoPack pack);
 int32_t EffectChainManagerInitCb(const char *sceneType);
-int32_t EffectChainManagerSetHdiParam(const char *sceneType, const char *effectMode, bool enabled);
+int32_t EffectChainManagerSetHdiParam(const char *sceneType,
+                                      const char *effectMode, bool enabled);
 bool EffectChainManagerCheckEffectOffload();
-int32_t EffectChainManagerDeleteSessionInfo(const char *sceneType, const char *sessionID);
-int32_t EffectChainManagerReturnEffectChannelInfo(const char *sceneType, uint32_t *channels, uint64_t *channelLayout);
-int32_t EffectChainManagerReturnMultiChannelInfo(uint32_t *channels, uint64_t *channelLayout);
-int32_t EffectChainManagerVolumeUpdate(const char *sessionID, const uint32_t volume);
+int32_t EffectChainManagerDeleteSessionInfo(const char *sceneType,
+                                            const char *sessionID);
+int32_t EffectChainManagerReturnEffectChannelInfo(const char *sceneType,
+                                                  uint32_t *channels,
+                                                  uint64_t *channelLayout);
+int32_t EffectChainManagerReturnMultiChannelInfo(uint32_t *channels,
+                                                 uint64_t *channelLayout);
+int32_t EffectChainManagerVolumeUpdate(const char *sessionID,
+                                       const uint32_t volume);
 bool EffectChainManagerGetSpatializationEnabled();
 void EffectChainManagerFlush(void);
 void EffectChainManagerEffectUpdate(void);
-bool EffectChainManagerSceneCheck(const char *sinkSceneType, const char *sceneType);
+bool EffectChainManagerSceneCheck(const char *sinkSceneType,
+                                  const char *sceneType);
 
 #ifdef __cplusplus
 }

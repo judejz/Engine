@@ -26,55 +26,54 @@ namespace NativeRdb {
  */
 class API_EXPORT RdbOpenCallback {
 public:
-    /**
-     * @brief Called when the database associate whit this RdbStore is created with the first time.
-     *
-     * This is where the creation of tables and insert the initial data of tables should happen.
-     *
-     * @param rdbStore Indicates the RdbStore object.
-     */
-    virtual int OnCreate(RdbStore &rdbStore) = 0;
+  /**
+   * @brief Called when the database associate whit this RdbStore is created
+   * with the first time.
+   *
+   * This is where the creation of tables and insert the initial data of tables
+   * should happen.
+   *
+   * @param rdbStore Indicates the RdbStore object.
+   */
+  virtual int OnCreate(RdbStore &rdbStore) = 0;
 
-    /**
-     * @brief Called when the database associate whit this RdbStore needs to be upgrade.
-     *
-     * @param rdbStore Indicates the RdbStore object.
-     * @param currentVersion Indicates the old database version.
-     * @param targetVersion Indicates the new database version.
-     */
-    virtual int OnUpgrade(RdbStore &rdbStore, int currentVersion, int targetVersion) = 0;
+  /**
+   * @brief Called when the database associate whit this RdbStore needs to be
+   * upgrade.
+   *
+   * @param rdbStore Indicates the RdbStore object.
+   * @param currentVersion Indicates the old database version.
+   * @param targetVersion Indicates the new database version.
+   */
+  virtual int OnUpgrade(RdbStore &rdbStore, int currentVersion,
+                        int targetVersion) = 0;
 
-    /**
-     * @brief Called when the database associate whit this RdbStore needs to be downgrade.
-     *
-     * @param rdbStore Indicates the RdbStore object.
-     * @param currentVersion Indicates the old database version.
-     * @param targetVersion Indicates the new database version.
-     */
-    virtual int OnDowngrade(RdbStore &rdbStore, int currentVersion, int targetVersion)
-    {
-        return 0;
-    }
+  /**
+   * @brief Called when the database associate whit this RdbStore needs to be
+   * downgrade.
+   *
+   * @param rdbStore Indicates the RdbStore object.
+   * @param currentVersion Indicates the old database version.
+   * @param targetVersion Indicates the new database version.
+   */
+  virtual int OnDowngrade(RdbStore &rdbStore, int currentVersion,
+                          int targetVersion) {
+    return 0;
+  }
 
-    /**
-     * @brief Called when the RdbStore has been opened.
-     *
-     * @param rdbStore Indicates the RdbStore object.
-     */
-    virtual int OnOpen(RdbStore &rdbStore)
-    {
-        return 0;
-    }
+  /**
+   * @brief Called when the RdbStore has been opened.
+   *
+   * @param rdbStore Indicates the RdbStore object.
+   */
+  virtual int OnOpen(RdbStore &rdbStore) { return 0; }
 
-    /**
-     * @brief Called when the RdbStore has been corrupted
-     *
-     * @param databaseFile Indicates the RdbStore file name.
-     */
-    virtual int onCorruption(std::string databaseFile)
-    {
-        return 0;
-    }
+  /**
+   * @brief Called when the RdbStore has been corrupted
+   *
+   * @param databaseFile Indicates the RdbStore file name.
+   */
+  virtual int onCorruption(std::string databaseFile) { return 0; }
 };
 
 } // namespace NativeRdb

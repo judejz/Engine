@@ -22,28 +22,30 @@ namespace OHOS {
 namespace Plugin {
 class CommonEventSubscribeInfo {
 public:
-    CommonEventSubscribeInfo();
-    explicit CommonEventSubscribeInfo(const std::vector<std::string>& events);
-    explicit CommonEventSubscribeInfo(const CommonEventSubscribeInfo& commonEventSubscribeInfo);
-    CommonEventSubscribeInfo& operator=(const CommonEventSubscribeInfo& commonEventSubscribeInfo);
-    ~CommonEventSubscribeInfo();
-    void SetEvents(const std::vector<std::string>& events);
-    std::vector<std::string> GetEvents() const;
-    void SetPublisherPermission(const std::string& publisherPermission);
-    std::string GetPublisherPermission() const;
-    void SetPublisherDeviceId(const std::string& publisherDeviceId);
-    std::string GetPPublisherDeviceId() const;
-    void SetUserId(int32_t userId);
-    int32_t GetUserId() const;
-    void SetPriority(int32_t priority);
-    int32_t GetPriority() const;
+  CommonEventSubscribeInfo();
+  explicit CommonEventSubscribeInfo(const std::vector<std::string> &events);
+  explicit CommonEventSubscribeInfo(
+      const CommonEventSubscribeInfo &commonEventSubscribeInfo);
+  CommonEventSubscribeInfo &
+  operator=(const CommonEventSubscribeInfo &commonEventSubscribeInfo);
+  ~CommonEventSubscribeInfo();
+  void SetEvents(const std::vector<std::string> &events);
+  std::vector<std::string> GetEvents() const;
+  void SetPublisherPermission(const std::string &publisherPermission);
+  std::string GetPublisherPermission() const;
+  void SetPublisherDeviceId(const std::string &publisherDeviceId);
+  std::string GetPPublisherDeviceId() const;
+  void SetUserId(int32_t userId);
+  int32_t GetUserId() const;
+  void SetPriority(int32_t priority);
+  int32_t GetPriority() const;
 
 private:
-    std::vector<std::string> events_;
-    std::string publisherPermission_;
-    std::string publisherDeviceId_;
-    int32_t userId_;
-    int32_t priority_;
+  std::vector<std::string> events_;
+  std::string publisherPermission_;
+  std::string publisherDeviceId_;
+  int32_t userId_;
+  int32_t priority_;
 };
 } // namespace Plugin
 } // namespace OHOS

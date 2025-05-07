@@ -22,8 +22,9 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-ImageFilter::ImageFilter(FilterType t, scalar x, scalar y,
-    std::shared_ptr<ImageFilter> input, const Rect& cropRect) noexcept : ImageFilter()
+ImageFilter::ImageFilter(
+    FilterType t, scalar x, scalar y, std::shared_ptr<ImageFilter> input, const Rect& cropRect) noexcept
+    : ImageFilter()
 {
     type_ = t;
     impl_->InitWithOffset(x, y, input, cropRect);
@@ -37,24 +38,24 @@ ImageFilter::ImageFilter(FilterType t, scalar x, scalar y, TileMode mode, std::s
     impl_->InitWithBlur(x, y, mode, input, blurType, cropRect);
 }
 
-ImageFilter::ImageFilter(FilterType t, const ColorFilter& cf,
-    std::shared_ptr<ImageFilter> input, const Rect& cropRect) noexcept
+ImageFilter::ImageFilter(
+    FilterType t, const ColorFilter& cf, std::shared_ptr<ImageFilter> input, const Rect& cropRect) noexcept
     : ImageFilter()
 {
     type_ = t;
     impl_->InitWithColor(cf, input, cropRect);
 }
 
-ImageFilter::ImageFilter(FilterType t, const ColorFilter& cf, scalar x, scalar y,
-    ImageBlurType blurType, const Rect& cropRect) noexcept
+ImageFilter::ImageFilter(
+    FilterType t, const ColorFilter& cf, scalar x, scalar y, ImageBlurType blurType, const Rect& cropRect) noexcept
     : ImageFilter()
 {
     type_ = t;
     impl_->InitWithColorBlur(cf, x, y, blurType, cropRect);
 }
 
-void ImageFilter::InitWithColorBlur(const ColorFilter& cf, scalar x, scalar y,
-    ImageBlurType blurType, const Rect& cropRect)
+void ImageFilter::InitWithColorBlur(
+    const ColorFilter& cf, scalar x, scalar y, ImageBlurType blurType, const Rect& cropRect)
 {
     type_ = ImageFilter::FilterType::COLOR_FILTER;
     impl_->InitWithColorBlur(cf, x, y, blurType, cropRect);
@@ -62,7 +63,7 @@ void ImageFilter::InitWithColorBlur(const ColorFilter& cf, scalar x, scalar y,
 
 ImageFilter::ImageFilter(FilterType t, const std::vector<scalar>& coefficients, bool enforcePMColor,
     std::shared_ptr<ImageFilter> background, std::shared_ptr<ImageFilter> foreground, const Rect& cropRect) noexcept
-    :ImageFilter()
+    : ImageFilter()
 {
     type_ = t;
     impl_->InitWithArithmetic(coefficients, enforcePMColor, background, foreground, cropRect);
@@ -83,9 +84,7 @@ ImageFilter::ImageFilter(FilterType t, float radius, const std::vector<std::pair
     impl_->InitWithGradientBlur(radius, fractionStops, direction, blurType, input);
 }
 
-ImageFilter::ImageFilter(FilterType t) noexcept
-    : type_(t), impl_(ImplFactory::CreateImageFilterImpl())
-{}
+ImageFilter::ImageFilter(FilterType t) noexcept : type_(t), impl_(ImplFactory::CreateImageFilterImpl()) {}
 
 ImageFilter::ImageFilter() noexcept
     : type_(ImageFilter::FilterType::NO_TYPE), impl_(ImplFactory::CreateImageFilterImpl())
@@ -99,8 +98,8 @@ ImageFilter::FilterType ImageFilter::GetType() const
 std::shared_ptr<ImageFilter> ImageFilter::CreateBlurImageFilter(scalar sigmaX, scalar sigmaY, TileMode mode,
     std::shared_ptr<ImageFilter> input, ImageBlurType blurType, const Rect& cropRect)
 {
-    return std::make_shared<ImageFilter>(ImageFilter::FilterType::BLUR, sigmaX, sigmaY,
-        mode, input, blurType, cropRect);
+    return std::make_shared<ImageFilter>(
+        ImageFilter::FilterType::BLUR, sigmaX, sigmaY, mode, input, blurType, cropRect);
 }
 
 std::shared_ptr<ImageFilter> ImageFilter::CreateColorFilterImageFilter(
@@ -109,31 +108,29 @@ std::shared_ptr<ImageFilter> ImageFilter::CreateColorFilterImageFilter(
     return std::make_shared<ImageFilter>(ImageFilter::FilterType::COLOR_FILTER, cf, input, cropRect);
 }
 
-std::shared_ptr<ImageFilter> ImageFilter::CreateColorBlurImageFilter(const ColorFilter& cf,
-    scalar sigmaX, scalar sigmaY, ImageBlurType blurType, const Rect& cropRect)
+std::shared_ptr<ImageFilter> ImageFilter::CreateColorBlurImageFilter(
+    const ColorFilter& cf, scalar sigmaX, scalar sigmaY, ImageBlurType blurType, const Rect& cropRect)
 {
-    return std::make_shared<ImageFilter>(ImageFilter::FilterType::COLOR_FILTER, cf,
-        sigmaX, sigmaY, blurType, cropRect);
+    return std::make_shared<ImageFilter>(ImageFilter::FilterType::COLOR_FILTER, cf, sigmaX, sigmaY, blurType, cropRect);
 }
 
 std::shared_ptr<ImageFilter> ImageFilter::CreateOffsetImageFilter(
     scalar dx, scalar dy, std::shared_ptr<ImageFilter> input, const Rect& cropRect)
 {
-    return std::make_shared<ImageFilter>(ImageFilter::FilterType::OFFSET,
-        dx, dy, input, cropRect);
+    return std::make_shared<ImageFilter>(ImageFilter::FilterType::OFFSET, dx, dy, input, cropRect);
 }
 
 std::shared_ptr<ImageFilter> ImageFilter::CreateGradientBlurImageFilter(float radius,
-    const std::vector<std::pair<float, float>>& fractionStops, GradientDir direction,
-    GradientBlurType blurType, std::shared_ptr<ImageFilter> input)
+    const std::vector<std::pair<float, float>>& fractionStops, GradientDir direction, GradientBlurType blurType,
+    std::shared_ptr<ImageFilter> input)
 {
     return std::make_shared<ImageFilter>(
         ImageFilter::FilterType::GRADIENT_BLUR, radius, fractionStops, direction, blurType, input);
 }
 
 std::shared_ptr<ImageFilter> ImageFilter::CreateArithmeticImageFilter(const std::vector<scalar>& coefficients,
-    bool enforcePMColor, std::shared_ptr<ImageFilter> background,
-    std::shared_ptr<ImageFilter> foreground, const Rect& cropRect)
+    bool enforcePMColor, std::shared_ptr<ImageFilter> background, std::shared_ptr<ImageFilter> foreground,
+    const Rect& cropRect)
 {
     return std::make_shared<ImageFilter>(
         ImageFilter::FilterType::ARITHMETIC, coefficients, enforcePMColor, background, foreground, cropRect);

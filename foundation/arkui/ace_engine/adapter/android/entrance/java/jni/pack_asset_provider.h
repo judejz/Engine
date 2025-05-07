@@ -19,9 +19,10 @@
 #include <android/asset_manager_jni.h>
 #include <jni.h>
 
+#include "jni_environment.h"
+
 #include "base/log/log.h"
 #include "core/common/asset_mapping.h"
-#include "jni_environment.h"
 
 namespace OHOS::Ace {
 class PackAssetProvider {

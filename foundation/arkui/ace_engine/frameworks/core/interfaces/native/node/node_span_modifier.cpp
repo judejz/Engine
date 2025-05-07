@@ -14,6 +14,8 @@
  */
 #include "core/interfaces/native/node/node_span_modifier.h"
 
+#include "draw/canvas.h"
+
 #include "base/geometry/dimension.h"
 #include "base/geometry/dimension_size.h"
 #include "base/utils/utils.h"
@@ -25,7 +27,6 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/text/span_model_ng.h"
 #include "core/pipeline/base/element_register.h"
-#include "draw/canvas.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -477,27 +478,26 @@ void SetCustomSpanOnDraw(ArkUINodeHandle node, void* extraParam)
     CHECK_NULL_VOID(frameNode);
     std::function<void(NG::DrawingContext&, CustomSpanOptions)> onDrawFunc =
         [node, extraParam](NG::DrawingContext& context, CustomSpanOptions customSpanOptions) {
-        auto canvas = reinterpret_cast<uintptr_t>(&context.canvas);
-        ArkUICustomNodeEvent event;
-        event.kind = ArkUIAPINodeFlags::CUSTOM_DRAW;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] =
-            (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
-        event.data[NUM_2] = context.width;
-        event.data[NUM_3] = context.height;
-        event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
-        event.numberData[0].f32 = customSpanOptions.x;
-        event.numberData[1].f32 = customSpanOptions.lineTop;
-        event.numberData[2].f32 = customSpanOptions.lineBottom;
-        event.numberData[3].f32 = customSpanOptions.baseline;
-        // clip
-        context.canvas.Save();
-        auto clipInnerRect = RSRect(0, 0, context.width, context.height);
-        context.canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
-        SendArkUIAsyncCustomEvent(&event);
-        context.canvas.Restore();
-    };
+            auto canvas = reinterpret_cast<uintptr_t>(&context.canvas);
+            ArkUICustomNodeEvent event;
+            event.kind = ArkUIAPINodeFlags::CUSTOM_DRAW;
+            event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+            event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
+            event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+            event.data[NUM_2] = context.width;
+            event.data[NUM_3] = context.height;
+            event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
+            event.numberData[0].f32 = customSpanOptions.x;
+            event.numberData[1].f32 = customSpanOptions.lineTop;
+            event.numberData[2].f32 = customSpanOptions.lineBottom;
+            event.numberData[3].f32 = customSpanOptions.baseline;
+            // clip
+            context.canvas.Save();
+            auto clipInnerRect = RSRect(0, 0, context.width, context.height);
+            context.canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+            SendArkUIAsyncCustomEvent(&event);
+            context.canvas.Restore();
+        };
     frameNode->GetSpanItem()->onDraw = onDrawFunc;
 }
 } // namespace NodeModifier

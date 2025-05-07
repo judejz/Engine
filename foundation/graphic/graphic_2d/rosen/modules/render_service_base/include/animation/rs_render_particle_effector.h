@@ -16,8 +16,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_PARTICLE_EFFECTOR_H
 #define RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_RENDER_PARTICLE_EFFECTOR_H
 
-#include "rs_render_particle.h"
 #include "rs_particle_noise_field.h"
+#include "rs_render_particle.h"
 namespace OHOS {
 namespace Rosen {
 
@@ -28,8 +28,8 @@ public:
     Vector4<int16_t> CalculateColorInt(const std::shared_ptr<RSRenderParticle>& particle, Vector4<int16_t> colorInt,
         Vector4<float> colorF, Vector4<float> colorSpeed, float deltaTime);
 
-    void UpdateCurveValue(float& value,
-        const std::vector<std::shared_ptr<ChangeInOverLife<float>>>& valChangeOverLife, int64_t activeTime);
+    void UpdateCurveValue(float& value, const std::vector<std::shared_ptr<ChangeInOverLife<float>>>& valChangeOverLife,
+        int64_t activeTime);
 
     void UpdateColorCurveValue(Color& color,
         const std::vector<std::shared_ptr<ChangeInOverLife<Color>>>& valChangeOverLife, int64_t activeTime);

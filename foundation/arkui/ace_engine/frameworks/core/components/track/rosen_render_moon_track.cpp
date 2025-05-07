@@ -88,12 +88,12 @@ void RosenRenderMoonTrack::Paint(RenderContext& context, const Offset& offset)
 
     if (GetTotalRatio() <= 0.5) {
         path.MoveTo(center.GetX(), center.GetY() - radius);
-        path.AddArc(RSRect(
-            center.GetX() - radius, center.GetY() - radius, center.GetX() + radius, center.GetY() + radius),
-            90, 180);
+        path.AddArc(
+            RSRect(center.GetX() - radius, center.GetY() - radius, center.GetX() + radius, center.GetY() + radius), 90,
+            180);
         double progressOffset = radius - radius * GetTotalRatio() / 0.5;
-        path.AddArc(RSRect(center.GetX() - progressOffset,
-            center.GetY() - radius, center.GetX() + progressOffset, center.GetY() + radius),
+        path.AddArc(RSRect(center.GetX() - progressOffset, center.GetY() - radius, center.GetX() + progressOffset,
+                        center.GetY() + radius),
             270, -180);
         canvas->AttachBrush(brush);
         canvas->DrawPath(path);
@@ -101,11 +101,11 @@ void RosenRenderMoonTrack::Paint(RenderContext& context, const Offset& offset)
     } else {
         double progressOffset = radius * (GetTotalRatio() - 0.5) / 0.5;
         path.MoveTo(center.GetX(), center.GetY() - radius);
-        path.AddArc(RSRect(
-            center.GetX() - radius, center.GetY() - radius, center.GetX() + radius, center.GetY() + radius),
-            90, 180);
-        path.AddArc(RSRect(center.GetX() - progressOffset,
-            center.GetY() - radius, center.GetX() + progressOffset, center.GetY() + radius),
+        path.AddArc(
+            RSRect(center.GetX() - radius, center.GetY() - radius, center.GetX() + radius, center.GetY() + radius), 90,
+            180);
+        path.AddArc(RSRect(center.GetX() - progressOffset, center.GetY() - radius, center.GetX() + progressOffset,
+                        center.GetY() + radius),
             270, 180);
         canvas->AttachBrush(brush);
         canvas->DrawPath(path);

@@ -20,28 +20,25 @@
 #include <string>
 
 namespace OHOS::Plugin::Bridge {
-template <typename T, typename R>
-class BridgeBaseCodec {
+template <typename T, typename R> class BridgeBaseCodec {
 public:
-    BridgeBaseCodec() = default;
-    virtual ~BridgeBaseCodec() = default;
+  BridgeBaseCodec() = default;
+  virtual ~BridgeBaseCodec() = default;
 
-    BridgeBaseCodec(BridgeBaseCodec<T, R> const&) = delete;
-    BridgeBaseCodec& operator=(BridgeBaseCodec<T, R> const&) = delete;
+  BridgeBaseCodec(BridgeBaseCodec<T, R> const &) = delete;
+  BridgeBaseCodec &operator=(BridgeBaseCodec<T, R> const &) = delete;
 
-    std::unique_ptr<R> Encode(const T& data) const
-    {
-        return std::move(EncodeInner(data));
-    }
+  std::unique_ptr<R> Encode(const T &data) const {
+    return std::move(EncodeInner(data));
+  }
 
-    std::unique_ptr<T> Decode(const R& data) const
-    {
-        return std::move(DecodeInner(data));
-    }
+  std::unique_ptr<T> Decode(const R &data) const {
+    return std::move(DecodeInner(data));
+  }
 
 protected:
-    virtual std::unique_ptr<R> EncodeInner(const T& data) const = 0;
-    virtual std::unique_ptr<T> DecodeInner(const R& data) const = 0;
+  virtual std::unique_ptr<R> EncodeInner(const T &data) const = 0;
+  virtual std::unique_ptr<T> DecodeInner(const R &data) const = 0;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

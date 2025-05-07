@@ -22,34 +22,34 @@
  * @since 12
  */
 enum class AsrNoiseSuppressionMode {
-    /**
-     * Bypass noise suppression.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    BYPASS = 0,
-    /**
-     * Standard noise suppression.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    STANDARD = 1,
-    /**
-     * Near field noise suppression.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    NEAR_FIELD = 2,
-    /**
-     * Far field noise suppression.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    FAR_FIELD = 3,
+  /**
+   * Bypass noise suppression.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  BYPASS = 0,
+  /**
+   * Standard noise suppression.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  STANDARD = 1,
+  /**
+   * Near field noise suppression.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  NEAR_FIELD = 2,
+  /**
+   * Far field noise suppression.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  FAR_FIELD = 3,
 };
 
 /**
@@ -60,20 +60,20 @@ enum class AsrNoiseSuppressionMode {
  * @since 12
  */
 enum class AsrAecMode {
-    /**
-     * Bypass AEC.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    BYPASS = 0,
-    /**
-     * Using standard AEC.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    STANDARD = 1,
+  /**
+   * Bypass AEC.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  BYPASS = 0,
+  /**
+   * Using standard AEC.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  STANDARD = 1,
 };
 
 /**
@@ -84,20 +84,20 @@ enum class AsrAecMode {
  * @since 12
  */
 enum class AsrWhisperDetectionMode {
-    /**
-     * Using Bypass WhisperDetection.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    BYPASS = 0,
-    /**
-     * Using standard WhisperDetection.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    STANDARD = 1,
+  /**
+   * Using Bypass WhisperDetection.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  BYPASS = 0,
+  /**
+   * Using standard WhisperDetection.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  STANDARD = 1,
 };
 
 /**
@@ -108,34 +108,34 @@ enum class AsrWhisperDetectionMode {
  * @since 12
  */
 enum class AsrVoiceControlMode {
-    /**
-     * AUDIO 2 VOICETX.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    AUDIO_2_VOICETX = 0,
-    /**
-     * AUDIO MIX 2 VOICETX .
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    AUDIO_MIX_2_VOICETX = 1,
-    /**
-     * AUDIO 2 VOICE TX EX.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    AUDIO_2_VOICE_TX_EX = 2,
-    /**
-     * AUDIO MIX 2 VOICE X EX.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    AUDIO_MIX_2_VOICE_TX_EX = 3,
+  /**
+   * AUDIO 2 VOICETX.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  AUDIO_2_VOICETX = 0,
+  /**
+   * AUDIO MIX 2 VOICETX .
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  AUDIO_MIX_2_VOICETX = 1,
+  /**
+   * AUDIO 2 VOICE TX EX.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  AUDIO_2_VOICE_TX_EX = 2,
+  /**
+   * AUDIO MIX 2 VOICE X EX.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  AUDIO_MIX_2_VOICE_TX_EX = 3,
 };
 
 /**
@@ -146,40 +146,40 @@ enum class AsrVoiceControlMode {
  * @since 12
  */
 enum class AsrVoiceMuteMode {
-    /**
-     * OUTPUT MUTE.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    OUTPUT_MUTE = 0,
-    /**
-     * INPUT MUTE.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    INPUT_MUTE = 1,
-    /**
-     * TTS MUTE.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    TTS_MUTE = 2,
-    /**
-     * CALL MUTE.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    CALL_MUTE = 3,
-    /**
-     * OUTPUT MUTE EX.
-     * @syscap SystemCapability.Multimedia.Audio.Capturer
-     * @systemapi
-     * @since 12
-     */
-    OUTPUT_MUTE_EX = 4,
+  /**
+   * OUTPUT MUTE.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  OUTPUT_MUTE = 0,
+  /**
+   * INPUT MUTE.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  INPUT_MUTE = 1,
+  /**
+   * TTS MUTE.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  TTS_MUTE = 2,
+  /**
+   * CALL MUTE.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  CALL_MUTE = 3,
+  /**
+   * OUTPUT MUTE EX.
+   * @syscap SystemCapability.Multimedia.Audio.Capturer
+   * @systemapi
+   * @since 12
+   */
+  OUTPUT_MUTE_EX = 4,
 };
 #endif

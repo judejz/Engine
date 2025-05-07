@@ -41,18 +41,22 @@ public:
 
     // UI content lifeCycles
     UIContentErrorCode Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) override;
-    UIContentErrorCode Initialize(OHOS::Rosen::Window* window,
-        const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) override {
+    UIContentErrorCode Initialize(
+        OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) override
+    {
         return UIContentErrorCode::NO_ERRORS;
     }
-    UIContentErrorCode InitializeByName(OHOS::Rosen::Window *window, const std::string &name,
-        napi_value storage) override {
+    UIContentErrorCode InitializeByName(
+        OHOS::Rosen::Window* window, const std::string& name, napi_value storage) override
+    {
         return UIContentErrorCode::NO_ERRORS;
     }
     void InitializeDynamic(const std::string& hapPath, const std::string& abcPath, const std::string& entryPoint,
-        const std::vector<std::string>& registerComponents) override {}
+        const std::vector<std::string>& registerComponents) override
+    {}
     void Initialize(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowId) override {}
+        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowId) override
+    {}
     void Foreground() override {}
     void Background() override {}
     void Focus() override {}
@@ -61,9 +65,9 @@ public:
     void OnNewWant(const OHOS::AAFwk::Want& want) override {}
 
     // distribute
-    
-    UIContentErrorCode Restore(OHOS::Rosen::Window* window, const std::string& contentInfo,
-        napi_value storage) override {
+
+    UIContentErrorCode Restore(OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage) override
+    {
         return UIContentErrorCode::NO_ERRORS;
     }
     std::string GetContentInfo() const override;
@@ -128,8 +132,8 @@ public:
         return nullptr;
     }
 
-    int32_t CreateModalUIExtension(const AAFwk::Want& want,
-        const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config) override;
+    int32_t CreateModalUIExtension(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
+        const ModalUIExtensionConfig& config) override;
     void CloseModalUIExtension(int32_t sessionId) override;
 
     void SetParentToken(sptr<IRemoteObject> token) override {}
@@ -154,8 +158,8 @@ public:
     void SetForceSplitEnable(bool isForceSplit, const std::string& homePage) override {};
 
 private:
-    UIContentErrorCode CommonInitialize(OHOS::Rosen::Window* window, const std::string& contentInfo,
-        napi_value storage);
+    UIContentErrorCode CommonInitialize(
+        OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage);
     void DestroyCallback() const;
 
 private:

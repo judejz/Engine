@@ -45,7 +45,7 @@ public:
 
     explicit JsiType(panda::Local<T> val);
     explicit JsiType(const panda::CopyableGlobal<T>& other);
-    explicit JsiType(const EcmaVM *vm, panda::Local<T> val);
+    explicit JsiType(const EcmaVM* vm, panda::Local<T> val);
 
     template<typename S>
     explicit JsiType(panda::Local<S> val);
@@ -60,9 +60,9 @@ public:
     }
 
     template<class... Args>
-    static JsiType<T> New(Args &&... args);
+    static JsiType<T> New(Args&&... args);
 
-    void SetWeakCallback(void *ref, panda::WeakRefClearCallBack callback);
+    void SetWeakCallback(void* ref, panda::WeakRefClearCallBack callback);
     const panda::CopyableGlobal<T>& GetHandle() const;
     const panda::CopyableGlobal<T>& operator->() const;
     Local<T> GetLocalHandle() const;
@@ -82,7 +82,7 @@ public:
     JsiValue() = default;
     explicit JsiValue(const panda::CopyableGlobal<panda::JSValueRef>& val);
     explicit JsiValue(panda::Local<panda::JSValueRef> val);
-    explicit JsiValue(const EcmaVM *vm, panda::Local<panda::JSValueRef> val);
+    explicit JsiValue(const EcmaVM* vm, panda::Local<panda::JSValueRef> val);
     ~JsiValue() override = default;
 
     bool IsEmpty() const;
@@ -134,7 +134,7 @@ class JsiArray : public JsiType<panda::ArrayRef> {
 public:
     JsiArray();
     explicit JsiArray(panda::Local<panda::ArrayRef> val);
-    explicit JsiArray(const EcmaVM *vm, panda::Local<panda::ArrayRef> val);
+    explicit JsiArray(const EcmaVM* vm, panda::Local<panda::ArrayRef> val);
     explicit JsiArray(const panda::CopyableGlobal<panda::ArrayRef>& val);
     ~JsiArray() override = default;
     JsiRef<JsiValue> GetValueAt(size_t index) const;
@@ -186,7 +186,7 @@ class JsiObject : public JsiType<panda::ObjectRef> {
 public:
     JsiObject();
     explicit JsiObject(panda::Local<panda::ObjectRef> val);
-    explicit JsiObject(const EcmaVM *vm, panda::Local<panda::ObjectRef> val);
+    explicit JsiObject(const EcmaVM* vm, panda::Local<panda::ObjectRef> val);
     explicit JsiObject(const panda::CopyableGlobal<panda::ObjectRef>& val);
     bool IsUndefined() const;
     ~JsiObject() override = default;
@@ -230,7 +230,7 @@ class JsiFunction : public JsiType<panda::FunctionRef> {
 public:
     JsiFunction();
     explicit JsiFunction(panda::Local<panda::FunctionRef> val);
-    explicit JsiFunction(const EcmaVM *vm, panda::Local<panda::FunctionRef> val);
+    explicit JsiFunction(const EcmaVM* vm, panda::Local<panda::FunctionRef> val);
     explicit JsiFunction(const panda::CopyableGlobal<panda::FunctionRef>& val);
     ~JsiFunction() override = default;
 

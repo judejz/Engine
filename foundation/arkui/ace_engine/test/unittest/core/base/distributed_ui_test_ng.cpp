@@ -22,10 +22,11 @@
 #define protected public
 #define private public
 
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "base/json/node_object.h"
 #include "core/components_ng/base/distributed_ui.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;

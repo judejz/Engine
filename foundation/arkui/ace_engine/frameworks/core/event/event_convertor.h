@@ -91,8 +91,8 @@ struct alignas(8) AceMouseData {
 
 void ConvertTouchEvent(const std::vector<uint8_t>& data, std::vector<TouchEvent>& events);
 
-void SetTouchEventType(AceActionData::ActionType actionType, int8_t actionPoint,
-                       TouchEvent& point, std::vector<TouchEvent>& events, std::vector<TouchEvent>& allEvents);
+void SetTouchEventType(AceActionData::ActionType actionType, int8_t actionPoint, TouchEvent& point,
+    std::vector<TouchEvent>& events, std::vector<TouchEvent>& allEvents);
 
 void UpdateTouchEvent(std::vector<TouchEvent>& events, std::vector<TouchEvent>& allEvents);
 

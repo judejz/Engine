@@ -16,35 +16,37 @@
 #ifndef KVSTORE_DATASHARE_BRIDGE_H
 #define KVSTORE_DATASHARE_BRIDGE_H
 
-#include "kvstore_result_set.h"
-#include "single_kvstore.h"
-#include "result_set_bridge.h"
 #include "datashare_errno.h"
+#include "kvstore_result_set.h"
+#include "result_set_bridge.h"
+#include "single_kvstore.h"
 
 namespace OHOS {
 namespace DistributedKv {
 class KvStoreDataShareBridge : public DataShare::ResultSetBridge {
 public:
-    KvStoreDataShareBridge(std::shared_ptr<KvStoreResultSet> kvResultSet);
+  KvStoreDataShareBridge(std::shared_ptr<KvStoreResultSet> kvResultSet);
 
-    ~KvStoreDataShareBridge() = default;
+  ~KvStoreDataShareBridge() = default;
 
-    int GetRowCount(int32_t &count) override;
+  int GetRowCount(int32_t &count) override;
 
-    int GetAllColumnNames(std::vector<std::string> &columnNames) override;
+  int GetAllColumnNames(std::vector<std::string> &columnNames) override;
 
-    int OnGo(int32_t startRowIndex, int32_t targetRowIndex, DataShare::ResultSetBridge::Writer &writer) override;
-  
+  int OnGo(int32_t startRowIndex, int32_t targetRowIndex,
+           DataShare::ResultSetBridge::Writer &writer) override;
+
 private:
-    int Count();
+  int Count();
 
-    bool FillBlock(int startRowIndex, DataShare::ResultSetBridge::Writer &writer) __attribute__((no_sanitize("cfi")));
+  bool FillBlock(int startRowIndex, DataShare::ResultSetBridge::Writer &writer)
+      __attribute__((no_sanitize("cfi")));
 
-    static constexpr int32_t INVALID_COUNT = -1;
+  static constexpr int32_t INVALID_COUNT = -1;
 
-    int32_t resultRowCount {INVALID_COUNT};
+  int32_t resultRowCount{INVALID_COUNT};
 
-    std::shared_ptr<KvStoreResultSet> kvResultSet_;
+  std::shared_ptr<KvStoreResultSet> kvResultSet_;
 };
 } // namespace DistributedKv
 } // namespace OHOS

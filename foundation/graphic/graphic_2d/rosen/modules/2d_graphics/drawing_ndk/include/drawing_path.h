@@ -21,7 +21,7 @@
  * @{
  *
  * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
- * 
+ *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
  * @since 8
@@ -192,11 +192,11 @@ void OH_Drawing_PathMoveTo(OH_Drawing_Path*, float x, float y);
 void OH_Drawing_PathLineTo(OH_Drawing_Path*, float x, float y);
 
 /**
- * @brief Draws an arc to a path. 
- * 
+ * @brief Draws an arc to a path.
+ *
  * This is done by using angle arc mode. In this mode, a rectangle that encloses an ellipse is specified first,
  * and then a start angle and a sweep angle are specified.
- * The arc is a portion of the ellipse defined by the start angle and the sweep angle. 
+ * The arc is a portion of the ellipse defined by the start angle and the sweep angle.
  * By default, a line segment from the last point of the path to the start point of the arc is also added.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
@@ -325,8 +325,8 @@ void OH_Drawing_PathRConicTo(OH_Drawing_Path*, float ctrlX, float ctrlY, float e
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathRCubicTo(OH_Drawing_Path*, float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2,
-    float endX, float endY);
+void OH_Drawing_PathRCubicTo(
+    OH_Drawing_Path*, float ctrlX1, float ctrlY1, float ctrlX2, float ctrlY2, float endX, float endY);
 
 /**
  * @brief Adds a new contour to the path, defined by the rect, and wound in the specified direction.
@@ -341,8 +341,8 @@ void OH_Drawing_PathRCubicTo(OH_Drawing_Path*, float ctrlX1, float ctrlY1, float
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathAddRect(OH_Drawing_Path*, float left, float top, float right, float bottom,
-    OH_Drawing_PathDirection);
+void OH_Drawing_PathAddRect(
+    OH_Drawing_Path*, float left, float top, float right, float bottom, OH_Drawing_PathDirection);
 
 /**
  * @brief Adds a new contour to the path, defined by the rect, and wound in the specified direction.
@@ -355,8 +355,8 @@ void OH_Drawing_PathAddRect(OH_Drawing_Path*, float left, float top, float right
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathAddRectWithInitialCorner(OH_Drawing_Path*, const OH_Drawing_Rect*,
-    OH_Drawing_PathDirection, uint32_t start);
+void OH_Drawing_PathAddRectWithInitialCorner(
+    OH_Drawing_Path*, const OH_Drawing_Rect*, OH_Drawing_PathDirection, uint32_t start);
 
 /**
  * @brief Adds a new contour to the path, defined by the round rect, and wound in the specified direction.
@@ -381,8 +381,8 @@ void OH_Drawing_PathAddRoundRect(OH_Drawing_Path*, const OH_Drawing_RoundRect* r
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathAddOvalWithInitialPoint(OH_Drawing_Path*, const OH_Drawing_Rect*,
-    uint32_t start, OH_Drawing_PathDirection);
+void OH_Drawing_PathAddOvalWithInitialPoint(
+    OH_Drawing_Path*, const OH_Drawing_Rect*, uint32_t start, OH_Drawing_PathDirection);
 
 /**
  * @brief Appends arc to path, as the start of new contour.Arc added is part of ellipse bounded by oval,
@@ -426,8 +426,8 @@ void OH_Drawing_PathAddPath(OH_Drawing_Path*, const OH_Drawing_Path* src, const 
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathAddPathWithMatrixAndMode(OH_Drawing_Path* path, const OH_Drawing_Path* src,
-    const OH_Drawing_Matrix*, OH_Drawing_PathAddMode);
+void OH_Drawing_PathAddPathWithMatrixAndMode(
+    OH_Drawing_Path* path, const OH_Drawing_Path* src, const OH_Drawing_Matrix*, OH_Drawing_PathAddMode);
 
 /**
  * @brief Appends src path to path, transformed by mode. Transformed curves may have different verbs,
@@ -455,8 +455,8 @@ void OH_Drawing_PathAddPathWithMode(OH_Drawing_Path* path, const OH_Drawing_Path
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathAddPathWithOffsetAndMode(OH_Drawing_Path* path, const OH_Drawing_Path* src, float dx, float dy,
-    OH_Drawing_PathAddMode);
+void OH_Drawing_PathAddPathWithOffsetAndMode(
+    OH_Drawing_Path* path, const OH_Drawing_Path* src, float dx, float dy, OH_Drawing_PathAddMode);
 
 /**
  * @brief Adds a oval to the path, defined by the rect, and wound in the specified direction.
@@ -546,8 +546,8 @@ void OH_Drawing_PathTransform(OH_Drawing_Path*, const OH_Drawing_Matrix*);
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathTransformWithPerspectiveClip(OH_Drawing_Path* src, const OH_Drawing_Matrix*,
-    OH_Drawing_Path* dst, bool applyPerspectiveClip);
+void OH_Drawing_PathTransformWithPerspectiveClip(
+    OH_Drawing_Path* src, const OH_Drawing_Matrix*, OH_Drawing_Path* dst, bool applyPerspectiveClip);
 
 /**
  * @brief Sets FillType, the rule used to fill path.
@@ -641,8 +641,8 @@ bool OH_Drawing_PathIsClosed(OH_Drawing_Path* path, bool forceClosed);
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_PathGetPositionTangent(OH_Drawing_Path* path, bool forceClosed,
-    float distance, OH_Drawing_Point2D* position, OH_Drawing_Point2D* tangent);
+bool OH_Drawing_PathGetPositionTangent(
+    OH_Drawing_Path* path, bool forceClosed, float distance, OH_Drawing_Point2D* position, OH_Drawing_Point2D* tangent);
 
 /**
  * @brief Combines two paths.
@@ -671,8 +671,8 @@ bool OH_Drawing_PathOp(OH_Drawing_Path* path, const OH_Drawing_Path* srcPath, OH
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_PathGetMatrix(OH_Drawing_Path* path, bool forceClosed,
-    float distance, OH_Drawing_Matrix* matrix, OH_Drawing_PathMeasureMatrixFlags flag);
+bool OH_Drawing_PathGetMatrix(OH_Drawing_Path* path, bool forceClosed, float distance, OH_Drawing_Matrix* matrix,
+    OH_Drawing_PathMeasureMatrixFlags flag);
 
 #ifdef __cplusplus
 }

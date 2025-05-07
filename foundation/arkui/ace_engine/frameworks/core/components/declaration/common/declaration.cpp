@@ -335,18 +335,17 @@ void Declaration::AddCommonStyle(StyleTag tag)
             } },
         { StyleTag::COMMON_CLIP_PATH_STYLE,
             [](Declaration& declaration) {
-              declaration.styles_.try_emplace(
-                  StyleTag::COMMON_CLIP_PATH_STYLE, DeclarationConstants::DEFAULT_CLIP_PATH_STYLE);
+                declaration.styles_.try_emplace(
+                    StyleTag::COMMON_CLIP_PATH_STYLE, DeclarationConstants::DEFAULT_CLIP_PATH_STYLE);
             } },
         { StyleTag::COMMON_MASK_STYLE,
             [](Declaration& declaration) {
-              declaration.styles_.try_emplace(
-                  StyleTag::COMMON_MASK_STYLE, DeclarationConstants::DEFAULT_MASK_STYLE);
+                declaration.styles_.try_emplace(StyleTag::COMMON_MASK_STYLE, DeclarationConstants::DEFAULT_MASK_STYLE);
             } },
         { StyleTag::COMMON_IMAGE_STYLE,
             [](Declaration& declaration) {
-              declaration.styles_.try_emplace(
-                  StyleTag::COMMON_IMAGE_STYLE, DeclarationConstants::DEFAULT_IMAGE_STYLE);
+                declaration.styles_.try_emplace(
+                    StyleTag::COMMON_IMAGE_STYLE, DeclarationConstants::DEFAULT_IMAGE_STYLE);
             } },
     };
     auto operatorIter = BinarySearchFindIndex(operators, ArraySize(operators), tag);
@@ -459,9 +458,7 @@ Attribute& Declaration::GetAttribute(AttributeTag tag) const
     if (it != attributes_.end()) {
         return *(it->second);
     } else {
-        static Attribute errAttribute {
-            .tag = AttributeTag::UNKNOWN
-        };
+        static Attribute errAttribute { .tag = AttributeTag::UNKNOWN };
         return errAttribute;
     }
 }
@@ -878,12 +875,12 @@ void Declaration::SetCurrentStyle(const std::pair<std::string, std::string>& sty
             } },
         { DOM_BORDER_COLOR, &Declaration::SetBorderColorForFourEdges },
 
-        { DOM_BORDER_IMAGE, &Declaration::SetBorderImage},
-        { DOM_BORDER_IMAGE_OUTSET, &Declaration::SetBorderImageOutSetForFourEdges},
-        { DOM_BORDER_IMAGE_REPEAT, &Declaration::SetBorderImageRepeatForFourEdges},
-        { DOM_BORDER_IMAGE_SLICE, &Declaration::SetBorderImageSliceForFourEdges},
-        { DOM_BORDER_IMAGE_SOURCE, &Declaration::SetBorderImageFindUrl},
-        { DOM_BORDER_IMAGE_WIDTH, &Declaration::SetBorderImageWidthForFourEdges},
+        { DOM_BORDER_IMAGE, &Declaration::SetBorderImage },
+        { DOM_BORDER_IMAGE_OUTSET, &Declaration::SetBorderImageOutSetForFourEdges },
+        { DOM_BORDER_IMAGE_REPEAT, &Declaration::SetBorderImageRepeatForFourEdges },
+        { DOM_BORDER_IMAGE_SLICE, &Declaration::SetBorderImageSliceForFourEdges },
+        { DOM_BORDER_IMAGE_SOURCE, &Declaration::SetBorderImageFindUrl },
+        { DOM_BORDER_IMAGE_WIDTH, &Declaration::SetBorderImageWidthForFourEdges },
 
         { DOM_BORDER_LEFT_COLOR,
             [](const std::string& value, Declaration& declaration) {
@@ -1391,10 +1388,9 @@ void Declaration::SetCurrentStyle(const std::pair<std::string, std::string>& sty
             [](const std::string& value, Declaration& declaration) {
                 auto& positionStyle = declaration.MaybeResetStyle<CommonPositionStyle>(StyleTag::COMMON_POSITION_STYLE);
                 if (positionStyle.IsValid() && !value.empty()) {
-                    positionStyle.position =
-                        value == DOM_POSITION_FIXED
-                            ? PositionType::PTFIXED
-                            : value == DOM_POSITION_ABSOLUTE ? PositionType::PTABSOLUTE : PositionType::PTRELATIVE;
+                    positionStyle.position = value == DOM_POSITION_FIXED      ? PositionType::PTFIXED
+                                             : value == DOM_POSITION_ABSOLUTE ? PositionType::PTABSOLUTE
+                                                                              : PositionType::PTRELATIVE;
                     declaration.hasPositionStyle_ = true;
                 }
             } },
@@ -2359,8 +2355,7 @@ void Declaration::SetBorderImageUrl(const std::unique_ptr<JsonValue>& values, De
 
 void Declaration::SetBorderImageFindUrl(const std::string& value, Declaration& declaration)
 {
-    auto& backgroundStyle =
-                    declaration.MaybeResetStyle<CommonBackgroundStyle>(StyleTag::COMMON_BACKGROUND_STYLE);
+    auto& backgroundStyle = declaration.MaybeResetStyle<CommonBackgroundStyle>(StyleTag::COMMON_BACKGROUND_STYLE);
     if (backgroundStyle.IsValid()) {
         backgroundStyle.borderImage->SetSrc(value);
         declaration.backDecoration_->SetBorderImage(backgroundStyle.borderImage);
@@ -2390,8 +2385,8 @@ void Declaration::SetBorderImageGradientType(const std::string& gradientType, De
     declaration.hasDecorationStyle_ = true;
 }
 
-void Declaration::SetBorderImageGradientDirections(const std::unique_ptr<JsonValue>& gradientDirections,
-    Declaration& declaration)
+void Declaration::SetBorderImageGradientDirections(
+    const std::unique_ptr<JsonValue>& gradientDirections, Declaration& declaration)
 {
     auto& backgroundStyle = declaration.MaybeResetStyle<CommonBackgroundStyle>(StyleTag::COMMON_BACKGROUND_STYLE);
     if (!backgroundStyle.IsValid()) {
@@ -2456,8 +2451,8 @@ void Declaration::SetBorderImageGradientDirections(const std::unique_ptr<JsonVal
     }
 }
 
-void Declaration::SetBorderImageGradientColor(const std::unique_ptr<JsonValue>& gradientColorValues,
-    Declaration& declaration)
+void Declaration::SetBorderImageGradientColor(
+    const std::unique_ptr<JsonValue>& gradientColorValues, Declaration& declaration)
 {
     auto& backgroundStyle = declaration.MaybeResetStyle<CommonBackgroundStyle>(StyleTag::COMMON_BACKGROUND_STYLE);
     if (!backgroundStyle.IsValid()) {

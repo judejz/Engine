@@ -17,36 +17,27 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-uint8_t *AVMemoryCapiMock::GetAddr() const
-{
-    if (memory_ != nullptr) {
-        return OH_AVMemory_GetAddr(memory_);
-    }
-    return nullptr;
+uint8_t *AVMemoryCapiMock::GetAddr() const {
+  if (memory_ != nullptr) {
+    return OH_AVMemory_GetAddr(memory_);
+  }
+  return nullptr;
 }
 
-int32_t AVMemoryCapiMock::GetSize() const
-{
-    if (memory_ != nullptr) {
-        return OH_AVMemory_GetSize(memory_);
-    }
-    return -1;
+int32_t AVMemoryCapiMock::GetSize() const {
+  if (memory_ != nullptr) {
+    return OH_AVMemory_GetSize(memory_);
+  }
+  return -1;
 }
 
-uint32_t AVMemoryCapiMock::GetFlags() const
-{
-    return 0;
+uint32_t AVMemoryCapiMock::GetFlags() const { return 0; }
+int32_t AVMemoryCapiMock::Destory() {
+  if (memory_ != nullptr) {
+    return OH_AVMemory_Destroy(memory_);
+  }
+  return AV_ERR_OK;
 }
-int32_t AVMemoryCapiMock::Destory()
-{
-    if (memory_ != nullptr) {
-        return OH_AVMemory_Destroy(memory_);
-    }
-    return AV_ERR_OK;
-}
-OH_AVMemory* AVMemoryCapiMock::GetAVMemory()
-{
-    return memory_;
-}
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+OH_AVMemory *AVMemoryCapiMock::GetAVMemory() { return memory_; }
+} // namespace MediaAVCodec
+} // namespace OHOS

@@ -27,139 +27,141 @@ namespace OHOS::FileManagement::ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static tuple<bool, FileInfo> ParseJsFile(napi_env env, napi_value pathOrFdFromJsArg)
-{
-    auto [isPath, path, ignore] = NVal(env, pathOrFdFromJsArg).ToUTF8StringPath();
-    if (isPath) {
-        return { true, FileInfo { true, move(path), {} } };
+static tuple<bool, FileInfo> ParseJsFile(napi_env env,
+                                         napi_value pathOrFdFromJsArg) {
+  auto [isPath, path, ignore] = NVal(env, pathOrFdFromJsArg).ToUTF8StringPath();
+  if (isPath) {
+    return {true, FileInfo{true, move(path), {}}};
+  }
+  auto [isFd, fd] = NVal(env, pathOrFdFromJsArg).ToInt32();
+  if (isFd) {
+    if (fd < 0) {
+      HILOGE("Invalid fd");
+      NError(EINVAL).ThrowErr(env);
+      return {false, FileInfo{false, {}, {}}};
     }
-    auto [isFd, fd] = NVal(env, pathOrFdFromJsArg).ToInt32();
-    if (isFd) {
-        if (fd < 0) {
-            HILOGE("Invalid fd");
-            NError(EINVAL).ThrowErr(env);
-            return { false, FileInfo { false, {}, {} } };
-        }
-        auto fdg = CreateUniquePtr<DistributedFS::FDGuard>(fd, false);
-        if (fdg == nullptr) {
-            HILOGE("Failed to request heap memory.");
-            NError(ENOMEM).ThrowErr(env);
-            return { false, FileInfo { false, {}, {} } };
-        }
-        return { true, FileInfo { false, {}, move(fdg) } };
+    auto fdg = CreateUniquePtr<DistributedFS::FDGuard>(fd, false);
+    if (fdg == nullptr) {
+      HILOGE("Failed to request heap memory.");
+      NError(ENOMEM).ThrowErr(env);
+      return {false, FileInfo{false, {}, {}}};
     }
-    HILOGE("Invalid parameter");
-    NError(EINVAL).ThrowErr(env);
-    return { false, FileInfo { false, {}, {} } };
+    return {true, FileInfo{false, {}, move(fdg)}};
+  }
+  HILOGE("Invalid parameter");
+  NError(EINVAL).ThrowErr(env);
+  return {false, FileInfo{false, {}, {}}};
 };
 
-static NError CheckFsStat(const FileInfo &fileInfo, uv_fs_t* req)
-{
-    if (fileInfo.isPath) {
-        int ret = uv_fs_stat(nullptr, req, fileInfo.path.get(), nullptr);
-        if (ret < 0) {
-            HILOGD("Failed to stat file with path, ret is %{public}d", ret);
-            return NError(ret);
-        }
-    } else {
-        int ret = uv_fs_fstat(nullptr, req, fileInfo.fdg->GetFD(), nullptr);
-        if (ret < 0) {
-            HILOGE("Failed to stat file with fd, ret is %{public}d", ret);
-            return NError(ret);
-        }
+static NError CheckFsStat(const FileInfo &fileInfo, uv_fs_t *req) {
+  if (fileInfo.isPath) {
+    int ret = uv_fs_stat(nullptr, req, fileInfo.path.get(), nullptr);
+    if (ret < 0) {
+      HILOGD("Failed to stat file with path, ret is %{public}d", ret);
+      return NError(ret);
     }
-    return NError(ERRNO_NOERR);
+  } else {
+    int ret = uv_fs_fstat(nullptr, req, fileInfo.fdg->GetFD(), nullptr);
+    if (ret < 0) {
+      HILOGE("Failed to stat file with fd, ret is %{public}d", ret);
+      return NError(ret);
+    }
+  }
+  return NError(ERRNO_NOERR);
 }
 
-napi_value Stat::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-    auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
-    if (!succ) {
-        return nullptr;
-    }
+napi_value Stat::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
+  if (!succ) {
+    return nullptr;
+  }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+  std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup) *> stat_req = {
+      new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup};
+  if (!stat_req) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  auto err = CheckFsStat(fileInfo, stat_req.get());
+  if (err) {
+    err.ThrowErr(env);
+    return nullptr;
+  }
+#if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
+  auto arg = CreateSharedPtr<FileInfo>(move(fileInfo));
+  if (arg == nullptr) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  auto stat = CommonFunc::InstantiateStat(env, stat_req->statbuf, arg).val_;
+#else
+  auto stat = CommonFunc::InstantiateStat(env, stat_req->statbuf).val_;
+#endif
+  return stat;
+}
+
+napi_value Stat::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
+  if (!succ) {
+    return nullptr;
+  }
+  auto arg = CreateSharedPtr<StatEntity>();
+  if (arg == nullptr) {
+    HILOGE("Failed to request heap memory.");
+    NError(ENOMEM).ThrowErr(env);
+    return nullptr;
+  }
+  auto cbExec = [arg,
+                 fileInfo = make_shared<FileInfo>(move(fileInfo))]() -> NError {
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup) *> stat_req =
+        {new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup};
     if (!stat_req) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
+      HILOGE("Failed to request heap memory.");
+      return NError(ENOMEM);
     }
-    auto err = CheckFsStat(fileInfo, stat_req.get());
+    auto err = CheckFsStat(*fileInfo, stat_req.get());
     if (err) {
-        err.ThrowErr(env);
-        return nullptr;
+      return err;
+    }
+    arg->stat_ = stat_req->statbuf;
+#if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
+    arg->fileInfo_ = fileInfo;
+#endif
+    return NError(ERRNO_NOERR);
+  };
+  auto cbCompl = [arg](napi_env env, NError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
     }
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-    auto arg = CreateSharedPtr<FileInfo>(move(fileInfo));
-    if (arg == nullptr) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
-    }
-    auto stat = CommonFunc::InstantiateStat(env, stat_req->statbuf, arg).val_;
+    return CommonFunc::InstantiateStat(env, arg->stat_, arg->fileInfo_);
 #else
-    auto stat = CommonFunc::InstantiateStat(env, stat_req->statbuf).val_;
+    return CommonFunc::InstantiateStat(env, arg->stat_);
 #endif
-    return stat;
-}
+  };
 
-napi_value Stat::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-    auto [succ, fileInfo] = ParseJsFile(env, funcArg[NARG_POS::FIRST]);
-    if (!succ) {
-        return nullptr;
-    }
-    auto arg = CreateSharedPtr<StatEntity>();
-    if (arg == nullptr) {
-        HILOGE("Failed to request heap memory.");
-        NError(ENOMEM).ThrowErr(env);
-        return nullptr;
-    }
-    auto cbExec = [arg, fileInfo = make_shared<FileInfo>(move(fileInfo))]() -> NError {
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-            new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
-        if (!stat_req) {
-            HILOGE("Failed to request heap memory.");
-            return NError(ENOMEM);
-        }
-        auto err = CheckFsStat(*fileInfo, stat_req.get());
-        if (err) {
-            return err;
-        }
-        arg->stat_ = stat_req->statbuf;
-#if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-        arg->fileInfo_ = fileInfo;
-#endif
-        return NError(ERRNO_NOERR);
-    };
-    auto cbCompl = [arg](napi_env env, NError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-#if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-        return CommonFunc::InstantiateStat(env, arg->stat_, arg->fileInfo_);
-#else
-        return CommonFunc::InstantiateStat(env, arg->stat_);
-#endif
-    };
-
-    NVal thisVar(env, funcArg.GetThisVar());
-    NVal callbackVal(env, funcArg[SECOND]);
-    return (funcArg.GetArgc() == NARG_CNT::ONE) ?
-        NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_ :
-        NAsyncWorkCallback(env, thisVar, callbackVal).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_;
+  NVal thisVar(env, funcArg.GetThisVar());
+  NVal callbackVal(env, funcArg[SECOND]);
+  return (funcArg.GetArgc() == NARG_CNT::ONE)
+             ? NAsyncWorkPromise(env, thisVar)
+                   .Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl)
+                   .val_
+             : NAsyncWorkCallback(env, thisVar, callbackVal)
+                   .Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl)
+                   .val_;
 }
 } // namespace OHOS::FileManagement::ModuleFileIO

@@ -36,7 +36,7 @@ public:
     int getHDRNum();
     void RegisterSetHDRPresent(HDRFunc func, NodeId id);
     void UnRegisterSetHDRPresent(NodeId id);
-    
+
 private:
     RSHDRManager();
     HDRFunc setHDRPresent_ = nullptr;
@@ -47,4 +47,4 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 
-#endif //RENDER_SERVICE_CLIENT_CORE_UI_RS_HDR_MANAGER_H
+#endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_HDR_MANAGER_H

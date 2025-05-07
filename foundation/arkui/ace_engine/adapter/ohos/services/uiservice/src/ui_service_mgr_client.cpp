@@ -42,7 +42,7 @@ std::shared_ptr<UIServiceMgrClient> UIServiceMgrClient::GetInstance()
 
 UIServiceMgrClient::UIServiceMgrClient() = default;
 
-UIServiceMgrClient::~UIServiceMgrClient() =default;
+UIServiceMgrClient::~UIServiceMgrClient() = default;
 
 ErrCode UIServiceMgrClient::RegisterCallBack(const AAFwk::Want& want, const sptr<IUIService>& uiService)
 {
@@ -97,8 +97,8 @@ ErrCode UIServiceMgrClient::Request(const AAFwk::Want& want, const std::string& 
     return doms->Request(want, name, data);
 }
 
-ErrCode UIServiceMgrClient::ReturnRequest(const AAFwk::Want& want, const std::string& source,
-    const std::string& data, const std::string& extraData)
+ErrCode UIServiceMgrClient::ReturnRequest(
+    const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData)
 {
     if (remoteObject_ == nullptr) {
         ErrCode err = Connect();
@@ -111,15 +111,9 @@ ErrCode UIServiceMgrClient::ReturnRequest(const AAFwk::Want& want, const std::st
     return doms->ReturnRequest(want, source, data, extraData);
 }
 
-ErrCode UIServiceMgrClient::ShowDialog(const std::string& name,
-                                       const std::string& params,
-                                       OHOS::Rosen::WindowType windowType,
-                                       int32_t x,
-                                       int32_t y,
-                                       int32_t width,
-                                       int32_t height,
-                                       DialogCallback callback,
-                                       int32_t* id)
+ErrCode UIServiceMgrClient::ShowDialog(const std::string& name, const std::string& params,
+    OHOS::Rosen::WindowType windowType, int32_t x, int32_t y, int32_t width, int32_t height, DialogCallback callback,
+    int32_t* id)
 {
     return GET_UI_SERVICE_FAILED;
 }
@@ -157,5 +151,5 @@ ErrCode UIServiceMgrClient::Connect()
     }
     return ERR_OK;
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

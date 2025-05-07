@@ -15,16 +15,19 @@
 
 #ifndef NAPI_DOCUMENT_VIEW_PICKER_H
 #define NAPI_DOCUMENT_VIEW_PICKER_H
-#include "native_document_view_picker.h"
 #include "js_native_api_types.h"
 #include "napi_common.h"
+#include "native_document_view_picker.h"
 
 namespace OHOS::Plugin {
 napi_value DocumentViewPickerInit(napi_env env, napi_value exports);
-napi_value DocumentViewPickerInitConstructor(napi_env env, napi_callback_info info);
+napi_value DocumentViewPickerInitConstructor(napi_env env,
+                                             napi_callback_info info);
 
-napi_value GetDocumentSelectOptions(const napi_env& env, const napi_value& argv, DocumentSelectOptions& options);
-napi_value GetDocumentSaveOptions(const napi_env& env, const napi_value& argv, DocumentSaveOptions& options);
+napi_value GetDocumentSelectOptions(const napi_env &env, const napi_value &argv,
+                                    DocumentSelectOptions &options);
+napi_value GetDocumentSaveOptions(const napi_env &env, const napi_value &argv,
+                                  DocumentSaveOptions &options);
 
 napi_value DocumentViewPickerSelect(napi_env env, napi_callback_info info);
 napi_value DocumentViewPickerSave(napi_env env, napi_callback_info info);

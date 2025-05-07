@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "test/unittest/core/pattern/rich_editor/rich_editor_common_test_ng.h"
+
 #include "core/components_ng/pattern/rich_editor/rich_editor_content_modifier.h"
 
 using namespace testing;
@@ -34,9 +35,9 @@ const BorderRadiusProperty TEST_BORDER_RADIUS = { 4.0_vp, 4.0_vp, 4.0_vp, 4.0_vp
 const LeadingMarginSize TEST_LEADING_MARGIN_SIZE = { Dimension(5.0), Dimension(10.0) };
 const LeadingMargin TEST_LEADING_MARGIN = { .size = TEST_LEADING_MARGIN_SIZE };
 const Font TEST_FONT = { FONT_WEIGHT_BOLD, FONT_SIZE_VALUE, ITALIC_FONT_STYLE_VALUE, FONT_FAMILY_VALUE,
-    OHOS::Ace::Color::RED, FONT_FAMILY_VALUE};
+    OHOS::Ace::Color::RED, FONT_FAMILY_VALUE };
 const SpanParagraphStyle TEST_PARAGRAPH_STYLE = { TextAlign::END, TEST_MAX_LINE, WordBreak::BREAK_ALL,
-    TextOverflow::ELLIPSIS, TEST_LEADING_MARGIN, TEST_TEXT_INDENT};
+    TextOverflow::ELLIPSIS, TEST_LEADING_MARGIN, TEST_TEXT_INDENT };
 StyledStringChangeValue onStyledStringWillChangeValue;
 StyledStringChangeValue onStyledStringDidChangeValue;
 Testing::MockCanvas canvas;
@@ -90,8 +91,8 @@ RefPtr<MutableSpanString> RichEditorContentModifierTestNg::CreateTextStyledStrin
     auto styledString = AceType::MakeRefPtr<MutableSpanString>(content);
     auto length = styledString->GetLength();
     styledString->AddSpan(AceType::MakeRefPtr<FontSpan>(TEST_FONT, 0, length));
-    styledString->AddSpan(AceType::MakeRefPtr<DecorationSpan>(TEXT_DECORATION_VALUE, TEXT_DECORATION_COLOR_VALUE,
-        TextDecorationStyle::WAVY, 0, length));
+    styledString->AddSpan(AceType::MakeRefPtr<DecorationSpan>(
+        TEXT_DECORATION_VALUE, TEXT_DECORATION_COLOR_VALUE, TextDecorationStyle::WAVY, 0, length));
     styledString->AddSpan(AceType::MakeRefPtr<BaselineOffsetSpan>(TEST_BASELINE_OFFSET, 0, length));
     styledString->AddSpan(AceType::MakeRefPtr<LetterSpacingSpan>(LETTER_SPACING, 0, length));
     styledString->AddSpan(AceType::MakeRefPtr<TextShadowSpan>(SHADOWS, 0, length));
@@ -161,7 +162,8 @@ HWTEST_F(RichEditorContentModifierTestNg, onDraw001, TestSize.Level1)
     auto testContentModifier = AceType::MakeRefPtr<RichEditorContentModifier>(
         richEditorPattern->textStyle_, &richEditorPattern->paragraphs_, richEditorPattern);
     TestParagraphRect paragraphRect = { .start = 0, .end = 2, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 2,
+    TestParagraphItem paragraphItem = { .start = 0,
+        .end = 2,
         .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } },
         .testParagraphRects = { paragraphRect } };
     AddParagraph(paragraphItem);
@@ -250,7 +252,8 @@ HWTEST_F(RichEditorContentModifierTestNg, PaintCustomSpan001, TestSize.Level1)
     richEditorPattern->contentMod_ = AceType::MakeRefPtr<RichEditorContentModifier>(
         richEditorPattern->textStyle_, &richEditorPattern->paragraphs_, richEditorPattern);
     TestParagraphRect paragraphRect = { .start = 0, .end = 2, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 2,
+    TestParagraphItem paragraphItem = { .start = 0,
+        .end = 2,
         .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } },
         .testParagraphRects = { paragraphRect } };
     AddParagraph(paragraphItem);

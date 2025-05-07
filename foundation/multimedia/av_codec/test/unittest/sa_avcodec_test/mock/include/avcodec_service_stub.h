@@ -15,66 +15,73 @@
 #ifndef AVCODEC_SERVICE_STUB_H
 #define AVCODEC_SERVICE_STUB_H
 
-#include <gmock/gmock.h>
-#include <map>
 #include "avcodec_errors.h"
 #include "ipc/av_codec_service_ipc_interface_code.h"
 #include "iremote_broker.h"
 #include "iremote_stub.h"
 #include "nocopyable.h"
+#include <gmock/gmock.h>
+#include <map>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class IStandardAVCodecService : public IRemoteBroker {
 public:
-    /**
-     * sub system ability ID
-     */
-    enum AVCodecSystemAbility : int32_t {
-        AVCODEC_CODECLIST,
-        AVCODEC_CODEC,
-    };
+  /**
+   * sub system ability ID
+   */
+  enum AVCodecSystemAbility : int32_t {
+    AVCODEC_CODECLIST,
+    AVCODEC_CODEC,
+  };
 
-    virtual int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                        const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) = 0;
+  virtual int32_t
+  GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener,
+                      sptr<IRemoteObject> &stubObject) = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecServiceInterface");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecServiceInterface");
 };
 
 class AVCodecServiceStubMock {
 public:
-    AVCodecServiceStubMock() = default;
-    ~AVCodecServiceStubMock() = default;
+  AVCodecServiceStubMock() = default;
+  ~AVCodecServiceStubMock() = default;
 
-    MOCK_METHOD(void, AVCodecServiceStubCtor, ());
-    MOCK_METHOD(void, AVCodecServiceStubDtor, ());
-    MOCK_METHOD(int32_t, GetSubSystemAbility,
-                (IStandardAVCodecService::AVCodecSystemAbility subSystemId, const sptr<IRemoteObject> &listener,
-                 sptr<IRemoteObject> &stubObject));
-    MOCK_METHOD(int32_t, SetDeathListener, (const sptr<IRemoteObject> &object));
+  MOCK_METHOD(void, AVCodecServiceStubCtor, ());
+  MOCK_METHOD(void, AVCodecServiceStubDtor, ());
+  MOCK_METHOD(int32_t, GetSubSystemAbility,
+              (IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+               const sptr<IRemoteObject> &listener,
+               sptr<IRemoteObject> &stubObject));
+  MOCK_METHOD(int32_t, SetDeathListener, (const sptr<IRemoteObject> &object));
 };
 
-class AVCodecServiceStub : public IRemoteStub<IStandardAVCodecService>, public NoCopyable {
+class AVCodecServiceStub : public IRemoteStub<IStandardAVCodecService>,
+                           public NoCopyable {
 public:
-    static void RegisterMock(std::shared_ptr<AVCodecServiceStubMock> &mock);
+  static void RegisterMock(std::shared_ptr<AVCodecServiceStubMock> &mock);
 
-    AVCodecServiceStub();
-    ~AVCodecServiceStub();
-    int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) override;
-    int32_t SetDeathListener(const sptr<IRemoteObject> &object);
+  AVCodecServiceStub();
+  ~AVCodecServiceStub();
+  int32_t
+  GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
+                      const sptr<IRemoteObject> &listener,
+                      sptr<IRemoteObject> &stubObject) override;
+  int32_t SetDeathListener(const sptr<IRemoteObject> &object);
 };
 
 class IStandardAVCodecListener : public IRemoteBroker {
 public:
-    virtual ~IStandardAVCodecListener() = default;
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecListenerInterface");
+  virtual ~IStandardAVCodecListener() = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecListenerInterface");
 };
 
-class AVCodecListenerStub : public IRemoteStub<IStandardAVCodecListener>, public NoCopyable {
+class AVCodecListenerStub : public IRemoteStub<IStandardAVCodecListener>,
+                            public NoCopyable {
 public:
-    AVCodecListenerStub() = default;
-    ~AVCodecListenerStub() = default;
+  AVCodecListenerStub() = default;
+  ~AVCodecListenerStub() = default;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -16,8 +16,8 @@
 #include <gtest/gtest.h>
 
 #include "net_manager_constants.h"
-#include "net_stats_callback_test.h"
 #include "net_stats_callback.h"
+#include "net_stats_callback_test.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

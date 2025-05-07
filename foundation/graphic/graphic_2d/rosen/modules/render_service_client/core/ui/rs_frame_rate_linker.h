@@ -19,8 +19,8 @@
 #include <memory>
 #include <unistd.h>
 
-#include "common/rs_common_def.h"
 #include "animation/rs_frame_rate_range.h"
+#include "common/rs_common_def.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -37,6 +37,7 @@ public:
     void SetEnable(bool enabled);
     bool IsEnable();
     static std::shared_ptr<RSFrameRateLinker> Create();
+
 private:
     void InitUniRenderEnabled();
     static FrameRateLinkerId GenerateId();

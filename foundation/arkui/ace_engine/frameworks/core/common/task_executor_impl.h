@@ -45,7 +45,7 @@ public:
     void AddTaskObserver(Task&& callback) override {};
     void RemoveTaskObserver() override {};
     bool WillRunOnCurrentThread(TaskType type) const final;
-    void RemoveTask(TaskType type, const std::string &name) override;
+    void RemoveTask(TaskType type, const std::string& name) override;
 
     int32_t GetTid(TaskType type) final
     {

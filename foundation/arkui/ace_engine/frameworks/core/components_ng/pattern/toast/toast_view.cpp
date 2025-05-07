@@ -18,8 +18,8 @@
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
 #include "core/components/common/properties/shadow_config.h"
-#include "core/components/toast/toast_theme.h"
 #include "core/components/theme/shadow_theme.h"
+#include "core/components/toast/toast_theme.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/toast/toast_layout_property.h"
@@ -82,8 +82,7 @@ RefPtr<FrameNode> ToastView::CreateToastNode(const ToastInfo& toastInfo)
     return toastNode;
 }
 
-void ToastView::UpdateTextLayoutProperty(
-    const RefPtr<FrameNode>& textNode, const std::string& message,
+void ToastView::UpdateTextLayoutProperty(const RefPtr<FrameNode>& textNode, const std::string& message,
     bool isRightToLeft, const std::optional<Color>& textColor)
 {
     auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();

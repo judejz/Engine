@@ -18,13 +18,12 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-#include "rosen_text/typography.h"
-#include "rosen_text/typography_create.h"
-
 #include "drawing_path.h"
 #include "drawing_rect.h"
 #include "drawing_region.h"
+#include "get_object.h"
+#include "rosen_text/typography.h"
+#include "rosen_text/typography_create.h"
 
 namespace OHOS {
 namespace Rosen {

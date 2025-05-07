@@ -72,8 +72,8 @@ protected:
 
 class RSBorderDRRectDrawable : public RSBorderDrawable {
 public:
-    explicit RSBorderDRRectDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-        const RSProperties& properties, const bool& drawBorder);
+    explicit RSBorderDRRectDrawable(
+        Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder);
     ~RSBorderDRRectDrawable() override = default;
     void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
     void OnBoundsChange(const RSProperties& properties);
@@ -86,8 +86,8 @@ private:
 
 class RSBorderFourLineDrawable : public RSBorderDrawable {
 public:
-    explicit RSBorderFourLineDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-        const RSProperties& properties, const bool& drawBorder);
+    explicit RSBorderFourLineDrawable(
+        Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder);
     ~RSBorderFourLineDrawable() override = default;
     void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
     void OnBoundsChange(const RSProperties& properties);
@@ -99,8 +99,8 @@ private:
 
 class RSBorderPathDrawable : public RSBorderDrawable {
 public:
-    explicit RSBorderPathDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-        const RSProperties& properties, const bool& drawBorder);
+    explicit RSBorderPathDrawable(
+        Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder);
     ~RSBorderPathDrawable() override = default;
     void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
     void OnBoundsChange(const RSProperties& properties);
@@ -112,8 +112,8 @@ private:
 
 class RSBorderFourLineRoundCornerDrawable : public RSBorderDrawable {
 public:
-    explicit RSBorderFourLineRoundCornerDrawable(Drawing::Brush&& brush, Drawing::Pen&& pen,
-        const RSProperties& properties, const bool& drawBorder);
+    explicit RSBorderFourLineRoundCornerDrawable(
+        Drawing::Brush&& brush, Drawing::Pen&& pen, const RSProperties& properties, const bool& drawBorder);
     ~RSBorderFourLineRoundCornerDrawable() override = default;
     void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const override;
     void OnBoundsChange(const RSProperties& properties);

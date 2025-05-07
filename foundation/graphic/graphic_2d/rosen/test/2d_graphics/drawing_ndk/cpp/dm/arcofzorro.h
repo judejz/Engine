@@ -14,10 +14,11 @@
  */
 #ifndef ARCOFZORRO_H
 #define ARCOFZORRO_H
-#include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
+
+#include "test_base.h"
 
 class ArcOfZorro : public TestBase {
 public:
@@ -25,7 +26,7 @@ public:
     ~ArcOfZorro() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
     float x = 10;
     float y = 10;
     float w = 200;

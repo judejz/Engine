@@ -133,8 +133,10 @@ bool DomNavigationBar::SetSpecializedAttr(const std::pair<std::string, std::stri
             [](const std::string& val, const RefPtr<NavigationBarData>& navigationBar) {
                 navigationBar->endIcon = val;
             } },
-        { DOM_NAVIGATION_BAR_HEADER, [](const std::string& val,
-                                     const RefPtr<NavigationBarData>& navigationBar) { navigationBar->header = val; } },
+        { DOM_NAVIGATION_BAR_HEADER,
+            [](const std::string& val, const RefPtr<NavigationBarData>& navigationBar) {
+                navigationBar->header = val;
+            } },
         { DOM_NAVIGATION_BAR_LOGO,
             [](const std::string& val, const RefPtr<NavigationBarData>& navigationBar) { navigationBar->logo = val; } },
         { DOM_NAVIGATION_BAR_START_ICON,
@@ -145,8 +147,10 @@ bool DomNavigationBar::SetSpecializedAttr(const std::pair<std::string, std::stri
             [](const std::string& val, const RefPtr<NavigationBarData>& navigationBar) {
                 navigationBar->subTitle = val;
             } },
-        { DOM_NAVIGATION_BAR_TITLE, [](const std::string& val,
-                                    const RefPtr<NavigationBarData>& navigationBar) { navigationBar->title = val; } },
+        { DOM_NAVIGATION_BAR_TITLE,
+            [](const std::string& val, const RefPtr<NavigationBarData>& navigationBar) {
+                navigationBar->title = val;
+            } },
         { DOM_NAVIGATION_BAR_TYPE,
             [](const std::string& val, const RefPtr<NavigationBarData>& navigationBar) {
                 navigationBar->type = GetType(val);

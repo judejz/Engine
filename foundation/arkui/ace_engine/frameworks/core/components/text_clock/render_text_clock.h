@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_TEXT_CLOCK_RENDER_TEXT_CLOCK_H
 
 #include <string>
+
 #include "base/i18n/localization.h"
 #include "base/utils/time_util.h"
 #include "core/components/image/render_image.h"

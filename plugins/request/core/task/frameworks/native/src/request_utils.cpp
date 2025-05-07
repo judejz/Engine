@@ -14,44 +14,41 @@
  */
 
 #include "request_utils.h"
-#include <chrono>
 #include "log.h"
+#include <chrono>
 
 namespace OHOS::Plugin::Request {
-std::string RequestUtils::GetVersionText(Version version)
-{
-    switch (version) {
-        case Version::API9:
-            return "APIv9";
+std::string RequestUtils::GetVersionText(Version version) {
+  switch (version) {
+  case Version::API9:
+    return "APIv9";
 
-        case Version::API10:
-            return "APIv10";
+  case Version::API10:
+    return "APIv10";
 
-        default:
-            break;
-    }
-    return "unknown_version";
+  default:
+    break;
+  }
+  return "unknown_version";
 }
 
-std::string RequestUtils::GetEventType(int64_t tid, const std::string &type)
-{
-    return type + ":" + std::to_string(tid);
+std::string RequestUtils::GetEventType(int64_t tid, const std::string &type) {
+  return type + ":" + std::to_string(tid);
 }
 
-bool RequestUtils::GetTaskId(const std::string &eventType, int64_t &taskId)
-{
-    auto pos = eventType.find(':');
-    if (pos == std::string::npos) {
-        REQUEST_HILOGE("invalid event type, return invalid ");
-        return false;
-    }
-    taskId = atoll(eventType.substr(pos + 1).c_str());
-    return true;
+bool RequestUtils::GetTaskId(const std::string &eventType, int64_t &taskId) {
+  auto pos = eventType.find(':');
+  if (pos == std::string::npos) {
+    REQUEST_HILOGE("invalid event type, return invalid ");
+    return false;
+  }
+  taskId = atoll(eventType.substr(pos + 1).c_str());
+  return true;
 }
 
-uint64_t RequestUtils::GetTimeNow()
-{
-    using namespace std::chrono;
-    return duration_cast<milliseconds>(system_clock::now().time_since_epoch()).count();
+uint64_t RequestUtils::GetTimeNow() {
+  using namespace std::chrono;
+  return duration_cast<milliseconds>(system_clock::now().time_since_epoch())
+      .count();
 }
 } // namespace OHOS::Plugin::Request

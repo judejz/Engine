@@ -59,8 +59,7 @@ public:
             auto miterLimit = paintProperty->GetStrokeMiterLimitValue();
             if (Negative(miterLimit)) {
                 paintProperty->UpdateStrokeMiterLimit(ShapePaintProperty::STROKE_MITERLIMIT_DEFAULT);
-            } else if (NonNegative(miterLimit) &&
-                LessNotEqual(miterLimit, ShapePaintProperty::STROKE_MITERLIMIT_MIN)) {
+            } else if (NonNegative(miterLimit) && LessNotEqual(miterLimit, ShapePaintProperty::STROKE_MITERLIMIT_MIN)) {
                 paintProperty->UpdateStrokeMiterLimit(ShapePaintProperty::STROKE_MITERLIMIT_MIN);
             }
         }

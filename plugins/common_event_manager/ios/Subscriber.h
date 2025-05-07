@@ -22,13 +22,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface Subscriber : NSObject
 
-@property (nonatomic, strong) NSString* key;
+@property(nonatomic, strong) NSString *key;
 
-@property (nonatomic, strong) NSArray* events;
+@property(nonatomic, strong) NSArray *events;
 
-- (void)subscribeEvents:(NSArray*)events key:(NSString*)key;
+- (void)subscribeEvents:(NSArray *)events key:(NSString *)key;
 
-- (void)unSubscribeEvents:(void*)ptr;
+- (void)unSubscribeEvents:(void *)ptr;
 
 @end
 

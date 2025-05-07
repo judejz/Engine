@@ -26,26 +26,27 @@ namespace ACELite {
 
 class HttpAsyncCallback : public MemoryHeap {
 public:
-    ACE_DISALLOW_COPY_AND_MOVE(HttpAsyncCallback);
+  ACE_DISALLOW_COPY_AND_MOVE(HttpAsyncCallback);
 
-    explicit HttpAsyncCallback(JSIValue thisValue);
+  explicit HttpAsyncCallback(JSIValue thisValue);
 
 public:
-    static void AsyncExecHttpRequest(void *data);
-    friend JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
+  static void AsyncExecHttpRequest(void *data);
+  friend JSIValue FetchModule::Fetch(const JSIValue thisVal,
+                                     const JSIValue *args, uint8_t argsNum);
 
 private:
-    RequestData requestData;
-    std::map<std::string, JSIValue> responseCallback;
-    JSIValue thisVal;
+  RequestData requestData;
+  std::map<std::string, JSIValue> responseCallback;
+  JSIValue thisVal;
 
 private:
-    static void AsyncCallbackDeleter(HttpAsyncCallback *asyncCallback);
+  static void AsyncCallbackDeleter(HttpAsyncCallback *asyncCallback);
 
-    JSIValue ResponseDataToJsValue(const ResponseData &responseData);
-    void OnSuccess(const ResponseData &responseData);
-    void OnFail(const char *errData, int32_t errCode);
-    void OnComplete();
+  JSIValue ResponseDataToJsValue(const ResponseData &responseData);
+  void OnSuccess(const ResponseData &responseData);
+  void OnFail(const char *errData, int32_t errCode);
+  void OnComplete();
 };
 } // namespace ACELite
 } // namespace OHOS

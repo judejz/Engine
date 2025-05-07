@@ -284,9 +284,8 @@ void TransitionTvTweenOption::CreatTransitionOutOption(TweenOption& option)
     option.SetDuration(TRANSITION_TV_DURATION);
 }
 
-RefPtr<TransitionTweenOption> TransitionTweenOptionFactory::CreateTransitionTweenOption(
-    DeviceType deviceType, TransitionEvent event, bool isRightToLeft, const RRect& rrect,
-    const WeakPtr<PipelineContext>& context)
+RefPtr<TransitionTweenOption> TransitionTweenOptionFactory::CreateTransitionTweenOption(DeviceType deviceType,
+    TransitionEvent event, bool isRightToLeft, const RRect& rrect, const WeakPtr<PipelineContext>& context)
 {
     switch (deviceType) {
         case DeviceType::PHONE:
@@ -410,11 +409,11 @@ void TransitionPhoneTweenOption::CreateDialogModalTransitionOutOption(Transition
 {
     RefPtr<CurveAnimation<DimensionOffset>> translateAnimation;
     if (isRightToLeft_) {
-        translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(DimensionOffset(Offset()),
-            DimensionOffset(Offset(deviceWidth_, 0)), Curves::FRICTION);
+        translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(
+            DimensionOffset(Offset()), DimensionOffset(Offset(deviceWidth_, 0)), Curves::FRICTION);
     } else {
-        translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(DimensionOffset(Offset()),
-            DimensionOffset(Offset(-deviceWidth_, 0)), Curves::FRICTION);
+        translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(
+            DimensionOffset(Offset()), DimensionOffset(Offset(-deviceWidth_, 0)), Curves::FRICTION);
     }
     auto opacityAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(1.0f, 1.0f, Curves::LINEAR);
     contentOutOption_.SetOpacityAnimation(opacityAnimation);
@@ -504,8 +503,8 @@ void TransitionPhoneTweenOption::CreateCardTransitionOutOption(TransitionEvent e
     contentOutOption_.SetDuration(TRANSITION_PHONE_DURATION);
     // blackening treatment
     if (event == TransitionEvent::POP_START) {
-        auto colorAnimation = AceType::MakeRefPtr<CurveAnimation<Color>>(Color::FromRGBO(0, 0, 0, 0.2),
-            Color::FromRGBO(0, 0, 0, 0.0), Curves::FRICTION);
+        auto colorAnimation = AceType::MakeRefPtr<CurveAnimation<Color>>(
+            Color::FromRGBO(0, 0, 0, 0.2), Color::FromRGBO(0, 0, 0, 0.0), Curves::FRICTION);
         frontDecorationOption_.SetColorAnimation(colorAnimation);
     } else {
         auto colorAnimation = AceType::MakeRefPtr<KeyframeAnimation<Color>>();
@@ -527,22 +526,22 @@ void TransitionPhoneTweenOption::CreateCardTransitionInOption(TransitionEvent ev
     const Size& size = rrect.GetRect().GetSize();
     contentInOption_.SetTransformOrigin(Dimension(), Dimension());
     if (event == TransitionEvent::POP_START) {
-        auto translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(DimensionOffset(Offset()),
-            DimensionOffset(position), Curves::FRICTION);
-        auto heightAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(deviceHeight_,
-            size.Height() * deviceWidth_ / size.Width(), Curves::FRICTION);
-        auto scaleAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(1.0f, size.Width() / deviceWidth_,
-            Curves::FRICTION);
+        auto translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(
+            DimensionOffset(Offset()), DimensionOffset(position), Curves::FRICTION);
+        auto heightAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(
+            deviceHeight_, size.Height() * deviceWidth_ / size.Width(), Curves::FRICTION);
+        auto scaleAnimation =
+            AceType::MakeRefPtr<CurveAnimation<float>>(1.0f, size.Width() / deviceWidth_, Curves::FRICTION);
         contentInOption_.SetPropertyAnimationFloat(PropertyAnimatableType::PROPERTY_HEIGHT, heightAnimation);
         contentInOption_.SetTranslateAnimations(AnimationType::TRANSLATE, translateAnimation);
         contentInOption_.SetTransformFloatAnimation(AnimationType::SCALE, scaleAnimation);
     } else {
-        auto translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(DimensionOffset(position),
-            DimensionOffset(Offset()), Curves::FRICTION);
-        auto heightAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(size.Height() * deviceWidth_ / size.Width(),
-            deviceHeight_, Curves::FRICTION);
-        auto scaleAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(size.Width() / deviceWidth_, 1.0f,
-            Curves::FRICTION);
+        auto translateAnimation = AceType::MakeRefPtr<CurveAnimation<DimensionOffset>>(
+            DimensionOffset(position), DimensionOffset(Offset()), Curves::FRICTION);
+        auto heightAnimation = AceType::MakeRefPtr<CurveAnimation<float>>(
+            size.Height() * deviceWidth_ / size.Width(), deviceHeight_, Curves::FRICTION);
+        auto scaleAnimation =
+            AceType::MakeRefPtr<CurveAnimation<float>>(size.Width() / deviceWidth_, 1.0f, Curves::FRICTION);
         contentInOption_.SetPropertyAnimationFloat(PropertyAnimatableType::PROPERTY_HEIGHT, heightAnimation);
         contentInOption_.SetTranslateAnimations(AnimationType::TRANSLATE, translateAnimation);
         contentInOption_.SetTransformFloatAnimation(AnimationType::SCALE, scaleAnimation);

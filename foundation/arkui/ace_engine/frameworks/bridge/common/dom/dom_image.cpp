@@ -95,9 +95,11 @@ bool DOMImage::SetSpecializedStyle(const std::pair<std::string, std::string>& st
                 image.imageChild_->SetMatchTextDirection(StringToBool(val));
             } },
         { DOM_IMAGE_FIT, [](const std::string& val,
-                         DOMImage& image) { image.imageChild_->SetImageFit(ConvertStrToFit(val.c_str())); } },
-        { DOM_IMAGE_POSITION, [](const std::string& val, DOMImage& image) {
-            image.imageChild_->SetImageObjectPosition(ImageObjectPosition(val.c_str())); } },
+                             DOMImage& image) { image.imageChild_->SetImageFit(ConvertStrToFit(val.c_str())); } },
+        { DOM_IMAGE_POSITION,
+            [](const std::string& val, DOMImage& image) {
+                image.imageChild_->SetImageObjectPosition(ImageObjectPosition(val.c_str()));
+            } },
     };
     auto operatorIter =
         BinarySearchFindIndex(imageStylesOperators, ArraySize(imageStylesOperators), style.first.c_str());

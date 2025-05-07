@@ -66,8 +66,8 @@ public:
     }
 
 private:
-    explicit RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context = {},
-        bool isTextureExportNode = false);
+    explicit RSRootRenderNode(
+        NodeId id, const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
     std::shared_ptr<RSDirtyRegionManager> dirtyManager_ = nullptr;
 #ifdef NEW_RENDER_CONTEXT
     std::shared_ptr<RSRenderSurface> rsSurface_ = nullptr;

@@ -20,9 +20,9 @@ namespace OHOS {
 namespace MMI {
 class IAnrObserver {
 public:
-    IAnrObserver() = default;
-    virtual ~IAnrObserver() = default;
-    virtual void OnAnr(int32_t pid) const;
+  IAnrObserver() = default;
+  virtual ~IAnrObserver() = default;
+  virtual void OnAnr(int32_t pid) const;
 };
 } // namespace MMI
 } // namespace OHOS

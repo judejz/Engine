@@ -16,8 +16,8 @@
 #ifndef COLOR_MATRIX_H
 #define COLOR_MATRIX_H
 
-#include "utils/scalar.h"
 #include "utils/drawing_macros.h"
+#include "utils/scalar.h"
 
 namespace OHOS {
 namespace Rosen {

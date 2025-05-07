@@ -15,9 +15,9 @@
 
 #ifndef FFMPEG_FLAC_DECODER_PLUGIN_H
 #define FFMPEG_FLAC_DECODER_PLUGIN_H
+#include "ffmpeg_base_decoder.h"
 #include "plugin/codec_plugin.h"
 #include "plugin/plugin_definition.h"
-#include "ffmpeg_base_decoder.h"
 
 namespace OHOS {
 namespace Media {
@@ -25,53 +25,55 @@ namespace Plugins {
 namespace Ffmpeg {
 class FFmpegFlacDecoderPlugin : public CodecPlugin {
 public:
-    explicit FFmpegFlacDecoderPlugin(const std::string& name);
+  explicit FFmpegFlacDecoderPlugin(const std::string &name);
 
-    ~FFmpegFlacDecoderPlugin();
+  ~FFmpegFlacDecoderPlugin();
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
+  Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
 
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
+  Status GetParameter(std::shared_ptr<Meta> &parameter) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+  Status
+  QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
 
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
+  Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
 
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
+  Status GetInputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
 
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+  Status GetOutputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status Release() override;
+  Status Release() override;
 
-    Status SetDataCallback(DataCallback *dataCallback) override
-    {
-        dataCallback_ = dataCallback;
-        basePlugin->SetCallback(dataCallback_);
-        return Status::OK;
-    }
-
-private:
-    bool CheckSampleRate(int32_t sampleRate) const noexcept;
-    Status CheckFormat(const std::shared_ptr<Meta> &format);
-    int32_t GetInputBufferSize();
-    int32_t GetOutputBufferSize();
+  Status SetDataCallback(DataCallback *dataCallback) override {
+    dataCallback_ = dataCallback;
+    basePlugin->SetCallback(dataCallback_);
+    return Status::OK;
+  }
 
 private:
-    int channels;
-    DataCallback *dataCallback_{nullptr};
-    std::unique_ptr<FfmpegBaseDecoder> basePlugin;
+  bool CheckSampleRate(int32_t sampleRate) const noexcept;
+  Status CheckFormat(const std::shared_ptr<Meta> &format);
+  int32_t GetInputBufferSize();
+  int32_t GetOutputBufferSize();
+
+private:
+  int channels;
+  DataCallback *dataCallback_{nullptr};
+  std::unique_ptr<FfmpegBaseDecoder> basePlugin;
 };
 } // namespace Ffmpeg
 } // namespace Plugins

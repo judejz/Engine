@@ -31,7 +31,8 @@ class MultiModalScene final : public AceType {
 
 public:
     MultiModalScene(int32_t pageId, const RefPtr<MultimodalSubscriber>& subscriber)
-        : subscriber_(subscriber), pageId_(pageId) {}
+        : subscriber_(subscriber), pageId_(pageId)
+    {}
     ~MultiModalScene() override;
 
     std::string GetAvailableSubscriptId();

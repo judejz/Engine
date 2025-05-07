@@ -16,13 +16,13 @@
 #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_POINTER_EVENT_H
 #define FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_POINTER_EVENT_H
 
+#include <array>
+#include <functional>
 #include <list>
 #include <memory>
-#include <set>
-#include <array>
-#include <vector>
 #include <optional>
-#include <functional>
+#include <set>
+#include <vector>
 
 #include "adapter/preview/external/multimodalinput/common_type.h"
 

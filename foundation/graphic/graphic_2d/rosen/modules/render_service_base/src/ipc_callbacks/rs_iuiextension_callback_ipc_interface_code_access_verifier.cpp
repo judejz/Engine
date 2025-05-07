@@ -17,14 +17,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSIUIExtensionCallbackInterfaceCodeAccessVerifier::
-    RSIUIExtensionCallbackInterfaceCodeAccessVerifier()
+RSIUIExtensionCallbackInterfaceCodeAccessVerifier::RSIUIExtensionCallbackInterfaceCodeAccessVerifier()
 {
     CheckCodeUnderlyingTypeStandardized<CodeEnumType>(codeEnumTypeName_);
 }
 
-bool RSIUIExtensionCallbackInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(
-    CodeUnderlyingType code)
+bool RSIUIExtensionCallbackInterfaceCodeAccessVerifier::IsExclusiveVerificationPassed(CodeUnderlyingType code)
 {
     bool hasPermission = false;
     switch (code) {

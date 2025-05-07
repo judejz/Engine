@@ -14,13 +14,14 @@
  */
 #ifndef ANISOTROPIC_H
 #define ANISOTROPIC_H
+#include <bits/alltypes.h>
+#include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_image.h>
+#include <native_drawing/drawing_pen.h>
+#include <native_drawing/drawing_rect.h>
+
 #include "test_base.h"
 #include "test_common.h"
-#include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
-#include <native_drawing/drawing_image.h>
-#include <native_drawing/drawing_canvas.h>
-#include <native_drawing/drawing_pen.h>
 
 class Anisotropic : public TestBase {
     uint32_t kImageSize = 256;
@@ -41,10 +42,10 @@ public:
     ~Anisotropic() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    void BeforeDraw(OH_Drawing_Canvas *canvas);
-    void Draw(OH_Drawing_Canvas *canvas, int x, int y, int xSize, int ySize);
-    void DrawImage(OH_Drawing_Canvas *canvas, OH_Drawing_Image *image, OH_Drawing_Bitmap *bitmap);
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void BeforeDraw(OH_Drawing_Canvas* canvas);
+    void Draw(OH_Drawing_Canvas* canvas, int x, int y, int xSize, int ySize);
+    void DrawImage(OH_Drawing_Canvas* canvas, OH_Drawing_Image* image, OH_Drawing_Bitmap* bitmap);
 };
 
 #endif // ANISOTROPIC_H

@@ -26,69 +26,72 @@
 namespace DistributedDB {
 class SliceTransaction {
 public:
-    SliceTransaction(bool isWrite, IKvDBConnection *connect);
-    ~SliceTransaction();
-    int Close();
-    int PutData(const Key &key, const Value &value, bool isAddCount);
-    int GetData(const Key &key, Value &value) const;
-    int DeleteData(const Key &key);
-    int StartTransaction();
-    int CommitTransaction();
-    int RollbackTransaction();
+  SliceTransaction(bool isWrite, IKvDBConnection *connect);
+  ~SliceTransaction();
+  int Close();
+  int PutData(const Key &key, const Value &value, bool isAddCount);
+  int GetData(const Key &key, Value &value) const;
+  int DeleteData(const Key &key);
+  int StartTransaction();
+  int CommitTransaction();
+  int RollbackTransaction();
+
 private:
-    bool isWrite_;
-    IKvDBConnection *connect_;
+  bool isWrite_;
+  IKvDBConnection *connect_;
 };
 
 class MultiVerKvDataStorage {
 public:
-    struct Property final {
-        std::string dataDir;
-        std::string identifierName;
-        bool isNeedCreate = true;
-        CipherType cipherType = CipherType::AES_256_GCM;
-        CipherPassword passwd;
-    };
+  struct Property final {
+    std::string dataDir;
+    std::string identifierName;
+    bool isNeedCreate = true;
+    CipherType cipherType = CipherType::AES_256_GCM;
+    CipherPassword passwd;
+  };
 
-    MultiVerKvDataStorage();
-    ~MultiVerKvDataStorage();
+  MultiVerKvDataStorage();
+  ~MultiVerKvDataStorage();
 
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerKvDataStorage);
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerKvDataStorage);
 
-    int Open(const Property &property);
+  int Open(const Property &property);
 
-    void Close();
+  void Close();
 
-    int PutMetaData(const Key &key, const Value &value);
+  int PutMetaData(const Key &key, const Value &value);
 
-    int GetMetaData(const Key &key, Value &value) const;
+  int GetMetaData(const Key &key, Value &value) const;
 
-    SliceTransaction *GetSliceTransaction(bool isWrite, int &errCode);
+  SliceTransaction *GetSliceTransaction(bool isWrite, int &errCode);
 
-    void ReleaseSliceTransaction(SliceTransaction *&transaction);
+  void ReleaseSliceTransaction(SliceTransaction *&transaction);
 
-    int RunRekeyLogic(CipherType type, const CipherPassword &passwd);
+  int RunRekeyLogic(CipherType type, const CipherPassword &passwd);
 
-    int RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &dbDir) const;
+  int RunExportLogic(CipherType type, const CipherPassword &passwd,
+                     const std::string &dbDir) const;
 
-    int CheckVersion(const Property &property, bool &isDbAllExist) const;
+  int CheckVersion(const Property &property, bool &isDbAllExist) const;
 
-    int BackupCurrentDatabase(const Property &property, const std::string &dir);
+  int BackupCurrentDatabase(const Property &property, const std::string &dir);
 
-    int ImportDatabase(const Property &property, const std::string &dir, const CipherPassword &passwd);
+  int ImportDatabase(const Property &property, const std::string &dir,
+                     const CipherPassword &passwd);
 
 private:
-    int GetVersion(const Property &property, int &metaVer, bool &isMetaDbExist,
-        int &sliceVer, bool &isSliceDbExist) const;
+  int GetVersion(const Property &property, int &metaVer, bool &isMetaDbExist,
+                 int &sliceVer, bool &isSliceDbExist) const;
 
-    IKvDB *kvStorage_;
-    IKvDB *metaStorage_;
-    IKvDBConnection *kvStorageConnection_;
-    IKvDBConnection *metaStorageConnection_;
-    mutable std::mutex metaDataMutex_;
-    mutable std::mutex kvDataMutex_;
+  IKvDB *kvStorage_;
+  IKvDB *metaStorage_;
+  IKvDBConnection *kvStorageConnection_;
+  IKvDBConnection *metaStorageConnection_;
+  mutable std::mutex metaDataMutex_;
+  mutable std::mutex kvDataMutex_;
 };
-}
+} // namespace DistributedDB
 
 #endif // MULTI_VER_KV_DATA_STORAGE_H
 #endif

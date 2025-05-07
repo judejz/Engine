@@ -17,57 +17,50 @@
 
 namespace OHOS {
 namespace UDMF {
-SystemDefinedRecord::SystemDefinedRecord() : UnifiedRecord(SYSTEM_DEFINED_RECORD)
-{
+SystemDefinedRecord::SystemDefinedRecord()
+    : UnifiedRecord(SYSTEM_DEFINED_RECORD) {}
+
+int64_t SystemDefinedRecord::GetSize() {
+  return UnifiedDataUtils::GetDetailsSize(this->details_);
 }
 
-int64_t SystemDefinedRecord::GetSize()
-{
-    return UnifiedDataUtils::GetDetailsSize(this->details_);
+SystemDefinedRecord::SystemDefinedRecord(UDType type, ValueType value)
+    : UnifiedRecord(type, value) {
+  this->dataType_ = SYSTEM_DEFINED_RECORD;
 }
 
-SystemDefinedRecord::SystemDefinedRecord(UDType type, ValueType value) : UnifiedRecord(type, value)
-{
-    this->dataType_ = SYSTEM_DEFINED_RECORD;
+void SystemDefinedRecord::AddProperty(const std::string &property,
+                                      UDVariant &value) {
+  auto it = details_.find(property);
+  if (it == details_.end()) {
+    details_.insert(std::make_pair(property, value));
+  } else {
+    details_[property] = value;
+  }
+  InitObject();
 }
 
-void SystemDefinedRecord::AddProperty(const std::string &property, UDVariant &value)
-{
-    auto it = details_.find(property);
-    if (it == details_.end()) {
-        details_.insert(std::make_pair(property, value));
-    } else {
-        details_[property] = value;
-    }
-    InitObject();
+UDVariant
+SystemDefinedRecord::GetPropertyByName(const std::string &property) const {
+  auto it = details_.find(property);
+  if (it == details_.end()) {
+    return nullptr;
+  }
+  return it->second;
 }
 
-UDVariant SystemDefinedRecord::GetPropertyByName(const std::string &property) const
-{
-    auto it = details_.find(property);
-    if (it == details_.end()) {
-        return nullptr;
-    }
-    return it->second;
+void SystemDefinedRecord::SetDetails(UDDetails &details) {
+  this->details_ = details;
+  InitObject();
 }
 
-void SystemDefinedRecord::SetDetails(UDDetails &details)
-{
-    this->details_ = details;
-    InitObject();
-}
+UDDetails SystemDefinedRecord::GetDetails() const { return this->details_; }
 
-UDDetails SystemDefinedRecord::GetDetails() const
-{
-    return this->details_;
-}
-
-void SystemDefinedRecord::InitObject()
-{
-    if (std::holds_alternative<std::shared_ptr<Object>>(value_)) {
-        auto object = std::get<std::shared_ptr<Object>>(value_);
-        object->value_[DETAILS] = ObjectUtils::ConvertToObject(details_);
-    }
+void SystemDefinedRecord::InitObject() {
+  if (std::holds_alternative<std::shared_ptr<Object>>(value_)) {
+    auto object = std::get<std::shared_ptr<Object>>(value_);
+    object->value_[DETAILS] = ObjectUtils::ConvertToObject(details_);
+  }
 }
 } // namespace UDMF
 } // namespace OHOS

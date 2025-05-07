@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NAVIGATION_BAR_NAVIGATION_BAR_COMPONENT_H
 
 #include <cstdint>
+
 #include "core/components/button/button_component.h"
 #include "core/components/flex/flex_component.h"
 #include "core/components/navigation_bar/navigation_bar_component_base.h"
@@ -252,8 +253,8 @@ class TitleBarMenuBuilder : public virtual AceType, public virtual CommonBuilder
 
 public:
     explicit TitleBarMenuBuilder(const RefPtr<NavigationBarData>& data)
-        : CommonBuilder(data->theme), menu_(data->menu), imageFill_(data->imageFill),
-          allMenuItems_(data->allMenuItems) {}
+        : CommonBuilder(data->theme), menu_(data->menu), imageFill_(data->imageFill), allMenuItems_(data->allMenuItems)
+    {}
     ~TitleBarMenuBuilder() = default;
 
     const std::map<std::string, NavigationBarComponent::MenuItemInBar>& GetMenuItemsInBar() const

@@ -19,34 +19,37 @@
 #include <set>
 #include <string>
 
-#include "memory"
 #include "cpp/src/phonenumbers/phonenumberutil.h"
+#include "memory"
 
 namespace OHOS {
 namespace Global {
 namespace I18n {
 using i18n::phonenumbers::PhoneNumberUtil;
-using ExposeLocationName = void (*)(const char*, const char*, char*);
-using GetBlockedRegionName = bool (*)(const char*, const char*);
-using GetBlockedPhoneLocationName = int (*)(const char*, const char*, char*);
-using GetReplacedPhoneLocationName = void (*)(const char*, const char*, char*);
+using ExposeLocationName = void (*)(const char *, const char *, char *);
+using GetBlockedRegionName = bool (*)(const char *, const char *);
+using GetBlockedPhoneLocationName = int (*)(const char *, const char *, char *);
+using GetReplacedPhoneLocationName = void (*)(const char *, const char *,
+                                              char *);
 
 class PhoneNumberFormat {
 public:
-    PhoneNumberFormat(const std::string &countryTag, const std::map<std::string, std::string> &options);
-    virtual ~PhoneNumberFormat();
-    bool isValidPhoneNumber(const std::string &number) const;
-    std::string format(const std::string &number) const;
-    static std::unique_ptr<PhoneNumberFormat> CreateInstance(const std::string &countryTag,
-                                                             const std::map<std::string, std::string> &options);
+  PhoneNumberFormat(const std::string &countryTag,
+                    const std::map<std::string, std::string> &options);
+  virtual ~PhoneNumberFormat();
+  bool isValidPhoneNumber(const std::string &number) const;
+  std::string format(const std::string &number) const;
+  static std::unique_ptr<PhoneNumberFormat>
+  CreateInstance(const std::string &countryTag,
+                 const std::map<std::string, std::string> &options);
 
 private:
-    PhoneNumberUtil* GetPhoneNumberUtil();
-    PhoneNumberUtil *util;
-    std::string country;
-    PhoneNumberUtil::PhoneNumberFormat phoneNumberFormat;
-    void* g_dynamicHandler = nullptr;
-    ExposeLocationName g_func = nullptr;
+  PhoneNumberUtil *GetPhoneNumberUtil();
+  PhoneNumberUtil *util;
+  std::string country;
+  PhoneNumberUtil::PhoneNumberFormat phoneNumberFormat;
+  void *g_dynamicHandler = nullptr;
+  ExposeLocationName g_func = nullptr;
 };
 } // namespace I18n
 } // namespace Global

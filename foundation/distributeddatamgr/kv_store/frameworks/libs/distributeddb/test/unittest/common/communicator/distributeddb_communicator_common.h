@@ -16,9 +16,6 @@
 #ifndef DISTRIBUTEDDB_COMMUNICATOR_COMMON_H
 #define DISTRIBUTEDDB_COMMUNICATOR_COMMON_H
 
-#include <set>
-#include <string>
-#include <vector>
 #include "adapter_stub.h"
 #include "communicator_aggregator.h"
 #include "endian_convert.h"
@@ -26,93 +23,97 @@
 #include "iprocess_communicator.h"
 #include "message.h"
 #include "store_types.h"
+#include <set>
+#include <string>
+#include <vector>
 
 struct EnvHandle {
-    DistributedDB::AdapterStub *adapterHandle = nullptr;
-    DistributedDB::CommunicatorAggregator *commAggrHandle = nullptr;
+  DistributedDB::AdapterStub *adapterHandle = nullptr;
+  DistributedDB::CommunicatorAggregator *commAggrHandle = nullptr;
 };
 
 struct OnOfflineDevice {
-    std::set<std::string> onlineDevices;
-    std::string latestOnlineDevice;
-    std::string latestOfflineDevice;
+  std::set<std::string> onlineDevices;
+  std::string latestOnlineDevice;
+  std::string latestOfflineDevice;
 };
 
 bool SetUpEnv(EnvHandle &inEnv, const std::string &inName,
-    const std::shared_ptr<DistributedDB::DBStatusAdapter> &adapter);
+              const std::shared_ptr<DistributedDB::DBStatusAdapter> &adapter);
 bool SetUpEnv(EnvHandle &inEnv, const std::string &inName);
 void TearDownEnv(EnvHandle &inEnv);
 
 struct RegedTinyObject {
-    uint32_t placeHolder_ = 0;
+  uint32_t placeHolder_ = 0;
 };
 
 struct RegedHugeObject {
-    uint32_t placeHolder_ = 0;
+  uint32_t placeHolder_ = 0;
 };
 
 struct RegedGiantObject {
-    std::vector<uint8_t> rawData_;
-    static bool CheckEqual(const RegedGiantObject &inLeft, const RegedGiantObject &inRight);
+  std::vector<uint8_t> rawData_;
+  static bool CheckEqual(const RegedGiantObject &inLeft,
+                         const RegedGiantObject &inRight);
 };
 
 struct RegedOverSizeObject {
-    uint32_t placeHolder_ = 0;
+  uint32_t placeHolder_ = 0;
 };
 
 struct UnRegedTinyObject {
-    uint32_t placeHolder_ = 0;
+  uint32_t placeHolder_ = 0;
 };
 
 const uint32_t BUFF_LEN = 16;
 struct ExtendHeadInfo {
-    uint32_t magic = 0;
-    uint32_t length = 0;
-    uint32_t version = 0;
-    uint8_t userId[BUFF_LEN] = {0};
+  uint32_t magic = 0;
+  uint32_t length = 0;
+  uint32_t version = 0;
+  uint8_t userId[BUFF_LEN] = {0};
 };
 
 class ExtendHeaderHandleTest : public DistributedDB::ExtendHeaderHandle {
 public:
-    explicit ExtendHeaderHandleTest(const DistributedDB::ExtendInfo &info) : headSize_(0)
-    {
-        localDbProperty_.appId = info.appId;
-        localDbProperty_.storeId = info.storeId;
-        localDbProperty_.userId = info.userId;
-        localDbProperty_.dstTarget = info.dstTarget;
-    };
-    ~ExtendHeaderHandleTest() {};
-    // headSize should be 8 byte align
-    // return OK and headSize = 0 if no need to fill Head Data
-    // return OK and headSize > 0 if permit sync and will call FillHeadData
-    // return NO_PERMISSION if not permit sync
-    DistributedDB::DBStatus GetHeadDataSize(uint32_t &headSize) override
-    {
-        headSize_ = sizeof(ExtendHeadInfo);
-        headSize_ = BYTE_8_ALIGN(headSize_);
-        headSize = headSize_;
-        return DistributedDB::OK;
-    };
+  explicit ExtendHeaderHandleTest(const DistributedDB::ExtendInfo &info)
+      : headSize_(0) {
+    localDbProperty_.appId = info.appId;
+    localDbProperty_.storeId = info.storeId;
+    localDbProperty_.userId = info.userId;
+    localDbProperty_.dstTarget = info.dstTarget;
+  };
+  ~ExtendHeaderHandleTest(){};
+  // headSize should be 8 byte align
+  // return OK and headSize = 0 if no need to fill Head Data
+  // return OK and headSize > 0 if permit sync and will call FillHeadData
+  // return NO_PERMISSION if not permit sync
+  DistributedDB::DBStatus GetHeadDataSize(uint32_t &headSize) override {
+    headSize_ = sizeof(ExtendHeadInfo);
+    headSize_ = BYTE_8_ALIGN(headSize_);
+    headSize = headSize_;
+    return DistributedDB::OK;
+  };
 
-    DistributedDB::DBStatus FillHeadData(uint8_t *data, uint32_t headSize, uint32_t totalLen) override
-    {
-        ExtendHeadInfo info = {MAGIC_NUM, headSize_, 0};
-        DistributedDB::HostToNet(info.magic);
-        DistributedDB::HostToNet(info.length);
-        DistributedDB::HostToNet(info.version);
-        for (uint8_t i = 0; i < BUFF_LEN; i++) {
-            info.userId[i] = static_cast<uint8_t>(localDbProperty_.userId[i]);
-        }
-        auto errCode = memcpy_s(data, totalLen, &info, sizeof(ExtendHeadInfo));
-        if (errCode != EOK) {
-            return DistributedDB::DB_ERROR;
-        }
-        return DistributedDB::OK;
-    };
-    static constexpr int MAGIC_NUM = 0xF2;
+  DistributedDB::DBStatus FillHeadData(uint8_t *data, uint32_t headSize,
+                                       uint32_t totalLen) override {
+    ExtendHeadInfo info = {MAGIC_NUM, headSize_, 0};
+    DistributedDB::HostToNet(info.magic);
+    DistributedDB::HostToNet(info.length);
+    DistributedDB::HostToNet(info.version);
+    for (uint8_t i = 0; i < BUFF_LEN; i++) {
+      info.userId[i] = static_cast<uint8_t>(localDbProperty_.userId[i]);
+    }
+    auto errCode = memcpy_s(data, totalLen, &info, sizeof(ExtendHeadInfo));
+    if (errCode != EOK) {
+      return DistributedDB::DB_ERROR;
+    }
+    return DistributedDB::OK;
+  };
+  static constexpr int MAGIC_NUM = 0xF2;
+
 private:
-    DistributedDB::ExtendInfo localDbProperty_;
-    uint32_t headSize_;
+  DistributedDB::ExtendInfo localDbProperty_;
+  uint32_t headSize_;
 };
 
 const std::string DEVICE_NAME_A = "DeviceA";
@@ -128,11 +129,14 @@ constexpr uint32_t REGED_OVERSIZE_MSG_ID = 4444;
 constexpr uint32_t UNREGED_TINY_MSG_ID = 5555;
 constexpr uint32_t FIXED_SESSIONID = 98765;
 constexpr uint32_t FIXED_SEQUENCEID = 87654;
-constexpr uint32_t TINY_SIZE = 100; // 100 Bytes
-constexpr uint32_t HUGE_SIZE = 4 * 1024 * 1024; // 4 MBytes, 1024 is scale
+constexpr uint32_t TINY_SIZE = 100;               // 100 Bytes
+constexpr uint32_t HUGE_SIZE = 4 * 1024 * 1024;   // 4 MBytes, 1024 is scale
 constexpr uint32_t OVER_SIZE = 100 * 1024 * 1024; // 100 MBytes, 1024 is scale
-constexpr uint32_t HEADER_SIZE = sizeof(DistributedDB::CommPhyHeader) + sizeof(DistributedDB::CommDivergeHeader) +
-    sizeof(DistributedDB::MessageHeader); // 96 Bytes For Header, 32 phyHeader, 40 divergeHeader, 24 msgHeader
+constexpr uint32_t HEADER_SIZE =
+    sizeof(DistributedDB::CommPhyHeader) +
+    sizeof(DistributedDB::CommDivergeHeader) +
+    sizeof(DistributedDB::MessageHeader); // 96 Bytes For Header, 32 phyHeader,
+                                          // 40 divergeHeader, 24 msgHeader
 constexpr uint32_t MAX_CAPACITY = 64 * 1024 * 1024; // 64 MBytes, 1024 is scale
 
 void DoRegTransformFunction();
@@ -143,10 +147,10 @@ DistributedDB::Message *BuildRegedGiantMessage(uint32_t length);
 DistributedDB::Message *BuildRegedOverSizeMessage();
 DistributedDB::Message *BuildUnRegedTinyMessage();
 
-#define ASSERT_NOT_NULL_AND_ACTIVATE(communicator) \
-{ \
-    ASSERT_NE(communicator, nullptr); \
-    (communicator)->Activate(); \
-}
+#define ASSERT_NOT_NULL_AND_ACTIVATE(communicator)                             \
+  {                                                                            \
+    ASSERT_NE(communicator, nullptr);                                          \
+    (communicator)->Activate();                                                \
+  }
 
 #endif // DISTRIBUTEDDB_COMMUNICATOR_COMMON_H

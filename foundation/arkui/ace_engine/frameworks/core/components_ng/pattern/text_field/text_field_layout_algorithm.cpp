@@ -94,7 +94,7 @@ void TextFieldLayoutAlgorithm::UpdateTextStyleTextOverflowAndWordBreak(TextStyle
     bool isInlineStyle, const RefPtr<TextFieldLayoutProperty>& textFieldLayoutProperty)
 {
     if (!isTextArea && isInlineStyle) {
-        //textinput inline
+        // textinput inline
         if (textFieldLayoutProperty->HasTextOverflow()) {
             if (textFieldLayoutProperty->GetTextOverflow() == TextOverflow::DEFAULT) {
                 textStyle.SetTextOverflow(TextOverflow::ELLIPSIS);
@@ -129,20 +129,19 @@ void TextFieldLayoutAlgorithm::UpdateTextStyleTextOverflowAndWordBreak(TextStyle
     }
 }
 
-void TextFieldLayoutAlgorithm::InlineFocusMeasure(const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper, double& safeBoundary, float& contentWidth)
+void TextFieldLayoutAlgorithm::InlineFocusMeasure(
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, double& safeBoundary, float& contentWidth)
 {
     ApplyIndent(contentConstraint.maxSize.Width());
-    paragraph_->Layout(
-        contentConstraint.maxSize.Width() - static_cast<float>(safeBoundary) - PARAGRAPH_SAVE_BOUNDARY);
+    paragraph_->Layout(contentConstraint.maxSize.Width() - static_cast<float>(safeBoundary) - PARAGRAPH_SAVE_BOUNDARY);
     auto longestLine = std::ceil(paragraph_->GetLongestLineWithIndent());
     paragraph_->Layout(std::min(static_cast<float>(longestLine), paragraph_->GetMaxWidth()));
     contentWidth = ConstraintWithMinWidth(
         contentConstraint, layoutWrapper, paragraph_, static_cast<float>(safeBoundary) + PARAGRAPH_SAVE_BOUNDARY);
 }
 
-std::optional<SizeF> TextFieldLayoutAlgorithm::InlineMeasureContent(const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper)
+std::optional<SizeF> TextFieldLayoutAlgorithm::InlineMeasureContent(
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
     auto frameNode = layoutWrapper->GetHostNode();
     CHECK_NULL_RETURN(frameNode, std::nullopt);
@@ -166,16 +165,17 @@ std::optional<SizeF> TextFieldLayoutAlgorithm::InlineMeasureContent(const Layout
         }
         contentWidth = ConstraintWithMinWidth(contentConstraint, layoutWrapper, paragraph_);
         // calc inline status in advance
-        auto widthOffSet = contentConstraint.selfIdealSize.Width().has_value()?
-            pattern->GetPaddingLeft() + pattern->GetPaddingRight() - safeBoundary : 0.0f - safeBoundary;
-        inlineParagraph_->Layout(contentConstraint.maxSize.Width() + widthOffSet
-            - safeBoundary - PARAGRAPH_SAVE_BOUNDARY);
+        auto widthOffSet = contentConstraint.selfIdealSize.Width().has_value()
+                               ? pattern->GetPaddingLeft() + pattern->GetPaddingRight() - safeBoundary
+                               : 0.0f - safeBoundary;
+        inlineParagraph_->Layout(
+            contentConstraint.maxSize.Width() + widthOffSet - safeBoundary - PARAGRAPH_SAVE_BOUNDARY);
         auto longestLine = std::ceil(inlineParagraph_->GetLongestLineWithIndent());
         inlineParagraph_->Layout(std::min(static_cast<float>(longestLine), inlineParagraph_->GetMaxWidth()));
         auto inlineContentWidth = ConstraintWithMinWidth(contentConstraint, layoutWrapper, inlineParagraph_,
             static_cast<float>(safeBoundary) + PARAGRAPH_SAVE_BOUNDARY);
-        inlineMeasureItem_.inlineScrollRectOffsetX = contentWidth
-            + pattern->GetHorizontalPaddingAndBorderSum() - inlineContentWidth - safeBoundary - PARAGRAPH_SAVE_BOUNDARY;
+        inlineMeasureItem_.inlineScrollRectOffsetX = contentWidth + pattern->GetHorizontalPaddingAndBorderSum() -
+                                                     inlineContentWidth - safeBoundary - PARAGRAPH_SAVE_BOUNDARY;
     }
 
     textRect_.SetSize(SizeF(GetVisualTextWidth(), paragraph_->GetHeight()));
@@ -183,7 +183,8 @@ std::optional<SizeF> TextFieldLayoutAlgorithm::InlineMeasureContent(const Layout
     auto inlineIdealHeight = contentConstraint.maxSize.Height();
     GetInlineMeasureItem(contentConstraint, layoutWrapper, inlineIdealHeight);
     auto contentHeight = GreatNotEqual(paragraph_->GetLongestLine(), 0.0)
-        ? paragraph_->GetHeight() : std::max(preferredHeight_, paragraph_->GetHeight());
+                             ? paragraph_->GetHeight()
+                             : std::max(preferredHeight_, paragraph_->GetHeight());
     auto minWidth = INLINE_MIN_WITH.ConvertToPx();
     contentWidth = GreatNotEqual(contentWidth, minWidth) ? contentWidth : minWidth;
     return SizeF(contentWidth, std::min(inlineIdealHeight, contentHeight));
@@ -204,8 +205,9 @@ void TextFieldLayoutAlgorithm::GetInlineMeasureItem(
         // The maximum height of the inline mode defaults to a maximum of three rows.
         inlineIdealHeight =
             pattern->GetSingleLineHeight() * textFieldLayoutProperty->GetMaxViewLinesValue(INLINE_DEFAULT_VIEW_MAXLINE);
-        inlineMeasureItem_.inlineSizeHeight = pattern->GetSingleLineHeight() * std::min(
-            static_cast<uint32_t>(paragraph_->GetLineCount()),
+        inlineMeasureItem_.inlineSizeHeight =
+            pattern->GetSingleLineHeight() *
+            std::min(static_cast<uint32_t>(paragraph_->GetLineCount()),
                 textFieldLayoutProperty->GetMaxViewLinesValue(INLINE_DEFAULT_VIEW_MAXLINE));
     } else {
         // calc inline status in advance
@@ -224,8 +226,8 @@ void TextFieldLayoutAlgorithm::ApplyIndent(double width)
     CHECK_NULL_VOID(pipeline);
     double indentValue = 0.0;
     if (textIndent_.Unit() != DimensionUnit::PERCENT) {
-        if (!textIndent_.NormalizeToPx(pipeline->GetDipScale(),
-            pipeline->GetFontScale(), pipeline->GetLogicScale(), width, indentValue)) {
+        if (!textIndent_.NormalizeToPx(
+                pipeline->GetDipScale(), pipeline->GetFontScale(), pipeline->GetLogicScale(), width, indentValue)) {
             return;
         }
     } else {
@@ -244,19 +246,20 @@ void TextFieldLayoutAlgorithm::CalcInlineMeasureItem(LayoutWrapper* layoutWrappe
     auto textFieldLayoutProperty = DynamicCast<TextFieldLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(textFieldLayoutProperty);
     auto lineCount = inlineParagraph_->GetLineCount() != 0 ? inlineParagraph_->GetLineCount() : 1;
-    inlineMeasureItem_.inlineSizeHeight = inlineParagraph_->GetHeight() / lineCount
-        * std::min(static_cast<uint32_t>(lineCount),
+    inlineMeasureItem_.inlineSizeHeight =
+        inlineParagraph_->GetHeight() / lineCount *
+        std::min(static_cast<uint32_t>(lineCount),
             textFieldLayoutProperty->GetMaxViewLinesValue(INLINE_DEFAULT_VIEW_MAXLINE));
     inlineMeasureItem_.inlineContentRectHeight = GreatNotEqual(inlineParagraph_->GetLongestLine(), 0.0)
-        ? inlineParagraph_->GetHeight() : std::max(preferredHeight_, inlineParagraph_->GetHeight());
+                                                     ? inlineParagraph_->GetHeight()
+                                                     : std::max(preferredHeight_, inlineParagraph_->GetHeight());
     inlineMeasureItem_.inlineLastOffsetY =
-        std::max(inlineMeasureItem_.inlineSizeHeight, inlineMeasureItem_.inlineContentRectHeight)
-        - std::min(inlineMeasureItem_.inlineSizeHeight, inlineMeasureItem_.inlineContentRectHeight);
+        std::max(inlineMeasureItem_.inlineSizeHeight, inlineMeasureItem_.inlineContentRectHeight) -
+        std::min(inlineMeasureItem_.inlineSizeHeight, inlineMeasureItem_.inlineContentRectHeight);
 }
 
-float TextFieldLayoutAlgorithm::ConstraintWithMinWidth(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper,
-    RefPtr<Paragraph>& paragraph, float removeValue)
+float TextFieldLayoutAlgorithm::ConstraintWithMinWidth(const LayoutConstraintF& contentConstraint,
+    LayoutWrapper* layoutWrapper, RefPtr<Paragraph>& paragraph, float removeValue)
 {
     if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) &&
         !layoutWrapper->GetLayoutProperty()->GetLayoutRect()) {
@@ -279,8 +282,8 @@ float TextFieldLayoutAlgorithm::ConstraintWithMinWidth(
     return std::max(paragraph->GetMaxWidth(), 0.0f);
 }
 
-SizeF TextFieldLayoutAlgorithm::PlaceHolderMeasureContent(const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper, float imageWidth)
+SizeF TextFieldLayoutAlgorithm::PlaceHolderMeasureContent(
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float imageWidth)
 {
     paragraph_->Layout(contentConstraint.maxSize.Width() - imageWidth);
 
@@ -316,8 +319,8 @@ SizeF TextFieldLayoutAlgorithm::PlaceHolderMeasureContent(const LayoutConstraint
     return SizeF(contentWidth, contentHeight);
 }
 
-SizeF TextFieldLayoutAlgorithm::TextAreaMeasureContent(const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper)
+SizeF TextFieldLayoutAlgorithm::TextAreaMeasureContent(
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
     ACE_LAYOUT_SCOPED_TRACE("TextAreaMeasureContent");
     ApplyIndent(contentConstraint.maxSize.Width());
@@ -344,8 +347,8 @@ SizeF TextFieldLayoutAlgorithm::TextAreaMeasureContent(const LayoutConstraintF& 
     return SizeF(contentWidth, contentHeight);
 }
 
-SizeF TextFieldLayoutAlgorithm::TextInputMeasureContent(const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper, float imageWidth)
+SizeF TextFieldLayoutAlgorithm::TextInputMeasureContent(
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float imageWidth)
 {
     ACE_LAYOUT_SCOPED_TRACE("TextInputMeasureContent");
     ApplyIndent(contentConstraint.maxSize.Width());
@@ -356,8 +359,8 @@ SizeF TextFieldLayoutAlgorithm::TextInputMeasureContent(const LayoutConstraintF&
     return SizeF(contentWidth, contentHeight);
 }
 
-float TextFieldLayoutAlgorithm::CalculateContentWidth(const LayoutConstraintF& contentConstraint,
-    LayoutWrapper* layoutWrapper, float imageWidth)
+float TextFieldLayoutAlgorithm::CalculateContentWidth(
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float imageWidth)
 {
     auto contentWidth = contentConstraint.maxSize.Width() - imageWidth;
     auto textFieldWidth = contentWidth;
@@ -365,7 +368,7 @@ float TextFieldLayoutAlgorithm::CalculateContentWidth(const LayoutConstraintF& c
     std::optional<SizeF> minSize;
     if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) &&
         !layoutWrapper->GetLayoutProperty()->GetLayoutRect()) {
-        const auto &calcLayoutConstraint = layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint();
+        const auto& calcLayoutConstraint = layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint();
         if (calcLayoutConstraint && calcLayoutConstraint->minSize.has_value() &&
             calcLayoutConstraint->minSize->Width().has_value() &&
             !contentConstraint.selfIdealSize.Width().has_value()) {
@@ -390,13 +393,13 @@ float TextFieldLayoutAlgorithm::CalculateContentWidth(const LayoutConstraintF& c
 
     if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) &&
         !layoutWrapper->GetLayoutProperty()->GetLayoutRect()) {
-        const auto &calcLayoutConstraint = layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint();
+        const auto& calcLayoutConstraint = layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint();
         if (calcLayoutConstraint && calcLayoutConstraint->minSize.has_value() &&
             calcLayoutConstraint->minSize->Width().has_value() &&
             !contentConstraint.selfIdealSize.Width().has_value()) {
             contentWidth = std::min(contentConstraint.maxSize.Width() - imageWidth,
-                std::max(std::ceil(paragraph_->GetLongestLineWithIndent()),
-                contentConstraint.minSize.Width() - imageWidth));
+                std::max(
+                    std::ceil(paragraph_->GetLongestLineWithIndent()), contentConstraint.minSize.Width() - imageWidth));
         }
     }
     return contentWidth;
@@ -419,8 +422,7 @@ TextAlign TextFieldLayoutAlgorithm::GetCounterNodeAlignment(LayoutWrapper* layou
     RefPtr<LayoutProperty> property = frameNode->GetLayoutProperty();
     CHECK_NULL_RETURN(property, TextAlign::END);
     TextDirection layoutDirection = property->GetLayoutDirection();
-    if ((layoutDirection == TextDirection::RTL && !isRTL) ||
-        (layoutDirection == TextDirection::LTR && isRTL)) {
+    if ((layoutDirection == TextDirection::RTL && !isRTL) || (layoutDirection == TextDirection::LTR && isRTL)) {
         return TextAlign::START;
     }
     return TextAlign::END;
@@ -445,9 +447,9 @@ void TextFieldLayoutAlgorithm::UpdateCounterNode(
     CHECK_NULL_VOID(textFieldLayoutProperty);
 
     std::string counterText;
-    TextStyle countTextStyle = (pattern->GetShowCounterStyleValue() && pattern->HasFocus()) ?
-                                theme->GetOverCountTextStyle() :
-                                theme->GetCountTextStyle();
+    TextStyle countTextStyle = (pattern->GetShowCounterStyleValue() && pattern->HasFocus())
+                                   ? theme->GetOverCountTextStyle()
+                                   : theme->GetCountTextStyle();
     auto counterType = textFieldLayoutProperty->GetSetCounterValue(DEFAULT_MODE);
     auto limitSize = static_cast<uint32_t>(static_cast<int32_t>(maxLength) * counterType / SHOW_COUNTER_PERCENT);
     if (counterType == DEFAULT_MODE || (textLength >= limitSize && counterType != DEFAULT_MODE)) {
@@ -480,14 +482,14 @@ void TextFieldLayoutAlgorithm::CounterLayout(LayoutWrapper* layoutWrapper)
     }
 }
 
-void TextFieldLayoutAlgorithm::HandleCounterLayout(LayoutWrapper* layoutWrapper,
-    const RefPtr<LayoutWrapper>& counterNode, const RefPtr<TextFieldPattern>& pattern)
+void TextFieldLayoutAlgorithm::HandleCounterLayout(
+    LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& counterNode, const RefPtr<TextFieldPattern>& pattern)
 {
     auto frameNode = layoutWrapper->GetHostNode();
     CHECK_NULL_VOID(frameNode);
     RefPtr<GeometryNode> textGeometryNode = counterNode->GetGeometryNode();
     CHECK_NULL_VOID(textGeometryNode);
-    const auto &content = layoutWrapper->GetGeometryNode()->GetContent();
+    const auto& content = layoutWrapper->GetGeometryNode()->GetContent();
     CHECK_NULL_VOID(content);
     RefPtr<LayoutProperty> property = frameNode->GetLayoutProperty();
     CHECK_NULL_VOID(property);
@@ -516,13 +518,13 @@ void TextFieldLayoutAlgorithm::HandleNonTextArea(LayoutWrapper* layoutWrapper, c
 void TextFieldLayoutAlgorithm::HandleTextArea(LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& counterNode,
     const RefPtr<TextFieldPattern>& pattern, bool isRTL, float& countX)
 {
-    const std::unique_ptr<GeometryProperty> &content = layoutWrapper->GetGeometryNode()->GetContent();
+    const std::unique_ptr<GeometryProperty>& content = layoutWrapper->GetGeometryNode()->GetContent();
     RefPtr<GeometryNode> counterGeometryNode = counterNode->GetGeometryNode();
     CHECK_NULL_VOID(counterGeometryNode);
     RectF frameRect = layoutWrapper->GetGeometryNode()->GetFrameRect();
     countX = content->GetRect().GetX();
-    counterGeometryNode->SetFrameOffset(OffsetF(countX,
-        frameRect.Height() - pattern->GetPaddingBottom() - counterGeometryNode->GetFrameRect().Height()));
+    counterGeometryNode->SetFrameOffset(OffsetF(
+        countX, frameRect.Height() - pattern->GetPaddingBottom() - counterGeometryNode->GetFrameRect().Height()));
     counterNode->Layout();
 }
 
@@ -560,8 +562,8 @@ float TextFieldLayoutAlgorithm::GetVisualTextWidth() const
 }
 
 void TextFieldLayoutAlgorithm::UpdateTextStyle(const RefPtr<FrameNode>& frameNode,
-    const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme,
-    TextStyle& textStyle, bool isDisabled)
+    const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme, TextStyle& textStyle,
+    bool isDisabled)
 {
     const std::vector<std::string> defaultFontFamily = { "sans-serif" };
     textStyle.SetFontFamilies(layoutProperty->GetFontFamilyValue(defaultFontFamily));
@@ -768,8 +770,8 @@ void TextFieldLayoutAlgorithm::CreateParagraph(const TextStyle& textStyle, std::
     CHECK_NULL_VOID(pipeline);
     auto theme = pipeline->GetTheme<TextFieldTheme>();
     CHECK_NULL_VOID(theme);
-    auto displayText = TextFieldPattern::CreateDisplayText(content, nakedCharPosition,
-        needObscureText, theme->IsShowPasswordDirectly());
+    auto displayText = TextFieldPattern::CreateDisplayText(
+        content, nakedCharPosition, needObscureText, theme->IsShowPasswordDirectly());
     paragraph_->AddText(displayText);
     paragraph_->Build();
 }
@@ -833,8 +835,8 @@ void TextFieldLayoutAlgorithm::CreateInlineParagraph(const TextStyle& textStyle,
     CHECK_NULL_VOID(pipeline);
     auto theme = pipeline->GetTheme<TextFieldTheme>();
     CHECK_NULL_VOID(theme);
-    auto displayText = TextFieldPattern::CreateDisplayText(content, nakedCharPosition,
-        needObscureText, theme->IsShowPasswordDirectly());
+    auto displayText = TextFieldPattern::CreateDisplayText(
+        content, nakedCharPosition, needObscureText, theme->IsShowPasswordDirectly());
     inlineParagraph_->AddText(displayText);
     inlineParagraph_->Build();
 }
@@ -902,8 +904,8 @@ void TextFieldLayoutAlgorithm::SetPropertyToModifier(
     modifier->SetTextColor(textStyle.GetTextColor());
     modifier->SetFontStyle(textStyle.GetFontStyle());
     modifier->SetTextOverflow(textStyle.GetTextOverflow());
-    modifier->SetTextDecoration(textStyle.GetTextDecoration(), textStyle.GetTextDecorationColor(),
-        textStyle.GetTextDecorationStyle());
+    modifier->SetTextDecoration(
+        textStyle.GetTextDecoration(), textStyle.GetTextDecorationColor(), textStyle.GetTextDecorationStyle());
 }
 
 void TextFieldLayoutAlgorithm::UpdateUnitLayout(LayoutWrapper* layoutWrapper)
@@ -952,8 +954,7 @@ bool TextFieldLayoutAlgorithm::AddAdaptFontSizeAndAnimations(TextStyle& textStyl
     switch (layoutProperty->GetHeightAdaptivePolicyValue(TextHeightAdaptivePolicy::MAX_LINES_FIRST)) {
         case TextHeightAdaptivePolicy::MAX_LINES_FIRST:
             if (pattern->IsInlineMode()) {
-                result = AdaptInlineFocusMinFontSize(textStyle, textContent_, 1.0_fp, contentConstraint,
-                    layoutWrapper);
+                result = AdaptInlineFocusMinFontSize(textStyle, textContent_, 1.0_fp, contentConstraint, layoutWrapper);
             } else {
                 result = AdaptMinFontSize(textStyle, textContent_, 1.0_fp, contentConstraint, layoutWrapper);
             }
@@ -1039,8 +1040,7 @@ bool TextFieldLayoutAlgorithm::AdaptInlineFocusFontSize(TextStyle& textStyle, co
 LayoutConstraintF TextFieldLayoutAlgorithm::BuildInfinityLayoutConstraint(const LayoutConstraintF& contentConstraint)
 {
     auto newContentConstraint = contentConstraint;
-    newContentConstraint.maxSize = { std::numeric_limits<double>::infinity(),
-        std::numeric_limits<double>::infinity() };
+    newContentConstraint.maxSize = { std::numeric_limits<double>::infinity(), std::numeric_limits<double>::infinity() };
     if (newContentConstraint.selfIdealSize.Width()) {
         newContentConstraint.selfIdealSize.SetWidth(std::numeric_limits<double>::infinity());
     }
@@ -1055,8 +1055,8 @@ bool TextFieldLayoutAlgorithm::IsInlineFocusAdaptExceedLimit(const SizeF& maxSiz
     auto paragraph = GetParagraph();
     CHECK_NULL_RETURN(paragraph, false);
     bool didExceedMaxLines = false;
-    didExceedMaxLines = didExceedMaxLines || GreatNotEqual(paragraph->GetHeight() / paragraph->GetLineCount(),
-        maxSize.Height());
+    didExceedMaxLines =
+        didExceedMaxLines || GreatNotEqual(paragraph->GetHeight() / paragraph->GetLineCount(), maxSize.Height());
     didExceedMaxLines = didExceedMaxLines || GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width());
     didExceedMaxLines = didExceedMaxLines || IsAdaptFontSizeExceedLineHeight(paragraph);
     return didExceedMaxLines;
@@ -1106,8 +1106,8 @@ LayoutConstraintF TextFieldLayoutAlgorithm::BuildInlineFocusLayoutConstraint(
     auto newContentConstraint = contentConstraint;
     newContentConstraint.maxSize.SetWidth(newContentConstraint.maxSize.Width() - inlineBoundary);
     if (newContentConstraint.selfIdealSize.Width()) {
-        newContentConstraint.selfIdealSize.SetWidth(newContentConstraint.selfIdealSize.Width().value() -
-            inlineBoundary);
+        newContentConstraint.selfIdealSize.SetWidth(
+            newContentConstraint.selfIdealSize.Width().value() - inlineBoundary);
     }
     return newContentConstraint;
 }
@@ -1118,8 +1118,8 @@ bool TextFieldLayoutAlgorithm::IsInlineFocusAdaptMinExceedLimit(const SizeF& max
     CHECK_NULL_RETURN(paragraph, false);
     bool didExceedMaxLines = paragraph->DidExceedMaxLines();
     didExceedMaxLines = didExceedMaxLines || ((maxViewLines > 0) && (paragraph->GetLineCount() > maxViewLines));
-    didExceedMaxLines = didExceedMaxLines || GreatNotEqual(paragraph->GetHeight() / paragraph->GetLineCount(),
-        maxSize.Height());
+    didExceedMaxLines =
+        didExceedMaxLines || GreatNotEqual(paragraph->GetHeight() / paragraph->GetLineCount(), maxSize.Height());
     didExceedMaxLines = didExceedMaxLines || GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width());
     didExceedMaxLines = didExceedMaxLines || IsAdaptFontSizeExceedLineHeight(paragraph);
     return didExceedMaxLines;
@@ -1142,8 +1142,8 @@ bool TextFieldLayoutAlgorithm::CreateParagraphAndLayout(const TextStyle& textSty
 }
 
 void TextFieldLayoutAlgorithm::UpdateTextStyleMore(const RefPtr<FrameNode>& frameNode,
-    const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme,
-    TextStyle& textStyle, bool isDisabled)
+    const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme, TextStyle& textStyle,
+    bool isDisabled)
 {
     if (layoutProperty->HasAdaptMinFontSize()) {
         textStyle.SetAdaptMinFontSize(layoutProperty->GetAdaptMinFontSize().value());
@@ -1163,8 +1163,8 @@ void TextFieldLayoutAlgorithm::UpdateTextStyleMore(const RefPtr<FrameNode>& fram
     }
     if (layoutProperty->HasTextDecorationColor()) {
         if (isDisabled) {
-            textStyle.SetTextDecorationColor(layoutProperty->GetTextDecorationColor().value()
-                .BlendOpacity(TEXT_DECORATION_DISABLED_COLOR_ALPHA));
+            textStyle.SetTextDecorationColor(
+                layoutProperty->GetTextDecorationColor().value().BlendOpacity(TEXT_DECORATION_DISABLED_COLOR_ALPHA));
         } else {
             textStyle.SetTextDecorationColor(layoutProperty->GetTextDecorationColor().value());
         }
@@ -1217,10 +1217,8 @@ bool TextFieldLayoutAlgorithm::DidExceedMaxLines(const SizeF& maxSize)
 {
     auto paragraph = GetParagraph();
     CHECK_NULL_RETURN(paragraph, false);
-    return paragraph->DidExceedMaxLines() ||
-        GreatNotEqual(paragraph->GetHeight(), maxSize.Height()) ||
-        GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width()) ||
-        IsAdaptFontSizeExceedLineHeight(paragraph);
+    return paragraph->DidExceedMaxLines() || GreatNotEqual(paragraph->GetHeight(), maxSize.Height()) ||
+           GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width()) || IsAdaptFontSizeExceedLineHeight(paragraph);
 }
 
 bool TextFieldLayoutAlgorithm::IsAdaptExceedLimit(const SizeF& maxSize)
@@ -1228,8 +1226,7 @@ bool TextFieldLayoutAlgorithm::IsAdaptExceedLimit(const SizeF& maxSize)
     auto paragraph = GetParagraph();
     CHECK_NULL_RETURN(paragraph, false);
     return (paragraph->GetLineCount() > 1) || paragraph->DidExceedMaxLines() ||
-        GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width()) ||
-        IsAdaptFontSizeExceedLineHeight(paragraph) ||
+           GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width()) || IsAdaptFontSizeExceedLineHeight(paragraph) ||
            GreatNotEqual(paragraph->GetHeight(), maxSize.Height());
 }
 } // namespace OHOS::Ace::NG

@@ -18,15 +18,16 @@
 
 #include <set>
 
-#include "base/memory/referenced.h"
 #include "ffi_remote_data.h"
-#include "core/components_v2/foreach/lazy_foreach_component.h"
+
+#include "base/memory/referenced.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "core/components_v2/foreach/lazy_foreach_component.h"
 
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT CJDataChangeListener : public OHOS::FFI::FFIData {
-DECL_TYPE(CJDataChangeListener, OHOS::FFI::FFIData)
+    DECL_TYPE(CJDataChangeListener, OHOS::FFI::FFIData)
 public:
     CJDataChangeListener();
     void AddListener(const WeakPtr<V2::DataChangeListener>& listener);

@@ -19,8 +19,9 @@
 #include <memory>
 #include <mutex>
 #include <vector>
-#include "pixel_map_napi.h"
+
 #include "include/core/SkImageFilter.h"
+#include "pixel_map_napi.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -33,6 +34,7 @@ public:
     static napi_value Init(napi_env env, napi_value exports);
     std::shared_ptr<Media::PixelMap> GetDstPixelMap();
     std::shared_ptr<Media::PixelMap> GetSrcPixelMap();
+
 private:
     static thread_local napi_ref sConstructor_;
     static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
@@ -49,12 +51,12 @@ private:
     static napi_value SetColorMatrix(napi_env env, napi_callback_info info);
     void AddNextFilter(sk_sp<SkImageFilter> filter);
     void Render(bool forceCPU);
-    std::vector<sk_sp<SkImageFilter> > skFilters_;
+    std::vector<sk_sp<SkImageFilter>> skFilters_;
     std::shared_ptr<Media::PixelMap> srcPixelMap_ = nullptr;
     std::shared_ptr<Media::PixelMap> dstPixelMap_ = nullptr;
     napi_env env_;
     napi_ref wrapper_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // FILTER_NAPI_H

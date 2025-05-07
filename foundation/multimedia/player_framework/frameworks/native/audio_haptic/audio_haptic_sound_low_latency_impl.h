@@ -21,80 +21,86 @@
 
 namespace OHOS {
 namespace Media {
-class AudioHapticSoundLowLatencyImpl : public AudioHapticSound,
-    public std::enable_shared_from_this<AudioHapticSoundLowLatencyImpl> {
+class AudioHapticSoundLowLatencyImpl
+    : public AudioHapticSound,
+      public std::enable_shared_from_this<AudioHapticSoundLowLatencyImpl> {
 public:
-    AudioHapticSoundLowLatencyImpl(const std::string &audioUri, const bool &muteAudio,
-        const AudioStandard::StreamUsage &streamUsage);
-    ~AudioHapticSoundLowLatencyImpl();
+  AudioHapticSoundLowLatencyImpl(const std::string &audioUri,
+                                 const bool &muteAudio,
+                                 const AudioStandard::StreamUsage &streamUsage);
+  ~AudioHapticSoundLowLatencyImpl();
 
-    // AudioHapticSound override
-    int32_t PrepareSound() override;
-    int32_t StartSound() override;
-    int32_t StopSound() override;
-    int32_t ReleaseSound() override;
-    int32_t SetVolume(float volume) override;
-    int32_t SetLoop(bool loop) override;
-    int32_t GetAudioCurrentTime() override;
-    int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback> &callback) override;
+  // AudioHapticSound override
+  int32_t PrepareSound() override;
+  int32_t StartSound() override;
+  int32_t StopSound() override;
+  int32_t ReleaseSound() override;
+  int32_t SetVolume(float volume) override;
+  int32_t SetLoop(bool loop) override;
+  int32_t GetAudioCurrentTime() override;
+  int32_t SetAudioHapticSoundCallback(
+      const std::shared_ptr<AudioHapticSoundCallback> &callback) override;
 
-    void NotifyPreparedEvent();
-    void NotifyErrorEvent(int32_t errorCode);
-    void NotifyFirstFrameEvent(uint64_t latency);
-    void NotifyEndOfStreamEvent();
+  void NotifyPreparedEvent();
+  void NotifyErrorEvent(int32_t errorCode);
+  void NotifyFirstFrameEvent(uint64_t latency);
+  void NotifyEndOfStreamEvent();
 
 private:
-    int32_t LoadSoundPoolPlayer();
-    void ReleaseSoundPoolPlayer();
+  int32_t LoadSoundPoolPlayer();
+  void ReleaseSoundPoolPlayer();
 
-    std::string audioUri_ = "";
-    bool muteAudio_ = false;
-    AudioStandard::StreamUsage streamUsage_ = AudioStandard::STREAM_USAGE_UNKNOWN;
-    float volume_ = 1.0f;
-    bool loop_ = false;
-    std::string configuredAudioUri_ = "";
-    AudioHapticPlayerState playerState_ = AudioHapticPlayerState::STATE_NEW;
+  std::string audioUri_ = "";
+  bool muteAudio_ = false;
+  AudioStandard::StreamUsage streamUsage_ = AudioStandard::STREAM_USAGE_UNKNOWN;
+  float volume_ = 1.0f;
+  bool loop_ = false;
+  std::string configuredAudioUri_ = "";
+  AudioHapticPlayerState playerState_ = AudioHapticPlayerState::STATE_NEW;
 
-    std::weak_ptr<AudioHapticSoundCallback> audioHapticPlayerCallback_;
+  std::weak_ptr<AudioHapticSoundCallback> audioHapticPlayerCallback_;
 
-    std::mutex audioHapticPlayerLock_;
+  std::mutex audioHapticPlayerLock_;
 
-    // var for sound pool
-    std::shared_ptr<Media::ISoundPool> soundPoolPlayer_ = nullptr;
-    std::shared_ptr<ISoundPoolCallback> soundPoolCallback_ = nullptr;
-    std::shared_ptr<ISoundPoolFrameWriteCallback> firstFrameCallback_ = nullptr;
-    int32_t soundID_ = -1;
-    int32_t streamID_ = -1;
-    int32_t fileDes_ = -1;
-    bool isPrepared_ = false;
-    bool isReleased_ = false;
-    bool isUnsupportedFile_ = false;
-    std::mutex prepareMutex_;
-    std::condition_variable prepareCond_;
+  // var for sound pool
+  std::shared_ptr<Media::ISoundPool> soundPoolPlayer_ = nullptr;
+  std::shared_ptr<ISoundPoolCallback> soundPoolCallback_ = nullptr;
+  std::shared_ptr<ISoundPoolFrameWriteCallback> firstFrameCallback_ = nullptr;
+  int32_t soundID_ = -1;
+  int32_t streamID_ = -1;
+  int32_t fileDes_ = -1;
+  bool isPrepared_ = false;
+  bool isReleased_ = false;
+  bool isUnsupportedFile_ = false;
+  std::mutex prepareMutex_;
+  std::condition_variable prepareCond_;
 };
 
 class AHSoundLowLatencyCallback : public ISoundPoolCallback {
 public:
-    explicit AHSoundLowLatencyCallback(std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl);
-    virtual ~AHSoundLowLatencyCallback() = default;
+  explicit AHSoundLowLatencyCallback(
+      std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl);
+  virtual ~AHSoundLowLatencyCallback() = default;
 
-    // ISoundPoolCallback override
-    void OnLoadCompleted(int32_t soundId) override;
-    void OnPlayFinished() override;
-    void OnError(int32_t errorCode) override;
+  // ISoundPoolCallback override
+  void OnLoadCompleted(int32_t soundId) override;
+  void OnPlayFinished() override;
+  void OnError(int32_t errorCode) override;
 
 private:
-    std::weak_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl_;
+  std::weak_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl_;
 };
 
 class AHSoundFirstFrameCallback : public ISoundPoolFrameWriteCallback {
 public:
-    explicit AHSoundFirstFrameCallback(std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl);
-    virtual ~AHSoundFirstFrameCallback() = default;
+  explicit AHSoundFirstFrameCallback(
+      std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl);
+  virtual ~AHSoundFirstFrameCallback() = default;
 
-    void OnFirstAudioFrameWritingCallback(uint64_t &latency) override;
+  void OnFirstAudioFrameWritingCallback(uint64_t &latency) override;
+
 private:
-    std::weak_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl_;
+  std::weak_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl_;
 };
 } // namespace Media
 } // namespace OHOS

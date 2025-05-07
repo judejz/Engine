@@ -18,9 +18,9 @@
 #import <Foundation/Foundation.h>
 
 @interface UtilPlugin : NSObject
-+(instancetype)shareinstance;
--(NSString*)encodeIntoChinese:(NSString *)input encoding:(NSString *)encoding;
--(NSString*)decode:(NSString *)input encoding:(NSString *)encoding;
++ (instancetype)shareinstance;
+- (NSString *)encodeIntoChinese:(NSString *)input encoding:(NSString *)encoding;
+- (NSString *)decode:(NSString *)input encoding:(NSString *)encoding;
 @end
 
 #endif

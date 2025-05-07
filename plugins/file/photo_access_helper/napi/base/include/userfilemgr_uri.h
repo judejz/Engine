@@ -33,11 +33,14 @@ const std::string UFM_AUDIO = "userfilemgr_audio_operation";
 const std::string UFM_ALBUM = "userfilemgr_photo_album_operation";
 
 // UserFileManager photo operation constants
-const std::string UFM_UPDATE_PHOTO = MEDIALIBRARY_DATA_URI + "/" + UFM_PHOTO + "/" + OPRN_UPDATE;
-const std::string UFM_GET_INDEX = MEDIALIBRARY_DATA_URI + "/" + UFM_PHOTO + "/" + OPRN_INDEX;
+const std::string UFM_UPDATE_PHOTO =
+    MEDIALIBRARY_DATA_URI + "/" + UFM_PHOTO + "/" + OPRN_UPDATE;
+const std::string UFM_GET_INDEX =
+    MEDIALIBRARY_DATA_URI + "/" + UFM_PHOTO + "/" + OPRN_INDEX;
 
 // UserFileManager album operation constants
-const std::string UFM_UPDATE_PHOTO_ALBUM = MEDIALIBRARY_DATA_URI + "/" + UFM_ALBUM + "/" + OPRN_UPDATE;
+const std::string UFM_UPDATE_PHOTO_ALBUM =
+    MEDIALIBRARY_DATA_URI + "/" + UFM_ALBUM + "/" + OPRN_UPDATE;
 
 // PhotoAccessHelper operation constants
 const std::string PAH_PHOTO = "phaccess_photo_operation";
@@ -45,12 +48,16 @@ const std::string PAH_ALBUM = "phaccess_album_operation";
 const std::string PAH_MAP = "phaccess_map_operation";
 
 // PhotoAccessHelper photo operation constants
-const std::string PAH_UPDATE_PHOTO = MEDIALIBRARY_DATA_URI + "/" + PAH_PHOTO + "/" + OPRN_UPDATE;
-const std::string PAH_QUERY_PHOTO = MEDIALIBRARY_DATA_URI + "/" + PAH_PHOTO + "/" + OPRN_QUERY;
+const std::string PAH_UPDATE_PHOTO =
+    MEDIALIBRARY_DATA_URI + "/" + PAH_PHOTO + "/" + OPRN_UPDATE;
+const std::string PAH_QUERY_PHOTO =
+    MEDIALIBRARY_DATA_URI + "/" + PAH_PHOTO + "/" + OPRN_QUERY;
 
 // PhotoAccessHelper album operation constants
-const std::string PAH_UPDATE_PHOTO_ALBUM = MEDIALIBRARY_DATA_URI + "/" + PAH_ALBUM + "/" + OPRN_UPDATE;
-const std::string PAH_QUERY_PHOTO_MAP = MEDIALIBRARY_DATA_URI + "/" + PAH_MAP + "/" + OPRN_QUERY;
+const std::string PAH_UPDATE_PHOTO_ALBUM =
+    MEDIALIBRARY_DATA_URI + "/" + PAH_ALBUM + "/" + OPRN_UPDATE;
+const std::string PAH_QUERY_PHOTO_MAP =
+    MEDIALIBRARY_DATA_URI + "/" + PAH_MAP + "/" + OPRN_QUERY;
 } // namespace Media
 } // namespace OHOS
 

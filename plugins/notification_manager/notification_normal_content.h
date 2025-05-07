@@ -22,19 +22,19 @@ namespace OHOS {
 namespace Notification {
 class NotificationNormalContent : public NotificationBasicContent {
 public:
-    NotificationNormalContent() = default;
+  NotificationNormalContent() = default;
 
-    ~NotificationNormalContent() = default;
-	
-	 /**
-     * @brief Converts a NotificationNormalContent object into a Json.
-     *
-     * @param jsonObject Indicates the Json object.
-     * @return Returns true if succeed; returns false otherwise.
-     */
-    bool ToJson(nlohmann::json &jsonObject) const override;
+  ~NotificationNormalContent() = default;
+
+  /**
+   * @brief Converts a NotificationNormalContent object into a Json.
+   *
+   * @param jsonObject Indicates the Json object.
+   * @return Returns true if succeed; returns false otherwise.
+   */
+  bool ToJson(nlohmann::json &jsonObject) const override;
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_NORMAL_CONTENT_H
+#endif // BASE_NOTIFICATION_DISTRIBUTED_NOTIFICATION_SERVICE_INTERFACES_INNER_API_NOTIFICATION_NORMAL_CONTENT_H

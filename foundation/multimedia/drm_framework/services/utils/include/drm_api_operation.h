@@ -21,49 +21,55 @@ namespace OHOS {
 namespace DrmStandard {
 #define DRM_API_OPERATION_CONFIG_PATH "/etc/drm/drm_api_operation.cfg"
 struct ApiReportConfig {
-    std::string config_name;
-    std::string config_appId;
-    std::string config_routeInfo;
-    int config_timeout = 0;
-    int config_row = 0;
+  std::string config_name;
+  std::string config_appId;
+  std::string config_routeInfo;
+  int config_timeout = 0;
+  int config_row = 0;
 };
 
 struct ApiEvent {
-    std::string domain;
-    std::string name;
-    bool isRealTime = false;
+  std::string domain;
+  std::string name;
+  bool isRealTime = false;
 };
 
 struct ApiEventConfig {
-    ApiEvent event1;
-    ApiEvent event2;
-    ApiEvent event3;
+  ApiEvent event1;
+  ApiEvent event2;
+  ApiEvent event3;
 };
 
 class ConfigParser {
 public:
-    static int64_t AddProcessor();
-    static void WriteEndEvent(const int result, const int errCode, std::string apiName, int64_t beginTime);
-    ConfigParser(const ConfigParser&) = delete;
-    ConfigParser& operator=(const ConfigParser&) = delete;
+  static int64_t AddProcessor();
+  static void WriteEndEvent(const int result, const int errCode,
+                            std::string apiName, int64_t beginTime);
+  ConfigParser(const ConfigParser &) = delete;
+  ConfigParser &operator=(const ConfigParser &) = delete;
 
 private:
-    ConfigParser() {}
-    ~ConfigParser() {}
-    static bool LoadConfigurationFile(const std::string &configFile);
-    static void GetConfigurationParams(ApiReportConfig &reportConfig, ApiEventConfig &eventConfig);
-    static std::string Trim(const std::string &str);
-    static std::pair<std::string, std::string> ParseKeyValue(const std::string &line);
-    static bool TryParseInt(const std::string& str, int& out);
-    static void ParseReportConfig(std::istringstream &stream, ApiReportConfig &reportConfig);
-    static void ParseEvent(std::istringstream &stream, ApiEvent &event);
-    static void ParseEventConfig(std::istringstream &stream, ApiEventConfig &eventConfig);
-    static void ParseApiOperationManagement(std::istringstream &stream, ApiReportConfig &reportConfig,
-        ApiEventConfig &eventConfig);
-    static std::string g_fileContent;
-    static std::mutex g_apiOperationMutex;
-    static int64_t g_processorId;
+  ConfigParser() {}
+  ~ConfigParser() {}
+  static bool LoadConfigurationFile(const std::string &configFile);
+  static void GetConfigurationParams(ApiReportConfig &reportConfig,
+                                     ApiEventConfig &eventConfig);
+  static std::string Trim(const std::string &str);
+  static std::pair<std::string, std::string>
+  ParseKeyValue(const std::string &line);
+  static bool TryParseInt(const std::string &str, int &out);
+  static void ParseReportConfig(std::istringstream &stream,
+                                ApiReportConfig &reportConfig);
+  static void ParseEvent(std::istringstream &stream, ApiEvent &event);
+  static void ParseEventConfig(std::istringstream &stream,
+                               ApiEventConfig &eventConfig);
+  static void ParseApiOperationManagement(std::istringstream &stream,
+                                          ApiReportConfig &reportConfig,
+                                          ApiEventConfig &eventConfig);
+  static std::string g_fileContent;
+  static std::mutex g_apiOperationMutex;
+  static int64_t g_processorId;
 };
-}  // namespace DrmStandard
-}  // namespace OHOS
-#endif  // DRM_API_OPERATION_H
+} // namespace DrmStandard
+} // namespace OHOS
+#endif // DRM_API_OPERATION_H

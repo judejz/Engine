@@ -19,20 +19,20 @@
 #include <cstdint>
 #include <string>
 
-#define AVCODEC_GTEST_RUN_TASK(testSuit, testCase)                                                                     \
-    do {                                                                                                               \
-        MultiThreadTest _test(g_thread_count);                                                                         \
-        _test.runTask(_test.m_threadNum, TC_##testSuit##_##testCase, #testSuit, #testCase);                            \
-    } while (0)
+#define AVCODEC_GTEST_RUN_TASK(testSuit, testCase)                             \
+  do {                                                                         \
+    MultiThreadTest _test(g_thread_count);                                     \
+    _test.runTask(_test.m_threadNum, TC_##testSuit##_##testCase, #testSuit,    \
+                  #testCase);                                                  \
+  } while (0)
 
-#define AVCODEC_MTEST_P(testSuit, testCase, level, tnum)                                                               \
-    void TC_##testSuit##_##testCase();                                                                                 \
-    HWTEST_P(testSuit, testCase, level)                                                                                \
-    {                                                                                                                  \
-        SET_THREAD_NUM(tnum);                                                                                          \
-        AVCODEC_GTEST_RUN_TASK(testSuit, testCase);                                                                    \
-    }                                                                                                                  \
-    void TC_##testSuit##_##testCase()
+#define AVCODEC_MTEST_P(testSuit, testCase, level, tnum)                       \
+  void TC_##testSuit##_##testCase();                                           \
+  HWTEST_P(testSuit, testCase, level) {                                        \
+    SET_THREAD_NUM(tnum);                                                      \
+    AVCODEC_GTEST_RUN_TASK(testSuit, testCase);                                \
+  }                                                                            \
+  void TC_##testSuit##_##testCase()
 
 namespace OHOS {
 namespace MediaAVCodec {

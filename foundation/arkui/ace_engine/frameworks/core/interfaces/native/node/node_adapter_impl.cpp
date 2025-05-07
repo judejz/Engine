@@ -267,7 +267,7 @@ std::vector<ArkUINodeHandle> UINodeAdapter::GetAllItems()
     std::vector<ArkUINodeHandle> items;
     CHECK_NULL_RETURN(handle_, items);
     CHECK_NULL_RETURN(handle_->builder, items);
-    
+
     ArkUINodeHandle* itemArray = nullptr;
     uint32_t size = 0;
     handle_->builder->GetAllItem(&itemArray, &size);
@@ -443,9 +443,9 @@ const ArkUINodeAdapterAPI* GetNodeAdapterAPI()
 
 const CJUINodeAdapterAPI* GetCJUINodeAdapterAPI()
 {
-    static const CJUINodeAdapterAPI impl { Create, Dispose, SetTotalNodeCount, GetTotalNodeCount,
-        RegisterEventReceiver, UnregisterEventReceiver, NotifyItemReloaded, NotifyItemChanged, NotifyItemRemoved,
-        NotifyItemInserted, NotifyItemMoved, GetAllItem, AttachHostNode, DetachHostNode, GetNodeAdapter };
+    static const CJUINodeAdapterAPI impl { Create, Dispose, SetTotalNodeCount, GetTotalNodeCount, RegisterEventReceiver,
+        UnregisterEventReceiver, NotifyItemReloaded, NotifyItemChanged, NotifyItemRemoved, NotifyItemInserted,
+        NotifyItemMoved, GetAllItem, AttachHostNode, DetachHostNode, GetNodeAdapter };
     return &impl;
 }
 
